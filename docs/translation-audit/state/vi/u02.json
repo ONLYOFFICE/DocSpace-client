@@ -1,0 +1,560 @@
+{
+ "lang": "vi",
+ "unit": "u02",
+ "at": "2026-12-24T15:00:13.185Z",
+ "hashes": "da0676f65cd4e2e7d1f0ea8c319304ac53d4a3b42f67c379da923a915754fb15adb3ad1a82aec75f2ce2e72aadaef1b8c25ba2378aa730078d7d24b1b33f82a56a4861bb753fd0a5b1f74c4a4cef8cf2e5ec5e8cac3cbe513ab3f9cf3c5bd2a80e7df1aa09c23806a1012527ad2dc4a14dbfa408194fe9e1c2098b7aea35755a8eec7fe85c61c23e0fbf73464259a13c659400b674a71567494bb5c4db3ef94977a9a1b5bcdd2c20a088fa9c414396f4fb18658e8d8f815a1ad612297e01ee443cb242080799b1db929ab821cfe28c4eb6d0899fc19c7c96f009ef6fa9dd4858b181bd64b1643b7a28b2e5a92b41fc14379b866a2773ccde6de0d875e146e17a13240c7303978b337fb29104601e0e7226cc87548754f16a05cf7d7a384cbba877d1972df3a459c349bbe53491ff461151008b49d7cffbeda3f99f25e193a3bef155fc672900b3efed4cb535fa68bc14bbc30217416dc0d113140b5e6a003d0340e486ef8ad4fd39f0458bef547b2f97cf3a0f0ea549f83c1f1303de68eff354b21de4a7463a952f9bec6b0ae46975a3ffb42056c9dffd7c2b4823976f4ede2bff6a4cf57ccc4ed1ead78deb7f4d100205112ee24cad70b7b64cdff51b88a59fd65e105ab434015fadbfda233801eaf54cf65bfbae0569daeededd056fbb2e20197bec7c7a01d57a33123deac23fcebece167b4b2aea05adb59979093743bec570ccbc2dc139491d3cc8789b7e24629bb599e7d620dce3c108847dcaf419f64847dfab020fb2d71e9be399fe08770c55bc655fcbb7b8da31660896bb347667fad4694b3f23611fbfc96007c4da31179df5c2a9d98338501cf7be849efd8d8c7d002528943d61c628d79d9c3dc0a233ffe1cac0daad225e14ac815f4f561406840a55f9575a714c1efe30dfc1d90864670c70ff633232deeff1733d7b5d2fd90cb9cd1a043440e65aab4b8c5b97398481c576ad69267692879be5739e3f3fe52f5249f590560525fe228dcad31ccd0a8537f580c51b273c8f65deafda274a3a9a8a04d15eb9fb003fa03ef9eb8a71b671e63241238b951b663a5abfd262b4c8c98105809e57fb9344a8a17ad10294dd6bd96f576bf26d41a277a33795423bb7d89d304694fb695aa7c0066ea380f6b64bb18004b9c560c15ea41b09367f5972eebd93b0a36caee420544554aac662775eb7223b97cd4da9a8e86abfe1cb4a7572e6995b53c571866558c389c405463748bf8e7a16445c071bde3aa45d7edcee480d9ee7b63de3939f958fb7eec1d433f500cd5c4a38a45e1acfba6739265658195bf5cebeb690b7b15eeca9dd62586311d0863f4e9b2f8e3521c295e88bd88871d8f4b465b6ca86dcba821696b3ae008d3b0f7abe1776a53c5ee8529816d35e215c66f836d910102cc5dbbf328f5b5664cee8c2fc482f3f65cc806a5ca1cb99d8dcee84704170db3220f2e4e864d272a12591dc3b138712624686d396003b118435b47f8bda4fb983ce7831cc70742669cadad2ac4bd9be39c7c06ddb3f3d0de82a0aed61d04b839f824a4480817516af3d249597ffd7733d6ad51a078d264e946fe2acbf3d819b713cf8a273ad6e6a6dd8eecedd2ba63af59cf0e147a28442e0d64c12716367974e09a561787b1af6c654542bc9e5d961c5ae812de416e30a477f7c095594c5ce163fd26441fcaa3af9dd08139ec6e41e5956b10463ce1ded06b71db1bd42ddecf94cdef373de6b8110ccc4840c79da12756745a57ce816317bd14acb7e49ab31673f68bcef833a8f8af819dd9cf8c4f5cdc23a1a74be9663e9e6af0fedd8e10b85c45268f50fb1f33f380d094d1ee087fdce13d81baadb6bd37657d35bf971d0e40be46fb81e3caed58822169198d8eb4e89158cf62e765eeae7129b393b6847fdc4b7bf3198c4ff9c9262e9a1637ff6c3076c0b16074f58a6d5ae6e32645e554c4a893521420a8f876035bb12706010f5f939ab9188cf40ac9d18e26cb3ebf7ffa171b65b152de2fdeff37bc287331d183f9d7700e41105e5c75b5db638f95906e6ad51f999eb8366551ae76422c105f1abb5455012dbf02cc1eb4e5b5add25ebd0db5f1460bf4d739f377cec38010365cc5d95610d83344629d0dbc9712126c7cd915c6cbf2db38fe5bf0147f1e4afb522fb69d2650c05fe3db0346076662e7f4a85d6eaa74b2d5dabe857d1612003785fe2532c3f8de219c132b0319c4aeed0f20f2787d764b7088197bbbd6b5ad2ecd72becb9aee0c3bcc9be1c8e0555039c53516b6bf2eab36869736c2389787a49dc05ffcbf26978fbc052fd286a7817ca1c2eb0182d3d588cb0d58711a0a0aaf777a1a3ef3457a3ef3650a3ef972d9611cfd31d42d19fa4e0f307a41b59b1d95802052abffd5e414495956e817e3f9fec788beee761f08a2618f200f66c0fc085a44a33ff33a54ea12ba0130def53b21438766f6ea0c16e70d26f03dd1f74a3a26473a3243b33b2d8808f294ae62c146bc324d884668c349eca7440aa442f40111a963019e45303c8e3ab507f531b7257c69e5b1b460836a252d7432239ade32a4b737a68771c603c7f6a80ee4c231c22948f6905030b2490f488a2cd80c5083f545a051a27480dadce4efd8c0b6baf3e2b52165dbd7069053002ab9a691313d263b3eb2484341a9abe267f1ca1dc874ff2f18800480d30b275e9a3d8b130e576356e4a3f9d0522fafc4a507028706028642e2866aa10e67d5c49661ac04efb69bae53dc9dc1abc0fb0c96de268f35114b8119a692e80d69cdf0abb4b9c9e2f028a85614b3ba3",
+ "findings": [
+  {
+   "id": "Common:BadgeAlertDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The second sentence says 'there are no forms with multiple roles to fill in this type of room' instead of saying such forms cannot be filled out here.",
+   "was": "Một số vai trò được chỉ định trong biểu mẫu này. Không có biểu mẫu có nhiều vai trò để điền trong loại phòng này",
+   "s": "Một số vai trò được chỉ định trong biểu mẫu này. Không thể điền biểu mẫu có nhiều vai trò trong loại phòng này"
+  },
+  {
+   "id": "Common:BadgeMyDraftTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "A capital letter in the middle of the phrase and a clipped noun; a draft is 'bản nháp'.",
+   "was": "Nháp của Tôi",
+   "s": "Bản nháp của tôi"
+  },
+  {
+   "id": "Common:BarMaintenanceDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'trên {{targetDate}}' is a calque of 'on'; a date takes 'vào'.",
+   "was": "Chúng tôi xin lỗi vì bất kỳ vấn đề kỹ thuật ngắn hạn nào trong hoạt động của dịch vụ có thể xảy ra trên {{targetDate}} trong quá trình cập nhật {{organizationName}} {{productName}}.",
+   "s": "Chúng tôi xin lỗi vì bất kỳ vấn đề kỹ thuật ngắn hạn nào trong hoạt động của dịch vụ có thể xảy ra vào {{targetDate}} trong quá trình cập nhật {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Common:BrandNameSubtitle",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Says 'places where your workspace is referenced' instead of 'anywhere your workspace name appears', and capitalizes 'Thương' mid-phrase.",
+   "was": "Tên Thương hiệu của bạn sẽ được hiển thị trong lời mời, thông báo và những nơi khác mà không gian làm việc của bạn được tham chiếu.",
+   "s": "Tên thương hiệu của bạn sẽ được hiển thị trong lời mời, thông báo và mọi nơi khác có tên không gian làm việc của bạn."
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown when the service is off, but says it has been enabled; the page name 'Services' is also left in English while the page is called 'Dịch vụ'.",
+   "was": "Dịch vụ AI tích hợp sẵn, được kích hoạt trên trang <1>Services</1>",
+   "s": "Dịch vụ AI tích hợp sẵn (có thể bật trên trang <1>Dịch vụ</1>)"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'với thêm N quản trị viên' means N additional admins; the plans are for more than N admins.",
+   "was": "Các gói dịch vụ với thêm {{peopleNumber}} quản trị viên chỉ có theo yêu cầu.",
+   "s": "Các gói dịch vụ có hơn {{peopleNumber}} quản trị viên chỉ được cung cấp theo yêu cầu."
+  },
+  {
+   "id": "Common:CancellationScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Thay đổi lịch trình' means 'change the schedule'; the text says a change has been scheduled, as in TariffUserAdjustmentScheduled.",
+   "was": "Thay đổi lịch trình: Hủy đăng ký, {{fromSize}} → {{toSize}}",
+   "s": "Thay đổi đã lên lịch: Hủy gói đăng ký, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:ChangePricingPlan",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Clumsy phrase 'change the plan that has a different fee'; the dialog simply changes the plan.",
+   "was": "Đổi gói dịch vụ có mức phí khác",
+   "s": "Thay đổi gói dịch vụ"
+  },
+  {
+   "id": "Common:ChangeShedule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Thay đổi lịch trình' means 'change the schedule'; the label says a change has been scheduled.",
+   "was": "Thay đổi lịch trình",
+   "s": "Thay đổi đã lên lịch"
+  },
+  {
+   "id": "Common:ChatHistory",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lịch trò chuyện' means a chat schedule; history is 'lịch sử'.",
+   "was": "Lịch trò chuyện",
+   "s": "Lịch sử trò chuyện"
+  },
+  {
+   "id": "Common:ChooseNewPlan",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'a plan with a new price' instead of 'a new pricing plan'.",
+   "was": "Bạn có muốn chọn gói dịch vụ có giá mới không?",
+   "s": "Bạn có muốn chọn gói dịch vụ mới không?"
+  },
+  {
+   "id": "Common:CommentDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The access right and the role use 'nhận xét'; its description says 'bình luận'.",
+   "was": "Xem, bình luận.",
+   "s": "Xem, nhận xét."
+  },
+  {
+   "id": "Common:CommentDescriptionSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The access right and the role use 'nhận xét'; its description says 'bình luận'.",
+   "was": "Xem, bình luận.",
+   "s": "Xem, nhận xét."
+  },
+  {
+   "id": "Common:Connected",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The status reads as the command 'Connect'; it must say the connection is established.",
+   "was": "Kết nối",
+   "s": "Đã kết nối"
+  },
+  {
+   "id": "Common:ConnectionUrl",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation URL is written 'Url', unlike all other strings.",
+   "was": "Url kết nối",
+   "s": "URL kết nối"
+  },
+  {
+   "id": "Common:CopiedToClipboard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Clipboard is 'bộ nhớ tạm' in all other strings, not 'bảng tạm'.",
+   "was": "Đã sao chép vào bảng tạm",
+   "s": "Đã sao chép vào bộ nhớ tạm"
+  },
+  {
+   "id": "Common:CustomRoomDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to use the settings 'in this room' for a purpose 'on request'; the sense is to use the room itself for any custom purpose.",
+   "was": "Áp dụng cài đặt của riêng bạn để sử dụng trong phòng này cho bất kỳ mục đích nào theo yêu cầu.",
+   "s": "Áp dụng cài đặt của riêng bạn để sử dụng phòng này cho bất kỳ mục đích tùy chỉnh nào."
+  },
+  {
+   "id": "Common:CustomizeCover",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'mặt ngoài' means the outer surface; a room cover is 'ảnh bìa' as in RoomCover and AgentCover.",
+   "was": "Tùy chỉnh mặt ngoài",
+   "s": "Tùy chỉnh ảnh bìa"
+  },
+  {
+   "id": "Common:Customized",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The badge states that the template has been modified, but reads as the command 'Customize' or 'Custom'.",
+   "was": "Tùy chỉnh",
+   "s": "Đã tùy chỉnh"
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Invite your team', while the text now says it is ready for the whole team and no invitation is needed.",
+   "was": "Mời nhóm của bạn",
+   "s": "Sẵn sàng cho cả nhóm"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Only says 'Keep this window open'; the warning that canceling means starting over is lost.",
+   "was": "Giữ cửa sổ này mở",
+   "s": "Vui lòng không đóng cửa sổ này cho đến khi thiết lập xong — nếu hủy, bạn sẽ phải bắt đầu lại từ đầu."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Still says 'Create a blank form' instead of the progress step 'Adding your first form'.",
+   "was": "Tạo biểu mẫu trống",
+   "s": "Đang thêm biểu mẫu đầu tiên của bạn"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Create a room' instead of 'Setting things up'.",
+   "was": "Tạo một phòng",
+   "s": "Đang thiết lập mọi thứ"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Still says 'Invite everyone' instead of the progress step 'Inviting your team'.",
+   "was": "Mời mọi người",
+   "s": "Đang mời nhóm của bạn"
+  },
+  {
+   "id": "Common:Debit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Nợ' alone reads as a debt owed; a debit transaction is 'Ghi nợ'.",
+   "was": "Nợ",
+   "s": "Ghi nợ"
+  },
+  {
+   "id": "Common:DeleteItemsForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The number stands after the noun, so it reads as 'items number N'; it must precede the noun.",
+   "was": "Các mục {{itemCount}} này sẽ bị xóa vĩnh viễn. Bạn có chắc chắn không?",
+   "s": "{{itemCount}} mục này sẽ bị xóa vĩnh viễn. Bạn có chắc chắn không?"
+  },
+  {
+   "id": "Common:DeleteRoomWarning",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The checkbox label has an extra final period, unlike DeleteAgentWarning.",
+   "was": "Tôi hiểu những hậu quả và muốn xóa phòng.",
+   "s": "Tôi hiểu những hậu quả và muốn xóa phòng"
+  },
+  {
+   "id": "Common:DeleteFormSpaceWarning",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The checkbox label has an extra final period, unlike DeleteAgentWarning.",
+   "was": "Tôi hiểu những hậu quả và muốn xóa không gian.",
+   "s": "Tôi hiểu những hậu quả và muốn xóa không gian"
+  },
+  {
+   "id": "Common:DocumentAgentDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The last sentence is a word-for-word calque ('the model it runs and one task is allowed to do how much') that is hard to understand.",
+   "was": "Tác nhân tài liệu tạo và chỉnh sửa các tệp văn phòng trong môi trường cách ly riêng và lưu kết quả thành các tệp mới. Chọn mô hình mà nó chạy và một tác vụ được phép làm bao nhiêu.",
+   "s": "Tác nhân tài liệu tạo và chỉnh sửa các tệp văn phòng trong môi trường cách ly riêng và lưu kết quả thành các tệp mới. Hãy chọn mô hình mà tác nhân sử dụng và giới hạn khối lượng công việc cho mỗi tác vụ."
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Thay đổi lịch trình' means 'change the schedule'; the text says a change has been scheduled.",
+   "was": "Thay đổi lịch trình: Điều chỉnh dung lượng lưu trữ, {{fromSize}} → {{toSize}}",
+   "s": "Thay đổi đã lên lịch: Điều chỉnh dung lượng lưu trữ, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:DueToday",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Hạn chót hôm nay' means 'today's deadline'; the heading stands above the amount to be paid today.",
+   "was": "Hạn chót hôm nay",
+   "s": "Cần thanh toán hôm nay"
+  },
+  {
+   "id": "Common:DuplicateFolderItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action is called 'Nhân bản', but its result message says 'copied', which is a different action.",
+   "was": "Đã sao chép thành công thư mục <2>{{title}}</2>",
+   "s": "Đã nhân bản thành công thư mục <2>{{title}}</2>"
+  },
+  {
+   "id": "Common:DuplicateItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action is called 'Nhân bản', but its result message says 'copied', which is a different action.",
+   "was": "<2>{{title}}</2> đã được sao chép thành công",
+   "s": "<2>{{title}}</2> đã được nhân bản thành công"
+  },
+  {
+   "id": "Common:EditLimitReachedInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'giới hạn ... đạt đến' is an unfinished clause: the verb lacks its object.",
+   "was": "Khi giới hạn người dùng của bạn đạt đến, những người dùng khác sẽ chỉ có thể mở tài liệu để xem.",
+   "s": "Khi đạt đến giới hạn người dùng của bạn, những người dùng khác sẽ chỉ có thể mở tài liệu để xem."
+  },
+  {
+   "id": "Common:EditUserCount",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Reversed word order: it counts workspaces instead of workspace users.",
+   "was": "{{count}} không gian làm việc người dùng",
+   "s": "{{count}} người dùng không gian làm việc"
+  },
+  {
+   "id": "Common:EditingDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The access right and the role use 'nhận xét' for commenting, not 'bình luận'.",
+   "was": "Xem, chỉnh sửa, xem xét, bình luận.",
+   "s": "Xem, chỉnh sửa, xem xét, nhận xét."
+  },
+  {
+   "id": "Common:EditingDescriptionPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The access right and the role use 'nhận xét' for commenting, not 'bình luận'.",
+   "was": "Xem, chỉnh sửa, điền, bình luận.",
+   "s": "Xem, chỉnh sửa, điền, nhận xét."
+  },
+  {
+   "id": "Common:EditingDescriptionSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The access right and the role use 'nhận xét' for commenting, not 'bình luận'.",
+   "was": "Xem, chỉnh sửa, bình luận.",
+   "s": "Xem, chỉnh sửa, nhận xét."
+  },
+  {
+   "id": "Common:EditorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The access right and the role use 'nhận xét' for commenting, not 'bình luận'.",
+   "was": "Các thao tác với các tệp hiện có: xem, chỉnh sửa, xem xét, bình luận.",
+   "s": "Các thao tác với các tệp hiện có: xem, chỉnh sửa, xem xét, nhận xét."
+  },
+  {
+   "id": "Common:EmailErrorMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The second sentence is gibberish ('Iu chan ... will double on it') instead of the hint to double-click the email to edit it.",
+   "was": "Địa chỉ Email không hợp lệ. Iu chan chỉnh sửa email sẽ tăng gấp đôi trên đó.",
+   "s": "Địa chỉ email không hợp lệ. Bạn có thể chỉnh sửa email bằng cách nhấp đúp vào nó."
+  },
+  {
+   "id": "Common:EmbeddingBarAllowList",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra spaces inside the link tag, so a space is shown before the final period.",
+   "was": "Thêm URL trang web để nhúng vào <1> danh sách cho phép </1>.",
+   "s": "Thêm URL trang web để nhúng vào <1>danh sách cho phép</1>."
+  },
+  {
+   "id": "Common:EmbeddingBarDescription",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The role is doubled: 'quản trị viên siêu quản trị viên'.",
+   "was": "Việc nhúng sẽ chỉ hoạt động đối với các URL do quản trị viên siêu quản trị viên chỉ định trong cài đặt SDK JavaScript.",
+   "s": "Việc nhúng sẽ chỉ hoạt động đối với các URL do siêu quản trị viên chỉ định trong cài đặt SDK JavaScript."
+  },
+  {
+   "id": "Common:EmptyEmail",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'no email was analyzed'; the error means that no email address was recognized in the input.",
+   "was": "Không có email nào được phân tích",
+   "s": "Không nhận dạng được địa chỉ email nào"
+  },
+  {
+   "id": "Common:EmptyKnowledgeTitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The title has an extra final period, unlike the other empty screen titles.",
+   "was": "Chưa có tệp nào được tải lên.",
+   "s": "Chưa có tệp nào được tải lên"
+  },
+  {
+   "id": "Common:EmptyShareTitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The heading has an extra final period, unlike the other empty screen titles.",
+   "was": "Hiện tại chưa có mục nào được chia sẻ.",
+   "s": "Hiện tại chưa có mục nào được chia sẻ"
+  },
+  {
+   "id": "Common:EncryptingFile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The progress status reads as the command 'Encrypt file'; an ongoing process needs 'Đang'.",
+   "was": "Mã hóa tệp",
+   "s": "Đang mã hóa tệp"
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "style",
+   "sev": "major",
+   "d": "'Niêm phong mã hóa' is a literal calque of internal jargon that a user cannot understand, and the second sentence has no subject.",
+   "was": "Niêm phong mã hóa cho tệp đã tải lên không thành công. Có thể không mở được; vui lòng xóa và tải lên lại.",
+   "s": "Không thể hoàn tất việc mã hóa tệp đã tải lên. Tệp có thể không mở được; vui lòng xóa tệp và tải lên lại."
+  },
+  {
+   "id": "Common:ErrorInternalServer",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "'server' is left in English; the term is 'máy chủ'.",
+   "was": "Lỗi server nội bộ. Thử lại sau.",
+   "s": "Lỗi máy chủ nội bộ. Vui lòng thử lại sau."
+  },
+  {
+   "id": "Common:ErrorReportDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'trong biểu mẫu tự do' points to a non-existent 'free form' document; the sense is to describe the problem in one's own words.",
+   "was": "Mở báo cáo bên dưới để xem dữ liệu nào được bao gồm. Báo cáo lỗi không chứa bất kỳ dữ liệu cá nhân nào của người dùng. Để giúp nhóm của chúng tôi hiểu rõ hơn về vấn đề, xin hãy mô tả nó trong biểu mẫu tự do bằng cách sử dụng trường nhận xét.",
+   "s": "Mở báo cáo bên dưới để xem dữ liệu nào được bao gồm. Báo cáo lỗi không chứa bất kỳ dữ liệu cá nhân nào của người dùng. Để giúp nhóm của chúng tôi hiểu rõ hơn về vấn đề, xin hãy mô tả vấn đề bằng lời của bạn trong trường nhận xét."
+  },
+  {
+   "id": "Common:FillFormButton",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'mẫu' is a template; the action fills out a form, 'biểu mẫu'.",
+   "was": "Điền vào mẫu",
+   "s": "Điền biểu mẫu"
+  },
+  {
+   "id": "Common:FillOut",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'điền vào' needs an object; without one the phrase is unfinished.",
+   "was": "điền vào",
+   "s": "điền biểu mẫu"
+  },
+  {
+   "id": "Common:FilledOutForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry reads as the command 'Fill out the form' instead of a completed action.",
+   "was": "Điền vào biểu mẫu.",
+   "s": "Đã điền biểu mẫu."
+  },
+  {
+   "id": "Common:Filling",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Điền vào' needs an object; without one the phrase is unfinished.",
+   "was": "Điền vào",
+   "s": "Điền biểu mẫu"
+  },
+  {
+   "id": "Common:FillingOnly",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'điền vào' needs an object; without one the phrase is unfinished.",
+   "was": "Chỉ để điền vào",
+   "s": "Chỉ để điền"
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkTitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The title has an extra final period.",
+   "was": "Thư mục có sẵn qua liên kết thư mục cha.",
+   "s": "Thư mục có sẵn qua liên kết thư mục cha"
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A colon is left hanging at the end of the label with nothing after it.",
+   "was": "trong {{count}} ngày:",
+   "s": "trong {{count}} ngày"
+  },
+  {
+   "id": "Common:ForQuestionsContactPortalAdmin",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'bất kỳ thắc mắc' lacks the obligatory 'nào'.",
+   "was": "Nếu có bất kỳ thắc mắc, vui lòng liên hệ với siêu quản trị viên.",
+   "s": "Nếu có bất kỳ thắc mắc nào, vui lòng liên hệ với siêu quản trị viên."
+  },
+  {
+   "id": "Common:FormStartedToFill",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The history entry reads as the command 'Start filling' instead of a completed action.",
+   "was": "Bắt đầu điền.",
+   "s": "Đã bắt đầu điền biểu mẫu."
+  },
+  {
+   "id": "Common:FullAccessDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The access right and the role use 'nhận xét' for commenting, not 'bình luận'.",
+   "was": "Chia sẻ, chỉnh sửa, xem xét, bình luận và đổi tên.",
+   "s": "Chia sẻ, chỉnh sửa, xem xét, nhận xét và đổi tên."
+  },
+  {
+   "id": "Common:FullAccessDescriptionPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The access right and the role use 'nhận xét' for commenting, not 'bình luận'.",
+   "was": "Chia sẻ, chỉnh sửa, điền, bình luận và đổi tên.",
+   "s": "Chia sẻ, chỉnh sửa, điền, nhận xét và đổi tên."
+  },
+  {
+   "id": "Common:FullAccessDescriptionSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The access right and the role use 'nhận xét' for commenting, not 'bình luận'.",
+   "was": "Chia sẻ, chỉnh sửa, bình luận và đổi tên.",
+   "s": "Chia sẻ, chỉnh sửa, nhận xét và đổi tên."
+  },
+  {
+   "id": "Common:GoToMyRooms",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Still says 'My rooms'; the section is now called just 'Phòng'.",
+   "was": "Vào Phòng của tôi",
+   "s": "Đi tới Phòng"
+  },
+  {
+   "id": "Common:GracePeriodActivatedInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Thời gian gia hạn' means a renewal or extension period; grace period is 'thời gian ân hạn' in all other strings, and 'số ngày còn' is unfinished.",
+   "was": "Thời gian gia hạn có hiệu lực <1>từ {{fromDate}} đến {{byDate}}</1> (số ngày còn: {{delayDaysCount}}).",
+   "s": "Thời gian ân hạn có hiệu lực <1>từ {{fromDate}} đến {{byDate}}</1> (số ngày còn lại: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GuestApprovalNote",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'khách mời dùng chung' means a guest used jointly; the guest was shared with the user.",
+   "was": "Sau khi được phê duyệt, khách mời dùng chung sẽ được thêm vào danh sách Khách của bạn trong {{sectionName}}.",
+   "s": "Sau khi được phê duyệt, khách được chia sẻ sẽ được thêm vào danh sách Khách của bạn trong {{sectionName}}."
+  },
+  {
+   "id": "Common:HistoryOpenedAtDate",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The history entry reads as the command 'Open the form' instead of a completed action.",
+   "was": "Mở biểu mẫu để điền",
+   "s": "Đã mở biểu mẫu để điền"
+  },
+  {
+   "id": "Common:IndividualRightsShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The tooltip starts with a lowercase letter, unlike its sibling 'Quyền cá nhân trong phòng'.",
+   "was": "quyền cá nhân",
+   "s": "Quyền cá nhân"
+  },
+  {
+   "id": "Common:IntegrationConfigureOwnStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'đồng tác giả' is a noun meaning a co-author; the activity is co-editing, 'đồng chỉnh sửa'.",
+   "was": "Cấu hình URL Document Server, URL tệp, URL gọi lại và cấu hình được ký bằng JWT để cho phép chỉnh sửa và đồng tác giả an toàn.",
+   "s": "Cấu hình URL Document Server, URL tệp, URL gọi lại và cấu hình được ký bằng JWT để cho phép chỉnh sửa và đồng chỉnh sửa an toàn."
+  },
+  {
+   "id": "Common:IntegrationServiceHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The noun 'đồng tác giả' (co-author) is used as a verb, which is ungrammatical.",
+   "was": "Tạo, chỉnh sửa và đồng tác giả các tệp văn phòng ngay trong {{serviceName}} của bạn",
+   "s": "Tạo, chỉnh sửa và cùng soạn thảo các tệp văn phòng ngay trong {{serviceName}} của bạn"
+  },
+  {
+   "id": "Common:IntegrationsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'không cần di chuyển' reads as 'no need to move'; the sense is data migration.",
+   "was": "Kết nối <strong>{{docsName}}</strong> và <strong>{{productName}}</strong> với hạ tầng của bạn bằng các tích hợp sẵn có. Không cần mã tùy chỉnh, không cần di chuyển.",
+   "s": "Kết nối <strong>{{docsName}}</strong> và <strong>{{productName}}</strong> với hạ tầng của bạn bằng các tích hợp sẵn có. Không cần mã tùy chỉnh, không cần di chuyển dữ liệu."
+  }
+ ]
+}

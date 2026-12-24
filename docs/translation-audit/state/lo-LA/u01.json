@@ -1,0 +1,592 @@
+{
+ "lang": "lo-LA",
+ "unit": "u01",
+ "at": "2026-12-24T16:21:08.402Z",
+ "hashes": "a1762955bd60f30ded0c3d77a833d3a8d1d8bb5b284eb249df6cb7031f6f3288e9f76d279ef12c1d5d5f8003b90e8c29e79c937da07aaaea6cd56b687cc34cf35e165708d86b4c072b6a66eacf461cb0bf3627a4b23b9af07693da4a4d9ed149db6e51cfd44c04df8ab842d723bd5134b43143285e7f18857112a9a41912bc6a25f03ecbf853db1266e0d162f249170a7ffe8e13d3cc9d970513f19a11bd60d7a3008d025a35e34189954bc5a3cd5d33604bbb184f371b02b23b8f0ac09006598edf6e14c71b37b416a78c14ddfb1f6f650a844e641ddbd7742045a35a35e3416c7631d089954bc54baf07a085664cf8d9182b04e1a650aa68b9b32f546bcd57fde44404c1a6026c8302e3fb015b3e88e45349f41c0ed5ab4e1bbebe0df1faedb077309d5ca1b3797ffef5f707b90758a3004ee36aa8dbdd716affafe8e01cd4e1fe21dcf659c94d85af330c85e2b353caaa0a7fa7b6b85838b2c036e0b27a29fcc82bfcdd8004eea19ee1939453336a3422ba717b60ba0f840b8e94c303e45ef3fbc9c0bb2d0879fdaf2f6ee8ab650d4a5d4454860507b39c5a58427ea63db6d94de385afc2a36acd5bd8e5279ca92066e4279893ff47c21a588be9a2ebe6a4a5091faf19bfc053ee02d10008be84dc0e303b60cac36eea4e1bb536bad2c129b0779937801d803d01f4f8fd07b979bf5f0dca071f21e57a546020b186fb5e583ec1715dd5873a921fa17178ebd47f96378d51bbbf744edbe0432f14b7e96691ced3f9e696c0de3dacdcb85f1852556770c272039be9e3c9190ac64d642bd6fc44a167b29453a54fb7344e8e84e7e6d1ed6b6f9b9afb11fccf8be15e0e1ba3c29cabc29e6a43c6538eebeb0f46451d8783b53d8d98d72aefe7877fed5a4f4cb922ee5b8af8de3af3764c17b32b06e4ce754268b83cc5b05fc2ec80dc0cca7b5ead42c4b342ae0ccad6e8e83183ab0ce720aa934faf81069752764c8ee16d5376a80b916c2d1f5cbb50f033e801cc7fa8a0bf83f852df4625fbc69c47034858b414b5e61312773a554949dc4cab224dbebaeee44d89ed40093d66488246657f2afe4b35e33a5ef0cbf1c35b77815a4cfb9353b3e216c2435911b617893ae1e93c1864ff67f617d2ad7cbf79b15ee9d80b6c9e9e3bc8ac8a8cef73cbb8b7a7a8b2a9528fbf31dd1cfaffdfbc7f171fae824c4bd05947894d0fd5e9dff555a2f70ac4272cff57e0cfdd23193cd271ec098e92547addb55103a2adb95eafa7852b92ed56cdcf8f60182449c4954eed355f6e7862e8f99fc54167bddb2d082c4f4adcfeb103c642e9ec24dd60cfea0adabc26bd42def210a604bd61083d953f44a55586f45cee95af18414fbfdd87e9fbd02fa7f95aea6b28fa55006dadd3924a21a3f538d8044ddba68ede5a1e89afa18e04d35c95aad1b6e4d5349e8244659de96592a835044752cdc219823c57634cc46d1c3bd1297cc7b97f972ea90ecb6d1f1abd86cb649a47775ecfc896ba6202693eed0292818bf661457426c7e27b7e83d0c6775fa138f69af5559904175540610dba48e7f8582faad73cbd138b1d681ac199bed633bf63c38d83ce9903359c85f48d4691456741e9ab9b0544059093a33af616bd0522f6bf18b4dae7ef6b7e3699314f62793603cabb9a0de87c6a0085f4c627b83571fb455006d2247b72e0ebaebb5f53a0c20c2a896f7de5179e2c3dab34eca68d82f930dc5fadca5090660976eee3bcc8057c453d2ebaf816409f6dc4c5b72e7536698714c788a0dcfa6385635ba9fabb782a059893a0f4a67861f357519297c3aec1a22e312c68908d0990d2b855bc92e9ace579b5b103e1ab7e8107551768416d81bc36b00cc392d12097089770581f66178b6fd03c1d06f5c29942918023e049c4d38f6ee6db0b814f37c19c4d8aafee0e40b7bb48b9fac90b3f68c17c3b0e05c2ffa1fe40bbfa8a6c538e627b750b73ef89000c88038c4f75897869eaf990c3dc935c33e6046bd32b6a2e5a610b8a465127717bd3a0f11c160e9383cfb7586c554c2976836f659808de9dd075d80f5417ef969985",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks to rename a folder inside the current folder, while the action renames the current folder itself",
+   "was": "ໃຫ້ປ່ຽນຊື່ໂຟນເດີໃນໂຟນເດີປັດຈຸບັນ ແລະ ສະແດງການປ່ຽນແປງທີ່ສະເໜີກ່ອນທີ່ຈະນຳໃຊ້. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບຊື່ໃໝ່.",
+   "s": "ໃຫ້ປ່ຽນຊື່ໂຟນເດີປັດຈຸບັນ ແລະ ສະແດງການປ່ຽນແປງທີ່ສະເໜີກ່ອນທີ່ຈະນຳໃຊ້. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບຊື່ໃໝ່."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCreateACombinedReportPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Remove\" is spelled ລົບ (subtract) here; the settled word is ລຶບ",
+   "was": "ໃຫ້ສ້າງລາຍງານທີ່ມີໂຄງສ້າງໜຶ່ງອັນຈາກໄຟລ໌ທີ່ເລືອກໄວ້, ລົບຂໍ້ມູນທີ່ຊ້ຳກັນອອກ ແລະ ລະບຸແຫຼ່ງທີ່ມາຂອງຂໍ້ມູນສຳຄັນ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບກຸ່ມຜູ້ອ່ານ, ຂອບເຂດ, ໄລຍະເວລາລາຍງານ ແລະ ຮູບແບບຜົນລັບທີ່ຕ້ອງການ.",
+   "s": "ໃຫ້ສ້າງລາຍງານທີ່ມີໂຄງສ້າງໜຶ່ງອັນຈາກໄຟລ໌ທີ່ເລືອກໄວ້, ລຶບຂໍ້ມູນທີ່ຊ້ຳກັນອອກ ແລະ ລະບຸແຫຼ່ງທີ່ມາຂອງຂໍ້ມູນສຳຄັນ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບກຸ່ມຜູ້ອ່ານ, ຂອບເຂດ, ໄລຍະເວລາລາຍງານ ແລະ ຮູບແບບຜົນລັບທີ່ຕ້ອງການ."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceAddAFormFromTheGallery",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Gallery\" is ຄັງ (store, also the first word of the Archive section); the template gallery is called ແກລໍຣີແບບຟອມ in the interface",
+   "was": "ເພີ່ມແບບຟອມຈາກຄັງ",
+   "s": "ເພີ່ມແບບຟອມຈາກແກລໍຣີ"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceAddAFormFromTheGalleryPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Gallery\" is ຄັງ (store, also the first word of the Archive section); the template gallery is called ແກລໍຣີແບບຟອມ in the interface",
+   "was": "ໃຫ້ເພີ່ມແບບຟອມຈາກຄັງເຂົ້າໃສ່ສະເປສແບບຟອມປັດຈຸບັນ ຫຼັງຈາກສະແດງແມ່ແບບທີ່ເລືອກໄວ້ ແລະ ຊື່ທີ່ສະເໜີ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບຂອບເຂດທີ່ແນ່ນອນ, ຜົນລັບທີ່ຕ້ອງການ ແລະ ຂໍ້ຈຳກັດສຳຄັນໃດໆ.",
+   "s": "ໃຫ້ເພີ່ມແບບຟອມຈາກແກລໍຣີເຂົ້າໃສ່ສະເປສແບບຟອມປັດຈຸບັນ ຫຼັງຈາກສະແດງແມ່ແບບທີ່ເລືອກໄວ້ ແລະ ຊື່ທີ່ສະເໜີ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບຂອບເຂດທີ່ແນ່ນອນ, ຜົນລັບທີ່ຕ້ອງການ ແລະ ຂໍ້ຈຳກັດສຳຄັນໃດໆ."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsFindCommonAnswers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Common\" is translated as \"general\"; the action finds answers that recur often",
+   "was": "ຊອກຫາຄຳຕອບທົ່ວໄປ",
+   "s": "ຊອກຫາຄຳຕອບທີ່ພົບເລື້ອຍ"
+  },
+  {
+   "id": "AiSuggestions:InsideRoomCreateAReportFromTheRoomPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Remove\" is spelled ລົບ (subtract) here; the settled word is ລຶບ",
+   "was": "ໃຫ້ສ້າງລາຍງານທີ່ມີໂຄງສ້າງຈາກເອກະສານຂອງຫ້ອງປັດຈຸບັນ, ລົບເນື້ອຫາທີ່ຊ້ຳກັນອອກ ແລະ ອ້າງອິງໄຟລ໌ຕົ້ນສະບັບ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບກຸ່ມຜູ້ອ່ານ, ຂອບເຂດ, ໄລຍະເວລາລາຍງານ ແລະ ຮູບແບບຜົນລັບທີ່ຕ້ອງການ.",
+   "s": "ໃຫ້ສ້າງລາຍງານທີ່ມີໂຄງສ້າງຈາກເອກະສານຂອງຫ້ອງປັດຈຸບັນ, ລຶບເນື້ອຫາທີ່ຊ້ຳກັນອອກ ແລະ ອ້າງອິງໄຟລ໌ຕົ້ນສະບັບ. ຖ້າຫາກຍັງບໍ່ໄດ້ໃຫ້ຂໍ້ມູນນີ້ໄວ້, ໃຫ້ຖາມຂ້ອຍກ່ຽວກັບກຸ່ມຜູ້ອ່ານ, ຂອບເຂດ, ໄລຍະເວລາລາຍງານ ແລະ ຮູບແບບຜົນລັບທີ່ຕ້ອງການ."
+  },
+  {
+   "id": "AiSuggestions:PluginsChangePluginPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Sources archive\" became \"permanent storage file\" instead of a compressed file, and the assistant is addressed with informal ເຈົ້າ while the other prompts use ທ່ານ",
+   "was": "ຂ້ອຍຕ້ອງການປ່ຽນປລັກອິນທີ່ເຈົ້າສ້າງໄວ້ກ່ອນໜ້ານີ້. ໃຫ້ຖາມຂ້ອຍວ່າແມ່ນປລັກອິນໃດ ແລະ ຕ້ອງປ່ຽນຫຍັງ ແລ້ວຈຶ່ງສ້າງມັນຄືນໃໝ່ຈາກໄຟລ໌ເກັບຖາວອນຂອງໂຄດຕົ້ນສະບັບ.",
+   "s": "ຂ້ອຍຕ້ອງການປ່ຽນປລັກອິນທີ່ທ່ານສ້າງໄວ້ກ່ອນໜ້ານີ້. ໃຫ້ຖາມຂ້ອຍວ່າແມ່ນປລັກອິນໃດ ແລະ ຕ້ອງປ່ຽນຫຍັງ ແລ້ວຈຶ່ງສ້າງມັນຄືນໃໝ່ຈາກໄຟລ໌ບີບອັດຂອງໂຄດຕົ້ນສະບັບ."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Stray space splits the term; the counter label in the same dialog has it as one phrase",
+   "was": "ລະຫັດ ສຳຮອງ",
+   "s": "ລະຫັດສຳຮອງ"
+  },
+  {
+   "id": "BackupCodesDialog:PrintButton",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Wrong vowel: \"print\" is ພິມ, not ພີມ",
+   "was": "ພີມ",
+   "s": "ພິມ"
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the noun \"a new request\"; the button requests new codes",
+   "was": "ຄຳຂໍໃໝ່",
+   "s": "ຂໍລະຫັດໃໝ່"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The statement and the question run together without a full stop",
+   "was": "ລິ້ງສໍາລັບໄຟລ໌ນີ້ມີຢູ່ແລ້ວດ້ວຍສິດການແກ້ໄຂ ປ່ຽນສິດການເຂົ້າເຖິງເປັນການຕື່ມຂໍ້ມູນບໍ?",
+   "s": "ລິ້ງສຳລັບໄຟລ໌ນີ້ມີຢູ່ແລ້ວດ້ວຍສິດການແກ້ໄຂ. ປ່ຽນສິດການເຂົ້າເຖິງເປັນການຕື່ມຂໍ້ມູນບໍ?"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Disabled users\" is translated as \"handicapped users\", and the owner and yourself are given as mere examples",
+   "was": "ຕໍ່ມາທ່ານສາມາດລຶບ ຫຼືເປີດໃຊ້ຜູ້ໃຊ້ທີ່ພິການໄດ້ຖ້າຈໍາເປັນ. ໃຫ້ສັງເກດວ່າທ່ານບໍ່ສາມາດປິດການໃຊ້ງານຜູ້ໃຊ້ເຊັ່ນ: ເຈົ້າຂອງແລະຕົວທ່ານເອງ.",
+   "s": "ພາຍຫຼັງທ່ານສາມາດລຶບ ຫຼື ເປີດໃຊ້ງານຜູ້ໃຊ້ທີ່ຖືກປິດການໃຊ້ງານໄດ້ຖ້າຈຳເປັນ. ກະລຸນາສັງເກດວ່າທ່ານບໍ່ສາມາດປິດການໃຊ້ງານເຈົ້າຂອງ ແລະ ຕົວທ່ານເອງໄດ້."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Guest\" is translated as the person who receives guests, \"you\" is the informal ເຈົ້າ, and ເຂົ້າ is repeated after \"log in\"",
+   "was": "ຖ້າເຈົ້າປິດການໃຊ້ງານຜູ້ຮັບແຂກນີ້, ພວກເຂົາຈະບໍ່ສາມາດເຂົ້າສູ່ລະບົບເຂົ້າ ພື້ນທີ່ເຮັດວຽກ ໄດ້.",
+   "s": "ຖ້າທ່ານປິດການໃຊ້ງານແຂກຄົນນີ້, ພວກເຂົາຈະບໍ່ສາມາດເຂົ້າສູ່ລະບົບພື້ນທີ່ເຮັດວຽກໄດ້."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Guests\" is the garbled \"persons entering guest\" instead of ແຂກ, and ເຂົ້າ is repeated after \"log in\"",
+   "was": "ຖ້າທ່ານປິດການໃຊ້ງານຜູ້ເຂົ້າແຂກເຫຼົ່ານີ້, ພວກເຂົາຈະບໍ່ສາມາດເຂົ້າສູ່ລະບົບເຂົ້າ ພື້ນທີ່ເຮັດວຽກ ໄດ້.",
+   "s": "ຖ້າທ່ານປິດການໃຊ້ງານແຂກເຫຼົ່ານີ້, ພວກເຂົາຈະບໍ່ສາມາດເຂົ້າສູ່ລະບົບພື້ນທີ່ເຮັດວຽກໄດ້."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsGeneralDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Disabled guests\" is translated as \"handicapped guests\"",
+   "was": "ທ່ານສາມາດລຶບ ຫຼືເປີດໃຊ້ແຂກຄົນພິການໃນພາຍຫຼັງໄດ້ ຖ້າຕ້ອງການ.",
+   "s": "ທ່ານສາມາດລຶບ ຫຼື ເປີດໃຊ້ງານແຂກທີ່ຖືກປິດການໃຊ້ງານໃນພາຍຫຼັງໄດ້ ຖ້າຕ້ອງການ."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Guest\" is translated as the host who entertains guests",
+   "was": "ຖ້າທ່ານເປີດໃຊ້ຜູ້ລ້ຽງແຂກນີ້, ພວກເຂົາຈະສາມາດເຂົ້າສູ່ລະບົບ ພື້ນທີ່ເຮັດວຽກ ໄດ້ອີກຄັ້ງ.",
+   "s": "ຖ້າທ່ານເປີດໃຊ້ງານແຂກຄົນນີ້, ພວກເຂົາຈະສາມາດເຂົ້າສູ່ລະບົບພື້ນທີ່ເຮັດວຽກໄດ້ອີກຄັ້ງ."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Guests\" is the garbled \"persons entering guest\" instead of ແຂກ",
+   "was": "ຖ້າທ່ານເປີດໃຊ້ຜູ້ເຂົ້າແຂກເຫຼົ່ານີ້, ພວກເຂົາຈະສາມາດເຂົ້າສູ່ລະບົບ ພື້ນທີ່ເຮັດວຽກ ໄດ້ອີກຄັ້ງ.",
+   "s": "ຖ້າທ່ານເປີດໃຊ້ງານແຂກເຫຼົ່ານີ້, ພວກເຂົາຈະສາມາດເຂົ້າສູ່ລະບົບພື້ນທີ່ເຮັດວຽກໄດ້ອີກຄັ້ງ."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeContactType",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Contact\" is the verb \"to contact\"; the dialog changes the type of a person, ຜູ້ຕິດຕໍ່",
+   "was": "ປ່ຽນປະເພດຕິດຕໍ່",
+   "s": "ປ່ຽນປະເພດຜູ້ຕິດຕໍ່"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Guests\" is \"invited guests\" and \"files\" is \"documents\", and the English \"(User)\" is left in, unlike the single-guest version of the message",
+   "was": "ບັນດາແຂກຮັບເຊີນທີ່ຖືກເລືອກຈະຖືກຍ້າຍໄປທີ່ພາກສ່ວນ {{membersSection}} ແລະຖືກມອບຫມາຍໃຫ້ເປັນປະເພດຜູ້ໃຊ້ (User). ຜູ້ໃຊ້ມີພາກສ່ວນ {{documentsSection}} ຂອງຕົນເອງ, ສາມາດສ້າງ ແລະແກ້ໄຂເອກະສານໄດ້, ແຕ່ບໍ່ສາມາດສ້າງຫ້ອງໄດ້.",
+   "s": "ແຂກທີ່ເລືອກຈະຖືກຍ້າຍໄປຍັງພາກສ່ວນ {{membersSection}} ແລະ ຖືກກຳນົດໃຫ້ເປັນປະເພດ ຜູ້ໃຊ້. ຜູ້ໃຊ້ຈະມີພາກສ່ວນ {{documentsSection}} ເປັນຂອງຕົນເອງ, ສາມາດສ້າງ ແລະ ແກ້ໄຂໄຟລ໌ໄດ້, ແຕ່ບໍ່ສາມາດສ້າງຫ້ອງໄດ້."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Archive rooms\" is translated as \"preserve rooms\"; the settled verb is ຈັດເກັບ",
+   "was": "ແຂກ <strong>{{userName}}</strong> ຈະຖືກຍ້າຍໄປຍັງພາກສ່ວນ {{membersSection}} ແລະ ຖືກກຳນົດປະເພດເປັນ <strong>'{{ secondType }}'</strong>. ຜູ້ດູແລລະບົບສູງສຸດສາມາດເຂົ້າເຖິງການຕັ້ງຄ່າ, ຈັດການແລະເກັບຮັກສາຫ້ອງ, ເຊີນຜູ້ໃຊ້ໃໝ່ ແລະ ກຳນົດບົດບາດທີ່ຕໍ່າກວ່າລະດັບຂອງພວກເຂົາ. ຜູ້ດູແລລະບົບສູງສຸດສາມາດເຂົ້າເຖິງພາກສ່ວນ {{documentsSection}}.",
+   "s": "ແຂກ <strong>{{userName}}</strong> ຈະຖືກຍ້າຍໄປຍັງພາກສ່ວນ {{membersSection}} ແລະ ຖືກກຳນົດປະເພດເປັນ <strong>'{{ secondType }}'</strong>. ຜູ້ດູແລລະບົບສູງສຸດສາມາດເຂົ້າເຖິງການຕັ້ງຄ່າ, ຈັດການ ແລະ ຈັດເກັບຫ້ອງ, ເຊີນຜູ້ໃຊ້ໃໝ່ ແລະ ກຳນົດບົດບາດທີ່ຕ່ຳກວ່າລະດັບຂອງພວກເຂົາ. ຜູ້ດູແລລະບົບສູງສຸດສາມາດເຂົ້າເຖິງພາກສ່ວນ {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Archive rooms\" is translated as \"preserve rooms\"; the settled verb is ຈັດເກັບ",
+   "was": "ແຂກທີ່ເລືອກຈະຖືກຍ້າຍໄປຍັງພາກສ່ວນ {{membersSection}} ແລະ ຖືກກຳນົດປະເພດເປັນ <strong>'{{ secondType }}'</strong>. ຜູ້ດູແລລະບົບສູງສຸດສາມາດເຂົ້າເຖິງການຕັ້ງຄ່າ, ຈັດການແລະເກັບຮັກສາຫ້ອງ, ເຊີນຜູ້ໃຊ້ໃໝ່ ແລະ ກຳນົດບົດບາດທີ່ຕໍ່າກວ່າລະດັບຂອງພວກເຂົາ. ຜູ້ດູແລລະບົບສູງສຸດສາມາດເຂົ້າເຖິງພາກສ່ວນ {{documentsSection}}.",
+   "s": "ແຂກທີ່ເລືອກຈະຖືກຍ້າຍໄປຍັງພາກສ່ວນ {{membersSection}} ແລະ ຖືກກຳນົດປະເພດເປັນ <strong>'{{ secondType }}'</strong>. ຜູ້ດູແລລະບົບສູງສຸດສາມາດເຂົ້າເຖິງການຕັ້ງຄ່າ, ຈັດການ ແລະ ຈັດເກັບຫ້ອງ, ເຊີນຜູ້ໃຊ້ໃໝ່ ແລະ ກຳນົດບົດບາດທີ່ຕ່ຳກວ່າລະດັບຂອງພວກເຂົາ. ຜູ້ດູແລລະບົບສູງສຸດສາມາດເຂົ້າເຖິງພາກສ່ວນ {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "spelling",
+   "sev": "major",
+   "d": "ຜູ້ໃຊ້ lost its last vowel mark, \"this\" is missing, and the sentences run together without full stops",
+   "was": "ຫ້ອງທີ່ຜູ້ໃຊສ້າງໄວ້ຈະຖືກມອບຫມາຍໃຫ້ທ່ານໂດຍອັດຕະໂນມັດ ຖ້າຕ້ອງການມອບຫມາຍຫ້ອງໃຫ້ຄົນອື່ນ ກະລຸນາຄລິກລິ້ງລຸ່ມນີ້.",
+   "s": "ຫ້ອງທີ່ຜູ້ໃຊ້ນີ້ສ້າງໄວ້ຈະຖືກມອບໝາຍໃຫ້ທ່ານໂດຍອັດຕະໂນມັດ. ຖ້າຕ້ອງການມອບໝາຍຫ້ອງໃຫ້ຄົນອື່ນ, ກະລຸນາຄລິກລິ້ງລຸ່ມນີ້."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"This contact\" is translated as the act of contacting instead of the person, \"files\" is \"documents\", and \"delete\" is misspelled",
+   "was": "ເອກະສານ ແລະ ໂຟນເດີທັງໝົດໃນພາກສ່ວນ {{sectionName}} ຂອງການຕິດຕໍ່ນີ້ຈະຖືກ <1>ລົບຖິ້ມຢ່າງຖາວອນໃນ 30 ວັນ</1>.",
+   "s": "ໄຟລ໌ ແລະ ໂຟນເດີທັງໝົດໃນພາກສ່ວນ {{sectionName}} ຂອງຜູ້ຕິດຕໍ່ນີ້ຈະຖືກ <1>ລຶບຖິ້ມຢ່າງຖາວອນໃນ 30 ວັນ</1>."
+  },
+  {
+   "id": "Common:AIApiKeysDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "An AI model is called \"format\" and the API key \"code\"; also \"token\" is spelled differently from the prices and usage strings (ໂຕເຄັນ)",
+   "was": "ເຊື່ອມຕໍ່ລະຫັດ API ຂອງຜູ້ໃຫ້ບໍລິການຂອງທ່ານເອງເພື່ອແລ່ນຮູບແບບດ້ວຍລະຫັດນັ້ນ. ລະຫັດຂອງທ່ານມີບູລິມະສິດ: ຄຳຮ້ອງຂໍໄປຫາຮູບແບບນັ້ນຈະສົ່ງໄປຫາຜູ້ໃຫ້ບໍລິການໂດຍກົງ ແທນທີ່ຈະຜ່ານ OpenRouter. ຜູ້ໃຫ້ບໍລິການຈະເກັບເງິນທ່ານສຳລັບໂທເຄັນທີ່ໃຊ້ ແລະ ກະເປົ໋າເງິນຂອງທ່ານຈະຖືກຫັກພຽງແຕ່ຄ່າບໍລິການ {{percent}}% ຂອງຈຳນວນນັ້ນ.",
+   "s": "ເຊື່ອມຕໍ່ຄີ API ຂອງຜູ້ໃຫ້ບໍລິການຂອງທ່ານເອງເພື່ອແລ່ນໂມເດລດ້ວຍຄີນັ້ນ. ຄີຂອງທ່ານມີບູລິມະສິດ: ຄຳຮ້ອງຂໍໄປຫາໂມເດລນັ້ນຈະສົ່ງໄປຫາຜູ້ໃຫ້ບໍລິການໂດຍກົງ ແທນທີ່ຈະຜ່ານ OpenRouter. ຜູ້ໃຫ້ບໍລິການຈະເກັບເງິນທ່ານສຳລັບໂຕເຄັນທີ່ໃຊ້ ແລະ ກະເປົ໋າເງິນຂອງທ່ານຈະຖືກຫັກພຽງແຕ່ຄ່າບໍລິການ {{percent}}% ຂອງຈຳນວນນັ້ນ."
+  },
+  {
+   "id": "Common:AIApiKeysDescriptionNoPercent",
+   "type": "terminology",
+   "sev": "major",
+   "d": "An AI model is called \"format\" and the API key \"code\"; also \"token\" is spelled differently from the prices and usage strings (ໂຕເຄັນ)",
+   "was": "ເຊື່ອມຕໍ່ລະຫັດ API ຂອງຜູ້ໃຫ້ບໍລິການຂອງທ່ານເອງເພື່ອແລ່ນຮູບແບບດ້ວຍລະຫັດນັ້ນ. ລະຫັດຂອງທ່ານມີບູລິມະສິດ: ຄຳຮ້ອງຂໍໄປຫາຮູບແບບນັ້ນຈະສົ່ງໄປຫາຜູ້ໃຫ້ບໍລິການໂດຍກົງ ແທນທີ່ຈະຜ່ານ OpenRouter. ຜູ້ໃຫ້ບໍລິການຈະເກັບເງິນທ່ານສຳລັບໂທເຄັນທີ່ໃຊ້ ແລະ ກະເປົ໋າເງິນຂອງທ່ານຈະຖືກຫັກພຽງແຕ່ຄ່າບໍລິການທີ່ຄິດຈາກຈຳນວນນັ້ນ.",
+   "s": "ເຊື່ອມຕໍ່ຄີ API ຂອງຜູ້ໃຫ້ບໍລິການຂອງທ່ານເອງເພື່ອແລ່ນໂມເດລດ້ວຍຄີນັ້ນ. ຄີຂອງທ່ານມີບູລິມະສິດ: ຄຳຮ້ອງຂໍໄປຫາໂມເດລນັ້ນຈະສົ່ງໄປຫາຜູ້ໃຫ້ບໍລິການໂດຍກົງ ແທນທີ່ຈະຜ່ານ OpenRouter. ຜູ້ໃຫ້ບໍລິການຈະເກັບເງິນທ່ານສຳລັບໂຕເຄັນທີ່ໃຊ້ ແລະ ກະເປົ໋າເງິນຂອງທ່ານຈະຖືກຫັກພຽງແຕ່ຄ່າບໍລິການທີ່ຄິດຈາກຈຳນວນນັ້ນ."
+  },
+  {
+   "id": "Common:AIFeatureCheckGrammar",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Style\" of writing is translated as \"format\"",
+   "was": "ກວດສອບໄວຍະກອນ ແລະ ຮູບແບບ",
+   "s": "ກວດສອບໄວຍະກອນ ແລະ ສຳນວນ"
+  },
+  {
+   "id": "Common:AIFeatureFormInsights",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Find insights\" is a calque that reads as \"search for understanding\"; another string already says ຂໍ້ມູນເຈາະເລິກ",
+   "was": "ຄົ້ນຫາຄວາມເຂົ້າໃຈໃນຂໍ້ມູນແບບຟອມ",
+   "s": "ຄົ້ນຫາຂໍ້ມູນເຈາະເລິກຈາກຂໍ້ມູນແບບຟອມ"
+  },
+  {
+   "id": "Common:AIInstructions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means \"tips about AI\"; the field holds instructions given to the AI agent",
+   "was": "ຄຳແນະນຳກ່ຽວກັບ AI",
+   "s": "ຄຳແນະນຳສຳລັບ AI"
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFee",
+   "type": "terminology",
+   "sev": "major",
+   "d": "An AI model is called \"format\" and the provider key \"code\"; also \"token\" is spelled differently from the prices and usage strings (ໂຕເຄັນ)",
+   "was": "ຮູບແບບເຮັດວຽກຜ່ານ OpenRouter ແລະ ລາຄາທີ່ສະແດງແມ່ນອັດຕາຂອງ OpenRouter. ຮູບແບບທີ່ໝາຍດ້ວຍ BYOK ຈະເຮັດວຽກດ້ວຍລະຫັດຜູ້ໃຫ້ບໍລິການຂອງທ່ານເອງແທນ: ຜູ້ໃຫ້ບໍລິການຈະເກັບເງິນທ່ານສຳລັບໂທເຄັນທີ່ໃຊ້ ແລະ ກະເປົ໋າເງິນຂອງທ່ານຈະຖືກຫັກພຽງແຕ່ຄ່າບໍລິການ {{percent}}% ຂອງຈຳນວນນັ້ນ.",
+   "s": "ໂມເດລເຮັດວຽກຜ່ານ OpenRouter ແລະ ລາຄາທີ່ສະແດງແມ່ນອັດຕາຂອງ OpenRouter. ໂມເດລທີ່ໝາຍດ້ວຍ BYOK ຈະເຮັດວຽກດ້ວຍຄີຜູ້ໃຫ້ບໍລິການຂອງທ່ານເອງແທນ: ຜູ້ໃຫ້ບໍລິການຈະເກັບເງິນທ່ານສຳລັບໂຕເຄັນທີ່ໃຊ້ ແລະ ກະເປົ໋າເງິນຂອງທ່ານຈະຖືກຫັກພຽງແຕ່ຄ່າບໍລິການ {{percent}}% ຂອງຈຳນວນນັ້ນ."
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFeeNoPercent",
+   "type": "terminology",
+   "sev": "major",
+   "d": "An AI model is called \"format\" and the provider key \"code\"; also \"token\" is spelled differently from the prices and usage strings (ໂຕເຄັນ)",
+   "was": "ຮູບແບບເຮັດວຽກຜ່ານ OpenRouter ແລະ ລາຄາທີ່ສະແດງແມ່ນອັດຕາຂອງ OpenRouter. ຮູບແບບທີ່ໝາຍດ້ວຍ BYOK ຈະເຮັດວຽກດ້ວຍລະຫັດຜູ້ໃຫ້ບໍລິການຂອງທ່ານເອງແທນ: ຜູ້ໃຫ້ບໍລິການຈະເກັບເງິນທ່ານສຳລັບໂທເຄັນທີ່ໃຊ້ ແລະ ກະເປົ໋າເງິນຂອງທ່ານຈະຖືກຫັກພຽງແຕ່ຄ່າບໍລິການທີ່ຄິດຈາກຈຳນວນນັ້ນ.",
+   "s": "ໂມເດລເຮັດວຽກຜ່ານ OpenRouter ແລະ ລາຄາທີ່ສະແດງແມ່ນອັດຕາຂອງ OpenRouter. ໂມເດລທີ່ໝາຍດ້ວຍ BYOK ຈະເຮັດວຽກດ້ວຍຄີຜູ້ໃຫ້ບໍລິການຂອງທ່ານເອງແທນ: ຜູ້ໃຫ້ບໍລິການຈະເກັບເງິນທ່ານສຳລັບໂຕເຄັນທີ່ໃຊ້ ແລະ ກະເປົ໋າເງິນຂອງທ່ານຈະຖືກຫັກພຽງແຕ່ຄ່າບໍລິການທີ່ຄິດຈາກຈຳນວນນັ້ນ."
+  },
+  {
+   "id": "Common:AIModelsDisabledAgentAdminDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order in \"AI models\"; in Lao the noun comes first: ໂມເດລ AI",
+   "was": "AI ໂມເດລທັງໝົດໃນພື້ນທີ່ເຮັດວຽກນີ້ຖືກປິດໃຊ້ງານ. ເປີດໃຊ້ໂມເດລຂອງຕົວແທນນີ້ໃນການຕັ້ງຄ່າ AI ເພື່ອດຳເນີນການຕໍ່.",
+   "s": "ໂມເດລ AI ທັງໝົດໃນພື້ນທີ່ເຮັດວຽກນີ້ຖືກປິດໃຊ້ງານ. ເປີດໃຊ້ໂມເດລຂອງຕົວແທນນີ້ໃນການຕັ້ງຄ່າ AI ເພື່ອດຳເນີນການຕໍ່."
+  },
+  {
+   "id": "Common:AIModelsDisabledChatAdminDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order in \"AI models\"; in Lao the noun comes first: ໂມເດລ AI",
+   "was": "AI ໂມເດລທັງໝົດໃນພື້ນທີ່ເຮັດວຽກນີ້ຖືກປິດໃຊ້ງານ. ເປີດໃຊ້ຢ່າງໜ້ອຍໜຶ່ງໂມເດລໃນການຕັ້ງຄ່າ AI ເພື່ອດຳເນີນການຕໍ່.",
+   "s": "ໂມເດລ AI ທັງໝົດໃນພື້ນທີ່ເຮັດວຽກນີ້ຖືກປິດໃຊ້ງານ. ເປີດໃຊ້ຢ່າງໜ້ອຍໜຶ່ງໂມເດລໃນການຕັ້ງຄ່າ AI ເພື່ອດຳເນີນການຕໍ່."
+  },
+  {
+   "id": "Common:AIModelsDisabledTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order in \"AI models\"; in Lao the noun comes first: ໂມເດລ AI",
+   "was": "AI ໂມເດລຖືກປິດໃຊ້ງານ",
+   "s": "ໂມເດລ AI ຖືກປິດໃຊ້ງານ"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Says \"project\", an old name that no longer exists in the interface; the entity is an agent, ຕົວແທນ",
+   "was": "ແກ້ໄຂໂຄງການ",
+   "s": "ແກ້ໄຂຕົວແທນ"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Sends the user to \"project settings\" that do not exist, the entity is an agent; the AI model is called \"format\"",
+   "was": "ຮູບແບບຂອງໂຄງການນີ້ບໍ່ມີໃຫ້ໃຊ້ອີກຕໍ່ໄປ. ເລືອກຮູບແບບອື່ນໃນການຕັ້ງຄ່າໂຄງການເພື່ອສົນທະນາຕໍ່.",
+   "s": "ໂມເດລຂອງຕົວແທນນີ້ບໍ່ມີໃຫ້ໃຊ້ອີກຕໍ່ໄປ. ເລືອກໂມເດລອື່ນໃນການຕັ້ງຄ່າຕົວແທນເພື່ອສົນທະນາຕໍ່."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Names a \"project\" and a \"project manager\", while the interface has agents and the role ຜູ້ຈັດການຕົວແທນ; the AI model is called \"format\"",
+   "was": "ຮູບແບບຂອງໂຄງການນີ້ບໍ່ມີໃຫ້ໃຊ້ອີກຕໍ່ໄປ. ຂໍໃຫ້ຜູ້ຈັດການໂຄງການເລືອກຮູບແບບອື່ນ.",
+   "s": "ໂມເດລຂອງຕົວແທນນີ້ບໍ່ມີໃຫ້ໃຊ້ອີກຕໍ່ໄປ. ຂໍໃຫ້ຜູ້ຈັດການຕົວແທນເລືອກໂມເດລອື່ນ."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Says \"AI project\", an old name; the interface calls the entity an agent",
+   "was": "ໂຄງການ AI ນີ້ບໍ່ມີໃຫ້ໃຊ້ອີກຕໍ່ໄປ",
+   "s": "ຕົວແທນນີ້ບໍ່ມີໃຫ້ໃຊ້ອີກຕໍ່ໄປ"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names project, Instructions rooms and Knowledge rooms instead of agent, skill sets and knowledge bases, and calls the AI model \"format\"",
+   "was": "ໂຄງການທີ່ລວມຮູບແບບ, ຫ້ອງຄຳແນະນຳ ແລະ ຫ້ອງຄວາມຮູ້ ສຳລັບການສົນທະນາຂອງສະມາຊິກ.",
+   "s": "ຕົວແທນທີ່ລວມໂມເດລ, ຊຸດທັກສະ ແລະ ຖານຄວາມຮູ້ ສຳລັບການສົນທະນາຂອງສະມາຊິກ."
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A verb \"to access\" as a tab name; the noun ການເຂົ້າເຖິງ is needed",
+   "was": "ເຂົ້າ​ເຖິງ",
+   "s": "ການເຂົ້າເຖິງ"
+  },
+  {
+   "id": "Common:ActionCannotBeUndone",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word ການກະທຳ is broken by spaces, and there is a stray space after the opening tag",
+   "was": "<1> ກະລຸນາຮັບຊາບ:</1> ການກະ ທຳ ນີ້ບໍ່ສາມາດຍົກເລີກໄດ້.",
+   "s": "<1>ກະລຸນາຮັບຊາບ:</1> ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້."
+  },
+  {
+   "id": "Common:ActivatePaidTariffExpiration",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Subscription\" is ການສະໝັກສິດນຳໃຊ້ here; the settled term is ການສະໝັກໃຊ້",
+   "was": "ການສະໝັກສິດນຳໃຊ້ຂອງທ່ານຈະໝົດອາຍຸໃນວັນທີ {{date}}.",
+   "s": "ການສະໝັກໃຊ້ຂອງທ່ານຈະໝົດອາຍຸໃນວັນທີ {{date}}."
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Dedicated manager\" is translated as a self-sacrificing manager instead of the manager assigned to the customer",
+   "was": "ເພື່ອ​ໄດ້​ຮັບ​ຂໍ້​ກໍາ​ນົດ​ການ​ຕໍ່​ອາ​ຍຸ​ສ່ວນ​ບຸກ​ຄົນ​ຂອງ​ທ່ານ​, ຕິດ​ຕໍ່​ຫາ​ຜູ້​ຈັດ​ການ​ທີ່​ອຸ​ທິດ​ຕົນ​ຂອງ​ທ່ານ​ຫຼື​ຂຽນ​ຫາ​ພວກ​ເຮົາ​ທີ່ <1>{{email}}</1>",
+   "s": "ເພື່ອຮັບເງື່ອນໄຂການຕໍ່ອາຍຸສະເພາະຂອງທ່ານ, ໃຫ້ຕິດຕໍ່ຜູ້ຈັດການທີ່ຮັບຜິດຊອບທ່ານ ຫຼື ຂຽນຫາພວກເຮົາທີ່ <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:ActivateRenewalDescr",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Activate\" is the non-word ກະດຳການ, so the sentence is unreadable and names a button that does not exist; the button is ເປີດໃຊ້",
+   "was": "ເພື່ອກະດຳການຕໍ່ອາຍຸການຕໍ່ເຕີມທີ່ທ່ານໄດ້ຊື້ໄວ້ແລ້ວ ໃຫ້ອັບໂຫຼດມັນລົງໃຕ້ ແລະ ກົດປຸ່ມກະດຳການ.",
+   "s": "ເພື່ອເປີດໃຊ້ການຕໍ່ອາຍຸທີ່ທ່ານໄດ້ຊື້ໄວ້ແລ້ວ, ໃຫ້ອັບໂຫຼດມັນຢູ່ລຸ່ມນີ້ ແລະ ຄລິກປຸ່ມ ເປີດໃຊ້."
+  },
+  {
+   "id": "Common:ActivateSwithToProHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Version\" is ລຸ້ນ here; the settled term, used in the sibling banner, is ເວີຊັນ",
+   "was": "ປ່ຽນເປັນລຸ້ນ {{license}} ເຕັມ",
+   "s": "ປ່ຽນເປັນເວີຊັນ {{license}} ແບບເຕັມ"
+  },
+  {
+   "id": "Common:ActivateUploadDescr",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The named button differs from its real label ເປີດໃຊ້, and the word \"button\" is missing",
+   "was": "ເພື່ອເປີດໃຊ້ໃບອະນຸຍາດຂອງທ່ານ, ອັບໂຫຼດມັນຢູ່ລຸ່ມນີ້ ແລະຄລິກທີ່ເປີດໃຊ້ງານ.",
+   "s": "ເພື່ອເປີດໃຊ້ໃບອະນຸຍາດຂອງທ່ານ, ໃຫ້ອັບໂຫຼດມັນຢູ່ລຸ່ມນີ້ ແລະ ຄລິກປຸ່ມ ເປີດໃຊ້."
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Lifetime\" of a limit is ຕະຫຼອດຊີບ (for a person's whole life) here; the limit option itself is called ຕະຫຼອດເວລາ",
+   "was": "ຂີດຈຳກັດການໃຊ້ຈ່າຍຕະຫຼອດຊີບ.",
+   "s": "ຂີດຈຳກັດການໃຊ້ຈ່າຍຕະຫຼອດເວລາ."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Lifetime\" of a limit is ຕະຫຼອດຊີບ (for a person's whole life) here; the limit option itself is called ຕະຫຼອດເວລາ",
+   "was": "ຂີດຈຳກັດຕະຫຼອດຊີບຕໍ່ຜູ້ໃຊ້: {{amount}}. ການໃຊ້ຈ່າຍຂອງແຕ່ລະຜູ້ໃຊ້ຢູ່ໃນ <1>ລາຍຊື່ຜູ້ຕິດຕໍ່</1>.",
+   "s": "ຂີດຈຳກັດຕະຫຼອດເວລາຕໍ່ຜູ້ໃຊ້: {{amount}}. ການໃຊ້ຈ່າຍຂອງແຕ່ລະຜູ້ໃຊ້ຢູ່ໃນ <1>ລາຍຊື່ຜູ້ຕິດຕໍ່</1>."
+  },
+  {
+   "id": "Common:AgentCover",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Cover\" is translated as \"background image\"; the same feature for rooms is ພາບໜ້າປົກ",
+   "was": "ພາບພື້ນຫຼັງຕົວແທນ",
+   "s": "ພາບໜ້າປົກຂອງຕົວແທນ"
+  },
+  {
+   "id": "Common:AgentsPinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reads as the command \"pin agents\"; the completion word ແລ້ວ is missing, unlike the single and the unpinned toasts",
+   "was": "ປັກໝຸດຕົວແທນ: {{count}}",
+   "s": "ປັກໝຸດຕົວແທນແລ້ວ: {{count}}"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uses the old section name \"AI rooms\"; the section is now called ການສົນທະນາດ້ວຍ AI",
+   "was": "AI ຖືກປິດແລ້ວ. ຫ້ອງ AI ຈະບໍ່ພ້ອມໃຊ້ງານຈົນກວ່າຜູ້ດູແລລະບົບສູງສຸດຈະເປີດມັນອີກຄັ້ງ.",
+   "s": "AI ຖືກປິດແລ້ວ. ການສົນທະນາດ້ວຍ AI ຈະບໍ່ພ້ອມໃຊ້ງານຈົນກວ່າຜູ້ດູແລລະບົບສູງສຸດຈະເປີດມັນອີກຄັ້ງ."
+  },
+  {
+   "id": "Common:AmazonCSE",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as \"encryption beside the customer\"; it is about the client software side",
+   "was": "ການເຂົ້າລະຫັດຂ້າງລູກຄ້າ",
+   "s": "ການເຂົ້າລະຫັດຝັ່ງໄຄລເອັນ"
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that requests will \"specify the path format\"; the meaning is that they use path-style addresses",
+   "was": "ເມື່ອເປັນຈິງ, ການຮ້ອງຂໍຈະໃຊ້ການລະບຸຮູບແບບເສັ້ນທາງສະເໝີ.",
+   "s": "ເມື່ອເປັນ true, ການຮ້ອງຂໍຈະໃຊ້ການລະບຸທີ່ຢູ່ແບບເສັ້ນທາງ (path-style) ສະເໝີ."
+  },
+  {
+   "id": "Common:AmazonHTTPTip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The software client is translated as \"customer\", so it is the customer who tries to use HTTP",
+   "was": "ຖ້າຄຸນສົມບັດນີ້ຖືກຕັ້ງເປັນ true, ລູກຄ້າຈະພະຍາຍາມໃຊ້ໂປຣໂຕຄໍ HTTP ຖ້າຈຸດປາຍທາງສະໜັບສະໜູນ. ໂດຍຄ່າເລີ່ມຕົ້ນ, ຄຸນສົມບັດນີ້ຈະຖືກຕັ້ງເປັນ false.",
+   "s": "ຖ້າຄຸນສົມບັດນີ້ຖືກຕັ້ງເປັນ true, ໄຄລເອັນຈະພະຍາຍາມໃຊ້ໂປຣໂຕຄໍ HTTP ຖ້າຈຸດປາຍທາງສະໜັບສະໜູນ. ໂດຍຄ່າເລີ່ມຕົ້ນ, ຄຸນສົມບັດນີ້ຈະຖືກຕັ້ງເປັນ false."
+  },
+  {
+   "id": "Common:AmazonRegionTip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Enter\" is translated as \"go into\" the region instead of typing it in, and \"bucket\" is a literal barrel while the bucket field keeps the term",
+   "was": "ເຂົ້າໄປໃນພາກພື້ນ AWS ທີ່ຖັງ Amazon ຂອງທ່ານຢູ່.",
+   "s": "ໃສ່ພາກພື້ນ AWS ທີ່ bucket Amazon ຂອງທ່ານຕັ້ງຢູ່."
+  },
+  {
+   "id": "Common:AmazonSSE",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Server-side\" is the literal \"beside the server\"; ຝັ່ງ is the word for a side in this sense",
+   "was": "ການເຂົ້າລະຫັດຂ້າງເຊີບເວີ",
+   "s": "ການເຂົ້າລະຫັດຝັ່ງເຊີບເວີ"
+  },
+  {
+   "id": "Common:AmazonSSETip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Algorithm\" is misspelled; the interface writes ອັລກໍຣິທຶມ",
+   "was": "ອັນກໍຣິທຶມການເຂົ້າລະຫັດດ້ານເຊີບເວີທີ່ໃຊ້ໃນເວລາເກັບຮັກສາວັດຖຸນີ້ຢູ່ໃນ S3.",
+   "s": "ອັລກໍຣິທຶມການເຂົ້າລະຫັດຝັ່ງເຊີບເວີທີ່ໃຊ້ໃນເວລາເກັບຮັກສາວັດຖຸນີ້ຢູ່ໃນ S3."
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Property\" is translated as an asset that someone owns instead of a setting",
+   "was": "ນີ້ແມ່ນຊັບສິນທາງເລືອກ; ປ່ຽນມັນພຽງແຕ່ຖ້າທ່ານຕ້ອງການລອງຈຸດສິ້ນສຸດການບໍລິການອື່ນເທົ່ານັ້ນ.",
+   "s": "ນີ້ແມ່ນຄຸນສົມບັດທີ່ບໍ່ບັງຄັບ; ປ່ຽນມັນສະເພາະເມື່ອທ່ານຕ້ອງການລອງໃຊ້ຈຸດປາຍທາງການບໍລິການອື່ນເທົ່ານັ້ນ."
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"And 5 additional\" keeps the English word order; UploadPanel already says ແລະ ອີກ {{count}}",
+   "was": "ແລະ <1>{{count}} ເພີ່ມເຕີມ</1>",
+   "s": "ແລະ <1>ອີກ {{count}}</1>"
+  },
+  {
+   "id": "Common:ArbiterFinalizingPanel",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "ສຳເລັດ is used as a transitive verb, which is ungrammatical",
+   "was": "ກຳລັງສຳເລັດແຜງຂອງທ່ານ...",
+   "s": "ກຳລັງຈັດກຽມແຜງຂອງທ່ານຂັ້ນສຸດທ້າຍ..."
+  },
+  {
+   "id": "Common:ArbiterIntroDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Single\" is attached to the weight, so it reads as \"an answer with a single weight\"",
+   "was": "ຜູ້ຊ່ຽວຊານ AI ຫຼາຍຄົນຕອບຄຳຖາມຂອງທ່ານພ້ອມກັນ; ຜູ້ຕັດສິນສັງລວມຄຳຕອບຂອງພວກເຂົາເຂົ້າເປັນຄຳຕອບທີ່ຖ່ວງນ້ຳໜັກດຽວ.",
+   "s": "ຜູ້ຊ່ຽວຊານ AI ຫຼາຍຄົນຕອບຄຳຖາມຂອງທ່ານພ້ອມກັນ; ຜູ້ຕັດສິນສັງລວມຄຳຕອບຂອງພວກເຂົາເຂົ້າເປັນຄຳຕອບດຽວທີ່ຖ່ວງນ້ຳໜັກແລ້ວ."
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The last clause is garbled: \"weigh\" is cut off and what the arbiter weighs is missing",
+   "was": "ຖາມຄຳຖາມ, ຮັບຄຳຕອບທີ່ເປັນເອກະລາດຈາກຜູ້ຊ່ຽວຊານ AI ຫຼາຍຄົນ, ແລະໃຫ້ຜູ້ຕັດສິນຊັ່ງຄວາມໄດ້ຄຳຕັດສິນດຽວທີ່ມີເຫດຜົນ.",
+   "s": "ຖາມຄຳຖາມ, ຮັບຄຳຕອບທີ່ເປັນເອກະລາດຈາກຜູ້ຊ່ຽວຊານ AI ຫຼາຍຄົນ, ແລະ ໃຫ້ຜູ້ຕັດສິນຊັ່ງນ້ຳໜັກຄຳຕອບເຫຼົ່ານັ້ນເປັນຄຳຕັດສິນດຽວທີ່ມີເຫດຜົນ."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Domain\" is the internet domain; here it is the field of knowledge named right after the text",
+   "was": "ຂ້ອຍຈະສ້າງຕົວແທນຜູ້ຊ່ຽວຊານ {{count}} ຄົນ ແລະຜູ້ຕັດສິນ 1 ຄົນສຳລັບໂດເມນ",
+   "s": "ຂ້ອຍຈະສ້າງຕົວແທນຜູ້ຊ່ຽວຊານ {{count}} ຄົນ ແລະ ຜູ້ຕັດສິນ 1 ຄົນສຳລັບຂົງເຂດ"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Domain\" is the internet domain; here it is the field of knowledge named right after the text",
+   "was": "ຂ້ອຍຈະສ້າງຕົວແທນຜູ້ຊ່ຽວຊານ {{count}} ຄົນ ແລະຜູ້ຕັດສິນ 1 ຄົນສຳລັບໂດເມນ",
+   "s": "ຂ້ອຍຈະສ້າງຕົວແທນຜູ້ຊ່ຽວຊານ {{count}} ຄົນ ແລະ ຜູ້ຕັດສິນ 1 ຄົນສຳລັບຂົງເຂດ"
+  },
+  {
+   "id": "Common:ArbiterSetupCancelled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Setup\" is translated as software installation; the sibling strings say ການຕັ້ງຄ່າ",
+   "was": "ຍົກເລີກການຕິດຕັ້ງແລ້ວ.",
+   "s": "ຍົກເລີກການຕັ້ງຄ່າແລ້ວ."
+  },
+  {
+   "id": "Common:ArchiveEmptyScreenHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as \"there are no storage rooms here\" instead of \"no archived rooms\"; the settled verb is ຈັດເກັບ",
+   "was": "ບໍ່ມີຫ້ອງເກັບມ້ຽນໄວ້ບ່ອນນີ້ເທື່ອ",
+   "s": "ຍັງບໍ່ມີຫ້ອງທີ່ຖືກຈັດເກັບຢູ່ບ່ອນນີ້ເທື່ອ"
+  },
+  {
+   "id": "Common:ArchiveRooms",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final full stop is missing although a question follows; the single-room version has it",
+   "was": "ທ່ານກຳລັງຈະຈັດເກັບຫ້ອງ",
+   "s": "ທ່ານກຳລັງຈະຈັດເກັບຫ້ອງ."
+  },
+  {
+   "id": "Common:Attention",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Means \"to be diligent, to care\"; as a banner title it should call for notice",
+   "was": "ເອົາໃຈໃສ່",
+   "s": "ໂປດຊາບ"
+  },
+  {
+   "id": "Common:Authentication",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Means just \"confirmation\"; the settled term for authentication is ການພິສູດຢືນຢັນ",
+   "was": "ການຢືນຢັນ",
+   "s": "ການພິສູດຢືນຢັນ"
+  },
+  {
+   "id": "Common:Authorization",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled: the word is ການອະນຸຍາດ",
+   "was": "ການອານຸຍາດ",
+   "s": "ການອະນຸຍາດ"
+  },
+  {
+   "id": "Common:AutoBackup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order with a stray space; in Lao the noun comes first and the modifier follows",
+   "was": "ອັດຕະໂນມັດ ສໍາຮອງຂໍ້ມູນ",
+   "s": "ການສຳຮອງຂໍ້ມູນອັດຕະໂນມັດ"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Reads as \"can use MCP servers\"; the modifier must follow the noun",
+   "was": "ໃຊ້ໄດ້ {{mcpServers}}",
+   "s": "{{mcpServers}} ທີ່ມີໃຫ້ໃຊ້"
+  },
+  {
+   "id": "Common:Back",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the unfinished phrase \"return to the place\"; the button is just \"Back\"",
+   "was": "ກັບຄືນໄປບ່ອນ",
+   "s": "ກັບຄືນ"
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The noun \"link\" is translated as \"connection\", ສອດຄ່ອງ is misspelled, and \"also\" is lost",
+   "was": "ຖ້າທ່ານລຶບລາຍການໃດໆອອກຈາກບັນຊີລາຍຊື່, ໄຟລ໌ທີ່ສອດຄ້ອງກັນຂອງພວກມັນຈະຖືກລຶບຖິ້ມ. ການດໍາເນີນການນີ້ບໍ່ສາມາດຍົກເລີກໄດ້. ເພື່ອລຶບໄຟລ໌ທັງຫມົດໃຫ້ໃຊ້ການເຊື່ອມຕໍ່:",
+   "s": "ຖ້າທ່ານລຶບລາຍການໃດໆອອກຈາກບັນຊີລາຍຊື່, ໄຟລ໌ທີ່ສອດຄ່ອງກັນຂອງພວກມັນກໍຈະຖືກລຶບເຊັ່ນກັນ. ການດຳເນີນການນີ້ບໍ່ສາມາດຍົກເລີກໄດ້. ເພື່ອລຶບໄຟລ໌ທັງໝົດ, ໃຫ້ໃຊ້ລິ້ງ:"
+  }
+ ]
+}

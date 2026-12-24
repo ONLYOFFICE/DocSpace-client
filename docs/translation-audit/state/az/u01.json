@@ -1,0 +1,768 @@
+{
+ "lang": "az",
+ "unit": "u01",
+ "at": "2026-12-24T15:51:28.402Z",
+ "hashes": "8cf00a2723fd44a066f25915598d61a5c86993c9c7b27a5d094cc614adb4972c759a147476c94ba6722da7626336ea22147a85828701426eef7a0ea4a0a3f09a7c775033dcac140e87e02fe6ced6460a4306ea64f8d6cce5c225d59196feb67c8e49fe7e815a70ce14d9375228238ea2e1d89b0b66f78012acdc1c41029081d5599599e403a51759db17358fa8ae9032a47fce1089fdeda078eea764b92d1a9872198f021937e0a017ae26cd19c78b36b196c1d15eac621ff8d6fbc29e4096708de6052faa47325a0f6b9b6290cb384db86c13c42bd53adfb6af5b051937e0a01a29653c17ae26cdb3a8a22d3b171351fb2061d684900670e3be664e295e1c67bda681175db594708e08e8fd224e1efba247ffef56765a21c2f4586cb6a1af2f5676501ed218941da47fd5a2ccb0dc167219cf7cfd2051ad8b883a19897b066d4e8acec11b9294abab0b815b68c548c2e8768a5f6f1744f02ee1c20f0025ca1e18665fc14a383697be91e73d2818ea09231de504f23101680579365c4adcf588d42da253eba24101eb44f57acedc07c63fd17aba0db69e07785a300d65937c6d761ffd38bd0981b974614b0c92603d7b391c48850d0cf8b06c9cbdb9527ab39a3369853bf4989e01633bfbec47b90c3d32fa49be0df9e4b4c2f469bf2cdfdfb556766e75fbb78be0c80e5c66ccb0ec0f9b64125088f338276d41004af588bd7bc3bee3d1bc0eff818961a2990eb06c3ea7aec6d68df8695dba75f48b32546ba75e71f6aadb90707101e0fc154a62011c55108085513db75811cd6ebe37845cd22e359344ba92aec58097b34f075b3f2be293487f55bcbd8857afaaccb19602b69bcb1ffb27594930100aafbf37c8ae1f5e5b952e55aba5bae7890328eda2983301f96ae497a20c2352743861c9255f48dad58ea495cbfa40906480dcc677a7c1fbb5b8972095fa5c4a723a8bbbcbeb3b7534cc6aa390929509d5be7cd9db1ca3393c686e8b62d7b44e27fe2faae74ea7b0b4dfade786090680332650726da258b70a67eb33462c62016004d3462e7e2c8ea28c4345aae2233257dbec3a6dec3f2cdacee553825fbd7523881d9de17622a6cc97c56ce857d86d76da7132c5d51cd6a6ff672e04dbf2ac927482626d17890f5c162dfc3d83b22cf2ed4477ba0d084c7c28d29bae890f50a399972390dfe6fce6cc5520320861ed2cd33e642426033786fd4940066865aee58f43ed095db8faa9ff18dfa2c801a3b55eaf567b63ebf53516d2052a01ac0e1f0aed1509643a30160002553521cf84306b0a6a90a4918c23771c7fcd479b7cfd6b591ad63533cfc162a7fa4012b38971d8b51c25a8e26948e6952000193bb2334a5a84dcce509c5daf1606bf4b85df630f548cb8dd3a367078c64d761ce6f478e87a9abeb3ecb6260393c82a045b02ae53e1bea86c8dae245430771a754926b3aa1b8578ba320c3d40c92e696440b7f52f1e92445bf9a2ba5e7832ecf35d2611d3550ce11509a0dbdfb94999d93111ba6d8eee209738aeed4d8e071d9b3863e434ba9b9dc4fd93e15d05f94eb8323abe60335598a6b859835c9b20eb55ea33f374663cb93d3e64c2e8eb8574640deccd298add63089b7a9c1415044aa41648f67b09ec5ede379cfbdb29378510bc0bc4b07e861f9b52edb0892f8af0382b86ebee331d272d47cfeb154d71c4b3c245c5e407b3ea6f354b31b589b06908f82952b936174583bf33b36ad21ea8826b71e7092cdc353f3d6485893e8ef922087637050a3582a52a946878c1c6f06185b4b418a93adfbf6655da655ffb303a186582f52bac7465f302949123f4ae17434c42e8291323a4a9f4ce22de26d313e6e835e444758542a1bab564913ea5fe0c40285269719df0fbea42ff6418117b8987ff65c9814f4de0307cb23a909023d465c8577f99e2d3dc3f01861cdcc96d6dbbd3b243408332b7d50ef9c829cbdd25c6a1e9994861334d6275adab982118ebaa02451b7882127b334658c749abc49e53b99c6c108a11cee26b7b13e3b891387bb8f4a62a356bceff32c9301334b682af53",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderOrganizeThisFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the assistant to get confirmation before moving; the translation says to ask whether I want confirmation at all.",
+   "was": "Cari qovluq üçün aydın qovluq strukturu təklif edin və hər hansı dəyişiklik tətbiq etməzdən əvvəl köçürmə planını göstərin. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını və köçürmədən əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Cari qovluq üçün aydın qovluq strukturu təklif edin və hər hansı dəyişiklik tətbiq etməzdən əvvəl köçürmə planını göstərin. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını məndən soruşun və köçürmədən əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: it asks to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Cari qovluqdaki qovluğun adını dəyişin və tətbiq etməzdən əvvəl təklif olunan dəyişikliyi göstərin. Bu məlumat verilməyibsə, yeni adı məndən soruşun.",
+   "s": "Cari qovluğun adını dəyişin və tətbiq etməzdən əvvəl təklif olunan dəyişikliyi göstərin. Bu məlumat verilməyibsə, yeni adı məndən soruşun."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCollectDataIntoATable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The only label of this suggestion list in the formal imperative; its neighbours say \"müqayisə et\", \"çevir\", \"yarat\", and the same action for forms is \"cədvələ yığ\".",
+   "was": "Məlumatları cədvəldə toplayın",
+   "s": "Məlumatları cədvələ yığ"
+  },
+  {
+   "id": "AiSuggestions:FilesOrganizeFilesIntoFoldersPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the assistant to get confirmation before moving; the translation says to ask whether I want confirmation at all.",
+   "was": "Fayllar bölməsindəki faylları qovluqlara ayırın; dəyişiklik etməzdən əvvəl aydın plan təklif edin. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını və köçürmədən əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Fayllar bölməsindəki faylları qovluqlara ayırın; dəyişiklik etməzdən əvvəl aydın plan təklif edin. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını məndən soruşun və köçürmədən əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the assistant to get confirmation before moving; the translation says to ask whether I want confirmation at all.",
+   "was": "Cari Son fayllar siyahısındaki faylların qovluqlara necə ayrıla biləcəyini təklif edin, hələ heç nəyi köçürmədən. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını və köçürmədən əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Cari Son fayllar siyahısındaki faylların qovluqlara necə ayrıla biləcəyini təklif edin, hələ heç nəyi köçürmədən. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını məndən soruşun və köçürmədən əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrashPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt demands confirmation before a destructive action; the translation says to ask whether I want confirmation at all.",
+   "was": "Səbətdəki bütün elementləri yalnız nəticələri göstərib təsdiq istədikdən sonra həmişəlik silin. Bu məlumat verilməyibsə, dəqiq elementləri və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Səbətdəki bütün elementləri yalnız nəticələri göstərib təsdiq istədikdən sonra həmişəlik silin. Bu məlumat verilməyibsə, dəqiq elementləri məndən soruşun və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt demands confirmation before a destructive action; the translation says to ask whether I want confirmation at all.",
+   "was": "Səbətdəki elementləri nəzərdən keçirin və həmişəlik silinməsi təhlükəsiz görünənləri müəyyən edin, hələ heç nəyi silmədən. Bu məlumat verilməyibsə, dəqiq elementləri və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Səbətdəki elementləri nəzərdən keçirin və həmişəlik silinməsi təhlükəsiz görünənləri müəyyən edin, hələ heç nəyi silmədən. Bu məlumat verilməyibsə, dəqiq elementləri məndən soruşun və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceOrganizeFormsPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the assistant to get confirmation before moving; the translation says to ask whether I want confirmation at all.",
+   "was": "Hər hansı dəyişiklik tətbiq etməzdən əvvəl cari form sahəsindəki formaların nizamlanması üçün aydın yol təklif edin. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını və köçürmədən əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Hər hansı dəyişiklik tətbiq etməzdən əvvəl cari form sahəsindəki formaların nizamlanması üçün aydın yol təklif edin. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını məndən soruşun və köçürmədən əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:FormsRecentContinueFormSetup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"davam et\" is intransitive and cannot take an accusative object.",
+   "was": "Forma quraşdırmasını davam et",
+   "s": "Forma quraşdırmasını davam etdir"
+  },
+  {
+   "id": "AiSuggestions:FormsTrashDeletePermanentlyPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt demands confirmation before a destructive action; the translation says to ask whether I want confirmation at all.",
+   "was": "Forma səbətindəki elementləri yalnız nəticələri göstərib təsdiq istədikdən sonra həmişəlik silin. Bu məlumat verilməyibsə, dəqiq elementləri və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Forma səbətindəki elementləri yalnız nəticələri göstərib təsdiq istədikdən sonra həmişəlik silin. Bu məlumat verilməyibsə, dəqiq elementləri məndən soruşun və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomOrganizeContentPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the assistant to get confirmation before moving; the translation says to ask whether I want confirmation at all.",
+   "was": "Cari otaq üçün aydın qovluq strukturu təklif edin və dəyişiklikləri tətbiq etməzdən əvvəl köçürmə planını göstərin. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını və köçürmədən əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Cari otaq üçün aydın qovluq strukturu təklif edin və dəyişiklikləri tətbiq etməzdən əvvəl köçürmə planını göstərin. Bu məlumat verilməyibsə, üstün tutulan qruplaşdırma qaydalarını məndən soruşun və köçürmədən əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt demands confirmation before a destructive action; the translation says to ask whether I want confirmation at all.",
+   "was": "Otaq arxivindəki arxivlənmiş otağı yalnız nəticələri göstərib təsdiq istədikdən sonra silin. Bu məlumat verilməyibsə, dəqiq elementləri və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Otaq arxivindəki arxivlənmiş otağı yalnız nəticələri göstərib təsdiq istədikdən sonra silin. Bu məlumat verilməyibsə, dəqiq elementləri məndən soruşun və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt demands confirmation before a destructive action; the translation says to ask whether I want confirmation at all.",
+   "was": "Sevimli otaqlarım arasındaki seçilmiş otaqları yalnız nəticələri göstərib təsdiq istədikdən sonra arxivləşdirin. Bu məlumat verilməyibsə, dəqiq elementləri və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Sevimli otaqlarım arasındaki seçilmiş otaqları yalnız nəticələri göstərib təsdiq istədikdən sonra arxivləşdirin. Bu məlumat verilməyibsə, dəqiq elementləri məndən soruşun və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt demands confirmation before a destructive action; the translation says to ask whether I want confirmation at all.",
+   "was": "Son otaqlar arasındaki fəaliyyətsiz otaqları yalnız nəticələri göstərib təsdiq istədikdən sonra arxivləşdirin. Bu məlumat verilməyibsə, dəqiq elementləri və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Son otaqlar arasındaki fəaliyyətsiz otaqları yalnız nəticələri göstərib təsdiq istədikdən sonra arxivləşdirin. Bu məlumat verilməyibsə, dəqiq elementləri məndən soruşun və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashDeletePermanentlyPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt demands confirmation before a destructive action; the translation says to ask whether I want confirmation at all.",
+   "was": "Otaq səbətindəki elementləri yalnız nəticələri göstərib təsdiq istədikdən sonra həmişəlik silin. Bu məlumat verilməyibsə, dəqiq elementləri və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiq istəyib-istəmədiyimi məndən soruşun.",
+   "s": "Otaq səbətindəki elementləri yalnız nəticələri göstərib təsdiq istədikdən sonra həmişəlik silin. Bu məlumat verilməyibsə, dəqiq elementləri məndən soruşun və geri qaytarılmayan hər əməliyyatdan əvvəl təsdiqimi alın."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake and says that only one code, the latest, is valid, while the whole most recent set is valid.",
+   "was": "Hər bir kod yalnız bir dəfə istifadə oluna bilər. İstənilən vaxt yeni kodlar əldə edə bilərsiniz. Yalnız ən son generasiya olunmuş kod etibarlıdır.",
+   "s": "Hər bir kod yalnız bir dəfə istifadə oluna bilər. İstənilən vaxt yeni kodlar əldə edə bilərsiniz. Yalnız ən son yaradılmış kodlar etibarlıdır."
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label follows a number, so the noun must be singular, and the compound needs the possessive ending.",
+   "was": "ehtiyat kodlar:",
+   "s": "ehtiyat kodu:"
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneEraseDescription",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Says that the user's phone will be deleted, which the English does not say.",
+   "was": "İstifadəçinin telefonu silinəcək və telefon nömrəsinin dəyişdirilməsi instruksiyası elektron poçt ünvanına göndəriləcək.",
+   "s": "İstifadəçinin mobil nömrəsinin dəyişdirilməsi haqqında təlimat onun elektron poçt ünvanına göndəriləcək."
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as \"do the same thing to the administrators too\" instead of doing what administrators can do.",
+   "was": "Administratorlarla da eyni şeyi edin",
+   "s": "Administratorların edə bildiyi hər şeyi edin"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"users such as the portal owner and yourself\" is a calque, and \"portal\" is \"iş sahəsi\" in the interface.",
+   "was": "Lazım gələrsə, deaktiv istifadəçiləri silə və ya aktivləşdirə bilərsiniz. Nəzərə alın ki, siz portal sahibi və özünüz kimi istifadəçiləri deaktiv edə bilməzsiniz.",
+   "s": "Lazım gələrsə, deaktiv istifadəçiləri sonra silə və ya aktivləşdirə bilərsiniz. Nəzərə alın ki, iş sahəsinin sahibini və özünüzü deaktiv edə bilməzsiniz."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A leftover word \"məhsuluna\" after \"iş sahəsinə\" breaks the sentence.",
+   "was": "Bu qonağı deaktiv etdiyiniz halda, o, iş sahəsinə məhsuluna daxil ola bilməyəcək.",
+   "s": "Bu qonağı deaktiv etdiyiniz halda, o, iş sahəsinə daxil ola bilməyəcək."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A leftover word \"məhsuluna\" after \"iş sahəsinə\" breaks the sentence.",
+   "was": "Bu qonaqları deaktiv etdiyiniz halda, onlar iş sahəsinə məhsuluna daxil ola bilməzlər.",
+   "s": "Bu qonaqları deaktiv etdiyiniz halda, onlar iş sahəsinə daxil ola bilməyəcəklər."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "One user is referred to as \"onlar\" (they), a calque of the English singular \"they\", and the contrast of \"while\" is lost.",
+   "was": "Bu istifadəçini deaktiv etsəniz, onlar iş sahəsinə daxil ola bilməyəcək və onların sənədləri və məlumatları toxunulmaz qalacaq.",
+   "s": "Bu istifadəçini deaktiv etsəniz, o, iş sahəsinə daxil ola bilməyəcək, lakin onun sənədləri və məlumatları toxunulmaz qalacaq."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A leftover word \"məhsuluna\" after \"iş sahəsinə\" breaks the sentence.",
+   "was": "Bu qonağı aktiv etdiyiniz halda, o, yenidən iş sahəsinə məhsuluna daxil ola biləcək.",
+   "s": "Bu qonağı aktiv etdiyiniz halda, o, yenidən iş sahəsinə daxil ola biləcək."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A leftover word \"məhsuluna\" after \"iş sahəsinə\" breaks the sentence.",
+   "was": "Bu qonaqları aktiv etdiyiniz halda, onlar yenidən iş sahəsinə məhsuluna daxil ola biləcəklər.",
+   "s": "Bu qonaqları aktiv etdiyiniz halda, onlar yenidən iş sahəsinə daxil ola biləcəklər."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "One user is referred to as \"onlar\" (they), and \"daxil ola\" has no auxiliary verb to complete it.",
+   "was": "Bu istifadəçini aktiv etsəniz, onlar iş sahəsinə yenidən daxil ola və öz sənədlərinə və məlumatlarına giriş əldə edəcəklər.",
+   "s": "Bu istifadəçini aktiv etsəniz, o, iş sahəsinə yenidən daxil ola və öz sənədlərinə və məlumatlarına giriş əldə edə biləcək."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"daxil ola\" has no auxiliary verb to complete it: \"daxil ola və ... əldə edəcəklər\" is broken.",
+   "was": "Bu istifadəçiləri aktivləşdirsəniz, onlar iş sahəsinə yenidən daxil ola və öz sənədlərinə və məlumatlarına giriş əldə edəcəklər.",
+   "s": "Bu istifadəçiləri aktivləşdirsəniz, onlar iş sahəsinə yenidən daxil ola və öz sənədlərinə və məlumatlarına giriş əldə edə biləcəklər."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"ona\" is missing, so it is not said who gets the User type; the last clause has no subject.",
+   "was": "Qonaq <strong>{{userName}}</strong> {{membersSection}} bölməsinə köçürüləcək və İstifadəçi növü təyin ediləcək. İstifadəçilərin faylları yarada və redaktə edə biləcəkləri öz {{documentsSection}} bölməsi mövcuddur, lakin otaqlar yarada bilmirlər.",
+   "s": "Qonaq <strong>{{userName}}</strong> {{membersSection}} bölməsinə köçürüləcək və ona İstifadəçi növü təyin ediləcək. İstifadəçilərin öz {{documentsSection}} bölməsi var, onlar fayllar yarada və redaktə edə bilər, lakin otaqlar yarada bilməz."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"təyin olunmuş otaqlar yarada və idarə edə\" is broken, since assigned rooms cannot be created and the object lacks the accusative; the role is called \"Otaq admini\" in the interface.",
+   "was": "Qonaq <strong>{{userName}}</strong> {{membersSection}} bölməsinə köçürüləcək və ona <strong>'{{ secondType }}'</strong> növü təyin ediləcək. Otaq administratorları təyin olunmuş otaqlar yarada və idarə edə, yeni istifadəçiləri dəvət edə, Otaq administratoru və aşağı rollar təyin edə bilər. Otaq administratorları {{documentsSection}} bölməsinə daxil ola bilər.",
+   "s": "Qonaq <strong>{{userName}}</strong> {{membersSection}} bölməsinə köçürüləcək və ona <strong>'{{ secondType }}'</strong> növü təyin ediləcək. Otaq adminləri otaqlar yarada və təyin olunmuş otaqları idarə edə, yeni istifadəçiləri dəvət edə, Otaq admini və ondan aşağı rolları təyin edə bilər. Otaq adminləri {{documentsSection}} bölməsinə daxil ola bilər."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"onlara\" is missing, \"təyin olunmuş otaqlar yarada və idarə edə\" is broken, and the role is called \"Otaq admini\" in the interface.",
+   "was": "Seçilmiş qonaqlar {{membersSection}} bölməsinə köçürüləcək və <strong>'{{ secondType }}'</strong> növü təyin ediləcək. Otaq administratorları təyin olunmuş otaqlar yarada və idarə edə, yeni istifadəçiləri dəvət edə, Otaq administratoru və aşağı rollar təyin edə bilər. Otaq administratorları {{documentsSection}} bölməsinə daxil ola bilər.",
+   "s": "Seçilmiş qonaqlar {{membersSection}} bölməsinə köçürüləcək və onlara <strong>'{{ secondType }}'</strong> növü təyin ediləcək. Otaq adminləri otaqlar yarada və təyin olunmuş otaqları idarə edə, yeni istifadəçiləri dəvət edə, Otaq admini və ondan aşağı rolları təyin edə bilər. Otaq adminləri {{documentsSection}} bölməsinə daxil ola bilər."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Past tense says the type has already been changed, while the dialog warns about a future change; \"type\" is \"növ\", not \"tip\".",
+   "was": "<strong>'{{ firstType }}'</strong> tipinə malik olan istifadəçilər <strong>'{{ secondType }}'</strong> istifadəçi tipinə dəyişdirildi.",
+   "s": "<strong>'{{ firstType }}'</strong> növünə malik istifadəçilər <strong>'{{ secondType }}'</strong> növünə keçiriləcək."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"this\" is attached to the rooms instead of the user, and \"link\" is \"keçid\" in the interface.",
+   "was": "İstifadəçi tərəfindən yaradılmış bu otaqlar avtomatik olaraq sizə təyin olunacaq. Otaqları başqa şəxsə təyin etmək üçün aşağıdakı müvafiq linkə klikləyin.",
+   "s": "Bu istifadəçi tərəfindən yaradılmış otaqlar avtomatik olaraq sizə təyin olunacaq. Otaqları başqa şəxsə təyin etmək üçün aşağıdakı müvafiq keçidə klikləyin."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive ending is missing: \"Bu əlaqə\" must be \"Bu əlaqənin\".",
+   "was": "Bu əlaqə {{sectionName}} bölməsindəki bütün fayl və qovluqlar <1>30 gün sonra həmişəlik silinəcək</1>.",
+   "s": "Bu əlaqənin {{sectionName}} bölməsindəki bütün fayl və qovluqlar <1>30 gün sonra həmişəlik silinəcək</1>."
+  },
+  {
+   "id": "Common:AIAgentName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Left as in English; the interface term is \"AI agenti\".",
+   "was": "AI Agent: {{AgentName}}",
+   "s": "AI agenti: {{AgentName}}"
+  },
+  {
+   "id": "Common:AIAgentNotificationsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The term is \"AI agenti\"; the bare English form is used here without the ending.",
+   "was": "AI agent bildirişləri deaktiv edilib",
+   "s": "AI agenti bildirişləri deaktiv edilib"
+  },
+  {
+   "id": "Common:AIAgentNotificationsEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The term is \"AI agenti\"; the bare English form is used here without the ending.",
+   "was": "AI agent bildirişləri aktiv edilib",
+   "s": "AI agenti bildirişləri aktiv edilib"
+  },
+  {
+   "id": "Common:AIApiKeysDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"təminatçının API açarınızı\" mixes two possessors, and \"provider\" and \"wallet\" are \"provayder\" and \"cüzdan\" in the interface.",
+   "was": "Modeli öz açarınızla işlətmək üçün təminatçının API açarınızı qoşun. Açarınız üstünlük təşkil edir: bu modelə sorğular OpenRouter vasitəsilə deyil, birbaşa təminatçıya göndərilir. Təminatçı istifadə olunmuş tokenlər üçün sizə hesab göndərir, pul kisənizdən isə bu məbləğ üzrə yalnız {{percent}}% xidmət haqqı tutulur.",
+   "s": "Modeli öz açarınızla işlətmək üçün provayder API açarınızı qoşun. Açarınız üstünlük təşkil edir: bu modelə sorğular OpenRouter vasitəsilə deyil, birbaşa provayderə göndərilir. Provayder istifadə olunmuş tokenlər üçün sizə hesab göndərir, cüzdanınızdan isə bu məbləğ üzrə yalnız {{percent}}% xidmət haqqı tutulur."
+  },
+  {
+   "id": "Common:AIApiKeysDescriptionNoPercent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"təminatçının API açarınızı\" mixes two possessors, and \"provider\" and \"wallet\" are \"provayder\" and \"cüzdan\" in the interface.",
+   "was": "Modeli öz açarınızla işlətmək üçün təminatçının API açarınızı qoşun. Açarınız üstünlük təşkil edir: bu modelə sorğular OpenRouter vasitəsilə deyil, birbaşa təminatçıya göndərilir. Təminatçı istifadə olunmuş tokenlər üçün sizə hesab göndərir, pul kisənizdən isə bu məbləğ üzrə yalnız xidmət haqqı tutulur.",
+   "s": "Modeli öz açarınızla işlətmək üçün provayder API açarınızı qoşun. Açarınız üstünlük təşkil edir: bu modelə sorğular OpenRouter vasitəsilə deyil, birbaşa provayderə göndərilir. Provayder istifadə olunmuş tokenlər üçün sizə hesab göndərir, cüzdanınızdan isə bu məbləğ üzrə yalnız xidmət haqqı tutulur."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"hesablanır\" means the usage is calculated from the balance, not charged to it.",
+   "was": "Agentlərinizlə söhbət etmək, onların bilik bazasına daxil olmaq və tətbiqləriniz arasında tapşırıqlar yerinə yetirməsinə icazə vermək üçün AI-ni aktiv edin. AI istifadəsi cüzdan balansınızdan hesablanır.",
+   "s": "Agentlərinizlə söhbət etmək, onların bilik bazasına daxil olmaq və tətbiqləriniz arasında tapşırıqlar yerinə yetirməsinə icazə vermək üçün AI-ni aktiv edin. AI istifadəsinin haqqı cüzdan balansınızdan tutulur."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Two purpose clauses with \"üçün\" in a row make the sentence hard to read.",
+   "was": "Agentlərinizlə söhbət etmək, onların bilik bazasına daxil olmaq və tətbiqləriniz arasında tapşırıqlar yerinə yetirməsinə icazə vermək üçün AI-ni aktiv etmək üçün super administratorla əlaqə saxlayın.",
+   "s": "AI-ni aktivləşdirmək üçün super administratorla əlaqə saxlayın: bundan sonra agentlərinizlə söhbət edə, onların bilik bazasına daxil ola və tətbiqləriniz arasında tapşırıqlar yerinə yetirmələrinə icazə verə bilərsiniz."
+  },
+  {
+   "id": "Common:AILimitAmountPerDay",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order: the period goes before the amount, as in \"gündə {{amount}}\" elsewhere.",
+   "was": "{{amount}} gündə",
+   "s": "gündə {{amount}}"
+  },
+  {
+   "id": "Common:AILimitAmountPerMonth",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order: the period goes before the amount, as in \"ayda {{amount}}\" elsewhere.",
+   "was": "{{amount}} ayda",
+   "s": "ayda {{amount}}"
+  },
+  {
+   "id": "Common:AILimitAmountPerWeek",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order: the period goes before the amount, as in \"həftədə {{amount}}\" elsewhere.",
+   "was": "{{amount}} həftədə",
+   "s": "həftədə {{amount}}"
+  },
+  {
+   "id": "Common:AIModelsDisabledAgentAdminDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive ending of the compound is missing; elsewhere it is \"AI modelləri\".",
+   "was": "Bu iş sahəsindəki bütün AI modellər deaktiv edilib. Davam etmək üçün bu agentin modelini AI parametrlərində aktiv edin.",
+   "s": "Bu iş sahəsindəki bütün AI modelləri deaktiv edilib. Davam etmək üçün bu agentin modelini AI parametrlərində aktiv edin."
+  },
+  {
+   "id": "Common:AIModelsDisabledChatAdminDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive ending of the compound is missing; elsewhere it is \"AI modelləri\".",
+   "was": "Bu iş sahəsindəki bütün AI modellər deaktiv edilib. Davam etmək üçün AI parametrlərində ən azı bir modeli aktiv edin.",
+   "s": "Bu iş sahəsindəki bütün AI modelləri deaktiv edilib. Davam etmək üçün AI parametrlərində ən azı bir modeli aktiv edin."
+  },
+  {
+   "id": "Common:AIModelsDisabledTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive ending of the compound is missing; elsewhere it is \"AI modelləri\".",
+   "was": "AI modellər deaktiv edilib",
+   "s": "AI modelləri deaktiv edilib"
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive ending of the compound is missing; elsewhere it is \"AI modelləri\".",
+   "was": "Bu iş sahəsindəki bütün AI modellər deaktiv edilib. Onları aktivləşdirmək üçün super administratorunuzla əlaqə saxlayın.",
+   "s": "Bu iş sahəsindəki bütün AI modelləri deaktiv edilib. Onları aktivləşdirmək üçün super administratorunuzla əlaqə saxlayın."
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is called \"Otaq admini\" in the interface.",
+   "was": "Yeni sahib super administrator və ya otaq administratoru olmalıdır. İstifadəçilər və qonaqlar agentə sahib ola bilməz.",
+   "s": "Yeni sahib super administrator və ya otaq admini olmalıdır. İstifadəçilər və qonaqlar agentə sahib ola bilməz."
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerLeaveInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is called \"Otaq admini\" in the interface.",
+   "was": "Yeni sahib super administrator və ya otaq administratoru olmalıdır. İstifadəçilər və qonaqlar agentə sahib ola bilməz. Agentdən də ayrılsanız, onunla söhbətləriniz, içindəki fayllar da daxil olmaqla, birdəfəlik silinəcək.",
+   "s": "Yeni sahib super administrator və ya otaq admini olmalıdır. İstifadəçilər və qonaqlar agentə sahib ola bilməz. Agentdən də ayrılsanız, onunla söhbətləriniz, içindəki fayllar da daxil olmaqla, birdəfəlik silinəcək."
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Copies the old name \"project\"; the interface calls this entity an agent.",
+   "was": "Layihəni redaktə edin",
+   "s": "Agenti redaktə edin"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Copies the old name \"project\", so the user is sent to project settings that do not exist; the interface calls it an agent.",
+   "was": "Bu layihənin modeli artıq əlçatan deyil. Söhbətə davam etmək üçün layihə parametrlərində başqa model seçin.",
+   "s": "Bu agentin modeli artıq əlçatan deyil. Söhbətə davam etmək üçün agent parametrlərində başqa model seçin."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Copies the old names \"project\" and \"Project manager\"; the role is \"Agent meneceri\" in the interface.",
+   "was": "Bu layihənin modeli artıq əlçatan deyil. Layihə menecerindən başqa model seçməsini xahiş edin.",
+   "s": "Bu agentin modeli artıq əlçatan deyil. Agent menecerindən başqa model seçməsini xahiş edin."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Copies the old name \"AI project\"; the interface calls it an agent.",
+   "was": "Bu AI layihəsi artıq əlçatan deyil",
+   "s": "Bu agent artıq əlçatan deyil"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Copies the old names \"project\", \"Instructions rooms\" and \"Knowledge rooms\"; the interface says agent, skill sets and knowledge bases.",
+   "was": "Üzvlərinin söhbətləri üçün modeli, Təlimat otaqlarını və Bilik otaqlarını birləşdirən layihə.",
+   "s": "Üzvlərinin söhbətləri üçün modeli, bacarıq dəstlərini və bilik bazalarını birləşdirən agent."
+  },
+  {
+   "id": "Common:AIUsageChargedFromWallet",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"hesablanır\" means the usage is calculated from the balance, not charged to it.",
+   "was": "AI istifadəsi cüzdan balansınızdan hesablanır.",
+   "s": "AI istifadəsinin haqqı cüzdan balansınızdan tutulur."
+  },
+  {
+   "id": "Common:Action",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Fəaliyyət\" is the word for activity; a single action is \"əməliyyat\" elsewhere (\"Bu əməliyyat geri qaytarıla bilməz\").",
+   "was": "Fəaliyyət",
+   "s": "Əməliyyat"
+  },
+  {
+   "id": "Common:ActionCannotBeUndone",
+   "type": "grammar",
+   "sev": "critical",
+   "d": "\"Xahiş edirik qeyd etməyə\" is not a sentence in Azerbaijani, and \"hərəkət\" (movement) is used for an action.",
+   "was": "<1>Xahiş edirik qeyd etməyə:</1> bu hərəkət geri qaytarılmayacaq.",
+   "s": "<1>Qeyd:</1> bu əməliyyat geri qaytarıla bilməz."
+  },
+  {
+   "id": "Common:ActionRequired",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Fəaliyyət\" is ongoing activity; the title says that the user has to take an action.",
+   "was": "Fəaliyyət tələb olunur",
+   "s": "Əməliyyat tələb olunur"
+  },
+  {
+   "id": "Common:Actions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Hərəkətlər\" means movements; an action is \"əməliyyat\" elsewhere in the interface.",
+   "was": "Hərəkətlər",
+   "s": "Əməliyyatlar"
+  },
+  {
+   "id": "Common:ActivateAIFeatures",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The service name is \"AI agentləri və alətlər\"; its accusative is \"alətləri\", while \"alətlərini\" gives another name.",
+   "was": "AI agentlərini və alətlərini aktiv et",
+   "s": "AI agentlərini və alətləri aktiv et"
+  },
+  {
+   "id": "Common:ActivateAIFeaturesToGetStarted",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The service name is \"AI agentləri və alətlər\"; its accusative is \"alətləri\", while \"alətlərini\" gives another name.",
+   "was": "Başlamaq üçün AI agentlərini və alətlərini aktiv edin",
+   "s": "Başlamaq üçün AI agentlərini və alətləri aktiv edin"
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The email address hangs at the end without a case or a noun, and \"dedicated manager\" became \"the relevant manager\".",
+   "was": "Şəxsi yeniləmə şərtlərinizi əldə etmək üçün müvafiq menecerlə əlaqə saxlayın və ya bizə yazın <1>{{email}}</1>",
+   "s": "Şəxsi yeniləmə şərtlərinizi əldə etmək üçün sizə təhkim olunmuş menecerlə əlaqə saxlayın və ya <1>{{email}}</1> ünvanına yazın"
+  },
+  {
+   "id": "Common:ActivateRenewSubscriptionHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"renew\" is \"yeniləmək\" in the rest of the billing strings.",
+   "was": "{{license}} üçün abunəliyi təzələyin",
+   "s": "{{license}} üçün abunəliyi yeniləyin"
+  },
+  {
+   "id": "Common:ActivateTariffDescrConnections",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"istifadə etmək\" requires the ablative case, but the product name stands without any ending.",
+   "was": "Siz {{organizationName}} {{productName}} {{license}} istifadə edirsiniz.",
+   "s": "Siz {{organizationName}} {{productName}} {{license}} məhsulundan istifadə edirsiniz."
+  },
+  {
+   "id": "Common:ActivateTariffDescrUsers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"... ilə ... üçün istifadə edirsiniz\" is broken: the verb has no object in the required ablative case.",
+   "was": "{{organizationName}} {{productName}} {{license}} ilə <1>{{editingCount}}/{{limit}}</1> istifadəçi üçün istifadə edirsiniz.",
+   "s": "Siz {{organizationName}} {{productName}} {{license}} məhsulundan <1>{{editingCount}}/{{limit}}</1> istifadəçi üçün istifadə edirsiniz."
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A bare infinitive with a question mark is not a question in Azerbaijani.",
+   "was": "Kredit əlavə etmək {{organizationName}} AI-ni avtomatik olaraq aktiv edəcək və modelləri bütün istifadəçilər üçün əlçatan edəcək. Davam etmək?",
+   "s": "Kredit əlavə etmək {{organizationName}} AI-ni avtomatik olaraq aktiv edəcək və modelləri bütün istifadəçilər üçün əlçatan edəcək. Davam edilsin?"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The sentence starts with a lowercase letter.",
+   "was": "iş sahəsi menyusunda əlavə resurslara keçidlərin göstərilib-göstərilməməsini seçin.",
+   "s": "İş sahəsi menyusunda əlavə resurslara keçidlərin göstərilib-göstərilməməsini seçin."
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Ömürlük\" means for life; the same limit period is \"bütün müddət üçün\" in the limit settings.",
+   "was": "Ömürlük xərc limiti.",
+   "s": "Bütün müddət üçün xərc limiti."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Ömürlük\" means for life; the same limit period is \"bütün müddət üçün\" in the limit settings.",
+   "was": "İstifadəçi başına ömürlük limit: {{amount}}. Hər istifadəçinin xərcləri <1>Əlaqələr</1> bölməsindədir.",
+   "s": "İstifadəçi başına bütün müddət üçün limit: {{amount}}. Hər istifadəçinin xərcləri <1>Əlaqələr</1> bölməsindədir."
+  },
+  {
+   "id": "Common:AgentActions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Hərəkətlər\" means movements; an action is \"əməliyyat\" elsewhere in the interface.",
+   "was": "Agent hərəkətləri",
+   "s": "Agent əməliyyatları"
+  },
+  {
+   "id": "Common:AgentRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Reads as if the agent changed a name \"up to\" another one; the room and knowledge base strings use the correct pattern.",
+   "was": "Agent <1>«{{oldRoomTitle}}»</1> adını <2>«{{roomTitle}}»</2> adınadək dəyişdi",
+   "s": "Agentin <1>«{{oldRoomTitle}}»</1> adı <2>«{{roomTitle}}»</2> olaraq dəyişdirildi"
+  },
+  {
+   "id": "Common:AgentSpaceQuotaExceeded",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage space is \"yaddaş\"; \"sahə\" is the term for a space (room).",
+   "was": "Agentin sahə kvotası aşılıb ({{size}}).",
+   "s": "Agentin yaddaş kvotası aşılıb ({{size}})."
+  },
+  {
+   "id": "Common:AiContentEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\".",
+   "was": "Agentin yaratdığı və bu çatda əlavə etdiyiniz fayllar burada görünəcək.",
+   "s": "Agentin yaratdığı və bu söhbətdə əlavə etdiyiniz fayllar burada görünəcək."
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Copies the old section name \"AI rooms\"; the section is now called \"AI söhbəti\".",
+   "was": "AI söndürülüb. Super administrator onu yenidən aktivləşdirənə qədər AI otaqları əlçatan olmayacaq.",
+   "s": "AI söndürülüb. Super administrator onu yenidən aktivləşdirənə qədər AI söhbəti əlçatan olmayacaq."
+  },
+  {
+   "id": "Common:All",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Bütün\" is a determiner and cannot stand alone as a filter label.",
+   "was": "Bütün",
+   "s": "Hamısı"
+  },
+  {
+   "id": "Common:AmazonBucketTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "An S3 bucket is translated with \"səbət\" (basket), which is the name of Trash in the interface.",
+   "was": "Ehtiyat nüsxələrinizi saxlamaq istədiyiniz Amazon S3 səbətinin unikal adını daxil edin.",
+   "s": "Ehtiyat nüsxələrinizi saxlamaq istədiyiniz Amazon S3 konteynerinin (bucket) unikal adını daxil edin."
+  },
+  {
+   "id": "Common:AmazonCSE",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as \"encryption of the client side\"; the paired option is \"Server tərəfində şifrələmə\".",
+   "was": "Müştəri tərəfinin şifrələməsi",
+   "s": "Müştəri tərəfində şifrələmə"
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"yol tərzi ünvandan\" is an unreadable calque and says \"address\" instead of \"addressing\".",
+   "was": "Doğru olduqda, sorğular həmişə yol tərzi ünvandan istifadə edəcək.",
+   "s": "True olduqda, sorğular həmişə yol üslublu (path-style) ünvanlamadan istifadə edəcək."
+  },
+  {
+   "id": "Common:AmazonHTTPTip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Deffolt\" is misspelled.",
+   "was": "Bu xüsusiyyət true olaraq təyin edilərsə, hədəf son nöqtə onu dəstəklədiyi halda, müştəri HTTP protokolundan istifadə etməyə çalışacaq. Deffolt olaraq, bu xüsusiyyət false olaraq təyin edilmişdir.",
+   "s": "Bu xüsusiyyət true olaraq təyin edilərsə, hədəf son nöqtə onu dəstəklədiyi halda, müştəri HTTP protokolundan istifadə etməyə çalışacaq. Defolt olaraq, bu xüsusiyyət false olaraq təyin edilmişdir."
+  },
+  {
+   "id": "Common:AmazonRegionTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "An S3 bucket is translated with \"səbət\" (basket), which is the name of Trash in the interface.",
+   "was": "Amazon səbətinizin yerləşdiyi AWS bölgəsini daxil edin.",
+   "s": "Amazon konteynerinizin (bucket) yerləşdiyi AWS bölgəsini daxil edin."
+  },
+  {
+   "id": "Common:Amount",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Müddət\" means duration; the label stands for a sum of money.",
+   "was": "Müddət",
+   "s": "Məbləğ"
+  },
+  {
+   "id": "Common:AmountSelection",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Müddət\" means duration; the section is about choosing a sum of money.",
+   "was": "Müddət seçimi",
+   "s": "Məbləğ seçimi"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Məbləğ\" is a sum of money, but the field takes an amount of storage in gigabytes.",
+   "was": "Məbləğ ({{storageUnit}})",
+   "s": "Həcm ({{storageUnit}})"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The name of the subject area is printed right after this text, so it hangs after the verb; \"domen\" means an internet domain.",
+   "was": "Domen üçün {{count}} ekspert agent və 1 arbitr yaradacağam",
+   "s": "{{count}} ekspert agent və 1 arbitr yaradacağam. Mövzu sahəsi:"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The name of the subject area is printed right after this text, so it hangs after the verb; \"domen\" means an internet domain.",
+   "was": "Domen üçün {{count}} ekspert agent və 1 arbitr yaradacağam",
+   "s": "{{count}} ekspert agent və 1 arbitr yaradacağam. Mövzu sahəsi:"
+  },
+  {
+   "id": "Common:ArbiterRemoveExpert",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object of \"sil\" lacks the accusative case.",
+   "was": "{{name}} sil",
+   "s": "{{name}} ekspertini sil"
+  },
+  {
+   "id": "Common:ArbiterSomethingWentWrong",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Nəsə xəta baş verdi\" mixes two phrases; other strings say \"Xəta baş verdi\".",
+   "was": "Nəsə xəta baş verdi.",
+   "s": "Xəta baş verdi."
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The action label is left in English.",
+   "was": "Ask AI",
+   "s": "AI-dən soruşun"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A case ending is glued to the variable and is wrong for most names, and the last question ends with a hanging infinitive.",
+   "was": "Forma uğurla {{roomName}}-ə göndərilmişdir. Formanı doldurmaq üçün seçilmiş istifadəçilərə alıcı rolu təyin edin. İndi davam etmək istəyirsiniz, yoxsa daha sonra geri dönmək?",
+   "s": "Forma {{roomName}} sahəsinə uğurla göndərildi. Formanın doldurulması üçün seçilmiş istifadəçilərə alıcı rollarını təyin edin. İndi davam etmək, yoxsa buna sonra qayıtmaq istəyirsiniz?"
+  },
+  {
+   "id": "Common:AssignToRecipient",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"ver\" means give; \"assign\" is \"təyin et\" in the sibling strings of the same dialog.",
+   "was": "Alıcıya ver",
+   "s": "Alıcıya təyin et"
+  },
+  {
+   "id": "Common:AutoBackupDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"ehtiyat nüsxələyin\" is not a verb that exists in Azerbaijani.",
+   "was": "Məlumatlarınızı cədvəl üzrə avtomatik ehtiyat nüsxələyin ki, lazım olduqda sonra bərpa edə biləsiniz.",
+   "s": "Məlumatlarınızın ehtiyat nüsxəsini cədvəl üzrə avtomatik yaradın ki, lazım olduqda sonra bərpa edə biləsiniz."
+  },
+  {
+   "id": "Common:AutoTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same feature is \"Avtomatik doldurma\" in all other strings.",
+   "was": "Avto doldurma",
+   "s": "Avtomatik doldurma"
+  },
+  {
+   "id": "Common:AvailableLimit",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Mövcud\" is attached to the plan, so \"available limit\" is lost, and \"limit\" is \"limit\" elsewhere.",
+   "was": "<1>Mövcud plan üzrə məhdudiyyət:</1> {{amount}}",
+   "s": "<1>Cari plan üzrə mövcud limit:</1> {{amount}}"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The header of a list became the statement \"MCP servers are available\".",
+   "was": "{{mcpServers}} mövcuddur",
+   "s": "Mövcud {{mcpServers}}"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Ehtiyat faylı\" lacks the accusative ending required by \"saxlamaq\".",
+   "was": "Ehtiyat faylı Forma Doldurma sahəsində saxlamaq mümkün deyil, çünki bu sahə növü yalnız PDF formalarını ehtiva edə bilər.",
+   "s": "Ehtiyat nüsxə faylını Forma Doldurma sahəsində saxlamaq mümkün deyil, çünki bu sahə növü yalnız PDF formalarını ehtiva edə bilər."
+  }
+ ]
+}

@@ -1,0 +1,1720 @@
+{
+ "lang": "it",
+ "unit": "terms",
+ "at": "2026-12-24T13:39:47.168Z",
+ "terms": {
+  "room": "stanza",
+  "folder": "cartella",
+  "file": "file",
+  "form": "modulo",
+  "form space": "spazio moduli",
+  "form filling space": "spazio di compilazione moduli",
+  "template": "modello",
+  "workspace": "spazio di lavoro",
+  "member": "membro",
+  "guest": "ospite",
+  "user": "utente",
+  "group": "gruppo",
+  "owner": "proprietario",
+  "manager (role)": "gestore",
+  "administrator": "amministratore",
+  "full admin": "superamministratore",
+  "editor": "editor",
+  "viewer": "visualizzatore",
+  "reviewer": "revisore",
+  "commenter": "commentatore",
+  "form filler": "compilatore di moduli",
+  "content creator": "creatore di contenuti",
+  "payer": "pagatore",
+  "quota": "quota",
+  "storage": "archiviazione / spazio di archiviazione",
+  "backup": "backup",
+  "restore": "ripristinare (button: Ripristina)",
+  "plugin": "plugin",
+  "add-on": "componente aggiuntivo",
+  "subscription": "abbonamento",
+  "plan": "piano",
+  "payment": "pagamento",
+  "wallet": "portafoglio",
+  "top up": "ricaricare (button: Ricarica)",
+  "credit": "credito",
+  "invoice": "fattura",
+  "billing": "fatturazione",
+  "grace period": "periodo di grazia",
+  "link": "link",
+  "share": "condividere (button: Condividi)",
+  "access rights": "diritti di accesso",
+  "invite": "invitare (button: Invita)",
+  "archive": "archivio",
+  "trash": "cestino",
+  "tag": "tag",
+  "webhook": "webhook",
+  "API key": "chiave API",
+  "third-party": "di terze parti",
+  "sign in": "accedere (button: Accedi)",
+  "log out / sign out": "uscire (button: Esci)",
+  "password": "password",
+  "two-factor authentication": "autenticazione a due fattori",
+  "backup codes": "codici di backup",
+  "encryption key": "chiave di cifratura",
+  "encrypted room": "stanza crittografata",
+  "watermark": "filigrana",
+  "vectorization": "vettorizzazione",
+  "knowledge base": "base di conoscenza",
+  "skill": "competenza",
+  "skill set": "set di competenze",
+  "MCP server": "server MCP",
+  "AI": "IA",
+  "AI agent": "agente IA",
+  "AI agents & tools": "Agenti e strumenti IA",
+  "AI provider": "fornitore di IA",
+  "AI Arbiter": "Arbitro IA",
+  "developer tools": "strumenti per sviluppatori",
+  "submission": "invio",
+  "version history": "cronologia delle versioni",
+  "notification": "notifica",
+  "delete": "eliminare (button: Elimina)",
+  "remove": "rimuovere (button: Rimuovi)",
+  "enable": "abilitare (button: Abilita)",
+  "disable": "disabilitare (button: Disabilita)",
+  "cancel": "annullare (button: Annulla)",
+  "copy": "copiare (button: Copia)",
+  "download": "scaricare (button: Scarica)",
+  "upload": "caricare (button: Carica)",
+  "rename": "rinominare (button: Rinomina)"
+ },
+ "findings": [
+  {
+   "id": "Common:KnowledgeEnabledSuccess",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the knowledge base was disabled although it was enabled, and leaves the term 'Knowledge Base' in English.",
+   "was": "Knowledge Base disattivata con successo",
+   "s": "Base di conoscenza attivata con successo"
+  },
+  {
+   "id": "Common:KnowledgeDisabledSuccess",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Knowledge Base' is left in English; the interface uses 'base di conoscenza'.",
+   "was": "Knowledge Base disattivata con successo",
+   "s": "Base di conoscenza disattivata con successo"
+  },
+  {
+   "id": "Common:KnowledgeKeyDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'knowledge base' is left in English and 'provider' differs from the interface term 'fornitore'.",
+   "was": "Inserisci la chiave API ottenuta dal tuo provider di knowledge base",
+   "s": "Inserisci la chiave API ottenuta dal fornitore della tua base di conoscenza"
+  },
+  {
+   "id": "Common:KnowledgeUnavailable",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Knowledge Base' is left in English; the interface uses 'base di conoscenza'.",
+   "was": "Knowledge Base non disponibile",
+   "s": "Base di conoscenza non disponibile"
+  },
+  {
+   "id": "Common:ResetKnowledgeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'knowledge base' is left in English; the interface uses 'base di conoscenza'.",
+   "was": "Questa azione rimuoverà la chiave API configurata e disabiliterà l’indicizzazione dei documenti per la knowledge base. L’aggiunta di nuovi documenti e il loro utilizzo non sarà disponibile finché non verrà fornita una nuova chiave.",
+   "s": "Questa azione rimuoverà la chiave API configurata e disabiliterà l’indicizzazione dei documenti per la base di conoscenza. L’aggiunta di nuovi documenti e il loro utilizzo non sarà disponibile finché non verrà fornita una nuova chiave."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'knowledge base' is left in English; the interface uses 'base di conoscenza'.",
+   "was": "I creatori di contenuti possono utilizzare la chat e lavorare con i file nell'archiviazione risultati.\nPossono caricare file nella knowledge base ma non possono gestire gli utenti o accedere alle impostazioni dell'agente.",
+   "s": "I creatori di contenuti possono utilizzare la chat e lavorare con i file nell'archiviazione risultati.\nPossono caricare file nella base di conoscenza ma non possono gestire gli utenti o accedere alle impostazioni dell'agente."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Viewer role is called 'Visualizzatore' everywhere else, not 'spettatori', and 'knowledge base' is left in English.",
+   "was": "Gli spettatori possono visualizzare solo i file nell'archiviazione risultati con output generati da altri.\nNon hanno accesso alla chat o alla knowledge base.",
+   "s": "I visualizzatori possono visualizzare solo i file nell'archiviazione risultati con output generati da altri.\nNon hanno accesso alla chat o alla base di conoscenza."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "'Result storage' is left in English while the sibling role descriptions say 'archiviazione risultati'.",
+   "was": "I gestori di agenti possono gestire l'agente IA assegnato, invitare nuovi utenti e assegnare ruoli inferiori al loro livello.\nPossono utilizzare la chat, caricare file di conoscenza, lavorare con Result storage e gestire le impostazioni della chat.",
+   "s": "I gestori di agenti possono gestire l'agente IA assegnato, invitare nuovi utenti e assegnare ruoli inferiori al loro livello.\nPossono utilizzare la chat, caricare file di conoscenza, lavorare con l'archiviazione risultati e gestire le impostazioni della chat."
+  },
+  {
+   "id": "Common:RoleReviewer",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Recensore' is a critic who writes reviews; a person with document review rights is 'Revisore'.",
+   "was": "Recensore",
+   "s": "Revisore"
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Room' is translated as 'cartella' (folder).",
+   "was": "Limite di archiviazione della cartella superato (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Limite di archiviazione della stanza superato (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is translated as 'spazio', which names a form space or a workspace; the term is 'stanza'.",
+   "was": "Il limite di quota dello spazio è quasi raggiunto.",
+   "s": "Il limite di quota della stanza è quasi raggiunto."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is translated as 'spazio', which names a form space or a workspace; the term is 'stanza'.",
+   "was": "Il limite di quota dello spazio è stato raggiunto.",
+   "s": "Il limite di quota della stanza è stato raggiunto."
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'area moduli' and 'Manager dei Moduli' deviate from the interface terms 'spazio moduli' and 'Gestori di moduli'.",
+   "was": "Gestire chi può accedere a questa area moduli. Aggiungere Amministratori dei Moduli e Manager dei Moduli per controllare i permessi.",
+   "s": "Gestire chi può accedere a questo spazio moduli. Aggiungere amministratori e gestori di moduli per controllare i permessi."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'area moduli' deviates from the interface term 'spazio moduli'.",
+   "was": "Gestire il vostro piano di abbonamento e i dettagli di pagamento per questa area moduli.",
+   "s": "Gestire il vostro piano di abbonamento e i dettagli di pagamento per questo spazio moduli."
+  },
+  {
+   "id": "Common:ArbiterNonAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Full admin' must be 'superamministratore'; 'amministratore dello spazio di lavoro' is a different role.",
+   "was": "L'arbitro IA è disponibile solo per gli amministratori. Chiedi a un amministratore dello spazio di lavoro di configurarlo.",
+   "s": "L'arbitro IA è disponibile solo per gli amministratori. Chiedi al superamministratore di configurarlo."
+  },
+  {
+   "id": "Common:EmbeddingBarDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'amministratore di superamministratore' is a garbled rendering of 'Full admin'.",
+   "was": "L'incorporamento funzionerà solo per gli URL specificati dall'amministratore di superamministratore nelle impostazioni dell'SDK JavaScript.",
+   "s": "L'incorporamento funzionerà solo per gli URL specificati dal superamministratore nelle impostazioni dell'SDK JavaScript."
+  },
+  {
+   "id": "Common:RoomManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is 'gestore' in its own description and in the agent and form manager roles, but 'Manager' here.",
+   "was": "Manager della stanza",
+   "s": "Gestore della stanza"
+  },
+  {
+   "id": "Common:UserMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room manager role is 'gestore' in its description and in the parallel agent warning, but 'Manager' here.",
+   "was": "Gli ospiti e gli utenti non possono essere assegnati come Manager della stanza. Solo gli amministratori della stanza e superamministratori sono adatti al ruolo indicato.",
+   "s": "Gli ospiti e gli utenti non possono essere assegnati come Gestori della stanza. Solo gli amministratori della stanza e i superamministratori sono adatti al ruolo indicato."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The manager role is 'gestore' in the other agent strings, but 'manager' here.",
+   "was": "Il modello di questo progetto non è più disponibile. Chiedi a un manager del progetto di scegliere un altro modello.",
+   "s": "Il modello di questo progetto non è più disponibile. Chiedi a un gestore del progetto di scegliere un altro modello."
+  },
+  {
+   "id": "Common:PrivateLinkAddressUnavailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'collegamento' and 'manager' where the interface says 'link' and 'gestore'.",
+   "was": "L'indirizzo del collegamento non può essere aperto con la tua chiave di cifratura attuale. Chiedi a un altro manager della stanza di copiare il collegamento oppure creane uno nuovo.",
+   "s": "L'indirizzo del link non può essere aperto con la tua chiave di cifratura attuale. Chiedi a un altro gestore della stanza di copiare il link oppure creane uno nuovo."
+  },
+  {
+   "id": "Settings:PrivateRoomLinksDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'collegamenti' and 'manager' where the interface says 'link' and 'gestore'.",
+   "was": "Consenti ai proprietari e ai manager della stanza di creare collegamenti esterni alle stanze crittografate e ai relativi file e cartelle. Quando questa impostazione è disattivata, i collegamenti esistenti smettono di funzionare finché non viene riattivata.",
+   "s": "Consenti ai proprietari e ai gestori della stanza di creare link esterni alle stanze crittografate e ai relativi file e cartelle. Quando questa impostazione è disattivata, i link esistenti smettono di funzionare finché non viene riattivata."
+  },
+  {
+   "id": "Common:CurrentSubscription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Iscrizione' means enrolment; the paid subscription is 'abbonamento' everywhere else.",
+   "was": "Iscrizione corrente",
+   "s": "Abbonamento attuale"
+  },
+  {
+   "id": "Common:StorageTariffDeactivated",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'sottoscrizione' is used for the subscription that is 'abbonamento' everywhere else.",
+   "was": "La tua sottoscrizione di spazio di archiviazione aggiuntivo è stata disattivata per mancato pagamento.",
+   "s": "Il tuo abbonamento allo spazio di archiviazione aggiuntivo è stato disattivato per mancato pagamento."
+  },
+  {
+   "id": "Common:SubscriptionExpired",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'sottoscrizione' is used for the subscription that is 'abbonamento' everywhere else.",
+   "was": "La tua sottoscrizione al supporto e agli aggiornamenti è scaduta.",
+   "s": "Il tuo abbonamento al supporto e agli aggiornamenti è scaduto."
+  },
+  {
+   "id": "Common:CancellationScheduled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Cancelling a subscription is 'annullare' everywhere else; 'cancellazione' means erasure.",
+   "was": "Cancellazione dell'abbonamento programmata: {{fromSize}} → {{toSize}}",
+   "s": "Annullamento dell'abbonamento programmato: {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Settings:CancelImport",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Cancella' means delete or erase; the button cancels a running import, and the related dialog says 'annullare'.",
+   "was": "Cancella importazione",
+   "s": "Annulla importazione"
+  },
+  {
+   "id": "Common:NoWalletTransactionDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'wallet' is left in English; the interface uses 'portafoglio', and history is 'cronologia'.",
+   "was": "Quando inizierai a usare il wallet, lo storico dei pagamenti verrà mostrato qui.",
+   "s": "Quando inizierai a usare il portafoglio, la cronologia dei pagamenti verrà mostrata qui."
+  },
+  {
+   "id": "Common:ToppedUpWallet",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'wallet' is left in English; the interface uses 'portafoglio'.",
+   "was": "Hai ricaricato il tuo wallet con successo.",
+   "s": "Hai ricaricato il tuo portafoglio con successo."
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer role is 'pagatore' in all other strings, not 'pagante'.",
+   "was": "<1>Metodo di pagamento scollegato.</1> Per aggiungerne uno, contatta il pagante <2>{{email}}</2>",
+   "s": "<1>Metodo di pagamento scollegato.</1> Per aggiungerne uno, contatta il pagatore <2>{{email}}</2>"
+  },
+  {
+   "id": "Common:ShowVersionHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Version history is 'Cronologia delle versioni' elsewhere, not 'storico'.",
+   "was": "Visualizza lo storico delle versioni",
+   "s": "Visualizza la cronologia delle versioni"
+  },
+  {
+   "id": "Common:GracePeriodActivatedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'periodo di grazia' in the related banners, but 'periodo di tolleranza' here.",
+   "was": "Durante il periodo di tolleranza, gli amministratori non possono aggiungere nuovi utenti né creare nuove stanze, stanze crittografate o agenti IA. Dopo la data di scadenza del periodo di tolleranza, lo spazio di lavoro non sarà più disponibile fino a quando non verrà effettuato il pagamento.",
+   "s": "Durante il periodo di grazia, gli amministratori non possono aggiungere nuovi utenti né creare nuove stanze, stanze crittografate o agenti IA. Dopo la data di scadenza del periodo di grazia, lo spazio di lavoro non sarà più disponibile fino a quando non verrà effettuato il pagamento."
+  },
+  {
+   "id": "Common:GracePeriodActivatedInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'periodo di grazia' in the related banners, but 'periodo di tolleranza' here.",
+   "was": "Il periodo di tolleranza è valido <1>dal {{fromDate}} al {{byDate}}</1> (giorni rimanenti: {{delayDaysCount}}).",
+   "s": "Il periodo di grazia è valido <1>dal {{fromDate}} al {{byDate}}</1> (giorni rimanenti: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:ServiceManagementUnavailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'periodo di grazia' in the related banners, but 'periodo di tolleranza' here.",
+   "was": "La gestione dei componenti aggiuntivi non è disponibile durante il periodo di tolleranza e in questo periodo non verranno applicati addebiti per i componenti aggiuntivi. Per ripristinare la piena funzionalità, effettua l’upgrade al piano {{planName}}.",
+   "s": "La gestione dei componenti aggiuntivi non è disponibile durante il periodo di grazia e in questo periodo non verranno applicati addebiti per i componenti aggiuntivi. Per ripristinare la piena funzionalità, effettua l’upgrade al piano {{planName}}."
+  },
+  {
+   "id": "Common:Backup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This section title says 'Copia di sicurezza' while the rest of the interface says 'backup'.",
+   "was": "Copia di sicurezza",
+   "s": "Backup"
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'copie di sicurezza' is used for what the rest of the interface calls 'backup'.",
+   "was": "Copie di sicurezza aggiuntive {{currency}} per 1 copia. <1>Dettagli</1>.",
+   "s": "Backup aggiuntivi {{currency}} per 1 backup. <1>Dettagli</1>."
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'copie di sicurezza' is used for what the rest of the interface calls 'backup'.",
+   "was": "Copie di sicurezza aggiuntive {{currency}} per 1 copia. <1>Ricarica e attiva</1> le funzionalità di copia di sicurezza",
+   "s": "Backup aggiuntivi {{currency}} per 1 backup. <1>Ricarica e attiva</1> le funzionalità di backup"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'copie di sicurezza' is used for what the rest of the interface calls 'backup'.",
+   "was": "Stiamo ricaricando il tuo portafoglio e attivando le copie di sicurezza aggiuntive. Di solito richiede solo pochi secondi.",
+   "s": "Stiamo ricaricando il tuo portafoglio e attivando i backup aggiuntivi. Di solito richiede solo pochi secondi."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackStepActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'copie di sicurezza' is used for what the rest of the interface calls 'backup'.",
+   "was": "Attivazione delle copie di sicurezza aggiuntive",
+   "s": "Attivazione dei backup aggiuntivi"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'copie di sicurezza' is used for what the rest of the interface calls 'backup'.",
+   "was": "Copie di sicurezza aggiuntive attivate",
+   "s": "Backup aggiuntivi attivati"
+  },
+  {
+   "id": "Common:FreeBackupsPerMonthWithPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'copie di sicurezza' is used for what the rest of the interface calls 'backup'.",
+   "was": "Copie di sicurezza gratuite: {{value}}/{{maxValue}} per il mese corrente. Copie di sicurezza aggiuntive {{currency}} per 1 copia. <1>Dettagli</1>.",
+   "s": "Backup gratuiti: {{value}}/{{maxValue}} per il mese corrente. Backup aggiuntivi {{currency}} per 1 backup. <1>Dettagli</1>."
+  },
+  {
+   "id": "Common:Storage",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Archivio' is also the name of the Archive section, so used disk storage and the archive share one word.",
+   "was": "Archivio",
+   "s": "Archiviazione"
+  },
+  {
+   "id": "Common:StorageAndQuota",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Archivio' is the name of the Archive section; here it means used storage space.",
+   "was": "Archivio / Quota",
+   "s": "Archiviazione / Quota"
+  },
+  {
+   "id": "Common:AddFilesFromProduct",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'dall'archivio' reads as 'from the Archive section', while the files come from storage.",
+   "was": "Aggiungi file dall'archivio",
+   "s": "Aggiungi file dallo spazio di archiviazione"
+  },
+  {
+   "id": "EmptyView:UploadFromPortalTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'dall'archivio' reads as 'from the Archive section', while the files come from storage.",
+   "was": "Carica dall'archivio",
+   "s": "Carica dallo spazio di archiviazione"
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'archivio' names the Archive section; the connected third-party storage is 'spazio di archiviazione'.",
+   "was": "Crea una nuova cartella nell'archivio",
+   "s": "Crea una nuova cartella nello spazio di archiviazione"
+  },
+  {
+   "id": "Common:ReconnectStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'archivio' names the Archive section; the connected third-party storage is 'spazio di archiviazione'.",
+   "was": "Ricollega l'archivio",
+   "s": "Ricollega lo spazio di archiviazione"
+  },
+  {
+   "id": "Common:ThirdPartyStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One sentence says 'spazio di archiviazione' and the next leaves 'storage' in English for the same thing.",
+   "was": "Utilizza servizi di terze parti come spazio di archiviazione dati per questa stanza. Puoi creare una nuova cartella o selezionare quella esistente nello storage connesso.",
+   "s": "Utilizza servizi di terze parti come spazio di archiviazione dati per questa stanza. Puoi creare una nuova cartella o selezionare quella esistente nello spazio di archiviazione connesso."
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The referenced settings page is called 'Gestione dell'archiviazione', not 'gestione dello storage'.",
+   "was": "Per poter utilizzare questo attributo, abilita la quota utente nelle <0>Impostazioni di gestione dello storage</0>",
+   "s": "Per poter utilizzare questo attributo, abilita la quota utente nelle <0>Impostazioni di gestione dell'archiviazione</0>"
+  },
+  {
+   "id": "MainBar:TenantCustomQuotaDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The first letter of 'Impostazioni' is missing.",
+   "was": "Puoi rimuovere i file non necessari o modificare la quota nelle <1>mpostazioni di gestione dello spazio di archiviazione.</1>",
+   "s": "Puoi rimuovere i file non necessari o modificare la quota nelle <1>Impostazioni di gestione dello spazio di archiviazione.</1>"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeader",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'quota di archiviazione' everywhere else; 'memoria' suggests RAM.",
+   "was": "Quota di memoria personale superata",
+   "s": "Quota di archiviazione personale superata"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeaderForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'quota di archiviazione' everywhere else; 'memoria' suggests RAM.",
+   "was": "Quota di memoria per utente superata",
+   "s": "Quota di archiviazione per utente superata"
+  },
+  {
+   "id": "Common:Tags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label says 'Etichette' while all actions beside it say 'tag' (Aggiungi un tag, Nessun tag).",
+   "was": "Etichette",
+   "s": "Tag"
+  },
+  {
+   "id": "Common:TagAlreadyExists",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A tag is 'tag' in the create, edit and delete actions, but 'etichetta' in this message.",
+   "was": "L'etichetta \"{{tagName}}\" esiste già",
+   "s": "Il tag \"{{tagName}}\" esiste già"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceChangeNameAndTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tags are called 'tag' in the interface, not 'etichette'.",
+   "was": "Cambia nome ed etichette",
+   "s": "Cambia nome e tag"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceChangeNameAndTagsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tags are called 'tag' in the interface, not 'etichette'.",
+   "was": "Cambia il nome e le etichette dello spazio moduli corrente e mostra la modifica proposta prima di applicarla. Se queste informazioni non sono disponibili, chiedimi il nuovo nome e le etichette.",
+   "s": "Cambia il nome e i tag dello spazio moduli corrente e mostra la modifica proposta prima di applicarla. Se queste informazioni non sono disponibili, chiedimi il nuovo nome e i tag."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomChangeNameAndTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tags are called 'tag' in the interface, not 'etichette'.",
+   "was": "Cambia nome ed etichette",
+   "s": "Cambia nome e tag"
+  },
+  {
+   "id": "AiSuggestions:InsideRoomChangeNameAndTagsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tags are called 'tag' in the interface, not 'etichette'.",
+   "was": "Aggiorna il nome e le etichette della stanza corrente dopo aver mostrato i valori proposti. Se queste informazioni non sono disponibili, chiedimi il nuovo nome e le etichette.",
+   "s": "Aggiorna il nome e i tag della stanza corrente dopo aver mostrato i valori proposti. Se queste informazioni non sono disponibili, chiedimi il nuovo nome e i tag."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveFindARoomInTheArchivePrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tags are called 'tag' in the interface, not 'etichetta'.",
+   "was": "Trova le stanze archiviate che corrispondono a un nome, un'etichetta, un proprietario, un tipo o uno scopo. Se queste informazioni non sono disponibili, chiedimi il termine di ricerca ed eventuali filtri utili come proprietario, data, tipo o stato.",
+   "s": "Trova le stanze archiviate che corrispondono a un nome, un tag, un proprietario, un tipo o uno scopo. Se queste informazioni non sono disponibili, chiedimi il termine di ricerca ed eventuali filtri utili come proprietario, data, tipo o stato."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesFindAFavoriteRoomPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tags are called 'tag' in the interface, not 'etichetta'.",
+   "was": "Trova una stanza tra i miei preferiti. Chiedimi tutti i dettagli che ricordo, come il nome, un'etichetta, un partecipante o un file.",
+   "s": "Trova una stanza tra i miei preferiti. Chiedimi tutti i dettagli che ricordo, come il nome, un tag, un partecipante o un file."
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order; the plural strings correctly say 'Server MCP'.",
+   "was": "MCP server",
+   "s": "Server MCP"
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order; the feature is called 'Arbitro IA' elsewhere.",
+   "was": "IA Arbitro",
+   "s": "Arbitro IA"
+  },
+  {
+   "id": "Common:ArbiterOpenAiArbiter",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'AI Arbiter' is left in English; the feature is called 'Arbitro IA'.",
+   "was": "Apri AI Arbiter",
+   "s": "Apri Arbitro IA"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallBulletAI",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uses the English abbreviation 'AI' where the interface says 'IA'.",
+   "was": "Verdetto AI ponderato",
+   "s": "Verdetto IA ponderato"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallConfirmIntro",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uses the English abbreviation 'AI' where the interface says 'IA'.",
+   "was": "Poni la stessa domanda a più esperti AI e lascia che l'arbitro pesi le loro risposte — poi ottieni un unico verdetto ben argomentato. Configureremo tutto in un momento.",
+   "s": "Poni la stessa domanda a più esperti IA e lascia che l'arbitro pesi le loro risposte — poi ottieni un unico verdetto ben argomentato. Configureremo tutto in un momento."
+  },
+  {
+   "id": "Common:GenerateWithAI",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uses the English abbreviation 'AI' where the interface says 'IA'.",
+   "was": "Genera con AI",
+   "s": "Genera con l'IA"
+  },
+  {
+   "id": "Common:LibraryTemplateAboutText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'agenti AI' deviates from the settled term 'agenti IA'.",
+   "was": "Questo è un modello di modulo pronto all'uso che puoi utilizzare come punto di partenza per il tuo documento. Selezionalo, personalizza i campi in base alle tue esigenze, poi condividilo per la compilazione. I moduli completati vengono salvati in «I miei moduli», dove puoi esaminarli, scaricarli o elaborarli con agenti AI.",
+   "s": "Questo è un modello di modulo pronto all'uso che puoi utilizzare come punto di partenza per il tuo documento. Selezionalo, personalizza i campi in base alle tue esigenze, poi condividilo per la compilazione. I moduli completati vengono salvati in «I miei moduli», dove puoi esaminarli, scaricarli o elaborarli con agenti IA."
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same string uses both 'AI' and 'IA'.",
+   "was": "Stiamo analizzando ed elaborando questo file affinché possa essere utilizzato dall’AI come parte della base di conoscenza. Una volta completata la preparazione, il file sarà disponibile per la ricerca, i riepiloghi e altre funzionalità basate sull'IA.",
+   "s": "Stiamo analizzando ed elaborando questo file affinché possa essere utilizzato dall’IA come parte della base di conoscenza. Una volta completata la preparazione, il file sarà disponibile per la ricerca, i riepiloghi e altre funzionalità basate sull'IA."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Fornitore di IA', but 'provider IA' here.",
+   "was": "Connetti un provider IA nelle impostazioni dello spazio di lavoro per analizzare i dati dei moduli con \"Ask AI\", creare grafici e scoprire informazioni.",
+   "s": "Connetti un fornitore di IA nelle impostazioni dello spazio di lavoro per analizzare i dati dei moduli con \"Ask AI\", creare grafici e scoprire informazioni."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Fornitore di IA', but 'provider IA' here.",
+   "was": "Chiedi al <1>superamministratore</1> di collegare e abilitare un provider IA nelle impostazioni dello spazio di lavoro per analizzare i dati dei moduli con Ask AI, creare grafici e scoprire informazioni utili.",
+   "s": "Chiedi al <1>superamministratore</1> di collegare e abilitare un fornitore di IA nelle impostazioni dello spazio di lavoro per analizzare i dati dei moduli con \"Ask AI\", creare grafici e scoprire informazioni utili."
+  },
+  {
+   "id": "Metadata:AIBusy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Fornitore di IA', but 'provider IA' here.",
+   "was": "Il provider IA è occupato. Riprova tra un minuto.",
+   "s": "Il fornitore di IA è occupato. Riprova tra un minuto."
+  },
+  {
+   "id": "Common:CacheLifetimeDependsOnProvider",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The model provider is 'fornitore' in the other AI settings strings.",
+   "was": "La durata della cache dipende dal provider",
+   "s": "La durata della cache dipende dal fornitore"
+  },
+  {
+   "id": "Common:ProviderNotConnected",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before the subject is missing.",
+   "was": "Fornitore non è connesso al tuo account",
+   "s": "Il fornitore non è connesso al tuo account"
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyDisconnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired connection message says 'fornitore', this one 'provider'.",
+   "was": "Il provider è stato scollegato con successo",
+   "s": "Il fornitore è stato scollegato con successo"
+  },
+  {
+   "id": "Common:DeveloperTools",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings refer to this section as 'Strumenti per sviluppatori', so the menu item must have the same name.",
+   "was": "Strumenti di sviluppo",
+   "s": "Strumenti per sviluppatori"
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Developer Tools section is called 'Strumenti per sviluppatori' in the settings.",
+   "was": "Usa il Plugin SDK per aggiungere nuove funzionalità, collegare servizi di terze parti o migliorare l'esperienza esistente. Sfoglia i plugin di esempio qui sotto, con il codice sorgente disponibile su {{github}}. Vai a <1>SDK di Plugin</1> in Strumenti di sviluppo per attivarli nel tuo spazio di lavoro.",
+   "s": "Usa il Plugin SDK per aggiungere nuove funzionalità, collegare servizi di terze parti o migliorare l'esperienza esistente. Sfoglia i plugin di esempio qui sotto, con il codice sorgente disponibile su {{github}}. Vai a <1>SDK di Plugin</1> in Strumenti per sviluppatori per attivarli nel tuo spazio di lavoro."
+  },
+  {
+   "id": "Common:LogoutButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is 'Esci' in the profile; 'Disconnetti' is used for disconnecting services.",
+   "was": "Disconnetti",
+   "s": "Esci"
+  },
+  {
+   "id": "Common:DatabasePort",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Port' is left in English; the same label in the SMTP settings is 'Porta'.",
+   "was": "Port",
+   "s": "Porta"
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'sottomissioni' is a calque that means submissiveness; form submissions are 'invii'.",
+   "was": "Utenti che possono visualizzare e gestire le sottomissioni dei moduli.",
+   "s": "Utenti che possono visualizzare e gestire gli invii dei moduli."
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Sottomissioni' is a calque that means submissiveness; form submissions are 'invii'.",
+   "was": "Sottomissioni completate",
+   "s": "Invii completati"
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'invii' is masculine, so the article must be 'gli', not 'le'.",
+   "was": "La modifica metterà in pausa le invii e nasconderà il modulo ai compilatori.",
+   "s": "La modifica metterà in pausa gli invii e nasconderà il modulo ai compilatori."
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'invii' is masculine, so the article must be 'gli', not 'le'.",
+   "was": "Metti in pausa le invii per modificare?",
+   "s": "Mettere in pausa gli invii per modificare?"
+  },
+  {
+   "id": "CompletedForm:CompletedFormDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to fill the form in again instead of saying that it was completed and saved.",
+   "was": "Compilalo di nuovo",
+   "s": "Il tuo modulo è stato compilato e salvato"
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplaced",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "Questo file è stato crittografato per una chiave di crittografia che non hai più. La tua chiave attuale non può aprirlo.",
+   "s": "Questo file è stato crittografato per una chiave di cifratura che non hai più. La tua chiave attuale non può aprirlo."
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplacedHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "È stato crittografato per una chiave di crittografia che non hai più. La tua chiave attuale non può aprirlo.",
+   "s": "È stato crittografato per una chiave di cifratura che non hai più. La tua chiave attuale non può aprirlo."
+  },
+  {
+   "id": "Common:EncryptedFileUnlockToOpen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "Sblocca la tua chiave di crittografia per aprire questo file.",
+   "s": "Sblocca la tua chiave di cifratura per aprire questo file."
+  },
+  {
+   "id": "Common:EncryptionKeysReload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "Le chiavi di crittografia devono essere reinserite",
+   "s": "Le chiavi di cifratura devono essere reinserite"
+  },
+  {
+   "id": "Common:EncryptionLockedCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "Non è stato copiato né spostato nulla perché la tua chiave di crittografia è bloccata. Sbloccala e riprova.",
+   "s": "Non è stato copiato né spostato nulla perché la tua chiave di cifratura è bloccata. Sbloccala e riprova."
+  },
+  {
+   "id": "Common:EncryptionLockedUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "Il file non è stato caricato perché la tua chiave di crittografia è bloccata. Sbloccala e riprova.",
+   "s": "Il file non è stato caricato perché la tua chiave di cifratura è bloccata. Sbloccala e riprova."
+  },
+  {
+   "id": "Common:NoEncryptionKeyMarkHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "Questa persona non ha ancora configurato una chiave di crittografia. Non può essere invitata finché non ne crea una.",
+   "s": "Questa persona non ha ancora configurato una chiave di cifratura. Non può essere invitata finché non ne crea una."
+  },
+  {
+   "id": "Common:PrivateRoomReplacedKeyBarText_one",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "{{count}} file qui è stato crittografato per una chiave di crittografia che non hai più. La tua chiave attuale non può aprirlo.",
+   "s": "{{count}} file qui è stato crittografato per una chiave di cifratura che non hai più. La tua chiave attuale non può aprirlo."
+  },
+  {
+   "id": "Common:PrivateRoomReplacedKeyBarText_other",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "{{count}} file qui sono stati crittografati per una chiave di crittografia che non hai più. La tua chiave attuale non può aprirli.",
+   "s": "{{count}} file qui sono stati crittografati per una chiave di cifratura che non hai più. La tua chiave attuale non può aprirli."
+  },
+  {
+   "id": "Common:RecoveryKitHowText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings the text points to.",
+   "was": "Su qualsiasi dispositivo, apra le impostazioni delle chiavi di crittografia, scelga “{{action}}” e inserisca queste {{wordCount}} parole in ordine.",
+   "s": "Su qualsiasi dispositivo, apra le impostazioni delle chiavi di cifratura, scelga “{{action}}” e inserisca queste {{wordCount}} parole in ordine."
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "Chiavi di crittografia inutilizzate eliminate",
+   "s": "Chiavi di cifratura inutilizzate eliminate"
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The encryption key is 'chiave di cifratura' in the settings and most strings.",
+   "was": "Per il tuo account sono memorizzate altre {{count}} chiavi di crittografia non utilizzate. I file condivisi solo con esse non possono essere aperti.",
+   "s": "Per il tuo account sono memorizzate altre {{count}} chiavi di cifratura non utilizzate. I file condivisi solo con esse non possono essere aperti."
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An encrypted room is 'stanza crittografata' everywhere else, 'key wrap' is left in English, and 'proprio dispositivo' has no clear owner.",
+   "was": "Rimuovere questo utente dalla stanza cifrata? Il key wrap verrà rimosso da ogni file esistente, impedendo il download di nuove copie. Tuttavia, tutto ciò che è già stato decifrato sul proprio dispositivo potrebbe rimanere accessibile.",
+   "s": "Rimuovere questo utente dalla stanza crittografata? La sua chiave protetta verrà rimossa da ogni file esistente, impedendogli di scaricare nuove copie. Tuttavia, tutto ciò che ha già decifrato sul suo dispositivo potrebbe rimanergli accessibile."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of deleting the profile, while the dialog 'Disattiva account' only disables the account.",
+   "was": "Invia le istruzioni per l'eliminazione del profilo all'indirizzo email",
+   "s": "Invia le istruzioni per la disattivazione dell'account all'indirizzo email"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'delete your account', while the dialog 'Disattiva account' only disables it.",
+   "was": "Essendo un proprietario di questo spazio di lavoro, devi trasferire la proprietà a un altro utente prima di poter eliminare il tuo account. Scegli un nuovo proprietario per procedere.",
+   "s": "Essendo un proprietario di questo spazio di lavoro, devi trasferire la proprietà a un altro utente prima di poter disattivare il tuo account. Scegli un nuovo proprietario per procedere."
+  },
+  {
+   "id": "Common:Enable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired button is 'Disabilita' and most strings use 'abilitare', so this button should be 'Abilita'.",
+   "was": "Attiva",
+   "s": "Abilita"
+  },
+  {
+   "id": "PeopleTranslations:EnableUserButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button, and the dialog it belongs to is titled 'Abilita utente'.",
+   "was": "Attivare",
+   "s": "Abilita"
+  },
+  {
+   "id": "PeopleTranslations:DisableUserButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button, and the dialog it belongs to is titled 'Disabilita utente'.",
+   "was": "Disattivare",
+   "s": "Disabilita"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same option for agents, skill sets and knowledge bases says 'Disabilita la quota'.",
+   "was": "Disattiva la quota per questa stanza",
+   "s": "Disabilita la quota per questa stanza"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaFormSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same option for agents, skill sets and knowledge bases says 'Disabilita la quota'.",
+   "was": "Disattiva la quota per questo spazio",
+   "s": "Disabilita la quota per questo spazio"
+  },
+  {
+   "id": "Common:RoomDeleteSharedCustomPublic",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'eliminare' in the interface, including the button of this dialog, not 'cancellare'.",
+   "was": "Il link sarà cancellato in modo permanente. Non sarà possibile annullare questa azione.",
+   "s": "Il link verrà eliminato definitivamente. Non sarà possibile annullare questa azione."
+  },
+  {
+   "id": "Files:DeleteSharedCustomPublic",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'eliminare' in the interface, including the button of this dialog, not 'cancellare'.",
+   "was": "Il link sarà cancellato in modo permanente. Non sarà possibile annullare questa azione.",
+   "s": "Il link verrà eliminato definitivamente. Non sarà possibile annullare questa azione."
+  },
+  {
+   "id": "Common:SuccessDeleteThirdParty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'eliminare' in the interface, not 'cancellare'.",
+   "was": "Il servizio di terze parti {{service}} è stato cancellato",
+   "s": "Il servizio di terze parti {{service}} è stato eliminato"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'eliminare' in the interface and in the same text for users, not 'cancellare'.",
+   "was": "Se necessario, è possibile cancellare o abilitare in seguito gli ospiti disabilitati.",
+   "s": "Se necessario, è possibile eliminare o abilitare in seguito gli ospiti disabilitati."
+  },
+  {
+   "id": "DeleteProfileEverDialog:SuccessfullyDeleteUserInfoMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'eliminare' in the interface, including the title of this dialog, not 'cancellare'.",
+   "was": "L'utente è stato cancellato con successo",
+   "s": "L'utente è stato eliminato con successo"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'eliminare' in the interface, and 'Il vostro' breaks the 'tu' form used in the sibling text.",
+   "was": "Una volta revocato il consenso all'uso dei dati di autenticazione di {{organizationName}} {{productName}} nel servizio {{name}}, {{organizationName}} {{productName}} smetterà automaticamente di accedere a {{name}}. Il vostro account in {{name}} non verrà cancellato.",
+   "s": "Una volta revocato il consenso all'uso dei dati di autenticazione di {{organizationName}} {{productName}} nel servizio {{name}}, {{organizationName}} {{productName}} smetterà automaticamente di accedere a {{name}}. Il tuo account in {{name}} non verrà eliminato."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'smetterà di registrare' means 'stop recording' instead of 'stop logging in', the auth data is lost, and delete is 'eliminare' in the interface.",
+   "was": "Una volta revocato il consenso all'uso del {{organizationName}} {{productName}} nei servizi, {{organizationName}} {{productName}} smetterà automaticamente di registrare. I tuoi account non verranno cancellati.",
+   "s": "Una volta revocato il consenso all'uso dei dati di autenticazione di {{organizationName}} {{productName}} nei servizi, {{organizationName}} {{productName}} smetterà automaticamente di effettuare l'accesso. I tuoi account non verranno eliminati."
+  },
+  {
+   "id": "Profile:AutoDeleteTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'eliminare' in the interface, not 'cancellare'.",
+   "was": "Tutte le sessioni più vecchie di 60 giorni verranno cancellate automaticamente.",
+   "s": "Tutte le sessioni più vecchie di 60 giorni verranno eliminate automaticamente."
+  },
+  {
+   "id": "Settings:DeactivateOrDeleteSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action is called 'Elimina lo spazio di lavoro' elsewhere, not 'cancella'.",
+   "was": "Disattiva o cancella lo spazio di lavoro.",
+   "s": "Disattiva o elimina lo spazio di lavoro."
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Reads as a command to cancel the button text; it is the label of the field for the text of the Cancel button.",
+   "was": "Annulla il testo del pulsante",
+   "s": "Testo del pulsante Annulla"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Reads as a command to select the button text; it is the label of the field for the text of the Select button.",
+   "was": "Selezionare Testo del pulsante",
+   "s": "Testo del pulsante Seleziona"
+  },
+  {
+   "id": "Common:Copy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Copia qui, Sposta, Elimina).",
+   "was": "Copiare",
+   "s": "Copia"
+  },
+  {
+   "id": "Common:Restore",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Ripristina tutto).",
+   "was": "Ripristinare",
+   "s": "Ripristina"
+  },
+  {
+   "id": "Common:RestoreHere",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the sibling buttons say 'Copia qui' and 'Sposta qui'.",
+   "was": "Ripristinare qui",
+   "s": "Ripristina qui"
+  },
+  {
+   "id": "Settings:RestoreToDefault",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that performs an action; a verb is needed.",
+   "was": "Ripristino delle impostazioni predefinite",
+   "s": "Ripristina impostazioni predefinite"
+  },
+  {
+   "id": "Common:DownloadAs",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive in a menu where the neighbouring items use the imperative (Scarica).",
+   "was": "Scaricare come",
+   "s": "Scarica come"
+  },
+  {
+   "id": "Common:DownloadCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Scarica).",
+   "was": "Scaricare la copia",
+   "s": "Scarica la copia"
+  },
+  {
+   "id": "Common:DownloadApps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Scarica).",
+   "was": "Scaricare applicazioni",
+   "s": "Scarica applicazioni"
+  },
+  {
+   "id": "Common:OwnerChange",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the sibling action is 'Cambia proprietario della base di conoscenza'.",
+   "was": "Cambiare proprietario",
+   "s": "Cambia proprietario"
+  },
+  {
+   "id": "Common:RemoveFromList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Rimuovi).",
+   "was": "Rimuovere dalla lista",
+   "s": "Rimuovi dalla lista"
+  },
+  {
+   "id": "Common:MarkRead",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative.",
+   "was": "Segnare come letto",
+   "s": "Segna come letto"
+  },
+  {
+   "id": "Common:ReactivateLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on an action; the sibling link actions use the imperative (Copia il link, Revoca il link).",
+   "was": "Riattivare link",
+   "s": "Riattiva il link"
+  },
+  {
+   "id": "Common:SelectFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative.",
+   "was": "Selezionare file",
+   "s": "Seleziona file"
+  },
+  {
+   "id": "Common:DeleteForeverButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Elimina).",
+   "was": "Eliminare per sempre",
+   "s": "Elimina per sempre"
+  },
+  {
+   "id": "Common:UseTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Usa nella chat).",
+   "was": "Utilizzare questo modello",
+   "s": "Usa questo modello"
+  },
+  {
+   "id": "Common:WelcomeStartUsing",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative.",
+   "was": "Iniziare a utilizzare",
+   "s": "Inizia a utilizzare"
+  },
+  {
+   "id": "Common:SignInWithApple",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the main sign-in button says 'Accedi'.",
+   "was": "Accedere con Apple",
+   "s": "Accedi con Apple"
+  },
+  {
+   "id": "Common:SignInWithFacebook",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the main sign-in button says 'Accedi'.",
+   "was": "Accedere con Facebook",
+   "s": "Accedi con Facebook"
+  },
+  {
+   "id": "Common:SignInWithGoogle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the main sign-in button says 'Accedi'.",
+   "was": "Accedere con Google",
+   "s": "Accedi con Google"
+  },
+  {
+   "id": "Common:SignInWithLinkedIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the main sign-in button says 'Accedi'.",
+   "was": "Accedere con LinkedIn",
+   "s": "Accedi con LinkedIn"
+  },
+  {
+   "id": "Common:SignInWithMicrosoft",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the main sign-in button says 'Accedi'.",
+   "was": "Accedere con Microsoft",
+   "s": "Accedi con Microsoft"
+  },
+  {
+   "id": "Common:SignInWithNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the main sign-in button says 'Accedi'.",
+   "was": "Accedere con Nextcloud",
+   "s": "Accedi con Nextcloud"
+  },
+  {
+   "id": "Common:SignInWithSso",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the main sign-in button says 'Accedi'.",
+   "was": "Accedere con SSO",
+   "s": "Accedi con SSO"
+  },
+  {
+   "id": "Common:SignInWithTwitter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the main sign-in button says 'Accedi'.",
+   "was": "Accedere con X",
+   "s": "Accedi con X"
+  },
+  {
+   "id": "Common:SignInWithWechat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the main sign-in button says 'Accedi'.",
+   "was": "Accedere con WeChat",
+   "s": "Accedi con WeChat"
+  },
+  {
+   "id": "Common:SignInWithZoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the main sign-in button says 'Accedi'.",
+   "was": "Accedere con Zoom",
+   "s": "Accedi con Zoom"
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive on a button and a singular 'nuovo' without a noun, although it requests new backup codes.",
+   "was": "Richiedere nuovo",
+   "s": "Richiedi nuovi codici"
+  },
+  {
+   "id": "Profile:ShowBackupCodes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Mostra).",
+   "was": "Mostrare codici di backup",
+   "s": "Mostra codici di backup"
+  },
+  {
+   "id": "OAuth:Revoke",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Revoca il link).",
+   "was": "Revocare",
+   "s": "Revoca"
+  },
+  {
+   "id": "OAuth:RevokeConsent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Revoca il link).",
+   "was": "Revocare consenso",
+   "s": "Revoca consenso"
+  },
+  {
+   "id": "PeopleTranslations:EmailChangeButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the dialog it opens is titled 'Modifica email'.",
+   "was": "Cambiare email",
+   "s": "Modifica email"
+  },
+  {
+   "id": "PeopleTranslations:PasswordChangeButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the dialog it opens is titled 'Modifica la password'.",
+   "was": "Cambiare password",
+   "s": "Modifica password"
+  },
+  {
+   "id": "PeopleTranslations:RemoveData",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Elimina).",
+   "was": "Eliminare i dati personali",
+   "s": "Elimina i dati personali"
+  },
+  {
+   "id": "PeopleTranslations:SendInviteAgain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on an action; other actions use the imperative (Invita di nuovo).",
+   "was": "Inviare l'invito ancora una volta",
+   "s": "Invia di nuovo l'invito"
+  },
+  {
+   "id": "Translations:ThirdPartyInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Modifica).",
+   "was": "Cambiare le informazioni di terze parti",
+   "s": "Modifica le informazioni di terze parti"
+  },
+  {
+   "id": "UploadPanel:HideInput",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on an action; the same English 'Hide' is 'Nascondi' elsewhere.",
+   "was": "Nascondere",
+   "s": "Nascondi"
+  },
+  {
+   "id": "Webhooks:Generate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; the same English 'Generate' is 'Genera' elsewhere.",
+   "was": "Generare",
+   "s": "Genera"
+  },
+  {
+   "id": "Confirm:GetCode",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative.",
+   "was": "Ottenere il codice",
+   "s": "Ottieni il codice"
+  },
+  {
+   "id": "Confirm:SetAppButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative (Collega).",
+   "was": "Collegare l'app",
+   "s": "Collega l'app"
+  },
+  {
+   "id": "Management:EncryptStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative.",
+   "was": "Crittografare l’archivio",
+   "s": "Crittografa l’archivio"
+  },
+  {
+   "id": "Management:DecryptStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive on a button; other buttons use the imperative.",
+   "was": "Decrittare l’archivio",
+   "s": "Decritta l’archivio"
+  },
+  {
+   "id": "Management:EncryptData",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'a risposto' is a typo for 'a riposo' (at rest).",
+   "was": "Crittografare i dati a risposto",
+   "s": "Crittografare i dati a riposo"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectItem",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Mixes an infinitive with an imperative in one phrase.",
+   "was": "Selezionare o deseleziona elemento",
+   "s": "Selezionare o deselezionare elemento"
+  },
+  {
+   "id": "Settings:WithoutEmailHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says there are no users to import, while the English says there are no users without emails.",
+   "was": "Non hai utenti da importare. Ti preghiamo di procedere al passaggio successivo.",
+   "s": "Non hai utenti senza email. Procedi al passaggio successivo."
+  },
+  {
+   "id": "Confirm:EnterEmailHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same prompt is 'Inserisci l'email' elsewhere; 'la mail' is colloquial.",
+   "was": "Inserisci la mail",
+   "s": "Inserisci l'email"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'API' was mistranslated as 'apice' (apex), which makes the sentence meaningless.",
+   "was": "Usa OAuth 2.0 per accedere all'apice di {{productName}} di {{organizationName}} per l'autorizzazione e altre azioni come l'accesso ai file, ecc. Qui puoi registrare una nuova applicazione, gestire le tue applicazioni create nella lista, disabilitarle e abilitarle.",
+   "s": "Usa OAuth 2.0 per autorizzare l'accesso all'API di {{organizationName}} {{productName}} ed eseguire azioni come l'accesso ai file. Registra qui nuove applicazioni e gestiscile, abilitale o disabilitale dall'elenco."
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The page name 'Services' is left in English; the page is called 'Servizi' elsewhere.",
+   "was": "Servizio IA integrato, abilitato sulla pagina <1>Services</1>",
+   "s": "Servizio IA integrato, abilitato nella pagina <1>Servizi</1>"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento', and the article before 'spazio di lavoro' is missing.",
+   "was": "Scegli se vuoi visualizzare collegamenti a risorse aggiuntive nel menu di spazio di lavoro.",
+   "s": "Scegli se vuoi visualizzare i link a risorse aggiuntive nel menu dello spazio di lavoro."
+  },
+  {
+   "id": "Common:AdditionalResourcesSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Configura la visualizzazione dei collegamenti a risorse utili per i tuoi utenti.",
+   "s": "Configura la visualizzazione dei link a risorse utili per i tuoi utenti."
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Se si eliminano elementi dall'elenco, i relativi file verranno eliminati. Questa azione non può essere annullata. Per eliminare tutti i file, utilizzare il collegamento:",
+   "s": "Se si eliminano elementi dall'elenco, i relativi file verranno eliminati. Questa azione non può essere annullata. Per eliminare tutti i file, utilizzare il link:"
+  },
+  {
+   "id": "Common:ExpiredLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Collegamento scaduto",
+   "s": "Link scaduto"
+  },
+  {
+   "id": "Common:ExternalLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Collegamento esterno",
+   "s": "Link esterno"
+  },
+  {
+   "id": "Common:ExternalLinksDisabledByAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "I collegamenti esterni sono disabilitati dall'amministratore.",
+   "s": "I link esterni sono disabilitati dall'amministratore."
+  },
+  {
+   "id": "Common:ExternalLinksDisabledForGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Gli ospiti non possono accedere a questa stanza perché i collegamenti esterni sono disabilitati dall'amministratore.",
+   "s": "Gli ospiti non possono accedere a questa stanza perché i link esterni sono disabilitati dall'amministratore."
+  },
+  {
+   "id": "Common:LimitTimeBlockFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface and in the parallel text for public rooms, not 'collegamento'.",
+   "was": "In uno spazio di compilazione dei moduli, il collegamento principale è valido per un periodo di tempo illimitato.",
+   "s": "In uno spazio di compilazione dei moduli, il link principale è valido per un periodo di tempo illimitato."
+  },
+  {
+   "id": "Common:LimitTimeBlockPublicRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same string calls a link both 'link' and 'collegamento'.",
+   "was": "In una stanza pubblica, il link principale è valido per un periodo di tempo illimitato. Puoi creare collegamenti aggiuntivi con un limite di tempo.",
+   "s": "In una stanza pubblica, il link principale è valido per un periodo di tempo illimitato. Puoi creare link aggiuntivi con un limite di tempo."
+  },
+  {
+   "id": "Common:LinkBlockedByAdminWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Questo collegamento è bloccato dall'amministratore e non funzionerà per gli utenti esterni",
+   "s": "Questo link è bloccato dall'amministratore e non funzionerà per gli utenti esterni"
+  },
+  {
+   "id": "Common:LinkCopySuccessWithCustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Il collegamento al file con il <strong>Filtro personalizzato</strong> abilitato è stato copiato correttamente negli appunti.",
+   "s": "Il link al file con il <strong>Filtro personalizzato</strong> abilitato è stato copiato correttamente negli appunti."
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToastDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Regola il limite nelle impostazioni o crea un nuovo collegamento per abilitare le nuove registrazioni utente.",
+   "s": "Regola il limite nelle impostazioni o crea un nuovo link per abilitare le nuove registrazioni utente."
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "<1>Metodo di pagamento scollegato.</1> Per aggiungerne uno, segui questo collegamento. <2>Aggiungi metodo di pagamento</2>",
+   "s": "<1>Metodo di pagamento scollegato.</1> Per aggiungerne uno, segui questo link. <2>Aggiungi metodo di pagamento</2>"
+  },
+  {
+   "id": "Common:PrivateLinkCarriesKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "L'indirizzo del collegamento contiene la chiave dei suoi file: chiunque abbia l'indirizzo completo, e la password se il collegamento ne ha una, può aprirli. La chiave non viene inviata al server.",
+   "s": "L'indirizzo del link contiene la chiave dei suoi file: chiunque abbia l'indirizzo completo, e la password se il link ne ha una, può aprirli. La chiave non viene inviata al server."
+  },
+  {
+   "id": "Common:PrivateLinkFileNotReady",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Questo file non è ancora disponibile tramite il collegamento. Riprova più tardi.",
+   "s": "Questo file non è ancora disponibile tramite il link. Riprova più tardi."
+  },
+  {
+   "id": "Common:PrivateLinkIncompleteHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Il collegamento è stato copiato in modo incompleto",
+   "s": "Il link è stato copiato in modo incompleto"
+  },
+  {
+   "id": "Common:PrivateLinkNeedsEndDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Un collegamento senza password deve avere una data di scadenza.",
+   "s": "Un link senza password deve avere una data di scadenza."
+  },
+  {
+   "id": "Common:PrivateLinkOpenWholeHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Apri questo file tramite il suo collegamento",
+   "s": "Apri questo file tramite il suo link"
+  },
+  {
+   "id": "Common:PrivateLinkOpenWholeHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Questo file è stato condiviso con te tramite un collegamento. Apri l'intero indirizzo del collegamento ricevuto, compresa la parte dopo #.",
+   "s": "Questo file è stato condiviso con te tramite un link. Apri l'intero indirizzo del link ricevuto, compresa la parte dopo #."
+  },
+  {
+   "id": "Common:PrivateLinkPasswordFixed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "La password di un collegamento viene impostata alla sua creazione e non può essere mostrata né modificata. Per usare un'altra password, crea un nuovo collegamento.",
+   "s": "La password di un link viene impostata alla sua creazione e non può essere mostrata né modificata. Per usare un'altra password, crea un nuovo link."
+  },
+  {
+   "id": "Common:PrivateLinkRevokeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Il collegamento smetterà di funzionare. Tutto ciò che è già stato aperto o scaricato tramite esso resta a chi lo ha aperto.",
+   "s": "Il link smetterà di funzionare. Tutto ciò che è già stato aperto o scaricato tramite esso resta a chi lo ha aperto."
+  },
+  {
+   "id": "Common:PrivateLinkSignInHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Questo collegamento è riservato agli utenti di {{productName}}",
+   "s": "Questo link è riservato agli utenti di {{productName}}"
+  },
+  {
+   "id": "Common:PrivateLinkSignInHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Accedi, quindi apri di nuovo il collegamento.",
+   "s": "Accedi, quindi apri di nuovo il link."
+  },
+  {
+   "id": "Common:PrivateLinkWrongPasswordOrAddress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "La password è errata oppure il collegamento è stato copiato in modo incompleto. Controlla la password e l'intero indirizzo, compresa la parte dopo #.",
+   "s": "La password è errata oppure il link è stato copiato in modo incompleto. Controlla la password e l'intero indirizzo, compresa la parte dopo #."
+  },
+  {
+   "id": "Common:RestoreBackupResetInfoWarningText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Tutte le password attuali verranno reimpostate e gli utenti riceveranno un'e-mail con un collegamento per ripristinare l'accesso.",
+   "s": "Tutte le password attuali verranno reimpostate e gli utenti riceveranno un'e-mail con un link per ripristinare l'accesso."
+  },
+  {
+   "id": "Common:RoomMembersAvailableViaExternalLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Stanza disponibile tramite collegamento esterno",
+   "s": "Stanza disponibile tramite link esterno"
+  },
+  {
+   "id": "Common:RoomMembersAvailableViaSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Spazio disponibile tramite collegamento condiviso",
+   "s": "Spazio disponibile tramite link condiviso"
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionCustomRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "I collegamenti a tutti i file della stanza verranno eliminati. I collegamenti precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili.",
+   "s": "I link a tutti i file della stanza verranno eliminati. I link precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "I collegamenti a tutti i moduli dello spazio verranno rigenerati. I collegamenti precedenti ai moduli dello spazio e ai moduli incorporati non saranno più disponibili.",
+   "s": "I link a tutti i moduli dello spazio verranno rigenerati. I link precedenti ai moduli dello spazio e ai moduli incorporati non saranno più disponibili."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionPublicRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "I collegamenti a tutti i file della stanza verranno rigenerati. I collegamenti precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili.",
+   "s": "I link a tutti i file della stanza verranno rigenerati. I link precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili."
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'shared links' became 'external links', and the same string calls a link both 'link' and 'collegamento'.",
+   "was": "Tutti i link esterni in questa stanza diventeranno attivi e i suoi contenuti saranno disponibili a chiunque abbia il collegamento. Vuoi ripristinare la stanza?",
+   "s": "Tutti i link condivisi in questa stanza diventeranno attivi e i suoi contenuti saranno disponibili a chiunque abbia il link. Vuoi ripristinare la stanza?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'shared links' became 'external links'.",
+   "was": "Tutti i link esterni nelle stanze ripristinate diventeranno attivi e i loro contenuti saranno disponibili a chiunque abbia i link alle stanze. Vuoi ripristinare le stanze?",
+   "s": "Tutti i link condivisi nelle stanze ripristinate diventeranno attivi e i loro contenuti saranno disponibili a chiunque abbia i link alle stanze. Vuoi ripristinare le stanze?"
+  },
+  {
+   "id": "Files:LinkForPortalUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Collegamento per gli utenti dello spazio di lavoro",
+   "s": "Link per gli utenti dello spazio di lavoro"
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "I collegamenti a tutti i file della stanza verranno eliminati. I collegamenti precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili.",
+   "s": "I link a tutti i file della stanza verranno eliminati. I link precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "I collegamenti a tutti i moduli dello spazio verranno rigenerati. I collegamenti precedenti ai moduli dello spazio e ai moduli incorporati non saranno più disponibili.",
+   "s": "I link a tutti i moduli dello spazio verranno rigenerati. I link precedenti ai moduli dello spazio e ai moduli incorporati non saranno più disponibili."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionPublicRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "I collegamenti a tutti i file della stanza verranno rigenerati. I collegamenti precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili.",
+   "s": "I link a tutti i file della stanza verranno rigenerati. I link precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili."
+  },
+  {
+   "id": "Files:RoomAvailableViaExternalLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Stanza disponibile tramite collegamento esterno",
+   "s": "Stanza disponibile tramite link esterno"
+  },
+  {
+   "id": "Files:RoomAvailableViaSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Spazio disponibile tramite collegamento condiviso",
+   "s": "Spazio disponibile tramite link condiviso"
+  },
+  {
+   "id": "FilesTour:TourShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Passate il mouse su un file o una cartella per vedere le azioni rapide. Usate Condividi per scegliere chi può accedervi e cosa può fare, oppure create un collegamento esterno quando la condivisione esterna è disponibile.",
+   "s": "Passate il mouse su un file o una cartella per vedere le azioni rapide. Usate Condividi per scegliere chi può accedervi e cosa può fare, oppure create un link esterno quando la condivisione esterna è disponibile."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateBuildStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Crea flussi di lavoro che creano stanze, caricano file e condividono collegamenti automaticamente.",
+   "s": "Crea flussi di lavoro che creano stanze, caricano file e condividono link automaticamente."
+  },
+  {
+   "id": "MainBar:ConfirmEmailDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same string calls the activation link both 'collegamento' and 'link'.",
+   "was": "Utilizza il collegamento fornito nell’e-mail di attivazione. Non hai ricevuto un’e-mail con il link di attivazione?",
+   "s": "Utilizza il link fornito nell’e-mail di attivazione. Non hai ricevuto un’e-mail con il link di attivazione?"
+  },
+  {
+   "id": "Settings:PrivateRoomLinks",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Collegamenti esterni delle stanze crittografate",
+   "s": "Link esterni delle stanze crittografate"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Indirizzo email non valido o collegamento scaduto",
+   "s": "Indirizzo email non valido o link scaduto"
+  },
+  {
+   "id": "login/Errors:ErrorExpiredActivationLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Il collegamento è scaduto",
+   "s": "Il link è scaduto"
+  },
+  {
+   "id": "login/Errors:ErrorInvalidActivationLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link is 'link' in most of the interface, not 'collegamento'.",
+   "was": "Collegamento di attivazione non valido",
+   "s": "Link di attivazione non valido"
+  }
+ ]
+}

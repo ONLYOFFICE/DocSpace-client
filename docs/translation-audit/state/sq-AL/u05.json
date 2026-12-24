@@ -1,0 +1,2520 @@
+{
+ "lang": "sq-AL",
+ "unit": "u05",
+ "at": "2026-12-24T16:07:46.620Z",
+ "hashes": "5a8bcef718d7096667963cfe38e7a0ccf9816d23d1e3decb92cb7dd20acae209c2fb879fa083430c511b34395923ceca9e8d98a2965b94b2467850c8738c43dfac1751d6ed18496f2db23577202ea720457e3c54269e466d67cbb58409b1332c90219cd0975cf724ba165fdd01212d7d028e070d3f0f662d9d2c4c2d707fb0dd9c85540ed1c11172868021f7d86908ae374f83e49317b069ebbbdc7cbf69ca4366f1e1c53c99aa47e791e002b5c3066a15079a89a01bbb634611706f798adef091ee600015207061621e8d14a22850d5048a5e8c88c84378fd183fc3cddaec869e096693f3a9f38ada0f96cc467f3b8e456811b4d7365c8c72f4600f56e70ddb742da66039b39e41c7b5b366c76e7c03f7407965a479df92d5b1d8ad35e3d87eed7fc8086dd9b9843001530e528f8c7bd6080a7054ae94963a7e0e566f7cffa96449b5570637846c9a0005be4164b8a1b33ab09be30a39bf8713d12fe73d462ce9176fc66895cfcefede27c2c074a9513e37208d3cd70c98d5d7ecc5b8e462da8096407e4f29102b20cc83e0f3a326838cf1bd42870b61941ada140cd8eacb05ff9a97523cd9dc896c6d81335252652166365e91781a4fbf566bcff5f4089edb1092cd031a76be5d7d58a917f3f027b5269ee3aca715f461fa87b05f45e2235162e12837d828f480bc79b98d0bbb62932c1e03f18a5d456b88fe9bcf09fb67a16c7e340ed48b4904d0602ba61238b34d799455e6ba062c95d502f938d645864ea33fae594a1d91cef5a220c67731150606d0272a48524eb773662b59dabc3ab18c595a0569b9bae4c757d441061018d8fe7824ff6ccc4ec4e60968809d5164cd1819723b3f8ddaff3a6067d74685a68b12cdbb7d7bc28a6040fbe339340d2600e9a45edc5580a5e4547c7e61d2790e1aa38252d1e73be87cbf613a60293617011cc1e775c259d079c32f6d7719c1d7cd87ab6880bc277c6d9cf26965f01b72f05809fdaf0bbc843f09373c43f0ad3163abd5df32f514893fe7d98fe904add1aeb0b933e55d661807d248c18384f652e057a0d7d6987cbf1c59dd5c6368bc5fdfa0a9fef2aef26ab8d0cafc95e0c3a62c08a684fa961a1087e03947e8a0292dd65a0524e8b754f264b89cb3d2ffbe5472c936f7963e911a6ee3190083e06e2971f0aeae6a758b80ccb14738cf8d948f22e37c697f01989b2a91d4d9348d83421cac5f81b26f9cb024017d72e995e8b060741330112c810ea7043968e7ee5631d48e6d1c5b14daad8741df1acf8ed1f6a7df9170bdb06e8fa0204e6d15d6beb7b3edef60cb3943189bcba9724f5d8ee316369ec472323c9eeeb958af0416d309df5327135dbd3565aa038ad25170c79470dae2fcdf65d3f4229e0398324a9821ee83e6f8822d9cbb3bbda100fc798a119dd4369bf7f977a0d06dc4fd5b05d5020df3f78e3fe09edbea2ab0dbaa21a3a627059e147a212928e3dcc7475ca5250083b04554367ed3fdaa9aa34e0c7f68e0181aedc1b92758c3d87c185613f4d3be714a2acf2d3431e26139c16a563a38af14999628520d1890490c42367978c8b2363e82dcc12b25ca9447b2944f4bcbc126a312e38b383133ad9c6572201399202d3c95f86922c95d767b78e2e58c7206a96514f38293abcfb58ae5dd97afde09edfc96cd1a70333aa958683424f875e1bf9ae776fbadac5984faee4fa49d107db548c8eb9e899f13c94d68fb72166f9fa22127c32bb4c7c40a1bb8c40d73b8fc0764845298d32150acf0d6324f7f5f48526c97585d1617f249d177086176030d4700dbf3263ea307afd496cc9d3667b89942a5e3990fe435f7cbff8f5a5386522764739d84a239d6c8bcc443ab87ca545d4c2b80718bc258f646efaa60678db8b712b83cc3241c437a3839220950cc16c3ad45738536dcb90772a4af05afcdbef678a8bd02d3faae0be62fb27a2049c10f1f7c60ef5c44a49be01a68a45f95376fa8486d2714d0fb09b2e6b80d731750a4c25c796ebc7939eaa0d20101390a1a6682d896c9657884b202019cfcd813a1d0d3345ec50b626c2a06678a731ff5c293ee256e0f3872dcee61f73af83b11d63b777e7bc39dff0d01030fe954cbd6f65d7e3cd8875d82db3436e3d2584d59b26f6f97c64ca3787b56a2ad9cca9c3b61532cd35be02b56747422cde0fbacecf7b0c734010808e17cdfa194456b0e14c09b94e36174eef43434ea199a4db66a378409bdb2191d9685609dd3cfc1917e64d591ab1d5b8bfc073c2f1ca89f06863812a91f238913927443d010e40263acc6735ebf3d141fc50362c93193e126215eedeb1c7166cdcbf5ae160755b0ac8a770844706eb47f176457d77907c283d72077cc7613d6b720d053528646abb41ecb671bbdc9fd1b90a4d94aaba6d83c60170b08f95f0993d4863c17a2c66637ed1cbaeaa096daf6776f2ef8de7581e6e56f49ed2f2a83c6762d5535642393d05ff2bfabb249f5bcbe91189b422d95d166e078ea075cd1edd2f79112c7ab263033e8509e6f32913d810cd55ed8661777a17d1c04fd22eb9a12bfe34ed763be0aa0c7cafd0ce432d29a3f19f573f590f8bd5d7e63a3c7e64391",
+ "findings": [
+  {
+   "id": "DocsConnect:UserActivitySubtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Unique\" describes the users (unique users), but the translation says the activity is unique.",
+   "was": "Ndiqni aktivitetin unik të përdoruesve",
+   "s": "Ndiqni aktivitetin e përdoruesve unikë"
+  },
+  {
+   "id": "DocsConnect:UserAdjustmentLabel",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Rregullim përdoruesish\" reads as fixing users; the label is a change of the user count.",
+   "was": "Rregullim përdoruesish",
+   "s": "Ndryshimi i numrit të përdoruesve"
+  },
+  {
+   "id": "Editor:ImageFileType",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Definite form, while the sibling file type \"dokumente\" is indefinite in the same dialog title.",
+   "was": "imazhet",
+   "s": "imazhe"
+  },
+  {
+   "id": "EmptyView:CreateNewFileTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"skedarë\" is plural after the singular article \"një\".",
+   "was": "Krijoni një skedarë të ri",
+   "s": "Krijoni një skedar të ri"
+  },
+  {
+   "id": "EmptyView:CreatePresentationDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Definite noun with an indefinite adjective: \"slajdet mahnitëse\".",
+   "was": "Impresiononi audiencën tuaj me slajdet mahnitëse.",
+   "s": "Impresiononi audiencën tuaj me slajde mahnitëse."
+  },
+  {
+   "id": "EmptyView:CreateSpreadsheetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Kryni\" is a wrong verb form of \"kryej\", and the noun should be indefinite.",
+   "was": "Kryni llogaritjet e sakta me përpjekje minimale.",
+   "s": "Kryeni llogaritje të sakta me përpjekje minimale."
+  },
+  {
+   "id": "EmptyView:CustomRoomEmptyTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"the customization room\"; the room type is \"Dhomë e personalizuar\".",
+   "was": "Mirë se vini në dhomën e personalizimit",
+   "s": "Mirë se vini në dhomën e personalizuar"
+  },
+  {
+   "id": "EmptyView:EmptyGroupAddedUserOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The head of a group is \"Shefi i grupit\" elsewhere; \"kreu\" is also used for a page header.",
+   "was": "Shtoni anëtarët e grupit dhe caktoni kreun",
+   "s": "Shtoni anëtarët e grupit dhe caktoni shefin"
+  },
+  {
+   "id": "Files:AddAdminByNameOrEmail",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A field placeholder must not end with a full stop, and the definite \"administratorin\" implies one known admin.",
+   "was": "Shtoni administratorin sipas emrit ose adresës së emailit.",
+   "s": "Shtoni administrator sipas emrit ose emailit"
+  },
+  {
+   "id": "Files:AllLinksAreDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"lidhjet\" is feminine and needs \"të gjitha\".",
+   "was": "Të gjithë lidhjet janë çaktivizuar",
+   "s": "Të gjitha lidhjet janë çaktivizuar"
+  },
+  {
+   "id": "Files:DeletingPermanently",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"përcakët\" is not a word.",
+   "was": "Fshirja përcakët",
+   "s": "Duke fshirë përgjithmonë"
+  },
+  {
+   "id": "Files:Duplicating",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"shumëzuar\" means multiplying; the action is \"Duplikim\".",
+   "was": "Duke shumëzuar",
+   "s": "Duke duplikuar"
+  },
+  {
+   "id": "Files:EditTemplate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object needs the definite accusative, as in \"Fshini modelin\".",
+   "was": "Redakto model",
+   "s": "Redaktoni modelin"
+  },
+  {
+   "id": "Files:EmptyFormSubFolderProgressDescriptionText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object clitic is missing (\"t'i plotësojnë\") and the abbreviation \"d.m.th.\" lacks its last full stop.",
+   "was": "Këtu do të gjeni formularë në vazhdim, d.m.th, formularë që përdoruesit kanë filluar të plotësojnë por nuk i kanë përfunduar.",
+   "s": "Këtu do të gjeni formularë në vazhdim, d.m.th. formularë që përdoruesit kanë filluar t'i plotësojnë, por nuk i kanë përfunduar."
+  },
+  {
+   "id": "Files:ErrorChangeIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"shkarkohet\" means \"is downloaded\"; \"caused\" is \"shkaktohet\".",
+   "was": "Gabim gjatë ndryshimit të indeksit. Problemi mund të shkarkohet nga ana e serverit. Ringarkoni faqen ose kontrolloni cilësimet e lidhjes së internetit.",
+   "s": "Gabim gjatë ndryshimit të indeksit. Problemi mund të shkaktohet nga ana e serverit. Ringarkoni faqen ose kontrolloni cilësimet e lidhjes së internetit."
+  },
+  {
+   "id": "Files:ErrorDuplicateItem",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the error occurred while copying, not duplicating.",
+   "was": "Gabim duke kopjuar <2>{{title}}</2>",
+   "s": "Gabim gjatë duplikimit të <2>{{title}}</2>"
+  },
+  {
+   "id": "Files:ExitWithoutSaving",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark; confirmation questions elsewhere use the form \"Të fshihet ...?\".",
+   "was": "Dilni pa ruajtur?",
+   "s": "Të dilet pa ruajtur?"
+  },
+  {
+   "id": "Files:ExportRoomIndex",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"index of the export room\" instead of the action of exporting the room index.",
+   "was": "Indeksi i dhomës së eksportit",
+   "s": "Eksportoni indeksin e dhomës"
+  },
+  {
+   "id": "Files:ExportingIndex",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"index of the export room\" instead of the progress status.",
+   "was": "Indeksi i dhomës së eksportit",
+   "s": "Po eksportohet indeksi"
+  },
+  {
+   "id": "Files:FileRenamed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired folder message and the file notification say \"riemërtuar\".",
+   "was": "Dokumenti '{{oldTitle}}' është riemëruar në '{{newTitle}}'",
+   "s": "Dokumenti '{{oldTitle}}' është riemërtuar në '{{newTitle}}'"
+  },
+  {
+   "id": "Files:FinalizeVersion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The menu action is translated as the noun phrase \"the final version\".",
+   "was": "Versioni përfundimtar",
+   "s": "Finalizoni versionin"
+  },
+  {
+   "id": "Files:FolderSuccessfullyCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the folder name is missing.",
+   "was": "Dosja<1>{{folderTitle}}</1> u krijua",
+   "s": "Dosja <1>{{folderTitle}}</1> u krijua"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is \"hapësira e punës\" in the interface, not \"portal\".",
+   "was": "Përgatitja e skedarëve për një bazë njohurish është me pagesë, si funksionet e tjera të IA në portal.",
+   "s": "Përgatitja e skedarëve për një bazë njohurish është me pagesë, si funksionet e tjera të IA në hapësirën e punës."
+  },
+  {
+   "id": "Files:LinkSuccessfullyCreatedAndCopied",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Stray capital letter in \"LIdhja\".",
+   "was": "LIdhja u krijua me sukses dhe u kopjua në kujtesën e fragmenteve",
+   "s": "Lidhja u krijua me sukses dhe u kopjua në kujtesën e fragmenteve"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A progress status is translated as a command to the user.",
+   "was": "Shënoni si të lexuar",
+   "s": "Duke shënuar si të lexuar"
+  },
+  {
+   "id": "Files:MeAndGroups",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The sibling labels use the definite \"grupet\"/\"anëtarët\".",
+   "was": "Unë dhe grupe ({{ groupsCount }})",
+   "s": "Unë dhe grupet ({{ groupsCount }})"
+  },
+  {
+   "id": "Files:NewInFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"I/E ri/e\" is a list of gender endings, not a phrase; the title refers to new files.",
+   "was": "I/E ri/e në dosje",
+   "s": "Të reja në dosje"
+  },
+  {
+   "id": "Files:NewInRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"I/E ri/e\" is a list of gender endings, not a phrase; the title refers to new files.",
+   "was": "I/E ri/e në dhomë",
+   "s": "Të reja në dhomë"
+  },
+  {
+   "id": "Files:NewInRooms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"I/E ri/e\" is a list of gender endings, not a phrase; the title refers to new files.",
+   "was": "I/E ri/e në dhoma",
+   "s": "Të reja në dhoma"
+  },
+  {
+   "id": "Files:NoAccessSectionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Më vjen keq\" (I am sorry), while the paired room message says \"Na vjen keq\".",
+   "was": "Më vjen keq, ju nuk keni akses në këtë seksion",
+   "s": "Na vjen keq, ju nuk keni akses në këtë seksion"
+  },
+  {
+   "id": "Files:OtherProcesses",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"të\" is missing.",
+   "was": "Procese tjera",
+   "s": "Procese të tjera"
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Hequr nga e fundit\" reads as \"removed from the last one\"; the section is \"Skedarët e fundit\".",
+   "was": "Hequr nga e fundit",
+   "s": "U hoq nga skedarët e fundit"
+  },
+  {
+   "id": "Files:Reorder",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Porositni përsëri\" means placing a purchase order again, not changing the order of items.",
+   "was": "Porositni përsëri",
+   "s": "Rirenditni"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The action is called \"Repeat again\" and \"me offset\" is left untranslated, so the text is not understandable.",
+   "was": "Veprimi Përsëritni përsëri do të heqë hapësirat në indekse. Skedarët do të riindeksohen në mënyrë që me offset të plotësohen indekset që mungojnë.",
+   "s": "Veprimi Rirenditni do të heqë boshllëqet në indekse. Skedarët do të riindeksohen sipas radhës, duke u zhvendosur për të plotësuar indekset që mungojnë."
+  },
+  {
+   "id": "Files:RoomAccessRedirectNote",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"për 5 sekonda\" means for five seconds; the redirect happens after five seconds.",
+   "was": "Do të ridrejtoheni te seksioni {{sectionName}} automatikisht për 5 sekonda.",
+   "s": "Do të ridrejtoheni automatikisht te seksioni {{sectionName}} pas 5 sekondash."
+  },
+  {
+   "id": "Files:RoomTagsTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The dative object needs the clitic: \"t'i aplikohen dhomës\".",
+   "was": "Etiketat do të aplikohen dhomës që do të krijohet bazuar në këtë model.",
+   "s": "Etiketat do t'i aplikohen dhomës që do të krijohet bazuar në këtë model."
+  },
+  {
+   "id": "Files:SaveAsTemplateToast",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"dhomne\" and \"ruajtë\" are not correct word forms.",
+   "was": "Model dhomne <1>«{{title}}»</1> ruajtë",
+   "s": "Modeli i dhomës <1>«{{title}}»</1> u ruajt"
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The date reads as the thing that is moved.",
+   "was": "{{date}} do të zhvendoset te {{sectionName}}",
+   "s": "Do të zhvendoset te {{sectionName}} më {{date}}"
+  },
+  {
+   "id": "Files:ShareFolderRoomDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end, and \"bashkëpunojnë për\" should be \"bashkëpunojnë në\".",
+   "was": "Do të krijohet një dhomë e re dhe e gjithë përmbajtja e dosjes së zgjedhur do të kopjohet atje. Më pas, mund të ftoni përdorues të tjerë të bashkëpunojnë për skedarët brenda një dhome.\"",
+   "s": "Do të krijohet një dhomë e re dhe e gjithë përmbajtja e dosjes së zgjedhur do të kopjohet atje. Më pas, mund të ftoni përdorues të tjerë të bashkëpunojnë në skedarët brenda një dhome."
+  },
+  {
+   "id": "Files:SyncWithDatabaseError",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says that desynchronization failed, the opposite of the meaning.",
+   "was": "Dësincronizimi me databazën dështoi",
+   "s": "Sinkronizimi me bazën e të dhënave dështoi"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"First\" is attached to the form, not to the submission.",
+   "was": "{{count}} tabela do të krijohen pas dorëzimit të formularit të parë",
+   "s": "{{count}} tabela do të krijohen pas dorëzimit të parë të formularit"
+  },
+  {
+   "id": "Files:SyncWithDatabaseSuccess",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Të gj\" and \"databën\" are broken words, and the preposition before \"sfond\" is missing.",
+   "was": "Të gj formularët do të sinkronizohen me databën e jashtme sfond",
+   "s": "Të gjithë formularët do të sinkronizohen me bazën e jashtme të të dhënave në sfond"
+  },
+  {
+   "id": "Files:TemplateAvailable",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Modelo\" is not an Albanian word, and the label has a stray full stop.",
+   "was": "Modelo i disponueshëm për të gjithë.",
+   "s": "Model i disponueshëm për të gjithë"
+  },
+  {
+   "id": "Files:TemplateRoomCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken agreement: \"dhomë ... krijuar\" lacks the verb.",
+   "was": "Dhomë bazuar në modelin <1>«{{title}}»</1> krijuar.",
+   "s": "U krijua dhoma bazuar në modelin <1>«{{title}}»</1>."
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a number, so \"elementet 5\" reads as elements number 5.",
+   "was": "Kopjoni elementet {{element}}",
+   "s": "Kopjoni {{element}} elemente"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The date reads as the thing that is deleted.",
+   "was": "{{date}} do të fshihet përgjithmonë",
+   "s": "Do të fshihet përgjithmonë më {{date}}"
+  },
+  {
+   "id": "Files:YourUserTypeHasChanged",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "User type is \"lloji i përdoruesit\" elsewhere, and \"përdoruesit tuaj\" means the type of a user of yours.",
+   "was": "Tipi i përdoruesit tuaj u ndryshua në <1>“{{userType}}”</1> nga superadministratori <1>{{adminName}}</1>.",
+   "s": "Lloji juaj i përdoruesit u ndryshua në <1>“{{userType}}”</1> nga superadministratori <1>{{adminName}}</1>."
+  },
+  {
+   "id": "FilesTour:TourBringFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled \"I ri\", not \"I/E ri/e\".",
+   "was": "Zgjidhni Ngarkoni skedarët ose Ngarkoni dosjen nga menyja I/E ri/e, ose tërhiqni dhe lëshoni skedarët në listën e skedarëve.",
+   "s": "Zgjidhni Ngarkoni skedarët ose Ngarkoni dosjen nga menyja I ri, ose tërhiqni dhe lëshoni skedarët në listën e skedarëve."
+  },
+  {
+   "id": "FilesTour:TourCreateAnything",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled \"I ri\", not \"I/E ri/e\".",
+   "was": "Zgjidhni I/E ri/e për të krijuar dokumente, fletëllogaritëse, prezantime, formularë PDF ose dosje direkt në shfletuesin tuaj — pa pasur nevojë për softuer shtesë.",
+   "s": "Zgjidhni I ri për të krijuar dokumente, fletëllogaritëse, prezantime, formularë PDF ose dosje direkt në shfletuesin tuaj — pa pasur nevojë për softuer shtesë."
+  },
+  {
+   "id": "FormGallery:ErrorViewDescriptionNetworkError",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Shkruan se\" means \"it is written that\"; \"it seems\" is \"duket se\".",
+   "was": "Shkruan se nuk ka lidhje me internet.",
+   "s": "Duket se nuk ka lidhje me internetin"
+  },
+  {
+   "id": "GroupingRooms:ChangesApplied",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"U bën\" is a wrong verb form, and it only says that changes were made, not applied.",
+   "was": "U bën ndryshime",
+   "s": "Ndryshimet u zbatuan"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is \"çaktivizo\" everywhere else, including the paired space string.",
+   "was": "Disaktivizimi i grupeve të dhomave",
+   "s": "Çaktivizimi i grupeve të dhomave"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroupsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"do të ruhen por të fshehura\" is ungrammatical and the second verb lacks its object.",
+   "was": "Grupet do të ruhen por të fshehura. Riaktivizoni në Profil, Menaxhimi i skedarëve.",
+   "s": "Grupet do të ruhen, por nuk do të shfaqen. Riaktivizojini te Profili, Menaxhimi i skedarëve."
+  },
+  {
+   "id": "GroupingRooms:RemoveFromGroup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Heq\" is the first person (I remove), not the imperative.",
+   "was": "Heq nga grupi",
+   "s": "Hiqni nga grupi"
+  },
+  {
+   "id": "GroupingRooms:RoomsAddedToGroup",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"shtoën\" is not a correct verb form, and the noun must be definite.",
+   "was": "Dhoma të zgjedhura u shtoën në <1>{{groupName}}</1>.",
+   "s": "Dhomat e zgjedhura janë shtuar në <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomsRemovedFromGroup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The stray \"u\" before \"janë hequr\" is ungrammatical.",
+   "was": "Dhomat e zgjedhura u janë hequr nga <1>{{groupName}}</1>.",
+   "s": "Dhomat e zgjedhura janë hequr nga <1>{{groupName}}</1>."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysApplicationActions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"aplikimit\" means an application (request) or applying; the software is \"aplikacion\".",
+   "was": "Veprimet e aplikimit",
+   "s": "Veprimet e aplikacionit"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The file type is \"fletëllogaritëse\" on the other create actions.",
+   "was": "Krijoni fletëllogaritje",
+   "s": "Krijoni fletëllogaritëse"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectItem",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"anuloni artikullin\" means cancel the item, not deselect it.",
+   "was": "Selektoni ose anuloni artikullin",
+   "s": "Zgjidhni artikullin ose hiqni zgjedhjen e tij"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysShortcuts",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says a list of the keyboard keys; hotkeys are \"çelësat e shpejtë\" in the interface.",
+   "was": "Shfaqni listën e tasteve të tastierës",
+   "s": "Shfaqni listën e çelësave të shpejtë të tastierës"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysZoomIn",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Literal calque \"enlarge inside\".",
+   "was": "Zmadhoni brenda",
+   "s": "Zmadhoni"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysZoomOut",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"enlarge outside\", while the action makes the view smaller.",
+   "was": "Zmadhoni jashtë",
+   "s": "Zvogëloni"
+  },
+  {
+   "id": "HotkeysPanel:OpenContextMenu",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"menyra\" (way) is written instead of \"menynë\" (menu).",
+   "was": "Hap menyra e kontekstit",
+   "s": "Hapni menynë e kontekstit"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"5 më shumë\" is a calque; the upload panel says \"të tjerë\".",
+   "was": "dhe <1>{{count}} më shumë</1>",
+   "s": "dhe <1>{{count}} të tjerë</1>"
+  },
+  {
+   "id": "InfoPanel:Data",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Data\" in Albanian means \"the date\"; this heading is about the user's information.",
+   "was": "Data",
+   "s": "Të dhënat"
+  },
+  {
+   "id": "InfoPanel:FeedLinkWasDeleted",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The pluperfect \"ishte fshirë\" is a wrong tense for this message.",
+   "was": "Lidhja ishte fshirë",
+   "s": "Lidhja u fshi"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIAnalyzeTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"përgjigjetet\" is a misspelled plural.",
+   "was": "Analizoni përgjigjetet me IA",
+   "s": "Analizoni përgjigjet me IA"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence has no main verb: \"Ask\" is a request here, not only part of the button name.",
+   "was": "\"Ask AI\" të eksplorojë përgjigjet nga ky formular, të gjenerojë njohuri dhe të vizualizojë të dhënat.",
+   "s": "Kërkojini IA-së të eksplorojë përgjigjet nga ky formular, të gjenerojë njohuri dhe të vizualizojë të dhënat."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyTitle",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"Anal e IA\" is a truncated word with an embarrassing meaning.",
+   "was": "Anal e IA është gati",
+   "s": "Analiza me IA është gati"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIUnlockTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Shfrytë\" and \"fuqin\" are broken words.",
+   "was": "Shfrytë fuqin e IA",
+   "s": "Shfrytëzoni fuqinë e IA"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition \"në\" is missing, and \"tabelë e punës\" is not a spreadsheet.",
+   "was": "Përgjigjet ruhen vazhdimisht një skedar të tabelës së punës.",
+   "s": "Përgjigjet ruhen vazhdimisht në një skedar fletëllogaritëse."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The folder name is left in English; the interface calls it \"E përfunduar\".",
+   "was": "Përgjigjet e formularit ruhen automatikisht në dosjen Complete si një tabelë elektronike.",
+   "s": "Përgjigjet e formularit ruhen automatikisht në dosjen \"E përfunduar\" si fletëllogaritëse."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"e\" is missing.",
+   "was": "Mbledhja përgjigjeve",
+   "s": "Mbledhja e përgjigjeve"
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named \"Integrimet\" in the interface.",
+   "was": "Lidhni një bazë të dhënash në \"Integrime\" për të analizuar të dhënat e formularit me \"Ask AI\", për të krijuar grafikë dhe për të zbuluar njohuri.",
+   "s": "Lidhni një bazë të dhënash te \"Integrimet\" për të analizuar të dhënat e formularit me \"Ask AI\", për të krijuar grafikë dhe për të zbuluar njohuri."
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabaseAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named \"Integrimet\" in the interface.",
+   "was": "Kërkojini <1>superadministratorit</1> të lidhë një bazë të dhënash në Integrime, për të analizuar të dhënat e formularëve me \"Ask AI\", për të krijuar grafikë dhe për të zbuluar njohuri.",
+   "s": "Kërkojini <1>superadministratorit</1> të lidhë një bazë të dhënash te \"Integrimet\", për të analizuar të dhënat e formularëve me \"Ask AI\", për të krijuar grafikë dhe për të zbuluar njohuri."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The folder name is left in English; the interface calls it \"E përfunduar\".",
+   "was": "Shko te dosja Complete",
+   "s": "Shkoni te dosja \"E përfunduar\""
+  },
+  {
+   "id": "InfoPanel:LifetimeEnds",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Jeta përfundon\" says that life ends; the file lifetime is \"jetëgjatësia\" elsewhere.",
+   "was": "Jeta përfundon",
+   "s": "Jetëgjatësia përfundon"
+  },
+  {
+   "id": "InfoPanel:NoRecordsFound",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"u gjend\" is a wrong form; other empty screens say \"Nuk u gjet\".",
+   "was": "Nuk u gjend asnjë regjistrim",
+   "s": "Nuk u gjet asnjë regjistrim"
+  },
+  {
+   "id": "JavascriptSdk:AdvancedDisplay",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ekranit\" is the physical screen; the settings are about how things are displayed.",
+   "was": "Cilësimet e avancuara të ekranit",
+   "s": "Cilësimet e avancuara të shfaqjes"
+  },
+  {
+   "id": "JavascriptSdk:Ascending",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Në ngjitje\" means going uphill; ascending sort order is \"në rritje\".",
+   "was": "Në ngjitje",
+   "s": "Në rritje"
+  },
+  {
+   "id": "JavascriptSdk:CSPDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"futni\" is used for both enter and embed in one sentence; embed is \"ngulit\".",
+   "was": "Futni adresën e shërbimit ku dëshironi të futni ose lidhni hapësirën e punës.",
+   "s": "Futni adresën e shërbimit ku dëshironi të ngulitni ose të lidhni hapësirën e punës."
+  },
+  {
+   "id": "JavascriptSdk:CSPUrlHelp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"duke u shmangur shtjellime rrugësh\" is meaningless and \"ofrojeni\" has a double object.",
+   "was": "Ju lutem ofrojeni vetëm emrin e domenit, duke u shmangur shtjellime rrugësh ose karaktere të tjera.",
+   "s": "Ju lutem jepni vetëm emrin e domenit, pa shtigje URL ose karaktere shtesë."
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"cancel the button text\"; the field sets the text of the Cancel button.",
+   "was": "Anuloni tekstin e butonit",
+   "s": "Teksti i butonit të anulimit"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateCredentialsStep",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The possessive has the wrong gender and place: \"hapësirës së punës tuaj\".",
+   "was": "Krijoni kredencialet me adresën e hapësirës së punës tuaj dhe një çelës API për të autorizuar lidhjen.",
+   "s": "Krijoni kredencialet me adresën e hapësirës suaj të punës dhe një çelës API për të autorizuar lidhjen."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorConnectStep",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The possessive has the wrong gender and place: \"hapësirën e punës tuaj\".",
+   "was": "Lidheni me hapësirën e punës tuaj: futni adresën e hapësirës së punës dhe identifikohuni për të autorizuar aplikacionin.",
+   "s": "Lidheni me hapësirën tuaj të punës: futni adresën e hapësirës së punës dhe identifikohuni për të autorizuar aplikacionin."
+  },
+  {
+   "id": "JavascriptSdk:CopyWindowCode",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is \"ngulit\" elsewhere; \"futje\" means entering.",
+   "was": "Kopjoni kodin e futjes së dritares",
+   "s": "Kopjoni kodin e ngulitjes së dritares"
+  },
+  {
+   "id": "JavascriptSdk:CustomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is \"ngulit\" elsewhere, and the address is informal while neighbours are formal.",
+   "was": "Konfiguro manualisht parametrat për futjen e hapësirës suaj të punës.",
+   "s": "Konfiguroni manualisht parametrat për ngulitjen e hapësirës suaj të punës."
+  },
+  {
+   "id": "JavascriptSdk:CustomizingDisplay",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ekranit\" is the physical screen; the section adjusts the display of the embed.",
+   "was": "Përshtatja e ekranit",
+   "s": "Përshtatja e shfaqjes"
+  },
+  {
+   "id": "JavascriptSdk:Descending",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Duke zbritur\" means while going down; descending sort order is \"në zbritje\".",
+   "was": "Duke zbritur",
+   "s": "Në zbritje"
+  },
+  {
+   "id": "JavascriptSdk:EmbedCodeSuccessfullyCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is \"ngulit\" elsewhere; \"futje\" means entering.",
+   "was": "Kodi i futjes u kopjua me sukses në kujtesën e fragmenteve",
+   "s": "Kodi i ngulitjes u kopjua me sukses në kujtesën e fragmenteve"
+  },
+  {
+   "id": "JavascriptSdk:EnterCount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"numërimin\" is the act of counting (and is misspelled); the user enters a number.",
+   "was": "Futni numërimin",
+   "s": "Futni numrin"
+  },
+  {
+   "id": "JavascriptSdk:FeedbackAndSupportLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Feedback is \"opinion\" in the text of this link elsewhere, and the spaces around the ampersand are missing.",
+   "was": "Mendim&Mbështetje",
+   "s": "Opinion & Mbështetje"
+  },
+  {
+   "id": "JavascriptSdk:InLeftPanel",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end.",
+   "was": "në panelin e majtë\"",
+   "s": "në panelin e majtë"
+  },
+  {
+   "id": "JavascriptSdk:InitializeSDK",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "\"Custom\" is left in English; the option is \"Personalizuar\".",
+   "was": "Zgjidhni një nga mënyrat e sugjeruara ose përdorni Custom për të konfiguruar manualisht të gjithë parametrat.",
+   "s": "Zgjidhni një nga mënyrat e sugjeruara ose përdorni Personalizuar për të konfiguruar manualisht të gjithë parametrat."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"items are counted on one page\" instead of the number of items per page.",
+   "was": "Artikujt numërohen në një faqe",
+   "s": "Numri i artikujve në një faqe"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The first letter of \"Për\" is missing.",
+   "was": "ër këtë lidhje është caktuar një {{parameter1}}, {{parameter2}} dhe {{parameter3}}. Për ta konfiguruar atë,",
+   "s": "Për këtë lidhje është caktuar një {{parameter1}}, {{parameter2}} dhe {{parameter3}}. Për ta konfiguruar atë,"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "States as a fact that the file is larger and will not be uploaded, instead of giving the rule.",
+   "was": "Skedari është më i madh se ky dhe nuk do të ngarkohet.",
+   "s": "Skedari më i madh se kjo madhësi nuk do të ngarkohet."
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"madhëmin\" is not a word, and \"skedarëve\" needs \"të gjithë\".",
+   "was": "Kufizon madhëmin total të të gjitha skedarëve të ngarkuar njëkohësisht. Nëse totali kalon kufirin, ngarkimi nuk do të fillojë.",
+   "s": "Kufizon madhësinë totale të të gjithë skedarëve të ngarkuar njëkohësisht. Nëse totali kalon kufirin, ngarkimi nuk do të fillojë."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"për kornizën e SDK-së së vendit\" (the frame of the SDK of the country) is meaningless; the element is where the frame is placed.",
+   "was": "Krijoni elementin HTML me id nga konfigurimi dhe futeni brenda trupit të dokumentit për kornizën e SDK-së së vendit:",
+   "s": "Krijoni një element HTML me id-në nga konfigurimi dhe futeni brenda trupit të dokumentit për të vendosur kornizën e SDK-së:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A placeholder is shown to users instead of a real description of the NPM tab.",
+   "was": "Përshkrimi i paketës NPM",
+   "s": "Instaloni SDK-në si paketë npm për ta përdorur në projektin tuaj."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeUsageStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"metodën fillestare\" means the initial method; init is the name of the method.",
+   "was": "Përdorni metodën fillestare të SDK për të krijuar kornizën SDK:",
+   "s": "Përdorni metodën init të SDK-së për të krijuar kornizën e SDK-së:"
+  },
+  {
+   "id": "JavascriptSdk:NoEventsYet",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"Yet\" is lost.",
+   "was": "Nuk ka ngjarje.",
+   "s": "Ende nuk ka ngjarje."
+  },
+  {
+   "id": "JavascriptSdk:RightPanelCollapsed",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"u rrëzua\" means fell down or crashed; the panel is folded.",
+   "was": "Paneli i djathtë u rrëzua",
+   "s": "Paneli i djathtë i palosur"
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolderDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end.",
+   "was": "Ju mund të zgjidhni seksionin, dhomën ose dosjen që dëshironi të shfaqni\"",
+   "s": "Ju mund të zgjidhni seksionin, dhomën ose dosjen që dëshironi të shfaqni"
+  },
+  {
+   "id": "JavascriptSdk:RoomTypeDisplay",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Ekrani\" is a screen; the paired file label says \"Shfaqja\".",
+   "was": "Ekrani i llojit të dhomës",
+   "s": "Shfaqja e llojit të dhomës"
+  },
+  {
+   "id": "JavascriptSdk:SDKDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Modes are called \"modele\", the term for templates, and \"model personal\" means a private one.",
+   "was": "Embed SDK ju lejon të integroni tërë hapësirën e punës ose një pjesë të saj në ndërfaqen tuaj të internetit. Zgjidhni modelet gati për t'u përdorur me parametra të përcaktuar ose një model personal për ta konfiguruar manualisht. Për të mësuar më shumë rreth SDK-së, referoheni ",
+   "s": "Embed SDK ju lejon të ngulitni të gjithë hapësirën e punës ose një pjesë të saj në ndërfaqen tuaj të internetit. Zgjidhni një mënyrë të gatshme me parametra të paracaktuar ose mënyrën e personalizuar për t'i konfiguruar manualisht. Për të mësuar më shumë rreth SDK-së, referojuni "
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence has no verb and cannot be understood.",
+   "was": "Për lidhjen si version i paketës gjithmonë më i fundit",
+   "s": "Kur lidhet si paketë, përdoret gjithmonë versioni më i fundit"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"choose the button text\"; the field sets the text of the Select button.",
+   "was": "Zgjidhni tekstin e butonit",
+   "s": "Teksti i butonit të zgjedhjes"
+  },
+  {
+   "id": "JavascriptSdk:SelectModeEmbedding",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is \"ngulit\" elsewhere, and the modes are called \"mënyra\" in the neighbouring text.",
+   "was": "Zgjidhni një modalitet për futjen e hapësirës suaj të punës",
+   "s": "Zgjidhni një mënyrë për ngulitjen e hapësirës suaj të punës"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"select into the workspace\"; the button selects items from it.",
+   "was": "Selektoni në hapësirën e punës",
+   "s": "Zgjidhni nga hapësira e punës"
+  },
+  {
+   "id": "JavascriptSdk:SetItUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Vendoseni atë\" means \"put it\"; the option configures the columns.",
+   "was": "Vendoseni atë",
+   "s": "Konfigurojini"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumns",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Vendosja\" means placing; the option is about configuring the columns.",
+   "was": "Vendosja e kolonave",
+   "s": "Konfigurimi i kolonave"
+  },
+  {
+   "id": "JavascriptSdk:SingleFileDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"në një kohë\" is a literal calque of \"at a time\".",
+   "was": "Vetëm një skedar mund të ngarkohet në një kohë.",
+   "s": "Mund të ngarkohet vetëm nga një skedar në çdo herë."
+  },
+  {
+   "id": "JavascriptSdk:SingleFolderDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"në një kohë\" is a literal calque of \"at a time\".",
+   "was": "Vetëm një dosje mund të ngarkohet në një kohë.",
+   "s": "Mund të ngarkohet vetëm nga një dosje në çdo herë."
+  },
+  {
+   "id": "JavascriptSdk:SortOrder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Renditja e renditjes\" repeats the same word (sorting of the sorting).",
+   "was": "Renditja e renditjes",
+   "s": "Radha e renditjes"
+  },
+  {
+   "id": "JavascriptSdk:Subtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Titra\" are film captions; this is a secondary heading.",
+   "was": "Titra",
+   "s": "Nëntitull"
+  },
+  {
+   "id": "JavascriptSdk:SubtitleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Titra\" are film captions; this is a secondary heading.",
+   "was": "Titra me komente ose përshkrime shtesë për drejtorinë aktuale.",
+   "s": "Nëntitull me komente ose përshkrime shtesë për drejtorinë aktuale."
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"plugins of the tab\"; the checkbox shows the Plugins tab.",
+   "was": "Shtojcat e skedës",
+   "s": "Skeda Shtojcat"
+  },
+  {
+   "id": "JavascriptSdk:TotalSizeMustBeGreater",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Size is \"madhësi\" in the field label and later in the same sentence, not \"sasi\" (quantity).",
+   "was": "Sasia totale e ngarkimit duhet të jetë më e madhe ose e barabartë me kufirin e madhësisë për skedar.",
+   "s": "Madhësia totale e ngarkimit duhet të jetë më e madhe ose e barabartë me kufirin e madhësisë për skedar."
+  },
+  {
+   "id": "JavascriptSdk:UploadFoldersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"tërë dosje\" is ungrammatical for \"entire folders\".",
+   "was": "Përdoruesit mund të ngarkojnë tërë dosje me strukturën e tyre.",
+   "s": "Përdoruesit mund të ngarkojnë dosje të tëra me strukturën e tyre."
+  },
+  {
+   "id": "Ldap:LdapAddCertificateToStoreConfirmation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"dyqanin\" is a shop; a certificate store is a repository. Users are plural.",
+   "was": "Dëshironi të shtoni këtë certifikatë në dyqanin e certifikatave dhe të vazhdoni me importimin e përdoruesit?",
+   "s": "Dëshironi ta shtoni këtë certifikatë në depon e certifikatave dhe të vazhdoni me importimin e përdoruesve?"
+  },
+  {
+   "id": "Ldap:LdapAttributeMapping",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Harta\" is a geographic map; the same heading in SSO is \"Lidhja e atributeve\".",
+   "was": "Harta e atributeve",
+   "s": "Lidhja e atributeve"
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "\"i Windows\" is no longer in the English, and \"fut\" is informal next to \"Aktivizoni\".",
+   "was": "Aktivizoni këtë opsion nëse përdoruesi aktual i Windows nuk ka të drejta për të lexuar nga serveri LDAP dhe fut kredencialet e një përdoruesi tjetër me të drejtat e leximit.",
+   "s": "Aktivizoni këtë opsion nëse përdoruesi aktual nuk ka të drejta për të lexuar nga serveri LDAP dhe futni kredencialet e një përdoruesi tjetër me të drejta leximi."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: syncing brings user data from the LDAP server, not all workspace data.",
+   "was": "Sinkronizimi sjell të gjitha të dhënat e hapësirës suaj të punës dhe i mban të përditësuara sa herë që ndryshojnë cilësimet — ekzekutojeni sa herë që keni të dhëna të reja për përdoruesit që duhen sjellë.",
+   "s": "Sinkronizimi merr të dhënat e përdoruesve nga serveri juaj LDAP dhe i mban të përditësuara në hapësirën e punës — ekzekutojeni sa herë që keni të dhëna të reja përdoruesish për të sjellë."
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeStartTls",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The protocol name StartTLS is translated as \"BeginTLS\".",
+   "was": "FilloniTLS",
+   "s": "StartTLS"
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeStartTlsTooltip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The protocol name StartTLS is translated, and encrypted is \"enkriptuar\" elsewhere, not \"koduar\".",
+   "was": "FilloniTLS ofron një mënyrë për të përmirësuar një lidhje teksti të thjeshtë në një lidhje të koduar (TLS ose SSL) në vend që të përdorni një port të veçantë për komunikim të koduar.",
+   "s": "StartTLS ofron një mënyrë për ta kaluar një lidhje me tekst të thjeshtë në një lidhje të enkriptuar (TLS ose SSL), në vend që të përdoret një port i veçantë për komunikimin e enkriptuar."
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "\"LDAP Domain\" is left in English.",
+   "was": "Shënim: emaili i përdoruesit merret nga cilësimi \"Atributi i postës\". Nëse ai mungon, formohet kështu: \"Atributi i hyrjes + @ + LDAP Domain\". Nëse asnjëri prej tyre nuk prodhon një email të vlefshëm, përdoruesi nuk do të marrë njoftime.",
+   "s": "Shënim: emaili i përdoruesit merret nga cilësimi \"Atributi i postës\". Nëse ai mungon, formohet kështu: \"Atributi i hyrjes + @ + domeni LDAP\". Nëse asnjëri prej tyre nuk prodhon një email të vlefshëm, përdoruesi nuk do të marrë njoftime."
+  },
+  {
+   "id": "Ldap:LdapGroupDN",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Says \"the group DN\" as if DN were the name of a group; it is the DN of the group.",
+   "was": "Grupi DN",
+   "s": "DN e grupit"
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the user to enter the name into the directory instead of entering the name of the directory.",
+   "was": "Futni emrin e dalluar në drejtorinë që përmban grupet që dëshironi të shtoni.",
+   "s": "Futni emrin e dalluar (DN) të drejtorisë që përmban grupet që dëshironi të shtoni."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The section is now called \"Kontaktet\", and informal and formal address are mixed.",
+   "was": "Aktivizo këtë opsion nëse dëshiron të shtosh grupe nga serveri LDAP te llogaritë e hapësirës së punës. Ju lutemi vini re se do të shtohen vetëm përdoruesit që i përkasin këtyre grupeve.",
+   "s": "Aktivizoni këtë opsion nëse dëshironi të shtoni grupe nga serveri LDAP te Kontaktet e hapësirës së punës. Ju lutemi vini re se do të shtohen vetëm përdoruesit që u përkasin këtyre grupeve."
+  },
+  {
+   "id": "Ldap:LdapGroupUserAttributeTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end.",
+   "was": "Futni atributin e objektit të përdoruesit që përdoret për të përcaktuar nëse ky përdorues është anëtar i grupeve.\"",
+   "s": "Futni atributin e objektit të përdoruesit që përdoret për të përcaktuar nëse ky përdorues është anëtar i grupeve."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the wrong English text about branding, which does not describe the LDAP settings.",
+   "was": "Përdoreni këtë opsion për t'u ofruar përdoruesve tuaj përvojë sipas markës. Këto cilësime do të jenë efektive për të gjitha hapësirat tuaja të punës.",
+   "s": "Lidhni serverin tuaj LDAP për të importuar përdorues dhe grupe dhe për t'i lejuar përdoruesit të hyjnë me kredencialet e tyre LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the wrong English text about company information, which does not describe synchronization.",
+   "was": "Specifikoni informacionin e kompanisë suaj, shtoni lidhje me burimet e jashtme dhe adresat e emailit të shfaqura brenda ndërfaqes së zyrës në internet.",
+   "s": "Sinkronizoni përdoruesit dhe grupet me serverin tuaj LDAP manualisht ose konfiguroni sinkronizimin automatik."
+  },
+  {
+   "id": "Ldap:LdapPortNumberTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"portës\" is the genitive of door/gate; the field label says \"portit\".",
+   "was": "Futni numrin e portës për serverin tuaj LDAP.",
+   "s": "Futni numrin e portit për serverin tuaj LDAP."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Emri i dytë\" is a middle name; the field maps the surname.",
+   "was": "Emri i dytë",
+   "s": "Mbiemri"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetterTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"kontrollohet\" means is inspected, not ticked, and \"hartuar\" means drafted, not mapped.",
+   "was": "Nëse kontrollohet, të gjithë përdoruesit e rinj do të marrin një letër mirëseardhjeje. Disponohet vetëm kur Atributi i Postës është hartuar në LDAP.",
+   "s": "Nëse zgjidhet, të gjithë përdoruesit e rinj do të marrin një letër mirëseardhjeje. Disponohet vetëm kur Atributi i postës është i lidhur me LDAP."
+  },
+  {
+   "id": "Ldap:LdapSettingsCertExpired",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end.",
+   "was": "Certifikata ka skaduar\"",
+   "s": "Certifikata ka skaduar"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertMalformed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The error text needs the indefinite noun; the definite form reads as an unfinished sentence.",
+   "was": "Certifikata e keqformuar",
+   "s": "Certifikatë e keqformuar"
+  },
+  {
+   "id": "Ldap:LdapSyncDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The toggle name is left in English, but the toggle is labelled \"Sinkronizimi automatik\".",
+   "was": "Mbani të dhënat tuaja të përditësuara me ndryshimet nga serveri juaj LDAP. Aktivizoni \"Auto sync\" dhe caktoni një orar për përditësim automatik.",
+   "s": "Mbani të dhënat tuaja të përditësuara me ndryshimet nga serveri juaj LDAP. Aktivizoni \"Sinkronizimi automatik\" dhe caktoni një orar për përditësim automatik."
+  },
+  {
+   "id": "Ldap:LdapUserAttribute",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end.",
+   "was": "Atributi i përdoruesit\"",
+   "s": "Atributi i përdoruesit"
+  },
+  {
+   "id": "Ldap:LdapUserDN",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order; it is the DN of the user.",
+   "was": "Përdorues DN",
+   "s": "DN e përdoruesit"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the user to enter the name into the directory instead of entering the name of the directory.",
+   "was": "Futni emrin e dalluar në drejtorinë që përmban përdoruesit që dëshironi të shtoni.",
+   "s": "Futni emrin e dalluar (DN) të drejtorisë që përmban përdoruesit që dëshironi të shtoni."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Starts in lower case, \"për 10 sekonda\" is a wrong time phrase, and \"te\" needs the nominative.",
+   "was": "për 10 sekonda do të ridrejtoheni te <1>hapësirës së punës</1>",
+   "s": "Pas 10 sekondash do të ridrejtoheni te <1>hapësira e punës</1>"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled \"Dërgoni kërkesën\".",
+   "was": "Për t'u regjistruar, shkruani adresën tuaj të emailit dhe klikoni Dërgo kërkesën. Një mesazh me një lidhje për të aktivizuar llogarinë tuaj do të dërgohet në adresën e specifikuar.",
+   "s": "Për t'u regjistruar, shkruani adresën tuaj të emailit dhe klikoni Dërgoni kërkesën. Një mesazh me një lidhje për të aktivizuar llogarinë tuaj do të dërgohet në adresën e specifikuar."
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Kontrolloni\" means inspect; the user has to tick the option.",
+   "was": "Jetëgjatësia e parazgjedhur e sesionit është 20 minuta. Kontrolloni këtë opsion për ta vendosur atë në 1 vit. Për të vendosur vlerën tuaj, shkoni te Cilësimet.",
+   "s": "Jetëgjatësia e parazgjedhur e sesionit është 20 minuta. Zgjidhni këtë opsion për ta vendosur atë në 1 vit. Për të vendosur vlerën tuaj, shkoni te Cilësimet."
+  },
+  {
+   "id": "Login:UserIsAlreadyRegistered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"fut fjalëkalimin tënd\" while the login pages use the formal address.",
+   "was": "Përdoruesi <1>{{email}}</1> është regjistruar tashmë në këtë hapësirë pune, fut fjalëkalimin tënd ose kthehu për të vazhduar me një email tjetër.",
+   "s": "Përdoruesi <1>{{email}}</1> është regjistruar tashmë në këtë hapësirë pune. Futni fjalëkalimin tuaj ose kthehuni për të vazhduar me një email tjetër."
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" inside a sentence with formal address.",
+   "was": "Mund të fshini agjentët, grupet e aftësive ose bazat e njohurive të panevojshme ose <1>kliko këtu</1> për të gjetur një plan çmimi më të përshtatshëm për hapësirën e punës.",
+   "s": "Mund të fshini agjentët, grupet e aftësive ose bazat e njohurive të panevojshme ose <1>klikoni këtu</1> për të gjetur një plan çmimi më të përshtatshëm për hapësirën e punës."
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" together with the formal \"tuaj\".",
+   "was": "<1>Kliko këtu</1> për të përmirësuar planin tuaj tarifor.",
+   "s": "<1>Klikoni këtu</1> për të përmirësuar planin tuaj tarifor."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" inside a sentence with formal address.",
+   "was": "Hiqni skedarët e panevojshëm ose <1>kliko këtu</1> për të përmirësuar planin tuaj tarifor.",
+   "s": "Hiqni skedarët e panevojshëm ose <1>klikoni këtu</1> për të përmirësuar planin tuaj tarifor."
+  },
+  {
+   "id": "MainBar:RequestActivation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the English mistake: the link also resends the deactivation and deletion emails, where \"activation\" says the opposite.",
+   "was": "Kërkoni edhe një herë aktivizimin",
+   "s": "Kërkojeni emailin edhe një herë"
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" inside a sentence with formal address.",
+   "was": "Mund të arkivoni dhomat e panevojshme ose <1>kliko këtu</1> për të gjetur një plan çmimi më të përshtatshëm për hapësirën e punës.",
+   "s": "Mund të arkivoni dhomat e panevojshme ose <1>klikoni këtu</1> për të gjetur një plan çmimi më të përshtatshëm për hapësirën e punës."
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"numri\" stands outside the limit phrase and \"gati duke u tejkaluar\" is ungrammatical.",
+   "was": "Kufiri i hapësirës së ruajtjes dhe numri i administratorëve është gati duke u tejkaluar",
+   "s": "Kufiri për hapësirën ruajtëse dhe numrin e administratorëve është gati të tejkalohet"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"About to\" is lost, unlike in the sibling headers.",
+   "was": "Numri i administratorëve do të tejkalohet: {{currentValue}} / {{maxValue}}",
+   "s": "Numri i administratorëve është gati të tejkalohet: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" inside a sentence with formal address.",
+   "was": "Pasi të arrihet kufiri, të gjithë përdoruesit do të shtohen vetëm me lejet e përdoruesit. Për të qenë në gjendje të shtoni administratorë të tjerë, <1>kliko këtu</1> për të përmirësuar planin tuaj tarifor.",
+   "s": "Pasi të arrihet kufiri, të gjithë përdoruesit do të shtohen vetëm me lejet e përdoruesit. Për të qenë në gjendje të shtoni administratorë të tjerë, <1>klikoni këtu</1> për të përmirësuar planin tuaj tarifor."
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" inside a sentence with formal address.",
+   "was": "Të gjithë përdoruesit do të shtohen vetëm me lejet e përdoruesit. Për të qenë në gjendje të shtoni administratorë të tjerë, <1>kliko këtu</1> për të përmirësuar planin tuaj tarifor.",
+   "s": "Të gjithë përdoruesit do të shtohen vetëm me lejet e përdoruesit. Për të qenë në gjendje të shtoni administratorë të tjerë, <1>klikoni këtu</1> për të përmirësuar planin tuaj tarifor."
+  },
+  {
+   "id": "MainBar:UserTypeLoweredHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "User type is \"lloji i përdoruesit\" elsewhere, and \"përdoruesit tuaj\" means the type of a user of yours.",
+   "was": "Tipi i përdoruesit tuaj u ndryshua",
+   "s": "Lloji juaj i përdoruesit u ndryshua"
+  },
+  {
+   "id": "Management:SettingsDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as if the second workspace had to be applied to all workspaces; the settings are what is applied.",
+   "was": "Këto cilësime do të jenë të disponueshme sapo të krijohet hapësira e dytë e punës dhe të zbatohet në të gjitha hapësirat tuaja të punës.",
+   "s": "Këto cilësime do të jenë të disponueshme sapo të krijohet hapësira e dytë e punës dhe do të zbatohen për të gjitha hapësirat tuaja të punës."
+  },
+  {
+   "id": "DocsConnect:UserActivitySubtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Unique\" describes the users (unique users), but the translation says the activity is unique.",
+   "was": "Ndiqni aktivitetin unik të përdoruesve",
+   "s": "Ndiqni aktivitetin e përdoruesve unikë"
+  },
+  {
+   "id": "DocsConnect:UserAdjustmentLabel",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Rregullim përdoruesish\" reads as fixing users; the label is a change of the user count.",
+   "was": "Rregullim përdoruesish",
+   "s": "Ndryshimi i numrit të përdoruesve"
+  },
+  {
+   "id": "Editor:ImageFileType",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Definite form, while the sibling file type \"dokumente\" is indefinite in the same dialog title.",
+   "was": "imazhet",
+   "s": "imazhe"
+  },
+  {
+   "id": "EmptyView:CreateNewFileTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"skedarë\" is plural after the singular article \"një\".",
+   "was": "Krijoni një skedarë të ri",
+   "s": "Krijoni një skedar të ri"
+  },
+  {
+   "id": "EmptyView:CreatePresentationDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Definite noun with an indefinite adjective: \"slajdet mahnitëse\".",
+   "was": "Impresiononi audiencën tuaj me slajdet mahnitëse.",
+   "s": "Impresiononi audiencën tuaj me slajde mahnitëse."
+  },
+  {
+   "id": "EmptyView:CreateSpreadsheetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Kryni\" is a wrong verb form of \"kryej\", and the noun should be indefinite.",
+   "was": "Kryni llogaritjet e sakta me përpjekje minimale.",
+   "s": "Kryeni llogaritje të sakta me përpjekje minimale."
+  },
+  {
+   "id": "EmptyView:CustomRoomEmptyTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"the customization room\"; the room type is \"Dhomë e personalizuar\".",
+   "was": "Mirë se vini në dhomën e personalizimit",
+   "s": "Mirë se vini në dhomën e personalizuar"
+  },
+  {
+   "id": "EmptyView:EmptyGroupAddedUserOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The head of a group is \"Shefi i grupit\" elsewhere; \"kreu\" is also used for a page header.",
+   "was": "Shtoni anëtarët e grupit dhe caktoni kreun",
+   "s": "Shtoni anëtarët e grupit dhe caktoni shefin"
+  },
+  {
+   "id": "Files:AddAdminByNameOrEmail",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A field placeholder must not end with a full stop, and the definite \"administratorin\" implies one known admin.",
+   "was": "Shtoni administratorin sipas emrit ose adresës së emailit.",
+   "s": "Shtoni administrator sipas emrit ose emailit"
+  },
+  {
+   "id": "Files:AllLinksAreDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"lidhjet\" is feminine and needs \"të gjitha\".",
+   "was": "Të gjithë lidhjet janë çaktivizuar",
+   "s": "Të gjitha lidhjet janë çaktivizuar"
+  },
+  {
+   "id": "Files:DeletingPermanently",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"përcakët\" is not a word.",
+   "was": "Fshirja përcakët",
+   "s": "Duke fshirë përgjithmonë"
+  },
+  {
+   "id": "Files:Duplicating",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"shumëzuar\" means multiplying; the action is \"Duplikim\".",
+   "was": "Duke shumëzuar",
+   "s": "Duke duplikuar"
+  },
+  {
+   "id": "Files:EditTemplate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object needs the definite accusative, as in \"Fshini modelin\".",
+   "was": "Redakto model",
+   "s": "Redaktoni modelin"
+  },
+  {
+   "id": "Files:EmptyFormSubFolderProgressDescriptionText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object clitic is missing (\"t'i plotësojnë\") and the abbreviation \"d.m.th.\" lacks its last full stop.",
+   "was": "Këtu do të gjeni formularë në vazhdim, d.m.th, formularë që përdoruesit kanë filluar të plotësojnë por nuk i kanë përfunduar.",
+   "s": "Këtu do të gjeni formularë në vazhdim, d.m.th. formularë që përdoruesit kanë filluar t'i plotësojnë, por nuk i kanë përfunduar."
+  },
+  {
+   "id": "Files:ErrorChangeIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"shkarkohet\" means \"is downloaded\"; \"caused\" is \"shkaktohet\".",
+   "was": "Gabim gjatë ndryshimit të indeksit. Problemi mund të shkarkohet nga ana e serverit. Ringarkoni faqen ose kontrolloni cilësimet e lidhjes së internetit.",
+   "s": "Gabim gjatë ndryshimit të indeksit. Problemi mund të shkaktohet nga ana e serverit. Ringarkoni faqen ose kontrolloni cilësimet e lidhjes së internetit."
+  },
+  {
+   "id": "Files:ErrorDuplicateItem",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the error occurred while copying, not duplicating.",
+   "was": "Gabim duke kopjuar <2>{{title}}</2>",
+   "s": "Gabim gjatë duplikimit të <2>{{title}}</2>"
+  },
+  {
+   "id": "Files:ExitWithoutSaving",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark; confirmation questions elsewhere use the form \"Të fshihet ...?\".",
+   "was": "Dilni pa ruajtur?",
+   "s": "Të dilet pa ruajtur?"
+  },
+  {
+   "id": "Files:ExportRoomIndex",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"index of the export room\" instead of the action of exporting the room index.",
+   "was": "Indeksi i dhomës së eksportit",
+   "s": "Eksportoni indeksin e dhomës"
+  },
+  {
+   "id": "Files:ExportingIndex",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"index of the export room\" instead of the progress status.",
+   "was": "Indeksi i dhomës së eksportit",
+   "s": "Po eksportohet indeksi"
+  },
+  {
+   "id": "Files:FileRenamed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired folder message and the file notification say \"riemërtuar\".",
+   "was": "Dokumenti '{{oldTitle}}' është riemëruar në '{{newTitle}}'",
+   "s": "Dokumenti '{{oldTitle}}' është riemërtuar në '{{newTitle}}'"
+  },
+  {
+   "id": "Files:FinalizeVersion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The menu action is translated as the noun phrase \"the final version\".",
+   "was": "Versioni përfundimtar",
+   "s": "Finalizoni versionin"
+  },
+  {
+   "id": "Files:FolderSuccessfullyCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the folder name is missing.",
+   "was": "Dosja<1>{{folderTitle}}</1> u krijua",
+   "s": "Dosja <1>{{folderTitle}}</1> u krijua"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is \"hapësira e punës\" in the interface, not \"portal\".",
+   "was": "Përgatitja e skedarëve për një bazë njohurish është me pagesë, si funksionet e tjera të IA në portal.",
+   "s": "Përgatitja e skedarëve për një bazë njohurish është me pagesë, si funksionet e tjera të IA në hapësirën e punës."
+  },
+  {
+   "id": "Files:LinkSuccessfullyCreatedAndCopied",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Stray capital letter in \"LIdhja\".",
+   "was": "LIdhja u krijua me sukses dhe u kopjua në kujtesën e fragmenteve",
+   "s": "Lidhja u krijua me sukses dhe u kopjua në kujtesën e fragmenteve"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A progress status is translated as a command to the user.",
+   "was": "Shënoni si të lexuar",
+   "s": "Duke shënuar si të lexuar"
+  },
+  {
+   "id": "Files:MeAndGroups",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The sibling labels use the definite \"grupet\"/\"anëtarët\".",
+   "was": "Unë dhe grupe ({{ groupsCount }})",
+   "s": "Unë dhe grupet ({{ groupsCount }})"
+  },
+  {
+   "id": "Files:NewInFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"I/E ri/e\" is a list of gender endings, not a phrase; the title refers to new files.",
+   "was": "I/E ri/e në dosje",
+   "s": "Të reja në dosje"
+  },
+  {
+   "id": "Files:NewInRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"I/E ri/e\" is a list of gender endings, not a phrase; the title refers to new files.",
+   "was": "I/E ri/e në dhomë",
+   "s": "Të reja në dhomë"
+  },
+  {
+   "id": "Files:NewInRooms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"I/E ri/e\" is a list of gender endings, not a phrase; the title refers to new files.",
+   "was": "I/E ri/e në dhoma",
+   "s": "Të reja në dhoma"
+  },
+  {
+   "id": "Files:NoAccessSectionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Më vjen keq\" (I am sorry), while the paired room message says \"Na vjen keq\".",
+   "was": "Më vjen keq, ju nuk keni akses në këtë seksion",
+   "s": "Na vjen keq, ju nuk keni akses në këtë seksion"
+  },
+  {
+   "id": "Files:OtherProcesses",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"të\" is missing.",
+   "was": "Procese tjera",
+   "s": "Procese të tjera"
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Hequr nga e fundit\" reads as \"removed from the last one\"; the section is \"Skedarët e fundit\".",
+   "was": "Hequr nga e fundit",
+   "s": "U hoq nga skedarët e fundit"
+  },
+  {
+   "id": "Files:Reorder",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Porositni përsëri\" means placing a purchase order again, not changing the order of items.",
+   "was": "Porositni përsëri",
+   "s": "Rirenditni"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The action is called \"Repeat again\" and \"me offset\" is left untranslated, so the text is not understandable.",
+   "was": "Veprimi Përsëritni përsëri do të heqë hapësirat në indekse. Skedarët do të riindeksohen në mënyrë që me offset të plotësohen indekset që mungojnë.",
+   "s": "Veprimi Rirenditni do të heqë boshllëqet në indekse. Skedarët do të riindeksohen sipas radhës, duke u zhvendosur për të plotësuar indekset që mungojnë."
+  },
+  {
+   "id": "Files:RoomAccessRedirectNote",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"për 5 sekonda\" means for five seconds; the redirect happens after five seconds.",
+   "was": "Do të ridrejtoheni te seksioni {{sectionName}} automatikisht për 5 sekonda.",
+   "s": "Do të ridrejtoheni automatikisht te seksioni {{sectionName}} pas 5 sekondash."
+  },
+  {
+   "id": "Files:RoomTagsTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The dative object needs the clitic: \"t'i aplikohen dhomës\".",
+   "was": "Etiketat do të aplikohen dhomës që do të krijohet bazuar në këtë model.",
+   "s": "Etiketat do t'i aplikohen dhomës që do të krijohet bazuar në këtë model."
+  },
+  {
+   "id": "Files:SaveAsTemplateToast",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"dhomne\" and \"ruajtë\" are not correct word forms.",
+   "was": "Model dhomne <1>«{{title}}»</1> ruajtë",
+   "s": "Modeli i dhomës <1>«{{title}}»</1> u ruajt"
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The date reads as the thing that is moved.",
+   "was": "{{date}} do të zhvendoset te {{sectionName}}",
+   "s": "Do të zhvendoset te {{sectionName}} më {{date}}"
+  },
+  {
+   "id": "Files:ShareFolderRoomDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end, and \"bashkëpunojnë për\" should be \"bashkëpunojnë në\".",
+   "was": "Do të krijohet një dhomë e re dhe e gjithë përmbajtja e dosjes së zgjedhur do të kopjohet atje. Më pas, mund të ftoni përdorues të tjerë të bashkëpunojnë për skedarët brenda një dhome.\"",
+   "s": "Do të krijohet një dhomë e re dhe e gjithë përmbajtja e dosjes së zgjedhur do të kopjohet atje. Më pas, mund të ftoni përdorues të tjerë të bashkëpunojnë në skedarët brenda një dhome."
+  },
+  {
+   "id": "Files:SyncWithDatabaseError",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says that desynchronization failed, the opposite of the meaning.",
+   "was": "Dësincronizimi me databazën dështoi",
+   "s": "Sinkronizimi me bazën e të dhënave dështoi"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"First\" is attached to the form, not to the submission.",
+   "was": "{{count}} tabela do të krijohen pas dorëzimit të formularit të parë",
+   "s": "{{count}} tabela do të krijohen pas dorëzimit të parë të formularit"
+  },
+  {
+   "id": "Files:SyncWithDatabaseSuccess",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Të gj\" and \"databën\" are broken words, and the preposition before \"sfond\" is missing.",
+   "was": "Të gj formularët do të sinkronizohen me databën e jashtme sfond",
+   "s": "Të gjithë formularët do të sinkronizohen me bazën e jashtme të të dhënave në sfond"
+  },
+  {
+   "id": "Files:TemplateAvailable",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Modelo\" is not an Albanian word, and the label has a stray full stop.",
+   "was": "Modelo i disponueshëm për të gjithë.",
+   "s": "Model i disponueshëm për të gjithë"
+  },
+  {
+   "id": "Files:TemplateRoomCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken agreement: \"dhomë ... krijuar\" lacks the verb.",
+   "was": "Dhomë bazuar në modelin <1>«{{title}}»</1> krijuar.",
+   "s": "U krijua dhoma bazuar në modelin <1>«{{title}}»</1>."
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a number, so \"elementet 5\" reads as elements number 5.",
+   "was": "Kopjoni elementet {{element}}",
+   "s": "Kopjoni {{element}} elemente"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The date reads as the thing that is deleted.",
+   "was": "{{date}} do të fshihet përgjithmonë",
+   "s": "Do të fshihet përgjithmonë më {{date}}"
+  },
+  {
+   "id": "Files:YourUserTypeHasChanged",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "User type is \"lloji i përdoruesit\" elsewhere, and \"përdoruesit tuaj\" means the type of a user of yours.",
+   "was": "Tipi i përdoruesit tuaj u ndryshua në <1>“{{userType}}”</1> nga superadministratori <1>{{adminName}}</1>.",
+   "s": "Lloji juaj i përdoruesit u ndryshua në <1>“{{userType}}”</1> nga superadministratori <1>{{adminName}}</1>."
+  },
+  {
+   "id": "FilesTour:TourBringFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled \"I ri\", not \"I/E ri/e\".",
+   "was": "Zgjidhni Ngarkoni skedarët ose Ngarkoni dosjen nga menyja I/E ri/e, ose tërhiqni dhe lëshoni skedarët në listën e skedarëve.",
+   "s": "Zgjidhni Ngarkoni skedarët ose Ngarkoni dosjen nga menyja I ri, ose tërhiqni dhe lëshoni skedarët në listën e skedarëve."
+  },
+  {
+   "id": "FilesTour:TourCreateAnything",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled \"I ri\", not \"I/E ri/e\".",
+   "was": "Zgjidhni I/E ri/e për të krijuar dokumente, fletëllogaritëse, prezantime, formularë PDF ose dosje direkt në shfletuesin tuaj — pa pasur nevojë për softuer shtesë.",
+   "s": "Zgjidhni I ri për të krijuar dokumente, fletëllogaritëse, prezantime, formularë PDF ose dosje direkt në shfletuesin tuaj — pa pasur nevojë për softuer shtesë."
+  },
+  {
+   "id": "FormGallery:ErrorViewDescriptionNetworkError",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Shkruan se\" means \"it is written that\"; \"it seems\" is \"duket se\".",
+   "was": "Shkruan se nuk ka lidhje me internet.",
+   "s": "Duket se nuk ka lidhje me internetin"
+  },
+  {
+   "id": "GroupingRooms:ChangesApplied",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"U bën\" is a wrong verb form, and it only says that changes were made, not applied.",
+   "was": "U bën ndryshime",
+   "s": "Ndryshimet u zbatuan"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is \"çaktivizo\" everywhere else, including the paired space string.",
+   "was": "Disaktivizimi i grupeve të dhomave",
+   "s": "Çaktivizimi i grupeve të dhomave"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroupsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"do të ruhen por të fshehura\" is ungrammatical and the second verb lacks its object.",
+   "was": "Grupet do të ruhen por të fshehura. Riaktivizoni në Profil, Menaxhimi i skedarëve.",
+   "s": "Grupet do të ruhen, por nuk do të shfaqen. Riaktivizojini te Profili, Menaxhimi i skedarëve."
+  },
+  {
+   "id": "GroupingRooms:RemoveFromGroup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Heq\" is the first person (I remove), not the imperative.",
+   "was": "Heq nga grupi",
+   "s": "Hiqni nga grupi"
+  },
+  {
+   "id": "GroupingRooms:RoomsAddedToGroup",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"shtoën\" is not a correct verb form, and the noun must be definite.",
+   "was": "Dhoma të zgjedhura u shtoën në <1>{{groupName}}</1>.",
+   "s": "Dhomat e zgjedhura janë shtuar në <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomsRemovedFromGroup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The stray \"u\" before \"janë hequr\" is ungrammatical.",
+   "was": "Dhomat e zgjedhura u janë hequr nga <1>{{groupName}}</1>.",
+   "s": "Dhomat e zgjedhura janë hequr nga <1>{{groupName}}</1>."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysApplicationActions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"aplikimit\" means an application (request) or applying; the software is \"aplikacion\".",
+   "was": "Veprimet e aplikimit",
+   "s": "Veprimet e aplikacionit"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The file type is \"fletëllogaritëse\" on the other create actions.",
+   "was": "Krijoni fletëllogaritje",
+   "s": "Krijoni fletëllogaritëse"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectItem",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"anuloni artikullin\" means cancel the item, not deselect it.",
+   "was": "Selektoni ose anuloni artikullin",
+   "s": "Zgjidhni artikullin ose hiqni zgjedhjen e tij"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysShortcuts",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says a list of the keyboard keys; hotkeys are \"çelësat e shpejtë\" in the interface.",
+   "was": "Shfaqni listën e tasteve të tastierës",
+   "s": "Shfaqni listën e çelësave të shpejtë të tastierës"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysZoomIn",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Literal calque \"enlarge inside\".",
+   "was": "Zmadhoni brenda",
+   "s": "Zmadhoni"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysZoomOut",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"enlarge outside\", while the action makes the view smaller.",
+   "was": "Zmadhoni jashtë",
+   "s": "Zvogëloni"
+  },
+  {
+   "id": "HotkeysPanel:OpenContextMenu",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"menyra\" (way) is written instead of \"menynë\" (menu).",
+   "was": "Hap menyra e kontekstit",
+   "s": "Hapni menynë e kontekstit"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"5 më shumë\" is a calque; the upload panel says \"të tjerë\".",
+   "was": "dhe <1>{{count}} më shumë</1>",
+   "s": "dhe <1>{{count}} të tjerë</1>"
+  },
+  {
+   "id": "InfoPanel:Data",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Data\" in Albanian means \"the date\"; this heading is about the user's information.",
+   "was": "Data",
+   "s": "Të dhënat"
+  },
+  {
+   "id": "InfoPanel:FeedLinkWasDeleted",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The pluperfect \"ishte fshirë\" is a wrong tense for this message.",
+   "was": "Lidhja ishte fshirë",
+   "s": "Lidhja u fshi"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIAnalyzeTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"përgjigjetet\" is a misspelled plural.",
+   "was": "Analizoni përgjigjetet me IA",
+   "s": "Analizoni përgjigjet me IA"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence has no main verb: \"Ask\" is a request here, not only part of the button name.",
+   "was": "\"Ask AI\" të eksplorojë përgjigjet nga ky formular, të gjenerojë njohuri dhe të vizualizojë të dhënat.",
+   "s": "Kërkojini IA-së të eksplorojë përgjigjet nga ky formular, të gjenerojë njohuri dhe të vizualizojë të dhënat."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyTitle",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"Anal e IA\" is a truncated word with an embarrassing meaning.",
+   "was": "Anal e IA është gati",
+   "s": "Analiza me IA është gati"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIUnlockTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Shfrytë\" and \"fuqin\" are broken words.",
+   "was": "Shfrytë fuqin e IA",
+   "s": "Shfrytëzoni fuqinë e IA"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition \"në\" is missing, and \"tabelë e punës\" is not a spreadsheet.",
+   "was": "Përgjigjet ruhen vazhdimisht një skedar të tabelës së punës.",
+   "s": "Përgjigjet ruhen vazhdimisht në një skedar fletëllogaritëse."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The folder name is left in English; the interface calls it \"E përfunduar\".",
+   "was": "Përgjigjet e formularit ruhen automatikisht në dosjen Complete si një tabelë elektronike.",
+   "s": "Përgjigjet e formularit ruhen automatikisht në dosjen \"E përfunduar\" si fletëllogaritëse."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"e\" is missing.",
+   "was": "Mbledhja përgjigjeve",
+   "s": "Mbledhja e përgjigjeve"
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named \"Integrimet\" in the interface.",
+   "was": "Lidhni një bazë të dhënash në \"Integrime\" për të analizuar të dhënat e formularit me \"Ask AI\", për të krijuar grafikë dhe për të zbuluar njohuri.",
+   "s": "Lidhni një bazë të dhënash te \"Integrimet\" për të analizuar të dhënat e formularit me \"Ask AI\", për të krijuar grafikë dhe për të zbuluar njohuri."
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabaseAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named \"Integrimet\" in the interface.",
+   "was": "Kërkojini <1>superadministratorit</1> të lidhë një bazë të dhënash në Integrime, për të analizuar të dhënat e formularëve me \"Ask AI\", për të krijuar grafikë dhe për të zbuluar njohuri.",
+   "s": "Kërkojini <1>superadministratorit</1> të lidhë një bazë të dhënash te \"Integrimet\", për të analizuar të dhënat e formularëve me \"Ask AI\", për të krijuar grafikë dhe për të zbuluar njohuri."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The folder name is left in English; the interface calls it \"E përfunduar\".",
+   "was": "Shko te dosja Complete",
+   "s": "Shkoni te dosja \"E përfunduar\""
+  },
+  {
+   "id": "InfoPanel:LifetimeEnds",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Jeta përfundon\" says that life ends; the file lifetime is \"jetëgjatësia\" elsewhere.",
+   "was": "Jeta përfundon",
+   "s": "Jetëgjatësia përfundon"
+  },
+  {
+   "id": "InfoPanel:NoRecordsFound",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"u gjend\" is a wrong form; other empty screens say \"Nuk u gjet\".",
+   "was": "Nuk u gjend asnjë regjistrim",
+   "s": "Nuk u gjet asnjë regjistrim"
+  },
+  {
+   "id": "JavascriptSdk:AdvancedDisplay",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ekranit\" is the physical screen; the settings are about how things are displayed.",
+   "was": "Cilësimet e avancuara të ekranit",
+   "s": "Cilësimet e avancuara të shfaqjes"
+  },
+  {
+   "id": "JavascriptSdk:Ascending",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Në ngjitje\" means going uphill; ascending sort order is \"në rritje\".",
+   "was": "Në ngjitje",
+   "s": "Në rritje"
+  },
+  {
+   "id": "JavascriptSdk:CSPDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"futni\" is used for both enter and embed in one sentence; embed is \"ngulit\".",
+   "was": "Futni adresën e shërbimit ku dëshironi të futni ose lidhni hapësirën e punës.",
+   "s": "Futni adresën e shërbimit ku dëshironi të ngulitni ose të lidhni hapësirën e punës."
+  },
+  {
+   "id": "JavascriptSdk:CSPUrlHelp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"duke u shmangur shtjellime rrugësh\" is meaningless and \"ofrojeni\" has a double object.",
+   "was": "Ju lutem ofrojeni vetëm emrin e domenit, duke u shmangur shtjellime rrugësh ose karaktere të tjera.",
+   "s": "Ju lutem jepni vetëm emrin e domenit, pa shtigje URL ose karaktere shtesë."
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"cancel the button text\"; the field sets the text of the Cancel button.",
+   "was": "Anuloni tekstin e butonit",
+   "s": "Teksti i butonit të anulimit"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateCredentialsStep",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The possessive has the wrong gender and place: \"hapësirës së punës tuaj\".",
+   "was": "Krijoni kredencialet me adresën e hapësirës së punës tuaj dhe një çelës API për të autorizuar lidhjen.",
+   "s": "Krijoni kredencialet me adresën e hapësirës suaj të punës dhe një çelës API për të autorizuar lidhjen."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorConnectStep",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The possessive has the wrong gender and place: \"hapësirën e punës tuaj\".",
+   "was": "Lidheni me hapësirën e punës tuaj: futni adresën e hapësirës së punës dhe identifikohuni për të autorizuar aplikacionin.",
+   "s": "Lidheni me hapësirën tuaj të punës: futni adresën e hapësirës së punës dhe identifikohuni për të autorizuar aplikacionin."
+  },
+  {
+   "id": "JavascriptSdk:CopyWindowCode",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is \"ngulit\" elsewhere; \"futje\" means entering.",
+   "was": "Kopjoni kodin e futjes së dritares",
+   "s": "Kopjoni kodin e ngulitjes së dritares"
+  },
+  {
+   "id": "JavascriptSdk:CustomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is \"ngulit\" elsewhere, and the address is informal while neighbours are formal.",
+   "was": "Konfiguro manualisht parametrat për futjen e hapësirës suaj të punës.",
+   "s": "Konfiguroni manualisht parametrat për ngulitjen e hapësirës suaj të punës."
+  },
+  {
+   "id": "JavascriptSdk:CustomizingDisplay",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ekranit\" is the physical screen; the section adjusts the display of the embed.",
+   "was": "Përshtatja e ekranit",
+   "s": "Përshtatja e shfaqjes"
+  },
+  {
+   "id": "JavascriptSdk:Descending",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Duke zbritur\" means while going down; descending sort order is \"në zbritje\".",
+   "was": "Duke zbritur",
+   "s": "Në zbritje"
+  },
+  {
+   "id": "JavascriptSdk:EmbedCodeSuccessfullyCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is \"ngulit\" elsewhere; \"futje\" means entering.",
+   "was": "Kodi i futjes u kopjua me sukses në kujtesën e fragmenteve",
+   "s": "Kodi i ngulitjes u kopjua me sukses në kujtesën e fragmenteve"
+  },
+  {
+   "id": "JavascriptSdk:EnterCount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"numërimin\" is the act of counting; the user enters a number.",
+   "was": "Futni numërimin",
+   "s": "Futni numrin"
+  },
+  {
+   "id": "JavascriptSdk:FeedbackAndSupportLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Feedback is \"opinion\" in the text of this link elsewhere, and the spaces around the ampersand are missing.",
+   "was": "Mendim&Mbështetje",
+   "s": "Opinion & Mbështetje"
+  },
+  {
+   "id": "JavascriptSdk:InLeftPanel",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end.",
+   "was": "në panelin e majtë\"",
+   "s": "në panelin e majtë"
+  },
+  {
+   "id": "JavascriptSdk:InitializeSDK",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "\"Custom\" is left in English; the option is \"Personalizuar\".",
+   "was": "Zgjidhni një nga mënyrat e sugjeruara ose përdorni Custom për të konfiguruar manualisht të gjithë parametrat.",
+   "s": "Zgjidhni një nga mënyrat e sugjeruara ose përdorni Personalizuar për të konfiguruar manualisht të gjithë parametrat."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"items are counted on one page\" instead of the number of items per page.",
+   "was": "Artikujt numërohen në një faqe",
+   "s": "Numri i artikujve në një faqe"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The first letter of \"Për\" is missing.",
+   "was": "ër këtë lidhje është caktuar një {{parameter1}}, {{parameter2}} dhe {{parameter3}}. Për ta konfiguruar atë,",
+   "s": "Për këtë lidhje është caktuar një {{parameter1}}, {{parameter2}} dhe {{parameter3}}. Për ta konfiguruar atë,"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "States as a fact that the file is larger and will not be uploaded, instead of giving the rule.",
+   "was": "Skedari është më i madh se ky dhe nuk do të ngarkohet.",
+   "s": "Skedari më i madh se kjo madhësi nuk do të ngarkohet."
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"madhëmin\" is not a word, and \"skedarëve\" needs \"të gjithë\".",
+   "was": "Kufizon madhëmin total të të gjitha skedarëve të ngarkuar njëkohësisht. Nëse totali kalon kufirin, ngarkimi nuk do të fillojë.",
+   "s": "Kufizon madhësinë totale të të gjithë skedarëve të ngarkuar njëkohësisht. Nëse totali kalon kufirin, ngarkimi nuk do të fillojë."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"për kornizën e SDK-së së vendit\" (the frame of the SDK of the country) is meaningless; the element is where the frame is placed.",
+   "was": "Krijoni elementin HTML me id nga konfigurimi dhe futeni brenda trupit të dokumentit për kornizën e SDK-së së vendit:",
+   "s": "Krijoni një element HTML me id-në nga konfigurimi dhe futeni brenda trupit të dokumentit për të vendosur kornizën e SDK-së:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A placeholder is shown to users instead of a real description of the NPM tab.",
+   "was": "Përshkrimi i paketës NPM",
+   "s": "Instaloni SDK-në si paketë npm për ta përdorur në projektin tuaj."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeUsageStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"metodën fillestare\" means the initial method; init is the name of the method.",
+   "was": "Përdorni metodën fillestare të SDK për të krijuar kornizën SDK:",
+   "s": "Përdorni metodën init të SDK-së për të krijuar kornizën e SDK-së:"
+  },
+  {
+   "id": "JavascriptSdk:NoEventsYet",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"Yet\" is lost.",
+   "was": "Nuk ka ngjarje.",
+   "s": "Ende nuk ka ngjarje."
+  },
+  {
+   "id": "JavascriptSdk:RightPanelCollapsed",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"u rrëzua\" means fell down or crashed; the panel is folded.",
+   "was": "Paneli i djathtë u rrëzua",
+   "s": "Paneli i djathtë i palosur"
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolderDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end.",
+   "was": "Ju mund të zgjidhni seksionin, dhomën ose dosjen që dëshironi të shfaqni\"",
+   "s": "Ju mund të zgjidhni seksionin, dhomën ose dosjen që dëshironi të shfaqni"
+  },
+  {
+   "id": "JavascriptSdk:RoomTypeDisplay",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Ekrani\" is a screen; the paired file label says \"Shfaqja\".",
+   "was": "Ekrani i llojit të dhomës",
+   "s": "Shfaqja e llojit të dhomës"
+  },
+  {
+   "id": "JavascriptSdk:SDKDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Modes are called \"modele\", the term for templates, and \"model personal\" means a private one.",
+   "was": "Embed SDK ju lejon të integroni tërë hapësirën e punës ose një pjesë të saj në ndërfaqen tuaj të internetit. Zgjidhni modelet gati për t'u përdorur me parametra të përcaktuar ose një model personal për ta konfiguruar manualisht. Për të mësuar më shumë rreth SDK-së, referoheni ",
+   "s": "Embed SDK ju lejon të ngulitni të gjithë hapësirën e punës ose një pjesë të saj në ndërfaqen tuaj të internetit. Zgjidhni një mënyrë të gatshme me parametra të paracaktuar ose mënyrën e personalizuar për t'i konfiguruar manualisht. Për të mësuar më shumë rreth SDK-së, referojuni "
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence has no verb and cannot be understood.",
+   "was": "Për lidhjen si version i paketës gjithmonë më i fundit",
+   "s": "Kur lidhet si paketë, përdoret gjithmonë versioni më i fundit"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"choose the button text\"; the field sets the text of the Select button.",
+   "was": "Zgjidhni tekstin e butonit",
+   "s": "Teksti i butonit të zgjedhjes"
+  },
+  {
+   "id": "JavascriptSdk:SelectModeEmbedding",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is \"ngulit\" elsewhere, and the modes are called \"mënyra\" in the neighbouring text.",
+   "was": "Zgjidhni një modalitet për futjen e hapësirës suaj të punës",
+   "s": "Zgjidhni një mënyrë për ngulitjen e hapësirës suaj të punës"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"select into the workspace\"; the button selects items from it.",
+   "was": "Selektoni në hapësirën e punës",
+   "s": "Zgjidhni nga hapësira e punës"
+  },
+  {
+   "id": "JavascriptSdk:SetItUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Vendoseni atë\" means \"put it\"; the option configures the columns.",
+   "was": "Vendoseni atë",
+   "s": "Konfigurojini"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumns",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Vendosja\" means placing; the option is about configuring the columns.",
+   "was": "Vendosja e kolonave",
+   "s": "Konfigurimi i kolonave"
+  },
+  {
+   "id": "JavascriptSdk:SingleFileDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"në një kohë\" is a literal calque of \"at a time\".",
+   "was": "Vetëm një skedar mund të ngarkohet në një kohë.",
+   "s": "Mund të ngarkohet vetëm nga një skedar në çdo herë."
+  },
+  {
+   "id": "JavascriptSdk:SingleFolderDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"në një kohë\" is a literal calque of \"at a time\".",
+   "was": "Vetëm një dosje mund të ngarkohet në një kohë.",
+   "s": "Mund të ngarkohet vetëm nga një dosje në çdo herë."
+  },
+  {
+   "id": "JavascriptSdk:SortOrder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Renditja e renditjes\" repeats the same word (sorting of the sorting).",
+   "was": "Renditja e renditjes",
+   "s": "Radha e renditjes"
+  },
+  {
+   "id": "JavascriptSdk:Subtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Titra\" are film captions; this is a secondary heading.",
+   "was": "Titra",
+   "s": "Nëntitull"
+  },
+  {
+   "id": "JavascriptSdk:SubtitleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Titra\" are film captions; this is a secondary heading.",
+   "was": "Titra me komente ose përshkrime shtesë për drejtorinë aktuale.",
+   "s": "Nëntitull me komente ose përshkrime shtesë për drejtorinë aktuale."
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"plugins of the tab\"; the checkbox shows the Plugins tab.",
+   "was": "Shtojcat e skedës",
+   "s": "Skeda Shtojcat"
+  },
+  {
+   "id": "JavascriptSdk:TotalSizeMustBeGreater",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Size is \"madhësi\" in the field label and later in the same sentence, not \"sasi\" (quantity).",
+   "was": "Sasia totale e ngarkimit duhet të jetë më e madhe ose e barabartë me kufirin e madhësisë për skedar.",
+   "s": "Madhësia totale e ngarkimit duhet të jetë më e madhe ose e barabartë me kufirin e madhësisë për skedar."
+  },
+  {
+   "id": "JavascriptSdk:UploadFoldersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"tërë dosje\" is ungrammatical for \"entire folders\".",
+   "was": "Përdoruesit mund të ngarkojnë tërë dosje me strukturën e tyre.",
+   "s": "Përdoruesit mund të ngarkojnë dosje të tëra me strukturën e tyre."
+  },
+  {
+   "id": "Ldap:LdapAddCertificateToStoreConfirmation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"dyqanin\" is a shop; a certificate store is a repository. Users are plural.",
+   "was": "Dëshironi të shtoni këtë certifikatë në dyqanin e certifikatave dhe të vazhdoni me importimin e përdoruesit?",
+   "s": "Dëshironi ta shtoni këtë certifikatë në depon e certifikatave dhe të vazhdoni me importimin e përdoruesve?"
+  },
+  {
+   "id": "Ldap:LdapAttributeMapping",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Harta\" is a geographic map; the same heading in SSO is \"Lidhja e atributeve\".",
+   "was": "Harta e atributeve",
+   "s": "Lidhja e atributeve"
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "\"i Windows\" is no longer in the English, and \"fut\" is informal next to \"Aktivizoni\".",
+   "was": "Aktivizoni këtë opsion nëse përdoruesi aktual i Windows nuk ka të drejta për të lexuar nga serveri LDAP dhe fut kredencialet e një përdoruesi tjetër me të drejtat e leximit.",
+   "s": "Aktivizoni këtë opsion nëse përdoruesi aktual nuk ka të drejta për të lexuar nga serveri LDAP dhe futni kredencialet e një përdoruesi tjetër me të drejta leximi."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: syncing brings user data from the LDAP server, not all workspace data.",
+   "was": "Sinkronizimi sjell të gjitha të dhënat e hapësirës suaj të punës dhe i mban të përditësuara sa herë që ndryshojnë cilësimet — ekzekutojeni sa herë që keni të dhëna të reja për përdoruesit që duhen sjellë.",
+   "s": "Sinkronizimi merr të dhënat e përdoruesve nga serveri juaj LDAP dhe i mban të përditësuara në hapësirën e punës — ekzekutojeni sa herë që keni të dhëna të reja përdoruesish për të sjellë."
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeStartTls",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The protocol name StartTLS is translated as \"BeginTLS\".",
+   "was": "FilloniTLS",
+   "s": "StartTLS"
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeStartTlsTooltip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The protocol name StartTLS is translated, and encrypted is \"enkriptuar\" elsewhere, not \"koduar\".",
+   "was": "FilloniTLS ofron një mënyrë për të përmirësuar një lidhje teksti të thjeshtë në një lidhje të koduar (TLS ose SSL) në vend që të përdorni një port të veçantë për komunikim të koduar.",
+   "s": "StartTLS ofron një mënyrë për ta kaluar një lidhje me tekst të thjeshtë në një lidhje të enkriptuar (TLS ose SSL), në vend që të përdoret një port i veçantë për komunikimin e enkriptuar."
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "\"LDAP Domain\" is left in English.",
+   "was": "Shënim: emaili i përdoruesit merret nga cilësimi \"Atributi i postës\". Nëse ai mungon, formohet kështu: \"Atributi i hyrjes + @ + LDAP Domain\". Nëse asnjëri prej tyre nuk prodhon një email të vlefshëm, përdoruesi nuk do të marrë njoftime.",
+   "s": "Shënim: emaili i përdoruesit merret nga cilësimi \"Atributi i postës\". Nëse ai mungon, formohet kështu: \"Atributi i hyrjes + @ + domeni LDAP\". Nëse asnjëri prej tyre nuk prodhon një email të vlefshëm, përdoruesi nuk do të marrë njoftime."
+  },
+  {
+   "id": "Ldap:LdapGroupDN",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Says \"the group DN\" as if DN were the name of a group; it is the DN of the group.",
+   "was": "Grupi DN",
+   "s": "DN e grupit"
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the user to enter the name into the directory instead of entering the name of the directory.",
+   "was": "Futni emrin e dalluar në drejtorinë që përmban grupet që dëshironi të shtoni.",
+   "s": "Futni emrin e dalluar (DN) të drejtorisë që përmban grupet që dëshironi të shtoni."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The section is now called \"Kontaktet\", and informal and formal address are mixed.",
+   "was": "Aktivizo këtë opsion nëse dëshiron të shtosh grupe nga serveri LDAP te llogaritë e hapësirës së punës. Ju lutemi vini re se do të shtohen vetëm përdoruesit që i përkasin këtyre grupeve.",
+   "s": "Aktivizoni këtë opsion nëse dëshironi të shtoni grupe nga serveri LDAP te Kontaktet e hapësirës së punës. Ju lutemi vini re se do të shtohen vetëm përdoruesit që u përkasin këtyre grupeve."
+  },
+  {
+   "id": "Ldap:LdapGroupUserAttributeTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end.",
+   "was": "Futni atributin e objektit të përdoruesit që përdoret për të përcaktuar nëse ky përdorues është anëtar i grupeve.\"",
+   "s": "Futni atributin e objektit të përdoruesit që përdoret për të përcaktuar nëse ky përdorues është anëtar i grupeve."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the wrong English text about branding, which does not describe the LDAP settings.",
+   "was": "Përdoreni këtë opsion për t'u ofruar përdoruesve tuaj përvojë sipas markës. Këto cilësime do të jenë efektive për të gjitha hapësirat tuaja të punës.",
+   "s": "Lidhni serverin tuaj LDAP për të importuar përdorues dhe grupe dhe për t'i lejuar përdoruesit të hyjnë me kredencialet e tyre LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the wrong English text about company information, which does not describe synchronization.",
+   "was": "Specifikoni informacionin e kompanisë suaj, shtoni lidhje me burimet e jashtme dhe adresat e emailit të shfaqura brenda ndërfaqes së zyrës në internet.",
+   "s": "Sinkronizoni përdoruesit dhe grupet me serverin tuaj LDAP manualisht ose konfiguroni sinkronizimin automatik."
+  },
+  {
+   "id": "Ldap:LdapPortNumberTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"portës\" is the genitive of door/gate; the field label says \"portit\".",
+   "was": "Futni numrin e portës për serverin tuaj LDAP.",
+   "s": "Futni numrin e portit për serverin tuaj LDAP."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Emri i dytë\" is a middle name; the field maps the surname.",
+   "was": "Emri i dytë",
+   "s": "Mbiemri"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetterTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"kontrollohet\" means is inspected, not ticked, and \"hartuar\" means drafted, not mapped.",
+   "was": "Nëse kontrollohet, të gjithë përdoruesit e rinj do të marrin një letër mirëseardhjeje. Disponohet vetëm kur Atributi i Postës është hartuar në LDAP.",
+   "s": "Nëse zgjidhet, të gjithë përdoruesit e rinj do të marrin një letër mirëseardhjeje. Disponohet vetëm kur Atributi i postës është i lidhur me LDAP."
+  },
+  {
+   "id": "Ldap:LdapSettingsCertExpired",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end.",
+   "was": "Certifikata ka skaduar\"",
+   "s": "Certifikata ka skaduar"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertMalformed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The error text needs the indefinite noun; the definite form reads as an unfinished sentence.",
+   "was": "Certifikata e keqformuar",
+   "s": "Certifikatë e keqformuar"
+  },
+  {
+   "id": "Ldap:LdapSyncDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The toggle name is left in English, but the toggle is labelled \"Sinkronizimi automatik\".",
+   "was": "Mbani të dhënat tuaja të përditësuara me ndryshimet nga serveri juaj LDAP. Aktivizoni \"Auto sync\" dhe caktoni një orar për përditësim automatik.",
+   "s": "Mbani të dhënat tuaja të përditësuara me ndryshimet nga serveri juaj LDAP. Aktivizoni \"Sinkronizimi automatik\" dhe caktoni një orar për përditësim automatik."
+  },
+  {
+   "id": "Ldap:LdapUserAttribute",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray quotation mark at the end.",
+   "was": "Atributi i përdoruesit\"",
+   "s": "Atributi i përdoruesit"
+  },
+  {
+   "id": "Ldap:LdapUserDN",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order; it is the DN of the user.",
+   "was": "Përdorues DN",
+   "s": "DN e përdoruesit"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the user to enter the name into the directory instead of entering the name of the directory.",
+   "was": "Futni emrin e dalluar në drejtorinë që përmban përdoruesit që dëshironi të shtoni.",
+   "s": "Futni emrin e dalluar (DN) të drejtorisë që përmban përdoruesit që dëshironi të shtoni."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Starts in lower case, \"për 10 sekonda\" is a wrong time phrase, and \"te\" needs the nominative.",
+   "was": "për 10 sekonda do të ridrejtoheni te <1>hapësirës së punës</1>",
+   "s": "Pas 10 sekondash do të ridrejtoheni te <1>hapësira e punës</1>"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled \"Dërgoni kërkesën\".",
+   "was": "Për t'u regjistruar, shkruani adresën tuaj të emailit dhe klikoni Dërgo kërkesën. Një mesazh me një lidhje për të aktivizuar llogarinë tuaj do të dërgohet në adresën e specifikuar.",
+   "s": "Për t'u regjistruar, shkruani adresën tuaj të emailit dhe klikoni Dërgoni kërkesën. Një mesazh me një lidhje për të aktivizuar llogarinë tuaj do të dërgohet në adresën e specifikuar."
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Kontrolloni\" means inspect; the user has to tick the option.",
+   "was": "Jetëgjatësia e parazgjedhur e sesionit është 20 minuta. Kontrolloni këtë opsion për ta vendosur atë në 1 vit. Për të vendosur vlerën tuaj, shkoni te Cilësimet.",
+   "s": "Jetëgjatësia e parazgjedhur e sesionit është 20 minuta. Zgjidhni këtë opsion për ta vendosur atë në 1 vit. Për të vendosur vlerën tuaj, shkoni te Cilësimet."
+  },
+  {
+   "id": "Login:UserIsAlreadyRegistered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"fut fjalëkalimin tënd\" while the login pages use the formal address.",
+   "was": "Përdoruesi <1>{{email}}</1> është regjistruar tashmë në këtë hapësirë pune, fut fjalëkalimin tënd ose kthehu për të vazhduar me një email tjetër.",
+   "s": "Përdoruesi <1>{{email}}</1> është regjistruar tashmë në këtë hapësirë pune. Futni fjalëkalimin tuaj ose kthehuni për të vazhduar me një email tjetër."
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" inside a sentence with formal address.",
+   "was": "Mund të fshini agjentët, grupet e aftësive ose bazat e njohurive të panevojshme ose <1>kliko këtu</1> për të gjetur një plan çmimi më të përshtatshëm për hapësirën e punës.",
+   "s": "Mund të fshini agjentët, grupet e aftësive ose bazat e njohurive të panevojshme ose <1>klikoni këtu</1> për të gjetur një plan çmimi më të përshtatshëm për hapësirën e punës."
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" together with the formal \"tuaj\".",
+   "was": "<1>Kliko këtu</1> për të përmirësuar planin tuaj tarifor.",
+   "s": "<1>Klikoni këtu</1> për të përmirësuar planin tuaj tarifor."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" inside a sentence with formal address.",
+   "was": "Hiqni skedarët e panevojshëm ose <1>kliko këtu</1> për të përmirësuar planin tuaj tarifor.",
+   "s": "Hiqni skedarët e panevojshëm ose <1>klikoni këtu</1> për të përmirësuar planin tuaj tarifor."
+  },
+  {
+   "id": "MainBar:RequestActivation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the English mistake: the link also resends the deactivation and deletion emails, where \"activation\" says the opposite.",
+   "was": "Kërkoni edhe një herë aktivizimin",
+   "s": "Kërkojeni emailin edhe një herë"
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" inside a sentence with formal address.",
+   "was": "Mund të arkivoni dhomat e panevojshme ose <1>kliko këtu</1> për të gjetur një plan çmimi më të përshtatshëm për hapësirën e punës.",
+   "s": "Mund të arkivoni dhomat e panevojshme ose <1>klikoni këtu</1> për të gjetur një plan çmimi më të përshtatshëm për hapësirën e punës."
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"numri\" stands outside the limit phrase and \"gati duke u tejkaluar\" is ungrammatical.",
+   "was": "Kufiri i hapësirës së ruajtjes dhe numri i administratorëve është gati duke u tejkaluar",
+   "s": "Kufiri për hapësirën ruajtëse dhe numrin e administratorëve është gati të tejkalohet"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"About to\" is lost, unlike in the sibling headers.",
+   "was": "Numri i administratorëve do të tejkalohet: {{currentValue}} / {{maxValue}}",
+   "s": "Numri i administratorëve është gati të tejkalohet: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" inside a sentence with formal address.",
+   "was": "Pasi të arrihet kufiri, të gjithë përdoruesit do të shtohen vetëm me lejet e përdoruesit. Për të qenë në gjendje të shtoni administratorë të tjerë, <1>kliko këtu</1> për të përmirësuar planin tuaj tarifor.",
+   "s": "Pasi të arrihet kufiri, të gjithë përdoruesit do të shtohen vetëm me lejet e përdoruesit. Për të qenë në gjendje të shtoni administratorë të tjerë, <1>klikoni këtu</1> për të përmirësuar planin tuaj tarifor."
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"kliko\" inside a sentence with formal address.",
+   "was": "Të gjithë përdoruesit do të shtohen vetëm me lejet e përdoruesit. Për të qenë në gjendje të shtoni administratorë të tjerë, <1>kliko këtu</1> për të përmirësuar planin tuaj tarifor.",
+   "s": "Të gjithë përdoruesit do të shtohen vetëm me lejet e përdoruesit. Për të qenë në gjendje të shtoni administratorë të tjerë, <1>klikoni këtu</1> për të përmirësuar planin tuaj tarifor."
+  },
+  {
+   "id": "MainBar:UserTypeLoweredHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "User type is \"lloji i përdoruesit\" elsewhere, and \"përdoruesit tuaj\" means the type of a user of yours.",
+   "was": "Tipi i përdoruesit tuaj u ndryshua",
+   "s": "Lloji juaj i përdoruesit u ndryshua"
+  },
+  {
+   "id": "Management:SettingsDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as if the second workspace had to be applied to all workspaces; the settings are what is applied.",
+   "was": "Këto cilësime do të jenë të disponueshme sapo të krijohet hapësira e dytë e punës dhe të zbatohet në të gjitha hapësirat tuaja të punës.",
+   "s": "Këto cilësime do të jenë të disponueshme sapo të krijohet hapësira e dytë e punës dhe do të zbatohen për të gjitha hapësirat tuaja të punës."
+  }
+ ]
+}

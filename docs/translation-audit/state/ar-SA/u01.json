@@ -1,0 +1,1992 @@
+{
+ "lang": "ar-SA",
+ "unit": "u01",
+ "at": "2026-12-24T14:56:08.026Z",
+ "hashes": "32ec1d67ae45287f0acb5cb34631052de2ec79e77185e2507d5cebeb87fa19b9c84670d0f4092225481a1acbb4f7c1fd6eb696fd2e7af0c7185e2d065596a585daf0a8f32d9d164d77d83b2e80fdee1732673c2cf7921a050756638dcee3a7bc79df488144be49d114ef24a0ad1e4635188acb7b6c5b05cf5643d6e1f1cd086a9d2bb1d5bd9db600a81d7e7594a2728b338ee68c7bb1e05c477e089e61da0d16acda5fdf7965e881954c10e5aac1653483c5be6aee062c80f792bda513b20553a2954e69d0be0f0ce5f5170e459e2581eaa77e24780da1ee413523f07965e881298f5b22954c10e531087213b244d1d27be87e4b5da7bf5bf909442a3f1a92c16d77226bf14e86e720285202418c9fea97cb4f8ee0d9906327fe6f9bf908557b98bf0c33b27e73ad338ed87179e2c5ecacdab4c8c4ad20e77eea3d3ccc018cfcdd35d36f69973bdf5d4c1ef8e4c46ddbf0e373b95d8697d8b63ab69ed4ded8b51059eac9b1bf3dd79edc2a6158846d5ea154d8cfb05d54fed0b9e743c636af7dfbc02adb4e8792f5e53f7fda05e5783f5ad2b4554bb29a4d10ebb20d5da371cc61da60bbebff9705e3d37e6cb0b133f90d1cd02d0adc99d922b97698ba6690f8b045797dc8bdfc8d7ff717927a4ce4f7aa9ca5b0ae60361727fed11aa68d99d698bfd400766c1790bc334ad379e2a090c0ad02a5cbb615474a1e324ca5fa86238173d9fb2056f95f867a888ba3607c7f007126357493176a8806711f86ed7485d62a198a585df32a2c015700277740e48cf0701ab2ea6229000f85e10b06c6e2db2a28c562439689febfa1c8209b697e198bd76f635a94d0fc8adca198083edfd307c493b1b73e9114a2c0d052e2d4a54fc2efb67f69ab08e756121621327d7fff0cd319f6968c680703258d5c64a1aeb4fe5709c9932aec38fe80dc61972db2a392a567bb5b6197e906007e79e91810c3cdcb9735e03721e463d952e95397196fb396f18b7f42259a8ad08e45958023e9ff0e67991a1af8fc98fd9dcf7734c319e66357b1630e7407a0b3fed7b3dee6d195b7572787e4caf38b68b15ba438eac50f40e1cd74955a0c515d4b1bf725a4a4697874a18d6eadfa343712680bb5c0660c89f498a0a05f1e53e592ed5e163f417bc4951251d8244d98f2b7ddaef6ebabe44bc84b46a9554195382ed38a12f4076236aaa54affbb92184f54cab241d279f27430501012d7ecb276f1c0e643f5b53ef5c147c76f40423f8656fcb306c6db02e3718483f5db798dfb2f68b21c5a116aa3924be4970a506fbf844c0e2c156f0add0fb1b4b20df603fcf9ed4494b11cb650634d6198ecf28c913cc36b3b4df40b2bcf4aece9035a55d8b7735418ec7bc0ed01fb8ad4d0fbedbb8abc99315b607a829687764fed67f39a4e745f648d36003f2c736897eaecd99a00c9a813d959f0007a2c601a88a6ed2b1b65772f8d1abfe0f05226716871e6de6ffcdffaff5ca21f1e59bc891d0bf43b849bd3d7ee5db367ac8bce94a82ea6a68e5e8b3cad1098d1c285a9549658ad839881372d57afc05138cb1b91159f6a5518eb3fefcce60eca627e754a715013ac91db9832ab426a721a57a153e1e979ac1dc61156ec31173958059424f7e82d26f32c7fc15db54647e32c0f7e52cd53d195bc5a8323880b9cc9cf29d4b4784590cb550c036ac2d526327c6c436c4723b4e8bf4e1360565ef341e3d6bf752948227975db948af8b8a76801c6dabd49e15d9de11c096ac14bd23773218862a3e57e84881ff345dc4962ee4ef741c4761f515d36389ba61520ea1cf73ed2669f52093c8f692320d8963e4efc764de11776b23a234dd76620f7dfc59781a8b62274cdb472f6ccf4a973939bfba68668544f30f9b03b5423be870b57736a137cee5099b9814feeed16a1d33bc87cc63307da94d9c09a37fd849f61a5caeab9995f5c8e6ce3d0ab1ad0ac4d84bac287311a730abc00fe7b0a5a78b94167139022870572d2e79fe936a6bd8a20f927941a1332b4544a13af5a7670d0ef60aa5a8b722e949ae4facaeacea4a679cdf2e9a82052",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFavoritesCopyToAFolderPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'العناصر المحددة بدقة' reads as 'the precisely selected items', not 'which exact items'.",
+   "was": "انسخ الملفات المفضلة المحددة إلى مجلد الوجهة بعد عرض النتيجة المتوقعة. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن مجلد الوجهة.",
+   "s": "انسخ الملفات المفضلة المحددة إلى مجلد الوجهة بعد عرض النتيجة المتوقعة. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد وعن مجلد الوجهة."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderOrganizeThisFolderPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+   "was": "اقترح هيكل مجلدات واضحًا للمجلد الحالي واعرض خطة النقل قبل تطبيق أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة وعن التأكيد قبل نقل أي شيء.",
+   "s": "اقترح هيكل مجلدات واضحًا للمجلد الحالي واعرض خطة النقل قبل تطبيق أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "أعد تسمية المجلد داخل المجلد الحالي واعرض التغيير المقترح قبل تطبيقه. إذا لم تتوفر هذه المعلومات، فاسألني عن الاسم الجديد.",
+   "s": "أعد تسمية المجلد الحالي واعرض التغيير المقترح قبل تطبيقه. إذا لم تتوفر هذه المعلومات، فاسألني عن الاسم الجديد."
+  },
+  {
+   "id": "AiSuggestions:FilesOrganizeFilesIntoFoldersPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+   "was": "نظِّم الملفات في مجلدات داخل قسم الملفات، واقترح خطة واضحة قبل إجراء أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة وعن التأكيد قبل نقل أي شيء.",
+   "s": "نظِّم الملفات في مجلدات داخل قسم الملفات، واقترح خطة واضحة قبل إجراء أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+   "was": "اقترح طريقة لتنظيم ملفات قائمة الملفات الأخيرة الحالية في مجلدات دون نقل أي شيء بعد. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة وعن التأكيد قبل نقل أي شيء.",
+   "s": "اقترح طريقة لتنظيم ملفات قائمة الملفات الأخيرة الحالية في مجلدات دون نقل أي شيء بعد. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrashPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تحذف جميع العناصر في المحذوفات نهائيًا إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تحذف جميع العناصر في المحذوفات نهائيًا إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation rather than requesting it.",
+   "was": "راجع العناصر في المحذوفات وحدِّد ما يبدو آمنًا لحذفه نهائيًا دون حذف أي شيء بعد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "راجع العناصر في المحذوفات وحدِّد ما يبدو آمنًا لحذفه نهائيًا دون حذف أي شيء بعد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceCreateAFormWithAI",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The English abbreviation AI is left in; the settled term is الذكاء الاصطناعي.",
+   "was": "إنشاء نموذج باستخدام AI",
+   "s": "إنشاء نموذج باستخدام الذكاء الاصطناعي"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceOrganizeFormsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+   "was": "اقترح طريقة واضحة لتنظيم النماذج في مساحة النماذج الحالية قبل تطبيق أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة وعن التأكيد قبل نقل أي شيء.",
+   "s": "اقترح طريقة واضحة لتنظيم النماذج في مساحة النماذج الحالية قبل تطبيق أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء."
+  },
+  {
+   "id": "AiSuggestions:FormsCreateAFormWithAI",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The English abbreviation AI is left in; the settled term is الذكاء الاصطناعي.",
+   "was": "إنشاء نموذج باستخدام AI",
+   "s": "إنشاء نموذج باستخدام الذكاء الاصطناعي"
+  },
+  {
+   "id": "AiSuggestions:FormsRecentContinueFormSetupPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The intransitive verb اكتمل is wrongly put in the passive ('لم يُكتمل').",
+   "was": "راجع الإعداد الحالي للنموذج، وحدِّد ما لم يُكتمل، ووجِّهني إلى الخطوة التالية. إذا لم تتوفر هذه المعلومات، فاسألني عن النتيجة المطلوبة وعن الإعدادات غير المكتملة المعروفة.",
+   "s": "راجع الإعداد الحالي للنموذج، وحدِّد ما لم يكتمل، ووجِّهني إلى الخطوة التالية. إذا لم تتوفر هذه المعلومات، فاسألني عن النتيجة المطلوبة وعن الإعدادات غير المكتملة المعروفة."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the garbled English and says 'save the item as a template among the available form templates'; the current form is what gets saved.",
+   "was": "احفظ العنصر كقالب بين قوالب النماذج المتاحة في هيكل واضح وقابل لإعادة الاستخدام. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها.",
+   "s": "احفظ النموذج الحالي كقالب بهيكل واضح وقابل لإعادة الاستخدام. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashDeletePermanentlyPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تحذف العناصر الموجودة في محذوفات النماذج نهائيًا إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تحذف العناصر المحددة من محذوفات النماذج نهائيًا إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomOrganizeContentPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+   "was": "اقترح هيكل مجلدات واضحًا للغرفة الحالية واعرض خطة النقل قبل تطبيق التغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة وعن التأكيد قبل نقل أي شيء.",
+   "s": "اقترح هيكل مجلدات واضحًا للغرفة الحالية واعرض خطة النقل قبل تطبيق التغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء."
+  },
+  {
+   "id": "AiSuggestions:OverviewFindATemplateFromTheLibraryPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'وضّح' tells the assistant to explain the purpose and content; here it must find them out from the user ('استوضح').",
+   "was": "ابحث عن القالب المناسب لمهمتي في مكتبة القوالب. اسأل عما أرغب في إنشائه، ووضّح الهدف والمحتوى، ثم اقترح الخيارات الأنسب وافتح القالب المحدد في الملفات.",
+   "s": "ابحث عن القالب المناسب لمهمتي في مكتبة القوالب. اسأل عما أرغب في إنشائه، واستوضح الهدف والمحتوى، ثم اقترح الخيارات الأنسب وافتح القالب المحدد في الملفات."
+  },
+  {
+   "id": "AiSuggestions:PluginsChangePluginPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Unvocalized 'أنشأته سابقًا' reads as 'I built earlier', while the plugin was built by the assistant.",
+   "was": "أريد تغيير مكون إضافي أنشأته سابقًا. اسألني أي مكون هو وما الذي يجب تغييره، ثم أنشئه من جديد من أرشيف الشيفرة المصدرية الخاص به.",
+   "s": "أريد تغيير مكون إضافي سبق أن أنشأتَه لي. اسألني أي مكون هو وما الذي يجب تغييره، ثم أنشئه من جديد من أرشيف الشيفرة المصدرية الخاص به."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تحذف غرفة مؤرشفة في أرشيف الغرف إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تحذف أي غرفة من الأرشيف إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تؤرشف الغرف المحددة من بين غرفي المفضلة إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تؤرشف الغرف المحددة من بين غرفي المفضلة إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تؤرشف الغرف غير النشطة من بين الغرف الأخيرة إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تؤرشف الغرف غير النشطة من بين الغرف الأخيرة إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the garbled English and says 'save the item as a template among the available room templates'; the current room is what gets saved.",
+   "was": "احفظ العنصر كقالب بين قوالب الغرف المتاحة في هيكل واضح وقابل لإعادة الاستخدام. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها.",
+   "s": "احفظ الغرفة الحالية كقالب بهيكل واضح وقابل لإعادة الاستخدام. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'حدِّث القالب بين قوالب الغرف المتاحة' (update the template among the available templates) makes no sense; the selected room template is updated.",
+   "was": "حدِّث القالب بين قوالب الغرف المتاحة واعرض التغيير المقترح قبل تطبيقه. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها.",
+   "s": "حدِّث قالب الغرفة المحدد واعرض التغيير المقترح قبل تطبيقه. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashDeletePermanentlyPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تحذف العناصر الموجودة في محذوفات الغرف نهائيًا إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تحذف العناصر المحددة من محذوفات الغرف نهائيًا إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: 'restore a room in the trash' instead of 'from the trash'.",
+   "was": "استعد غرفة في محذوفات الغرف واعرض ما سيُستعاد قبل تنفيذ الإجراء. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر التي يجب استعادتها بالتحديد وعن الوجهة إن كان ذلك منطبقًا.",
+   "s": "استعد غرفة من محذوفات الغرف واعرض ما سيُستعاد قبل تنفيذ الإجراء. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر التي يجب استعادتها بالتحديد وعن الوجهة إن كان ذلك منطبقًا."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeCopyToMyFilesPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'العناصر المحددة بدقة' reads as 'the precisely selected items', not 'which exact items'.",
+   "was": "لا تنسخ العناصر التي تمت مشاركتها معي إلى ملفاتي إلا بعد عرض الوجهة المخططة. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن مجلد الوجهة.",
+   "s": "لا تنسخ الملفات المحددة التي تمت مشاركتها معي إلى ملفاتي إلا بعد عرض الوجهة المخططة. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد وعن مجلد الوجهة."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says only one code, the 'recently' created one, is valid, while the whole most recent set of codes is valid.",
+   "was": "يمكن استخدام كل رمز مرة واحدة فقط. يمكنك الحصول على رموز جديدة في أي وقت. الرمز الذي تم إنشاؤه مؤخرًا فقط هو الصالح.",
+   "s": "يمكن استخدام كل رمز مرة واحدة فقط. يمكنك الحصول على رموز جديدة في أي وقت. الرموز التي تم إنشاؤها في آخر مرة هي وحدها الصالحة."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads as 'codes of data backup'; the settled term, also used in the description of the same dialog, is الرموز الاحتياطية.",
+   "was": "رموز النسخ الاحتياطي",
+   "s": "الرموز الاحتياطية"
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads as 'codes of data backup'; the settled term is الرموز الاحتياطية.",
+   "was": "رموز النسخ الاحتياطي:",
+   "s": "الرموز الاحتياطية:"
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the noun 'New request' instead of the action of requesting new codes.",
+   "was": "طلب جديد",
+   "s": "طلب رموز جديدة"
+  },
+  {
+   "id": "ChangeEmailDialog:EmailChangeTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Colloquial transliteration الايميل; the rest of the interface uses البريد الإلكتروني.",
+   "was": "تغيير الايميل",
+   "s": "تغيير البريد الإلكتروني"
+  },
+  {
+   "id": "ChangeEmailDialog:EnterNewEmail",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Colloquial ايميل, and the object lacks the accusative ending; the interface uses البريد الإلكتروني.",
+   "was": "أدخل ايميل جديد",
+   "s": "أدخل عنوان بريد إلكتروني جديدًا"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The bare indefinite 'إلى ملء؟' reads as an unfinished phrase, unlike the definite 'صلاحية التحرير' before it.",
+   "was": "الرابط الخاص بهذا الملف موجود بالفعل مع صلاحية التحرير. هل تريد تغيير حقوق الوصول إلى ملء؟",
+   "s": "يوجد بالفعل رابط لهذا الملف مع صلاحية التحرير. هل تريد تغيير حقوق الوصول إلى صلاحية الملء؟"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative in a dialog title, while the other dialog titles use the verbal noun تغيير.",
+   "was": "غيّر نوع الرابط",
+   "s": "تغيير نوع الرابط"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An imperative 'do the same thing' in a list that continues 'The workspace owner can:'; the other items are verbal nouns.",
+   "was": "افعل نفس الشيء مثل المسؤولين",
+   "s": "القيام بكل ما يمكن للمسؤولين القيام به"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'امكانيات الوصول' means access possibilities and is misspelled without hamza; the settled term is حقوق الوصول.",
+   "was": "تعيين امكانيات الوصول",
+   "s": "تعيين حقوق الوصول"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of 'the owner of the room' and of 'users like you', drops 'later', and has the wrong form 'الغير فعالين'.",
+   "was": "يمكنك تفعيل أو حذف المستخدمين الغير فعالين إذا احتاج الأمر. لاحظ أنك لا تستطيع تعطيل مستخدمين مثلك ومثل المالك للغرفة.",
+   "s": "يمكنك لاحقًا حذف المستخدمين المعطلين أو تفعيلهم إذا لزم الأمر. لاحظ أنه لا يمكنك تعطيل المالك أو تعطيل نفسك."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enabling an account is تفعيل in the user strings of the same dialog, but تمكين here.",
+   "was": "يمكنك لاحقًا حذف أو تمكين الضيوف المعطلين إذا لزم الأمر.",
+   "s": "يمكنك لاحقًا حذف الضيوف المعطلين أو تفعيلهم إذا لزم الأمر."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text about one user is translated in the plural ('these users'), and the فاء after إذا is missing.",
+   "was": "إذا قمت بتعطيل هؤلاء المستخدمين لن يتمكنوا من تسجيل الدخول إلى مساحة العمل بينما سيتم المحافظة على بياناتهم ومستنداتهم.",
+   "s": "إذا قمت بتعطيل هذا المستخدم، فلن يتمكن من تسجيل الدخول إلى مساحة العمل، بينما ستبقى مستنداته وبياناته محفوظة."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The فاء and comma after the إذا clause are missing, and 'سيتم المحافظة' does not agree in gender.",
+   "was": "إذا قمت بتعطيل هؤلاء المستخدمين لن يتمكنوا من تسجيل الدخول إلى مساحة العمل بينما سيتم المحافظة على بياناتهم ومستنداتهم.",
+   "s": "إذا قمت بتعطيل هؤلاء المستخدمين، فلن يتمكنوا من تسجيل الدخول إلى مساحة العمل، بينما ستبقى مستنداتهم وبياناتهم محفوظة."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is تفعيل for users in this dialog, but تمكين for guests.",
+   "was": "تمكين الضيف",
+   "s": "تفعيل الضيف"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The answer of إذا starting with سـ needs a فاء, and the action is تفعيل in the user strings.",
+   "was": "إذا قمت بتمكين هذا الضيف، سيتمكن من تسجيل الدخول إلى مساحة العمل مرة أخرى.",
+   "s": "إذا قمت بتفعيل هذا الضيف، فسيتمكن من تسجيل الدخول إلى مساحة العمل مرة أخرى."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is تفعيل for users in this dialog, but تمكين for guests.",
+   "was": "تمكين الضيوف",
+   "s": "تفعيل الضيوف"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The answer of إذا starting with سـ needs a فاء, and the action is تفعيل in the user strings.",
+   "was": "إذا قمت بتمكين هؤلاء الضيوف، سيتمكنون من تسجيل الدخول إلى مساحة العمل مرة أخرى.",
+   "s": "إذا قمت بتفعيل هؤلاء الضيوف، فسيتمكنون من تسجيل الدخول إلى مساحة العمل مرة أخرى."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The comma and the فاء before سيتمكن are missing after the إذا clause.",
+   "was": "إذا قمت بتفعيل هذا المستخدم سيتمكن مجدداً من تسجيل الدخول إلى مساحة العمل والوصول إلى مستنداته وبياناته.",
+   "s": "إذا قمت بتفعيل هذا المستخدم، فسيتمكن مجددًا من تسجيل الدخول إلى مساحة العمل والوصول إلى مستنداته وبياناته."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The comma and the فاء are missing after the إذا clause.",
+   "was": "إذا قمت بتفعيل هؤلاء المستخدمين يمكنهم تسجيل الدخول مجدداً إلى مساحة العمل والوصول إلى مستنداتهم وبياناتهم.",
+   "s": "إذا قمت بتفعيل هؤلاء المستخدمين، فسيتمكنون مجددًا من تسجيل الدخول إلى مساحة العمل والوصول إلى مستنداتهم وبياناتهم."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'وتعيينه كنوع مستخدم' says the guest is appointed 'as a kind of user' instead of being assigned the User type.",
+   "was": "سيتم نقل الضيف <strong>{{userName}}</strong> إلى قسم {{membersSection}} وتعيينه كنوع مستخدم. يمكن للمستخدمين الوصول إلى قسم {{documentsSection}} الخاص بهم، وإنشاء وتعديل الملفات، ولكن لا يمكنهم إنشاء غرف.",
+   "s": "سيتم نقل الضيف <strong>{{userName}}</strong> إلى قسم {{membersSection}} وتعيين النوع \"مستخدم\" له. لدى المستخدمين قسم {{documentsSection}} خاص بهم، ويمكنهم إنشاء الملفات وتعديلها، ولكن لا يمكنهم إنشاء غرف."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'وتعيينهم كنوع مستخدم' says the guests are appointed 'as a kind of user' instead of being assigned the User type.",
+   "was": "سيتم نقل الضيوف المحددين إلى قسم {{membersSection}} وتعيينهم كنوع مستخدم. يمكن للمستخدمين الوصول إلى قسم {{documentsSection}} الخاص بهم، وإنشاء وتعديل الملفات، ولكن لا يمكنهم إنشاء غرف.",
+   "s": "سيتم نقل الضيوف المحددين إلى قسم {{membersSection}} وتعيين النوع \"مستخدم\" لهم. لدى المستخدمين قسم {{documentsSection}} خاص بهم، ويمكنهم إنشاء الملفات وتعديلها، ولكن لا يمكنهم إنشاء غرف."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The conjunction و is missing before 'دعوة مستخدمين جدد' in the list.",
+   "was": "سيتم نقل الضيف <strong>{{userName}}</strong> إلى قسم {{membersSection}} وتعيين النوع <strong>‏'{{ secondType }}'</strong> له. يمكن لمسؤولي الغرف إنشاء الغرف المخصصة لهم وإدارتها، دعوة مستخدمين جدد، وتعيين أدوار بمستوى مسؤول الغرفة أو أدنى. كما يملكون صلاحية الوصول إلى قسم {{documentsSection}}.",
+   "s": "سيتم نقل الضيف <strong>{{userName}}</strong> إلى قسم {{membersSection}} وتعيين النوع <strong>'{{ secondType }}'</strong> له. يمكن لمسؤولي الغرف إنشاء الغرف المخصصة لهم وإدارتها، ودعوة مستخدمين جدد، وتعيين أدوار بمستوى مسؤول الغرفة أو أدنى. كما يملكون صلاحية الوصول إلى قسم {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The conjunction و is missing before 'دعوة مستخدمين جدد' in the list.",
+   "was": "سيتم نقل الضيوف المحددين إلى قسم {{membersSection}} وتعيين النوع <strong>‏'{{ secondType }}'</strong> لهم. يمكن لمسؤولي الغرف إنشاء الغرف المخصصة لهم وإدارتها، دعوة مستخدمين جدد، وتعيين أدوار بمستوى مسؤول الغرفة أو أدنى. كما يملكون صلاحية الوصول إلى قسم {{documentsSection}}.",
+   "s": "سيتم نقل الضيوف المحددين إلى قسم {{membersSection}} وتعيين النوع <strong>'{{ secondType }}'</strong> لهم. يمكن لمسؤولي الغرف إنشاء الغرف المخصصة لهم وإدارتها، ودعوة مستخدمين جدد، وتعيين أدوار بمستوى مسؤول الغرفة أو أدنى. كما يملكون صلاحية الوصول إلى قسم {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeMessage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Two different quote styles are used for the two types in one sentence.",
+   "was": "سيتم نقل المستخدمين من النوع <strong>\"{{ firstType }}\"</strong> إلى النوع <strong>'{{ secondType }}'</strong>.",
+   "s": "سيتم نقل المستخدمين من النوع <strong>'{{ firstType }}'</strong> إلى النوع <strong>'{{ secondType }}'</strong>."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural (لكم, اضغطوا), while the interface uses the singular.",
+   "was": "سيتم تعيين الغرف التي أنشأها هذا المستخدم لكم تلقائيًا. لإعادة تعيين الغرف لشخص آخر، اضغطوا على الرابط المناسب أدناه.",
+   "s": "سيتم تعيين الغرف التي أنشأها هذا المستخدم لك تلقائيًا. لإعادة تعيين الغرف لشخص آخر، انقر على الرابط المناسب أدناه."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'خلال 30 يومًا' means within 30 days, while the files are reassigned after 30 days; also addresses the user in the plural.",
+   "was": "جميع الملفات المشتركة التي أنشأها هذا المستخدم <1>سيتم تعيينها لكم تلقائيًا خلال 30 يومًا</1>. لإعادة تعيين الغرف أو الملفات المشتركة لشخص آخر، اضغطوا على الرابط المناسب أدناه.",
+   "s": "جميع الملفات المشتركة التي أنشأتها جهة الاتصال هذه <1>سيتم تعيينها لك تلقائيًا بعد 30 يومًا</1>. لإعادة تعيين الغرف أو الملفات المشتركة لشخص آخر، انقر على الرابط المناسب أدناه."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'خلال 30 يومًا' means at any time within 30 days, while the files are deleted after 30 days; the period is also inside the tag.",
+   "was": "جميع الملفات والمجلدات الموجودة في قسم {{sectionName}} التابع لهذا المستخدم <1>سيتم حذفها نهائيًا خلال 30 يومًا.</1>",
+   "s": "جميع الملفات والمجلدات الموجودة في قسم {{sectionName}} الخاص بجهة الاتصال هذه <1>سيتم حذفها نهائيًا بعد 30 يومًا</1>."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'يتم محاسبة استخدام' is ungrammatical and does not mean that usage is billed; tasks are تنفيذ elsewhere, not تشغيل.",
+   "was": "فعّل الذكاء الاصطناعي للدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتشغيل المهام عبر تطبيقاتك. يتم محاسبة استخدام الذكاء الاصطناعي من رصيد محفظتك.",
+   "s": "فعّل الذكاء الاصطناعي للدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتنفيذ المهام عبر تطبيقاتك. تُخصم رسوم استخدام الذكاء الاصطناعي من رصيد محفظتك."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is المسؤول العام, not المشرف العام.",
+   "was": "تواصل مع المشرف العام لتفعيل الذكاء الاصطناعي والدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتشغيل المهام عبر تطبيقاتك.",
+   "s": "تواصل مع المسؤول العام لتفعيل الذكاء الاصطناعي والدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتنفيذ المهام عبر تطبيقاتك."
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, unlike in the AI search counterpart.",
+   "was": "يتوفّر سجل المعاملات المفصّل وإحصائيات الاستخدام وإدارة الخدمة في الفوترة > الإضافات > وكلاء وأدوات الذكاء الاصطناعي",
+   "s": "يتوفّر سجل المعاملات المفصّل وإحصائيات الاستخدام وإدارة الخدمة في الفوترة > الإضافات > وكلاء وأدوات الذكاء الاصطناعي."
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is المسؤول العام, not المسؤول الكامل.",
+   "was": "جميع نماذج الذكاء الاصطناعي في مساحة العمل هذه معطلة. تواصل مع المسؤول الكامل لتفعيلها.",
+   "s": "جميع نماذج الذكاء الاصطناعي في مساحة العمل هذه معطلة. تواصل مع المسؤول العام لتفعيلها."
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل everywhere in the interface, not البوابة.",
+   "was": "لا يوجد رصيد كافٍ في محفظة البوابة. تواصل مع الدافع لشحنها",
+   "s": "لا يوجد رصيد كافٍ في محفظة مساحة العمل. تواصل مع الدافع لشحنها"
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerLeaveInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural (غادرتم, محادثاتكم), while the interface uses the singular.",
+   "was": "يجب أن يكون المالك الجديد مسؤولاً عامًا أو مسؤول غرفة. لا يمكن للمستخدمين والضيوف امتلاك وكيل. إذا غادرتم الوكيل أيضًا، فسيتم حذف محادثاتكم معه، بما في ذلك الملفات الموجودة فيها، نهائيًا.",
+   "s": "يجب أن يكون المالك الجديد مسؤولاً عامًا أو مسؤول غرفة. لا يمكن للمستخدمين والضيوف امتلاك وكيل. إذا غادرت الوكيل أيضًا، فسيتم حذف محادثاتك معه، بما في ذلك الملفات الموجودة فيها، نهائيًا."
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'project' for what the interface calls an agent.",
+   "was": "تعديل المشروع",
+   "s": "تعديل الوكيل"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'project', so the user looks for project settings that do not exist; the interface says agent.",
+   "was": "لم يعد نموذج هذا المشروع متاحًا. اختر نموذجًا آخر في إعدادات المشروع لمتابعة الدردشة.",
+   "s": "لم يعد نموذج هذا الوكيل متاحًا. اختر نموذجًا آخر في إعدادات الوكيل لمتابعة الدردشة."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names 'project' and 'project manager'; the interface says agent and agent manager.",
+   "was": "لم يعد نموذج هذا المشروع متاحًا. اطلب من مدير المشروع اختيار نموذج آخر.",
+   "s": "لم يعد نموذج هذا الوكيل متاحًا. اطلب من مدير الوكيل اختيار نموذج آخر."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'AI project' for what the interface calls an agent.",
+   "was": "لم يعد مشروع الذكاء الاصطناعي هذا متاحًا",
+   "s": "لم يعد هذا الوكيل متاحًا"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names project, instructions rooms and knowledge rooms; the interface says agent, skill sets and knowledge bases.",
+   "was": "مشروع يربط نموذجًا وغرف تعليمات وغرف معرفة لدردشات أعضائه.",
+   "s": "وكيل يجمع بين نموذج ومجموعات مهارات وقواعد معرفة لدردشات أعضائه."
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural, while the interface uses the singular, and 'حل المهام' is a calque.",
+   "was": "دردشة متعددة الاستخدامات مدعومة بنموذج النص الذي اخترتموه. استخدموها لحل المهام اليومية والتعاون على مستندات النصوص وجداول البيانات والعروض التقديمية. جميع الملفات المضافة إلى الغرفة تُستخدم تلقائيًا كسياق أثناء محادثاتكم مع الدردشة.",
+   "s": "دردشة متعددة الاستخدامات مدعومة بالنموذج النصي الذي اخترته. استخدمها لإنجاز المهام اليومية والتعاون على المستندات النصية وجداول البيانات والعروض التقديمية. جميع الملفات المضافة إلى الغرفة تُستخدم تلقائيًا كسياق أثناء محادثاتك مع الدردشة."
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is named بحث الذكاء الاصطناعي in all other strings.",
+   "was": "يتطلب البحث بالذكاء الاصطناعي وكلاء وأدوات الذكاء الاصطناعي.",
+   "s": "يتطلب بحث الذكاء الاصطناعي وكلاء وأدوات الذكاء الاصطناعي."
+  },
+  {
+   "id": "Common:AIServiceToppedUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The brand name followed by a comma reads as addressing the company, while it is part of the service name.",
+   "was": "{{organizationName}}، تم تفعيل خدمة الذكاء الاصطناعي بنجاح.",
+   "s": "تم تفعيل خدمة الذكاء الاصطناعي من {{organizationName}} بنجاح."
+  },
+  {
+   "id": "Common:About",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'من نحن' (who we are) is for a company page; this is the title of the page about the program, called حول هذا البرنامج.",
+   "was": "من نحن",
+   "s": "حول البرنامج"
+  },
+  {
+   "id": "Common:AccessPasswordMessage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Download is تنزيل in this interface; تحميل is ambiguous with upload.",
+   "was": "هذا الملف محمي. يُرجى إدخال كلمة المرور للوصول إليه أو تحميله بصيغته الأصلية.",
+   "s": "هذا الملف محمي. يُرجى إدخال كلمة المرور للوصول إليه أو تنزيله بتنسيقه الأصلي."
+  },
+  {
+   "id": "Common:AccessRights",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for access rights is حقوق الوصول.",
+   "was": "أذونات الوصول",
+   "s": "حقوق الوصول"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for access rights is حقوق الوصول.",
+   "was": "تم تغيير صلاحيات الوصول",
+   "s": "تم تغيير حقوق الوصول"
+  },
+  {
+   "id": "Common:ActionRequired",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'الإجراء مطلوب' says that a certain action is required instead of telling the user to act.",
+   "was": "الإجراء مطلوب",
+   "s": "مطلوب اتخاذ إجراء"
+  },
+  {
+   "id": "Common:ActivatePurchaseBuyLicense",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a space before the comma.",
+   "was": "لشراء الترخيص ، انقر فوق الزر أدناه.",
+   "s": "لشراء الترخيص، انقر فوق الزر أدناه."
+  },
+  {
+   "id": "Common:ActivatePurchaseBuyNow",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The masculine imperative is اشترِ; اشتري is the feminine form or a common misspelling.",
+   "was": "اشتري الآن",
+   "s": "اشترِ الآن"
+  },
+  {
+   "id": "Common:ActivatePurchaseRenewLicense",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a space before the comma.",
+   "was": "للاستمرار في الحصول على الدعم والتحديثات ، قم بشراء تجديد.",
+   "s": "للاستمرار في الحصول على الدعم والتحديثات، قم بشراء تجديد."
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a space before the comma.",
+   "was": "للحصول على شروط التجديد الشخصية ، اتصل بمديرك المخصص أو راسلنا على <1>{{email}}</1>",
+   "s": "للحصول على شروط التجديد الشخصية، اتصل بمديرك المخصص أو راسلنا على <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:ActivateSwithToProHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The license name is attached without 'من', and the header has an extra period.",
+   "was": "قم بالتبديل إلى الإصدار الكامل {{license}}.",
+   "s": "قم بالتبديل إلى الإصدار الكامل من {{license}}"
+  },
+  {
+   "id": "Common:ActivateTariffDescrConnections",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural, while the interface uses the singular.",
+   "was": "أنتم تستخدمون {{organizationName}} {{productName}} {{license}}.",
+   "s": "أنت تستخدم {{organizationName}} {{productName}} {{license}}."
+  },
+  {
+   "id": "Common:ActivateTariffDescrUsers",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural, while the interface uses the singular.",
+   "was": "أنتم تستخدمون {{organizationName}} {{productName}} {{license}} لـ <1>{{editingCount}}/{{limit}}</1> مستخدم.",
+   "s": "أنت تستخدم {{organizationName}} {{productName}} {{license}} لـ <1>{{editingCount}}/{{limit}}</1> مستخدم."
+  },
+  {
+   "id": "Common:ActivateUploadDescr",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button is labeled تفعيل, not تنشيط; upload is رفع, not تحميل; there is also a space before the comma.",
+   "was": "لتنشيط الترخيص الخاص بك ، قم بتحميله بالأسفل وانقر فوق تنشيط.",
+   "s": "لتفعيل الترخيص الخاص بك، قم برفعه أدناه وانقر فوق زر \"تفعيل\"."
+  },
+  {
+   "id": "Common:ActivationRequired",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'مطلوب التنشيط' has unnatural word order, and activation is تفعيل in the interface.",
+   "was": "مطلوب التنشيط",
+   "s": "يلزم التفعيل"
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb must be feminine to agree with إضافة: ستؤدي.",
+   "was": "سيؤدي إضافة الأرصدة إلى تفعيل {{organizationName}} AI تلقائيًا وجعل النماذج متاحة لجميع المستخدمين. هل تود المتابعة؟",
+   "s": "ستؤدي إضافة الأرصدة إلى تفعيل {{organizationName}} AI تلقائيًا وجعل النماذج متاحة لجميع المستخدمين. هل تود المتابعة؟"
+  },
+  {
+   "id": "Common:AddFilesFromProduct",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative on a button, while the sibling 'Add' buttons use the verbal noun إضافة.",
+   "was": "أضف الملفات من التخزين",
+   "s": "إضافة ملفات من التخزين"
+  },
+  {
+   "id": "Common:AddManually",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative on a button, while the sibling 'Add' buttons use the verbal noun إضافة.",
+   "was": "أضف يدوياً",
+   "s": "إضافة يدويًا"
+  },
+  {
+   "id": "Common:AddPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative on a button, while the sibling 'Add' buttons use the verbal noun إضافة.",
+   "was": "أضف طريقة الدفع",
+   "s": "إضافة طريقة دفع"
+  },
+  {
+   "id": "Common:AddTag",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for tag is وسم, not علامة.",
+   "was": "أضف علامة",
+   "s": "أضف وسمًا"
+  },
+  {
+   "id": "Common:AddedRoomTags",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for tags is وسوم, not علامات.",
+   "was": "تمت إضافة العلامات.",
+   "s": "تمت إضافة الوسوم."
+  },
+  {
+   "id": "Common:AdditionalResources",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'مصادر' means sources; resources are called موارد in the subtitle of the same section.",
+   "was": "مصادر إضافية",
+   "s": "موارد إضافية"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is رابط, not ارتباط, and resources are موارد, not مصادر.",
+   "was": "اختر ما إذا كنت تريد عرض ارتباطات لمصادر إضافية في قائمة مساحة العمل.",
+   "s": "اختر ما إذا كنت تريد عرض روابط لموارد إضافية في قائمة مساحة العمل."
+  },
+  {
+   "id": "Common:AdditionalStorage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective stands before the amount it describes, which is wrong word order in Arabic.",
+   "was": "إضافي {{amount}}",
+   "s": "{{amount}} إضافية"
+  },
+  {
+   "id": "Common:AdminAdjustment",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as 'editing the admins' while the row shows a change in their number.",
+   "was": "تعديل المسؤولين",
+   "s": "تعديل عدد المسؤولين"
+  },
+  {
+   "id": "Common:AdminsAddedAmount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun after the number is wrong for 1 and for 11 and more; a label with a colon, as in the sibling strings, fits any number.",
+   "was": "+{{admins}} مسؤولين",
+   "s": "المسؤولون: +{{admins}}"
+  },
+  {
+   "id": "Common:AgentManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role applies to one agent; the sibling roles are singular (مالك الوكيل, مدير الغرفة), while this one says manager of the agents.",
+   "was": "مدير الوكلاء",
+   "s": "مدير الوكيل"
+  },
+  {
+   "id": "Common:AgentStorageLimitExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb of the status is missing, so it reads as 'exceeding the limit'; the sibling message says تم تجاوز.",
+   "was": "تجاوز حد تخزين الوكيل (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "تم تجاوز حد تخزين الوكيل (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:AiChatAIOffStandaloneAdminDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI provider is مزود everywhere else, not موفّر.",
+   "was": "اربط موفّر ذكاء اصطناعي لإنشاء وكلاء لهم مجموعات مهاراتهم وقواعد معرفتهم الخاصة، ومشاركتهم مع فريقك.",
+   "s": "اربط مزود ذكاء اصطناعي لإنشاء وكلاء لهم مجموعات مهاراتهم وقواعد معرفتهم الخاصة، ومشاركتهم مع فريقك."
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old section name 'AI rooms'; the section is now called دردشة الذكاء الاصطناعي.",
+   "was": "تم إيقاف الذكاء الاصطناعي. لن تتوفر غرف الذكاء الاصطناعي حتى يعيد المسؤول العام تشغيله.",
+   "s": "تم إيقاف الذكاء الاصطناعي. لن تتوفر دردشة الذكاء الاصطناعي حتى يعيد المسؤول العام تشغيله."
+  },
+  {
+   "id": "Common:All",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'كل' cannot stand alone as a filter or tab label; the independent form is الكل.",
+   "was": "كل",
+   "s": "الكل"
+  },
+  {
+   "id": "Common:AllTypesAvailableForEditing",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "States that all file types are available for editing, while the filter option means all the types that can be edited.",
+   "was": "جميع أنواع الملفات متاحة للتحرير في {{organizationName}}",
+   "s": "جميع أنواع الملفات المتاحة للتحرير في {{organizationName}}"
+  },
+  {
+   "id": "Common:AmazonCSE",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Indefinite, while its pair in the same settings is definite (التشفير من جانب الخادم).",
+   "was": "تشفير من جانب العميل",
+   "s": "التشفير من جانب العميل"
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'عندما يكون صحيحًا' reads as 'when it is correct' instead of the setting value true, which the sibling tip writes as \"true\".",
+   "was": "عندما يكون صحيحًا، ستستخدم الطلبات دائمًا عنونة نمط المسار.",
+   "s": "عند تعيين القيمة \"true\"، ستستخدم الطلبات دائمًا العنونة بنمط المسار."
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'المبلغ' is a sum of money, while the field takes a quantity of storage in gigabytes.",
+   "was": "المبلغ ({{storageUnit}})",
+   "s": "الكمية ({{storageUnit}})"
+  },
+  {
+   "id": "Common:AnalyzeModeSuggestionsHeader",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says that no other files have been attached, while the point is that other files cannot be attached.",
+   "was": "اطرح أسئلة حول الاستجابات في {{fileName}}. لم يتم إرفاق ملفات أخرى في هذه الدردشة.",
+   "s": "اطرح أسئلة حول الاستجابات في {{fileName}}. لا يمكن إرفاق ملفات أخرى بهذه الدردشة."
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'و5 المزيد' is ungrammatical; a number needs أخرى after it.",
+   "was": "و<1>{{count}} المزيد</1>",
+   "s": "و<1>{{count}} أخرى</1>"
+  },
+  {
+   "id": "Common:AppointNewOwner",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing.",
+   "was": "لقد قمت بتعيين مالك جديد",
+   "s": "لقد قمت بتعيين مالك جديد."
+  },
+  {
+   "id": "Common:ArbiterComposingArbiter",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'تأليف' means authoring a text; here the arbiter is being put together.",
+   "was": "جارٍ تأليف المحكّم...",
+   "s": "جارٍ تكوين المحكّم..."
+  },
+  {
+   "id": "Common:ArbiterExpertPanels",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'committees of experts', while the section is a grid of interface panels, one for each expert.",
+   "was": "لجان الخبراء",
+   "s": "لوحات الخبراء"
+  },
+  {
+   "id": "Common:ArbiterIntroDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'خبراء في الذكاء الاصطناعي' are people who specialize in AI, not experts played by AI.",
+   "was": "يجيب عدة خبراء في الذكاء الاصطناعي على سؤالك بالتوازي؛ يقوم المحكّم بتوليف إجاباتهم في رد واحد موزون.",
+   "s": "يجيب عدة خبراء ذكاء اصطناعي على سؤالك بالتوازي؛ ويقوم المحكّم بتوليف إجاباتهم في رد واحد موزون."
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'خبراء في الذكاء الاصطناعي' are people who specialize in AI, not experts played by AI.",
+   "was": "اطرح سؤالاً، واحصل على إجابات مستقلة من عدة خبراء في الذكاء الاصطناعي، ودع المحكّم يوازنها للوصول إلى حكم واحد مبرر.",
+   "s": "اطرح سؤالاً، واحصل على إجابات مستقلة من عدة خبراء ذكاء اصطناعي، ودع المحكّم يوازنها للوصول إلى حكم واحد مبرر."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{count}} وكيل خبير و1 محكّم' ignores Arabic number syntax and case.",
+   "was": "سأنشئ {{count}} وكيل خبير و1 محكّم للمجال",
+   "s": "سأنشئ وكلاء خبراء (العدد: {{count}}) ومحكّمًا واحدًا للمجال"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{count}} وكيل خبير و1 محكّم' has the singular after a plural number and ignores Arabic number syntax and case.",
+   "was": "سأنشئ {{count}} وكيل خبير و1 محكّم للمجال",
+   "s": "سأنشئ {{count}} من الوكلاء الخبراء ومحكّمًا واحدًا للمجال"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'وكيلك الخبير البالغ 1' is nonsense: البالغ after a single person means adult.",
+   "was": "سيؤدي هذا إلى حذف وكيلك الخبير البالغ {{count}} والمحكّم، ثم بدء محادثة إعداد جديدة. سيتم الحفاظ على معالج الإعداد نفسه. لا يمكن التراجع عن هذا الإجراء.",
+   "s": "سيؤدي هذا إلى حذف وكيلك الخبير (العدد: {{count}}) والمحكّم، ثم بدء محادثة إعداد جديدة. سيتم الحفاظ على معالج الإعداد نفسه. لا يمكن التراجع عن هذا الإجراء."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'وكلاء الخبراء' means the agents of the experts, and 'your' is lost.",
+   "was": "سيؤدي هذا إلى حذف وكلاء الخبراء البالغ عددهم {{count}} والمحكّم، ثم بدء محادثة إعداد جديدة. سيتم الحفاظ على معالج الإعداد نفسه. لا يمكن التراجع عن هذا الإجراء.",
+   "s": "سيؤدي هذا إلى حذف وكلائك الخبراء البالغ عددهم {{count}} والمحكّم، ثم بدء محادثة إعداد جديدة. سيتم الحفاظ على معالج الإعداد نفسه. لا يمكن التراجع عن هذا الإجراء."
+  },
+  {
+   "id": "Common:ArchivedRoomsAction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb must be feminine to agree with أرشفة, as in the singular message.",
+   "was": "تم أرشفة الغرف",
+   "s": "تمت أرشفة الغرف"
+  },
+  {
+   "id": "Common:Archives",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The singular أرشيف reads like the Archive section, while the filter shows archive files.",
+   "was": "أرشيف",
+   "s": "ملفات الأرشيف"
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The menu label is left in English.",
+   "was": "Ask AI",
+   "s": "اسأل الذكاء الاصطناعي"
+  },
+  {
+   "id": "Common:Assign",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative on a button, while the other buttons, including 'Assign owner', use the verbal noun.",
+   "was": "عيّن",
+   "s": "تعيين"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural (عينوا, ترغبون), while the interface uses the singular.",
+   "was": "تم إرسال النموذج بنجاح إلى {{roomName}}. عينوا أدوار المستلمين للمستخدمين المختارين لتمكينهم من ملء النموذج. هل ترغبون في المتابعة الآن أم العودة لاحقًا؟",
+   "s": "تم إرسال النموذج بنجاح إلى {{roomName}}. عيّن أدوار المستلمين للمستخدمين المختارين لتمكينهم من ملء النموذج. هل ترغب في المتابعة الآن أم العودة لاحقًا؟"
+  },
+  {
+   "id": "Common:AttachFilesLimit",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The singular ملف after the number is wrong for 3 to 10; the sibling limit messages use 'من' with the plural.",
+   "was": "يمكنك إرفاق ما يصل إلى {{limit}} ملف",
+   "s": "يمكنك إرفاق ما يصل إلى {{limit}} من الملفات"
+  },
+  {
+   "id": "Common:AutoTopUp",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Top-up is شحن in the sibling strings (الشحن التلقائي), not تعبئة.",
+   "was": "تعبئة تلقائية",
+   "s": "الشحن التلقائي"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'متوفر خوادم MCP' lacks agreement and has the wrong word order for a title.",
+   "was": "متوفر {{mcpServers}}",
+   "s": "{{mcpServers}} المتاحة"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل everywhere in the interface, not البوابة.",
+   "was": "في انتظار الدفع. بمجرد وصول الأموال إلى محفظتك، ادفع ثمن الخطة قبل {{date}} لتجنب حظر البوابة.",
+   "s": "في انتظار الدفع. بمجرد وصول الأموال إلى محفظتك، ادفع ثمن الخطة قبل {{date}} لتجنب حظر مساحة العمل."
+  },
+  {
+   "id": "Common:Backup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective lacks the article: the term is النسخ الاحتياطي.",
+   "was": "النسخ احتياطي",
+   "s": "النسخ الاحتياطي"
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'إنشاء النسخ الاحتياطي' (create the backing up) is wrong; the copies are النسخ الاحتياطية.",
+   "was": "أنشئ ملفات النسخ الاحتياطي لحماية بياناتك. يمكن إنشاء النسخ الاحتياطي يدوياً أو تلقائياً.",
+   "s": "أنشئ ملفات النسخ الاحتياطي لحماية بياناتك. يمكن إنشاء النسخ الاحتياطية يدويًا أو تلقائيًا."
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a space before the first comma, and the comma after the last introductory clause is missing.",
+   "was": "إذا قمت بحذف أي عناصر من القائمة ، فسيتم أيضًا حذف الملفات المقابلة لها. لا يمكن التراجع عن هذا الإجراء. لحذف جميع الملفات استخدم الرابط:",
+   "s": "إذا قمت بحذف أي عناصر من القائمة، فسيتم أيضًا حذف الملفات المقابلة لها. لا يمكن التراجع عن هذا الإجراء. لحذف جميع الملفات، استخدم الرابط:"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Says the space supports PDF files, while it can only contain PDF forms.",
+   "was": "لا يمكن حفظ ملف النسخة الاحتياطية في مساحة تعبئة النماذج، لأن هذا النوع من المساحات يدعم ملفات \"PDF\" فقط.",
+   "s": "لا يمكن حفظ ملف النسخة الاحتياطية في مساحة تعبئة النماذج، لأن هذا النوع من المساحات يمكن أن يحتوي على نماذج PDF فقط."
+  },
+  {
+   "id": "AiSuggestions:FilesFavoritesCopyToAFolderPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'العناصر المحددة بدقة' reads as 'the precisely selected items', not 'which exact items'.",
+   "was": "انسخ الملفات المفضلة المحددة إلى مجلد الوجهة بعد عرض النتيجة المتوقعة. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن مجلد الوجهة.",
+   "s": "انسخ الملفات المفضلة المحددة إلى مجلد الوجهة بعد عرض النتيجة المتوقعة. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد وعن مجلد الوجهة."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderOrganizeThisFolderPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+   "was": "اقترح هيكل مجلدات واضحًا للمجلد الحالي واعرض خطة النقل قبل تطبيق أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة وعن التأكيد قبل نقل أي شيء.",
+   "s": "اقترح هيكل مجلدات واضحًا للمجلد الحالي واعرض خطة النقل قبل تطبيق أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "أعد تسمية المجلد داخل المجلد الحالي واعرض التغيير المقترح قبل تطبيقه. إذا لم تتوفر هذه المعلومات، فاسألني عن الاسم الجديد.",
+   "s": "أعد تسمية المجلد الحالي واعرض التغيير المقترح قبل تطبيقه. إذا لم تتوفر هذه المعلومات، فاسألني عن الاسم الجديد."
+  },
+  {
+   "id": "AiSuggestions:FilesOrganizeFilesIntoFoldersPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+   "was": "نظِّم الملفات في مجلدات داخل قسم الملفات، واقترح خطة واضحة قبل إجراء أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة وعن التأكيد قبل نقل أي شيء.",
+   "s": "نظِّم الملفات في مجلدات داخل قسم الملفات، واقترح خطة واضحة قبل إجراء أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+   "was": "اقترح طريقة لتنظيم ملفات قائمة الملفات الأخيرة الحالية في مجلدات دون نقل أي شيء بعد. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة وعن التأكيد قبل نقل أي شيء.",
+   "s": "اقترح طريقة لتنظيم ملفات قائمة الملفات الأخيرة الحالية في مجلدات دون نقل أي شيء بعد. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrashPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تحذف جميع العناصر في المحذوفات نهائيًا إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تحذف جميع العناصر في المحذوفات نهائيًا إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation rather than requesting it.",
+   "was": "راجع العناصر في المحذوفات وحدِّد ما يبدو آمنًا لحذفه نهائيًا دون حذف أي شيء بعد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "راجع العناصر في المحذوفات وحدِّد ما يبدو آمنًا لحذفه نهائيًا دون حذف أي شيء بعد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceCreateAFormWithAI",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The English abbreviation AI is left in; the settled term is الذكاء الاصطناعي.",
+   "was": "إنشاء نموذج باستخدام AI",
+   "s": "إنشاء نموذج باستخدام الذكاء الاصطناعي"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceOrganizeFormsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+   "was": "اقترح طريقة واضحة لتنظيم النماذج في مساحة النماذج الحالية قبل تطبيق أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة وعن التأكيد قبل نقل أي شيء.",
+   "s": "اقترح طريقة واضحة لتنظيم النماذج في مساحة النماذج الحالية قبل تطبيق أي تغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء."
+  },
+  {
+   "id": "AiSuggestions:FormsCreateAFormWithAI",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The English abbreviation AI is left in; the settled term is الذكاء الاصطناعي.",
+   "was": "إنشاء نموذج باستخدام AI",
+   "s": "إنشاء نموذج باستخدام الذكاء الاصطناعي"
+  },
+  {
+   "id": "AiSuggestions:FormsRecentContinueFormSetupPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The intransitive verb اكتمل is wrongly put in the passive ('لم يُكتمل').",
+   "was": "راجع الإعداد الحالي للنموذج، وحدِّد ما لم يُكتمل، ووجِّهني إلى الخطوة التالية. إذا لم تتوفر هذه المعلومات، فاسألني عن النتيجة المطلوبة وعن الإعدادات غير المكتملة المعروفة.",
+   "s": "راجع الإعداد الحالي للنموذج، وحدِّد ما لم يكتمل، ووجِّهني إلى الخطوة التالية. إذا لم تتوفر هذه المعلومات، فاسألني عن النتيجة المطلوبة وعن الإعدادات غير المكتملة المعروفة."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the garbled English and says 'save the item as a template among the available form templates'; the current form is what gets saved.",
+   "was": "احفظ العنصر كقالب بين قوالب النماذج المتاحة في هيكل واضح وقابل لإعادة الاستخدام. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها.",
+   "s": "احفظ النموذج الحالي كقالب بهيكل واضح وقابل لإعادة الاستخدام. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashDeletePermanentlyPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تحذف العناصر الموجودة في محذوفات النماذج نهائيًا إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تحذف العناصر المحددة من محذوفات النماذج نهائيًا إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomOrganizeContentPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'اسألني عن التأكيد' means 'ask me about the confirmation'; asking for confirmation is 'اطلب تأكيدي'.",
+   "was": "اقترح هيكل مجلدات واضحًا للغرفة الحالية واعرض خطة النقل قبل تطبيق التغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة وعن التأكيد قبل نقل أي شيء.",
+   "s": "اقترح هيكل مجلدات واضحًا للغرفة الحالية واعرض خطة النقل قبل تطبيق التغييرات. إذا لم تتوفر هذه المعلومات، فاسألني عن قواعد التجميع المفضلة واطلب تأكيدي قبل نقل أي شيء."
+  },
+  {
+   "id": "AiSuggestions:OverviewFindATemplateFromTheLibraryPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'وضّح' tells the assistant to explain the purpose and content; here it must find them out from the user ('استوضح').",
+   "was": "ابحث عن القالب المناسب لمهمتي في مكتبة القوالب. اسأل عما أرغب في إنشائه، ووضّح الهدف والمحتوى، ثم اقترح الخيارات الأنسب وافتح القالب المحدد في الملفات.",
+   "s": "ابحث عن القالب المناسب لمهمتي في مكتبة القوالب. اسأل عما أرغب في إنشائه، واستوضح الهدف والمحتوى، ثم اقترح الخيارات الأنسب وافتح القالب المحدد في الملفات."
+  },
+  {
+   "id": "AiSuggestions:PluginsChangePluginPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Unvocalized 'أنشأته سابقًا' reads as 'I built earlier', while the plugin was built by the assistant.",
+   "was": "أريد تغيير مكون إضافي أنشأته سابقًا. اسألني أي مكون هو وما الذي يجب تغييره، ثم أنشئه من جديد من أرشيف الشيفرة المصدرية الخاص به.",
+   "s": "أريد تغيير مكون إضافي سبق أن أنشأتَه لي. اسألني أي مكون هو وما الذي يجب تغييره، ثم أنشئه من جديد من أرشيف الشيفرة المصدرية الخاص به."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تحذف غرفة مؤرشفة في أرشيف الغرف إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تحذف أي غرفة من الأرشيف إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تؤرشف الغرف المحددة من بين غرفي المفضلة إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تؤرشف الغرف المحددة من بين غرفي المفضلة إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تؤرشف الغرف غير النشطة من بين الغرف الأخيرة إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تؤرشف الغرف غير النشطة من بين الغرف الأخيرة إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the garbled English and says 'save the item as a template among the available room templates'; the current room is what gets saved.",
+   "was": "احفظ العنصر كقالب بين قوالب الغرف المتاحة في هيكل واضح وقابل لإعادة الاستخدام. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها.",
+   "s": "احفظ الغرفة الحالية كقالب بهيكل واضح وقابل لإعادة الاستخدام. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'حدِّث القالب بين قوالب الغرف المتاحة' (update the template among the available templates) makes no sense; the selected room template is updated.",
+   "was": "حدِّث القالب بين قوالب الغرف المتاحة واعرض التغيير المقترح قبل تطبيقه. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها.",
+   "s": "حدِّث قالب الغرفة المحدد واعرض التغيير المقترح قبل تطبيقه. إذا لم تتوفر هذه المعلومات، فاسألني عن اسم القالب وحالة الاستخدام المقصودة والتغييرات التي يجب تطبيقها."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashDeletePermanentlyPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'عرض النتائج' reads as 'showing the results' instead of the impact, and 'اسألني عن العناصر المحددة بدقة وعن التأكيد' is a calque that means asking about the confirmation.",
+   "was": "لا تحذف العناصر الموجودة في محذوفات الغرف نهائيًا إلا بعد عرض النتائج وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن التأكيد قبل أي إجراء لا يمكن التراجع عنه.",
+   "s": "لا تحذف العناصر المحددة من محذوفات الغرف نهائيًا إلا بعد عرض أثر ذلك وطلب التأكيد. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد واطلب تأكيدي قبل أي إجراء لا يمكن التراجع عنه."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: 'restore a room in the trash' instead of 'from the trash'.",
+   "was": "استعد غرفة في محذوفات الغرف واعرض ما سيُستعاد قبل تنفيذ الإجراء. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر التي يجب استعادتها بالتحديد وعن الوجهة إن كان ذلك منطبقًا.",
+   "s": "استعد غرفة من محذوفات الغرف واعرض ما سيُستعاد قبل تنفيذ الإجراء. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر التي يجب استعادتها بالتحديد وعن الوجهة إن كان ذلك منطبقًا."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeCopyToMyFilesPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'العناصر المحددة بدقة' reads as 'the precisely selected items', not 'which exact items'.",
+   "was": "لا تنسخ العناصر التي تمت مشاركتها معي إلى ملفاتي إلا بعد عرض الوجهة المخططة. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المحددة بدقة وعن مجلد الوجهة.",
+   "s": "لا تنسخ الملفات المحددة التي تمت مشاركتها معي إلى ملفاتي إلا بعد عرض الوجهة المخططة. إذا لم تتوفر هذه المعلومات، فاسألني عن العناصر المطلوبة بالتحديد وعن مجلد الوجهة."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says only one code, the 'recently' created one, is valid, while the whole most recent set of codes is valid.",
+   "was": "يمكن استخدام كل رمز مرة واحدة فقط. يمكنك الحصول على رموز جديدة في أي وقت. الرمز الذي تم إنشاؤه مؤخرًا فقط هو الصالح.",
+   "s": "يمكن استخدام كل رمز مرة واحدة فقط. يمكنك الحصول على رموز جديدة في أي وقت. الرموز التي تم إنشاؤها في آخر مرة هي وحدها الصالحة."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads as 'codes of data backup'; the settled term, also used in the description of the same dialog, is الرموز الاحتياطية.",
+   "was": "رموز النسخ الاحتياطي",
+   "s": "الرموز الاحتياطية"
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads as 'codes of data backup'; the settled term is الرموز الاحتياطية.",
+   "was": "رموز النسخ الاحتياطي:",
+   "s": "الرموز الاحتياطية:"
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the noun 'New request' instead of the action of requesting new codes.",
+   "was": "طلب جديد",
+   "s": "طلب رموز جديدة"
+  },
+  {
+   "id": "ChangeEmailDialog:EmailChangeTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Colloquial transliteration الايميل; the rest of the interface uses البريد الإلكتروني.",
+   "was": "تغيير الايميل",
+   "s": "تغيير البريد الإلكتروني"
+  },
+  {
+   "id": "ChangeEmailDialog:EnterNewEmail",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Colloquial ايميل, and the object lacks the accusative ending; the interface uses البريد الإلكتروني.",
+   "was": "أدخل ايميل جديد",
+   "s": "أدخل عنوان بريد إلكتروني جديدًا"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The bare indefinite 'إلى ملء؟' reads as an unfinished phrase, unlike the definite 'صلاحية التحرير' before it.",
+   "was": "الرابط الخاص بهذا الملف موجود بالفعل مع صلاحية التحرير. هل تريد تغيير حقوق الوصول إلى ملء؟",
+   "s": "يوجد بالفعل رابط لهذا الملف مع صلاحية التحرير. هل تريد تغيير حقوق الوصول إلى صلاحية الملء؟"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative in a dialog title, while the other dialog titles use the verbal noun تغيير.",
+   "was": "غيّر نوع الرابط",
+   "s": "تغيير نوع الرابط"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An imperative 'do the same thing' in a list that continues 'The workspace owner can:'; the other items are verbal nouns.",
+   "was": "افعل نفس الشيء مثل المسؤولين",
+   "s": "القيام بكل ما يمكن للمسؤولين القيام به"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'امكانيات الوصول' means access possibilities and is misspelled without hamza; the settled term is حقوق الوصول.",
+   "was": "تعيين امكانيات الوصول",
+   "s": "تعيين حقوق الوصول"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of 'the owner of the room' and of 'users like you', drops 'later', and has the wrong form 'الغير فعالين'.",
+   "was": "يمكنك تفعيل أو حذف المستخدمين الغير فعالين إذا احتاج الأمر. لاحظ أنك لا تستطيع تعطيل مستخدمين مثلك ومثل المالك للغرفة.",
+   "s": "يمكنك لاحقًا حذف المستخدمين المعطلين أو تفعيلهم إذا لزم الأمر. لاحظ أنه لا يمكنك تعطيل المالك أو تعطيل نفسك."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enabling an account is تفعيل in the user strings of the same dialog, but تمكين here.",
+   "was": "يمكنك لاحقًا حذف أو تمكين الضيوف المعطلين إذا لزم الأمر.",
+   "s": "يمكنك لاحقًا حذف الضيوف المعطلين أو تفعيلهم إذا لزم الأمر."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text about one user is translated in the plural ('these users'), and the فاء after إذا is missing.",
+   "was": "إذا قمت بتعطيل هؤلاء المستخدمين لن يتمكنوا من تسجيل الدخول إلى مساحة العمل بينما سيتم المحافظة على بياناتهم ومستنداتهم.",
+   "s": "إذا قمت بتعطيل هذا المستخدم، فلن يتمكن من تسجيل الدخول إلى مساحة العمل، بينما ستبقى مستنداته وبياناته محفوظة."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The فاء and comma after the إذا clause are missing, and 'سيتم المحافظة' does not agree in gender.",
+   "was": "إذا قمت بتعطيل هؤلاء المستخدمين لن يتمكنوا من تسجيل الدخول إلى مساحة العمل بينما سيتم المحافظة على بياناتهم ومستنداتهم.",
+   "s": "إذا قمت بتعطيل هؤلاء المستخدمين، فلن يتمكنوا من تسجيل الدخول إلى مساحة العمل، بينما ستبقى مستنداتهم وبياناتهم محفوظة."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is تفعيل for users in this dialog, but تمكين for guests.",
+   "was": "تمكين الضيف",
+   "s": "تفعيل الضيف"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The answer of إذا starting with سـ needs a فاء, and the action is تفعيل in the user strings.",
+   "was": "إذا قمت بتمكين هذا الضيف، سيتمكن من تسجيل الدخول إلى مساحة العمل مرة أخرى.",
+   "s": "إذا قمت بتفعيل هذا الضيف، فسيتمكن من تسجيل الدخول إلى مساحة العمل مرة أخرى."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is تفعيل for users in this dialog, but تمكين for guests.",
+   "was": "تمكين الضيوف",
+   "s": "تفعيل الضيوف"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The answer of إذا starting with سـ needs a فاء, and the action is تفعيل in the user strings.",
+   "was": "إذا قمت بتمكين هؤلاء الضيوف، سيتمكنون من تسجيل الدخول إلى مساحة العمل مرة أخرى.",
+   "s": "إذا قمت بتفعيل هؤلاء الضيوف، فسيتمكنون من تسجيل الدخول إلى مساحة العمل مرة أخرى."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The comma and the فاء before سيتمكن are missing after the إذا clause.",
+   "was": "إذا قمت بتفعيل هذا المستخدم سيتمكن مجدداً من تسجيل الدخول إلى مساحة العمل والوصول إلى مستنداته وبياناته.",
+   "s": "إذا قمت بتفعيل هذا المستخدم، فسيتمكن مجددًا من تسجيل الدخول إلى مساحة العمل والوصول إلى مستنداته وبياناته."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The comma and the فاء are missing after the إذا clause.",
+   "was": "إذا قمت بتفعيل هؤلاء المستخدمين يمكنهم تسجيل الدخول مجدداً إلى مساحة العمل والوصول إلى مستنداتهم وبياناتهم.",
+   "s": "إذا قمت بتفعيل هؤلاء المستخدمين، فسيتمكنون مجددًا من تسجيل الدخول إلى مساحة العمل والوصول إلى مستنداتهم وبياناتهم."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'وتعيينه كنوع مستخدم' says the guest is appointed 'as a kind of user' instead of being assigned the User type.",
+   "was": "سيتم نقل الضيف <strong>{{userName}}</strong> إلى قسم {{membersSection}} وتعيينه كنوع مستخدم. يمكن للمستخدمين الوصول إلى قسم {{documentsSection}} الخاص بهم، وإنشاء وتعديل الملفات، ولكن لا يمكنهم إنشاء غرف.",
+   "s": "سيتم نقل الضيف <strong>{{userName}}</strong> إلى قسم {{membersSection}} وتعيين النوع \"مستخدم\" له. لدى المستخدمين قسم {{documentsSection}} خاص بهم، ويمكنهم إنشاء الملفات وتعديلها، ولكن لا يمكنهم إنشاء غرف."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'وتعيينهم كنوع مستخدم' says the guests are appointed 'as a kind of user' instead of being assigned the User type.",
+   "was": "سيتم نقل الضيوف المحددين إلى قسم {{membersSection}} وتعيينهم كنوع مستخدم. يمكن للمستخدمين الوصول إلى قسم {{documentsSection}} الخاص بهم، وإنشاء وتعديل الملفات، ولكن لا يمكنهم إنشاء غرف.",
+   "s": "سيتم نقل الضيوف المحددين إلى قسم {{membersSection}} وتعيين النوع \"مستخدم\" لهم. لدى المستخدمين قسم {{documentsSection}} خاص بهم، ويمكنهم إنشاء الملفات وتعديلها، ولكن لا يمكنهم إنشاء غرف."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The conjunction و is missing before 'دعوة مستخدمين جدد' in the list.",
+   "was": "سيتم نقل الضيف <strong>{{userName}}</strong> إلى قسم {{membersSection}} وتعيين النوع <strong>‏'{{ secondType }}'</strong> له. يمكن لمسؤولي الغرف إنشاء الغرف المخصصة لهم وإدارتها، دعوة مستخدمين جدد، وتعيين أدوار بمستوى مسؤول الغرفة أو أدنى. كما يملكون صلاحية الوصول إلى قسم {{documentsSection}}.",
+   "s": "سيتم نقل الضيف <strong>{{userName}}</strong> إلى قسم {{membersSection}} وتعيين النوع <strong>'{{ secondType }}'</strong> له. يمكن لمسؤولي الغرف إنشاء الغرف المخصصة لهم وإدارتها، ودعوة مستخدمين جدد، وتعيين أدوار بمستوى مسؤول الغرفة أو أدنى. كما يملكون صلاحية الوصول إلى قسم {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The conjunction و is missing before 'دعوة مستخدمين جدد' in the list.",
+   "was": "سيتم نقل الضيوف المحددين إلى قسم {{membersSection}} وتعيين النوع <strong>‏'{{ secondType }}'</strong> لهم. يمكن لمسؤولي الغرف إنشاء الغرف المخصصة لهم وإدارتها، دعوة مستخدمين جدد، وتعيين أدوار بمستوى مسؤول الغرفة أو أدنى. كما يملكون صلاحية الوصول إلى قسم {{documentsSection}}.",
+   "s": "سيتم نقل الضيوف المحددين إلى قسم {{membersSection}} وتعيين النوع <strong>'{{ secondType }}'</strong> لهم. يمكن لمسؤولي الغرف إنشاء الغرف المخصصة لهم وإدارتها، ودعوة مستخدمين جدد، وتعيين أدوار بمستوى مسؤول الغرفة أو أدنى. كما يملكون صلاحية الوصول إلى قسم {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeMessage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Two different quote styles are used for the two types in one sentence.",
+   "was": "سيتم نقل المستخدمين من النوع <strong>\"{{ firstType }}\"</strong> إلى النوع <strong>'{{ secondType }}'</strong>.",
+   "s": "سيتم نقل المستخدمين من النوع <strong>'{{ firstType }}'</strong> إلى النوع <strong>'{{ secondType }}'</strong>."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural (لكم, اضغطوا), while the interface uses the singular.",
+   "was": "سيتم تعيين الغرف التي أنشأها هذا المستخدم لكم تلقائيًا. لإعادة تعيين الغرف لشخص آخر، اضغطوا على الرابط المناسب أدناه.",
+   "s": "سيتم تعيين الغرف التي أنشأها هذا المستخدم لك تلقائيًا. لإعادة تعيين الغرف لشخص آخر، انقر على الرابط المناسب أدناه."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'خلال 30 يومًا' means within 30 days, while the files are reassigned after 30 days; also addresses the user in the plural.",
+   "was": "جميع الملفات المشتركة التي أنشأها هذا المستخدم <1>سيتم تعيينها لكم تلقائيًا خلال 30 يومًا</1>. لإعادة تعيين الغرف أو الملفات المشتركة لشخص آخر، اضغطوا على الرابط المناسب أدناه.",
+   "s": "جميع الملفات المشتركة التي أنشأتها جهة الاتصال هذه <1>سيتم تعيينها لك تلقائيًا بعد 30 يومًا</1>. لإعادة تعيين الغرف أو الملفات المشتركة لشخص آخر، انقر على الرابط المناسب أدناه."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'خلال 30 يومًا' means at any time within 30 days, while the files are deleted after 30 days; the period is also inside the tag.",
+   "was": "جميع الملفات والمجلدات الموجودة في قسم {{sectionName}} التابع لهذا المستخدم <1>سيتم حذفها نهائيًا خلال 30 يومًا.</1>",
+   "s": "جميع الملفات والمجلدات الموجودة في قسم {{sectionName}} الخاص بجهة الاتصال هذه <1>سيتم حذفها نهائيًا بعد 30 يومًا</1>."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'يتم محاسبة استخدام' is ungrammatical and does not mean that usage is billed; tasks are تنفيذ elsewhere, not تشغيل.",
+   "was": "فعّل الذكاء الاصطناعي للدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتشغيل المهام عبر تطبيقاتك. يتم محاسبة استخدام الذكاء الاصطناعي من رصيد محفظتك.",
+   "s": "فعّل الذكاء الاصطناعي للدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتنفيذ المهام عبر تطبيقاتك. تُخصم رسوم استخدام الذكاء الاصطناعي من رصيد محفظتك."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is المسؤول العام, not المشرف العام.",
+   "was": "تواصل مع المشرف العام لتفعيل الذكاء الاصطناعي والدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتشغيل المهام عبر تطبيقاتك.",
+   "s": "تواصل مع المسؤول العام لتفعيل الذكاء الاصطناعي والدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتنفيذ المهام عبر تطبيقاتك."
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, unlike in the AI search counterpart.",
+   "was": "يتوفّر سجل المعاملات المفصّل وإحصائيات الاستخدام وإدارة الخدمة في الفوترة > الإضافات > وكلاء وأدوات الذكاء الاصطناعي",
+   "s": "يتوفّر سجل المعاملات المفصّل وإحصائيات الاستخدام وإدارة الخدمة في الفوترة > الإضافات > وكلاء وأدوات الذكاء الاصطناعي."
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is المسؤول العام, not المسؤول الكامل.",
+   "was": "جميع نماذج الذكاء الاصطناعي في مساحة العمل هذه معطلة. تواصل مع المسؤول الكامل لتفعيلها.",
+   "s": "جميع نماذج الذكاء الاصطناعي في مساحة العمل هذه معطلة. تواصل مع المسؤول العام لتفعيلها."
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل everywhere in the interface, not البوابة.",
+   "was": "لا يوجد رصيد كافٍ في محفظة البوابة. تواصل مع الدافع لشحنها",
+   "s": "لا يوجد رصيد كافٍ في محفظة مساحة العمل. تواصل مع الدافع لشحنها"
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerLeaveInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural (غادرتم, محادثاتكم), while the interface uses the singular.",
+   "was": "يجب أن يكون المالك الجديد مسؤولاً عامًا أو مسؤول غرفة. لا يمكن للمستخدمين والضيوف امتلاك وكيل. إذا غادرتم الوكيل أيضًا، فسيتم حذف محادثاتكم معه، بما في ذلك الملفات الموجودة فيها، نهائيًا.",
+   "s": "يجب أن يكون المالك الجديد مسؤولاً عامًا أو مسؤول غرفة. لا يمكن للمستخدمين والضيوف امتلاك وكيل. إذا غادرت الوكيل أيضًا، فسيتم حذف محادثاتك معه، بما في ذلك الملفات الموجودة فيها، نهائيًا."
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'project' for what the interface calls an agent.",
+   "was": "تعديل المشروع",
+   "s": "تعديل الوكيل"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'project', so the user looks for project settings that do not exist; the interface says agent.",
+   "was": "لم يعد نموذج هذا المشروع متاحًا. اختر نموذجًا آخر في إعدادات المشروع لمتابعة الدردشة.",
+   "s": "لم يعد نموذج هذا الوكيل متاحًا. اختر نموذجًا آخر في إعدادات الوكيل لمتابعة الدردشة."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names 'project' and 'project manager'; the interface says agent and agent manager.",
+   "was": "لم يعد نموذج هذا المشروع متاحًا. اطلب من مدير المشروع اختيار نموذج آخر.",
+   "s": "لم يعد نموذج هذا الوكيل متاحًا. اطلب من مدير الوكيل اختيار نموذج آخر."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'AI project' for what the interface calls an agent.",
+   "was": "لم يعد مشروع الذكاء الاصطناعي هذا متاحًا",
+   "s": "لم يعد هذا الوكيل متاحًا"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names project, instructions rooms and knowledge rooms; the interface says agent, skill sets and knowledge bases.",
+   "was": "مشروع يربط نموذجًا وغرف تعليمات وغرف معرفة لدردشات أعضائه.",
+   "s": "وكيل يجمع بين نموذج ومجموعات مهارات وقواعد معرفة لدردشات أعضائه."
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural, while the interface uses the singular, and 'حل المهام' is a calque.",
+   "was": "دردشة متعددة الاستخدامات مدعومة بنموذج النص الذي اخترتموه. استخدموها لحل المهام اليومية والتعاون على مستندات النصوص وجداول البيانات والعروض التقديمية. جميع الملفات المضافة إلى الغرفة تُستخدم تلقائيًا كسياق أثناء محادثاتكم مع الدردشة.",
+   "s": "دردشة متعددة الاستخدامات مدعومة بالنموذج النصي الذي اخترته. استخدمها لإنجاز المهام اليومية والتعاون على المستندات النصية وجداول البيانات والعروض التقديمية. جميع الملفات المضافة إلى الغرفة تُستخدم تلقائيًا كسياق أثناء محادثاتك مع الدردشة."
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is named بحث الذكاء الاصطناعي in all other strings.",
+   "was": "يتطلب البحث بالذكاء الاصطناعي وكلاء وأدوات الذكاء الاصطناعي.",
+   "s": "يتطلب بحث الذكاء الاصطناعي وكلاء وأدوات الذكاء الاصطناعي."
+  },
+  {
+   "id": "Common:AIServiceToppedUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The brand name followed by a comma reads as addressing the company, while it is part of the service name.",
+   "was": "{{organizationName}}، تم تفعيل خدمة الذكاء الاصطناعي بنجاح.",
+   "s": "تم تفعيل خدمة الذكاء الاصطناعي من {{organizationName}} بنجاح."
+  },
+  {
+   "id": "Common:About",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'من نحن' (who we are) is for a company page; this is the title of the page about the program, called حول هذا البرنامج.",
+   "was": "من نحن",
+   "s": "حول البرنامج"
+  },
+  {
+   "id": "Common:AccessPasswordMessage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Download is تنزيل in this interface; تحميل is ambiguous with upload.",
+   "was": "هذا الملف محمي. يُرجى إدخال كلمة المرور للوصول إليه أو تحميله بصيغته الأصلية.",
+   "s": "هذا الملف محمي. يُرجى إدخال كلمة المرور للوصول إليه أو تنزيله بتنسيقه الأصلي."
+  },
+  {
+   "id": "Common:AccessRights",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for access rights is حقوق الوصول.",
+   "was": "أذونات الوصول",
+   "s": "حقوق الوصول"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for access rights is حقوق الوصول.",
+   "was": "تم تغيير صلاحيات الوصول",
+   "s": "تم تغيير حقوق الوصول"
+  },
+  {
+   "id": "Common:ActionRequired",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'الإجراء مطلوب' says that a certain action is required instead of telling the user to act.",
+   "was": "الإجراء مطلوب",
+   "s": "مطلوب اتخاذ إجراء"
+  },
+  {
+   "id": "Common:ActivatePurchaseBuyLicense",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a space before the comma.",
+   "was": "لشراء الترخيص ، انقر فوق الزر أدناه.",
+   "s": "لشراء الترخيص، انقر فوق الزر أدناه."
+  },
+  {
+   "id": "Common:ActivatePurchaseBuyNow",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The masculine imperative is اشترِ; اشتري is the feminine form or a common misspelling.",
+   "was": "اشتري الآن",
+   "s": "اشترِ الآن"
+  },
+  {
+   "id": "Common:ActivatePurchaseRenewLicense",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a space before the comma.",
+   "was": "للاستمرار في الحصول على الدعم والتحديثات ، قم بشراء تجديد.",
+   "s": "للاستمرار في الحصول على الدعم والتحديثات، قم بشراء تجديد."
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a space before the comma.",
+   "was": "للحصول على شروط التجديد الشخصية ، اتصل بمديرك المخصص أو راسلنا على <1>{{email}}</1>",
+   "s": "للحصول على شروط التجديد الشخصية، اتصل بمديرك المخصص أو راسلنا على <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:ActivateSwithToProHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The license name is attached without 'من', and the header has an extra period.",
+   "was": "قم بالتبديل إلى الإصدار الكامل {{license}}.",
+   "s": "قم بالتبديل إلى الإصدار الكامل من {{license}}"
+  },
+  {
+   "id": "Common:ActivateTariffDescrConnections",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural, while the interface uses the singular.",
+   "was": "أنتم تستخدمون {{organizationName}} {{productName}} {{license}}.",
+   "s": "أنت تستخدم {{organizationName}} {{productName}} {{license}}."
+  },
+  {
+   "id": "Common:ActivateTariffDescrUsers",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural, while the interface uses the singular.",
+   "was": "أنتم تستخدمون {{organizationName}} {{productName}} {{license}} لـ <1>{{editingCount}}/{{limit}}</1> مستخدم.",
+   "s": "أنت تستخدم {{organizationName}} {{productName}} {{license}} لـ <1>{{editingCount}}/{{limit}}</1> مستخدم."
+  },
+  {
+   "id": "Common:ActivateUploadDescr",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button is labeled تفعيل, not تنشيط; upload is رفع, not تحميل; there is also a space before the comma.",
+   "was": "لتنشيط الترخيص الخاص بك ، قم بتحميله بالأسفل وانقر فوق تنشيط.",
+   "s": "لتفعيل الترخيص الخاص بك، قم برفعه أدناه وانقر فوق زر \"تفعيل\"."
+  },
+  {
+   "id": "Common:ActivationRequired",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'مطلوب التنشيط' has unnatural word order, and activation is تفعيل in the interface.",
+   "was": "مطلوب التنشيط",
+   "s": "يلزم التفعيل"
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb must be feminine to agree with إضافة: ستؤدي.",
+   "was": "سيؤدي إضافة الأرصدة إلى تفعيل {{organizationName}} AI تلقائيًا وجعل النماذج متاحة لجميع المستخدمين. هل تود المتابعة؟",
+   "s": "ستؤدي إضافة الأرصدة إلى تفعيل {{organizationName}} AI تلقائيًا وجعل النماذج متاحة لجميع المستخدمين. هل تود المتابعة؟"
+  },
+  {
+   "id": "Common:AddFilesFromProduct",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative on a button, while the sibling 'Add' buttons use the verbal noun إضافة.",
+   "was": "أضف الملفات من التخزين",
+   "s": "إضافة ملفات من التخزين"
+  },
+  {
+   "id": "Common:AddManually",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative on a button, while the sibling 'Add' buttons use the verbal noun إضافة.",
+   "was": "أضف يدوياً",
+   "s": "إضافة يدويًا"
+  },
+  {
+   "id": "Common:AddPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative on a button, while the sibling 'Add' buttons use the verbal noun إضافة.",
+   "was": "أضف طريقة الدفع",
+   "s": "إضافة طريقة دفع"
+  },
+  {
+   "id": "Common:AddTag",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for tag is وسم, not علامة.",
+   "was": "أضف علامة",
+   "s": "أضف وسمًا"
+  },
+  {
+   "id": "Common:AddedRoomTags",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for tags is وسوم, not علامات.",
+   "was": "تمت إضافة العلامات.",
+   "s": "تمت إضافة الوسوم."
+  },
+  {
+   "id": "Common:AdditionalResources",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'مصادر' means sources; resources are called موارد in the subtitle of the same section.",
+   "was": "مصادر إضافية",
+   "s": "موارد إضافية"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is رابط, not ارتباط, and resources are موارد, not مصادر.",
+   "was": "اختر ما إذا كنت تريد عرض ارتباطات لمصادر إضافية في قائمة مساحة العمل.",
+   "s": "اختر ما إذا كنت تريد عرض روابط لموارد إضافية في قائمة مساحة العمل."
+  },
+  {
+   "id": "Common:AdditionalStorage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective stands before the amount it describes, which is wrong word order in Arabic.",
+   "was": "إضافي {{amount}}",
+   "s": "{{amount}} إضافية"
+  },
+  {
+   "id": "Common:AdminAdjustment",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as 'editing the admins' while the row shows a change in their number.",
+   "was": "تعديل المسؤولين",
+   "s": "تعديل عدد المسؤولين"
+  },
+  {
+   "id": "Common:AdminsAddedAmount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun after the number is wrong for 1 and for 11 and more; a label with a colon, as in the sibling strings, fits any number.",
+   "was": "+{{admins}} مسؤولين",
+   "s": "المسؤولون: +{{admins}}"
+  },
+  {
+   "id": "Common:AgentManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role applies to one agent; the sibling roles are singular (مالك الوكيل, مدير الغرفة), while this one says manager of the agents.",
+   "was": "مدير الوكلاء",
+   "s": "مدير الوكيل"
+  },
+  {
+   "id": "Common:AgentStorageLimitExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb of the status is missing, so it reads as 'exceeding the limit'; the sibling message says تم تجاوز.",
+   "was": "تجاوز حد تخزين الوكيل (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "تم تجاوز حد تخزين الوكيل (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:AiChatAIOffStandaloneAdminDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI provider is مزود everywhere else, not موفّر.",
+   "was": "اربط موفّر ذكاء اصطناعي لإنشاء وكلاء لهم مجموعات مهاراتهم وقواعد معرفتهم الخاصة، ومشاركتهم مع فريقك.",
+   "s": "اربط مزود ذكاء اصطناعي لإنشاء وكلاء لهم مجموعات مهاراتهم وقواعد معرفتهم الخاصة، ومشاركتهم مع فريقك."
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old section name 'AI rooms'; the section is now called دردشة الذكاء الاصطناعي.",
+   "was": "تم إيقاف الذكاء الاصطناعي. لن تتوفر غرف الذكاء الاصطناعي حتى يعيد المسؤول العام تشغيله.",
+   "s": "تم إيقاف الذكاء الاصطناعي. لن تتوفر دردشة الذكاء الاصطناعي حتى يعيد المسؤول العام تشغيله."
+  },
+  {
+   "id": "Common:All",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'كل' cannot stand alone as a filter or tab label; the independent form is الكل.",
+   "was": "كل",
+   "s": "الكل"
+  },
+  {
+   "id": "Common:AllTypesAvailableForEditing",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "States that all file types are available for editing, while the filter option means all the types that can be edited.",
+   "was": "جميع أنواع الملفات متاحة للتحرير في {{organizationName}}",
+   "s": "جميع أنواع الملفات المتاحة للتحرير في {{organizationName}}"
+  },
+  {
+   "id": "Common:AmazonCSE",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Indefinite, while its pair in the same settings is definite (التشفير من جانب الخادم).",
+   "was": "تشفير من جانب العميل",
+   "s": "التشفير من جانب العميل"
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'عندما يكون صحيحًا' reads as 'when it is correct' instead of the setting value true, which the sibling tip writes as \"true\".",
+   "was": "عندما يكون صحيحًا، ستستخدم الطلبات دائمًا عنونة نمط المسار.",
+   "s": "عند تعيين القيمة \"true\"، ستستخدم الطلبات دائمًا العنونة بنمط المسار."
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'المبلغ' is a sum of money, while the field takes a quantity of storage in gigabytes.",
+   "was": "المبلغ ({{storageUnit}})",
+   "s": "الكمية ({{storageUnit}})"
+  },
+  {
+   "id": "Common:AnalyzeModeSuggestionsHeader",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says that no other files have been attached, while the point is that other files cannot be attached.",
+   "was": "اطرح أسئلة حول الاستجابات في {{fileName}}. لم يتم إرفاق ملفات أخرى في هذه الدردشة.",
+   "s": "اطرح أسئلة حول الاستجابات في {{fileName}}. لا يمكن إرفاق ملفات أخرى بهذه الدردشة."
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'و5 المزيد' is ungrammatical; a number needs أخرى after it.",
+   "was": "و<1>{{count}} المزيد</1>",
+   "s": "و<1>{{count}} أخرى</1>"
+  },
+  {
+   "id": "Common:AppointNewOwner",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing.",
+   "was": "لقد قمت بتعيين مالك جديد",
+   "s": "لقد قمت بتعيين مالك جديد."
+  },
+  {
+   "id": "Common:ArbiterComposingArbiter",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'تأليف' means authoring a text; here the arbiter is being put together.",
+   "was": "جارٍ تأليف المحكّم...",
+   "s": "جارٍ تكوين المحكّم..."
+  },
+  {
+   "id": "Common:ArbiterExpertPanels",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'committees of experts', while the section is a grid of interface panels, one for each expert.",
+   "was": "لجان الخبراء",
+   "s": "لوحات الخبراء"
+  },
+  {
+   "id": "Common:ArbiterIntroDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'خبراء في الذكاء الاصطناعي' are people who specialize in AI, not experts played by AI.",
+   "was": "يجيب عدة خبراء في الذكاء الاصطناعي على سؤالك بالتوازي؛ يقوم المحكّم بتوليف إجاباتهم في رد واحد موزون.",
+   "s": "يجيب عدة خبراء ذكاء اصطناعي على سؤالك بالتوازي؛ ويقوم المحكّم بتوليف إجاباتهم في رد واحد موزون."
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'خبراء في الذكاء الاصطناعي' are people who specialize in AI, not experts played by AI.",
+   "was": "اطرح سؤالاً، واحصل على إجابات مستقلة من عدة خبراء في الذكاء الاصطناعي، ودع المحكّم يوازنها للوصول إلى حكم واحد مبرر.",
+   "s": "اطرح سؤالاً، واحصل على إجابات مستقلة من عدة خبراء ذكاء اصطناعي، ودع المحكّم يوازنها للوصول إلى حكم واحد مبرر."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{count}} وكيل خبير و1 محكّم' ignores Arabic number syntax and case.",
+   "was": "سأنشئ {{count}} وكيل خبير و1 محكّم للمجال",
+   "s": "سأنشئ وكيلاً خبيرًا (العدد: {{count}}) ومحكّمًا واحدًا للمجال"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{count}} وكيل خبير و1 محكّم' has the singular after a plural number and ignores Arabic number syntax and case.",
+   "was": "سأنشئ {{count}} وكيل خبير و1 محكّم للمجال",
+   "s": "سأنشئ {{count}} من الوكلاء الخبراء ومحكّمًا واحدًا للمجال"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'وكيلك الخبير البالغ 1' is nonsense: البالغ after a single person means adult.",
+   "was": "سيؤدي هذا إلى حذف وكيلك الخبير البالغ {{count}} والمحكّم، ثم بدء محادثة إعداد جديدة. سيتم الحفاظ على معالج الإعداد نفسه. لا يمكن التراجع عن هذا الإجراء.",
+   "s": "سيؤدي هذا إلى حذف وكيلك الخبير (العدد: {{count}}) والمحكّم، ثم بدء محادثة إعداد جديدة. سيتم الحفاظ على معالج الإعداد نفسه. لا يمكن التراجع عن هذا الإجراء."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'وكلاء الخبراء' means the agents of the experts, and 'your' is lost.",
+   "was": "سيؤدي هذا إلى حذف وكلاء الخبراء البالغ عددهم {{count}} والمحكّم، ثم بدء محادثة إعداد جديدة. سيتم الحفاظ على معالج الإعداد نفسه. لا يمكن التراجع عن هذا الإجراء.",
+   "s": "سيؤدي هذا إلى حذف وكلائك الخبراء البالغ عددهم {{count}} والمحكّم، ثم بدء محادثة إعداد جديدة. سيتم الحفاظ على معالج الإعداد نفسه. لا يمكن التراجع عن هذا الإجراء."
+  },
+  {
+   "id": "Common:ArchivedRoomsAction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb must be feminine to agree with أرشفة, as in the singular message.",
+   "was": "تم أرشفة الغرف",
+   "s": "تمت أرشفة الغرف"
+  },
+  {
+   "id": "Common:Archives",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The singular أرشيف reads like the Archive section, while the filter shows archive files.",
+   "was": "أرشيف",
+   "s": "ملفات الأرشيف"
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The menu label is left in English.",
+   "was": "Ask AI",
+   "s": "اسأل الذكاء الاصطناعي"
+  },
+  {
+   "id": "Common:Assign",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative on a button, while the other buttons, including 'Assign owner', use the verbal noun.",
+   "was": "عيّن",
+   "s": "تعيين"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural (عينوا, ترغبون), while the interface uses the singular.",
+   "was": "تم إرسال النموذج بنجاح إلى {{roomName}}. عينوا أدوار المستلمين للمستخدمين المختارين لتمكينهم من ملء النموذج. هل ترغبون في المتابعة الآن أم العودة لاحقًا؟",
+   "s": "تم إرسال النموذج بنجاح إلى {{roomName}}. عيّن أدوار المستلمين للمستخدمين المختارين لتمكينهم من ملء النموذج. هل ترغب في المتابعة الآن أم العودة لاحقًا؟"
+  },
+  {
+   "id": "Common:AttachFilesLimit",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The singular ملف after the number is wrong for 3 to 10; the sibling limit messages use 'من' with the plural.",
+   "was": "يمكنك إرفاق ما يصل إلى {{limit}} ملف",
+   "s": "يمكنك إرفاق ما يصل إلى {{limit}} من الملفات"
+  },
+  {
+   "id": "Common:AutoTopUp",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Top-up is شحن in the sibling strings (الشحن التلقائي), not تعبئة.",
+   "was": "تعبئة تلقائية",
+   "s": "الشحن التلقائي"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'متوفر خوادم MCP' lacks agreement and has the wrong word order for a title.",
+   "was": "متوفر {{mcpServers}}",
+   "s": "{{mcpServers}} المتاحة"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل everywhere in the interface, not البوابة.",
+   "was": "في انتظار الدفع. بمجرد وصول الأموال إلى محفظتك، ادفع ثمن الخطة قبل {{date}} لتجنب حظر البوابة.",
+   "s": "في انتظار الدفع. بمجرد وصول الأموال إلى محفظتك، ادفع ثمن الخطة قبل {{date}} لتجنب حظر مساحة العمل."
+  },
+  {
+   "id": "Common:Backup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective lacks the article: the term is النسخ الاحتياطي.",
+   "was": "النسخ احتياطي",
+   "s": "النسخ الاحتياطي"
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'إنشاء النسخ الاحتياطي' (create the backing up) is wrong; the copies are النسخ الاحتياطية.",
+   "was": "أنشئ ملفات النسخ الاحتياطي لحماية بياناتك. يمكن إنشاء النسخ الاحتياطي يدوياً أو تلقائياً.",
+   "s": "أنشئ ملفات النسخ الاحتياطي لحماية بياناتك. يمكن إنشاء النسخ الاحتياطية يدويًا أو تلقائيًا."
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a space before the first comma, and the comma after the last introductory clause is missing.",
+   "was": "إذا قمت بحذف أي عناصر من القائمة ، فسيتم أيضًا حذف الملفات المقابلة لها. لا يمكن التراجع عن هذا الإجراء. لحذف جميع الملفات استخدم الرابط:",
+   "s": "إذا قمت بحذف أي عناصر من القائمة، فسيتم أيضًا حذف الملفات المقابلة لها. لا يمكن التراجع عن هذا الإجراء. لحذف جميع الملفات، استخدم الرابط:"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Says the space supports PDF files, while it can only contain PDF forms.",
+   "was": "لا يمكن حفظ ملف النسخة الاحتياطية في مساحة تعبئة النماذج، لأن هذا النوع من المساحات يدعم ملفات \"PDF\" فقط.",
+   "s": "لا يمكن حفظ ملف النسخة الاحتياطية في مساحة تعبئة النماذج، لأن هذا النوع من المساحات يمكن أن يحتوي على نماذج PDF فقط."
+  }
+ ]
+}

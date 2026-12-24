@@ -1,0 +1,384 @@
+{
+ "lang": "vi",
+ "unit": "u01",
+ "at": "2026-12-24T14:59:52.079Z",
+ "hashes": "7a5a111d857e8840e230f3ba5461f58adae29a7363d797f856870f4c667515891700de402c771aa53f3b7f8d4cc5dfc86f1ba45e4b2e60ac83a95bd5cb1b5f8917c4ad47c9392ed12a2c15b0b8c286d24903b947168ea7ebb5e34e7d4e879a36f80ecfd17b9297aa52e8d7b9ac48433a4fd110edddb25315482f82775f656918db7ad17033e6b8bd7d390e9733c9b00771826bb367794c9c279ffe3322bd62d5a22e50515fa5eea852987fd0bad53a866351c819f6301a13168e96cf134ca1650498bbf8afc762a8c7009322803fab2ec452b0e9a19ef9aab56368a45fa5eea8b882c1d152987fd01d337288342ba186e6af02710416341f7ad7530009dc82c72bbd59a8a6d8f6022c3b22edf8541dad0f46170fefa545cc81107c98d88144d0739ea3be348d4e947182c8eb4710dbfaa22e47e8514cd04e79c73ada019b1640183212180dc4e4944a8f2674c7cadf3022c1591748492028b73a2d87dcc5fad887a530b963003507ac1d95b4b5a5b313a8b0f7d1c637f587e68f3463dfccc2f3d5480604fb6eec7debc6f91c3b78db78702b0198f54c022d010b6fca0994645a815d6911b4e0cc8d15de4bf87e1ebb985fb6906933bb38233d919255901a1c62cecc77969002fbcda3d850ca78ef1b45c1c6dad84482680f81103f47879fee27739eb0453c75549c21d292ae47101403b9a9114ea3d14c62e83bd24061e325f949a089795894a52370211f282376eac2820797e5b7747d5d07e3ca92de5fb77768c1353fe3d665b7cf74e3006289c7196cc0ca66a3645ff1e8ebe518f054ce3b794f1a45989c0d7ee2077aef103be483ae86c0851add253446543a1ade0136eb0633504ff368af8867b63d14816c3cf25e215d950494558dd14f8d2654360cf8d116533303cc6bce3f94badbedfd6ea16ae9fdfe4e7dc6de600b80dc3958a86882cd62070c0e3958f2b273c5f2ee52bbb8331fdd0945b42d792bc25d110e8662868512c5dede604a4a3cd666ce548d7c34a903ea31c067dc96491a89eee3a6cd1f6972ad7a6d6ef261ad7da31a80094c238c0553020a9d5a91a68bfacd87e2098ae8bf40432c8a60faa642e07d1c666a1adbd59ede66e6038b7b410b975ee3567148067446c3f65d931a8315b869aad2ea22a31b6abf5b6d8b40b95123e32d7f8372225943db897c1744ef6db3fe5c303c49daf471f897e0d8b36986007e94bfbabd97686afaae6a2fbd0effe8a91e6fb5da547679a0fe1a94f35eaf2a181e1aed735ee76587a8354aeac19820398970837e9d1e601f98901fbf9589c06b8bece3fcdff3e1999df9dd45131ab6e19868acf3cdc368ddaa4da2d4d40ec93f503c0e878587cfd55d2b890ec649c563cd1c335498227b5c05437d9f15667e6144492022cb2dc78ac93476b5c8c0aaff14a1d88cf0951b1928bba41af7526f0effed8b4b14db6be8bcba929083e7e377b1b78fc94dfbae14840c3acdf033ddf74c2871a51a32a3fa5c98ff7a27b022fb7e15e714620218790ee464b980864193b195a602b5e98bec8822fef5f2950779cf8bf34f85c0cb7b51754a55e0e678254d326662be0725efbaf4672a945196b1bd1d0b450c8ae1170aa2395b31d22c1f8b1079112049321544ec042c6be4de5eb23781e1cec2a2c749d5391bca19677702cdf7dc4a46b74e8f5d8af557dd42dc62d1edf1f949e7ecfaef74f2e3e8499960b9dc647342f2e0214625c54c592f443453ace7fa76de416bb497c100e56c11a6b4cfe4a92ce399a63270593ea9e5403695ed33cee48a78fa8dc84bd588354049a887ca86ba835dc06fdfd95daac3fd5e112ce9ff3d18d46d71918c206230285b503e7d1c3495f24aac45ec7621f4190a35ce53df275467b0277a88d93934c5a5a67564f6dd830c40f9f537d9c1814f9df9706a33ab948f0e197a7c45b53b367340897f92a74e5e84dd0ee2077719c9aa6b1ba58581c24f4e0535841b8745abc425eaf58ef078e502c693d11706ee5e994d6aa57d2d5c35206e2b9dbf9d37ee65c8ec6fdc027bc1a69a47d6ff5f01283974aeb680f621f96efa9ebe",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the AI to rename some folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Hãy đổi tên thư mục trong thư mục hiện tại và trình bày thay đổi đề xuất trước khi áp dụng. Nếu thông tin này chưa được cung cấp, hãy hỏi tôi tên mới.",
+   "s": "Hãy đổi tên thư mục hiện tại và trình bày thay đổi đề xuất trước khi áp dụng. Nếu thông tin này chưa được cung cấp, hãy hỏi tôi tên mới."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Save this item as a template among the existing form templates' copies the garbled English and does not say that the current form is what gets saved.",
+   "was": "Hãy lưu mục này thành mẫu trong số các mẫu biểu mẫu hiện có, theo một cấu trúc rõ ràng và dễ tái sử dụng. Nếu thông tin này chưa được cung cấp, hãy hỏi tôi về tên mẫu, tình huống sử dụng dự kiến và những thay đổi cần áp dụng.",
+   "s": "Hãy lưu biểu mẫu hiện tại thành mẫu với cấu trúc rõ ràng và dễ tái sử dụng. Nếu thông tin này chưa được cung cấp, hãy hỏi tôi về tên mẫu, tình huống sử dụng dự kiến và những thay đổi cần áp dụng."
+  },
+  {
+   "id": "AiSuggestions:PluginsInfoPanelTab",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Thẻ' is the settled word for a tag, so this reads as adding a tag; an interface tab is 'tab' in the other strings.",
+   "was": "Thêm thẻ vào bảng thông tin",
+   "s": "Thêm tab vào bảng thông tin"
+  },
+  {
+   "id": "AiSuggestions:PluginsInfoPanelTabPrompt",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Thẻ' is the settled word for a tag; an interface tab is 'tab' in the other strings.",
+   "was": "Hãy tạo một plugin thêm một thẻ vào bảng thông tin. Hãy hỏi tôi thẻ cần hiển thị gì và dành cho những tệp hoặc phòng nào, sau đó hãy xây dựng plugin.",
+   "s": "Hãy tạo một plugin thêm một tab vào bảng thông tin. Hãy hỏi tôi tab cần hiển thị gì và dành cho những tệp hoặc phòng nào, sau đó hãy xây dựng plugin."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Save this item as a template among the existing room templates' copies the garbled English and does not say that the current room is what gets saved.",
+   "was": "Hãy lưu mục này thành mẫu trong số các mẫu phòng hiện có, theo một cấu trúc rõ ràng và dễ tái sử dụng. Nếu thông tin này chưa được cung cấp, hãy hỏi tôi về tên mẫu, tình huống sử dụng dự kiến và những thay đổi cần áp dụng.",
+   "s": "Hãy lưu phòng hiện tại thành mẫu với cấu trúc rõ ràng và dễ tái sử dụng. Nếu thông tin này chưa được cung cấp, hãy hỏi tôi về tên mẫu, tình huống sử dụng dự kiến và những thay đổi cần áp dụng."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Update a template among the existing room templates' copies the garbled English; one selected template is updated.",
+   "was": "Hãy cập nhật mẫu trong số các mẫu phòng hiện có và trình bày thay đổi đề xuất trước khi áp dụng. Nếu thông tin này chưa được cung cấp, hãy hỏi tôi về tên mẫu, tình huống sử dụng dự kiến và những thay đổi cần áp dụng.",
+   "s": "Hãy cập nhật mẫu phòng đã chọn và trình bày thay đổi đề xuất trước khi áp dụng. Nếu thông tin này chưa được cung cấp, hãy hỏi tôi về tên mẫu, tình huống sử dụng dự kiến và những thay đổi cần áp dụng."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Không có quyền truy cập vào điện thoại' is a calque that says the user lacks permission for the phone, not that the phone is out of reach.",
+   "was": "Sử dụng mã dự phòng để đăng nhập khi bạn không có quyền truy cập vào điện thoại của mình.",
+   "s": "Sử dụng mã dự phòng để đăng nhập khi bạn không thể sử dụng điện thoại của mình."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the noun 'New request'; the button requests new codes.",
+   "was": "Yêu cầu mới",
+   "s": "Yêu cầu mã mới"
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneEraseDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is cut off: 'của người' must be 'của người dùng'.",
+   "was": "Hướng dẫn thay đổi số điện thoại di động của người dùng sẽ được gửi đến địa chỉ email của người.",
+   "s": "Hướng dẫn thay đổi số điện thoại di động của người dùng sẽ được gửi đến địa chỉ email của người dùng."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Vô hiệu hóa' is capitalized in the middle of the sentence, unlike the sibling guest and enable strings.",
+   "was": "Nếu bạn Vô hiệu hóa người dùng này, họ sẽ không thể đăng nhập vào không gian làm việc, trong khi tài liệu và dữ liệu của họ sẽ vẫn còn nguyên vẹn.",
+   "s": "Nếu bạn vô hiệu hóa người dùng này, họ sẽ không thể đăng nhập vào không gian làm việc, trong khi tài liệu và dữ liệu của họ sẽ vẫn còn nguyên vẹn."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Vô hiệu hóa' is capitalized in the middle of the sentence, unlike the sibling guest and enable strings.",
+   "was": "Nếu bạn Vô hiệu hóa những người dùng này, họ sẽ không thể đăng nhập vào không gian làm việc, trong khi tài liệu và dữ liệu của họ sẽ vẫn còn nguyên vẹn.",
+   "s": "Nếu bạn vô hiệu hóa những người dùng này, họ sẽ không thể đăng nhập vào không gian làm việc, trong khi tài liệu và dữ liệu của họ sẽ vẫn còn nguyên vẹn."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Lại' is misplaced at the end of the sentence; it must follow 'đăng nhập', as in the plural string.",
+   "was": "Nếu bạn kích hoạt khách này, họ sẽ có thể đăng nhập vào không gian làm việc lại.",
+   "s": "Nếu bạn kích hoạt khách này, họ sẽ có thể đăng nhập lại vào không gian làm việc."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Without a comma it says only users who have their own section can create files; also user type is 'loại', not 'kiểu', and file is 'tệp'.",
+   "was": "Khách <strong>{{userName}}</strong> sẽ được chuyển đến phần {{membersSection}} và được chỉ định kiểu Người dùng. Người dùng có phần {{documentsSection}} riêng có thể tạo và chỉnh sửa tập tin, nhưng không thể tạo phòng.",
+   "s": "Khách <strong>{{userName}}</strong> sẽ được chuyển đến phần {{membersSection}} và được chỉ định loại Người dùng. Người dùng có phần {{documentsSection}} riêng, có thể tạo và chỉnh sửa tệp, nhưng không thể tạo phòng."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Without a comma it says only users who have their own section can create files; also user type is 'loại', not 'kiểu', and file is 'tệp'.",
+   "was": "Những khách được chọn sẽ được chuyển đến phần {{membersSection}} và được chỉ định kiểu Người dùng. Người dùng có phần {{documentsSection}} riêng có thể tạo và chỉnh sửa tập tin, nhưng không thể tạo phòng.",
+   "s": "Những khách được chọn sẽ được chuyển đến phần {{membersSection}} và được chỉ định loại Người dùng. Người dùng có phần {{documentsSection}} riêng, có thể tạo và chỉnh sửa tệp, nhưng không thể tạo phòng."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is written 'quản trị viên Phòng' with a stray capital in the middle, unlike 'quản trị viên phòng' elsewhere.",
+   "was": "Khách <strong>{{userName}}</strong> sẽ được chuyển đến phần {{membersSection}} và được chỉ định loại <strong>'{{ secondType }}'</strong>. Quản trị viên phòng có thể tạo và quản lý các phòng được chỉ định, mời người dùng mới và chỉ định vai trò từ quản trị viên Phòng trở xuống. Quản trị viên phòng có quyền truy cập vào phần {{documentsSection}}.",
+   "s": "Khách <strong>{{userName}}</strong> sẽ được chuyển đến phần {{membersSection}} và được chỉ định loại <strong>'{{ secondType }}'</strong>. Quản trị viên phòng có thể tạo và quản lý các phòng được chỉ định, mời người dùng mới và chỉ định vai trò từ quản trị viên phòng trở xuống. Quản trị viên phòng có quyền truy cập vào phần {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Passive 'được' is missing before 'chỉ định', so the guests seem to assign the type, and the role is written 'quản trị viên Phòng' with a stray capital.",
+   "was": "Khách được chọn sẽ được chuyển đến phần {{membersSection}} và chỉ định loại <strong>'{{ secondType }}'</strong>. Quản trị viên phòng có thể tạo và quản lý các phòng được chỉ định, mời người dùng mới và chỉ định vai trò từ quản trị viên Phòng trở xuống. Quản trị viên phòng có quyền truy cập vào phần {{documentsSection}}.",
+   "s": "Các khách đã chọn sẽ được chuyển đến phần {{membersSection}} và được chỉ định loại <strong>'{{ secondType }}'</strong>. Quản trị viên phòng có thể tạo và quản lý các phòng được chỉ định, mời người dùng mới và chỉ định vai trò từ quản trị viên phòng trở xuống. Quản trị viên phòng có quyền truy cập vào phần {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:SuccessChangeGuestType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The type of a contact is 'loại' in the rest of this dialog, not 'kiểu'.",
+   "was": "Kiểu khách đã được thay đổi thành công",
+   "s": "Loại khách đã được thay đổi thành công"
+  },
+  {
+   "id": "Common:AIAgentAccessRedirectNote",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The passive 'được' is missing, so the user seems to move by themselves, and 'trong 5 giây' reads as a duration instead of 'after 5 seconds'.",
+   "was": "Bạn sẽ tự động chuyển đến phần {{sectionName}} trong 5 giây.",
+   "s": "Bạn sẽ được tự động chuyển đến phần {{sectionName}} sau 5 giây."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Được tính từ số dư ví' says usage is calculated from the balance, not charged to it; also agents are 'chúng', not the personal 'họ'.",
+   "was": "Kích hoạt AI để trò chuyện với các tác nhân của bạn, truy cập cơ sở kiến thức của họ và cho phép họ chạy các tác vụ trên các ứng dụng của bạn. Việc sử dụng AI được tính từ số dư ví của bạn.",
+   "s": "Kích hoạt AI để trò chuyện với các tác nhân của bạn, truy cập cơ sở kiến thức của chúng và cho phép chúng chạy các tác vụ trên các ứng dụng của bạn. Phí sử dụng AI được trừ vào số dư ví của bạn."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The personal pronoun 'họ' is used for AI agents; sibling strings use 'chúng'.",
+   "was": "Liên hệ với siêu quản trị viên để kích hoạt AI và trò chuyện với các tác nhân của bạn, truy cập cơ sở kiến thức của họ và cho phép họ chạy các tác vụ trên các ứng dụng của bạn.",
+   "s": "Liên hệ với siêu quản trị viên để kích hoạt AI và trò chuyện với các tác nhân của bạn, truy cập cơ sở kiến thức của chúng và cho phép chúng chạy các tác vụ trên các ứng dụng của bạn."
+  },
+  {
+   "id": "Common:AILimitAmountLifetime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Toàn thời gian' means full-time, as in employment; the lifetime limit is 'trọn đời' in the billing strings.",
+   "was": "{{amount}} toàn thời gian",
+   "s": "{{amount}} trọn đời"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'dự án' (project) for what the interface calls 'tác nhân' (agent).",
+   "was": "Chỉnh sửa dự án",
+   "s": "Chỉnh sửa tác nhân"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'dự án' (project), so the user looks for project settings that do not exist; the entity is 'tác nhân'.",
+   "was": "Mô hình của dự án này không còn khả dụng. Hãy chọn mô hình khác trong cài đặt dự án để tiếp tục trò chuyện.",
+   "s": "Mô hình của tác nhân này không còn khả dụng. Hãy chọn mô hình khác trong cài đặt tác nhân để tiếp tục trò chuyện."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names 'dự án' and 'Quản lý dự án'; the interface has 'tác nhân' and the role 'Quản lý tác nhân'.",
+   "was": "Mô hình của dự án này không còn khả dụng. Hãy yêu cầu Quản lý dự án chọn mô hình khác.",
+   "s": "Mô hình của tác nhân này không còn khả dụng. Hãy yêu cầu Quản lý tác nhân chọn mô hình khác."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'dự án AI' for what the interface calls 'tác nhân'.",
+   "was": "Dự án AI này không còn khả dụng",
+   "s": "Tác nhân này không còn khả dụng"
+  },
+  {
+   "id": "Common:AIProjectReadOnly",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Chỉ cho phép bạn đọc' is a calque that says the agent only lets the user read, contradicting the next clause; the mode is 'chỉ đọc'.",
+   "was": "Tác nhân này chỉ cho phép bạn đọc: bạn có thể trò chuyện với tác nhân, nhưng chỉ người quản lý tác nhân mới có thể thay đổi cài đặt của nó.",
+   "s": "Tác nhân này ở chế độ chỉ đọc đối với bạn: bạn có thể trò chuyện với tác nhân, nhưng chỉ người quản lý tác nhân mới có thể thay đổi cài đặt của nó."
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names project, Instructions rooms and Knowledge rooms; the interface says 'tác nhân', 'bộ kỹ năng' and 'cơ sở kiến thức'.",
+   "was": "Dự án kết hợp một mô hình, các Phòng hướng dẫn và Phòng kiến thức cho các cuộc trò chuyện của thành viên.",
+   "s": "Tác nhân kết hợp một mô hình, các bộ kỹ năng và cơ sở kiến thức cho các cuộc trò chuyện của thành viên."
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The word 'service' is lost and 'công cụ hỗ trợ AI' means tools that support AI; AI tools are 'công cụ AI' elsewhere.",
+   "was": "Các công cụ hỗ trợ AI đã được kích hoạt thành công.",
+   "s": "Đã bật dịch vụ công cụ AI thành công."
+  },
+  {
+   "id": "Common:AIUsageChargedFromWallet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the usage level is calculated from the wallet balance, not that usage is charged to it.",
+   "was": "Mức sử dụng AI được tính từ số dư ví của bạn.",
+   "s": "Phí sử dụng AI được trừ vào số dư ví của bạn."
+  },
+  {
+   "id": "Common:AboutHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu link that opens this dialog says 'Giới thiệu về chương trình này', while the dialog title differs though the English is identical.",
+   "was": "Về chương trình này",
+   "s": "Giới thiệu về chương trình này"
+  },
+  {
+   "id": "Common:ActivateRenewalDescr",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Kích hoạt gia hạn gói bạn đã mua' says the plan was bought instead of the renewal, and 'tải lên' has no object.",
+   "was": "Để kích hoạt gia hạn gói bạn đã mua, hãy tải lên bên dưới và nhấp vào nút Kích hoạt.",
+   "s": "Để kích hoạt bản gia hạn bạn đã mua, hãy tải bản gia hạn đó lên bên dưới và nhấp vào nút Kích hoạt."
+  },
+  {
+   "id": "Common:AddFilesFromProduct",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lưu trữ' is the name of the Archive section, so the button reads as adding files from the Archive.",
+   "was": "Thêm tệp từ Lưu trữ",
+   "s": "Thêm tệp từ kho lưu trữ"
+  },
+  {
+   "id": "Common:AddManually",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Thêm vào một cách thủ công' is a wordy calque nobody would put on a button.",
+   "was": "Thêm vào một cách thủ công",
+   "s": "Thêm thủ công"
+  },
+  {
+   "id": "Common:AdditionalResources",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section title differs from its own description, which calls the same thing 'tài nguyên bổ sung', and it is in title case.",
+   "was": "Nguồn Thông tin Bổ sung",
+   "s": "Tài nguyên bổ sung"
+  },
+  {
+   "id": "Common:AgentSpaceQuotaExceeded",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Không gian' is a workspace or form space; storage space is 'dung lượng'.",
+   "was": "Đã vượt quá hạn mức không gian của tác nhân ({{size}}).",
+   "s": "Đã vượt quá hạn mức dung lượng của tác nhân ({{size}})."
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the old section name 'Phòng AI'; the section is now called 'Trò chuyện AI'.",
+   "was": "AI đã bị tắt. Phòng AI sẽ không khả dụng cho đến khi siêu quản trị viên bật lại.",
+   "s": "AI đã bị tắt. Trò chuyện AI sẽ không khả dụng cho đến khi siêu quản trị viên bật lại."
+  },
+  {
+   "id": "Common:AlreadyUsingAnotherPlatform",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Đã sử dụng' asks whether the user has used another platform in the past, not whether they are using one now.",
+   "was": "Bạn đã sử dụng nền tảng khác?",
+   "s": "Bạn đang sử dụng nền tảng khác?"
+  },
+  {
+   "id": "Common:AmazonRegionTip",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Tọa lạc' is used for buildings, and 'Amazon bucket' keeps the English word order.",
+   "was": "Nhập vùng AWS nơi Amazon bucket của bạn tọa lạc.",
+   "s": "Nhập vùng AWS nơi đặt bucket Amazon của bạn."
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, while the sibling tips have it.",
+   "was": "Đây là một thuộc tính tùy chọn; chỉ thay đổi nó nếu bạn muốn thử một điểm cuối dịch vụ khác",
+   "s": "Đây là một thuộc tính tùy chọn; chỉ thay đổi nó nếu bạn muốn thử một điểm cuối dịch vụ khác."
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'và thêm 5' breaks off without a noun and there are stray spaces inside the link tag; the string counts the remaining files in a list.",
+   "was": "và <1> thêm {{count}} </1>",
+   "s": "và <1>{{count}} tệp khác</1>"
+  },
+  {
+   "id": "Common:ArbiterFinalizingPanel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Bảng điều khiển' is a control panel or dashboard; the expert panel is 'bảng' in the sibling strings.",
+   "was": "Đang hoàn thiện bảng điều khiển của bạn...",
+   "s": "Đang hoàn thiện bảng chuyên gia của bạn..."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Tên miền' is an internet domain name; here the domain is a field of expertise.",
+   "was": "Tôi sẽ tạo {{count}} tác nhân chuyên gia và 1 trọng tài cho tên miền",
+   "s": "Tôi sẽ tạo {{count}} tác nhân chuyên gia và 1 trọng tài cho lĩnh vực"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Tên miền' is an internet domain name; here the domain is a field of expertise.",
+   "was": "Tôi sẽ tạo {{count}} tác nhân chuyên gia và 1 trọng tài cho tên miền",
+   "s": "Tôi sẽ tạo {{count}} tác nhân chuyên gia và 1 trọng tài cho lĩnh vực"
+  },
+  {
+   "id": "Common:Archives",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The filter shows archive files (ZIP and the like), but 'Lưu trữ' is the name of the Archive section and of storage.",
+   "was": "Lưu trữ",
+   "s": "Tệp nén"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The input placeholder has a final period that the English and the other placeholders do not have.",
+   "was": "Hỏi bất kỳ câu hỏi nào hoặc mô tả những gì bạn cần.",
+   "s": "Hỏi bất kỳ câu hỏi nào hoặc mô tả những gì bạn cần"
+  },
+  {
+   "id": "Common:AssignRecipients",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Phân công' is for handing out work; assigning a role is 'chỉ định' in the button and description of the same flow.",
+   "was": "Phân công người nhận",
+   "s": "Chỉ định người nhận"
+  },
+  {
+   "id": "Common:AssignToRecipient",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Assign is 'chỉ định' in the related button and descriptions, not 'gán'.",
+   "was": "Gán cho người nhận",
+   "s": "Chỉ định cho người nhận"
+  }
+ ]
+}

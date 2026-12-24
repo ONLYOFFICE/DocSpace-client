@@ -1,0 +1,688 @@
+{
+ "lang": "ja-JP",
+ "unit": "u02",
+ "at": "2026-12-24T14:01:11.766Z",
+ "hashes": "ad5e27a847fbf8be06a0914e13f55b4a169a92616acf0ce1685812595fd1d7f7cdb37c21a22f415ccc28844a4822053a9c9c60fff4389e617388fa48a33c2696056810edbbea5c8c6c9d06dfbc3710a375ba9347a7a1b9e9c9c02da26d6a55260e7d3a5e0d7e43daf0a8d3d514dd61af396db4fd44b424fc48469dc8f790d43102a0dc611668021d5f4df433fdb0df503c3d0ba54c1a163a95e4ae57af0dd7f8f4f3424d14378e7e07d7a7827be3bcf4ab4c2fdab29fcc1344724ea66b62b28dcfbebd5004ab1aef5f29043fef0257de4bc8777de2c93e9a59a85a8cc9b7528835c2e144a911e2d281895928db233c65fb475bd347deb060cc6f9349374b61da94a25a2895ea7f6fc898813840e688cab7a705d105d1e95c2ba61cfda30154f563452aa5658f48976d8864834f22e2f9eb8e91c029c396d89053ebe9270098a34bace5541c8b8538344e35f860837dd446cfb7646c11f9b1f76dc3be26550cd5d9e8429963d0ed26b616d19d4f7d24e7201c2353c7978c35121a0be223abaf3b9181e959ea163755232d69752ea52dee91b1725d92326449af1db9e70f409bc364c8c2996c5d7dcfbff55ce0637e54342a23cfb59d867dc0a1ef45ee05caa951d1bb5cb31e0cb556e4367e8509613f282dd74330f1ae15bf8e446b7d890fa4a4dea623e0d073937e3fd039162345de50e4bbb18a0736e28e2a6c96f45a53728dba483707551d0155729083c28196488c2a6c3c49b39cc73c5ae1d096f0133b4b75809388e0470730ca4b69e001a97363016be9d9473f84bf372ba106dc6736c822158754573ed775f890c79b84bf9461a6fa8025c5ce1fc544753a192a489fada3aadacc9ec4ccc321d7e8d7111ce9a1f2f9c29dec7b4c89fb297e90d19422382f8de3667e7771445f4b295b234127572ab4a8e3b656713369302233bdbb08f2c486ab16bc8dc2b527caa2b52c7b429323da44286461d2ead097d08b64067a02d7f588010cca30da7f7e03f17df8acd29776cd24c81df7000f2ce6ae6b032589b672d9d51b54a67dc753e1bcb45d66865c2641233471bd57228506e74b630338409ef3f6e62ed05de9f88b09efa7bd41d6e5f8bac9087c7f8309d4a5c2877f61c3d39007f04f92365231b783faf40ddccde56d4bc27fd1596cbeb5c70897be215b230fe9176a78ee56a19428cf7ada4c168156463963f560580b963d095c09773d45f0430cefab2006e657baf95cbc6a1b35e6588348e9a01bb8c34a1cbe1ff21ae0fc487dfa8008e1d4a6e52c7c7cc943332668f0dd70b81ed622573904b3ca934bd6135551932a92d056540b85a924c4faf0699edc7030f7ceb84db5b361826f87ae200b1916ab8201b9e363802ddd9fa624fe022b5b7131e0d40b0028bb1f520b9222729c9346634d4c301b60bea40ad3cc243dd71c62775dae50f2d43bf48ac68d9edbba3164cdeb27929a0d4aaa0f1e438da49641ae1e6922e104d676988aacae87aa158cf1ceb6fa0e4af7c2f97f4d8c8622a7b885ba054c945c0e2ae248ee29c7c42bc7898f283f82268c32d1079169cd79a936f260b966cdb00c8f67bc535b80b6eb14ce33d8a42c02d2a794b4a94c73727bc9598e7df71b35754040a9bb939a5fd8f6c92006120db271a1d207ac8a7a784963fa092ee01458a372ebc4d5109ae0c2140031e9ba7988dd7a8e80caddec3a82462e9c3e8f2c8827a2b63cc43d79bb9db956ec3f9b0c2c1c10a141039b29befcf6a373eec5d0a93bf08473455a4c929dcfca72ad3db9e77aa001b905b9ae47f4935cdaccdff9f45ad1ef7c55e842d09b3732d2a63ef8fa70b9de1399982e107663be542ee6b0bc697ecdf0c0ac7c6a69fd88f262d50257bd2b061f87d20bb44ce5d8d7505aa7581ae502d1792398620eeac8b86cf2825ee4a33f911172002bedcb9507a3cbf254bbf93ff89d80cf5d566d19c847ac3843ce68c0db7c319791cc1a747183118e88cfbcc768096139eb0e758999f4266729ed9d959aa9e0c4e87ff855fb996952eb3dd6dacd334775290426e04e49ef9874a4803386987e5723a65d8547851aa49e1f456909acc3e05f4707887d7dd86eaa267c97c69e8a91f752875ffe65556ec8eccb6d0253f7b406b70cc58294ab788aaaf50bfd84abb57ea9e3adcd2258875230cfd8b2aa2cf25f096b00b03957779fb65867b5c6e1dc2f98e65a87c8bb921b2cb6c96b1e796a75ad4d0b7c69b25e4b64bcfea20e844aa6a9e1084102980a48f68ff26229f3501a7d9bdd149362dfcfaadf69af1eca0d2e3763a098626eec2d1cda44b9a62adc6996c074a85751236e039728f5a98486b907d9d2b9784f54029b4f541ad44f541a5c7e89e9903eb80a715b1021099652d237e476f98b3f1c64c9d9b0efb2eb6cf4f4dafc51ed449130e1b9483d959026cc722406bafcd5f6dd4910548f982d83547ab214093362c0f16f54c0efff3c3d6a85269cab34a4644179b309142bef030ac99b89cf339b37f583e08abcac9cef17baf70d8be80e428de55ce07f5cc2a5ff6af94345d240db2bb53e18d0805b93bbbf72aa78609c82477188c8c4dbf103d3c2c6d91e6d442112bc7a82db0eb72940f4ed4235a448c9bbed106ff5ebeda7885e2dc9ec2030f6d34275436ca1584159834e345746f7a9c4c1afc6f7f30505a3402a7b933e92b7140bb31841208e344c57ede4574d20d14d981c9dd5ada85821bc0f6ca479a8385cb3decba23849acea1fa3b3aa62a23c1ae7aac690804795d5be93c7ef695fb4ba54d37fb65afcd7b26606997897d0663bdb",
+ "findings": [
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "「フォームのフォローアップを引き続きご確認ください」 is a calque of the broken English; the user is asked to follow the progress of the form",
+   "was": "提出が記録されました。フォームのフォローアップを引き続きご確認ください。",
+   "s": "あなたの入力内容が記録されました。引き続きフォームの進行状況をご確認ください。"
+  },
+  {
+   "id": "Common:BarMaintenanceDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The Japanese sentence ends with a Latin period instead of 「。」",
+   "was": "この度は、{{organizationName}} {{productName}}のアップデートに伴い、{{targetDate}}にサービス機能の短期的な技術的問題が発生する可能性がありますことをお詫び申し上げます.",
+   "s": "この度は、{{organizationName}} {{productName}}のアップデートに伴い、{{targetDate}}にサービス機能の短期的な技術的問題が発生する可能性がありますことをお詫び申し上げます。"
+  },
+  {
+   "id": "Common:BarMaintenanceDisclaimer",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The Japanese sentence ends with a Latin period instead of 「。」",
+   "was": "この日のうちにすべての変更が正常に保存されていることを確認してください.",
+   "s": "この日のうちにすべての変更が正常に保存されていることを確認してください。"
+  },
+  {
+   "id": "Common:BillingPortalNotice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'for details about billing and subscription management', while the English says the workspace is where full management is done",
+   "was": "請求およびサブスクリプション管理の詳細については、ワークスペースにアクセスしてください。",
+   "s": "請求とサブスクリプションのすべての管理を行うには、ワークスペースにアクセスしてください。"
+  },
+  {
+   "id": "Common:BrandNameSubtitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray spaces around 「ワークスペース」 in the middle of the sentence",
+   "was": "あなたのブランド名は、招待状、通知、および ワークスペース の名前が参照されるその他の場所に表示されます。",
+   "s": "あなたのブランド名は、招待状、通知、およびワークスペースの名前が参照されるその他の場所に表示されます。"
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The page name 'Services' is left in English though the page is called 「サービス」, and 'built-in' is 「組み込み」 in the sibling label",
+   "was": "内蔵AIサービス。この機能は<1>Services</1>ページで有効化できます。",
+   "s": "組み込みAIサービス。この機能は<1>サービス</1>ページで有効化できます。"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「人以上」 includes the number itself, while the source means more than that number",
+   "was": "{{peopleNumber}}人以上の管理者がいる料金プランは、リクエストに応じてのみご利用いただけます。",
+   "s": "管理者が{{peopleNumber}}人を超える料金プランは、リクエストに応じてのみご利用いただけます。"
+  },
+  {
+   "id": "Common:CannotChangePlan",
+   "type": "style",
+   "sev": "minor",
+   "d": "The reason is stated twice in two sentences and the colon that introduces the list below is lost",
+   "was": "選択したプランの制限を超えているため、プランを変更できません。使用ストレージ容量または管理者の数が選択したプランの制限を超えています。",
+   "s": "使用ストレージ容量または管理者の数が選択したプランの制限を超えているため、プランを変更できません："
+  },
+  {
+   "id": "Common:ChangesSavedSuccessfully",
+   "type": "style",
+   "sev": "minor",
+   "d": "Clipped noun phrase; other success toasts are full polite sentences",
+   "was": "変更の保存に成功",
+   "s": "変更が正常に保存されました"
+  },
+  {
+   "id": "Common:ChooseAIAgent",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A title should not end with a full stop; the sibling title 「国を選択してください」 has none",
+   "was": "AIエージェントを選択してください。",
+   "s": "AIエージェントを選択してください"
+  },
+  {
+   "id": "Common:ChooseAnother",
+   "type": "style",
+   "sev": "major",
+   "d": "「他のを選択してください」 is colloquial and incomplete for a button that picks a different image",
+   "was": "他のを選択してください",
+   "s": "別の画像を選択"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to select a language (言語) instead of a country",
+   "was": "利用可能なフォームテンプレートを参照するには、言語を選択してください。",
+   "s": "利用可能なフォームテンプレートを参照するには、国を選択してください。"
+  },
+  {
+   "id": "Common:CloseButton",
+   "type": "style",
+   "sev": "major",
+   "d": "「クローズ」 is not used on a button that closes a dialog; it must be 「閉じる」, as in 「メニューを閉じる」",
+   "was": "クローズ",
+   "s": "閉じる"
+  },
+  {
+   "id": "Common:CollectResultsInXlsx",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A toggle label should not end with a full stop",
+   "was": "結果をXLSXに収集する。",
+   "s": "結果をXLSXに収集する"
+  },
+  {
+   "id": "Common:ContinueWith",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The dialog lists sign-in methods, but the title says 'proceed with the following settings'",
+   "was": "次の設定で進む",
+   "s": "次の方法で続行"
+  },
+  {
+   "id": "Common:CopyAndKeepAll",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Keep' existing items is rendered as 'save' (保存する), which hides that nothing is overwritten",
+   "was": "すべてコピーして保存する",
+   "s": "コピーしてすべて残す"
+  },
+  {
+   "id": "Common:CopyAndKeepBothFolders",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'copy both folders and save them', while one folder is copied and both are kept",
+   "was": "両方のフォルダをコピーして保存する",
+   "s": "コピーして両方のフォルダを残す"
+  },
+  {
+   "id": "Common:CopyItems",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The counter is missing after the number; the upload sibling says 「{{qty}}個の要素」",
+   "was": "<2>{{qty}} 要素</2> が <1>{{folderName}}</1> に正常にコピーされました",
+   "s": "<2>{{qty}}個の要素</2>が<1>{{folderName}}</1>に正常にコピーされました"
+  },
+  {
+   "id": "Common:CountPerPage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「ページあたりの25」 is ungrammatical: the counter is missing and 「の」 is wrong",
+   "was": "ページあたりの{{count}}",
+   "s": "1ページあたり{{count}}件"
+  },
+  {
+   "id": "Common:CreateDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「2種類のファイル」 means two kinds of files, not two separate files",
+   "was": "フォルダ内には2種類のファイルが存在します。",
+   "s": "フォルダ内に2つの異なるファイルが作成されます。"
+  },
+  {
+   "id": "Common:CustomFilterDescriptionSpreadsheet",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "An access right description is phrased as a current state ('is being displayed with filters')",
+   "was": "フィルターを適用して表示しています。他のすべての編集オプションが利用可能です。",
+   "s": "フィルターを適用した状態での閲覧。その他のすべての編集オプションが利用可能です。"
+  },
+  {
+   "id": "Common:CustomFilterEnableDiscription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The file is a spreadsheet; 「テーブル」 suggests a table object inside it",
+   "was": "このテーブルではカスタムフィルターが有効です。ファイルを開いたユーザーは、テーブル内のデータ表示を個人用に設定できます。",
+   "s": "このスプレッドシートではカスタムフィルターが有効です。ファイルを開いたユーザーは、スプレッドシート内のデータ表示を個人用に設定できます。"
+  },
+  {
+   "id": "Common:CustomQuota",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「カスタム」 is not a na-adjective, so 「カスタムな」 is wrong",
+   "was": "カスタムな容量制限",
+   "s": "カスタム容量制限"
+  },
+  {
+   "id": "Common:CustomRoomDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order is garbled: 'apply own settings that use this room for a custom purpose'",
+   "was": "任意のカスタム目的のためにこのルームを使用する独自の設定を適用する。",
+   "s": "独自の設定を適用して、このルームを任意の目的に使用できます。"
+  },
+  {
+   "id": "Common:Customized",
+   "type": "style",
+   "sev": "minor",
+   "d": "A badge cannot be a dangling attributive form; status badges use 「済み」",
+   "was": "カスタマイズされた",
+   "s": "カスタマイズ済み"
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Invite the team', while the feature title now says it is ready for the whole team and no invites are needed",
+   "was": "チームを招待する",
+   "s": "チーム全員ですぐに使える"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Lost: until setup is finished, and the warning that cancelling means starting over",
+   "was": "このウィンドウを開いたままにしてください",
+   "s": "セットアップが完了するまで、このウィンドウを閉じないでください — キャンセルすると、最初からやり直す必要があります。"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Create a blank form'; the progress step is now 'Adding your first form'",
+   "was": "空白のフォームを作成する",
+   "s": "最初のフォームを追加しています"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Create a room'; the progress step is now 'Setting things up'",
+   "was": "ルームを作成する",
+   "s": "セットアップしています"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Invite everyone'; the progress step is now 'Inviting your team'",
+   "was": "全員を招待する",
+   "s": "チームを招待しています"
+  },
+  {
+   "id": "Common:DefaultQuota",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「デフォルト」 is a noun and takes 「の」, not 「な」",
+   "was": "デフォルトな容量制限",
+   "s": "デフォルトの容量制限"
+  },
+  {
+   "id": "Common:DeleteForeverTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "A bare noun with a question mark; the other delete confirmations ask 「削除しますか？」",
+   "was": "永久削除？",
+   "s": "完全に削除しますか？"
+  },
+  {
+   "id": "Common:DeleteFormSpaceWarning",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'I understand the consequences' became 'I understand the above explanation', with an unnatural 「私は…したいです」; the agent sibling is worded properly",
+   "was": "私は上記の説明を理解しており、スペースを削除したいです",
+   "s": "結果を理解したうえで、スペースを削除します"
+  },
+  {
+   "id": "Common:DeleteRoomWarning",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'I understand the consequences' became 'I understand the above explanation', with an unnatural 「私は…したいです」; the agent sibling is worded properly",
+   "was": "私は上記の説明を理解しており、ルームを削除したいです",
+   "s": "結果を理解したうえで、ルームを削除します"
+  },
+  {
+   "id": "Common:DeleteRooms",
+   "type": "missing_tag",
+   "sev": "major",
+   "d": "The closing tag stands before the closing bracket, so the bracket falls out of the bold text",
+   "was": "選択された<strong>ルーム ({{count}}</strong>) は完全に削除されます。すべてのデータとユーザーアクセス権は失われます。",
+   "s": "選択された<strong>ルーム ({{count}})</strong> は完全に削除されます。すべてのデータとユーザーアクセス権は失われます。"
+  },
+  {
+   "id": "Common:DeleteVersionDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "「これ以上見ることや復元することはできません」 is a calque that reads as if it were already impossible",
+   "was": "ファイルのバージョンを削除しようとしています。これ以上見ることや復元することはできません。本当に続行してもよろしいですか？",
+   "s": "ファイルのバージョンを削除しようとしています。削除すると、表示や復元はできなくなります。続行してもよろしいですか？"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra colon that the source label does not have",
+   "was": "ドメイン:",
+   "s": "ドメイン"
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「スケジュール変更」 means the schedule was changed; the sibling CancellationScheduled says 「変更予定」",
+   "was": "スケジュール変更：ストレージ調整、{{fromSize}} → {{toSize}}",
+   "s": "変更予定: ストレージの調整、{{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:DownloadCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 「ダウンロード」 everywhere else, not 「保存」",
+   "was": "コピーを保存",
+   "s": "コピーをダウンロード"
+  },
+  {
+   "id": "Common:DownloadOperationDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The permission 'you can find the files and close this tab' reads as a manual step description",
+   "was": "準備ができたら、ブラウザのダウンロードフォルダからファイルを見つけ、このタブを閉じます。",
+   "s": "準備ができたら、ファイルはブラウザのダウンロードフォルダで確認できます。このタブは閉じてもかまいません。"
+  },
+  {
+   "id": "Common:DropzoneTitleSecondary",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Starts with a comma and omits 'here', unlike all sibling dropzone strings",
+   "was": "、またはファイルをドロップしてください",
+   "s": "またはここにファイルをドロップしてください"
+  },
+  {
+   "id": "Common:EditAccessInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Calque of an unclear source: 'we specified the number of users who can access editing' does not explain the figures below",
+   "was": "ドキュメントの編集にアクセスできるユーザーの数を指定しました。",
+   "s": "ここでは、ドキュメントを編集できるユーザーの数を確認できます。"
+  },
+  {
+   "id": "Common:EditExternalUserCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Bare number before the noun without a counter; the sibling line says 「ユーザー {{count}} 人」",
+   "was": "{{externalCount}} 外部ユーザー",
+   "s": "外部ユーザー {{externalCount}} 人"
+  },
+  {
+   "id": "Common:EditUserLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "「あなたの制限」 is a calque and the user counter is missing",
+   "was": "<1>あなたの制限：</1> {{limit}} ユーザー",
+   "s": "<1>ユーザー数の上限：</1> {{limit}} 人"
+  },
+  {
+   "id": "Common:Editor",
+   "type": "terminology",
+   "sev": "major",
+   "d": "This is the label of a person's role, but 「エディタ」 is the editor application; the role is 「編集者」",
+   "was": "エディタ",
+   "s": "編集者"
+  },
+  {
+   "id": "Common:Email",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label stands for an email address, which is 「メールアドレス」 in the interface",
+   "was": "メール",
+   "s": "メールアドレス"
+  },
+  {
+   "id": "Common:EmailErrorMessageUserNotFound",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user double-clicks the address, not a mail message; the sibling error says 「メールアドレス」",
+   "was": "ユーザーが見つかりません。メールをダブルクリックして編集できます。",
+   "s": "ユーザーが見つかりません。メールアドレスをダブルクリックすると編集できます。"
+  },
+  {
+   "id": "Common:EmptyShareDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「他のワークスペースのメンバー」 reads as members of other workspaces, not other members of this workspace; folder is also spelled 「フォルダ」",
+   "was": "ここでは、他のワークスペースのメンバーがあなたと共有したファイルやフォルダーを見つけることができます。あなた自身のファイルやルームの内容はここには表示されません。",
+   "s": "ここでは、ワークスペースの他のメンバーがあなたと共有したファイルやフォルダを見つけることができます。あなた自身のファイルやルームの内容はここには表示されません。"
+  },
+  {
+   "id": "Common:EncryptingFile",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A progress status is rendered as a plain noun phrase; other statuses use 「中」",
+   "was": "ファイルの暗号化",
+   "s": "ファイルを暗号化中"
+  },
+  {
+   "id": "Common:EncryptionFilePreparing",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A progress status is rendered as a plain noun phrase; other statuses use 「中」",
+   "was": "暗号化するファイルの準備",
+   "s": "暗号化するファイルを準備中"
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "style",
+   "sev": "minor",
+   "d": "「暗号化の封印」 is a literal copy of internal jargon that users cannot understand",
+   "was": "アップロードされたファイルの暗号化の封印に失敗しました。開けない可能性があります。削除してから再度アップロードしてください。",
+   "s": "アップロードされたファイルの暗号化を完了できませんでした。ファイルを開けない可能性があります。削除してから再度アップロードしてください。"
+  },
+  {
+   "id": "Common:EnterDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The placeholder says 'add', while the other 'Enter ...' placeholders say 「入力」",
+   "was": "説明を追加する",
+   "s": "説明を入力"
+  },
+  {
+   "id": "Common:EveryDayOfTheMonth",
+   "type": "style",
+   "sev": "minor",
+   "d": "「毎月毎日」 is a calque nobody would write in a day picker",
+   "was": "毎月毎日",
+   "s": "すべての日"
+  },
+  {
+   "id": "Common:EveryDayOfTheWeek",
+   "type": "style",
+   "sev": "minor",
+   "d": "「毎週毎日」 is a calque nobody would write in a weekday picker",
+   "was": "毎週毎日",
+   "s": "すべての曜日"
+  },
+  {
+   "id": "Common:FileCopiedTo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Japanese; names are quoted with 「」 elsewhere",
+   "was": "ファイルが «{{folderTitle}}» にコピーされました",
+   "s": "ファイルが「{{folderTitle}}」にコピーされました"
+  },
+  {
+   "id": "Common:FileCustomFilterDisabled",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A history event is rendered as a state ('is disabled'); it should say it was turned off",
+   "was": "カスタムフィルターが無効です。",
+   "s": "カスタムフィルターが無効になりました。"
+  },
+  {
+   "id": "Common:FileCustomFilterEnabled",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A history event is rendered as a state ('is enabled'); it should say it was turned on",
+   "was": "カスタムフィルターが有効です。",
+   "s": "カスタムフィルターが有効になりました。"
+  },
+  {
+   "id": "Common:FileLocked",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The toast and history event reads 'a locked file' instead of 'the file has been locked'",
+   "was": "ロックされたファイル",
+   "s": "ファイルをロックしました"
+  },
+  {
+   "id": "Common:FileMovedTo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Japanese; names are quoted with 「」 elsewhere",
+   "was": "ファイルが «{{folderTitle}}» に移動されました",
+   "s": "ファイルが「{{folderTitle}}」に移動されました"
+  },
+  {
+   "id": "Common:FileNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says 'not found' with a full stop, while the folder title says 「利用できません」 without one",
+   "was": "ファイルが見つかりません。",
+   "s": "ファイルが利用できません"
+  },
+  {
+   "id": "Common:FileVersionRemoved",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Ends with a Latin period, while the other history messages end with 「。」",
+   "was": "ファイルバージョンが削除されました：V.{{version}}.",
+   "s": "ファイルバージョンが削除されました：V.{{version}}。"
+  },
+  {
+   "id": "Common:FilesAlreadyContains",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「宛先」 is an addressee of mail; sibling strings call the destination folder 「コピー先」",
+   "was": "宛先には既に同じ名前のファイルがあります。",
+   "s": "コピー先に同じ名前のファイルが既に存在します。"
+  },
+  {
+   "id": "Common:FilesTrashMoveCompletedCount",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray space before the full stop, and the count is placed differently from the folder sibling",
+   "was": "ファイル ({{count}}) が{{sectionName}}に移動しました 。",
+   "s": "ファイルが{{sectionName}}に移動されました（{{count}}）。"
+  },
+  {
+   "id": "Common:FilledOutForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says what the user did, but the translation is the noun phrase 'a filled-out form'",
+   "was": "記入されたフォーム",
+   "s": "フォームに記入しました。"
+  },
+  {
+   "id": "Common:FolderIndexReordered",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A completed event is rendered as the noun 'reordering of indexes'",
+   "was": "インデックスの並び替え",
+   "s": "インデックスが並べ替えられました"
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The unit 'days' is lost, so the number after 'period of use' has no meaning",
+   "was": "利用期間：{{count}}",
+   "s": "日数：{{count}}"
+  },
+  {
+   "id": "Common:FormCompletelyFilled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says what the user did, but the translation is the noun phrase 'a completely filled form'",
+   "was": "完全に記入されたフォーム。",
+   "s": "フォームの記入を完了しました。"
+  },
+  {
+   "id": "Common:FormPartiallyFilled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says what the user did, but the translation is the noun phrase 'a form only partly filled'",
+   "was": "一部しか記入していないフォーム。",
+   "s": "フォームの一部に記入しました。"
+  },
+  {
+   "id": "Common:FormStartedToFill",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says what the user did, but the translation is the noun phrase 'a form being started'",
+   "was": "記入を始めたフォーム。",
+   "s": "フォームの記入を開始しました。"
+  },
+  {
+   "id": "Common:GeneralLinkRevokedAndCreatedSuccessfully",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the new link was revoked and created",
+   "was": "新しい一般リンクの失効と作成が正常に完了しました",
+   "s": "新しい一般リンクが正常に作成されました"
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "missing_tag",
+   "sev": "minor",
+   "d": "The tag must wrap only the dates, but it covers the rest of the sentence with the days remaining",
+   "was": "猶予期間は<1>{{fromDate}}から{{byDate}}まで有効です（残り日数：{{delayDaysCount}}）。</1>",
+   "s": "猶予期間は<1>{{fromDate}}から{{byDate}}まで</1>有効です（残り日数：{{delayDaysCount}}）。"
+  },
+  {
+   "id": "Common:GroupMaxAvailableRoleWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「{{roleName}}役割を最大として」 is ungrammatical and hard to understand, and 「ユーザ」 differs from 「ユーザー」",
+   "was": "グループは{{roleName}}役割を最大として、ルームに追加することができます。ただし、グループの追加に成功した後、グループ内の個々のユーザの役割を変更することができます。",
+   "s": "グループをルームに追加するときに割り当てられる最上位の役割は「{{roleName}}」です。ただし、グループの追加に成功した後、グループ内の個々のユーザーの役割を変更することができます。"
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「用エージェント」 says an agent for that name was created, not the agent with that name; guillemets are not used in Japanese",
+   "was": "<1>«{{roomTitle}}»</1>用エージェントが作成されました",
+   "s": "エージェント<1>「{{roomTitle}}」</1>が作成されました"
+  },
+  {
+   "id": "Common:HistoryKnowledgeBaseCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Japanese; the room and space entries use 「」",
+   "was": "ナレッジベース<1>«{{roomTitle}}»</1>がコピーされました",
+   "s": "ナレッジベース<1>「{{roomTitle}}」</1>がコピーされました"
+  },
+  {
+   "id": "Common:HistoryKnowledgeBaseCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Japanese; the room and space entries use 「」",
+   "was": "ナレッジベース<1>«{{roomTitle}}»</1>が作成されました",
+   "s": "ナレッジベース<1>「{{roomTitle}}」</1>が作成されました"
+  },
+  {
+   "id": "Common:HistoryOpenedAtDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the form was opened and filled out, while it was only opened for filling",
+   "was": "フォームを開いて記入しました",
+   "s": "記入するためにフォームを開きました"
+  },
+  {
+   "id": "Common:HistorySkillSetCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Japanese; the room and space entries use 「」",
+   "was": "スキルセット<1>«{{roomTitle}}»</1>がコピーされました",
+   "s": "スキルセット<1>「{{roomTitle}}」</1>がコピーされました"
+  },
+  {
+   "id": "Common:HistorySkillSetCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Japanese; the room and space entries use 「」",
+   "was": "スキルセット<1>«{{roomTitle}}»</1>が作成されました",
+   "s": "スキルセット<1>「{{roomTitle}}」</1>が作成されました"
+  },
+  {
+   "id": "Common:IncorrectDomain",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「不適切な」 means inappropriate; the error is that the domain is not valid",
+   "was": "不適切なドメイン",
+   "s": "ドメインが正しくありません"
+  },
+  {
+   "id": "Common:IncorrectEmail",
+   "type": "style",
+   "sev": "major",
+   "d": "Plain form 「正しくない」 in an error message where all siblings are polite, and it is the address that is wrong",
+   "was": "メールが正しくない",
+   "s": "メールアドレスが正しくありません"
+  },
+  {
+   "id": "Common:IncorrectLocalPart",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「不適切な」 means inappropriate; the error is that the local part is not valid",
+   "was": "不適切なローカルパート",
+   "s": "ローカルパートが正しくありません"
+  },
+  {
+   "id": "Common:IndexChanged",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A completed history event is rendered as the noun 'change of index'",
+   "was": "インデックスの変更",
+   "s": "インデックスが変更されました"
+  },
+  {
+   "id": "Common:IndividualRightsShare",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「個人の権限」 means personal rights; rights set individually are 「個別の権限」, as in the room sibling",
+   "was": "個人の権限",
+   "s": "個別の権限"
+  },
+  {
+   "id": "Common:InvitationToAgent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「への参加を招待します」 is ungrammatical, and the person's name lacks 「さん」 used in the sibling invitations",
+   "was": "<1>{{displayName}}</1> がAIエージェント <1>{{agentName}}</1> への参加を招待します。",
+   "s": "<1>{{displayName}}</1>さんが、あなたをAIエージェント <1>{{agentName}}</1>に招待しています。"
+  },
+  {
+   "id": "Common:InvitationToPortal",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "「共同作業をするように」 is the wrong connective for purpose; the room sibling has 「ために」",
+   "was": "<1>{{displayName}}</1>さんは、安全なドキュメント共同作業をするように、あなたをワークスペース <1>{{spaceAddress}}</1>に招待しています。",
+   "s": "<1>{{displayName}}</1>さんは、安全なドキュメント共同作業をするために、ワークスペース <1>{{spaceAddress}}</1>へあなたを招待しています。"
+  }
+ ]
+}

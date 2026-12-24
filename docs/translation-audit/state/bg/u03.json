@@ -1,0 +1,880 @@
+{
+ "lang": "bg",
+ "unit": "u03",
+ "at": "2026-12-24T15:25:57.635Z",
+ "hashes": "0c471c30bb89184e94aa9e5cf31f9b6a1f12c41c9fb306271af2cdc1d0cdc20b6c91fff54c2ab733cf231c43df4a6bbb1373f222e689c168f469ff352956f98a598373844d6b197f06c4b00481920fa2eee1c09f469056ab5f3775ad42cff9d3514b1a64476d511ff504701c0d56bb11b755b55220a8f5dabb6b4909904ee95fa0f2f7999e833c72d2430e30e6c76b9f3b4bd65d090c46110cc45754ad58e0dfcfa0bb8f45db0b92e38c44c038b8981fef8c1eab849e37584357e057122bfe8a7f9758fe2d0a0a599ed331eaf48d773ae5f95172a4959bb9c4265afd5307d2dad7430ddaa6852630bc981f0d70342486f2ac27001b709fd9c4160148fc3882a9d6caea42f8430d4c1cb960cf9fbcfa856223407c8ffee815aa84e969a9d8e00a47ebaae5f5d08d802295c42081b056ad3d99ba2cb8b4fec4283b0f61db5fd46b7d173cd386f2a176e3743c056d315dbc4202f844540864c0354c1e876622c0bc936511219e735990afed659286b971b9bfabb83b3cca416c7636b1be3c7c065772b7732ef76d0fc726315851fb5d5470aaece4e5b74760f07585e462771660618d14c490c71d3a662a27b95be681387ab11dd56aeee461f40ae9ac8966ce9f17834743341b11cd95ebacf614536f0cb22f074755177cc240c240cd4e224b383799198380566e06dbf59a3837bd35b9bf4a500dab490b1d756d014899396276e09bacfdab227e9c8c36d299d5bc24460e555b71506eb6b12c5619d1ca1b7bbceb0b015a957654d50f4caac6c2bb578393d7387cff972d9ac36ebecbbfcfed5d963acfe272a2150411e96ce387b0af3cd5bd0b42f48093b78a94390deabac25c842d2f9e02c7517e1f3c4969306a877a6683f9ab6e420010c03561c9574e24ca3254a46452ae62b02892368806fd70995e139c09eb1f364f263a9860b7e608122b60916fbfc335ea8c7798c55c80d0de3a1550b825f204eeee0c948e367d9019eca5cb0c21b980759e91035d1e120d818356f961eb2676de0d6df2125911924932670f72091669382a0515c7df82a39255c763f6bfe4dfa0e0608b9b78bb2d90102041742a24e17b6b69195ef678f582d3ae54457bb873676f8fc102732ecb065e8a91d3b4c078d2cb0a5619b0f5abb4beffa6382de74260afdad0643530e32737f5828129a9eb0e86cfcf946319d49927936f7bc9aae88c8e62b25c86021222a03cc2398aced16dcf9bd7b07538fe183ea9e18be828717ccdd7cbab4b7752e0fca6a79566a27ee2df5a53120ba4fd791f6f358b73f9254971c98bd7fb36952c0e803c4c14d6f5aeb49df6700c9fc74910a9cccd36fb56cc1c8bb23c0724077657ba1456664cecd7f6cc39c62d69ab4b2481b71e93aea3dbe6cccabf01be717b10d1fc1daac8b0f56e5ce462e1794242b1914f056d90d58955f1ee20918b6716c20925ba9b391f4e15fda97c2788a230ef306249e877d46c62713824794114610693a78ede06b527bcff83cd0b842a3f90fb0abe8e5ed71f24a136855b7dbda0e241b7a7f8c9a7138b5582d60f2f273e31be3f620a94f1d6fec9a4e777e31647c57ab292211f5dd3d0f53e9a199aae1de0cae5ef8e458bc88b4dd83d97d8b51ac30d573206242ddb9e614cb98a62f66736850f7e4d2a880f47e47ebe2bd104b09b4da46b1d7c51e75e2814157676af7dc79f3986a2fdb619c551de04d0e9efffa0e387bb6dcff24313e2f820dd965f09f7f794f52d5447c21eef55b7f40bca954e3f118e02ac54a34b7a68efe609991b342f10129803b7d84ec5e693673d41171170c260507829df2facd3acb414349515c42dea1c4b9ea3d603426fd18380c9fb460ae3e15b8e2164cf3f31c9e74ef47c018d398adca993e4d460c04ef9a8f564611c6345dcc0b77fe05393fea0a28a2e8bd90b1aeab78f5dba511dba1ee7d41c124b04752f0656802128b931d6852e4192977c95dae4ad9e73a36179f9b572313ef25d8343108d787a21f28180521144d5f23d4957ea2e660bc9c6834b66d09ad7f4a38ad2157c4c4d5ace4dd1c097dd115d085b6d9fce45118f50330de798abef89e1c944b4be1fb31ec0f078b8df05586096df9effb7d8fff37443744c3a2f1778c947dbe1c7ddd09678b8dc43a38539552a11e448a236efcce4c40ab09cc1110f8db1fc74bb88d70c01ebfd71ee01023e289664ebc8b2ce532e2072c0fc3c476d686607ec0dd81b34384a8b262e8b7189ef4fc72d3ca479d4cb875cc7ec864485a3b0f9f594095a66dae4da4a79b6123cced400e774cd4cbb4275423831f27d3630651deb927306848ce93ca9668e31420d41fc11d2376bc3d72b1cb425afcb0456057da3913b598ea638bf7c9615539547d01197fba05f0295cdc5b8e5e5b836805c8d23c3ee98b24dc8d04ef4883fca8df31724b42ac1fc45f3cc20349353ab1ebc0031d08ca8af34a75e1531f901963bef6303c45943dbcd6206bfd12355a40551c6f4867e9560904bd02e1df1f7b7df41d9327371679fa37ba8f12356243933663079e25ad3c908a25ebdd7b19dd60b9059587ee9609b5a84702950a1c60a53006038312c179ad2c9e36caa5d8c89aa9b2e5cb4ae8c56c3424de4f63040ef894786cf81ab12186a83df564bdae83f333b784323508c039bd75510e6d89d14bc6e27bff49d8794093d862bc57db13513e16b6deb83b7b53fd23194c5cf52587062d398ddd56dc78ae73d7e",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomAddPlaceholder",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The input placeholder ends with a period that the English does not have.",
+   "was": "Добавете хора по име или имейл.",
+   "s": "Добавете хора по име или имейл"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Самолегитимиране' means proving one's own identity, not joining the room, and the sibling strings do not use it.",
+   "was": "Създайте универсален линк за членовете за самолегитимиране в стаята.",
+   "s": "Създайте универсален линк, чрез който членовете могат да се присъединят към стаята."
+  },
+  {
+   "id": "Common:KeyChangedDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Имперсонация' is not a normal Bulgarian word, and the plural 'генерират' does not agree with the single user.",
+   "was": "Ключът за криптиране на {{user}} е сменен от последния път, когато сте го виждали. Това може да се случи, когато генерират нов ключ (напр. след загуба на достъп до стария) — но може да указва и имперсонация.",
+   "s": "Ключът за криптиране на {{user}} е сменен от последния път, когато сте го виждали. Това може да се случи, когато потребителят генерира нов ключ (напр. след загуба на достъп до стария) — но може да означава и че някой се представя за него."
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The line starts with a lowercase letter, unlike the paired line 'Видян за пръв път'.",
+   "was": "последно видян: {{date}}",
+   "s": "Последно видян: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedWhyIntro",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Законна' means lawful, while the English means a genuine key change, and 'Честите причини' has a wrong definite article.",
+   "was": "Смяната на ключ може да е законна или да е атака. Честите причини:",
+   "s": "Смяната на ключ може да е легитимна или да е атака. Чести причини:"
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Two negated verbs are joined with 'или не' instead of 'и не', and 'за подпомагане на търсене, базирано на въпроси' is clumsy.",
+   "was": "Активирайте база знания за ИИ агентите. Системата ще индексира вашите документи, използвайки модела {{modelName}}, за подпомагане на търсене, базирано на въпроси, в вашите данни. Тази функция се фокусира върху намирането на релевантна информация, но не генерира резюмета или не извършва глобален анализ.",
+   "s": "Активирайте база знания за ИИ агентите. Системата ще индексира вашите документи с модела {{modelName}}, за да поддържа търсене във вашите данни чрез въпроси. Тази функция се фокусира върху намирането на релевантна информация, но не генерира резюмета и не извършва глобален анализ."
+  },
+  {
+   "id": "Common:LeaveButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button of the Leave room dialog says 'Излизане' (exit, sign out), while the dialog and menu use 'напускам'.",
+   "was": "Излизане",
+   "s": "Напусни"
+  },
+  {
+   "id": "Common:LeaveTheAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item uses the polite imperative, while the same items for rooms and spaces say 'Напусни'.",
+   "was": "Напуснете агента",
+   "s": "Напусни агента"
+  },
+  {
+   "id": "Common:LibraryStatsTemplates",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A language takes the preposition 'на', not 'в', and the word order is copied from English.",
+   "was": "{{count}} шаблона налични в {{language}}",
+   "s": "{{count}} налични шаблона на {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A language takes the preposition 'на', not 'в', and the word order is copied from English.",
+   "was": "Разгледайте {{count}} шаблона налични в {{language}}",
+   "s": "Разгледайте {{count}} налични шаблона на {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep3Title",
+   "type": "style",
+   "sev": "minor",
+   "d": "The step title uses the informal imperative, while the previous step title is a noun phrase and the rest of the page is formal.",
+   "was": "Събери и анализирай",
+   "s": "Събиране и анализиране"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The text quotes a button 'Използвай шаблон', but the button is labelled 'Използвайте този шаблон'.",
+   "was": "Кликнете върху „Използвай шаблон\", за да добавите копие в „Моите формуляри\". Оттам можете да редактирате полетата на формуляра, да настроите процеса на попълване и да го споделите с получателите. След попълване резултатите се събират автоматично.",
+   "s": "Кликнете върху „Използвайте този шаблон“, за да добавите копие в „Моите формуляри“. Оттам можете да редактирате полетата на формуляра, да настроите процеса на попълване и да го споделите с получателите. След попълване резултатите се събират автоматично."
+  },
+  {
+   "id": "Common:LicenseExpired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Лицензиране' is the act of licensing; the license itself is 'лиценз', as in the sibling strings.",
+   "was": "Лицензирането е изтекло",
+   "s": "Лицензът е изтекъл"
+  },
+  {
+   "id": "Common:LicenseExpiredRestriction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Лицензиране' is the act of licensing; the license itself is 'лиценз', as in the sibling strings.",
+   "was": "Не е възможно да се добавят нови потребители и да се създават нови стаи. Лицензирането е изтекло.",
+   "s": "Не е възможно да се добавят нови потребители и да се създават нови стаи. Лицензът е изтекъл."
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The license is called 'лицензия' and the grace period 'период на отсрочие', while the interface uses 'лиценз' and 'гратисен период'.",
+   "was": "Периодът на отсрочие е активен <1>от {{fromDate}} до {{byDate}}</1> (останали дни: <2>{{delayDaysCount}}</2>). По време на този период, администраторите не могат да създават нови стаи или да добавят нови потребители. След като периодът на отсрочие изтече, работното пространство ще стане недостъпно, докато не бъде активирана нова лицензия.",
+   "s": "Гратисният период е активен <1>от {{fromDate}} до {{byDate}}</1> (оставащи дни: <2>{{delayDaysCount}}</2>). По време на този период администраторите не могат да създават нови стаи или да добавят нови потребители. След като гратисният период приключи, работното пространство ще стане недостъпно, докато не бъде активиран нов лиценз."
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Лек период' means a light or easy period; the grace period is 'гратисен период'.",
+   "was": "Лицензът е изтекъл. Лек период започна на <1>{{date}}</1>",
+   "s": "Лицензът е изтекъл. Гратисният период започна на <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkCopiedToClipboard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The clipboard is called 'системния буфер' only here; everywhere else it is 'клипборда'.",
+   "was": "Линкът е копиран в системния буфер",
+   "s": "Линкът е копиран в клипборда"
+  },
+  {
+   "id": "Common:LinkCopySuccessWithCustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Връзката към файла с активиран <strong>Персонализиран филтър</strong> беше успешно копирана в клипборда.",
+   "s": "Линкът към файла с активиран <strong>Персонализиран филтър</strong> беше успешно копиран в клипборда."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable holds a relative duration such as 'след 5 дни', so the preposition gives 'ще изтече на след 5 дни'.",
+   "was": "Файлът, споделен чрез линк, ще изтече на <1>{{date}}</1>",
+   "s": "Файлът, споделен чрез линк, ще изтече <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the word 'неограничено', so the sentence ends as 'валиден за неограничено' without the noun 'време'.",
+   "was": "Този линк е валиден за <1>{{date}}</1>",
+   "s": "Този линк е валиден за <1>{{date}}</1> време"
+  },
+  {
+   "id": "Common:LinkSettings",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The dialog configures one shared link, but the title is in the plural.",
+   "was": "Настройки на линковете",
+   "s": "Настройки на линка"
+  },
+  {
+   "id": "Common:LiveChatOff",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject needs the full definite article: 'Чатът', not 'Чата'.",
+   "was": "Чата на живо е успешно преустановен",
+   "s": "Чатът на живо е успешно изключен"
+  },
+  {
+   "id": "Common:LiveChatOn",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject needs the full definite article: 'Чатът', not 'Чата'.",
+   "was": "Чата на живо е успешно свързан",
+   "s": "Чатът на живо е успешно свързан"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Редакторското заглавие' means the editor's title; the string is about the header bar of the editors.",
+   "was": "Лого за редакторското заглавие",
+   "s": "Лого за заглавката на редакторите"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The action saves the existing document as a PDF form, but the label says 'Create a PDF form'.",
+   "was": "Създай PDF формуляр",
+   "s": "Запази като PDF формуляр"
+  },
+  {
+   "id": "Common:MaxLengthExceeded",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Друга местна част' is meaningless here; the string is about the local part of an email address.",
+   "was": "Максималната дължина на потребителско име или друга местна част е 64 символа.",
+   "s": "Максималната дължина на потребителското име (локалната част) в имейл адреса е 64 символа."
+  },
+  {
+   "id": "Common:MessageExported",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The auxiliary verb and the definite article are missing, so the toast is not a sentence.",
+   "was": "Съобщение експортирано във файл: <1>{{fileName}}</1>",
+   "s": "Съобщението е експортирано във файл: <1>{{fileName}}</1>"
+  },
+  {
+   "id": "Common:MobileLinux",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The company name is put before the noun as in English; Bulgarian needs 'редактори на ...'.",
+   "was": "Изтеглете {{organizationName}} настолни редактори за Linux",
+   "s": "Изтеглете настолните редактори на {{organizationName}} за Linux"
+  },
+  {
+   "id": "Common:MobileMac",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The company name is put before the noun as in English; Bulgarian needs 'редактори на ...'.",
+   "was": "Изтеглете {{organizationName}} настолни редактори за macOS",
+   "s": "Изтеглете настолните редактори на {{organizationName}} за macOS"
+  },
+  {
+   "id": "Common:MobileWin",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The company name is put before the noun as in English; Bulgarian needs 'редактори на ...'.",
+   "was": "Изтеглете {{organizationName}} настолни редактори за Windows",
+   "s": "Изтеглете настолните редактори на {{organizationName}} за Windows"
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Смет' means garbage; a bill is 'сметка', and the future tense and a comma are missing.",
+   "was": "Вашият следващ месечен смет е {{currency}} започвайки от {{date}}",
+   "s": "Следващата ви месечна сметка ще бъде {{currency}}, започвайки от {{date}}"
+  },
+  {
+   "id": "Common:NoFindingsFound",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Находки' are archaeological or lost-and-found items; the title is shown when a filter returns no results.",
+   "was": "Не са открити находки",
+   "s": "Няма намерени резултати"
+  },
+  {
+   "id": "Common:NoSpendingActivity",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Активност на разходите' is a word-for-word calque that nobody would write.",
+   "was": "Няма активност на разходите за този период",
+   "s": "Няма разходи за този период"
+  },
+  {
+   "id": "Common:NoUpcomingPaymentsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a final period that the English does not have.",
+   "was": "Все още няма активни абонаменти или планирани плащания.",
+   "s": "Все още няма активни абонаменти или планирани плащания"
+  },
+  {
+   "id": "Common:NoWalletTransaction",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The empty state title ends with a period, unlike the English and the sibling titles.",
+   "was": "Още няма транзакции.",
+   "s": "Още няма транзакции"
+  },
+  {
+   "id": "Common:OAuthAccountsReadDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission of the application is translated as a command to the user to view the contacts.",
+   "was": "Прегледайте всички контакти",
+   "s": "Преглед на всички контакти"
+  },
+  {
+   "id": "Common:OAuthAccountsWriteDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission of the application is translated as a command to the user.",
+   "was": "Прегледайте и управлявайте всички контакти",
+   "s": "Преглед и управление на всички контакти"
+  },
+  {
+   "id": "Common:OAuthAiReadDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission of the application is translated as a command to the user.",
+   "was": "Прегледайте ИИ чатовете и настройките на ИИ",
+   "s": "Преглед на ИИ чатовете и настройките на ИИ"
+  },
+  {
+   "id": "Common:OAuthAiWriteDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission of the application is translated as a command to the user.",
+   "was": "Чатете с ИИ, преглеждайте и управлявайте ИИ чатовете и настройките на ИИ",
+   "s": "Чат с ИИ, преглед и управление на ИИ чатовете и настройките на ИИ"
+  },
+  {
+   "id": "Common:OAuthFilesReadDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission of the application is translated as a command to the user.",
+   "was": "Прегледайте всички файлове и папки",
+   "s": "Преглед на всички файлове и папки"
+  },
+  {
+   "id": "Common:OAuthFilesWriteDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission of the application is translated as a command to the user.",
+   "was": "Прегледайте и управлявайте всички файлове и папки",
+   "s": "Преглед и управление на всички файлове и папки"
+  },
+  {
+   "id": "Common:OAuthOpenidOpenidDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The user is told to view their own data, while the string says that the application will see it.",
+   "was": "Прегледайте личните си данни",
+   "s": "Преглед на личните ви данни"
+  },
+  {
+   "id": "Common:OAuthProfilesReadDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The user is told to view their own profile, while the string says that the application will see it.",
+   "was": "Прегледайте основната информация за профила си",
+   "s": "Преглед на основната информация за профила ви"
+  },
+  {
+   "id": "Common:OAuthProfilesWriteDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission of the application is translated as a command to the user.",
+   "was": "Прегледайте и управлявайте основната информация за профила си",
+   "s": "Преглед и управление на основната информация за профила ви"
+  },
+  {
+   "id": "Common:OAuthRoomsReadDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission of the application is translated as a command to the user.",
+   "was": "Прегледайте всички стаи",
+   "s": "Преглед на всички стаи"
+  },
+  {
+   "id": "Common:OAuthRoomsWriteDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission of the application is translated as a command to the user.",
+   "was": "Прегледайте и управлявайте всички стаи",
+   "s": "Преглед и управление на всички стаи"
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "'Только' is Russian for 'only', and 'Платежника' is not the Bulgarian term for the payer, which is 'Платец'.",
+   "was": "Только Платежника може да управлява тази секция. <1>Научете повече</1>",
+   "s": "Само Платецът може да управлява този раздел. <1>Научете повече</1>"
+  },
+  {
+   "id": "Common:OpenFileMessage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Файлът с документи' means a file with several documents, and 'гледане' is used for watching rather than viewing a document.",
+   "was": "Файлът с документи, който отваряте, ще бъде преобразуван в Office Open XML формат за бързо гледане и редактиране.",
+   "s": "Документът, който отваряте, ще бъде преобразуван във формат Office Open XML за бърз преглед и редактиране."
+  },
+  {
+   "id": "Common:Other",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The category of the remaining files is labelled with the masculine singular 'Друг', while it groups several files.",
+   "was": "Друг",
+   "s": "Други"
+  },
+  {
+   "id": "Common:OverwriteTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Препишете' means to copy out by hand; overwriting a file is 'презаписване', as in the other strings.",
+   "was": "Препишете с актуализацията на версията",
+   "s": "Презаписване с актуализация на версията"
+  },
+  {
+   "id": "Common:PartialPaymentNoDate",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Избрания размер на {{storageUnit}}' reads as the size of a gigabyte instead of the selected number of gigabytes.",
+   "was": "Днес плащате само за избрания размер на {{storageUnit}} за оставащите дни до датата на фактуриране.",
+   "s": "Днес плащате само за избраното количество {{storageUnit}} за оставащите дни до датата на фактуриране."
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Избрания размер на {{storageUnit}}' reads as the size of a gigabyte, and the date range lacks 'от'.",
+   "was": "Днес плащате само за избрания размер на {{storageUnit}} за оставащите дни до датата на фактуриране ({{startDate}} до {{endDate}}).",
+   "s": "Днес плащате само за избраното количество {{storageUnit}} за оставащите дни до датата на фактуриране (от {{startDate}} до {{endDate}})."
+  },
+  {
+   "id": "Common:PasswordRequired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Изисква парола' has no subject; the standalone label needs the impersonal form.",
+   "was": "Изисква парола",
+   "s": "Изисква се парола"
+  },
+  {
+   "id": "Common:PerUserYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'за админ/годишно' mixes a noun and an adverb and differs from the monthly counterpart 'на администратор/месец'.",
+   "was": "<1>{{price}}</1> за админ/годишно",
+   "s": "<1>{{price}}</1> на администратор/година"
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Понижите екипа' means to demote the team, while the English is about reducing the number of admins.",
+   "was": "Вие искате да понижите екипа си до <1>{{usersCount}}</1> администратори, а текущият брой такива потребители в работното пространство е <1>{{currentUsersCount}}</1>.",
+   "s": "Искате да намалите екипа до <1>{{usersCount}}</1> администратори, а текущият брой администратори в работното пространство е <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:PortalNameIncorrect",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The account name of the same field is 'име на профила' in the two sibling error messages.",
+   "was": "Неправилно име на акаунт",
+   "s": "Неправилно име на профила"
+  },
+  {
+   "id": "Common:PreparationForAIFailedInfo",
+   "type": "style",
+   "sev": "major",
+   "d": "The message speaks in the first person singular and addresses the user informally, unlike the rest of the interface.",
+   "was": "Не успях да подготвя файла за ИИ — стартирай подготовката отново.",
+   "s": "Файлът не можа да бъде подготвен за ИИ — стартирайте подготовката отново."
+  },
+  {
+   "id": "Common:PrivateLinkCarriesKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк', and it is unclear that 'такава' refers to the password.",
+   "was": "Адресът на връзката съдържа ключа към нейните файлове: всеки с пълния адрес и паролата, ако има такава, може да ги отвори. Ключът не се изпраща към сървъра.",
+   "s": "Адресът на линка съдържа ключа към неговите файлове: всеки, който има пълния адрес, както и паролата, ако линкът е защитен с такава, може да ги отвори. Ключът не се изпраща към сървъра."
+  },
+  {
+   "id": "Common:PrivateLinkFileNotReady",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Този файл все още не е достъпен чрез връзката. Опитайте отново по-късно.",
+   "s": "Този файл все още не е достъпен чрез линка. Опитайте отново по-късно."
+  },
+  {
+   "id": "Common:PrivateLinkIncompleteHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Връзката е копирана непълно",
+   "s": "Линкът е копиран непълно"
+  },
+  {
+   "id": "Common:PrivateLinkNeedsEndDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Връзка без парола трябва да има крайна дата.",
+   "s": "Линк без парола трябва да има крайна дата."
+  },
+  {
+   "id": "Common:PrivateLinkNotReady",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Връзката още не е готова: файловете ѝ все още се подготвят. Опитайте отново по-късно.",
+   "s": "Линкът още не е готов: файловете му все още се подготвят. Опитайте отново по-късно."
+  },
+  {
+   "id": "Common:PrivateLinkNotSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Връзката не можа да бъде създадена. Опитайте отново.",
+   "s": "Линкът не можа да бъде създаден. Опитайте отново."
+  },
+  {
+   "id": "Common:PrivateLinkOpenWholeHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Отворете този файл чрез връзката му",
+   "s": "Отворете този файл чрез линка му"
+  },
+  {
+   "id": "Common:PrivateLinkOpenWholeHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Този файл е споделен с вас чрез връзка. Отворете целия адрес на получената връзка, включително частта след #.",
+   "s": "Този файл е споделен с вас чрез линк. Отворете целия адрес на получения линк, включително частта след #."
+  },
+  {
+   "id": "Common:PrivateLinkPasswordFixed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Паролата на връзката се задава при създаването ѝ и не може да бъде показана или променена. За да използвате друга парола, създайте нова връзка.",
+   "s": "Паролата на линка се задава при създаването му и не може да бъде показана или променена. За да използвате друга парола, създайте нов линк."
+  },
+  {
+   "id": "Common:PrivateLinkPreparing",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Подготовка на връзката: {{processed}} от {{total}} файла",
+   "s": "Подготовка на линка: {{processed}} от {{total}} файла"
+  },
+  {
+   "id": "Common:PrivateLinkRevokeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Връзката ще спре да работи. Всичко, което вече е отворено или изтеглено чрез нея, остава у хората, които са го отворили.",
+   "s": "Линкът ще спре да работи. Всичко, което вече е отворено или изтеглено чрез него, остава у хората, които са го отворили."
+  },
+  {
+   "id": "Common:PrivateLinkSignInHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Тази връзка е само за потребители на {{productName}}",
+   "s": "Този линк е само за потребители на {{productName}}"
+  },
+  {
+   "id": "Common:PrivateLinkSignInHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Влезте в профила си и след това отворете връзката отново.",
+   "s": "Влезте в профила си и след това отворете линка отново."
+  },
+  {
+   "id": "Common:PrivateLinkWrongPasswordOrAddress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The shared link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Паролата е грешна или връзката е копирана непълно. Проверете паролата и целия адрес, включително частта след #.",
+   "s": "Паролата е грешна или линкът е копиран непълно. Проверете паролата и целия адрес, включително частта след #."
+  },
+  {
+   "id": "Common:PublicRoomInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Оценяване' means rating or grading; reviewing a document is 'рецензиране', as in the role 'Рецензент'.",
+   "was": "Споделяйте документи за преглеждане, редактиране, коментиране или оценяване без регистрация. Можете също така да вградите тази стая във всеки уеб интерфейс.",
+   "s": "Споделяйте документи за преглеждане, редактиране, коментиране или рецензиране без регистрация. Можете също така да вградите тази стая във всеки уеб интерфейс."
+  },
+  {
+   "id": "Common:PublicRoomLabel",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label describes a room, which is feminine in Bulgarian, but the adjective is masculine.",
+   "was": "Публичен",
+   "s": "Публична"
+  },
+  {
+   "id": "Common:PunycodeDomain",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Домейните на Punycode' means domains that belong to Punycode, not domains written in this encoding.",
+   "was": "Домейните на Punycode не се поддържат",
+   "s": "Домейни в Punycode не се поддържат"
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The recipient name is left before the noun as in English, so the heading does not read as a phrase.",
+   "was": "{{recipientName}} полета за получател",
+   "s": "Полета за получател {{recipientName}}"
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Неговото обвиване на ключа' means the act of wrapping done by the user; what is removed is the user's wrapped key.",
+   "was": "Да се премахне ли този потребител от криптираната стая? Неговото обвиване на ключа ще бъде премахнато от всеки съществуващ файл, поради което той повече няма да може да изтегля нови копия. Всичко, което вече е декриптирал на своето устройство, обаче може да е все още достъпно за него.",
+   "s": "Да се премахне ли този потребител от криптираната стая? Неговият обвит ключ ще бъде премахнат от всеки съществуващ файл, поради което той повече няма да може да изтегля нови копия. Всичко, което вече е декриптирал на своето устройство, обаче може да е все още достъпно за него."
+  },
+  {
+   "id": "Common:RenewTheLicense",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Обновете' means update; renewing is 'подновявам' in all other subscription and license strings.",
+   "was": "Обновете лиценза",
+   "s": "Подновете лиценза"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Before a word starting with 'ф' the preposition must be 'във', an action is 'отменено' rather than 'обърнато', and the backup file is 'архивен файл' elsewhere.",
+   "was": "Ако Вашият акаунт не е включен в файла за резервно копиране, ще загубите достъп. Моля, уверете се, че възстановявате правилния файл за резервно копиране, тъй като това действие не може да бъде обърнато.",
+   "s": "Ако вашият акаунт не е включен в архивния файл, ще загубите достъп. Моля, уверете се, че възстановявате от правилния архивен файл, тъй като това действие не може да бъде отменено."
+  },
+  {
+   "id": "Common:RestoreTo",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The button restores into a chosen folder, which needs 'в', as in 'Премести в', not 'към'.",
+   "was": "Възстанови към",
+   "s": "Възстанови в"
+  },
+  {
+   "id": "Common:RetryAfterQuotaUpgrade",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upgrade is 'надстройване' in the rest of the interface, not 'надграждане'.",
+   "was": "Опитайте отново след надграждане на квотата",
+   "s": "Опитайте отново след надстройване на квотата"
+  },
+  {
+   "id": "Common:Review",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The reviewing permission is labelled 'Преглед', the same word as for viewing, so the two access levels cannot be told apart.",
+   "was": "Преглед",
+   "s": "Рецензиране"
+  },
+  {
+   "id": "Common:ReviewDescriptionDocument",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Преразглеждане' means reconsidering; the reviewing right should match the role 'Рецензент'.",
+   "was": "Преглед, преразглеждане, коментиране.",
+   "s": "Преглед, рецензиране, коментиране."
+  },
+  {
+   "id": "Common:Reviewing",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The reviewing access level is translated as 'viewing'.",
+   "was": "Преглеждане",
+   "s": "Рецензиране"
+  },
+  {
+   "id": "Common:RoleEditorDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Ревю' is a review of a product or a show; the reviewing right should match the role 'Рецензент'.",
+   "was": "Операции със съществуващи файлове: преглед, редактиране, попълване на формуляри, ревю, коментари.",
+   "s": "Операции със съществуващи файлове: преглед, редактиране, попълване на формуляри, рецензиране, коментиране."
+  },
+  {
+   "id": "Common:RoleFormFillerDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Ревю' is a review of a product or a show; the reviewing right should match the role 'Рецензент'.",
+   "was": "Операции със съществуващи файлове: преглед, попълване на формуляри, ревю, коментари.",
+   "s": "Операции със съществуващи файлове: преглед, попълване на формуляри, рецензиране, коментиране."
+  },
+  {
+   "id": "Common:RoleReviewerDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Ревю' is a review of a product or a show; the reviewing right should match the role 'Рецензент'.",
+   "was": "Операции със съществуващи файлове: преглед, ревю, коментари.",
+   "s": "Операции със съществуващи файлове: преглед, рецензиране, коментиране."
+  },
+  {
+   "id": "Common:RoomExternalLinkRevoked",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space between 'линк' and the link title is missing.",
+   "was": "Предишният линк<1>«{{linkTitle}}»</1> е отменен <br/> Създаден е нов линк <1>«{{linkTitle}}»</1>",
+   "s": "Предишният линк <1>«{{linkTitle}}»</1> е отменен <br/> Създаден е нов линк <1>«{{linkTitle}}»</1>"
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite article and the auxiliary verb are missing, so the toast is not a sentence.",
+   "was": "Стая възстановена от {{sectionName}}",
+   "s": "Стаята е възстановена от {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomGroupRemove",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "One group was removed, but the translation says 'groups'.",
+   "was": "Премахнати групи",
+   "s": "Групата е премахната"
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The subject of the sentence lacks the definite article.",
+   "was": "Експорт на индекса на стаята е запазен в {{sectionName}}",
+   "s": "Експортът на индекса на стаята е запазен в {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomInviteResend",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon that introduces the list of invited users is missing.",
+   "was": "Повторно изпратени покани",
+   "s": "Повторно изпратени покани:"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry about a completed change is translated as a command to set the lifetime.",
+   "was": "Задайте продължителност на живот на <1>{{data}}</1> за всички файлове в стаята",
+   "s": "Зададена е продължителност на живота <1>{{data}}</1> за всички файлове в стаята"
+  },
+  {
+   "id": "Common:RoomLinkExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room link is called 'връзка' instead of the interface term 'линк'.",
+   "was": "Връзката към стаята, която се опитвате да отворите, не съществува или е изтекла.",
+   "s": "Линкът към стаята, който се опитвате да отворите, не съществува или е изтекъл."
+  },
+  {
+   "id": "Common:RoomMembersAvailableViaExternalLink",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word 'достъпна' is broken into 'достъп а'.",
+   "was": "Стаята е достъп а чрез външен линк",
+   "s": "Стаята е достъпна чрез външен линк"
+  },
+  {
+   "id": "Common:RoomNotificationsEnabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The toast is about the current room, but the translation says notifications for all rooms are enabled.",
+   "was": "Известията за стаите са активирани",
+   "s": "Известията в стаята са активирани"
+  },
+  {
+   "id": "Common:RoomPinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is 'Прикрепи', but the result is reported with another verb, 'фиксирана'.",
+   "was": "Стаята е фиксирана",
+   "s": "Стаята е прикрепена"
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Премина лимитът' reads as if the limit passed or ended; the limit has been reached.",
+   "was": "Премина лимитът на квотата за стаята.",
+   "s": "Лимитът на квотата за стаята е достигнат."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionCustomRoom",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Файлове на стаи' speaks of files of some rooms instead of the files in this room.",
+   "was": "Линковете към всички файлове в стаята ще бъдат изтрити. Предишните линкове към файлове на стаи и вградени документи ще станат недостъпни.",
+   "s": "Линковете към всички файлове в стаята ще бъдат изтрити. Предишните линкове към файловете в стаята и вградените документи ще станат недостъпни."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionFormRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Формуляри за пространства' means forms for spaces instead of the forms in this space.",
+   "was": "Линковете към всички формуляри в пространството ще бъдат генерирани отново. Предишните линкове към формуляри за пространства и вградени формуляри ще станат недостъпни.",
+   "s": "Линковете към всички формуляри в пространството ще бъдат генерирани отново. Предишните линкове към формулярите в пространството и вградените формуляри ще станат недостъпни."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionPublicRoom",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Файлове на стаи' speaks of files of some rooms instead of the files in this room.",
+   "was": "Линковете към всички файлове в стаята ще бъдат генерирани отново. Предишните линкове към файлове на стаи и вградени документи ще станат недостъпни.",
+   "s": "Линковете към всички файлове в стаята ще бъдат генерирани отново. Предишните линкове към файловете в стаята и вградените документи ще станат недостъпни."
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The room name is left before the noun as in English, so the phrase is ungrammatical.",
+   "was": "<bold>{{roomName}}</bold> етикети на стаята",
+   "s": "Етикети на стаята <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:RoomToArchiveMove",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The auxiliary verb 'е' is missing.",
+   "was": "Стаята преместена в {{sectionName}}",
+   "s": "Стаята е преместена в {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomUnpinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is 'Открепете', but the result is reported with another verb, 'откачена'.",
+   "was": "Стаята е откачена",
+   "s": "Стаята е открепена"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'role' is lost and the masculine participle is followed directly by the role name; the neutral verb form works for any user.",
+   "was": "бе назначен",
+   "s": "получи роля"
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Към лентата' means to the bar or ribbon, while rooms are pinned to the top of the list.",
+   "was": "Не можете да прикрепите повече от 10 стаи към лентата. Открепете някои от прикрепените в момента.",
+   "s": "Не можете да прикрепите повече от 10 стаи най-отгоре. Открепете някои от прикрепените в момента."
+  },
+  {
+   "id": "Common:RoomsPinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is 'Прикрепи', but the result is reported with another verb, 'фиксирани'.",
+   "was": "Фиксирани стаи: {{count}}",
+   "s": "Прикрепени стаи: {{count}}"
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is 'Открепете', but the result is reported with another verb, 'откачени'.",
+   "was": "Откачени стаи: {{count}}",
+   "s": "Открепени стаи: {{count}}"
+  },
+  {
+   "id": "Common:SalesDepartmentRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Заявка от отдел продажби' is a request from the sales department, while the user sends the request to it.",
+   "was": "Заявка от отдел продажби",
+   "s": "Заявка до отдел „Продажби“"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The second option is to keep the current pricing plan, but the translation says to activate a plan.",
+   "was": "Моля, елиминирайте разликите в проблемните параметри, за да продължите или изберете да активирате абонаментен план.",
+   "s": "Моля, отстранете несъответствието в проблемния параметър, за да продължите, или запазете текущия си тарифен план."
+  }
+ ]
+}

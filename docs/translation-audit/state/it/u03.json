@@ -1,0 +1,696 @@
+{
+ "lang": "it",
+ "unit": "u03",
+ "at": "2026-12-24T13:42:26.907Z",
+ "hashes": "bd7162fbe7fec4a753d66180080403e84ee94f5b03bfc8b13329d50bbbc6143db7b7d89f857f1b577654b6cf40e2bc95db6b20350ac5696c277a3b21dfebf01c5988fc78bb197ea68c7a42ded15e35ddc79348aa009b25a5d444d93c99dd7166fe09b83f74434962f73fb5ae6fa404fef9d7a68750be1d9cb35bd5e29edde95fd76005162a74747686cae7849fc70c181d59aeec90d7d83372678ec68cb3fc4d5ed825454de345019a09d52087041fab5b494b4db3403f1ac6161a1c387ecbf9cb7686dfc26c18a7bce078f8ed0b59fd77f25853f73c60d820f11fc09dbd17c7ff6842ceee9481138618c7b8d7017ddda1d999385a1f1e6cd9da4f63cd70cb4a426008fb75b9ae3c615cb20fcb0999e238d598075d73f3a6d52316be892641a78bab15251ccc11e7f7271de57709e6f937cfadb8bacfe7ff1645e36c503e47a346796a9a5436c319b81a976481ac87143a6c2c70523f04b743d307a3ad34b2cf3aeb20e8a1da9460bd5662913bb45de1e8a14171817ffb8ac8ea8bd07482e92a0f47a2618f7d6220271a75bce805880d880da7dcdebf01e3f3ba4f079cb23dc131bdd6e267c4133f08d1888834471e07696dceb20e50efc3679e564f5c12b4a5f5da7cb06015671a1d8e11471bcfc6e7c971105ecc7355115511077b55bc26b13cef339208344b1b77b826b109e0449e46ec1ed41f4df50d7347b63841c5e1ed31413d369f00f75b1f1a939a041d862bd40d276e1a6a21913a4a6771a5fd75ce056f7b6286d48bb84caa8e75f566ece7af530f51d0d6eb6b18c92e1d310bad7b533f6c76051a471f141e4fbca2a40305abb77eb3c75c0ce9fce08c5d6d55de63a2f2790096a3e2e7aca69a5ed900110f5194d2e7a0dbee2a74925df06fb52b315957775464f4482de2c2107732ecd79d6ddfc7b80aa4d31f7c6c14a319b7387eb13de0ac382ef06e31a0090a256983d2a8f7df53ad4ca5e434251d1401f627df84d3d37aa6965bb91a56839c39bbb3633b85be6d97962b162e82554c48f344a9739b0fb8afc8d8f128b67bf6b7173ed19b3f87103b6b49613a698dadfccca5ba9bc598aa222247cb609c049cb506572ec7046c29332a305abe4394523c2e3d17f7989ecaf45d1d96a5d05d75c9fe75b98b1a7ecdb6eafef2fdda9e15790b023ab423e5e288afa2f2d06a088eb93dd51c190e156d30ff097633de3cbc450622a0258118f146d2e794cd90d0cdc1ef183e68bb30d9ad3d75f46bd8230e58f5201cad7796c1d40897e1db8c9512011d66e19f35d7511152fb26c57551eb5b7114121412904435460ef0e71ac5590a79c6f2d5e583d0a73dfdf73aa5676b256beb9c9dc364cf809365cb64e400a57ca9a79eb93eecc5bb06cb203f4715db16a1b3b6671ad078e51cdbfd8d3bbe273bd0ed3b17eb5a5e0169d96250b55593d11d1eb94185a46fe1c4ad07e2d6099874d02e869182ee27677e53dda93635dc009425cff344171a42e580ebac211e7dd3eeda8da4518a689a0b95036b45fd4387f1c6b530d9c5ab2b3fde8b3644915828ce744ba6df91d86240d6fe34a42a72177925c6373da7f2b377c5260d29ca51170f7500e99a597d458b12494ce3d5f7e2cbddc3114320f0fb180b9586ba6a87d8cd3ee9dde7850c81d36356ad76217c3be988f44b42c291c41adcf6c30e26ff1d59f9a102e226adee5aea8595ebd6f5d9bae0c9e5be08949d99cb6812112a6dfb4a9427d14b288857ff396bdaf1874475f6142f8f3797f5f135320984699a734c005fc940fa16bf67ef79ab2e526b9f070daf40f04be9abf5e5fb03ed1b3ca166894ead93cf4af5529eff3cfd2110d81d196815e8bf1d3877d080b721129d4da8c2c9071d6218f12d95e45c5349cf87d36d7cf5eacbebf44688be0af53ea5f24c64515b949fdc01d5a8045fd70f6a76cb94357fdb4f19c97bbeb4dffe0f9cbaedff78222b8b90da5f3169d83c7db1a7a90209c679108ced81274c6e7fc4757f47ff7061dcd177da376cdb6bc7edf25aca126d47c4f19fd2656ca4a17300d000cd1aa3c5c3daad0c4a363a0c97528c7f13e0d4e51749d505ed8bba7719e24be609b8c58ef098aa6e2931860199f331fae0be90f67751f5b0e73cea40503a09b8fb68837bb18c999591e9659e301f784628a52ef96a35bbe1aee5d34738fc6034a3fa8ba5dd67322d7a5c9cf203180dfa4df8374d16b01be79544cde66aee867d6db26b65265b8f9d263c6a9080293c735aaf2b693ed6335e7c172a61b4d0dae48ddbe853c9ee05197721a6072df86f6618877c0c6b7c6b9cb7829a493173bd528cf5c63a74a6d6a009eb10c98bc06dc76f4f99ca70749b39c11fd8565b4f5731b3c3059463a5fc2fc31a88114ffaa79b239f1cb63377e97ac2da6e3177bd15018fdedd8c43b19bab4c92968a906ca14617c4e58abdc8c751f24be3aa7690e3031a1d90aab152593fa8c86b0317e9950414e4eadaf1485f7ff50d18cf28079b4217f1244cbcedfc222ac86770cb6e9284fe59d22eba9cfb37f4abe57dd69a3d8ab23f839f16ac4bc0e7172f80c31daee328de0b64231f3b345b1552df71b5fb26c71c36df51e6af946176c2c95bba23d09e06d883f0e2098c38c69caea8e7f264c291ae254b8d7e8f22cd8a576d6ccd906a2ab157c5b16d093e0f94fc62e5c51b42a874e72cfac5315fe7962ac874161b9ca2c62cc6171a6cd33430990283401e1023",
+ "findings": [
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Auto-autorizzazione nell'agente' is a calque that does not tell the user that the link lets people join as guests.",
+   "was": "Crea un link universale per l'auto-autorizzazione come ospite nell’agente.",
+   "s": "Crea un link universale che consente di accedere all'agente come ospite."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Per i membri per l'auto-autorizzazione' is a calque with a doubled 'per' that no Italian would write.",
+   "was": "Crea un link universale per i membri per l’auto-autorizzazione nell’agente.",
+   "s": "Crea un link universale che consente ai membri di accedere all'agente."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Autorizzazione automatica nello spazio' is a calque that does not tell the user that the link lets people join as guests.",
+   "was": "Crea un link universale per l'autorizzazione automatica nello spazio come ospite.",
+   "s": "Crea un link universale che consente di accedere allo spazio come ospite."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Autorizzazione automatica nella stanza' is a calque that does not tell the user that the link lets people join as guests.",
+   "was": "Crea un link universale per l'autorizzazione automatica nella stanza come ospite.",
+   "s": "Crea un link universale che consente di accedere alla stanza come ospite."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Per i membri per l'autorizzazione automatica' is a calque with a doubled 'per' that no Italian would write.",
+   "was": "Crea un link universale per i membri per l'autorizzazione automatica nella stanza.",
+   "s": "Crea un link universale che consente ai membri di accedere alla stanza."
+  },
+  {
+   "id": "Common:KeyChangedDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'l'ha vista' while the interface addresses the user as 'tu'; it can also be misread as third person.",
+   "was": "La chiave di cifratura di {{user}} è cambiata dall'ultima volta che l'ha vista. Questo può accadere quando viene generata una nuova chiave (ad es. dopo aver perso l'accesso a quella precedente) — ma può anche indicare una sostituzione fraudolenta.",
+   "s": "La chiave di cifratura di {{user}} è cambiata dall'ultima volta che l'hai vista. Questo può accadere quando viene generata una nuova chiave (ad es. dopo aver perso l'accesso a quella precedente) — ma può anche indicare una sostituzione fraudolenta."
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label starts with a lowercase letter, unlike the sibling label 'Vista per la prima volta'.",
+   "was": "ultima visualizzazione: {{date}}",
+   "s": "Ultima visualizzazione: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedReasonAttack",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal/impersonal 'si attendeva... considerarlo' breaks the 'tu' register of the interface.",
+   "was": "Qualcuno sta tentando di impersonare l'utente. Se non si attendeva un cambio di chiave, considerarlo sospetto.",
+   "s": "Qualcuno sta tentando di impersonare l'utente. Se non ti aspettavi un cambio di chiave, consideralo sospetto."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the plural 'vostri' and 'si prega di' while the interface and the sibling string address the user as 'tu'.",
+   "was": "La base di conoscenza è attualmente disabilitata. Per attivare la ricerca semantica e l'elaborazione dei documenti per i vostri agenti IA, si prega di configurare il provider di embedding nelle impostazioni dello spazio di lavoro.",
+   "s": "La base di conoscenza è attualmente disabilitata. Per attivare la ricerca semantica e l'elaborazione dei documenti per i tuoi agenti IA, configura il provider di embedding nelle impostazioni dello spazio di lavoro."
+  },
+  {
+   "id": "Common:Later",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Successivamente' means 'subsequently'; a button that postpones an action is 'Più tardi'.",
+   "was": "Successivamente",
+   "s": "Più tardi"
+  },
+  {
+   "id": "Common:Library",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The template library is called 'libreria' in all other strings, but the section itself is named 'Biblioteca' (a public library).",
+   "was": "Biblioteca",
+   "s": "Libreria"
+  },
+  {
+   "id": "Common:LibraryHeroTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive in a headline addressed to the user, while the text under it uses the 'tu' imperative.",
+   "was": "Creare documenti da modelli pronti",
+   "s": "Crea documenti da modelli pronti"
+  },
+  {
+   "id": "Common:LibrarySampleDocuments",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Un modello per compilare' is ungrammatical; the template to be filled in is 'un modello da compilare'.",
+   "was": "Scegli un modello per compilare",
+   "s": "Scegli un modello da compilare"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive 'Sfogliare' while the other step descriptions and the short variant of this one use the imperative.",
+   "was": "Sfogliare {{count}} modelli disponibili in {{language}}",
+   "s": "Sfoglia {{count}} modelli disponibili in {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep2Title",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive in the title of step 2, while the title of step 1 is an imperative ('Scegli un modello').",
+   "was": "Modificare e compilare",
+   "s": "Modifica e compila"
+  },
+  {
+   "id": "Common:LibraryStep3Title",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive in the title of step 3, while the title of step 1 is an imperative ('Scegli un modello').",
+   "was": "Raccogliere e analizzare",
+   "s": "Raccogli e analizza"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button name 'Usa modello' does not match the button, which says 'use this template'.",
+   "was": "Fai clic su «Usa modello» per aggiungere una copia a «I miei moduli». Da lì puoi modificare i campi del modulo, impostare il flusso di compilazione e condividerlo con i destinatari. Una volta compilato, i risultati vengono raccolti automaticamente.",
+   "s": "Fai clic su «Usa questo modello» per aggiungere una copia a «I miei moduli». Da lì puoi modificare i campi del modulo, impostare il flusso di compilazione e condividerlo con i destinatari. Una volta compilato, i risultati vengono raccolti automaticamente."
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Dates need the article ('dal ... al'), and 'termina ... diventerà non disponibile' is clumsy with mismatched tenses.",
+   "was": "Il periodo di grazia è attivo <1>da {{fromDate}} a {{byDate}}</1> (giorni rimanenti: <2>{{delayDaysCount}}</2>). Durante questo periodo, gli amministratori non possono creare nuove stanze o aggiungere nuovi utenti. Quando il periodo di grazia termina, lo spazio di lavoro diventerà non disponibile fino all'attivazione di una nuova licenza.",
+   "s": "Il periodo di grazia è attivo <1>dal {{fromDate}} al {{byDate}}</1> (giorni rimanenti: <2>{{delayDaysCount}}</2>). Durante questo periodo, gli amministratori non possono creare nuove stanze o aggiungere nuovi utenti. Una volta terminato il periodo di grazia, lo spazio di lavoro non sarà disponibile fino all'attivazione di una nuova licenza."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "{{date}} is a relative duration with its own preposition ('tra 5 giorni'), so 'scadrà il tra 5 giorni' is broken.",
+   "was": "Il file condiviso tramite link scadrà il <1>{{date}}</1>",
+   "s": "Il file condiviso tramite link scadrà <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkSettings",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Impostazioni di link' lacks the article required in Italian.",
+   "was": "Impostazioni di link",
+   "s": "Impostazioni del link"
+  },
+  {
+   "id": "Common:LinkSettingsExpiredToastDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitives as instructions, while the sibling toast uses the 'tu' imperative ('Regola il limite... o crea').",
+   "was": "Estendere il periodo di validità nelle impostazioni o creare un nuovo link per abilitare le nuove registrazioni utente.",
+   "s": "Estendi il periodo di validità nelle impostazioni o crea un nuovo link per abilitare le nuove registrazioni utente."
+  },
+  {
+   "id": "Common:LinkSettingsLimitExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Iscrizione' is called 'registrazione' in all sibling strings, and the limit is reached, not exceeded.",
+   "was": "L'iscrizione tramite il link non è più disponibile poiché il limite è stato superato.",
+   "s": "La registrazione tramite il link non è più disponibile poiché il limite è stato raggiunto."
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToast",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Iscrizione' is called 'registrazione' in all sibling strings, and the limit is reached, not exceeded.",
+   "was": "L'iscrizione tramite il link non è più disponibile poiché il limite è stato superato.",
+   "s": "La registrazione tramite il link non è più disponibile poiché il limite è stato raggiunto."
+  },
+  {
+   "id": "Common:LockNowForgetsDevice",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Questo dispositivo è ricordato' is a calque, and the subject of 'aver bloccato' does not match that of 'chiederà'.",
+   "was": "Questo dispositivo è ricordato. Dopo aver bloccato la chiave, chiederà di nuovo la tua passphrase.",
+   "s": "Questo dispositivo è memorizzato. Dopo il blocco della chiave, ti verrà chiesta di nuovo la passphrase."
+  },
+  {
+   "id": "Common:ManageGroupRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive for an action label where the interface uses 'Gestisci', and the singular suggests one particular group.",
+   "was": "Gestire un gruppo di stanze",
+   "s": "Gestisci gruppi di stanze"
+  },
+  {
+   "id": "Common:ManageGroupSpaces",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive for an action label where the interface uses 'Gestisci', and the singular suggests one particular group.",
+   "was": "Gestire un gruppo di spazi",
+   "s": "Gestisci gruppi di spazi"
+  },
+  {
+   "id": "Common:ManyEmails",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says there are too many emails (messages) still to be analysed, while the error is that several email addresses were entered.",
+   "was": "Ci sono troppe email da analizzare",
+   "s": "Sono stati rilevati troppi indirizzi email"
+  },
+  {
+   "id": "Common:MaxNumber",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Max. numero' keeps the English word order; Italian says 'Numero max.'.",
+   "was": "Max. numero <1>(fino a {{usersCount}} utenti)</1>",
+   "s": "Numero max. <1>(fino a {{usersCount}} utenti)</1>"
+  },
+  {
+   "id": "Common:More",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Di più' means 'a greater amount'; a menu item that opens further entries is 'Altro'.",
+   "was": "Di più",
+   "s": "Altro"
+  },
+  {
+   "id": "Common:MoreOptions",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Più opzioni' is a calque; Italian interfaces say 'Altre opzioni' for additional options.",
+   "was": "Più opzioni",
+   "s": "Altre opzioni"
+  },
+  {
+   "id": "Common:MoveFolderItem",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Final period is absent in English and in the sibling toasts.",
+   "was": "La cartella <2>{{title}}</2> è stata spostata con successo in <1>{{folderName}}</1>.",
+   "s": "La cartella <2>{{title}}</2> è stata spostata con successo in <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:MoveOrCopy",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "'Copia' is capitalised in the middle of the label without a reason.",
+   "was": "Sposta o Copia",
+   "s": "Sposta o copia"
+  },
+  {
+   "id": "Common:NewTotalStorage",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Total' is lost, so the value may be read as the amount being added.",
+   "was": "Nuovo spazio di archiviazione ({{storageUnit}})",
+   "s": "Nuovo spazio di archiviazione totale ({{storageUnit}})"
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Bolletta' is a utility bill; the rest of billing, including the same sentence in PriceDetailsNextBill, says 'fattura'.",
+   "was": "La prossima bolletta mensile sarà di {{currency}} a partire dal {{date}}",
+   "s": "La tua prossima fattura mensile sarà di {{currency}} a partire dal {{date}}"
+  },
+  {
+   "id": "Common:NoAccessToEncryptedFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive instruction instead of the 'tu' imperative used across the interface.",
+   "was": "Cifrato. Configurare la chiave di cifratura nel profilo per accedere a questo file",
+   "s": "Cifrato. Configura la chiave di cifratura nel tuo profilo per accedere a questo file"
+  },
+  {
+   "id": "Common:NoChargesYet",
+   "type": "style",
+   "sev": "minor",
+   "d": "Trailing 'ancora' copies the English word order; the sibling strings say 'Ancora nessun...'.",
+   "was": "Nessun addebito ancora",
+   "s": "Ancora nessun addebito"
+  },
+  {
+   "id": "Common:NoGroupsHere",
+   "type": "style",
+   "sev": "minor",
+   "d": "Trailing 'ancora' copies the English word order; the sibling strings say 'Ancora nessun...'.",
+   "was": "Nessun gruppo ancora",
+   "s": "Ancora nessun gruppo"
+  },
+  {
+   "id": "Common:NoItemsHereYet",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Nessun elemento ancora qui' copies the English word order and sounds broken in Italian.",
+   "was": "Nessun elemento ancora qui",
+   "s": "Qui non ci sono ancora elementi"
+  },
+  {
+   "id": "Common:NoMediaFiles",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Nessun file multimediale ancora qui' copies the English word order and sounds broken in Italian.",
+   "was": "Nessun file multimediale ancora qui",
+   "s": "Qui non ci sono ancora file multimediali"
+  },
+  {
+   "id": "Common:NoUpcomingPayments",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "In a billing context 'pagamento in arrivo' reads as an incoming payment, not one the user is going to make (UpcomingPayments has the same problem).",
+   "was": "Nessun pagamento in arrivo",
+   "s": "Nessun pagamento in programma"
+  },
+  {
+   "id": "Common:NoUpcomingPaymentsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Trailing 'ancora' copies the English word order and sounds broken in Italian.",
+   "was": "Nessun abbonamento attivo o pagamento programmato ancora",
+   "s": "Non ci sono ancora abbonamenti attivi o pagamenti programmati"
+  },
+  {
+   "id": "Common:NotAvailableUnderLicense",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sotto questa licenza' is a calque of 'under this license'.",
+   "was": "Non disponibile sotto questa licenza",
+   "s": "Non disponibile con questa licenza"
+  },
+  {
+   "id": "Common:NotFoundFilterGuestsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Impersonal 'Si prega di' while the identical message about users uses the 'tu' imperative.",
+   "was": "Nessun ospite corrisponde alla tua ricerca. Si prega di modificare i parametri di ricerca o di cancellare il campo di ricerca per visualizzare l'elenco completo degli ospiti.",
+   "s": "Nessun ospite corrisponde alla tua ricerca. Modifica i parametri di ricerca o cancella il campo di ricerca per visualizzare l'elenco completo degli ospiti."
+  },
+  {
+   "id": "Common:NotFoundGuestsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period of the sentence is missing, unlike in the sibling string.",
+   "was": "Gli ospiti che inviti nelle tue stanze compariranno qui",
+   "s": "Gli ospiti che inviti nelle tue stanze compariranno qui."
+  },
+  {
+   "id": "Common:NotSupportedFormat",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Scusa' is too colloquial for an error message; the interface uses 'Spiacenti'.",
+   "was": "Scusa, questo formato file non è supportato",
+   "s": "Spiacenti, questo formato di file non è supportato"
+  },
+  {
+   "id": "Common:OpenSavedDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive for an action label where the interface uses 'Apri'.",
+   "was": "Aprire il documento salvato in una scheda nuova",
+   "s": "Apri il documento salvato in una nuova scheda"
+  },
+  {
+   "id": "Common:OrSelectFromAvailableMatches",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive instruction instead of the 'tu' imperative used across the interface.",
+   "was": "Oppure selezionare tra i risultati disponibili",
+   "s": "Oppure seleziona tra i risultati disponibili"
+  },
+  {
+   "id": "Common:OverwriteTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive for an action label where the interface uses the imperative ('Unisci e sovrascrivi').",
+   "was": "Sovrascrivere con l'aggiornamento della versione",
+   "s": "Sovrascrivi con aggiornamento della versione"
+  },
+  {
+   "id": "Common:PassphraseCommonPattern",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'Eviti' while the interface addresses the user as 'tu'.",
+   "was": "Eviti parole comuni e sequenze di caratteri prevedibili.",
+   "s": "Evita parole comuni e sequenze di caratteri prevedibili."
+  },
+  {
+   "id": "Common:PassphraseTooShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The passphrase is called 'frase d'accesso' only here; every other string says 'passphrase'.",
+   "was": "La frase d'accesso deve contenere almeno {{length}} caratteri",
+   "s": "La passphrase deve contenere almeno {{length}} caratteri"
+  },
+  {
+   "id": "Common:PasswordProtectedFiles",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sei pregato di' is a stiff calque of 'please'; the sibling strings say 'Inserisci la password'.",
+   "was": "Sei pregato di <0>inserire la password</0> dei file protetti per continuare",
+   "s": "<0>Inserisci la password</0> dei file protetti per continuare"
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Il ritardo di pagamento è attivato' says a late payment has been switched on; the state is the grace period.",
+   "was": "Il ritardo di pagamento è attivato",
+   "s": "Il periodo di grazia è attivo"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyBenefitHPKE",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive with impersonal 'propria' in a text that addresses the user as 'tu' ('sul tuo dispositivo').",
+   "was": "Collaborare senza condividere la propria passphrase.",
+   "s": "Collabora senza condividere la tua passphrase."
+  },
+  {
+   "id": "Common:PrivateRoomEmptyBenefitKDF",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive in a text that addresses the user as 'tu' ('sul tuo dispositivo').",
+   "was": "Ripristinare l'accesso con la frase di recupero.",
+   "s": "Ripristina l'accesso con la tua frase di recupero."
+  },
+  {
+   "id": "Common:PrivateRoomsBackupWarningTitle",
+   "type": "source_error",
+   "sev": "major",
+   "d": "Copies the English mistake: the rooms are in the backup, only their keys are not, so the title contradicts the text under it.",
+   "was": "Le stanze crittografate non vengono incluse nel backup",
+   "s": "I file delle stanze crittografate non potranno essere aperti dopo il ripristino"
+  },
+  {
+   "id": "Common:ProvideBrandedExperience",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Esperienza di marca' is a calque that does not convey an interface carrying the customer's own brand.",
+   "was": "Offri un'esperienza di marca per i tuoi utenti finali",
+   "s": "Offri ai tuoi utenti finali un'esperienza personalizzata con il tuo marchio"
+  },
+  {
+   "id": "Common:PublicRoomLabel",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The room type refers to 'stanza' (feminine), as in the sibling labels 'Personalizzata' and 'Crittografata'.",
+   "was": "Pubblico",
+   "s": "Pubblica"
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive instructions instead of the 'tu' imperative used across the interface.",
+   "was": "Quota di archiviazione superata. Liberare spazio o aggiornare il piano, quindi riprovare.",
+   "s": "Quota di archiviazione superata. Libera spazio o aggiorna il piano, quindi riprova."
+  },
+  {
+   "id": "Common:RecoveryKitFooter",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'suo dispositivo' while the interface addresses the user as 'tu'.",
+   "was": "Generato sul suo dispositivo. Questo documento non è mai stato inviato ai server di {{organizationName}} {{productName}}.",
+   "s": "Generato sul tuo dispositivo. Questo documento non è mai stato inviato ai server di {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Common:RecoveryKitHowText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'apra, scelga, inserisca' while the interface addresses the user as 'tu'; the key is 'chiave di cifratura' elsewhere.",
+   "was": "Su qualsiasi dispositivo, apra le impostazioni delle chiavi di crittografia, scelga “{{action}}” e inserisca queste {{wordCount}} parole in ordine.",
+   "s": "Su qualsiasi dispositivo, apri le impostazioni della chiave di cifratura, scegli “{{action}}” e inserisci queste {{wordCount}} parole in ordine."
+  },
+  {
+   "id": "Common:RecoveryKitStorageText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'Stampi, conservi, salvi, lasci' while the interface addresses the user as 'tu'.",
+   "was": "Stampi questo documento e lo conservi in un luogo sicuro, oppure lo salvi in una cassaforte crittografata. Non lo lasci nella cartella Download né in uno spazio di archiviazione cloud non crittografato.",
+   "s": "Stampa questo documento e conservalo in un luogo sicuro, oppure salvalo in una cassaforte crittografata. Non lasciarlo nella cartella Download né in uno spazio di archiviazione cloud non crittografato."
+  },
+  {
+   "id": "Common:RecoveryKitSubtitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'Conservi' and 'suoi file' while the interface addresses the user as 'tu'.",
+   "was": "Conservi questo documento al sicuro. Chiunque disponga di queste informazioni può accedere ai suoi file crittografati.",
+   "s": "Conserva questo documento al sicuro. Chiunque disponga di queste informazioni può accedere ai tuoi file crittografati."
+  },
+  {
+   "id": "Common:RecoveryKitWhatText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'suoi file', 'dimentica', 'al posto suo' while the interface addresses the user as 'tu'.",
+   "was": "Questa frase di {{wordCount}} parole è l'unico modo per ripristinare l'accesso ai suoi file crittografati se dimentica la passphrase. {{organizationName}} {{productName}} non può recuperarla al posto suo.",
+   "s": "Questa frase di {{wordCount}} parole è l'unico modo per ripristinare l'accesso ai tuoi file crittografati se dimentichi la passphrase. {{organizationName}} {{productName}} non può recuperarla al posto tuo."
+  },
+  {
+   "id": "Common:RecoveryPhraseInputHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'Inserisca' and 'sua chiave' while the interface addresses the user as 'tu'.",
+   "was": "Inserisca la frase di recupero di 24 parole per ripristinare l'accesso alla sua chiave. Verrà quindi richiesto di impostare una nuova passphrase.",
+   "s": "Inserisci la frase di recupero di 24 parole per ripristinare l'accesso alla tua chiave. Ti verrà quindi richiesto di impostare una nuova passphrase."
+  },
+  {
+   "id": "Common:RecoveryPhraseRequired",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive instruction instead of the 'tu' imperative used across the interface.",
+   "was": "Inserire tutte le 24 parole della frase di recupero.",
+   "s": "Inserisci tutte le 24 parole della frase di recupero."
+  },
+  {
+   "id": "Common:RecoveryPhraseWarning",
+   "type": "style",
+   "sev": "minor",
+   "d": "Mixes 'tu' ('Non condividerla') with formal 'per lei' and drops 'your' before files.",
+   "was": "Chiunque disponga di questa frase può decifrare i file. Non condividerla mai. Non possiamo recuperarla per lei.",
+   "s": "Chiunque disponga di questa frase può decifrare i tuoi file. Non condividerla mai. Non possiamo recuperarla per te."
+  },
+  {
+   "id": "Common:RegularUpdatesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive in a benefit description addressed to the user, where the interface uses the 'tu' form.",
+   "was": "Ricevere un anno completo di accesso a tutti i miglioramenti funzionali e agli aggiornamenti di sicurezza",
+   "s": "Ricevi un anno completo di accesso a tutti i miglioramenti funzionali e agli aggiornamenti di sicurezza"
+  },
+  {
+   "id": "Common:Remember",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The value is wrapped in stray invisible left-to-right marks, and the standard login label is 'Ricordami'.",
+   "was": "‎Ricordati di me‎",
+   "s": "Ricordami"
+  },
+  {
+   "id": "Common:RemovedFromFavorites",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Favorites are 'preferiti' in every other string, including the paired 'Aggiunto ai preferiti'.",
+   "was": "Rimosso dai favoriti",
+   "s": "Rimosso dai preferiti"
+  },
+  {
+   "id": "Common:RequiredField",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The value is wrapped in stray invisible left-to-right marks.",
+   "was": "‎Campo obbligatorio‎",
+   "s": "Campo obbligatorio"
+  },
+  {
+   "id": "Common:ResetEncryptionKeysConfirmation",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive instruction instead of the 'tu' imperative used across the interface.",
+   "was": "Digitare {{token}} per confermare",
+   "s": "Digita {{token}} per confermare"
+  },
+  {
+   "id": "Common:ResetEncryptionKeysPartialFailure",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order: '{{count}} chiave/i non è stato possibile eliminare'; the instruction is also an infinitive.",
+   "was": "Reimpostazione completata, ma {{count}} chiave/i non è stato possibile eliminare sul server. Riprovare più tardi.",
+   "s": "Reimpostazione completata, ma non è stato possibile eliminare {{count}} chiave/i sul server. Riprova più tardi."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'Suo account', 'perderà', 'Si assicuri' while the same dialog addresses the user as 'tu' ('Stai per ripristinare').",
+   "was": "Se il Suo account non è incluso nel file di backup, perderà l'accesso. Si assicuri di ripristinare il file di backup corretto, poiché questa azione non può essere annullata.",
+   "s": "Se il tuo account non è incluso nel file di backup, perderai l'accesso. Assicurati di ripristinare il file di backup corretto, poiché questa azione non può essere annullata."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is labelled 'Output chat' in the interface, not 'archiviazione risultati', and 'knowledge base' is left in English.",
+   "was": "I creatori di contenuti possono utilizzare la chat e lavorare con i file nell'archiviazione risultati.\nPossono caricare file nella knowledge base ma non possono gestire gli utenti o accedere alle impostazioni dell'agente.",
+   "s": "I creatori di contenuti possono utilizzare la chat e lavorare con i file nella sezione «Output chat».\nPossono caricare file nella base di conoscenza ma non possono gestire gli utenti o accedere alle impostazioni dell'agente."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Result storage' is left in English, and the section is labelled 'Output chat' in the interface.",
+   "was": "I gestori di agenti possono gestire l'agente IA assegnato, invitare nuovi utenti e assegnare ruoli inferiori al loro livello.\nPossono utilizzare la chat, caricare file di conoscenza, lavorare con Result storage e gestire le impostazioni della chat.",
+   "s": "I gestori di agenti possono gestire l'agente IA assegnato, invitare nuovi utenti e assegnare ruoli inferiori al loro livello.\nPossono utilizzare la chat, caricare file di conoscenza, lavorare con la sezione «Output chat» e gestire le impostazioni della chat."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Viewer role is 'Visualizzatore', not 'spettatore'; the section is labelled 'Output chat' and 'knowledge base' is left in English.",
+   "was": "Gli spettatori possono visualizzare solo i file nell'archiviazione risultati con output generati da altri.\nNon hanno accesso alla chat o alla knowledge base.",
+   "s": "I visualizzatori possono solo vedere i file generati da altri nella sezione «Output chat».\nNon hanno accesso alla chat o alla base di conoscenza."
+  },
+  {
+   "id": "Common:RoomFilesLifetime",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Final period is absent in English, and 'del file' (one file) should be plural because the setting covers all files.",
+   "was": "La durata del file è impostata su {{days}} {{period}} in questa stanza.",
+   "s": "La durata dei file è impostata su {{days}} {{period}} in questa stanza"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A history entry about something already done is translated as a command ('Imposta').",
+   "was": "Imposta la durata di <1>{{data}}</1> per tutti i file nella stanza",
+   "s": "Durata di <1>{{data}}</1> impostata per tutti i file nella stanza"
+  },
+  {
+   "id": "Common:RoomLinkExpired",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal 'si sta cercando' instead of 'stai cercando' as in LinkDoesNotExist, and the final period is missing.",
+   "was": "Il link alla stanza che si sta cercando di aprire non esiste o è scaduto",
+   "s": "Il link alla stanza che stai cercando di aprire non esiste o è scaduto."
+  },
+  {
+   "id": "Common:RoomSpaceQuotaExceeded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Number agreement error: 'delle stanza' must be 'della stanza'.",
+   "was": "È stata superata la quota di spazio delle stanza ({{size}}).",
+   "s": "È stata superata la quota di spazio della stanza ({{size}})."
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the room name must follow 'tag della stanza' in Italian.",
+   "was": "<bold>{{roomName}}</bold> tag della stanza",
+   "s": "Tag della stanza <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:RoomUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Sbloccata' says the room was unlocked; the sibling for agents correctly says 'non è più fissato'.",
+   "was": "La stanza è stata sbloccata",
+   "s": "La stanza non è più fissata"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "After a user name, 'è stato assegnato' says the user was assigned, and the word 'role' is lost.",
+   "was": "è stato assegnato",
+   "s": "ha ricevuto il ruolo"
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Alcuni... fissati' is masculine although it refers to 'stanze', and 'sbloccane' means unlock rather than unpin.",
+   "was": "Non puoi fissare più di 10 stanze in alto. Sbloccane alcuni attualmente fissati in alto.",
+   "s": "Non puoi fissare più di 10 stanze in alto. Rimuovi il pin da alcune di quelle attualmente fissate."
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Sbloccate' says the rooms were unlocked; the sibling for agents correctly says 'non più fissati'.",
+   "was": "Stanze sbloccate: {{count}}",
+   "s": "Stanze non più fissate: {{count}}"
+  },
+  {
+   "id": "Common:SearchByGroupMembers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Ricerca per i membri del gruppo' reads as 'search for the benefit of the group members'; a search criterion takes no article.",
+   "was": "Ricerca per i membri del gruppo",
+   "s": "Cerca per membri del gruppo"
+  }
+ ]
+}

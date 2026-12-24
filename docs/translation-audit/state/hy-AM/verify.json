@@ -1,0 +1,6023 @@
+{
+ "lang": "hy-AM",
+ "verdicts": {
+  "AiSuggestions:AiFormBreakDownTheAnswersPrompt": {
+   "sig": "4669ea25",
+   "v": "ok"
+  },
+  "AiSuggestions:AiFormCheckTheAnswersPrompt": {
+   "sig": "d0b28c63",
+   "v": "ok"
+  },
+  "AiSuggestions:AiFormCollectResponsesIntoATablePrompt": {
+   "sig": "06205cac",
+   "v": "ok"
+  },
+  "AiSuggestions:AiFormCreateAReportFromTheFormPrompt": {
+   "sig": "f95f6d63",
+   "v": "ok"
+  },
+  "AiSuggestions:AiFormWhatCanTheResponsesTellMePrompt": {
+   "sig": "f64616ec",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFavoritesCompareFavoriteFilesPrompt": {
+   "sig": "ee58d8ae",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFavoritesCopyToAFolder": {
+   "sig": "0976b73f",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFavoritesCopyToAFolderPrompt": {
+   "sig": "ed2ec504",
+   "v": "ok",
+   "s": "Պատճենեք ընտրված նախընտրելի ֆայլերը նպատակակետ թղթապանակում՝ նախապես ցույց տալով ծրագրված արդյունքը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ճշգրիտ տարրերի և նպատակակետ թղթապանակի մասին։"
+  },
+  "AiSuggestions:FilesFavoritesFindInformationInFavoritesPrompt": {
+   "sig": "fa44899d",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFavoritesSummarizeFavoritesPrompt": {
+   "sig": "01122bb2",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFindFilesByTopicPrompt": {
+   "sig": "55974dd4",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFindLargeFilesPrompt": {
+   "sig": "a1feb3a3",
+   "v": "ok",
+   "s": "Գտեք ամենամեծ ֆայլերը Ֆայլեր բաժնում, դասավորեք ըստ չափի և ցույց տվեք դրանց գտնվելու վայրը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ թղթապանակների շրջանակի և ֆայլի ոչ պարտադիր նվազագույն չափի մասին։"
+  },
+  "AiSuggestions:FilesFindPossibleDuplicatesPrompt": {
+   "sig": "3e0a8967",
+   "v": "ok",
+   "s": "Գտեք հնարավոր կրկնվող ֆայլերը՝ համեմատելով անունները, չափերն ու փոփոխման ամսաթվերը, առանց որևէ բան ջնջելու։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ թղթապանակների շրջանակի մասին և թե արդյոք համեմատել անունները, չափերը, ամսաթվերը կամ բովանդակությունը։"
+  },
+  "AiSuggestions:FilesFolderFindEmptyFolders": {
+   "sig": "5f8590b5",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFolderFindEmptyFoldersPrompt": {
+   "sig": "72428a4d",
+   "v": "ok",
+   "s": "Գտեք դատարկ թղթապանակները ընթացիկ թղթապանակի ներսում և ցույց տվեք դրանց գտնվելու վայրը՝ առանց ջնջելու։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ թղթապանակների խորության և բացառվող վայրերի մասին։"
+  },
+  "AiSuggestions:FilesFolderOrganizeThisFolder": {
+   "sig": "d498ca95",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFolderOrganizeThisFolderPrompt": {
+   "sig": "6068026b",
+   "v": "ok",
+   "s": "Առաջարկեք թղթապանակների հստակ կառուցվածք ընթացիկ թղթապանակի համար և ցույց տվեք տեղափոխման ծրագիրը մինչև որևէ փոփոխություն կիրառելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ խմբավորման նախընտրելի կանոնների և տեղափոխելուց առաջ հաստատման մասին։"
+  },
+  "AiSuggestions:FilesFolderRenameFolder": {
+   "sig": "44a60fc6",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFolderRenameFolderPrompt": {
+   "sig": "40744c33",
+   "v": "ok",
+   "s": "Վերանվանեք ընթացիկ թղթապանակը և ցույց տվեք առաջարկվող փոփոխությունը մինչև կիրառելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ նոր անվան մասին։"
+  },
+  "AiSuggestions:FilesFolderSummarizeThisFolder": {
+   "sig": "f57a1c31",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFolderSummarizeThisFolderPrompt": {
+   "sig": "9b7679ff",
+   "v": "ok",
+   "s": "Ամփոփեք ընթացիկ թղթապանակը՝ ներառելով դրա կառուցվածքը, հիմնական թեմաները, կարևոր ֆայլերը, առաջադրանքներն ու ռիսկերը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ամփոփման ցանկալի ծավալի, շեշտադրումների և երկարության մասին։"
+  },
+  "AiSuggestions:FilesMultipleCollectDataIntoATablePrompt": {
+   "sig": "a35f6724",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesMultipleCompareSelectedFilesPrompt": {
+   "sig": "5ec673e8",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesMultipleConvertSelectedFilesPrompt": {
+   "sig": "82fc3137",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesMultipleCreateACombinedReportPrompt": {
+   "sig": "59b35599",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesMultipleCreateACombinedSummaryPrompt": {
+   "sig": "0e47405b",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesMultipleCreateAPresentationPrompt": {
+   "sig": "3b888986",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesOrganizeFilesIntoFolders": {
+   "sig": "0e3ce554",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesOrganizeFilesIntoFoldersPrompt": {
+   "sig": "754fe240",
+   "v": "ok",
+   "s": "Դասավորեք ֆայլերը թղթապանակներում Ֆայլեր բաժնում. առաջարկեք հստակ ծրագիր մինչև փոփոխություններ կատարելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ խմբավորման նախընտրելի կանոնների և տեղափոխելուց առաջ հաստատման մասին։"
+  },
+  "AiSuggestions:FilesRecentFindRecentFilesByTopicPrompt": {
+   "sig": "6a8cfa15",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt": {
+   "sig": "9104cc13",
+   "v": "ok",
+   "s": "Առաջարկեք, թե ինչպես դասավորել վերջին ֆայլերի ընթացիկ ցանկի ֆայլերը թղթապանակներում՝ դեռ ոչինչ չտեղափոխելով։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ խմբավորման նախընտրելի կանոնների և տեղափոխելուց առաջ հաստատման մասին։"
+  },
+  "AiSuggestions:FilesRecentSummarizeRecentFilesPrompt": {
+   "sig": "1332cec5",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesSelectedFileConvertFilePrompt": {
+   "sig": "bbe83404",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesSelectedFileConvertToATablePrompt": {
+   "sig": "81db7f1b",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesSelectedFileCreateAPresentationFromTheFilePrompt": {
+   "sig": "2ec8c9e2",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesSelectedFileFixGrammarPrompt": {
+   "sig": "128cbd6a",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesSelectedFileSummarizeFilePrompt": {
+   "sig": "2a819e20",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesSelectedFileTranslateAndSaveACopyPrompt": {
+   "sig": "23afe6d5",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesShowFileStructurePrompt": {
+   "sig": "1b574f8e",
+   "v": "ok",
+   "s": "Ցույց տվեք Ֆայլեր բաժնի ֆայլերն ու թղթապանակները և հակիրճ բացատրեք, թե ինչպես են դրանք կազմակերպված։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ծավալի, ժամանակահատվածի և ցանկալի մանրամասնության մակարդակի մասին։"
+  },
+  "AiSuggestions:FilesSuggestFilesToCleanUpPrompt": {
+   "sig": "b450f9e1",
+   "v": "ok",
+   "s": "Հայտնաբերեք մեծ, հին, կրկնվող կամ չօգտագործվող ֆայլերը, որոնք հնարավոր է անվտանգ հեռացնել, և հիմնավորեք յուրաքանչյուր առաջարկը՝ առանց որևէ բան ջնջելու։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ թղթապանակների շրջանակի, վաղեմության կամ չափի սահմանաչափի և բացառվող ֆայլերի մասին։"
+  },
+  "AiSuggestions:FilesTrashEmptyTrashPrompt": {
+   "sig": "f43ee410",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesTrashFindADeletedFilePrompt": {
+   "sig": "116a10e3",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt": {
+   "sig": "afefaa02",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt": {
+   "sig": "f0a21a12",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesTrashWhatSInTrashPrompt": {
+   "sig": "17ea3fa1",
+   "v": "ok",
+   "s": "Ցույց տվեք ներկայումս աղբարկղում գտնվող ֆայլերն ու թղթապանակները՝ նշելով տեսակը, սկզբնական գտնվելու վայրը և ջնջման ամսաթիվը, երբ դա հասանելի է։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ, ըստ ցանկության, սեփականատիրոջ, տեսակի կամ ամսաթվերի միջակայքի մասին՝ ցանկը նվազեցնելու համար։"
+  },
+  "AiSuggestions:FormSpaceAddAFormFromTheGalleryPrompt": {
+   "sig": "95fa216c",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceChangeNameAndTagsPrompt": {
+   "sig": "94f51ceb",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceConvertAFileIntoAFormPrompt": {
+   "sig": "a9a3a990",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceCreateAFormWithAIPrompt": {
+   "sig": "e31ed0e7",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceOrganizeFormsPrompt": {
+   "sig": "2b7dd97c",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceResultsCompareGroupsOrPeriodsPrompt": {
+   "sig": "c9f109ea",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceResultsConvertToATableOrChartPrompt": {
+   "sig": "2b72c73d",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceResultsCreateAPresentationPrompt": {
+   "sig": "477b6246",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceResultsCreateAResultsReportPrompt": {
+   "sig": "41c337a1",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceResultsFindCommonAnswersPrompt": {
+   "sig": "cd6f3804",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceResultsFindUnusualAnswersPrompt": {
+   "sig": "cce4401d",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceResultsSaveAnalysisToASpreadsheetPrompt": {
+   "sig": "9dc63a0a",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceResultsShowKeyMetricsPrompt": {
+   "sig": "b6aceacd",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceResultsSummarizeResultsPrompt": {
+   "sig": "4b387d6e",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceStartCollectingResponsesPrompt": {
+   "sig": "c78c29ef",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceSummarizeSpacePrompt": {
+   "sig": "e51778ab",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsConvertAFileIntoAFormPrompt": {
+   "sig": "a9a3a990",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsCreateAFormSpacePrompt": {
+   "sig": "33ffe9fb",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsCreateAFormWithAIPrompt": {
+   "sig": "e31ed0e7",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsFavoritesCompareFavoriteSpaces": {
+   "sig": "609ba5c2",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsFavoritesCompareFavoriteSpacesPrompt": {
+   "sig": "691fe06a",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsFavoritesCreateASimilarSpace": {
+   "sig": "7b9d208d",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsFavoritesCreateASimilarSpacePrompt": {
+   "sig": "1132630f",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsFavoritesFindTheFormYouNeedPrompt": {
+   "sig": "cfb5bea6",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsFavoritesSummarizeFavoriteSpaces": {
+   "sig": "a4241b89",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsFavoritesSummarizeFavoriteSpacesPrompt": {
+   "sig": "6dc4127a",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsRecentContinueFormSetupPrompt": {
+   "sig": "2e360191",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsRecentRecentResultsPrompt": {
+   "sig": "59334655",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsRecentSummarizeRecentSpaces": {
+   "sig": "63301d0b",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsRecentSummarizeRecentSpacesPrompt": {
+   "sig": "8cef713e",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsRecentWhereActionIsNeededPrompt": {
+   "sig": "c61a6843",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsStartFromAFormTemplatePrompt": {
+   "sig": "7124a653",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsTemplatesAdaptTheTemplateToTheTaskPrompt": {
+   "sig": "ecd35b9b",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsTemplatesCreateASpaceFromATemplatePrompt": {
+   "sig": "702ca8ae",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsTemplatesRecommendAFormTemplatePrompt": {
+   "sig": "f4b3f5ba",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt": {
+   "sig": "106a7148",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsTemplatesShowTemplateFieldsPrompt": {
+   "sig": "3875d061",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsTrashDeletePermanentlyPrompt": {
+   "sig": "d783a987",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsTrashFindADeletedFormPrompt": {
+   "sig": "c4e26af0",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt": {
+   "sig": "388c1cfc",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsTrashWhatSDeletedPrompt": {
+   "sig": "ca3b6b79",
+   "v": "ok"
+  },
+  "AiSuggestions:InsideRoomChangeNameAndTagsPrompt": {
+   "sig": "bec005e7",
+   "v": "ok"
+  },
+  "AiSuggestions:InsideRoomCreateAReportFromTheRoomPrompt": {
+   "sig": "b4212f06",
+   "v": "ok"
+  },
+  "AiSuggestions:InsideRoomFindADocumentPrompt": {
+   "sig": "53907be6",
+   "v": "ok"
+  },
+  "AiSuggestions:InsideRoomOrganizeContentPrompt": {
+   "sig": "f2b9765f",
+   "v": "ok",
+   "s": "Առաջարկեք թղթապանակների հստակ կառուցվածք ընթացիկ սենյակի համար և ցույց տվեք տեղափոխման ծրագիրը մինչև փոփոխությունները կիրառելը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ խմբավորման նախընտրելի կանոնների և տեղափոխելուց առաջ հաստատման մասին։"
+  },
+  "AiSuggestions:InsideRoomSuggestARoomStructurePrompt": {
+   "sig": "32a9784a",
+   "v": "ok"
+  },
+  "AiSuggestions:InsideRoomSummarizeRoomPrompt": {
+   "sig": "3673521f",
+   "v": "ok"
+  },
+  "AiSuggestions:OverviewCreateASpreadsheetForMyTaskPrompt": {
+   "sig": "a50537bf",
+   "v": "ok"
+  },
+  "AiSuggestions:PluginsChangePluginPrompt": {
+   "sig": "e9182f0a",
+   "v": "ok"
+  },
+  "AiSuggestions:PluginsExternalServicePrompt": {
+   "sig": "9355abbf",
+   "v": "ok"
+  },
+  "AiSuggestions:PluginsFileActionPrompt": {
+   "sig": "f1d6f811",
+   "v": "ok"
+  },
+  "AiSuggestions:PluginsFileTypePrompt": {
+   "sig": "e6a2ae72",
+   "v": "ok"
+  },
+  "AiSuggestions:PluginsInfoPanelTabPrompt": {
+   "sig": "94e93f2d",
+   "v": "ok"
+  },
+  "AiSuggestions:PluginsSidebarPagePrompt": {
+   "sig": "f588035a",
+   "v": "ok"
+  },
+  "AiSuggestions:PublicRoomFindOutdatedContentPrompt": {
+   "sig": "a5cbe8ca",
+   "v": "ok",
+   "s": "Գտեք ընթացիկ հանրային սենյակում այն բովանդակությունը, որը կարող է հնացած լինել, և բացատրեք, թե ինչը պետք է վերանայել կամ թարմացնել։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ վաղեմության սահմանաչափի և բովանդակության շրջանակի մասին։"
+  },
+  "AiSuggestions:RoomTemplateCreateARoomFromThisTemplatePrompt": {
+   "sig": "7c85215e",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomTemplateExplainTemplateStructurePrompt": {
+   "sig": "52b72895",
+   "v": "ok",
+   "s": "Պարզ լեզվով բացատրեք սենյակի բացված կաղապարի թղթապանակները, ֆայլերը, դերերն ու նախատեսվող աշխատանքային հոսքը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ օգտագործման դեպքի կամ կաղապարի այն մասի մասին, որի վրա պետք է կենտրոնանալ։"
+  },
+  "AiSuggestions:RoomTemplateImproveTemplatePrompt": {
+   "sig": "31169f1b",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomTemplateShowTemplateRolesPrompt": {
+   "sig": "7f46a11c",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt": {
+   "sig": "377d94c3",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsArchiveFindARoomInTheArchivePrompt": {
+   "sig": "a6b49194",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsArchiveRestoreARoomFromTheArchivePrompt": {
+   "sig": "f91d9891",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsArchiveShowRoomArchivePrompt": {
+   "sig": "d05d3a56",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt": {
+   "sig": "1aeebc2e",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsFavoritesFindAFavoriteRoomPrompt": {
+   "sig": "270146eb",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsFavoritesSummarizeFavoriteRoomsPrompt": {
+   "sig": "159f0eff",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsFindARoomByFilePrompt": {
+   "sig": "e31d11ac",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsFindRoomsByParticipantPrompt": {
+   "sig": "a25b81d7",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsHelpMeChooseARoomTypePrompt": {
+   "sig": "8147e4f6",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt": {
+   "sig": "b24a34e6",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsRecentReviewAccessInRecentRoomsPrompt": {
+   "sig": "8c31b696",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsRecentSummarizeRecentRoomsPrompt": {
+   "sig": "4e01ccd1",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsRecentWhereMyActionIsNeededPrompt": {
+   "sig": "5c4d427b",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsShowRoomsIManagePrompt": {
+   "sig": "70b40705",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsShowRoomsWithExternalAccessPrompt": {
+   "sig": "2d622eb0",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsSuggestRoomsToArchivePrompt": {
+   "sig": "7607018d",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsTemplatesCreateARoomFromATemplatePrompt": {
+   "sig": "01478955",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsTemplatesExplainThisTemplatePrompt": {
+   "sig": "8da47bdf",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsTemplatesRecommendARoomTemplatePrompt": {
+   "sig": "7026817d",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt": {
+   "sig": "f19f0a08",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt": {
+   "sig": "070adf2f",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsTrashDeletePermanentlyPrompt": {
+   "sig": "d272a5cc",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsTrashFindADeletedFileOrFolder": {
+   "sig": "f510e2ca",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsTrashFindADeletedFileOrFolderPrompt": {
+   "sig": "95e98a78",
+   "v": "ok",
+   "s": "Գտեք ջնջված ֆայլ կամ թղթապանակ աղբարկղում։ Հարցրեք դրա անունը, տեսակը, սկզբնական գտնվելու վայրը կամ ջնջման մոտավոր ամսաթիվը։"
+  },
+  "AiSuggestions:RoomsTrashRestoreARoomPrompt": {
+   "sig": "817cca8c",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsTrashWhatSDeletedPrompt": {
+   "sig": "03b1dae1",
+   "v": "ok"
+  },
+  "AiSuggestions:SharedWithMeCopyToMyFilesPrompt": {
+   "sig": "cc527285",
+   "v": "ok",
+   "s": "Պատճենեք ինձ հետ կիսված տարրերը իմ ֆայլերում միայն այն բանից հետո, երբ ցույց տաք ծրագրված նպատակակետը։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ ճշգրիտ տարրերի և նպատակակետ թղթապանակի մասին։"
+  },
+  "AiSuggestions:SharedWithMeFindFilesFromAPersonPrompt": {
+   "sig": "293380db",
+   "v": "ok"
+  },
+  "AiSuggestions:SharedWithMeWhatNeedsMyActionPrompt": {
+   "sig": "59b1de2a",
+   "v": "ok"
+  },
+  "AiSuggestions:SharedWithMeWhatSSharedWithMePrompt": {
+   "sig": "ce392e14",
+   "v": "ok",
+   "s": "Ցույց տվեք ինձ հետ կիսված ֆայլերն ու թղթապանակները՝ խմբավորված ըստ սեփականատիրոջ կամ աղբյուրի, յուրաքանչյուր տարրի կարճ նկարագրությամբ։ Եթե այս տեղեկությունը նշված չէ, հարցրեք ինձ, ըստ ցանկության, սեփականատիրոջ, ամսաթվերի միջակայքի կամ ֆայլի տեսակի մասին՝ ցանկը նվազեցնելու համար։"
+  },
+  "AiSuggestions:VdrRoomFindSensitiveDataPrompt": {
+   "sig": "a54c3539",
+   "v": "ok"
+  },
+  "AiSuggestions:VdrRoomOrganizeVDRDocumentsPrompt": {
+   "sig": "8daec746",
+   "v": "ok",
+   "s": "Կարգավորեք այս վիրտուալ տվյալների սենյակի փաստաթղթերը թղթապանակների հստակ կառուցվածքում։ Հարցրեք, թե ինչպես պետք է դրանք խմբավորվեն, կամ առաջարկեք կառուցվածք, ապա հաստատում խնդրեք մինչև ֆայլերը տեղափոխելը։"
+  },
+  "BackupCodesDialog:BackupCodesDescription": {
+   "sig": "e9f04383",
+   "v": "ok"
+  },
+  "BackupCodesDialog:CodesCounter": {
+   "sig": "7f0ad937",
+   "v": "ok"
+  },
+  "ChangeEmailDialog:EmailChangeTitle": {
+   "sig": "1b296971",
+   "v": "ok"
+  },
+  "ChangeLinkTypeDialog:ChangeLinkTypeDescription": {
+   "sig": "bea5111f",
+   "v": "ok",
+   "s": "Այս ֆայլի հղումն արդեն գոյություն ունի Խմբագրման թույլտվությամբ: Փոխարինե՞լ մուտքի իրավունքները Լրացման թույլտվությամբ:"
+  },
+  "ChangePasswordDialog:MessageSendPasswordChangeInstructionsOnEmail": {
+   "sig": "b3fee5a8",
+   "v": "ok"
+  },
+  "ChangePhoneDialog:MobilePhoneEraseDescription": {
+   "sig": "f1fec00b",
+   "v": "ok"
+  },
+  "ChangePortalOwner:AppointAdmin": {
+   "sig": "92d21f1a",
+   "v": "ok"
+  },
+  "ChangePortalOwner:ChangeUser": {
+   "sig": "95112902",
+   "v": "ok"
+  },
+  "ChangePortalOwner:DoTheSame": {
+   "sig": "000b0b24",
+   "v": "ok"
+  },
+  "ChangePortalOwner:ManageUser": {
+   "sig": "68fd94b1",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:DisableGeneralDescription": {
+   "sig": "21666953",
+   "v": "ok",
+   "s": "Անհրաժեշտության դեպքում հետագայում կարող եք ջնջել կամ միացնել անջատված օգտատերերին։ Նկատի ունեցեք, որ դուք չեք կարող անջատել սեփականատիրոջը և ինքներդ ձեզ։"
+  },
+  "ChangeUserStatusDialog:DisableGuestsGeneralDescription": {
+   "sig": "fdfddc98",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:DisableUser": {
+   "sig": "ec8a1a5f",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:DisableUserDescription": {
+   "sig": "f005ad20",
+   "v": "ok",
+   "s": "Եթե անջատեք այս օգտատիրոջը, նա չի կարողանա մուտք գործել աշխատանքային տարածք, մինչդեռ նրա փաստաթղթերն ու տվյալները կմնան անփոփոխ:"
+  },
+  "ChangeUserStatusDialog:DisableUsers": {
+   "sig": "24bd6b4f",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:DisableUsersDescription": {
+   "sig": "671f35fa",
+   "v": "ok",
+   "s": "Եթե անջատեք այս օգտատերերին, նրանք չեն կարողանա մուտք գործել աշխատանքային տարածք, մինչդեռ նրանց փաստաթղթերն ու տվյալները կմնան անփոփոխ:"
+  },
+  "ChangeUserStatusDialog:EnableGuest": {
+   "sig": "58c0f5cd",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:EnableGuestDescription": {
+   "sig": "97817164",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:EnableGuests": {
+   "sig": "edd6d88a",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:EnableGuestsDescription": {
+   "sig": "810ecdaa",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:EnableUser": {
+   "sig": "fed3832c",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:EnableUserDescription": {
+   "sig": "55d580d2",
+   "v": "ok",
+   "s": "Եթե միացնեք այս օգտատիրոջը, նա կկարողանա նորից մուտք գործել աշխատանքային տարածք և օգտվել իր փաստաթղթերից ու տվյալներից:"
+  },
+  "ChangeUserStatusDialog:EnableUsers": {
+   "sig": "fca03ebc",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:EnableUsersDescription": {
+   "sig": "7404a540",
+   "v": "ok",
+   "s": "Եթե միացնեք այս օգտատերերին, նրանք կկարողանան նորից մուտք գործել աշխատանքային տարածք և օգտվել իրենց փաստաթղթերից ու տվյալներից:"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeMessage": {
+   "sig": "b79e801f",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti": {
+   "sig": "8c67d28c",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin": {
+   "sig": "a993eef9",
+   "v": "ok",
+   "s": "Հյուր <strong>{{userName}}</strong> կտեղափոխվի {{membersSection}} բաժին և կստանա <strong>'{{ secondType }}'</strong> տեսակ։ Գերադմինիստրատորները կարող են մուտք գործել կարգավորումներ, կառավարել և արխիվացնել սենյակները, հրավիրել նոր օգտատերեր և նշանակել իրենց մակարդակից ցածր դերեր։ Գերադմինիստրատորները մուտք ունեն {{documentsSection}} բաժին։"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti": {
+   "sig": "01be2958",
+   "v": "ok",
+   "s": "Ընտրված հյուրերը կտեղափոխվեն {{membersSection}} բաժին և կստանան <strong>'{{ secondType }}'</strong> տեսակ։ Գերադմինիստրատորները կարող են մուտք գործել կարգավորումներ, կառավարել և արխիվացնել սենյակները, հրավիրել նոր օգտատերեր և նշանակել իրենց մակարդակից ցածր դերեր։ Գերադմինիստրատորները մուտք ունեն {{documentsSection}} բաժին։"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti": {
+   "sig": "01f2af7c",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeUserTypeMessage": {
+   "sig": "a50f7b4b",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:DataReassignmentInfo": {
+   "sig": "d3112add",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:PersonalDataDeletion": {
+   "sig": "8764f291",
+   "v": "ok"
+  },
+  "Common:AIAgent": {
+   "sig": "641ba33a",
+   "v": "ok"
+  },
+  "Common:AIAgentAccessRedirectNote": {
+   "sig": "67c08344",
+   "v": "ok"
+  },
+  "Common:AIAgents": {
+   "sig": "817137b1",
+   "v": "ok"
+  },
+  "Common:AIApiKeysDescription": {
+   "sig": "f3a3e2ab",
+   "v": "ok",
+   "s": "Միացրեք մատակարարի ձեր սեփական API բանալին՝ դրանով մոդել գործարկելու համար։ Ձեր բանալին առաջնահերթ է. այդ մոդելին ուղղված հարցումներն ուղարկվում են անմիջապես մատակարարին, այլ ոչ թե OpenRouter-ի միջոցով։ Մատակարարը ձեզ հաշիվ է ներկայացնում օգտագործված տոքենների համար, իսկ ձեր դրամապանակից գանձվում է միայն այդ գումարի {{percent}}% սպասարկման վճարը։"
+  },
+  "Common:AIApiKeysDescriptionNoPercent": {
+   "sig": "c3872252",
+   "v": "ok",
+   "s": "Միացրեք մատակարարի ձեր սեփական API բանալին՝ դրանով մոդել գործարկելու համար։ Ձեր բանալին առաջնահերթ է. այդ մոդելին ուղղված հարցումներն ուղարկվում են անմիջապես մատակարարին, այլ ոչ թե OpenRouter-ի միջոցով։ Մատակարարը ձեզ հաշիվ է ներկայացնում օգտագործված տոքենների համար, իսկ ձեր դրամապանակից գանձվում է միայն այդ գումարից հաշվարկվող սպասարկման վճարը։"
+  },
+  "Common:AIChat": {
+   "sig": "5238aaf2",
+   "v": "ok",
+   "s": "ԱԲ զրույց"
+  },
+  "Common:AIChatButton": {
+   "sig": "5238aaf2",
+   "v": "ok",
+   "s": "ԱԲ զրույց"
+  },
+  "Common:AIChatInAnyAppDescription": {
+   "sig": "b349fd47",
+   "v": "ok",
+   "s": "Ներկառուցված ԱԲ զրույց յուրաքանչյուր խմբագրիչում և բոլոր հավելվածներում: Հարցրեք այն փաստաթղթի մասին, որի վրա աշխատում եք, կազմեք տեքստ կամ ստացեք բացատրություններ՝ առանց ներդիրներ փոխելու:"
+  },
+  "Common:AIChats": {
+   "sig": "3681c67b",
+   "v": "ok"
+  },
+  "Common:AIDisabledInfoBlockContactAdminDescription": {
+   "sig": "c2295ac6",
+   "v": "ok"
+  },
+  "Common:AIDisabledInfoBlockStandaloneDescription": {
+   "sig": "cd548a1b",
+   "v": "ok"
+  },
+  "Common:AIFeatureFormInsights": {
+   "sig": "02af19a6",
+   "v": "ok",
+   "s": "Գտնել կարևոր եզրահանգումներ ձևերի տվյալներում"
+  },
+  "Common:AIFeaturePDFForms": {
+   "sig": "262b95f5",
+   "v": "ok"
+  },
+  "Common:AIFeaturesEnabledDescription": {
+   "sig": "83c52d7f",
+   "v": "ok"
+  },
+  "Common:AILimitReset": {
+   "sig": "09116d22",
+   "v": "ok"
+  },
+  "Common:AIModelOutputPrice": {
+   "sig": "f549b595",
+   "v": "rejected",
+   "why": "«տոքեն» is the form kept across the interface (TokenUsage, OAuth:Token and the login errors), so the current string is right."
+  },
+  "Common:AIModelPrice": {
+   "sig": "0b244b46",
+   "v": "rejected",
+   "why": "«տոքեն» is the form kept across the interface (TokenUsage, OAuth:Token and the login errors), so the current string is right."
+  },
+  "Common:AIModelsDescriptionNoByok": {
+   "sig": "9ee931c1",
+   "v": "ok"
+  },
+  "Common:AIModelsDescriptionWithFee": {
+   "sig": "dbbcc89f",
+   "v": "ok",
+   "s": "Մոդելներն աշխատում են OpenRouter-ի միջոցով, և ցուցադրված գները OpenRouter-ի սակագներն են։ BYOK նշումով մոդելները փոխարենը աշխատում են մատակարարի ձեր սեփական բանալիով. մատակարարը ձեզ հաշիվ է ներկայացնում օգտագործված տոքենների համար, իսկ ձեր դրամապանակից գանձվում է միայն այդ գումարի {{percent}}% սպասարկման վճարը։"
+  },
+  "Common:AIModelsDescriptionWithFeeNoPercent": {
+   "sig": "42c08031",
+   "v": "ok",
+   "s": "Մոդելներն աշխատում են OpenRouter-ի միջոցով, և ցուցադրված գները OpenRouter-ի սակագներն են։ BYOK նշումով մոդելները փոխարենը աշխատում են մատակարարի ձեր սեփական բանալիով. մատակարարը ձեզ հաշիվ է ներկայացնում օգտագործված տոքենների համար, իսկ ձեր դրամապանակից գանձվում է միայն այդ գումարից հաշվարկվող սպասարկման վճարը։"
+  },
+  "Common:AIModelsDisabledAgentAdminDescription": {
+   "sig": "56cd0299",
+   "v": "ok"
+  },
+  "Common:AIModelsDisabledChatAdminDescription": {
+   "sig": "b3a67f80",
+   "v": "ok"
+  },
+  "Common:AIModelsDisabledUserDescription": {
+   "sig": "1780fa81",
+   "v": "ok"
+  },
+  "Common:AINewChat": {
+   "sig": "445780f7",
+   "v": "ok"
+  },
+  "Common:AIProjectEdit": {
+   "sig": "77ba90b6",
+   "v": "ok"
+  },
+  "Common:AIProjectInviteSourcesAccessDescription": {
+   "sig": "a62f74c3",
+   "v": "ok"
+  },
+  "Common:AIProjectModelUnavailableManager": {
+   "sig": "a1e3ab4a",
+   "v": "ok"
+  },
+  "Common:AIProjectModelUnavailableMember": {
+   "sig": "7f7541a7",
+   "v": "ok"
+  },
+  "Common:AIProjectNotAvailable": {
+   "sig": "2744bf17",
+   "v": "ok"
+  },
+  "Common:AIProjectRoomDescription": {
+   "sig": "e38922a1",
+   "v": "ok"
+  },
+  "Common:AIProvider": {
+   "sig": "9d4bf7f4",
+   "v": "ok"
+  },
+  "Common:AIRoomDescription": {
+   "sig": "81637917",
+   "v": "ok"
+  },
+  "Common:AISearchEnabledDescription": {
+   "sig": "59768291",
+   "v": "ok"
+  },
+  "Common:AboutCompanyEmailTitle": {
+   "sig": "2799c6e5",
+   "v": "ok"
+  },
+  "Common:AccessRights": {
+   "sig": "4e1409d7",
+   "v": "ok"
+  },
+  "Common:ActionCannotBeUndone": {
+   "sig": "743cb888",
+   "v": "ok"
+  },
+  "Common:ActivateAISearchToGetStarted": {
+   "sig": "17cae1aa",
+   "v": "ok"
+  },
+  "Common:ActivatePurchaseBuyNow": {
+   "sig": "aede31ad",
+   "v": "ok"
+  },
+  "Common:ActivateRenewalDescr": {
+   "sig": "f9da4b34",
+   "v": "ok"
+  },
+  "Common:ActivateTariffDescrConnections": {
+   "sig": "734c5af7",
+   "v": "ok"
+  },
+  "Common:AddButton": {
+   "sig": "bb12ef14",
+   "v": "ok"
+  },
+  "Common:AddCreditsToEnableAI": {
+   "sig": "b4512404",
+   "v": "ok"
+  },
+  "Common:AddToRoom": {
+   "sig": "82cf18dc",
+   "v": "ok"
+  },
+  "Common:AdditionalResources": {
+   "sig": "0eb6b799",
+   "v": "ok"
+  },
+  "Common:AddonPerUserLimitDay": {
+   "sig": "94d5a172",
+   "v": "ok"
+  },
+  "Common:AddonPerUserLimitLifetime": {
+   "sig": "a9c13105",
+   "v": "ok"
+  },
+  "Common:AddonPerUserLimitMonth": {
+   "sig": "f427cc55",
+   "v": "ok"
+  },
+  "Common:AddonPerUserLimitWeek": {
+   "sig": "14100a9e",
+   "v": "ok"
+  },
+  "Common:AdminAdjustment": {
+   "sig": "851a3a6d",
+   "v": "ok"
+  },
+  "Common:AdministratorDescription": {
+   "sig": "5dfb547c",
+   "v": "ok",
+   "s": "Աշխատանքային տարածքի կազմաձևում, սենյակների ստեղծում և կառավարում, աշխատանքային տարածքում և վիրտուալ սենյակներում օգտատերեր հրավիրելու և կառավարելու հնարավորություն, մուտքի իրավունքները կառավարելու հնարավորություն։"
+  },
+  "Common:AgentCover": {
+   "sig": "327e143c",
+   "v": "ok"
+  },
+  "Common:AgentUnpinned": {
+   "sig": "f32c1164",
+   "v": "ok"
+  },
+  "Common:AgentsUnpinned": {
+   "sig": "c6d452df",
+   "v": "ok"
+  },
+  "Common:AiContentEmptyDescription": {
+   "sig": "fef3f6a5",
+   "v": "ok"
+  },
+  "Common:All": {
+   "sig": "6ddd9b8f",
+   "v": "ok"
+  },
+  "Common:AllChats": {
+   "sig": "9d56dde1",
+   "v": "ok"
+  },
+  "Common:AllTypesAvailableForEditing": {
+   "sig": "d71f05c1",
+   "v": "ok"
+  },
+  "Common:AmazonBucketTip": {
+   "sig": "25c88c95",
+   "v": "ok"
+  },
+  "Common:AmazonCSE": {
+   "sig": "65d4529c",
+   "v": "ok"
+  },
+  "Common:AmazonForcePathStyleTip": {
+   "sig": "b5e31729",
+   "v": "ok"
+  },
+  "Common:AmazonHTTPTip": {
+   "sig": "a9b7929a",
+   "v": "ok"
+  },
+  "Common:AmazonSSE": {
+   "sig": "f3e39d5c",
+   "v": "ok"
+  },
+  "Common:AmazonSSETip": {
+   "sig": "ec4a1c8c",
+   "v": "ok"
+  },
+  "Common:AmazonServiceTip": {
+   "sig": "02c37d11",
+   "v": "ok"
+  },
+  "Common:AmoutWithStorageUnit": {
+   "sig": "817c8895",
+   "v": "ok"
+  },
+  "Common:AnalyzeModeSuggestionsHeader": {
+   "sig": "477ac9de",
+   "v": "ok"
+  },
+  "Common:AndMore": {
+   "sig": "33212358",
+   "v": "ok"
+  },
+  "Common:ApplyButton": {
+   "sig": "4d76b700",
+   "v": "ok"
+  },
+  "Common:ArbiterConfigurationReset": {
+   "sig": "0030d829",
+   "v": "ok"
+  },
+  "Common:ArbiterExpertsLabel": {
+   "sig": "99c586da",
+   "v": "ok"
+  },
+  "Common:ArbiterLabel": {
+   "sig": "a0073006",
+   "v": "ok"
+  },
+  "Common:ArbiterOpenAiArbiter": {
+   "sig": "2dab4fc3",
+   "v": "ok"
+  },
+  "Common:ArbiterPageDescription": {
+   "sig": "0bb07df0",
+   "v": "ok"
+  },
+  "Common:ArbiterPreviewIntro_one": {
+   "sig": "dfd70abc",
+   "v": "ok"
+  },
+  "Common:ArbiterPreviewIntro_other": {
+   "sig": "3b174658",
+   "v": "ok"
+  },
+  "Common:ArbiterResetMessage_one": {
+   "sig": "4e400758",
+   "v": "ok"
+  },
+  "Common:ArbiterResetMessage_other": {
+   "sig": "44d8fc50",
+   "v": "ok"
+  },
+  "Common:ArbiterRun": {
+   "sig": "ed2229a4",
+   "v": "ok"
+  },
+  "Common:ArbiterSetupFailed": {
+   "sig": "73aab96f",
+   "v": "ok"
+  },
+  "Common:ArbiterShowReasoning": {
+   "sig": "3736b43f",
+   "v": "ok"
+  },
+  "Common:ArbiterStop": {
+   "sig": "fbdc27bf",
+   "v": "ok"
+  },
+  "Common:ArbiterStopped": {
+   "sig": "64d32d5f",
+   "v": "ok"
+  },
+  "Common:ArbiterSynthesizesAnswers": {
+   "sig": "7158ef07",
+   "v": "ok"
+  },
+  "Common:ArbiterUnidentifiedUser": {
+   "sig": "844d4ab3",
+   "v": "ok"
+  },
+  "Common:ArbiterWaiting": {
+   "sig": "1a296464",
+   "v": "ok"
+  },
+  "Common:ArbiterYesResetEverything": {
+   "sig": "ad30d6bf",
+   "v": "ok"
+  },
+  "Common:AreYouSureWantLeaveRoom": {
+   "sig": "772d5bc9",
+   "v": "ok"
+  },
+  "Common:AskAI": {
+   "sig": "953d922e",
+   "v": "ok"
+  },
+  "Common:AssignOwner": {
+   "sig": "50f30ac9",
+   "v": "ok"
+  },
+  "Common:AssignRecipientsDescription": {
+   "sig": "31a7b767",
+   "v": "ok"
+  },
+  "Common:AttachFilesAnalyzingForm": {
+   "sig": "544605f3",
+   "v": "ok"
+  },
+  "Common:AttachFilesAnalyzingFormUnnamed": {
+   "sig": "d4fa0715",
+   "v": "ok"
+  },
+  "Common:AttachFilesLimitOne": {
+   "sig": "bdc8031c",
+   "v": "ok"
+  },
+  "Common:AvailableBackups": {
+   "sig": "79784f05",
+   "v": "ok"
+  },
+  "Common:AvailableCredits": {
+   "sig": "1259082e",
+   "v": "ok"
+  },
+  "Common:AvailableLimit": {
+   "sig": "6efdf130",
+   "v": "ok"
+  },
+  "Common:AvailableMCPServers": {
+   "sig": "2e84d2b1",
+   "v": "ok"
+  },
+  "Common:BackupDescription": {
+   "sig": "2b0a5eec",
+   "v": "ok"
+  },
+  "Common:BackupList": {
+   "sig": "632c7542",
+   "v": "ok"
+  },
+  "Common:BackupListWarningText": {
+   "sig": "1452c885",
+   "v": "ok"
+  },
+  "Common:BackupNotAllowedInFormRoom": {
+   "sig": "6492a22b",
+   "v": "ok"
+  },
+  "Common:BackupPaywallCallbackProcessingHint": {
+   "sig": "e207aa53",
+   "v": "ok"
+  },
+  "Common:BackupsAvailable": {
+   "sig": "47987da7",
+   "v": "ok",
+   "s": "Պահուստները հասանելի են — {{currency}} մեկ պահուստի համար"
+  },
+  "Common:BackupsNotAvailable": {
+   "sig": "690d456c",
+   "v": "ok",
+   "s": "Պահուստները հասանելի չեն — լիցքավորեք դրամապանակը"
+  },
+  "Common:BadgeAlertDescription": {
+   "sig": "1d992da2",
+   "v": "ok",
+   "s": "Այս ձևում նշված են մի քանի դերեր: Մի քանի դերով ձևերը հնարավոր չէ լրացնել այս տեսակի սենյակում"
+  },
+  "Common:BadgeCompletedTitle": {
+   "sig": "2e522a6f",
+   "v": "ok"
+  },
+  "Common:BadgeDraftTitle": {
+   "sig": "4e88b5ff",
+   "v": "ok"
+  },
+  "Common:BadgeStoppedTitle": {
+   "sig": "745c57c1",
+   "v": "ok",
+   "s": "Ձևի լրացումը հարկադրաբար դադարեցվեց"
+  },
+  "Common:BetaBadgeDescription": {
+   "sig": "cbe3e0d6",
+   "v": "ok"
+  },
+  "Common:BetaBadgeFeedback": {
+   "sig": "a7b57448",
+   "v": "ok"
+  },
+  "Common:BilledByProviderGeneric": {
+   "sig": "18bf9cd2",
+   "v": "ok"
+  },
+  "Common:BillingWalletCardDesc": {
+   "sig": "8d60a89e",
+   "v": "ok"
+  },
+  "Common:BlockFile": {
+   "sig": "f2ba2fa7",
+   "v": "ok"
+  },
+  "Common:BringCreditBackUpTo": {
+   "sig": "c26a8b0e",
+   "v": "ok"
+  },
+  "Common:BuildWithProductDescription": {
+   "sig": "12f9f5d7",
+   "v": "ok"
+  },
+  "Common:BuiltInAIServiceDisabled": {
+   "sig": "ffa3fe0a",
+   "v": "ok"
+  },
+  "Common:BusinessRequestDescription": {
+   "sig": "565fce8d",
+   "v": "ok"
+  },
+  "Common:BusinessUpdated": {
+   "sig": "42b25b6d",
+   "v": "ok"
+  },
+  "Common:ByokKeyTooltipTitleGeneric": {
+   "sig": "71601e46",
+   "v": "ok"
+  },
+  "Common:CancelUploadingProcess": {
+   "sig": "cf3c91e6",
+   "v": "ok"
+  },
+  "Common:CannotRemoveMemberWhileUploads": {
+   "sig": "d5d7609c",
+   "v": "ok"
+  },
+  "Common:ChangePricingPlan": {
+   "sig": "3856dcca",
+   "v": "ok",
+   "s": "Փոխել սակագնային պլանը"
+  },
+  "Common:ChangeTheRoomOwner": {
+   "sig": "c0876c09",
+   "v": "ok"
+  },
+  "Common:ChangeUserPermissions": {
+   "sig": "9034bef6",
+   "v": "ok"
+  },
+  "Common:ChangeUserPermissionsOnly": {
+   "sig": "5d1a47a4",
+   "v": "ok"
+  },
+  "Common:ChangesToTag": {
+   "sig": "cc78bced",
+   "v": "ok"
+  },
+  "Common:ChatHistory": {
+   "sig": "1a6abcc2",
+   "v": "ok"
+  },
+  "Common:ChatMessageNotAllowedInFormRoom": {
+   "sig": "ee5db8f7",
+   "v": "ok"
+  },
+  "Common:ChooseAIAgentDescription": {
+   "sig": "cfbdf5cf",
+   "v": "ok"
+  },
+  "Common:ChooseExpirationDate": {
+   "sig": "35351648",
+   "v": "ok"
+  },
+  "Common:ChooseYourCountry": {
+   "sig": "c816b557",
+   "v": "ok"
+  },
+  "Common:ChooseYourCountryDescription": {
+   "sig": "f55e0926",
+   "v": "ok",
+   "s": "Ընտրեք երկիր՝ հասանելի ձևանմուշները դիտելու համար"
+  },
+  "Common:CodeSuccessfullyCopied": {
+   "sig": "f8190a6b",
+   "v": "ok"
+  },
+  "Common:CollectResultsInXlsx": {
+   "sig": "1c547d75",
+   "v": "ok"
+  },
+  "Common:Complete": {
+   "sig": "c0c01922",
+   "v": "ok"
+  },
+  "Common:ConnectFolderTitle": {
+   "sig": "1201d698",
+   "v": "ok"
+  },
+  "Common:ConnectMCPServersCardDescription": {
+   "sig": "5c33ecdf",
+   "v": "ok"
+  },
+  "Common:Connected": {
+   "sig": "641cb42d",
+   "v": "ok"
+  },
+  "Common:ContactAdminToActivateAI": {
+   "sig": "0cdb4ded",
+   "v": "ok"
+  },
+  "Common:ContinueWith": {
+   "sig": "70b20341",
+   "v": "ok"
+  },
+  "Common:ConvertMessage": {
+   "sig": "05c4e50a",
+   "v": "ok"
+  },
+  "Common:CopyItem": {
+   "sig": "048a7344",
+   "v": "ok"
+  },
+  "Common:CopyItems": {
+   "sig": "4cab3b2d",
+   "v": "ok"
+  },
+  "Common:CountPerPage": {
+   "sig": "71d50b0d",
+   "v": "ok"
+  },
+  "Common:CreateAgent": {
+   "sig": "29126541",
+   "v": "ok"
+  },
+  "Common:CreateChat": {
+   "sig": "2ae53b86",
+   "v": "ok"
+  },
+  "Common:CreateChatDescription": {
+   "sig": "7764ae51",
+   "v": "ok"
+  },
+  "Common:CreateDescription": {
+   "sig": "f818f73c",
+   "v": "ok"
+  },
+  "Common:CreateFormFillingRoom": {
+   "sig": "2ce85b47",
+   "v": "ok"
+  },
+  "Common:CreateMasterFormFromFile": {
+   "sig": "17be6095",
+   "v": "ok"
+  },
+  "Common:CreateRoom": {
+   "sig": "aa89dfd4",
+   "v": "ok"
+  },
+  "Common:CreateTag": {
+   "sig": "93e7a832",
+   "v": "ok"
+  },
+  "Common:CreatedBy": {
+   "sig": "6d883ea8",
+   "v": "ok"
+  },
+  "Common:CustomFilter": {
+   "sig": "b1ea9fd8",
+   "v": "ok"
+  },
+  "Common:CustomFilterDisabled": {
+   "sig": "a501c02f",
+   "v": "ok",
+   "s": "Հատուկ ֆիլտրն ընտրված ֆայլի համար անջատված է"
+  },
+  "Common:CustomFormat": {
+   "sig": "1da6e157",
+   "v": "ok"
+  },
+  "Common:CustomQuota": {
+   "sig": "80d2abfe",
+   "v": "ok"
+  },
+  "Common:CustomRoomDescription": {
+   "sig": "6332e1b6",
+   "v": "ok"
+  },
+  "Common:DarkTheme": {
+   "sig": "48c658fe",
+   "v": "ok"
+  },
+  "Common:DashboardAIArbiterDescription": {
+   "sig": "7593e001",
+   "v": "ok",
+   "s": "Ստուգեք փաստաթղթերի տարբերակները, հայտնաբերեք հակասությունները և թույլ տվեք ԱԲ-ին առաջարկել լավագույն լուծումը — ամեն ինչ մեկ տեղում:"
+  },
+  "Common:DashboardArbiterInstallBulletAIDescription": {
+   "sig": "e75c4283",
+   "v": "ok"
+  },
+  "Common:DashboardFormsDescription": {
+   "sig": "5538c019",
+   "v": "ok"
+  },
+  "Common:DashboardInstallBulletCreateRoomDescription": {
+   "sig": "19b3d7e6",
+   "v": "ok",
+   "s": "Յուրաքանչյուր ուղարկված ձև հայտնվում է մեկ ընդհանուր ցանկում — այլևս կարիք չկա էլփոստի կցորդներ որոնելու:"
+  },
+  "Common:DashboardInstallBulletInvite": {
+   "sig": "2ce8f635",
+   "v": "ok"
+  },
+  "Common:DashboardInstallBulletInviteDescription": {
+   "sig": "377bbccc",
+   "v": "ok"
+  },
+  "Common:DashboardInstallConfirmIntro": {
+   "sig": "b05c536b",
+   "v": "ok",
+   "s": "Ստեղծեք ձևեր, կիսվեք դրանցով ձեր թիմի հետ և տեսեք բոլոր պատասխանները մեկ տեղում: Մի պահ — մենք ամեն ինչ կպատրաստենք ձեզ համար:"
+  },
+  "Common:DashboardInstallKeepOpen": {
+   "sig": "74628c3d",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepCreateBlankForm": {
+   "sig": "83acdf36",
+   "v": "ok",
+   "s": "Ձեր առաջին ձևի ավելացում"
+  },
+  "Common:DashboardInstallStepCreateBlankFormDescription": {
+   "sig": "c97b8429",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepCreateRoom": {
+   "sig": "6b114759",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepCreateRoomDescription": {
+   "sig": "b86ed704",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepInviteEveryone": {
+   "sig": "cdd360cd",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepInviteEveryoneDescription": {
+   "sig": "d925e969",
+   "v": "ok"
+  },
+  "Common:DataBackup": {
+   "sig": "4a25ad80",
+   "v": "ok"
+  },
+  "Common:DatabaseHost": {
+   "sig": "b8ca9264",
+   "v": "ok"
+  },
+  "Common:Debit": {
+   "sig": "d2558bfc",
+   "v": "ok"
+  },
+  "Common:DecryptionPortalTitle": {
+   "sig": "cc5dab8c",
+   "v": "ok"
+  },
+  "Common:DefaultAIAgent": {
+   "sig": "7b5b407d",
+   "v": "ok"
+  },
+  "Common:DefaultFolderDescription": {
+   "sig": "f1485d5a",
+   "v": "ok"
+  },
+  "Common:DefaultQuota": {
+   "sig": "d2046c1a",
+   "v": "ok"
+  },
+  "Common:DeleteAIAgentDescription": {
+   "sig": "64f9ff54",
+   "v": "ok"
+  },
+  "Common:DeleteAgent": {
+   "sig": "1b92f89c",
+   "v": "ok"
+  },
+  "Common:DeleteItemForever": {
+   "sig": "3a5eb1f5",
+   "v": "ok"
+  },
+  "Common:DeleteItemsForever": {
+   "sig": "24feadc4",
+   "v": "ok"
+  },
+  "Common:DeleteNamedTagConfirmation": {
+   "sig": "66cf5a82",
+   "v": "ok"
+  },
+  "Common:DeleteTag": {
+   "sig": "94da9b73",
+   "v": "ok"
+  },
+  "Common:DeleteTagConfirmation": {
+   "sig": "0793c7ba",
+   "v": "ok"
+  },
+  "Common:Deny": {
+   "sig": "371b2f16",
+   "v": "ok"
+  },
+  "Common:DenyAccess": {
+   "sig": "ef4c49b7",
+   "v": "ok"
+  },
+  "Common:DiagramViewer": {
+   "sig": "b6945051",
+   "v": "ok"
+  },
+  "Common:DisableStorageQuota": {
+   "sig": "668e8559",
+   "v": "ok"
+  },
+  "Common:DiscoverAppsDescription": {
+   "sig": "33abaccd",
+   "v": "ok"
+  },
+  "Common:DocsConnectCallbackProcessingHint": {
+   "sig": "fb6f39a6",
+   "v": "ok"
+  },
+  "Common:DocumentAgentModelHint": {
+   "sig": "73c15bb4",
+   "v": "ok"
+  },
+  "Common:DocumentAgentTaskLogCustomFolder": {
+   "sig": "284d2c6e",
+   "v": "ok"
+  },
+  "Common:DomainAlreadyAdded": {
+   "sig": "2076e597",
+   "v": "ok"
+  },
+  "Common:DowngradeScheduled": {
+   "sig": "c65f305d",
+   "v": "ok"
+  },
+  "Common:DownloadApps": {
+   "sig": "581874fa",
+   "v": "ok"
+  },
+  "Common:DownloadAs": {
+   "sig": "bc03e872",
+   "v": "ok"
+  },
+  "Common:DownloadEncryptedCopy": {
+   "sig": "c1f42831",
+   "v": "ok"
+  },
+  "Common:DownloadOriginalFormat": {
+   "sig": "c9757515",
+   "v": "ok"
+  },
+  "Common:DownloadReportBtnText": {
+   "sig": "e83a1212",
+   "v": "ok"
+  },
+  "Common:DownloadWithoutDecryption": {
+   "sig": "0651b2dd",
+   "v": "ok"
+  },
+  "Common:DropzoneFolderArea": {
+   "sig": "b398e3e7",
+   "v": "ok"
+  },
+  "Common:DropzoneFolderInput": {
+   "sig": "deb60495",
+   "v": "ok"
+  },
+  "Common:DropzoneTitleSecondary": {
+   "sig": "8a2634a9",
+   "v": "ok"
+  },
+  "Common:DueToday": {
+   "sig": "1de8c8b7",
+   "v": "ok"
+  },
+  "Common:DuplicateFolderItem": {
+   "sig": "959fdd11",
+   "v": "ok"
+  },
+  "Common:DuplicateItem": {
+   "sig": "dba37ec3",
+   "v": "ok"
+  },
+  "Common:EditExternalUserCount": {
+   "sig": "a210991a",
+   "v": "ok"
+  },
+  "Common:EditUserCount": {
+   "sig": "ed4aacf7",
+   "v": "ok"
+  },
+  "Common:EditUserStatistics": {
+   "sig": "92c06446",
+   "v": "ok"
+  },
+  "Common:EditingDescriptionPDFForm": {
+   "sig": "2c6b8aa1",
+   "v": "ok"
+  },
+  "Common:EditingDescriptionSpreadsheet": {
+   "sig": "835cd87f",
+   "v": "ok"
+  },
+  "Common:Email": {
+   "sig": "2a5b40c4",
+   "v": "ok"
+  },
+  "Common:EmailErrorMessage": {
+   "sig": "04dad448",
+   "v": "ok"
+  },
+  "Common:EmailErrorMessageUserNotFound": {
+   "sig": "22078346",
+   "v": "ok"
+  },
+  "Common:Embed": {
+   "sig": "2506c1d2",
+   "v": "ok"
+  },
+  "Common:EmbeddingBarAllowList": {
+   "sig": "fa4a7559",
+   "v": "ok"
+  },
+  "Common:EmbeddingBarDescription": {
+   "sig": "ccda0fd7",
+   "v": "ok"
+  },
+  "Common:EmptyAIAgentsAIDisabledSaasAdminDescription": {
+   "sig": "7f0f6433",
+   "v": "ok",
+   "s": "ԱԲ գործակալներ ստեղծելու և օգտագործելու համար կապեք ձեր դրամապանակը և ակտիվացրեք ԱԲ գործակալների և գործիքների ծառայությունը աշխատանքային տարածքի կարգավորումներում։ Դրանից հետո կկարողանաք աշխատել ԱԲ գործակալների հետ և համագործակցել ձեր թիմի հետ։"
+  },
+  "Common:EmptyAIDisabledContactAdminDesc": {
+   "sig": "d8b3d061",
+   "v": "ok"
+  },
+  "Common:EmptyBackupList": {
+   "sig": "316692d4",
+   "v": "ok"
+  },
+  "Common:EmptyFavoritesAgentsDescription": {
+   "sig": "e8d54c51",
+   "v": "ok"
+  },
+  "Common:EmptyFilterAIAgentsDescription": {
+   "sig": "e291e062",
+   "v": "ok"
+  },
+  "Common:EmptyFilterDescriptionText": {
+   "sig": "0e112211",
+   "v": "ok",
+   "s": "Ոչ մի ֆայլ կամ թղթապանակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ զտիչ կամ մաքրեք զտիչը՝ բոլոր ֆայլերը դիտելու համար:"
+  },
+  "Common:EmptyFilterFilesDescription": {
+   "sig": "92cb9d2a",
+   "v": "ok",
+   "s": "Ոչ մի ֆայլ կամ թղթապանակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր ֆայլերը դիտելու համար:"
+  },
+  "Common:EmptyFilterKnowledgeBasesDescription": {
+   "sig": "8b7d0648",
+   "v": "ok"
+  },
+  "Common:EmptyFilterKnowledgeFilesDescription": {
+   "sig": "c07515a6",
+   "v": "ok"
+  },
+  "Common:EmptyFilterRoomsDescription": {
+   "sig": "808d72a3",
+   "v": "ok",
+   "s": "Ոչ մի սենյակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր սենյակները դիտելու համար:"
+  },
+  "Common:EmptyFilterSkillSetsDescription": {
+   "sig": "f09f5c96",
+   "v": "ok"
+  },
+  "Common:EmptyFilterSkillsDescription": {
+   "sig": "46701613",
+   "v": "ok"
+  },
+  "Common:EmptyKnowledgeTitle": {
+   "sig": "54997968",
+   "v": "ok"
+  },
+  "Common:EmptyMyForms": {
+   "sig": "32b7dda9",
+   "v": "ok",
+   "s": "Դուք դեռ ձևեր չունեք։ Սկսելու համար ստեղծեք կամ վերբեռնեք ձև։"
+  },
+  "Common:Enable": {
+   "sig": "0605ed1c",
+   "v": "ok"
+  },
+  "Common:EnableAISearchDescription": {
+   "sig": "fd9049bb",
+   "v": "ok",
+   "s": "Օգտագործեք ԱԲ որոնման համակարգ՝ ԱԲ զրույցները ինտերնետից իրական ժամանակի տեղեկություններով հարստացնելու համար"
+  },
+  "Common:EnableAiRoomsDescription": {
+   "sig": "abbb7c46",
+   "v": "ok"
+  },
+  "Common:EnableAiRoomsTitle": {
+   "sig": "75c8eb7c",
+   "v": "ok"
+  },
+  "Common:EnableAutomaticBackup": {
+   "sig": "3420622a",
+   "v": "ok",
+   "s": "Միացնել ավտոմատ պահուստավորումը:"
+  },
+  "Common:EncryptedChangeOwnerKeyMismatch": {
+   "sig": "2200f232",
+   "v": "ok"
+  },
+  "Common:EncryptedChangeOwnerNoKeys": {
+   "sig": "c820ad2a",
+   "v": "ok"
+  },
+  "Common:EncryptedDownloadPartial": {
+   "sig": "0df35247",
+   "v": "ok"
+  },
+  "Common:EncryptedFileKeyReplaced": {
+   "sig": "61d6f14d",
+   "v": "ok"
+  },
+  "Common:EncryptedFileKeyReplacedHint": {
+   "sig": "065f3580",
+   "v": "ok"
+  },
+  "Common:EncryptedFileUnlockToOpen": {
+   "sig": "e59f072a",
+   "v": "ok"
+  },
+  "Common:EncryptedOperationFailed": {
+   "sig": "6c22c4f8",
+   "v": "ok"
+  },
+  "Common:EncryptedReencryptFailed": {
+   "sig": "16f08d9d",
+   "v": "ok"
+  },
+  "Common:EncryptedTransferBannerDescription": {
+   "sig": "a318b4f6",
+   "v": "ok"
+  },
+  "Common:EncryptedUploadShareFailed": {
+   "sig": "b43d4d05",
+   "v": "ok"
+  },
+  "Common:EncryptionDownloadFailed": {
+   "sig": "a3b1184a",
+   "v": "ok"
+  },
+  "Common:EncryptionFilePreparing": {
+   "sig": "a6847c33",
+   "v": "ok"
+  },
+  "Common:EncryptionKeysReload": {
+   "sig": "641efb77",
+   "v": "ok"
+  },
+  "Common:EncryptionKeysRequiredForPrivateRoom": {
+   "sig": "cef8c6be",
+   "v": "rejected",
+   "why": "The page label Common:Profile itself is corrected to «Պրոֆիլ», the majority term, so the current string is right."
+  },
+  "Common:EncryptionKeysRequiredForUpload": {
+   "sig": "e776f967",
+   "v": "rejected",
+   "why": "The page label Common:Profile itself is corrected to «Պրոֆիլ», the majority term, so the current string is right."
+  },
+  "Common:EncryptionLockedCopy": {
+   "sig": "65731dd3",
+   "v": "ok"
+  },
+  "Common:EncryptionLockedUpload": {
+   "sig": "25405068",
+   "v": "ok"
+  },
+  "Common:EncryptionPortalTitle": {
+   "sig": "07e8b34b",
+   "v": "ok"
+  },
+  "Common:EncryptionPrepareFailed": {
+   "sig": "38475aca",
+   "v": "ok"
+  },
+  "Common:EncryptionUnlockRequired": {
+   "sig": "840d6df0",
+   "v": "ok"
+  },
+  "Common:EncryptionUploadCancelled": {
+   "sig": "85c77f4e",
+   "v": "ok"
+  },
+  "Common:EncryptionUploadNotKept": {
+   "sig": "68988e36",
+   "v": "ok"
+  },
+  "Common:EncryptionUploadWrapFailed": {
+   "sig": "1eb458b9",
+   "v": "ok",
+   "s": "Չհաջողվեց ավարտել վերբեռնված ֆայլի կոդավորումը։ Հնարավոր է՝ այն չբացվի։ Հեռացրեք այն և կրկին վերբեռնեք։"
+  },
+  "Common:EnterEmail": {
+   "sig": "b57b9251",
+   "v": "ok"
+  },
+  "Common:Error401Text": {
+   "sig": "d7ec9ca9",
+   "v": "ok"
+  },
+  "Common:Error403Text": {
+   "sig": "6a91f386",
+   "v": "ok"
+  },
+  "Common:ErrorNotification": {
+   "sig": "1f5e70b0",
+   "v": "ok"
+  },
+  "Common:ErrorReport": {
+   "sig": "a47a3e56",
+   "v": "ok"
+  },
+  "Common:ErrorReportDescription": {
+   "sig": "acb32c97",
+   "v": "ok",
+   "s": "Բացեք ստորև ներկայացված հաշվետվությունը՝ տեսնելու, թե ինչ տվյալներ են ներառված: Սխալների հաշվետվությունները չեն պարունակում օգտատերերի անձնական տվյալներ: Որպեսզի օգնեք մեր թիմին ավելի լավ հասկանալ խնդիրը, նկարագրեք այն ազատ ձևով՝ օգտագործելով մեկնաբանությունների դաշտը:"
+  },
+  "Common:ExportResultsToDatabase": {
+   "sig": "4d217f7c",
+   "v": "ok"
+  },
+  "Common:FileCurrentlyEditedBy": {
+   "sig": "7466feb6",
+   "v": "ok"
+  },
+  "Common:FileExportDestination": {
+   "sig": "1e2c5438",
+   "v": "ok"
+  },
+  "Common:FileFormatNotAllowed": {
+   "sig": "6323ee09",
+   "v": "ok"
+  },
+  "Common:FileName": {
+   "sig": "59a20166",
+   "v": "ok"
+  },
+  "Common:FileProtectionMessage": {
+   "sig": "84b0e5f3",
+   "v": "ok"
+  },
+  "Common:FileVersionRemoved": {
+   "sig": "b3a2ead9",
+   "v": "ok"
+  },
+  "Common:FilesRejectedDueToFormat": {
+   "sig": "2e2d5a79",
+   "v": "ok"
+  },
+  "Common:FillOutTheForm": {
+   "sig": "e06459c9",
+   "v": "ok"
+  },
+  "Common:FilledOutForm": {
+   "sig": "30c65a62",
+   "v": "ok"
+  },
+  "Common:FillingDescriptionPDFForm": {
+   "sig": "0f317ee1",
+   "v": "ok"
+  },
+  "Common:FillingFormRooms": {
+   "sig": "009ec112",
+   "v": "ok"
+  },
+  "Common:Folder": {
+   "sig": "837c16a5",
+   "v": "ok"
+  },
+  "Common:FolderNotAvailable": {
+   "sig": "9b2cde68",
+   "v": "ok"
+  },
+  "Common:FolderSizeExceedsLimit": {
+   "sig": "21c1f7ea",
+   "v": "ok"
+  },
+  "Common:Folders": {
+   "sig": "bf4ad841",
+   "v": "ok"
+  },
+  "Common:FormAdminsDescription": {
+   "sig": "63bbd2fd",
+   "v": "ok",
+   "s": "Օգտատերեր, ովքեր ունեն լիարժեք մուտք՝ կառավարելու այս ձևը և դրա կարգավորումները։"
+  },
+  "Common:FormCompletelyFilled": {
+   "sig": "14058e27",
+   "v": "ok",
+   "s": "Ամբողջությամբ լրացրել է ձևը։"
+  },
+  "Common:FormEditor": {
+   "sig": "e5388ec7",
+   "v": "ok",
+   "s": "Ձևերի խմբագրիչ"
+  },
+  "Common:FormManagersDescription": {
+   "sig": "669eec11",
+   "v": "ok",
+   "s": "Օգտատերեր, ովքեր կարող են դիտել և կառավարել ձևերի ներկայացումները։"
+  },
+  "Common:FormPartiallyFilled": {
+   "sig": "b71eeb3a",
+   "v": "ok",
+   "s": "Լրացրել է ձևի մի մասը։"
+  },
+  "Common:FormSetDescription": {
+   "sig": "e3f53226",
+   "v": "ok"
+  },
+  "Common:FormStoppedNotify": {
+   "sig": "ec58cc3e",
+   "v": "ok"
+  },
+  "Common:FormTemplates": {
+   "sig": "6ab291b8",
+   "v": "ok"
+  },
+  "Common:FreeDaysLeft": {
+   "sig": "520a8c73",
+   "v": "ok"
+  },
+  "Common:FullAccessDescriptionOther": {
+   "sig": "cbdb282f",
+   "v": "ok"
+  },
+  "Common:FullAccessDescriptionPDFForm": {
+   "sig": "0bcb4163",
+   "v": "ok"
+  },
+  "Common:FullAccessDescriptionSpreadsheet": {
+   "sig": "9d95ff2f",
+   "v": "ok"
+  },
+  "Common:GeneratePassword": {
+   "sig": "12b4f64f",
+   "v": "ok"
+  },
+  "Common:GoToMyRooms": {
+   "sig": "05b87fbe",
+   "v": "ok"
+  },
+  "Common:GoToSection": {
+   "sig": "604cf64e",
+   "v": "ok"
+  },
+  "Common:GoToTariffPlan": {
+   "sig": "cdafb30c",
+   "v": "ok"
+  },
+  "Common:GracePeriodActivatedInfo": {
+   "sig": "bf3cf66a",
+   "v": "ok"
+  },
+  "Common:GracePeriodActive": {
+   "sig": "18959345",
+   "v": "ok"
+  },
+  "Common:GroupMaxAvailableRoleWarning": {
+   "sig": "f4cac248",
+   "v": "ok"
+  },
+  "Common:GuestAgentMaxAvailableRoleWarning": {
+   "sig": "9c3da9b4",
+   "v": "ok",
+   "s": "Հյուրերին չի կարելի նշանակել որպես Բովանդակության ստեղծող։\nԱյս դերը կարող են ստանալ միայն սենյակի ադմինները, գերադմինիստրատորները և օգտատերերը։"
+  },
+  "Common:HeaderDescription": {
+   "sig": "08ec600a",
+   "v": "ok"
+  },
+  "Common:HistoryRoomCreated": {
+   "sig": "6ecf2b4c",
+   "v": "ok"
+  },
+  "Common:HistorySubmittedPartDescription": {
+   "sig": "9888dffd",
+   "v": "ok",
+   "s": "Ներկայացրել է իր մասը։ Ձևն ուղարկվել է հաջորդ ստացողին։"
+  },
+  "Common:Hotkeys": {
+   "sig": "525dfdd8",
+   "v": "ok"
+  },
+  "Common:InstructionsRoomNoFolders": {
+   "sig": "3db42eb4",
+   "v": "ok"
+  },
+  "Common:IntegrationConfigureMoodleStep": {
+   "sig": "7b549066",
+   "v": "ok"
+  },
+  "Common:IntegrationInstallMoodleStep": {
+   "sig": "bb1f5180",
+   "v": "ok"
+  },
+  "Common:InterfaceTheme": {
+   "sig": "2501d1ff",
+   "v": "ok",
+   "s": "Ինտերֆեյսի թեմա"
+  },
+  "Common:InvitationToPortal": {
+   "sig": "1598191f",
+   "v": "ok"
+  },
+  "Common:InvitationToRoom": {
+   "sig": "59fb86e4",
+   "v": "ok"
+  },
+  "Common:InviteToRoomManuallyInfoMembers": {
+   "sig": "f5b6e88d",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionAgentGuest": {
+   "sig": "49204424",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionAgentMembers": {
+   "sig": "fe650184",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionFormSpaceGuest": {
+   "sig": "1eee7d84",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionRoomGuest": {
+   "sig": "2eb8c165",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionRoomMembers": {
+   "sig": "046ab692",
+   "v": "ok"
+  },
+  "Common:KeyChangedDescription": {
+   "sig": "bb88d71b",
+   "v": "ok"
+  },
+  "Common:KeyChangedLastSeen": {
+   "sig": "47f0fc2b",
+   "v": "ok"
+  },
+  "Common:KeyChangedReasonAttack": {
+   "sig": "a6cf347a",
+   "v": "ok"
+  },
+  "Common:KeyChangedTitle": {
+   "sig": "d695bf15",
+   "v": "ok"
+  },
+  "Common:KeyChangedWhyTitle": {
+   "sig": "50b392a6",
+   "v": "ok"
+  },
+  "Common:KeySetupDiscardRecovery": {
+   "sig": "fbd386d2",
+   "v": "ok"
+  },
+  "Common:KeySetupRecoveryTitle": {
+   "sig": "5f94d9a2",
+   "v": "ok"
+  },
+  "Common:KnowledgeBaseOwnerSelectorInfo": {
+   "sig": "19868f22",
+   "v": "ok"
+  },
+  "Common:KnowledgeRoomCreationNeedsVectorizationAdmin": {
+   "sig": "057a6e01",
+   "v": "ok"
+  },
+  "Common:KnowledgeRoomCreationNeedsVectorizationUser": {
+   "sig": "125e216a",
+   "v": "ok"
+  },
+  "Common:KnowledgeRoomNoFolders": {
+   "sig": "25f1a91b",
+   "v": "ok"
+  },
+  "Common:KnowledgeRoomVectorizationOffAdmin": {
+   "sig": "709fa550",
+   "v": "ok"
+  },
+  "Common:KnowledgeRoomVectorizationOffUser": {
+   "sig": "202ec082",
+   "v": "ok"
+  },
+  "Common:KnowledgeSelectIn": {
+   "sig": "9df6c742",
+   "v": "ok"
+  },
+  "Common:KnowledgeSettingsDescription": {
+   "sig": "785902b4",
+   "v": "ok"
+  },
+  "Common:KnowledgeUnavailableDescription": {
+   "sig": "aa700bf6",
+   "v": "ok",
+   "s": "Գիտելիքների բազան ներկայումս անջատված է։ Ձեր ԱԲ գործակալների համար սեմանտիկ որոնումը և փաստաթղթերի մշակումը ակտիվացնելու համար խնդրում ենք կարգավորել էմբեդինգների մատակարարը աշխատանքային տարածքի կարգավորումներում։"
+  },
+  "Common:KnowledgeUnavailableDescriptionUser": {
+   "sig": "4db67cd0",
+   "v": "ok"
+  },
+  "Common:LeaveTheAgent": {
+   "sig": "38ff3b91",
+   "v": "ok"
+  },
+  "Common:LibraryStatsSubtitle": {
+   "sig": "08f36ccb",
+   "v": "ok"
+  },
+  "Common:LibraryStatsTemplates": {
+   "sig": "04d01aad",
+   "v": "ok"
+  },
+  "Common:LibraryStatsTitle": {
+   "sig": "745e5a7a",
+   "v": "ok"
+  },
+  "Common:LibraryStep1Desc": {
+   "sig": "d44da111",
+   "v": "ok"
+  },
+  "Common:LibraryStep1DescShort": {
+   "sig": "9db2d9c6",
+   "v": "ok"
+  },
+  "Common:LibraryStep1Title": {
+   "sig": "f99fd7bf",
+   "v": "ok"
+  },
+  "Common:LibraryStep2Desc": {
+   "sig": "2d7fd2cc",
+   "v": "ok"
+  },
+  "Common:LibraryTemplateAboutText": {
+   "sig": "cc5ec4b5",
+   "v": "ok"
+  },
+  "Common:LibraryTemplateHowToText": {
+   "sig": "9e4cebfd",
+   "v": "ok"
+  },
+  "Common:LicenseExpiredRestriction": {
+   "sig": "231f313b",
+   "v": "ok"
+  },
+  "Common:LicenseExpiresOn": {
+   "sig": "acba7fcc",
+   "v": "ok"
+  },
+  "Common:LicenseGracePeriodActivatedInfo": {
+   "sig": "9f1a386c",
+   "v": "ok",
+   "s": "Արտոնյալ ժամկետը գործում է <1>{{fromDate}}-ից մինչև {{byDate}}</1> (մնացած օրերը՝ <2>{{delayDaysCount}}</2>)։ Այս ընթացքում ադմինները չեն կարող ստեղծել նոր սենյակներ կամ ավելացնել նոր օգտատերեր։ Արտոնյալ ժամկետի ավարտից հետո աշխատանքային տարածքը հասանելի չի լինի մինչև նոր լիցենզիայի ակտիվացումը։"
+  },
+  "Common:LicenseHasExpiredGracePeriodStartedOn": {
+   "sig": "244f96b1",
+   "v": "ok"
+  },
+  "Common:LightTheme": {
+   "sig": "2a9f59a0",
+   "v": "ok"
+  },
+  "Common:LimitTimeBlockFormRoomDescription": {
+   "sig": "4d478c5d",
+   "v": "ok"
+  },
+  "Common:LinkCopySuccessWithCustomFilter": {
+   "sig": "8cc2a07c",
+   "v": "ok"
+  },
+  "Common:LinkExpirationDate": {
+   "sig": "b2e0b44f",
+   "v": "ok"
+  },
+  "Common:LinkIsValid": {
+   "sig": "37701687",
+   "v": "ok"
+  },
+  "Common:LinkSettingsExpiredToastDescription": {
+   "sig": "4219f815",
+   "v": "ok"
+  },
+  "Common:LinkSettingsLimitDescription": {
+   "sig": "24acc168",
+   "v": "ok"
+  },
+  "Common:LogoDocsEditor": {
+   "sig": "bfd2f6d9",
+   "v": "ok"
+  },
+  "Common:LogoForEditors": {
+   "sig": "048c35bf",
+   "v": "ok"
+  },
+  "Common:MCPDescriptionServers": {
+   "sig": "55779afd",
+   "v": "ok",
+   "s": "Օգտագործեք ձեր ադմինիստրատորի կողմից կարգավորված {{mcpServers}}-ը՝ ԱԲ զրույցը լրացուցիչ հնարավորություններով ուժեղացնելու համար, ինչպիսիք են տվյալների դուրսբերումը, ամփոփումները և խելացի առաջարկները"
+  },
+  "Common:MakeForm": {
+   "sig": "ed44c81e",
+   "v": "ok"
+  },
+  "Common:ManageSources": {
+   "sig": "1463a430",
+   "v": "ok"
+  },
+  "Common:ManageStorageQuota": {
+   "sig": "7c1a8420",
+   "v": "ok"
+  },
+  "Common:MaxCopies": {
+   "sig": "e397b1e6",
+   "v": "ok",
+   "s": "{{copiesCount}} — պահուստային պատճենների առավելագույն քանակը"
+  },
+  "Common:MaxLengthExceeded": {
+   "sig": "1855e4c0",
+   "v": "ok"
+  },
+  "Common:MaximumNumberOfExternalLinksCreated": {
+   "sig": "7af7cbea",
+   "v": "ok"
+  },
+  "Common:MergeAndOverwrite": {
+   "sig": "c458ab75",
+   "v": "ok"
+  },
+  "Common:MigrateAgree": {
+   "sig": "b2b1a12a",
+   "v": "ok"
+  },
+  "Common:MinCurrency": {
+   "sig": "4b0e994c",
+   "v": "ok"
+  },
+  "Common:MobileEditPdfNotAvailableInfo": {
+   "sig": "5755f357",
+   "v": "ok",
+   "s": "Չաջակցվող գործողություն: Խնդրում ենք անցնել համակարգչային ռեժիմի՝ PDF ֆայլերը խմբագրելու կամ PDF ձևեր ստեղծելու համար:"
+  },
+  "Common:MobileLinux": {
+   "sig": "8549b0c1",
+   "v": "ok"
+  },
+  "Common:MoveFolderItem": {
+   "sig": "08b54ffe",
+   "v": "ok"
+  },
+  "Common:MoveItems": {
+   "sig": "f2566349",
+   "v": "ok"
+  },
+  "Common:MoveToFolderMessage": {
+   "sig": "68882dcf",
+   "v": "ok"
+  },
+  "Common:MoveToOperation": {
+   "sig": "363bec49",
+   "v": "ok"
+  },
+  "Common:MoveToTrashItem": {
+   "sig": "33c61381",
+   "v": "ok",
+   "s": "Այս տարրը կտեղափոխվի Աղբարկղ։"
+  },
+  "Common:MoveToTrashItems": {
+   "sig": "b82ca28a",
+   "v": "ok",
+   "s": "Այս {{itemCount}} տարրը կտեղափոխվի Աղբարկղ։"
+  },
+  "Common:MultiplyOverwrite": {
+   "sig": "89b72ee2",
+   "v": "ok"
+  },
+  "Common:NeedTopUpWallet": {
+   "sig": "19a5d3a6",
+   "v": "ok",
+   "s": "Ձեր դրամապանակում բավարար միջոցներ չկան։ Խնդրում ենք լիցքավորել ձեր դրամապանակը։"
+  },
+  "Common:NoAIAgentsDescription": {
+   "sig": "350ac484",
+   "v": "ok"
+  },
+  "Common:NoAIAgentsSearchDescription": {
+   "sig": "12fef2a8",
+   "v": "ok"
+  },
+  "Common:NoEncryptionKeyMarkHint": {
+   "sig": "7ede9659",
+   "v": "ok"
+  },
+  "Common:NoPaymentMethod": {
+   "sig": "091068f1",
+   "v": "ok"
+  },
+  "Common:NoSpendingActivity": {
+   "sig": "885d38bb",
+   "v": "ok"
+  },
+  "Common:NoTags": {
+   "sig": "5434d359",
+   "v": "ok"
+  },
+  "Common:NoTransactionsFilter": {
+   "sig": "7a05b437",
+   "v": "ok"
+  },
+  "Common:NotFoundLanguage": {
+   "sig": "855410ba",
+   "v": "ok"
+  },
+  "Common:NotFoundUsers": {
+   "sig": "05ac300c",
+   "v": "ok"
+  },
+  "Common:NotFoundUsersDescription": {
+   "sig": "c0054b7b",
+   "v": "ok"
+  },
+  "Common:NotIncludedInYourCurrentPlan": {
+   "sig": "cbac442c",
+   "v": "ok"
+  },
+  "Common:OAuthAiReadDescription": {
+   "sig": "50da3cc0",
+   "v": "ok"
+  },
+  "Common:OAuthAiWriteDescription": {
+   "sig": "ce646e75",
+   "v": "ok"
+  },
+  "Common:OAuthProfilesWriteDescription": {
+   "sig": "33b89e7d",
+   "v": "ok"
+  },
+  "Common:OAuthRoomsWriteDescription": {
+   "sig": "84a007bd",
+   "v": "ok"
+  },
+  "Common:Open": {
+   "sig": "5ff3e52d",
+   "v": "ok"
+  },
+  "Common:OpenAISettings": {
+   "sig": "4f1e62b4",
+   "v": "ok"
+  },
+  "Common:OrSelectFromAvailableMatches": {
+   "sig": "715320b6",
+   "v": "ok"
+  },
+  "Common:OriginalFormat": {
+   "sig": "027f2d3a",
+   "v": "ok"
+  },
+  "Common:OwnerChange": {
+   "sig": "ea08143e",
+   "v": "ok"
+  },
+  "Common:PageOfTotalPage": {
+   "sig": "2798d02f",
+   "v": "ok"
+  },
+  "Common:PaidPlanDescription": {
+   "sig": "a7a61055",
+   "v": "ok"
+  },
+  "Common:PartialPaymentNoDate": {
+   "sig": "25af3c48",
+   "v": "ok"
+  },
+  "Common:PartialPaymentWithDate": {
+   "sig": "b56ea5f0",
+   "v": "ok"
+  },
+  "Common:PassphraseTooShort": {
+   "sig": "1bdc77bf",
+   "v": "ok"
+  },
+  "Common:PasswordAccess": {
+   "sig": "e1c72ffe",
+   "v": "ok"
+  },
+  "Common:PasswordLimitSpecialSymbols": {
+   "sig": "d887a869",
+   "v": "ok"
+  },
+  "Common:PasswordProtectedRoomFolder": {
+   "sig": "ed7f9196",
+   "v": "ok"
+  },
+  "Common:PayAndUpgrade": {
+   "sig": "f293250b",
+   "v": "ok"
+  },
+  "Common:PeopleSelectorInfo": {
+   "sig": "6481dda8",
+   "v": "ok"
+  },
+  "Common:PerUserLimit": {
+   "sig": "8f2ad03b",
+   "v": "ok"
+  },
+  "Common:PerUserLimitContactsHint": {
+   "sig": "1245ac1c",
+   "v": "ok",
+   "s": "ԱԲ ծախսերն ըստ օգտատերերի և անհատական սահմանաչափերը կառավարվում են <1>Կոնտակտներ</1> բաժնում։"
+  },
+  "Common:PerUserLimitDescription": {
+   "sig": "eb509d38",
+   "v": "ok"
+  },
+  "Common:Petabyte": {
+   "sig": "5cf2d2b9",
+   "v": "ok"
+  },
+  "Common:PlanCancellationBillingPeriodNote": {
+   "sig": "5ef319c1",
+   "v": "ok"
+  },
+  "Common:PlanStorageLimit": {
+   "sig": "0bb3b589",
+   "v": "ok"
+  },
+  "Common:PlanUpgrade": {
+   "sig": "2908966c",
+   "v": "ok"
+  },
+  "Common:PlanUsersLimit": {
+   "sig": "f606696a",
+   "v": "ok"
+  },
+  "Common:PluginDisabled": {
+   "sig": "f22aacfc",
+   "v": "ok"
+  },
+  "Common:PluginEnabled": {
+   "sig": "344fbca1",
+   "v": "ok"
+  },
+  "Common:Plugins": {
+   "sig": "9d38f619",
+   "v": "ok"
+  },
+  "Common:PortalLimitDescription": {
+   "sig": "98e41770",
+   "v": "ok"
+  },
+  "Common:PortalNameLength": {
+   "sig": "b521d95c",
+   "v": "ok"
+  },
+  "Common:PortalQuotaLimitWarning": {
+   "sig": "e41104df",
+   "v": "ok"
+  },
+  "Common:PortalQuotaReached": {
+   "sig": "0bfdb2dd",
+   "v": "ok"
+  },
+  "Common:PreparationForAIFailedInfo": {
+   "sig": "9757ee05",
+   "v": "ok"
+  },
+  "Common:PreventDownloadFilesAndFolders": {
+   "sig": "86107901",
+   "v": "ok",
+   "s": "Միացրեք այս կարգավորումը՝ այս սենյակից հղումով համօգտագործվող ֆայլերի և թղթապանակների ներբեռնումն անջատելու համար"
+  },
+  "Common:PreventDownloadFolder": {
+   "sig": "ac80a21a",
+   "v": "ok"
+  },
+  "Common:PreviousPlan": {
+   "sig": "61932563",
+   "v": "ok"
+  },
+  "Common:PriceCalculation": {
+   "sig": "0d47f944",
+   "v": "ok"
+  },
+  "Common:PrivateLinkDecryptFailed": {
+   "sig": "7ac0589d",
+   "v": "ok"
+  },
+  "Common:PrivateOwnerEncryptionHint": {
+   "sig": "24e30787",
+   "v": "ok"
+  },
+  "Common:PrivateRoomDisclosureBody": {
+   "sig": "74b9610a",
+   "v": "ok",
+   "s": "Կոդավորումն ամբողջությամբ կատարվում է ձեր դիտարկիչում, ուստի ֆայլերը կարող են կարդալ միայն ձեր հրավիրած մարդիկ։ Դուք վստահում եք այն կոդին, որը տրամադրում է ձեր աշխատանքային տարածքը, ուստի կողպեք ձեր սեսիան, երբ այն չեք օգտագործում։"
+  },
+  "Common:PrivateRoomDisclosureTitle": {
+   "sig": "5e687c21",
+   "v": "ok"
+  },
+  "Common:PrivateRoomEditorNotSupported": {
+   "sig": "9e246d52",
+   "v": "ok"
+  },
+  "Common:PrivateRoomEmptyCreateFolderDescription": {
+   "sig": "27523f50",
+   "v": "ok"
+  },
+  "Common:PrivateRoomMixedDownloadNotSupported": {
+   "sig": "92ff8040",
+   "v": "ok"
+  },
+  "Common:PrivateRoomRenameNotSupported": {
+   "sig": "9e1a6fde",
+   "v": "ok",
+   "s": "Կոդավորված ֆայլերի վերանվանումը դեռ չի աջակցվում։"
+  },
+  "Common:PrivateRoomReplacedKeyBarText_one": {
+   "sig": "1f02d4d2",
+   "v": "ok"
+  },
+  "Common:PrivateRoomReplacedKeyBarText_other": {
+   "sig": "26f977f0",
+   "v": "ok"
+  },
+  "Common:PrivateRoomsSectionNote": {
+   "sig": "c53a8a51",
+   "v": "ok"
+  },
+  "Common:Profile": {
+   "sig": "4d4a2189",
+   "v": "ok"
+  },
+  "Common:Provider": {
+   "sig": "22c1e74f",
+   "v": "ok"
+  },
+  "Common:ProviderSsoSetting": {
+   "sig": "56723937",
+   "v": "ok"
+  },
+  "Common:PublicRoom": {
+   "sig": "92c42654",
+   "v": "ok"
+  },
+  "Common:QuickActionsHiddenDescription": {
+   "sig": "1a823469",
+   "v": "ok"
+  },
+  "Common:QuickSharing": {
+   "sig": "387a92a8",
+   "v": "ok"
+  },
+  "Common:QuotaExceededTooltip": {
+   "sig": "8d99e1c2",
+   "v": "ok",
+   "s": "Պահեստի քվոտան գերազանցվել է: Ազատեք տարածք կամ արդիականացրեք ձեր պլանը, ապա կրկին փորձեք:"
+  },
+  "Common:QuotaPaidUserLimitError": {
+   "sig": "73ca673b",
+   "v": "ok",
+   "s": "Վճարովի օգտատերերի սահմանաչափը սպառվել է:"
+  },
+  "Common:ReEncryptingFiles": {
+   "sig": "9b205266",
+   "v": "ok",
+   "s": "Ֆայլերի վերակոդավորում"
+  },
+  "Common:RecipientsFromTheForm": {
+   "sig": "d38ddcf4",
+   "v": "ok",
+   "s": "Ստացողներ ձևից"
+  },
+  "Common:RecoveryKitHowText": {
+   "sig": "0e860f9a",
+   "v": "ok",
+   "s": "Ցանկացած սարքում բացեք կոդավորման բանալու կարգավորումները, ընտրեք «{{action}}» և հերթականությամբ մուտքագրեք այս {{wordCount}} բառերը:"
+  },
+  "Common:RecoveryKitStorageText": {
+   "sig": "6f0c340e",
+   "v": "ok"
+  },
+  "Common:RecoveryKitSubtitle": {
+   "sig": "90d8ad08",
+   "v": "ok"
+  },
+  "Common:RecoveryKitWhatText": {
+   "sig": "5b7ff876",
+   "v": "ok"
+  },
+  "Common:RecoveryPhraseTitle": {
+   "sig": "ec8778b9",
+   "v": "ok"
+  },
+  "Common:ReloadPage": {
+   "sig": "513d8c52",
+   "v": "ok"
+  },
+  "Common:RemainingBalanceAfterPurchase": {
+   "sig": "639807ee",
+   "v": "ok"
+  },
+  "Common:RemainingPeriod": {
+   "sig": "96c21616",
+   "v": "ok"
+  },
+  "Common:Reminder": {
+   "sig": "132fc149",
+   "v": "ok"
+  },
+  "Common:RemoveTag": {
+   "sig": "1cc3e255",
+   "v": "ok"
+  },
+  "Common:RemoveUserFromEncryptedRoomWarning": {
+   "sig": "3110ef97",
+   "v": "ok"
+  },
+  "Common:Reset": {
+   "sig": "131cbca2",
+   "v": "ok"
+  },
+  "Common:ResetEncryptionKeysPartialFailure": {
+   "sig": "1f3c378a",
+   "v": "ok"
+  },
+  "Common:ResetEncryptionKeysWarning": {
+   "sig": "1dcd4525",
+   "v": "ok"
+  },
+  "Common:ResetKey": {
+   "sig": "6359fd33",
+   "v": "ok"
+  },
+  "Common:ResetSettings": {
+   "sig": "4572233d",
+   "v": "ok"
+  },
+  "Common:RestoreBackupConfirmAccessText": {
+   "sig": "3892ec31",
+   "v": "ok",
+   "s": "Եթե ձեր հաշիվը ներառված չէ պահուստային ֆայլում, դուք կկորցնեք մուտքը։ Խնդրում ենք համոզվել, որ վերականգնում եք ճիշտ պահուստային ֆայլը, քանի որ այս գործողությունը հնարավոր չէ հետարկել։"
+  },
+  "Common:RestoreBackupConfirmTitle": {
+   "sig": "aa57c4a8",
+   "v": "ok"
+  },
+  "Common:RestoreTo": {
+   "sig": "a1575cec",
+   "v": "ok"
+  },
+  "Common:RetryAfterQuotaUpgrade": {
+   "sig": "f740d57e",
+   "v": "ok"
+  },
+  "Common:RoleAIAgentContentCreatorDescription": {
+   "sig": "65500540",
+   "v": "ok",
+   "s": "Բովանդակության ստեղծողները կարող են օգտագործել զրույցը և աշխատել «Զրույցի արդյունքներ» բաժնի ֆայլերի հետ։\nՆրանք կարող են ֆայլեր վերբեռնել գիտելիքների բազա, բայց չեն կարող կառավարել օգտատերերին կամ մուտք գործել գործակալի կարգավորումներ։"
+  },
+  "Common:RoleAIAgentManagerDescription": {
+   "sig": "bc317bc4",
+   "v": "ok",
+   "s": "Գործակալի մենեջերները կարող են կառավարել նշանակված ԱԲ գործակալը, հրավիրել նոր օգտատերեր և նշանակել իրենց մակարդակից ցածր դերեր։\nՆրանք կարող են օգտագործել զրույցը, վերբեռնել գիտելիքների ֆայլեր, աշխատել «Զրույցի արդյունքներ» բաժնի հետ և կառավարել զրույցի կարգավորումները։"
+  },
+  "Common:RoleAIAgentViewerDescription": {
+   "sig": "55e64108",
+   "v": "ok",
+   "s": "Դիտողները կարող են միայն դիտել ուրիշների ստեղծած ֆայլերը «Զրույցի արդյունքներ» բաժնում։\nՆրանք մուտք չունեն զրույց կամ գիտելիքների բազա։"
+  },
+  "Common:RoleFormFiller": {
+   "sig": "bd48f1f8",
+   "v": "ok"
+  },
+  "Common:RoleFormFillerFormRoomDescription": {
+   "sig": "cdc4b836",
+   "v": "ok",
+   "s": "Ձև լրացնողները կարող են լրացնել ձևեր և դիտել միայն իրենց ավարտած/սկսած ձևերը «Ամբողջական» և «Ընթացքի մեջ» թղթապանակներում:"
+  },
+  "Common:RoleGuestDescription": {
+   "sig": "64a10ee0",
+   "v": "ok"
+  },
+  "Common:RoleNewUserDescription": {
+   "sig": "48570e66",
+   "v": "ok"
+  },
+  "Common:RolePortalAdminDescription": {
+   "sig": "46e56bfa",
+   "v": "ok",
+   "s": "Կառավարում է աշխատանքային տարածքը՝ ստեղծում և արխիվացնում է սենյակներ, հրավիրում է օգտատերեր, կարգավորում է ԱԲ գործակալներ, նշանակում է ավելի ցածր դերեր: Լիարժեք հասանելիություն {{sectionName}} բաժնին:"
+  },
+  "Common:RolePowerUserFormRoomDescription": {
+   "sig": "c959a00b",
+   "v": "ok",
+   "s": "Օգտատերերը կարող են ձևեր վերբեռնել տարածք և ունեն լիարժեք հասանելիություն «Ամբողջական» և «Ընթացքի մեջ» թղթապանակներին:"
+  },
+  "Common:RoleRoomAdminDescription": {
+   "sig": "3ad031f8",
+   "v": "ok",
+   "s": "Կառավարում է իրեն հատկացված սենյակները, հրավիրում է օգտատերեր, ստեղծում և կառավարում է ԱԲ գործակալներ, նշանակում է ավելի ցածր դերեր: Լիարժեք հասանելիություն {{sectionName}} բաժնին:"
+  },
+  "Common:RoleRoomAdminFormRoomDescription": {
+   "sig": "6489cfca",
+   "v": "ok",
+   "s": "Սենյակի ադմինիստրատորները կարող են ստեղծել և կառավարել սենյակներ, հրավիրել նոր օգտատերեր և նշանակել սենյակի ադմինիստրատորի կամ ավելի ցածր դերեր: Սենյակի ադմինիստրատորները կարող են ձևեր վերբեռնել տարածք և ունեն լիարժեք հասանելիություն «Ամբողջական» և «Ընթացքի մեջ» թղթապանակներին:",
+   "d": "'form' is the settled 'ձև', and the Complete folder is shown to users as «Ամբողջական» (its name comes from the server)."
+  },
+  "Common:RoleViewer": {
+   "sig": "8e53fa7a",
+   "v": "ok"
+  },
+  "Common:RoomChangeOwner": {
+   "sig": "3516c565",
+   "v": "ok"
+  },
+  "Common:RoomCreateNewLink": {
+   "sig": "845ab7be",
+   "v": "ok"
+  },
+  "Common:RoomGroupRemove": {
+   "sig": "f09a60b1",
+   "v": "ok"
+  },
+  "Common:RoomIndexExportLocation": {
+   "sig": "62ef357d",
+   "v": "ok"
+  },
+  "Common:RoomInfo": {
+   "sig": "c53123c3",
+   "v": "ok"
+  },
+  "Common:RoomLifeTimeSet": {
+   "sig": "8ead251b",
+   "v": "ok"
+  },
+  "Common:RoomLinkSuccessfullyCreatedAndCopied": {
+   "sig": "893d526d",
+   "v": "ok"
+  },
+  "Common:RoomMembersAvailableViaExternalLink": {
+   "sig": "9b7fb0a3",
+   "v": "ok"
+  },
+  "Common:RoomNotificationsEnabled": {
+   "sig": "77b3190f",
+   "v": "ok"
+  },
+  "Common:RoomQuotaLimitWarning": {
+   "sig": "8ba7ea2f",
+   "v": "ok",
+   "s": "Սենյակի քվոտայի սահմանաչափը շուտով կսպառվի։"
+  },
+  "Common:RoomQuotaReached": {
+   "sig": "14ae55fc",
+   "v": "ok"
+  },
+  "Common:RoomRemoveUserConfirmationText": {
+   "sig": "ae2a7745",
+   "v": "ok"
+  },
+  "Common:RoomShareLinkPassword": {
+   "sig": "c9056e86",
+   "v": "ok"
+  },
+  "Common:RoomShareLinkRestrictionActivated": {
+   "sig": "55b7f00d",
+   "v": "ok"
+  },
+  "Common:RoomSpaceQuotaExceeded": {
+   "sig": "dcba0f74",
+   "v": "ok"
+  },
+  "Common:RoomStorageLimitExceeded": {
+   "sig": "f38e2451",
+   "v": "ok"
+  },
+  "Common:RoomTags": {
+   "sig": "01886daa",
+   "v": "ok"
+  },
+  "Common:RoomUnpinned": {
+   "sig": "ba50c58e",
+   "v": "ok"
+  },
+  "Common:RoomsPinned": {
+   "sig": "cf89af1d",
+   "v": "ok"
+  },
+  "Common:RoomsUnpinned": {
+   "sig": "da17c898",
+   "v": "ok"
+  },
+  "Common:SaveHereButton": {
+   "sig": "522f629c",
+   "v": "ok"
+  },
+  "Common:SaveOrChange": {
+   "sig": "bb5b9422",
+   "v": "ok"
+  },
+  "Common:ScheduledChangeBillingPeriodNote": {
+   "sig": "2162f6ff",
+   "v": "ok"
+  },
+  "Common:SearchEmptyRoomsDescription": {
+   "sig": "af2e134d",
+   "v": "ok",
+   "s": "Ոչ մի սենյակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ զտիչ կամ մաքրեք զտիչը՝ բոլոր սենյակները դիտելու համար:"
+  },
+  "Common:SelectFolder": {
+   "sig": "50fd9b74",
+   "v": "ok"
+  },
+  "Common:SelectProvider": {
+   "sig": "2d4f0ed4",
+   "v": "ok"
+  },
+  "Common:SelectorFormRoomEmptyScreenDescription": {
+   "sig": "d46d0922",
+   "v": "ok"
+  },
+  "Common:SelectorInfoBarDescription": {
+   "sig": "2248b565",
+   "v": "ok"
+  },
+  "Common:SelectorInfoBarOfVDRDescription": {
+   "sig": "d0540ab5",
+   "v": "ok"
+  },
+  "Common:SelectorInfoBarTitle": {
+   "sig": "947b43d4",
+   "v": "ok"
+  },
+  "Common:SelectorVDREmptyScreenDescription": {
+   "sig": "aa85c932",
+   "v": "ok"
+  },
+  "Common:ServiceLimitsDescription": {
+   "sig": "ae3a5eb3",
+   "v": "ok"
+  },
+  "Common:SetAILimitDescription": {
+   "sig": "a80244e1",
+   "v": "ok"
+  },
+  "Common:SetDiskSpaceQuota": {
+   "sig": "6f767bd7",
+   "v": "ok"
+  },
+  "Common:SetPassword": {
+   "sig": "5aae10f3",
+   "v": "ok"
+  },
+  "Common:SetTemplateDescription": {
+   "sig": "06315436",
+   "v": "ok"
+  },
+  "Common:Share": {
+   "sig": "196395f3",
+   "v": "ok"
+  },
+  "Common:ShareFolder": {
+   "sig": "1325782f",
+   "v": "ok"
+  },
+  "Common:SharePermissionsEntityAccessScope": {
+   "sig": "e3fc3b4e",
+   "v": "ok"
+  },
+  "Common:ShareTheOriginalFormForFillingOut": {
+   "sig": "5c348591",
+   "v": "ok",
+   "s": "Կիսվել լրացման համար նախատեսված բնօրինակ ձևով։"
+  },
+  "Common:SharedBy": {
+   "sig": "6c59a8c1",
+   "v": "ok"
+  },
+  "Common:ShowFeedbackAndSupport": {
+   "sig": "09fb4e51",
+   "v": "ok"
+  },
+  "Common:ShowVersionHistory": {
+   "sig": "1bbab5f9",
+   "v": "ok"
+  },
+  "Common:SignInWithTwitter": {
+   "sig": "5f9991ee",
+   "v": "ok"
+  },
+  "Common:SignUpWithApple": {
+   "sig": "d137550e",
+   "v": "ok"
+  },
+  "Common:SignUpWithFacebook": {
+   "sig": "050885c8",
+   "v": "ok"
+  },
+  "Common:SignUpWithGoogle": {
+   "sig": "fbb38eae",
+   "v": "ok"
+  },
+  "Common:SignUpWithLinkedIn": {
+   "sig": "7f05f002",
+   "v": "ok"
+  },
+  "Common:SignUpWithMicrosoft": {
+   "sig": "e80e3447",
+   "v": "ok"
+  },
+  "Common:SignUpWithSso": {
+   "sig": "268c0398",
+   "v": "ok"
+  },
+  "Common:SignUpWithTwitter": {
+   "sig": "b847cab5",
+   "v": "ok"
+  },
+  "Common:SignUpWithZoom": {
+   "sig": "a0937ff4",
+   "v": "ok"
+  },
+  "Common:SingleUploadWarning": {
+   "sig": "9847d272",
+   "v": "ok"
+  },
+  "Common:SkillSetOwnerSelectorInfo": {
+   "sig": "73e78606",
+   "v": "ok"
+  },
+  "Common:SkipDescription": {
+   "sig": "970ca0fa",
+   "v": "ok"
+  },
+  "Common:SomethingWentWrong": {
+   "sig": "270f4a41",
+   "v": "ok"
+  },
+  "Common:SpaceUsersOnly": {
+   "sig": "60d4781a",
+   "v": "ok"
+  },
+  "Common:SpendRatePerUser": {
+   "sig": "f559e38b",
+   "v": "ok"
+  },
+  "Common:Spreadsheets": {
+   "sig": "9e70cc78",
+   "v": "ok"
+  },
+  "Common:StartFillingBarDescription": {
+   "sig": "3cdd7dd1",
+   "v": "ok"
+  },
+  "Common:StopFilling": {
+   "sig": "087ff2bc",
+   "v": "ok"
+  },
+  "Common:StopFillingTitle": {
+   "sig": "a3fb2b1d",
+   "v": "ok"
+  },
+  "Common:StorageAdjustment": {
+   "sig": "5bac893d",
+   "v": "ok"
+  },
+  "Common:StorageCapacityUpdated": {
+   "sig": "3daf3927",
+   "v": "ok"
+  },
+  "Common:StoragePaywallCallbackProcessingHint": {
+   "sig": "ebbb5792",
+   "v": "ok"
+  },
+  "Common:StoragePaywallCallbackStepActivate": {
+   "sig": "f43b9ca9",
+   "v": "ok"
+  },
+  "Common:StoragePaywallCallbackStepActivateAmount": {
+   "sig": "7789bd31",
+   "v": "ok"
+  },
+  "Common:StoragePaywallCallbackSuccess": {
+   "sig": "44508875",
+   "v": "ok"
+  },
+  "Common:StorageQuota": {
+   "sig": "c787a897",
+   "v": "ok"
+  },
+  "Common:StorageQuotaDisabled": {
+   "sig": "f1c74fb4",
+   "v": "ok"
+  },
+  "Common:StorageQuotaReset": {
+   "sig": "e6788869",
+   "v": "ok",
+   "s": "Պահեստի քվոտայի համար հաջողությամբ սահմանվեց լռելյայն արժեքը։"
+  },
+  "Common:StorageQuotaSet": {
+   "sig": "d20a1a7a",
+   "v": "ok"
+  },
+  "Common:SubscriptionAutoRenewedOn": {
+   "sig": "a00618db",
+   "v": "ok"
+  },
+  "Common:SubscriptionAutoRenewedWithUpdate": {
+   "sig": "9f2c5a1c",
+   "v": "ok"
+  },
+  "Common:SubscriptionWillBeAutomaticallyRenewed": {
+   "sig": "b9a7c1c8",
+   "v": "ok"
+  },
+  "Common:SuccessfullySentMessage": {
+   "sig": "f2f5ed3b",
+   "v": "ok"
+  },
+  "Common:SystemTheme": {
+   "sig": "5f1e2d4d",
+   "v": "ok"
+  },
+  "Common:SystemThemeDescription": {
+   "sig": "e315f4d4",
+   "v": "ok"
+  },
+  "Common:TariffAdminAdjustmentScheduled": {
+   "sig": "bfc4cf44",
+   "v": "ok"
+  },
+  "Common:TariffUserAdjustmentScheduled": {
+   "sig": "3511fd80",
+   "v": "ok"
+  },
+  "Common:Terabyte": {
+   "sig": "038a5e94",
+   "v": "ok"
+  },
+  "Common:TitleShowFolderActions": {
+   "sig": "e22c382f",
+   "v": "ok"
+  },
+  "Common:ToUseAddProvider": {
+   "sig": "ce9ab154",
+   "v": "ok"
+  },
+  "Common:TokensProcessedInMonth": {
+   "sig": "52708603",
+   "v": "ok"
+  },
+  "Common:TopUpAndPay": {
+   "sig": "06e058c2",
+   "v": "ok"
+  },
+  "Common:TopUpAndRenew": {
+   "sig": "6b33a20a",
+   "v": "ok"
+  },
+  "Common:TopUpAndUpgrade": {
+   "sig": "83e422bd",
+   "v": "ok",
+   "s": "Լիցքավորել և արդիականացնել"
+  },
+  "Common:TopUpAndUpgradeHint": {
+   "sig": "dc67bb2a",
+   "v": "ok"
+  },
+  "Common:TopUpCredits": {
+   "sig": "f0dd5691",
+   "v": "ok"
+  },
+  "Common:TopUpInProgress": {
+   "sig": "7f0f7bb5",
+   "v": "ok"
+  },
+  "Common:TopUpWalletStorageHint": {
+   "sig": "7c46486d",
+   "v": "ok"
+  },
+  "Common:TourAccess": {
+   "sig": "ebdf4745",
+   "v": "ok"
+  },
+  "Common:TourBilling": {
+   "sig": "0e1ebd2e",
+   "v": "ok"
+  },
+  "Common:TourCompletedFolder": {
+   "sig": "4de18db2",
+   "v": "ok",
+   "s": "Յուրաքանչյուր լրացված ֆայլի անվանումը բաղկացած է համարից, ներկայացնողի անունից և ներկայացման ամսաթվից: Օգտագործեք «ԱԲ զրույց» կոճակը հարցեր տալու կամ ներկայացումների ամփոփումներ ստանալու համար:"
+  },
+  "Common:TourCompletedFolderTitle": {
+   "sig": "5e13524f",
+   "v": "ok"
+  },
+  "Common:TourCompletedForms": {
+   "sig": "ce9ec9e3",
+   "v": "ok"
+  },
+  "Common:TourLibrary": {
+   "sig": "14a3d48c",
+   "v": "ok"
+  },
+  "Common:TourMyForms": {
+   "sig": "bb6ee57d",
+   "v": "ok"
+  },
+  "Common:TransactionHistory": {
+   "sig": "c3913d34",
+   "v": "ok"
+  },
+  "Common:TransactionSourceFolder": {
+   "sig": "aac90b91",
+   "v": "ok"
+  },
+  "Common:UnarchivedRoomsAction": {
+   "sig": "d25a69c0",
+   "v": "ok"
+  },
+  "Common:Unlinked": {
+   "sig": "63048d34",
+   "v": "ok"
+  },
+  "Common:UnlockAIDescription": {
+   "sig": "e2746daf",
+   "v": "ok"
+  },
+  "Common:UnusedEncryptionKeysDeleted": {
+   "sig": "bc46dc61",
+   "v": "ok"
+  },
+  "Common:UnusedEncryptionKeysNotice": {
+   "sig": "06337189",
+   "v": "ok"
+  },
+  "Common:UpgradeAskPurchaseQuestionsLink": {
+   "sig": "3fa37135",
+   "v": "ok"
+  },
+  "Common:UpgradeBothSolutionsInclude": {
+   "sig": "9d0505eb",
+   "v": "ok"
+  },
+  "Common:UpgradeFullFeatureSetDescription": {
+   "sig": "3384c3d9",
+   "v": "ok"
+  },
+  "Common:UpgradePlan": {
+   "sig": "6dc2266a",
+   "v": "ok",
+   "s": "Արդիականացնել պլանը"
+  },
+  "Common:UpgradeScalabilityTitle": {
+   "sig": "8720ef8c",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerHeader": {
+   "sig": "a2fea467",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerInformationPurchase": {
+   "sig": "9d48715c",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerItemLicenseHeader": {
+   "sig": "0b8d4ff7",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerItemMobileDescr": {
+   "sig": "ffe1f681",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerItemMobileHeader": {
+   "sig": "1b9f2f70",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerItemScalabilityHeader": {
+   "sig": "22153251",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerItemSupportHeader": {
+   "sig": "ecb9d887",
+   "v": "ok"
+  },
+  "Common:UploadFolder": {
+   "sig": "52bf4c66",
+   "v": "ok"
+  },
+  "Common:User": {
+   "sig": "756d628f",
+   "v": "ok"
+  },
+  "Common:UserAdjustment": {
+   "sig": "23a5a35b",
+   "v": "ok"
+  },
+  "Common:UserAgentMaxAvailableRoleWarning": {
+   "sig": "a1513243",
+   "v": "ok",
+   "s": "Հյուրերին և օգտատերերին չի կարելի նշանակել որպես Գործակալի մենեջեր։ Նշված դերի համար հարմար են միայն սենյակի ադմինիստրատորները և գերադմինիստրատորները։"
+  },
+  "Common:UserLimit": {
+   "sig": "09c0e2d9",
+   "v": "ok"
+  },
+  "Common:UserLimitDescription": {
+   "sig": "e7801eea",
+   "v": "ok"
+  },
+  "Common:UserMaxAvailableRoleWarning": {
+   "sig": "34194814",
+   "v": "ok",
+   "s": "Հյուրերին և օգտատերերին չի կարելի նշանակել որպես Սենյակի մենեջեր։ Նշված դերի համար հարմար են միայն սենյակի ադմինիստրատորները և գերադմինիստրատորները։"
+  },
+  "Common:UserQuotaLimitWarning": {
+   "sig": "e2bd0074",
+   "v": "ok"
+  },
+  "Common:UserQuotaReached": {
+   "sig": "64ba717e",
+   "v": "ok"
+  },
+  "Common:UsersAlreadyAdded": {
+   "sig": "4464d6b7",
+   "v": "ok"
+  },
+  "Common:UsersCannotBeAdded": {
+   "sig": "30644c4b",
+   "v": "ok"
+  },
+  "Common:UsersJoined": {
+   "sig": "49f51dec",
+   "v": "ok"
+  },
+  "Common:WalletRefilled": {
+   "sig": "d06813dd",
+   "v": "ok"
+  },
+  "Common:WalletTopUpCallbackErrorHint": {
+   "sig": "9e7ae169",
+   "v": "ok"
+  },
+  "Common:WalletTopUpSuccessTitle": {
+   "sig": "5da73687",
+   "v": "ok"
+  },
+  "Common:WarningCopyToFormRoom": {
+   "sig": "ca32d92f",
+   "v": "ok"
+  },
+  "Common:WelcomeFeature1": {
+   "sig": "f76f8425",
+   "v": "ok"
+  },
+  "Common:WelcomeFeature1Title": {
+   "sig": "c4539275",
+   "v": "ok"
+  },
+  "Common:WelcomeFeature3": {
+   "sig": "91abb8cb",
+   "v": "ok"
+  },
+  "Common:WelcomeFeature4": {
+   "sig": "4c87d929",
+   "v": "ok"
+  },
+  "Common:WelcomeToAIForms": {
+   "sig": "b039bd17",
+   "v": "ok"
+  },
+  "Common:WhenBalanceDropsTo": {
+   "sig": "d028f7da",
+   "v": "ok"
+  },
+  "Common:WhenBalanceGoesBellow": {
+   "sig": "3cbb2fa0",
+   "v": "ok"
+  },
+  "Common:WhiteLabelTooltip": {
+   "sig": "9973f879",
+   "v": "ok"
+  },
+  "Common:WouldYouLikeToEnableAutoTopUps": {
+   "sig": "98ac9fda",
+   "v": "ok"
+  },
+  "Common:You": {
+   "sig": "07ff04a6",
+   "v": "ok"
+  },
+  "Common:YouHaveNotAddedAnyPayment": {
+   "sig": "590c6f24",
+   "v": "ok"
+  },
+  "Common:YouHaveUnsavedChanges": {
+   "sig": "f43827a4",
+   "v": "ok"
+  },
+  "Common:YourCurrentPlan": {
+   "sig": "cad9e469",
+   "v": "ok"
+  },
+  "Common:orContinueWith": {
+   "sig": "21a1856b",
+   "v": "ok"
+  },
+  "CompletedForm:CompletedFormDescription": {
+   "sig": "e3838f91",
+   "v": "ok"
+  },
+  "CompletedForm:CompletedFormTitle": {
+   "sig": "cf0a4f15",
+   "v": "ok"
+  },
+  "CompletedForm:DescriptionForRegisteredUser": {
+   "sig": "ed4a970e",
+   "v": "ok",
+   "s": "Ձեր կողմից ներկայացված PDF ձևը հասանելի է ձեզ «Ամբողջական» թղթապանակում:",
+   "d": "The folder name is left in English with a glued gloss; the folder is shown to users as «Ամբողջական» (its name comes from the server)."
+  },
+  "CompletedForm:FillOutForm": {
+   "sig": "cd9ab6e5",
+   "v": "ok"
+  },
+  "CompletedForm:FormCompletedSuccessfully": {
+   "sig": "ade2fad0",
+   "v": "ok"
+  },
+  "CompletedForm:FormFinalized": {
+   "sig": "a8bcea7f",
+   "v": "ok"
+  },
+  "CompletedForm:FormSectionCompleted": {
+   "sig": "d58fa5b9",
+   "v": "ok"
+  },
+  "CompletedForm:FormVDRConfirmationOfStartTitle": {
+   "sig": "31436365",
+   "v": "ok"
+  },
+  "CompletedForm:FormVDRFinalizedDescription": {
+   "sig": "bc3bea08",
+   "v": "ok"
+  },
+  "CompletedForm:FormVDRNextRecepientDescription": {
+   "sig": "f6df30ff",
+   "v": "ok"
+  },
+  "CompletedForm:FormVDRSectionCompletedDescription": {
+   "sig": "2a734c67",
+   "v": "ok"
+  },
+  "CompletedForm:FormVDRYouFirstRecepientDescription": {
+   "sig": "83c1da6e",
+   "v": "ok",
+   "s": "Ձեզ հանձնարարվել է լրացնել ձևը որպես առաջին ստացող։ Ձեր էլ. փոստին ուղարկվել է ծանուցում։ Կարող եք սկսել լրացնել այն հիմա կամ պատճենել լրացման հղումը և վերադառնալ ավելի ուշ։"
+  },
+  "CompletedForm:LinkToFillOutForm": {
+   "sig": "f40cc9f7",
+   "v": "ok"
+  },
+  "CompletedForm:LinkToForm": {
+   "sig": "b8864572",
+   "v": "ok"
+  },
+  "CompletedForm:LinkToViewOnlyForm": {
+   "sig": "eab91650",
+   "v": "ok"
+  },
+  "Confirm:ConnectAppDescription": {
+   "sig": "8b122728",
+   "v": "ok"
+  },
+  "Confirm:DeleteProfileConfirmation": {
+   "sig": "4dab5fb9",
+   "v": "ok"
+  },
+  "Confirm:DeleteProfileConfirmationInfo": {
+   "sig": "92534617",
+   "v": "ok"
+  },
+  "Confirm:DeleteProfileSuccessMessage": {
+   "sig": "37c8a2cd",
+   "v": "ok"
+  },
+  "Confirm:EnterAppCodeDescription": {
+   "sig": "139a7b54",
+   "v": "ok"
+  },
+  "Confirm:EnterAppCodeTitle": {
+   "sig": "50adbb08",
+   "v": "ok"
+  },
+  "Confirm:PassworResetTitle": {
+   "sig": "ac3bec47",
+   "v": "ok"
+  },
+  "Confirm:PhoneSubtitle": {
+   "sig": "bc35299d",
+   "v": "ok"
+  },
+  "Confirm:Reactivate": {
+   "sig": "a3065999",
+   "v": "ok"
+  },
+  "Confirm:SignUp": {
+   "sig": "f235f593",
+   "v": "ok"
+  },
+  "Confirm:SuccessDeactivate": {
+   "sig": "5a5280f0",
+   "v": "ok"
+  },
+  "Confirm:SuccessReactivate": {
+   "sig": "db0d458e",
+   "v": "ok"
+  },
+  "Confirm:SuccessRemoved": {
+   "sig": "72a39580",
+   "v": "ok"
+  },
+  "Confirm:TfaTitle": {
+   "sig": "2a786aa0",
+   "v": "ok"
+  },
+  "Confirm:VerifyConnection": {
+   "sig": "674326c4",
+   "v": "ok"
+  },
+  "Confirm:VerifyConnectionDescription": {
+   "sig": "3ab32eb6",
+   "v": "ok"
+  },
+  "Consent:ConsentDescription": {
+   "sig": "7643e9fb",
+   "v": "ok"
+  },
+  "Consent:ConsentSubHeader": {
+   "sig": "fe39641d",
+   "v": "ok"
+  },
+  "Consent:DenyButton": {
+   "sig": "3e726d99",
+   "v": "ok"
+  },
+  "Consent:NotYou": {
+   "sig": "08bd8f46",
+   "v": "ok"
+  },
+  "ConvertDialog:ConvertedFileDestination": {
+   "sig": "77794b12",
+   "v": "ok",
+   "s": "Ֆայլի պատճենը կստեղծվի <strong>{{folderTitle}}</strong> թղթապանակում:"
+  },
+  "ConvertDialog:FileUploadTitle": {
+   "sig": "e4e2ed62",
+   "v": "ok"
+  },
+  "ConvertDialog:InfoCreateFileIn": {
+   "sig": "d95d954b",
+   "v": "ok"
+  },
+  "ConvertPasswordDialog:ConversionPasswordMasterFormCaption": {
+   "sig": "31b86d8a",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:AddWatermarksToDocumentsDescription": {
+   "sig": "478938b6",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:AutomaticIndexingDescription": {
+   "sig": "017b18e7",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:CreateRoomConfirmation": {
+   "sig": "3ddd6d50",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:Diagonal": {
+   "sig": "5f822a4d",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:DisableRoomQuota": {
+   "sig": "2979c66e",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:DisableRoomQuotaFormSpace": {
+   "sig": "bbb2a186",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:FileLifetime": {
+   "sig": "2f50bd48",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:FileLifetimeDescription": {
+   "sig": "ece948a6",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:NeedMoreIntegrations": {
+   "sig": "e0952cb1",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:NeedMoreIntegrationsDescription": {
+   "sig": "f328398c",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:Position": {
+   "sig": "43e27155",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:PublicRoomSystemFoldersDescription": {
+   "sig": "85a2d125",
+   "v": "ok",
+   "s": "Համակարգի թղթապանակները պահում են ձևերի պատճենները լրացման տարբեր փուլերում: Լրացվող ձևերը պահվում են «Ընթացքի մեջ» թղթապանակում, իսկ լրացված ձևերը պահվում են «Ամբողջական» թղթապանակում:",
+   "d": "'folder' is the settled 'թղթապանակ' and 'form' is 'ձև'; the Complete folder is shown to users as «Ամբողջական» (its name comes from the server)."
+  },
+  "CreateEditRoomDialog:StorageDescription": {
+   "sig": "a6e05dec",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:StorageDescriptionAgent": {
+   "sig": "15b7c8f0",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:StorageDescriptionFormSpace": {
+   "sig": "7f5def12",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:StorageDescriptionKnowledgeBase": {
+   "sig": "fe216da5",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:StorageDescriptionSkillSet": {
+   "sig": "9df0ef8f",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert": {
+   "sig": "1fe2e838",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription": {
+   "sig": "00af1237",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:ThirdPartyStorageRoomAdminNoStorageAlert": {
+   "sig": "58691818",
+   "v": "ok",
+   "s": "Երրորդ կողմի պահեստ միացնելու համար անհրաժեշտ է ավելացնել համապատասխան ծառայությունը աշխատանքային տարածքի կարգավորումների «Ինտեգրացիա» բաժնում։ Դիմեք սեփականատիրոջը կամ գերադմինիստրատորին՝ ինտեգրումը միացնելու համար։"
+  },
+  "CreateEditRoomDialog:UserEmail": {
+   "sig": "63fdfd3a",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:UserName": {
+   "sig": "fc8f33dc",
+   "v": "ok"
+  },
+  "DashboardTour:DashboardDevTools": {
+   "sig": "53491b2a",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:ReassigningDataToAnother": {
+   "sig": "8ec51181",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:ReassigningDataToItself": {
+   "sig": "e52fda2a",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:RoomsOnlyReassignment": {
+   "sig": "8b78f0f3",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:UserToWhomTheDataWillBeTransferred": {
+   "sig": "c955fb13",
+   "v": "ok"
+  },
+  "DeepLink:StayInBrowser": {
+   "sig": "f23c77a3",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteFilesAndFoldersForever": {
+   "sig": "d9e033f8",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteGroupTitle": {
+   "sig": "422b51bf",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteItemsSharedNote": {
+   "sig": "da0a78e2",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteTemplate": {
+   "sig": "f59059f4",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteTemplateWarning": {
+   "sig": "d5b087a2",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteTemplates": {
+   "sig": "27bad8b9",
+   "v": "ok"
+  },
+  "DeleteDialog:FilePermanentlyDeleted": {
+   "sig": "eed9cdee",
+   "v": "ok"
+  },
+  "DeleteDialog:FilesPermanentlyDeleted": {
+   "sig": "bac8d793",
+   "v": "ok"
+  },
+  "DeleteDialog:FolderPermanentlyDeleted": {
+   "sig": "18e67b00",
+   "v": "ok"
+  },
+  "DeleteDialog:FoldersPermanentlyDeleted": {
+   "sig": "1f2f0c48",
+   "v": "ok"
+  },
+  "DeleteDialog:ItemsPermanentlyDeleted": {
+   "sig": "a6d2ec34",
+   "v": "ok"
+  },
+  "DeleteDialog:MoveFilesAndFoldersToTrash": {
+   "sig": "00354f97",
+   "v": "ok"
+  },
+  "DeleteDialog:MoveFoldersToTrash": {
+   "sig": "013c0aa0",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:ActionCannotBeUndoneUsers": {
+   "sig": "2f9b8fba",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:DeletePersonalDataApplicable": {
+   "sig": "90e16f1a",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:DeleteReassignDescriptionUser": {
+   "sig": "bb055c37",
+   "v": "ok",
+   "s": "{{warningMessageMyDocuments}} Բոլոր համօգտագործվող ֆայլերը և այս կոնտակտի կողմից ստեղծված սենյակները ավտոմատ կերպով կվերաբաշխվեն ջնջման գործողությունն իրականացնող ադմինիստրատորին՝ <1>{{userPerformedDeletion}} ({{userYou}})</1>: Վերաբաշխեք տվյալները ձեռքով՝ վերաբաշխման համար մեկ այլ օգտատեր ընտրելու համար։"
+  },
+  "DeleteProfileEverDialog:DeleteUser": {
+   "sig": "60dd708a",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:DeleteUserMessage": {
+   "sig": "c78436cd",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:PersonalDataDeletionInfo": {
+   "sig": "f17ba905",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:ReassignDataToAnotherUser": {
+   "sig": "877ef2ce",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:SuccessfullyDeleteUserInfoMessage": {
+   "sig": "c9ec7efb",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:ToBeAbleToReassignData": {
+   "sig": "bf079ca3",
+   "v": "ok"
+  },
+  "DeleteSelfProfileDialog:DeleteOwnerRestrictionText": {
+   "sig": "abdc90ef",
+   "v": "ok"
+  },
+  "DeleteSelfProfileDialog:DeleteProfileInfo": {
+   "sig": "f8fd252f",
+   "v": "ok"
+  },
+  "DocsConnect:AnonymousYesHint": {
+   "sig": "75ea79cf",
+   "v": "ok"
+  },
+  "DocsConnect:CardDescription": {
+   "sig": "d2bed503",
+   "v": "ok",
+   "s": "Ներկառուցեք {{productName}}-ը՝ փաստաթղթերի, աղյուսակների, ներկայացումների, ձևերի և PDF-ների առցանց խմբագրման շարժիչը, ձեր սեփական ենթակառուցվածքում: Ստեղծեք ամպային օրինակներ, միացրեք իրական ժամանակի համատեղ խմբագրումը ձեր օգտատերերի համար և մասշտաբավորեք ձեր ծառայությունը ճկուն բաժանորդագրությամբ:"
+  },
+  "DocsConnect:ChipCloudHosted": {
+   "sig": "387f2f2a",
+   "v": "ok"
+  },
+  "DocsConnect:ChipPlugins": {
+   "sig": "bdac3991",
+   "v": "ok"
+  },
+  "DocsConnect:ChipWhiteLabel": {
+   "sig": "2135c90d",
+   "v": "ok"
+  },
+  "DocsConnect:DevPackUserReductionTooltip": {
+   "sig": "a6ae5ab4",
+   "v": "ok"
+  },
+  "DocsConnect:Editors": {
+   "sig": "659a52a0",
+   "v": "ok"
+  },
+  "DocsConnect:EditorsSubtitleStat": {
+   "sig": "54d8c9b9",
+   "v": "ok"
+  },
+  "DocsConnect:FourEditorsDescription": {
+   "sig": "1b41c924",
+   "v": "ok"
+  },
+  "DocsConnect:PromoDescription": {
+   "sig": "811cf960",
+   "v": "ok"
+  },
+  "DocsConnect:RealtimeCollaborationDescription": {
+   "sig": "e3b344d9",
+   "v": "ok"
+  },
+  "DocsConnect:ResetAccessRulesTitle": {
+   "sig": "d1e93530",
+   "v": "ok"
+  },
+  "DocsConnect:ResetAccessRulesWarning": {
+   "sig": "d3b85832",
+   "v": "ok"
+  },
+  "DocsConnect:SubscriptionCanceledDescription": {
+   "sig": "b77df89c",
+   "v": "ok"
+  },
+  "DocsConnect:TopUpAndBuy": {
+   "sig": "31b08cd5",
+   "v": "ok"
+  },
+  "DocsConnect:TopUpHint": {
+   "sig": "ed68ad50",
+   "v": "ok"
+  },
+  "DocsConnect:TotalDueTodayTooltip": {
+   "sig": "65f3ddc7",
+   "v": "ok"
+  },
+  "DocsConnect:TrialAvailable": {
+   "sig": "3fd27fdc",
+   "v": "ok"
+  },
+  "DocsConnect:UserAdjustmentLabel": {
+   "sig": "ca6117fa",
+   "v": "ok"
+  },
+  "Editor:SelectFilesType": {
+   "sig": "1e383a34",
+   "v": "ok"
+  },
+  "EmptyView:CreateDocumentDescription": {
+   "sig": "f86e165a",
+   "v": "ok"
+  },
+  "EmptyView:CreateFormDescription": {
+   "sig": "c8d1c0a7",
+   "v": "ok"
+  },
+  "EmptyView:EmptyGroupAddedUserOptionDescription": {
+   "sig": "38380720",
+   "v": "ok"
+  },
+  "EmptyView:EmptyRootFormsDescription": {
+   "sig": "df740ea5",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBasesNeedVectorizationAdmin": {
+   "sig": "b4c64fab",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBasesNeedVectorizationUser": {
+   "sig": "d8874724",
+   "v": "ok"
+  },
+  "EmptyView:MigrationDataDescription": {
+   "sig": "36c3fd02",
+   "v": "ok"
+  },
+  "EmptyView:SendInvitationLetter": {
+   "sig": "31189127",
+   "v": "ok"
+  },
+  "EmptyView:SharePublicRoomOptionDescription": {
+   "sig": "9f1ab049",
+   "v": "ok"
+  },
+  "EmptyView:TemplateAccessDescription": {
+   "sig": "eba948d6",
+   "v": "ok",
+   "s": "Վերահսկեք, թե ով կարող է օգտագործել այս կաղապարը"
+  },
+  "EmptyView:UploadFromPortalTitle": {
+   "sig": "a2f2444c",
+   "v": "ok"
+  },
+  "Files:AccessToTemplate": {
+   "sig": "1fecc889",
+   "v": "ok"
+  },
+  "Files:AddUsersOrGroupsDescription": {
+   "sig": "80ce6c9e",
+   "v": "ok"
+  },
+  "Files:AddUsersOrGroupsInfoGroups": {
+   "sig": "3dffcc5e",
+   "v": "ok",
+   "s": "Միայն ընտրված խմբերի <1>գերադմինիստրատորները</1> և <1>սենյակի ադմինները</1> կկարողանան ստեղծել սենյակներ այս կաղապարով։"
+  },
+  "Files:ClientSearchPartialResults": {
+   "sig": "9e8a3855",
+   "v": "ok"
+  },
+  "Files:CreateNewLink": {
+   "sig": "e6ff0eca",
+   "v": "ok"
+  },
+  "Files:DeletingPermanently": {
+   "sig": "1f616fcc",
+   "v": "ok"
+  },
+  "Files:DeletingVersion": {
+   "sig": "daa8e9a2",
+   "v": "ok"
+  },
+  "Files:EmptyFormFolderProgressHeaderText": {
+   "sig": "4bfef6de",
+   "v": "ok"
+  },
+  "Files:EmptyFormSubFolderDoneDescriptionText": {
+   "sig": "367a60b8",
+   "v": "ok",
+   "s": "Այստեղ դուք կգտնեք ձևեր, որոնք ամբողջությամբ լրացվել են այլ օգտատերերի կողմից։"
+  },
+  "Files:EmptyFormSubFolderHeaderText": {
+   "sig": "0923aca6",
+   "v": "ok"
+  },
+  "Files:EmptyFormSubFolderProgressDescriptionText": {
+   "sig": "25eafb47",
+   "v": "ok",
+   "s": "Այստեղ դուք կգտնեք ընթացքի մեջ գտնվող ձևեր, այսինքն՝ ձևեր, որոնք օգտատերերը սկսել են լրացնել, բայց չեն ավարտել։"
+  },
+  "Files:ErrorChangeIndex": {
+   "sig": "b9e5bb39",
+   "v": "ok"
+  },
+  "Files:ErrorCopyItem": {
+   "sig": "a41c5268",
+   "v": "ok"
+  },
+  "Files:ErrorCopyItems": {
+   "sig": "9e500ba3",
+   "v": "ok"
+  },
+  "Files:ErrorDuplicateItem": {
+   "sig": "238d3718",
+   "v": "ok"
+  },
+  "Files:ErrorMoveItem": {
+   "sig": "d8b56de4",
+   "v": "ok"
+  },
+  "Files:ErrorMoveItems": {
+   "sig": "3dfcc866",
+   "v": "ok"
+  },
+  "Files:ExitWithoutSavingDescription": {
+   "sig": "d7c0c6ca",
+   "v": "ok"
+  },
+  "Files:ExportRoomIndex": {
+   "sig": "49bd05cf",
+   "v": "ok"
+  },
+  "Files:ExportingIndex": {
+   "sig": "38b7ad70",
+   "v": "ok"
+  },
+  "Files:FileRenamed": {
+   "sig": "a6f3a00d",
+   "v": "ok"
+  },
+  "Files:FilesMovedToTrashNotice": {
+   "sig": "662aa763",
+   "v": "ok"
+  },
+  "Files:FinalizeVersion": {
+   "sig": "33d69aa3",
+   "v": "ok"
+  },
+  "Files:FolderRenamed": {
+   "sig": "d4f13731",
+   "v": "ok",
+   "s": "'{{folderTitle}}' թղթապանակը վերանվանվել է '{{newFoldedTitle}}'"
+  },
+  "Files:FolderSuccessfullyCreated": {
+   "sig": "dd2b5954",
+   "v": "ok"
+  },
+  "Files:KnowledgeBaseFromRoomProtectedNotice": {
+   "sig": "0c24a523",
+   "v": "ok"
+  },
+  "Files:LeaveRoomFormFillingWarning": {
+   "sig": "644c0387",
+   "v": "ok",
+   "s": "Դուք ներկայումս այս տարածքում նշանակված եք ձևերի լրացման համար։ Հեռանալը կկասեցնի այդ ձևերի գործընթացը ձեր փուլում։ Դուք կարող եք նորից միանալ միայն սենյակի ադմինիստրատորի նոր հրավերի միջոցով։"
+  },
+  "Files:LifetimeDialogDescription": {
+   "sig": "6c96eca3",
+   "v": "ok"
+  },
+  "Files:LifetimeDialogDescriptionHeader": {
+   "sig": "89beced8",
+   "v": "ok"
+  },
+  "Files:LinkForPortalUsers": {
+   "sig": "3c04f09d",
+   "v": "ok"
+  },
+  "Files:LinkSuccessfullyCreatedAndCopied": {
+   "sig": "bfde8b68",
+   "v": "ok"
+  },
+  "Files:MarkingRead": {
+   "sig": "52e3ba5d",
+   "v": "ok"
+  },
+  "Files:MeAndMembers": {
+   "sig": "a1ae8364",
+   "v": "ok"
+  },
+  "Files:MoveToPublicRoomTitle": {
+   "sig": "e2b69b7a",
+   "v": "ok"
+  },
+  "Files:MovingToTrash": {
+   "sig": "e5410f0f",
+   "v": "ok"
+  },
+  "Files:NoAccessSectionTitle": {
+   "sig": "c1c37257",
+   "v": "ok"
+  },
+  "Files:OtherProcesses": {
+   "sig": "6aa85b81",
+   "v": "ok"
+  },
+  "Files:PersonalContentRemovalNotice": {
+   "sig": "5814addc",
+   "v": "ok"
+  },
+  "Files:PersonalFolderErasureWarning": {
+   "sig": "e7529af0",
+   "v": "ok"
+  },
+  "Files:RemovedFromRecent": {
+   "sig": "2fe93e2c",
+   "v": "ok"
+  },
+  "Files:ReorderIndex": {
+   "sig": "7d6a63c3",
+   "v": "ok"
+  },
+  "Files:RoomAvailableViaExternalLink": {
+   "sig": "86ee2191",
+   "v": "ok"
+  },
+  "Files:RoomEmptyContainerDescription": {
+   "sig": "f5eebe92",
+   "v": "ok"
+  },
+  "Files:RoomTemplateDescription": {
+   "sig": "07431c38",
+   "v": "ok"
+  },
+  "Files:SaveAsTemplate": {
+   "sig": "09eb6705",
+   "v": "ok"
+  },
+  "Files:ScheduledTrashMove": {
+   "sig": "ca5decd4",
+   "v": "ok"
+  },
+  "Files:SearchInOpenFolder": {
+   "sig": "0dfee8d2",
+   "v": "ok"
+  },
+  "Files:ShareRoom": {
+   "sig": "c48c6ba2",
+   "v": "ok"
+  },
+  "Files:ShareSpace": {
+   "sig": "c3eaf42a",
+   "v": "ok"
+  },
+  "Files:SyncWithDatabasePending": {
+   "sig": "56b36a94",
+   "v": "ok",
+   "s": "{{count}} աղյուսակ կստեղծվի ձևի առաջին ուղարկումից հետո"
+  },
+  "Files:SyncWithDatabaseStatus": {
+   "sig": "661bd44f",
+   "v": "ok"
+  },
+  "Files:SyncWithDatabaseSuccess": {
+   "sig": "273dad42",
+   "v": "ok"
+  },
+  "Files:TemplateAvailable": {
+   "sig": "66617a81",
+   "v": "ok"
+  },
+  "Files:TemplateOwner": {
+   "sig": "44d45a57",
+   "v": "ok"
+  },
+  "Files:TemplateRemoved": {
+   "sig": "c59f137d",
+   "v": "ok"
+  },
+  "Files:TemplateRoomCreated": {
+   "sig": "cc1f8609",
+   "v": "ok"
+  },
+  "Files:TooltipElementsCopyMessage": {
+   "sig": "849490c3",
+   "v": "ok"
+  },
+  "Files:TooltipElementsMoveMessage": {
+   "sig": "38ac041e",
+   "v": "ok"
+  },
+  "Files:VersionHistory": {
+   "sig": "437d165c",
+   "v": "ok"
+  },
+  "Files:WarningCopyToFormRoomServal": {
+   "sig": "62ba7381",
+   "v": "ok",
+   "s": "Մի քանի ֆայլի պատճենումը Ձևերի լրացման տարածք չի աջակցվում։ Մեկ անգամից պատճենեք միայն մեկ {{ organizationName }} PDF ձև։"
+  },
+  "Files:WarningMoveToFormRoom": {
+   "sig": "fa864eed",
+   "v": "ok"
+  },
+  "Files:WarningMoveToFormRoomServal": {
+   "sig": "5ebb2318",
+   "v": "ok",
+   "s": "Մի քանի ֆայլ տեղափոխելը Ձևերի լրացման տարածք չի աջակցվում։ Մեկ անգամից տեղափոխեք միայն մեկ {{ organizationName }} PDF ձև։"
+  },
+  "Files:WillBeDeletedPermanently": {
+   "sig": "c112b25a",
+   "v": "ok"
+  },
+  "Files:YourUserTypeHasChanged": {
+   "sig": "630e45bf",
+   "v": "ok"
+  },
+  "FilesTour:TourBringFiles": {
+   "sig": "ba8adae5",
+   "v": "ok",
+   "s": "«Նոր» ընտրացանկից ընտրեք «Վերբեռնել ֆայլեր» կամ «Վերբեռնել թղթապանակը», կամ քաշեք և գցեք ֆայլերը ֆայլերի ցանկի մեջ։"
+  },
+  "FilesTour:TourView": {
+   "sig": "80fc14ca",
+   "v": "ok"
+  },
+  "FormGallery:ErrorViewHeader": {
+   "sig": "b010aa1c",
+   "v": "ok"
+  },
+  "FormGallery:OnlyPdfFormTemplates": {
+   "sig": "23335400",
+   "v": "ok",
+   "s": "Այստեղ կարող են օգտագործվել միայն PDF ձևանմուշներ"
+  },
+  "FormsTour:FormsBlank": {
+   "sig": "a7cdf44d",
+   "v": "ok"
+  },
+  "GroupingRooms:DisablingRoomGroups": {
+   "sig": "62058fe6",
+   "v": "ok"
+  },
+  "GroupingRooms:DisablingRoomGroupsDescription": {
+   "sig": "2c199a1a",
+   "v": "ok",
+   "s": "Խմբերը կպահվեն, բայց կթաքցվեն։ Կրկին միացնել կարող եք «Պրոֆիլ» > «Ֆայլերի կառավարում» բաժնում։",
+   "d": "Two words are fused into a broken one ('կպահվենայց'), and the second sentence says 'restore' instead of 're-enable'."
+  },
+  "GroupingRooms:EditRoomGroups": {
+   "sig": "8bf286f4",
+   "v": "ok"
+  },
+  "GroupingRooms:ManageGroups": {
+   "sig": "846ab349",
+   "v": "ok"
+  },
+  "GroupingRooms:RemoveGroupConfirmation": {
+   "sig": "a2a6576b",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomAddedToGroup": {
+   "sig": "415aeabf",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomGrouping": {
+   "sig": "0d713fd6",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomGroupingDisabled": {
+   "sig": "58c80aa1",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomGroupingEnabled": {
+   "sig": "8b69f9a3",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysActions": {
+   "sig": "010a6fc9",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysCopySelected": {
+   "sig": "254a0867",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysCreateFolder": {
+   "sig": "c0754e79",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysCutSelected": {
+   "sig": "6a0296b5",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysExtendSelectionDown": {
+   "sig": "24f77ec7",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysExtendSelectionLeft": {
+   "sig": "4752ea5e",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysExtendSelectionRight": {
+   "sig": "6910bf87",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysExtendSelectionUp": {
+   "sig": "c69fa592",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysGoToParentFolder": {
+   "sig": "3b08417a",
+   "v": "ok",
+   "s": "Անցնել մեկ մակարդակ վեր գտնվող թղթապանակ"
+  },
+  "HotkeysPanel:HotkeysMove": {
+   "sig": "6d6cab37",
+   "v": "ok",
+   "s": "Անցում տարրերի միջև"
+  },
+  "HotkeysPanel:HotkeysMoveDown": {
+   "sig": "e97fbd36",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysMoveLeft": {
+   "sig": "90910823",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysMoveRight": {
+   "sig": "4e624d59",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysMoveUp": {
+   "sig": "4771cdba",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysPasteSelected": {
+   "sig": "8b673e16",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysSelectAll": {
+   "sig": "257c61d1",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysSelectRight": {
+   "sig": "6113e962",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysSelectUp": {
+   "sig": "473a278f",
+   "v": "ok",
+   "s": "Ընտրել հաջորդ միավորը վերևում"
+  },
+  "InfoPanel:AndMoreLabel": {
+   "sig": "1fb11392",
+   "v": "ok"
+  },
+  "InfoPanel:FeedLocationRoomLabel": {
+   "sig": "b5f3ee10",
+   "v": "ok"
+  },
+  "InfoPanel:FeedLocationSectionLabel": {
+   "sig": "da770418",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAINotConnectedDescription": {
+   "sig": "14e4e16b",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAIProviderNotConnected": {
+   "sig": "d344f068",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin": {
+   "sig": "65bc7a28",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAIReadyDescriptionFile": {
+   "sig": "5c2b222a",
+   "v": "ok",
+   "s": "Խնդրեք ԱԲ-ին ուսումնասիրել այս ձևի պատասխանները, ստեղծել վերլուծություններ և վիզուալիզացնել տվյալները։"
+  },
+  "InfoPanel:FormRoomAIReadyDescriptionFolder": {
+   "sig": "ac090183",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAIReadyDescriptionRoom": {
+   "sig": "6ff015f0",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomCollectionConnectedDescriptionRoom": {
+   "sig": "f573e1ee",
+   "v": "ok",
+   "s": "Ձևի պատասխաններն ավտոմատ կերպով պահպանվում են «Ամբողջական» թղթապանակում որպես աղյուսակ։"
+  },
+  "InfoPanel:FormRoomCollectionNotConnectedDescription": {
+   "sig": "ad105677",
+   "v": "ok",
+   "s": "Տվյալների հավաքումը կարգավորված չէ։ Կարգավորեք այս գործառույթը տարածքի կարգավորումներում՝ ձևի պատասխաններն ավտոմատ կերպով որպես աղյուսակ պահելու համար։"
+  },
+  "InfoPanel:FormRoomConnectDatabase": {
+   "sig": "19042416",
+   "v": "ok",
+   "s": "Ձևի տվյալները «Ask AI»-ի միջոցով վերլուծելու, գծապատկերներ ստեղծելու և օգտակար տեղեկություններ բացահայտելու համար «Ինտեգրացիա» բաժնում միացրեք տվյալների բազա։",
+   "d": "'Uncover insights' became 'discover notions', and the section name must match the settings section 'Ինտեգրացիա'."
+  },
+  "InfoPanel:FormRoomConnectDatabaseAskAdmin": {
+   "sig": "a8336394",
+   "v": "ok",
+   "s": "Խնդրեք <1>գերադմինիստրատորին</1> միացնել տվյալների բազա «Ինտեգրացիա» բաժնում, որպեսզի կարողանաք վերլուծել ձևերի տվյալները «Ask AI»-ի միջոցով, ստեղծել գծապատկերներ և բացահայտել օգտակար տեղեկություններ։"
+  },
+  "InfoPanel:FormRoomGoToCompleteFolder": {
+   "sig": "d812148d",
+   "v": "ok",
+   "s": "Անցնել «Ամբողջական» թղթապանակ",
+   "d": "The folder name 'Complete' is left in English; the folder is shown to users as «Ամբողջական»."
+  },
+  "InfoPanel:FormRoomNoSubmissionsYet": {
+   "sig": "b54edbee",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomResultsFolderNote": {
+   "sig": "18c41eba",
+   "v": "ok",
+   "s": "Արդյունքների թղթապանակը կհայտնվի ձևի առաջին ուղարկումից հետո։"
+  },
+  "InfoPanel:HistoryThirdParty": {
+   "sig": "e4162f66",
+   "v": "ok"
+  },
+  "InfoPanel:LifetimeEnds": {
+   "sig": "57a0cba6",
+   "v": "ok"
+  },
+  "InfoPanel:NoRecordsFound": {
+   "sig": "fda90637",
+   "v": "ok"
+  },
+  "InfoPanel:Resolution": {
+   "sig": "04d8f9e2",
+   "v": "ok"
+  },
+  "InfoPanel:RoomsEmptyScreenTent": {
+   "sig": "e9376b47",
+   "v": "ok"
+  },
+  "InfoPanel:SelectedUsers": {
+   "sig": "8c581726",
+   "v": "ok"
+  },
+  "InfoPanel:StorageType": {
+   "sig": "3a51d2cd",
+   "v": "ok"
+  },
+  "JavascriptSdk:AddWatermarks": {
+   "sig": "aa056a19",
+   "v": "ok"
+  },
+  "JavascriptSdk:AllTypesSupportedByEditor": {
+   "sig": "b69eda6e",
+   "v": "ok"
+  },
+  "JavascriptSdk:AllowedFileTypes": {
+   "sig": "016a4f59",
+   "v": "ok"
+  },
+  "JavascriptSdk:AvailableFileTypes": {
+   "sig": "8403d3b0",
+   "v": "ok"
+  },
+  "JavascriptSdk:CSPHeader": {
+   "sig": "5382877d",
+   "v": "ok"
+  },
+  "JavascriptSdk:CSPHelp": {
+   "sig": "a59b6c33",
+   "v": "ok"
+  },
+  "JavascriptSdk:CSPInputPlaceholder": {
+   "sig": "b3aa6dd7",
+   "v": "ok"
+  },
+  "JavascriptSdk:CSPUrlHelp": {
+   "sig": "42f32389",
+   "v": "ok"
+  },
+  "JavascriptSdk:CancelButtonText": {
+   "sig": "37ed4e2b",
+   "v": "ok",
+   "s": "«Չեղարկել» կոճակի տեքստը"
+  },
+  "JavascriptSdk:Chat": {
+   "sig": "abb5bafd",
+   "v": "ok"
+  },
+  "JavascriptSdk:ConnectorCustomizeStep": {
+   "sig": "a29de99e",
+   "v": "ok"
+  },
+  "JavascriptSdk:ConnectorsDescription": {
+   "sig": "62af562c",
+   "v": "ok"
+  },
+  "JavascriptSdk:DestinationFolderId": {
+   "sig": "21bccda3",
+   "v": "ok"
+  },
+  "JavascriptSdk:EditorPresetDescription": {
+   "sig": "21dac16c",
+   "v": "ok",
+   "s": "Ներկառուցեք խմբագրիչ, որը թույլ կտա օգտատերերին խմբագրել համապատասխան սենյակի ֆայլը։"
+  },
+  "JavascriptSdk:EmbedCodeSuccessfullyCopied": {
+   "sig": "532e3e43",
+   "v": "ok"
+  },
+  "JavascriptSdk:EnterCount": {
+   "sig": "0115d03c",
+   "v": "ok"
+  },
+  "JavascriptSdk:EnterHeight": {
+   "sig": "6570034c",
+   "v": "ok"
+  },
+  "JavascriptSdk:EnterPage": {
+   "sig": "5e9024bc",
+   "v": "ok"
+  },
+  "JavascriptSdk:EventLog": {
+   "sig": "8baf3f70",
+   "v": "ok"
+  },
+  "JavascriptSdk:FileSelectorDescription": {
+   "sig": "c5c413c5",
+   "v": "ok",
+   "s": "Ներկառուցեք ֆայլերի ընտրիչ, որպեսզի օգտատերերը կարողանան մուտք գործել հասանելի ֆայլերի ցանկի ցանկացած ֆայլ։"
+  },
+  "JavascriptSdk:InitializeSDK": {
+   "sig": "faa23231",
+   "v": "ok"
+  },
+  "JavascriptSdk:ItemsCount": {
+   "sig": "24a8aa50",
+   "v": "ok"
+  },
+  "JavascriptSdk:LinkSetDescription2": {
+   "sig": "3fab7860",
+   "v": "ok"
+  },
+  "JavascriptSdk:LinkSetDescription3": {
+   "sig": "c46ef7f0",
+   "v": "ok"
+  },
+  "JavascriptSdk:MaximumFileSize": {
+   "sig": "99aa4e46",
+   "v": "ok"
+  },
+  "JavascriptSdk:MaximumFolderSize": {
+   "sig": "a0b8e940",
+   "v": "ok",
+   "s": "Թղթապանակի առավելագույն չափը"
+  },
+  "JavascriptSdk:MaximumFolderSizeDescription": {
+   "sig": "094a781f",
+   "v": "ok"
+  },
+  "JavascriptSdk:MaximumFoldersSizeDescription": {
+   "sig": "73f5344f",
+   "v": "ok"
+  },
+  "JavascriptSdk:MaximumTotalUploadSize": {
+   "sig": "74e1faf4",
+   "v": "ok"
+  },
+  "JavascriptSdk:MediaViewerDescription": {
+   "sig": "846f1abc",
+   "v": "ok"
+  },
+  "JavascriptSdk:Menu": {
+   "sig": "73b08101",
+   "v": "ok"
+  },
+  "JavascriptSdk:MenuDescription": {
+   "sig": "4ee78e51",
+   "v": "ok",
+   "s": "Դուք կարող եք անջատել ձախ ընտրացանկը, եթե օգտատերերը կարիք չունեն անցնելու այլ բաժիններ։"
+  },
+  "JavascriptSdk:MultipleFiles": {
+   "sig": "368cf737",
+   "v": "ok"
+  },
+  "JavascriptSdk:MultipleFolders": {
+   "sig": "0a6f44ef",
+   "v": "ok",
+   "s": "Մի քանի թղթապանակ"
+  },
+  "JavascriptSdk:PortalDescription": {
+   "sig": "0466294e",
+   "v": "ok",
+   "s": "Ներկառուցեք ամբողջ աշխատանքային տարածքը, որպեսզի օգտատերերը կարողանան աշխատել բոլոր սենյակների, ֆայլերի և կարգավորումների հետ։"
+  },
+  "JavascriptSdk:PublicRoomPresetInfo": {
+   "sig": "d83cdc9a",
+   "v": "ok"
+  },
+  "JavascriptSdk:RightPanelCollapsed": {
+   "sig": "369b600a",
+   "v": "ok"
+  },
+  "JavascriptSdk:RoomSelectorDescription": {
+   "sig": "b0baa5b3",
+   "v": "ok",
+   "s": "Ներկառուցեք սենյակների ընտրիչ, որպեսզի օգտատերերը կարողանան մուտք գործել հասանելի սենյակների ցանկի ցանկացած սենյակ։"
+  },
+  "JavascriptSdk:Scale": {
+   "sig": "ec6afd3a",
+   "v": "ok"
+  },
+  "JavascriptSdk:SdkPackageVersionInfo": {
+   "sig": "6a0c3369",
+   "v": "ok"
+  },
+  "JavascriptSdk:SelectButtonText": {
+   "sig": "f1c06e6c",
+   "v": "ok"
+  },
+  "JavascriptSdk:SelectDestinationFolder": {
+   "sig": "054092d6",
+   "v": "ok"
+  },
+  "JavascriptSdk:SelectToPortal": {
+   "sig": "455f68f8",
+   "v": "ok"
+  },
+  "JavascriptSdk:SetItUp": {
+   "sig": "7ff7f54b",
+   "v": "ok"
+  },
+  "JavascriptSdk:Subtitle": {
+   "sig": "05396532",
+   "v": "ok"
+  },
+  "JavascriptSdk:SubtitleDescription": {
+   "sig": "5ad8112b",
+   "v": "ok"
+  },
+  "JavascriptSdk:TabPlugins": {
+   "sig": "c6a1bc7a",
+   "v": "ok",
+   "s": "«Փլագիններ» ներդիր"
+  },
+  "JavascriptSdk:TotalSizeMustBeGreater": {
+   "sig": "e77819c5",
+   "v": "ok"
+  },
+  "JavascriptSdk:UploadLimits": {
+   "sig": "e27976a6",
+   "v": "ok"
+  },
+  "JavascriptSdk:UploaderDescription": {
+   "sig": "bde871fc",
+   "v": "ok"
+  },
+  "JavascriptSdk:UploaderPresetInfo": {
+   "sig": "3abe5f9c",
+   "v": "ok"
+  },
+  "JavascriptSdk:ViewerDescription": {
+   "sig": "21d15316",
+   "v": "ok"
+  },
+  "Ldap:LdapAddCertificateToStoreConfirmation": {
+   "sig": "2df7b32d",
+   "v": "ok",
+   "s": "Ցանկանո՞ւմ եք ավելացնել այս վկայականը վկայականների պահեստում և շարունակել օգտատերերի ներմուծումը։"
+  },
+  "Ldap:LdapAdvancedSettingsTooltip": {
+   "sig": "e6bcbde6",
+   "v": "ok",
+   "s": "Ընտրեք օգտատիրոջ հատկանիշները, որոնք ցանկանում եք սինխրոնիզացնել ձեր LDAP սերվերի հետ։"
+  },
+  "Ldap:LdapAutoSyncToggleDescription": {
+   "sig": "35ba8e17",
+   "v": "ok"
+  },
+  "Ldap:LdapConnectionTypeSSLTooltip": {
+   "sig": "9cb683b6",
+   "v": "ok"
+  },
+  "Ldap:LdapConnectionTypeStartTlsTooltip": {
+   "sig": "4b2741ff",
+   "v": "ok",
+   "s": "StartTLS-ը հնարավորություն է տալիս պարզ տեքստային կապը վերածել կոդավորված (TLS կամ SSL) կապի՝ կոդավորված հաղորդակցության համար առանձին պորտ օգտագործելու փոխարեն։"
+  },
+  "Ldap:LdapConnectionTypeUnencrypted": {
+   "sig": "6d77b6c3",
+   "v": "ok"
+  },
+  "Ldap:LdapDisclaimer": {
+   "sig": "0b5c6323",
+   "v": "ok"
+  },
+  "Ldap:LdapGroupAttributeTooltip": {
+   "sig": "e4e378e5",
+   "v": "ok",
+   "s": "Մուտքագրեք խմբի օբյեկտի հատկանիշը, որը նշում է, թե որ օգտատերերին է ներառում այս խումբը։"
+  },
+  "Ldap:LdapGroupDN": {
+   "sig": "335c1b89",
+   "v": "ok"
+  },
+  "Ldap:LdapGroupDNTooltip": {
+   "sig": "f380cf52",
+   "v": "ok"
+  },
+  "Ldap:LdapGroupFilterTooltip": {
+   "sig": "90c07686",
+   "v": "ok",
+   "s": "Օգտագործեք LDAP որոնման զտիչը՝ ներմուծվող խմբերն ընտրելու համար։ Խնդրում ենք նկատի ունենալ, որ կավելացվեն միայն այս խմբերի օգտատերերը։"
+  },
+  "Ldap:LdapGroupMembershipTooltip": {
+   "sig": "dd591ad4",
+   "v": "ok",
+   "s": "Միացրեք այս տարբերակը, եթե ցանկանում եք LDAP սերվերից խմբեր ավելացնել աշխատանքային տարածքի Կոնտակտներ բաժնում։ Խնդրում ենք նկատի ունենալ, որ կավելացվեն միայն այս խմբերին պատկանող օգտատերերը։"
+  },
+  "Ldap:LdapGroupUserAttributeTooltip": {
+   "sig": "1729c0b7",
+   "v": "ok",
+   "s": "Մուտքագրեք օգտատիրոջ օբյեկտի հատկանիշը, որն օգտագործվում է որոշելու համար, թե արդյոք այս օգտատերը խմբերի անդամ է։"
+  },
+  "Ldap:LdapLoginAttribute": {
+   "sig": "dd041459",
+   "v": "ok"
+  },
+  "Ldap:LdapLoginAttributeTooltip": {
+   "sig": "4a820c04",
+   "v": "ok"
+  },
+  "Ldap:LdapLoginTooltip": {
+   "sig": "1f66d651",
+   "v": "ok"
+  },
+  "Ldap:LdapMobileSettingsDescription": {
+   "sig": "899c1575",
+   "v": "ok"
+  },
+  "Ldap:LdapMobileSyncDescription": {
+   "sig": "7d8e7ea1",
+   "v": "ok"
+  },
+  "Ldap:LdapPasswordTooltip": {
+   "sig": "e3b481f6",
+   "v": "ok",
+   "s": "Մուտքագրեք այն օգտատիրոջ գաղտնաբառը, ով ունի LDAP սերվերից տվյալներ կարդալու իրավունք։"
+  },
+  "Ldap:LdapQuota": {
+   "sig": "22c0eba0",
+   "v": "ok"
+  },
+  "Ldap:LdapQuotaInfo": {
+   "sig": "076d55ee",
+   "v": "ok",
+   "s": "Որպեսզի կարողանաք օգտագործել այս հատկանիշը, միացրեք օգտատիրոջ քվոտան <0>Պահեստի կառավարման կարգավորումներում</0>"
+  },
+  "Ldap:LdapSendWelcomeLetterTooltip": {
+   "sig": "bfc461e8",
+   "v": "ok",
+   "s": "Եթե նշված է, բոլոր նոր օգտատերերը կստանան ողջույնի նամակ։ Հասանելի է միայն այն դեպքում, երբ «Փոստի հատկանիշ»-ը համապատասխանեցված է LDAP-ին։"
+  },
+  "Ldap:LdapServerTooltip": {
+   "sig": "2a7da0c3",
+   "v": "ok"
+  },
+  "Ldap:LdapSettingsCertCnNoMatch": {
+   "sig": "3a59a630",
+   "v": "ok"
+  },
+  "Ldap:LdapSettingsCertIssuerChaining": {
+   "sig": "41d801ec",
+   "v": "ok"
+  },
+  "Ldap:LdapSettingsSerialNumber": {
+   "sig": "26b5efc0",
+   "v": "ok"
+  },
+  "Ldap:LdapSettingsSubjectName": {
+   "sig": "47fd9f18",
+   "v": "ok"
+  },
+  "Ldap:LdapSettingsValidFrom": {
+   "sig": "ffea0d5a",
+   "v": "ok"
+  },
+  "Ldap:LdapSyncButton": {
+   "sig": "93f44f23",
+   "v": "ok",
+   "s": "Սինխրոնիզացնել օգտատերերին"
+  },
+  "Ldap:LdapSyncCronTitle": {
+   "sig": "90bc5fc4",
+   "v": "ok"
+  },
+  "Ldap:LdapUserDNTooltip": {
+   "sig": "0d62e6fa",
+   "v": "ok",
+   "s": "Մուտքագրեք այն գրացուցակի տարբերակիչ անունը (DN), որը պարունակում է ձեր ավելացնել ցանկացած օգտատերերին։"
+  },
+  "Ldap:LdapUserQuotaTooltip": {
+   "sig": "60601609",
+   "v": "ok",
+   "s": "Օգտատիրոջ համար պահեստի քվոտա սահմանելու համար ավելացրեք հատկանիշ LDAP գրացուցակում (օրինակ՝ UsersQuotaLimit) և մուտքագրեք ամբողջ թիվ այս հատկանիշի համար։ Այն կցուցադրի քվոտայի արժեքը բայթերով։ Այստեղ նշեք միայն հատկանիշի անունը։ Այս հատկանիշը կկիրառվի միայն առաջին կարգավորման ժամանակ և հետագայում կարող է ձեռքով փոխվել «{{contactsName}}» բաժնում։"
+  },
+  "Ldap:LdapUserTypeTooltip": {
+   "sig": "51a4d745",
+   "v": "ok",
+   "s": "Բոլոր օգտատերերը կավելացվեն աշխատանքային տարածք ընտրված տեսակով։"
+  },
+  "Login:ConfirmEmailChange": {
+   "sig": "9a8723f6",
+   "v": "ok"
+  },
+  "Login:ForgotPassword": {
+   "sig": "95e6769c",
+   "v": "ok"
+  },
+  "Login:MessageSendPasswordRecoveryInstructionsOnEmail": {
+   "sig": "66afdf94",
+   "v": "ok"
+  },
+  "Login:RecoverTextBody": {
+   "sig": "84703963",
+   "v": "ok",
+   "s": "Եթե դուք չեք կարող մուտք գործել ձեր գոյություն ունեցող հաշիվ կամ ցանկանում եք գրանցվել որպես նոր օգտատեր, կապվեք գերադմինիստրատորի հետ։"
+  },
+  "Login:RegisterTextBodyAfterDomainsList": {
+   "sig": "846e139e",
+   "v": "ok"
+  },
+  "Login:RegisterTextBodyBeforeDomainsList": {
+   "sig": "628095d9",
+   "v": "ok"
+  },
+  "Login:RememberHelper": {
+   "sig": "e26dea1f",
+   "v": "ok",
+   "s": "Սեսիայի լռելյայն տևողությունը 20 րոպե է։ Նշեք այս տարբերակը՝ այն 1 տարի սահմանելու համար։ Ձեր սեփական արժեքը սահմանելու համար անցեք Կարգավորումներ։"
+  },
+  "Login:SignInLDAP": {
+   "sig": "5135e2b2",
+   "v": "ok"
+  },
+  "Login:UserIsAlreadyRegistered": {
+   "sig": "6b747eca",
+   "v": "ok",
+   "s": "<1>{{email}}</1> օգտատերն արդեն գրանցված է այս աշխատանքային տարածքում։ Մուտքագրեք ձեր գաղտնաբառը կամ վերադարձեք՝ մեկ այլ էլ. հասցեով շարունակելու համար։"
+  },
+  "MainBar:ConfirmEmailHeader": {
+   "sig": "7d076ba9",
+   "v": "ok"
+  },
+  "MainBar:PersonalQuotaHeader": {
+   "sig": "190edb1f",
+   "v": "ok"
+  },
+  "MainBar:PersonalQuotaHeaderForAdmins": {
+   "sig": "17bf3309",
+   "v": "ok",
+   "s": "Մեկ օգտատիրոջ պահեստի քվոտան գերազանցվել է"
+  },
+  "MainBar:PersonalUserQuotaAdminsDescription": {
+   "sig": "9bf538fe",
+   "v": "ok",
+   "s": "Նոր ֆայլեր և թղթապանակներ վերբեռնելու և ստեղծելու համար խնդրում ենք ազատել սկավառակի տարածքը կամ կառավարել յուրաքանչյուր օգտատիրոջ քվոտան <1>Պահեստի կառավարման կարգավորումներում։</1>"
+  },
+  "MainBar:PersonalUserQuotaDescription": {
+   "sig": "3de2bd88",
+   "v": "ok",
+   "s": "Նոր ֆայլեր և թղթապանակներ վերբեռնելու և ստեղծելու համար ազատեք սկավառակի տարածքը կամ դիմեք գերադմինիստրատորին՝ պահեստի քվոտան ավելացնելու համար։"
+  },
+  "MainBar:RemoveFilesOrContactToUpgradeQuota": {
+   "sig": "83825c63",
+   "v": "ok"
+  },
+  "MainBar:RequestActivation": {
+   "sig": "aac06590",
+   "v": "ok"
+  },
+  "MainBar:RoomQuotaDescription": {
+   "sig": "abf936eb",
+   "v": "ok"
+  },
+  "MainBar:RoomQuotaHeader": {
+   "sig": "90b8d270",
+   "v": "ok"
+  },
+  "MainBar:StorageAndRoomHeader": {
+   "sig": "8fe98596",
+   "v": "ok"
+  },
+  "MainBar:StorageAndUserHeader": {
+   "sig": "8aeafa77",
+   "v": "ok"
+  },
+  "MainBar:StorageAndUserTariffLimitHeader": {
+   "sig": "524ca414",
+   "v": "ok"
+  },
+  "MainBar:StorageQuotaHeader": {
+   "sig": "dc36d73f",
+   "v": "ok"
+  },
+  "MainBar:TenantCustomQuotaDescription": {
+   "sig": "2f213335",
+   "v": "ok",
+   "s": "Դուք կարող եք հեռացնել ավելորդ ֆայլերը կամ փոխել քվոտան <1>Պահեստի կառավարման կարգավորումներում։</1>"
+  },
+  "MainBar:UserQuotaHeader": {
+   "sig": "8a1768ed",
+   "v": "ok"
+  },
+  "MainBar:UserTariffAlmostReached": {
+   "sig": "e33bf454",
+   "v": "ok",
+   "s": "Սահմանաչափին հասնելուց հետո բոլոր օգտատերերը կավելացվեն միայն Օգտատիրոջ թույլտվություններով։ Լրացուցիչ ադմինիստրատորներ ավելացնելու համար դիմեք գերադմինիստրատորին՝ սակագնային պլանը բարելավելու համար։"
+  },
+  "MainBar:UserTariffAlmostReachedForAdmins": {
+   "sig": "274831fe",
+   "v": "ok"
+  },
+  "MainBar:UserTariffReached": {
+   "sig": "6720745e",
+   "v": "ok",
+   "s": "Բոլոր օգտատերերը կավելացվեն միայն Օգտատիրոջ թույլտվություններով։ Լրացուցիչ ադմինիստրատորներ ավելացնելու համար դիմեք գերադմինիստրատորին՝ սակագնային պլանը բարելավելու համար։"
+  },
+  "MainBar:UserTypeLoweredHeader": {
+   "sig": "82b0d618",
+   "v": "ok"
+  },
+  "Management:ChangeDomainDescription": {
+   "sig": "4ac9bacb",
+   "v": "ok"
+  },
+  "Management:ConfigurationDescription": {
+   "sig": "e5ef00c7",
+   "v": "ok"
+  },
+  "Management:CreateSpaceDescription": {
+   "sig": "e36a314f",
+   "v": "ok"
+  },
+  "Management:DecryptStorage": {
+   "sig": "66b364e3",
+   "v": "ok"
+  },
+  "Management:DomainNotFound": {
+   "sig": "151635bf",
+   "v": "ok"
+  },
+  "Management:EncryptData": {
+   "sig": "ea372ac1",
+   "v": "ok",
+   "s": "Կոդավորել պահվող տվյալները"
+  },
+  "Management:EncryptDataDescription": {
+   "sig": "aae6ad5a",
+   "v": "ok",
+   "s": "{{organizationName}}-ը պահեստում պահվող տվյալները պաշտպանում է AES-256 կոդավորմամբ։"
+  },
+  "Management:EncryptDataWarningDescription": {
+   "sig": "19d30a25",
+   "v": "ok",
+   "s": "Պահեստի կոդավորումը կարող է ժամանակ պահանջել։ Այս գործընթացի ընթացքում աշխատանքային տարածքները հասանելի չեն լինի։ Համոզվեք, որ ունեք բավարար պահեստային տարածք և որ ձեր տվյալների պահուստը ստեղծված է։ Մի մոռացեք անջատել ավտոմատ պահուստավորումը և դադարեցնել բոլոր ընթացիկ պահուստավորումները։ Հակառակ դեպքում դա կկատարվի ավտոմատ կերպով։"
+  },
+  "Management:EncryptStorage": {
+   "sig": "ea09f5dd",
+   "v": "ok",
+   "s": "Կոդավորել պահեստը"
+  },
+  "Management:EncryptWarningDialogContent": {
+   "sig": "9f60535d",
+   "v": "ok"
+  },
+  "Management:PortalStats": {
+   "sig": "04bcfb7a",
+   "v": "ok"
+  },
+  "Management:SettingsDisabled": {
+   "sig": "171529db",
+   "v": "ok"
+  },
+  "Management:SettingsForAll": {
+   "sig": "2c70fb8b",
+   "v": "ok"
+  },
+  "Management:StorageEncrypted": {
+   "sig": "53066fdb",
+   "v": "ok"
+  },
+  "Metadata:AINotFound": {
+   "sig": "a0f0a8e8",
+   "v": "ok"
+  },
+  "Metadata:ApplyToFolderItems": {
+   "sig": "516c53a6",
+   "v": "ok"
+  },
+  "Metadata:ApplyToFolderItemsDescription": {
+   "sig": "743cd344",
+   "v": "ok"
+  },
+  "Metadata:ApplyToRoomItemsDescription": {
+   "sig": "60921c36",
+   "v": "ok"
+  },
+  "Metadata:DeleteFieldsDescription": {
+   "sig": "ba4b790e",
+   "v": "ok"
+  },
+  "Metadata:DeleteTemplateDescription": {
+   "sig": "d22f0b72",
+   "v": "ok"
+  },
+  "Metadata:FieldNameCaseOnly": {
+   "sig": "957aafb1",
+   "v": "ok",
+   "s": "Դաշտերի անունները չեն տարբերակում մեծատառերն ու փոքրատառերը, ուստի հնարավոր չէ պահպանել փոփոխություն, որը վերաբերում է միայն մեծատառերին կամ փոքրատառերին"
+  },
+  "Metadata:FieldsDescription": {
+   "sig": "dd6ad98e",
+   "v": "ok"
+  },
+  "Metadata:HiddenTemplateHint": {
+   "sig": "0fefbc5d",
+   "v": "ok"
+  },
+  "Metadata:MetadataTemplatesDescription": {
+   "sig": "ab899b88",
+   "v": "ok"
+  },
+  "Metadata:NoFolderMetadata": {
+   "sig": "faad205f",
+   "v": "ok"
+  },
+  "Metadata:NoFolderMetadataDescription": {
+   "sig": "e1c8bff0",
+   "v": "ok"
+  },
+  "Metadata:OverwriteExistingValuesDescription": {
+   "sig": "381aa08b",
+   "v": "ok"
+  },
+  "Notifications:ActionsWithFilesDescription": {
+   "sig": "2e10e0a0",
+   "v": "ok"
+  },
+  "Notifications:Badges": {
+   "sig": "eae4ea3f",
+   "v": "ok"
+  },
+  "OAuth:AllowedOrigins": {
+   "sig": "6dbe64e2",
+   "v": "ok"
+  },
+  "OAuth:ApplicationsDeletedSuccessfully": {
+   "sig": "5f2e5184",
+   "v": "ok"
+  },
+  "OAuth:AuthButton": {
+   "sig": "c49cb26d",
+   "v": "ok"
+  },
+  "OAuth:AuthorizeLink": {
+   "sig": "61a648d0",
+   "v": "ok"
+  },
+  "OAuth:BasicInfo": {
+   "sig": "fc3a9267",
+   "v": "ok"
+  },
+  "OAuth:ClientHelpButton": {
+   "sig": "a1170b5a",
+   "v": "ok"
+  },
+  "OAuth:ClientSecretResetSuccessfully": {
+   "sig": "e7a618e0",
+   "v": "ok"
+  },
+  "OAuth:DeleteApplicationDescription": {
+   "sig": "09abc38d",
+   "v": "ok"
+  },
+  "OAuth:DeleteApplicationsDescription": {
+   "sig": "ac5058d6",
+   "v": "ok"
+  },
+  "OAuth:DeveloperTokenCopied": {
+   "sig": "6ff00eb3",
+   "v": "ok"
+  },
+  "OAuth:DisableApplicationNote": {
+   "sig": "4a602c9b",
+   "v": "ok"
+  },
+  "OAuth:DisableApplicationsDescription": {
+   "sig": "3195ad5f",
+   "v": "ok"
+  },
+  "OAuth:EnterToken": {
+   "sig": "b0555523",
+   "v": "ok"
+  },
+  "OAuth:GenerateToken": {
+   "sig": "1f2cefbb",
+   "v": "ok"
+  },
+  "OAuth:GenerateTokenDescription": {
+   "sig": "0e58df88",
+   "v": "ok"
+  },
+  "OAuth:GenerateTokenNote": {
+   "sig": "831b71a2",
+   "v": "ok"
+  },
+  "OAuth:GenerateTokenScope": {
+   "sig": "9c3dfe3c",
+   "v": "ok"
+  },
+  "OAuth:GenerateTokenWarning": {
+   "sig": "94a8f3c5",
+   "v": "ok"
+  },
+  "OAuth:InvalidToken": {
+   "sig": "ba217db2",
+   "v": "ok"
+  },
+  "OAuth:OAuthAppDescription": {
+   "sig": "d8876472",
+   "v": "ok"
+  },
+  "OAuth:PrivacyPolicy": {
+   "sig": "67722f61",
+   "v": "ok"
+  },
+  "OAuth:PrivacyPolicyURLHelpButton": {
+   "sig": "5ee1a9c4",
+   "v": "ok"
+  },
+  "OAuth:RedirectsURLS": {
+   "sig": "80985908",
+   "v": "ok"
+  },
+  "OAuth:RegisterNewApp": {
+   "sig": "1b1b30a8",
+   "v": "ok"
+  },
+  "OAuth:ResetDescription": {
+   "sig": "47172b60",
+   "v": "ok"
+  },
+  "OAuth:ResetHeader": {
+   "sig": "1262c4e0",
+   "v": "ok"
+  },
+  "OAuth:RevokeConsentDescriptionGroup": {
+   "sig": "45743769",
+   "v": "ok"
+  },
+  "OAuth:RevokeConsentLoginGroup": {
+   "sig": "209cc4ba",
+   "v": "ok"
+  },
+  "OAuth:RevokeDialogDescription": {
+   "sig": "d9d6eb7f",
+   "v": "ok"
+  },
+  "OAuth:RevokeDialogEnterToken": {
+   "sig": "0c80de85",
+   "v": "ok"
+  },
+  "OAuth:RevokeDialogHeader": {
+   "sig": "35a1da80",
+   "v": "ok"
+  },
+  "OAuth:Secret": {
+   "sig": "28f3023d",
+   "v": "ok"
+  },
+  "OAuth:TokenRevokedSuccessfully": {
+   "sig": "81d3c4ee",
+   "v": "ok"
+  },
+  "PDFFormDialog:PDFFormIsReadyToast": {
+   "sig": "689bd9ba",
+   "v": "ok"
+  },
+  "PauseSubmissionsDialog:Description1": {
+   "sig": "83b2d364",
+   "v": "ok",
+   "s": "Խմբագրումը կդադարեցնի ձևերի ուղարկումը և կթաքցնի ձևը ձև լրացնողներից։"
+  },
+  "People:MessageEmailActivationInstuctionsSentOnEmail": {
+   "sig": "217e1ee1",
+   "v": "ok"
+  },
+  "People:RemoveUserConfirmationText": {
+   "sig": "ae2a7745",
+   "v": "ok"
+  },
+  "PeopleTranslations:DisableUserButton": {
+   "sig": "33a086a5",
+   "v": "ok"
+  },
+  "PeopleTranslations:DisabledEmployeeStatus": {
+   "sig": "fcae2bcc",
+   "v": "ok"
+  },
+  "PeopleTranslations:EnableUserButton": {
+   "sig": "f695ce9d",
+   "v": "ok"
+  },
+  "PeopleTranslations:LDAPAccountTooltip": {
+   "sig": "856d3e56",
+   "v": "ok",
+   "s": "Այս օգտատիրոջ հաշիվը բեռնված է LDAP-ից: Եթե անհրաժեշտ է փոխել օգտատիրոջ անունը և էլ․ փոստի հասցեն կամ անջատել օգտատիրոջը, դիմեք LDAP գրացուցակին:"
+  },
+  "PeopleTranslations:LDAPGroupTooltip": {
+   "sig": "809b0926",
+   "v": "ok",
+   "s": "Այս խումբը բեռնված է LDAP-ից: Եթե Ձեզ անհրաժեշտ է այն վերանվանել, ավելացնել կամ հեռացնել օգտատերերին, դիմեք LDAP գրացուցակին:"
+  },
+  "PeopleTranslations:ResetAuth": {
+   "sig": "59c6b395",
+   "v": "ok"
+  },
+  "PeopleTranslations:SSOAccountTooltip": {
+   "sig": "da233c86",
+   "v": "ok",
+   "s": "Այս օգտատիրոջ հաշիվը բեռնված է SSO-ից: Եթե Ձեզ անհրաժեշտ է փոխել օգտատիրոջ անունը և էլփոստի հասցեն, դիմեք SSO սերվերին:"
+  },
+  "PeopleTranslations:SuccessCopyContantLink": {
+   "sig": "6e250ccd",
+   "v": "ok"
+  },
+  "PortalUnavailable:AccessingProblemContact": {
+   "sig": "bd288d05",
+   "v": "ok"
+  },
+  "Profile:AutoDeleteTitle": {
+   "sig": "4849f80e",
+   "v": "ok",
+   "s": "60 օրից ավելի հին բոլոր սեսիաներն ավտոմատ կերպով կջնջվեն։"
+  },
+  "Profile:DesktopTheme": {
+   "sig": "6922f524",
+   "v": "ok"
+  },
+  "Profile:DesktopThemeDescription": {
+   "sig": "ace18fc9",
+   "v": "ok"
+  },
+  "Profile:ErrorAccountAlreadyUse": {
+   "sig": "51b92314",
+   "v": "ok"
+  },
+  "Profile:LogoutFrom": {
+   "sig": "1a1716c2",
+   "v": "ok"
+  },
+  "Profile:SuccessLogout": {
+   "sig": "7aeb4eeb",
+   "v": "ok"
+  },
+  "Profile:TelegramAccountDisconnectDescription": {
+   "sig": "d152e75c",
+   "v": "ok"
+  },
+  "Profile:TerminateAllSessions": {
+   "sig": "7f5512c5",
+   "v": "ok"
+  },
+  "ResetApplicationDialog:ResetApplicationDescription": {
+   "sig": "c12fb7fc",
+   "v": "ok"
+  },
+  "ResetApplicationDialog:ResetApplicationTitle": {
+   "sig": "d5fcc468",
+   "v": "ok"
+  },
+  "ResetApplicationDialog:SuccessResetApplication": {
+   "sig": "2a40961d",
+   "v": "ok"
+  },
+  "RoomsTour:RoomsPlacesTemplates": {
+   "sig": "b0e2320a",
+   "v": "ok"
+  },
+  "SMTPSettings:AuthViaNTLM": {
+   "sig": "89268e6f",
+   "v": "ok"
+  },
+  "SMTPSettings:HostLogin": {
+   "sig": "362487c3",
+   "v": "ok"
+  },
+  "SendInviteDialog:SendInviteAgainDialog": {
+   "sig": "54a6a408",
+   "v": "ok"
+  },
+  "SendInviteDialog:SendInviteAgainDialogMessage": {
+   "sig": "e4946889",
+   "v": "ok"
+  },
+  "Settings:AIChatQuotaDisabled": {
+   "sig": "e603d8b9",
+   "v": "ok",
+   "s": "ԱԲ զրույցի քվոտան հաջողությամբ անջատվել է:"
+  },
+  "Settings:AIChatQuotaEnabled": {
+   "sig": "e831c515",
+   "v": "ok",
+   "s": "ԱԲ զրույցի քվոտան հաջողությամբ միացվել է:"
+  },
+  "Settings:APIGuide": {
+   "sig": "6b37e7c0",
+   "v": "ok"
+  },
+  "Settings:APIKeyDeactivated": {
+   "sig": "9e3156d2",
+   "v": "ok"
+  },
+  "Settings:APIKeyExpired": {
+   "sig": "d0314328",
+   "v": "ok"
+  },
+  "Settings:APIKeyMaxDays": {
+   "sig": "b8094162",
+   "v": "ok"
+  },
+  "Settings:AccentColor": {
+   "sig": "38af2051",
+   "v": "ok"
+  },
+  "Settings:AccountsUsersWithoutEmails": {
+   "sig": "381229ee",
+   "v": "ok"
+  },
+  "Settings:AccountsWithoutEmails": {
+   "sig": "5e4e25e7",
+   "v": "ok"
+  },
+  "Settings:AddEmailsWarning": {
+   "sig": "8e7acbd6",
+   "v": "ok"
+  },
+  "Settings:AdminsMessageMobileDescription": {
+   "sig": "a6dabed4",
+   "v": "ok"
+  },
+  "Settings:AiServicesManagementDescription": {
+   "sig": "69346618",
+   "v": "ok"
+  },
+  "Settings:ApiKeyLifetime": {
+   "sig": "fc43f5e6",
+   "v": "ok"
+  },
+  "Settings:ApiKeysCardDescription": {
+   "sig": "e3775a0e",
+   "v": "ok"
+  },
+  "Settings:ApiKeysShareDescription": {
+   "sig": "326044bd",
+   "v": "ok"
+  },
+  "Settings:BackupCreatedError": {
+   "sig": "0a2df3e6",
+   "v": "ok"
+  },
+  "Settings:BlankForm": {
+   "sig": "5e1100c7",
+   "v": "ok"
+  },
+  "Settings:BlankSpreadsheet": {
+   "sig": "25e4d9b5",
+   "v": "ok"
+  },
+  "Settings:BruteForceProtectionDescription": {
+   "sig": "3cd3a011",
+   "v": "ok"
+  },
+  "Settings:BruteForceProtectionDescriptionMobile": {
+   "sig": "e03c1483",
+   "v": "ok"
+  },
+  "Settings:Characters": {
+   "sig": "8660b36b",
+   "v": "ok"
+  },
+  "Settings:CommonFilesDescription": {
+   "sig": "d10f3641",
+   "v": "ok"
+  },
+  "Settings:ConfirmEmailSended": {
+   "sig": "9cee9e73",
+   "v": "ok"
+  },
+  "Settings:CustomDomainName": {
+   "sig": "47b309bd",
+   "v": "ok"
+  },
+  "Settings:CustomDomains": {
+   "sig": "64cce17c",
+   "v": "ok"
+  },
+  "Settings:CustomTitlesWelcome": {
+   "sig": "14266d52",
+   "v": "ok"
+  },
+  "Settings:DefaultSharingLinkTypeDescription": {
+   "sig": "99910a25",
+   "v": "ok"
+  },
+  "Settings:DefineQuotaPerAIChat": {
+   "sig": "54853942",
+   "v": "ok",
+   "s": "Սահմանել քվոտա ԱԲ զրույցի համար"
+  },
+  "Settings:DefineQuotaPerUser": {
+   "sig": "edafe830",
+   "v": "ok"
+  },
+  "Settings:DeleteTheme": {
+   "sig": "1e4be46a",
+   "v": "ok"
+  },
+  "Settings:DeleteThemeForever": {
+   "sig": "acd00a0c",
+   "v": "ok"
+  },
+  "Settings:DetailedHelpCenter": {
+   "sig": "2189350b",
+   "v": "ok"
+  },
+  "Settings:DeveloperToolsAccess": {
+   "sig": "d7e6db88",
+   "v": "ok"
+  },
+  "Settings:DeveloperToolsAccessDescription": {
+   "sig": "c60389a6",
+   "v": "ok"
+  },
+  "Settings:DeveloperToolsAccessMobileDescription": {
+   "sig": "6ad4d0ef",
+   "v": "ok"
+  },
+  "Settings:DeveloperToolsDescription": {
+   "sig": "905178fd",
+   "v": "ok"
+  },
+  "Settings:DeveloperToolsDescriptionStandalone": {
+   "sig": "900e4002",
+   "v": "ok"
+  },
+  "Settings:DisableAiServicesConfirm": {
+   "sig": "5b16224d",
+   "v": "ok"
+  },
+  "Settings:DisableAiServicesDescription": {
+   "sig": "190d883f",
+   "v": "ok"
+  },
+  "Settings:DisableEmailDescription": {
+   "sig": "70f852c3",
+   "v": "ok"
+  },
+  "Settings:DiskSpaceUsed": {
+   "sig": "b3a81e1c",
+   "v": "ok"
+  },
+  "Settings:DocsConnectPromoTitle": {
+   "sig": "49bb2569",
+   "v": "ok"
+  },
+  "Settings:DocumentServiceLocationUrlInternal": {
+   "sig": "e7bf025b",
+   "v": "ok"
+  },
+  "Settings:DownloadLog": {
+   "sig": "c952fa9c",
+   "v": "ok"
+  },
+  "Settings:EditColorScheme": {
+   "sig": "08bb0a33",
+   "v": "ok"
+  },
+  "Settings:EmbedSDK": {
+   "sig": "c1d9c889",
+   "v": "ok"
+  },
+  "Settings:EnterNumber": {
+   "sig": "52b46439",
+   "v": "ok"
+  },
+  "Settings:ErrorsWereFound": {
+   "sig": "e4bcde44",
+   "v": "ok"
+  },
+  "Settings:ExternalSharingLinksDescription": {
+   "sig": "805d82a3",
+   "v": "ok"
+  },
+  "Settings:GotAnyProblems": {
+   "sig": "350c9248",
+   "v": "ok"
+  },
+  "Settings:ImportProcessingDescription": {
+   "sig": "4fb6e6f6",
+   "v": "ok"
+  },
+  "Settings:ImportedUsers": {
+   "sig": "181674a9",
+   "v": "ok"
+  },
+  "Settings:IncludedInBusiness": {
+   "sig": "4c19d3c3",
+   "v": "ok"
+  },
+  "Settings:IntegrationRequest": {
+   "sig": "3eb8afa6",
+   "v": "ok"
+  },
+  "Settings:InviteLetterTooltip": {
+   "sig": "a05899a1",
+   "v": "ok",
+   "s": "Եթե նշված է, բոլոր նոր օգտատերերը կստանան հրավերի նամակ՝ մուտքի տվյալներով:"
+  },
+  "Settings:LanguageAndTimeZoneSettingsNavDescription": {
+   "sig": "778e61f6",
+   "v": "ok"
+  },
+  "Settings:LicenseLimitCounter": {
+   "sig": "86cb42a2",
+   "v": "ok"
+  },
+  "Settings:LicenseLimitDescription": {
+   "sig": "1a088cf8",
+   "v": "ok",
+   "s": "Լիցենզիայի սահմանաչափի հաշվիչը բաղկացած է աշխատանքային տարածքում արդեն գոյություն ունեցող հաշիվներից և նոր օգտատերերից, որոնց ցանկանում եք ներմուծել: Եթե ներմուծում եք օգտատերեր, ովքեր արդեն ունեն հաշիվ աշխատանքային տարածքում, նրանք կրկին չեն հաշվվի հաշվիչում: Ձեր {{organizationName}} {{productName}} լիցենզիան թույլ է տալիս ունենալ առավելագույնը {{maxLimit}} օգտատեր:"
+  },
+  "Settings:Lifetime": {
+   "sig": "5532ed0a",
+   "v": "ok"
+  },
+  "Settings:LinkStopWorking": {
+   "sig": "c480302a",
+   "v": "ok"
+  },
+  "Settings:LoginHistoryCampaignTitle": {
+   "sig": "d371f8d1",
+   "v": "ok"
+  },
+  "Settings:NoUsersInBackup": {
+   "sig": "5f94de78",
+   "v": "ok"
+  },
+  "Settings:PortalDeactivationHelper": {
+   "sig": "82a1ca90",
+   "v": "ok"
+  },
+  "Settings:PortalDeletionEmailSended": {
+   "sig": "db83d116",
+   "v": "ok"
+  },
+  "Settings:PortalRenamingNote": {
+   "sig": "670db5a6",
+   "v": "ok",
+   "s": "<strong>Նշում։</strong> Երբ սեղմեք «Պահպանել» կոճակը, ձեր հին հասցեն կդադարի աշխատել նոր օգտատերերի համար:"
+  },
+  "Settings:PortalSecurityTitle": {
+   "sig": "2acbc56d",
+   "v": "ok"
+  },
+  "Settings:PrivateRoomLinksDescription": {
+   "sig": "a1a5af29",
+   "v": "ok"
+  },
+  "Settings:ProjectsDescription": {
+   "sig": "c550e6a2",
+   "v": "ok",
+   "s": "Յուրաքանչյուր նախագիծ ներմուծվում է որպես սենյակ, որը կպարունակի այս նախագծի բոլոր փաստաթղթերը և օգտատերերին: Նախագծի ղեկավարը կդառնա սենյակի սեփականատերը։"
+  },
+  "Settings:QuotaPerAIChat": {
+   "sig": "18a1cc91",
+   "v": "ok",
+   "s": "Քվոտա ԱԲ զրույցի համար"
+  },
+  "Settings:QuotaPerUser": {
+   "sig": "8e54ff9c",
+   "v": "ok"
+  },
+  "Settings:QuotasDescription": {
+   "sig": "b1d87374",
+   "v": "ok"
+  },
+  "Settings:QuotasDescriptionWithAIChat": {
+   "sig": "5b742070",
+   "v": "ok",
+   "s": "Սահմանեք պահեստի սահմանաչափեր օգտատերերի, սենյակների և ԱԲ զրույցի համար:"
+  },
+  "Settings:ResetTemplateDescription": {
+   "sig": "d49a424b",
+   "v": "ok"
+  },
+  "Settings:ResetToDefault": {
+   "sig": "b66bbe7c",
+   "v": "ok"
+  },
+  "Settings:RestoreToDefault": {
+   "sig": "afd5f8fe",
+   "v": "ok"
+  },
+  "Settings:RoomQuotaDisabled": {
+   "sig": "58a0ae46",
+   "v": "ok"
+  },
+  "Settings:RoomQuotaEnabled": {
+   "sig": "1a9c31ad",
+   "v": "ok"
+  },
+  "Settings:SelectFileDescriptionNextcloud": {
+   "sig": "1b27caed",
+   "v": "ok"
+  },
+  "Settings:SelectFileDescriptionWorkspace": {
+   "sig": "d4de5cd4",
+   "v": "ok"
+  },
+  "Settings:SelectUserTypes": {
+   "sig": "5770377f",
+   "v": "ok"
+  },
+  "Settings:SelectUserTypesDescription": {
+   "sig": "07203baf",
+   "v": "ok"
+  },
+  "Settings:SelectUsers": {
+   "sig": "31b605d5",
+   "v": "ok"
+  },
+  "Settings:SelectUsersDescriptionGoogle": {
+   "sig": "0b1fd07c",
+   "v": "ok",
+   "s": "Նշեք ցանկից այն օգտատերերին, որոնց պետք է ներմուծել {{organizationName}} {{productName}}: Google Workspace-ի օգտատերերը կներմուծվեն առանց անվան և ազգանվան, և փոխարենը կօգտագործվի նրանց էլփոստի անունը: Օգտատերերի անունները կարելի է փոխել ներմուծումից հետո: {{organizationName}} {{productName}}-ում արդեն գոյություն ունեցող օգտատերերը ընդգծված են կանաչ գույնով և լռելյայն նշված չեն:"
+  },
+  "Settings:SelectUsersDescriptionNextcloud": {
+   "sig": "8ce91d3b",
+   "v": "ok",
+   "s": "Նշեք ցանկից այն օգտատերերին, որոնց պետք է ներմուծել {{organizationName}} {{productName}}: Կարող են ընտրվել միայն էլփոստ ունեցող օգտատերերը: {{organizationName}} {{productName}}-ում արդեն գոյություն ունեցող օգտատերերը ընդգծված են կանաչ գույնով և լռելյայն նշված չեն:"
+  },
+  "Settings:SelectUsersDescriptionWorkspace": {
+   "sig": "fcd636d6",
+   "v": "ok",
+   "s": "Նշեք ցանկից այն օգտատերերին, որոնց պետք է ներմուծել {{organizationName}} {{productName}}: {{organizationName}} {{productName}}-ում արդեն գոյություն ունեցող օգտատերերը ընդգծված են կանաչ գույնով և լռելյայն նշված չեն:"
+  },
+  "Settings:SelectUsersWithEmail": {
+   "sig": "b0ce7703",
+   "v": "ok"
+  },
+  "Settings:SelectedUsersCounter": {
+   "sig": "060ee3ca",
+   "v": "ok",
+   "s": "Ընտրված է՝ {{selectedUsers}}/{{totalUsers}} օգտատեր"
+  },
+  "Settings:SessionLifetime": {
+   "sig": "961ed1a3",
+   "v": "ok"
+  },
+  "Settings:SessionLifetimeSettingDescription": {
+   "sig": "a8e5e30c",
+   "v": "ok"
+  },
+  "Settings:SetDefaultAIChatQuota": {
+   "sig": "c5255614",
+   "v": "ok",
+   "s": "Սահմանեք լռելյայն պահեստային քվոտա ԱԲ զրույցի գործակալների, հմտությունների հավաքածուների և գիտելիքների բազաների համար։ Այն հետագայում կարող է ճշգրտվել դրանցից յուրաքանչյուրի համար:"
+  },
+  "Settings:SetDefaultRoomQuota": {
+   "sig": "8ae15dfb",
+   "v": "ok",
+   "s": "Սահմանեք այս աշխատանքային տարածքի սենյակների պահեստի լռելյայն քվոտան: Այն հետագայում կարող է ճշգրտվել յուրաքանչյուր սենյակի համար առանձին՝ սենյակի ադմինիստրատորի կողմից:"
+  },
+  "Settings:SettingPasswordStrengthMobileDescription": {
+   "sig": "2acdf7b8",
+   "v": "ok"
+  },
+  "Settings:SingleSignOn": {
+   "sig": "029dbc85",
+   "v": "ok"
+  },
+  "Settings:StorageManagement": {
+   "sig": "662cf762",
+   "v": "ok"
+  },
+  "Settings:StoragePeriod": {
+   "sig": "a72b3960",
+   "v": "ok"
+  },
+  "Settings:StorageQuotaWarningDescription": {
+   "sig": "d6e472a9",
+   "v": "ok"
+  },
+  "Settings:SuccessfullySaveGreetingSettingsMessage": {
+   "sig": "1f660532",
+   "v": "ok"
+  },
+  "Settings:ThirdPartyBodyDescription": {
+   "sig": "21e5443b",
+   "v": "ok"
+  },
+  "Settings:ThirdPartyBottomDescription": {
+   "sig": "11005090",
+   "v": "ok"
+  },
+  "Settings:Top5Users": {
+   "sig": "5feb22a9",
+   "v": "ok",
+   "s": "Պահեստն ամենաշատ օգտագործող 5 օգտատերերը՝"
+  },
+  "Settings:Top5rooms": {
+   "sig": "2392a18f",
+   "v": "ok"
+  },
+  "Settings:TrustedMailMobileDescription": {
+   "sig": "b45f4608",
+   "v": "ok",
+   "s": "Վստահելի փոստի տիրույթների կարգավորումները միջոց են՝ նշելու էլփոստի տիրույթները, որոնք թույլատրված են օգտատերերի ինքնագրանցման համար:"
+  },
+  "Settings:TwoFactorAuth": {
+   "sig": "1c16388c",
+   "v": "ok"
+  },
+  "Settings:TwoFactorAuthMobileDescription": {
+   "sig": "9058cba0",
+   "v": "ok",
+   "s": "Երկգործոն նույնականացումը օգտատերերի համար աշխատանքային տարածք մուտք գործելու ավելի ապահով միջոց է: Հավատարմագրերը մուտքագրելուց հետո օգտատերը պետք է մուտքագրի SMS-ի կոդը, որն ուղարկվել է աշխատանքային տարածք առաջին մուտքի ժամանակ նշված հեռախոսահամարին, կամ նույնականացման հավելվածի կոդը:"
+  },
+  "Settings:TypesAndPrivileges": {
+   "sig": "3126959d",
+   "v": "ok"
+  },
+  "Settings:UsersAreRegistered": {
+   "sig": "dcbaabaf",
+   "v": "ok"
+  },
+  "Settings:UsersSectionDescription": {
+   "sig": "4b4149b5",
+   "v": "ok"
+  },
+  "Settings:WantToCancelDataImport": {
+   "sig": "ebbdaa3c",
+   "v": "ok"
+  },
+  "Settings:WantToCancelUpload": {
+   "sig": "45e6b8e9",
+   "v": "ok"
+  },
+  "Settings:WantToContinueQuota": {
+   "sig": "10a298c6",
+   "v": "ok"
+  },
+  "Settings:WebhooksDescription": {
+   "sig": "6c62ef38",
+   "v": "ok"
+  },
+  "Settings:WithoutEmailHint": {
+   "sig": "34195b61",
+   "v": "ok"
+  },
+  "SingleSignOn:AddCertificate": {
+   "sig": "ae10641a",
+   "v": "ok"
+  },
+  "SingleSignOn:AttributeMatchingTooltip": {
+   "sig": "3d9eafb1",
+   "v": "ok"
+  },
+  "SingleSignOn:CertificateExist": {
+   "sig": "ffb3509c",
+   "v": "ok"
+  },
+  "SingleSignOn:CustomEntryButton": {
+   "sig": "5147a660",
+   "v": "ok"
+  },
+  "SingleSignOn:Encryption": {
+   "sig": "48330d67",
+   "v": "ok"
+  },
+  "SingleSignOn:HideAuthPage": {
+   "sig": "7e2605cc",
+   "v": "ok"
+  },
+  "SingleSignOn:IdpEntityId": {
+   "sig": "da7a5e18",
+   "v": "ok"
+  },
+  "SingleSignOn:LogoutEndpointUrl": {
+   "sig": "1dac8e89",
+   "v": "ok"
+  },
+  "SingleSignOn:LogoutEndpointUrlTooltip": {
+   "sig": "d8cfcd5a",
+   "v": "ok"
+  },
+  "SingleSignOn:ProviderURLTooltip": {
+   "sig": "24263f5c",
+   "v": "ok"
+  },
+  "SingleSignOn:SPEntityIdTooltip": {
+   "sig": "4f02690a",
+   "v": "ok"
+  },
+  "SingleSignOn:SPSingleLogoutURL": {
+   "sig": "3efb48ad",
+   "v": "ok"
+  },
+  "SingleSignOn:SPSingleLogoutURLTooltip": {
+   "sig": "b9d90b93",
+   "v": "ok"
+  },
+  "SingleSignOn:ServiceProviderSettingsDescription": {
+   "sig": "398ba3c9",
+   "v": "ok"
+  },
+  "SingleSignOn:ShowAdditionalParameters": {
+   "sig": "79460552",
+   "v": "ok"
+  },
+  "SingleSignOn:SignOnEndpointUrl": {
+   "sig": "26af1512",
+   "v": "ok"
+  },
+  "SingleSignOn:SignOnEndpointUrlTooltip": {
+   "sig": "86181520",
+   "v": "ok"
+  },
+  "SingleSignOn:SigningAndEncryption": {
+   "sig": "725f46b1",
+   "v": "ok"
+  },
+  "SingleSignOn:TurnOnSSOCaption": {
+   "sig": "830298bd",
+   "v": "ok"
+  },
+  "SingleSignOn:UsedFor": {
+   "sig": "60b8782c",
+   "v": "ok"
+  },
+  "SingleSignOn:idpAuthRequest": {
+   "sig": "5a14240a",
+   "v": "ok"
+  },
+  "SingleSignOn:idpCertificates": {
+   "sig": "826f42d0",
+   "v": "ok"
+  },
+  "SingleSignOn:idpCertificatesTooltip": {
+   "sig": "2230b1ce",
+   "v": "ok"
+  },
+  "SingleSignOn:idpSignExitRequest": {
+   "sig": "c1c13aed",
+   "v": "ok"
+  },
+  "SingleSignOn:idpSignResponseRequest": {
+   "sig": "0b09b3a3",
+   "v": "ok"
+  },
+  "SingleSignOn:idpSigningAlgorithm": {
+   "sig": "4bb070ab",
+   "v": "ok"
+  },
+  "SingleSignOn:spCertificates": {
+   "sig": "6d7a5d86",
+   "v": "ok"
+  },
+  "SingleSignOn:spCertificatesTooltip": {
+   "sig": "3aed96b9",
+   "v": "ok"
+  },
+  "SingleSignOn:spSignExitRequest": {
+   "sig": "102b1ea4",
+   "v": "ok"
+  },
+  "SocialAuthWelcomeDialog:ReviewAccountDetails": {
+   "sig": "841c285b",
+   "v": "ok"
+  },
+  "TenantList:MorePortals": {
+   "sig": "b429745d",
+   "v": "ok"
+  },
+  "Translations:FolderTitleBoxNet": {
+   "sig": "dde5bf2b",
+   "v": "ok"
+  },
+  "Translations:FolderTitleDropBox": {
+   "sig": "dced8391",
+   "v": "ok"
+  },
+  "Translations:FolderTitleGoogle": {
+   "sig": "43545130",
+   "v": "ok"
+  },
+  "Translations:FolderTitleYandex": {
+   "sig": "e1a4fb03",
+   "v": "ok"
+  },
+  "UploadPanel:QuotaExceededDuringUpload": {
+   "sig": "39c35f8d",
+   "v": "ok"
+  },
+  "WebPlugins:CreateWithAIPrompt": {
+   "sig": "356652c7",
+   "v": "ok"
+  },
+  "WebPlugins:ExpandFunctionality": {
+   "sig": "114dd6a1",
+   "v": "ok"
+  },
+  "WebPlugins:GoToRepo": {
+   "sig": "a5a757ee",
+   "v": "ok"
+  },
+  "WebPlugins:PluginLoadedSuccessfully": {
+   "sig": "31db4cc7",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDK": {
+   "sig": "562548ef",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDKAiDescription": {
+   "sig": "58f4d6fc",
+   "v": "ok",
+   "s": "Նկարագրեք Ձեզ անհրաժեշտ փլագինը, և ԱԲ-ն այն կստեղծի Ձեզ համար ԱԲ զրույցում, կամ վերբեռնեք Ձեր սեփականը որպես ZIP ֆայլ։ Միացրեք փլագինները ստորև ներկայացված ցանկից։ Փլագինների նմուշներն իրենց սկզբնական կոդով հասանելի են {{github}} հարթակում։"
+  },
+  "WebPlugins:PluginSDKDescription": {
+   "sig": "6345bfba",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDKInstruction": {
+   "sig": "319030ce",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSamples": {
+   "sig": "8b56c8f1",
+   "v": "ok",
+   "s": "Փլագինների նմուշներ"
+  },
+  "Webhooks:CreateWebhook": {
+   "sig": "90b2b7a1",
+   "v": "ok"
+  },
+  "Webhooks:DeleteHint": {
+   "sig": "30d148ac",
+   "v": "ok"
+  },
+  "Webhooks:DeleteWebhook": {
+   "sig": "02cb09e3",
+   "v": "ok"
+  },
+  "Webhooks:DeleteWebhookForeverQuestion": {
+   "sig": "809aa503",
+   "v": "ok"
+  },
+  "Webhooks:DeliveryDate": {
+   "sig": "db97342d",
+   "v": "ok"
+  },
+  "Webhooks:DeliveryTime": {
+   "sig": "19656877",
+   "v": "ok"
+  },
+  "Webhooks:EnterWebhookName": {
+   "sig": "05ed1b6e",
+   "v": "ok"
+  },
+  "Webhooks:EventID": {
+   "sig": "db0cf56b",
+   "v": "ok"
+  },
+  "Webhooks:FailedToConnect": {
+   "sig": "4294cd10",
+   "v": "ok"
+  },
+  "Webhooks:FileTrashed": {
+   "sig": "d95af8a3",
+   "v": "ok"
+  },
+  "Webhooks:FolderCopied": {
+   "sig": "964a7bf9",
+   "v": "ok"
+  },
+  "Webhooks:FolderCreated": {
+   "sig": "daf9e5ad",
+   "v": "ok"
+  },
+  "Webhooks:FolderDeleted": {
+   "sig": "2c7a063b",
+   "v": "ok"
+  },
+  "Webhooks:FolderMoved": {
+   "sig": "fe4247b7",
+   "v": "ok"
+  },
+  "Webhooks:FolderRestored": {
+   "sig": "c56e5329",
+   "v": "ok"
+  },
+  "Webhooks:FolderTrashed": {
+   "sig": "768c1e85",
+   "v": "ok"
+  },
+  "Webhooks:FolderUpdated": {
+   "sig": "b6af4561",
+   "v": "ok"
+  },
+  "Webhooks:FormFilledOut": {
+   "sig": "cf0a4f15",
+   "v": "ok"
+  },
+  "Webhooks:FormStopped": {
+   "sig": "8b6e3700",
+   "v": "ok"
+  },
+  "Webhooks:IndividualEvents": {
+   "sig": "fb4f4273",
+   "v": "ok"
+  },
+  "Webhooks:NoResultsMatched": {
+   "sig": "d17c58fa",
+   "v": "ok"
+  },
+  "Webhooks:PayloadIsTooLarge": {
+   "sig": "b16a96c0",
+   "v": "ok"
+  },
+  "Webhooks:Request": {
+   "sig": "e1fc4828",
+   "v": "ok"
+  },
+  "Webhooks:Response": {
+   "sig": "d112a3c2",
+   "v": "ok"
+  },
+  "Webhooks:ResponseBodyCopied": {
+   "sig": "5a796ba7",
+   "v": "ok"
+  },
+  "Webhooks:ResponsePostBody": {
+   "sig": "029befdb",
+   "v": "ok"
+  },
+  "Webhooks:SSLHint": {
+   "sig": "a5cb04f1",
+   "v": "ok"
+  },
+  "Webhooks:SecretKeyHint": {
+   "sig": "f5bb5deb",
+   "v": "ok",
+   "s": "Վեբհուկի գաղտնի բանալին սահմանելը թույլ է տալիս ստուգել օգտակար բեռի URL-ին ուղարկված հարցումները:"
+  },
+  "Webhooks:SecretKeyWarning": {
+   "sig": "1b105881",
+   "v": "ok"
+  },
+  "Webhooks:SettingsWebhook": {
+   "sig": "5375761f",
+   "v": "ok"
+  },
+  "Webhooks:TargetId": {
+   "sig": "076ebf7b",
+   "v": "ok"
+  },
+  "Webhooks:ViewRawPayload": {
+   "sig": "0180da21",
+   "v": "ok"
+  },
+  "Webhooks:WebhookCreated": {
+   "sig": "837a14f5",
+   "v": "ok"
+  },
+  "Webhooks:WebhookDetails": {
+   "sig": "99738872",
+   "v": "ok"
+  },
+  "Webhooks:WebhookEditedSuccessfully": {
+   "sig": "41cccf0a",
+   "v": "ok"
+  },
+  "Webhooks:WebhookHistory": {
+   "sig": "60a76d76",
+   "v": "ok"
+  },
+  "Webhooks:WebhookName": {
+   "sig": "8ca8f141",
+   "v": "ok"
+  },
+  "Webhooks:WebhookRedilivered": {
+   "sig": "b7f210b3",
+   "v": "ok"
+  },
+  "Webhooks:WebhookRemoved": {
+   "sig": "73280404",
+   "v": "ok"
+  },
+  "Webhooks:WebhookWasDeleted": {
+   "sig": "135f4bbe",
+   "v": "ok"
+  },
+  "Webhooks:WebhooksGuide": {
+   "sig": "7a5fd88a",
+   "v": "ok"
+  },
+  "Webhooks:WebhooksInfo": {
+   "sig": "71ca9bc3",
+   "v": "ok"
+  },
+  "Wizard:ErrorLicenseBody": {
+   "sig": "ec7b7347",
+   "v": "ok"
+  },
+  "Wizard:Timezone": {
+   "sig": "d428dbac",
+   "v": "ok"
+  },
+  "login/Errors:ErrorNotAllowedOption": {
+   "sig": "393d3214",
+   "v": "ok"
+  },
+  "login/Errors:ErrorUserNotFound": {
+   "sig": "5dd0da4b",
+   "v": "ok"
+  },
+  "login/Errors:LoginWithBruteForce": {
+   "sig": "122e224a",
+   "v": "ok"
+  },
+  "login/Errors:SsoError": {
+   "sig": "4e1a4884",
+   "v": "ok"
+  },
+  "login/Errors:SsoSettingsCantCreateUser": {
+   "sig": "d4f36cbb",
+   "v": "ok"
+  },
+  "login/Errors:SsoSettingsDisabled": {
+   "sig": "e6667e6c",
+   "v": "ok"
+  },
+  "login/Errors:SsoSettingsEmptyToken": {
+   "sig": "ef358b90",
+   "v": "ok"
+  },
+  "login/Errors:SsoSettingsNotValidToken": {
+   "sig": "0e051cfa",
+   "v": "ok"
+  },
+  "login/Errors:SsoSettingsUserTerminated": {
+   "sig": "3087277c",
+   "v": "ok"
+  }
+ },
+ "at": "2026-12-24T14:11:31.834Z"
+}

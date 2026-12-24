@@ -1,0 +1,584 @@
+{
+ "lang": "pl",
+ "unit": "u03",
+ "at": "2026-12-24T14:30:08.675Z",
+ "hashes": "8ac095cba2675bfdf4c62a0c01a717bb8de28fe1580bb8a0f301c7928b2192b6d61e28496d4d80bbcf71350299aa235627e8eab6757129fc64ad165ae25e1a76a495492bcdfa4c63b7682e87675b80b1739837aed3021bc2dea1de3570e163f49bba99c76df26bbfc05eb2f07cfdfd5b846156288afd9db8be44fae1cfeae95f6f6512afafc29a1ae6cf825e9ef5c04ea43584e8af2b37530fe3f44065c71f16866ac95917a8143130f7ee49ff249cfa253d6a36f1e834ec26be6b92d52c8f9c54a001aafa5b6e1011c1f67112610d2be416ad045747d98f97641fbebfd9ad796aaae911c725af748f90daf881286b4599679d02a6cf254b19dbb7f05dbf5f245197eb841fdbe83bfdb0184dbb45afbc6f6417ae3fedf8c29a9cd91800a694e7e1cd0f82c39881035b700f0062c11126643f29d3caf5dc7f10971df1234b4b848f79a6fdc00b302ad6f139b9dec73f61cfb78a903c6f3b6b43d32805ae49559af709c698643466e1196b22a666b203522d549b37e22485ce0a2703fb01d059737633d27f0f62c821ab510e3b26dddf39df3954536e4d453c592624d2dc8cb6af9417009da8b23e2590fe490c02ed04959d86f46a6adc813bb798ef31468e425331967cb0dd2563ae0cefb3bbf3364a3911f756d2531328be28be7c7949525ce459a7887515b89f85ce9f5ce447237b1c4c22365f0c0d7f098d3fd23aa068e332a1ce495e21d952a7b7240d592faa4cff56b5d6c01bdb7ae589d83389265d8a007c9537c3ed697dca4caa124108692294f4061bf2df637e79d827e07a49bac5c03a3cee4b2fd256ef9c4023ac48a833e7b4d1e5a107a1e7b487ad50e56d551ec14f4a6cb34bad347cea9943c6695b3554df100cc556722cd1d3ed3f54d5f52132cc2fa8ae9de1828577ccd5c68c1ee547346b2946245ceecd4698f88bd262d52c98c8f50fd42b87670cf37b04b80a7d3a41eafd94e3fa810489ecea87962ffe723cead636a174d3170405973234e08e6f57deea82154c953cdce5cf5cfc7215bcd319d13fc0a28fd356f9aa83dbcda5dbca491066cb88ccbc81f3f8df2504c22698d74359698d0201e6f81332da446b5cd0b7b51713f18837be5b77d2cd2bb99e2c5022be4343a694c8520dc0b5b525c9d7f5806c7af2282e65aa6ca96b1a94bd07ff1e36df586b32e584eda6dbb2e5bff59093619a5636c9d443328ad6eb7aaad6fc691924a68434619bb41fb255183e1fda3a2d3edde31b41b3191645e19b550a55835b6fb9307929497137dec6ab7618f71d5b8e8719ceca5891d39abaf42cf42cc205d1ff1d193deea8c6f510d1b02503355c4bf8c6d6700f0c45e8ab8441074a306ceffd4937a577b1e0ab6968e90603020905abbc594594e483edfea61cc5f5befb7a74f4974b25667b5783881713ce2ce228638ce3b6486d270a58ebf0f25392c4c4ec0257c3445fd097882986e598a53132e33bfba9ed4381c6cea1e908571d5e9b34a3ccf145b2339dd4c61b24b0600b9f6e65b778f050dd82122978d2af5e8218a77b7adec18e31efe0b04ed9a8f4708a6cd6fe8ff11cd66ee77064ba61cd9e3140951ace859b31320ab6a3080d9f64458b2807a32de0786f99d0121411be4e7eb978a1d15302a7b9153e32dc221763da299e3ac28ad37b3aea147569deed9e358b593a03ad0b3382c11b46e64270bf9e4530252213a9709f394d0e454f98ef1a76b5f10d4ea7e70620822b9224e8741f5dcffc20bb8b8732d85e077854d209a90e68a7a33394385bf3c8ac39a1f8c3bb98855c210ba0bcfd0ee03a97f1a6195743da8023eca926beff3aa906225190ed945eeae3cb0b3921ad0726e1d6121329359173a23aed58ee65123412a3691992b92acfcf8c69aeab436901f4aa5f57a4f149a45bea8436f72d1ba5535ed4274f65aba91e663bce6a08d98f48fc43db11b1042d7f54a6de4483ff2fb87f365c60b818ea27c778fb5bd24c7048feb904f0b03580e0d2d6947613bad25888afb71caddb280f6a52b9df1f8c112b2523de22d50b9d6b45c51f70c383aba3952daeb416997abf7130e4b1068ba371b1372b65a1f06037f91a681f6615fac331501b3c082d382591b4182394759c32958fa59d7a7c7c86631f6649d13eec20586a273d7b3c6765582629b559e52cbc64248da9cc50b47aece9a73a63256cd1f04cd709bafca89c188610707516e3278f1edba4cf18ec35e51a0a14ead09503847807d30838f5224cd2de473c8104140e3e2616e3b07872e4dae4542df38abcfb0b24f9a165f21c227ec3b8a7030af8ec642959a40f9a6908f71280d2c852e1eb54398de0a80e8ac3f057246e39033caec403f83a21930fff88f2a001d0ab5cd32e91390cd8c1814e2c9c4bb238d02c80f0b4597931b7d71a4e825b476abf99c2fccc62ca9ace107e1d407bc85da8f919c037a557f1756a3b691512d38ef0925d9512de9bfb0a5a4aa200dafc552229787e4f02469dfe895d15cdbaf3bc0c42175661975788d3208f31568b2e1aa850291e43557f88219c3d51d27b3eec0ec27d52bdf89d007d6407c1bc61438a2b9cc49e99e85ec1ad3e5796c5c56046ca548413ce13c0580dbba646de4cc79eed24c3e00011e0af61511e082ce12cacf29aacc9ebf5edf2581f18619b70c78aa5729743687d20a9877f4fb6d33c4949cb948b024e0660e77aa35e1fda0c2ef53a98cf53ca7c3ddbd1999d3cda0916",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomAddPlaceholder",
+   "type": "style",
+   "sev": "minor",
+   "d": "The placeholder uses the imperfective 'Dodawaj osoby po imieniu' and a full stop, unlike the sibling placeholder 'według nazwy użytkownika lub adresu e-mail'.",
+   "was": "Dodawaj osoby po imieniu lub adresie e-mail.",
+   "s": "Dodaj osoby według nazwy użytkownika lub adresu e-mail"
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'zapros' instead of 'zaproś', and the second sentence is a fragment starting with 'Lub'.",
+   "was": "Dodaj istniejące kontakty przestrzeni roboczej. Lub zapros nowych użytkowników osobiście drogą e-mail. Nowi użytkownicy zostaną dodani do Twojej listy Gości.",
+   "s": "Dodaj istniejące kontakty przestrzeni roboczej lub zaproś nowych użytkowników osobiście drogą e-mailową. Nowi użytkownicy zostaną dodani do Twojej listy Gości."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Link do autoryzacji w agencie jako gość' is a calque that does not say the link lets people join the agent as guests.",
+   "was": "Utwórz uniwersalny link do autoryzacji w agencie jako gość.",
+   "s": "Utwórz uniwersalny link, który pozwala dołączyć do agenta jako gość."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'W celu samodzielnej autoryzacji w agencie' is a calque that does not say the link lets members join the agent.",
+   "was": "Utwórz uniwersalny link dla członków w celu samodzielnej autoryzacji w agencie.",
+   "s": "Utwórz uniwersalny link, który pozwala członkom dołączyć do agenta."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Autoryzacja własna w obszarze' is a meaningless calque; the link lets people join the space as guests.",
+   "was": "Utwórz uniwersalny link do autoryzacji własnej w obszarze jako gość.",
+   "s": "Utwórz uniwersalny link, który pozwala dołączyć do obszaru jako gość."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Autoryzacja własna w pokoju' is a meaningless calque; the link lets people join the room as guests.",
+   "was": "Utwórz uniwersalny link do autoryzacji własnej w pokoju jako gość.",
+   "s": "Utwórz uniwersalny link, który pozwala dołączyć do pokoju jako gość."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'W celu samodzielnego uwierzytelnienia w pokoju' is a calque and differs from the sibling strings; the link lets members join the room.",
+   "was": "Utwórz uniwersalny link dla członków w celu samodzielnego uwierzytelnienia w pokoju.",
+   "s": "Utwórz uniwersalny link, który pozwala członkom dołączyć do pokoju."
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label starts with a lowercase letter, unlike the sibling label 'Pierwszy raz widziany'.",
+   "was": "ostatnio widziany: {{date}}",
+   "s": "Ostatnio widziany: {{date}}"
+  },
+  {
+   "id": "Common:LibrarySampleDocuments",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Wybierz szablon, aby wypełnić' lacks the object of the transitive verb.",
+   "was": "Wybierz szablon, aby wypełnić",
+   "s": "Wybierz szablon do wypełnienia"
+  },
+  {
+   "id": "Common:LibraryStatsTemplates",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{count}} szablony' is wrong for most numbers (5+ needs 'szablonów'), and 'w {{language}}' leaves the language name uninflected.",
+   "was": "{{count}} szablony dostępne w {{language}}",
+   "s": "Szablony dostępne w języku {{language}}: {{count}}"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{count}} szablony' is wrong for most numbers (5+ needs 'szablonów'), and 'w {{language}}' leaves the language name uninflected.",
+   "was": "Przeglądaj {{count}} szablony dostępne w {{language}}",
+   "s": "Przeglądaj szablony dostępne w języku {{language}} (liczba: {{count}})"
+  },
+  {
+   "id": "Common:LibraryTemplateFormat",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label means the file format (DOCX, PDF), but 'Formatowanie' means text formatting.",
+   "was": "Formatowanie",
+   "s": "Format"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case in 'Moich formularze', wrong pronoun gender for 'kopię', an unbalanced closing quote, and the button is actually labeled 'Użyj tego szablonu'.",
+   "was": "Kliknij „Użyj szablonu\", aby dodać kopię do „Moich formularze\". Stamtąd możesz edytować pola formularza, skonfigurować przepływ wypełniania i udostępnić go odbiorcom. Po wypełnieniu wyniki są zbierane automatycznie.",
+   "s": "Kliknij „Użyj tego szablonu”, aby dodać kopię do „Moich formularzy”. Stamtąd możesz edytować pola formularza, skonfigurować przepływ wypełniania i udostępnić ją odbiorcom. Po wypełnieniu wyniki są zbierane automatycznie."
+  },
+  {
+   "id": "Common:LibraryTemplateLastRevision",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Rewizja' is a calque; the label shows the date of the last modification, called 'Ostatnia modyfikacja' elsewhere.",
+   "was": "Ostatnia rewizja",
+   "s": "Ostatnia modyfikacja"
+  },
+  {
+   "id": "Common:LinkAccessFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The rights are inserted as button-style labels ('edytuj', 'podgląd', 'tylko do odczytu'), so 'może edytuj' is ungrammatical, and the plural 'Tylko użytkownicy' does not agree with 'może'.",
+   "was": "<1>{{accessType}}</1> może <3>{{accessRights}}</3>.",
+   "s": "<1>{{accessType}}</1>: <3>{{accessRights}}</3>."
+  },
+  {
+   "id": "Common:LinkHasExpired",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dany link' is a calque nobody would write here, and 'the link you followed' is lost.",
+   "was": "Dany link wygasł.",
+   "s": "Link, którego użyto, wygasł."
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is always 'bez ograniczeń', so the sentence reads 'ważny przez bez ograniczeń'.",
+   "was": "Ten link jest ważny przez <1>{{date}}</1>",
+   "s": "Ten link jest ważny <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkLifetimeExpired",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dostęp ... nie jest już dostępny' is a tautology.",
+   "was": "Dostęp poprzez ten link nie jest już dostępny, ponieważ jego okres ważności wygasł.",
+   "s": "Dostęp za pomocą tego linku nie jest już możliwy, ponieważ upłynął jego okres ważności."
+  },
+  {
+   "id": "Common:LinkSettingsExpiredToastDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "A validity period is 'wydłużany', not 'rozszerzany'; wrong collocation.",
+   "was": "Rozszerz okres ważności w ustawieniach lub utwórz nowy link, aby umożliwić rejestrację nowych użytkowników.",
+   "s": "Wydłuż okres ważności w ustawieniach lub utwórz nowy link, aby umożliwić rejestrację nowych użytkowników."
+  },
+  {
+   "id": "Common:LiveChatOff",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Zakończony' says that a conversation ended, while the toast confirms that the live chat widget was switched off.",
+   "was": "Czat na żywo został zakończony",
+   "s": "Czat na żywo został pomyślnie wyłączony"
+  },
+  {
+   "id": "Common:LiveChatOn",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Czat został połączony' is a calque; the toast confirms that the live chat widget was switched on.",
+   "was": "Czat na żywo został pomyślnie połączony",
+   "s": "Czat na żywo został pomyślnie włączony"
+  },
+  {
+   "id": "Common:LogoForViewer",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the nominative 'Przeglądarka Diagramów', so 'Logo dla Przeglądarka Diagramów' has the wrong case.",
+   "was": "Logo dla {{diagramViewer}}",
+   "s": "Logo aplikacji {{diagramViewer}}"
+  },
+  {
+   "id": "Common:MCPDescriptionServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the nominative 'Serwery MCP', but 'Użyj ... skonfigurowanych' requires the genitive.",
+   "was": "Użyj {{mcpServers}} skonfigurowanych przez administratora, aby wzbogacić czat AI o dodatkowe funkcje, takie jak wyodrębnianie danych, podsumowania i inteligentne sugestie",
+   "s": "{{mcpServers}} skonfigurowane przez administratora wzbogacają czat AI o dodatkowe funkcje, takie jak wyodrębnianie danych, podsumowania i inteligentne sugestie"
+  },
+  {
+   "id": "Common:MaximumNumberOfExternalLinksCreated",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The tooltip says that the maximum has been reached, but the translation is only a label 'maximum number of created external links'.",
+   "was": "Maksymalna liczba utworzonych linków zewnętrznych",
+   "s": "Utworzono maksymalną liczbę linków zewnętrznych"
+  },
+  {
+   "id": "Common:MigrateNewPlanTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "The word order copies English and detaches the participle from the noun.",
+   "was": "Nowy plan rozpoczyna się, rozliczany z Twojego portfela",
+   "s": "Rozpoczyna się nowy plan, rozliczany z Twojego portfela"
+  },
+  {
+   "id": "Common:MigratePerMonth",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English abbreviation '/mo' is left untranslated, while the same dialog uses '/mies.' and '/rok'.",
+   "was": "{{price}} /mo",
+   "s": "{{price}} /mies."
+  },
+  {
+   "id": "Common:MobileEditPdfNotAvailableInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Desktop mode is 'tryb pulpitu' here and 'tryb desktopowy' in the sibling message; other strings say 'wersja na komputer'.",
+   "was": "Nieobsługiwane działanie. Włącz tryb pulpitu, aby móc edytować pliki PDF lub tworzyć formularze PDF.",
+   "s": "Nieobsługiwane działanie. Przejdź do wersji na komputer, aby móc edytować pliki PDF lub tworzyć formularze PDF."
+  },
+  {
+   "id": "Common:MobileStartFillingPdfNotAvailableInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Desktop mode is 'tryb desktopowy' here and 'tryb pulpitu' in the sibling message; other strings say 'wersja na komputer'.",
+   "was": "Nieobsługiwane działanie. Aby wypełniać formularze PDF, przejdź do trybu desktopowego.",
+   "s": "Nieobsługiwane działanie. Aby wypełniać formularze PDF, przejdź do wersji na komputer."
+  },
+  {
+   "id": "Common:MoveToTrashItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Te {{itemCount}} elementy zostaną przeniesione' is ungrammatical for 5 and more items.",
+   "was": "Te {{itemCount}} elementy zostaną przeniesione do Kosza.",
+   "s": "Wybrane elementy ({{itemCount}}) zostaną przeniesione do Kosza."
+  },
+  {
+   "id": "Common:NeedMoreGoToAddons",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Przejdź do Dodatki' has the wrong case; the genitive is required.",
+   "was": "Potrzebujesz więcej? Przejdź do <1>Dodatki</1>",
+   "s": "Potrzebujesz więcej? Przejdź do <1>Dodatków</1>"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Funds are 'w portfelu', not 'na portfelu'.",
+   "was": "Niedostateczne środki na portfelu. Prosimy o doładowanie portfela.",
+   "s": "Niewystarczające środki w portfelu. Doładuj portfel."
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "style",
+   "sev": "minor",
+   "d": "The formal 'Pana/Pani' breaks the informal register used in the interface, and a bill does not 'obowiązuje'.",
+   "was": "Pana/Pani następny rachunek miesięczny wyniesie {{currency}} i będzie obowiązywał od {{date}}",
+   "s": "Twój następny miesięczny rachunek wyniesie {{currency}}, począwszy od {{date}}"
+  },
+  {
+   "id": "Common:NoSpendingActivity",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Aktywność wydatków' is a word-for-word calque.",
+   "was": "Brak aktywności wydatków w tym okresie",
+   "s": "Brak wydatków w tym okresie"
+  },
+  {
+   "id": "Common:NoWalletTransaction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Brak transakcji jeszcze' copies the English word order and is not correct Polish.",
+   "was": "Brak transakcji jeszcze",
+   "s": "Nie ma jeszcze transakcji"
+  },
+  {
+   "id": "Common:Other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label names a group of other files in the download dialog, so the singular masculine 'Inny' is wrong.",
+   "was": "Inny",
+   "s": "Inne"
+  },
+  {
+   "id": "Common:PartialPaymentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An amount is 'pobierana', it cannot be 'obciążona', and 'w regularnej dacie płatności' is a calque.",
+   "was": "W przyszłości pełna kwota zostanie obciążona raz na cykl rozliczeniowy w regularnej dacie płatności.",
+   "s": "Od następnego okresu pełna kwota będzie pobierana raz na cykl rozliczeniowy, w stałym dniu rozliczenia."
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The date range lacks 'od' before the start date.",
+   "was": "Dzisiaj płacisz tylko za wybraną ilość {{storageUnit}} na pozostałe dni do daty rozliczenia ({{startDate}} do {{endDate}}).",
+   "s": "Dzisiaj płacisz tylko za wybraną ilość {{storageUnit}} na pozostałe dni do daty rozliczenia (od {{startDate}} do {{endDate}})."
+  },
+  {
+   "id": "Common:PasswordProtectedFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Proszę wprowadź' is ungrammatical: 'proszę' cannot be joined with an imperative.",
+   "was": "Plik <1>{{fileName}}</1> jest chroniony hasłem. Proszę wprowadź hasło.",
+   "s": "Plik <1>{{fileName}}</1> jest chroniony hasłem. Wprowadź hasło."
+  },
+  {
+   "id": "Common:PasswordProtectedFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Proszę wprowadź' is ungrammatical: 'proszę' cannot be joined with an imperative.",
+   "was": "Folder <1>{{folderName}}</1> jest chroniony hasłem. Proszę wprowadź hasło.",
+   "s": "Folder <1>{{folderName}}</1> jest chroniony hasłem. Wprowadź hasło."
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Proszę wprowadź' is ungrammatical: 'proszę' cannot be joined with an imperative.",
+   "was": "Plik <1>{{fileName}}</1> znajduje się w folderze chronionym hasłem. Proszę wprowadź hasło do folderu.",
+   "s": "Plik <1>{{fileName}}</1> znajduje się w folderze chronionym hasłem. Wprowadź hasło do folderu."
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Proszę wprowadź' is ungrammatical: 'proszę' cannot be joined with an imperative.",
+   "was": "Folder <1>{{folderName}}</1> znajduje się w folderze chronionym hasłem. Proszę wprowadź hasło do folderu.",
+   "s": "Folder <1>{{folderName}}</1> znajduje się w folderze chronionym hasłem. Wprowadź hasło do tego folderu."
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Opóźnienie płatności jest aktywowane' is a calque; this state is called 'okres karencji' in the interface.",
+   "was": "Opóźnienie płatności jest aktywowane",
+   "s": "Okres karencji jest aktywny"
+  },
+  {
+   "id": "Common:PerUserMonth",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Na administratora/miesięcznie' joins a noun with an adverb and differs from the yearly counterpart.",
+   "was": "<1>{{price}}</1> na administratora/miesięcznie",
+   "s": "<1>{{price}}</1> za administratora/miesiąc"
+  },
+  {
+   "id": "Common:PerUserYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The colloquial 'admina' is used instead of 'administratora' as in the rest of the interface.",
+   "was": "<1>{{price}}</1> za admina/rok",
+   "s": "<1>{{price}}</1> za administratora/rok"
+  },
+  {
+   "id": "Common:PlanCost",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'{{admins}} administratorów' is wrong for 1, and other billing strings use the form 'Administratorzy: N'.",
+   "was": "{{admins}} administratorów | {{price}} / mies.",
+   "s": "Administratorzy: {{admins}} | {{price}} / mies."
+  },
+  {
+   "id": "Common:PlanLimits",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'{{admins}} administratorów' and '{{rooms}} pokoi' are wrong for numbers such as 1 or 2-4 rooms; other billing strings use the form 'Administratorzy: N'.",
+   "was": "{{admins}} administratorów | {{rooms}} pokoi | {{storage}}",
+   "s": "Administratorzy: {{admins}} | Pokoje: {{rooms}} | {{storage}}"
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The colloquial 'adminów' is used instead of 'administratorów', and two sentences are joined by a comma.",
+   "was": "Chcesz zmniejszyć zespół do <1>{{usersCount}}</1> adminów, obecnie masz ich <1>{{currentUsersCount}}</1> w przestrzeni roboczej.",
+   "s": "Chcesz zmniejszyć liczbę administratorów do <1>{{usersCount}}</1>, a obecnie w przestrzeni roboczej jest ich <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:PreparationForAIFailed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Nie udało się przygotować.' lacks the object of the transitive verb, and a tooltip title needs no full stop.",
+   "was": "Nie udało się przygotować.",
+   "s": "Przygotowanie nie powiodło się"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Przez Twój przestrzeni roboczej' has the wrong gender and case.",
+   "was": "Szyfrowanie odbywa się w całości w przeglądarce, więc pliki mogą odczytać tylko zaproszone przez Ciebie osoby. Polegasz na kodzie dostarczanym przez Twój przestrzeni roboczej — blokuj sesję, gdy z niej nie korzystasz.",
+   "s": "Szyfrowanie odbywa się w całości w przeglądarce, więc pliki mogą odczytać tylko zaproszone przez Ciebie osoby. Polegasz na kodzie dostarczanym przez Twoją przestrzeń roboczą — blokuj sesję, gdy z niej nie korzystasz."
+  },
+  {
+   "id": "Common:Processes",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon before the number is missing.",
+   "was": "Procesy {{count}}",
+   "s": "Procesy: {{count}}"
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Prosimy o autoryzację' is a calque; the user is asked to sign in.",
+   "was": "Ten pokój został otwarty w trybie <1>{{roomMode}}</1>. Jeśli masz konto w tej przestrzeni roboczej, prosimy o autoryzację.",
+   "s": "Ten pokój został otwarty w trybie <1>{{roomMode}}</1>. Jeśli masz konto w tej przestrzeni roboczej, zaloguj się."
+  },
+  {
+   "id": "Common:RecipientBasedFilling",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Rola odbiorcy – wypełnianie' is a broken word sequence that does not say that the form is filled in by recipient roles.",
+   "was": "Rola odbiorcy – wypełnianie",
+   "s": "Wypełnianie według ról odbiorców"
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The English word order leaves the role name detached in front of the noun phrase.",
+   "was": "{{recipientName}} pola odbiorcy",
+   "s": "Pola odbiorcy {{recipientName}}"
+  },
+  {
+   "id": "Common:ReducedAdmins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Zredukowani administratorzy' means administrators who were laid off; the row shows by how many the number of admins decreases.",
+   "was": "Zredukowani administratorzy",
+   "s": "Zmniejszenie liczby administratorów"
+  },
+  {
+   "id": "Common:ReducedStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage is 'pamięć' in billing, not 'miejsce na dysku', and 'zredukowane' is a calque.",
+   "was": "Zredukowane miejsce na dysku",
+   "s": "Zmniejszona pamięć masowa"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The English word order puts the tag name before the noun 'tag'.",
+   "was": "<1>{{tag}}</1> tag usunięty.",
+   "s": "Tag <1>{{tag}}</1> został usunięty."
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Już odszyfruje' is future tense, while the text is about what the user has already decrypted.",
+   "was": "Usunąć tego użytkownika z zaszyfrowanego pokoju? Jego zawinięty klucz zostanie usunięty z każdego istniejącego pliku, więc nie będzie już mógł pobierać nowych kopii. Jednak wszystko, co ta osoba już odszyfruje na swoim urządzeniu, może nadal być dla niej dostępne.",
+   "s": "Usunąć tego użytkownika z zaszyfrowanego pokoju? Jego opakowany klucz zostanie usunięty z każdego istniejącego pliku, więc nie będzie już mógł pobierać nowych kopii. Jednak wszystko, co ta osoba już odszyfrowała na swoim urządzeniu, może nadal być dla niej dostępne."
+  },
+  {
+   "id": "Common:ReportSaveLocation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the nominative 'Pliki', so 'w Pliki' has the wrong case.",
+   "was": "Raport zostanie zapisany w {{sectionName}}",
+   "s": "Raport zostanie zapisany w sekcji {{sectionName}}"
+  },
+  {
+   "id": "Common:ResetEncryptionKeysPartialFailure",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The bracketed endings are wrong ('klucz-y' is not a form of 'klucz') and make the sentence unreadable.",
+   "was": "Resetowanie zakończone, ale {{count}} klucz(-e/-y) nie mógł(-ły) zostać usunięty(-e) z serwera. Spróbuj ponownie później.",
+   "s": "Resetowanie zakończone, ale nie udało się usunąć z serwera wszystkich kluczy (pozostało: {{count}}). Spróbuj ponownie później."
+  },
+  {
+   "id": "Common:ResetKnowledgeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The compound subject 'dodawanie ... i praca' needs a plural predicate.",
+   "was": "Ta akcja usunie skonfigurowany klucz API i wyłączy indeksowanie dokumentów dla bazy wiedzy. Dodawanie nowych dokumentów do bazy wiedzy i praca z nimi będzie niedostępna do momentu podania nowego klucza.",
+   "s": "Ta akcja usunie skonfigurowany klucz API i wyłączy indeksowanie dokumentów dla bazy wiedzy. Dodawanie nowych dokumentów do bazy wiedzy i praca z nimi będą niedostępne do momentu podania nowego klucza."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "style",
+   "sev": "minor",
+   "d": "The formal 'Państwo' breaks the informal register used in the rest of the dialog and the interface.",
+   "was": "Jeśli Państwa konto nie znajduje się w pliku kopii zapasowej, utracą Państwo dostęp. Prosimy upewnić się, że przywracają Państwo poprawny plik kopii zapasowej, ponieważ ta akcja nie może zostać cofnięta.",
+   "s": "Jeśli Twojego konta nie ma w pliku kopii zapasowej, utracisz dostęp. Upewnij się, że przywracasz właściwy plik kopii zapasowej, ponieważ tej akcji nie można cofnąć."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmBoldText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup file is 'plik kopii zapasowej' in the other strings of the same dialog; 'plik zapasowy' means a spare file.",
+   "was": "Zamierzasz przywrócić przestrzeń roboczą z pliku zapasowego.",
+   "s": "Zamierzasz przywrócić przestrzeń roboczą z pliku kopii zapasowej."
+  },
+  {
+   "id": "Common:ReviewDescriptionDocument",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Reviewing' became 'przeglądanie' (viewing), so the key right of this role is lost; the interface uses 'recenzowanie'.",
+   "was": "Oglądanie, przeglądanie, komentowanie.",
+   "s": "Oglądanie, recenzowanie, komentowanie."
+  },
+  {
+   "id": "Common:RoomEmptyAtTheMoment",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dany pokój' is a calque; 'this room' is 'ten pokój'.",
+   "was": "Dany pokój jest aktualnie pusty.",
+   "s": "Ten pokój jest obecnie pusty."
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the nominative 'Pliki', so 'w Pliki' has the wrong case.",
+   "was": "Eksport indeksu pokoju zapisany w {{sectionName}}",
+   "s": "Eksport indeksu pokoju zapisano w sekcji {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a history entry about a completed action, but the imperative 'Ustaw' reads as a command to the user.",
+   "was": "Ustaw okres ważności na <1>{{data}}</1> dla wszystkich plików w pokoju",
+   "s": "Ustawiono okres ważności <1>{{data}}</1> dla wszystkich plików w pokoju"
+  },
+  {
+   "id": "Common:RoomManagerDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Zapraszanie' and 'archiwizowanie' govern different cases than 'zarządzanie' and 'administracja', so they cannot share one object.",
+   "was": "Administracja i archiwizowanie pokoi, zapraszanie i zarządzanie użytkownikami. Do pokoju można przypisać kilku administratorów.",
+   "s": "Administrowanie pokojami i ich archiwizowanie, zapraszanie użytkowników i zarządzanie nimi. Do pokoju można przypisać kilku administratorów."
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'role' is lost, so the history entry only says 'assigned'.",
+   "was": "przypisano",
+   "s": "przypisano rolę"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The option is the room where the backup is stored, but the translation says 'backup of a room'.",
+   "was": "Kopia zapasowa pokoju",
+   "s": "Pokój kopii zapasowej"
+  },
+  {
+   "id": "Common:RoomsModuleDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the nominative plural 'Pliki', so 'w Twoim Pliki' has the wrong case and number.",
+   "was": "Zapisz kopię zapasową w nowym pokoju utworzonym specjalnie w tym celu, w jednym z istniejących pokoi lub w Twoim {{roomName}}.",
+   "s": "Zapisz kopię zapasową w nowym pokoju utworzonym specjalnie w tym celu, w jednym z istniejących pokoi lub w sekcji {{roomName}}."
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Nieprzypięte' means rooms that are not pinned, while the toast confirms that they have just been unpinned.",
+   "was": "Nieprzypięte pokoje: {{count}}",
+   "s": "Odpięte pokoje: {{count}}"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Wyeliminuj rozbieżność w sprzecznym parametrze' is an unclear calque, and the comma closing the 'aby' clause is missing.",
+   "was": "Wyeliminuj rozbieżność w sprzecznym parametrze, aby kontynuować lub zachowaj swój aktywny plan cenowy.",
+   "s": "Aby kontynuować, usuń niezgodność z limitami nowego planu lub zachowaj swój obecny plan cenowy."
+  }
+ ]
+}

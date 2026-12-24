@@ -1,0 +1,1376 @@
+{
+ "lang": "it",
+ "unit": "u05",
+ "at": "2026-12-24T13:43:49.120Z",
+ "hashes": "7924ccafd1c71ddecafb86c9890efcc02c780ce2fdcbcee1832cee6340d4e209d8df5d6cc17cde05afbb9598339a7562b34614f009f031a0db9310ab75322009ac3b39573e020d723464b2a3a5c263442e52973228ed81d48cce588c03b9ee005f9af0c82ea7bc2fe5eb09d056a40f5998392dbce997b8eb41a01e1cd9433b8a52e6544a4008eb2cc9a4fe767819cde96d6ef40181930ca6569c7d46afe1f0a38ec142460a270f8cb25f7427d1d4a226747350c5e4c41e60b8a48f0ad40209e52a82c40884441878ab29d06ffb349fb2a5e173a8752cb61f6459dc7a803035576aef68ca67acf48528bfe8488c731a2ee3aae005769093f2eeecb702750a6d1d098b25b424cd4ff9be178668c57a27a15a08f7bcb152525ba8c895294b711fecb909fd1f950414e4eada692d3e53730519576b724249ea679c511a9613ab2e8e09724b64866a348c84ef5a8ed4eb0fbbe328e1bc8d962c2fbd328b6da79b8adafb328a3d74d776a89616d853656addb43fd1a651abc78542beb0648323803dad326bb394de13d9354e24196af78034c124d7050c6341ab4bcdebb23ff7b816acb73a2bccf357fd04765afc660ea883491772cf64ccf56a74e216bfbd353e725138cf1fd05cc8cd363e9bace173b323d09e06d88349a4aee328de86f570765d89275f4fd28e8535ef1dce30b5d5a004eb4c01bbbbfd590faf76c0f901035c6818b397a9f4533ebcd4f9447d79f1bcf58c50e85b04e965ccb47d9dcb264b2a889049d8abd725750c5c6b6af59eba12f6494ee0df9046399b7ac348004faad4bb7129041e57990c26aa2fafa9b2147fd3def7e432c24961bc83581f3f259bdf1db2799815d5f98ffed0f8c4a3dcbb2c94a62871599159319d96b53b5b03d6f9276ceef7fbd6c112c2a1ace314fd73d99bd85bced682955543b2b34ff8c4586518cb4b89633440257d2969e366589145f229472b3f2515f80d8cf157042498ed90eb49f4085b669e92ead9b9a2b4b98ba19e82d669a1b8ac337de05771391b5c3eb970e8a1f0bc7a9e53aaefa65448eeea79b666371d400dbd8de83e57c594a5aa4eb8c44c81458d7f5a0bb006ff701b3496f195762286803865d06087c8fff7192a6534e612022fffa599ac4de8dcbfafdf5955721a10be7ecfea8538af9c5d97e6ca7824383f7c0f67f59da1580bdd0d93ceb17d9ca26b58898be6ed4db0cb7bd07aa6678143e25c73c3dab9b93eb579da0f16a7781a1d969529bdb80a18cf9277539975604168879ab6e8948b866d81367fe63194f72c3e7206eb84821d729f90dd54aa6bd2f9d9f21c9552a41bc991dfc60b52548c72db69c42705e982a58d84f65918502e241d2e926f5dfc8eca241a6ade5bf322cddbee397414d9ce69056ff0b1a2ae0b813201eaa1eedbe2b42cd107fdd5c404931fb97f80a4f5566481a4d7b5817640329a9224b4cc8a5b074f2e47c0eb90cb5d4d22831adf542e04d144d37ceb456f95391ed5e1c9d626b6ac74fd2a46d42590562a7cb60bab448fe3f6b914c08cdca55e631d409dee427980f8f51e7e8473247141a2b6a95280b58dc68828d33194219626af93f08c644c0161038f77404c0f47d3ef3070997dc1202df3fe46ec8163258a4a897534bb438fe6741dce9f60d8364a3d9d33b3361d5d8b8f8160530e496f7ca97947ee5c3761be3a0a485f0ce4bf11e6a3c45556a58ca7444fe1a262d934c52c6ba1931a89460f38ca10f42c128876491f14ab7ba8b67a792c850e5f0e0f3fdc940fd51c06e2df0e44dd15f6f754a345cc2819169e36e93c776d8a76e3c77b0abc63a157cefa61856e4fc3ddb2cde6ab8d84d4fcd7eb9658aac7ea4cc4d6c86cd66ec6aaeac4ac130bfd127b63b8509b10e6a61bd0a95758c0db14ae15320d7455c6053a4c4875fc9614bfce0ed84a1c54dff734920311f43631308714412ee62f864a2049fb7662ef7e4a8a964a343be92ddcb35d8ebe1bc26d4b70d818aea2bdfef416869717904ab1ea2ee02c583b9e4996741b40a8817ccd1b96bafde0194d5536fcff235e919f9b9adcf5eb4902550d44bbb1052e459e2e72b2bcdceedfbb32cba422954ba8b500575e26bff780012541d18323c222f1a1228eb743e652951052cfb3c956f8dcc31eceeaea184ca1127ea7fda05a541c227764b1bbdf5c2b9ff589bdb41d533f95fbf90da38ab0562735977c4bf7edcb7377b300a2db03ed7aa76b7154cc39f1a8b5763f7d3700586705fbcc86a8f48750f880e6f860f768807e686692b4989e511ec57e90bf544d53531ad40f9e58593faf97616ee33b51ca0fe51d2ce36c367852e5560d627c193c0604baf7f0c5f6f645ef3a8c652c62f4fda29cdbd403e2d128350e094a91203e077a2a83f21ecaf625bd809aacf31630baac66225e88548812652cd61e598b1331958db2e39a5696daaf6b947b06950b1aeb400ee6814c36b92ec5f896bc50968f859ad465599d0c74ecdc0a79e5487628525aee62311aac44b606367d755470ac0d934d6e96bf99a797c766780e664f84678a552b4ef035f3679eb877c17fdc6c91962046a239a1153ca009e0006b67ea5e7b0c5b343ba6158a7d",
+ "findings": [
+  {
+   "id": "DocsConnect:TrialEndsOn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Esegui l'aggiornamento' reads as installing a software update, while the text asks to move to a paid plan.",
+   "was": "La tua prova termina il {{date}}. Esegui l'aggiornamento per mantenere la tua istanza e i tuoi dati.",
+   "s": "La tua prova termina il {{date}}. Passa a un piano a pagamento per mantenere la tua istanza e i tuoi dati."
+  },
+  {
+   "id": "DocsConnect:UserActivitySubtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Unique' describes the users, not the activity: 'attività unica' means a one-of-a-kind activity.",
+   "was": "Monitora l'attività unica degli utenti",
+   "s": "Monitora l'attività degli utenti unici"
+  },
+  {
+   "id": "DocsConnect:UserAdjustmentLabel",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Regolazione degli utenti' is a calque that does not say that the number of users changes.",
+   "was": "Regolazione degli utenti",
+   "s": "Modifica del numero di utenti"
+  },
+  {
+   "id": "Editor:FileLocation",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label must use the imperative as elsewhere ('Apri'), not the infinitive.",
+   "was": "Aprire la posizione del file",
+   "s": "Apri la posizione del file"
+  },
+  {
+   "id": "Editor:ImageFileType",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The English is plural and the sibling is 'documenti'; the singular 'immagine' is wrong.",
+   "was": "immagine",
+   "s": "immagini"
+  },
+  {
+   "id": "Editor:MailMergeFileType",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive instead of the imperative used in the interface, and the wording is needlessly long.",
+   "was": "Selezionare il file nel formato XLSX",
+   "s": "Seleziona il file .XLSX"
+  },
+  {
+   "id": "Editor:SelectFilesType",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive instead of the imperative used in the interface.",
+   "was": "Selezionare i file del tipo: {{fileType}}",
+   "s": "Seleziona i file del tipo: {{fileType}}"
+  },
+  {
+   "id": "EmptyView:AgentsEmptyUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room admins in general are meant, not the admins of one specific room; the role description says 'amministratori delle stanze'.",
+   "was": "Gli agenti vengono configurati dagli amministratori della stanza. Quando qualcuno ti invita a uno di essi, appare qui.",
+   "s": "Gli agenti vengono configurati dagli amministratori delle stanze. Quando qualcuno ti invita a uno di essi, appare qui."
+  },
+  {
+   "id": "EmptyView:CreateFormDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Broken coordination: 'Raccogli voti, opinioni e archivia dati' mixes nouns and a verb in one list.",
+   "was": "Raccogli voti, opinioni e archivia dati con i moduli PDF.",
+   "s": "Raccogli voti e opinioni e archivia dati con i moduli PDF"
+  },
+  {
+   "id": "EmptyView:CreateFormSpaceDescriptionOption",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Avvia lo spazio di lavoro' means launching it like a program; the sense is to begin using it.",
+   "was": "Avvia lo spazio di lavoro creando uno spazio moduli",
+   "s": "Inizia a usare lo spazio di lavoro creando uno spazio moduli"
+  },
+  {
+   "id": "EmptyView:CreateRoomDescriotionOption",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Avvia lo spazio di lavoro' means launching it like a program; the sense is to begin using it.",
+   "was": "Avvia lo spazio di lavoro creando una stanza",
+   "s": "Inizia a usare lo spazio di lavoro creando una stanza"
+  },
+  {
+   "id": "EmptyView:CustomRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling welcome titles use the singular 'Benvenuto' and a lowercase room type.",
+   "was": "Benvenuti nella Stanza personalizzata",
+   "s": "Benvenuto nella stanza personalizzata"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The section is called 'Stanze', not 'Stanza'.",
+   "was": "Puoi creare un modello da una stanza nella sezione Stanza.",
+   "s": "Puoi creare un modello da una stanza nella sezione Stanze"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Unnatural word order; siblings say 'Ancora nessun ... qui'.",
+   "was": "Nessun modulo qui ancora",
+   "s": "Ancora nessun modulo qui"
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesEmptyUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room admins in general are meant, not the admins of one specific room; the role description says 'amministratori delle stanze'.",
+   "was": "Le basi di conoscenza vengono create dagli amministratori della stanza. Quando qualcuno ti invita a una di esse, appare qui.",
+   "s": "Le basi di conoscenza vengono create dagli amministratori delle stanze. Quando qualcuno ti invita a una di esse, appare qui."
+  },
+  {
+   "id": "EmptyView:MigrationDataDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The product name '{{organizationName}} Workspace' is reversed, unlike 'Google Workspace' next to it.",
+   "was": "Trasferisci i tuoi dati in {{productName}} da Workspace {{organizationName}}, Google Workspace o Nextcloud.",
+   "s": "Trasferisci i tuoi dati in {{productName}} da {{organizationName}} Workspace, Google Workspace o Nextcloud."
+  },
+  {
+   "id": "EmptyView:SendInvitationLetter",
+   "type": "style",
+   "sev": "minor",
+   "d": "Noun phrase 'Invio di' instead of the imperative used in all other quick action descriptions.",
+   "was": "Invio di una lettera di invito per aggiungere nuovi membri allo spazio di lavoro",
+   "s": "Invia una lettera di invito per aggiungere nuovi membri allo spazio di lavoro"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that users get access to external links, while access to the room through an external link is meant.",
+   "was": "Abilita l'accesso ai link esterni per gli altri utenti.",
+   "s": "Abilita l'accesso tramite link esterno per gli altri utenti."
+  },
+  {
+   "id": "EmptyView:SkillSetsEmptyUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room admins in general are meant, not the admins of one specific room; the role description says 'amministratori delle stanze'.",
+   "was": "I set di competenze vengono creati dagli amministratori della stanza. Quando qualcuno ti invita a uno di essi, appare qui.",
+   "s": "I set di competenze vengono creati dagli amministratori delle stanze. Quando qualcuno ti invita a uno di essi, appare qui."
+  },
+  {
+   "id": "EmptyView:UploadFromPortalTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Archivio' is the name of the Archive section, so the label reads as uploading from the Archive; storage is 'spazio di archiviazione'.",
+   "was": "Carica dall'archivio",
+   "s": "Carica dallo spazio di archiviazione"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role in general is meant, not the admins of one specific room.",
+   "was": "Qui sono mostrati solo i <1>superamministratori</1> e gli <1>amministratori della stanza</1>",
+   "s": "Qui sono mostrati solo i <1>superamministratori</1> e gli <1>amministratori delle stanze</1>"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfoGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role in general is meant, not the admins of one specific room.",
+   "was": "Solo i <1>superamministratori</1> e gli <1>amministratori della stanza</1> dei gruppi selezionati potranno creare stanze utilizzando questo modello.",
+   "s": "Solo i <1>superamministratori</1> e gli <1>amministratori delle stanze</1> dei gruppi selezionati potranno creare stanze utilizzando questo modello."
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Dopo i file verranno eliminati' reads as 'after the files'; the sibling string says 'Successivamente'.",
+   "was": "Dopo i file verranno eliminati in modo permanente.",
+   "s": "Successivamente i file verranno eliminati in modo permanente."
+  },
+  {
+   "id": "Files:ClientSearchDecryptingNames",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "File decryption is 'decifratura/decifrare' in all sibling strings, not 'decrittografia'.",
+   "was": "Decrittografia dei nomi dei file… {{decrypted}}/{{total}}",
+   "s": "Decifratura dei nomi dei file… {{decrypted}}/{{total}}"
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Archivio' is the name of the Archive section; the connected third-party storage is meant.",
+   "was": "Crea una nuova cartella nell'archivio",
+   "s": "Crea una nuova cartella nello spazio di archiviazione"
+  },
+  {
+   "id": "Files:DeleteSharedCustomPublic",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Delete' is 'eliminare' in the interface, including the title of this dialog, not 'cancellare'.",
+   "was": "Il link sarà cancellato in modo permanente. Non sarà possibile annullare questa azione.",
+   "s": "Il link sarà eliminato in modo permanente. Non sarà possibile annullare questa azione."
+  },
+  {
+   "id": "Files:EmptyFormFolderDoneHeaderText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Moduli pronti' means forms ready for use, not forms that have been completed.",
+   "was": "Non ci sono ancora moduli pronti",
+   "s": "Non ci sono ancora moduli completati"
+  },
+  {
+   "id": "Files:EmptyFormFolderProgressDescriptionText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'In elaborazione' suggests processing by the system; the folder and other strings say 'in corso'.",
+   "was": "In questa sezione verranno visualizzati i moduli in elaborazione.",
+   "s": "In questa sezione verranno visualizzati i moduli in corso."
+  },
+  {
+   "id": "Files:EmptyFormSubFolderProgressDescriptionText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'In elaborazione' suggests processing by the system; the folder and other strings say 'in corso'.",
+   "was": "Qui troverai i moduli in elaborazione, ovvero i moduli che gli utenti hanno iniziato a compilare ma non hanno completato.",
+   "s": "Qui troverai i moduli in corso, ovvero i moduli che gli utenti hanno iniziato a compilare ma non hanno completato."
+  },
+  {
+   "id": "Files:ErrorCopyItem",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra final period, absent in English and in all sibling error messages.",
+   "was": "Errore nella copia di <2>{{title}}</2> in <1>{{folderName}}</1>.",
+   "s": "Errore nella copia di <2>{{title}}</2> in <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:FileDownloadingIsRestricted",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Limitato' says that downloads are only partly limited, while they are not allowed.",
+   "was": "In questa stanza il download dei file è limitato.",
+   "s": "In questa stanza il download dei file non è consentito."
+  },
+  {
+   "id": "Files:LifetimeDialogDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The first word lost its letter: 'l conto' instead of 'Il conto'.",
+   "was": "l conto alla rovescia della durata inizia alla data di creazione del file. Alcuni file in questa stanza superano la durata proposta e verranno eliminati una volta abilitata l'impostazione.",
+   "s": "Il conto alla rovescia della durata inizia alla data di creazione del file. Alcuni file in questa stanza superano la durata proposta e verranno eliminati una volta abilitata l'impostazione."
+  },
+  {
+   "id": "Files:LifetimeDialogDescriptionHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A header must not end with a period; the English has none.",
+   "was": "I file più vecchi che hanno superato la durata di vita verranno eliminati.",
+   "s": "I file più vecchi che hanno superato la durata di vita verranno eliminati"
+  },
+  {
+   "id": "Files:LinkForPortalUsers",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'link', used by the neighbouring link strings, not 'collegamento'.",
+   "was": "Collegamento per gli utenti dello spazio di lavoro",
+   "s": "Link per gli utenti dello spazio di lavoro"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a progress label, but the translation says the operation is already finished.",
+   "was": "Segnato come letto",
+   "s": "Contrassegno come letto in corso"
+  },
+  {
+   "id": "Files:MoveToPublicRoomTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Passa alla' means switching to the room; the dialog confirms moving files into it.",
+   "was": "Passa alla stanza pubblica",
+   "s": "Sposta nella stanza pubblica"
+  },
+  {
+   "id": "Files:NoAccessSectionTitle",
+   "type": "style",
+   "sev": "major",
+   "d": "Formal 'non ha accesso' while the interface and the sibling room message use 'non hai'.",
+   "was": "Spiacente, non ha accesso a questa sezione",
+   "s": "Spiacenti, non hai accesso a questa sezione"
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing: 'da recenti'.",
+   "was": "Rimosso da recenti",
+   "s": "Rimosso dai recenti"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Spazi' also names form spaces and 'con un offset' is an obscure calque; gaps in the numbering are meant.",
+   "was": "L'azione Riordina rimuove gli spazi negli indici. I file verranno reindicizzati in ordine con un offset per riempire gli indici mancanti.",
+   "s": "L'azione Riordina rimuove i numeri mancanti negli indici. I file verranno reindicizzati in ordine, scalando per riempire gli indici mancanti."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'link', not 'collegamento'.",
+   "was": "I collegamenti a tutti i file della stanza verranno eliminati. I collegamenti precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili.",
+   "s": "I link a tutti i file della stanza verranno eliminati. I link precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionFormRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'link', not 'collegamento'.",
+   "was": "I collegamenti a tutti i moduli dello spazio verranno rigenerati. I collegamenti precedenti ai moduli dello spazio e ai moduli incorporati non saranno più disponibili.",
+   "s": "I link a tutti i moduli dello spazio verranno rigenerati. I link precedenti ai moduli dello spazio e ai moduli incorporati non saranno più disponibili."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionPublicRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'link', not 'collegamento'.",
+   "was": "I collegamenti a tutti i file della stanza verranno rigenerati. I collegamenti precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili.",
+   "s": "I link a tutti i file della stanza verranno rigenerati. I link precedenti ai file della stanza e ai documenti incorporati non saranno più disponibili."
+  },
+  {
+   "id": "Files:RoomAvailableViaExternalLink",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'link', not 'collegamento'.",
+   "was": "Stanza disponibile tramite collegamento esterno",
+   "s": "Stanza disponibile tramite link esterno"
+  },
+  {
+   "id": "Files:RoomAvailableViaSharedLink",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'link', not 'collegamento'.",
+   "was": "Spazio disponibile tramite collegamento condiviso",
+   "s": "Spazio disponibile tramite link condiviso"
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date stands as the subject, so the text says that the date will be moved.",
+   "was": "{{date}} verrà spostato in {{sectionName}}",
+   "s": "Verrà spostato in {{sectionName}} il {{date}}"
+  },
+  {
+   "id": "Files:ShowLinkActions",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: 'azioni di link' needs the article.",
+   "was": "Mostra azioni di link",
+   "s": "Mostra le azioni del link"
+  },
+  {
+   "id": "Files:SyncWithDatabase",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The word 'Sincronizzazione' is destroyed: 'Sron' is unreadable.",
+   "was": "Sron con il database",
+   "s": "Sincronizzazione con il database"
+  },
+  {
+   "id": "Files:SyncWithDatabaseError",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "Broken word 'Sincizzazione' and a missing preposition before 'il database'.",
+   "was": "Sincizzazione il database fallita",
+   "s": "Sincronizzazione con il database non riuscita"
+  },
+  {
+   "id": "Files:TemplateAvailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role in general is meant, not the admins of one specific room.",
+   "was": "Tutti i superamministratori e gli amministratori della stanza potranno creare stanze utilizzando questo modello.",
+   "s": "Tutti i superamministratori e gli amministratori delle stanze potranno creare stanze utilizzando questo modello."
+  },
+  {
+   "id": "Files:TemplateRoomCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The gerund 'basandosi' has no subject here and reads as a calque of 'based on'.",
+   "was": "Stanza creata basandosi sul modello <1>«{{title}}»</1>",
+   "s": "Stanza creata in base al modello <1>«{{title}}»</1>."
+  },
+  {
+   "id": "Files:WarningMoveToFormRoom",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "'Alla volta' (one at a time) is invented and hides the reason: only a PDF form can be moved; the infinitive 'Provare' is also off the interface style.",
+   "was": "Non è possibile spostare il file in questo spazio. Provare a spostare un modulo PDF {{ organizationName }} alla volta.",
+   "s": "Non è possibile spostare il file in questo spazio. Prova a spostare un modulo PDF {{ organizationName }}."
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date stands as the subject, so the text says that the date will be deleted.",
+   "was": "{{date}} verrà eliminato definitivamente",
+   "s": "Verrà eliminato definitivamente il {{date}}"
+  },
+  {
+   "id": "FilesTour:TourAiAssistant",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Avviate una chat IA direttamente in {{sectionName}}. Chiedetele di trovare o organizzare file, riassumere documenti o scrivere bozze di testo, e aggiungete i dettagli di cui ha bisogno per la vostra attività.",
+   "s": "Avvia una chat IA direttamente in {{sectionName}}. Chiedile di trovare o organizzare file, riassumere documenti o scrivere bozze di testo, e aggiungi i dettagli di cui ha bisogno per la tua attività."
+  },
+  {
+   "id": "FilesTour:TourAiAssistantTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Il vostro assistente IA",
+   "s": "Il tuo assistente IA"
+  },
+  {
+   "id": "FilesTour:TourBringFiles",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Scegliete Carica file o Carica cartella da Nuovo, oppure trascinate i file nell'elenco dei file.",
+   "s": "Scegli Carica file o Carica cartella da Nuovo, oppure trascina i file nell'elenco dei file."
+  },
+  {
+   "id": "FilesTour:TourBringFilesTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Portate qui i vostri file",
+   "s": "Porta qui i tuoi file"
+  },
+  {
+   "id": "FilesTour:TourCreateAnything",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Scegliete Nuovo per creare documenti, fogli di calcolo, presentazioni, moduli PDF o cartelle direttamente nel browser, senza bisogno di software aggiuntivi.",
+   "s": "Scegli Nuovo per creare documenti, fogli di calcolo, presentazioni, moduli PDF o cartelle direttamente nel browser, senza bisogno di software aggiuntivi."
+  },
+  {
+   "id": "FilesTour:TourCreateAnythingTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'; 'Create' also looks like untranslated English.",
+   "was": "Create qualsiasi cosa",
+   "s": "Crea qualsiasi cosa"
+  },
+  {
+   "id": "FilesTour:TourCreateFirst",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Create un documento o caricate i vostri file. Tutto ciò che aggiungete comparirà in {{sectionName}}, pronto da organizzare, modificare e condividere.",
+   "s": "Crea un documento o carica i tuoi file. Tutto ciò che aggiungi comparirà in {{sectionName}}, pronto da organizzare, modificare e condividere."
+  },
+  {
+   "id": "FilesTour:TourDemoPreview",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Questo tour usa file di esempio per mostrare come funziona la sezione. Gli esempi sono separati dai vostri file.",
+   "s": "Questo tour usa file di esempio per mostrare come funziona la sezione. Gli esempi sono separati dai tuoi file."
+  },
+  {
+   "id": "FilesTour:TourFilesOverview",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "File è il posto in cui creare, caricare e organizzare i documenti. Aprite un file per lavorarci nel browser, oppure condividetelo quando qualcun altro deve accedervi.",
+   "s": "File è il posto in cui creare, caricare e organizzare i documenti. Apri un file per lavorarci nel browser, oppure condividilo quando qualcun altro deve accedervi."
+  },
+  {
+   "id": "FilesTour:TourFilesOverviewTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "I vostri file di tutti i giorni",
+   "s": "I tuoi file di tutti i giorni"
+  },
+  {
+   "id": "FilesTour:TourFilter",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Usate il filtro per restringere l'elenco per tipo di file o autore. Cancellate i filtri per tornare all'elenco completo.",
+   "s": "Usa il filtro per restringere l'elenco per tipo di file o autore. Cancella i filtri per tornare all'elenco completo."
+  },
+  {
+   "id": "FilesTour:TourFilterTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Restringete l'elenco",
+   "s": "Restringi l'elenco"
+  },
+  {
+   "id": "FilesTour:TourFindFast",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Digitate parte del nome di un file per restringere l'elenco e trovare ciò che vi serve.",
+   "s": "Digita parte del nome di un file per restringere l'elenco e trovare ciò che ti serve."
+  },
+  {
+   "id": "FilesTour:TourFindFastTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Trovate tutto in fretta",
+   "s": "Trova tutto in fretta"
+  },
+  {
+   "id": "FilesTour:TourPlacesRecent",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "{{sectionName}}: ciò su cui avete lavorato di recente.",
+   "s": "{{sectionName}}: ciò su cui hai lavorato di recente."
+  },
+  {
+   "id": "FilesTour:TourPlacesShared",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "{{sectionName}}: file e cartelle che altri hanno condiviso con voi.",
+   "s": "{{sectionName}}: file e cartelle che altri hanno condiviso con te."
+  },
+  {
+   "id": "FilesTour:TourPlacesTrash",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "{{sectionName}}: i file eliminati che potete ripristinare prima che vengano rimossi definitivamente.",
+   "s": "{{sectionName}}: i file eliminati che puoi ripristinare prima che vengano rimossi definitivamente."
+  },
+  {
+   "id": "FilesTour:TourShare",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu', and says 'collegamento' instead of the settled 'link'.",
+   "was": "Passate il mouse su un file o una cartella per vedere le azioni rapide. Usate Condividi per scegliere chi può accedervi e cosa può fare, oppure create un collegamento esterno quando la condivisione esterna è disponibile.",
+   "s": "Passa il mouse su un file o una cartella per vedere le azioni rapide. Usa Condividi per scegliere chi può accedervi e cosa può fare, oppure crea un link esterno quando la condivisione esterna è disponibile."
+  },
+  {
+   "id": "FilesTour:TourShareTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Condividete e collaborate",
+   "s": "Condividi e collabora"
+  },
+  {
+   "id": "FilesTour:TourSharedAccess",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "{{sharedBy}} mostra chi ha condiviso l'elemento e {{accessLevel}} mostra i vostri permessi. Se vi serve un accesso più ampio, contattate la persona che l'ha condiviso.",
+   "s": "{{sharedBy}} mostra chi ha condiviso l'elemento e {{accessLevel}} mostra i tuoi permessi. Se ti serve un accesso più ampio, contatta la persona che l'ha condiviso."
+  },
+  {
+   "id": "FilesTour:TourSharedAccessTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Chi l'ha condiviso e che cosa potete fare",
+   "s": "Chi l'ha condiviso e che cosa puoi fare"
+  },
+  {
+   "id": "FilesTour:TourSharedEmpty",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Non è ancora stato condiviso nulla con voi. File e cartelle compariranno qui non appena qualcuno vi darà accesso.",
+   "s": "Non è ancora stato condiviso nulla con te. File e cartelle compariranno qui non appena qualcuno ti darà accesso."
+  },
+  {
+   "id": "FilesTour:TourSharedEmptyTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Il vostro elenco per ora è vuoto",
+   "s": "Il tuo elenco per ora è vuoto"
+  },
+  {
+   "id": "FilesTour:TourSharedList",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "I file e le cartelle che altri condividono con voi compaiono in {{sectionName}}. Aprite un file per lavorarci nel browser: l'originale resta dov'è, così tutti lavorano sullo stesso file condiviso.",
+   "s": "I file e le cartelle che altri condividono con te compaiono in {{sectionName}}. Apri un file per lavorarci nel browser: l'originale resta dov'è, così tutti lavorano sullo stesso file condiviso."
+  },
+  {
+   "id": "FilesTour:TourSharedListTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu' (the section is 'Condiviso con me').",
+   "was": "Condivisi con voi",
+   "s": "Condivisi con te"
+  },
+  {
+   "id": "FilesTour:TourView",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Usate il controllo di ordinamento per ordinare l'elenco e il controllo di visualizzazione per passare dalla vista elenco alla vista a riquadri.",
+   "s": "Usa il controllo di ordinamento per ordinare l'elenco e il controllo di visualizzazione per passare dalla vista elenco alla vista a riquadri."
+  },
+  {
+   "id": "FilesTour:TourViewTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Scegliete la visualizzazione",
+   "s": "Scegli la visualizzazione"
+  },
+  {
+   "id": "FormsTour:FormsBlank",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Questo è il modulo PDF che le persone compilano. Caricatene uno che avete già o scegliete un modello dalla galleria senza uscire dallo spazio di lavoro.",
+   "s": "Questo è il modulo PDF che le persone compilano. Caricane uno che hai già o scegli un modello dalla galleria senza uscire dallo spazio di lavoro."
+  },
+  {
+   "id": "FormsTour:FormsComplete",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Ogni copia inviata finisce in {{complete}} e vi resta, una per persona. Attivate la raccolta dei risultati e ogni risposta diventerà anche una riga di un foglio di calcolo: una colonna per campo, pronta da ordinare o rappresentare in un grafico.",
+   "s": "Ogni copia inviata finisce in {{complete}} e vi resta, una per persona. Attiva la raccolta dei risultati e ogni risposta diventerà anche una riga di un foglio di calcolo: una colonna per campo, pronta da ordinare o rappresentare in un grafico."
+  },
+  {
+   "id": "FormsTour:FormsCreateFirst",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Create uno spazio moduli da zero, da un modello salvato o dalla galleria modelli. Aggiungete i vostri moduli, condivideteli per la compilazione e controllate le copie inviate.",
+   "s": "Crea uno spazio moduli da zero, da un modello salvato o dalla galleria modelli. Aggiungi i tuoi moduli, condividili per la compilazione e controlla le copie inviate."
+  },
+  {
+   "id": "FormsTour:FormsCreateFirstTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Ora rendetelo vostro",
+   "s": "Ora rendilo tuo"
+  },
+  {
+   "id": "FormsTour:FormsDemoPreview",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Questo tour usa uno spazio moduli di esempio per mostrare il modulo e dove finiscono le bozze e le copie inviate. L'esempio è separato dai vostri spazi.",
+   "s": "Questo tour usa uno spazio moduli di esempio per mostrare il modulo e dove finiscono le bozze e le copie inviate. L'esempio è separato dai tuoi spazi."
+  },
+  {
+   "id": "FormsTour:FormsEmpty",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'; 'questo compare in questo elenco' is also a clumsy repetition.",
+   "was": "Gli spazi di questo tour erano esempi. Quando qualcuno vi invita in uno spazio, questo compare in questo elenco. Apritelo per trovare i moduli che potete compilare.",
+   "s": "Gli spazi di questo tour erano esempi. Quando qualcuno ti invita in uno spazio, lo trovi in questo elenco. Aprilo per trovare i moduli che puoi compilare."
+  },
+  {
+   "id": "FormsTour:FormsEmptyTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Il vostro elenco per ora è vuoto",
+   "s": "Il tuo elenco per ora è vuoto"
+  },
+  {
+   "id": "FormsTour:FormsFillYourself",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Compilate un modulo voi stessi? Una volta avviato il modulo, scegliete Compila o apritelo per compilare la vostra copia. La vostra bozza resta in {{inProgress}} finché non la inviate.",
+   "s": "Vuoi compilare un modulo tu stesso? Una volta avviato il modulo, scegli Compila o aprilo per compilare la tua copia. La tua bozza resta in {{inProgress}} finché non la invii."
+  },
+  {
+   "id": "FormsTour:FormsFillYourselfTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Compilatelo voi stessi",
+   "s": "Compilalo tu stesso"
+  },
+  {
+   "id": "FormsTour:FormsItem",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Ogni riga è uno spazio moduli. Apritene uno per gestirne moduli e risposte, fissatelo per un accesso rapido o usate i tre puntini per invitare persone, copiare un link condiviso e salvare lo spazio come modello.",
+   "s": "Ogni riga è uno spazio moduli. Aprine uno per gestirne moduli e risposte, fissalo per un accesso rapido o usa i tre puntini per invitare persone, copiare un link condiviso e salvare lo spazio come modello."
+  },
+  {
+   "id": "FormsTour:FormsItemMember",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Ogni riga è uno spazio moduli a cui avete accesso. Apritelo per trovare i moduli da compilare e le vostre bozze o copie inviate.",
+   "s": "Ogni riga è uno spazio moduli a cui hai accesso. Aprilo per trovare i moduli da compilare e le tue bozze o copie inviate."
+  },
+  {
+   "id": "FormsTour:FormsItemMemberTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Trovate uno spazio moduli",
+   "s": "Trova uno spazio moduli"
+  },
+  {
+   "id": "FormsTour:FormsOverview",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Moduli è dove preparate i moduli, li condividete per la compilazione e raccogliete le copie compilate. Ogni spazio moduli tiene insieme i moduli e le relative risposte.",
+   "s": "Moduli è dove prepari i moduli, li condividi per la compilazione e raccogli le copie compilate. Ogni spazio moduli tiene insieme i moduli e le relative risposte."
+  },
+  {
+   "id": "FormsTour:FormsPlacesTemplates",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "{{templates}}: i vostri modelli di spazio moduli salvati.",
+   "s": "{{templates}}: i tuoi modelli di spazio moduli salvati."
+  },
+  {
+   "id": "FormsTour:FormsShare",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Scegliete Inizia la compilazione dal menu del modulo per avviarlo. Poi condividetene il link o invitate persone nello spazio come {{formFiller}}. Potranno scegliere Compila o aprire il modulo per compilare la propria copia.",
+   "s": "Scegli Inizia la compilazione dal menu del modulo per avviarlo. Poi condividine il link o invita persone nello spazio come {{formFiller}}. Potranno scegliere Compila o aprire il modulo per compilare la propria copia."
+  },
+  {
+   "id": "FormsTour:FormsShareTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Inviatelo per la compilazione",
+   "s": "Invialo per la compilazione"
+  },
+  {
+   "id": "FormsTour:FormsSpace",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Uno spazio moduli riunisce i vostri moduli PDF, le persone che li compilano e ogni copia inviata. Diamo un'occhiata all'interno di uno spazio di esempio.",
+   "s": "Uno spazio moduli riunisce i tuoi moduli PDF, le persone che li compilano e ogni copia inviata. Diamo un'occhiata all'interno di uno spazio di esempio."
+  },
+  {
+   "id": "FormsTour:FormsTemplates",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Raccogliete di nuovo gli stessi moduli? Salvate lo spazio come modello per riutilizzarne moduli, cartelle e impostazioni. Create il prossimo spazio a partire dal modello, poi verificate chi ha accesso prima di raccogliere le risposte.",
+   "s": "Raccogli di nuovo gli stessi moduli? Salva lo spazio come modello per riutilizzarne moduli, cartelle e impostazioni. Crea il prossimo spazio a partire dal modello, poi verifica chi ha accesso prima di raccogliere le risposte."
+  },
+  {
+   "id": "FormsTour:FormsTemplatesTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user with 'voi' while the interface uses 'tu'.",
+   "was": "Riutilizzate ciò che funziona",
+   "s": "Riutilizza ciò che funziona"
+  },
+  {
+   "id": "GroupingRooms:ChangesApplied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that some changes were made instead of confirming that the user's changes were applied.",
+   "was": "Sono state apportate modifiche",
+   "s": "Le modifiche sono state applicate"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroupsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The infinitive 'Riabilitare' has no object, and the section is named 'Gestione dei file', capitalized.",
+   "was": "I gruppi verranno salvati ma nascosti. Riabilitare in Profilo, gestione file.",
+   "s": "I gruppi verranno salvati ma nascosti. Puoi riabilitarli in Profilo, Gestione dei file."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelectedItems",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative while the other hotkey descriptions in this list use the infinitive.",
+   "was": "Copia il testo degli elementi selezionati",
+   "s": "Copiare il testo degli elementi selezionati"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysDisablesSelectionArea",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative while the other hotkey descriptions in this list use the infinitive.",
+   "was": "Disabilita l’area di selezione",
+   "s": "Disabilitare l’area di selezione"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Spostare' is transitive (move something); navigating between items needs the reflexive 'spostarsi'.",
+   "was": "Spostare tra gli elementi",
+   "s": "Spostarsi tra gli elementi"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveDown",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Spostare' is transitive and suggests moving an item; the cursor moves, so 'spostarsi' is needed.",
+   "was": "Spostare verso il basso senza modificare la selezione",
+   "s": "Spostarsi verso il basso senza modificare la selezione"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Spostare' is transitive and suggests moving an item; the cursor moves, so 'spostarsi' is needed.",
+   "was": "Spostare a sinistra senza modificare la selezione",
+   "s": "Spostarsi a sinistra senza modificare la selezione"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveRight",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Spostare' is transitive and suggests moving an item; the cursor moves, so 'spostarsi' is needed.",
+   "was": "Spostare a destra senza modificare la selezione",
+   "s": "Spostarsi a destra senza modificare la selezione"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Spostare' is transitive and suggests moving an item; the cursor moves, so 'spostarsi' is needed.",
+   "was": "Spostare in alto senza modificare la selezione",
+   "s": "Spostarsi verso l'alto senza modificare la selezione"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysRemove",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Items are 'elementi' in every other string of this panel, not 'oggetti'.",
+   "was": "Rimuovere gli oggetti selezionati",
+   "s": "Rimuovere gli elementi selezionati"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysRenameSelected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative while the other hotkey descriptions in this list use the infinitive.",
+   "was": "Rinomina l'elemento selezionato",
+   "s": "Rinominare l'elemento selezionato"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Mixes the infinitive 'Selezionare' with the imperative 'deseleziona'.",
+   "was": "Selezionare o deseleziona elemento",
+   "s": "Selezionare o deselezionare l'elemento"
+  },
+  {
+   "id": "HotkeysPanel:OpenContextMenu",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Imperative while the other hotkey descriptions in this list use the infinitive.",
+   "was": "Apri menu contestuale",
+   "s": "Aprire il menu contestuale"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'{{count}} in più' means an excess of items; the list continuation is 'e altri N'.",
+   "was": "e <1>{{count}} in più</1>",
+   "s": "e <1>altri {{count}}</1>"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnected",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'AI provider' is 'fornitore di IA', as the settings label says.",
+   "was": "Connetti un provider IA nelle impostazioni dello spazio di lavoro per analizzare i dati dei moduli con \"Ask AI\", creare grafici e scoprire informazioni.",
+   "s": "Connetti un fornitore di IA nelle impostazioni dello spazio di lavoro per analizzare i dati dei moduli con \"Ask AI\", creare grafici e scoprire informazioni."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'AI provider' is 'fornitore di IA', as the settings label says.",
+   "was": "Chiedi al <1>superamministratore</1> di collegare e abilitare un provider IA nelle impostazioni dello spazio di lavoro per analizzare i dati dei moduli con Ask AI, creare grafici e scoprire informazioni utili.",
+   "s": "Chiedi al <1>superamministratore</1> di collegare e abilitare un fornitore di IA nelle impostazioni dello spazio di lavoro per analizzare i dati dei moduli con \"Ask AI\", creare grafici e scoprire informazioni utili."
+  },
+  {
+   "id": "InfoPanel:LifetimeEnds",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label precedes the expiry date, but the translation warns that the lifetime is running out now.",
+   "was": "La durata sta finendo",
+   "s": "Fine della durata"
+  },
+  {
+   "id": "JavascriptSdk:AllowedFileTypes",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive instead of the imperative used by the neighbouring settings.",
+   "was": "Selezionare i tipi di file che gli utenti possono caricare.",
+   "s": "Seleziona i tipi di file che gli utenti possono caricare."
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Cancel the text of the button' instead of naming the text of the Cancel button.",
+   "was": "Annulla il testo del pulsante",
+   "s": "Testo del pulsante Annulla"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateBuildStep",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'link', not 'collegamento', which here also suggests a connection.",
+   "was": "Crea flussi di lavoro che creano stanze, caricano file e condividono collegamenti automaticamente.",
+   "s": "Crea flussi di lavoro che creano stanze, caricano file e condividono link automaticamente."
+  },
+  {
+   "id": "JavascriptSdk:EnterCount",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Inserisci conteggio' is a calque without an article; a number of items is entered.",
+   "was": "Inserisci conteggio",
+   "s": "Inserisci il numero"
+  },
+  {
+   "id": "JavascriptSdk:FrameId",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Telaio' is a mechanical frame; the embedded HTML frame is 'frame', as in the SDK steps.",
+   "was": "ID del telaio",
+   "s": "ID del frame"
+  },
+  {
+   "id": "JavascriptSdk:ItemsCountDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Loses that the display starts from the chosen page, and 'visualizzate' does not agree with 'file/cartelle'.",
+   "was": "È possibile specificare il numero di file/cartelle visualizzate in una pagina, nonché specificare quale pagina viene visualizzata",
+   "s": "È possibile specificare il numero di file/cartelle visualizzati in una pagina, nonché la pagina da cui iniziare la visualizzazione"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The parameter can be a feminine noun ('password'), so 'un {{parameter}}' gives 'un password'.",
+   "was": "Questo link è protetto con un {{parameter}}. Per configurare il link,",
+   "s": "Questo link è protetto con: {{parameter}}. Per configurare il link,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The masculine article breaks with feminine parameters ('un password'), and 'configurarlo' is singular for two settings.",
+   "was": "Un {{parameter1}} e un {{parameter2}} sono impostati per questo link. Per configurarlo,",
+   "s": "Per questo link sono impostati: {{parameter1}} e {{parameter2}}. Per configurarli,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The pronoun in 'configurarlo' is singular while three settings are listed.",
+   "was": "Per questo link sono impostati {{parameter1}}, {{parameter2}} e {{parameter3}}. Per configurarlo,",
+   "s": "Per questo link sono impostati: {{parameter1}}, {{parameter2}} e {{parameter3}}. Per configurarli,"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "States that the current file is too large instead of describing the limit, and 'questo dimensione' has the wrong gender.",
+   "was": "Il file è più grande di questo dimensione e non potrà essere caricato.",
+   "s": "I file di dimensioni superiori a questa non verranno caricati."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFilesSizeDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Più grandi di questo' refers to nothing: the word for size is lost.",
+   "was": "I file più grandi di questo non potranno essere caricati.",
+   "s": "I file di dimensioni superiori a questa non verranno caricati."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizePerFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "Redundant 'della cartella per cartella', copied from the English slip.",
+   "was": "Dimensione massima della cartella per cartella",
+   "s": "Dimensione massima per cartella"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeConfigStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'oggetto'.",
+   "was": "Crea oggetto di configurazione con i parametri richiesti:",
+   "s": "Crea un oggetto di configurazione con i parametri richiesti:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Articles are missing and 'dal config' is jargon.",
+   "was": "Crea elemento HTML con ID dal config e inseriscilo nel corpo del documento per posizionare il frame SDK:",
+   "s": "Crea un elemento HTML con l'ID indicato nella configurazione e inseriscilo nel corpo del documento per posizionare il frame dell'SDK:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeInitStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'SDK'.",
+   "was": "Inizializza SDK:",
+   "s": "Inizializza l'SDK:"
+  },
+  {
+   "id": "JavascriptSdk:SDKDescription",
+   "type": "style",
+   "sev": "major",
+   "d": "Uses 'voi' and then an infinitive while the page uses 'tu', and 'fare riferimento a' does not join with the link 'libreria dell'API' that follows.",
+   "was": "L'SDK di incorporamento consente di incorporare l'intero spazio di lavoro o una sua parte nella vostra interfaccia web. Selezionate modalità pronte all'uso con parametri predefiniti o una modalità personalizzata per configurarla manualmente. Per saperne di più sull'SDK, fare riferimento a ",
+   "s": "L'SDK di incorporamento consente di incorporare l'intero spazio di lavoro o una sua parte nella tua interfaccia web. Seleziona una modalità pronta all'uso con parametri predefiniti o quella personalizzata per configurarli manualmente. Per saperne di più sull'SDK, consulta la "
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A fragment 'To connect to the always updated version' that does not say that a package connection always uses the latest version.",
+   "was": "Per collegarsi alla versione sempre aggiornata del pacchetto",
+   "s": "Con la connessione come pacchetto viene sempre utilizzata la versione più recente"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the user to select the button text instead of naming the text of the Select button.",
+   "was": "Selezionare Testo del pulsante",
+   "s": "Testo del pulsante Seleziona"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The sample button selects items from the workspace; 'nello' copies the wrong English preposition.",
+   "was": "Seleziona nello spazio di lavoro",
+   "s": "Seleziona dallo spazio di lavoro"
+  },
+  {
+   "id": "JavascriptSdk:SetItUp",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Impostarlo' is a bare infinitive with a pronoun that refers to nothing in this radio button list.",
+   "was": "Impostarlo",
+   "s": "Configura manualmente"
+  },
+  {
+   "id": "JavascriptSdk:SingleFileDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Only' is lost, although it is the point of the hint and is kept in the folder sibling.",
+   "was": "È possibile caricare un file alla volta.",
+   "s": "È possibile caricare un solo file alla volta."
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive while all sibling descriptions start with 'Incorpora'.",
+   "was": "Incorporare un caricatore per consentire agli utenti di caricare file nella cartella selezionata.",
+   "s": "Incorpora un uploader per consentire agli utenti di caricare file nella cartella selezionata."
+  },
+  {
+   "id": "JavascriptSdk:UploaderPresetInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitives and 'vostro' while the page addresses the user with 'tu'.",
+   "was": "Incorporare l'uploader in modo che gli utenti possano caricare documenti nel vostro spazio di lavoro senza registrazione. Scegliere i tipi di file consentiti per il caricamento.",
+   "s": "Incorpora l'uploader in modo che gli utenti possano caricare documenti nel tuo spazio di lavoro senza registrazione. Scegli i tipi di file consentiti per il caricamento."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that syncing imports all workspace data, while it brings user data from the LDAP server.",
+   "was": "La sincronizzazione importa tutti i dati del tuo spazio di lavoro e li mantiene aggiornati ogni volta che modifichi le impostazioni: eseguila ogni volta che hai nuovi dati utente da importare.",
+   "s": "La sincronizzazione importa i dati degli utenti dal tuo server LDAP e li mantiene aggiornati nello spazio di lavoro: eseguila ogni volta che hai nuovi dati utente da importare."
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeUnencrypted",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Encrypted' is 'crittografato' in the interface, including the StartTLS tooltip next to it, not 'criptato'.",
+   "was": "Comunicazione non criptata",
+   "s": "Comunicazione non crittografata"
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field is labelled 'Attributo di accesso', so 'Attributo login' cannot be found on the page.",
+   "was": "Nota: l'e-mail dell'utente viene ricavata dall'impostazione 'Attributo posta'. Se manca, viene creata come 'Attributo login + @ + Dominio LDAP'. Se nessuna delle due produce un'e-mail valida, l'utente non riceverà notifiche.",
+   "s": "Nota: l'e-mail dell'utente viene ricavata dall'impostazione 'Attributo di posta'. Se manca, viene creata come 'Attributo di accesso + @ + Dominio LDAP'. Se nessuna delle due produce un'e-mail valida, l'utente non riceverà notifiche."
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to enter the name into the directory; the distinguished name of the directory is meant.",
+   "was": "Inserisci il nome distinto nella directory che contiene i gruppi che desideri aggiungere.",
+   "s": "Inserisci il nome distinto della directory che contiene i gruppi che desideri aggiungere."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The section is now called 'Contatti'; adding groups 'to the accounts' makes no sense.",
+   "was": "Abilita questa opzione se desideri aggiungere gruppi dal server LDAP agli account dello spazio di lavoro. Tieni presente che verranno aggiunti solo gli utenti che appartengono a questi gruppi.",
+   "s": "Abilita questa opzione se desideri aggiungere gruppi dal server LDAP ai Contatti dello spazio di lavoro. Tieni presente che verranno aggiunti solo gli utenti che appartengono a questi gruppi."
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "English 'Login user' is left in brackets, the infinitive breaks the style, and it is unclear that a login is expected.",
+   "was": "Specificare l'utente di accesso (Login user) con diritti di accesso in lettura al server LDAP.",
+   "s": "Specifica il login di un utente con diritti di accesso in lettura al server LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subtitle of the LDAP item talks about branding, copied from another section, and misleads the user.",
+   "was": "Utilizza questa opzione per fornire un'esperienza in linea con il marchio ai tuoi utenti. Queste impostazioni saranno valide per tutti i tuoi spazi di lavoro.",
+   "s": "Collega il tuo server LDAP per importare utenti e gruppi e consentire agli utenti di accedere con le proprie credenziali LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subtitle of the LDAP sync item describes company information, copied from another section, and misleads the user.",
+   "was": "Specifica le informazioni sulla tua azienda, aggiungi link a risorse esterne e indirizzi e-mail visualizzati nell'interfaccia dell'ufficio online.",
+   "s": "Sincronizza utenti e gruppi con il tuo server LDAP manualmente o configura la sincronizzazione automatica."
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English 'storage' is left in, while the same link is 'gestione dello spazio di archiviazione' in other strings.",
+   "was": "Per poter utilizzare questo attributo, abilita la quota utente nelle <0>Impostazioni di gestione dello storage</0>",
+   "s": "Per poter utilizzare questo attributo, abilita la quota utente nelle <0>Impostazioni di gestione dello spazio di archiviazione</0>"
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Secondo nome' is a middle name in Italian; the field maps the surname, so the admin would map the wrong attribute.",
+   "was": "Secondo nome",
+   "s": "Cognome"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertIssuerChaining",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The chain is lost: the error is about a missing issuer chain, not missing issuers.",
+   "was": "Non sono stati forniti emittenti di certificati",
+   "s": "Non è stata fornita alcuna catena di emittenti del certificato"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to enter the name into the directory; the distinguished name of the directory is meant.",
+   "was": "Inserisci il nome distinto nella directory contenente gli utenti che desideri aggiungere.",
+   "s": "Inserisci il nome distinto della directory contenente gli utenti che desideri aggiungere."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong article gender: 'alla spazio' must be 'allo spazio'.",
+   "was": "Tra 10 secondi sarai reindirizzato alla <1>spazio di lavoro</1>",
+   "s": "Tra 10 secondi sarai reindirizzato allo <1>spazio di lavoro</1>"
+  },
+  {
+   "id": "Login:MessageAuthorize",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive instead of the imperative, and the string contains invisible left-to-right marks.",
+   "was": "‎Accedere per continuare‎",
+   "s": "Accedi per continuare"
+  },
+  {
+   "id": "Login:MessageSendPasswordRecoveryInstructionsOnEmail",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Su di esso' does not agree with the feminine 'e-mail', and the string contains invisible left-to-right marks.",
+   "was": "‎Inserisci l'e-mail che hai usato per la registrazione. Le istruzioni per il recupero della password verranno inviate su di esso.‎",
+   "s": "Inserisci l'indirizzo e-mail che hai usato per la registrazione. Le istruzioni per il recupero della password verranno inviate a questo indirizzo."
+  },
+  {
+   "id": "Login:RecoverAccess",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Opposite meaning: 'Rimuovi accesso' is 'Remove access' instead of 'Recover access'.",
+   "was": "Rimuovi accesso",
+   "s": "Recupera l'accesso"
+  },
+  {
+   "id": "Login:Register",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Registra' means record or register something; a user signing up needs the reflexive 'Registrati'.",
+   "was": "Registra",
+   "s": "Registrati"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button is labelled 'Invia richiesta', not 'Inviare la richiesta'.",
+   "was": "Per registrarti, inserisci la tua email e clicca su Inviare la richiesta. Un messaggio con un link per attivare il tuo account verrà inviato all'indirizzo specificato.",
+   "s": "Per registrarti, inserisci la tua email e clicca su Invia richiesta. Un messaggio con un link per attivare il tuo account verrà inviato all'indirizzo specificato."
+  },
+  {
+   "id": "Login:RegisterTextBodyBeforeDomainsList",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A list of mail domains follows, so 'all'indirizzo' is wrong; the string also contains invisible left-to-right marks.",
+   "was": "‎La registrazione è disponibile per gli utenti con un account di posta elettronica all'indirizzo‎",
+   "s": "La registrazione è disponibile per gli utenti con un account di posta elettronica su"
+  },
+  {
+   "id": "Login:RegisterTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled 'inscrizione', and the rest of the dialog says 'registrazione'.",
+   "was": "Richiesta di inscrizione",
+   "s": "Richiesta di registrazione"
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitives while the login page uses 'tu', and the string contains invisible left-to-right marks.",
+   "was": "‎La durata predefinita della sessione è di 20 minuti. Selezionare questa opzione per impostarla su 1 anno. Per impostare il proprio valore, passare a Impostazioni.‎",
+   "s": "La durata predefinita della sessione è di 20 minuti. Seleziona questa opzione per impostarla su 1 anno. Per impostare un valore personalizzato, vai a Impostazioni."
+  },
+  {
+   "id": "MainBar:ConfirmEmailDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same activation link is called 'collegamento' and then 'link' in one string.",
+   "was": "Utilizza il collegamento fornito nell’e-mail di attivazione. Non hai ricevuto un’e-mail con il link di attivazione?",
+   "s": "Utilizza il link fornito nell’e-mail di attivazione. Non hai ricevuto un’e-mail con il link di attivazione?"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeader",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Memoria' is computer memory; storage is 'archiviazione', as in the description of this bar.",
+   "was": "Quota di memoria personale superata",
+   "s": "Quota di archiviazione personale superata"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeaderForAdmins",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Memoria' is computer memory; storage is 'archiviazione', as in the sibling strings.",
+   "was": "Quota di memoria per utente superata",
+   "s": "Quota di archiviazione per utente superata"
+  },
+  {
+   "id": "MainBar:RequestActivation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The link is also shown on the workspace deactivation and deletion pages, where 'Richiedi l'attivazione' says the opposite.",
+   "was": "Richiedi l’attivazione ancora una volta",
+   "s": "Richiedi di nuovo l’e-mail"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A header with a final period, and worded differently from the sibling limit headers.",
+   "was": "I limiti di spazio di archiviazione e amministratori stanno per essere superati.",
+   "s": "Il limite dello spazio di archiviazione e del numero di amministratori sta per essere superato"
+  },
+  {
+   "id": "MainBar:TenantCustomQuotaDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The first letter is lost: 'mpostazioni' instead of 'Impostazioni'.",
+   "was": "Puoi rimuovere i file non necessari o modificare la quota nelle <1>mpostazioni di gestione dello spazio di archiviazione.</1>",
+   "s": "Puoi rimuovere i file non necessari o modificare la quota nelle <1>Impostazioni di gestione dello spazio di archiviazione.</1>"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A limit is exceeded, not a number; the sibling headers say 'il limite', and the final period is extra.",
+   "was": "Il numero di amministratori sta per essere superato: {{currentValue}} / {{maxValue}}.",
+   "s": "Sta per essere superato il limite di amministratori: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing in 'nome di spazio di lavoro'.",
+   "was": "Hai collegato con successo il tuo dominio al tuo indirizzo IP. Per modificare le impostazioni dell'indirizzo dello spazio di lavoro è necessario impostare il futuro nome di spazio di lavoro",
+   "s": "Hai collegato con successo il tuo dominio al tuo indirizzo IP. Per modificare le impostazioni dell'indirizzo dello spazio di lavoro è necessario impostare il nome del futuro spazio di lavoro"
+  },
+  {
+   "id": "Management:DecryptStorage",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label must use the imperative, and the verb differs from 'decrittografia' in the confirmation dialog.",
+   "was": "Decrittare l’archivio",
+   "s": "Decrittografa l’archivio"
+  },
+  {
+   "id": "Management:EncryptData",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'a risposto' instead of 'a riposo', and an infinitive instead of the imperative.",
+   "was": "Crittografare i dati a risposto",
+   "s": "Crittografa i dati a riposo"
+  },
+  {
+   "id": "Management:EncryptStorage",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label must use the imperative, not the infinitive.",
+   "was": "Crittografare l’archivio",
+   "s": "Crittografa l’archivio"
+  },
+  {
+   "id": "Metadata:AIBusy",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'AI provider' is 'fornitore di IA', as the settings label says.",
+   "was": "Il provider IA è occupato. Riprova tra un minuto.",
+   "s": "Il fornitore di IA è occupato. Riprova tra un minuto."
+  }
+ ]
+}

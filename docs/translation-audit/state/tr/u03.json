@@ -1,0 +1,688 @@
+{
+ "lang": "tr",
+ "unit": "u03",
+ "at": "2026-12-24T14:38:38.542Z",
+ "hashes": "501ba5d84c0274107cfd43054d47229770d5dc43f4b905b89849d24e7b813fb9a76f5df6b543ffadbe53a07f3a336e4a51ac6db57d64e360a2555acc97b58e5d0ea6de840917b65a3a8f6e6a8c09d7c79906761cc6d3ea80c2debc524b7bb97ca15e3e970cb76a53979d8f2ed8285e7c438de59e71a60ce3aabc5025560ae95f7930b4bfe6a6c0d626ee8da06895ea933da9aac0625772dae12b2ee5f97bb97c09d8c582d7cfcd936bfcb59c9cb151f0e2acee41520e852519362857b6ec3f0c55d64d3ccd843101a8605929197503a784773425f05ed11b5c294ec26f441b949276d54c754e1bc288684df8b3fa80400063d10900ed157bd8bece2a5f062a5aa6b3413560df90ebc6f84411a66ecfc1c0fab0fc2265f43c7ddfad8c3e8c58ac43086b890fd80149b0c66a1d2fb0141f6c6fdc615a98a756efdcc3b8e2f6fe2646c46de44ace59ee6a24a3498d393866120ef21e12f10aa9ff56b1bc3364876c7702c435ef1531605adccde9b33b5e51ae4892b3b3bf193f5b4cfe72e4bef43f9f1665ed2ab2024b7513b2f5e77a533b533b90b15fed186e6a539846c957fc3421b51f38fc3ba399f17a4260ea4bb5a0423740b62f39f79be8f52d830310a008ee8c7cb0a2b0339f3233513fbf37b97ce858dd8be4f122a622a6e1fe2ef8f82cece2dd4dcb4fbfd7545ef82c013a8a7bded71215594fec4d446a2d7b64a4f16d2a5d2f9a7aabbe8bb7245e1bdb3065a9f6875f739ff50b7a730703d70b4dd8fecb53d0845ce85d8f4caa954bfb16bd2a58aa597accf0fe4cb38219516798e1cd2d4aa2fd850509a5a9cbccef52823970d4575363d60f8db5e183772b6d5530d952102aeeb6d96efdf01f9d2ed55450c3f466d7d8c5e51e2b00caffc766db5e7098d44975a92a434e81baca301b98942f0594fbc466d7c2bff65c58ddad15c9933887bd0dafd8b0eab312651d01f7ed1926d5b93a2d70e4930f2f2f2127de0c7f21ae2e9e116fdd5f5761e8db42faeb202f38a403db561c8646a11f42188a01b51e3efdfb93bce9d1e5a3bdc9022b70feb7fd3fe78ca25e0c4bb051f6fe955feadf85351f024c401eef9427029a7cbce8ad79ec13f65b64ad356a203d78566ba525b4e166871f05ec5a5f16c54d4b8386f3702acdfd9f8d14364c75fa18ec3e8974cc819b1da4f06c89ed412ff89ae0ee97859361a1671fac4a4ecfbb4bd022a06f5c6919a3c3daa33d1b8bfe7fce299ced4b1866be6bd5452c315c9c6aa92fee2e4d5328b2a51494cb8fb3e5af938e74bfc1c1a644471e050d7dda4ee1d89e349e3468133402acda53d183029a48fc52a137759b4e67ae5aee9840eb85d2736b17328788e240a7052265a2fbacd7d87860ca810408b3f4c09e818982b80ef9caa49089de80e9d5c09f7a65ed7286188b76c890ad24d6c7f9fa0567a4c03d95157e5a0d1a81054ba1dc87f2c0f153c7df4eba59b7a09e1a361cc84e0d10214dd3f49bde062ca7e7b9d084f590f4bea3adfcfd59d20f916180d51f7eaface7c9611e4d7c95fabb1be77339ee827fd447f58c2de5f77f9ed6fe8ff1a12a9f0793604676435b546b911d0e086e635a92286d22e88b48458b7b0451490c3d977ed61406e9b046bcaaee1a1c61750181e835b41e2c093f2f4153847d5869b30bb7c9be9d677126742f3d7c17420098ffa2ef2f8ba2ff0065282e230cb42e33093063e5888454aa82b634caa01a5bf624097bc8d4d9bcbd852765a1c76d487334838618d120ff675e3250f1de14aa7aa93b52bb540b0b02b622a2f0d7b3a3bc61e2b3589194ee788f5117fb1f1a7d5a480432ef5fc21b712e24ac40a0de53b7e0f5937ff22f5b20cbcb78a15d566a2861443bb5f6896919dda1fcea761a9a06c31da40c1b3062c58d055f42a5372af8a98a1911880a7ad431e4609238c4656b13dde24e6e85f6348905f885676a008cf1898566f90f4ff7963aaa322f745992a879f689fe4e54eea401603d7331b6c027a14493a6990e5f6feaf7fadec081841a83148b5d8441b7dc380914b6344e7bf7efd12c7d298481d9045facea6cb779d91f12095b15cea5732e76e67472b49ca8535ed670518e1063a7fda30e3754497725ac9c29a28590752b9e24fca9a8535593a086a09da202c1e7f02bec8aa3d4de26557ba70ec44b0aba6487bc87ca3b0c9fcc223e0831e3ae149ebf7423cd87cc5a3d190e36a42ba58da7837f181b33406e2260f93aa3984f1bd63053655a15e6b5160f05ca7d6a3c9d410c43a6dae4e65de17002b5bf838a5387bec0a47f3dd7ac55c5c3d7253e8136e51308753121ff25ea3062cd1dc7e633eed8c1d2abda908f446dc4f6fe1805eb8beda114878e80e79ecc39cb1820fa818c6661fb623d9d7f9ebbaa86553dc86bdcc2b233ff8e44d4cda97d7da60a38862e7a8b7fb0300c39bf720e7c2846a88dae22ce0062a20a5957efd5ad87cee599fa7e91b28350353653f6df51a7a06039c9cd1a63cd9e6b169f2683ee57128a1bcbde27389918351394a4b3790ee6b0267961735ef52c781631a42408a4ef6c43d675afb9c9cd5c2a5202021614321496f7d8082c962fdf55144c595642a77497aec6e7dcd934995b71f940ea81b319a7d414342b3ec5e5b0c9873b81cbc7d7e3c865fe643d1b16720d0b08a3e6ba66a6cf8061810aead6477789c67c9ffdeddf3bd7b6b3a8801650042242fd2ed97b3171c6b88613a7263b",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomSearchPlaceholder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'e-postaya ile' puts a dative ending before 'ile', which is ungrammatical.",
+   "was": "İsim veya e-postaya ile ara ve davet et",
+   "s": "İsim veya e-posta ile ara ve davet et"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "A word-for-word calque ('for members, for their own authorizations') that nobody would write.",
+   "was": "Üyeler için, ajanda kendi yetkilendirmeleri için evrensel bir bağlantı oluşturun.",
+   "s": "Üyelerin ajana kendi kendilerine katılabilmesi için evrensel bir bağlantı oluşturun."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The singular possessive 'yetkilendirmesi' does not agree with 'üyeler', and the doubled 'için' makes the sentence hard to read.",
+   "was": "Üyeler için odada kendi yetkilendirmesi için evrensel bir bağlantı oluşturun.",
+   "s": "Üyelerin odaya kendi kendilerine katılabilmesi için evrensel bir bağlantı oluşturun."
+  },
+  {
+   "id": "Common:KeyChangedDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The subject is one user, but the verb 'oluşturduklarında' is plural, copied from the English 'they'.",
+   "was": "{{user}} kullanıcısının şifreleme anahtarı, en son gördüğünüzden bu yana değişmiş. Bu, yeni bir anahtar oluşturduklarında gerçekleşebilir (örn. eskisine erişimi kaybettikten sonra) — ancak kimlik taklidi girişimine de işaret edebilir.",
+   "s": "{{user}} kullanıcısının şifreleme anahtarı, en son gördüğünüzden bu yana değişmiş. Bu, kullanıcı yeni bir anahtar oluşturduğunda gerçekleşebilir (örn. eskisine erişimi kaybettikten sonra) — ancak kimlik taklidi girişimine de işaret edebilir."
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Starts with a lowercase letter while the paired line 'İlk görülme' in the same dialog is capitalised.",
+   "was": "son görülme: {{date}}",
+   "s": "Son görülme: {{date}}"
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Küresel analiz' means worldwide analysis, and indexing is 'dizine eklemek' in the sibling strings.",
+   "was": "AI ajanları için bir bilgi tabanı etkinleştirin. Sistem, verileriniz üzerinden soru tabanlı aramayı desteklemek amacıyla belgelerinizi {{modelName}} modelini kullanarak indeksleyecektir. Bu özellik ilgili bilgileri bulmaya odaklanır ancak özet oluşturmaz veya küresel analiz yapmaz.",
+   "s": "AI ajanları için bir bilgi tabanı etkinleştirin. Sistem, verileriniz üzerinden soru tabanlı aramayı desteklemek amacıyla belgelerinizi {{modelName}} modelini kullanarak dizine ekleyecektir. Bu özellik ilgili bilgileri bulmaya odaklanır ancak özet oluşturmaz veya kapsamlı analiz yapmaz."
+  },
+  {
+   "id": "Common:LastName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The error for this field calls it 'soyadı', and the paired field is 'Ad'.",
+   "was": "Soy isim",
+   "s": "Soyadı"
+  },
+  {
+   "id": "Common:LastOpened",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The column shows the date of last opening, but the label says 'the last one opened'; sibling date columns use '... tarihi'.",
+   "was": "Son açılan",
+   "s": "Son açılma tarihi"
+  },
+  {
+   "id": "Common:LearnHowItIsCounted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object of 'öğrenin' lacks the accusative ending.",
+   "was": "Nasıl sayıldığı öğrenin",
+   "s": "Nasıl sayıldığını öğrenin"
+  },
+  {
+   "id": "Common:LeaveAgentConversationsWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The agent manager role is 'ajan sorumlusu'; 'yönetici' is the word for admin.",
+   "was": "Bu ajandan gerçekten ayrılmak istiyor musunuz? İçindeki dosyalar dahil olmak üzere ajanla yaptığınız sohbetler kalıcı olarak silinecektir. Bir ajan yöneticisinden gelecek yeni bir davetle tekrar katılabilirsiniz, ancak sohbetleriniz geri yüklenmeyecektir.",
+   "s": "Bu ajandan gerçekten ayrılmak istiyor musunuz? İçindeki dosyalar dahil olmak üzere ajanla yaptığınız sohbetler kalıcı olarak silinecektir. Bir ajan sorumlusundan gelecek yeni bir davetle tekrar katılabilirsiniz, ancak sohbetleriniz geri yüklenmeyecektir."
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Göz atmak' takes the dative, and the fixed suffix after the language name reads wrongly; the sibling string uses '{{language}} dilinde'.",
+   "was": "{{language}}'de bulunan {{count}} şablonu göz atın",
+   "s": "{{language}} dilinde mevcut {{count}} şablona göz atın"
+  },
+  {
+   "id": "Common:LibraryStep1DescShort",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Göz atmak' takes the dative, not the accusative.",
+   "was": "Kütüphanedeki mevcut şablonları göz atın",
+   "s": "Kütüphanedeki mevcut şablonlara göz atın"
+  },
+  {
+   "id": "Common:LibraryStep2Desc",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reads as if the user shares the template in order to fill it in personally; the passive is needed, as in LibraryTemplateAboutText.",
+   "was": "Şablonu özelleştirin ve doldurmak için paylaşın",
+   "s": "Şablonu özelleştirin ve doldurulması için paylaşın"
+  },
+  {
+   "id": "Common:LibraryTemplateFormat",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label is the noun 'file format', but the translation is the verb 'to format'.",
+   "was": "Biçimlendir",
+   "s": "Biçim"
+  },
+  {
+   "id": "Common:LibraryTemplateHowTo",
+   "type": "style",
+   "sev": "minor",
+   "d": "The heading reads as a first-person question without a question mark; headings use the impersonal form.",
+   "was": "Bu şablonu nasıl kullanırım",
+   "s": "Bu şablon nasıl kullanılır"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button name does not match the real button label 'Bu şablonu kullanın'.",
+   "was": "\"Şablonu kullan\" seçeneğine tıklayarak \"Formlarım\"a bir kopya ekleyin. Oradan form alanlarını düzenleyebilir, doldurma akışını ayarlayabilir ve alıcılarla paylaşabilirsiniz. Doldurulduktan sonra sonuçlar otomatik olarak toplanır.",
+   "s": "\"Bu şablonu kullanın\" düğmesine tıklayarak \"Formlarım\"a bir kopya ekleyin. Oradan form alanlarını düzenleyebilir, doldurma akışını ayarlayabilir ve alıcılarla paylaşabilirsiniz. Doldurulduktan sonra sonuçlar otomatik olarak toplanır."
+  },
+  {
+   "id": "Common:LicenseExpired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive ending is missing: it must be 'lisansınızın süresi'.",
+   "was": "Lisansınız süresi dolmuştur",
+   "s": "Lisansınızın süresi dolmuştur"
+  },
+  {
+   "id": "Common:LinkAccessFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The inserted rights are labels such as 'salt görüntüleme' or 'editör', so '... yapabilir' gives broken sentences like 'herkes editör yapabilir'.",
+   "was": "<1>{{accessType}}</1> <3>{{accessRights}}</3> yapabilir.",
+   "s": "<1>{{accessType}}</1> için erişim hakkı: <3>{{accessRights}}</3>."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a relative duration such as '5 gün içinde', so 'tarihinde' after it is ungrammatical; it is also the access that expires, not the file that ends.",
+   "was": "Bağlantıyla paylaşılan dosya <1>{{date}}</1> tarihinde sona erecektir.",
+   "s": "Bağlantıyla paylaşılan dosyanın süresi <1>{{date}}</1> dolacaktır."
+  },
+  {
+   "id": "Common:LinkExpireAfter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The time stands after the verb as in English; Turkish needs it before the verb.",
+   "was": "Bağlantı sona erecek <1>{{date}}</1>",
+   "s": "Bağlantının süresi <1>{{date}}</1> dolacak"
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToastDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Says only 'edit the settings' and does not mention the limit that must be changed.",
+   "was": "Ayarları düzenleyin veya yeni kullanıcı kayıtlarını etkinleştirmek için yeni bir bağlantı oluşturun.",
+   "s": "Yeni kullanıcı kayıtlarını etkinleştirmek için ayarlardan limiti değiştirin veya yeni bir bağlantı oluşturun."
+  },
+  {
+   "id": "Common:ListAccounts",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This is a panel title, but it reads as a command to list accounts.",
+   "was": "Hesapları listele",
+   "s": "Hesap listesi"
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This is a dialog title, but it reads as a command; contacts are called 'Kişiler' in the interface.",
+   "was": "İletişim kişilerini listele",
+   "s": "Kişi listesi"
+  },
+  {
+   "id": "Common:MCPDescriptionServers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The specific servers set up by the admin are the object of 'kullanın' but carry no accusative ending; a construction with 'ile' avoids the suffix on the variable.",
+   "was": "Veri çıkarma, özetler ve akıllı öneriler gibi ek yeteneklerle AI sohbetini güçlendirmek için yöneticiniz tarafından kurulan {{mcpServers}} kullanın",
+   "s": "Yöneticiniz tarafından kurulan {{mcpServers}} ile AI sohbetini veri çıkarma, özetler ve akıllı öneriler gibi ek yeteneklerle güçlendirin"
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The compound noun lacks its possessive ending.",
+   "was": "MCP sunucu",
+   "s": "MCP sunucusu"
+  },
+  {
+   "id": "Common:ManageStorageQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link and button label given as a verbal noun, while the other 'Manage' labels use the imperative 'yönet'.",
+   "was": "Depolama kotasını yönetme",
+   "s": "Depolama kotasını yönet"
+  },
+  {
+   "id": "Common:MaxLengthExceeded",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Another local part' is meaningless to the reader; the limit is for the part of the email address before @.",
+   "was": "Bir kullanıcı adının veya başka bir yerel bölümün maksimum uzunluğu 64 karakterdir.",
+   "s": "Bir e-posta adresindeki kullanıcı adının (yerel kısım) maksimum uzunluğu 64 karakterdir."
+  },
+  {
+   "id": "Common:MaximumNumberOfExternalLinksCreated",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the maximum number of external links that can be created' instead of telling that the maximum has been reached.",
+   "was": "Oluşturulabilecek maksimum harici bağlantı sayısı",
+   "s": "Maksimum sayıda harici bağlantı oluşturuldu"
+  },
+  {
+   "id": "Common:MoveItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After a number the noun must be singular without a possessive ending, and the comma is superfluous.",
+   "was": "<2>{{qty}} öğeleri</2>, <1>{{folderName}}</1> konumuna başarıyla taşındı",
+   "s": "<2>{{qty}} öğe</2> <1>{{folderName}}</1> konumuna başarıyla taşındı"
+  },
+  {
+   "id": "Common:NoAIAgentsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Bıraktığı yerden' makes the agent the one who left off; the idiom for a chat is 'kaldığı yerden'.",
+   "was": "Görünüşe göre bu sohbeti devam ettirecek hazır bir ajan yok. Sohbeti bıraktığı yerden devralmak için yeni bir ajan oluşturun.",
+   "s": "Görünüşe göre bu sohbeti devam ettirecek hazır bir ajan yok. Sohbeti kaldığı yerden sürdürmek için yeni bir ajan oluşturun."
+  },
+  {
+   "id": "Common:NoFindingsFound",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Bulgu' means a research or medical finding; the title is shown when a filter returns no results.",
+   "was": "Herhangi bir bulguya rastlanmadı",
+   "s": "Sonuç bulunamadı"
+  },
+  {
+   "id": "Common:NoFindingsFound2",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Bulgu' means a research or medical finding, and 'bulgu bulunamadı' is a tautology; it is about filter results.",
+   "was": "Herhangi bir bulgu bulunamadı",
+   "s": "Sonuç bulunamadı"
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Dahil' takes the dative: 'planınıza dahil', not 'planınızda dahil'.",
+   "was": "Mevcut planınızda dahil değil",
+   "s": "Mevcut planınıza dahil değil"
+  },
+  {
+   "id": "Common:NotSupportedFormat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other messages apologise in the plural 'Üzgünüz'; this one speaks as 'I'.",
+   "was": "Üzgünüm, bu dosya biçimi desteklenmiyor",
+   "s": "Üzgünüz, bu dosya biçimi desteklenmiyor"
+  },
+  {
+   "id": "Common:OAuthOpenidOpenidDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other permissions in the same list use 'görüntüle'; this one addresses the user with 'görüntüleyin'.",
+   "was": "Kişisel verilerinizi görüntüleyin",
+   "s": "Kişisel verilerinizi görüntüle"
+  },
+  {
+   "id": "Common:OAuthProfilesReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other permissions in the same list use 'görüntüle'; this one addresses the user with 'görüntüleyin'.",
+   "was": "Profilinizle ilgili temel bilgileri görüntüleyin",
+   "s": "Profilinizle ilgili temel bilgileri görüntüle"
+  },
+  {
+   "id": "Common:OAuthProfilesWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other permissions in the same list use 'görüntüle ve yönet'; this one addresses the user with '-in' forms.",
+   "was": "Profilinizle ilgili temel bilgileri görüntüleyin ve yönetin",
+   "s": "Profilinizle ilgili temel bilgileri görüntüle ve yönet"
+  },
+  {
+   "id": "Common:OrConnectDocs",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the indirect object is left hanging after the verb.",
+   "was": "<1>ya da {{docsName}} bağlayın</1> mevcut platformunuza",
+   "s": "ya da mevcut platformunuza <1>{{docsName}} bağlayın</1>"
+  },
+  {
+   "id": "Common:PDFDocuments",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The compound noun lacks its possessive ending.",
+   "was": "PDF belgeler",
+   "s": "PDF belgeleri"
+  },
+  {
+   "id": "Common:PDFForms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The compound noun lacks its possessive ending; other strings say 'PDF formları'.",
+   "was": "PDF formlar",
+   "s": "PDF formları"
+  },
+  {
+   "id": "Common:PageOfTotalPage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says '5 of the 10 pages' (a quantity) instead of giving the current page number.",
+   "was": "{{totalPage}} sayfanın {{page}} tanesi",
+   "s": "{{page}} / {{totalPage}}"
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the billing date is the whole range from start to end, instead of the days remaining until the billing date.",
+   "was": "Bugün, yalnızca seçtiğiniz {{storageUnit}} miktarı için, faturalandırma tarihiniz olan {{startDate}} ile {{endDate}} arasındaki kalan günler için ödeme yapıyorsunuz.",
+   "s": "Bugün, yalnızca seçtiğiniz {{storageUnit}} miktarı için, faturalandırma tarihinize kadar kalan günlerin ({{startDate}} - {{endDate}}) ödemesini yapıyorsunuz."
+  },
+  {
+   "id": "Common:PasswordProtectedFile",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the file is encrypted; it is protected with a password, and encryption is a separate feature here.",
+   "was": "Dosya <1>{{fileName}}</1> şifrelenmiştir. Lütfen şifreyi girin.",
+   "s": "<1>{{fileName}}</1> dosyası şifre korumalıdır. Lütfen şifreyi girin"
+  },
+  {
+   "id": "Common:PasswordProtectedFolder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the folder is encrypted; it is protected with a password, and encryption is a separate feature here.",
+   "was": "Klasör <1>{{folderName}}</1> şifrelenmiştir. Lütfen şifreyi girin.",
+   "s": "<1>{{folderName}}</1> klasörü şifre korumalıdır. Lütfen şifreyi girin"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFile",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Şifreli klasör' means an encrypted folder; this one is password-protected.",
+   "was": "Dosya <1>{{fileName}}</1> şifreli klasörde bulunmaktadır. Lütfen klasör için bir şifre girin.",
+   "s": "<1>{{fileName}}</1> dosyası şifre korumalı bir klasörde bulunuyor. Lütfen klasörün şifresini girin"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFolder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Şifreli klasör' means an encrypted folder; this one is password-protected.",
+   "was": "Klasör <1>{{folderName}}</1> şifreli klasörde bulunmaktadır. Lütfen klasör için bir şifre girin.",
+   "s": "<1>{{folderName}}</1> klasörü şifre korumalı bir klasörde bulunuyor. Lütfen o klasörün şifresini girin"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFile",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Şifreli oda' is the name of the encrypted room type; this room is password-protected.",
+   "was": "Dosya <1>{{fileName}}</1> şifreli odada bulunmaktadır. Lütfen odanın şifresini girin.",
+   "s": "<1>{{fileName}}</1> dosyası şifre korumalı bir odada bulunuyor. Lütfen odanın şifresini girin"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFolder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Şifreli oda' is the name of the encrypted room type; this room is password-protected.",
+   "was": "Klasör <1>{{folderName}}</1> şifreli odada bulunmaktadır. Lütfen odanın şifresini girin.",
+   "s": "<1>{{folderName}}</1> klasörü şifre korumalı bir odada bulunuyor. Lütfen odanın şifresini girin"
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "This state is called 'ödemesiz dönem' in the other billing messages; 'payment postponement' sounds like a separate feature.",
+   "was": "Ödeme erteleme etkinleştirildi",
+   "s": "Ödemesiz dönem etkin"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The payer role is 'Ödeyen', not 'ödeme yapan', and the address hangs after the verb without punctuation.",
+   "was": "<1>Ödeme yöntemi bağlantısı kaldırıldı.</1> Bir tane eklemek için lütfen ödeme yapanla iletişime geçin <2>{{email}}</2>",
+   "s": "<1>Ödeme yöntemi bağlantısı kaldırıldı.</1> Bir tane eklemek için lütfen Ödeyen ile iletişime geçin: <2>{{email}}</2>"
+  },
+  {
+   "id": "Common:PerBackup",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The price relation is reversed: it says '1 backup per {{currency}}' instead of the price per backup.",
+   "was": "{{currency}} başına 1 yedekleme",
+   "s": "Yedekleme başına {{currency}}"
+  },
+  {
+   "id": "Common:PerStorage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The price relation is reversed: it says '{{amount}} per {{currency}}' instead of the price per amount of storage.",
+   "was": "{{currency}} başına {{amount}}/ay",
+   "s": "{{amount}}/ay başına {{currency}}"
+  },
+  {
+   "id": "Common:PerStorageWitnMinValue",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Birim' does not mean 'per', so the price phrase is unintelligible.",
+   "was": "{{currency}} birim {{amount}}/ay <1>(min {{minValue}}{{storageUnit}})</1>",
+   "s": "{{amount}}/ay başına {{currency}} <1>(min {{minValue}}{{storageUnit}})</1>"
+  },
+  {
+   "id": "Common:PlanPaymentOverdue",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'{{planName}} plan ödemesi' lacks the genitive link between the plan and its payment.",
+   "was": "Yeni kullanıcı eklenemiyor; yeni oda, şifreli oda veya AI ajanı oluşturulamıyor. {{planName}} plan ödemesi gecikti.",
+   "s": "Yeni kullanıcı eklenemiyor; yeni oda, şifreli oda veya AI ajanı oluşturulamıyor. {{planName}} planının ödemesi gecikti."
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "A word-for-word calque with 'sınırlaması' and a missing predicate; it does not read as Turkish.",
+   "was": "Yeni tarifenin sınırlaması <1>{{storageValue}}</1> depolama alanı ve mevcut kullanılan depolama alanınız <1>{{currentStorageValue}}</1>.",
+   "s": "Yeni planın depolama alanı limiti <1>{{storageValue}}</1>, şu anda kullandığınız depolama alanı ise <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Yönetici sayısına düşürmek' and 'bu tür kullanıcıların' are calques that make the sentence hard to understand.",
+   "was": "Ekibi <1>{{usersCount}}</1> yönetici sayısına düşürmek istiyorsunuz ve çalışma alanındaki bu tür kullanıcıların mevcut sayısı <1>{{currentUsersCount}}</1>.",
+   "s": "Ekibi <1>{{usersCount}}</1> yöneticiye düşürmek istiyorsunuz, ancak çalışma alanında şu anda <1>{{currentUsersCount}}</1> yönetici var."
+  },
+  {
+   "id": "Common:PortalRestriction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Erişimine izin verilen' has a wrong possessive form, so the clause is broken.",
+   "was": "IP adresiniz bu çalışma alanına erişimine izin verilen IP adresleri listesinde yer almıyor. Etkinleştirilmişse VPN'i kapatın ve sayfayı yeniden yükleyin veya oturum açmak için başka bir IP adresi kullanın.",
+   "s": "IP adresiniz, bu çalışma alanına erişmesine izin verilen IP adresleri listesinde yer almıyor. Etkinleştirilmişse VPN'i kapatın ve sayfayı yeniden yükleyin veya oturum açmak için başka bir IP adresi kullanın."
+  },
+  {
+   "id": "Common:PreparationForAIFailedInfo",
+   "type": "style",
+   "sev": "major",
+   "d": "The system speaks in the first person singular ('I could not prepare'); interface errors use the passive.",
+   "was": "AI için dosyayı hazırlayamadım — hazırlığı tekrar çalıştırın.",
+   "s": "Dosya AI için hazırlanamadı — hazırlığı tekrar çalıştırın."
+  },
+  {
+   "id": "Common:PreparationPortalTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Geri yükleme yapılıyor' with a bare object is ungrammatical.",
+   "was": "Çalışma alanı geri yükleme yapılıyor",
+   "s": "Çalışma alanı geri yükleniyor"
+  },
+  {
+   "id": "Common:PreventDownloadFolder",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'This' is attached to the link instead of the folder, and the ending is passive unlike the sibling setting.",
+   "was": "Bu ayarı etkinleştirerek, bu bağlantı üzerinden paylaşılan klasörden dosya ve klasörlerin indirilmesi devre dışı bırakılabilir.",
+   "s": "Bu ayarı etkinleştirerek, bir bağlantı üzerinden paylaşılan bu klasördeki dosya ve klasörlerin indirilmesini devre dışı bırakabilirsiniz"
+  },
+  {
+   "id": "Common:PriceCalculation",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Fiyatını' addresses the user informally, while the interface is formal.",
+   "was": "Fiyatını hesapla",
+   "s": "Fiyatınızı hesaplayın"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The second sentence starts with a lowercase letter and loses 'your'.",
+   "was": "Şifreleme tamamen tarayıcınızda çalışır, bu nedenle dosyaları yalnızca davet ettiğiniz kişiler okuyabilir. çalışma alanı tarafından sunulan koda güvenirsiniz — kullanmadığınızda oturumunuzu kilitleyin.",
+   "s": "Şifreleme tamamen tarayıcınızda çalışır, bu nedenle dosyaları yalnızca davet ettiğiniz kişiler okuyabilir. Çalışma alanınızın sunduğu koda güvenirsiniz — kullanmadığınızda oturumunuzu kilitleyin."
+  },
+  {
+   "id": "Common:PrivateRoomsBackupWarningTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says encrypted rooms are not backed up, which contradicts the text below: the rooms are restored, but their files cannot be opened.",
+   "was": "Şifreli odalar yedeklenmez",
+   "s": "Şifreli odalardaki dosyalar geri yüklemeden sonra açılamaz"
+  },
+  {
+   "id": "Common:PrivateRoomsCannotPassToUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as if an encryption key were needed for each file; the user needs one key and access to every file.",
+   "was": "Seçilen kullanıcı bu hesabın şifreli odalarını devralamaz. Bu odalardaki her şifreli dosya için bir şifreleme anahtarına ve erişime ihtiyacı var.",
+   "s": "Seçilen kullanıcı bu hesabın şifreli odalarını devralamaz. Bunun için bir şifreleme anahtarına ve bu odalardaki her şifreli dosyaya erişime ihtiyacı var."
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Yetkilendirin' asks the user to authorize someone; the user is asked to sign in.",
+   "was": "Bu oda <1>{{roomMode}}</1> modunda açılmıştır. Bu çalışma alanında hesabınız varsa, lütfen yetkilendirin.",
+   "s": "Bu oda <1>{{roomMode}}</1> modunda açılmıştır. Bu çalışma alanında hesabınız varsa, lütfen oturum açın."
+  },
+  {
+   "id": "Common:ReachedOutPayerForPayment",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The payer role is 'Ödeyen' in the interface, not 'ödeme yapan kişi'.",
+   "was": "Yeni bir ödeme yöntemi bağlamak için lütfen ödeme yapan kişiyle iletişime geçin",
+   "s": "Yeni bir ödeme yöntemi bağlamak için lütfen Ödeyen ile iletişime geçin"
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive ending is missing between the recipient and the fields.",
+   "was": "{{recipientName}} alıcısı alanları",
+   "s": "{{recipientName}} alıcısının alanları"
+  },
+  {
+   "id": "Common:ReducedAdmins",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Azaltılmış yöneticiler' reads as 'diminished administrators'; the row gives the number of admins removed.",
+   "was": "Azaltılmış yöneticiler",
+   "s": "Azaltılan yönetici sayısı"
+  },
+  {
+   "id": "Common:ReducedStorage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A row label in the order summary is turned into the statement 'storage has decreased'.",
+   "was": "Depolama alanı azaldı",
+   "s": "Azaltılan depolama alanı"
+  },
+  {
+   "id": "Common:RemainingPeriod",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Period' is translated as the punctuation mark: 'remaining dot'.",
+   "was": "Kalan nokta",
+   "s": "Kalan süre"
+  },
+  {
+   "id": "Common:RememberDeviceHint",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive is missing: 'anahtarınız ... kilidi açık kalır' has two competing subjects.",
+   "was": "Anahtarınız bu cihazda 30 gün boyunca kilidi açık kalır. Bu seçeneği paylaşılan bir bilgisayarda kullanmayın.",
+   "s": "Anahtarınızın kilidi bu cihazda 30 gün boyunca açık kalır. Bu seçeneği paylaşılan bir bilgisayarda kullanmayın."
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Sarmalı' means spiral, not wrapped, it is not said whose key it is, and the room type is called 'şifreli oda'.",
+   "was": "Bu kullanıcıyı şifrelenmiş odadan kaldırmak istiyor musunuz? Sarmalı anahtar mevcut her dosyadan kaldırılacak ve yeni kopyaları artık indiremeyecekler. Ancak cihazlarında önceden şifresi çözülmüş içeriklere hâlâ erişimleri olabilir.",
+   "s": "Bu kullanıcıyı şifreli odadan kaldırmak istiyor musunuz? Kullanıcının sarmalanmış anahtarı mevcut her dosyadan kaldırılacak, bu nedenle artık yeni kopyalar indiremeyecek. Ancak kendi cihazında daha önce şifresini çözdüğü içeriklere hâlâ erişebilir."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmBoldText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'you are ready to restore' instead of warning 'you are about to restore', and starts with a lowercase letter.",
+   "was": "çalışma alanını bir yedekleme dosyasından geri yüklemeye hazırsınız.",
+   "s": "Çalışma alanını bir yedek dosyasından geri yüklemek üzeresiniz."
+  },
+  {
+   "id": "Common:ReviewDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'İzleme' means watching or monitoring; all sibling role descriptions say 'görüntüleme'.",
+   "was": "İzleme, gözden geçirme, yorum yapma.",
+   "s": "Görüntüleme, gözden geçirme, yorum yapma."
+  },
+  {
+   "id": "Common:Reviewing",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is an access level, but the translation says 'is being reviewed', like a progress status.",
+   "was": "Gözden geçiriliyor",
+   "s": "gözden geçirme"
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Dosyalara çalışabilirler' has the wrong case, and 'access agent settings' is translated as 'change'.",
+   "was": "İçerik oluşturucular sohbeti kullanabilir ve Sonuç depolamasında dosyalara çalışabilirler.\nDosyaları bilgi tabanına yükleyebilirler ancak kullanıcıları yönetemez veya ajan ayarlarını değiştiremezler.",
+   "s": "İçerik oluşturucular sohbeti kullanabilir ve Sonuç depolamasındaki dosyalarla çalışabilir.\nBilgi tabanına dosya yükleyebilirler ancak kullanıcıları yönetemez veya ajan ayarlarına erişemezler."
+  },
+  {
+   "id": "Common:RoomCover",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kaplama' means coating or cladding; the cover is 'kapak' in the sibling strings ('Ajan kapağı').",
+   "was": "Oda kaplama görseli",
+   "s": "Oda kapağı"
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The message is a noun phrase ('the room rescued from') instead of a statement, and the fixed suffix does not fit the section name.",
+   "was": "{{sectionName}}'den kurtarılan oda",
+   "s": "Oda {{sectionName}} bölümünden geri yüklendi"
+  },
+  {
+   "id": "Common:RoomGroupAdded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Active voice: 'the groups added' something; the passive is needed.",
+   "was": "Gruplar ekledi.",
+   "s": "Gruplar eklendi."
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A history entry about a finished action is translated as a command to set the lifetime.",
+   "was": "Odadaki bütün dosyalar için <1>{{data}}</1> yaşam süresi ayarlayın",
+   "s": "Odadaki tüm dosyalar için <1>{{data}}</1> yaşam süresi ayarlandı"
+  },
+  {
+   "id": "Common:RoomNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Müsait değil' means busy or not vacant, as for a hotel room; the room cannot be accessed.",
+   "was": "Oda müsait değil",
+   "s": "Oda kullanılamıyor"
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'room' is lost, so the message seems to be about the whole workspace storage.",
+   "was": "Depolama alanı limiti aşıldı (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Oda depolama alanı limiti aşıldı (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The phrase follows the user's name, so it gives the ungrammatical 'Ali rol atanmıştır'.",
+   "was": "rol atanmıştır",
+   "s": "için atanan rol:"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the mismatch must be fixed in order to keep the current plan; keeping the plan is the alternative to fixing it.",
+   "was": "Devam etmek veya aktif fiyatlandırma planınızı sürdürmek için lütfen çakışan parametredeki uyuşmazlığı giderin.",
+   "s": "Devam etmek için lütfen çakışan parametredeki uyuşmazlığı giderin veya mevcut fiyatlandırma planınızı koruyun."
+  },
+  {
+   "id": "Common:SaveOriginalFormatMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "File format is 'biçim' or 'format' in the sibling strings; 'tür' means type.",
+   "was": "Dosya kopyasını orijinal türünde kaydet",
+   "s": "Dosya kopyasını orijinal biçiminde kaydet"
+  }
+ ]
+}

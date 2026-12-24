@@ -1,0 +1,528 @@
+{
+ "lang": "ru",
+ "unit": "u06",
+ "at": "2026-12-24T13:19:08.229Z",
+ "hashes": "7537ada55010751e53b86aa58700d96136cc3c3e26151d15b1f7bd57912589be45b28b18c7a2d31a565f4e21662a5062d82ae2db567a3d81f54e69d02126a5f9abafa02ac60f9516fcb5e836aa7dfb918ea1c2df5fee3a6d897f04a6cb056efc207dd7cfdc3e1fc77a99bf4b1f173c0631745cae47fd99c619d347971ff60c5837b0a99dabc90068781a71dc3e7a6f9916f27b609c17a4167240c5eb5b7c60bd3ab85ce19b61292bd29baef9b83842889ac68b3fe6798f7258944d2041c1bb0015d1790a7e6b650013d20ef7980f75137f0d72975a810e9f3a1dfeae79bd5b98001bf22182c84da186f0c4b50d05336d19361dbd078634148f5df82202beb8ee23fa7567bfc0611523686f57fe5de36332d1376707368c9c79f1c8f06f73e972b7fcf94d9c144e1032f8ccfa0d617751a5a74303dccdf377c0b8c4f9096182c7626b01cbd235fdcf20657002ff51850bca10191197635a8813d8763176dd326b922287cf2e9aa1f9cd1bff862d280a8f746d9ceb06c8bce4a2b9148b7e16793ae73398a11c6b2cd7f571070a8e80b204056fc5e0a5d7473167a033413b48eb6152f2521e098cba0c8168332be997714de1df7c26b62784314554e810b279640e7cf2d0aa7b37bda229f77ae85546417fb7a69d51d9d9bb1b70069dd3000bd1b71f56a56d56cd218fff6915b26515172e1173e55a2a8380496f6eab81a32169d475d77277f77b3b0992040e77afa8f6cd837d778d287f24ca21cc0deb4fcb2d6a0ac542b0f0560bee9e3c836a16dfc933bf2a4dec21b891fef5e758f34ee205bf30b08bc0c3dce2bbbf0d9fe2b217bf1fee7a4c6cbd68a26bfba8541871623dd008d6c22e1677880144f4422dd778be91f36330696eaabeef3616b25d5663a96c347abe4bf35b59ee0fe13a48e85fa7a23a875a096f7a8cab2394c4bbc8606a60212156f25c2b60e2b07329ef491c5279f3afcf5148a1cb8e1356960c89d4eeb2aad4f39b89b20ec9e49396435c7836832aefa889b6a5d1581c14c9a7a75b5a89d039dbc6bc27d1a739b5ef7246e2584249bb1d0a0a0a93de145f6c1cafebd75ff20da25f9a7a58fada087d02386c3866bd731f5b32a2b3991e4dd6eeb60cc6e7ae04c8fbbb62b11c1aaf84ee3a0cf41a12e71fe3414816acb545b13826e949b8a3b42a56ef3a9f9288e555fd8abe230271cb6b6f7f87eefd3ea9cd7580b177d19e6500e0c87f9a0d6db4f73fa505b9deee5acbddf117a1ab9f80916a2738de58ff0dc1bd4765559e7355c1a37e6d96e3ab301edb311aeb813ee1d15873d08676020b040b65a1fa681a17100baf3e2ce58d917805d5b8deaed375ce4daa7d7553f576f316c9a9439a1c4358219fd7d10c0d9d953869aafdca0ddd8ac570316bea2dc6afcc321cc8c3cf66b250a6ba1daa07bfdffe08eee5a250a8b98c89da90b64d01590f39d49f48719aa90e351ecc37f77642f491a1e50aaeec54c8b2d5fbd2d971e1f33e7a2d5d251bb21f70ba972666deb1d40ba57dc10563030097c7bb15b2e3fb7fabe1230d006062a22b1ccce2830abf0c769f598d483d5b1d0c62e2468b13cd2ee48954351788f5728a0a4ed5b3ff80cde6fbf64828170475ac71d0a0126b14a4bdad18cdd792cdfddffbcc0ec8579a419bc665a9d974e9869b5433bca1fd4287cbcb6f297a761c53c61b19e6959e6908dcf244869f4f25cb7352d46d44f97450b540940b7453937882c2405f5a3da43b341592512a59562beb87fff24ceb968279b4c7f46de30fc8327c3fa49a8524ea9b3aa2673c9a033696b1994efea6f9bbe78c71ab484fa9b86327e8568f9c5646cb1e9c3fa1554d3e06fb5e00b60534ee741947d051da95854d98b7371049b2862a7b5038742a469ab5133f93fb496a150502ef3df4698d8a87f5da231fb6036b02628d59db5f8ea4aa17ba293bad6fdb55e384f534a8d4e7a995da087eaf9f215ad5239a79822c9d1efc455c008011cbd22c74e44402cfb32857b5c21e8c5bc8803f455a02d7ed7f2ba9239471502b564753423a8fc5f137cc37ccec6b95a4e5930036a81b886654bf74dd27aa7d001daccf49e29f85ff935a176d25f78e289d74565d4c2427878a72a43a2e3f06cd0b63f47332f37f94e0acf64da11a7a10927acff8befa7c0afef72a40d37d04d3eb233b0f55ac9cb5e05085f5dfaac5f237e62703fed8c86fe29053347e54998842cc02d233c5922392a87c089c920e39535b06e8aa5d8f6333cde05f5b7d3f4e3db48602bb0196688472a4875219be1c4e8f4d05fa88ff8438ad04c0f088d81dc5d93396e42ac2de2930113d434d5a7109f19549c4861a975306233813d1f418007d3c4998dea3a4e14d17b8b7a7be1f5b84dc9bfd61b3d800992807cbf38ab07aadd61092586a7eaee8eb7df8cd4f9f3cf8b6c00ac40130268cef1032418689eb9f828d24cf1e744933b356e666a3fe7ddc350e71a247f08911d07fcc0e8d12615916d811d7adb4082e2b9bba751965e6a471f55a9ec940c40255a1d532ec1611bb9e46f4856a8c4d122a076cca8c9b79",
+ "findings": [
+  {
+   "id": "Notifications:AdminSetupRequired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'the administrator must be configured'; the English means that the setup has to be done by an administrator.",
+   "was": "Требуется настройка администратора",
+   "s": "Требуется настройка администратором"
+  },
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'общедоступный клиента' has a broken case ending, and a confidential client is 'конфиденциальный', not 'секретный'.",
+   "was": "PKCE не является формой аутентификации клиента и заменой секрета клиента или аутентификации клиента другого типа. PKCE рекомендуется использовать, даже если клиент использует секрет клиента или другую форму аутентификации клиента, например, private_key_jwt.<br/> <strong>Примечание</strong>: поскольку PKCE не является заменой аутентификации клиента, он не позволяет рассматривать общедоступный клиента в качестве секретного.",
+   "s": "PKCE не является формой аутентификации клиента и заменой секрета клиента или аутентификации клиента другого типа. PKCE рекомендуется использовать, даже если клиент использует секрет клиента или другую форму аутентификации клиента, например, private_key_jwt.<br/> <strong>Примечание</strong>: поскольку PKCE не является заменой аутентификации клиента, он не позволяет рассматривать общедоступный клиент в качестве конфиденциального."
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label of the field with the authorization link is translated as a command 'authorize the link'.",
+   "was": "Авторизовать ссылку",
+   "s": "Ссылка для авторизации"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'в пространстве документа' (in the space of a document) is a meaningless rendering of the old product name; the workspace is meant.",
+   "was": "Если вы удалите это приложение, все активные согласия и авторизации будут отозваны. Если пользователь попытается открыть экран согласия для этого приложения, в пространстве документа возникнет ошибка, и пользователь будет перенаправлен на указанный URL-адрес перенаправления.",
+   "s": "Если вы удалите это приложение, все активные согласия и авторизации будут отозваны. Если пользователь попытается открыть экран согласия для этого приложения, в рабочем пространстве возникнет ошибка, и пользователь будет перенаправлен на указанный URL-адрес перенаправления."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'в пространстве документа' is a meaningless rendering of workspace, and the text switches from several applications to 'этого приложения'.",
+   "was": "Если вы удалите эти приложения, все активные согласия и авторизации будут отозваны. Если пользователь попытается открыть экран согласия для этого приложения, в пространстве документа возникнет ошибка, и пользователь будет перенаправлен на указанный URL-адрес перенаправления.",
+   "s": "Если вы удалите эти приложения, все активные согласия и авторизации будут отозваны. Если пользователь попытается открыть экран согласия для любого из этих приложений, в рабочем пространстве возникнет ошибка, и пользователь будет перенаправлен на указанный URL-адрес перенаправления."
+  },
+  {
+   "id": "OAuth:EnterToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Input placeholders say 'Введите ...' in most of the interface; the infinitive reads as a button.",
+   "was": "Ввести токен",
+   "s": "Введите токен"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence is garbled ('use OAuth for access to the API for authorization'); the English says OAuth authorizes access to the API and lets you perform actions.",
+   "was": "Используйте OAuth 2.0 для доступа к API {{organizationName}} {{productName}} для авторизации и дальнейших действий, например, доступа к файлам. Здесь вы можете зарегистрировать новое приложение, управлять созданными приложениями в списке, отключать и включать их.",
+   "s": "Используйте OAuth 2.0 для авторизации доступа к API {{organizationName}} {{productName}} и выполнения таких действий, как доступ к файлам. Здесь вы можете регистрировать новые приложения, а также управлять ими, включать и отключать их в списке."
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURL",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The field takes one URL, but the label uses the plural 'URL-адреса', unlike the sibling 'URL-адрес условий использования'.",
+   "was": "URL-адреса Политики конфиденциальности",
+   "s": "URL-адрес политики конфиденциальности"
+  },
+  {
+   "id": "OAuth:Read",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This heads a permission column, so a noun is needed, not the verb 'to read'.",
+   "was": "Читать",
+   "s": "Чтение"
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The field label became a sentence '(it) redirects URLs'; the redirect URLs are meant.",
+   "was": "Перенаправляет URL-адреса",
+   "s": "URL-адреса перенаправления"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'прекратит ведение журнала' says that event logging stops; the English means signing the user in to the services.",
+   "was": "После того, как вы отзовете согласие на использование данных аутентификации {{organizationName}} {{productName}} в сервисах, {{organizationName}} {{productName}} автоматически прекратит ведение журнала. Ваши учетные записи не будут удалены.",
+   "s": "После того, как вы отзовете согласие на использование данных аутентификации {{organizationName}} {{productName}} в сервисах, {{organizationName}} {{productName}} прекратит автоматический вход в них. Ваши учетные записи не будут удалены."
+  },
+  {
+   "id": "OAuth:ScopesHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The section header 'Access scopes' is translated as a command 'get access to the scopes'.",
+   "was": "Получить доступ к областям действия",
+   "s": "Области доступа"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The write permission is translated as 'to compose a text'; a permission column needs 'Запись'.",
+   "was": "Написать",
+   "s": "Запись"
+  },
+  {
+   "id": "Profile:SuccessLogout",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The toast does not say that the logout has happened, and the dialog of the same action calls it 'активное подключение'.",
+   "was": "Выход из активного соединения: {{platform}}, {{browser}}",
+   "s": "Выполнен выход из активного подключения: {{platform}}, {{browser}}"
+  },
+  {
+   "id": "RoomsTour:RoomsCreateFirstTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Теперь сделайте своё' is an unfinished calque: it does not say what to make; the step is about creating the user's own room.",
+   "was": "Теперь сделайте своё",
+   "s": "Теперь создайте свою комнату"
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialog",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Straight single quotes are not used for quoting in Russian.",
+   "was": "Приглашение будет отправлено еще раз выбранным пользователям со статусом 'Ожидание'.",
+   "s": "Приглашение будет отправлено еще раз выбранным пользователям со статусом «Ожидание»."
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialogMessage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "An invitation is accepted ('примут'), not confirmed; 'в рабочее пространство' is added and the quotes are not Russian.",
+   "was": "После того, как пользователи подтвердят приглашение в рабочее пространство, их статус изменится на 'Активный'.",
+   "s": "После того, как пользователи примут приглашение, их статус изменится на «Активный»."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'во всех редакторах {{productName}} и {{organizationName}}' turns the product into editors, and {{aiServices}} ('ИИ-сервисы', nominative) does not fit after 'при повторном включении'.",
+   "was": "Включите или отключите ИИ-агентов и инструменты во всех редакторах {{productName}} и {{organizationName}}. При отключении раздел {{aiSettings}} скрывается, ИИ-агенты становятся недоступными для всех пользователей, а платные {{aiServices}} {{organizationName}} больше не доступны. История взаимодействий надёжно сохраняется и полностью восстанавливается при повторном включении {{aiServices}}.",
+   "s": "Включите или отключите ИИ-агентов и инструменты в {{productName}} и редакторах {{organizationName}}. При отключении раздел «{{aiSettings}}» скрывается, ИИ-агенты становятся недоступными для всех пользователей, а платные {{aiServices}} {{organizationName}} больше не доступны. История взаимодействий надежно сохраняется и полностью восстанавливается, если снова включить {{aiServices}}."
+  },
+  {
+   "id": "Settings:ApiKeysCardDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Создавайте и управляйте всеми ключами': the two verbs govern different cases and cannot share one object.",
+   "was": "Создавайте и управляйте всеми ключами API для вашего {{organizationName}} {{productName}}.",
+   "s": "Создавайте ключи API для вашего {{organizationName}} {{productName}} и управляйте ими."
+  },
+  {
+   "id": "Settings:ApiKeysDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'просматривать и управлять всеми ключами': the two verbs govern different cases and cannot share one object.",
+   "was": "Как владелец/администратор вы можете просматривать и управлять всеми ключами API в этом рабочем пространстве.",
+   "s": "Как владелец или администратор вы можете просматривать все ключи API в этом рабочем пространстве и управлять ими."
+  },
+  {
+   "id": "Settings:AppliesToDocuments",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name is inserted in the nominative, which gives 'из Файлы'; 'из раздела' is needed.",
+   "was": "{{myDocuments}} (включая общие папки/файлы из {{myDocuments}})",
+   "s": "{{myDocuments}} (включая общие папки/файлы из раздела «{{myDocuments}}»)"
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name is inserted in the nominative, which gives 'ссылок в Файлы'; 'в разделе' is needed.",
+   "was": "При запрете создания ссылок в {{myDocuments}} новые ссылки будут создаваться только с типом «Только пользователи рабочего пространства».",
+   "s": "При запрете создания ссылок в разделе «{{myDocuments}}» новые ссылки будут создаваться только с типом «Только пользователи рабочего пространства»."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name is inserted in the nominative, which gives 'ссылок в Комнаты'; 'в разделе' is needed.",
+   "was": "При запрете создания ссылок в {{rooms}} новые ссылки будут создаваться только с типом «Только пользователи рабочего пространства».",
+   "s": "При запрете создания ссылок в разделе «{{rooms}}» новые ссылки будут создаваться только с типом «Только пользователи рабочего пространства»."
+  },
+  {
+   "id": "Settings:BackupFileUploading",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup file is 'файл резервной копии' in the neighbouring strings; 'резервный файл' means a spare file.",
+   "was": "Резервный файл загружается на сервер. Пожалуйста, подождите.",
+   "s": "Файл резервной копии загружается на сервер. Пожалуйста, подождите."
+  },
+  {
+   "id": "Settings:CancelImport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Import is 'импорт' in all other strings of the wizard, including the dialog this button opens.",
+   "was": "Отменить импортирование",
+   "s": "Отменить импорт"
+  },
+  {
+   "id": "Settings:CustomTitlesSettingsNavDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "English single quotes around 'От'; the sibling string writes «От».",
+   "was": "Настройки страницы приветствия позволяют изменить заголовок рабочего пространства по умолчанию, который будет отображаться на странице приветствия вашего рабочего пространства. Это же имя используется для поля ‘От’ электронных уведомлений рабочего пространства.",
+   "s": "Настройки страницы приветствия позволяют изменить заголовок рабочего пространства по умолчанию, который будет отображаться на странице приветствия вашего рабочего пространства. Это же имя используется для поля «От» электронных уведомлений рабочего пространства."
+  },
+  {
+   "id": "Settings:DisableAiServices",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The service name is inserted in the nominative, which gives the ungrammatical 'Отключить ИИ-агенты и инструменты'; as an uninflected name it needs quotes.",
+   "was": "Отключить {{aiServices}}",
+   "s": "Отключить «{{aiServices}}»"
+  },
+  {
+   "id": "Settings:DisableAiServicesConfirm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The service name is inserted in the nominative, which gives 'активировать ИИ-агенты и инструменты'; as an uninflected name it needs quotes.",
+   "was": "Вы можете повторно активировать {{aiServices}} в любое время. Продолжить?",
+   "s": "Вы можете снова включить «{{aiServices}}» в любое время. Продолжить?"
+  },
+  {
+   "id": "Settings:EnterNumber",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Input placeholders say 'Введите ...' in most of the interface; the infinitive reads as a button.",
+   "was": "Ввести число",
+   "s": "Введите число"
+  },
+  {
+   "id": "Settings:EnterTime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Input placeholders say 'Введите ...' in most of the interface; the infinitive reads as a button.",
+   "was": "Ввести время",
+   "s": "Введите время"
+  },
+  {
+   "id": "Settings:EnterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Input placeholders say 'Введите ...' in most of the interface; the infinitive reads as a button.",
+   "was": "Ввести название",
+   "s": "Введите название"
+  },
+  {
+   "id": "Settings:ErrorsWereFound",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The phrase does not agree with numbers like 1 or 2 ('1 ошибок было найдено').",
+   "was": "{{errors}} ошибок было найдено",
+   "s": "Найдено ошибок: {{errors}}"
+  },
+  {
+   "id": "Settings:IPSecurityMobileDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period of the sentence is missing.",
+   "was": "Настройки IP-безопасности используются для ограничения возможности входа в рабочее пространство со всех IP-адресов, кроме указанных",
+   "s": "Настройки IP-безопасности используются для ограничения возможности входа в рабочее пространство со всех IP-адресов, кроме указанных."
+  },
+  {
+   "id": "Settings:IPSecurityWarningHelper",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Первым необходимо указать' agrees with nothing; the English 'First' means 'сначала'.",
+   "was": "Первым необходимо указать ваш текущий IP-адрес или диапазон IP-адресов, в который входит ваш текущий IP, иначе после сохранения настроек вам будет заблокирован доступ. Владелец будет иметь доступ к рабочему пространству с любого IP-адреса.",
+   "s": "Сначала необходимо указать ваш текущий IP-адрес или диапазон IP-адресов, в который входит ваш текущий IP-адрес, иначе после сохранения настроек вам будет заблокирован доступ к рабочему пространству. Владелец будет иметь доступ к рабочему пространству с любого IP-адреса."
+  },
+  {
+   "id": "Settings:ImportedUsers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'пользователей успешно импортированы' lacks agreement: a genitive plural after a number needs the neuter singular.",
+   "was": "{{selectedUsers}}/{{importedUsers}} пользователей успешно импортированы.",
+   "s": "Успешно импортировано пользователей: {{selectedUsers}}/{{importedUsers}}."
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition is missing in 'учетная запись рабочем пространстве', and 'больше не будут учитываться' says they stop being counted instead of not being counted twice.",
+   "was": "Счетчик лимита лицензий состоит из: уже существующих учетных записей в рабочем пространстве и новых пользователей, которых вы хотите импортировать. Если вы импортируете пользователей, у которых уже есть учетная запись рабочем пространстве, они больше не будут учитываться в счетчике. Ваша лицензия {{organizationName}} {{productName}} позволяет вам иметь максимум {{maxLimit}} пользователей.",
+   "s": "Счетчик лимита лицензий включает уже существующие учетные записи в рабочем пространстве и новых пользователей, которых вы хотите импортировать. Если вы импортируете пользователей, у которых уже есть учетная запись в рабочем пространстве, они не будут учитываться в счетчике повторно. Ваша лицензия {{organizationName}} {{productName}} позволяет вам иметь максимум {{maxLimit}} пользователей."
+  },
+  {
+   "id": "Settings:SMTPSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The text names a button 'Тестовое письмо', while the button is labelled 'Отправить тестовое письмо'.",
+   "was": "Настройте SMTP, чтобы отправлять уведомления с вашей собственной учетной записи электронной почты вместо сервера {{organizationName}} по умолчанию. Заполните поля ниже и нажмите «Сохранить». Используйте кнопку «Тестовое письмо», чтобы проверить, что все работает корректно.",
+   "s": "Настройте SMTP, чтобы отправлять уведомления с вашей собственной учетной записи электронной почты вместо сервера {{organizationName}} по умолчанию. Заполните поля ниже и нажмите «Сохранить». Используйте кнопку «Отправить тестовое письмо», чтобы проверить, что все работает корректно."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'не проверяются' says existing users are not verified; the English means their checkboxes are not ticked. 'Имя электронной почты' is also a calque.",
+   "was": "Отметьте пользователей из списка для импорта в {{organizationName}} {{productName}}. Пользователи из Google Workspace будут импортированы без имени/фамилии, вместо них будет использоваться их имя электронной почты. Имена пользователей могут быть изменены после импорта. Пользователи, уже существующие в {{organizationName}} {{productName}}, выделяются зеленым цветом и по умолчанию не проверяются.",
+   "s": "Отметьте пользователей из списка для импорта в {{organizationName}} {{productName}}. Пользователи из Google Workspace будут импортированы без имени и фамилии, вместо них будет использоваться имя из адреса электронной почты. Имена пользователей можно изменить после импорта. Пользователи, уже существующие в {{organizationName}} {{productName}}, выделены зеленым цветом и по умолчанию не отмечены."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'не проверяются' says existing users are not verified; the English means their checkboxes are not ticked by default.",
+   "was": "Отметьте пользователей из списка для импорта в {{organizationName}} {{productName}}. Можно выбрать только пользователей с адресами электронной почты. Пользователи, уже существующие в {{organizationName}} {{productName}}, выделяются зеленым цветом и по умолчанию не проверяются.",
+   "s": "Отметьте пользователей из списка для импорта в {{organizationName}} {{productName}}. Можно выбрать только пользователей с адресами электронной почты. Пользователи, уже существующие в {{organizationName}} {{productName}}, выделены зеленым цветом и по умолчанию не отмечены."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'не проверяются' says existing users are not verified; the English means their checkboxes are not ticked by default.",
+   "was": "Отметьте пользователей из списка для импорта в {{organizationName}} {{productName}}. Пользователи, уже существующие в {{organizationName}} {{productName}}, выделяются зеленым цветом и по умолчанию не проверяются.",
+   "s": "Отметьте пользователей из списка для импорта в {{organizationName}} {{productName}}. Пользователи, уже существующие в {{organizationName}} {{productName}}, выделены зеленым цветом и по умолчанию не отмечены."
+  },
+  {
+   "id": "Settings:SessionLifetimeSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Session is 'сессия' in the rest of the interface; the sentence also repeats 'выход из системы' twice.",
+   "was": "Настройте срок действия сеанса, чтобы определить период времени перед автоматическим выходом из системы. После сохранения для всех пользователей будет произведен выход из системы.",
+   "s": "Настройте срок действия сессии: по его истечении пользователи автоматически выйдут из системы. После сохранения этой настройки будет выполнен выход для всех пользователей."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Clumsy tautology 'параметры надежности пароля позволяют определить надежность пароля (эффективность пароля при сопротивлении ...)', a calque of the English.",
+   "was": "Параметры надежности пароля позволяют определить надежность пароля (эффективность пароля при сопротивлении угадыванию и прямому подбору).",
+   "s": "Параметры надежности пароля позволяют определить, насколько пароль устойчив к угадыванию и брутфорс-атакам."
+  },
+  {
+   "id": "Settings:TotalStorage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Общее хранилище' means a shared storage; the total size is meant, as in 'Новый общий объем хранилища'.",
+   "was": "Общее хранилище: {{size}}",
+   "s": "Общий объем хранилища: {{size}}"
+  },
+  {
+   "id": "Settings:UsedStorage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Используемое' is a neuter adjective without a noun; the label needs 'Использовано'.",
+   "was": "Используемое: {{size}}",
+   "s": "Использовано: {{size}}"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "There is no section 'Учетные записи' in the interface; the section is called 'Контакты'.",
+   "was": "Соответствие атрибутов единого входа (Single Sign-On) записям в разделе «Учетные записи».",
+   "s": "Соответствие атрибутов единого входа (Single Sign-On) записям в разделе «Контакты»."
+  },
+  {
+   "id": "SingleSignOn:CustomEntryButton",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A trailing colon that English and the neighbouring field labels do not have.",
+   "was": "Пользовательская надпись для кнопки входа:",
+   "s": "Пользовательская надпись для кнопки входа"
+  },
+  {
+   "id": "SingleSignOn:IdpEntityId",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A trailing colon that English and the neighbouring field labels do not have.",
+   "was": "Идентификатор сущности поставщика учетных записей:",
+   "s": "Идентификатор сущности поставщика учетных записей"
+  },
+  {
+   "id": "SingleSignOn:NameIDFormat",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A trailing colon that English and the neighbouring field labels do not have.",
+   "was": "Формат NameID:",
+   "s": "Формат NameID"
+  },
+  {
+   "id": "SingleSignOn:PrivateKey",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A trailing colon that English and the paired label 'Открытый сертификат' do not have.",
+   "was": "Закрытый ключ:",
+   "s": "Закрытый ключ"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The tooltip ends with a colon although nothing follows it.",
+   "was": "URL-адрес поставщика сервиса, по которому он получает и обрабатывает утверждения от поставщика учетных записей:",
+   "s": "URL-адрес поставщика сервиса, по которому он получает и обрабатывает утверждения от поставщика учетных записей"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrl",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A trailing colon that English and the paired logout URL label do not have.",
+   "was": "URL-адрес конечной точки единого входа поставщика учетных записей:",
+   "s": "URL-адрес конечной точки единого входа поставщика учетных записей"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrlTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The tooltip ends with a colon although nothing follows it.",
+   "was": "URL-адрес, используемый для единого входа на стороне поставщика учетных записей:",
+   "s": "URL-адрес, используемый для единого входа на стороне поставщика учетных записей"
+  },
+  {
+   "id": "SingleSignOn:StandardDecryptionAlgorithm",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A trailing colon that English does not have; default is 'по умолчанию' in the sibling label of the verification algorithm.",
+   "was": "Стандартный алгоритм расшифровки:",
+   "s": "Алгоритм расшифровки по умолчанию"
+  },
+  {
+   "id": "SingleSignOn:idpCertificates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public certificate is 'открытый сертификат' in the tooltip of this heading and in the dialog; 'публичные' is used only here.",
+   "was": "Публичные сертификаты поставщика учетных записей",
+   "s": "Открытые сертификаты поставщика учетных записей"
+  },
+  {
+   "id": "SingleSignOn:idpSignResponseRequest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'ответов выхода' is not said in Russian; the paired checkbox says 'ответы на запросы выхода'.",
+   "was": "Проверять подпись ответов выхода",
+   "s": "Проверять подпись ответов на запросы выхода"
+  },
+  {
+   "id": "SingleSignOn:spDecryptStatements",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling checkboxes are verbs ('Подписывать запросы выхода'), this one is a noun.",
+   "was": "Расшифровка утверждений",
+   "s": "Расшифровывать утверждения"
+  },
+  {
+   "id": "SingleSignOn:spSigningAlgorithm",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A trailing colon that English and the sibling label 'Алгоритм проверки подписи по умолчанию' do not have.",
+   "was": "Алгоритм подписи:",
+   "s": "Алгоритм подписи"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'с помощью плагина SDK' means a plugin called SDK; the page texts keep the product name 'Plugin SDK'.",
+   "was": "Расширьте возможности с помощью плагина SDK",
+   "s": "Расширьте возможности с помощью Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:PluginIsNotCompatible",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Версия плагина SDK' is the version of a plugin called SDK; the version of the Plugin SDK is meant, and 'обновите' has no object.",
+   "was": "Версия плагина SDK не соответствует версии {{organizationName}} {{productName}}. Пожалуйста, обновите до совместимой версии.",
+   "s": "Версия Plugin SDK не соответствует версии {{organizationName}} {{productName}}. Пожалуйста, обновите плагин до совместимой версии."
+  },
+  {
+   "id": "Webhooks:EnterSecretKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Input placeholders say 'Введите ...' in most of the interface; the infinitive reads as a button.",
+   "was": "Ввести секретный ключ",
+   "s": "Введите секретный ключ"
+  },
+  {
+   "id": "Webhooks:EnterTargetId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Input placeholders say 'Введите ...' in most of the interface; the infinitive reads as a button.",
+   "was": "Ввести целевой идентификатор",
+   "s": "Введите целевой идентификатор"
+  },
+  {
+   "id": "Webhooks:EnterUrl",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Input placeholders say 'Введите ...' in most of the interface; the infinitive reads as a button.",
+   "was": "Ввести URL-адрес",
+   "s": "Введите URL-адрес"
+  },
+  {
+   "id": "Webhooks:EnterWebhookName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Input placeholders say 'Введите ...' in most of the interface; the infinitive reads as a button.",
+   "was": "Ввести имя вебхука",
+   "s": "Введите имя вебхука"
+  },
+  {
+   "id": "Webhooks:SendEverything",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This radio option subscribes the webhook to all events; the perfective 'Отправить все' reads as a one-time send command.",
+   "was": "Отправить все",
+   "s": "Отправлять все события"
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A trailing colon that the English label does not have.",
+   "was": "Часовой пояс:",
+   "s": "Часовой пояс"
+  }
+ ]
+}

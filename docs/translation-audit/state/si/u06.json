@@ -1,0 +1,1464 @@
+{
+ "lang": "si",
+ "unit": "u06",
+ "at": "2026-12-24T16:12:52.650Z",
+ "hashes": "e68384cdd265bd1b5b3ec902b6df7440402f6cc966b21f0c57e09dc449905d58063049a1745cb0cb707bab443ecccd22c6a2a66eff4bd5e65ab39f14d19f64e24fc9c72a6443c3e54dd54fa1896734538e9a08d65b1328e227dc3007105eda2058f21d4a71ca4e3e6e8f57f49f4a1a9a938cde15b8980944d1ce52e97d0ab40b87f71ba58caefffbc01afffbae6ed6d9ea4690f94df42e05db37acb9aa142784c85bfb7365f05fda2a863293b9eafa63c09dd2f63aad0dd558947a7e261d5ff49660da1053477ce11a0b8f3839d37e42ea4c194a96ab149ecf7098d33e0e96373ffdd76268386523e5b0ad93edb25527e64e9ea18233c99d0949636d6cc129c693b998018feb8a7cc8ba9c4eede4df7f42018ae40428c03c6e759ecce6efd198a24f083505fe5bc9d8e301590872adf515289df1d36d7c327e68ada3681d38da4b269ec0a3e04fba68588e22c346ea322cfac90bdb53ad34554a215793d6560bdf8c388b06d9d79b3c964123925a785c34772df2fa4aaf7cfd4173ab8488c44c0dcedcfaeffa96d7afe2995179c494378bb7547dce1775aa21c7ec91cc3e5ead16821ee9e04964d4d76bcd4ae601a123abb8bddb8393f01a2fc14a887febeeec191e73438b238e61fcfaa267888f33cd2a4e47d3ab450a280983021a8661f85cdece7edbb3239b6d66360ca27afcb3a7297a171deb8c37b21d3db064fae7d3d20100cde120145ba1c57cd70a3e41397b9a3e3d0fd84fe928da2196afed1c1d07f786de506b9a1b81e930c2e18e4cc93314bcbafc4be71aca06b574360dd9d7b1b7efa8b4ea14c719d01998bf3cc77e8c8c067c24dba7e6356c579716e2e535d25332d201c7d0b459dd9aee6cf76ab57653c55e2151f9c3e13dfff590e33c5c0bfa5d0b9361097f9be3bec2af84121903cf7d57fdc93b364f84f0bea990063e1021216dcdb49f84ce66080a763bbeb3c789587097dc2720822c56786e2074ab8578476e1ecb489e43ae910c3e4ab4c114deaf4cebcfcc1d0c5801f302965944cd371d7bd48b8dcc6e599e58ceb2ed7e83e98871fd84407f448ca582a7b0a5e75944ec00162a4780d36d6cd6c6e79368de8f77aa7fd64439e3f90f94948676bf67561230b998029ecd728453804fdec209ed878ededc92a167c9f8240fe5efbbf70ce937c75f85b2fc683d7a5d5bfeb3b19b574abe8dcf700d58bc3995699ce597530cacf20e45145185a4f4a391ed3174a2404c750e5e6a168968ed01169aa714b9034c75a63dc6474741a883d502a40e1508bcd7ebbdd561e7f98d5078c6594fefea7863de3be642bbcf046eec3b77d71998786b24d437000df7e8ba89672bb14b0a02e0c0b0db331bad8898d6dbf26d71224b46afcd9009f11dabc400ed8149b4e106bc039408f169c5df84034186d3145c3c5fb8ea67d30e13b98cc63e477e94f445b51563a0113e894034602f35b49430a75a642642660de3b4ce32aec4e853ea6ff09ada996786eb967890b015303146f49ed3aeb20fa81ccb4f259675ae0e17a756b15049ed471f4448af1c82aaa2f9dca5f0cb2105976342eb39408bfd8d8b9ff48a04f2645d0fcd37df54584a6e3b79b6593240f2013855e46c26dd56f793a2000f0f9d343d5ba3437811f210e5ae44419cb9688c8c9ab9fd03d700da8b0fe6a0d7cc029ca9222357d53265b70f7794122a060c9d4b60dde81b7a40df6662ce9831d6d296f6c470565e7f5cc2d3ea7d89b801d3d479075283e8a0b06c0eb97cc8d53a25d5a425de482cd76fecccb9764aab4efb36665bdf64e9f049e8ed6d1144cbbbbcf4be72fbba7624384a9ee28ffb8419ea0711cc8d0b415321f0b684d9dd73be3ed9340939bca4731b4a414da3ca4bc2ea5e208c922e428ffeadc2707e055f81ff0815f3ddf559fed01793c7323d72e2947233b97c4e86c71433356c713315b2d1d1f78474b110d76d6cb658b3dd1a4f466af0f6777506b85c228200c736535a67b59ef8b672ba985f7f041409be1ba9289a4f79e7e0ceceffcda81b5bffc77484a7a8df42e94dc7b6442cd5ed663f01cdf70a34b612591928e4896738d24d3235a86862d8ef4b94c06a9edf8d69585a7003e782e2e9eec4d6f9198f222cf83ad51c63b8a04710406523124e77cdeb8bb5754eb0760e055dd7d21c9f4b52bcb3da096419048d648bd574d23322bc6219a1b4e6f90542366cf101cd1c7134d922f6207d907f7043ebe4d4e343257b01180463eeabb7b6aa3d059d363766c5225ae71dde8f615cc4747bfcbadb89e32b3f5b75046627fd6a9686a539abd212fc11edb3534b66291b6adbd2d1d520199c8d18add4f2cd72b015ce89e0c4c5354a095c979d5b8c817c1cc3273edeaa7f34913ebe9a92505a611ca56efbcf3f1fc7a477cd0db71c7b11f9bcb6d24125f09ba6bf8bb4cfad92b3df17a360395b5a08e9540ce6eb0aa92810cb4dec2cd23170077ac1c53ebe82ad0755bdc13eaf2f39a5a5acb2a86b246d9cf750f99d77bd5345f35fe6e254073149d01f6f2f5dd85db44335245588e84e31f51f8de30497",
+ "findings": [
+  {
+   "id": "Notifications:DailyFeedDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The nouns lack the genitive and 'digest' is translated as 'magazine'.",
+   "was": "{{organizationName}} {{productName}} වෙතින් පුවත් සහ සිදුවීම් දිනපතා සඟරාවක් ලබා ගන්න.",
+   "s": "{{organizationName}} {{productName}} වෙතින් පුවත් සහ සිදුවීම්වල දෛනික සාරාංශයක් ලබා ගන්න."
+  },
+  {
+   "id": "Notifications:RoomUpdateNotify",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'AI agents activity' lacks the genitive ending on 'agents'.",
+   "was": "{{files}}, {{rooms}}, {{forms}} සහ AI නියෝජිතයන් ක්‍රියාකාරකම්",
+   "s": "{{files}}, {{rooms}}, {{forms}} සහ AI නියෝජිතයන්ගේ ක්‍රියාකාරකම්"
+  },
+  {
+   "id": "OAuth:AccessGranted",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Label says 'permission was earned' with a stray period instead of the settled word for access.",
+   "was": "අවසර හිමි විය.",
+   "s": "ප්‍රවේශය ලබා දී ඇත"
+  },
+  {
+   "id": "OAuth:AllowPKCE",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Client' is translated as 'server' and the dative case is missing.",
+   "was": "පොදු සේවාදායකයා (PKCE) අවසර දෙන්න",
+   "s": "පොදු සේවාලාභියාට ඉඩ දෙන්න (PKCE)"
+  },
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Client' is translated as 'server' throughout and 'replacement' is a wrong word.",
+   "was": "PKCE යනු සේවාදායක ප්‍රමාණිකරණයේ එක් ආකාරයක් නොවන අතර PKCE යනු සේවාදායක රහසකට හෝ වෙනත් සේවාදායක ප්‍රමාණිකරණ වර්ගයකට ප්‍රතිස්ථාවරයක් නොවේ. සේවාදායක රහසක් භාවිතා කරන විට පවා හෝ private_key_jwt වැනි වෙනත් සේවාදායක ප්‍රමාණිකරණ ආකාරයක් භාවිතා කරන විට PKCE නිර්දේශ කරනු ලැබේ.<br/> <strong>සටහන</strong>: PKCE යනු සේවාදායක ප්‍රමාණිකරණය සඳහා ප්‍රතිස්ථාවරයක් නොවන නිසා, එය පොදු සේවාදායකයකට රහස්‍ය සේවාදායකයක් ලෙස සැලකීමට ඉඩ නොදේ.",
+   "s": "PKCE යනු සේවාලාභී සත්‍යාපන ආකාරයක් නොවන අතර, එය සේවාලාභී රහසකට හෝ වෙනත් සේවාලාභී සත්‍යාපන වර්ගයකට ආදේශකයක් ද නොවේ. සේවාලාභියා සේවාලාභී රහසක් හෝ private_key_jwt වැනි වෙනත් සේවාලාභී සත්‍යාපන ආකාරයක් භාවිතා කළත් PKCE නිර්දේශ කෙරේ.<br/> <strong>සටහන</strong>: PKCE සේවාලාභී සත්‍යාපනයට ආදේශකයක් නොවන බැවින්, පොදු සේවාලාභියෙකු රහස්‍ය සේවාලාභියෙකු ලෙස සැලකීමට එය ඉඩ නොදේ."
+  },
+  {
+   "id": "OAuth:AllowedOrigins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'origins with space' instead of 'allowed origins'.",
+   "was": "ඉඩකඩ සහිත සම්භවයන්",
+   "s": "අවසර ලත් මූලාරම්භ"
+  },
+  {
+   "id": "OAuth:AllowedOriginsHelpButton",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'OAuth' is lost and the redirect wording is clumsy and redundant.",
+   "was": "යලි නැවත හරවන ආරක්ෂාව වැඩිදියුණු කිරීම සඳහා මෙහි එක් කරන ලද URL භාවිතා කරනු ලැබේ.",
+   "s": "OAuth යළි-යොමුකිරීමේ ආරක්ෂාව වැඩිදියුණු කිරීම සඳහා මෙහි එක් කරන URL භාවිතා කෙරේ."
+  },
+  {
+   "id": "OAuth:AppIcon",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'App' is transliterated while the sibling 'App name' uses the settled word.",
+   "was": "ඇප් අයිකන්",
+   "s": "යෙදුමේ අයිකනය"
+  },
+  {
+   "id": "OAuth:ApplicationEnabledSuccessfully",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The verb ending is misspelled and 'enabled' does not use the settled term.",
+   "was": "යෙදුම සාර්ථකව ක්‍රියාත්මක කරන ලදි.",
+   "s": "යෙදුම සාර්ථකව සක්‍රිය කරන ලදී."
+  },
+  {
+   "id": "OAuth:ApplicationsDeletedSuccessfully",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The verb ending is misspelled with a short vowel.",
+   "was": "යෙදුම් සාර්ථකව මකන ලදි.",
+   "s": "යෙදුම් සාර්ථකව මකන ලදී."
+  },
+  {
+   "id": "OAuth:ApplicationsDisabledSuccessfully",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Applications' is translated as application forms (paperwork), not apps.",
+   "was": "අයදුම්පත් සාර්ථකව අක්‍රිය කරන ලදී.",
+   "s": "යෙදුම් සාර්ථකව අක්‍රිය කරන ලදී."
+  },
+  {
+   "id": "OAuth:Apps",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Applications' is translated as application forms (paperwork), not apps.",
+   "was": "අයදුම්පත්",
+   "s": "යෙදුම්"
+  },
+  {
+   "id": "OAuth:AuthenticationMethod",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'usage method' instead of 'authentication method'.",
+   "was": "පරිහරණ ක්‍රමය",
+   "s": "සත්‍යාපන ක්‍රමය"
+  },
+  {
+   "id": "OAuth:Client",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "OAuth client is translated as 'consumer/customer'.",
+   "was": "පාරිභෝගිකයා",
+   "s": "සේවාලාභියා"
+  },
+  {
+   "id": "OAuth:ClientCopy",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "OAuth client is translated as 'consumer', and clipboard differs from the usual term.",
+   "was": "පාරිභෝගික හැඳුනුම්පත සාර්ථකව ක්ලිප්බෝඩ් එකට පිටපත් කරන ලදී",
+   "s": "සේවාලාභී හැඳුනුම්පත සාර්ථකව පසුරු පුවරුවට පිටපත් කරන ලදී"
+  },
+  {
+   "id": "OAuth:ClientHelpButton",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Credentials' became 'cooperation papers', 'client ID' became 'server ID' and 'as your Authentication type' is lost.",
+   "was": "OAuth 2.0 භාවිතය සඳහා වන සහයෝගිතා පත්‍ර.<br/> <strong>සටහන:</strong> යෙදුමේ සේවාදායක හැඳුනුම්පත දන්නා ඕනෑම ව්‍යවසාය පරිපාලකයෙකුට යෙදුමේ නම, සත්‍යාපන වර්ගය, යෙදුම් විෂය පථ සහ යළි-යොමුවීම් URI ඇතුළු යෙදුම පිළිබඳ තොරතුරු ලබා ගැනීමට හැකි වනු ඇත.",
+   "s": "ඔබේ සත්‍යාපන වර්ගය ලෙස OAuth 2.0 භාවිතා කිරීම සඳහා වන අක්තපත්‍ර.<br/> <strong>සටහන:</strong> යෙදුමේ සේවාලාභී හැඳුනුම්පත දන්නා ඕනෑම ව්‍යවසාය පරිපාලකයෙකුට යෙදුමේ නම, සත්‍යාපන වර්ගය, යෙදුම් පරාසයන් සහ යළි-යොමුකිරීමේ URI ඇතුළු යෙදුම පිළිබඳ තොරතුරු ලබා ගත හැකි වනු ඇත."
+  },
+  {
+   "id": "OAuth:ClientSecretResetSuccessfully",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "OAuth client is translated as 'consumer', and the verb ending is misspelled.",
+   "was": "පාරිභෝගික රහසය සාර්ථකව නැවත සකසන ලදි.",
+   "s": "සේවාලාභී රහස සාර්ථකව යළි සකසන ලදී."
+  },
+  {
+   "id": "OAuth:CodeVerifier",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "English is transliterated and repeated in brackets instead of being translated.",
+   "was": "කෝඩ් වරිෆයර් (Code verifier)",
+   "s": "කේත සත්‍යාපකය"
+  },
+  {
+   "id": "OAuth:DeleteApplication",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'application form' instead of app, with a misspelled word.",
+   "was": "අයදුම්පත්රය මකන්න",
+   "s": "යෙදුම මකන්න"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is called 'document space', 'consents' is an invalid word form and 'screen' is misspelled.",
+   "was": "මෙම යෙදුම ඔබ මකලොත්, සියලු ක්‍රියාකාරී අනුමැතීම් සහ අවසර අහෝසි කරනු ලැබේ. මෙම යෙදුම සඳහා අනුමැතීමේ තිරුව විවෘත කිරීමට පරිශීලකයෙකු උත්සාහ කළහොත්, ලේඛන අවකාශයේ දෝෂයක් පැනනැගී, පරිශීලකයා දක්වන ලද නැවත හරවන URL වෙත යොමු කරනු ලැබේ.",
+   "s": "ඔබ මෙම යෙදුම මැකුවහොත්, සියලු ක්‍රියාකාරී කැමැත්ත ලබා දීම් සහ අවසර අවලංගු කරනු ලැබේ. පරිශීලකයෙකු මෙම යෙදුමේ කැමැත්ත ලබා දීමේ තිරය විවෘත කිරීමට උත්සාහ කළහොත්, වැඩ අවකාශයේ දෝෂයක් ඇති වන අතර පරිශීලකයා නියමිත යළි-යොමුකිරීමේ URL වෙත යොමු කරනු ලැබේ."
+  },
+  {
+   "id": "OAuth:DeleteApplications",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Applications' is translated as application forms (paperwork), not apps.",
+   "was": "අයදුම්පත් මකන්න",
+   "s": "යෙදුම් මකන්න"
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown for several apps but speaks of one, and 'workspace' is called 'document space'.",
+   "was": "මෙම යෙදුම ඔබ මකලොත්, සියලු ක්‍රියාකාරී අනුමැතීම් සහ අවසර අහෝසි කරනු ලැබේ. මෙම යෙදුම සඳහා අනුමැතීමේ තිරුව විවෘත කිරීමට පරිශීලකයෙකු උත්සාහ කළහොත්, ලේඛන අවකාශයේ දෝෂයක් පැනනැගී, පරිශීලකයා දක්වන ලද නැවත හරවන URL වෙත යොමු කරනු ලැබේ.",
+   "s": "ඔබ මෙම යෙදුම් මැකුවහොත්, සියලු ක්‍රියාකාරී කැමැත්ත ලබා දීම් සහ අවසර අවලංගු කරනු ලැබේ. පරිශීලකයෙකු මෙම යෙදුම්වලින් ඕනෑම එකක කැමැත්ත ලබා දීමේ තිරය විවෘත කිරීමට උත්සාහ කළහොත්, වැඩ අවකාශයේ දෝෂයක් ඇති වන අතර පරිශීලකයා නියමිත යළි-යොමුකිරීමේ URL වෙත යොමු කරනු ලැබේ."
+  },
+  {
+   "id": "OAuth:DisableApplicationDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The plural of 'consent' is not a real word, 'later' is misspelled and modifies the wrong verb.",
+   "was": "මෙම යෙදුම අක්‍රිය කළොත්, ක්‍රියාත්මක සියලු කැමැත්තම් සහ අවසර අහෝසි වනු ඇත. අවශ්‍ය නම්, පසුකාලිනව අක්‍රිය කරන ලද යෙදුම නැවත ක්‍රියාත්මක කළ හැකිය.",
+   "s": "ඔබ මෙම යෙදුම අක්‍රිය කළහොත්, සියලු ක්‍රියාකාරී කැමැත්ත ලබා දීම් සහ අවසර අවලංගු කරනු ලැබේ. අවශ්‍ය නම්, අක්‍රිය කළ යෙදුම ඔබට පසුව නැවත සක්‍රිය කළ හැකිය."
+  },
+  {
+   "id": "OAuth:DisableApplicationNote",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word for 'consent' in 'consent screen' is broken and the subject case is wrong.",
+   "was": "<strong>සටහන:</strong> සියලු පරිශීලකයින් නැවතත් අනුමැදන තිරය සම්පූර්ණ කිරීමට අවශ්‍ය වනු ඇත.",
+   "s": "<strong>සටහන:</strong> සියලු පරිශීලකයින්ට කැමැත්ත ලබා දීමේ තිරය නැවත සම්පූර්ණ කිරීමට සිදු වනු ඇත"
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Consents' is an invalid word form, 'later' is misspelled and modifies the wrong verb.",
+   "was": "මෙම යෙදුම් අක්‍රිය කළොත්, සියලු ක්‍රියාකාරී අනුමැතීම් සහ අවසර අහෝසි කරනු ලැබේ. අවශ්‍ය නම්, පසුකාලිනව අක්‍රිය කරන ලද යෙදුම් නැවත ක්‍රියාත්මක කළ හැකිය.",
+   "s": "ඔබ මෙම යෙදුම් අක්‍රිය කළහොත්, සියලු ක්‍රියාකාරී කැමැත්ත ලබා දීම් සහ අවසර අවලංගු කරනු ලැබේ. අවශ්‍ය නම්, අක්‍රිය කළ යෙදුම් ඔබට පසුව නැවත සක්‍රිය කළ හැකිය."
+  },
+  {
+   "id": "OAuth:EditApp",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'edit the application form' instead of editing the app.",
+   "was": "අයදුම් පත්‍රය සංස්කරණය කරන්න",
+   "s": "යෙදුම සංස්කරණය කරන්න"
+  },
+  {
+   "id": "OAuth:ErrorName",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word for 'minimum' is broken and unreadable.",
+   "was": "අවමංගත නම දිග:",
+   "s": "නමේ අවම දිග:"
+  },
+  {
+   "id": "OAuth:GenerateToken",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Token' is a non-existent word here; the rest of the section uses another one.",
+   "was": "ප්‍රතෝකනය ජනනය කරන්න",
+   "s": "ටෝකනය ජනනය කරන්න"
+  },
+  {
+   "id": "OAuth:GenerateTokenDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'receive API calls ... without permission' instead of making calls without going through authorization.",
+   "was": "සංවර්ධක ප්‍රවේශ ටෝකනයක් ජනනය කිරීමෙන්, ඔබට අවසරයකින් තොරව ඔබගේ ගිණුම සඳහා API ඇමතුම් ලබා ගැනීමට හැකි වනු ඇත. අනෙකුත් පරිශීලකයින් සඳහා ප්‍රවේශ ටෝකන ලබා ගැනීමට, සම්මත OAuth ප්‍රවාහය යොදන්න.",
+   "s": "සංවර්ධක ප්‍රවේශ ටෝකනයක් ජනනය කිරීමෙන්, අවසර දීමේ ක්‍රියාවලියකින් තොරව ඔබගේ ගිණුම සඳහා API ඇමතුම් සිදු කිරීමට ඔබට හැකි වනු ඇත. අනෙකුත් පරිශීලකයින් සඳහා ප්‍රවේශ ටෝකන ලබා ගැනීමට, සම්මත OAuth ප්‍රවාහය යොදන්න."
+  },
+  {
+   "id": "OAuth:GenerateTokenNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Token' is spelled differently from the rest of the section.",
+   "was": "<strong>සටහන:</strong> ඔබ නව ටොකන් එකක් සාදා ගත්තොත්, පෙර ටොකන් එක වලංගු නොවනු ඇත.",
+   "s": "<strong>සටහන:</strong> ඔබ නව ටෝකනයක් ජනනය කළහොත්, පෙර ටෝකනය තවදුරටත් වලංගු නොවනු ඇත."
+  },
+  {
+   "id": "OAuth:GenerateTokenScope",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English is left in brackets and 'apps' is transliterated instead of using the settled word.",
+   "was": "පරාසගත ඇප්ස් (scoped apps) සඳහා, ටෝකනයට ඇප් එකට සමාන පරාසයක් (scope) පවතිනු ඇත.",
+   "s": "පරාසයන් සහිත යෙදුම් සඳහා, ටෝකනයට යෙදුමේ පරාසයම ලැබෙනු ඇත."
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The first sentence is ungrammatical: 'this token you can access your account'.",
+   "was": "මෙම ටෝකනය ඔබට API ඇමතුම් හරහා ඔබේ ගිණුමට (<1>{{supportEmail}}</1>) පිවිසිය හැක. මෙය කිසිවෙකු සමඟ බෙදා නොගන්න. ඔබට මෙය නැවත දැකීමට නොහැකි නිසා, මෙම ටෝකනය දැන් පිටපත් කර ගන්න.",
+   "s": "මෙම ටෝකනය භාවිතයෙන් API ඇමතුම් හරහා ඔබේ ගිණුමට (<1>{{supportEmail}}</1>) ප්‍රවේශ විය හැකිය. එය කිසිවෙකු සමඟ බෙදා නොගන්න. ඔබට එය නැවත දැකිය නොහැකි බැවින්, මෙම ටෝකනය දැන්ම පිටපත් කර ගන්න."
+  },
+  {
+   "id": "OAuth:ID",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'number' while the field shows an identifier string.",
+   "was": "අංකය",
+   "s": "ID"
+  },
+  {
+   "id": "OAuth:NewApp",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'new application form' instead of a new app.",
+   "was": "නව අයදුම්පත්‍රය",
+   "s": "නව යෙදුම"
+  },
+  {
+   "id": "OAuth:NoAuthorizedApps",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Authorized' is a malformed word and 'apps' is transliterated, unlike the 'Authorized apps' label.",
+   "was": "අනුමතිත ඇප්ස් නැත.",
+   "s": "අනුමත යෙදුම් නැත"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'gaining unnecessary power' instead of authorizing access, and 'files' became 'letters'.",
+   "was": "OAuth 2.0 භාවිතයෙන් {{organizationName}} {{productName}} API වෙත අනවශ්‍ය බලය ලබාගෙන, ලිපි වෙත පිවිසිය හැකිවීම වැනි තවත් ක්‍රියාකාරකම් කරා ගත හැක. මෙහිදී, ඔබට නව යෙදුමක් ලියාපදිංචි කළ හැකි අතර, ඔබ නිර්මාණය කළ යෙදුම් ලැයිස්තුවෙන් කළමනාකරණය කර, ඒවා අක්‍රිය කිරීමට සහ නැවත සක්‍රිය කිරීමට හැකිය.",
+   "s": "{{organizationName}} {{productName}} API වෙත ප්‍රවේශයට අවසර දීමට සහ ගොනු වෙත ප්‍රවේශ වීම වැනි ක්‍රියා සිදු කිරීමට OAuth 2.0 භාවිතා කරන්න. මෙහි නව යෙදුම් ලියාපදිංචි කර, ලැයිස්තුවෙන් ඒවා කළමනාකරණය කරන්න, සක්‍රිය කරන්න හෝ අක්‍රිය කරන්න."
+  },
+  {
+   "id": "OAuth:OAuthHeaderBlock",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "A detached plural ending is left after 'URL'.",
+   "was": "OAuth URL න්",
+   "s": "OAuth URL"
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURLHelpButton",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Privacy policy is named differently from the settled term and 'process' is a calque.",
+   "was": "ඔබේ පුද්ගලිකත්ව ප්‍රතිපත්ති සඳහා වන URL ලිපිනයක් ලබා දෙන්න, එය අදාළ නීති හා රෙගුලාසි වලට අනුකූල විය යුතු අතර, ඔබ පුද්ගලික තොරතුරු රැස් කරන්නේ, භාවිතා කරන්නේ, බෙදාහරින්නේ, තබාගන්නේ සහ වෙනත් ආකාරයෙන් ක්‍රියාවලිය කරන්නේ කෙසේදැයි පැහැදිලිව සඳහන් කළ යුතුය.",
+   "s": "ඔබේ රහස්‍යතා ප්‍රතිපත්තියට සබැඳියක් ලබා දෙන්න. එය අදාළ නීති සහ රෙගුලාසිවලට අනුකූල විය යුතු අතර, ඔබ පුද්ගලික තොරතුරු රැස් කරන, භාවිතා කරන, බෙදාගන්නා, රඳවා ගන්නා සහ වෙනත් ආකාරයකින් සකසන ආකාරය පැහැදිලි කළ යුතුය."
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field label is translated as a command 'turn the URLs back'.",
+   "was": "යූආර්එල් නැවත හරවන්න",
+   "s": "යළි-යොමුකිරීමේ URL"
+  },
+  {
+   "id": "OAuth:RedirectsURLSHelpButton",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The app is called an application form, 'sensitive information' is garbled and an extra 'below' is added.",
+   "was": "පහත පරිශීලකයෙකු අයදුම්පත්‍රයක් සඳහා සාර්ථකව බලය ලබා දීමෙන් පසු, බලය ලබා දීමේ සේවාව, පරිශීලකයාව අයදුම්පත්‍රයට සංවේදනයන් සහිත තොරතුරු සමඟ නැවත යවනනු ඇත.",
+   "s": "පරිශීලකයෙකු යෙදුමකට සාර්ථකව අවසර දුන් පසු, අවසර දීමේ සේවාදායකය සංවේදී තොරතුරු සමඟ පරිශීලකයා නැවත යෙදුම වෙත යොමු කරනු ඇත."
+  },
+  {
+   "id": "OAuth:RegisterNewApp",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'register a new application form' instead of an app.",
+   "was": "නව අයදුම්පත්‍රයක් ලියාපදිංචි කරන්න",
+   "s": "නව යෙදුමක් ලියාපදිංචි කරන්න"
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "OAuth client is translated as 'consumer' and the plural of 'consent' is not a real word.",
+   "was": "ඔබ පාරිභෝගික රහසය නැවත සකස් කරන්නේ නම්, ක්‍රියාකාරී සියලු කැමැත්තම් සහ අවසර අහෝසි කරනු ලැබේ. ඊළඟ කැමැත්ත යොදනවා නම්, ඔබට නව පාරිභෝගික රහසයක් භාවිතා කිරීමට අවශ්‍ය වනු ඇත. සියලු පරිශීලකයින් නැවත කැමැත්තම් තිරය සම්පූර්ණ කිරීමට අවශ්‍ය බව කරුණාකර සලකන්න.",
+   "s": "ඔබ සේවාලාභී රහස යළි සැකසුවහොත්, සියලු ක්‍රියාකාරී කැමැත්ත ලබා දීම් සහ අවසර අවලංගු කරනු ලැබේ. ඊළඟ කැමැත්ත යෙදීමට, ඔබ නව සේවාලාභී රහසක් භාවිතා කළ යුතුය. සියලු පරිශීලකයින්ට කැමැත්ත ලබා දීමේ තිරය නැවත සම්පූර්ණ කිරීමට සිදු වන බව සලකන්න."
+  },
+  {
+   "id": "OAuth:ResetHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "OAuth client is translated as 'consumer'.",
+   "was": "පාරිභෝගික රහසය නැවත සකසන්න",
+   "s": "සේවාලාභී රහස යළි සකසන්න"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The English word 'revoke' is left inside a broken word, 'auth data' became 'licence' and 'account' became 'calculator'.",
+   "was": "ඔබ {{organizationName}} {{productName}} හි බලපත්‍රය {{name}} සේවාවේ භාවිතය සඳහා අව revoke කළ පසු, {{organizationName}} {{productName}} විසින් {{name}} වෙතට ඇතුළු වීම ස්වයංක්‍රීයව නවත්වනු ලැබේ. {{name}} හි ඔබේ ගණකය මකා නොදමනු ලැබේ.",
+   "s": "{{name}} සේවාව තුළ {{organizationName}} {{productName}} සත්‍යාපන දත්ත භාවිතා කිරීමට දුන් කැමැත්ත ඔබ අවලංගු කළ පසු, {{organizationName}} {{productName}} ඔබව {{name}} වෙත පිවිසවීම ස්වයංක්‍රීයව නවත්වනු ඇත. {{name}} හි ඔබේ ගිණුම මකනු නොලැබේ."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The English word 'revoke' is left inside a broken word and 'auth data' became 'licence data'.",
+   "was": "සේවා වල {{organizationName}} {{productName}} බලපත්‍ර දත්ත භාවිත කිරීමට ඔබ කැමැත්ත අව revoke කළ පසු, {{organizationName}} {{productName}} විසින් ලොග් කිරීම ස්වයංක්‍රීයව නතර කරනු ලැබේ. ඔබේ ගිණුම් මකා නොදමනු ලැබේ.",
+   "s": "සේවා තුළ {{organizationName}} {{productName}} සත්‍යාපන දත්ත භාවිතා කිරීමට දුන් කැමැත්ත ඔබ අවලංගු කළ පසු, {{organizationName}} {{productName}} ඔබව ඒවාට පිවිසවීම ස්වයංක්‍රීයව නවත්වනු ඇත. ඔබේ ගිණුම් මකනු නොලැබේ."
+  },
+  {
+   "id": "OAuth:RevokeConsentLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'if you must log in automatically' instead of 'if you want to renew automatic login'.",
+   "was": "ඔබ {{name}} වෙතට ස්වයංක්‍රීයව පිවිසිය යුතු නම්, {{organizationName}} {{productName}} භාවිතයෙන්, ඔබේ {{productName}} ගිණුම් දත්ත වෙත ප්‍රවේශය ලබා දීමට ඔබට ඉල්ලීමක් කෙරේ.",
+   "s": "ඔබට {{organizationName}} {{productName}} භාවිතයෙන් {{name}} වෙත ස්වයංක්‍රීය පිවිසීම අලුත් කිරීමට අවශ්‍ය නම්, ඔබේ {{productName}} ගිණුම් දත්ත වෙත ප්‍රවේශය ලබා දෙන ලෙස ඔබෙන් ඉල්ලනු ඇත."
+  },
+  {
+   "id": "OAuth:RevokeConsentLoginGroup",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The last verb contains a broken vowel sign.",
+   "was": "ඔබට {{organizationName}} {{productName}} භාවිතයෙන් ස්වයංක්‍රීයව ඇතුළු වීම අලුත් කිරීමට අවශ්‍ය නම්, ඔබේ {{productName}} ගිණුම් දත්ත සඳහා ප්‍රවේශය ලබා දෙන ලෙස ඔබෙන් ඉල්ලාිනු ඇත.",
+   "s": "ඔබට {{organizationName}} {{productName}} භාවිතයෙන් ස්වයංක්‍රීය පිවිසීම අලුත් කිරීමට අවශ්‍ය නම්, ඔබේ {{productName}} ගිණුම් දත්ත වෙත ප්‍රවේශය ලබා දෙන ලෙස ඔබෙන් ඉල්ලනු ඇත."
+  },
+  {
+   "id": "OAuth:RevokeDialogDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Integrations' is translated with a non-word and the subject case is wrong.",
+   "was": "මෙම ටෝකනය භාවිත කරන සියලු ඒකායනතාවන් API වෙත ප්‍රවේශ කිරීමට නොහැකි වනු ඇත. ඔබට මෙම ක්‍රියාව අහෝසි කළ නොහැකි වනු ඇත.",
+   "s": "මෙම ටෝකනය භාවිතා කරන කිසිදු ඒකාබද්ධ කිරීමකට තවදුරටත් API වෙත ප්‍රවේශ විය නොහැකි වනු ඇත. ඔබට මෙම ක්‍රියාව අහෝසි කළ නොහැක."
+  },
+  {
+   "id": "OAuth:RevokeDialogEnterToken",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The English word 'revoke' is left after a stray syllable.",
+   "was": "පරි revoke කිරීම තහවුරු කිරීමට ටෝකනය ඇතුළත් කරන්න:",
+   "s": "අවලංගු කිරීම තහවුරු කිරීමට ටෝකනය ඇතුළත් කරන්න:"
+  },
+  {
+   "id": "OAuth:RevokeDialogHeader",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Token' is a non-existent word here and 'revoke' differs from the button.",
+   "was": "ප්‍රතෝකනය අහෝසි කරන්න",
+   "s": "ටෝකනය අවලංගු කරන්න"
+  },
+  {
+   "id": "OAuth:ScopesHelp",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Scopes' became 'expectations' and the sentence breaks off in a non-word.",
+   "was": "අපේක්ෂාවන් යෙදුමක පරිශීලකයන්ගේ සියලු දත්ත වෙත ප්‍රවේශය සීමා කිරීමට භාවිතා කරනු ලැබේ, සහ ඔබට අවශ්‍ය ප්‍රවේශයේ වර්ගය හරියටම සඳහාවි.",
+   "s": "පරිශීලකයින්ට අදාළ සියලු දත්ත වෙත ඔබේ යෙදුමට ඇති ප්‍රවේශය සීමා කිරීමට පරාසයන් භාවිතා කෙරේ. ඔබට අවශ්‍ය ප්‍රවේශ වර්ගය හරියටම සඳහන් කිරීමට ඒවා ඉඩ සලසයි."
+  },
+  {
+   "id": "OAuth:SecretCopy",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Client secret' is translated as 'server secret'.",
+   "was": "සේවාදායක රහස සාර්ථකව ක්ලිප්බෝඩ් එකට පිටපත් කරන ලදී",
+   "s": "සේවාලාභී රහස සාර්ථකව පසුරු පුවරුවට පිටපත් කරන ලදී"
+  },
+  {
+   "id": "OAuth:SupportAndLegalInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Support' is given as 'aid' while the interface uses another word, and an ampersand is left in.",
+   "was": "ආධාර & නීතිමය තොරතුරු",
+   "s": "සහාය සහ නීතිමය තොරතුරු"
+  },
+  {
+   "id": "OAuth:Token",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Token' is named differently (symbol) from the rest of the section.",
+   "was": "ප්‍රතීකාව",
+   "s": "ටෝකනය"
+  },
+  {
+   "id": "OAuth:TokenRevokedSuccessfully",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Token' is translated as 'evidence document' unlike the rest of the section.",
+   "was": "සාක්ෂිපත්‍රය සාර්ථකව අහෝසි කරන ලදී.",
+   "s": "ටෝකනය සාර්ථකව අවලංගු කරන ලදී"
+  },
+  {
+   "id": "OAuth:WebsiteUrl",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive ending is missing.",
+   "was": "වෙබ් අඩවිය URL",
+   "s": "වෙබ් අඩවියේ URL"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The write permission is translated with a meaningless word.",
+   "was": "යතුරුහරපය",
+   "s": "ලියන්න"
+  },
+  {
+   "id": "Payments:NewUsersWillExceedMembersLimit",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word for 'plan' is broken and the text says the limit is exceeded, not reached.",
+   "was": "ඔබේ වත්මන් සැලැසේ ඇතුළත් කළ හැකි පරිපාලකයන්ගේ ප්‍රමාණය ඉක්මවා ඇති නිසා නව ගෙවුම් පරිශීලකයින් එකතු කිරීමේ හැකියාවක් නැත.",
+   "s": "ඔබගේ වත්මන් සැලසුමට ඇතුළත් පරිපාලකයින් සංඛ්‍යාවේ සීමාවට ළඟා වී ඇති බැවින් නව ගෙවන පරිශීලකයින් එක් කළ නොහැක."
+  },
+  {
+   "id": "Payments:NotPossibleRoomRestoring",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Restoring' is translated as 'reforming' and the limit phrase is ungrammatical.",
+   "was": "ඔබගේ වත්මන් සැලැස්මට ඇතුළත් කර ඇති කාමර ගණන සඳහා සීමාව ළඟා වී ඇති බැවින් මෙම කාමරය ප්‍රතිසංස්කරණය කළ නොහැක.",
+   "s": "ඔබගේ වත්මන් සැලසුමට ඇතුළත් කාමර ගණනේ සීමාවට ළඟා වී ඇති බැවින් මෙම කාමරය පුනර්ස්ථාපනය කළ නොහැක."
+  },
+  {
+   "id": "Payments:NumberOfUsersAccordingToTariff",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive is missing in 'number of admins' and 'tariff plan' is not the settled term.",
+   "was": "ඔබේ මිල ගණන් සැලැස්මට අනුව පරිපාලකයින් සංඛ්‍යාව: {{currentValue}}/{{maxValue}}",
+   "s": "ඔබේ මිලකරණ සැලසුමට අනුව පරිපාලකයින් ගණන: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "People:RemoveUser",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'User' has a wrong final vowel.",
+   "was": "පරිශීලකය ඉවත් කරන්න",
+   "s": "පරිශීලකයා ඉවත් කරන්න"
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Form' is translated with a wrong word meaning 'mine/source', and 'about to' is misspelled.",
+   "was": "ඔබ කාමරයෙන් පරිශීලකයෙකු ඉවත් කිරීමට සුදානමින් සිටී. කරුණාකර සලකන්න, මෙම පරිශීලකයා දැන්ම ආකරය සම්පූර්ණ කිරීමේ ක්‍රියාවලියේ යෙදී සිටී. ඔබ ඉදිරියට ගියහොත්, ඔවුන් සම්බන්ධිත ඕනෑම ආකරයක් ඔවුන්ගේ පියවරේදී නතර වනු ඇත.",
+   "s": "ඔබ කාමරයෙන් පරිශීලකයෙකු ඉවත් කිරීමට සූදානම් වේ. මෙම පරිශීලකයා පෝරම පිරවීමට සක්‍රියව සහභාගී වන බව කරුණාවෙන් සලකන්න. ඔබ ඉදිරියට ගියහොත්, ඔවුන් සම්බන්ධ වී සිටින ඕනෑම පෝරමයක් ඔවුන්ගේ පියවරේදී නතර වනු ඇත."
+  },
+  {
+   "id": "PeopleTranslations:AccountLoginType",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'type of the account that logs in' instead of the login type of the account.",
+   "was": "පිවිසෙන ගිණුමේ වර්ගය",
+   "s": "ගිණුමේ පිවිසුම් වර්ගය"
+  },
+  {
+   "id": "PeopleTranslations:RegistrationDate",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The English word 'register' is left inside a broken word.",
+   "was": "පහregister කිරීමේ දිනය",
+   "s": "ලියාපදිංචි වූ දිනය"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'You have invited them to' is lost and the sentence reads as if the rooms were invited.",
+   "was": "ආරාධිත සියලු කාමරවලිනුත් අමුත්තෙකු වන <strong>{{userName}}</strong> ඉවත් කරනු ලැබේ. මෙම ක්‍රියාව අහෝසි කළ නොහැකි වනු ඇත.",
+   "s": "අමුත්තෙකු වන <strong>{{userName}}</strong> ඔබ ඔවුන්ට ආරාධනා කළ සියලු කාමරවලින් ඉවත් කරනු ලැබේ. මෙම ක්‍රියාව අහෝසි කළ නොහැක."
+  },
+  {
+   "id": "Profile:AutoDeleteTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The numeral phrase is ungrammatical and the sentence is phrased as a condition.",
+   "was": "සියලුම සැසි 60 දිනට වඩා පැරණි නම්, ඒවා ස්වයංක්‍රීයව මකා දමනු ලැබේ.",
+   "s": "දින 60කට වඩා පැරණි සියලුම සැසි ස්වයංක්‍රීයව මකනු ලැබේ."
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Editors' is misspelled and its case ending is detached.",
+   "was": "වැඩතල සංස්කරක වල වත්මන් තේමාව අනුව දීප්ත සහ අඳුරු තේමා අතර ස්වයංක්‍රීයව මාරු වන්න.",
+   "s": "වැඩතල සංස්කාරකවල වත්මන් තේමාව අනුව දීප්ත සහ අඳුරු තේමා අතර ස්වයංක්‍රීයව මාරු වන්න."
+  },
+  {
+   "id": "Profile:SuccessLogout",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says the connection has walked out rather than that it was logged out.",
+   "was": "සක්‍රිය සම්බන්ධතාවය නික්ම ගොස් ඇත: {{platform}}, {{browser}}",
+   "s": "සක්‍රිය සම්බන්ධතාවයෙන් නික්මෙන ලදී: {{platform}}, {{browser}}"
+  },
+  {
+   "id": "Profile:TelegramAccountDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The button name 'Connect' is left in English while the button is translated.",
+   "was": "Telegram හි ඔබගේ ගිණුමේ දැනුම්දීම් ලබා ගැනීමට, පහත සබැඳිය අනුගමනය කරන්න හෝ Connect ක්ලික් කරන්න.",
+   "s": "ඔබගේ ගිණුමෙන් දැනුම්දීම් Telegram හි ලබා ගැනීමට, පහත සබැඳිය අනුගමනය කරන්න හෝ 'සබඳින්න' ක්ලික් කරන්න."
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Telegram is spelled differently from the title of the same dialog.",
+   "was": "ඔබගේ @{{username}} ගිණුම ටෙලිග්‍රාම් දැනුම්දීම් සඳහා සම්බන්ධ කර ඇත. ඔබට මෙම ගිණුමෙන් විසන්ධි කළ හැකිය. මෙම අවස්ථාවේදී, ඔබට දැනුම්දීම් නොලැබෙනු ඇත.",
+   "s": "ඔබගේ @{{username}} ගිණුම ටෙලිග්‍රෑම් දැනුම්දීම් සඳහා සම්බන්ධ කර ඇත. ඔබට මෙම ගිණුමෙන් විසන්ධි විය හැකිය. එවිට ඔබට දැනුම්දීම් නොලැබෙනු ඇත."
+  },
+  {
+   "id": "Profile:TerminateAllSessions",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'All' is misspelled, the plural of 'session' differs from the other strings and a period is added.",
+   "was": "වත්මන් සැසිය හැර අනෙකුත් සියළු සැසියන් අවසන් කරන්න.",
+   "s": "වත්මන් සැසිය හැර අනෙකුත් සියලු සැසි අවසන් කරන්න"
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Authenticator' is translated with a wrong word (depressant) and followed by English in brackets.",
+   "was": "අවසාධක යෙදුමේ (Authenticator application) වින්‍යාසය යළි සැකසෙනු ඇත.",
+   "s": "සත්‍යාපන යෙදුමේ වින්‍යාසය යළි සකසනු ඇත."
+  },
+  {
+   "id": "Settings:APIGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The verb 'read' is lost, unlike the sibling OAuth guide link.",
+   "was": "API මාර්ගෝපදේශය",
+   "s": "API මාර්ගෝපදේශය කියවන්න"
+  },
+  {
+   "id": "Settings:APIKeyDeactivated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'After' lacks its case marker next to the date and 'deactivated' is misspelled.",
+   "was": "යතුර {{date}} පසු නිෂ්ක්‍රීය කරනු ලැබේ.",
+   "s": "යතුර මෙම දිනයෙන් පසු අක්‍රිය කරනු ලැබේ: {{date}}"
+  },
+  {
+   "id": "Settings:AccentColor",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The value is a translator's note in English instead of a translation.",
+   "was": "අ accented (or more commonly in UI: 'අතිරේක වර්ණය' for 'Additional color' or simply 'ඇක්සන්ට්' if transliterating the technical term).",
+   "s": "අවධාරණය"
+  },
+  {
+   "id": "Settings:AddAllowedIP",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reads as 'IP addresses that give permission' and is plural instead of singular.",
+   "was": "අවසර දෙන IP ලිපින එක් කරන්න",
+   "s": "අවසර ලත් IP ලිපිනයක් එක් කරන්න"
+  },
+  {
+   "id": "Settings:AdminsMessageSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Sign In' uses a different word from the rest of the interface.",
+   "was": "පුරනය වන පිටුවේ, පරිශීලකයින්ට ඔබේ සුපිරි පරිපාලකයින් සම්බන්ධ කර ගැනීමට ඉඩ දෙන පෝරමයක් පෙන්වන්න.",
+   "s": "පිවිසුම් පිටුවේ, පුද්ගලයින්ට ඔබේ සුපිරි පරිපාලකයින් සම්බන්ධ කර ගැනීමට ඉඩ දෙන පෝරමයක් පෙන්වන්න."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The English words 'on' and 'off' are left in and the clauses do not agree.",
+   "was": "{{productName}} සහ {{organizationName}} සංස්කාරකවල AI නියෝජිතයන් සහ මෙවලම් on හෝ off කරන්න. අක්‍රිය කළ විට, {{aiSettings}} කොටස සඟවා ඇති, AI නියෝජිතයන් සියලු පරිශීලකයින්ට නොලැබෙනු ඇත, සහ ගෙවා ගත් {{organizationName}} {{aiServices}} වෙත ප්‍රවේශ වීමට නොහැකි වේ. ඔබ {{aiServices}} නැවත on කළ විට ඔබේ අන්තර්ක්‍රියා ඉතිහාසය ආරක්ෂිතව ගබඩා වී සම්පූර්ණයෙන් ප්‍රතිෂ්ඨාපනය වේ.",
+   "s": "{{productName}} සහ {{organizationName}} සංස්කාරක පුරා AI නියෝජිතයන් සහ මෙවලම් සක්‍රිය හෝ අක්‍රිය කරන්න. අක්‍රිය කළ විට, {{aiSettings}} කොටස සඟවනු ලැබේ, AI නියෝජිතයන් කිසිදු පරිශීලකයෙකුට ලබා ගත නොහැකි වේ, සහ ගෙවන {{organizationName}} {{aiServices}} වෙත තවදුරටත් ප්‍රවේශ විය නොහැක. ඔබේ අන්තර්ක්‍රියා ඉතිහාසය ආරක්ෂිතව තබා ගන්නා අතර, ඔබ {{aiServices}} නැවත සක්‍රිය කළහොත් එය සම්පූර්ණයෙන් පුනර්ස්ථාපනය වේ."
+  },
+  {
+   "id": "Settings:ApiKeysDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The imperative 'view' does not agree with 'can manage'.",
+   "was": "ඔබ හිමිකරුවකු/පරිපාලකයකු ලෙස, මෙම වැඩ අවකාශයේ සියලු API යතුරු බලන්න සහ කළමනාකරණය කළ හැකිය.",
+   "s": "හිමිකරුවෙකු හෝ පරිපාලකයෙකු ලෙස, ඔබට මෙම වැඩ අවකාශයේ සියලු API යතුරු බැලීමට සහ කළමනාකරණය කිරීමට හැකිය."
+  },
+  {
+   "id": "Settings:ApiKeysShareDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Client-side code' is rendered as 'non-server-side' with English in brackets, and 'keep private' is lost.",
+   "was": "ඔබගේ API යතුර අන් අය සමඟ බෙදා නොගන්න හෝ බ්‍රවුසරයේ හෝ වෙනත් සේවාදායක පාර්ශ්ව නොවන (client-side) කේතයක එය නිරාවරණය නොකරන්න.",
+   "s": "ඔබගේ API යතුරු රහසිගතව තබා ගන්න — ඒවා බෙදා නොගන්න හෝ බ්‍රවුසරයේ හෝ වෙනත් සේවාලාභී පාර්ශ්වයේ කේතයක නිරාවරණය නොකරන්න."
+  },
+  {
+   "id": "Settings:AuthorizationKeysInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Enable' does not use the settled term.",
+   "was": "ඔබේ වැඩ අවකාශය සඳහා තෙවන පාර්ශ්ව සේවා සබල කරන්න.",
+   "s": "ඔබේ වැඩ අවකාශය සඳහා තෙවන පාර්ශ්ව සේවා සක්‍රිය කරන්න."
+  },
+  {
+   "id": "Settings:BruteForceProtectionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "IP is given as an obscure Sinhala abbreviation unlike other strings, and 'enabled' is not the settled term.",
+   "was": "බෲට් ෆෝර්ස් ප්‍රහාර වලින් වැඩ අවකාශය රැක ගැනීමට පරිශීලකයාට අසාර්ථක විය හැකි ලොගින් වාර ගණන සීමා කරන්න. සීමාවට ළඟා වූ විට, අදාළ අ.ජා.කෙ. (IP) ලිපිනය නිශ්චිත කාලයකට තහනම් වනු ඇත හෝ සබල කර ඇත්නම් කැප්චා අභියෝගයක් පෙන්වනු ඇත.",
+   "s": "ඔබේ වැඩ අවකාශය බෲට් ෆෝර්ස් ප්‍රහාරවලින් ආරක්ෂා කිරීමට අසාර්ථක පිවිසුම් උත්සාහයන් සඳහා සීමාවක් සකසන්න. සීමාවට ළඟා වූ විට, අදාළ IP ලිපිනය තාවකාලිකව තහනම් කෙරේ, නැතහොත් සක්‍රිය කර ඇත්නම් CAPTCHA එකක් පෙන්වනු ලැබේ."
+  },
+  {
+   "id": "Settings:ByApp",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Authenticator' is translated with a wrong word (depressant).",
+   "was": "අවසාධක යෙදුමෙන්",
+   "s": "සත්‍යාපන යෙදුමෙන්"
+  },
+  {
+   "id": "Settings:DefineQuotaPerUser",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The English 'quota' is left in brackets and the verb differs from the sibling toggles.",
+   "was": "පරිශීලකයෙකු සඳහා කෝටාව (quota) නිර්වචනය කරන්න",
+   "s": "පරිශීලකයෙකුට කෝටාවක් නියම කරන්න"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Guests' and the option name 'Disabled' do not use the settled terms.",
+   "was": "සියලුම පරිශීලකයින්ට (ආගන්තුකයින් හැර) සංවර්ධක මෙවලම් කොටස දැකගත හැකිද යන්න තෝරන්න, නැතහොත් 'අබලයි' තෝරමින් එය හිමිකරු සහ සුපිරි පරිපාලකයින්ට පමණක් සීමා කරන්න.",
+   "s": "සියලුම පරිශීලකයින්ට (අමුත්තන් හැර) සංවර්ධක මෙවලම් කොටස දැකිය හැකිද යන්න තෝරන්න, නැතහොත් 'අක්‍රියයි' තෝරා එය හිමිකරුට සහ සුපිරි පරිපාලකයින්ට පමණක් සීමා කරන්න."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessMobileDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Guests' does not use the settled term and the phrase 'make visible' is clumsy.",
+   "was": "මෙම සැකසුම ඔබට ආගන්තුකයින් හැර අනෙකුත් සියලු පරිශීලකයින් සඳහා සංවර්ධක මෙවලම් කොටස දක්නට හැකිවීමට ඉඩ සලසයි.",
+   "s": "මෙම සැකසුම මගින් අමුත්තන් හැර අනෙකුත් සියලු පරිශීලකයින්ට සංවර්ධක මෙවලම් කොටස දෘශ්‍යමාන කිරීමට ඔබට හැකිය."
+  },
+  {
+   "id": "Settings:DisableEmailDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A doubled locative follows 'workspace' and 'authorization' reads as 'permission'.",
+   "was": "මෙම කොටුව සලකුණු කරන්නේ නම්, වැඩ අවකාශයේ හි පළමු අවසරයෙන් පසු {{sectionName}} පරිශීලකයින්ට ඔවුන්ගේ විද්‍යුත් ලිපිනය සත්‍යාපනය කිරීමට අවශ්‍ය නොවනු ඇත.",
+   "s": "මෙම කොටුව සලකුණු කළහොත්, වැඩ අවකාශයට පළමු වරට පිවිසීමෙන් පසු {{sectionName}} පරිශීලකයින්ට ඔවුන්ගේ විද්‍යුත් තැපෑල සත්‍යාපනය කිරීමට අවශ්‍ය නොවේ."
+  },
+  {
+   "id": "Settings:DocumentServiceAuthHeader",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The English 'authorization' is left after a stray syllable.",
+   "was": "අනු authorization ශීර්ෂකය",
+   "s": "අවසර දීමේ ශීර්ෂකය"
+  },
+  {
+   "id": "Settings:DocumentServiceAuthHeaderSubtitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Default' is a malformed word, unlike the settled one.",
+   "was": "පෙරනිතිගත ශීර්ෂකය භාවිතා කිරීමට හිස්ව තබන්න",
+   "s": "පෙරනිමි ශීර්ෂකය භාවිතා කිරීමට හිස්ව තබන්න"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Internal' is lost and 'workspace' has a doubled case ending.",
+   "was": "වැඩ අවකාශයේ වෙතින් ඉල්ලීම් සඳහා ලේඛන සේවාවේ ලිපිනය",
+   "s": "වැඩ අවකාශයෙන් එන අභ්‍යන්තර ඉල්ලීම් සඳහා ලේඛන සේවාවේ ලිපිනය"
+  },
+  {
+   "id": "Settings:IPSecurityMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "IP is given as an obscure abbreviation unlike the section title, and 'all' is misspelled.",
+   "was": "අ.ජා.කෙ. ආරක්‍ෂණය භාවිතා කරනුයේ නිශ්චිත ලිපින හැර අනෙකුත් සියළුම අ.ජා.කෙ. (IP) ලිපින වලින් වැඩ අවකාශයට පිවිසීම වැළැක්වීමටය.",
+   "s": "IP ආරක්ෂණය භාවිතා කරනුයේ නිශ්චිත ලිපින හැර අනෙකුත් සියලුම IP ලිපිනවලින් වැඩ අවකාශයට පිවිසීම සීමා කිරීමටයි."
+  },
+  {
+   "id": "Settings:IPSecuritySettingDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows an older English text and gives IP as an obscure abbreviation unlike the section title.",
+   "was": "තෝරාගත් අ.ජා.කෙ. (IP) ලිපින සඳහා පිවිසීම සීමා කිරීමට අ.ජා.කෙ. ආරක්‍ෂණය වින්‍යාස කරන්න. IPv4 ආකෘතියෙන් නිශ්චිත අ.ජා.කෙ. ලිපින, අ.ජා.කෙ. පරාසයක් හෝ CIDR මාස්කින් භාවිතා කරන්න. අ.ජා.කෙ. ආරක්‍ෂාව වැඩ අවකාශයේ හිමිකරුවන්ට අදාළ නොවේ; ඔවුන්ට ඕනෑම අ.ජා.කෙ. ලිපිනයකින් වැඩ අවකාශයට ප්‍රවේශ වීමට හැකිය.",
+   "s": "පිවිසීම නිශ්චිත IP ලිපිනවලට සීමා කරන්න. ඔබට නිශ්චිත IPv4 ලිපින, IP පරාසයන් හෝ CIDR අංකනය ඇතුළත් කළ හැකිය. සටහන: මෙම සීමා කිරීම් නොසලකා, හිමිකරුවන්ට සැමවිටම ඕනෑම IP ලිපිනයකින් වැඩ අවකාශයට ප්‍රවේශ විය හැකිය."
+  },
+  {
+   "id": "Settings:IPSecurityWarningHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "IP is given as an obscure abbreviation unlike the section title, and the linking words are redundant.",
+   "was": "පළමුව, ඔබගේ වත්මන් අ.ජා.කෙ. හෝ ඔබගේ වත්මන් අ.ජා.කෙ. ලිපිනය අයත් වන අ.ජා.කෙ. පරාසය සඳහන් කළ යුතුය. මන්ද, නොඑසේ නම් ඔබ සැකසුම් සුරැකීමෙන් අනතුරුව වැඩ අවකාශයට ප්‍රවේශය අවහිර වනු ඇත. එනමුත් වැඩ අවකාශයේ හිමිකරුට ඕනෑම අ.ජා.කෙ. ලිපිනයකින් වැඩ අවකාශයට ප්‍රවේශ වීමට හැකිය.",
+   "s": "පළමුව, ඔබගේ වත්මන් IP ලිපිනය හෝ එය අයත් IP පරාසය සඳහන් කළ යුතුය. නොඑසේ නම්, ඔබ සැකසුම් සුරැකීමෙන් අනතුරුව වැඩ අවකාශයට ඔබගේ ප්‍රවේශය අවහිර වනු ඇත. හිමිකරුට ඕනෑම IP ලිපිනයකින් වැඩ අවකාශයට ප්‍රවේශ විය හැකිය."
+  },
+  {
+   "id": "Settings:ImportFromNextcloud",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The product name is misspelled in transliteration while other strings keep Nextcloud.",
+   "was": "නෙක්ස්ක්ලවුඩ් වෙතින් ආයාත කරන්න",
+   "s": "Nextcloud වෙතින් ආයාත කරන්න"
+  },
+  {
+   "id": "Settings:ImportFromPortal",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The product name Workspace is translated, while other import strings keep it.",
+   "was": "{{organizationName}} වැඩබිමෙන් ආනයනය කරන්න",
+   "s": "{{organizationName}} Workspace වෙතින් ආයාත කරන්න"
+  },
+  {
+   "id": "Settings:ImportSectionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Workspace' has a detached case ending.",
+   "was": "ආයාත කිරීමට කොටස් තෝරන්න. ඒවා වැඩ අවකාශය හි උචිත කොටස්වල දිස් වනු ඇත.",
+   "s": "ආයාත කිරීමට කොටස් තෝරන්න. ඒවා වැඩ අවකාශයේ අදාළ කොටස්වල දිස් වනු ඇත."
+  },
+  {
+   "id": "Settings:InvitationSettingsMobile",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Guests' does not use the settled term.",
+   "was": "ඔබේ වැඩ අවකාශයේ අභ්‍යන්තර සාමාජිකයන් සහ බාහිර ආගන්තුකයන් සඳහා ආරාධනා විකල්පයන් සකසන්න.",
+   "s": "ඔබේ වැඩ අවකාශයේ අභ්‍යන්තර සාමාජිකයින් සහ බාහිර අමුත්තන් සඳහා ආරාධනා විකල්ප වින්‍යාස කරන්න."
+  },
+  {
+   "id": "Settings:InviteLetterTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'welcome letter' instead of invitation letter, 'user' is misspelled and 'checked' became 'enabled'.",
+   "was": "සබල කළහොත්, සියලුම නව පරිශ්‍රීලකයින්ට අවසර දීමේ විස්තර සහිත පිළිගැනීමේ ලිපිය ලැබෙනු ඇත.",
+   "s": "සලකුණු කළහොත්, සියලුම නව පරිශීලකයින්ට පිවිසීමේ විස්තර සහිත ආරාධනා ලිපියක් ලැබෙනු ඇත."
+  },
+  {
+   "id": "Settings:KeyLifetimeDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Lifetime' is translated with a non-existent word.",
+   "was": "රහස් යතුරක් නිර්මාණය කිරීමෙන් පසු, එය ස්වයංක්‍රීයව අක්‍රිය කිරීමට කාලාසන්නිතියක් සැකසන්න. කාලාසන්නිතිය යතුර නිර්මාණය කිරීමෙන් ආරම්භ වේ.",
+   "s": "රහස් යතුර නිර්මාණය කළ මොහොතේ සිට නිශ්චිත කාලයකට පසු එය ස්වයංක්‍රීයව අක්‍රිය කිරීමට කාලසීමාවක් සකසන්න"
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label is two unconnected nouns, copied from the broken English order.",
+   "was": "බලපත්‍රයේ සීමාව පරිපාලකයින්:",
+   "s": "පරිපාලක බලපත්‍ර සීමාව:"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'User' is misspelled throughout and 'workspace' has a doubled case ending.",
+   "was": "බලපත්‍රයේ සීමාව ගණනය වන්නේ වැඩ අවකාශයේ හි දැනටමත් පවතින ගිණුම් සහ ඔබට ආයාත කිරීමට වුවමනා නව පරිශ්‍රීලකයින් අනුව වේ. ඔබ දැනටමත් වැඩ අවකාශයේ ගිණුම් තිබෙන පරිශ්‍රීලකයින් ආයාත කළහොත් ඔවුන් නැවත ගණනය නොවේ. ඔබගේ {{organizationName}} {{productName}} බලපත්‍රය මගින් උපරිම පරිශ්‍රීලකයින් {{maxLimit}} දෙනෙකු සිටීමට ඉඩ ලබා දෙයි.",
+   "s": "බලපත්‍ර සීමා ගණකයට ඇතුළත් වන්නේ වැඩ අවකාශයේ දැනටමත් පවතින ගිණුම් සහ ඔබට ආයාත කිරීමට අවශ්‍ය නව පරිශීලකයින් ය. වැඩ අවකාශයේ දැනටමත් ගිණුමක් ඇති පරිශීලකයින් ඔබ ආයාත කළහොත්, ඔවුන් නැවත ගණන් නොගැනේ. ඔබගේ {{organizationName}} {{productName}} බලපත්‍රය උපරිම වශයෙන් පරිශීලකයින් {{maxLimit}} දෙනෙකුට ඉඩ දෙයි."
+  },
+  {
+   "id": "Settings:ManagementCategoryIntegration",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Uses the mathematical term for integration, not connecting services.",
+   "was": "අනුකලනය",
+   "s": "ඒකාබද්ධ කිරීම"
+  },
+  {
+   "id": "Settings:PortalRenamingNote",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The button name 'Save' is left in English while the button is translated.",
+   "was": "<strong>සටහන:</strong> ඔබ Save බොත්තම එබූ පසු, ඔබගේ පැරණි අවකාශ ලිපිනය නව පරිශීලකයින්ට ලබාගත නොහැකි වනු ඇත.",
+   "s": "<strong>සටහන:</strong> ඔබ 'සුරකින්න' ක්ලික් කළ පසු, ඔබගේ පැරණි ලිපිනය නව පරිශීලකයින් සඳහා ක්‍රියා කිරීම නවතිනු ඇත."
+  },
+  {
+   "id": "Settings:PreviewTooltipDescription",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "An invented 'below' and a period are added.",
+   "was": "පහතින් තෝරාගත් වර්ණය යෙදූ අතුරු මුහුණත පෙරදසුන් කරන්න.",
+   "s": "තෝරාගත් වර්ණය යෙදූ අතුරුමුහුණත පෙරදසුන් කරන්න"
+  },
+  {
+   "id": "Settings:RegisterApp",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'App' is left in.",
+   "was": "App ලියාපදිංචි කරන්න",
+   "s": "යෙදුම ලියාපදිංචි කරන්න"
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the 'blank area' is reset instead of the template.",
+   "was": "ඔබ හිස් ප්‍රදේශයේ වත්මන් තත්ත්වය එහි පෙරනිමි තත්ත්වයට නැවත සැකසීමට විශ්වාසද?\nඔබට මෙම ක්‍රියාව අවලංගු කිරීමට නොහැකි වනු ඇත.",
+   "s": "ඔබට සැකිල්ලේ වත්මන් තත්ත්වය එහි පෙරනිමි තත්ත්වයට යළි සැකසීමට අවශ්‍ය බව විශ්වාසද?\n ඔබට මෙම ක්‍රියාව අහෝසි කළ නොහැකි වනු ඇත."
+  },
+  {
+   "id": "Settings:ResetToDefault",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Default' is named differently from the rest of the settings.",
+   "was": "මූලික අගයට යළි පිහිටුවන්න",
+   "s": "පෙරනිමියට යළි සකසන්න"
+  },
+  {
+   "id": "Settings:RestAPIDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Business 'clients' are translated as 'servers'.",
+   "was": "{{organizationName}} {{productName}} මත පදනම්ව ඔබගේම ඵලදායිතා වේදිකාව සාදන්න, සහ කණ්ඩායම්, සේවාදායකයින් සහ හවුල්කරුවන් සමඟ ලේඛන මත සහයෝගයෙන් කටයුතු කරන්න.",
+   "s": "{{organizationName}} {{productName}} මත පදනම්ව ඔබගේම ඵලදායිතා වේදිකාව සාදා, කණ්ඩායම්, සේවාලාභීන් සහ හවුල්කරුවන් සමඟ ලේඛන මත සහයෝගයෙන් කටයුතු කරන්න."
+  },
+  {
+   "id": "Settings:RolesAreSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Roles' uses a different word from the neighbouring steps and an invented 'below' is added.",
+   "was": "පහත තෝරාගත් පරිශීලකයින් සඳහා කාර්යභාර දැනටමත් සැකසී ඇත.",
+   "s": "තෝරාගත් පරිශීලකයින් සඳහා භූමිකා දැනටමත් සකසා ඇත."
+  },
+  {
+   "id": "Settings:SMTPSettingsDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows an older English text, gives SMTP as an obscure abbreviation and misspells 'all'.",
+   "was": "{{organizationName}} භාවිතා වන සේවාව වෙනුවට ඔබගේම ස.තැ.හු.කෙ. (SMTP) සේවාදායකය හරහා වැඩ අවකාශයේ දැනුම්දීම් යැවීම සඳහා පිහිටුවීමට ස.තැ.හු.කෙ. සැකසුම් වුවමනා කෙරේ. කරුණාකර සියළුම ක්‍ෂේත්‍ර පුරවා 'සුරකින්න' බොත්තම ඔබන්න. ඔබ ඇතුල් කළ සියළුම සැකසුම් නිවැරදි දැයි සහ සිතැඟි පරිදි ක්‍රියා කරයි දැයි පරීක්‍ෂා කිරීමට 'අත්හදා බැලීමේ තැපෑලක් යවන්න' බොත්තම භාවිතා කිරීමට හැකිය.",
+   "s": "{{organizationName}} හි පෙරනිමි සේවාදායකය වෙනුවට ඔබගේම විද්‍යුත් තැපැල් ගිණුමෙන් දැනුම්දීම් යැවීමට SMTP සකසන්න. පහත ක්ෂේත්‍ර පුරවා 'සුරකින්න' ක්ලික් කරන්න. සියල්ල නිවැරදිව ක්‍රියා කරන බව පරීක්ෂා කිරීමට 'අත්හදා බැලීමේ තැපෑලක් යවන්න' භාවිතා කළ හැකිය."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionGoogle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The product name Google Workspace is translated, while other strings keep it.",
+   "was": "දත්ත ආයාත කිරීම ඇරඹීමට ගූගල් වැඩබිමේ උපස්ථ ගොනු තෝරන්න. ගොනු කිහිපයක් තේරීමට හැකිය. දත්ත උඩුගත වී විශ්ලේෂණය අවසන් වූ පසු ඊළඟ පියවර ස්වයංක්‍රීයව ආරම්භ වේ.",
+   "s": "දත්ත ආයාත කිරීම ඇරඹීමට Google Workspace උපස්ථ ගොනු තෝරන්න. ගොනු කිහිපයක් තේරීමට හැකිය. දත්ත උඩුගත කර විශ්ලේෂණය අවසන් වූ පසු ඊළඟ පියවර ස්වයංක්‍රීයව ආරම්භ වේ."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionNextcloud",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The product name is misspelled in transliteration while other strings keep Nextcloud.",
+   "was": "දත්ත ආයාත කිරීම ඇරඹීමට නෙක්ස්ක්ලවුඩ් උපස්ථ ගොනුවක් තෝරන්න. එක් ගොනුවක් පමණක් තේරීමට හැකිය. දත්ත උඩුගත වී විශ්ලේෂණය අවසන් වූ පසු ඊළඟ පියවර ස්වයංක්‍රීයව ආරම්භ වේ.",
+   "s": "දත්ත ආයාත කිරීම ඇරඹීමට Nextcloud උපස්ථ ගොනුව තෝරන්න. එක් ගොනුවක් පමණක් තේරීමට හැකිය. දත්ත උඩුගත කර විශ්ලේෂණය අවසන් වූ පසු ඊළඟ පියවර ස්වයංක්‍රීයව ආරම්භ වේ."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionWorkspace",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The product name Workspace is translated, 'backup' became 'copy' and a space is missing after a comma.",
+   "was": "{{organizationName}} වැඩබිම් පිටපත් ගොනුව තෝරාගෙන දත්ත ආනයනය ආරම්භ කරන්න. දත්ත උඩුගත කිරීම සහ විශ්ලේෂණය සම්පූර්ණ වූ පසු,ඊළඟ පියවර ස්වයංක්‍රීයව ආරම්භ වනු ඇත.",
+   "s": "දත්ත ආයාත කිරීම ඇරඹීමට {{organizationName}} Workspace උපස්ථ ගොනුව තෝරන්න. දත්ත උඩුගත කර විශ්ලේෂණය අවසන් වූ පසු ඊළඟ පියවර ස්වයංක්‍රීයව ආරම්භ වේ."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'By default' is a non-word and 'email name' is given as the whole email address.",
+   "was": "{{organizationName}} {{productName}} වෙතට ආනයනය කිරීමට ලැයිස්තුවෙන් පරිශීලකයින් තෝරන්න. Google Workspace වෙතින් පරිශීලකයින් පළමු නම / අවසන් නම නොමැතිව ආනයනය කරනු ලැබේ, ඒ වෙනුවට ඔවුන්ගේ විද්‍යුත් තැපැල් ලිපිනය භාවිතා කරනු ලැබේ. ආනයනය කිරීමෙන් පසු පරිශීලකයින්ගේ නම් වෙනස් කළ හැකිය. {{organizationName}} {{productName}} හි දැනටමත් සිටින පරිශීලකයින් කොළ පැහැයෙන් දක්නට ලැබෙන අතර පෙරනිසම සලකුණු කරනු නොලැබේ.",
+   "s": "{{organizationName}} {{productName}} වෙත ආයාත කිරීමට ලැයිස්තුවෙන් පරිශීලකයින් සලකුණු කරන්න. Google Workspace වෙතින් පරිශීලකයින් මුල් නම / අවසන් නම නොමැතිව ආයාත කෙරෙන අතර, ඒ වෙනුවට ඔවුන්ගේ විද්‍යුත් තැපැල් නාමය භාවිතා වේ. ආයාත කිරීමෙන් පසු පරිශීලකයින්ගේ නම් වෙනස් කළ හැකිය. {{organizationName}} {{productName}} හි දැනටමත් සිටින පරිශීලකයින් කොළ පැහැයෙන් ඉස්මතු කර ඇති අතර පෙරනිමියෙන් සලකුණු කර නැත."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'By default' is a non-word.",
+   "was": "{{organizationName}} {{productName}} වෙතට ආනයනය කිරීම සඳහා ලැයිස්තුවෙන් පරිශීලකයින් තෝරන්න. විද්‍යුත් ලිපිනයක් ඇති පරිශීලකයින් පමණක් තෝරා ගත හැකිය. {{organizationName}} {{productName}} හි දැනටමත් සිටින පරිශීලකයින් කොළ පැහැයෙන් දක්නට ලැබෙන අතර පෙරනිද්දීම තෝරාගෙන නොමැත.",
+   "s": "{{organizationName}} {{productName}} වෙත ආයාත කිරීමට ලැයිස්තුවෙන් පරිශීලකයින් සලකුණු කරන්න. විද්‍යුත් තැපෑලක් ඇති පරිශීලකයින් පමණක් තෝරා ගත හැකිය. {{organizationName}} {{productName}} හි දැනටමත් සිටින පරිශීලකයින් කොළ පැහැයෙන් ඉස්මතු කර ඇති අතර පෙරනිමියෙන් සලකුණු කර නැත."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check' (tick) is translated as 'inspect', and 'highlighted' and 'by default' are non-words.",
+   "was": "{{organizationName}} {{productName}} වෙතට ආනයනය කිරීමට ලැයිස්තුවෙන් පරිශීලකයින් පරීක්ෂා කරන්න. {{organizationName}} {{productName}} හි දැනටමත් සිටින පරිශීලකයින් කොළ පැහැයෙන් දක්නාලන අතර පෙරනිසාම පරීක්ෂා කරනු නොලැබේ.",
+   "s": "{{organizationName}} {{productName}} වෙත ආයාත කිරීමට ලැයිස්තුවෙන් පරිශීලකයින් සලකුණු කරන්න. {{organizationName}} {{productName}} හි දැනටමත් සිටින පරිශීලකයින් කොළ පැහැයෙන් ඉස්මතු කර ඇති අතර පෙරනිමියෙන් සලකුණු කර නැත."
+  },
+  {
+   "id": "Settings:SessionLifetimeMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is ungrammatical, repeats 'workspace' and leaves 'credentials' in English.",
+   "was": "සැසියේ කාලසීමාව මගින් වැඩ අවකාශයේ පරිශීලකයින්ට වැඩ අවකාශයට ප්‍රවේශ වීම සඳහා නැවත වැඩ අවකාශයේ ඇතුළත් කිරීමේ තොරතුරු (credentials) ඇතුළත් කළ යුතු කාලය (මිනිත්තු වලින්) සැකසීමට ඉඩ සලසයි.",
+   "s": "සැසියේ ආයු කාලය මගින්, වැඩ අවකාශයට ප්‍රවේශ වීම සඳහා පරිශීලකයින් නැවත ඔවුන්ගේ අක්තපත්‍ර ඇතුළත් කළ යුතු වන තෙක් ගත වන කාලය (මිනිත්තුවලින්) සැකසිය හැකිය."
+  },
+  {
+   "id": "Settings:SessionLifetimeSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Signed in' and 'log out' do not use the settled terms.",
+   "was": "පරිශීලකයින් ස්වයංක්‍රීයව ලොග් අවුට් වීමට පෙර පුරනය වී සිටින කාලය සකසන්න. සුරැකීමෙන් සියලුම පරිශීලකයින් ලොග් අවුට් වනු ඇත.",
+   "s": "ස්වයංක්‍රීයව නික්මීමට පෙර පරිශීලකයින් පිවිසී සිටින කාලය සකසන්න. මෙය සුරැකීමෙන් සියලු දෙනා ගිණුම්වලින් නික්මෙනු ඇත."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Brute-force attacks' is rendered as 'violent attacks' unlike the brute-force settings on the same page.",
+   "was": "මුරපදවල ශක්තිය සැකසීම යනු අනුමාන සහ චණ්ඩ ප්‍රහාර වලට ප්‍රතිරෝධය දැක්වීමේ දී මුරපදයක සඵලතාවය තීරණය කිරීමේ ක්‍රමයකි.",
+   "s": "මුරපද ශක්තියේ සැකසුම් යනු අනුමාන කිරීම් සහ බෲට් ෆෝර්ස් ප්‍රහාරවලට ප්‍රතිරෝධය දැක්වීමේදී මුරපදයක සඵලතාවය තීරණය කිරීමේ ක්‍රමයකි."
+  },
+  {
+   "id": "Settings:StorageManagementRegion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Server' is translated as 'service' and 'security standards' as 'secure standards'.",
+   "was": "ඔබගේ දත්ත ආරක්ෂිත ප්‍රමිතීන්ට අනුකූල වන ආරක්ෂිත සේවයක මත ගබඩා කර ඇත.",
+   "s": "ඔබගේ දත්ත ආරක්ෂක ප්‍රමිතීන්ට අනුකූල වන ආරක්ෂිත සේවාදායකයක ගබඩා කර ඇත."
+  },
+  {
+   "id": "Settings:ThirdPartyBodyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Help Center is named differently from everywhere else.",
+   "was": "අපගේ <2>උපකාර මධ්‍යස්ථානයේ</2> සවිස්තරාත්මක උපදෙස් ඇත.",
+   "s": "අපගේ <2>උදව් මධ්‍යස්ථානයේ</2> සවිස්තරාත්මක උපදෙස් ඇත."
+  },
+  {
+   "id": "Settings:TimeLanguageSettingsDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The button name 'Save' is left in English while the button is translated.",
+   "was": "ඔබේ වැඩ අවකාශයට ගැළපෙන පරිදි භාෂාව සහ වේලා කලාපයේ සැකසුම් යාවත්කාලීන කර, වෙනස්කම් යෙදීමට Save ක්ලික් කරන්න.",
+   "s": "ඔබේ වැඩ අවකාශයට ගැළපෙන පරිදි භාෂාව සහ වේලා කලාපයේ සැකසුම් යාවත්කාලීන කර, වෙනස්කම් යෙදීමට 'සුරකින්න' ක්ලික් කරන්න."
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of mail servers instead of email domains, and 'user' is misspelled.",
+   "was": "විශ්වසනීය තැපැල් වසමේ සැකසුම් යනු පරිශ්‍රීලකයින්ට තමන්ටම ලියාපදිංචි වීමට පහසුකම් සැලසීමට හැකි තැපැල් සේවාදායක සැකසීමේ ක්‍රමයකි.",
+   "s": "විශ්වසනීය තැපැල් වසම් සැකසුම් යනු පරිශීලකයින්ගේ ස්වයං ලියාපදිංචිය සඳහා අවසර ඇති විද්‍යුත් තැපැල් වසම් නියම කිරීමේ ක්‍රමයකි."
+  },
+  {
+   "id": "Settings:TwoFactorAuthEnableDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Turn on' does not use the settled term for enabling.",
+   "was": "පරිශීලකයින්ට වඩාත් ආරක්‍ෂිතව වැඩ අවකාශය වෙත ප්‍රවේශ වීමට ද්වි-සාධක සත්‍යාපනය සබල කරන්න.",
+   "s": "වඩාත් ආරක්ෂිත ප්‍රවේශයක් සඳහා ද්වි-සාධක සත්‍යාපනය සක්‍රිය කරන්න."
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "'Credentials' and 'authentication application' are left in English in brackets.",
+   "was": "ද්වි-සාධක සත්‍යාපනය යනු පරිශීලකයින්ට වැඩ අවකාශයට ඇතුළු වීම සඳහා වඩාත් ආරක්ෂිත ක්‍රමයකි. ඇතුළත් කිරීම් (credentials) ලබා දීමෙන් පසු, පළමු වරට වැඩ අවකාශයට ඇතුළු වීමේදී සඳහන් කළ ජංගම දුරකථන අංකයට ලැබෙන කෙටි පණිවිඩයේ කේතය හෝ සත්‍යාපන යෙදුමකින් (authentication application) ලැබෙන කේතය ඇතුළත් කිරීමට පරිශීලකයාට සිදු වනු ඇත.",
+   "s": "ද්වි-සාධක සත්‍යාපනය යනු පරිශීලකයින්ට වැඩ අවකාශයට ප්‍රවේශ වීමට වඩාත් ආරක්ෂිත ක්‍රමයකි. අක්තපත්‍ර ඇතුළත් කිරීමෙන් පසු, වැඩ අවකාශයට පළමු වරට පිවිසීමේදී සඳහන් කළ දුරකථන අංකයට ලැබෙන කෙටි පණිවිඩයේ කේතය හෝ සත්‍යාපන යෙදුමකින් ලැබෙන කේතය පරිශීලකයාට ඇතුළත් කිරීමට සිදු වනු ඇත."
+  },
+  {
+   "id": "Settings:UnsupportedFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted link name differs from the actual link label.",
+   "was": "සමහර උපස්ථ ගොනු සඳහා සහාය නොදක්වයි. සහාය නොදක්වන අයිතමයන්ගේ ලැයිස්තුව බාගත කිරීමට \"සහාය නොදක්වන ගොනු පරීක්ෂා කරන්න\" ඔබන්න",
+   "s": "සමහර උපස්ථ ගොනු සඳහා සහාය නොදක්වයි. සහාය නොදක්වන අයිතමවල ලැයිස්තුව බාගැනීමට \"සහාය නොදක්වන ගොනු බලන්න\" ක්ලික් කරන්න"
+  },
+  {
+   "id": "Settings:UploadBackupData",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "An invented 'below' is added and 'chosen' became 'any you like'.",
+   "was": "සංක්‍රමණය ඇරඹීමට පහත කැමති සේවාවකින් උපස්ථ පිටපතක් උඩුගත කරන්න.",
+   "s": "සංක්‍රමණය ඇරඹීමට ඔබ තෝරාගත් සේවාවෙන් උපස්ථ ගොනුවක් උඩුගත කරන්න."
+  },
+  {
+   "id": "Settings:UserDefaultQuotaDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The English 'storage quota' is left in brackets and the text follows an older source.",
+   "was": "මෙම වැඩ අවකාශයේ පරිශීලකයින් සඳහා ගබඩා කෝටාව (storage quota) නියම කරන්න. පරිශීලක කෝටාව එක් එක් පරිශීලකයාගේ {{sectionName}} ෆෝල්ඩරයේ ගබඩා සීමාවට බලපායි.",
+   "s": "පරිශීලකයින් සඳහා ගබඩා කෝටාවක් සකසන්න — මෙය එක් එක් පරිශීලකයාගේ {{sectionName}} ෆෝල්ඩරයට භාවිතා කළ හැකි ඉඩ ප්‍රමාණය සීමා කරයි."
+  },
+  {
+   "id": "Settings:UsersFiles",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive of 'user' is malformed.",
+   "was": "පරිශීලකගේ ගොනු",
+   "s": "පරිශීලකයාගේ ගොනු"
+  },
+  {
+   "id": "Settings:UsersSectionDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Enabled' does not use the settled term and 'unselect' is misspelled.",
+   "was": "\"පරිශීලකයින්\" කොටසට ඔබ කලින් පියවරේ දී තෝරාගත් පරිශීලකයින් ඇතුළත් වේ. පෙරනිමි පරිදි එය සැමවිටම සබල අතර තේරීම ඉවතලීමට නොහැකිය.",
+   "s": "\"පරිශීලකයින්\" කොටසට ඔබ පෙර පියවරේදී තෝරාගත් පරිශීලකයින් ඇතුළත් වේ. පෙරනිමියෙන් එය සැමවිටම සක්‍රිය වන අතර තේරීම ඉවත් කළ නොහැක."
+  },
+  {
+   "id": "Settings:WantToContinueQuota",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks whether to continue the quota, not whether to continue the import or change the quota.",
+   "was": "ඔබ පරිශීලක ගබඩා කෝටාව දිගටම කරගෙන යාමට කැමතිද නැතිනම් වෙනස් කිරීමට කැමතිද?",
+   "s": "ඔබට ඉදිරියට යාමට අවශ්‍යද, නැතහොත් පරිශීලක ගබඩා කෝටාව වෙනස් කිරීමට අවශ්‍යද?"
+  },
+  {
+   "id": "SingleSignOn:AdvancedSettingsTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Authentication' is translated as 'certification'.",
+   "was": "පෙරනිමි සහතික කිරීමේ පිටුව සඟවා ස්වයංක්‍රීයව තනි-පිවිසුම් (SSO) සේවාව වෙත හරවා යවන්න.",
+   "s": "පෙරනිමි සත්‍යාපන පිටුව සඟවා ස්වයංක්‍රීයව SSO සේවාව වෙත යළි-යොමු කරන්න."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Refers to an 'Accounts' section that is now called Contacts, and leaves English in brackets.",
+   "was": "තනි පිවිසුම් (Single Sign-On) ගුණාංග 'ගිණුම්' (Accounts) කොටසේ ඇතුළත් කිරීම් සමඟ අනුරූප වීම.",
+   "s": "තනි පිවිසුම් ගුණාංග 'සම්බන්ධතා' කොටසේ ඇතුළත් කිරීම් සමඟ අනුරූප වීම."
+  },
+  {
+   "id": "SingleSignOn:HideAuthPage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Auth' is translated with an unrelated word, so the option is unintelligible.",
+   "was": "අභිජාන පිටුව සඟවන්න",
+   "s": "සත්‍යාපන පිටුව සඟවන්න"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The words for service provider and identity provider are swapped compared with the field labels.",
+   "was": "අනන්‍යතා ප්‍රතිපාදකගෙන් ප්‍රකාශන (assertions) ලබාගන්නා සහ සකසන සේවා සපයන්නාගේ URL ලිපිනය",
+   "s": "සේවා ප්‍රතිපාදකයා අනන්‍යතා සපයන්නාගෙන් ප්‍රකාශන ලබාගෙන සකසන URL ලිපිනය"
+  },
+  {
+   "id": "SingleSignOn:SPEntityIdTooltip",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "URL is an obscure abbreviation, the identity provider is named differently and the clause order is garbled.",
+   "was": "අනන්‍යතා ප්‍රතිපාදකයාට නිශ්චිතව සේවා ප්‍රතිපාදකයා හඳුනා ගැනීමට සේවා ප්‍රතිපාදකයාගේ XML ඒ.ස.නි. ලිපිනය බාගත කර භාවිතා කිරීමට හැකිය",
+   "s": "සේවා ප්‍රතිපාදකයා නිසැකවම හඳුනා ගැනීමට අනන්‍යතා සපයන්නාට බාගෙන භාවිතා කළ හැකි සේවා ප්‍රතිපාදකයාගේ XML URL ලිපිනය"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service provider is named differently, 'logout' is misspelled and English is left in brackets.",
+   "was": "සේවා සපයන්නාගේ පාර්ශවයේ තනි නික්මයාම (single logout) සඳහා භාවිතා කරන URL එක",
+   "s": "සේවා ප්‍රතිපාදකයාගේ පාර්ශ්වයේ තනි නික්මීම සඳහා භාවිතා කරන URL එක"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The identity provider is named differently, 'logout' is misspelled and English is left in brackets.",
+   "was": "අනන්‍යතා සැපයුම්කරු (Identity provider) පාර්ශවයේ තනි නික්මයාම (single logout) සඳහා භාවිතා කරන URL එක",
+   "s": "අනන්‍යතා සපයන්නාගේ පාර්ශ්වයේ තනි නික්මීම සඳහා භාවිතා කරන URL එක"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrlTooltip",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "English terms are left in brackets.",
+   "was": "අනන්‍යතා සපයන්නාගේ (Identity provider) පාර්ශවයෙන් තනි පිවිසුම (single sign-on) සඳහා භාවිතා කරන URL එක",
+   "s": "අනන්‍යතා සපයන්නාගේ පාර්ශ්වයේ තනි පිවිසුම සඳහා භාවිතා කරන URL එක"
+  },
+  {
+   "id": "SingleSignOn:SsoIntro",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Enable' does not use the settled term.",
+   "was": "SAML භාවිතයෙන් තෙවන පාර්ශ්වීය සත්‍යාපනය සබල කරන්න, එමඟින් පරිශීලකයින්ට වැඩ අවකාශය වෙත ප්‍රවේශ වීමට වඩාත් වේගවත්, පහසු සහ ආරක්ෂිත ක්‍රමයක් ලැබේ.",
+   "s": "SAML හරහා තෙවන පාර්ශ්ව සත්‍යාපනය සක්‍රිය කරන්න, එමඟින් පරිශීලකයින්ට වැඩ අවකාශය වෙත ප්‍රවේශ වීමට වඩාත් වේගවත්, පහසු සහ ආරක්ෂිත ක්‍රමයක් ලැබේ."
+  },
+  {
+   "id": "SingleSignOn:idpSignResponseRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Logout' differs from the sibling checkbox and the genitive is missing.",
+   "was": "පිටවීමේ ප්‍රතිචාර අත්සන සත්‍යාපනය කරන්න",
+   "s": "නික්මීමේ ප්‍රතිචාරවල අත්සන සත්‍යාපනය කරන්න"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Auth' is lost, so the checkbox cannot be told from the other request types.",
+   "was": "ඉල්ලීම් අත්සන් තබන්න",
+   "s": "සත්‍යාපන ඉල්ලීම් අත්සන් කරන්න"
+  },
+  {
+   "id": "SingleSignOn:spDecryptStatements",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "SAML 'assertions' is translated as 'wishes'.",
+   "was": "අභිමතයන් විසංකේතනය කරන්න",
+   "s": "ප්‍රකාශන විසංකේතනය කරන්න"
+  },
+  {
+   "id": "SingleSignOn:spSignExitRequest",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'Logout' is left in and 'digital' is added.",
+   "was": "Logout ඉල්ලීම් ඩිජිටල් අත්සන් කරන්න",
+   "s": "නික්මීමේ ඉල්ලීම් අත්සන් කරන්න"
+  },
+  {
+   "id": "SingleSignOn:spSignResponseRequest",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'Logout' is left in and the verb form differs from the sibling checkboxes.",
+   "was": "Logout ප්‍රතිචාර අත්සන් කිරීම",
+   "s": "නික්මීමේ ප්‍රතිචාර අත්සන් කරන්න"
+  },
+  {
+   "id": "UploadPanel:NotEnoughStorageDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The verb 'free up' is broken and 'plan' does not use the settled term.",
+   "was": "ඉඩ හළ කරන්න හෝ ඔබගේ සැලැස්ම උසස් කර නැවත උත්සාහ කරන්න.",
+   "s": "ඉඩ නිදහස් කරන්න හෝ ඔබගේ සැලසුම උසස් කරන්න, ඉන්පසු නැවත උත්සාහ කරන්න."
+  },
+  {
+   "id": "UploadPanel:UploadingError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Files' is added with a word that is not the settled one.",
+   "was": "ගොනුපත් උඩුගත කිරීමේ දෝෂය",
+   "s": "උඩුගත කිරීමේ දෝෂයකි"
+  },
+  {
+   "id": "WebPlugins:EnableUserPluginDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Enabled' does not use the settled term.",
+   "was": "{{pluginName}} ප්ලගිනය {{userName}} සඳහා සබල කරනු ලැබේ.",
+   "s": "{{pluginName}} ප්ලගිනය {{userName}} සඳහා සක්‍රිය කරනු ලැබේ."
+  },
+  {
+   "id": "WebPlugins:EnableWorkspacePluginDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Enabled' does not use the settled term.",
+   "was": "{{pluginName}} ප්ලගිනය වැඩ අවකාශයේ සියලු පරිශීලකයින් සඳහා සබල කරනු ලැබේ.",
+   "s": "{{pluginName}} ප්ලගිනය වැඩ අවකාශයේ සියලු පරිශීලකයින් සඳහා සක්‍රිය කරනු ලැබේ."
+  },
+  {
+   "id": "WebPlugins:NeedSettings",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says one must go into the settings, not fill them in.",
+   "was": "සැකසුම් වෙත ඇතුළු විය යුතුය",
+   "s": "සැකසුම් ඇතුළත් කළ යුතුය"
+  },
+  {
+   "id": "WebPlugins:PluginSDKAiDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'AI chat' does not use the settled term.",
+   "was": "ඔබට අවශ්‍ය ප්ලගිනය විස්තර කරන්න, AI-චැට් තුළ AI එය ඔබ වෙනුවෙන් ජනනය කරනු ඇත, නැතහොත් ඔබගේම ප්ලගිනය ZIP ගොනුවක් ලෙස උඩුගත කරන්න. පහත ලැයිස්තුවෙන් ප්ලගින සක්‍රිය කරන්න. ආදර්ශ ප්ලගින {{github}} හි මූලාශ්‍ර කේතය සමඟ ලැබේ.",
+   "s": "ඔබට අවශ්‍ය ප්ලගිනය විස්තර කරන්න, AI කතාබහ තුළ AI එය ඔබ වෙනුවෙන් ජනනය කරනු ඇත, නැතහොත් ඔබගේම ප්ලගිනය ZIP ගොනුවක් ලෙස උඩුගත කරන්න. පහත ලැයිස්තුවෙන් ප්ලගින සක්‍රිය කරන්න. ආදර්ශ ප්ලගින {{github}} හි මූලාශ්‍ර කේතය සමඟ ලැබේ."
+  },
+  {
+   "id": "WebPlugins:PluginSDKInstruction",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Plugins' is misspelled with a long vowel.",
+   "was": "ඔබගේම ප්ලගීන තැනීමට <1>උපදෙස් කියවන්න</1>.",
+   "s": "ඔබගේම ප්ලගින තැනීමට <1>උපදෙස් කියවන්න</1>."
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Delivery' is translated as 'supply', unlike the other delivery labels.",
+   "was": "සැපයුම් කාලය",
+   "s": "බාරදීමේ වේලාව"
+  },
+  {
+   "id": "Webhooks:EnterTargetId",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks for a 'numeric ID' instead of a target ID.",
+   "was": "ඉලක්කම්ගත ID එක ඇතුළත් කරන්න",
+   "s": "ඉලක්ක ID එක ඇතුළත් කරන්න"
+  },
+  {
+   "id": "Webhooks:TargetId",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the participle 'targeted' instead of the noun 'target'.",
+   "was": "ඉලක්කගත ID",
+   "s": "ඉලක්ක ID"
+  },
+  {
+   "id": "Webhooks:FileDeleted",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The verb ending is misspelled with a short vowel.",
+   "was": "ගොනුව මකන ලදි",
+   "s": "ගොනුව මකන ලදී"
+  },
+  {
+   "id": "Webhooks:FileDownloaded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb is left in the attributive form, so the phrase is unfinished.",
+   "was": "ගොනුව බාගත කරන ලද",
+   "s": "ගොනුව බාගත කරන ලදී"
+  },
+  {
+   "id": "Webhooks:FolderCreated",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The verb ending is misspelled and the verb differs from the sibling 'File created'.",
+   "was": "ෆෝල්ඩරය සාදා ගන්නා ලදි",
+   "s": "ෆෝල්ඩරය නිර්මාණය කරන ලදී"
+  },
+  {
+   "id": "Webhooks:FolderDeleted",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The verb ending is misspelled with a short vowel.",
+   "was": "ෆෝල්ඩරය මකන ලදි",
+   "s": "ෆෝල්ඩරය මකන ලදී"
+  },
+  {
+   "id": "Webhooks:FolderDownloaded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb is left in the attributive form, so the phrase is unfinished.",
+   "was": "ෆෝල්ඩරය බාගත කරන ලද",
+   "s": "ෆෝල්ඩරය බාගත කරන ලදී"
+  },
+  {
+   "id": "Webhooks:FormFilledOut",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Says only 'completed'; the word 'form' is lost.",
+   "was": "සම්පූර්ණ කරන ලදී",
+   "s": "පෝරමය පුරවන ලදී"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The active verb makes the form the one that stopped something, unlike the sibling events.",
+   "was": "පෝරමය නැවැත්වීය",
+   "s": "පෝරමය නවත්වන ලදී"
+  },
+  {
+   "id": "Webhooks:From",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Uses the 'from a source' postposition for the start of a time range.",
+   "was": "වෙතින්",
+   "s": "සිට"
+  },
+  {
+   "id": "Webhooks:RequestHeaderCopied",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Header' is misspelled and clipboard is named differently.",
+   "was": "POST ඉල්ලීමේ ශ්‍රීර්ෂකය සාර්ථකව පිටපත් පුවරුවට පිටපත් කරන ලදී",
+   "s": "POST ඉල්ලීමේ ශීර්ෂකය සාර්ථකව පසුරු පුවරුවට පිටපත් කරන ලදී"
+  },
+  {
+   "id": "Webhooks:RequestPostHeader",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Header' is misspelled.",
+   "was": "POST ඉල්ලීමේ ශ්‍රීර්ෂකය",
+   "s": "POST ඉල්ලීමේ ශීර්ෂකය"
+  },
+  {
+   "id": "Webhooks:ResponseBodyCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Clipboard is transliterated, unlike most of the interface and the sibling message.",
+   "was": "POST ප්‍රතිචාරයේ අන්තර්ගතය සාර්ථකව ක්ලිප්බෝඩ් එකට පිටපත් කරන ලදී",
+   "s": "POST ප්‍රතිචාරයේ අන්තර්ගතය සාර්ථකව පසුරු පුවරුවට පිටපත් කරන ලදී"
+  },
+  {
+   "id": "Webhooks:ResponseHeaderCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Clipboard is transliterated, unlike most of the interface and the sibling message.",
+   "was": "POST ප්‍රතිචාරයේ ශීර්ෂකය සාර්ථකව ක්ලිප්බෝඩ් එකට පිටපත් කරන ලදී",
+   "s": "POST ප්‍රතිචාරයේ ශීර්ෂකය සාර්ථකව පසුරු පුවරුවට පිටපත් කරන ලදී"
+  },
+  {
+   "id": "Webhooks:ResponsePostHeader",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Header' is misspelled.",
+   "was": "POST ප්‍රතිචාරයේ ශ්‍රීර්ෂකය",
+   "s": "POST ප්‍රතිචාරයේ ශීර්ෂකය"
+  },
+  {
+   "id": "Webhooks:RoomUpdated",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The verb ending is misspelled with a short vowel and a period is added.",
+   "was": "කාමරය යාවත්කාලීන කරන ලදි.",
+   "s": "කාමරය යාවත්කාලීන කරන ලදී"
+  },
+  {
+   "id": "Webhooks:SecretKeyWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Integrations' uses the mathematical term for integrals.",
+   "was": "ඔබගේ රහස් යතුර සුරැකීමෙන් පසු නැවත ලබා ගැනීමට නොහැකිය. මෙම රහස් යතුර නැති වී හෝ අමතක වී ඇත්නම්, ඔබට එය නැවත සැකසීමට හැකිය. නමුත් මෙම රහස භාවිතා කරන සියලුම අනුකලන යාවත්කාල කිරීමට සිදු වනු ඇත.",
+   "s": "ඔබගේ රහස් යතුර සුරැකීමෙන් පසු එය නැවත ලබා ගත නොහැක. ඔබට මෙම රහස් යතුර නැති වී හෝ අමතක වී ඇත්නම්, එය යළි සැකසිය හැකි නමුත්, මෙම රහස භාවිතා කරන සියලු ඒකාබද්ධ කිරීම් යාවත්කාලීන කිරීමට සිදු වනු ඇත."
+  },
+  {
+   "id": "Webhooks:UserCreated",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'created by a user' instead of 'user created'.",
+   "was": "පරිශීලකයෙකු විසින් සාදන ලදී",
+   "s": "පරිශීලකයා නිර්මාණය කරන ලදී"
+  },
+  {
+   "id": "Webhooks:UserDeleted",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'deleted by the user' instead of 'user deleted'.",
+   "was": "පරිශීලකයා විසින් මකන ලදී",
+   "s": "පරිශීලකයා මකන ලදී"
+  },
+  {
+   "id": "Webhooks:UserInvited",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Invite' requires the dative case of 'user'.",
+   "was": "පරිශීලකයා ආරාධනා කර ඇත",
+   "s": "පරිශීලකයාට ආරාධනා කරන ලදී"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Only 'Webhooks guide' is left; 'read ... to learn more' is lost.",
+   "was": "Webhooks මාර්ගෝපදේශය",
+   "s": "තව දැන ගැනීමට Webhooks මාර්ගෝපදේශය කියවන්න."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older English text, with the calque 'on the side of any application'.",
+   "was": "{{organizationName}} {{productName}} හි විවිධ සිදුවීම් මත පදනම්ව ඔබ භාවිතා කරන ඕනෑම යෙදුමක හෝ වෙබ් අඩවියක පැත්තේ අභිරුචි ක්‍රියා සිදු කිරීමට webhooks භාවිතා කරන්න.\nමෙහිදී, ඔබට ඔබගේ සියලුම webhooks නිර්මාණය කර කළමනාකරණය කළ හැකිය, ඒවා වින්‍යාස කළ හැකිය, සහ සෑම webhook එකකම ඉතිහාසය පිරික්සීමෙන් ඒවායේ ක්‍රියාකාරිත්වය විගණනය කළ හැකිය.",
+   "s": "{{organizationName}} {{productName}} හි නිශ්චිත සිදුවීම් සිදු වන සෑම විටම වෙනත් යෙදුම් හෝ වෙබ් අඩවිවල අභිරුචි ක්‍රියා ක්‍රියාරම්භ කිරීමට webhooks භාවිතා කරන්න.\nඔබගේ webhooks මෙහි නිර්මාණය කර කළමනාකරණය කරන්න, අවශ්‍ය පරිදි ඒවා වින්‍යාස කරන්න, සහ එක් එක් webhook එකේ ක්‍රියාකාරිත්වය නිරීක්ෂණය කිරීමට ඉතිහාස ලොගය පරීක්ෂා කරන්න."
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Email' is lost: only the link is said to be invalid or expired.",
+   "was": "වලංගු නොවන හෝ ඉකුත් වූ සබැඳියකි",
+   "s": "වලංගු නොවන විද්‍යුත් තැපෑලක් හෝ කල් ඉකුත් වූ සබැඳියකි"
+  },
+  {
+   "id": "login/Errors:RecaptchaInvalid",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'wrong solution' without naming reCAPTCHA.",
+   "was": "වැරදි විසඳුමකි",
+   "s": "reCAPTCHA වලංගු නොවේ"
+  },
+  {
+   "id": "login/Errors:SsoAttributesNotFound",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Authentication' is translated as 'giving power', and 'attributes' differs from the SSO settings.",
+   "was": "බලය දීමට අසමත් විය (ප්‍රකාශන උපලක්‍ෂණ හමු නොවිණි)",
+   "s": "සත්‍යාපනය අසාර්ථක විය (ප්‍රකාශන ගුණාංග හමු නොවිණි)"
+  },
+  {
+   "id": "login/Errors:SsoAuthFailed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Authentication' is translated as 'giving power'.",
+   "was": "බලය දීමට අසමත් විය",
+   "s": "සත්‍යාපනය අසාර්ථක විය"
+  },
+  {
+   "id": "login/Errors:SsoSettingsCantCreateUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Authentication token' reads as 'reason for giving power' and 'user' is misspelled.",
+   "was": "මෙම බලය දීමේ නිමිත්ත මගින් පරිශ්‍රීලකයෙකු සෑදීමට නොහැකි විය",
+   "s": "මෙම සත්‍යාපන ටෝකනය සමඟ පරිශීලකයා නිර්මාණය කළ නොහැකි විය"
+  },
+  {
+   "id": "login/Errors:SsoSettingsEmptyToken",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Authentication token' reads as 'reason for giving power'.",
+   "was": "බලයදීමේ නිමිත්ත හමු නොවිණි",
+   "s": "සත්‍යාපන ටෝකනය හමු නොවිණි"
+  },
+  {
+   "id": "login/Errors:SsoSettingsNotValidToken",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Authentication token' reads as 'reason for giving power'.",
+   "was": "වැරදි බලයදීමේ නිමිත්තකි",
+   "s": "වලංගු නොවන සත්‍යාපන ටෝකනයකි"
+  }
+ ]
+}

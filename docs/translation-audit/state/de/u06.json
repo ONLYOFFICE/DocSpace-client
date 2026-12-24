@@ -1,0 +1,552 @@
+{
+ "lang": "de",
+ "unit": "u06",
+ "at": "2026-12-24T13:34:29.181Z",
+ "hashes": "f0780a545a1ceb8db9d046462b8f1af5f354c71c22733e64dd86dd0adf398bbc5d529d764935ef1db847b33310e8f411f7d4b3dad39a0f3c2fcd3c5fd125294811ed539d2e000762292e3d42ed2a1dafb4edab0d4449f25b00ea63abe5e533fe8a7d83a8908b35cd8e3c106502b769c0b8b7a69847b6f049a43938e04341c44638a16674112d6ead0e3ba822c5d5810e55a13f166bd2719c37ee7573af48c91a9bb4883586e028e2a2a8abc092aa9fc21d369ef66e4db14c5894176a4f34f9968db8cdf9c50f3e98bd2276eea3ba0c7f7ae2962426cd7344311779f05e3d9c6c48dc3deb5f4025c53682a9b9a2cd24082afd4b8b0c179bab1ef365e3766fbc563a1c3a303fd7bcc56fb49b11986820ccc3ec9f930cd0dfbfac7be2ae5bd3d814dca7b853e2747ac3da77d54ac63f43a9970bdc309a3c4eb4652c8f2e5853acdea9161e7393c4c2a431b10aa3b87370cbe576cca64b9b012f0fdd2ce7ab0fa04650a6467be6af8d91f4256da96b29e2ab74d035fc2e5d3ebc707ea37139e6d01dc91ff3853f41b67cb57a8b6abd1ecb9846bea589ffafd457990720e5e8c5bb8a316cad2c3bbc2c3ddd2afe825f6e481521bd40ea42f0cc4147478cdc7620a0c94d881d5d7c4a6966aa049bd5069422d0a154e5b4f91252d9a1919d249c3e1793fd3a485ca5eca9d9c0b6a140c9dec0cc9c2e19c4bc07c2e4cd8edf056fb9cf1568b06c261cfc46bce1e0fd427f312f40e8878f7e470d5abc4e8d94000482ae417e4d5647d94d3627c16e7d23a4f1c93342c9dcfc9b13b99f21ed785d09a4d46ee231d44479767f70bcf19a9b1580154ac43f0c521da2381e5a16ff711b54cad51bdad4b3e6e8100a82733abc6f1abd7b6d8d59e4441a8910c362793e153dc49e2f398f2f4f600359949840c3c092b1c001b0ab13d7e502c81f87aa79e69b834921219891e8f0f4b91b82128b8d3faf8070092e149e6669d0854e898645172ed7cf15df34267fa77ca17cdbcae088283f1fea879685230f99184235aed9e5fb654ffbc2c3a2db2a2c66682d34ba862a2ef392feb1f6c4a4e62e5339732a628fb82b81d5833319c2620bc7136a2e33d4985355bb55d988c75ac1cbaaf15328acc976d4fa04ade5196b4d57f6ef14dbfe64c213227054270b479fa564b1729b63f2622bef6748ab027d0dd3904f590fd6c8b7e041818cd8b37883080bea03326ade5fe02ae877d2f19b1eaef8abb1dbfb29456b8a1b574ff697c213de3ed84552e7f49a1f118fffb1cc8d445a2989c0b15a16b19a9aad9307804393edbce201585dc2c75f507a398b79b0083b58773f923ff7f9c1a7a782e9ea45d5efad04b18dcf5b57c6d552cb30b87e22432caa5efe75c4c082cee0d6ad7b995e5cd60f050d968ef3ca9770d154a026e022907737dd7dccd1e156c05cf6253257b98cc42141970435e729ec57100adeb73c88bfe1f2e9003881849574cd72b6efa450148437f49701afdb80ea56d138d5309dba0788efe896e18f844418f8f129446759590e959c2277876e25e2312bac384922f39d6990ffa0b7e9cea6252e322879b203ad9e7fa81daf4173add629b196a522b9ef933e9a7628c2e3a154377c8686d1d65d3f9f54969d3fc2e881a3f55f5b7ec1cfeba44fdf09abaf3bd89a0c2fa228c7c08f9adae7d7be9d85732dd672ddbe32405b6207eaf995ec67e33f153d996fb1d2953e2d1a6aab23cb90c46ee38b3a1e98c935254a61e779f5bff294a985cf808d9302db3770668eaa92705c38744121bedbb8243f7e29d28bee2a0f72887bc6202ed3a9ddbd48bd8eef4dbba3d798d8fb2ed9a85921e9ba82e72da7aafd73c08da692276e7d61679a83da5a83368119fa76b285745d974105df7ea1b9d38c4940ccfbf1f0d8ea21bbdec5001be30ee88baf5fbc5fec1831b9921698c6048b701844d8a6649959bde7213b3b46e442c60bc7413c778e24d535e916b343364f304a8c92639e9a698143f489a493be674280a89fd8b3e876e4b2e6378e836cb79748de0312124e08c887c58d7e5e17527f6628224793ea7c32f4542ca4ad3412877508ed2ada76bc888140b88c7567bb49f22970c2ebe47d67a20cb12f38ac00192f3b86eae44446799e86ad8734237b6f25c50f2f2bd3fb76894a6bb3189ac6f37b2d426d85d18170deea130740804da58d7f40c9c1a1dce3cfa07de04b040f11f6b2064344ea9d6591ae6c3eddf2eb56ffb6a846129c5e9e33dc6e8b8ed096f76a1f81898baf4135f9031ee40103ea89579b2c9deba26aca37c87f171e9e6f8dd6b801a33d63fa4ec5ae48cdb755d86ec356d1faf9d263a78a00479eb70e620f5da8d732262f0890e80cd807430e858370ad989d37571d9f54e4801daa769a71fee8de0c60ec8abd768af0b81c7b32c7e9a0539dde3b069bb25d7bfd0adc93fa3e8ee7a8aab7df3dc6c730df0de02810e59ec18686d4c4d0631fdb4a3cbca9c7535b821794e44542148c611cdb5d8352c84938bb80cc5709c3e07464d3e981b1d6ddcd582a77165cc2de411affa972b1a929dbbefff8",
+ "findings": [
+  {
+   "id": "OAuth:CodeVerifier",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Code verifier' is a PKCE protocol term (code_verifier); 'Code-Prüfer' reads as a person or tool that checks code.",
+   "was": "Code-Prüfer",
+   "s": "Code-Verifier"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "'Dokumentenbereich' is an outdated name; the product term is 'Arbeitsbereich', and users would look for a documents section.",
+   "was": "Wenn Sie diese Anwendung löschen, werden alle aktiven Zustimmungen und Autorisierungen widerrufen. Wenn ein Benutzer versucht, den Zustimmungsbildschirm für diese App zu öffnen, tritt ein Fehler im Dokumentenbereich auf und der Benutzer wird zur angegebenen Weiterleitungs-URL umgeleitet.",
+   "s": "Wenn Sie diese Anwendung löschen, werden alle aktiven Zustimmungen und Autorisierungen widerrufen. Wenn ein Benutzer versucht, den Zustimmungsbildschirm für diese App zu öffnen, tritt ein Fehler im Arbeitsbereich auf und der Benutzer wird zur angegebenen Weiterleitungs-URL umgeleitet."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "'Dokumentenbereich' is an outdated name for 'Arbeitsbereich', and the text switches from several applications to 'diese App'.",
+   "was": "Wenn Sie diese Anwendungen löschen, werden alle aktiven Zustimmungen und Autorisierungen widerrufen. Wenn ein Benutzer versucht, den Zustimmungsbildschirm für diese App zu öffnen, tritt ein Fehler im Dokumentenbereich auf und der Benutzer wird zur angegebenen Weiterleitungs-URL umgeleitet.",
+   "s": "Wenn Sie diese Anwendungen löschen, werden alle aktiven Zustimmungen und Autorisierungen widerrufen. Wenn ein Benutzer versucht, den Zustimmungsbildschirm für eine dieser Apps zu öffnen, tritt ein Fehler im Arbeitsbereich auf und der Benutzer wird zur angegebenen Weiterleitungs-URL umgeleitet."
+  },
+  {
+   "id": "OAuth:GenerateTokenScope",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Scoped apps' are apps with defined access scopes, not 'limited apps', and scope is 'Zugriffsbereich' in this section, not 'Umfang'.",
+   "was": "Bei begrenzten Apps hat das Token denselben Umfang wie die App.",
+   "s": "Bei Apps mit festgelegten Zugriffsbereichen hat das Token dieselben Zugriffsbereiche wie die App."
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows an older English text and is garbled: 'für den Zugriff auf die API für die Autorisierung und weitere Aktionen ... usw.'.",
+   "was": "Verwenden Sie OAuth 2.0 für den Zugriff auf die {{organizationName}} {{productName}} API für die Autorisierung und weitere Aktionen wie den Zugriff auf Dateien usw. Hier können Sie eine neue Anwendung registrieren, Ihre erstellten Anwendungen in der Liste verwalten, diese deaktivieren und aktivieren.",
+   "s": "Verwenden Sie OAuth 2.0, um den Zugriff auf die {{organizationName}} {{productName}} API zu autorisieren und Aktionen wie den Zugriff auf Dateien auszuführen. Registrieren Sie hier neue Anwendungen und verwalten, aktivieren oder deaktivieren Sie sie in der Liste."
+  },
+  {
+   "id": "Payments:NumberOfUsersAccordingToTariff",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition for 'according to' is missing, so the phrase is broken.",
+   "was": "Anzahl Administratoren Ihrem Tarifplan: {{currentValue}}/{{maxValue}}",
+   "s": "Anzahl der Administratoren gemäß Ihrem Tarifplan: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "PeopleTranslations:GuestsRemoved",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Gast(e)' is not a valid plural form; the plural is 'Gäste'.",
+   "was": "Gast(e) erfolgreich entfernt",
+   "s": "Gast/Gäste erfolgreich entfernt"
+  },
+  {
+   "id": "PeopleTranslations:StandardLogin",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Standardmäßige Anmeldung' means signing in by default; the login type is 'Standardanmeldung'.",
+   "was": "Standardmäßige Anmeldung",
+   "s": "Standardanmeldung"
+  },
+  {
+   "id": "PeopleTranslations:SuccessChangeUserStatus",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong passive auxiliary: 'war geändert' instead of 'wurde geändert'.",
+   "was": "Der Benutzerstatus war erfolgreich geändert",
+   "s": "Der Benutzerstatus wurde erfolgreich geändert"
+  },
+  {
+   "id": "Profile:ErrorAccountAlreadyUse",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The error is turned into a noun phrase with a relative clause instead of a statement.",
+   "was": "Verknüpftes Konto, das bereits von einem anderen Benutzer verwendet wird",
+   "s": "Das verknüpfte Konto wird bereits von einem anderen Benutzer verwendet"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnect",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The messenger is called 'Telegram'; 'Telegramm' is a telegram message.",
+   "was": "Telegramm trennen",
+   "s": "Telegram trennen"
+  },
+  {
+   "id": "SMTPSettings:EnterLogin",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing in a full sentence; other placeholders use the '... eingeben' form.",
+   "was": "Geben Sie Login ein",
+   "s": "Login eingeben"
+  },
+  {
+   "id": "SMTPSettings:EnterPort",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing in a full sentence; other placeholders use the '... eingeben' form.",
+   "was": "Geben Sie Port ein",
+   "s": "Port eingeben"
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialog",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case after 'an' (dative instead of accusative, article missing), and the invitation is sent, not just a link.",
+   "was": "Der Einladungslink wird erneut an ausgewählten Benutzern mit dem Status 'Ausstehend' gesendet.",
+   "s": "Die Einladung wird erneut an die ausgewählten Benutzer mit dem Status \"Ausstehend\" gesendet."
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialogMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'Einladung' is missing, and 'bekommen sie den Status' is clumsy.",
+   "was": "Nachdem Benutzer Einladung annehmen, bekommen sie den Status \"Aktiv\".",
+   "s": "Nachdem die Benutzer die Einladung angenommen haben, wird ihr Status in \"Aktiv\" geändert."
+  },
+  {
+   "id": "Settings:AddTrustedDomain",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Trusted' is 'vertrauenswürdig'; 'sicher' means secure, and the description of this setting already says 'vertrauenswürdig'.",
+   "was": "Sichere Domain hinzufügen",
+   "s": "Vertrauenswürdige Domain hinzufügen"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'in all editors of the product and the organization', while the switch covers the product itself and the editors; 'Wenn deaktiviert' is also not a proper clause.",
+   "was": "Schalten Sie KI-Agenten und Tools in allen Editoren von {{productName}} und {{organizationName}} ein oder aus. Wenn deaktiviert, wird der Abschnitt {{aiSettings}} ausgeblendet, KI-Agenten stehen allen Benutzern nicht mehr zur Verfügung und kostenpflichtige {{organizationName}} {{aiServices}} können nicht mehr aufgerufen werden. Ihr Interaktionsverlauf wird sicher aufbewahrt und vollständig wiederhergestellt, wenn Sie {{aiServices}} wieder aktivieren.",
+   "s": "Schalten Sie KI-Agenten und Tools in {{productName}} und den {{organizationName}}-Editoren ein oder aus. Bei Deaktivierung wird der Abschnitt {{aiSettings}} ausgeblendet, KI-Agenten stehen allen Benutzern nicht mehr zur Verfügung und kostenpflichtige {{organizationName}} {{aiServices}} können nicht mehr aufgerufen werden. Ihr Interaktionsverlauf wird sicher aufbewahrt und vollständig wiederhergestellt, wenn Sie {{aiServices}} wieder aktivieren."
+  },
+  {
+   "id": "Settings:AppliesToDocuments",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the section name 'Dateien', so 'aus dem Dateien' is ungrammatical.",
+   "was": "{{myDocuments}} (Einschließlich freigegebener Ordner/Dateien aus dem {{myDocuments}})",
+   "s": "{{myDocuments}} (Einschließlich freigegebener Ordner/Dateien aus {{myDocuments}})"
+  },
+  {
+   "id": "Settings:BlankSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Arbeitsblatt' is one sheet inside a file; the document type is named 'Tabellenkalkulation' in the interface.",
+   "was": "Leeres Arbeitsblatt",
+   "s": "Leere Tabellenkalkulation"
+  },
+  {
+   "id": "Settings:DeletePortalInfo",
+   "type": "missing_tag",
+   "sev": "minor",
+   "d": "The link tag also wraps the verb 'überprüfen', and 'billing' is 'Abrechnung' in the interface.",
+   "was": "Bevor Sie den Arbeitsbereich löschen, vergewissern Sie sich bitte, dass die automatische Rechnungsstellung ausgeschaltet ist. Sie können den Status der automatischen Rechnungsstellung in <1>Ihrem Stripe-Kundenportal überprüfen</1>.",
+   "s": "Bevor Sie den Arbeitsbereich löschen, vergewissern Sie sich bitte, dass die automatische Abrechnung ausgeschaltet ist. Sie können den Status der automatischen Abrechnung in <1>Ihrem Stripe-Kundenportal</1> überprüfen."
+  },
+  {
+   "id": "Settings:DisableAiServices",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the infinitive must follow the object.",
+   "was": "Deaktivieren {{aiServices}}",
+   "s": "{{aiServices}} deaktivieren"
+  },
+  {
+   "id": "Settings:DocsConnectPromoTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'No Document Server needed for the installation?', while the question addresses users who have no Document Server of their own.",
+   "was": "Kein Document Server zur Installation nötig?",
+   "s": "Kein eigener Document Server vorhanden?"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlApi",
+   "type": "style",
+   "sev": "minor",
+   "d": "A field label starts with a lowercase article, unlike the sibling labels.",
+   "was": "die Adresse des Dokumentenbearbeitungsservices",
+   "s": "Adresse des Dokumentenbearbeitungsservices"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'von Arbeitsbereich' lacks the article, and the service is spelled 'Dokumentenservice' in the section title.",
+   "was": "Adresse des Dokumenten-Services für interne Anfragen von Arbeitsbereich",
+   "s": "Adresse des Dokumentenservices für interne Anfragen vom Arbeitsbereich"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlPortal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is spelled 'Dokumentenservice' in the section title, not 'Dokumenten-Service'.",
+   "was": "Adresse des Arbeitsbereichs für interne Anfragen des Dokumenten-Services",
+   "s": "Adresse des Arbeitsbereichs für interne Anfragen des Dokumentenservices"
+  },
+  {
+   "id": "Settings:DownloadLog",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The message that refers to this button calls the file 'Protokoll', not 'Log'.",
+   "was": "Log herunterladen",
+   "s": "Protokoll herunterladen"
+  },
+  {
+   "id": "Settings:DuplicateNoun",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The column header is a noun marking duplicate users, but the translation is the verb 'to duplicate'.",
+   "was": "Duplizieren",
+   "s": "Duplikat"
+  },
+  {
+   "id": "Settings:LanguageAndTimeZoneSettingsNavDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Sprache- und Zeitzoneneinstellungen ist' has a wrong compound form and a singular verb with a plural subject.",
+   "was": "Sprache- und Zeitzoneneinstellungen ist eine Möglichkeit, die Sprache des gesamten Arbeitsbereichs für alle Benutzer des Arbeitsbereichs zu ändern und die Zeitzone so zu konfigurieren, dass alle Ereignisse des Arbeitsbereichs mit dem richtigen Datum und der richtigen Zeit angezeigt werden.",
+   "s": "Mit den Sprach- und Zeitzoneneinstellungen können Sie die Sprache des gesamten Arbeitsbereichs für alle Benutzer ändern und die Zeitzone so konfigurieren, dass alle Ereignisse des Arbeitsbereichs mit dem richtigen Datum und der richtigen Uhrzeit angezeigt werden."
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Two nouns are placed side by side without a connection, and the limit is called 'Lizenzlimit' in the description of this counter.",
+   "was": "Lizenzbeschränkung Administratoren:",
+   "s": "Lizenzlimit für Administratoren:"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing in 'in Arbeitsbereich'.",
+   "was": "Der Lizenzlimitzähler besteht aus: bereits vorhandenen Konten in Arbeitsbereich und neuen Benutzern, die Sie importieren möchten. Wenn Sie Benutzer importieren, die bereits über ein Arbeitsbereichskonto verfügen, werden diese im Zähler nicht erneut gezählt. Mit Ihrer {{organizationName}} {{productName}}-Lizenz können Sie maximal {{maxLimit}} Benutzer haben.",
+   "s": "Der Lizenzlimitzähler besteht aus: bereits vorhandenen Konten im Arbeitsbereich und neuen Benutzern, die Sie importieren möchten. Wenn Sie Benutzer importieren, die bereits über ein Arbeitsbereichskonto verfügen, werden diese im Zähler nicht erneut gezählt. Mit Ihrer {{organizationName}} {{productName}}-Lizenz können Sie maximal {{maxLimit}} Benutzer haben."
+  },
+  {
+   "id": "Settings:Lifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Lebenszeit' is the lifetime of a living being; the setting is titled 'Lebensdauer der Sitzung'.",
+   "was": "Lebenszeit (min)",
+   "s": "Lebensdauer (Min.)"
+  },
+  {
+   "id": "Settings:PortalRenamingModalText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The comma before the infinitive clause is missing, and 'fortsetzen' needs an object; the verb here is 'fortfahren'.",
+   "was": "Sie sind im Begriff Ihren Arbeitsbereich umzubenennen. Sind Sie sicher, dass Sie fortsetzen wollen?",
+   "s": "Sie sind im Begriff, Ihren Arbeitsbereich umzubenennen. Sind Sie sicher, dass Sie fortfahren möchten?"
+  },
+  {
+   "id": "Settings:SessionLifetimeMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is titled 'Lebensdauer der Sitzung', not 'Sitzungsdauer', and 'erlaubt es, die Zeit festzulegen, bevor' is a calque.",
+   "was": "Sitzungsdauer erlaubt es, die Zeit (in Minuten) festzulegen, bevor die Benutzer des Arbeitsbereichs ihre Zugangsdaten erneut eingeben müssen, um auf den Arbeitsbereich zugreifen zu können.",
+   "s": "Mit der Lebensdauer der Sitzung können Sie die Zeit (in Minuten) festlegen, nach der die Benutzer des Arbeitsbereichs ihre Zugangsdaten erneut eingeben müssen, um auf den Arbeitsbereich zugreifen zu können."
+  },
+  {
+   "id": "Settings:StorageQuotaWarningDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The storage quota is called 'Speicherkontingent' in the settings, not 'Speicherlimit'.",
+   "was": "Das Speicherlimit ist für diesen Arbeitsbereich aktiviert: {{quotaLimits}}. Einschränkungen können beim Datenimport auftreten.",
+   "s": "Für diesen Arbeitsbereich ist ein Speicherkontingent aktiviert: {{quotaLimits}}. Beim Datenimport können Einschränkungen auftreten."
+  },
+  {
+   "id": "Settings:SuccessfullySaveGreetingSettingsMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is called 'Willkommensseite' everywhere else, not 'Begrüßungsseite'.",
+   "was": "Die Einstellungen der Begrüßungsseite wurden erfolgreich gespeichert",
+   "s": "Die Einstellungen der Willkommensseite wurden erfolgreich gespeichert"
+  },
+  {
+   "id": "Settings:Top5Users",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The compound needs hyphens: 'Top-5-Benutzer'.",
+   "was": "Top 5 Benutzer nach Speichernutzung:",
+   "s": "Top-5-Benutzer nach Speichernutzung:"
+  },
+  {
+   "id": "Settings:Top5rooms",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The compound needs hyphens: 'Top-5-Räume'.",
+   "was": "Top 5 Räume nach Speichernutzung:",
+   "s": "Top-5-Räume nach Speichernutzung:"
+  },
+  {
+   "id": "Settings:TrustedMail",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Trusted' is 'vertrauenswürdig', as in the description of this setting; 'sicher' means secure.",
+   "was": "Sichere Mail-Domains",
+   "s": "Vertrauenswürdige E-Mail-Domains"
+  },
+  {
+   "id": "Settings:UnsupportedFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup file is 'Sicherungsdatei' in the import wizard, not 'Backup-Datei'.",
+   "was": "Einige der Backup-Dateien werden nicht unterstützt. Klicken Sie auf „Nicht unterstützte Dateien prüfen“, um die Liste der nicht unterstützten Elemente herunterzuladen.",
+   "s": "Einige der Sicherungsdateien werden nicht unterstützt. Klicken Sie auf „Nicht unterstützte Dateien prüfen“, um die Liste der nicht unterstützten Elemente herunterzuladen."
+  },
+  {
+   "id": "Settings:UseSpecialChar",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The German term is 'Sonderzeichen', as in the password requirements hint; 'spezielle Zeichen' is a calque.",
+   "was": "Spezielle Zeichen verwenden",
+   "s": "Sonderzeichen verwenden"
+  },
+  {
+   "id": "Settings:WantToContinueQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The storage quota is called 'Speicherkontingent' in the settings, not 'Speicherlimit'.",
+   "was": "Möchten Sie fortfahren oder das Benutzer-Speicherlimit ändern?",
+   "s": "Möchten Sie fortfahren oder das Speicherkontingent für Benutzer ändern?"
+  },
+  {
+   "id": "SingleSignOn:AdvancedSettingsTooltip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says that the automatic redirect to the SSO service is hidden too, while the option turns the redirect on.",
+   "was": "Standard-Authentifizierungsseite und automatische Weiterleitung zum SSO-Dienst ausblenden.",
+   "s": "Standard-Authentifizierungsseite ausblenden und automatisch zum SSO-Dienst weiterleiten."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "There is no 'Konten' section; it is called 'Kontakte' in the interface, and the guillemets are not used elsewhere.",
+   "was": "Die Entsprechung der Single-Sign-On-Attribute zu den Einträgen des Bereichs «Konten».",
+   "s": "Die Entsprechung der Single-Sign-On-Attribute zu den Einträgen des Bereichs \"Kontakte\"."
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Unconnected nouns in English word order; German needs the genitive and hyphenated compounds, as in the sibling labels.",
+   "was": "Dienstanbieter Assertion Consumer URL (unterstützt POST und Redirect-Bindung)",
+   "s": "Assertion-Consumer-URL des Dienstanbieters (unterstützt POST- und Redirect-Bindung)"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "SAML assertions are called 'Assertions' in the checkbox of the same page; 'Zusicherungen' means promises.",
+   "was": "Die URL-Adresse des Dienstanbieters, an der er Zusicherungen vom Identitätsanbieter empfängt und verarbeitet",
+   "s": "Die URL-Adresse des Dienstanbieters, an der er Assertions vom Identitätsanbieter empfängt und verarbeitet"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Unconnected nouns in English word order; German needs the genitive and hyphenated compounds, as in the sibling labels.",
+   "was": "Dienstanbieter Single Logout URL (unterstützt POST und Redirect-Bindung):",
+   "s": "Single-Logout-URL des Dienstanbieters (unterstützt POST- und Redirect-Bindung):"
+  },
+  {
+   "id": "SingleSignOn:Signing",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Digital signing of data is 'Signierung', as in the neighbouring option 'Signierung und Verschlüsselung'; 'Unterzeichnung' is signing a contract.",
+   "was": "Unterzeichnung",
+   "s": "Signierung"
+  },
+  {
+   "id": "SingleSignOn:idpSigningAlgorithm",
+   "type": "terminology",
+   "sev": "major",
+   "d": "A digital signature is 'Signatur'; 'Unterschrift' is a handwritten one.",
+   "was": "Standardmäßiger Algorithmus zur Überprüfung der Unterschrift",
+   "s": "Standardmäßiger Algorithmus zur Überprüfung der Signatur"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "These are authentication requests, not authorization requests, and digital signing is 'signieren'.",
+   "was": "Autorisierungsanfragen unterschreiben",
+   "s": "Authentifizierungsanfragen signieren"
+  },
+  {
+   "id": "SingleSignOn:spSignExitRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling labels say 'signieren' and 'Logout-Anfragen', not 'unterschreiben' and 'Logout-Anforderungen'.",
+   "was": "Logout-Anforderungen unterschreiben",
+   "s": "Logout-Anfragen signieren"
+  },
+  {
+   "id": "SingleSignOn:spSigningAlgorithm",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The cryptographic term is 'Signaturalgorithmus'; 'Unterzeichnung' is signing a contract.",
+   "was": "Unterzeichnungsalgorithmus",
+   "s": "Signaturalgorithmus"
+  },
+  {
+   "id": "Translations:FolderTitleDocuSign",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, as in 'Dropbox-Verzeichnis'.",
+   "was": "DocuSign Konto",
+   "s": "DocuSign-Konto"
+  },
+  {
+   "id": "Translations:FolderTitleWebDav",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, as in 'Dropbox-Verzeichnis'.",
+   "was": "WebDAV Verzeichnis",
+   "s": "WebDAV-Verzeichnis"
+  },
+  {
+   "id": "Translations:FolderTitleYandex",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, as in 'Dropbox-Verzeichnis'.",
+   "was": "Yandex Verzeichnis",
+   "s": "Yandex-Verzeichnis"
+  },
+  {
+   "id": "Translations:FolderTitlekDrive",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, as in 'Dropbox-Verzeichnis'.",
+   "was": "kDrive Verzeichnis",
+   "s": "kDrive-Verzeichnis"
+  },
+  {
+   "id": "Webhooks:Delivery",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lieferung' is a delivery of goods; webhook delivery is 'Zustellung', as in 'Webhook erneut zugestellt'.",
+   "was": "Lieferung",
+   "s": "Zustellung"
+  },
+  {
+   "id": "Webhooks:DeliveryDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lieferung' is a delivery of goods; webhook delivery is 'Zustellung'.",
+   "was": "Datum der Lieferung",
+   "s": "Zustellungsdatum"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lieferzeit' is the lead time of ordered goods; here it is the time when the webhook was delivered.",
+   "was": "Lieferzeit",
+   "s": "Zustellungszeit"
+  },
+  {
+   "id": "Webhooks:EventID",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Left in English, while the neighbouring labels say 'Ereigniszeit' and 'Ereignistyp'.",
+   "was": "Event ID",
+   "s": "Ereignis-ID"
+  },
+  {
+   "id": "Webhooks:SelectDeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lieferzeit' is the lead time of ordered goods; here it is the time when the webhook was delivered.",
+   "was": "Lieferzeit auswählen",
+   "s": "Zustellungszeit auswählen"
+  },
+  {
+   "id": "Webhooks:ViewRawPayload",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong adjective ending: the feminine singular accusative is 'rohe Nutzlast'.",
+   "was": "Rohen Nutzlast anzeigen",
+   "s": "Rohe Nutzlast anzeigen"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The call to read the guide to learn more is reduced to a bare title.",
+   "was": "Anleitung für Webhooks",
+   "s": "Lesen Sie die Webhooks-Anleitung, um mehr zu erfahren."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows the older English text: 'auf der Seite jeder ... Anwendung' is a calque, 'Events' is left in English, and tracking performance is described as searching the history.",
+   "was": "Verwenden Sie Webhooks, um benutzerdefinierte Aktionen auf der Seite jeder von Ihnen verwendeten Anwendung oder Website basierend auf verschiedenen Events in {{organizationName}} {{productName}} durchzuführen.\nHier können Sie alle Ihre Webhooks erstellen und verwalten, diese konfigurieren und den Verlauf jedes Webhooks durchsuchen, um seine Leistung zu überprüfen.",
+   "s": "Verwenden Sie Webhooks, um benutzerdefinierte Aktionen in anderen Apps oder auf Websites auszulösen, sobald bestimmte Ereignisse in {{organizationName}} {{productName}} eintreten.\nErstellen und verwalten Sie hier Ihre Webhooks, konfigurieren Sie sie nach Bedarf und prüfen Sie im Verlauf, wie jeder einzelne funktioniert."
+  },
+  {
+   "id": "Wizard:License",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text is followed by the link 'Lizenzvereinbarung', so the user reads the broken phrase 'Akzeptieren Lizenzvereinbarung'; 'the terms of' is lost.",
+   "was": "Akzeptieren",
+   "s": "Ich akzeptiere die Bedingungen der "
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Fremdes Konto' means somebody else's account; the meaning is a linked third-party account.",
+   "was": "Kein angeschlossenes fremdes Konto gefunden. Schließen Sie zuerst Ihr Konto eines sozialen Netzwerks auf Ihrer Profilseite an.",
+   "s": "Es wurde kein verknüpftes Drittanbieterkonto gefunden. Verbinden Sie zuerst Ihr Konto eines sozialen Netzwerks auf der Seite zur Profilbearbeitung."
+  },
+  {
+   "id": "login/Errors:SsoAttributesNotFound",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The reason in brackets is lost, so the message is identical to the general authentication error.",
+   "was": "Authentifizierung fehlgeschlagen",
+   "s": "Authentifizierung fehlgeschlagen (Assertion-Attribute nicht gefunden)"
+  },
+  {
+   "id": "login/Errors:SsoSettingsCantCreateUser",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The word order makes it 'the user who has this token', and the tense suggests a permanent inability instead of a failed attempt.",
+   "was": "Der Benutzer mit diesem Authentifizierungstoken kann nicht erstellt werden",
+   "s": "Der Benutzer konnte mit diesem Authentifizierungstoken nicht erstellt werden"
+  },
+  {
+   "id": "login/Errors:SsoSettingsEmptyToken",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'kann nicht gefunden sein' is ungrammatical.",
+   "was": "Das Authentifizierungstoken kann nicht gefunden sein",
+   "s": "Das Authentifizierungstoken konnte nicht gefunden werden"
+  }
+ ]
+}

@@ -1,0 +1,1256 @@
+{
+ "lang": "bg",
+ "unit": "u05",
+ "at": "2026-12-24T15:26:04.933Z",
+ "hashes": "0de27b62e24f19780894a09229e96ba4bba78e8731dbc400b68b79568fb6e2097eeb257d500dbbe59b39149fa88eb6b1c44fadfaf97b77985a5ef06d7e26aa6474a10003310dd80fe3e69ac672d51f7aacae3c355a6ad3f6e61a5f56b94cb697a6e2a04c253e3f736906f831c7f213a46441af1cbd61beb8250d5f06c4a4f244c84258e110ff1ae836bf01df0c5fcef2028389faf4c448869da2957f93357df0481d71dc302884f58fa10acc8425ec378b65e36d9e08d4cf8d9922c4680ec6e33787a09b717dad099c08980fc7689be8d1790db52b55458b7f8647cfd9a90ee2dfa4743aaa8f4356d8581a17892e0b1cd08c9dbca8af4fb096bacafb2e30acd4ad8b5d4698f9647ac56887e9633efced8ab29641019673d36303e641fd2b31c0b9225bf3cd6206bfd123984b89e7e73033dc725915935840f8144308df920bb1284c5ae443a0e82e6d83f9ec9dd381383e637394af14debbeffa48e51724ff07aa0890e29e676098dd89fc038f9567ad10e7c50c2cfd32f730e8ee5c918503e62622961ad2e682d492b13c0c856f10bbcb2414870912a78b46485ebd0c329dd60ecd39e0ea978fd3b1b35eb43038313819c1cd928fd63f0071864f23512189d32dff17db3095a9a7196a9e578ae2c3424de4f630d28d5a847029db715fcc1cfc5c03d9ab49375c10545a3ee1256d21b2ed4ab1eb3ff82a1e298d469ab868827a477cf90a51d0de8e8735d6a0e391c254c3d4897ba91aeb6b58ebf21bf4080dba07ceab0385bbb4b990198305f6e8f11fffa1c8d94aa788208baf1bf4efc03b0e88a4380f2c586763f171ea081e18c52e07082e046daf676303ac1cce89c7b4364f97921eab48af801a473d2731c3bf94aa065c660fe48ebb6332fbced97cc1576fe6429b92094a99f78f7f2f2cfb4ef1a4c172f54767469ce1791a47f473e8ec4ac0d7dedaed0c472c8bf2831520458ad37e1ccea7c5cf887a2ed6d4e7c20e34386d50298b857f0dd818d0e71a2833637978cf9844b42ec6e1c6d3b45e39df62805be54342ae96f4dc189038d8b409af818f8ea98654c2f21d67b16ae6397c924755099ff9c82581474ca3a6bfd4aeeed5756375a87b3230b7707b408bd9c8e3eab8f60a30976966b333b9597e7d7d830ac03dfb2dd3d11a31a2f3a2aca5270de29d7c827a05996348cff4571a217de7ed7f501c938c3289a5bdc43afd532239819299e7ac7644a22b51efbfbc85df0cf46d29d45e15bbd6351f4ce8867e20af3db8ac0d181d3726f380c495c34fb5b58830284ede4fdde4a0cc6eda2c906027d29047a9da3ae9fbccaa01f2ffda8f88638ff8abb3fe92fec3e159aa9c0fba44cd6facd08d1e8805ccb1a0018dd85d4d90f2cf417843ed613275caf18e166618ef0ff16d158f56145c6953cdb1df5b88f3f3158ec2af9fe92727145fa188c95376aa9404525d2b01799c2a37baf149ea25b244debb1ca38abbe4a2e7ee2ef91ec2f20a6567c7902ab07bbdf41ff2f3c412eee56537e5ecea8b57ffdbaa8d357f475cad9ced9dab6fb5a0814476c428f43e7c868fb6403e73b5aa7b905441c22abeea7014376aa39cc5ec75422dcb2e058e5b2b861ace0f613bfcc14a92151e5d70c5bff9b01ff4e86817c91ef9654881778b97f06dba1ca123c2112a407bea29f088d3060032a61601d7abc342d3386c5e7a9a1c82d77c29937ce0a080962d8574e82ad3421ba1b0b49f6912cb1663edad87e3de19fe2b0ca88409672117c9fdc091965283af8d96d47a3f23b8ee38c46eb3e7b153791fa9797be46d5ad3cc9b81620dc33c48fb1e09af722d79e0182d19837b6b6e723042424b20533cfd4c0ce7ebf7041312d6c836006ec698f15add81579d45298a7bf112ca8e0ad51de0682f8d399d3e4cc8ea2507d446d9e2fa4e14bf91f2584bfce40d1d65cbac0906ebcf2c58ac77cdf8077301a3eb2049b176f8c6b84089268957d0ebf52b2e59ce60be729abea8542c667dcbddc14d6a910e52486be2a409debc86ff669697fd855da8c574d6ab5e1b716bd5181f946c4ce02f2ddf8ce34e075d77114c91dd435b11c06c3eec4c8a2f710698c9744895970d784e84647bb70944e4c8cd7c6ec86ed71638623d298bfece2ba81c46ca70060ee9b8dd7c1f838c0d28f4a060ad2452efbbb15b80df990b3d89843c4bfb1c7dee0f8f3d5731c5b35808773a091fd67502a67f280c09adb5d2cc315df31599b7d5530edd14e7bd407f50edcb0e1430d9a5e062364694d0b313d3d85cf04474138cb4aa33433a1f250b717292660ce25308b1021a5aa90dbfc391b82398de4efec44b6844adbde8766ff867b462a0391e3be9aea8e7bf50a68dd1cdfae06366e822abd567468dbc5f894297022e3ae86f808bcc77cbe6f0dbabd93c32d930e616b215e96d8f0263a7a3a2bbd3d05261da861b9296dae6b47ae37c819a0984b13dc35000ff76b4ab846d66f04cf58f984fcb303001ef151c7eedf3c841409db555caae098d1fd934ae2eb638354e6bfdb1c6ff34ce04aa8a91d8425895b1ad6b1b5c142dacb2f2c10176d528cb74e6fc34bad217e6a74505a57cb65cf338432ccbc3e01c571e6a16",
+ "findings": [
+  {
+   "id": "DocsConnect:ViewerUsage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Viewer is called 'зрител' in the interface, while 'читатели' means readers.",
+   "was": "Използване на читатели",
+   "s": "Използване от зрители"
+  },
+  {
+   "id": "Editor:DocumentConverted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The present tense says the conversion is still running, and the document itself becomes the one that allows editing.",
+   "was": "Документът се преобразува в {{title}}, за да позволи редактирането му",
+   "s": "Документът е преобразуван в {{title}}, за да може да бъде редактиран"
+  },
+  {
+   "id": "Editor:FileLocation",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The verb 'Open' is lost on a button, and the first letter is a Latin M.",
+   "was": "Mестоположението на файла",
+   "s": "Отвори местоположението на файла"
+  },
+  {
+   "id": "Editor:ImageFileType",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Снимки' means photos; the image file type is 'изображения' elsewhere.",
+   "was": "снимки",
+   "s": "изображения"
+  },
+  {
+   "id": "EmptyView:CollaborationRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The room type is called 'Стая за сътрудничество' in the interface, not 'Стая за колаборации'.",
+   "was": "Добре дошли в Стаята за колаборации",
+   "s": "Добре дошли в Стаята за сътрудничество"
+  },
+  {
+   "id": "EmptyView:CreateNewFileTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative among sibling options of the same screen that all use 'Създайте'.",
+   "was": "Създай нов файл",
+   "s": "Създайте нов файл"
+  },
+  {
+   "id": "EmptyView:EmptyGroupAddedUserOptionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Глава' is a body part or a chapter; the head of a group is 'ръководител' elsewhere.",
+   "was": "Добавете членове на групата и задайте главата",
+   "s": "Добавете членове на групата и задайте ръководител"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The section is called 'Стаи', not 'Стая'.",
+   "was": "Можете да създадете шаблон от стая в раздел Стая",
+   "s": "Можете да създадете шаблон от стая в раздел Стаи"
+  },
+  {
+   "id": "EmptyView:PublicRoomEmptyTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Public room type is 'Публична стая', not 'Обществена стая'.",
+   "was": "Добре дошли в Обществената стая",
+   "s": "Добре дошли в Публичната стая"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'access to external links' instead of access through an external link.",
+   "was": "Активирайте достъп до външни връзки за други потребители.",
+   "s": "Активирайте достъп чрез външен линк за други потребители."
+  },
+  {
+   "id": "Files:AddUsersOrGroupsTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Common nouns are capitalised in the middle of the title, which is wrong in Bulgarian.",
+   "was": "Добави Потребители или Групи",
+   "s": "Добави потребители или групи"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the final files will be deleted' instead of 'after that, files will be deleted'.",
+   "was": "Крайните файлове ще бъдат окончателно изтрити.",
+   "s": "След това файловете ще бъдат окончателно изтрити."
+  },
+  {
+   "id": "Files:ClientSearchDecryptingNames",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Decryption is 'декриптиране' in the other messages.",
+   "was": "Дешифриране на имената на файловете… {{decrypted}}/{{total}}",
+   "s": "Декриптиране на имената на файловете… {{decrypted}}/{{total}}"
+  },
+  {
+   "id": "Files:CreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The button 'Create new link' says 'Copy password'.",
+   "was": "Копирай парола",
+   "s": "Създай нов линк"
+  },
+  {
+   "id": "Files:DeleteSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring link messages say 'линк', but this one says 'връзка'.",
+   "was": "Предишната връзка ще стане недостъпна. Ще бъде създадена нова споделена връзка.",
+   "s": "Предишният линк ще стане недостъпен. Ще бъде създаден нов споделен линк."
+  },
+  {
+   "id": "Files:DeletingVersion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'version of deletion' instead of 'deleting version'.",
+   "was": "Версия на изтриване",
+   "s": "Изтриване на версия"
+  },
+  {
+   "id": "Files:ErrorCopyItem",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copying is translated as 'processing'.",
+   "was": "Грешка при обработка на <2>{{title}}</2> в <1>{{folderName}}</1>",
+   "s": "Грешка при копиране на <2>{{title}}</2> в <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorCopyItems",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copying is translated as 'processing'.",
+   "was": "Грешка при обработка на <2>{{qty}} елемента</2> в <1>{{folderName}}</1>",
+   "s": "Грешка при копиране на <2>{{qty}} елемента</2> в <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ExitWithoutSaving",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The mandatory comma before 'без да' is missing.",
+   "was": "Излизате без да запазите?",
+   "s": "Излизате, без да запазите?"
+  },
+  {
+   "id": "Files:ExitWithoutSavingDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The mandatory comma before 'без да' is missing.",
+   "was": "Направихте промени в индекса. Ако продължите без да запазите, тези промени няма да бъдат приложени.",
+   "s": "Направихте промени в индекса. Ако продължите, без да запазите, тези промени няма да бъдат приложени."
+  },
+  {
+   "id": "Files:ExportRoomIndex",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition 'на' is missing after the verbal noun.",
+   "was": "Експортиране индекс на стая",
+   "s": "Експортиране на индекса на стаята"
+  },
+  {
+   "id": "Files:ExportRoomIndexAlreadyInProgressError",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Speaks of the index of several rooms, while the index of one room is exported.",
+   "was": "Експортирането на индекса на стаите вече е в ход. Моля, изчакайте, докато текущото експортиране приключи, за да започнете новото.",
+   "s": "Експортирането на индекса на стаята вече е в ход. Моля, изчакайте, докато текущото експортиране приключи, преди да започнете ново."
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as an unfinished clause 'After the files are moved to...' instead of 'After that, files will be moved to...'.",
+   "was": "След като файловете бъдат преместени в {{sectionName}}.",
+   "s": "След това файловете ще бъдат преместени в {{sectionName}}."
+  },
+  {
+   "id": "Files:FinalizeVersion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The action reads as the noun phrase 'finalizing version'.",
+   "was": "Финализираща версия",
+   "s": "Финализирай версията"
+  },
+  {
+   "id": "Files:LifetimeDialogDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Обратното броене на целия живот' means 'countdown of the whole life'; file lifetime is 'продължителност на живота' elsewhere.",
+   "was": "Обратното броене на целия живот започва от датата на създаване на файла. Някои файлове в тази стая надвишават предложения живот и ще бъдат изтрити, след като активирате настройката.",
+   "s": "Обратното броене на продължителността на живота започва от датата на създаване на файла. Някои файлове в тази стая надвишават предложената продължителност на живота и ще бъдат изтрити, след като активирате настройката."
+  },
+  {
+   "id": "Files:LifetimeDialogDescriptionHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "File lifetime is 'продължителност на живота' in the room settings, and 'надвишен живот' reads unnaturally.",
+   "was": "По-старите файлове с надвишен живот ще бъдат изтрити",
+   "s": "По-старите файлове с надвишена продължителност на живота ще бъдат изтрити"
+  },
+  {
+   "id": "Files:MarkAsRevision",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'mark for revision' instead of 'mark as revision'.",
+   "was": "Маркирай за ревизия",
+   "s": "Маркирай като ревизия"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the marking has been read' instead of the progress label 'Marking as read'.",
+   "was": "Маркировката е прочетена",
+   "s": "Маркиране като прочетено"
+  },
+  {
+   "id": "Files:MoveToPublicRoomTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Преминете към' means 'go to'; the dialog is about moving items to the room.",
+   "was": "Преминете към Публична стая",
+   "s": "Преместване в Публична стая"
+  },
+  {
+   "id": "Files:NewInFolder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The masculine singular 'Нов' has no noun to agree with; the title means 'what is new'.",
+   "was": "Нов в папка",
+   "s": "Ново в папката"
+  },
+  {
+   "id": "Files:NewInRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The masculine singular 'Нов' has no noun to agree with; the title means 'what is new'.",
+   "was": "Нов в стая",
+   "s": "Ново в стаята"
+  },
+  {
+   "id": "Files:NewInRooms",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The masculine singular 'Нов' has no noun to agree with; the title means 'what is new'.",
+   "was": "Нов в стаи",
+   "s": "Ново в стаите"
+  },
+  {
+   "id": "Files:OpenCreatedTemplate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite article is needed: the option opens the template that has just been created.",
+   "was": "Отвори създаден шаблон",
+   "s": "Отвори създадения шаблон"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The singular 'се попълни' does not agree with the plural 'индекси', and 'интервалите' does not convey gaps in the numbering.",
+   "was": "Действието Пренареждане ще премахне интервалите в индексите. Файловете ще бъдат индексирани повторно, за да се попълни липсващите индекси с отместване.",
+   "s": "Действието Пренареждане ще премахне празнините в индексите. Файловете ще бъдат индексирани повторно по ред с отместване, за да се попълнят липсващите индекси."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Файлове на стаи' means files of some rooms; the text is about files in this room.",
+   "was": "Линковете към всички файлове в стаята ще бъдат изтрити. Предишните линкове към файлове на стаи и вградени документи ще станат недостъпни.",
+   "s": "Линковете към всички файлове в стаята ще бъдат изтрити. Предишните линкове към файловете в стаята и вградените документи ще станат недостъпни."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionFormRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Формуляри за пространства' means forms for spaces; the text is about the forms in this space.",
+   "was": "Линковете към всички формуляри в пространството ще бъдат генерирани отново. Предишните линкове към формуляри за пространства и вградени формуляри ще станат недостъпни.",
+   "s": "Линковете към всички формуляри в пространството ще бъдат генерирани отново. Предишните линкове към формулярите в пространството и вградените формуляри ще станат недостъпни."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionPublicRoom",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Файлове на стаи' means files of some rooms; the text is about files in this room.",
+   "was": "Линковете към всички файлове в стаята ще бъдат генерирани отново. Предишните линкове към файлове на стаи и вградени документи ще станат недостъпни.",
+   "s": "Линковете към всички файлове в стаята ще бъдат генерирани отново. Предишните линкове към файловете в стаята и вградените документи ще станат недостъпни."
+  },
+  {
+   "id": "Files:RoomAvailableViaExternalLink",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word 'достъпна' is broken into 'достъп а'.",
+   "was": "Стаята е достъп а чрез външен линк",
+   "s": "Стаята е достъпна чрез външен линк"
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence says that the date itself will be moved.",
+   "was": "{{date}} ще бъде преместена в {{sectionName}}",
+   "s": "Ще бъде преместено в {{sectionName}} на {{date}}"
+  },
+  {
+   "id": "Files:SendByEmail",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button 'Send by email' says 'Sent by email'.",
+   "was": "Изпратен по имейл",
+   "s": "Изпрати по имейл"
+  },
+  {
+   "id": "Files:ShareFolderAction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The dialog title for the action reads as the noun 'Folder for sharing'.",
+   "was": "Папка за споделяне",
+   "s": "Сподели папка"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "{{count}} таблици ще бъдат създадени след първото изпращане на формата",
+   "s": "{{count}} таблици ще бъдат създадени след първото изпращане на формуляра"
+  },
+  {
+   "id": "Files:SyncWithDatabaseSuccess",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Всички форми ще бъдат синхронизирани с външната база данни на заден план",
+   "s": "Всички формуляри ще бъдат синхронизирани с външната база данни на заден план"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence says that the date itself will be deleted.",
+   "was": "{{date}} ще бъде изтрита окончателно",
+   "s": "Ще бъде изтрито окончателно на {{date}}"
+  },
+  {
+   "id": "FilesTour:TourShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "External link is 'външен линк' in the interface, not 'външна връзка'.",
+   "was": "Задръжте курсора върху файл или папка, за да видите бързите действия. Използвайте „Сподели“, за да изберете кой има достъп и какво може да прави, или създайте външна връзка, когато външното споделяне е налично.",
+   "s": "Задръжте курсора върху файл или папка, за да видите бързите действия. Използвайте „Сподели“, за да изберете кой има достъп и какво може да прави, или създайте външен линк, когато външното споделяне е налично."
+  },
+  {
+   "id": "FormsTour:FormsCreateFirstTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The phrase lacks a noun or pronoun, so it reads as an unfinished 'Now make own'.",
+   "was": "Сега направете свое",
+   "s": "Сега създайте свое пространство"
+  },
+  {
+   "id": "GroupingRooms:ChangesApplied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that changes have been sent, while they have been applied.",
+   "was": "Изпратени са промени",
+   "s": "Промените са приложени"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'Групи от стаи' in its label; 'групи на стаи' is the wrong preposition.",
+   "was": "Изключване на групи на стаи",
+   "s": "Изключване на групи от стаи"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroupsDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Re-enable' is lost, so the text just says to activate something, and the section is named 'Управление на файлове'.",
+   "was": "Групите ще бъдат запазени, но скрити. Активирайте в Профил, управление на файловете.",
+   "s": "Групите ще бъдат запазени, но скрити. Можете да ги активирате отново в Профил, Управление на файлове."
+  },
+  {
+   "id": "GroupingRooms:EditRoomGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'Групи от стаи' in its label; 'групи на стаи' is the wrong preposition.",
+   "was": "Редактиране на групи на стаи",
+   "s": "Редактиране на групи от стаи"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Имате ли сигурност, че' is a calque; the other confirmations say 'Сигурни ли сте'.",
+   "was": "Предстои изтриването на група стаи. Имате ли сигурност, че искате да продължите?",
+   "s": "Предстои изтриването на група стаи. Сигурни ли сте, че искате да продължите?"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The subject lacks the definite article that the 'disabled' message has.",
+   "was": "Групиране на стаи е активирано",
+   "s": "Групирането на стаи е активирано"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysActions",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Вземане на действие по' is a word-for-word calque of 'taking action on'.",
+   "was": "Вземане на действие по избрани елементи",
+   "s": "Действия с избраните елементи"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelected",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Копирай избраните елементи в клипборда",
+   "s": "Копиране на избраните елементи в клипборда"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelectedItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The words do not form a phrase ('the selected items text'); the text of the items is copied.",
+   "was": "Копиране на избраните елементи текст",
+   "s": "Копиране на текста на избраните елементи"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Създай папка",
+   "s": "Създаване на папка"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateSpreadsheet",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Създайте таблица",
+   "s": "Създаване на електронна таблица"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCutSelected",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Изрежи избраните елементи в клипборда",
+   "s": "Изрязване на избраните елементи в клипборда"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionRight",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form, while the 'left' and 'down' siblings use the verbal noun.",
+   "was": "Разширете избора надясно",
+   "s": "Разширяване на избора вдясно"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionUp",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form, while the 'left' and 'down' siblings use the verbal noun.",
+   "was": "Разширете избора нагоре",
+   "s": "Разширяване на избора нагоре"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysGoToParentFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative in a list of hotkeys described with verbal nouns.",
+   "was": "Прескочи към папката едно ниво нагоре",
+   "s": "Преминаване към папката едно ниво нагоре"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysPasteSelected",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says to put the items into the clipboard, which is the opposite of pasting them from it.",
+   "was": "Постави избраните елементи в клипборда",
+   "s": "Поставяне на избраните елементи от клипборда"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysRedoLastUndoneAction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Неизвършено' means an action that was not performed; it must be an action that was undone.",
+   "was": "Повторете последното неизвършено действие",
+   "s": "Повтаряне на последното отменено действие"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysRenameSelected",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative in a list of hotkeys described with verbal nouns.",
+   "was": "Преименувай избран елемент",
+   "s": "Преименуване на избрания елемент"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectAll",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Изберете всички видими папки и файлове",
+   "s": "Избиране на всички видими папки и файлове"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectDown",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Изберете следващия елемент надолу",
+   "s": "Избиране на следващия елемент надолу"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectItem",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Изберете или премахнете избора на елемент",
+   "s": "Избиране или премахване на избора на елемент"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectLeft",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Изберете следващия елемент вляво",
+   "s": "Избиране на следващия елемент вляво"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectRight",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Изберете следващия елемент вдясно",
+   "s": "Избиране на следващия елемент вдясно"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectUp",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Изберете следващия елемент нагоре",
+   "s": "Избиране на следващия елемент нагоре"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUploadFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative in a list of hotkeys described with verbal nouns.",
+   "was": "Качи файл",
+   "s": "Качване на файл"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysZoomIn",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative in a list of hotkeys described with verbal nouns.",
+   "was": "Приближи",
+   "s": "Приближаване"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysZoomOut",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative in a list of hotkeys described with verbal nouns.",
+   "was": "Отдалечи",
+   "s": "Отдалечаване"
+  },
+  {
+   "id": "HotkeysPanel:OpenContextMenu",
+   "type": "style",
+   "sev": "minor",
+   "d": "Imperative form in a list of hotkeys described with verbal nouns.",
+   "was": "Отворете контекстно меню",
+   "s": "Отваряне на контекстното меню"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFile",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Поискайте от ИИ да изследва отговорите от тази форма, да генерира прозрения и да визуализира данните.",
+   "s": "Поискайте от ИИ да изследва отговорите от този формуляр, да генерира прозрения и да визуализира данните."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Анализирайте данните с \"Ask AI\", създавайте диаграми и откривайте прозрения. Изберете форма и кликнете върху \"Ask AI\", за да започнете.",
+   "s": "Анализирайте данните с \"Ask AI\", създавайте диаграми и откривайте прозрения. Изберете формуляр и кликнете върху \"Ask AI\", за да започнете."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The subject of the sentence needs the definite article.",
+   "was": "ИИ анализ е готов",
+   "s": "ИИ анализът е готов"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English, while other strings call it 'Завършени'.",
+   "was": "Отговорите на формуляра се записват автоматично в папката Complete под формата на електронна таблица.",
+   "s": "Отговорите на формуляра се записват автоматично в папката Завършени под формата на електронна таблица."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Колекция' is a collection of objects; the card is about the process of collecting responses.",
+   "was": "Колекция от отговори",
+   "s": "Събиране на отговори"
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English, while other strings call it 'Завършени'.",
+   "was": "Отидете в папка Complete",
+   "s": "Отидете в папка Завършени"
+  },
+  {
+   "id": "InfoPanel:FormRoomResultsFolderNote",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Папката с резултати ще се появи след първото изпращане на формата.",
+   "s": "Папката с резултати ще се появи след първото изпращане на формуляра."
+  },
+  {
+   "id": "InfoPanel:GalleryEmptyScreenText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Виж', while all sibling empty screens use 'Вижте'.",
+   "was": "Виж подробности за шаблон на формуляр тук",
+   "s": "Вижте подробности за шаблона на формуляр тук"
+  },
+  {
+   "id": "InfoPanel:HistoryThirdParty",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Public room type is 'Публична стая', not 'обществена стая'.",
+   "was": "Показването на историята не е налично за обществени стаи със свързани хранилища на трети страни",
+   "s": "Показването на историята не е налично за публични стаи със свързани хранилища на трети страни"
+  },
+  {
+   "id": "InfoPanel:LifetimeEnds",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Животът приключва' is a literal calque that sounds like someone's life is ending; the label shows an expiration date.",
+   "was": "Животът приключва",
+   "s": "Срокът изтича"
+  },
+  {
+   "id": "InfoPanel:StorageType",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The label names the kind of storage place, which is 'хранилище', and the preposition is missing.",
+   "was": "Тип съхранение",
+   "s": "Тип на хранилището"
+  },
+  {
+   "id": "InviteDialog:InviteViaLinkDescriptionAccounts",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Самоупълномощаване' means granting oneself powers; the sibling link descriptions say 'самооторизация'.",
+   "was": "Създайте универсален линк за самоупълномощаване в работното пространство",
+   "s": "Създайте универсален линк за самооторизация в работното пространство"
+  },
+  {
+   "id": "JavascriptSdk:ActionButtonDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A stray 'за' breaks the phrase 'the Action and + buttons'.",
+   "was": "Можете да деактивирате бутоните Действие и за + в заглавката на текущия раздел, за да ограничите създаването на файлове, папки и стаи.",
+   "s": "Можете да деактивирате бутоните Действие и + в заглавката на текущия раздел, за да ограничите създаването на файлове, папки и стаи."
+  },
+  {
+   "id": "JavascriptSdk:AdvancedDisplay",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Дисплей' is a screen; the settings control how the embedded content is shown.",
+   "was": "Разширени настройки на дисплея",
+   "s": "Разширени настройки за показване"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateBuildStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared links are 'линкове' in the interface, while 'връзка' in the next step means connection.",
+   "was": "Създавайте работни процеси, които автоматично създават стаи, качват файлове и споделят връзки.",
+   "s": "Създавайте работни процеси, които автоматично създават стаи, качват файлове и споделят линкове."
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleViewer",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The embedded viewer component is called 'зрител' (a spectator); the media viewer is 'визуализатор'.",
+   "was": "Опитайте вграждане на зрител",
+   "s": "Опитайте вграждане на визуализатор"
+  },
+  {
+   "id": "JavascriptSdk:CustomizingDisplay",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Дисплей' is a screen; the section is about how the embedded content is shown.",
+   "was": "Персонализиране на дисплея",
+   "s": "Персонализиране на показването"
+  },
+  {
+   "id": "JavascriptSdk:DataDisplay",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Дисплей на данните' is a wrong sense of 'display'; the settings control how data is shown.",
+   "was": "Настройки за дисплей на данните",
+   "s": "Настройки за показване на данните"
+  },
+  {
+   "id": "JavascriptSdk:DefaultColumnsOption",
+   "type": "style",
+   "sev": "minor",
+   "d": "Columns are countable, so it is 'броят', not 'количеството'.",
+   "was": "По подразбиране (Количеството зависи от ширината на екрана)",
+   "s": "По подразбиране (Броят зависи от ширината на екрана)"
+  },
+  {
+   "id": "JavascriptSdk:EnterCount",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The full article 'броят' is used for an object; it must be 'броя'.",
+   "was": "Въведете броят",
+   "s": "Въведете броя"
+  },
+  {
+   "id": "JavascriptSdk:EnterId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is written 'ID' in the neighbouring labels.",
+   "was": "Въведете id",
+   "s": "Въведете ID"
+  },
+  {
+   "id": "JavascriptSdk:FileContentCopy",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition 'на' is missing after the verbal noun 'копиране'.",
+   "was": "Ограничение за копиране съдържанието на файла",
+   "s": "Ограничение за копиране на съдържанието на файла"
+  },
+  {
+   "id": "JavascriptSdk:FrameId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is written 'ID' in the neighbouring labels.",
+   "was": "Id на рамката",
+   "s": "ID на рамката"
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Артикули' are goods for sale; listed items are 'елементи' elsewhere.",
+   "was": "Брой артикули в една страница",
+   "s": "Брой елементи на една страница"
+  },
+  {
+   "id": "JavascriptSdk:ItemsCountDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Коя страница да започне да се показва' is a clumsy calque that does not say from which page the display starts.",
+   "was": "Можете да посочите броя факлове/папки, които ще се показват в една страница, както и коя страница да започне да се показва",
+   "s": "Можете да посочите броя файлове/папки, които да се показват на една страница, както и от коя страница да започне показването"
+  },
+  {
+   "id": "JavascriptSdk:MainElementParameter",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'main parameter of the element' instead of 'parameter of the main element'.",
+   "was": "Основен параметър на елемента",
+   "s": "Параметър на основния елемент"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "States that the file is larger than the limit and will not be uploaded, instead of describing the rule.",
+   "was": "Файлът е по-голям от този размер и няма да бъде качен.",
+   "s": "Файл, по-голям от този размер, няма да бъде качен."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizePerFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Размер на файл на файл' is a meaningless repetition.",
+   "was": "Максимален размер на файл на файл",
+   "s": "Максимален размер за един файл"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'папка' in the interface, not 'фолдър'.",
+   "was": "Фолдърът, който е по-голям от този размер, няма да бъде качен.",
+   "s": "Папка, по-голяма от този размер, няма да бъде качена."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizePerFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Размер на папка на папка' is a meaningless repetition.",
+   "was": "Максимален размер на папка на папка",
+   "s": "Максимален размер за една папка"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The misplaced 'едновременно' modifies the limiting instead of the uploading.",
+   "was": "Ограничава общия размер на всички качвани файлове едновременно. Ако общият размер надхвърли лимита, качването няма да започне.",
+   "s": "Ограничава общия размер на всички едновременно качвани файлове. Ако общият размер надхвърли лимита, качването няма да започне."
+  },
+  {
+   "id": "JavascriptSdk:MenuDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Да се упътват' means to set out or be given directions and does not fit moving between sections, which are 'раздели' elsewhere.",
+   "was": "Можете да деактивирате лявото меню, ако потребителите нямат нужда да се упътват до други секции.",
+   "s": "Можете да деактивирате лявото меню, ако не е необходимо потребителите да преминават към други раздели."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFolders",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Многова слойки' is meaningless text; the option means several folders.",
+   "was": "Многова слойки",
+   "s": "Няколко папки"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeConfigStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A programming object is 'обект'; 'предмет' is a physical thing.",
+   "was": "Създайте конфигурационен предмет с необходимите параметри:",
+   "s": "Създайте конфигурационен обект с необходимите параметри:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The end reads 'for a place in an SDK frame', while the element is inserted to hold the SDK frame.",
+   "was": "Създайте HTML елемент с идентификатор от конфигурация и го вмъкнете в тялото на документа за място в SDK рамка:",
+   "s": "Създайте HTML елемент с идентификатора от конфигурацията и го вмъкнете в тялото на документа, за да поставите SDK рамката:"
+  },
+  {
+   "id": "JavascriptSdk:NoEventsYet",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'yet' is lost.",
+   "was": "Няма събития.",
+   "s": "Все още няма събития."
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Оценяват' means rate or evaluate; reviewing a document is 'рецензират', as in the role 'рецензент'.",
+   "was": "Вградете публична стая, за да позволите на потребителите да преглеждат, редактират, коментират или оценяват всички документи, съхранявани там, без регистрация",
+   "s": "Вградете публична стая, за да позволите на потребителите да преглеждат, редактират, коментират или рецензират всички документи, съхранявани там, без регистрация"
+  },
+  {
+   "id": "JavascriptSdk:RightPanelCollapsed",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Се срина' means the panel crashed or fell down; the option keeps it folded.",
+   "was": "Десният панел се срина",
+   "s": "Десният панел е свит"
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "A common noun is capitalised in the middle of the label.",
+   "was": "Стая или Папка",
+   "s": "Стая или папка"
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A word-for-word copy of broken English that makes no sense in Bulgarian.",
+   "was": "За свързване като пакетна версия винаги най-новата",
+   "s": "При свързване като пакет винаги се използва най-новата версия"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the user to select a text, while the field holds the text of the 'Select' button.",
+   "was": "Изберете Текст на бутон",
+   "s": "Текст на бутона за избор"
+  },
+  {
+   "id": "JavascriptSdk:SelectDestinationFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The masculine 'прикаченият' does not agree with the neuter 'съдържание', and the content is uploaded, not attached.",
+   "was": "Изберете папката, където ще се съхранява прикаченият съдържание.",
+   "s": "Изберете папката, където ще се съхранява каченото съдържание."
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'select for the workspace', while the sample button opens a selector of items from the workspace.",
+   "was": "Изберете за работното пространство",
+   "s": "Изберете от работното пространство"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumns",
+   "type": "style",
+   "sev": "minor",
+   "d": "A common noun is capitalised in the middle of the label.",
+   "was": "Настройка на Колони",
+   "s": "Настройка на колони"
+  },
+  {
+   "id": "JavascriptSdk:SingleFolder",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'папка' in the interface, not 'каталог'.",
+   "was": "Един каталог",
+   "s": "Една папка"
+  },
+  {
+   "id": "JavascriptSdk:SingleFolderDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Изкачена' means climbed; the uploaded folder is 'качена'.",
+   "was": "Само една папка може да бъде изкачена наведнъж.",
+   "s": "Само една папка може да бъде качена наведнъж."
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'plugins of a tab', while the option shows the Plugins tab of the editor.",
+   "was": "Плъгини на раздел",
+   "s": "Раздел „Плъгини“"
+  },
+  {
+   "id": "JavascriptSdk:TotalSizeMustBeGreater",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Upload is translated as 'изтегляне' (download), the opposite action.",
+   "was": "Общият размер на изтеглянето трябва да е по-голям или равен на лимита за размер на файл.",
+   "s": "Общият размер на качването трябва да е по-голям от или равен на лимита за размер на файл."
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Качвач' is not a word used for this; the component is 'инструмент за качване' in the neighbouring strings.",
+   "was": "Вградете качвач, за да позволите на потребителите да качват файлове в избраната папка.",
+   "s": "Вградете инструмент за качване, за да позволите на потребителите да качват файлове в избраната папка."
+  },
+  {
+   "id": "JavascriptSdk:ViewerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The embedded viewer component is called 'зрител' (a spectator); the media viewer is 'визуализатор'.",
+   "was": "Вградете зрител, за да позволите на потребителите да отварят файл за преглед от съответната стая.",
+   "s": "Вградете визуализатор, за да позволите на потребителите да отварят файл за преглед от съответната стая."
+  },
+  {
+   "id": "JavascriptSdk:VoidReturn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Нулев' means zero or null; the event log label says that no value was returned.",
+   "was": "Нулев",
+   "s": "Без стойност"
+  },
+  {
+   "id": "Ldap:LdapAddCertificateToStoreConfirmation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Магазин' is a shop; a certificate store is 'хранилище за сертификати'.",
+   "was": "Искате ли да добавите този сертификат към магазина за сертификати и да продължите с импортирането на потребители?",
+   "s": "Искате ли да добавите този сертификат към хранилището за сертификати и да продължите с импортирането на потребители?"
+  },
+  {
+   "id": "Ldap:LdapAttributeMapping",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Картографиране' is making geographic maps; matching attributes is 'съпоставяне'.",
+   "was": "Картографиране на атрибути",
+   "s": "Съпоставяне на атрибути"
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma that closes the subordinate clause before 'и въведете' is missing.",
+   "was": "Активирайте тази опция, ако текущият потребител няма права за четене от LDAP сървър и въведете идентификационните данни на друг потребител с права за четене.",
+   "s": "Активирайте тази опция, ако текущият потребител няма права за четене от LDAP сървъра, и въведете идентификационните данни на друг потребител с права за четене."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that syncing refreshes all workspace data, while it only brings in user data from the LDAP server.",
+   "was": "Синхронизирането обновява всички данни от работното ви пространство и ги поддържа актуални при всяка промяна на настройките — стартирайте го винаги, когато имате нови потребителски данни за добавяне.",
+   "s": "Синхронизирането извлича потребителските данни от вашия LDAP сървър и ги поддържа актуални в работното пространство — стартирайте го винаги, когато имате нови потребителски данни за добавяне."
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The fields are quoted in English, but on the page they are labelled in Bulgarian ('Поща', 'Логин атрибут').",
+   "was": "Забележка: имейлът на потребителя се взема от настройката „Mail Attribute“. Ако тя липсва, той се формира като „Login Attribute + @ + LDAP Domain“. Ако и по двата начина не се получи валиден имейл, потребителят няма да получава известия.",
+   "s": "Забележка: имейлът на потребителя се взема от настройката „Поща“. Ако тя липсва, той се формира като „Логин атрибут + @ + LDAP домейн“. Ако и по двата начина не се получи валиден имейл, потребителят няма да получава известия."
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to enter the name in the directory instead of the distinguished name of the directory.",
+   "was": "Въведете отличителното име в директорията, съдържаща групите, които искате да добавите.",
+   "s": "Въведете отличителното име на директорията, съдържаща групите, които искате да добавите."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'В работното пространство профили' is a broken phrase, and the section is called 'Контакти'.",
+   "was": "Активирайте тази опция, ако искате да добавите групи от LDAP сървър в работното пространство профили. Молим да имате предвид, че ще бъдат добавени само потребители, които принадлежат към тези групи.",
+   "s": "Активирайте тази опция, ако искате да добавите групи от LDAP сървъра в раздел Контакти на работното пространство. Молим да имате предвид, че ще бъдат добавени само потребители, които принадлежат към тези групи."
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttribute",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Групово име' means a collective name; the attribute holds the name of the group.",
+   "was": "Атрибут на групово име",
+   "s": "Атрибут за име на група"
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subtitle of the LDAP settings describes branding and misleads the user, as does the wrong English source.",
+   "was": "Използвайте тази опция, за да предоставите марково изживяване на вашите потребители. Тези настройки ще бъдат ефективни за всички ваши работни пространства.",
+   "s": "Свържете вашия LDAP сървър, за да импортирате потребители и групи и да позволите на потребителите да влизат с данните си за LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subtitle of the LDAP synchronization item describes company information and misleads the user, as does the wrong English source.",
+   "was": "Посочете информацията за компанията си, добавете връзки към външни ресурси и имейл адреси, показани в интерфейса на онлайн офиса.",
+   "s": "Синхронизирайте потребители и групи с вашия LDAP сървър ръчно или настройте автоматична синхронизация."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Второ име' is a middle name; the field is the surname, called 'Фамилия' elsewhere.",
+   "was": "Второ име",
+   "s": "Фамилия"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertCnNoMatch",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Домакин' is a person who receives guests; the network term is 'хост'.",
+   "was": "Името на сертификата не съвпада с името на домакина",
+   "s": "Името на сертификата не съвпада с името на хоста"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertMalformed",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Деформиран' describes a physically bent object; the certificate is badly formatted.",
+   "was": "Деформиран сертификат",
+   "s": "Неправилно форматиран сертификат"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUnrecognizedError",
+   "type": "style",
+   "sev": "minor",
+   "d": "A common noun is capitalised in the middle of the message.",
+   "was": "Неразпозната Грешка",
+   "s": "Неразпозната грешка"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedRoot",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A root certificate authority is 'коренов', while 'основният' means the main one.",
+   "was": "Основният сертифициращ орган, издал сертификата, не е надежден",
+   "s": "Кореновият сертифициращ орган, издал сертификата, не е надежден"
+  },
+  {
+   "id": "Ldap:LdapSettingsSubjectName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subject of a certificate is its holder ('субект'), not a thing or a school subject.",
+   "was": "Име на предмет",
+   "s": "Име на субекта"
+  },
+  {
+   "id": "Ldap:LdapToggle",
+   "type": "style",
+   "sev": "minor",
+   "d": "A common noun is capitalised in the middle of the label.",
+   "was": "LDAP Удостоверяване",
+   "s": "LDAP удостоверяване"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to enter the name in the directory instead of the distinguished name of the directory.",
+   "was": "Въведете отличителното име в директорията, съдържаща потребители, които искате да добавите.",
+   "s": "Въведете отличителното име на директорията, съдържаща потребителите, които искате да добавите."
+  },
+  {
+   "id": "Login:ConfirmEmailChange",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The reflexive possessive 'си' is required when the owner is the subject of the imperative.",
+   "was": "Потвърдете промяната на имейл адреса ви",
+   "s": "Потвърдете промяната на имейл адреса си"
+  },
+  {
+   "id": "Login:RecoverAccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Поднови' means renew; recovering access is 'възстановяване'.",
+   "was": "Поднови достъп",
+   "s": "Възстанови достъпа"
+  },
+  {
+   "id": "Login:RegisterTextBodyBeforeDomainsList",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that registration is valid rather than available, and 'имейл профил' is not what an email account is called.",
+   "was": "Регистрацията е валидна за потребители с имейл профил в",
+   "s": "Регистрацията е достъпна за потребители с имейл акаунт в"
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Проверете' means verify; the user has to tick the checkbox.",
+   "was": "Продължителността на сесията по подразбиране е 20 минути. Проверете тази опция, за да я настроите за 1 година. За да зададете собствена стойност, отидете в Настройки.",
+   "s": "Продължителността на сесията по подразбиране е 20 минути. Отметнете тази опция, за да я зададете на 1 година. За да зададете собствена стойност, отидете в Настройки."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the rooms themselves are about to be exceeded instead of the limit for their number.",
+   "was": "Стаите са на път да бъдат надвишени: {{currentValue}} / {{maxValue}}",
+   "s": "Лимитът за броя стаи е на път да бъде надвишен: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The number of admins is lost, and there is a final period that the sibling headers do not have.",
+   "was": "На път сте да превишите ограниченията за съхранение и администратори.",
+   "s": "Лимитът за място за съхранение и брой администратори е на път да бъде надвишен"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The full article 'броят' is used for an object, and there is an extra period after the numbers.",
+   "was": "На път сте да превишите броят на администраторите: {{currentValue}} / {{maxValue}}.",
+   "s": "Лимитът за броя администратори е на път да бъде надвишен: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Потребителски разрешения' loses the name of the User role that the parallel message has.",
+   "was": "След като лимитът се достигне, всички потребители ще бъдат добавени само с потребителски разрешения. За да можете да добавяте още администратори, <1>натиснете тук</1> за надстройване на тарифния ви план.",
+   "s": "След достигане на лимита всички потребители ще бъдат добавяни само с права на Потребител. За да можете да добавяте още администратори, <1>натиснете тук</1> за надстройване на тарифния ви план."
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The impersonal 'може' does not agree with 'добавяте', and 'Потребителски права' obscures the User role.",
+   "was": "Всички потребители ще бъдат добавени само с Потребителски права. За да може да добавяте още администратори, <1>натиснете тук</1> за надстройване на тарифния ви план.",
+   "s": "Всички потребители ще бъдат добавяни само с права на Потребител. За да можете да добавяте още администратори, <1>натиснете тук</1> за надстройване на тарифния ви план."
+  },
+  {
+   "id": "Management:EncryptData",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Почиващи данни' (data having a rest) is a calque; the technical term is 'данни в покой'.",
+   "was": "Криптиране на почиващи данни",
+   "s": "Криптиране на данни в покой"
+  },
+  {
+   "id": "Management:EncryptDataDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Почиващите данни' (data having a rest) is a calque; the technical term is 'данни в покой'.",
+   "was": "{{organizationName}} използва AES-256 криптиране за защита на почиващите данни в хранилището.",
+   "s": "{{organizationName}} използва AES-256 криптиране за защита на данните в покой в хранилището."
+  },
+  {
+   "id": "Management:SettingsDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the second workspace is applied to all workspaces, while it is the settings that apply to them.",
+   "was": "Тези настройки ще бъдат налични, след като второто работно пространство бъде създадено и приложено към всички ваши работни пространства.",
+   "s": "Тези настройки ще бъдат налични, след като бъде създадено второ работно пространство, и ще се прилагат за всички ваши работни пространства."
+  },
+  {
+   "id": "Management:SettingsForAll",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Ефективни' means efficient; settings that are in effect 'важат'.",
+   "was": "Тези настройки ще бъдат ефективни за всичките ви работни пространства.",
+   "s": "Тези настройки ще важат за всичките ви работни пространства."
+  }
+ ]
+}

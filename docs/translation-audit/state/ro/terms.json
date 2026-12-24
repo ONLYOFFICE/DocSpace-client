@@ -1,0 +1,2588 @@
+{
+ "lang": "ro",
+ "unit": "terms",
+ "at": "2026-12-24T13:53:59.600Z",
+ "terms": {
+  "room": "sală",
+  "folder": "folder",
+  "file": "fișier",
+  "form": "formular",
+  "form space": "spațiu de formulare",
+  "template": "șablon",
+  "workspace": "spațiu de lucru",
+  "member": "membru",
+  "guest": "invitat",
+  "user": "utilizator",
+  "group": "grup",
+  "owner": "proprietar",
+  "full admin": "superadministrator",
+  "room admin": "administrator de sală",
+  "room manager": "manager de sală",
+  "agent manager": "manager de agent",
+  "viewer": "vizualizator",
+  "commenter": "comentator",
+  "reviewer": "recenzent",
+  "form filler": "completator de formulare",
+  "content creator": "creator de conținut",
+  "payer": "plătitor",
+  "quota": "cotă",
+  "storage": "stocare / spațiu de stocare",
+  "backup": "copie de rezervă",
+  "restore": "restaurare",
+  "plugin": "plugin (pluginul, pluginuri)",
+  "add-on": "supliment",
+  "subscription": "abonament",
+  "plan": "plan (tarifar)",
+  "payment": "plată",
+  "wallet": "portofel",
+  "top up": "alimentare / a alimenta",
+  "credit": "credit",
+  "transaction": "tranzacție",
+  "invoice": "factură",
+  "billing": "facturare",
+  "link": "link",
+  "share": "partajare / a partaja",
+  "access rights": "drepturi de acces",
+  "permission": "permisiune",
+  "archive": "arhivă",
+  "trash": "Coș de gunoi",
+  "tag": "etichetă",
+  "logo": "logo",
+  "third-party": "terț (servicii terțe)",
+  "sign in": "conectare / a se conecta",
+  "log out": "deconectare",
+  "authentication": "autentificare",
+  "encryption": "criptare",
+  "watermark": "inscripționare",
+  "knowledge base": "bază de cunoștințe",
+  "skill": "abilitate",
+  "MCP server": "server MCP",
+  "AI": "IA",
+  "AI agent": "agent IA",
+  "AI agents & tools": "Agenți și instrumente IA",
+  "AI provider": "furnizor IA",
+  "AI arbiter": "arbitru IA",
+  "submission": "trimitere",
+  "version history": "istoricul versiunilor",
+  "spreadsheet": "foaie de calcul",
+  "favorites": "favorite",
+  "delete": "ștergere / a șterge",
+  "remove": "eliminare / a elimina",
+  "disable": "dezactivare / a dezactiva",
+  "embed": "încorporare / a încorpora"
+ },
+ "findings": [
+  {
+   "id": "Common:AreYouSureWantLeaveRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală' across the interface, not 'cameră'.",
+   "was": "Sunteți sigur că doriți să părăsiți această cameră?",
+   "s": "Sunteți sigur că doriți să părăsiți această sală?"
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală' and tag is 'etichetă' everywhere else; here 'camerele' and English 'tag'.",
+   "was": "Schimbările efectuate la acest tag vor afecta toate camerele în care este utilizat.",
+   "s": "Modificările aduse acestei etichete vor afecta toate sălile în care este utilizată."
+  },
+  {
+   "id": "Common:DeleteNamedTagConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală' and tag is 'etichetă' everywhere else; here 'camerele' and 'tagului'.",
+   "was": "Ștergerea tagului <1>{{tagName}}</1> îl va elimina din toate camerele în care este utilizat.",
+   "s": "Ștergerea etichetei <1>{{tagName}}</1> o va elimina din toate sălile în care este utilizată."
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală' and tag is 'etichetă' everywhere else; here 'camerele' and 'tag'.",
+   "was": "Ștergerea acestui tag îl va elimina din toate camerele în care este utilizat.",
+   "s": "Ștergerea acestei etichete o va elimina din toate sălile în care este utilizată."
+  },
+  {
+   "id": "Common:GracePeriodActivatedDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "În perioada de grație, administratorii nu pot adăuga utilizatori noi și nu pot crea camere noi, camere criptate sau agenți IA. După expirarea perioadei de grație, spațiul de lucru va deveni indisponibil până la efectuarea plății.",
+   "s": "În perioada de grație, administratorii nu pot adăuga utilizatori noi și nu pot crea săli noi, săli criptate sau agenți IA. După expirarea perioadei de grație, spațiul de lucru va deveni indisponibil până la efectuarea plății."
+  },
+  {
+   "id": "Common:GracePeriodActivatedNotice",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "<1>Perioada de grație: {{fromDate}} – {{byDate}} ({{delayDaysCount}} zile rămase).</1> În acest timp, administratorii nu pot adăuga utilizatori și nu pot crea camere, camere criptate sau agenți IA. După {{byDate}}, spațiul de lucru va deveni indisponibil până la efectuarea plății.",
+   "s": "<1>Perioada de grație: {{fromDate}} – {{byDate}} ({{delayDaysCount}} zile rămase).</1> În acest timp, administratorii nu pot adăuga utilizatori și nu pot crea săli, săli criptate sau agenți IA. După {{byDate}}, spațiul de lucru va deveni indisponibil până la efectuarea plății."
+  },
+  {
+   "id": "Common:IndividualRights",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală' and rights are 'drepturi', not 'cameră' and 'permisiuni'.",
+   "was": "Permisiuni individuale în cameră",
+   "s": "Drepturi individuale în sală"
+  },
+  {
+   "id": "Common:LicenseExpiredRestriction",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'; the first-person 'Nu pot' also reads as if the app speaks about itself.",
+   "was": "Nu pot adăuga utilizatori noi și nu pot crea camere noi. Licența a expirat.",
+   "s": "Nu se pot adăuga utilizatori noi și nu se pot crea săli noi. Licența a expirat."
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Perioada de grație este activă <1>de la {{fromDate}} până la {{byDate}}</1> (zile rămase: <2>{{delayDaysCount}}</2>). În acest timp, administratorii nu pot crea camere noi sau adăuga utilizatori noi. Odată ce perioada de grație se termină, spațiul de lucru va deveni indisponibil până când se activează o licență nouă.",
+   "s": "Perioada de grație este activă <1>de la {{fromDate}} până la {{byDate}}</1> (zile rămase: <2>{{delayDaysCount}}</2>). În acest timp, administratorii nu pot crea săli noi sau adăuga utilizatori noi. Odată ce perioada de grație se termină, spațiul de lucru va deveni indisponibil până când se activează o licență nouă."
+  },
+  {
+   "id": "Common:LicenseGracePeriodInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "În acest timp, administratorii nu pot crea camere noi sau adăuga utilizatori noi. După expirarea perioadei de grație, spațiul de lucru va deveni indisponibil până când nu se activează o licență nouă.",
+   "s": "În acest timp, administratorii nu pot crea săli noi sau adăuga utilizatori noi. După expirarea perioadei de grație, spațiul de lucru va deveni indisponibil până când se activează o licență nouă."
+  },
+  {
+   "id": "Common:ManageGroupRooms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Gestionare grup de camere",
+   "s": "Gestionare grup de săli"
+  },
+  {
+   "id": "Common:PlanLimits",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "{{admins}} administratori | {{rooms}} camere | {{storage}}",
+   "s": "{{admins}} administratori | {{rooms}} săli | {{storage}}"
+  },
+  {
+   "id": "Common:PlanPaymentOverdue",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Nu puteți adăuga utilizatori noi, crea camere noi, camere criptate sau agenți IA. Plata planului {{planName}} este restantă.",
+   "s": "Nu puteți adăuga utilizatori noi, crea săli noi, săli criptate sau agenți IA. Plata planului {{planName}} este restantă."
+  },
+  {
+   "id": "Common:PreventDownloadFilesAndFolders",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Activați această opțiune pentru a dezactiva descărcarea fișierelor și folderelor din această cameră, care au fost partajate printr-un link",
+   "s": "Activați această opțiune pentru a dezactiva descărcarea fișierelor și folderelor din această sală care au fost partajate printr-un link"
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Encrypted room is 'sală criptată' elsewhere, not 'cameră criptată'.",
+   "was": "Eliminați acest utilizator din camera criptată? Cheia sa învelită va fi eliminată din fiecare fișier existent, astfel încât să nu mai poată descărca copii noi. Cu toate acestea, orice a decriptat deja pe dispozitivul său poate fi în continuare accesibil.",
+   "s": "Eliminați acest utilizator din sala criptată? Cheia sa învelită va fi eliminată din fiecare fișier existent, astfel încât să nu mai poată descărca copii noi. Cu toate acestea, orice a decriptat deja pe dispozitivul său poate fi în continuare accesibil."
+  },
+  {
+   "id": "Common:RoomCover",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Imagine de fundal a camerei",
+   "s": "Imagine de fundal a sălii"
+  },
+  {
+   "id": "Common:RoomEmptyAtTheMoment",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Această cameră este goală în acest moment.",
+   "s": "Această sală este goală în acest moment."
+  },
+  {
+   "id": "Common:RoomGroups",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Grupuri de camere",
+   "s": "Grupuri de săli"
+  },
+  {
+   "id": "Common:RoomInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Informații despre cameră",
+   "s": "Informații despre sală"
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră', and the room name must follow the noun it belongs to.",
+   "was": "<bold>{{roomName}}</bold> etichete de cameră",
+   "s": "Etichetele sălii <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:SelectorInfoBarTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Trimite în cameră pentru completare",
+   "s": "Trimite în sală pentru completare"
+  },
+  {
+   "id": "Common:SelectorVDREmptyScreenDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The string calls the same room both 'camerei' and 'Sala'.",
+   "was": "Pentru a partaja formularul și atribui roluri participanților camerei pentru completarea formularului, creați Sala virtuală de date.",
+   "s": "Pentru a partaja formularul și a atribui roluri participanților la sală pentru completarea acestuia, creați o Sală virtuală de date."
+  },
+  {
+   "id": "Common:ShareInTheRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală' and share is 'a partaja', not 'cameră' and 'distribuie'.",
+   "was": "Distribuie în cameră",
+   "s": "Partajează în sală"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "{{warningMessageMyDocuments}} Toate fișierele partajate, precum și camerele create de acest contact, vor fi realocate automat unui administrator care efectuează ștergerea: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Realocați datele manual pentru a alege un alt utilizator de destinație pentru realocare.",
+   "s": "{{warningMessageMyDocuments}} Toate fișierele partajate, precum și sălile create de acest contact, vor fi realocate automat administratorului care efectuează ștergerea: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Realocați datele manual pentru a alege un alt utilizator de destinație pentru realocare."
+  },
+  {
+   "id": "Files:LeaveRoomFormFillingWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room admin is 'administrator de sală', not 'administrator al camerei'.",
+   "was": "Sunteți în prezent desemnat pentru completarea formularelor în acest spațiu. Părăsirea acestuia va opri procesarea acestor formulare la etapa dumneavoastră. Vă puteți reconecta doar printr-o nouă invitație de la un administrator al camerei.",
+   "s": "Sunteți în prezent desemnat pentru completarea formularelor în acest spațiu. Părăsirea acestuia va opri procesarea acestor formulare la etapa dumneavoastră. Puteți reveni doar printr-o nouă invitație de la un administrator de sală."
+  },
+  {
+   "id": "GroupingRooms:AddRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Adaugă cameră",
+   "s": "Adaugă sală"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroups",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Dezactivarea grupurilor de camere",
+   "s": "Dezactivarea grupurilor de săli"
+  },
+  {
+   "id": "GroupingRooms:EditRoomGroups",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Editarea grupurilor de camere",
+   "s": "Editarea grupurilor de săli"
+  },
+  {
+   "id": "GroupingRooms:EmptyGroupRoomsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Nu există camere aici. Încercați să adăugați o cameră sau să eliminați acest grup.",
+   "s": "Nu există săli aici. Încercați să adăugați o sală sau să eliminați acest grup."
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Sunteți pe punctul de a șterge un grup de camere. Sunteți sigur că doriți să continuați?",
+   "s": "Sunteți pe punctul de a șterge un grup de săli. Sunteți sigur că doriți să continuați?"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The section is named 'Toate sălile' in the interface, so 'Toate camerele' points to a name that does not exist.",
+   "was": "Camerele incluse în grup vor fi afișate în secțiunea <strong>Toate camerele</strong>.",
+   "s": "Sălile incluse în grup vor fi afișate în secțiunea <strong>Toate sălile</strong>."
+  },
+  {
+   "id": "GroupingRooms:RoomAddedToGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Camera selectată a fost adăugată în <1>{{groupName}}</1>.",
+   "s": "Sala selectată a fost adăugată în <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomGrouping",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Grupare camere",
+   "s": "Gruparea sălilor"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Gruparea camerelor este dezactivată",
+   "s": "Gruparea sălilor este dezactivată"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Gruparea camerelor este activată",
+   "s": "Gruparea sălilor este activată"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Puteți grupa camerele în foldere și puteți comuta ușor între ele.",
+   "s": "Puteți grupa sălile în foldere și puteți comuta ușor între ele."
+  },
+  {
+   "id": "GroupingRooms:RoomRemovedFromGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Camera selectată a fost eliminată din <1>{{groupName}}</1>.",
+   "s": "Sala selectată a fost eliminată din <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomsAddedToGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Camerele selectate au fost adăugate în <1>{{groupName}}</1>.",
+   "s": "Sălile selectate au fost adăugate în <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomsRemovedFromGroup",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'Cuptrările' is not a word, so the message does not say that rooms were removed.",
+   "was": "Cuptrările selectate au fost eliminate din <1>{{groupName}}</1>.",
+   "s": "Sălile selectate au fost eliminate din <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:DeleteGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A group is 'grup' in the rest of this namespace; 'gruparea' names the grouping feature.",
+   "was": "Șterge gruparea",
+   "s": "Șterge grupul"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A group is 'grup' in the rest of this namespace; 'gruparea' names the grouping feature.",
+   "was": "Elimină gruparea",
+   "s": "Elimină grupul"
+  },
+  {
+   "id": "JavascriptSdk:MediaViewerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Încorporați un vizualizator media pentru a permite utilizatorilor să navigheze prin imaginile, videoclipurile și fișierele audio din camera sau folderul selectat.",
+   "s": "Încorporați un vizualizator media pentru a permite utilizatorilor să navigheze prin imaginile, videoclipurile și fișierele audio din sala sau folderul selectat."
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolder",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The first letter of 'Sală' is missing.",
+   "was": "ală sau Folder",
+   "s": "Sală sau folder"
+  },
+  {
+   "id": "Settings:RoomQuotaDisabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră', and the subject needs the definite article.",
+   "was": "Cotă de stocare pentru cameră a fost dezactivată cu succes.",
+   "s": "Cota de stocare pentru sală a fost dezactivată cu succes."
+  },
+  {
+   "id": "Settings:RoomQuotaEnabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală'; 'spațiu' names a form space or the workspace, so the quota seems to belong to another object.",
+   "was": "Cotă pentru spațiu a fost activată cu succes.",
+   "s": "Cota de stocare pentru sală a fost activată cu succes."
+  },
+  {
+   "id": "Webhooks:RoomArchived",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Camera a fost arhivată",
+   "s": "Sala a fost arhivată"
+  },
+  {
+   "id": "Webhooks:RoomCopied",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală', not 'cameră'.",
+   "was": "Camera a fost copiată",
+   "s": "Sala a fost copiată"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală'; 'spațiu' names a form space or the workspace, so the warning points to the wrong object.",
+   "was": "Limita de cotă pentru spațiu este pe punctul de a fi atinsă.",
+   "s": "Limita de cotă pentru sală este pe punctul de a fi atinsă."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală'; 'spațiu' names a form space or the workspace, so the warning points to the wrong object.",
+   "was": "Limita de cotă pentru spațiu a fost atinsă.",
+   "s": "Limita de cotă pentru sală a fost atinsă."
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'sală'; 'spațiului' reads as the form space or the workspace.",
+   "was": "Limita de stocare a spațiului depășită (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Limita de stocare a sălii depășită (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:RoomSpaceQuotaExceeded",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The quota (cotă) is lost and the grammar is broken; sibling strings say 'Cota de spațiu a ... a fost depășită'.",
+   "was": "Spațiu de stocare pentru sala a fost depășit ({{size}}).",
+   "s": "Cota de spațiu a sălii a fost depășită ({{size}})."
+  },
+  {
+   "id": "Common:RoomsQuotaAlmostExhausted",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The English is about the number of rooms, the translation talks about storage space.",
+   "was": "Cota spațiului de stocare aproape epuizată.",
+   "s": "Cota de săli este aproape epuizată."
+  },
+  {
+   "id": "Payments:UsersQuotaAlmostExhausted",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The English is about the number of paid users, the translation talks about their storage space.",
+   "was": "Cota spațiului de stocare pentru utilizatorii cu plată aproape epuizată.",
+   "s": "Cota de utilizatori cu plată este aproape epuizată."
+  },
+  {
+   "id": "Common:ConnectFolderTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder' across the interface, not 'dosar'.",
+   "was": "Titlul dosarului",
+   "s": "Titlul folderului"
+  },
+  {
+   "id": "Common:EmptyFilterDescriptionText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'; the sentence also has agreement errors.",
+   "was": "Niciun fișier sau dosar nu corespunde setărilor filtru. Aplicați un alt filtru sau îl eliminați ca să afișați toate fișiere.",
+   "s": "Niciun fișier sau folder nu corespunde acestui filtru. Încercați un alt filtru sau goliți filtrul pentru a vedea toate fișierele."
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The same object is called both 'folder' and 'dosar' in one sentence.",
+   "was": "Acest folder este accesibil prin linkul partajat către dosarul său părinte, dar puteți crea un link extern personalizat cu permisiuni specifice.",
+   "s": "Acest folder este accesibil prin linkul partajat al folderului părinte, dar puteți crea un link extern particularizat cu permisiuni specifice."
+  },
+  {
+   "id": "Common:FullAccessDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Operațiuni cu fișiere și dosare: partajare, creare, încărcare, editare, revizuire, mutare și ștergere.",
+   "s": "Operațiuni cu fișiere și foldere: partajare, creare, încărcare, editare, revizuire, mutare și ștergere."
+  },
+  {
+   "id": "Common:InstructionsRoomNoFolders",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Într-o sală de instrucțiuni nu pot fi adăugate dosare: aceasta conține doar fișiere Markdown.",
+   "s": "Într-o sală de instrucțiuni nu pot fi adăugate foldere: aceasta conține doar fișiere Markdown."
+  },
+  {
+   "id": "Common:KnowledgeRoomNoFolders",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Într-o sală de cunoștințe nu pot fi adăugate dosare: aceasta conține doar fișiere.",
+   "s": "Într-o sală de cunoștințe nu pot fi adăugate foldere: aceasta conține doar fișiere."
+  },
+  {
+   "id": "Common:RecoveryKitStorageText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Imprimați acest document și păstrați-l într-un loc sigur sau stocați-l într-un seif criptat. Nu îl lăsați în dosarul Descărcări sau într-un spațiu de stocare cloud necriptat.",
+   "s": "Imprimați acest document și păstrați-l într-un loc sigur sau stocați-l într-un seif criptat. Nu îl lăsați în folderul Descărcări sau într-un spațiu de stocare cloud necriptat."
+  },
+  {
+   "id": "Common:SkipDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'; 'n-o să fie' is colloquial.",
+   "was": "Niciun fișier n-o să fie copiat. Fișierul de origine rămâne în dosarul de destinație.",
+   "s": "Niciun fișier nu va fi copiat. Fișierul original va rămâne în folderul de destinație."
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar', and submission is 'trimitere', not 'depunere'.",
+   "was": "Fiecare dosar conține toate copiile trimise ale unui formular specific, organizate după depunere.",
+   "s": "Fiecare folder conține toate copiile trimise ale unui formular specific, organizate după trimitere."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Toate fișierele și dosarele din secțiunea {{sectionName}} a acestui utilizator vor fi <1>şterse definitiv după 30 de zile</1>.",
+   "s": "Toate fișierele și folderele din secțiunea {{sectionName}} a acestui utilizator vor fi <1>șterse definitiv după 30 de zile</1>."
+  },
+  {
+   "id": "DeleteDialog:MoveFilesAndFoldersToTrash",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "<1>Fișierele ({{filesCount}})</1> și <1>dosarele ({{foldersCount}})</1> vor fi mutate în Coș de gunoi, unde le puteți restaura timp de 30 de zile. După aceea, vor fi șterse definitiv.",
+   "s": "<1>Fișierele ({{filesCount}})</1> și <1>folderele ({{foldersCount}})</1> vor fi mutate în Coșul de gunoi, de unde le puteți restaura timp de 30 de zile. După aceea, vor fi șterse definitiv."
+  },
+  {
+   "id": "DeleteDialog:MoveFoldersToTrash",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "<1>Dosarele ({{foldersCount}})</1> vor fi mutate în Coș de gunoi, unde le puteți restaura timp de 30 de zile. După aceea, vor fi șterse definitiv.",
+   "s": "<1>Folderele ({{foldersCount}})</1> vor fi mutate în Coșul de gunoi, de unde le puteți restaura timp de 30 de zile. După aceea, vor fi șterse definitiv."
+  },
+  {
+   "id": "DeleteProfileEverDialog:PersonalDataDeletionInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The text mixes 'dosarele' and 'folderele' for folders and has a wrong article and agreement in 'folderele ai utilizatorilor selectate'.",
+   "was": "Datele personale, toate fișierele și dosarele personale din secțiunile* {{sectionNameFirst}} și {{sectionNameSecond}} ale utilizatorilor selectați vor fi șterse definitiv. Fișierele și folderele ai utilizatorilor selectate care sunt stocate în secțiunile comune*, cum ar fi săli,  vor rămâne în spațiul de lucru.",
+   "s": "Datele personale, toate fișierele și folderele personale din secțiunile* {{sectionNameFirst}} și {{sectionNameSecond}} ale utilizatorilor selectați vor fi șterse definitiv. Fișierele și folderele utilizatorilor selectați care sunt stocate în secțiunile comune*, cum ar fi sălile, vor rămâne în spațiul de lucru."
+  },
+  {
+   "id": "DeleteProfileEverDialog:UserFilesRemovalScope",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Datele personale, toate fișierele și dosarele din secţiunile {{sectionNameFirst}} și {{sectionNameSecond}} ale utilizatorului vor fi șterse definitiv.",
+   "s": "Datele personale, toate fișierele și folderele din secțiunile {{sectionNameFirst}} și {{sectionNameSecond}} ale utilizatorului vor fi șterse definitiv."
+  },
+  {
+   "id": "Files:ClientSearchPartialResults",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Dosarul este prea mare. Rezultatele căutării pot fi incomplete.",
+   "s": "Folderul este prea mare. Rezultatele căutării pot fi incomplete."
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Dosarul '{{folderTitle}}' este redenumit în '{{newFoldedTitle}}'",
+   "s": "Folderul '{{folderTitle}}' a fost redenumit în '{{newFoldedTitle}}'"
+  },
+  {
+   "id": "Files:NewInFolder",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Nou în dosar",
+   "s": "Nou în folder"
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Folder is 'folder', not 'dosar', and 'dosarele ale dvs personale' and 'Invitați nu au' are ungrammatical.",
+   "was": "Fișierele și dosarele ale dvs personale din secțiunea {{sectionName}} vor fi <1>șterse</1> deoarece Invitați nu au acces la această secțiune. Fișierele sunt disponibile pentru vizualizare și descărcare <1>timp de 30 zile</1>.",
+   "s": "Fișierele și folderele dvs. personale din secțiunea {{sectionName}} vor fi <1>șterse</1> deoarece Invitații nu au acces la această secțiune. Fișierele rămân disponibile pentru vizualizare și descărcare <1>timp de 30 de zile</1>."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectAll",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Selectează toate dosarele și fișierele vizibile",
+   "s": "Selectează toate folderele și fișierele vizibile"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFolder",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'director', and the verb form is 'Creează'.",
+   "was": "Crează un director",
+   "s": "Creează un folder"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFoldersSizeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'.",
+   "was": "Dosarele mai mari decât această dimensiune nu vor fi încărcate.",
+   "s": "Folderele mai mari decât această dimensiune nu vor fi încărcate."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder'; 'directorii' even means company directors.",
+   "was": "Directorii mai mari decât această dimensiune nu vor fi încărcați.",
+   "s": "Folderele mai mari decât această dimensiune nu vor fi încărcate."
+  },
+  {
+   "id": "JavascriptSdk:SelectDestinationFolder",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Folder is 'folder', not 'dosar', and the verb does not agree with 'conținutul'.",
+   "was": "Selectați dosarul în care vor fi stocate conținutul încărcat.",
+   "s": "Selectați folderul în care va fi stocat conținutul încărcat."
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'director'.",
+   "was": "Integrați un uploader pentru a permite utilizatorilor să încarce fișiere în directorul selectat.",
+   "s": "Încorporați un uploader pentru a permite utilizatorilor să încarce fișiere în folderul selectat."
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'dosar'; the string also ends with two full stops.",
+   "was": "Pentru a încărca și a crea fișiere și dosare noi, eliberați spațiu de stocare sau gestionați cota de stocare pentru fiecare utilizator din secțiunea <1>Setările de gestionare a spațiului de stocare.</1>.",
+   "s": "Pentru a încărca și a crea fișiere și foldere noi, eliberați spațiu de stocare sau gestionați cota de stocare pentru fiecare utilizator din secțiunea <1>Setările de gestionare a spațiului de stocare.</1>"
+  },
+  {
+   "id": "Common:FolderSizeExceedsLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'folder', not 'directoriul'.",
+   "was": "Directoriul este prea mare. Dimensiunea maximă este {{maxSize}}.",
+   "s": "Folderul este prea mare. Dimensiunea maximă este {{maxSize}}."
+  },
+  {
+   "id": "Common:ExternalLinksDisabledForGuests",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Guest role is 'invitat', not 'oaspete'.",
+   "was": "Oaspeții nu pot accesa această sală deoarece linkurile externe sunt dezactivate de administratorul dvs.",
+   "s": "Invitații nu pot accesa această sală deoarece linkurile externe sunt dezactivate de administratorul dvs."
+  },
+  {
+   "id": "Common:FormSetDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Guest role is 'invitat', not 'oaspete'.",
+   "was": "Creați, editați sau încărcați formulare PDF. Invitați membri și oaspeți să le completeze, revizuiți copiile finalizate și analizați răspunsurile într-o foaie de calcul.",
+   "s": "Creați, editați sau încărcați formulare PDF. Cereți membrilor și invitaților să le completeze, revizuiți copiile finalizate și analizați răspunsurile într-o foaie de calcul."
+  },
+  {
+   "id": "Common:NotFoundGuests",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Guest role is 'invitat', not 'oaspete'.",
+   "was": "Niciun oaspete încă",
+   "s": "Niciun invitat încă"
+  },
+  {
+   "id": "Common:NotFoundGuestsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Guest role is 'invitat', not 'oaspete'.",
+   "was": "Oaspeții pe care îi invitați în sălile dvs. vor apărea aici.",
+   "s": "Invitații pe care îi adăugați în sălile dvs. vor apărea aici."
+  },
+  {
+   "id": "Common:NotFoundGuestsDescriptionAgent",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Guest role is 'invitat', not 'oaspete'.",
+   "was": "Oaspeții noi vor fi adăugați aici după ce îi invitați în agent.",
+   "s": "Invitații noi vor apărea aici după ce le acordați acces la agent."
+  },
+  {
+   "id": "Settings:InvitationSettingsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Guest role is 'invitat', not 'oaspete'.",
+   "was": "Controlați modul în care pot fi invitați membri noi și oaspeți în spațiul dvs. de lucru.",
+   "s": "Controlați modul în care pot fi adăugați membri noi și invitați în spațiul dvs. de lucru."
+  },
+  {
+   "id": "Settings:InvitationSettingsGuests",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Guest role is 'invitat', not 'oaspete'.",
+   "was": "Invitare oaspeți",
+   "s": "Adăugare invitați"
+  },
+  {
+   "id": "Settings:InvitationSettingsGuestsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Guest role is 'invitat', not 'oaspete'.",
+   "was": "Activați această opțiune pentru a le permite tuturor membrilor să invite oaspeți externi în săli.",
+   "s": "Activați această opțiune pentru a le permite tuturor membrilor să adauge invitați externi în săli."
+  },
+  {
+   "id": "DeleteDialog:FilePermanentlyDeleted",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The variable already contains 'Coș de gunoi', so users see 'Coș de gunoi de gunoi'.",
+   "was": "Fişierul va fi şters definitiv din {{trashSection}} de gunoi.",
+   "s": "Fișierul va fi șters definitiv din {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FilesPermanentlyDeleted",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The variable already contains 'Coș de gunoi', so users see 'Coș de gunoi de gunoi'.",
+   "was": "Fişierele vor fi şterse definitiv din {{trashSection}} de gunoi.",
+   "s": "Fișierele vor fi șterse definitiv din {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FolderPermanentlyDeleted",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The variable already contains 'Coș de gunoi', so users see 'Coș de gunoi de gunoi'.",
+   "was": "Folderul va fi şters definitiv din {{trashSection}} de gunoi.",
+   "s": "Folderul va fi șters definitiv din {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FoldersPermanentlyDeleted",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The variable already contains 'Coș de gunoi', so users see 'Coș de gunoi de gunoi'.",
+   "was": "Folderele vor fi şterse definitiv din {{trashSection}} de gunoi.",
+   "s": "Folderele vor fi șterse definitiv din {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:ItemsPermanentlyDeleted",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The variable already contains 'Coș de gunoi', so users see 'Coș de gunoi de gunoi'.",
+   "was": "Aceste elemente vor fi şterse definitiv din {{trashSection}} de gunoi.",
+   "s": "Aceste elemente vor fi șterse definitiv din {{trashSection}}."
+  },
+  {
+   "id": "Common:EmptyTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Golire coș de reciclare",
+   "s": "Golire coș de gunoi"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Goliți coșul de reciclare",
+   "s": "Goliți coșul de gunoi"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrashPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Ștergeți definitiv toate elementele din coșul de reciclare doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Ștergeți definitiv toate elementele din coșul de gunoi doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashFindADeletedFilePrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Găsiți un fișier șters în coșul de reciclare și returnați cele mai relevante rezultate. Dacă aceste informații nu sunt furnizate, întrebați-mă termenul de căutare și filtrele utile, precum proprietar, dată, tip sau stare.",
+   "s": "Găsiți un fișier șters în coșul de gunoi și returnați cele mai relevante rezultate. Dacă aceste informații nu sunt furnizate, întrebați-mă termenul de căutare și filtrele utile, precum proprietar, dată, tip sau stare."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Restaurați elementele selectate din coșul de reciclare și arătați ce va fi restaurat înainte de a aplica acțiunea. Dacă aceste informații nu sunt furnizate, întrebați-mă exact ce elemente să restaurați și destinația, dacă este cazul.",
+   "s": "Restaurați elementele selectate din coșul de gunoi și arătați ce va fi restaurat înainte de a aplica acțiunea. Dacă aceste informații nu sunt furnizate, întrebați-mă exact ce elemente să restaurați și destinația, dacă este cazul."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Analizați elementele din coșul de reciclare și identificați ce pare sigur de șters definitiv, fără a șterge încă nimic. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Analizați elementele din coșul de gunoi și identificați ce pare sigur de șters definitiv, fără a șterge încă nimic. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatSInTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Ce se află în coșul de reciclare",
+   "s": "Ce se află în coșul de gunoi"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatSInTrashPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Afișați fișierele și folderele aflate în prezent în coșul de reciclare, cu tipul, locația inițială și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, tip sau interval de date opțional pentru a restrânge lista.",
+   "s": "Afișați fișierele și folderele aflate în prezent în coșul de gunoi, cu tipul, locația inițială și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, tip sau interval de date opțional pentru a restrânge lista."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashDeletePermanentlyPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Ștergeți definitiv elementele din coșul de reciclare pentru formulare doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Ștergeți definitiv elementele din coșul de gunoi pentru formulare doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashFindADeletedFormPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Găsiți un formular șters în coșul de reciclare pentru formulare și returnați cele mai relevante rezultate. Dacă aceste informații nu sunt furnizate, întrebați-mă termenul de căutare și filtrele utile, precum proprietar, dată, tip sau stare.",
+   "s": "Găsiți un formular șters în coșul de gunoi pentru formulare și returnați cele mai relevante rezultate. Dacă aceste informații nu sunt furnizate, întrebați-mă termenul de căutare și filtrele utile, precum proprietar, dată, tip sau stare."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Restaurați elementele selectate din coșul de reciclare pentru formulare și arătați ce va fi restaurat înainte de a aplica acțiunea. Dacă aceste informații nu sunt furnizate, întrebați-mă exact ce elemente să restaurați și destinația, dacă este cazul.",
+   "s": "Restaurați elementele selectate din coșul de gunoi pentru formulare și arătați ce va fi restaurat înainte de a aplica acțiunea. Dacă aceste informații nu sunt furnizate, întrebați-mă exact ce elemente să restaurați și destinația, dacă este cazul."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashWhatSDeletedPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Afișați formularele și spațiile de formulare aflate în prezent în coșul de reciclare, cu tipul și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, tip sau interval de date opțional pentru a restrânge lista.",
+   "s": "Afișați formularele și spațiile de formulare aflate în prezent în coșul de gunoi, cu tipul și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, tip sau interval de date opțional pentru a restrânge lista."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashDeletePermanentlyPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Ștergeți definitiv elementele din coșul de reciclare al sălilor doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Ștergeți definitiv elementele din coșul de gunoi al sălilor doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashFindADeletedFileOrFolderPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Găsiți un fișier sau un folder șters în coșul de reciclare. Întrebați numele, tipul, locația inițială sau data aproximativă a ștergerii.",
+   "s": "Găsiți un fișier sau un folder șters în coșul de gunoi. Întrebați numele, tipul, locația inițială sau data aproximativă a ștergerii."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Restaurați o sală din coșul de reciclare al sălilor și arătați ce va fi restaurat înainte de a aplica acțiunea. Dacă aceste informații nu sunt furnizate, întrebați-mă exact ce elemente să restaurați și destinația, dacă este cazul.",
+   "s": "Restaurați o sală din coșul de gunoi al sălilor și arătați ce va fi restaurat înainte de a aplica acțiunea. Dacă aceste informații nu sunt furnizate, întrebați-mă exact ce elemente să restaurați și destinația, dacă este cazul."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashWhatSDeletedPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Coș de gunoi', not 'coș de reciclare'.",
+   "was": "Afișați sălile aflate în prezent în coșul de reciclare, cu tipul, proprietarul și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, tip sau interval de date opțional pentru a restrânge lista.",
+   "s": "Afișați sălile aflate în prezent în coșul de gunoi, cu tipul, proprietarul și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, tip sau interval de date opțional pentru a restrânge lista."
+  },
+  {
+   "id": "Common:VirtualDataRoomDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Watermark is 'inscripționare' elsewhere, and the abbreviation CVD comes from 'cameră', while the room is 'Sală virtuală de date (VDR)'.",
+   "was": "Folosiți CVD pentru securitate și transparență avansată a fișierelor. Setați filigrane, indexați și urmăriți automat tot conținutul, restricționați descărcarea și copierea.",
+   "s": "Folosiți VDR pentru securitate și transparență avansată a fișierelor. Setați inscripționări, indexați și urmăriți automat tot conținutul, restricționați descărcarea și copierea."
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarkElements",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled: 'incripționare' instead of 'inscripționare'.",
+   "was": "Adăugare elemente de incripționare",
+   "s": "Adăugare elemente de inscripționare"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocuments",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled: 'incripționare' instead of 'inscripționare'.",
+   "was": "Adăugare incripționare la documente",
+   "s": "Adăugare inscripționare la documente"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocumentsDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Inscripționare' is misspelled twice and 'această' and 'documente' have wrong forms.",
+   "was": "Protejați toate documentele din această sală cu incripționări.\nDacă documentul conține deja o incripționare, această nu va fi înlocuită.\nDacă această funcţie este activată, documente pot fi descărcate numai în formatul PDF pentru a asigura că inscripționarea rămâne intactă.",
+   "s": "Protejați toate documentele din această sală cu inscripționări.\nDacă documentul conține deja o inscripționare, aceasta nu va fi înlocuită.\nDacă această funcție este activată, documentele pot fi descărcate numai în format PDF pentru a asigura că inscripționarea rămâne intactă."
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomWatermarksConfirmation",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled three times: 'incripționare' instead of 'inscripționare'.",
+   "was": "Dvs nu ați definit o incripționare de adăugat la documentele din această sală. Puteți adăuga o incripționare în orice moment utilizând parametrii de modificare a sălii. Doriți să continuați fără incripționare?",
+   "s": "Nu ați definit o inscripționare de adăugat la documentele din această sală. Puteți adăuga o inscripționare în orice moment în setările de editare a sălii. Doriți să continuați fără inscripționare?"
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreview",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled: 'incripționare' instead of 'inscripționare'.",
+   "was": "Previzualizare incripționare",
+   "s": "Previzualizare inscripționare"
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreviewHelp",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled: 'incripționarea' instead of 'inscripționarea'.",
+   "was": "Previzualizarea imaginii arată cum aproximativ va fi afișată incripționarea în fișierele dvs.",
+   "s": "Previzualizarea imaginii arată aproximativ cum va fi afișată inscripționarea în fișierele dvs."
+  },
+  {
+   "id": "JavascriptSdk:AddWatermarks",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled: 'incripționare' instead of 'inscripționare'.",
+   "was": "Adăugare incripționare la documente",
+   "s": "Adăugare inscripționare la documente"
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Submisii' is a calque; submissions are 'trimiteri' elsewhere.",
+   "was": "Utilizatorii care pot vizualiza și gestiona submisii de formulare.",
+   "s": "Utilizatorii care pot vizualiza și gestiona trimiterile de formulare."
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Submisii' is a calque; submissions are 'trimiteri' elsewhere.",
+   "was": "Submisii finalizate",
+   "s": "Trimiteri finalizate"
+  },
+  {
+   "id": "Common:WelcomeFeature2",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Trimișările' is not a word; submissions are 'trimiteri'.",
+   "was": "Monitorizați progresul și trimișările instantaneu",
+   "s": "Monitorizați progresul și trimiterile instantaneu"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is called 'Chat IA', not 'IA Chat'.",
+   "was": "Fiecare fișier finalizat este numit cu un număr, numele celui care a trimis și data de trimitere. Folosiți butonul IA Chat pentru a pune întrebări sau a primi rezumate despre trimiteri.",
+   "s": "Fiecare fișier finalizat este numit cu un număr, numele celui care a trimis și data trimiterii. Folosiți butonul Chat IA pentru a pune întrebări sau a primi rezumate despre trimiteri."
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English word order; the plural elsewhere is 'Servere MCP'.",
+   "was": "MCP server",
+   "s": "Server MCP"
+  },
+  {
+   "id": "Common:MCPSettingTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order; elsewhere it is 'Servere MCP'.",
+   "was": "MCP servere",
+   "s": "Servere MCP"
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order; the feature is called 'Arbitru IA' elsewhere.",
+   "was": "IA Arbitru",
+   "s": "Arbitru IA"
+  },
+  {
+   "id": "Common:ArbiterOpenAiArbiter",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The feature name is left in English although it is 'Arbitru IA' elsewhere.",
+   "was": "Deschide AI Arbiter",
+   "s": "Deschide Arbitrul IA"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallBulletAI",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI is 'IA' in Romanian across the interface.",
+   "was": "Verdict AI ponderat",
+   "s": "Verdict IA ponderat"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallConfirmIntro",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI is 'IA' in Romanian across the interface.",
+   "was": "Puneți aceeași întrebare mai multor experți AI și lăsați arbitrul să cântărească răspunsurile lor — apoi obțineți un singur verdict bine argumentat. Vom configura totul imediat.",
+   "s": "Puneți aceeași întrebare mai multor experți IA și lăsați arbitrul să cântărească răspunsurile lor — apoi obțineți un singur verdict bine argumentat. Vom configura totul imediat."
+  },
+  {
+   "id": "Common:LibraryTemplateAboutText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI agents are 'agenți IA', not 'agenți AI'.",
+   "was": "Acesta este un șablon de formular gata de utilizat ca punct de plecare pentru documentul dumneavoastră. Selectați-l, personalizați câmpurile în funcție de nevoile dumneavoastră, apoi partajați-l pentru completare. Formularele completate sunt salvate în «Formularele mele», unde le puteți examina, descărca sau procesa cu agenți AI.",
+   "s": "Acesta este un șablon de formular gata de utilizat ca punct de plecare pentru documentul dumneavoastră. Selectați-l, personalizați câmpurile în funcție de nevoile dumneavoastră, apoi partajați-l pentru completare. Formularele completate sunt salvate în «Formularele mele», unde le puteți examina, descărca sau procesa cu agenți IA."
+  },
+  {
+   "id": "Common:AgentManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Manager is translated as administrator, which is a different role; the role description says 'Managerii de agenți'.",
+   "was": "Administrator de agent",
+   "s": "Manager de agent"
+  },
+  {
+   "id": "Common:AIProjectReadOnly",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Agent managers are called administrators, which is a different role.",
+   "was": "Acest agent este doar în citire pentru dvs.: puteți discuta cu el, dar doar administratorii de agent îi pot modifica setările.",
+   "s": "Acest agent este doar în citire pentru dvs.: puteți discuta cu el, dar doar managerii de agent îi pot modifica setările."
+  },
+  {
+   "id": "Common:LeaveAgentConversationsWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Agent manager is called administrator, which is a different role.",
+   "was": "Sigur doriți să părăsiți acest agent? Conversațiile dvs. cu acesta, inclusiv fișierele din ele, vor fi șterse definitiv. Vă puteți alătura din nou printr-o invitație nouă de la un administrator de agent, dar conversațiile dvs. nu vor fi restaurate.",
+   "s": "Sigur doriți să părăsiți acest agent? Conversațiile dvs. cu acesta, inclusiv fișierele din ele, vor fi șterse definitiv. Vă puteți alătura din nou printr-o invitație nouă de la un manager de agent, dar conversațiile dvs. nu vor fi restaurate."
+  },
+  {
+   "id": "Common:UserAgentMaxAvailableRoleWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Agent managers are called administrators, so the sentence confuses the manager role with admins.",
+   "was": "Invitații și utilizatorii nu pot fi atribuiți ca Administratori de agent. Doar administratorii sălii și superadministratorii sunt potriviți pentru rolul specificat.",
+   "s": "Invitații și utilizatorii nu pot fi desemnați ca Manageri de agent. Doar administratorii de sală și superadministratorii sunt potriviți pentru rolul specificat."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Result storage' is left in English although the sibling role descriptions say 'stocarea rezultatelor'.",
+   "was": "Managerii de agenți pot gestiona agentul IA atribuit, pot invita utilizatori noi și pot atribui roluri sub nivelul lor.\nPot folosi chat-ul, să încarce fișiere de cunoștințe, să lucreze cu Result storage și să gestioneze setările chat-ului.",
+   "s": "Managerii de agent pot gestiona agentul IA atribuit, pot invita utilizatori noi și pot atribui roluri sub nivelul lor.\nPot folosi chatul, pot încărca fișiere de cunoștințe, pot lucra cu stocarea rezultatelor și pot gestiona setările chatului."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The Viewer role is called 'Utilizatorii', which is a different role.",
+   "was": "Utilizatorii pot vizualiza doar fișiere în stocarea rezultatelor cu ieșiri generate de alții.\nNu au acces la chat sau la baza de cunoștințe.",
+   "s": "Vizualizatorii pot doar să vizualizeze fișierele din stocarea rezultatelor, cu rezultate generate de alții.\nNu au acces la chat sau la baza de cunoștințe."
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A role label should be indefinite, like the other role names.",
+   "was": "Managerii de formulare",
+   "s": "Manageri de formulare"
+  },
+  {
+   "id": "Common:FormAdmins",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A role label should be indefinite, like the other role names.",
+   "was": "Administratorii de Formulare",
+   "s": "Administratori de formulare"
+  },
+  {
+   "id": "Common:RoomAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role label is definite ('the admin of the room') while the parallel roles are indefinite: 'Manager de sală', 'Creator de conținut'.",
+   "was": "Administratorul sălii",
+   "s": "Administrator de sală"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'acest spațiul' is ungrammatical.",
+   "was": "Gestionați cine poate accesa acest spațiul de formulare. Adăugați Administratori de Formulare și Manageri de Formulare pentru a controla permisiunile.",
+   "s": "Gestionați cine poate accesa acest spațiu de formulare. Adăugați Administratori de formulare și Manageri de formulare pentru a controla permisiunile."
+  },
+  {
+   "id": "Common:RoleContentCreatorDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject needs the definite article: 'Creatorii', as in the agent role description.",
+   "was": "Creatori de conținut pot crea și modifica fişiere în sală, dar nu pot gestiona utilizatorii sau accesa setările.",
+   "s": "Creatorii de conținut pot crea și edita fișiere în sală, dar nu pot gestiona utilizatorii sau accesa setările."
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder names are left in English although other strings call them 'Formulare completate' and 'În curs de completare'.",
+   "was": "Persoanele care completează formularele pot completa formulare și pot vizualiza numai formularele completate/începute în folderele Complete și In Process.",
+   "s": "Completatorii de formulare pot completa formulare și pot vizualiza numai formularele proprii completate/începute în folderele Formulare completate și În curs de completare."
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Complete folder is called 'Formulare completate' in the other strings.",
+   "was": "Utilizatorii pot încărca formulare în spațiu și au acces complet la folderele Completate și În curs de completare.",
+   "s": "Utilizatorii pot încărca formulare în spațiu și au acces complet la folderele Formulare completate și În curs de completare."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English and spreadsheet is 'foaie de calcul', not 'tabel'.",
+   "was": "Răspunsurile la formulare sunt salvate automat în folderul Complete sub formă de tabel.",
+   "s": "Răspunsurile la formulare sunt salvate automat în folderul Formulare completate ca foaie de calcul."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English and 'Merge' is third person instead of an imperative.",
+   "was": "Merge la folderul Complete",
+   "s": "Mergi la folderul Formulare completate"
+  },
+  {
+   "id": "CompletedForm:DescriptionForRegisteredUser",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo in the folder name: 'competate'.",
+   "was": "Formularul PDF trimis este salvat în folderul Formulare competate.",
+   "s": "Formularul PDF trimis este salvat în folderul Formulare completate."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo in the folder name: 'competate'.",
+   "was": "Copiile formularelor la diferite etape de completare sunt stocate în foldere de sistem. Formularele în curs de completare sunt stocate în folderul În curs de completare, iar cele completate sunt stocate în folderul Formulare competate.",
+   "s": "Copiile formularelor la diferite etape de completare sunt stocate în foldere de sistem. Formularele în curs de completare sunt stocate în folderul În curs de completare, iar cele completate sunt stocate în folderul Formulare completate."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescription",
+   "type": "grammar",
+   "sev": "critical",
+   "d": "The sentence is broken ('salv', 'fiș') and leaves 'spreadsheet' in English.",
+   "was": "Răspunsurile salv continuu într-un fiș spreadsheet.",
+   "s": "Răspunsurile sunt salvate continuu într-o foaie de calcul."
+  },
+  {
+   "id": "Common:SpreadsheetGenerated",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Spreadsheet is 'foaie de calcul', and 'copiilor completați' has the wrong gender.",
+   "was": "Tabloul de calcul pentru {{formName}} este generat pe baza tuturor copiilor completați",
+   "s": "Foaia de calcul pentru {{formName}} a fost generată pe baza tuturor copiilor completate"
+  },
+  {
+   "id": "Common:SpreadsheetUpdated",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Spreadsheet-ul' is English; the term is 'foaie de calcul'.",
+   "was": "Spreadsheet-ul pentru {{formName}} a fost actualizat pe baza tuturor copiilor completate",
+   "s": "Foaia de calcul pentru {{formName}} a fost actualizată pe baza tuturor copiilor completate"
+  },
+  {
+   "id": "Settings:BlankSpreadsheet",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Plană de lucru' is wrong; spreadsheet is 'foaie de calcul'.",
+   "was": "Plană de lucru goală",
+   "s": "Foaie de calcul goală"
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Payer' is left in English; the term is 'Plătitor'.",
+   "was": "Nu am reușit să găsim un contact care să corespundă emailului Stripe. Vă recomandăm să contactați proprietarul spațiului de lucru pentru a alege un nou Payer.",
+   "s": "Nu am reușit să găsim un contact care să corespundă emailului Stripe. Vă recomandăm să contactați proprietarul spațiului de lucru pentru a alege un nou Plătitor."
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Payer' is left in English; the term is 'Plătitor'.",
+   "was": "Nu am reușit să găsim un contact care să corespundă emailului Stripe. Facturarea și suplimentele vor continua să funcționeze, dar vă recomandăm să contactați proprietarul spațiului de lucru pentru a atribui un nou Payer.",
+   "s": "Nu am reușit să găsim un contact care să corespundă emailului Stripe. Facturarea și suplimentele vor continua să funcționeze, dar vă recomandăm să contactați proprietarul spațiului de lucru pentru a desemna un nou Plătitor."
+  },
+  {
+   "id": "Common:BillingPaymentMethodCardDesc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Card conectată' has the wrong gender and 'platați' is not a word; payer is 'plătitor'.",
+   "was": "Card conectată și detalii despre platați",
+   "s": "Cardul conectat și detaliile plătitorului"
+  },
+  {
+   "id": "Common:Backup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface, including the plural of this label.",
+   "was": "Copie de siguranță",
+   "s": "Copie de rezervă"
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface.",
+   "was": "Copii de siguranță suplimentare {{currency}} pentru 1 copie de siguranță. <1>Detalii</1>.",
+   "s": "Copii de rezervă suplimentare {{currency}} pentru 1 copie de rezervă. <1>Detalii</1>."
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' and top up is 'a alimenta' in most of the interface.",
+   "was": "Copii de siguranță suplimentare {{currency}} pentru 1 copie de siguranță. <1>Reîncărcați și activați</1> funcționalitățile de copiere de siguranță",
+   "s": "Copii de rezervă suplimentare {{currency}} pentru 1 copie de rezervă. <1>Alimentați și activați</1> funcționalitățile de copiere de rezervă"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' and top up is 'a alimenta' in most of the interface.",
+   "was": "Se reîncarcă portofelul dvs. și se activează copiile de siguranță suplimentare. Acest lucru durează de obicei câteva secunde.",
+   "s": "Se alimentează portofelul dvs. și se activează copiile de rezervă suplimentare. Acest lucru durează de obicei câteva secunde."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackStepActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface.",
+   "was": "Se activează copiile de siguranță suplimentare",
+   "s": "Se activează copiile de rezervă suplimentare"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface.",
+   "was": "Copiile de siguranță suplimentare au fost activate",
+   "s": "Copiile de rezervă suplimentare au fost activate"
+  },
+  {
+   "id": "Common:DisableBackupConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface.",
+   "was": "Dezactivarea serviciului de copiere de siguranță va împiedica superadministratorii să creeze copii de siguranță. Dacă este activată copierea automată, aceasta va rămâne activă în limita cotei gratuite, dar odată ce cota este consumată complet, va fi dezactivată definitiv. Sigur doriți să continuați?",
+   "s": "Dezactivarea serviciului de copiere de rezervă va împiedica superadministratorii să creeze copii de rezervă. Dacă este activată copierea automată, aceasta va rămâne activă în limita cotei gratuite, dar odată ce cota este consumată complet, va fi dezactivată definitiv. Sigur doriți să continuați?"
+  },
+  {
+   "id": "Common:DisableBackupConfirmWithoutQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface.",
+   "was": "Dezactivarea serviciului de copiere de siguranță va împiedica superadministratorii să creeze copii de siguranță. Dacă este activată copierea automată, aceasta va fi dezactivată. Sigur doriți să continuați?",
+   "s": "Dezactivarea serviciului de copiere de rezervă va împiedica superadministratorii să creeze copii de rezervă. Dacă este activată copierea automată, aceasta va fi dezactivată. Sigur doriți să continuați?"
+  },
+  {
+   "id": "Common:EnableBackupConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface.",
+   "was": "Activarea serviciului de copiere de siguranță va permite tuturor superadministratorilor să creeze copii de siguranță oricând, atât timp cât soldul portofelului este suficient. Sigur doriți să continuați?",
+   "s": "Activarea serviciului de copiere de rezervă va permite tuturor superadministratorilor să creeze copii de rezervă oricând, atât timp cât soldul portofelului este suficient. Sigur doriți să continuați?"
+  },
+  {
+   "id": "Common:FreeBackupsPerMonthWithPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface.",
+   "was": "Copii de siguranță gratuite: {{value}}/{{maxValue}} în luna curentă. Copii de siguranță suplimentare {{currency}} pentru 1 copie de siguranță. <1>Detalii</1>.",
+   "s": "Copii de rezervă gratuite: {{value}}/{{maxValue}} în luna curentă. Copii de rezervă suplimentare {{currency}} pentru 1 copie de rezervă. <1>Detalii</1>."
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface, not the English word.",
+   "was": "Creați fișiere de backup pentru a vă proteja datele. Backup-urile pot fi create manual sau automat.",
+   "s": "Creați fișiere de rezervă pentru a vă proteja datele. Copiile de rezervă pot fi create manual sau automat."
+  },
+  {
+   "id": "Common:BackupList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface, not the English word.",
+   "was": "Listă backup",
+   "s": "Lista copiilor de rezervă"
+  },
+  {
+   "id": "Common:BackupProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface, not the English word.",
+   "was": "Backup: {{progress}}%",
+   "s": "Copie de rezervă: {{progress}}%"
+  },
+  {
+   "id": "Common:FeeAppliesToEachBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface, not the English word.",
+   "was": "Vă rugăm să rețineți: se aplică o taxă pentru fiecare backup.",
+   "s": "Vă rugăm să rețineți: se aplică o taxă pentru fiecare copie de rezervă."
+  },
+  {
+   "id": "Common:PreparingBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface, not the English word.",
+   "was": "Pregătire backup",
+   "s": "Pregătire copie de rezervă"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup file is 'fișier de rezervă' elsewhere, not 'fișier de backup'.",
+   "was": "Dacă contul dumneavoastră nu este inclus în fișierul de backup, veți pierde accesul. Vă rugăm să vă asigurați că restaurați fișierul de backup corect, deoarece această acțiune nu poate fi anulată.",
+   "s": "Dacă contul dumneavoastră nu este inclus în fișierul de rezervă, veți pierde accesul. Vă rugăm să vă asigurați că restaurați fișierul de rezervă corect, deoarece această acțiune nu poate fi anulată."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmBoldText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup file is 'fișier de rezervă' elsewhere, not 'fișier de backup'.",
+   "was": "Sunteți pe punctul de a restaura spațiul de lucru dintr-un fișier de backup.",
+   "s": "Sunteți pe punctul de a restaura spațiul de lucru dintr-un fișier de rezervă."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface, not the English word.",
+   "was": "Restaurare backup",
+   "s": "Restaurare copie de rezervă"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'copie de rezervă' in most of the interface, not the English word.",
+   "was": "Sală de backup",
+   "s": "Sală pentru copii de rezervă"
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Backup is 'copie de rezervă', and the last sentences do not make clear what is saved automatically.",
+   "was": "Criptarea spațiului de stocare va dura ceva timp. În cursul procesului, spațiile de lucru vor deveni indisponibile. Verificați dacă spațiul de stocare rămas este suficient pentru salvarea backup-ului datelor. Nu uitați să dezactivați backup-urile automate și opriți backup-urile în curs. Altfel, se va salva automat.",
+   "s": "Criptarea spațiului de stocare poate dura ceva timp. În cursul procesului, spațiile de lucru vor fi indisponibile. Asigurați-vă că aveți suficient spațiu de stocare și că există o copie de rezervă a datelor. Nu uitați să dezactivați copiile de rezervă automate și să opriți copierile de rezervă în curs. În caz contrar, acestea vor fi oprite automat."
+  },
+  {
+   "id": "Common:Credit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is the credit transaction type, opposite to Debit; 'Alimentare' means top-up, although refunds and other credits are listed here too.",
+   "was": "Alimentare",
+   "s": "Creditare"
+  },
+  {
+   "id": "Common:AllTransactions",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Transaction is 'tranzacție' elsewhere, and 'Toate operații' lacks the definite article.",
+   "was": "Toate operații",
+   "s": "Toate tranzacțiile"
+  },
+  {
+   "id": "Common:NoTransactionsFilter",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Transaction is 'tranzacție' elsewhere, and 'Filtru de operații' and 'toate operaţii' lack the article.",
+   "was": "Filtru de operații nu a produs rezultate. Încercați un alt filtru sau eliminați filtrul pentru a afișa toate operaţii.",
+   "s": "Nicio tranzacție nu corespunde acestui filtru. Încercați un alt filtru sau eliminați filtrul pentru a vedea toate tranzacțiile."
+  },
+  {
+   "id": "Common:NoWalletTransaction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Transaction is 'tranzacție' in the other billing strings, not 'operație'.",
+   "was": "Nicio operație deocamdată aici",
+   "s": "Nicio tranzacție deocamdată"
+  },
+  {
+   "id": "Common:TransactionHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Transaction is 'tranzacție' in the other billing strings, not 'operație'.",
+   "was": "Istoricul operațiilor",
+   "s": "Istoricul tranzacțiilor"
+  },
+  {
+   "id": "Common:TransactionPeriod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Transaction is 'tranzacție' in the other billing strings, not 'operație'.",
+   "was": "Perioada operațiilor",
+   "s": "Perioada tranzacțiilor"
+  },
+  {
+   "id": "Common:TransactionsLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Transaction is 'tranzacție' in the other billing strings; here 'operații' and 'operațiuni' are mixed.",
+   "was": "În această pagină sunt afișate cele mai recente 25 de operații pentru perioada selectată. Pentru un istoric complet al operațiunilor apăsați pe butonul \"{{buttonName}}\".",
+   "s": "În această pagină sunt afișate cele mai recente 25 de tranzacții pentru perioada selectată. Istoricul complet al tranzacțiilor este disponibil prin butonul \"{{buttonName}}\"."
+  },
+  {
+   "id": "Common:AutomaticTopUps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top-up is 'alimentare' in most billing strings, including the singular of this label.",
+   "was": "Reîncărcări automate",
+   "s": "Alimentări automate"
+  },
+  {
+   "id": "Common:AutoTopUpBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'Alimentare automată' on its own label.",
+   "was": "<1>Reîncărcare automată.</1> Când creditele scad sub {{min}}, portofelul dvs. se va reumple automat până la {{max}}.",
+   "s": "<1>Alimentare automată.</1> Când creditele scad sub {{min}}, portofelul dvs. va fi alimentat automat până la {{max}}."
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'a alimenta' in most billing strings, also in the twin string about additional backups.",
+   "was": "Copii de rezervă indisponibile — reîncărcați portofelul",
+   "s": "Copii de rezervă indisponibile — alimentați portofelul"
+  },
+  {
+   "id": "Common:BillingWalletCardDesc",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Completare' means filling in; top-up is 'alimentare'.",
+   "was": "Sold, completare și istoric tranzacții",
+   "s": "Sold, alimentare și istoricul tranzacțiilor"
+  },
+  {
+   "id": "Common:TopUpAndActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'alimentare' in most billing strings.",
+   "was": "Reîncărcare și activare",
+   "s": "Alimentare și activare"
+  },
+  {
+   "id": "Common:TopUpAndPay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'a alimenta' in most billing strings.",
+   "was": "Reîncarcă & Plătește",
+   "s": "Alimentează și plătește"
+  },
+  {
+   "id": "Common:TopUpAndRenew",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'a alimenta' in most billing strings.",
+   "was": "Reîncarcă & Reînnoiește",
+   "s": "Alimentează și reînnoiește"
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'a alimenta' in most billing strings.",
+   "was": "Reîncarcă & Fă upgrade",
+   "s": "Alimentează și fă upgrade"
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The amount is rounded up, not to the nearest dollar; top up is also 'a alimenta' elsewhere.",
+   "was": "Portofelul dvs. va fi reîncărcat cu <1>{{currency}}</1> și spațiul de stocare selectat va fi achiziționat automat. Sumele de reîncărcare sunt rotunjite la cel mai apropiat dolar întreg.",
+   "s": "Portofelul dvs. va fi alimentat cu <1>{{currency}}</1> și spațiul de stocare selectat va fi achiziționat automat. Sumele de alimentare sunt rotunjite în sus la următorul dolar întreg."
+  },
+  {
+   "id": "Common:TopUpCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'alimentare' in most billing strings; 'încărcare' means upload in this interface.",
+   "was": "Încărcare credite",
+   "s": "Alimentare cu credite"
+  },
+  {
+   "id": "Common:TopUpInProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'alimentare' in most billing strings.",
+   "was": "Reîncărcare în curs",
+   "s": "Alimentare în curs"
+  },
+  {
+   "id": "Common:WalletTopUpRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'alimentare' in most billing strings.",
+   "was": "Este necesară o reîncărcare: {{currency}}",
+   "s": "Este necesară o alimentare: {{currency}}"
+  },
+  {
+   "id": "Common:WalletTopUpSuccessTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'a alimenta' in most billing strings.",
+   "was": "Portofel reîncărcat",
+   "s": "Portofel alimentat"
+  },
+  {
+   "id": "Common:DocsConnectCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'a alimenta' in most billing strings.",
+   "was": "Se reîncarcă portofelul dvs. și se activează Docs Connect. Acest lucru durează de obicei câteva secunde.",
+   "s": "Se alimentează portofelul dvs. și se activează Docs Connect. Acest lucru durează de obicei câteva secunde."
+  },
+  {
+   "id": "DocsConnect:TopUpAndBuy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'a alimenta' in most billing strings.",
+   "was": "Reîncarcă & Cumpără",
+   "s": "Alimentează și cumpără"
+  },
+  {
+   "id": "DocsConnect:TopUpHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The amount is rounded up, not to the nearest dollar; top up is also 'a alimenta' elsewhere.",
+   "was": "Portofelul dvs. va fi reîncărcat cu <1>{{amount}}</1> și abonamentul selectat va fi achiziționat automat. Sumele de reîncărcare sunt rotunjite la cel mai apropiat dolar întreg.",
+   "s": "Portofelul dvs. va fi alimentat cu <1>{{amount}}</1> și abonamentul selectat va fi achiziționat automat. Sumele de alimentare sunt rotunjite în sus la următorul dolar întreg."
+  },
+  {
+   "id": "Common:ActivatingPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Se activează abonamentul {{planName}}",
+   "s": "Se activează planul {{planName}}"
+  },
+  {
+   "id": "Common:AvailableLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "<1>Limită disponibilă pentru abonamentul actual:</1> {{amount}}",
+   "s": "<1>Limită disponibilă în planul actual:</1> {{amount}}"
+  },
+  {
+   "id": "Common:BusinessExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Abonamentul dvs {{planName}} a expirat la {{date}}",
+   "s": "Planul dvs. {{planName}} a expirat la {{date}}"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pricing plan is translated as 'abonament', the term for subscription, and the subject lacks the article.",
+   "was": "Abonamente cu mai mult de {{peopleNumber}} administratori sunt disponibile doar la cerere.",
+   "s": "Planurile tarifare cu mai mult de {{peopleNumber}} administratori sunt disponibile doar la cerere."
+  },
+  {
+   "id": "Common:BusinessSuggestion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same English is 'Personalizați planul' in CustomizeYourPlan; here it is 'Gestionați abonamentul'.",
+   "was": "Gestionați abonamentul dvs {{planName}}",
+   "s": "Personalizați planul dvs. {{planName}}"
+  },
+  {
+   "id": "Common:BusinessTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Utilizaţi abonamentul {{planName}}",
+   "s": "Utilizați planul {{planName}}"
+  },
+  {
+   "id": "Common:CannotChangePlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Nu vă puteți schimba abonamentul deoarece volumul de stocare utilizat sau numărul de administratori depășește limitele abonamentului selectat:",
+   "s": "Nu vă puteți schimba planul deoarece volumul de stocare utilizat sau numărul de administratori depășește limitele planului selectat:"
+  },
+  {
+   "id": "Common:ChangePricingPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pricing plan is translated as 'abonament', which is the term for subscription; other strings say 'plan tarifar'.",
+   "was": "Schimbare abonament",
+   "s": "Schimbare plan tarifar"
+  },
+  {
+   "id": "Common:ChooseNewPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pricing plan is translated as 'abonament', which is the term for subscription; other strings say 'plan tarifar'.",
+   "was": "Doriţi să alegeţi un abonament nou?",
+   "s": "Doriți să alegeți un plan tarifar nou?"
+  },
+  {
+   "id": "Common:FreePlanDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Utilizați abonamentul {{planName}} gratuit.",
+   "s": "Utilizați planul gratuit {{planName}}."
+  },
+  {
+   "id": "Common:MigrateNewPlanTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Noul abonament începe, facturat din portofelul dvs.",
+   "s": "Noul plan începe, facturat din portofelul dvs."
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Nu este inclus în abonamentul dvs. actual",
+   "s": "Nu este inclus în planul dvs. actual"
+  },
+  {
+   "id": "Common:PaidPlanDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan and subscription are both 'abonament' in one string.",
+   "was": "Utilizaţi abonamentul {{planName}}. Abonamentul va fi reînnoit automat la {{finalDate}}",
+   "s": "Utilizați planul {{planName}}. Abonamentul va fi reînnoit automat la {{finalDate}}"
+  },
+  {
+   "id": "Common:PlanActivated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The twin message BusinessUpdated says 'Planul'; 'abonament' is the term for subscription.",
+   "was": "Abonamentul {{planName}} a fost activat",
+   "s": "Planul {{planName}} a fost activat"
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Upgrade de abonament",
+   "s": "Upgrade de plan"
+  },
+  {
+   "id": "Common:UpgradePlan",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Actualizare abonament' reads as updating or refreshing the subscription, not moving to a higher plan.",
+   "was": "Actualizare abonament",
+   "s": "Upgrade plan"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pricing plan is translated as 'abonament', which is the term for subscription; other strings say 'plan tarifar'.",
+   "was": "Eliminați nepotrivirea în parametrul de conflict pentru a continua sau mențineți abonamentul dvs actual.",
+   "s": "Eliminați nepotrivirea parametrului aflat în conflict pentru a continua sau păstrați planul tarifar actual."
+  },
+  {
+   "id": "Common:StartupSuggestion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Faceţi mai mult cu abonamentul {{planName}}",
+   "s": "Faceți mai mult cu planul {{planName}}"
+  },
+  {
+   "id": "Common:StartupTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Utilizaţi abonamentul gratuit {{planName}}",
+   "s": "Utilizați planul gratuit {{planName}}"
+  },
+  {
+   "id": "Common:SwitchPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Sunteţi pe cale să treceți la abonamentul <1>{{planName}}</1>.",
+   "s": "Sunteți pe cale să treceți la <1>planul {{planName}}</1>."
+  },
+  {
+   "id": "DocsConnect:PlanPurchased",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Abonamentul dvs. a fost achiziționat",
+   "s": "Planul dvs. a fost achiziționat"
+  },
+  {
+   "id": "DocsConnect:PreviousPlanTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Abonamentul dvs. {{service}} anterior",
+   "s": "Planul dvs. {{service}} anterior"
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pricing plan is translated as 'abonament', which is the term for subscription; other strings say 'plan tarifar'.",
+   "was": "Puteți șterge agenții, seturile de abilități sau bazele de cunoștințe inutile sau <1>apăsați aici</1> pentru a găsi un abonament mai potrivit pentru spațiul de lucru.",
+   "s": "Puteți șterge agenții, seturile de abilități sau bazele de cunoștințe inutile sau <1>apăsați aici</1> pentru a găsi un plan tarifar mai potrivit pentru spațiul de lucru."
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pricing plan is translated as 'abonament', which is the term for subscription; other strings say 'plan tarifar'.",
+   "was": "Puteţi arhiva sălile inutile sau <1>apăsați aici</1> pentru a găsi un abonament mai potrivit pentru spațiul de lucru.",
+   "s": "Puteți arhiva sălile inutile sau <1>apăsați aici</1> pentru a găsi un plan tarifar mai potrivit pentru spațiul de lucru."
+  },
+  {
+   "id": "Settings:IncludedInBusiness",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is translated as 'abonament', which is the term for subscription; other strings say 'plan'.",
+   "was": "Inclus în abonamentul Business",
+   "s": "Inclus în planul Business"
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Planul tarifar al dvs' is ungrammatical.",
+   "was": "Planul tarifar al dvs nu include această opțiune",
+   "s": "Planul dvs. tarifar nu include această opțiune"
+  },
+  {
+   "id": "Common:LogoAbout",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other labels of the same settings page say 'logo', not 'siglă'.",
+   "was": "Siglă pentru pagina Despre",
+   "s": "Logo pentru pagina Despre"
+  },
+  {
+   "id": "Common:LogoLogin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other labels of the same settings page say 'logo', not 'siglă'.",
+   "was": "Siglă pentru pagina de conectare și mesaje de e-mail",
+   "s": "Logo pentru pagina de conectare și mesajele de e-mail"
+  },
+  {
+   "id": "Common:WhiteLabelTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The labels this tooltip explains say 'logo', not 'siglă'.",
+   "was": "Dimensiunile sunt specificate pentru ecranele Retina. Pentru rezoluţie de ecran standard, lăţimea şi înălţimea siglei se scalează corespunzător la încărcare.",
+   "s": "Dimensiunile sunt specificate pentru ecranele Retina. Pentru ecranele cu rezoluție standard, lățimea și înălțimea logo-ului se redimensionează corespunzător la încărcare."
+  },
+  {
+   "id": "JavascriptSdk:Logo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is 'logo' in the rest of the interface.",
+   "was": "Siglă",
+   "s": "Logo"
+  },
+  {
+   "id": "Common:SuccessDeleteThirdParty",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'De parte terță' is a calque and deleted is 'șters', not 'eliminat'; elsewhere third-party service is 'serviciu terț'.",
+   "was": "Serviciul de parte terță {{service}} este eliminat",
+   "s": "Serviciul terț {{service}} a fost șters"
+  },
+  {
+   "id": "Common:SuccessfulConnectionOfAThirdParty",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject lacks the definite article and the verb is missing.",
+   "was": "Serviciu terț conectat cu succes.",
+   "s": "Serviciul terț a fost conectat cu succes."
+  },
+  {
+   "id": "Common:ThirdPartyResource",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Resursă terță parte' is a calque; the interface uses the adjective 'terț'.",
+   "was": "Resursă terță parte",
+   "s": "Resursă terță"
+  },
+  {
+   "id": "Settings:ThirdPartyAuthorization",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'De terță parte' is a calque; other strings say 'prin terți'.",
+   "was": "Autorizare de terță parte",
+   "s": "Autorizare prin terți"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'De la terțe' is wrong, the space before the variable is missing and 'Fişiere' lacks the article.",
+   "was": "Fişiere sunt stocate în spaţiul de stocare de la terțe{{thirdpartyTitle}} în folderul \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "Fișierele sunt stocate în spațiul de stocare terț {{thirdpartyTitle}}, în folderul \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights is 'drepturi de acces' on the label itself.",
+   "was": "Permisiunile de acces s-au modificat",
+   "s": "Drepturile de acces au fost modificate"
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights is 'drepturi de acces', and 'nume de utilizator' lacks the article.",
+   "was": "Indicați nume de utilizator cu permisiuni de citire pentru serverul LDAP.",
+   "s": "Indicați numele de utilizator al unui cont cu drepturi de acces pentru citire pe serverul LDAP."
+  },
+  {
+   "id": "Ldap:LdapPasswordTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights is 'drepturi de acces' elsewhere, not 'permisiuni'.",
+   "was": "Introduceți parola pentru utilizatorul cu permisiuni de citire pentru serverul LDAP.",
+   "s": "Introduceți parola utilizatorului cu drepturi de acces pentru citirea datelor de pe serverul LDAP."
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The first sentence has no verb ('deja existent'), and access rights is 'drepturi de acces'.",
+   "was": "Link-ul către acest fișier cu permisiunea de editare deja existent. Doriți să modificați permisiunea de acces în Completare?",
+   "s": "Linkul către acest fișier cu permisiunea de editare există deja. Doriți să modificați drepturile de acces în Completare?"
+  },
+  {
+   "id": "Common:RoomPublicBarDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Disponibilă tuturor la link-ul' is ungrammatical, 'În' is capitalised mid-sentence and access rights is 'drepturi de acces'.",
+   "was": "Această sală este disponibilă tuturor la link-ul. Accesul utilizatorilor externi se acordă În funcție de nivelul de acces permis.",
+   "s": "Această sală este disponibilă oricui are linkul. Accesul utilizatorilor externi se acordă în funcție de tipul de drepturi de acces selectat."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomBarDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Disponibilă tuturor la link-ul' is ungrammatical, 'În' is capitalised mid-sentence and access rights is 'drepturi de acces'.",
+   "was": "Această sală este disponibilă tuturor la link-ul. Accesul utilizatorilor externi se acordă În funcție de nivelul de acces permis.",
+   "s": "Această sală este disponibilă oricui are linkul. Accesul utilizatorilor externi se acordă în funcție de tipul de drepturi de acces selectat."
+  },
+  {
+   "id": "Common:RoomFormBarDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Disponibil tuturor la link-ul' is ungrammatical.",
+   "was": "Acest spațiu este disponibil tuturor la link-ul. Utilizatorii externi vor avea permisiunea de completator de formulare pentru toate formularele.",
+   "s": "Acest spațiu este disponibil oricui are linkul. Utilizatorii externi vor avea permisiunea de completator de formulare pentru toate formularele."
+  },
+  {
+   "id": "CreateEditRoomDialog:FormRoomBarDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Disponibil tuturor la link-ul' is ungrammatical.",
+   "was": "Acest spațiu este disponibil tuturor la link-ul. Utilizatorii externi vor avea permisiunea de completator de formulare pentru toate formularele.",
+   "s": "Acest spațiu este disponibil oricui are linkul. Utilizatorii externi vor avea permisiunea de completator de formulare pentru toate formularele."
+  },
+  {
+   "id": "Common:FileLinkExpired",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'Lunk-ul' instead of 'Linkul'.",
+   "was": "Lunk-ul către fișier pe care încercați să-l deschideți nu există sau a expirat.",
+   "s": "Linkul către fișier pe care încercați să-l deschideți nu există sau a expirat."
+  },
+  {
+   "id": "Common:LinkDoesNotExist",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'Lunk-ul' instead of 'Linkul'.",
+   "was": "Lunk-ul pe care încercați să-l deschideți nu există.",
+   "s": "Linkul pe care încercați să-l deschideți nu există."
+  },
+  {
+   "id": "Common:LinkSettingsExpired",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is 'link' everywhere else, not 'legătură'.",
+   "was": "Înregistrarea prin această legătură nu mai este disponibilă deoarece a expirat perioada de valabilitate.",
+   "s": "Înregistrarea prin acest link nu mai este disponibilă deoarece a expirat perioada de valabilitate."
+  },
+  {
+   "id": "Common:LibraryStep2Desc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Share is 'a partaja' everywhere else, not 'a distribui'.",
+   "was": "Personalizați șablonul și distribuiți-l pentru completare",
+   "s": "Personalizați șablonul și partajați-l pentru completare"
+  },
+  {
+   "id": "Common:LoginButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sign in is 'Conectare' on all other sign-in buttons and pairs with 'Deconectare'; 'autentificare' is authentication.",
+   "was": "Autentificare",
+   "s": "Conectare"
+  },
+  {
+   "id": "Common:Login",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Left in English; login is 'conectare' in the rest of the interface.",
+   "was": "Login",
+   "s": "Conectare"
+  },
+  {
+   "id": "Confirm:InviteQuotaErrorCustomizedBody",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The page is called 'pagina de conectare' in the other strings, not 'Login'.",
+   "was": "Veți fi redirecționat(ă) către pagina <1>Login</1> în 10 secunde.",
+   "s": "Veți fi redirecționat(ă) către pagina de <1>conectare</1> în 10 secunde."
+  },
+  {
+   "id": "Common:MarkAsFavorite",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Favorites are 'favorite' in the rest of the interface, not 'preferat'.",
+   "was": "Marcare ca preferat",
+   "s": "Marcare ca favorit"
+  },
+  {
+   "id": "Common:MarkedAsFavorite",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Preferințe' means preferences (settings), not favorites.",
+   "was": "Adăugat la preferințe",
+   "s": "Adăugat la favorite"
+  },
+  {
+   "id": "Common:RemovedFromFavorites",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Preferințe' means preferences (settings), not favorites.",
+   "was": "Eliminat din Preferințe",
+   "s": "Eliminat din favorite"
+  },
+  {
+   "id": "Settings:DefaultTemplateRestored",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'șablon' everywhere else, not 'model'.",
+   "was": "Modelul implicit a fost restaurat.",
+   "s": "Șablonul implicit a fost restaurat."
+  },
+  {
+   "id": "Files:VersionHistory",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Istoricul versiune' is ungrammatical; elsewhere it is 'istoricul versiunilor'.",
+   "was": "Istoricul versiune",
+   "s": "Istoricul versiunilor"
+  },
+  {
+   "id": "Common:Members",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A tab label should be indefinite like 'Invitați', 'Grupuri' next to it.",
+   "was": "Membrii",
+   "s": "Membri"
+  },
+  {
+   "id": "PeopleTranslations:AddMembers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The English is plural, the translation adds one member.",
+   "was": "Adăugare membru",
+   "s": "Adăugare membri"
+  },
+  {
+   "id": "PeopleTranslations:MembersCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A counter label should be indefinite.",
+   "was": "membrii: {{count}}",
+   "s": "membri: {{count}}"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Remove is 'eliminare' (as in 'Eliminare utilizator'); 'Ștergere invitat' is already the title of the separate Delete guest dialog.",
+   "was": "Ștergere invitat",
+   "s": "Eliminare invitat"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Remove is 'eliminare' (as in 'Eliminare utilizator'); 'Ștergere' is used for the separate Delete guest action.",
+   "was": "Ștergere invitați",
+   "s": "Eliminare invitați"
+  },
+  {
+   "id": "Common:RemoveFromList",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Din lista' needs no final article here, and remove is 'a elimina'.",
+   "was": "Șterge din lista",
+   "s": "Elimină din listă"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, not deleted, and 'spațiului spațiului' is duplicated.",
+   "was": "În calitate de proprietar al spațiului spațiului de lucru înainte de a putea șterge contul dvs, trebuie să transferați dreptul de proprietate altui utilizator. Alegeți un nou proprietar pentru a continua.",
+   "s": "În calitate de proprietar al acestui spațiu de lucru, trebuie să transferați dreptul de proprietate altui utilizator înainte de a vă putea dezactiva contul. Alegeți un nou proprietar pentru a continua."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, not deleted.",
+   "was": "Atenție! Dumneavoastră sunteți pe cale de a șterge contul dvs.",
+   "s": "Atenție! Sunteți pe cale să vă dezactivați contul."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The text names a 'delete my account' button, while the button says 'Dezactivează contul meu'.",
+   "was": "Apăsând Șterge contul meu, acceptați că sunteți de acord cu <1>Politica de confidențialitate a companiei.</1>",
+   "s": "Apăsând \"Dezactivează contul meu\", sunteți de acord cu <1>Politica noastră de confidențialitate.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account was disabled, not deleted.",
+   "was": "Contul dvs a fost șters cu succes.",
+   "s": "Contul dvs. a fost dezactivat"
+  },
+  {
+   "id": "Settings:SecretKeyDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'a șterge' everywhere else.",
+   "was": "Cheia secretă a fost eliminată cu succes",
+   "s": "Cheia secretă a fost ștearsă cu succes"
+  },
+  {
+   "id": "PeopleTranslations:SuccessDeleteGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'a șterge' everywhere else.",
+   "was": "Grupul a fost eliminat cu succes",
+   "s": "Grupul a fost șters cu succes"
+  },
+  {
+   "id": "Webhooks:UserDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'a șterge' in the sibling webhook events.",
+   "was": "Utilizatorul a fost eliminat",
+   "s": "Utilizatorul a fost șters"
+  },
+  {
+   "id": "Common:StorageQuotaSet",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'cotă', not 'limită', and the subject lacks the article.",
+   "was": "Limită de stocare este stabilită cu succes.",
+   "s": "Cota de stocare a fost stabilită cu succes."
+  },
+  {
+   "id": "Common:StorageQuotaReset",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'cotă', not 'limită', and the subject lacks the article.",
+   "was": "Limită de stocare este setată cu succes la valorile prestabilite.",
+   "s": "Cota de stocare a fost resetată cu succes la valoarea implicită."
+  },
+  {
+   "id": "Common:ManageStorageQuota",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The quota is lost: the translation says 'manage storage space'.",
+   "was": "Gestionare spațiu de stocare",
+   "s": "Gestionare cotă de stocare"
+  },
+  {
+   "id": "Settings:SaveToApply",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled 'Salvează', not 'Salvare'.",
+   "was": "Faceți un clic pe butonul <strong>Salvare</strong> în partea de jos pentru a aplica.",
+   "s": "Faceți clic pe butonul <strong>Salvează</strong> din partea de jos pentru a aplica."
+  },
+  {
+   "id": "Settings:TwoFactorAuthSave",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled 'Salvează', not 'Salvare'.",
+   "was": "Faceți un clic pe butonul <strong>Salvare</strong> de mai jos pentru a aplica.",
+   "s": "Faceți clic pe butonul <strong>Salvează</strong> de mai jos pentru a aplica."
+  },
+  {
+   "id": "Settings:PortalRenamingNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled 'Salvează', not 'Salvare'.",
+   "was": "<strong>Notă:</strong> Vechea adresă a spațiului dvs. va deveni indisponibilă pentru noii utilizatori odată ce faceți clic pe butonul Salvare.",
+   "s": "<strong>Notă:</strong> Odată ce faceți clic pe Salvează, vechea adresă nu va mai funcționa pentru utilizatorii noi."
+  },
+  {
+   "id": "Settings:TimeLanguageSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled 'Salvează', not 'Salvare'.",
+   "was": "Actualizați setările de limbă și fus orar pentru a le potrivi cu spațiul dvs. de lucru, apoi faceți clic pe Salvare pentru a aplica modificările.",
+   "s": "Actualizați setările de limbă și fus orar pentru a le potrivi cu spațiul dvs. de lucru, apoi faceți clic pe Salvează pentru a aplica modificările."
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says 'cancelling button text' instead of naming the text of the Cancel button.",
+   "was": "Anulare text buton",
+   "s": "Textul butonului de anulare"
+  },
+  {
+   "id": "JavascriptSdk:EmbedCodeSuccessfullyCopied",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The success message says 'Get the code for insertion' instead of confirming that the code was copied.",
+   "was": "Obține codul pentru inserare",
+   "s": "Codul de încorporare a fost copiat cu succes în clipboard"
+  },
+  {
+   "id": "Common:EmbeddingBarAllowList",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Wrong diacritic: 'încorporare', not 'incorporare'.",
+   "was": "Introduceți adresa URL a site-ului pentru incorporare în <1>lista de adrese web de încredere</1>.",
+   "s": "Adăugați adresa URL a site-ului pentru încorporare în <1>lista de adrese permise</1>."
+  },
+  {
+   "id": "Common:EmbeddingBarDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Wrong diacritic: 'Încorporarea', not 'Incorporarea'.",
+   "was": "Incorporarea este posibilă numai pentru adresele URL pe care superadministratorul le-a indicat în setările JavaScript SDK.",
+   "s": "Încorporarea este posibilă numai pentru adresele URL pe care superadministratorul le-a indicat în setările JavaScript SDK."
+  },
+  {
+   "id": "Common:PublicRoomInfo",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Wrong diacritic: 'încorpora', not 'incorpora'.",
+   "was": "Partajați documente pentru vizualizarea, editarea, comentarea sau revizuirea fără înregistrare. De asemenea puteți incorpora acestă sală în orice interfață web.",
+   "s": "Partajați documente pentru vizualizare, editare, comentare sau revizuire fără înregistrare. De asemenea, puteți încorpora această sală în orice interfață web."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionCustomRoom",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Several typos: 'fișerele', 'si', 'incorporate', 'for deveni'.",
+   "was": "Link-uri către toate fișierele din sala vor fi șterse. Link-urile precedente către fișerele din sala si documentele incorporate for deveni indisponibile.",
+   "s": "Linkurile către toate fișierele din sală vor fi șterse. Linkurile anterioare către fișierele din sală și documentele încorporate vor deveni indisponibile."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionPublicRoom",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Several typos: 'fișerele', 'si', 'incorporate', 'for deveni'.",
+   "was": "Link-uri către toate fișierele din sala vor fi regenerate. Link-urile precedente către fișerele din sala si documentele incorporate for deveni indisponibile.",
+   "s": "Linkurile către toate fișierele din sală vor fi regenerate. Linkurile anterioare către fișierele din sală și documentele încorporate vor deveni indisponibile."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Several typos: 'fișerele', 'si', 'incorporate', 'for deveni'.",
+   "was": "Link-uri către toate fișierele din sala vor fi șterse. Link-urile precedente către fișerele din sala si documentele incorporate for deveni indisponibile.",
+   "s": "Linkurile către toate fișierele din sală vor fi șterse. Linkurile anterioare către fișierele din sală și documentele încorporate vor deveni indisponibile."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionPublicRoom",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Several typos: 'fișerele', 'si', 'incorporate', 'for deveni'.",
+   "was": "Link-uri către toate fișierele din sala vor fi regenerate. Link-urile precedente către fișerele din sala si documentele incorporate for deveni indisponibile.",
+   "s": "Linkurile către toate fișierele din sală vor fi regenerate. Linkurile anterioare către fișierele din sală și documentele încorporate vor deveni indisponibile."
+  },
+  {
+   "id": "JavascriptSdk:HtmlCodeDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Wrong diacritic: 'Încorporarea', not 'Incorporarea'.",
+   "was": "Incorporarea spațiului de lucru sau a unei părți a acestuia cu ajutorul etichetei <script>. Copiați codul HTML de mai jos și inserați-l în fișierul dvs HTML.",
+   "s": "Încorporați spațiul de lucru sau o parte a acestuia cu ajutorul etichetei <script>. Copiați codul HTML de mai jos și inserați-l în fișierul dvs. HTML."
+  },
+  {
+   "id": "JavascriptSdk:JavaScriptCodeDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Wrong diacritic: 'Încorporarea', not 'Incorporarea'.",
+   "was": "Incorporarea spațiului de lucru sau a unei părți a acestuia cu ajutorul JavaScript. Copiați codul JavaScript de mai jos.",
+   "s": "Încorporarea spațiului de lucru sau a unei părți a acestuia cu ajutorul JavaScript. Copiați codul JavaScript de mai jos."
+  },
+  {
+   "id": "Common:PluginEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling is without a hyphen: 'pluginul'.",
+   "was": "Plugin-ul a fost activat",
+   "s": "Pluginul a fost activat"
+  },
+  {
+   "id": "Common:PluginDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling is without a hyphen: 'pluginul'.",
+   "was": "Plugin-ul a fost dezactivat",
+   "s": "Pluginul a fost dezactivat"
+  },
+  {
+   "id": "WebPlugins:PluginLoadedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling is without a hyphen: 'pluginul'.",
+   "was": "Plugin-ul a fost încărcat cu succes.",
+   "s": "Pluginul a fost încărcat cu succes"
+  },
+  {
+   "id": "WebPlugins:PluginSamples",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling is without a hyphen: 'pluginuri'.",
+   "was": "Exemple de plugin-uri",
+   "s": "Exemple de pluginuri"
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling is without a hyphen: 'pluginuri'.",
+   "was": "Fila Plugin-uri",
+   "s": "Fila Pluginuri"
+  },
+  {
+   "id": "DocsConnect:ChipPlugins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling is without a hyphen: 'pluginuri'.",
+   "was": "Plugin-uri și macrocomenzi",
+   "s": "Pluginuri și macrocomenzi"
+  },
+  {
+   "id": "Common:CreateFormSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare' in half of the strings; without 'de' it is ungrammatical.",
+   "was": "Creare spațiu formulare",
+   "s": "Creare spațiu de formulare"
+  },
+  {
+   "id": "Common:CreateFormSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare' in half of the strings; without 'de' it is ungrammatical.",
+   "was": "Spațiu formulare nou",
+   "s": "Spațiu de formulare nou"
+  },
+  {
+   "id": "Common:FormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare' in half of the strings; without 'de' it is ungrammatical.",
+   "was": "Spațiu formulare",
+   "s": "Spațiu de formulare"
+  },
+  {
+   "id": "Common:FormSetTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare' in half of the strings; without 'de' it is ungrammatical.",
+   "was": "Spațiu formulare",
+   "s": "Spațiu de formulare"
+  },
+  {
+   "id": "Common:FormSpaceTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare' in half of the strings; without 'de' it is ungrammatical.",
+   "was": "Spațiu formulare",
+   "s": "Spațiu de formulare"
+  },
+  {
+   "id": "Common:TransactionSourceFormSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare' in half of the strings; without 'de' it is ungrammatical.",
+   "was": "Spațiu formulare: {{formSpaceName}}",
+   "s": "Spațiu de formulare: {{formSpaceName}}"
+  },
+  {
+   "id": "EmptyView:CreateFormSpaceDescriptionOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Porniți spațiul de lucru prin crearea unui spațiu formulare",
+   "s": "Porniți spațiul de lucru prin crearea unui spațiu de formulare"
+  },
+  {
+   "id": "EmptyView:CreateFormSpaceTitleOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Crearea unui spațiu formulare nou",
+   "s": "Crearea unui spațiu de formulare nou"
+  },
+  {
+   "id": "EmptyView:EmptyFormTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Puteți crea șablonul dintr-un spațiu formulare în secțiunea Spații formulare",
+   "s": "Puteți crea un șablon dintr-un spațiu de formulare în secțiunea Spații de formulare"
+  },
+  {
+   "id": "EmptyView:EmptyRootFormsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Creați primul spațiu formulare.",
+   "s": "Creați primul spațiu de formulare."
+  },
+  {
+   "id": "FormsTour:FormsCreateFirst",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Creați un spațiu formulare de la zero, dintr-un șablon salvat sau din galeria de șabloane. Adăugați formularele, partajați-le pentru completare și examinați copiile trimise.",
+   "s": "Creați un spațiu de formulare de la zero, dintr-un șablon salvat sau din galeria de șabloane. Adăugați formularele, partajați-le pentru completare și examinați copiile trimise."
+  },
+  {
+   "id": "FormsTour:FormsDemoPreview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; 'un spațiu formulare exemplu' is ungrammatical.",
+   "was": "Acest tur folosește un spațiu formulare exemplu pentru a arăta formularul și unde ajung ciornele și copiile trimise. Exemplul este separat de spațiile dumneavoastră.",
+   "s": "Acest tur folosește un exemplu de spațiu de formulare pentru a arăta formularul și unde ajung ciornele și copiile trimise. Exemplul este separat de spațiile dumneavoastră."
+  },
+  {
+   "id": "FormsTour:FormsItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Fiecare rând este un spațiu formulare. Deschideți unul pentru a-i gestiona formularele și răspunsurile, fixați-l pentru acces rapid sau folosiți cele trei puncte pentru a invita persoane, a copia un link partajat și a salva spațiul ca șablon.",
+   "s": "Fiecare rând este un spațiu de formulare. Deschideți unul pentru a-i gestiona formularele și răspunsurile, fixați-l pentru acces rapid sau folosiți cele trei puncte pentru a invita persoane, a copia un link partajat și a salva spațiul ca șablon."
+  },
+  {
+   "id": "FormsTour:FormsItemMember",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Fiecare rând este un spațiu formulare la care aveți acces. Deschideți-l pentru a găsi formulare de completat și propriile ciorne sau copii trimise.",
+   "s": "Fiecare rând este un spațiu de formulare la care aveți acces. Deschideți-l pentru a găsi formulare de completat și propriile ciorne sau copii trimise."
+  },
+  {
+   "id": "FormsTour:FormsItemMemberTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Găsiți un spațiu formulare",
+   "s": "Găsiți un spațiu de formulare"
+  },
+  {
+   "id": "FormsTour:FormsItemTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Lucrul cu un spațiu formulare",
+   "s": "Lucrul cu un spațiu de formulare"
+  },
+  {
+   "id": "FormsTour:FormsOverview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Secțiunea Formulare este locul în care pregătiți formulare, le partajați pentru completare și colectați copiile completate. Fiecare spațiu formulare păstrează împreună formularele și răspunsurile lor.",
+   "s": "Secțiunea Formulare este locul în care pregătiți formulare, le partajați pentru completare și colectați copiile completate. Fiecare spațiu de formulare păstrează împreună formularele și răspunsurile lor."
+  },
+  {
+   "id": "FormsTour:FormsPlacesTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "{{templates}} — șabloanele dumneavoastră salvate de spații formulare.",
+   "s": "{{templates}} — șabloanele dumneavoastră salvate de spații de formulare."
+  },
+  {
+   "id": "FormsTour:FormsSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form space is 'spațiu de formulare'; without 'de' it is ungrammatical.",
+   "was": "Un spațiu formulare reunește formularele PDF, persoanele care le completează și fiecare copie trimisă. Să aruncăm o privire într-un spațiu exemplu.",
+   "s": "Un spațiu de formulare reunește formularele PDF, persoanele care le completează și fiecare copie trimisă. Să aruncăm o privire într-un spațiu exemplu."
+  },
+  {
+   "id": "Common:AboutCompanyTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Despre aplicația' is ungrammatical, and the same English is 'Despre acest program' in AboutHeader.",
+   "was": "Despre aplicația",
+   "s": "Despre acest program"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'Grrupuri'.",
+   "was": "Adăugare Utilizatori sau Grrupuri",
+   "s": "Adăugare utilizatori sau grupuri"
+  },
+  {
+   "id": "Common:FileCreatedNotify",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject lacks the definite article; the webhook event says 'Fișierul a fost creat'.",
+   "was": "Fişier a fost creat.",
+   "s": "Fișierul a fost creat."
+  },
+  {
+   "id": "Common:FolderCreatedNotify",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject lacks the definite article; the webhook event says 'Folderul a fost creat'.",
+   "was": "Folder a fost creat.",
+   "s": "Folderul a fost creat."
+  },
+  {
+   "id": "PeopleTranslations:PasswordChangeButton",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article form is wrong: 'parola' instead of 'parolei' or 'parolă'.",
+   "was": "Schimbare parola",
+   "s": "Schimbare parolă"
+  },
+  {
+   "id": "Common:CopyPassword",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article form is wrong: 'parola' instead of 'parolei' or 'parolă'.",
+   "was": "Copiere parola",
+   "s": "Copiere parolă"
+  },
+  {
+   "id": "EmptyView:CreateNewFileDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'În sala' needs the form without article: 'în sală'.",
+   "was": "Creaţi fişiere şi foldere pentru a începe lucrul în sala",
+   "s": "Începeți să lucrați în sală creând fișiere sau foldere"
+  },
+  {
+   "id": "Common:RoomNotificationsEnabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Pentru sala' needs the form without article: 'pentru sală'.",
+   "was": "Notificările pentru sala sunt activate",
+   "s": "Notificările pentru sală sunt activate"
+  },
+  {
+   "id": "Common:RoomNotificationsDisabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Pentru sala' needs the form without article: 'pentru sală'.",
+   "was": "Notificările pentru sala sunt dezactivate",
+   "s": "Notificările pentru sală sunt dezactivate"
+  }
+ ]
+}

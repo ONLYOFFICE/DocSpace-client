@@ -1,0 +1,1352 @@
+{
+ "lang": "ar-SA",
+ "unit": "u05",
+ "at": "2026-12-24T14:56:39.763Z",
+ "hashes": "1be37eeaeb768b2d14aca9114601a761a9520ddb355c58eaaf1a3a765118e209668c57367739416ada54bb90df3fd34b37d8ffcc85d62a133f0e2f8a7d2e405b70b46c08dc7fb4a8d9238c74452538d32542c801055077f55761518421a09de00abf18937f6c1b374364ca134a9ee77d93834ae2236c099b8d7a8465ba320d553f51da56093f42c1898f5a0c691cdbd64622ae3c3df5c8b446b38257634909eb9024439fd4ecc910b6928eff12f68ccab2db1aba17267b9e5b3ee53de38340be2c3f2a2a52c6b39b6f4f359cfea94d8c912fda823489bef688abd359410d9c2c713ceba477e6182f74cc965eb43b8becd30f9d6362178f906c7cf457ea7927d46552dbf5436c53e5f33613da2896ea93292150e80c877108e90df3c7984bc59bde8a0a6ae340226bdaf37070008d15e1ca7377ed534c1eaa1ae4095ec37c8142d05d0ecaf158a5744db8013b22aec7e96779a4cc93892e0c2698905f7a496c992c3fc947b172e05a91a36a129964d25e941a146425e06bc98066cf7ecd83d62517473a544624ec7e6f2e27591dbc590d932f4953832e63948fed1c16a6086005cbdc3033a2defa8e340ed2cd712992db50902ce1131168f0649d286c4df1cad62fd5dfd0f989ae4a059297280acbbfe5c583815e65021e7de20b37105e4044017c5a3e4348f6de909eae49a3a11597130e714fc6ea5f124f094dd9b117fad488f14dfae3cf4f69fdac737ba41624f96a3c6c498dac195cbc87d6c023fbc4d6d1c3445fcf7bea9d0e1b1c3c13b2cb46c840da2586e230755adc2217ad1e3f5fec114ef3962011bd06343e202705d61c79c269c2f715cde2eafd0a8bc357f132cfac81073657595ee07dae29d007889e2753f8235eca016ad25937c324098c54efaa4932c33c7e49a0e95266e9efa0c0b7d70e36fcb6b65e375e8e7dae993a5bef7b209a92d51d3fbfc61b72d848f503f4cf588bc36065923d5f351079056a5845004d2b14cc4db55856bd9a8131bcb1baf0ac66c44bc084d5865dbf42c30a9ff2b52646dede988f6527127c1004a31c47ce4a0c0855eb11f0d69ec723c83aa300a51bed763d87ffabca567e9b25f18e258552456eae68e17110e5c77cd6de4c0e655c3f24daf55ffbbe8a8ca844b502e8e438febe42cfe2b0d6a1f2e1ede9aa31ca48b6f4ad795ba700a75da5c08430fb9d7e49aa54716731ecd6fdef7a39fddba6fdc985ad99f74e530d1339e65aa0888047f9936a50761124474ee62b176188b0abd117f698744892c8cc85a256c79b12a09e925fcbf8385386fa3447d957d9ee6d4829db4cb8df61bc7f31c354b7505752ff261b62cbfa3ca383ca80e143b134c187d9b7263dca9cb6f7af479df9d651e08484e5db0cf54ec80a28fbcd576ab15869329b501d52637f1e925fb58a4dffa00fae396e036cf3fa45de967115d0616e34b54a9428eb785e6e848d6bcbda329b470dce6e51b93de7fe96ade539e8385c6c78e97f4729e3045796cafa4af2200cd8f756eb2cd34044cff603135f367b914354c2cc1803aae117e0e9d850b7bc2485026b0c893c821ebc40f40c8fc79d47134126fc57015787eeb3854c7a15691928a877c692dee0715b4243aa4bdff0433d4a1ab543e0c9d03301ead3f73edf95c28d4df2f105ff06f562d6246d178f7d6c77d614cbe7cdd432ee053d74a308c3af621ff4c5aa0f92aa16ad436bb5d2f65c97033acbdcb9bce619823c42fa8bfed9b0742e6a61f890abceed920cd03637413b88bd793283f99e473a3f651296add44a9a06b3b183e223a112aa8b9e2c7c0588266be77b55f54d2d1804e9c742290ac11820af5e4de65af18a705780fdbedb438a5dd6c81bf16ec6f87fb588f0d7caee2cd8f635cf9ae46164c0eda0699527e8695f6bc23a06da1d6e225310e278d6e00100d0426569a6e0a0b112fb3ebe7e63464c042f0e97aa672049b9bb58c5a5aa0d9697e0f88fb3809ef2f70a064e3fc54f641f579c617d2bb3a8e33185d4d46218ff3e66f28718f27c4a6e0981605eec215cda755e450deb48780325911589bc1529f2f5062c78227ed2b564bee1c346bedfe30ae7ca1f8bb461f25215d45b735b751ccfcf66c3fce7aa0b058d56e40375d8d229c3192f8776849e8cabadaa4547ba3607d99cc0f435cc1799b39599ae261557e0acaafe97bd4d3f516ba64c30e12f4516c78af33d8903fbd241f6b4612bc12cf14ee4bbd4c34908ac991c8efed0e4ee2d1eb304f665c788bb4fc36f0f07cb45832b44108fc0ce297120ad56643052e9d8d534322cb20390487ed27a9927b618e86ffbb72b5c2e54312ef05be56f8782ad9cb60da174fa594c1bdefef4732b5dfa31a73d8d38c0cba18bb72de8e0f464a7830b2b12ed0ad144ebed24efb5ae0267386e3690deaee98e7cc15a028338606a57b2ebee5561a70c1a6c96dacdf9fa65b55e735ea2c1bac27e03ef0d1c5580cab3b638cbbfa5e897ba6b314558ffa580c75e8b4d78214b035fb6bbf94322a8037f3860ba51efd969ba38fe3dfb92c5a69273f1c0115cc205fe7a45ed9c3f4e0674280e0205f604076b80e19d7d527528a21a797c223ae5f2e34d08a971c0",
+ "findings": [
+  {
+   "id": "DocsConnect:TrialBannerDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "أيام agrees only with 3-10 and the key has no plural forms, so '20 أيام' or '1 أيام' is ungrammatical; use a number-neutral wording.",
+   "was": "تنتهي فترتك التجريبية خلال {{count}} أيام — اشترك للحفاظ على وصول غير منقطع.",
+   "s": "الأيام المتبقية في فترتك التجريبية: {{count}} — اشترك للحفاظ على وصول غير منقطع."
+  },
+  {
+   "id": "DocsConnect:TrialDaysRemaining",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'30 يوم متبقٍ' has the wrong case and the form does not fit other numbers; use a number-neutral wording.",
+   "was": "~ {{count}} يوم متبقٍ",
+   "s": "الأيام المتبقية: ~{{count}}"
+  },
+  {
+   "id": "DocsConnect:TrialDaysRemainingExpired",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'30 يوم متبقٍ' has the wrong case and the form does not fit other numbers; use a number-neutral wording.",
+   "was": "{{count}} يوم متبقٍ",
+   "s": "الأيام المتبقية: {{count}}"
+  },
+  {
+   "id": "Editor:FileLocation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The file is the one currently open, so it must be definite: 'the location of the file', not 'location of a file'.",
+   "was": "افتح موقع ملف",
+   "s": "فتح موقع الملف"
+  },
+  {
+   "id": "EmptyView:CreateFormDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The list is joined with a comma in the English manner; Arabic needs the conjunction و.",
+   "was": "جمع الأصوات، الحصول على الآراء وتخزين البيانات باستخدام نماذج PDF",
+   "s": "جمع الأصوات والحصول على الآراء وتخزين البيانات باستخدام نماذج PDF"
+  },
+  {
+   "id": "EmptyView:EmptyFormTemplatesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the neighbouring empty screens use the singular.",
+   "was": "يمكنكم إنشاء قالب من مساحة نماذج ضمن قسم مساحات النماذج",
+   "s": "يمكنك إنشاء قالب من مساحة نماذج ضمن قسم مساحات النماذج"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the neighbouring empty screens use the singular.",
+   "was": "يمكنكم إنشاء قالب من غرفة موجودة ضمن قسم الغرف.",
+   "s": "يمكنك إنشاء قالب من غرفة موجودة ضمن قسم الغرف."
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesTitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The heading ends with a full stop, unlike English and the sibling empty-screen titles.",
+   "was": "لا توجد قوالب هنا بعد.",
+   "s": "لا توجد قوالب هنا بعد"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع; تحميل also means download, and 'تحميلها من مساحة العمل' reads as downloading from the workspace.",
+   "was": "أسقط نماذج PDF هنا أو قم بتحميلها من مساحة العمل أو من الجهاز.",
+   "s": "أسقط نماذج PDF هنا أو ارفعها من مساحة العمل أو من الجهاز."
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع; 'تم تحميلها' can be read as forms downloaded by the administrators.",
+   "was": "ستظهر هنا النماذج التي تم تحميلها من قبل المسؤولين.",
+   "s": "ستظهر هنا النماذج التي يرفعها المسؤولون."
+  },
+  {
+   "id": "EmptyView:FormFromGalleryOptionDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the rest of the empty screens address the user in the singular.",
+   "was": "اختاروا نموذج PDF جاهزًا من معرض القوالب وأضيفوه إلى المساحة.",
+   "s": "اختر نموذج PDF جاهزًا من معرض القوالب وأضفه إلى المساحة."
+  },
+  {
+   "id": "EmptyView:MigrationDataDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural address while the rest of the empty screens address the user in the singular.",
+   "was": "نقلوا بياناتكم إلى {{productName}} من {{organizationName}} Workspace أو Google Workspace أو Nextcloud.",
+   "s": "انقل بياناتك إلى {{productName}} من {{organizationName}} Workspace أو Google Workspace أو Nextcloud."
+  },
+  {
+   "id": "EmptyView:MigrationDataTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The first letter (alef) of the first word is missing.",
+   "was": "ستيراد البيانات",
+   "s": "استيراد البيانات"
+  },
+  {
+   "id": "EmptyView:ShareOptionDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the rest of the empty screens address the user in the singular.",
+   "was": "انسخوا رابط الوصول العام أو ادعوا مستخدمين آخرين إلى المساحة لبدء عملية تعبئة النماذج.",
+   "s": "انسخ رابط الوصول العام أو ادعُ مستخدمين آخرين إلى المساحة لبدء عملية تعبئة النماذج."
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'access to the external link'; the option gives users access to the room via an external link.",
+   "was": "تمكين الوصول إلى الرابط الخارجي للمستخدمين الآخرين.",
+   "s": "تمكين وصول المستخدمين الآخرين عبر رابط خارجي."
+  },
+  {
+   "id": "EmptyView:UploadDevicePDFFormOptionDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع, not تحميل, and the plural address differs from the sibling strings.",
+   "was": "قوموا بتحميل نموذج PDF جاهز إلى المساحة من جهازكم.",
+   "s": "ارفع نموذج PDF جاهزًا من جهازك إلى المساحة."
+  },
+  {
+   "id": "EmptyView:UploadPDFFormOptionDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع, not تحميل, and the plural address differs from the sibling strings.",
+   "was": "اختاروا نموذج PDF جاهزًا متاحًا في مساحة العمل وقوموا بتحميله إلى المساحة.",
+   "s": "اختر نموذج PDF جاهزًا متاحًا في مساحة العمل وارفعه إلى المساحة."
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfoGroups",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject is in the wrong case (المسؤولين) and disagrees with the coordinated nominative مسؤولو.",
+   "was": "فقط <1>المسؤولين العامين</1> و<1>مسؤولو الغرف</1> من المجموعات المحددة سيتمكنون من إنشاء غرف باستخدام هذا القالب.",
+   "s": "سيتمكن فقط <1>المسؤولون العامون</1> و<1>مسؤولو الغرف</1> من المجموعات المحددة من إنشاء غرف باستخدام هذا القالب."
+  },
+  {
+   "id": "Files:AddedToClipboard",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The verb must be feminine to agree with إضافة.",
+   "was": "تم إضافة العناصر إلى الحافظة",
+   "s": "تمت إضافة العناصر إلى الحافظة"
+  },
+  {
+   "id": "Files:ArchiveEmptyScreenUser",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The verb must be feminine to agree with أرشفة.",
+   "was": "ستظهر هنا الغرف التي تم أرشفتها.",
+   "s": "ستظهر هنا الغرف التي تمت أرشفتها."
+  },
+  {
+   "id": "Files:CompressingFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Progress label reads as a command or a plain noun; all sibling progress labels start with جارٍ.",
+   "was": "ضغط الملفات",
+   "s": "جارٍ ضغط الملفات"
+  },
+  {
+   "id": "Files:CopyLinkPassword",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'copy the password's link'; the action copies the password of the link.",
+   "was": "نسخ رابط كلمة المرور",
+   "s": "نسخ كلمة مرور الرابط"
+  },
+  {
+   "id": "Files:DeleteSharedCustomPublic",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "The full stop between the two sentences and the final one are missing, so they run together; نهائيًا lacks its tanween.",
+   "was": "سيتم حذف الرابط نهائيا لن تتمكن من التراجع عن هذا الإجراء",
+   "s": "سيتم حذف الرابط نهائيًا. لن تتمكن من التراجع عن هذا الإجراء."
+  },
+  {
+   "id": "Files:EmptyFormFolderDoneHeaderText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "جاهزة means 'ready'; the folder holds completed forms, which the description below calls المكتملة.",
+   "was": "لا توجد نماذج جاهزة بعد",
+   "s": "لا توجد نماذج مكتملة بعد"
+  },
+  {
+   "id": "Files:ExitWithoutSavingDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the sibling dialogs use the singular.",
+   "was": "لقد أجريتم تعديلات على الفهرس. إذا تابعتم دون حفظ، فلن يتم تطبيق هذه التعديلات.",
+   "s": "لقد أجريت تعديلات على الفهرس. إذا تابعت دون حفظ، فلن يتم تطبيق هذه التعديلات."
+  },
+  {
+   "id": "Files:FormRoomCreationLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the rest of the interface uses the singular.",
+   "was": "إنشاء مساحة بناءً على عدة ملفات ومجلدات غير متاح لهذا النوع من المساحات. لإنشاء مثل هذه المساحة، انتقلوا إلى قسم {{sectionName}} أو استخدموا أحد نماذج PDF.",
+   "s": "إنشاء مساحة بناءً على عدة ملفات ومجلدات غير متاح لهذا النوع من المساحات. لإنشاء مثل هذه المساحة، انتقل إلى قسم {{sectionName}} أو استخدم أحد نماذج PDF."
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomProtectedNotice",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'every AI agent connected' needs an indefinite noun; the definite construct وكيل الذكاء الاصطناعي clashes with كل and متصل.",
+   "was": "هذه الغرفة تحمي محتواها، وقاعدة المعرفة لا تحتفظ بهذه الحماية. سيتمكن كل من لديه حق الوصول إلى قاعدة المعرفة، وكل وكيل الذكاء الاصطناعي متصل بها، من قراءة المحتوى المنسوخ.",
+   "s": "هذه الغرفة تحمي محتواها، وقاعدة المعرفة لا تحتفظ بهذه الحماية. سيتمكن كل من لديه حق الوصول إلى قاعدة المعرفة، وكل وكيل ذكاء اصطناعي متصل بها، من قراءة المحتوى المنسوخ."
+  },
+  {
+   "id": "Files:LifetimeDialogDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'عد تنازلي العمر' is a broken construct; it must be 'the countdown of the lifetime'.",
+   "was": "يبدأ عد تنازلي العمر عند تاريخ إنشاء الملف. بعض الملفات في هذه الغرفة تتجاوز العمر المقترح وسيتم حذفها بمجرد تمكين الإعداد.",
+   "s": "يبدأ العد التنازلي لمدة العمر من تاريخ إنشاء الملف. بعض الملفات في هذه الغرفة تتجاوز مدة العمر المقترحة وسيتم حذفها بمجرد تمكين الإعداد."
+  },
+  {
+   "id": "Files:LinkSuccessfullyCreatedAndCopied",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Two verbal nouns share one object and the preposition is wrong: a link is copied to (إلى) the clipboard.",
+   "was": "تم إنشاء ونسخ الرابط في الحافظة بنجاح",
+   "s": "تم إنشاء الرابط ونسخه إلى الحافظة بنجاح"
+  },
+  {
+   "id": "Files:MarkAsRevision",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'put a \"has been reviewed\" sign'; the action marks the file version as a revision, paired with 'Mark as version'.",
+   "was": "وضع إشارة تمت مراجعته",
+   "s": "وضع علامة كمراجعة"
+  },
+  {
+   "id": "Files:MeAndMembersAndGroups",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The list is joined with a comma in the English manner; the sibling strings say أنا والأعضاء.",
+   "was": "أنا، الأعضاء ({{ membersCount }}) والمجموعات ({{ groupsCount }})",
+   "s": "أنا والأعضاء ({{ membersCount }}) والمجموعات ({{ groupsCount }})"
+  },
+  {
+   "id": "Files:NoAccessSectionTitle",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Sorry' is dropped and the wording differs from the sibling message about the room.",
+   "was": "لا تملك صلاحية الوصول إلى هذا القسم",
+   "s": "عذرًا، ليس لديك حق الوصول إلى هذا القسم"
+  },
+  {
+   "id": "Files:NoExternalLinks",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The verb must be feminine before the non-human plural روابط, as in the other 'No ...' strings.",
+   "was": "لا يوجد روابط خارجية",
+   "s": "لا توجد روابط خارجية"
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the rest of the interface uses the singular.",
+   "was": "<1>سيتم حذف</1> ملفاتكم الشخصية والمجلدات الموجودة في قسم {{sectionName}}، لأن الضيوف لا يمكنهم الوصول إلى هذا القسم. تظل الملفات متاحة للعرض والتنزيل لمدة <1>30 يومًا</1>.",
+   "s": "<1>سيتم حذف</1> ملفاتك ومجلداتك الشخصية الموجودة في قسم {{sectionName}}، لأن الضيوف لا يمكنهم الوصول إلى هذا القسم. تظل الملفات متاحة للعرض والتنزيل لمدة <1>30 يومًا</1>."
+  },
+  {
+   "id": "Files:PersonalFolderErasureWarning",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the same phrase elsewhere is الخاص بك.",
+   "was": "تم تغيير نوع المستخدم الخاص بكم إلى ضيف. سيتم حذف الملفات الشخصية خلال 30 يومًا.",
+   "s": "تم تغيير نوع المستخدم الخاص بك إلى ضيف. سيتم حذف الملفات الشخصية خلال 30 يومًا."
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'offset' (shifting) is translated as تعويض ('compensation'), which makes the second sentence meaningless.",
+   "was": "إجراء إعادة الترتيب سيزيل الفراغات في الفهارس. ستتم إعادة فهرسة الملفات بترتيب مع تعويض لملء الفهارس المفقودة.",
+   "s": "سيزيل إجراء إعادة الترتيب الفجوات في الفهارس. ستتم إعادة فهرسة الملفات بالترتيب مع إزاحتها لملء الفهارس المفقودة."
+  },
+  {
+   "id": "Files:RoomAccessRedirectNote",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the rest of the interface uses the singular.",
+   "was": "سيتم إعادة توجيهكم تلقائيًا إلى قسم {{sectionName}} في غضون 5 ثوانٍ.",
+   "s": "ستتم إعادة توجيهك تلقائيًا إلى قسم {{sectionName}} في غضون 5 ثوانٍ."
+  },
+  {
+   "id": "Files:RoomTemplateDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the rest of the interface uses the singular.",
+   "was": "استخدموا هذا القالب لإنشاء غرفة جديدة بسرعة.",
+   "s": "استخدم هذا القالب لإنشاء غرفة جديدة بسرعة."
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the date itself will be moved; the date is when the file will be moved.",
+   "was": "سيتم نقل {{date}} إلى {{sectionName}}",
+   "s": "سيتم النقل إلى {{sectionName}} في {{date}}"
+  },
+  {
+   "id": "Files:SendByEmail",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "ارسل lacks its hamza and الإلكترونى ends in alef maqsura instead of ya.",
+   "was": "ارسل بالبريد الإلكترونى",
+   "s": "إرسال بالبريد الإلكتروني"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "جداول fits only 3-10 and the key has no plural forms; use a number-neutral wording.",
+   "was": "{{count}} جداول سيتم إنشاؤها بعد أول عملية إرسال للنموذج",
+   "s": "الجداول التي سيتم إنشاؤها بعد أول عملية إرسال للنموذج: {{count}}"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Renders as 'Copy 5 the elements'; a number cannot be followed by the definite plural.",
+   "was": "انسخ {{element}} العناصر",
+   "s": "انسخ العناصر ({{element}})"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Renders as 'Move elements of 5'; the count is in the wrong place.",
+   "was": "انقل عناصر {{element}}",
+   "s": "انقل العناصر ({{element}})"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the date itself will be deleted; the date is when the item will be deleted.",
+   "was": "سيتم حذف {{date}} نهائيًا",
+   "s": "سيتم الحذف نهائيًا في {{date}}"
+  },
+  {
+   "id": "FillPDFDialog:FillPDFDialogTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Fill in according to' has no object and no meaning as a title; the dialog asks how to fill in the form.",
+   "was": "تعبئة حسب",
+   "s": "طريقة التعبئة"
+  },
+  {
+   "id": "FormGallery:ErrorViewDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A bare noun phrase ('trying again later') instead of the polite request.",
+   "was": "المحاولة مرة أخرى لاحقاً",
+   "s": "يرجى المحاولة مرة أخرى لاحقًا"
+  },
+  {
+   "id": "FormGallery:ErrorViewHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'image viewer'; the screen is about the template gallery, called معرض القوالب.",
+   "was": "عارض الصور غير متاح مؤقتًا.",
+   "s": "المعرض غير متاح مؤقتًا"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroupsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'will be saved but are hidden' does not join correctly and 'أعد التمكين' has no object.",
+   "was": "سيتم حفظ المجموعات ولكنها مخفية. أعد التمكين في الملف الشخصي، إدارة الملفات.",
+   "s": "سيتم حفظ المجموعات ولكن سيتم إخفاؤها. يمكنك إعادة تمكينها في الملف الشخصي، إدارة الملفات."
+  },
+  {
+   "id": "GroupingRooms:EditRoomGroups",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'groups of the room'; these are groups of rooms, called مجموعات الغرف elsewhere.",
+   "was": "تعديل مجموعات الغرفة",
+   "s": "تعديل مجموعات الغرف"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Rooms are translated as spaces, and the plural address differs from the rest of the interface.",
+   "was": "يمكنكم تجميع المساحات في مجلدات والتبديل بينها بسهولة.",
+   "s": "يمكنك تجميع الغرف في مجلدات والتبديل بينها بسهولة."
+  },
+  {
+   "id": "GroupingRooms:SpaceGroupingSettingDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the rest of the interface uses the singular.",
+   "was": "يمكنكم تجميع المساحات في مجلدات والتبديل بينها بسهولة.",
+   "s": "يمكنك تجميع المساحات في مجلدات والتبديل بينها بسهولة."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelected",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Full stop that English and the other hotkey labels do not have.",
+   "was": "نسخ العناصر المحددة إلى الحافظة.",
+   "s": "نسخ العناصر المحددة إلى الحافظة"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateDocument",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object of the imperative must be in the accusative with tanween.",
+   "was": "أنشئ مستند",
+   "s": "أنشئ مستندًا"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFolder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object of the imperative must be in the accusative with tanween.",
+   "was": "أنشئ مجلد",
+   "s": "أنشئ مجلدًا"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFormFromFile",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'model of a template' instead of 'form template', and أنشيء is misspelled.",
+   "was": "أنشيء نموذج قالب من ملف",
+   "s": "أنشئ قالب نموذج من ملف"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreatePresentation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object of the imperative must be in the accusative: عرضًا تقديميًا.",
+   "was": "أنشئ عرض تقديمي",
+   "s": "أنشئ عرضًا تقديميًا"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCutSelected",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Full stop that English and the other hotkey labels do not have.",
+   "was": "قص العناصر المحددة إلى الحافظة.",
+   "s": "قص العناصر المحددة إلى الحافظة"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysGoToParentFolder",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Hamzas are missing in إلى and الأعلى, and 'one level up' is lost.",
+   "was": "القفز الى المجلد الاعلى",
+   "s": "الانتقال إلى المجلد الأعلى بمستوى واحد"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysPasteSelected",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Full stop that English and the other hotkey labels do not have.",
+   "was": "لصق العناصر المحددة من الحافظة.",
+   "s": "لصق العناصر المحددة من الحافظة"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysRenameSelected",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'selected' is lost, unlike in the sibling hotkey labels.",
+   "was": "إعادة تسمية العنصر",
+   "s": "إعادة تسمية العنصر المحدد"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysShortcuts",
+   "type": "spelling",
+   "sev": "major",
+   "d": "الاخصار is a misspelling of الاختصار and the phrase repeats 'keys' twice.",
+   "was": "عرض قائمة مفاتيح الاخصار للوحة المفاتيح",
+   "s": "عرض قائمة اختصارات لوحة المفاتيح"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Renders as 'and 3 the more', which is not Arabic; there are also stray spaces inside the tag.",
+   "was": "و <1> {{count}} المزيد </1>",
+   "s": "و<1>{{count}} أخرى</1>"
+  },
+  {
+   "id": "InfoPanel:FeedLocationSectionLabel",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The word بەشی is Uyghur/Kurdish, not Arabic, and the word order differs from the sibling labels.",
+   "was": "«{{folderTitle}}» بەشی",
+   "s": "القسم «{{folderTitle}}»"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'insights' became الأفكار ('ideas'); the sibling cards say الرؤى.",
+   "was": "اطلب من <1>المسؤول العام</1> توصيل مزود ذكاء اصطناعي وتفعيله في إعدادات مساحة العمل لتحليل بيانات النماذج باستخدام «Ask AI» وإنشاء المخططات واكتشاف الأفكار.",
+   "s": "اطلب من <1>المسؤول العام</1> توصيل مزود ذكاء اصطناعي وتفعيله في إعدادات مساحة العمل لتحليل بيانات النماذج باستخدام «Ask AI» وإنشاء المخططات واكتشاف الرؤى."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English although the folder is called مكتمل in Arabic.",
+   "was": "يتم حفظ ردود النماذج تلقائيًا في مجلد Complete كجدول بيانات.",
+   "s": "يتم حفظ ردود النماذج تلقائيًا في مجلد «مكتمل» كجدول بيانات."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'a group of responses'; the card is about collecting responses, which its siblings call الردود.",
+   "was": "مجموعة الاستجابات",
+   "s": "جمع الردود"
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabaseAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'insights' became الأفكار ('ideas'); the sibling cards say الرؤى.",
+   "was": "اطلب من <1>المسؤول العام</1> توصيل قاعدة بيانات في قسم التكاملات لتحليل بيانات النماذج باستخدام «Ask AI» وإنشاء المخططات واكتشاف الأفكار.",
+   "s": "اطلب من <1>المسؤول العام</1> توصيل قاعدة بيانات في قسم التكاملات لتحليل بيانات النماذج باستخدام «Ask AI» وإنشاء المخططات واكتشاف الرؤى."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The folder is called مكتمل; 'مجلد المكتملة' is also ungrammatical.",
+   "was": "الانتقال إلى مجلد المكتملة",
+   "s": "الانتقال إلى مجلد «مكتمل»"
+  },
+  {
+   "id": "InfoPanel:GroupsEmptyScreenText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the sibling placeholders use the singular راجع.",
+   "was": "اطلعوا على تفاصيل المجموعات هنا",
+   "s": "راجع تفاصيل المجموعات هنا"
+  },
+  {
+   "id": "InfoPanel:Users",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A standalone heading must be in the nominative.",
+   "was": "المستخدمين",
+   "s": "المستخدمون"
+  },
+  {
+   "id": "InviteDialog:InviteViaLinkDescriptionAccounts",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is رابط, not ارتباط, and عالمي means 'worldwide' rather than one link for everyone.",
+   "was": "قم بإنشاء ارتباط عالمي للمصادقة الذاتية في مساحة العمل",
+   "s": "قم بإنشاء رابط موحّد للمصادقة الذاتية في مساحة العمل"
+  },
+  {
+   "id": "JavascriptSdk:ActionButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'power/run button'; the element is the Action button.",
+   "was": "زر التشغيل",
+   "s": "زر الإجراء"
+  },
+  {
+   "id": "JavascriptSdk:ActionButtonDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The + button is lost, so the text says 'disable the action and the buttons'.",
+   "was": "يمكنك تعطيل الإجراء و الأزرار في رأس القسم الحالي للحد من إنشاء الملفات والمجلدات والغرف.",
+   "s": "يمكنك تعطيل زر الإجراء وزر + في رأس القسم الحالي للحد من إنشاء الملفات والمجلدات والغرف."
+  },
+  {
+   "id": "JavascriptSdk:AllTypes",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hamza is missing in الأنواع.",
+   "was": "كل الانواع",
+   "s": "كل الأنواع"
+  },
+  {
+   "id": "JavascriptSdk:AllTypesSupportedByEditor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'all types are supported by the people who edit'; the option means the types that the editor applications support.",
+   "was": "جميع الأنواع مدعومة من قبل محرري {{organizationName}}.",
+   "s": "جميع الأنواع التي تدعمها محررات {{organizationName}}"
+  },
+  {
+   "id": "JavascriptSdk:ButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'a writing button'; the field sets the text of the button.",
+   "was": "زر كتابة",
+   "s": "نص الزر"
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'injection' is lost, 'is blocked' became 'has been blocked', loading resources reads as downloading, and the last sentence is ungrammatical.",
+   "was": "هذا الإعداد عبارة عن وسيلة أمان يمكن استخدامها للحماية من هجمات المحتوى. يصف CSP مصادر تنزيل الموارد الآمنة. تم حظر التنزيل من الموارد غير المدرجة في \"القائمة البيضاء\". حدد النطاق (مع البروتوكول) التي سيعمل به.",
+   "s": "هذا الإعداد عبارة عن آلية أمان يمكن استخدامها للحماية من هجمات حقن المحتوى. تحدد سياسة CSP المصادر التي يمكن تحميل الموارد منها بأمان. يُحظر التحميل من الموارد غير المدرجة في \"القائمة البيضاء\". حدد النطاقات (مع البروتوكول) التي سيعمل معها."
+  },
+  {
+   "id": "JavascriptSdk:CSPInfoBarDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Says 'the work of the correct setup' instead of 'that the setup works correctly'.",
+   "was": "الرجاء تمكين بروتوكول HTTPS لمساحة عملك لضمان عمل الإعداد الصحيح.",
+   "s": "الرجاء تمكين بروتوكول HTTPS لمساحة عملك لضمان عمل الإعداد بشكل صحيح."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateBuildStep",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع; يحمّل الملفات also means 'downloads files'.",
+   "was": "أنشئ سير عمل ينشئ الغرف ويحمّل الملفات ويشارك الروابط تلقائيًا.",
+   "s": "أنشئ سير عمل ينشئ الغرف ويرفع الملفات ويشارك الروابط تلقائيًا."
+  },
+  {
+   "id": "JavascriptSdk:CopyWindowCode",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'copy a code contained in the window' instead of the code for embedding the window.",
+   "was": "نسخ رمز متضمن في النافذة",
+   "s": "نسخ رمز تضمين النافذة"
+  },
+  {
+   "id": "JavascriptSdk:EditorPresetDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'corresponding room' became 'similar room'.",
+   "was": "قم بتضمين محرر للسماح للمستخدمين بتحرير ملف من الغرفة المشابهة.",
+   "s": "قم بتضمين محرر للسماح للمستخدمين بتحرير ملف من الغرفة المعنية."
+  },
+  {
+   "id": "JavascriptSdk:FileFilter",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'filtering of the file'; the setting filters the list of files.",
+   "was": "تصفية الملف",
+   "s": "تصفية الملفات"
+  },
+  {
+   "id": "JavascriptSdk:HtmlCodeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "An HTML tag is وسم, not إشارة ('signal'), and the first sentence should be an instruction like the second.",
+   "was": "تضمين مساحة العمل أو جزء منها باستخدام إشارة <script>. انسخ كود HTML أدناه وأدخله في ملف HTML الخاص بك.",
+   "s": "قم بتضمين مساحة العمل أو جزء منها باستخدام وسم <script>. انسخ كود HTML أدناه وأدخله في ملف HTML الخاص بك."
+  },
+  {
+   "id": "JavascriptSdk:JavaScriptCodeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "JavaScript is written in two ways within one string, and the first sentence should be an instruction.",
+   "was": "تضمين مساحة العمل أو جزء منها باستخدام JavaScript. انسخ كود جافا سكريبت أدناه.",
+   "s": "قم بتضمين مساحة العمل أو جزء منها باستخدام JavaScript. انسخ كود JavaScript أدناه."
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The link is called both رابط and ارتباط in one string; the term is رابط.",
+   "was": "هذا الرابط محمي بواسطة {{parameter}}. لتكوين الارتباط،",
+   "s": "هذا الرابط محمي بواسطة {{parameter}}. لتكوين الرابط،"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is رابط, not ارتباط, as in the first variant of this hint.",
+   "was": "تم تعيين {{parameter1}} و {{parameter2}} لهذا الارتباط. لتكوينه،",
+   "s": "تم تعيين {{parameter1}} و{{parameter2}} لهذا الرابط. لتكوينه،"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is رابط, not ارتباط, as in the first variant of this hint.",
+   "was": "تم تعيين {{parameter1}} و {{parameter2}} و {{parameter3}} لهذا الارتباط. لتكوينه،",
+   "s": "تم تعيين {{parameter1}} و{{parameter2}} و{{parameter3}} لهذا الرابط. لتكوينه،"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as an error ('the file cannot be loaded because it exceeds this size') instead of explaining the limit.",
+   "was": "لا يمكن تحميل الملف لأنه يتجاوز هذا الحجم.",
+   "s": "لن يتم رفع الملف الذي يتجاوز هذا الحجم."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFilesSizeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع, as in the section title 'Upload limits'; تحميل also means download.",
+   "was": "الملفات التي يزيد حجمها عن هذا الحجم لن يتم تحميلها.",
+   "s": "لن يتم رفع الملفات التي تتجاوز هذا الحجم."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع, as in the section title 'Upload limits'; تحميل also means download.",
+   "was": "المجلد الذي يتجاوز هذا الحجم لن يتم تحميله.",
+   "s": "لن يتم رفع المجلد الذي يتجاوز هذا الحجم."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFoldersSizeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع, as in the section title 'Upload limits'; تحميل also means download.",
+   "was": "المجلدات الأكبر من هذا الحجم لن يتم تحميلها.",
+   "s": "لن يتم رفع المجلدات التي تتجاوز هذا الحجم."
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع, as in the section title 'Upload limits'; تحميل also means download.",
+   "was": "يحدد هذا الحد الحجم الإجمالي لجميع الملفات التي يتم تحميلها دفعة واحدة. إذا تجاوز الإجمالي هذا الحد، فلن يبدأ التحميل.",
+   "s": "يحدد هذا الحد الحجم الإجمالي لجميع الملفات التي يتم رفعها دفعة واحدة. إذا تجاوز الإجمالي هذا الحد، فلن يبدأ الرفع."
+  },
+  {
+   "id": "JavascriptSdk:Menu",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Left' is translated as 'remaining' instead of the left side.",
+   "was": "القائمة المتبقية",
+   "s": "القائمة اليسرى"
+  },
+  {
+   "id": "JavascriptSdk:MobileOnly",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The adjective agrees with the wrong noun in 'أجهزة الهاتف المحمولة'.",
+   "was": "فقط على أجهزة الهاتف المحمولة",
+   "s": "الأجهزة المحمولة فقط"
+  },
+  {
+   "id": "JavascriptSdk:MultipleFilesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع; 'users can تحميل files' reads as download.",
+   "was": "يمكن للمستخدمين تحميل عدة ملفات في عملية واحدة.",
+   "s": "يمكن للمستخدمين رفع عدة ملفات في عملية واحدة."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFoldersDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع; 'users can تحميل folders' reads as download.",
+   "was": "يمكن للمستخدمين تحميل عدة مجلدات في إجراء واحد.",
+   "s": "يمكن للمستخدمين رفع عدة مجلدات في عملية واحدة."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeConfigStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the other developer-tools texts use the singular, and a needless quoted English gloss.",
+   "was": "أنشئوا كائن إعدادات (\"Config Object\") يحتوي على المعلمات المطلوبة:",
+   "s": "أنشئ كائن إعدادات يحتوي على المعلمات المطلوبة:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the other developer-tools texts use the singular, and needless quotes round HTML and SDK.",
+   "was": "أنشئوا عنصر \"HTML\" باستخدام المعرّف من الإعدادات وأدرجوه في جسم المستند لوضع إطار \"SDK\":",
+   "s": "أنشئ عنصر HTML باستخدام المعرّف من الإعدادات وأدرجه في جسم المستند لوضع إطار SDK:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeImportStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the other developer-tools texts use the singular.",
+   "was": "قوموا باستيراد الحزمة في مشروعكم:",
+   "s": "قم باستيراد الحزمة في مشروعك:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeInitStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the other texts use the singular, and an article glued to a quoted SDK.",
+   "was": "قوموا بتهيئة الـ\"SDK\":",
+   "s": "قم بتهيئة SDK:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeInstallStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the other developer-tools texts use the singular.",
+   "was": "ثبتوا الحزمة من \"npm\" واحفظوها في ملف \"package.json\" باستخدام \"--save\":",
+   "s": "ثبّت الحزمة من npm واحفظها في ملف package.json باستخدام --save:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeUsageStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the other texts use the singular; 'SDK' is also lost from 'SDK frame'.",
+   "was": "استخدموا طريقة \"init\" في \"SDK\" لإنشاء الإطار:",
+   "s": "استخدم طريقة init في SDK لإنشاء إطار SDK:"
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Embed' became أدخل ('enter'), and the chain of verbs shares one object although 'comment' needs a preposition.",
+   "was": "أدخل غرفة عامة للسماح للمستخدمين بعرض أو تعديل أو تعليق أو مراجعة جميع المستندات المخزنة هناك دون تسجيل",
+   "s": "قم بتضمين غرفة عامة للسماح للمستخدمين بعرض جميع المستندات المخزنة فيها أو تعديلها أو التعليق عليها أو مراجعتها دون تسجيل"
+  },
+  {
+   "id": "JavascriptSdk:RightPanelCollapsed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the panel 'broke down'; it means that the panel is folded.",
+   "was": "انهارت اللوحة اليمنى",
+   "s": "اللوحة اليمنى مطوية"
+  },
+  {
+   "id": "JavascriptSdk:RoomFilter",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'filtering of the room'; the setting filters the list of rooms.",
+   "was": "تصفية الغرفة",
+   "s": "تصفية الغرف"
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolderDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The list of alternatives uses a comma where Arabic needs أو.",
+   "was": "يمكنك اختيار القسم، الغرفة أو المجلد الذي ترغب في عرضه.",
+   "s": "يمكنك اختيار القسم أو الغرفة أو المجلد الذي ترغب في عرضه"
+  },
+  {
+   "id": "JavascriptSdk:RoomSelectorDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Describes embedding a public room to view documents; the string is about a room selector that gives access to any available room.",
+   "was": "قم بتضمين غرفة عامة للسماح للمستخدمين بعرض جميع المستندات المخزنة هناك دون تسجيل.",
+   "s": "قم بتضمين محدد الغرف للسماح للمستخدمين بالوصول إلى أي غرفة من قائمة الغرف المتاحة."
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads 'to always connect to the latest version'; it means that connecting as a package always uses the latest version.",
+   "was": "للاتصال بأحدث إصدار من الحزمة دائمًا",
+   "s": "عند الاتصال كحزمة، يُستخدم دائمًا أحدث إصدار"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the command 'select the button's text'; the field sets the text of the Select button.",
+   "was": "حدد نص الزر",
+   "s": "نص زر التحديد"
+  },
+  {
+   "id": "JavascriptSdk:SelectDestinationFolder",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uploaded content is المرفوع; المُحمَّل also means downloaded.",
+   "was": "حدد المجلد الذي سيتم فيه تخزين المحتوى المُحمَّل.",
+   "s": "حدد المجلد الذي سيتم فيه تخزين المحتوى المرفوع."
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Select to the workspace' is meaningless; the sample button selects items from the workspace.",
+   "was": "حدد إلى مساحة العمل",
+   "s": "اختر من مساحة العمل"
+  },
+  {
+   "id": "JavascriptSdk:SingleFileDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع; تحميل also means download.",
+   "was": "يمكن تحميل ملف واحد فقط في المرة الواحدة.",
+   "s": "يمكن رفع ملف واحد فقط في المرة الواحدة."
+  },
+  {
+   "id": "JavascriptSdk:SingleFolderDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع; تحميل also means download.",
+   "was": "يمكن تحميل مجلد واحد فقط في المرة الواحدة.",
+   "s": "يمكن رفع مجلد واحد فقط في المرة الواحدة."
+  },
+  {
+   "id": "JavascriptSdk:SortOrder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "رتب means 'ranks' or the imperative 'arrange'; the label means the order of sorting.",
+   "was": "رتب الفرز",
+   "s": "ترتيب الفرز"
+  },
+  {
+   "id": "JavascriptSdk:Subtitle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'translation' (film subtitles); the label means a secondary heading.",
+   "was": "الترجمة",
+   "s": "العنوان الفرعي"
+  },
+  {
+   "id": "JavascriptSdk:SubtitleDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'adding a translation'; the text is about a secondary heading for the current directory.",
+   "was": "إضافة ترجمة مع تعليقات إضافية أو وصف للدليل الحالي.",
+   "s": "عنوان فرعي مع تعليقات إضافية أو وصف للدليل الحالي."
+  },
+  {
+   "id": "JavascriptSdk:TotalSizeMustBeGreater",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع, as in the section title 'Upload limits'; تحميل also means download.",
+   "was": "يجب أن يكون الحجم الإجمالي للتحميل أكبر من أو يساوي الحد الأقصى لحجم الملف الواحد.",
+   "s": "يجب أن يكون الحجم الإجمالي للرفع أكبر من أو يساوي الحد الأقصى لحجم الملف الواحد."
+  },
+  {
+   "id": "JavascriptSdk:UploadFilesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع; 'users can تحميل files' reads as download.",
+   "was": "يمكن للمستخدمين تحميل ملفات فردية.",
+   "s": "يمكن للمستخدمين رفع ملفات فردية."
+  },
+  {
+   "id": "JavascriptSdk:UploadFoldersDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع; 'users can تحميل folders' reads as download.",
+   "was": "يمكن للمستخدمين تحميل المجلدات بالكامل مع هيكلها.",
+   "s": "يمكن للمستخدمين رفع مجلدات بالكامل مع هيكلها."
+  },
+  {
+   "id": "JavascriptSdk:ViewerDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'corresponding room' became 'suitable room'.",
+   "was": "قم بتضمين عارض للسماح للمستخدمين بفتح ملف للعرض من الغرفة المناسبة.",
+   "s": "قم بتضمين عارض للسماح للمستخدمين بفتح ملف للعرض من الغرفة المعنية."
+  },
+  {
+   "id": "Ldap:LdapAddCertificateToStoreConfirmation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says import of 'the user'; LDAP imports users.",
+   "was": "هل تريد إضافة هذه الشهادة إلى مخزن الشهادات ومتابعة استيراد المستخدم؟",
+   "s": "هل تريد إضافة هذه الشهادة إلى مخزن الشهادات ومتابعة استيراد المستخدمين؟"
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing in 'لدى مستخدم الحالي', so noun and adjective do not agree.",
+   "was": "قم بتمكين هذا الخيار إذا لم يكن لدى مستخدم الحالي حقوق القراءة من خادم LDAP، وأدخل بيانات اعتماد مستخدم آخر لديه حقوق القراءة.",
+   "s": "قم بتمكين هذا الخيار إذا لم يكن لدى المستخدم الحالي حقوق القراءة من خادم LDAP، وأدخل بيانات اعتماد مستخدم آخر لديه حقوق القراءة."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The description of this page quotes the toggle as المزامنة التلقائية.",
+   "was": "تزامن تلقائي",
+   "s": "المزامنة التلقائية"
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Repeats the English mistake that syncing pulls in all workspace data; it brings user data from the LDAP server.",
+   "was": "تقوم المزامنة بسحب جميع بيانات مساحة عملك وإبقائها محدثة عند تغيير الإعدادات - نفّذها في أي وقت يكون لديك فيه بيانات مستخدمين جديدة لإضافتها.",
+   "s": "تجلب المزامنة بيانات المستخدمين من خادم LDAP الخاص بك وتُبقيها محدثة في مساحة العمل — نفّذها في أي وقت تكون لديك فيه بيانات مستخدمين جديدة لإضافتها."
+  },
+  {
+   "id": "Ldap:LdapGroupDN",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Distinguished name is الاسم المميز in the tooltip of this very field.",
+   "was": "الاسم التعريفي للمجموعة",
+   "s": "الاسم المميز للمجموعة"
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the distinguished name in the directory'; it is the name of the directory itself.",
+   "was": "أدخل الاسم المميز في الدليل الذي يحتوي على المجموعات التي تريد إضافتها.",
+   "s": "أدخل الاسم المميز للدليل الذي يحتوي على المجموعات التي تريد إضافتها."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'LDAP server' became 'LDAP directory', and the section is called جهات الاتصال in the interface, not Accounts.",
+   "was": "قم بتمكين هذا الخيار إذا كنت تريد إضافة مجموعات من دليل LDAP إلى حسابات مساحة العمل. يرجى ملاحظة أنه سيتم إضافة المستخدمين الذين ينتمون إلى هذه المجموعات فقط.",
+   "s": "قم بتمكين هذا الخيار إذا كنت تريد إضافة مجموعات من خادم LDAP إلى جهات الاتصال في مساحة العمل. يرجى ملاحظة أنه سيتم إضافة المستخدمين الذين ينتمون إلى هذه المجموعات فقط."
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'تحديد دخول للمستخدم' does not say that a login name is expected, and server became directory.",
+   "was": "يرجى تحديد دخول للمستخدم الذي لديه حقوق الوصول لقراءة دليل LDAP.",
+   "s": "يرجى تحديد اسم تسجيل الدخول للمستخدم الذي لديه حقوق القراءة من خادم LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Repeats an English text copied from the branding section; under the LDAP item it misleads the user.",
+   "was": "استخدم هذا الخيار لتوفير تجربة تتعلق بالعلامة التجارية لمستخدميك. ستكون هذه الإعدادات فعالة لجميع مساحات عملك.",
+   "s": "قم بتوصيل خادم LDAP الخاص بك لاستيراد المستخدمين والمجموعات والسماح للمستخدمين بتسجيل الدخول باستخدام بيانات اعتماد LDAP الخاصة بهم."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Repeats an English text copied from the company info section; under 'Sync LDAP data' it misleads the user.",
+   "was": "حدد معلومات شركتك، وأضف روابط إلى الموارد الخارجية، وعناوين البريد الإلكتروني المعروضة ضمن واجهة المكتب عبر الإنترنت.",
+   "s": "قم بمزامنة المستخدمين والمجموعات مع خادم LDAP الخاص بك يدويًا أو قم بإعداد المزامنة التلقائية."
+  },
+  {
+   "id": "Ldap:LdapPasswordTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'LDAP server' became 'LDAP directory', unlike in the neighbouring fields.",
+   "was": "أدخل كلمة المرور للمستخدم الذي يتمتع بحقوق الوصول لقراءة البيانات من دليل LDAP.",
+   "s": "أدخل كلمة المرور للمستخدم الذي يتمتع بحقوق الوصول لقراءة البيانات من خادم LDAP."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as a middle name; the field maps the surname, called الاسم الأخير in the interface.",
+   "was": "الاسم الثاني",
+   "s": "الاسم الأخير"
+  },
+  {
+   "id": "Ldap:LdapSettingsIssuerName",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Unvowelled المصدر reads as 'source'; the other certificate messages say جهة الإصدار.",
+   "was": "اسم المصدر",
+   "s": "اسم جهة الإصدار"
+  },
+  {
+   "id": "Ldap:LdapSettingsUniqueHash",
+   "type": "style",
+   "sev": "minor",
+   "d": "'فريدة من نوعها' means 'one of a kind, remarkable', which is wrong for a technical identifier.",
+   "was": "تجزئة فريدة من نوعها",
+   "s": "التجزئة الفريدة"
+  },
+  {
+   "id": "Ldap:LdapUserDN",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Distinguished name is الاسم المميز in the tooltip of this very field.",
+   "was": "الاسم التعريفي للمستخدم",
+   "s": "الاسم المميز للمستخدم"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the distinguished name in the directory'; it is the name of the directory itself.",
+   "was": "أدخل الاسم المميز في الدليل الذي يحتوي على المستخدمين الذين تريد إضافتهم.",
+   "s": "أدخل الاسم المميز للدليل الذي يحتوي على المستخدمين الذين تريد إضافتهم."
+  },
+  {
+   "id": "Ldap:LdapUserFilterTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'تصفية البحث LDAP' is a broken construct with an article before the final member.",
+   "was": "استخدم تصفية البحث LDAP لتحديد المستخدمين الذين يجب استيرادهم.",
+   "s": "استخدم تصفية بحث LDAP لتحديد المستخدمين الذين يجب استيرادهم."
+  },
+  {
+   "id": "Login:ConfirmEmailChange",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the other login strings use the singular.",
+   "was": "تأكيد تغيير بريدكم الإلكتروني",
+   "s": "تأكيد تغيير بريدك الإلكتروني"
+  },
+  {
+   "id": "Login:ConfirmEmailChangeText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the other login strings use the singular.",
+   "was": "لقد طلبتم تغيير عنوان البريد الإلكتروني في حسابكم على {{organizationName}} {{productName}}. للمتابعة، يرجى تسجيل الدخول باستخدام بيانات اعتمادكم الحالية.",
+   "s": "لقد طلبت تغيير عنوان البريد الإلكتروني في حسابك على {{organizationName}} {{productName}}. للمتابعة، يرجى تسجيل الدخول باستخدام بيانات اعتمادك الحالية."
+  },
+  {
+   "id": "Login:ForgotPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is كلمة المرور everywhere else, including the field on the same form.",
+   "was": "نسيت كلمة السر؟",
+   "s": "هل نسيت كلمة المرور؟"
+  },
+  {
+   "id": "Login:PasswordRecoveryTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is كلمة المرور in the text of the same dialog.",
+   "was": "استعادة كلمة السر",
+   "s": "استعادة كلمة المرور"
+  },
+  {
+   "id": "Login:RecoverContactEmailPlaceholder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the command 'contact by email' instead of naming the contact address, and الاكتروني is misspelled.",
+   "was": "تواصل بالبريد الاكتروني",
+   "s": "البريد الإلكتروني للتواصل"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is رابط, not ارتباط.",
+   "was": "للتسجيل، أدخل عنوان بريدك الإلكتروني وانقر فوق إرسال الطلب. سيتم إرسال رسالة مع ارتباط لتفعيل حسابك إلى العنوان المحدد.",
+   "s": "للتسجيل، أدخل عنوان بريدك الإلكتروني وانقر فوق إرسال الطلب. سيتم إرسال رسالة تحتوي على رابط لتفعيل حسابك إلى العنوان المحدد."
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a space before the comma.",
+   "was": "العمر الافتراضي للجلسة هو 20 دقيقة. حدد هذا الخيار لتعيينه على عام واحد. لتعيين القيمة الخاصة بك ، انتقل إلى الإعدادات.",
+   "s": "العمر الافتراضي للجلسة هو 20 دقيقة. حدد هذا الخيار لتعيينه على عام واحد. لتعيين القيمة الخاصة بك، انتقل إلى الإعدادات."
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع, quota is حصة (not الحصة النسبية, a proportional share), and there is a space before the comma.",
+   "was": "لتحميل وإنشاء ملفات ومجلدات جديدة ، يرجى تحرير مساحة على القرص، أو إدارة الحصة النسبية لكل مستخدم في <1>إعدادات إدارة التخزين.</1>",
+   "s": "لرفع ملفات ومجلدات جديدة وإنشائها، يرجى تحرير مساحة على القرص، أو إدارة الحصة لكل مستخدم في <1>إعدادات إدارة التخزين.</1>"
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is رفع; with تحميل the sentence reads as downloading files.",
+   "was": "لتحميل وإنشاء ملفات ومجلدات جديدة، يرجى تحرير مساحة على القرص أو التواصل مع المسؤول العام لزيادة حصة التخزين.",
+   "s": "لرفع ملفات ومجلدات جديدة وإنشائها، يرجى تحرير مساحة على القرص أو التواصل مع المسؤول العام لزيادة حصة التخزين."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The verb has no object: 'the number of rooms is about to exceed:' without saying what.",
+   "was": "عدد الغرف على وشك أن يتجاوز: {{currentValue}} / {{maxValue}}",
+   "s": "عدد الغرف على وشك تجاوز الحد الأقصى: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndRoomHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the limit has already been exceeded; it is only about to be.",
+   "was": "تم تجاوز الحد الأقصى لمساحة التخزين وعدد الغرف",
+   "s": "الحد الأقصى لمساحة التخزين وعدد الغرف على وشك أن يتم تجاوزه"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The heading ends with a full stop, unlike English and the sibling headings.",
+   "was": "الحد الأقصى لمساحة التخزين وعدد المسؤولين على وشك أن يتم تجاوزه.",
+   "s": "الحد الأقصى لمساحة التخزين وعدد المسؤولين على وشك أن يتم تجاوزه"
+  },
+  {
+   "id": "MainBar:StorageQuotaHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The pronoun in تجاوزها does not agree with the subject حجم, and it is the limit that is exceeded.",
+   "was": "حجم مساحة التخزين على وشك أن يتم تجاوزها: {{currentValue}} / {{maxValue}}",
+   "s": "مساحة التخزين على وشك تجاوز الحد الأقصى: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:TenantCustomQuotaDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is حصة; الحصة النسبية means a proportional share. There is also a stray space inside the tag.",
+   "was": "يمكنك إزالة الملفات غير الضرورية أو تغيير الحصة النسبية في <1> إعدادات إدارة التخزين.</1>",
+   "s": "يمكنك إزالة الملفات غير الضرورية أو تغيير الحصة في <1>إعدادات إدارة التخزين.</1>"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Permissions are الصلاحيات, as in the version of this message for admins, not أذونات.",
+   "was": "بمجرد الوصول إلى الحد الأقصى، سيتم إضافة جميع المستخدمين بأذونات مستخدم فقط. لتتمكن من إضافة مسؤولين آخرين، تواصل مع المسؤول العام لترقية خطة التعرفة.",
+   "s": "بمجرد الوصول إلى الحد الأقصى، سيتم إضافة جميع المستخدمين بصلاحيات المستخدم فقط. لتتمكن من إضافة مسؤولين آخرين، تواصل مع المسؤول العام لترقية خطة التعرفة."
+  },
+  {
+   "id": "MainBar:UserTariffReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Permissions are الصلاحيات, as in the version of this message for admins, not أذونات.",
+   "was": "سيتم إضافة جميع المستخدمين بأذونات مستخدم فقط. لتتمكن من إضافة مسؤولين آخرين، تواصل مع المسؤول العام لترقية خطة التعرفة.",
+   "s": "سيتم إضافة جميع المستخدمين بصلاحيات المستخدم فقط. لتتمكن من إضافة مسؤولين آخرين، تواصل مع المسؤول العام لترقية خطة التعرفة."
+  },
+  {
+   "id": "Management:ChangeDomainDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The last list item lacks the conjunction, and 'parameters' became معايير ('criteria').",
+   "was": "قد يؤدي تغيير اسم النطاق إلى فشل بعض الأنظمة. بعد تغيير اسم النطاق، ستحتاج إلى إعادة تشكيل الإعدادات التالية: البريد، والحساب، معايير بروتوكول جابر.",
+   "s": "قد يؤدي تغيير اسم النطاق إلى فشل بعض الأنظمة. بعد تغيير اسم النطاق، ستحتاج إلى إعادة تكوين الإعدادات التالية: البريد والحساب ومعلمات Jabber."
+  },
+  {
+   "id": "Management:CompleteSetup",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative while the other strings of this section use the singular.",
+   "was": "أكملوا الإعداد",
+   "s": "أكمل الإعداد"
+  },
+  {
+   "id": "Management:ConfigurationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is called both النطاق and المجال in one string, and 'create a name for your workspace' lost its preposition.",
+   "was": "تحتاج إلى توصيل النطاق الخاص بك بعنوان IP الحالي الخاص بك لتغيير إعدادات العنوان. يرجى التأكد من أن لديك حق الوصول إلى إعدادات النطاق لتتمكن من القيام بذلك. بعد توصيل المجال، قم بإنشاء اسم مساحة العمل. يمكنك تغيير الاسم الذي تم إنشاؤه لاحقًا باستخدام إعدادات مساحة العمل.",
+   "s": "تحتاج إلى توصيل النطاق الخاص بك بعنوان IP الحالي الخاص بك لتغيير إعدادات العنوان. يرجى التأكد من أن لديك حق الوصول إلى إعدادات النطاق لتتمكن من القيام بذلك. بعد توصيل النطاق، قم بإنشاء اسم لمساحة العمل الخاصة بك. يمكنك تغيير الاسم الذي تم إنشاؤه لاحقًا باستخدام إعدادات مساحة العمل."
+  },
+  {
+   "id": "Management:DecryptWarningDialogContent",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while other confirmations say هل أنت متأكد; 'سيتم جعل' is a clumsy calque.",
+   "was": "سيتم جعل جميع مساحات العمل غير متاحة أثناء عملية فك التشفير. هل أنتم متأكدون من المتابعة؟",
+   "s": "ستصبح جميع مساحات العمل غير متاحة أثناء عملية فك التشفير. هل أنت متأكد من رغبتك في المتابعة؟"
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while the rest of the interface uses the singular.",
+   "was": "قد تستغرق عملية تشفير التخزين بعض الوقت، وستكون مساحات العمل غير متاحة خلالها. تأكدوا من توفر مساحة كافية ومن أخذ نسخة احتياطية من بياناتكم. لا تنسوا تعطيل النسخ الاحتياطي التلقائي وإيقاف العمليات الجارية، وإلا فسيتم ذلك تلقائيًا.",
+   "s": "قد تستغرق عملية تشفير التخزين بعض الوقت، وستكون مساحات العمل غير متاحة خلالها. تأكد من توفر مساحة تخزين كافية ومن أخذ نسخة احتياطية من بياناتك. لا تنسَ تعطيل النسخ الاحتياطي التلقائي وإيقاف العمليات الجارية، وإلا فسيتم ذلك تلقائيًا."
+  },
+  {
+   "id": "Management:EncryptWarningDialogContent",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user in the plural while other confirmations say هل أنت متأكد; 'سيتم جعل' is a clumsy calque.",
+   "was": "سيتم جعل جميع مساحات العمل غير متاحة أثناء عملية التشفير. هل أنتم متأكدون من المتابعة؟",
+   "s": "ستصبح جميع مساحات العمل غير متاحة أثناء عملية التشفير. هل أنت متأكد من رغبتك في المتابعة؟"
+  },
+  {
+   "id": "Management:SettingsDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the second workspace must be created and applied to all workspaces; it is the settings that apply to them.",
+   "was": "ستكون هذه الإعدادات متاحة بمجرد إنشاء مساحة العمل الثانية وتطبيقها على جميع مساحات عملك.",
+   "s": "ستتوفر هذه الإعدادات بمجرد إنشاء مساحة عمل ثانية، وسيتم تطبيقها على جميع مساحات عملك."
+  },
+  {
+   "id": "Management:SubmitDelete",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plural imperative in a dialog title while the other titles use a verbal noun.",
+   "was": "قدّموا طلب حذف",
+   "s": "تقديم طلب حذف"
+  },
+  {
+   "id": "Metadata:AIFilledFields_one",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'ملأ AI 1 حقل' is ungrammatical, and AI is written in Latin letters instead of الذكاء الاصطناعي.",
+   "was": "ملأ AI {{count}} حقل. راجع القيم قبل الحفظ.",
+   "s": "الحقول التي ملأها الذكاء الاصطناعي: {{count}}. راجع القيم قبل الحفظ."
+  },
+  {
+   "id": "Metadata:AIFilledFields_other",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي, and 'عدد 5 من الحقول' is clumsy.",
+   "was": "ملأ AI عدد {{count}} من الحقول. راجع القيم قبل الحفظ.",
+   "s": "الحقول التي ملأها الذكاء الاصطناعي: {{count}}. راجع القيم قبل الحفظ."
+  },
+  {
+   "id": "Metadata:AISuggestedFields_one",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'ولّد AI 1 حقل' is ungrammatical, and AI is written in Latin letters instead of الذكاء الاصطناعي.",
+   "was": "ولّد AI {{count}} حقل. راجع القيم قبل الحفظ.",
+   "s": "الحقول التي ولّدها الذكاء الاصطناعي: {{count}}. راجع القيم قبل الحفظ."
+  },
+  {
+   "id": "Metadata:AISuggestedFields_other",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي, and 'عدد 5 من الحقول' is clumsy.",
+   "was": "ولّد AI عدد {{count}} من الحقول. راجع القيم قبل الحفظ.",
+   "s": "الحقول التي ولّدها الذكاء الاصطناعي: {{count}}. راجع القيم قبل الحفظ."
+  },
+  {
+   "id": "Metadata:ConditionsCount_other",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "شروط fits only 3-10; for other numbers the phrase is ungrammatical, so use a number-neutral wording.",
+   "was": "البيانات الوصفية · {{count}} شروط",
+   "s": "البيانات الوصفية · الشروط: {{count}}"
+  },
+  {
+   "id": "Metadata:MetadataTemplatesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "أنشئ قوالب البيانات الوصفية وأدِرها — وهي مجموعات مسماة من الحقول ذات الأنواع المحددة (نص، رقم، التاريخ، اختيار واحد واختيار متعدد) تُعيَّن للملفات والمجلدات والغرف. تُستخدم قيم الحقول في تصفية القوائم والبحث الشامل والتعبئة التلقائية باستخدام AI.",
+   "s": "أنشئ قوالب البيانات الوصفية وأدِرها — وهي مجموعات مسماة من الحقول ذات الأنواع المحددة (نص، رقم، التاريخ، اختيار واحد واختيار متعدد) تُعيَّن للملفات والمجلدات والغرف. تُستخدم قيم الحقول في تصفية القوائم والبحث الشامل والتعبئة التلقائية باستخدام الذكاء الاصطناعي."
+  },
+  {
+   "id": "Metadata:NoFileMetadataDescriptionAI",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "أضف قالب بيانات وصفية لوصف هذا الملف بحقول منظمة. تُستخدم قيم الحقول في تصفية القوائم والبحث الشامل والتعبئة التلقائية باستخدام AI.",
+   "s": "أضف قالب بيانات وصفية لوصف هذا الملف بحقول منظمة. تُستخدم قيم الحقول في تصفية القوائم والبحث الشامل والتعبئة التلقائية باستخدام الذكاء الاصطناعي."
+  }
+ ]
+}

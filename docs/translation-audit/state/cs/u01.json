@@ -1,0 +1,424 @@
+{
+ "lang": "cs",
+ "unit": "u01",
+ "at": "2026-12-24T14:31:13.257Z",
+ "hashes": "2c7590c6b25dbf9f932ac16fd5a35599c5631a6593f61420ac0616bbf0aef0ee8352d15dd418bc962f96130aa046a58d3d9a0a5a2d753d4cf51508b13ee419c24c6596d5c0198c915c2b483311dbe4237d6b1c39a7e3db03cb8024c408b55885da9184420d84abfafa367858c24063fff9f50a1280708e4b97a46191f4032109222922df3ee117c1c7cc5122e123703be69d804a5af62e202c0f67438c9e84d3f2d03bf1ecb6b0a55c7774d9049a0c031628f52817ab688aa7e32d2a1e8d0554889cdcddfde791dcf80017e0d2766db8de30293aec2e5087c587c3bdecb6b0a5c94bcb5f5c7774d97a1c603a207dbc0781e7962f613d8486989e3b04af4d52fa3e8a7936b6a1a07299027f9a005d0ea90477cba6c1abf0ed680d2539acf0a010ee37ea326e37800de69d36d45fce1766f2d0f203ca3a38230ee3bbf93998ebd996ff12df2741f2f683929ef9b340612f7df26970465da0c51f1b39426a1f98be8fed7f23f063818b20505e85f6ac698b6dfd75229988da2de8f944f21c4c170079d00e703931932bd5a6ef9dc05ec7f75d035783927ebae656f34786cac1a9d1f3765c94d1cea961dfdc62a9bcaee27e42228305057cf72c45f30d4b1753fdae42e7eb089c70f9257ed2d31740983c170a7730505e4b4879680d669054e3723cee3757403e6094a5d4294b555fce5c4aabbea99a2000fbdec286ed0b08c0f7e538711fd022224f5d2b49b0cc853fd1d8a890591c8f0115fcbf9d6001366f2eea20faa79f6e3d9b44775b42240129409f6ec77dab26537ee8676e2684ff7a0d234632ae5abaa035dcf308f9927834370a1db45593209965b14b4f4dcf0d288a992336d7fa9de292fde1e93c3dd4ee5eb7ce395260efaea2f7ab6cb55d5e499ed51696945d97a28fc48fabcd6ae4c4ed21551f6ff918f926b22c0780dc57a8e5ca22383faaaa1174dbbf47d40595c0a7510d30606bd578b72292b01821a3007e90f235f076fc6486b383be42717a0d8147318f07ba4e3f02d277c6fd063898fa42f1031ab49c3fb9116a57f4a5f9c3f305d8b90639fb5627490482fc72bc8ecfcac3cc77a7f6c9abb3537cb9762b2d38d1c018769cc734eff4085874d2d509b96dd7a6ff67c06684e1d42e37ac862b1e44cf6748c06bc64a9bcb01a81dc4c19731210486c6233db50a39be2a9297296052c4759dcf7572b9f33ca1c7c042bb2421225cd21ace67ae7ea76f5b11e230b942a167ff0604005e038b895eaf3a72dbeced73b444b444e33af54678a0f6938e15ac6da629e8db7d6e5321e2f10157f4ec4abc61cf7625d107cd9ce2266744c9a920e094b271ae21671b87885b652ce2de5b831d44ba52d4fbd8ea002b56a4cbdf4e3a66bfad88beb0c97e858a9a13e259c53b2705d85108d81792768fc7c9f152f0287489a6f8639dbee3df105713563f5222b421c88f7b06ca48b030919cbbae985dca89594a67ebc0d3b5a730ef83f5e55dac0dc9016c9b6ecec97a535b25e945949fedc083127f4d766d30af238628587504ed730af3e2f35d6ff7d57a656f8fb5618aec7df99d43e19afada31b2127a45c456b66d52b08545088bb129474540a52d0d06d7866042e6585e9d3ecd7adf34c3447c896c13ef7cb2f7267cf4054c7615a75d487b9361dea16f173028185389addef76ffd85b6d12dc298fa30a0856252ad87bb846645e51847b053f7f28ba7b7440fd3d001914668053974e36f1e5a16e7287bbb4129b9ffa61ac63322b3bb7400190488f15aca896bfcb75d6c531dc9a57719c7515a4b0e0d406879dc1cd3dffb98f293da60eda808f5fbabdf63be6730623e17436e4819094ea3a2cb147bcb53752137d849699b377585890bba1714b3933f2d5a4d736074424bd2502384815a1487385d9f54c14e814f3eed4ec01acb119bcb4729d18d25528209a737662152bdc86167724fb24327005e4bcf0873ae36c5a6fd7e067aa8a3d5a1171d23cffdc7df0011d93d63c967f1ec741e9bb68814995e309b6a20b46f8855e66ef0d399ee8608ab2dbf8f442ae803175863753c81001e9e978a",
+ "findings": [
+  {
+   "id": "AiSuggestions:AiFormCheckTheAnswers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Zkontrolovat odpovědi na chyby' is a calque of 'check for errors' and reads as answers to errors.",
+   "was": "Zkontrolovat odpovědi na chyby",
+   "s": "Zkontrolovat chyby v odpovědích"
+  },
+  {
+   "id": "AiSuggestions:AiFormCheckTheAnswersPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Zkontrolujte odpovědi ... na chybějící hodnoty' is a calque of 'check for'; Czech needs 'zda neobsahují'.",
+   "was": "Zkontrolujte odpovědi v přiloženém formuláři na chybějící, nekonzistentní nebo nepravděpodobné hodnoty a vysvětlete každé zjištění, aniž byste změnili soubor. Pokud tyto údaje nejsou k dispozici, zeptejte se mě na povinná pole a pravidla ověřování.",
+   "s": "Zkontrolujte, zda odpovědi v přiloženém formuláři neobsahují chybějící, nekonzistentní nebo nepravděpodobné hodnoty, a vysvětlete každé zjištění, aniž byste změnili soubor. Pokud tyto údaje nejsou k dispozici, zeptejte se mě na povinná pole a pravidla ověřování."
+  },
+  {
+   "id": "AiSuggestions:AiFormCreateAReportFromTheForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling suggestions call the document 'report'; here it is 'zpráva', which also means a message.",
+   "was": "Vytvořit zprávu z formuláře",
+   "s": "Vytvořit report z formuláře"
+  },
+  {
+   "id": "AiSuggestions:AiFormCreateAReportFromTheFormPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling prompts call the document 'report'; here it is 'zpráva', which also means a message.",
+   "was": "Vytvořte z přiloženého formuláře zprávu: co shromažďuje, co odpovědi říkají a jaké závěry z nich plynou. Před uložením čehokoli ukažte navrhovanou strukturu. Pokud tyto údaje nejsou k dispozici, zeptejte se mě na cílové publikum a preferovaný rozsah.",
+   "s": "Vytvořte z přiloženého formuláře report: co formulář shromažďuje, co odpovědi říkají a jaké závěry z nich plynou. Před uložením čehokoli ukažte navrhovanou strukturu. Pokud tyto údaje nejsou k dispozici, zeptejte se mě na cílové publikum a preferovaný rozsah."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCreateACombinedSummary",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Souhrnné shrnutí' is a tautology (summary summary).",
+   "was": "Vytvořit souhrnné shrnutí",
+   "s": "Vytvořit společné shrnutí"
+  },
+  {
+   "id": "AiSuggestions:FilesSuggestFilesToCleanUp",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Soubory k vyčištění' means files that need cleaning; the suggestion is about files to remove.",
+   "was": "Navrhnout soubory k vyčištění",
+   "s": "Navrhnout soubory k odstranění"
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says only the single last code is valid, while the whole most recently generated set is valid.",
+   "was": "Každý kód lze použít pouze jednou. Nové kódy můžete získat kdykoli. Platný je pouze kód, který byl vygenerován jako poslední.",
+   "s": "Každý kód lze použít pouze jednou. Nové kódy můžete získat kdykoli. Platné jsou pouze naposledy vygenerované kódy."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Singular 'nový', while the button requests a new set of codes.",
+   "was": "Vyžádat si nový",
+   "s": "Vyžádat nové"
+  },
+  {
+   "id": "ChangePortalOwner:AppointAdmin",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The item continues 'Vlastník pracovního prostoru může:' and needs an infinitive, not a noun.",
+   "was": "Jmenování administrátorů",
+   "s": "Jmenovat správce"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An instruction to the reader ('Proceed the same way as administrators') instead of an item of the list 'The owner can:'.",
+   "was": "Postupujte stejně jako správci",
+   "s": "Provádět totéž co správci"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The item continues 'Vlastník pracovního prostoru může:' and needs an infinitive, not a noun.",
+   "was": "Nastavení přístupových práv",
+   "s": "Nastavovat přístupová práva"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeNote",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Změnit typ pro supersprávce ani pro sebe' is a word-for-word calque; Czech uses the genitive.",
+   "was": "<1>Poznámka:</1> nemůžete změnit typ pro supersprávce ani pro sebe.",
+   "s": "<1>Poznámka:</1> nemůžete změnit typ supersprávce ani svůj vlastní typ."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Do 30 dnů' means within 30 days, but the files are reassigned after 30 days; the sibling string says 'za 30 dní'.",
+   "was": "Všechny sdílené soubory vytvořené tímto kontaktem vám budou <1>automaticky přiřazeny do 30 dnů</1>. Chcete-li místnosti/sdílené soubory znovu přiřadit jiné osobě, klikněte na příslušný odkaz níže.",
+   "s": "Všechny sdílené soubory vytvořené tímto kontaktem vám budou <1>automaticky přiřazeny za 30 dní</1>. Chcete-li místnosti/sdílené soubory znovu přiřadit jiné osobě, klikněte na příslušný odkaz níže."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken sentence structure: nouns after 'pro' are joined with the imperative 'a umožněte jim'.",
+   "was": "Aktivujte AI pro chat s agenty, přístup k jejich znalostní bázi a umožněte jim spouštět úkoly napříč vašimi aplikacemi. Využití AI je účtováno ze zůstatku vaší peněženky.",
+   "s": "Aktivujte AI, abyste mohli chatovat se svými agenty, přistupovat k jejich znalostní bázi a nechat je plnit úkoly napříč vašimi aplikacemi. Využití AI je účtováno ze zůstatku vaší peněženky."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken sentence structure: nouns after 'pro' are joined with the imperative 'a umožněte jim'.",
+   "was": "Kontaktujte supersprávce pro aktivaci AI a chat s agenty, přístup k jejich znalostní bázi a umožněte jim spouštět úkoly napříč vašimi aplikacemi.",
+   "s": "Kontaktujte supersprávce, aby aktivoval AI a vy jste mohli chatovat se svými agenty, přistupovat k jejich znalostní bázi a nechat je plnit úkoly napříč vašimi aplikacemi."
+  },
+  {
+   "id": "Common:AIFeatureCheckGrammar",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A noun among sibling feature tags that all use infinitives ('Shrnout', 'Najít', 'Vyhledávat').",
+   "was": "Kontrola gramatiky a stylu",
+   "s": "Zkontrolovat gramatiku a styl"
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The possessive in 'your Full admin' is lost, which the terminology rules require to keep.",
+   "was": "Všechny AI modely v tomto pracovním prostoru jsou deaktivovány. Kontaktujte supersprávce, aby je aktivoval.",
+   "s": "Všechny AI modely v tomto pracovním prostoru jsou deaktivovány. Kontaktujte svého supersprávce, aby je aktivoval."
+  },
+  {
+   "id": "Common:AINewChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Other strings tell the user to start a 'nový chat' and the list is 'Všechny chaty', but the button says 'konverzace'.",
+   "was": "Nová konverzace",
+   "s": "Nový chat"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called an agent everywhere in the interface; 'projekt' does not exist for the user.",
+   "was": "Upravit projekt",
+   "s": "Upravit agenta"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Speaks of a project and its settings, while the interface calls it an agent, so the user cannot find these settings.",
+   "was": "Model tohoto projektu již není dostupný. Chcete-li pokračovat v chatu, vyberte v nastavení projektu jiný model.",
+   "s": "Model tohoto agenta již není dostupný. Chcete-li pokračovat v chatu, vyberte v nastavení agenta jiný model."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Names a non-existent role 'správce projektu'; the role is 'manažer agenta' and the entity is an agent.",
+   "was": "Model tohoto projektu již není dostupný. Požádejte správce projektu, aby vybral jiný model.",
+   "s": "Model tohoto agenta již není dostupný. Požádejte manažera agenta, aby vybral jiný model."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'AI projekt' for what the interface calls an agent.",
+   "was": "Tento AI projekt již není dostupný",
+   "s": "Tento agent již není dostupný"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names project, instruction rooms and knowledge rooms; the interface says agent, sady dovedností and znalostní báze.",
+   "was": "Projekt, který pro chaty svých členů propojuje model, instrukční místnosti a znalostní místnosti.",
+   "s": "Agent, který pro chaty svých členů propojuje model, sady dovedností a znalostní báze."
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Pokročatý' is not a Czech word, and the source says versatile, not advanced.",
+   "was": "Pokročatý chat poháněný vaším vybraným textovým modelem. Používejte ho k řešení každodenních úkolů a ke spolupráci na textových dokumentech, tabulkách a prezentacích. Všechny soubory přidávané do místnosti jsou automaticky použity jako kontext během vašich rozhovorů s chatem.",
+   "s": "Univerzální chat poháněný vaším vybraným textovým modelem. Používejte ho k řešení každodenních úkolů a ke spolupráci na textových dokumentech, tabulkách a prezentacích. Všechny soubory přidané do místnosti jsou automaticky použity jako kontext během vašich rozhovorů s chatem."
+  },
+  {
+   "id": "Common:AIServiceToppedUp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order '{{organizationName}} AI služba'; in Czech the name follows the noun.",
+   "was": "{{organizationName}} AI služba byla úspěšně aktivována.",
+   "s": "Služba {{organizationName}} AI byla úspěšně aktivována."
+  },
+  {
+   "id": "Common:About",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'O nás' means 'About us', while the page describes the program, as the sibling titles 'O tomto programu' say.",
+   "was": "O nás",
+   "s": "O programu"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The term is 'přístupová práva' elsewhere, and the participle-first order reads unnaturally in a toast.",
+   "was": "Změněna práva přístupu",
+   "s": "Přístupová práva byla změněna"
+  },
+  {
+   "id": "Common:ActionCannotBeUndone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Nelze vrátit' is incomplete; other strings say 'nelze vrátit zpět'.",
+   "was": "<1>Upozornění:</1> tuto akci nelze vrátit.",
+   "s": "<1>Upozornění:</1> tuto akci nelze vrátit zpět."
+  },
+  {
+   "id": "Common:ActionRequired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Požadovaná opatření' means 'required measures'; the dialog title says the user has to act.",
+   "was": "Požadovaná opatření",
+   "s": "Vyžadována akce"
+  },
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling banner addresses the user with 'Aktivujte ..., abyste mohli začít'; here a clumsy pair of infinitives.",
+   "was": "Aktivovat vyhledávání AI a začít",
+   "s": "Aktivujte vyhledávání AI, abyste mohli začít"
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Učiní modely dostupné' has the wrong case (instrumental is needed) and is a calque of 'make available'.",
+   "was": "Přidání kreditů automaticky povolí {{organizationName}} AI a učiní modely dostupné všem uživatelům. Pokračovat?",
+   "s": "Přidání kreditů automaticky povolí {{organizationName}} AI a zpřístupní modely všem uživatelům. Pokračovat?"
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is 'Dodatečné zálohy' in its title and status, here 'Další zálohy', and the price lacks a colon.",
+   "was": "Další zálohy {{currency}} za 1 zálohu. <1>Podrobnosti</1>.",
+   "s": "Dodatečné zálohy: {{currency}} za 1 zálohu. <1>Podrobnosti</1>."
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is 'Dodatečné zálohy' elsewhere, and the top-up action is 'Doplnit', not 'Dobít'.",
+   "was": "Další zálohy {{currency}} za 1 zálohu. <1>Dobít a aktivovat</1> funkce záloh",
+   "s": "Dodatečné zálohy: {{currency}} za 1 zálohu. <1>Doplnit a aktivovat</1> funkce záloh"
+  },
+  {
+   "id": "Common:AdditionalDiskStorage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Doplnkové' is misspelled (doplňkové), and the service is 'dodatečné úložiště' in the related strings.",
+   "was": "Doplnkové úložiště disku",
+   "s": "Dodatečné diskové úložiště"
+  },
+  {
+   "id": "Common:AdditionalStorageInfo",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Doplnkové' is misspelled (doplňkové), and the service is 'dodatečné úložiště' in the related strings.",
+   "was": "Doplnkové úložiště",
+   "s": "Dodatečné úložiště"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Doživotní' means for a person's whole life; the period of the limit is called 'celkem' elsewhere.",
+   "was": "Doživotní limit útraty.",
+   "s": "Celkový limit útraty."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Doživotní' means for a person's whole life; the period of the limit is called 'celkem' elsewhere.",
+   "was": "Doživotní limit na uživatele: {{amount}}. Útrata jednotlivých uživatelů je v sekci <1>Kontakty</1>.",
+   "s": "Celkový limit na uživatele: {{amount}}. Útrata jednotlivých uživatelů je v sekci <1>Kontakty</1>."
+  },
+  {
+   "id": "Common:AdjustStorageToExactAmount",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Výše' is used of money, not of storage, which has a size.",
+   "was": "Upravte úložiště na přesnou požadovanou výši",
+   "s": "Upravte úložiště přesně na požadovanou velikost"
+  },
+  {
+   "id": "Common:AdminAdjustment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'editing of administrators', while the row shows a change in their number.",
+   "was": "Úprava administrátorů",
+   "s": "Změna počtu administrátorů"
+  },
+  {
+   "id": "Common:AgentCover",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'Cover' is left in the text; the room counterpart is 'Obrázek pozadí místnosti'.",
+   "was": "Cover agenta",
+   "s": "Obrázek pozadí agenta"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "grammar",
+   "sev": "major",
+   "d": "AI is feminine elsewhere, here neuter 'bylo' with a mismatched pronoun 'je', and the section is now called AI Chat, not AI rooms.",
+   "was": "AI bylo vypnuto. AI místnosti nebudou dostupné, dokud je supersprávce znovu nezapne.",
+   "s": "AI byla vypnuta. AI Chat nebude dostupný, dokud ji supersprávce znovu nezapne."
+  },
+  {
+   "id": "Common:AndMuchMore",
+   "type": "style",
+   "sev": "minor",
+   "d": "'A mnohem více' is a calque with a comparative sense; a Czech list ends with 'a mnoho dalšího'.",
+   "was": "a mnohem více",
+   "s": "a mnoho dalšího"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Doména' reads as an internet domain, while the subject field that follows is meant.",
+   "was": "Vytvořím {{count}} agenta-experta a 1 arbitra pro doménu",
+   "s": "Vytvořím {{count}} agenta-experta a 1 arbitra pro oblast"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The form is wrong for 2 to 4 experts ('2 agentů-expertů'), and 'doména' reads as an internet domain instead of a subject field.",
+   "was": "Vytvořím {{count}} agentů-expertů a 1 arbitra pro doménu",
+   "s": "Vytvořím agenty-experty (počet: {{count}}) a 1 arbitra pro oblast"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The nominative plural is wrong for 5 and more experts ('vaši 5 agenti-experti').",
+   "was": "Tím se odstraní vaši {{count}} agenti-experti a arbitr a poté se spustí nový rozhovor pro nastavení. Samotný průvodce nastavením bude zachován. Tuto akci nelze vrátit zpět.",
+   "s": "Tím se odstraní vaši agenti-experti (počet: {{count}}) a arbitr a poté se spustí nový rozhovor pro nastavení. Samotný průvodce nastavením bude zachován. Tuto akci nelze vrátit zpět."
+  },
+  {
+   "id": "Common:ArbiterRunning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Spouští se' means 'starting', while the status says the process is already running.",
+   "was": "Spouští se...",
+   "s": "Probíhá..."
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'assign to users the chosen recipient roles' instead of assigning recipient roles to the chosen users; 'k němu' also points to the form.",
+   "was": "Formulář byl úspěšně odeslán do {{roomName}}. Přiřaďte uživatelům vybrané role příjemce, abyste umožnili vyplňování formuláře. Chcete pokračovat nyní nebo se k němu později vrátit?",
+   "s": "Formulář byl úspěšně odeslán do {{roomName}}. Přiřaďte vybraným uživatelům role příjemců, abyste umožnili vyplňování formuláře. Chcete pokračovat nyní, nebo se k tomu vrátit později?"
+  },
+  {
+   "id": "Common:Attention",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pozornost' is the mental faculty of attention; a banner that warns about maintenance needs 'Upozornění'.",
+   "was": "Pozornost",
+   "s": "Upozornění"
+  },
+  {
+   "id": "Common:BackupCreatedSuccess",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Kopie zálohy' means a copy of a backup; a backup copy is 'záložní kopie', as in the related string.",
+   "was": "Kopie zálohy byla úspěšně vytvořena.",
+   "s": "Záložní kopie byla úspěšně vytvořena."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is 'Dodatečné zálohy' in the settings, here 'další zálohy', which reads as merely more backups.",
+   "was": "Doplňujeme vaši peněženku a aktivujeme další zálohy. Obvykle to trvá jen několik sekund.",
+   "s": "Doplňujeme vaši peněženku a aktivujeme dodatečné zálohy. Obvykle to trvá jen několik sekund."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackStepActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is 'Dodatečné zálohy' in the settings, here 'další zálohy'.",
+   "was": "Aktivace dalších záloh",
+   "s": "Aktivace dodatečných záloh"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is 'Dodatečné zálohy' in the settings, here 'další zálohy'.",
+   "was": "Další zálohy aktivovány",
+   "s": "Dodatečné zálohy aktivovány"
+  }
+ ]
+}

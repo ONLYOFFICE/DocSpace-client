@@ -1,0 +1,392 @@
+{
+ "lang": "ja-JP",
+ "unit": "u01",
+ "at": "2026-12-24T14:00:05.747Z",
+ "hashes": "457d164e748a69cfdf7dc2c4b28d37edbe931ecc9b8909ac63d7744865ddadc3950d61cbe0dd0e754df0cd4664af35ed6d8972ffa33c6df58f3f11c29f1dfabb2b256a34f358d5c760159c5178bbc0cb6fe9052d7347b4e1e24f8875fa267a6ec06c9c77949778402de6bec69929723059d75f449d845fe30fa4c2c10f8853413538462d93f6165070a49dd199a7e544c07c37a8f6839f05e9d7eb2f08c959d74ef6643f63315a54b01e88e53be069153f6a2c6b869af61a734797f42be5c70c61564da7c3a8deca684e7e2baf25cef90f496c4e912594dbc7d09b6d63315a54fa7b385ab01e88e5a511490f038f77f4fec5e6622039657c30574018cc03f2991e24d031711dd28c6d3b1dbbe5e8e801c56f467dec0950878a7d21460cf8de81d08b35dccf885deac07ca0ae5c0652174ef64636055971194fc8ceed8afcbeadf16df9fd3dead3b93fc0ff813b949361d3ce802a6f548027dd93d35d606ca5a970a43e4e7e2cded922582dc7c8bf3f1e0745c463a347d80ac7e8e078471423b78b05496883de7a6433a297d7eef9a9044f0eb9e948211678fde760ff2e6c09380a50900cb9cacbbc2b3ea53ea7da1cba3bd301c2f759590605f97c3f7d716a1b19d3574a990fb41a3d6a2347ffe2124789351259236b94048a7d641494cb2640d08baa05a3811bb4a674beec5c065be9aa9f9a1f7e9b54f45beea652b8b21557337b1991a72c0269e4a8a898c0b0e29f80fa36d2ea44989529967967818b8059cb640d253a4004e56fa1f9ba541706e1244d6d5d5e5def1e2076b79dac2ccfa9564d7197b47883584bbd37e1c24b296f8942b46a84ed53a77405a1b2be9f8ad35b3546258d0203bbaff902a6412a56e8d81715765b9bb31c1529c296fb6ed4433bc9ac522bbf8a25c264f517912553d95ad8a4f746a59b3eff2d80dcfdb22dbe817eddd8f574d8718650dd1a02d2595389b0fd5556b69a61e8242959fbe4a5f865e9b2ba057e5f2bb811e087bde30d3e94a0908f5c3e164665aac328608779f63dfa87d627959255d22e099f18ff03639eaada58f6f76909f8adc0068290ed68896867b4f6570515aa12af54c3abd000fe2f39e408bc4a309a6d2c159059dbdb9d94e136e9d724bfc28e0ace4dbb307abfe998340720b92f8a25510aba443ca094cdfe0caaae889aa0e8afdddd2de2b9b0ad336733fc7d1f9c49038e025f5df9f481fcaae7f2327a995a6b1dc4a31c4e47558b5c0f5e6be025562062b0c0841112e07d507d50b37c4808201b171ff422bf59c8c06e4199ba3d453791a90e62975e68c8383e658a5ded9d4403e1f316999fc899302801bb531a161e08a8b6ef07df27651f364e662fd2afc88ccd3cad545ccc56f68ae29f8e3c206c36db2f8d0fc84a57aa92b914069c70d1aaa74c86fda05fe1589fda14b5319a32fbe1fc3d4378158b2a8c2b9afbb941efb3692669b45c875c400b8858763fc76635d4557dba4c1133544f91cd5353631e38d54cfe9044cf124cb40732352e5d885df8911279334f4724f1b9345849ab7c1f7325d1d273b870bdfb21a6de63910866d70befaedc3f5cf67ca7f7976d76051170fefde9eed719f41e43680faf47ce78d5fc7907d250c3e9edbc0e7e4ca218a6efaaab4f795b23a5f12d90515957391d641d9881b22e47001377f6c0c38997edca4134280ae6df0a8c36ce4bb93aefa143a9300655f7d1bceeaf220ceedf20bb8fd33d90a39a625918517d958aa20374cd7578d2a8a02b6d2d20978b6d33d759c2218fd45092dc16cc7ad6fc59d861e3f8f0da3f36ca2aedea99a1a951b38d1f515a67fb6bd3a7ab12401182bdf7dc0035f06e45a1cd97a4813b4ce0fc89067cf013992a5bfa1ca64e79dc8e8ee401a0c18cf4cdf33c8c6cff0315679de526b4814f04723e88e2fa638c984e2f78aa7d12c41680eff15b18cb50a38ac8e8116cf5cf1d331ab15b96143245fea01b5de1a864397e017534f5760eda5868444af17ed22ce26c8f18b8aef57dba117a1141f8e86f547946673f8c77585e4045ea105d0e707f6481faf4a2c723a29251",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks to rename a folder inside the current folder, while the action renames the current folder itself",
+   "was": "現在のフォルダ内のフォルダ名を変更し、適用する前に提案する変更内容を示してください。この情報が指定されていない場合は、新しい名前を私に尋ねてください。",
+   "s": "現在のフォルダの名前を変更し、適用する前に提案する変更内容を示してください。この情報が指定されていない場合は、新しい名前を私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCreateACombinedSummary",
+   "type": "style",
+   "sev": "minor",
+   "d": "「まとめ要約」 is a tautology (\"summary summary\") that nobody would write",
+   "was": "まとめ要約を作成する",
+   "s": "1つの要約にまとめる"
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateADocumentFromADescriptionPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Files\" is the section, written 「ファイル」セクション in the other prompts; 「ファイルに作成」 reads as creating inside a file",
+   "was": "説明からドキュメントを作成してください。目的、対象読者、要点、トーン、希望する長さを私に尋ねた後、ファイルに作成してください。",
+   "s": "説明からドキュメントを作成してください。目的、対象読者、要点、トーン、希望する長さを私に尋ねた後、「ファイル」セクションに作成してください。"
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateAPresentationOnATopicPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Files\" is the section, written 「ファイル」セクション in the other prompts; 「ファイルに作成」 reads as creating inside a file",
+   "was": "トピックについてプレゼンテーションを作成してください。対象読者、目的、要点、スライド数、希望するスタイルを私に尋ねた後、ファイルに作成してください。",
+   "s": "トピックについてプレゼンテーションを作成してください。対象読者、目的、要点、スライド数、希望するスタイルを私に尋ねた後、「ファイル」セクションに作成してください。"
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateASpreadsheetForMyTaskPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Files\" is the section, written 「ファイル」セクション in the other prompts; 「ファイルに作成」 reads as creating inside a file",
+   "was": "私のタスク用にスプレッドシートを作成してください。何を管理または計算する必要があるか、どの項目を含めるか、結果をどのように整理するかを尋ねた後、ファイルに作成してください。",
+   "s": "私のタスク用にスプレッドシートを作成してください。何を管理または計算する必要があるか、どの項目を含めるか、結果をどのように整理するかを尋ねた後、「ファイル」セクションに作成してください。"
+  },
+  {
+   "id": "AiSuggestions:OverviewFindATemplateFromTheLibraryPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Files\" is the section, written 「ファイル」セクション in the other prompts; 「ファイルで開いて」 does not say so",
+   "was": "テンプレートライブラリで私のタスクに適したテンプレートを探してください。何を作成したいかを尋ね、目的と内容を明確にしたうえで、最も適した候補を提案し、選択したテンプレートをファイルで開いてください。",
+   "s": "テンプレートライブラリで私のタスクに適したテンプレートを探してください。何を作成したいかを尋ね、目的と内容を明確にしたうえで、最も適した候補を提案し、選択したテンプレートを「ファイル」セクションで開いてください。"
+  },
+  {
+   "id": "AiSuggestions:OverviewPrepareADocumentForPDFPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Files\" is the section, written 「ファイル」セクション in the other prompts; 「ファイルに作成」 reads as creating inside a file",
+   "was": "PDF出力に適したドキュメントを準備してください。目的、内容、ページ形式、視覚的な要件を私に尋ねた後、元のドキュメントをファイルに作成し、PDFエクスポート用に準備してください。",
+   "s": "PDF出力に適したドキュメントを準備してください。目的、内容、ページ形式、視覚的な要件を私に尋ねた後、元のドキュメントを「ファイル」セクションに作成し、PDFエクスポート用に準備してください。"
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as updating the available templates in general, while one selected template is meant",
+   "was": "利用できるルームテンプレートを更新し、適用する前に提案する変更内容を示してください。この情報が指定されていない場合は、テンプレート名、想定する利用シーン、適用する変更を私に尋ねてください。",
+   "s": "選択したルームテンプレートを更新し、適用する前に提案する変更内容を示してください。この情報が指定されていない場合は、テンプレート名、想定する利用シーン、適用する変更を私に尋ねてください。"
+  },
+  {
+   "id": "BackupCodesDialog:PrintButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Print is 「印刷」 in the other strings and in Japanese software generally, not 「プリント」",
+   "was": "プリント",
+   "s": "印刷"
+  },
+  {
+   "id": "ChangeEmailDialog:EmailActivationDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "A stray letter \"l\" ends the sentence, 「送られてきます」 is the wrong viewpoint, and the address is called just 「メール」",
+   "was": "入力されたメールにアクティベーションの手順が送られてきます。l",
+   "s": "入力されたメールアドレスにアクティベーションの手順が送信されます。"
+  },
+  {
+   "id": "ChangePasswordDialog:MessageSendPasswordChangeInstructionsOnEmail",
+   "type": "style",
+   "sev": "minor",
+   "d": "「指示」 means an order; instructions on how to do something are 「手順」, as in the email activation string",
+   "was": "パスワード変更の指示を<1>{{email}}</1>に送ります",
+   "s": "パスワード変更の手順を<1>{{email}}</1>に送信します"
+  },
+  {
+   "id": "ChangePhoneDialog:ChangePhoneInstructionSent",
+   "type": "style",
+   "sev": "minor",
+   "d": "「指示」 means an order; instructions on how to do something are 「手順」, as in the email activation string",
+   "was": "電話番号変更の指示が正常に送信されました",
+   "s": "電話番号変更の手順が正常に送信されました"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "style",
+   "sev": "minor",
+   "d": "Literal calque that does not say what the owner can do; the item in the list of rights means performing the same operations as administrators",
+   "was": "管理者と同じように行う",
+   "s": "管理者と同じ操作を行う"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 「所有者」 in the interface, \"later\" is lost, and 「などの」 presents the full list as examples",
+   "was": "必要に応じて、無効にしたユーザーを削除したり、有効にしたりすることができます。オーナーや自分自身などのユーザーを無効にすることはできません。",
+   "s": "必要に応じて、無効にしたユーザーを後で削除したり、有効にしたりすることができます。所有者と自分自身を無効にすることはできません。"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Several users are meant but the text says 「このユーザー」, and there is a stray space after the comma",
+   "was": "このユーザーを無効にすると、 ワークスペースにログインできなくなりますが、ドキュメントやデータはそのまま残ります。",
+   "s": "これらのユーザーを無効にすると、ワークスペースにログインできなくなりますが、ドキュメントやデータはそのまま残ります。"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Several users are meant but the text says 「このユーザー」, unlike the guests string",
+   "was": "このユーザーを有効にすると、再度ワークスペースにログインし、文書やデータにアクセスできるようになります。",
+   "s": "これらのユーザーを有効にすると、再度ワークスペースにログインし、文書やデータにアクセスできるようになります。"
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"In 30 days\" means after 30 days; 「30日以内に」 says within 30 days, and the sibling string has 「30日後に」",
+   "was": "この連絡先によって作成されたすべての共有ファイルは、<1>30日以内に自動的にあなたに割り当てられます</1>。ルーム/共有ファイルを別の人に再割り当てするには、以下の対応するリンクをクリックしてください。",
+   "s": "この連絡先によって作成されたすべての共有ファイルは、<1>30日後に自動的にあなたに割り当てられます</1>。ルーム/共有ファイルを別の人に再割り当てするには、以下の対応するリンクをクリックしてください。"
+  },
+  {
+   "id": "Common:AIChatItemsQuotaAlmostExhausted",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The quota is the number of items, not storage capacity, and 「容量制限が残りわずか」 does not make sense",
+   "was": "エージェント、スキルセット、ナレッジベースの容量制限が残りわずかです。",
+   "s": "エージェント、スキルセット、ナレッジベースの数がまもなく上限に達します。"
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "「使用は…請求されます」 is a wrong collocation: a fee is charged, not the usage; the sibling string says 「利用料」",
+   "was": "エージェントとチャットし、ナレッジベースにアクセスし、アプリ全体でタスクを実行させるためにAIを有効にしてください。AIの使用はウォレット残高から請求されます。",
+   "s": "エージェントとチャットし、ナレッジベースにアクセスし、アプリ全体でタスクを実行させるためにAIを有効にしてください。AIの利用料はウォレット残高から請求されます。"
+  },
+  {
+   "id": "Common:AIInstructions",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"how to use AI\", while the field holds the instructions given to the agent",
+   "was": "AIの使い方",
+   "s": "AIへの指示"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 「エージェント」 everywhere in the interface; 「プロジェクト」 is its old name",
+   "was": "プロジェクトを編集",
+   "s": "エージェントを編集"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 「エージェント」 in the interface, so the user cannot find the \"project settings\"",
+   "was": "このプロジェクトのモデルは利用できなくなりました。チャットを続けるには、プロジェクト設定で別のモデルを選択してください。",
+   "s": "このエージェントのモデルは利用できなくなりました。チャットを続けるには、エージェントの設定で別のモデルを選択してください。"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The interface has no projects or project managers here; the entity is 「エージェント」 and the role 「エージェントマネージャー」",
+   "was": "このプロジェクトのモデルは利用できなくなりました。別のモデルを選択するようプロジェクトマネージャーに依頼してください。",
+   "s": "このエージェントのモデルは利用できなくなりました。別のモデルを選択するようエージェントマネージャーに依頼してください。"
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 「エージェント」 in the interface; 「AIプロジェクト」 is its old name",
+   "was": "このAIプロジェクトは利用できなくなりました",
+   "s": "このエージェントは利用できなくなりました"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names project, Instructions room and Knowledge room; the interface says agent, skill set and knowledge base",
+   "was": "メンバーのチャット用に、モデル、指示ルーム、ナレッジルームをまとめたプロジェクトです。",
+   "s": "メンバーのチャット用に、モデル、スキルセット、ナレッジベースをまとめたエージェントです。"
+  },
+  {
+   "id": "Common:About",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A bare 「について」 is a dangling particle phrase with no noun and cannot be a page title",
+   "was": "について",
+   "s": "本プログラムについて"
+  },
+  {
+   "id": "Common:AccessRights",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights is 「アクセス権」 in the rest of the interface",
+   "was": "アクセス権限",
+   "s": "アクセス権"
+  },
+  {
+   "id": "Common:ActivateSwithToProHeader",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"Full\" is lost, though the point is moving from the trial to the full version",
+   "was": "{{license}}版への切り替え",
+   "s": "{{license}}完全版への切り替え"
+  },
+  {
+   "id": "Common:ActivateTariffDescrUsers",
+   "type": "style",
+   "sev": "minor",
+   "d": "「ユーザーのために」 is a calque meaning \"for the sake of users\"; the number of users is meant",
+   "was": "あなたは<1>{{editingCount}}/{{limit}}</1> ユーザーのために{{organizationName}} {{productName}} {{license}}を使用しています。",
+   "s": "{{organizationName}} {{productName}} {{license}}を<1>{{editingCount}}/{{limit}}</1>ユーザーで使用しています。"
+  },
+  {
+   "id": "Common:ActivateUploadDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「以下のように」 means \"as follows\" instead of \"below\", and the button is labelled 「有効化」, not 「有効にする」",
+   "was": "ライセンスを有効にするには、以下のようにアップロードし、「有効にする」をクリックしてください。",
+   "s": "ライセンスを有効にするには、以下にアップロードし、「有効化」ボタンをクリックしてください。"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Description ends in the plain form without a full stop, unlike the polite style of the neighbouring texts",
+   "was": "ワークスペースのメニューに、追加リソースへのリンクを表示するかどうかを選択する",
+   "s": "ワークスペースのメニューに、追加リソースへのリンクを表示するかどうかを選択します。"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The lifetime period of an AI limit is 「全期間」 in the limit dialog and lists, not 「無期限」",
+   "was": "無期限の支出上限です。",
+   "s": "全期間の支出上限です。"
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The lifetime period of an AI limit is 「全期間」 in the limit dialog and lists, not 「無期限」",
+   "was": "ユーザーごとの無期限の上限：{{amount}}。ユーザーごとの支出は<1>連絡先</1>で確認できます。",
+   "s": "ユーザーごとの全期間の上限：{{amount}}。ユーザーごとの支出は<1>連絡先</1>で確認できます。"
+  },
+  {
+   "id": "Common:AdministratorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「仮想ルーム」 is an outdated name; the interface says just 「ルーム」, also earlier in this sentence",
+   "was": "ワークスペースの構成、ルームの作成と管理、ワークスペース内および仮想ルームでのユーザーの招待と管理、アクセス権の管理。",
+   "s": "ワークスペースの構成、ルームの作成と管理、ワークスペース内およびルームでのユーザーの招待と管理、アクセス権の管理。"
+  },
+  {
+   "id": "Common:AgentRenamed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "「に名前変更されました」 is unnatural and differs from the skill set and knowledge base strings",
+   "was": "<1>«{{oldRoomTitle}}»</1>エージェントが<2>«{{roomTitle}}»</2>に名前変更されました",
+   "s": "エージェント<1>«{{oldRoomTitle}}»</1>の名前が<2>«{{roomTitle}}»</2>に変更されました"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 「AIチャット」; 「AIルーム」 is its old name",
+   "was": "AIがオフになりました。スーパー管理者が再びオンにするまで、AIルームは利用できません。",
+   "s": "AIがオフになりました。スーパー管理者が再びオンにするまで、AIチャットは利用できません。"
+  },
+  {
+   "id": "Common:AllTransactions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「明細」 means \"details\"; the filter option shows all transactions",
+   "was": "明細",
+   "s": "すべての取引"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "「金額」 is a sum of money, but the field takes an amount of storage in gigabytes",
+   "was": "金額（{{storageUnit}}）",
+   "s": "容量（{{storageUnit}}）"
+  },
+  {
+   "id": "Common:AppointNewOwner",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object particle 「を」 is combined with the passive 「任命されました」",
+   "was": "新しい所有者を任命されました。",
+   "s": "新しい所有者を任命しました。"
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "「判定に評価します」 is a wrong construction: answers are weighed and combined into a verdict",
+   "was": "質問をして複数のAIエキスパートから独立した回答を受け取り、アービターが1つの根拠ある判定に評価します。",
+   "s": "質問をして複数のAIエキスパートから独立した回答を受け取り、アービターがそれらを評価して1つの根拠ある判定にまとめます。"
+  },
+  {
+   "id": "Common:ArchiveRooms",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Several rooms are archived, but the text says 「このルーム」 (this room), same as the single-room string",
+   "was": "このルームをアーカイブしようとしています。",
+   "s": "これらのルームをアーカイブしようとしています。"
+  },
+  {
+   "id": "Common:ArchivingData",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Progress status is translated as a noun title and does not say that the process is running",
+   "was": "データのアーカイブ",
+   "s": "データをアーカイブ中"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken sentence: 「何か質問があれば、または」 joins a condition to an alternative and never says to ask",
+   "was": "何か質問があれば、または必要なことを説明してください。",
+   "s": "何でも質問するか、必要なことを説明してください"
+  },
+  {
+   "id": "Common:AssignRecipients",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Recipient is the form role 「受信者」; 「宛先」 is a mailing destination",
+   "was": "宛先を割り当てる",
+   "s": "受信者を割り当てる"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The second sentence does not connect (\"by assigning, filling is possible\" instead of \"assign to enable\"), and role is 「役割」, not 「ロール」",
+   "was": "フォームは{{roomName}}に正常に送信されました。選択したユーザーに受信者ロールを割り当てて、フォームへの入力が可能です。今すぐ続行しますか、後で戻りますか？",
+   "s": "フォームは{{roomName}}に正常に送信されました。フォームに入力できるようにするには、選択したユーザーに受信者の役割を割り当ててください。今すぐ続行しますか、それとも後で行いますか？"
+  },
+  {
+   "id": "Common:AssignToRecipient",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"assign a destination\"; the role is assigned to a recipient, which is 「受信者」",
+   "was": "宛先を割り当てる",
+   "s": "受信者に割り当てる"
+  },
+  {
+   "id": "Common:AutoSavePeriod",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「期間」 is a span of time; the setting defines how often the automatic backup runs",
+   "was": "自動保存期間",
+   "s": "自動保存の頻度"
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "「元に戻すことができません」 needs the particle 「は」, and 「削除するために」 should be 「削除するには」 before a request",
+   "was": "リストからアイテムを削除すると、対応するファイルも削除されます。この操作を元に戻すことができません。すべてのファイルを削除するために次のリンクをクリックしてください：",
+   "s": "リストからアイテムを削除すると、対応するファイルも削除されます。この操作を元に戻すことはできません。すべてのファイルを削除するには、次のリンクをクリックしてください："
+  }
+ ]
+}

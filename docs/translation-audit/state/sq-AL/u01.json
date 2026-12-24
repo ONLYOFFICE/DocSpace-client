@@ -1,0 +1,1632 @@
+{
+ "lang": "sq-AL",
+ "unit": "u01",
+ "at": "2026-12-24T16:07:10.933Z",
+ "hashes": "cad54bc22e6c880d9ed41fa0dbc29e9d3dfa1932cfe039f055e33b4455dcaf36994675d290a84111333951a7e84da3ed52b997a3699ceeb4034904289d0d89c5f84b06bafabb3cd40d69c6466bf338d9fa48077acee87095e24e8c6b0cf15e096f63e7468290c00f132f02fae30494e812067db961db9cf13fa183f0a549ba7152dcf25161284182d0fa7ccfa6430afe91b13d08cd8025fab0de6a0ff9a4edb177b159cb6c96f5e6bf2a26325b07dd5f55ace540c800bd87cee836709737de51ccb0a4d01c0ac56db397071091ff8cb9bf06cd689bb7b94fd0a275c76c96f5e6cd5a2345bf2a2632135ec97b6967e83e91408b9b14a9d1f3829873edc4e44c1f4a1ad204e3c8014b2b86502c2ed49794a1f471d2fe13e5cfd811c4f47069a11ffae32150f3beb0c291b1804cdbf8ca0577b171bebe1bef650b05c60a91aeeb7a2a37276398bb51d2244fd42c90e4aeb78b7c5316355c5cec0ad9876ecebb5497f87452d0f15799baa38a7287f96c3ff2ef0eca73cb51bbf8a0dcde49260c40d4e2cd0102967edbde84b822989a8c83187e9a1a56cc94c326279877943dd0d6bd57d173e2980bff2c22e2c41988dd805c06fef22800b253dfd238c278b528fedbadf72c90a2506b4a79522d25c1ed37a69b49db294ad1a4aad811bf1e561d2b19fae393843f203e6cf59d32a6dbf88929845708207968f0ac6c471e3b1ef670142bbf3a8fd324b484fae7470ed71ce3b5069d825a9ea70690be89be5d493ad0a528887e3d96866d072ade3e0bda0f7531201274dfc894fed45ce914df6e0bfe9dfda38705497dda4cf3260a0dd07ba338da892535b72b4bb367018fabe7c65b7d4ff32151e7d2f516b28818228c96fad90ab33d78a75e0baf0ef33f7f73c07221c8cc5a3197a2c96bfb59947b4e207360a194a66f7a725d491cc880dc63cc62ad773c04c16e51634ed26b3fe8365c16b8afee44ab4b11ec7883fa47e378b59aec22728691f53cdbf14405d5cc067614f1101320b4aabee89b459263da9bfef654fff59d8daff5095696d0811e81e0c3baefb0643f2fa9b2b5121f23b3db6ecf342c96f7a67d6fdce279d07aed607730e7b8e4b7d220f586d93ff9ce1a31c484e64dd1ff673af9f3d9e14563c53d98b96166dbfe86603d4651d1b646702a883b4888ba43ce91a32f7e73d0d420e0595219909f9db39b1621cfb0391718e01b78c4ed4a650eb849418e8579fc7500c132562be318781c67fef97ac15eafe4d9a39ded7393589358503e73065ff17cef48bb67f8aaf410e22b0abeb09c8c6a7c58009cc625ff89c0c152b4bc1e2e14e7b973e1a4701adebafdee5be978f97412de721c36ab302a0d5863c88538812490895a31a129705553fa657c260cd3604137c297e119c544c378acc4fd905eaefe21db9a5535e331c58a544ef089ccd455b438f859ef9566b393705c70010e2959a9500afe3eb9f9b037062b2ae32ae8b8796b9c4b991617796c9bd32d234f51553380326e915099b80fe47817671f76df77de47c2ea232113e07d4446e8917da41bb4a944ed8c3cad529f4836483a5c071099022570f3f7ba1dd4511423a699857a7dcf509c9a8a843d4d509b9bc7e4ae4b418d13185bd1c0610fc3f7a16dcf11a9789709e1166e4e3febe90d6cdfca312342840b1e0d86d44caa369702ec2e714ba5a0725d7d465c405b0439651cb3ea2c0358dfc324de827270b6c8f74a868ab3b55024adfb8b981aa4038050360cb8067ad715b4e4d60af210841cb11557a9909a44a974f878f834f657cfc8b7f9bfca853d89e324267fd834e9304bdd90aaf304dd30dc8da1e8329e4a1865ec36ed47b72c8128a4bd24bcb7fc14e6847e01781e92a5b390205dec806fb09659899b3314cfadb22ccde6d749294ebcf7814f0b0819e0388d49ce5c07f80db0a0380b74004c0231f520d22c725ba4b243bcccea467d1da5089883a375880d02c4545d0975185de060e75347b90b5eec1bd29a054076db0eab475f2414676ea9b7e5427fa8e55fa9bc6e856410096c26eadb419ca1a57c32fb544a2a965485",
+ "findings": [
+  {
+   "id": "AiSuggestions:AiFormBreakDownTheAnswersPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submissions are \"dorëzime\"; \"dërgesat\" means parcels; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Tregoni si shpërndahen përgjigjet e këtij formulari: numrin për secilën fushë me zgjedhje dhe si shpërndahen dërgesat me kalimin e kohës. Përmendni fushat që keni përdorur. Nëse ky informacion nuk është dhënë, pyetni mua se cilat fusha duhet zbërthyer së pari.",
+   "s": "Tregoni si shpërndahen përgjigjet e këtij formulari: numrin për secilën fushë me zgjedhje dhe si shpërndahen dorëzimet me kalimin e kohës. Përmendni fushat që keni përdorur. Nëse ky informacion nuk është dhënë, më pyetni se cilat fusha duhen zbërthyer së pari."
+  },
+  {
+   "id": "AiSuggestions:AiFormCheckTheAnswers",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative, while the sibling suggestions in the same menu use the formal one.",
+   "was": "Kontrollo përgjigjet për gabime",
+   "s": "Kontrolloni përgjigjet për gabime"
+  },
+  {
+   "id": "AiSuggestions:AiFormCheckTheAnswersPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Kontrolloni përgjigjet në formularin e bashkëngjitur për vlera që mungojnë, që nuk përputhen ose që nuk janë të besueshme dhe shpjegoni secilin konstatim pa ndryshuar skedarin. Nëse ky informacion nuk është dhënë, pyetni mua për fushat e detyrueshme dhe rregullat e verifikimit.",
+   "s": "Kontrolloni përgjigjet në formularin e bashkëngjitur për vlera që mungojnë, që nuk përputhen ose që nuk janë të besueshme dhe shpjegoni secilin konstatim pa ndryshuar skedarin. Nëse ky informacion nuk është dhënë, më pyetni për fushat e detyrueshme dhe rregullat e verifikimit."
+  },
+  {
+   "id": "AiSuggestions:AiFormCollectResponsesIntoATablePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Mblidhni përgjigjet e formularit të bashkëngjitur në një tabelë: një kolonë për secilën fushë, një rresht për secilën përgjigje, dhe më tregoni cilat vlera nuk arritët t'i lexoni. Nëse ky informacion nuk është dhënë, pyetni mua se cilat fusha duhen përfshirë dhe në çfarë rendi.",
+   "s": "Mblidhni përgjigjet e formularit të bashkëngjitur në një tabelë: një kolonë për secilën fushë, një rresht për secilën përgjigje, dhe më tregoni cilat vlera nuk arritët t'i lexoni. Nëse ky informacion nuk është dhënë, më pyetni se cilat fusha duhen përfshirë dhe në çfarë rendi."
+  },
+  {
+   "id": "AiSuggestions:AiFormCreateAReportFromTheFormPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një raport nga formulari i bashkëngjitur: çfarë mbledh, çfarë tregojnë përgjigjet dhe cilat përfundime dalin prej tyre. Tregoni strukturën e propozuar përpara se të ruani ndonjë gjë. Nëse ky informacion nuk është dhënë, pyetni mua për audiencën dhe gjatësinë e preferuar.",
+   "s": "Krijoni një raport nga formulari i bashkëngjitur: çfarë mbledh, çfarë tregojnë përgjigjet dhe cilat përfundime dalin prej tyre. Tregoni strukturën e propozuar përpara se të ruani ndonjë gjë. Nëse ky informacion nuk është dhënë, më pyetni për audiencën dhe gjatësinë e preferuar."
+  },
+  {
+   "id": "AiSuggestions:FilesFavoritesCompareFavoriteFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krahasoni skedarët e mi të preferuar dhe theksoni ngjashmëritë, ndryshimet dhe kundërshtitë më të rëndësishme. Nëse ky informacion nuk është dhënë, pyetni mua se cilat elemente, grupe ose periudha duhen krahasuar dhe sipas çfarë kriteresh.",
+   "s": "Krahasoni skedarët e mi të preferuar dhe theksoni ngjashmëritë, ndryshimet dhe kundërshtitë më të rëndësishme. Nëse ky informacion nuk është dhënë, më pyetni se cilat elemente, grupe ose periudha duhen krahasuar dhe sipas çfarë kriteresh."
+  },
+  {
+   "id": "AiSuggestions:FilesFavoritesCopyToAFolderPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Kopjoni skedarët e preferuar të zgjedhur në një dosje destinacion pasi të tregoni rezultatin e planifikuar. Nëse ky informacion nuk është dhënë, pyetni mua për elementet e sakta dhe dosjen destinacion.",
+   "s": "Kopjoni skedarët e preferuar të zgjedhur në një dosje destinacion pasi të tregoni rezultatin e planifikuar. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe dosjen destinacion."
+  },
+  {
+   "id": "AiSuggestions:FilesFavoritesFindInformationInFavoritesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni një informacion të caktuar në skedarët e mi të preferuar. Pyetni mua çfarë kërkoj, më pas shfaqni skedarët përkatës dhe përmblidhni atë që gjetët.",
+   "s": "Gjeni një informacion të caktuar në skedarët e mi të preferuar. Më pyetni çfarë kërkoj, më pas shfaqni skedarët përkatës dhe përmblidhni atë që gjetët."
+  },
+  {
+   "id": "AiSuggestions:FilesFavoritesSummarizeFavoritesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni skedarët e mi të preferuar dhe theksoni temat kryesore, vendimet, detyrat dhe rreziqet. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+   "s": "Përmblidhni skedarët e mi të preferuar dhe theksoni temat kryesore, vendimet, detyrat dhe rreziqet. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes."
+  },
+  {
+   "id": "AiSuggestions:FilesFindFilesByTopicPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni skedarë sipas temës në seksionin Skedarë dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, pyetni mua për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi.",
+   "s": "Gjeni skedarë sipas temës në seksionin Skedarë dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, më pyetni për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi."
+  },
+  {
+   "id": "AiSuggestions:FilesFindLargeFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni skedarët më të madhë në seksionin Skedarë, renditini sipas madhësisë dhe tregoni vendndodhjen e tyre. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen e dosjeve dhe një madhësi minimale opsionale të skedarit.",
+   "s": "Gjeni skedarët më të madhë në seksionin Skedarë, renditini sipas madhësisë dhe tregoni vendndodhjen e tyre. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e dosjeve dhe një madhësi minimale opsionale të skedarit."
+  },
+  {
+   "id": "AiSuggestions:FilesFindPossibleDuplicatesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni skedarë të mundshëm të dublikuar duke krahasuar emrat, madhësitë dhe datat e modifikimit, pa fshirë asgjë. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen e dosjeve dhe nëse duhen krahasuar emrat, madhësitë, datat apo përmbajtja.",
+   "s": "Gjeni skedarë të mundshëm të dublikuar duke krahasuar emrat, madhësitë dhe datat e modifikimit, pa fshirë asgjë. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e dosjeve dhe nëse duhen krahasuar emrat, madhësitë, datat apo përmbajtja."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderFindEmptyFoldersPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni dosjet bosh brenda dosjes aktuale dhe tregoni vendndodhjen e tyre pa i fshirë. Nëse ky informacion nuk është dhënë, pyetni mua për thellësinë e dosjeve dhe vendet që duhen përjashtuar.",
+   "s": "Gjeni dosjet bosh brenda dosjes aktuale dhe tregoni vendndodhjen e tyre pa i fshirë. Nëse ky informacion nuk është dhënë, më pyetni për thellësinë e dosjeve dhe vendet që duhen përjashtuar."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderOrganizeThisFolderPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Propozoni një strukturë të qartë dosjeve për dosjen aktuale dhe tregoni planin e zhvendosjes përpara se të zbatoni ndonjë ndryshim. Nëse ky informacion nuk është dhënë, pyetni mua për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje.",
+   "s": "Propozoni një strukturë të qartë dosjeve për dosjen aktuale dhe tregoni planin e zhvendosjes përpara se të zbatoni ndonjë ndryshim. Nëse ky informacion nuk është dhënë, më pyetni për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"emrin\" is masculine: \"emrin e ri\", not \"e re\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Riemërtoni dosjen brenda dosjes aktuale dhe tregoni ndryshimin e propozuar përpara se ta zbatoni. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e re.",
+   "s": "Riemërtoni dosjen brenda dosjes aktuale dhe tregoni ndryshimin e propozuar përpara se ta zbatoni. Nëse ky informacion nuk është dhënë, më pyetni për emrin e ri."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderSummarizeThisFolderPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni dosjen aktuale, përfshirë strukturën e saj, temat kryesore, skedarët e rëndësishëm, detyrat dhe rreziqet. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+   "s": "Përmblidhni dosjen aktuale, përfshirë strukturën e saj, temat kryesore, skedarët e rëndësishëm, detyrat dhe rreziqet. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCollectDataIntoATablePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Nxirrni të dhëna të krahasueshme nga skedarët e zgjedhur dhe bashkojini në një tabelë të strukturuar. Nëse ky informacion nuk është dhënë, pyetni mua se cilat fusha ose kolona duhen përfshirë dhe çfarë formati të daljes preferoj.",
+   "s": "Nxirrni të dhëna të krahasueshme nga skedarët e zgjedhur dhe bashkojini në një tabelë të strukturuar. Nëse ky informacion nuk është dhënë, më pyetni se cilat fusha ose kolona duhen përfshirë dhe çfarë formati të daljes preferoj."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCompareSelectedFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krahasoni skedarët e zgjedhur dhe theksoni ngjashmëritë, ndryshimet, modifikimet dhe kundërshtitë e rëndësishme. Nëse ky informacion nuk është dhënë, pyetni mua se cilat elemente, grupe ose periudha duhen krahasuar dhe sipas çfarë kriteresh.",
+   "s": "Krahasoni skedarët e zgjedhur dhe theksoni ngjashmëritë, ndryshimet, modifikimet dhe kundërshtitë e rëndësishme. Nëse ky informacion nuk është dhënë, më pyetni se cilat elemente, grupe ose periudha duhen krahasuar dhe sipas çfarë kriteresh."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleConvertSelectedFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Konvertoni skedarët e zgjedhur në një format tjetër. Pyetni mua për formatin e synuar dhe nëse duhet zbatuar për të gjithë skedarët. Lini skedarët origjinalë të pandryshuar.",
+   "s": "Konvertoni skedarët e zgjedhur në një format tjetër. Më pyetni për formatin e synuar dhe nëse duhet zbatuar për të gjithë skedarët. Lini skedarët origjinalë të pandryshuar."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCreateACombinedReportPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një raport të vetëm të strukturuar nga skedarët e zgjedhur, hiqni informacionin e përsëritur dhe tregoni burimin e fakteve kryesore. Nëse ky informacion nuk është dhënë, pyetni mua për audiencën, shtrirjen, periudhën e raportimit dhe formatin e preferuar të daljes.",
+   "s": "Krijoni një raport të vetëm të strukturuar nga skedarët e zgjedhur, hiqni informacionin e përsëritur dhe tregoni burimin e fakteve kryesore. Nëse ky informacion nuk është dhënë, më pyetni për audiencën, shtrirjen, periudhën e raportimit dhe formatin e preferuar të daljes."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCreateACombinedSummaryPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një përmbledhje të vetme e të përmbledhur të skedarëve të zgjedhur, duke bashkuar pikat e përsëritura dhe duke ruajtur ndryshimet e rëndësishme. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe kriteret e analizës.",
+   "s": "Krijoni një përmbledhje të vetme e të përmbledhur të skedarëve të zgjedhur, duke bashkuar pikat e përsëritura dhe duke ruajtur ndryshimet e rëndësishme. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe kriteret e analizës."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCreateAPresentationPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një prezantim duke përdorur skedarët e zgjedhur dhe tregoni rezultatin e propozuar përpara se ta krijoni. Nëse ky informacion nuk është dhënë, pyetni mua për audiencën, qëllimin, gjatësinë e dëshiruar dhe stilin vizual.",
+   "s": "Krijoni një prezantim duke përdorur skedarët e zgjedhur dhe tregoni rezultatin e propozuar përpara se ta krijoni. Nëse ky informacion nuk është dhënë, më pyetni për audiencën, qëllimin, gjatësinë e dëshiruar dhe stilin vizual."
+  },
+  {
+   "id": "AiSuggestions:FilesOrganizeFilesIntoFoldersPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Organizoni skedarët në dosje në seksionin Skedarë; propozoni një plan të qartë përpara se të bëni ndryshime. Nëse ky informacion nuk është dhënë, pyetni mua për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje.",
+   "s": "Organizoni skedarët në dosje në seksionin Skedarë; propozoni një plan të qartë përpara se të bëni ndryshime. Nëse ky informacion nuk është dhënë, më pyetni për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentFindRecentFilesByTopicPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Asks for the single thing that matches instead of the files that match; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Gjeni në listën aktuale të skedarëve të kohëve të fundit atë që përputhet me një temë dhe shpjegoni pse secili rezultat është i përshtatshëm. Nëse ky informacion nuk është dhënë, pyetni mua për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi.",
+   "s": "Gjeni në listën aktuale të skedarëve të kohëve të fundit skedarët që përputhen me një temë dhe shpjegoni pse secili rezultat është i përshtatshëm. Nëse ky informacion nuk është dhënë, më pyetni për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Propozoni si të organizohen në dosje skedarët e listës aktuale të kohëve të fundit, pa zhvendosur asgjë për momentin. Nëse ky informacion nuk është dhënë, pyetni mua për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje.",
+   "s": "Propozoni si të organizohen në dosje skedarët e listës aktuale të kohëve të fundit, pa zhvendosur asgjë për momentin. Nëse ky informacion nuk është dhënë, më pyetni për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentSummarizeRecentFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni skedarët e listës aktuale të kohëve të fundit dhe theksoni temat kryesore, vendimet, detyrat dhe afatet. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+   "s": "Përmblidhni skedarët e listës aktuale të kohëve të fundit dhe theksoni temat kryesore, vendimet, detyrat dhe afatet. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes."
+  },
+  {
+   "id": "AiSuggestions:FilesSelectedFileConvertFilePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Konvertoni skedarin e zgjedhur në një format tjetër. Pyetni mua për formatin e synuar dhe lini skedarin origjinal të pandryshuar.",
+   "s": "Konvertoni skedarin e zgjedhur në një format tjetër. Më pyetni për formatin e synuar dhe lini skedarin origjinal të pandryshuar."
+  },
+  {
+   "id": "AiSuggestions:FilesSelectedFileConvertToATablePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Konvertoni informacionin përkatës të skedarit të zgjedhur në një tabelë të strukturuar dhe tregoni së pari kolonat e propozuara. Nëse ky informacion nuk është dhënë, pyetni mua se cilat fusha ose kolona duhen përfshirë dhe çfarë formati të daljes preferoj.",
+   "s": "Konvertoni informacionin përkatës të skedarit të zgjedhur në një tabelë të strukturuar dhe tregoni së pari kolonat e propozuara. Nëse ky informacion nuk është dhënë, më pyetni se cilat fusha ose kolona duhen përfshirë dhe çfarë formati të daljes preferoj."
+  },
+  {
+   "id": "AiSuggestions:FilesSelectedFileCreateAPresentationFromTheFilePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një prezantim bazuar në skedarin e zgjedhur dhe tregoni strukturën e propozuar të slajdeve përpara se ta gjeneroni. Nëse ky informacion nuk është dhënë, pyetni mua për audiencën, qëllimin, gjatësinë e dëshiruar dhe stilin vizual.",
+   "s": "Krijoni një prezantim bazuar në skedarin e zgjedhur dhe tregoni strukturën e propozuar të slajdeve përpara se ta gjeneroni. Nëse ky informacion nuk është dhënë, më pyetni për audiencën, qëllimin, gjatësinë e dëshiruar dhe stilin vizual."
+  },
+  {
+   "id": "AiSuggestions:FilesSelectedFileFixGrammarPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Korrigjoni gramatikën, drejtshkrimin dhe pikësimin në skedarin e zgjedhur duke ruajtur kuptimin dhe strukturën e tij. Nëse ky informacion nuk është dhënë, pyetni mua për gjuhën, tonin e preferuar dhe nëse duhet përditësuar skedari apo ruajtur një kopje.",
+   "s": "Korrigjoni gramatikën, drejtshkrimin dhe pikësimin në skedarin e zgjedhur duke ruajtur kuptimin dhe strukturën e tij. Nëse ky informacion nuk është dhënë, më pyetni për gjuhën, tonin e preferuar dhe nëse duhet përditësuar skedari apo ruajtur një kopje."
+  },
+  {
+   "id": "AiSuggestions:FilesSelectedFileSummarizeFilePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni skedarin e zgjedhur duke u përqendruar në qëllimin e tij, pikat kryesore, vendimet, detyrat, afatet dhe pyetjet e hapura. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+   "s": "Përmblidhni skedarin e zgjedhur duke u përqendruar në qëllimin e tij, pikat kryesore, vendimet, detyrat, afatet dhe pyetjet e hapura. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes."
+  },
+  {
+   "id": "AiSuggestions:FilesSelectedFileTranslateAndSaveACopyPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The clitic must be singular for one file: \"Përkthejeni\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Përkthejini skedarin e zgjedhur dhe ruani përkthimin si kopje të veçantë pa ndryshuar origjinalin. Nëse ky informacion nuk është dhënë, pyetni mua për gjuhën e synuar dhe emrin e skedarit të daljes.",
+   "s": "Përkthejeni skedarin e zgjedhur dhe ruani përkthimin si kopje të veçantë pa ndryshuar origjinalin. Nëse ky informacion nuk është dhënë, më pyetni për gjuhën e synuar dhe emrin e skedarit të daljes."
+  },
+  {
+   "id": "AiSuggestions:FilesShowFileStructurePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shfaqni skedarët dhe dosjet në seksionin Skedarë dhe shpjegoni shkurt si janë organizuar. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, periudhën kohore dhe nivelin e dëshiruar të detajeve.",
+   "s": "Shfaqni skedarët dhe dosjet në seksionin Skedarë dhe shpjegoni shkurt si janë organizuar. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, periudhën kohore dhe nivelin e dëshiruar të detajeve."
+  },
+  {
+   "id": "AiSuggestions:FilesSuggestFilesToCleanUpPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"mosha\" is the age of a person; files have \"vjetërsi\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Identifikoni skedarë të madhë, të vjetër, të dublikuar ose të papërdorur që mund të hiqen me siguri dhe argumentoni secilin sugjerim pa fshirë asgjë. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen e dosjeve, kufirin e moshës ose madhësisë dhe skedarët që duhen përjashtuar.",
+   "s": "Identifikoni skedarë të madhë, të vjetër, të dublikuar ose të papërdorur që mund të hiqen me siguri dhe argumentoni secilin sugjerim pa fshirë asgjë. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e dosjeve, kufirin e vjetërsisë ose madhësisë dhe skedarët që duhen përjashtuar."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrashPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Fshini përgjithmonë të gjitha elementet në kosh vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, pyetni mua për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm.",
+   "s": "Fshini përgjithmonë të gjitha elementet në kosh vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashFindADeletedFilePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni një skedar të fshirë në kosh dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, pyetni mua për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi.",
+   "s": "Gjeni një skedar të fshirë në kosh dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, më pyetni për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Rivendosni ... në kosh\" reads as putting the items back into the trash instead of restoring them from it; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Rivendosni elementet e zgjedhura në kosh dhe tregoni çfarë do të rivendoset përpara se të kryeni veprimin. Nëse ky informacion nuk është dhënë, pyetni mua saktësisht cilat elemente duhen rivendosur dhe ku, nëse ka vend.",
+   "s": "Rivendosni elementet e zgjedhura nga koshi dhe tregoni çfarë do të rivendoset përpara se të kryeni veprimin. Nëse ky informacion nuk është dhënë, më pyetni saktësisht cilat elemente duhen rivendosur dhe ku, nëse ka vend."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shqyrtoni elementet në kosh dhe përcaktoni çfarë duket e sigurt për t'u fshirë përgjithmonë, pa fshirë asgjë për momentin. Nëse ky informacion nuk është dhënë, pyetni mua për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm.",
+   "s": "Shqyrtoni elementet në kosh dhe përcaktoni çfarë duket e sigurt për t'u fshirë përgjithmonë, pa fshirë asgjë për momentin. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatSInTrashPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shfaqni skedarët dhe dosjet që ndodhen aktualisht në kosh, me tipin, vendndodhjen fillestare dhe datën e fshirjes kur është e disponueshme. Nëse ky informacion nuk është dhënë, pyetni mua për një pronar, tip ose interval datash opsional që të ngushtohet lista.",
+   "s": "Shfaqni skedarët dhe dosjet që ndodhen aktualisht në kosh, me tipin, vendndodhjen fillestare dhe datën e fshirjes kur është e disponueshme. Nëse ky informacion nuk është dhënë, më pyetni për një pronar, tip ose interval datash opsional që të ngushtohet lista."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceAddAFormFromTheGalleryPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shtoni një formular nga galeria në hapësirën aktuale të formularëve pasi të tregoni modelin e zgjedhur dhe emrin e propozuar. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme.",
+   "s": "Shtoni një formular nga galeria në hapësirën aktuale të formularëve pasi të tregoni modelin e zgjedhur dhe emrin e propozuar. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceChangeNameAndTagsPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"emrin\" is masculine: \"emrin e ri\", not \"e re\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Ndryshoni emrin dhe etiketat e hapësirës aktuale të formularëve dhe tregoni ndryshimin e propozuar përpara se ta zbatoni. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e re dhe etiketat.",
+   "s": "Ndryshoni emrin dhe etiketat e hapësirës aktuale të formularëve dhe tregoni ndryshimin e propozuar përpara se ta zbatoni. Nëse ky informacion nuk është dhënë, më pyetni për emrin e ri dhe etiketat."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceConvertAFileIntoAFormPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"duhen të jenë\" must be \"duhet të jenë\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Konvertoni skedarin burimor të zgjedhur në formular dhe tregoni fushat, tipat e përgjigjeve dhe cilësimet e detyrueshme të propozuara përpara se ta krijoni. Nëse ky informacion nuk është dhënë, pyetni mua për skedarin burimor, të anketuarit e synuar dhe fushat që duhen të jenë të detyrueshme.",
+   "s": "Konvertoni skedarin burimor të zgjedhur në formular dhe tregoni fushat, tipat e përgjigjeve dhe cilësimet e detyrueshme të propozuara përpara se ta krijoni. Nëse ky informacion nuk është dhënë, më pyetni për skedarin burimor, të anketuarit e synuar dhe fushat që duhet të jenë të detyrueshme."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceCreateAFormWithAIPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"tipa përgjigjeve\" needs the indefinite genitive-ablative \"përgjigjesh\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Krijoni një formular me fusha, tipa përgjigjeve, verifikim dhe cilësime të detyrueshme të përshtatshme, më pas tregoni strukturën e propozuar përpara se ta krijoni. Nëse ky informacion nuk është dhënë, pyetni mua për qëllimin e formularit, të anketuarit e synuar, fushat e detyrueshme dhe rregullat e verifikimit.",
+   "s": "Krijoni një formular me fusha, tipa përgjigjesh, verifikim dhe cilësime të detyrueshme të përshtatshme, më pas tregoni strukturën e propozuar përpara se ta krijoni. Nëse ky informacion nuk është dhënë, më pyetni për qëllimin e formularit, të anketuarit e synuar, fushat e detyrueshme dhe rregullat e verifikimit."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceOrganizeFormsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Propozoni një mënyrë të qartë për organizimin e formularëve në hapësirën aktuale të formularëve përpara se të zbatoni ndonjë ndryshim. Nëse ky informacion nuk është dhënë, pyetni mua për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje.",
+   "s": "Propozoni një mënyrë të qartë për organizimin e formularëve në hapësirën aktuale të formularëve përpara se të zbatoni ndonjë ndryshim. Nëse ky informacion nuk është dhënë, më pyetni për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCompareGroupsOrPeriodsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krahasoni grupe ose periudha midis dorëzimeve të përfunduara në hapësirën aktuale të formularëve dhe theksoni ngjashmëritë dhe ndryshimet më të rëndësishme. Nëse ky informacion nuk është dhënë, pyetni mua se cilat elemente, grupe ose periudha duhen krahasuar dhe sipas çfarë kriteresh.",
+   "s": "Krahasoni grupe ose periudha midis dorëzimeve të përfunduara në hapësirën aktuale të formularëve dhe theksoni ngjashmëritë dhe ndryshimet më të rëndësishme. Nëse ky informacion nuk është dhënë, më pyetni se cilat elemente, grupe ose periudha duhen krahasuar dhe sipas çfarë kriteresh."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsConvertToATableOrChartPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Konvertoni rezultatet e dorëzimeve të përfunduara në hapësirën aktuale të formularëve në një tabelë ose grafik dhe tregoni strukturën e propozuar përpara se ta ruani. Nëse ky informacion nuk është dhënë, pyetni mua për formularin ose hapësirën, intervalin e datave, segmentet dhe treguesit që duhen përfshirë.",
+   "s": "Konvertoni rezultatet e dorëzimeve të përfunduara në hapësirën aktuale të formularëve në një tabelë ose grafik dhe tregoni strukturën e propozuar përpara se ta ruani. Nëse ky informacion nuk është dhënë, më pyetni për formularin ose hapësirën, intervalin e datave, segmentet dhe treguesit që duhen përfshirë."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCreateAPresentationPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një prezantim për dorëzimet e përfunduara në hapësirën aktuale të formularëve dhe tregoni rezultatin e propozuar përpara se ta krijoni. Nëse ky informacion nuk është dhënë, pyetni mua për audiencën, qëllimin, gjatësinë e dëshiruar dhe stilin vizual.",
+   "s": "Krijoni një prezantim për dorëzimet e përfunduara në hapësirën aktuale të formularëve dhe tregoni rezultatin e propozuar përpara se ta krijoni. Nëse ky informacion nuk është dhënë, më pyetni për audiencën, qëllimin, gjatësinë e dëshiruar dhe stilin vizual."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCreateAResultsReportPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një raport të strukturuar nga përgjigjet e përfunduara të formularit, duke përfshirë treguesit kryesorë, konstatimet dhe përfundime të zbatueshme. Nëse ky informacion nuk është dhënë, pyetni mua për audiencën, shtrirjen, periudhën e raportimit dhe formatin e preferuar të daljes.",
+   "s": "Krijoni një raport të strukturuar nga përgjigjet e përfunduara të formularit, duke përfshirë treguesit kryesorë, konstatimet dhe përfundime të zbatueshme. Nëse ky informacion nuk është dhënë, më pyetni për audiencën, shtrirjen, periudhën e raportimit dhe formatin e preferuar të daljes."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsFindCommonAnswersPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Identifikoni përgjigjet dhe temat që përsëriten në dorëzimet e përfunduara dhe tregoni shpeshtësinë e tyre. Nëse ky informacion nuk është dhënë, pyetni mua për formularin, intervalin e datave, segmentin e të anketuarve dhe pyetjet që duhen përfshirë.",
+   "s": "Identifikoni përgjigjet dhe temat që përsëriten në dorëzimet e përfunduara dhe tregoni shpeshtësinë e tyre. Nëse ky informacion nuk është dhënë, më pyetni për formularin, intervalin e datave, segmentin e të anketuarve dhe pyetjet që duhen përfshirë."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsFindUnusualAnswersPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Identifikoni përgjigjet që largohen dukshëm nga modeli i zakonshëm dhe shpjegoni pse dallohen. Nëse ky informacion nuk është dhënë, pyetni mua për formularin, intervalin e datave, segmentin e të anketuarve dhe pyetjet që duhen përfshirë.",
+   "s": "Identifikoni përgjigjet që largohen dukshëm nga modeli i zakonshëm dhe shpjegoni pse dallohen. Nëse ky informacion nuk është dhënë, më pyetni për formularin, intervalin e datave, segmentin e të anketuarve dhe pyetjet që duhen përfshirë."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsSaveAnalysisToASpreadsheetPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Ruani analizën aktuale si fletë pune të strukturuar me kolona të qarta dhe referenca ndaj burimeve. Nëse ky informacion nuk është dhënë, pyetni mua se cilat fusha ose kolona duhen përfshirë dhe çfarë formati të daljes preferoj.",
+   "s": "Ruani analizën aktuale si fletë pune të strukturuar me kolona të qarta dhe referenca ndaj burimeve. Nëse ky informacion nuk është dhënë, më pyetni se cilat fusha ose kolona duhen përfshirë dhe çfarë formati të daljes preferoj."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsShowKeyMetricsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shfaqni treguesit kryesorë të dorëzimeve të përfunduara në hapësirën aktuale të formularëve në një pamje të përmbledhur dhe të strukturuar. Nëse ky informacion nuk është dhënë, pyetni mua për formularin ose hapësirën, intervalin e datave, segmentet dhe treguesit që duhen përfshirë.",
+   "s": "Shfaqni treguesit kryesorë të dorëzimeve të përfunduara në hapësirën aktuale të formularëve në një pamje të përmbledhur dhe të strukturuar. Nëse ky informacion nuk është dhënë, më pyetni për formularin ose hapësirën, intervalin e datave, segmentet dhe treguesit që duhen përfshirë."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsSummarizeResultsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni përgjigjet e përfunduara në hapësirën aktuale të formularëve dhe theksoni konstatimet kryesore, modelet e përbashkëta, ndryshimet dhe përfundimet e zbatueshme. Nëse ky informacion nuk është dhënë, pyetni mua për formularin, intervalin e datave, segmentin e të anketuarve dhe pyetjet që duhen përfshirë.",
+   "s": "Përmblidhni përgjigjet e përfunduara në hapësirën aktuale të formularëve dhe theksoni konstatimet kryesore, modelet e përbashkëta, ndryshimet dhe përfundimet e zbatueshme. Nëse ky informacion nuk është dhënë, më pyetni për formularin, intervalin e datave, segmentin e të anketuarve dhe pyetjet që duhen përfshirë."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceStartCollectingResponsesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Nisni mbledhjen e përgjigjeve për formularin e zgjedhur pasi të kontrolloni marrësit, aksesin, afatin dhe gatishmërinë e formularit. Nëse ky informacion nuk është dhënë, pyetni mua për formularin, marrësit, mënyrën e aksesit dhe afatin e përgjigjeve.",
+   "s": "Nisni mbledhjen e përgjigjeve për formularin e zgjedhur pasi të kontrolloni marrësit, aksesin, afatin dhe gatishmërinë e formularit. Nëse ky informacion nuk është dhënë, më pyetni për formularin, marrësit, mënyrën e aksesit dhe afatin e përgjigjeve."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceSummarizeSpacePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni hapësirën aktuale të formularëve, përfshirë qëllimin e saj, formularët, pjesëmarrësit, statusin e mbledhjes, rezultatet dhe veprimet në pritje. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+   "s": "Përmblidhni hapësirën aktuale të formularëve, përfshirë qëllimin e saj, formularët, pjesëmarrësit, statusin e mbledhjes, rezultatet dhe veprimet në pritje. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes."
+  },
+  {
+   "id": "AiSuggestions:FormsConvertAFileIntoAFormPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"duhen të jenë\" must be \"duhet të jenë\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Konvertoni skedarin burimor të zgjedhur në formular dhe tregoni fushat, tipat e përgjigjeve dhe cilësimet e detyrueshme të propozuara përpara se ta krijoni. Nëse ky informacion nuk është dhënë, pyetni mua për skedarin burimor, të anketuarit e synuar dhe fushat që duhen të jenë të detyrueshme.",
+   "s": "Konvertoni skedarin burimor të zgjedhur në formular dhe tregoni fushat, tipat e përgjigjeve dhe cilësimet e detyrueshme të propozuara përpara se ta krijoni. Nëse ky informacion nuk është dhënë, më pyetni për skedarin burimor, të anketuarit e synuar dhe fushat që duhet të jenë të detyrueshme."
+  },
+  {
+   "id": "AiSuggestions:FormsCreateAFormSpacePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një hapësirë të re formularësh për mbledhjen e përgjigjeve të përfunduara të formularëve. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e hapësirës, qëllimin e mbledhjes, formularët, pjesëmarrësit dhe afatin.",
+   "s": "Krijoni një hapësirë të re formularësh për mbledhjen e përgjigjeve të përfunduara të formularëve. Nëse ky informacion nuk është dhënë, më pyetni për emrin e hapësirës, qëllimin e mbledhjes, formularët, pjesëmarrësit dhe afatin."
+  },
+  {
+   "id": "AiSuggestions:FormsCreateAFormWithAIPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"tipa përgjigjeve\" needs the indefinite genitive-ablative \"përgjigjesh\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Krijoni një formular me fusha, tipa përgjigjeve, verifikim dhe cilësime të detyrueshme të përshtatshme, më pas tregoni strukturën e propozuar përpara se ta krijoni. Nëse ky informacion nuk është dhënë, pyetni mua për qëllimin e formularit, të anketuarit e synuar, fushat e detyrueshme dhe rregullat e verifikimit.",
+   "s": "Krijoni një formular me fusha, tipa përgjigjesh, verifikim dhe cilësime të detyrueshme të përshtatshme, më pas tregoni strukturën e propozuar përpara se ta krijoni. Nëse ky informacion nuk është dhënë, më pyetni për qëllimin e formularit, të anketuarit e synuar, fushat e detyrueshme dhe rregullat e verifikimit."
+  },
+  {
+   "id": "AiSuggestions:FormsFavoritesCompareFavoriteSpacesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krahasoni hapësirat e mia të preferuara të formularëve sipas qëllimit, formularëve, pjesëmarrësve, aksesit dhe statusit të mbledhjes. Nëse ky informacion nuk është dhënë, pyetni mua se cilat elemente, grupe ose periudha duhen krahasuar dhe sipas çfarë kriteresh.",
+   "s": "Krahasoni hapësirat e mia të preferuara të formularëve sipas qëllimit, formularëve, pjesëmarrësve, aksesit dhe statusit të mbledhjes. Nëse ky informacion nuk është dhënë, më pyetni se cilat elemente, grupe ose periudha duhen krahasuar dhe sipas çfarë kriteresh."
+  },
+  {
+   "id": "AiSuggestions:FormsFavoritesCreateASimilarSpacePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një hapësirë të re formularësh bazuar në strukturën dhe cilësimet e hapësirës së preferuar të zgjedhur. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e hapësirës, qëllimin e mbledhjes, formularët, pjesëmarrësit dhe afatin.",
+   "s": "Krijoni një hapësirë të re formularësh bazuar në strukturën dhe cilësimet e hapësirës së preferuar të zgjedhur. Nëse ky informacion nuk është dhënë, më pyetni për emrin e hapësirës, qëllimin e mbledhjes, formularët, pjesëmarrësit dhe afatin."
+  },
+  {
+   "id": "AiSuggestions:FormsFavoritesFindTheFormYouNeedPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni një formular në hapësirat e mia të preferuara të formularëve dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, pyetni mua për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi.",
+   "s": "Gjeni një formular në hapësirat e mia të preferuara të formularëve dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, më pyetni për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi."
+  },
+  {
+   "id": "AiSuggestions:FormsFavoritesSummarizeFavoriteSpacesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni hapësirat e mia të preferuara të formularëve, përfshirë qëllimin e tyre, formularët, pjesëmarrësit dhe statusin e mbledhjes. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+   "s": "Përmblidhni hapësirat e mia të preferuara të formularëve, përfshirë qëllimin e tyre, formularët, pjesëmarrësit dhe statusin e mbledhjes. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes."
+  },
+  {
+   "id": "AiSuggestions:FormsRecentContinueFormSetupPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"udhëzoni mua\" also lacks the clitic; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Shqyrtoni konfigurimin aktual të formularit, përcaktoni çfarë ka mbetur pa përfunduar dhe udhëzoni mua në hapin tjetër. Nëse ky informacion nuk është dhënë, pyetni mua për rezultatin e synuar dhe cilësimet e papërfunduara që dihen.",
+   "s": "Shqyrtoni konfigurimin aktual të formularit, përcaktoni çfarë ka mbetur pa përfunduar dhe më udhëzoni në hapin tjetër. Nëse ky informacion nuk është dhënë, më pyetni për rezultatin e synuar dhe cilësimet e papërfunduara që dihen."
+  },
+  {
+   "id": "AiSuggestions:FormsRecentRecentResultsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shfaqni rezultatet e kohëve të fundit nga hapësirat e formularëve të kohëve të fundit në një pamje të përmbledhur dhe të strukturuar. Nëse ky informacion nuk është dhënë, pyetni mua për formularin ose hapësirën, intervalin e datave, segmentet dhe treguesit që duhen përfshirë.",
+   "s": "Shfaqni rezultatet e kohëve të fundit nga hapësirat e formularëve të kohëve të fundit në një pamje të përmbledhur dhe të strukturuar. Nëse ky informacion nuk është dhënë, më pyetni për formularin ose hapësirën, intervalin e datave, segmentet dhe treguesit që duhen përfshirë."
+  },
+  {
+   "id": "AiSuggestions:FormsRecentSummarizeRecentSpacesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni hapësirat e formularëve të kohëve të fundit, përfshirë qëllimin e tyre, formularët, statusin e mbledhjes, rezultatet dhe veprimet në pritje. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+   "s": "Përmblidhni hapësirat e formularëve të kohëve të fundit, përfshirë qëllimin e tyre, formularët, statusin e mbledhjes, rezultatet dhe veprimet në pritje. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes."
+  },
+  {
+   "id": "AiSuggestions:FormsRecentWhereActionIsNeededPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Identifikoni hapësirat e formularëve të kohëve të fundit me konfigurim të papërfunduar, përgjigje në pritje, gabime ose veprime të tjera të nevojshme. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme.",
+   "s": "Identifikoni hapësirat e formularëve të kohëve të fundit me konfigurim të papërfunduar, përgjigje në pritje, gabime ose veprime të tjera të nevojshme. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme."
+  },
+  {
+   "id": "AiSuggestions:FormsStartFromAFormTemplatePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Rekomandoni një model formulari të përshtatshëm dhe përdorni atë si pikënisje për një hapësirë të re formularësh. Nëse ky informacion nuk është dhënë, pyetni mua për rastin e përdorimit, të anketuarit e synuar dhe informacionin që duhet mbledhur.",
+   "s": "Rekomandoni një model formulari të përshtatshëm dhe përdorni atë si pikënisje për një hapësirë të re formularësh. Nëse ky informacion nuk është dhënë, më pyetni për rastin e përdorimit, të anketuarit e synuar dhe informacionin që duhet mbledhur."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesAdaptTheTemplateToTheTaskPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përshtatni modelin e zgjedhur të formularit me rastin tim të përdorimit dhe tregoni ndryshimet e propozuara të fushave përpara se t'i zbatoni. Nëse ky informacion nuk është dhënë, pyetni mua për rastin e përdorimit, të anketuarit e synuar dhe informacionin që duhet mbledhur.",
+   "s": "Përshtatni modelin e zgjedhur të formularit me rastin tim të përdorimit dhe tregoni ndryshimet e propozuara të fushave përpara se t'i zbatoni. Nëse ky informacion nuk është dhënë, më pyetni për rastin e përdorimit, të anketuarit e synuar dhe informacionin që duhet mbledhur."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesCreateASpaceFromATemplatePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një hapësirë të re formularësh nga modeli i zgjedhur dhe tregoni konfigurimin e propozuar përpara krijimit. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e hapësirës, qëllimin e mbledhjes, formularët, pjesëmarrësit dhe afatin.",
+   "s": "Krijoni një hapësirë të re formularësh nga modeli i zgjedhur dhe tregoni konfigurimin e propozuar përpara krijimit. Nëse ky informacion nuk është dhënë, më pyetni për emrin e hapësirës, qëllimin e mbledhjes, formularët, pjesëmarrësit dhe afatin."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesRecommendAFormTemplatePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni një model midis modeleve të disponueshme të formularëve dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, pyetni mua për rastin e përdorimit, të anketuarit e synuar dhe informacionin që duhet mbledhur.",
+   "s": "Gjeni një model midis modeleve të disponueshme të formularëve dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, më pyetni për rastin e përdorimit, të anketuarit e synuar dhe informacionin që duhet mbledhur."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Asks to save \"the item\" as a template among templates, which does not say what is saved; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Ruani elementin si model midis modeleve të disponueshme të formularëve, në një strukturë të qartë dhe të përdorshme sërish. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar.",
+   "s": "Ruani formularin aktual si model me një strukturë të qartë dhe të përdorshme sërish. Nëse ky informacion nuk është dhënë, më pyetni për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesShowTemplateFieldsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shfaqni të gjitha fushat e modelit të zgjedhur të formularit me tipin e tyre, nëse janë të detyrueshme dhe rregullat e verifikimit. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, periudhën kohore dhe nivelin e dëshiruar të detajeve.",
+   "s": "Shfaqni të gjitha fushat e modelit të zgjedhur të formularit me tipin e tyre, nëse janë të detyrueshme dhe rregullat e verifikimit. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, periudhën kohore dhe nivelin e dëshiruar të detajeve."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashDeletePermanentlyPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Fshini përgjithmonë elementet në koshin e formularëve vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, pyetni mua për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm.",
+   "s": "Fshini përgjithmonë elementet në koshin e formularëve vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashFindADeletedFormPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni një formular të fshirë në koshin e formularëve dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, pyetni mua për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi.",
+   "s": "Gjeni një formular të fshirë në koshin e formularëve dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, më pyetni për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Rivendosni ... në koshin\" reads as putting the items back into the trash instead of restoring them from it; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Rivendosni elementet e zgjedhura në koshin e formularëve dhe tregoni çfarë do të rivendoset përpara se të kryeni veprimin. Nëse ky informacion nuk është dhënë, pyetni mua saktësisht cilat elemente duhen rivendosur dhe ku, nëse ka vend.",
+   "s": "Rivendosni elementet e zgjedhura nga koshi i formularëve dhe tregoni çfarë do të rivendoset përpara se të kryeni veprimin. Nëse ky informacion nuk është dhënë, më pyetni saktësisht cilat elemente duhen rivendosur dhe ku, nëse ka vend."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashWhatSDeletedPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shfaqni formularët dhe hapësirat e formularëve që ndodhen aktualisht në kosh, me tipin dhe datën e fshirjes kur është e disponueshme. Nëse ky informacion nuk është dhënë, pyetni mua për një pronar, tip ose interval datash opsional që të ngushtohet lista.",
+   "s": "Shfaqni formularët dhe hapësirat e formularëve që ndodhen aktualisht në kosh, me tipin dhe datën e fshirjes kur është e disponueshme. Nëse ky informacion nuk është dhënë, më pyetni për një pronar, tip ose interval datash opsional që të ngushtohet lista."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomChangeNameAndTagsPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"emrin\" is masculine: \"emrin e ri\", not \"e re\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Përditësoni emrin dhe etiketat e dhomës aktuale pasi të tregoni vlerat e propozuara. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e re dhe etiketat.",
+   "s": "Përditësoni emrin dhe etiketat e dhomës aktuale pasi të tregoni vlerat e propozuara. Nëse ky informacion nuk është dhënë, më pyetni për emrin e ri dhe etiketat."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomCreateAReportFromTheRoomPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"referojini skedarëve\" is a wrong form and does not mean citing the source files; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Krijoni një raport të strukturuar nga materialet e dhomës aktuale, hiqni përsëritjet dhe referojini skedarëve burimorë. Nëse ky informacion nuk është dhënë, pyetni mua për audiencën, shtrirjen, periudhën e raportimit dhe formatin e preferuar të daljes.",
+   "s": "Krijoni një raport të strukturuar nga materialet e dhomës aktuale, hiqni përsëritjet dhe përmendni skedarët burimorë. Nëse ky informacion nuk është dhënë, më pyetni për audiencën, shtrirjen, periudhën e raportimit dhe formatin e preferuar të daljes."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomFindADocumentPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni një dokument në dhomën aktuale dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, pyetni mua për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi.",
+   "s": "Gjeni një dokument në dhomën aktuale dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, më pyetni për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomOrganizeContentPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Propozoni një strukturë të qartë dosjeve për dhomën aktuale dhe tregoni planin e zhvendosjes përpara se të zbatoni ndryshimet. Nëse ky informacion nuk është dhënë, pyetni mua për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje.",
+   "s": "Propozoni një strukturë të qartë dosjeve për dhomën aktuale dhe tregoni planin e zhvendosjes përpara se të zbatoni ndryshimet. Nëse ky informacion nuk është dhënë, më pyetni për rregullat e preferuara të grupimit dhe kërkoni konfirmim përpara çdo zhvendosjeje."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomSuggestARoomStructurePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Sugjeroni një strukturë për dhomën aktuale dhe argumentoni shkurt rekomandimin. Nëse ky informacion nuk është dhënë, pyetni mua për qëllimin e dhomës, tipat e përmbajtjes, pjesëmarrësit dhe modelin e aksesit.",
+   "s": "Sugjeroni një strukturë për dhomën aktuale dhe argumentoni shkurt rekomandimin. Nëse ky informacion nuk është dhënë, më pyetni për qëllimin e dhomës, tipat e përmbajtjes, pjesëmarrësit dhe modelin e aksesit."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomSummarizeRoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni dhomën aktuale, përfshirë qëllimin e saj, pjesëmarrësit, rolet, përmbajtjen kryesore, detyrat, afatet dhe rreziqet. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+   "s": "Përmblidhni dhomën aktuale, përfshirë qëllimin e saj, pjesëmarrësit, rolet, përmbajtjen kryesore, detyrat, afatet dhe rreziqet. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes."
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateADocumentFromADescriptionPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një dokument nga një përshkrim. Pyetni mua për qëllimin, audiencën, pikat kryesore, tonin dhe gjatësinë e dëshiruar, pastaj krijojeni në Skedarë.",
+   "s": "Krijoni një dokument nga një përshkrim. Më pyetni për qëllimin, audiencën, pikat kryesore, tonin dhe gjatësinë e dëshiruar, pastaj krijojeni në Skedarë."
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateAPresentationOnATopicPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një prezantim për një temë. Pyetni mua për audiencën, qëllimin, pikat kryesore, numrin e slajdeve dhe stilin e dëshiruar, pastaj krijojeni në Skedarë.",
+   "s": "Krijoni një prezantim për një temë. Më pyetni për audiencën, qëllimin, pikat kryesore, numrin e slajdeve dhe stilin e dëshiruar, pastaj krijojeni në Skedarë."
+  },
+  {
+   "id": "AiSuggestions:OverviewPrepareADocumentForPDFPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përgatitni një dokument gati për PDF. Pyetni mua për qëllimin, përmbajtjen, formatin e faqes dhe kërkesat vizuale, pastaj krijoni dokumentin burimor në Skedarë dhe përgatiteni për eksport në PDF.",
+   "s": "Përgatitni një dokument gati për PDF. Më pyetni për qëllimin, përmbajtjen, formatin e faqes dhe kërkesat vizuale, pastaj krijoni dokumentin burimor në Skedarë dhe përgatiteni për eksport në PDF."
+  },
+  {
+   "id": "AiSuggestions:PluginsChangePluginPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Dua të ndryshoj një shtojcë që e keni ndërtuar më parë. Pyetni mua se cila është dhe çfarë duhet ndryshuar, pastaj ndërtojeni përsëri nga arkivi i kodit të saj burimor.",
+   "s": "Dua të ndryshoj një shtojcë që e keni ndërtuar më parë. Më pyetni se cila është dhe çfarë duhet ndryshuar, pastaj ndërtojeni përsëri nga arkivi i kodit të saj burimor."
+  },
+  {
+   "id": "AiSuggestions:PluginsExternalServicePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një shtojcë që e lidh këtë hapësirë pune me një shërbim të jashtëm. Pyetni mua se cili është shërbimi dhe çfarë duhet të bëjë shtojca me të, pastaj ndërtoni shtojcën.",
+   "s": "Krijoni një shtojcë që e lidh këtë hapësirë pune me një shërbim të jashtëm. Më pyetni se cili është shërbimi dhe çfarë duhet të bëjë shtojca me të, pastaj ndërtoni shtojcën."
+  },
+  {
+   "id": "AiSuggestions:PluginsFileActionPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një shtojcë që shton një element në menynë e kontekstit të një skedari. Pyetni mua se çfarë duhet të bëjë elementi me skedarin, pastaj ndërtoni shtojcën.",
+   "s": "Krijoni një shtojcë që shton një element në menynë e kontekstit të një skedari. Më pyetni se çfarë duhet të bëjë elementi me skedarin, pastaj ndërtoni shtojcën."
+  },
+  {
+   "id": "AiSuggestions:PluginsFileTypePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një shtojcë që hap skedarë të një lloji që kjo hapësirë pune nuk e hap vetë. Pyetni mua se cila është prapashtesa dhe si duhet të shfaqet skedari, pastaj ndërtoni shtojcën.",
+   "s": "Krijoni një shtojcë që hap skedarë të një lloji që kjo hapësirë pune nuk e hap vetë. Më pyetni se cila është prapashtesa dhe si duhet të shfaqet skedari, pastaj ndërtoni shtojcën."
+  },
+  {
+   "id": "AiSuggestions:PluginsInfoPanelTabPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një shtojcë që shton një skedë në panelin e informacionit. Pyetni mua se çfarë duhet të shfaqë skeda dhe për cilët skedarë ose dhoma, pastaj ndërtoni shtojcën.",
+   "s": "Krijoni një shtojcë që shton një skedë në panelin e informacionit. Më pyetni se çfarë duhet të shfaqë skeda dhe për cilët skedarë ose dhoma, pastaj ndërtoni shtojcën."
+  },
+  {
+   "id": "AiSuggestions:PluginsSidebarPagePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një shtojcë që shton një faqe të vetën në shiritin anësor të majtë. Pyetni mua se çfarë duhet të shfaqë faqja dhe kush duhet ta shohë, pastaj ndërtoni shtojcën.",
+   "s": "Krijoni një shtojcë që shton një faqe të vetën në shiritin anësor të majtë. Më pyetni se çfarë duhet të shfaqë faqja dhe kush duhet ta shohë, pastaj ndërtoni shtojcën."
+  },
+  {
+   "id": "AiSuggestions:PublicRoomFindOutdatedContentPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"mosha\" is the age of a person; content has \"vjetërsi\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Gjeni në dhomën publike aktuale përmbajtjen që mund të jetë vjetëruar dhe shpjegoni çfarë duhet rishikuar ose përditësuar. Nëse ky informacion nuk është dhënë, pyetni mua për kufirin e moshës dhe shtrirjen e përmbajtjes.",
+   "s": "Gjeni në dhomën publike aktuale përmbajtjen që mund të jetë vjetëruar dhe shpjegoni çfarë duhet rishikuar ose përditësuar. Nëse ky informacion nuk është dhënë, më pyetni për kufirin e vjetërsisë dhe shtrirjen e përmbajtjes."
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateCreateARoomFromThisTemplatePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një dhomë nga ky model dhe tregoni cilësimet e propozuara të dhomës përpara krijimit. Nëse ky informacion nuk është dhënë, pyetni mua për emrin, qëllimin, audiencën e synuar dhe rezultatin e kërkuar.",
+   "s": "Krijoni një dhomë nga ky model dhe tregoni cilësimet e propozuara të dhomës përpara krijimit. Nëse ky informacion nuk është dhënë, më pyetni për emrin, qëllimin, audiencën e synuar dhe rezultatin e kërkuar."
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateExplainTemplateStructurePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shpjegoni me gjuhë të thjeshtë dosjet, skedarët, rolet dhe rrjedhën e parashikuar të punës të modelit të hapur të dhomës. Nëse ky informacion nuk është dhënë, pyetni mua për rastin e përdorimit ose pjesën e caktuar të modelit ku duhet të përqendroheni.",
+   "s": "Shpjegoni me gjuhë të thjeshtë dosjet, skedarët, rolet dhe rrjedhën e parashikuar të punës të modelit të hapur të dhomës. Nëse ky informacion nuk është dhënë, më pyetni për rastin e përdorimit ose pjesën e caktuar të modelit ku duhet të përqendroheni."
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateImproveTemplatePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shqyrtoni modelin e hapur të dhomës dhe propozoni përmirësime për strukturën, emërtimet, rolet dhe përmbajtjen e përdorshme sërish. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar.",
+   "s": "Shqyrtoni modelin e hapur të dhomës dhe propozoni përmirësime për strukturën, emërtimet, rolet dhe përmbajtjen e përdorshme sërish. Nëse ky informacion nuk është dhënë, më pyetni për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar."
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateShowTemplateRolesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shfaqni rolet dhe cilësimet e aksesit që përcakton modeli i hapur i dhomës. Nëse ky informacion nuk është dhënë, pyetni mua për rastin e përdorimit ose pjesën e caktuar të modelit ku duhet të përqendroheni.",
+   "s": "Shfaqni rolet dhe cilësimet e aksesit që përcakton modeli i hapur i dhomës. Nëse ky informacion nuk është dhënë, më pyetni për rastin e përdorimit ose pjesën e caktuar të modelit ku duhet të përqendroheni."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Fshini një dhomë të arkivuar në arkivin e dhomave vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, pyetni mua për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm.",
+   "s": "Fshini një dhomë të arkivuar në arkivin e dhomave vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveFindARoomInTheArchivePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni dhomat e arkivuara që përputhen me një emër, etiketë, pronar, tip ose qëllim. Nëse ky informacion nuk është dhënë, pyetni mua për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi.",
+   "s": "Gjeni dhomat e arkivuara që përputhen me një emër, etiketë, pronar, tip ose qëllim. Nëse ky informacion nuk është dhënë, më pyetni për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveRestoreARoomFromTheArchivePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Rivendosni dhomën e zgjedhur nga arkivi pasi të tregoni emrin e saj dhe cilësimet aktuale të aksesit. Nëse ky informacion nuk është dhënë, pyetni mua saktësisht cilat elemente duhen rivendosur dhe ku, nëse ka vend.",
+   "s": "Rivendosni dhomën e zgjedhur nga arkivi pasi të tregoni emrin e saj dhe cilësimet aktuale të aksesit. Nëse ky informacion nuk është dhënë, më pyetni saktësisht cilat elemente duhen rivendosur dhe ku, nëse ka vend."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveShowRoomArchivePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shfaqni dhomat e arkivuara, të grupuara sipas tipit ose datës së arkivimit, me një përshkrim të shkurtër për secilën dhomë. Nëse ky informacion nuk është dhënë, pyetni mua për një pronar, tip ose interval datash opsional që të ngushtohet lista.",
+   "s": "Shfaqni dhomat e arkivuara, të grupuara sipas tipit ose datës së arkivimit, me një përshkrim të shkurtër për secilën dhomë. Nëse ky informacion nuk është dhënë, më pyetni për një pronar, tip ose interval datash opsional që të ngushtohet lista."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Arkivoni dhomat e zgjedhura midis dhomave të mia të preferuara vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, pyetni mua për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm.",
+   "s": "Arkivoni dhomat e zgjedhura midis dhomave të mia të preferuara vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesSummarizeFavoriteRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni dhomat e mia të preferuara, përfshirë qëllimin e tyre, pjesëmarrësit, përmbajtjen kryesore dhe statusin aktual. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+   "s": "Përmblidhni dhomat e mia të preferuara, përfshirë qëllimin e tyre, pjesëmarrësit, përmbajtjen kryesore dhe statusin aktual. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes."
+  },
+  {
+   "id": "AiSuggestions:RoomsFindARoomByFilePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni dhomën që përmban një skedar të caktuar. Pyetni mua për emrin ose temën e skedarit dhe çdo detaj që mund të ngushtojë kërkimin.",
+   "s": "Gjeni dhomën që përmban një skedar të caktuar. Më pyetni për emrin ose temën e skedarit dhe çdo detaj që mund të ngushtojë kërkimin."
+  },
+  {
+   "id": "AiSuggestions:RoomsFindRoomsByParticipantPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni dhomat në të cilat ndodhet një pjesëmarrës i caktuar. Pyetni mua për emrin ose adresën e email-it të personit dhe, nëse duhet, për rolin e tij.",
+   "s": "Gjeni dhomat në të cilat ndodhet një pjesëmarrës i caktuar. Më pyetni për emrin ose adresën e email-it të personit dhe, nëse duhet, për rolin e tij."
+  },
+  {
+   "id": "AiSuggestions:RoomsHelpMeChooseARoomTypePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Rekomandoni tipin më të përshtatshëm të dhomës dhe shpjegoni shkurt pse i përshtatet mënyrës si punoj. Pyetni mua për qëllimin, pjesëmarrësit, nevojat e bashkëpunimit dhe kërkesat e sigurisë.",
+   "s": "Rekomandoni tipin më të përshtatshëm të dhomës dhe shpjegoni shkurt pse i përshtatet mënyrës si punoj. Më pyetni për qëllimin, pjesëmarrësit, nevojat e bashkëpunimit dhe kërkesat e sigurisë."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Arkivoni dhomat pasive midis dhomave të kohëve të fundit vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, pyetni mua për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm.",
+   "s": "Arkivoni dhomat pasive midis dhomave të kohëve të fundit vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentReviewAccessInRecentRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shqyrtoni pjesëmarrësit dhe rolet në dhomat e kohëve të fundit dhe shënoni aksesin e jashtëm, të tepruar ose të papërputhshëm. Nëse ky informacion nuk është dhënë, pyetni mua për përdoruesit e parashikuar, rolet dhe politikën e aksesit.",
+   "s": "Shqyrtoni pjesëmarrësit dhe rolet në dhomat e kohëve të fundit dhe shënoni aksesin e jashtëm, të tepruar ose të papërputhshëm. Nëse ky informacion nuk është dhënë, më pyetni për përdoruesit e parashikuar, rolet dhe politikën e aksesit."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentSummarizeRecentRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përmblidhni dhomat e kohëve të fundit, përfshirë qëllimin e tyre, ndryshimet e fundit, skedarët e rëndësishëm, detyrat dhe rreziqet e lidhura me aksesin. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes.",
+   "s": "Përmblidhni dhomat e kohëve të fundit, përfshirë qëllimin e tyre, ndryshimet e fundit, skedarët e rëndësishëm, detyrat dhe rreziqet e lidhura me aksesin. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen, fokusin dhe gjatësinë e dëshiruar të përmbledhjes."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentWhereMyActionIsNeededPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Identifikoni dhomat e kohëve të fundit që përmbajnë detyra, pyetje, miratime ose dokumente që kërkojnë veprimin tim. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme.",
+   "s": "Identifikoni dhomat e kohëve të fundit që përmbajnë detyra, pyetje, miratime ose dokumente që kërkojnë veprimin tim. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme."
+  },
+  {
+   "id": "AiSuggestions:RoomsSuggestRoomsToArchivePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Identifikoni dhomat e përfunduara ose pasive që mund të jenë gati për arkivim, pa ndryshuar asgjë. Pyetni mua për periudhën e pasivitetit dhe dhomat që duhen përjashtuar.",
+   "s": "Identifikoni dhomat e përfunduara ose pasive që mund të jenë gati për arkivim, pa ndryshuar asgjë. Më pyetni për periudhën e pasivitetit dhe dhomat që duhen përjashtuar."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesCreateARoomFromATemplatePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Krijoni një dhomë nga një model dhe tregoni cilësimet e propozuara të dhomës përpara krijimit. Nëse ky informacion nuk është dhënë, pyetni mua për emrin, qëllimin, audiencën e synuar dhe rezultatin e kërkuar.",
+   "s": "Krijoni një dhomë nga një model dhe tregoni cilësimet e propozuara të dhomës përpara krijimit. Nëse ky informacion nuk është dhënë, më pyetni për emrin, qëllimin, audiencën e synuar dhe rezultatin e kërkuar."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesExplainThisTemplatePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shpjegoni qartë këtë model dhe përdorni shembuj kur ndihmojnë. Nëse ky informacion nuk është dhënë, pyetni mua për rastin e përdorimit ose pjesën e caktuar të modelit ku duhet të përqendroheni.",
+   "s": "Shpjegoni qartë këtë model dhe përdorni shembuj kur ndihmojnë. Nëse ky informacion nuk është dhënë, më pyetni për rastin e përdorimit ose pjesën e caktuar të modelit ku duhet të përqendroheni."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesRecommendARoomTemplatePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Rekomandoni modele dhomash që përshtaten me mënyrën si punoj dhe shpjegoni shkurt ndryshimet midis tyre. Nëse ky informacion nuk është dhënë, pyetni mua për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi.",
+   "s": "Rekomandoni modele dhomash që përshtaten me mënyrën si punoj dhe shpjegoni shkurt ndryshimet midis tyre. Nëse ky informacion nuk është dhënë, më pyetni për fjalën e kërkimit dhe filtra të dobishëm si pronari, data, tipi ose statusi."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Asks to save \"the item\" as a template among templates, which does not say what is saved; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Ruani elementin si model midis modeleve të disponueshme të dhomave, në një strukturë të qartë dhe të përdorshme sërish. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar.",
+   "s": "Ruani dhomën aktuale si model me një strukturë të qartë dhe të përdorshme sërish. Nëse ky informacion nuk është dhënë, më pyetni për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Përditësoni modelin midis modeleve të disponueshme të dhomave dhe tregoni ndryshimin e propozuar përpara se ta zbatoni. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar.",
+   "s": "Përditësoni modelin midis modeleve të disponueshme të dhomave dhe tregoni ndryshimin e propozuar përpara se ta zbatoni. Nëse ky informacion nuk është dhënë, më pyetni për emrin e modelit, rastin e parashikuar të përdorimit dhe ndryshimet që duhen zbatuar."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashDeletePermanentlyPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Fshini përgjithmonë elementet në koshin e dhomave vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, pyetni mua për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm.",
+   "s": "Fshini përgjithmonë elementet në koshin e dhomave vetëm pasi të tregoni pasojat dhe të kërkoni konfirmim. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe kërkoni konfirmim përpara çdo veprimi të pakthyeshëm."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Rivendosni një dhomë në koshin\" reads as putting the room back into the trash instead of restoring it from it; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Rivendosni një dhomë në koshin e dhomave dhe tregoni çfarë do të rivendoset përpara se të kryeni veprimin. Nëse ky informacion nuk është dhënë, pyetni mua saktësisht cilat elemente duhen rivendosur dhe ku, nëse ka vend.",
+   "s": "Rivendosni një dhomë nga koshi i dhomave dhe tregoni çfarë do të rivendoset përpara se të kryeni veprimin. Nëse ky informacion nuk është dhënë, më pyetni saktësisht cilat elemente duhen rivendosur dhe ku, nëse ka vend."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashWhatSDeletedPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shfaqni dhomat që ndodhen aktualisht në kosh, me tipin, pronarin dhe datën e fshirjes kur është e disponueshme. Nëse ky informacion nuk është dhënë, pyetni mua për një pronar, tip ose interval datash opsional që të ngushtohet lista.",
+   "s": "Shfaqni dhomat që ndodhen aktualisht në kosh, me tipin, pronarin dhe datën e fshirjes kur është e disponueshme. Nëse ky informacion nuk është dhënë, më pyetni për një pronar, tip ose interval datash opsional që të ngushtohet lista."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeCopyToMyFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Kopjoni në skedarët e mi elementet e ndara me mua vetëm pasi të tregoni destinacionin e planifikuar. Nëse ky informacion nuk është dhënë, pyetni mua për elementet e sakta dhe dosjen destinacion.",
+   "s": "Kopjoni në skedarët e mi elementet e ndara me mua vetëm pasi të tregoni destinacionin e planifikuar. Nëse ky informacion nuk është dhënë, më pyetni për elementet e sakta dhe dosjen destinacion."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeFindFilesFromAPersonPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Gjeni skedarë nga një person midis skedarëve të ndarë me mua dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, pyetni mua për emrin e personit dhe, sipas nevojës, për një interval datash ose tip skedari.",
+   "s": "Gjeni skedarë nga një person midis skedarëve të ndarë me mua dhe kthejini rezultatet më të përshtatshme. Nëse ky informacion nuk është dhënë, më pyetni për emrin e personit dhe, sipas nevojës, për një interval datash ose tip skedari."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeWhatNeedsMyActionPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shqyrtoni skedarët e ndarë me mua dhe identifikoni elementet që kërkojnë veprimin, miratimin ose përgjigjen time. Nëse ky informacion nuk është dhënë, pyetni mua për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme.",
+   "s": "Shqyrtoni skedarët e ndarë me mua dhe identifikoni elementet që kërkojnë veprimin, miratimin ose përgjigjen time. Nëse ky informacion nuk është dhënë, më pyetni për shtrirjen e saktë, rezultatin e dëshiruar dhe kufizimet e rëndësishme."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeWhatSSharedWithMePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun \"mua\" needs the clitic: \"pyetni mua\" is ungrammatical, \"më pyetni\" is correct.",
+   "was": "Shfaqni skedarët dhe dosjet e ndara me mua, të grupuara sipas pronarit ose burimit, me një përshkrim të shkurtër për secilin element. Nëse ky informacion nuk është dhënë, pyetni mua për një pronar, interval datash ose tip skedari opsional që të ngushtohet lista.",
+   "s": "Shfaqni skedarët dhe dosjet e ndara me mua, të grupuara sipas pronarit ose burimit, me një përshkrim të shkurtër për secilin element. Nëse ky informacion nuk është dhënë, më pyetni për një pronar, interval datash ose tip skedari opsional që të ngushtohet lista."
+  },
+  {
+   "id": "AiSuggestions:VdrRoomFindSensitiveDataPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"të ndjeshëm në një mënyrë tjetër\" (sensitive in another way) is a calque of \"otherwise sensitive\"; also \"pyetni mua\" lacks the obligatory clitic (më pyetni).",
+   "was": "Skanoni dokumentet e zgjedhura të dhomës virtuale të të dhënave për informacion personal, financiar, konfidencial ose të ndjeshëm në një mënyrë tjetër dhe raportoni konstatimet pa ndryshuar skedarët. Nëse ky informacion nuk është dhënë, pyetni mua për kategoritë e të dhënave ose rregullat e përputhshmërisë që duhen kontrolluar.",
+   "s": "Skanoni dokumentet e zgjedhura të dhomës virtuale të të dhënave për informacion personal, financiar, konfidencial ose informacion tjetër të ndjeshëm dhe raportoni konstatimet pa ndryshuar skedarët. Nëse ky informacion nuk është dhënë, më pyetni për kategoritë e të dhënave ose rregullat e përputhshmërisë që duhen kontrolluar."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that only one code, the latest, is valid, although the whole most recent set is valid.",
+   "was": "Çdo kod mund të përdoret vetëm një herë. Mund të merrni kode të reja në çdo kohë. Vetëm kodi i krijuar më së fundmi është i vlefshëm.",
+   "s": "Çdo kod mund të përdoret vetëm një herë. Mund të merrni kode të reja në çdo kohë. Vetëm kodet e krijuara së fundmi janë të vlefshme."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button reads as the noun \"new request\" instead of the action of requesting new codes.",
+   "was": "Kërkesë e re",
+   "s": "Kërkoni kode të reja"
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneChangeTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Ndyshoni\" is a typo for \"Ndryshoni\", and \"mobile\" is lost.",
+   "was": "Ndyshoni numrin e telefonit",
+   "s": "Ndryshoni numrin e telefonit celular"
+  },
+  {
+   "id": "ChangePortalOwner:PortalOwnerCan",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"mund:\" must be followed by \"të\" + verb, but the list items are imperatives, so the sentence is broken.",
+   "was": "Pronari i hapësirës së punës mund:",
+   "s": "Çfarë mund të bëjë pronari i hapësirës së punës:"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"nëëse\" is a typo and \"Kjo është e rëndësishme të keni parasysh\" is a broken construction.",
+   "was": "Ju mund të fshini ose mund të aktivizoni përdoruesit e çaktivizuar më vonë, nëëse është e nevojshme. Kjo është e rëndësishme të keni parasysh që nuk mund të çaktivizoni përdorues si Pronari dhe vetveten.",
+   "s": "Përdoruesit e çaktivizuar mund t'i fshini ose t'i aktivizoni më vonë, nëse është e nevojshme. Kini parasysh se nuk mund të çaktivizoni pronarin dhe as veten."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular \"this guest\" is continued with the plural \"ata\" and a plural verb.",
+   "was": "Nëse e çaktivizoni këtë mysafir, ata nuk do të mund të hyjnë në hapësirën e punës.",
+   "s": "Nëse e çaktivizoni këtë mysafir, ai nuk do të mund të hyjë në hapësirën e punës."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular \"this user\" is continued with plural pronouns and verbs, and the clitic \"e\" is missing before the verb.",
+   "was": "Në qoftë se çaktivizoni këtë përdorues, ata nuk do të mund të hyjnë në hapësirën e punës, ndërkohë që dokumentet dhe të dhënat e tyre do të mbeten të paprekura.",
+   "s": "Nëse e çaktivizoni këtë përdorues, ai nuk do të mund të hyjë në hapësirën e punës, ndërkohë që dokumentet dhe të dhënat e tij do të mbeten të paprekura."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"this user\" although the string is about several users.",
+   "was": "Në qoftë se e çaktivizoni këtë përdorues, ata nuk do të mund të hyjnë në hapësirën e punës, ndërkohë që dokumentet dhe të dhënat e tyre do të mbeten të paprekura.",
+   "s": "Nëse i çaktivizoni këta përdorues, ata nuk do të mund të hyjnë në hapësirën e punës, ndërkohë që dokumentet dhe të dhënat e tyre do të mbeten të paprekura."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular \"this guest\" is continued with the plural \"ata\" and a plural verb.",
+   "was": "Në qoftë se e aktivizoni këtë mysafir, ata do të mund të hyjnë përsëri në hapësirën e punës.",
+   "s": "Nëse e aktivizoni këtë mysafir, ai do të mund të hyjë përsëri në hapësirën e punës."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular \"this user\" is continued with plural pronouns and verbs.",
+   "was": "Në qoftë se e aktivizoni këtë përdorues, ata do të mund të hyjnë përsëri në hapësirën e punës dhe të kenë akses në dokumentet dhe të dhënat e tyre.",
+   "s": "Nëse e aktivizoni këtë përdorues, ai do të mund të hyjë përsëri në hapësirën e punës dhe të ketë akses në dokumentet dhe të dhënat e tij."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dative clitic is missing: the text says the User type is assigned, not that it is assigned to the guest.",
+   "was": "Mysafiri <strong>{{userName}}</strong> do të transferohet në seksionin {{membersSection}} dhe do të caktohet tipi Përdorues. Përdoruesit kanë seksionin e tyre {{documentsSection}}, mund të krijojnë dhe redaktojnë skedarë, por nuk mund të krijojnë dhoma.",
+   "s": "Mysafiri <strong>{{userName}}</strong> do të zhvendoset në seksionin {{membersSection}} dhe do t'i caktohet tipi Përdorues. Përdoruesit kanë seksionin e tyre {{documentsSection}}, mund të krijojnë dhe redaktojnë skedarë, por nuk mund të krijojnë dhoma."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"the selected guest\" in the singular for several guests, \"skedar\" must be plural and the dative clitic is missing.",
+   "was": "Mysafiri i zgjedhur do të transferohet në seksionin {{membersSection}} dhe do të caktohet tipi Përdorues. Përdoruesit kanë seksionin e tyre {{documentsSection}}, mund të krijojnë dhe redaktojnë skedar, por nuk mund të krijojnë dhoma.",
+   "s": "Mysafirët e zgjedhur do të zhvendosen në seksionin {{membersSection}} dhe do t'u caktohet tipi Përdorues. Përdoruesit kanë seksionin e tyre {{documentsSection}}, mund të krijojnë dhe redaktojnë skedarë, por nuk mund të krijojnë dhoma."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeButton",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Nryshoni\" is a typo for \"Ndryshoni\".",
+   "was": "Nryshoni llojin",
+   "s": "Ndryshoni llojin"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeMessage",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word \"type\" is left at the end of the sentence.",
+   "was": "Përdoruesit me llojin <strong>'{{ firstType }}'</strong> do të transferohen në llojin <strong>'{{ secondType }}'</strong> type.",
+   "s": "Përdoruesit me llojin <strong>'{{ firstType }}'</strong> do të transferohen në llojin <strong>'{{ secondType }}'</strong>."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"do të ju\" must contract to \"do t'ju\", and \"Për të i caktuar\" needs the contracted double clitic \"t'ia\".",
+   "was": "Dhomat e krijuara nga ky përdorues do të ju caktohen automatikisht juve. Për të i caktuar dhomat një personi tjetër, klikoni lidhjen përkatëse më poshtë.",
+   "s": "Dhomat e krijuara nga ky përdorues do t'ju caktohen automatikisht juve. Për t'ia ricaktuar dhomat një personi tjetër, klikoni lidhjen përkatëse më poshtë."
+  },
+  {
+   "id": "Common:AIAgentAccessRedirectNote",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ridrehtoheni\" is a typo for \"ridrejtoheni\".",
+   "was": "Ju do të ridrehtoheni automatikisht në seksionin {{sectionName}} në 5 sekonda.",
+   "s": "Ju do të ridrejtoheni automatikisht në seksionin {{sectionName}} në 5 sekonda."
+  },
+  {
+   "id": "Common:AIAgentNotificationsDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb \"janë\" is missing, unlike the sibling room notification message.",
+   "was": "Njoftimet e agjentit të IA çaktivizuara",
+   "s": "Njoftimet e agjentit IA janë çaktivizuar"
+  },
+  {
+   "id": "Common:AIAgentNotificationsEnabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb \"janë\" is missing, unlike the sibling room notification message.",
+   "was": "Njoftimet e agjentit të IA aktivizuara",
+   "s": "Njoftimet e agjentit IA janë aktivizuar"
+  },
+  {
+   "id": "Common:AIChatInAnyAppDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Pyesni\" is not the imperative (\"Pyetni\"), and \"editor\" and \"tab-e\" are left in English while the terms are \"redaktues\" and \"skedë\".",
+   "was": "Një bisedë IA e integruar në çdo editor dhe nëpër aplikacione. Pyesni rreth dokumentit me të cilin po punoni, hartoni tekst ose merrni shpjegime — pa ndërruar tab-e.",
+   "s": "Një bisedë IA e integruar në çdo redaktues dhe nëpër aplikacione. Pyetni rreth dokumentit me të cilin po punoni, hartoni tekst ose merrni shpjegime — pa ndërruar skeda."
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Bisedime\" means negotiations; AI chats are \"biseda\" elsewhere.",
+   "was": "Bisedime IA",
+   "s": "Biseda IA"
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"faturohim\" is a broken word for \"faturohet\".",
+   "was": "Aktivizoni IA për të biseduar me agjentët tuaj, për të aksesuar bazën e tyre të njohurive dhe për t’i lënë ata të ekzekutojnë detyra në të gjitha aplikacionet tuaja. Përdorimi i IA faturohim nga balanca e portofolit tuaj.",
+   "s": "Aktivizoni IA për të biseduar me agjentët tuaj, për të aksesuar bazën e tyre të njohurive dhe për t’i lënë ata të ekzekutojnë detyra në të gjitha aplikacionet tuaja. Përdorimi i IA faturohet nga balanca e portofolit tuaj."
+  },
+  {
+   "id": "Common:AIFeaturesEnabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reads as a noun phrase \"the enabled agents and tools\"; the status needs a verb.",
+   "was": "Agjentët dhe mjetet e IA të aktivizuar",
+   "s": "Agjentët dhe mjetet e IA u aktivizuan"
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space after the last \">\" in the path is missing.",
+   "was": "Historiku i hollësishëm i transaksioneve, statistikat e përdorimit dhe menaxhimi i shërbimeve janë të disponueshme te Faturimi > Shtesat >Agjentët dhe mjetet e IA.",
+   "s": "Historiku i hollësishëm i transaksioneve, statistikat e përdorimit dhe menaxhimi i shërbimeve janë të disponueshme te Faturimi > Shtesat > Agjentët dhe mjetet e IA."
+  },
+  {
+   "id": "Common:AILimitReset",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the limit was set as a default instead of being returned to the default value.",
+   "was": "Kufiri i shpenzimeve të IA u caktua me sukses si parazgjedhje.",
+   "s": "Kufiri i shpenzimeve të IA u rikthye me sukses në vlerën e parazgjedhur."
+  },
+  {
+   "id": "Common:AIModelOutputPrice",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"tokenë\" is masculine (\"tokenët e përdorur\"), so the adjective must be \"dalës\".",
+   "was": "{{outputPrice}}/M tokenë dalëse",
+   "s": "{{outputPrice}}/M tokenë dalës"
+  },
+  {
+   "id": "Common:AIModelPrice",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"tokenë\" is masculine (\"tokenët e përdorur\"), so the adjectives must be \"hyrës\" and \"dalës\".",
+   "was": "{{inputPrice}}/M tokenë hyrëse | {{outputPrice}}/M tokenë dalëse",
+   "s": "{{inputPrice}}/M tokenë hyrës | {{outputPrice}}/M tokenë dalës"
+  },
+  {
+   "id": "Common:AIModelsDisabledAgentAdminDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"janë çaktivizuara\" is not a valid form; the adjective needs its article.",
+   "was": "Të gjitha modelet e IA në këtë hapësirë pune janë çaktivizuara. Aktivizoni modelin e këtij agjenti në cilësimet e IA për të vazhduar.",
+   "s": "Të gjitha modelet e IA në këtë hapësirë pune janë të çaktivizuara. Aktivizoni modelin e këtij agjenti në cilësimet e IA për të vazhduar."
+  },
+  {
+   "id": "Common:AIModelsDisabledChatAdminDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"janë çaktivizuara\" is not a valid form; the adjective needs its article.",
+   "was": "Të gjitha modelet e IA në këtë hapësirë pune janë çaktivizuara. Aktivizoni të paktën një model në cilësimet e IA për të vazhduar.",
+   "s": "Të gjitha modelet e IA në këtë hapësirë pune janë të çaktivizuara. Aktivizoni të paktën një model në cilësimet e IA për të vazhduar."
+  },
+  {
+   "id": "Common:AIModelsDisabledTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"janë çaktivizuara\" is not a valid form; the adjective needs its article.",
+   "was": "Modelet e IA janë çaktivizuara",
+   "s": "Modelet e IA janë të çaktivizuara"
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"janë çaktivizuara\" is not a valid form; the adjective needs its article.",
+   "was": "Të gjitha modelet e IA në këtë hapësirë pune janë çaktivizuara. Kontaktoni superadministratorin tuaj për t’i aktivizuar ato.",
+   "s": "Të gjitha modelet e IA në këtë hapësirë pune janë të çaktivizuara. Kontaktoni superadministratorin tuaj për t’i aktivizuar ato."
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerLeaveInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "The last sentence switches to the informal \"you\" while the interface is formal.",
+   "was": "Pronari i ri duhet të jetë superadministrator ose administrator i dhomës. Përdoruesit dhe mysafirët nuk mund të jenë pronarë të një agjenti. Nëse largohesh edhe nga agjenti, bisedat e tua me të, përfshirë skedarët në to, do të fshihen përgjithmonë.",
+   "s": "Pronari i ri duhet të jetë superadministrator ose administrator i dhomës. Përdoruesit dhe mysafirët nuk mund të jenë pronarë të një agjenti. Nëse largoheni edhe nga agjenti, bisedat tuaja me të, përfshirë skedarët në to, do të fshihen përgjithmonë."
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The entity is called an agent everywhere else; \"project\" is the old name.",
+   "was": "Redakto projektin",
+   "s": "Redakto agjentin"
+  },
+  {
+   "id": "Common:AIProjectInviteSourcesAccessDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The role name after \"rolin\" must be indefinite, \"Shikues\".",
+   "was": "Kushdo që ftohet në këtë agjent merr rolin Shikuesi në të gjitha grupet e tij të aftësive dhe bazat e njohurive.",
+   "s": "Kushdo që ftohet në këtë agjent merr rolin Shikues në të gjitha grupet e tij të aftësive dhe bazat e njohurive."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the old name \"project\", so the user cannot find the \"project settings\"; the interface says agent.",
+   "was": "Modeli i këtij projekti nuk është më i disponueshëm. Zgjidhni një model tjetër te cilësimet e projektit për të vazhduar bisedën.",
+   "s": "Modeli i këtij agjenti nuk është më i disponueshëm. Zgjidhni një model tjetër te cilësimet e agjentit për të vazhduar bisedën."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the old names \"project\" and \"project manager\"; the role is \"Menaxher agjenti\".",
+   "was": "Modeli i këtij projekti nuk është më i disponueshëm. Kërkojini një menaxheri të projektit të zgjedhë një model tjetër.",
+   "s": "Modeli i këtij agjenti nuk është më i disponueshëm. Kërkojini një menaxheri të agjentit të zgjedhë një model tjetër."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the old name \"AI project\" for what the interface calls an agent.",
+   "was": "Ky projekt IA nuk është më i disponueshëm",
+   "s": "Ky agjent nuk është më i disponueshëm"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the old names project, instructions rooms and knowledge rooms; the interface says agent, skill sets and knowledge bases.",
+   "was": "Një projekt që bashkon një model, dhoma udhëzimesh dhe dhoma njohurish për bisedat e anëtarëve të tij.",
+   "s": "Një agjent që bashkon një model, grupe aftësish dhe baza njohurish për bisedat e anëtarëve të tij."
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong agreement in \"modeli juaj i tekstit të zgjedhur\" and \"Të gjitha skedarët\", English \"spreadsheet-e\", and \"your conversations with the conversation\".",
+   "was": "Një bisedë e gjithanshme e mundësuar nga modeli juaj i tekstit të zgjedhur. Përdoreni atë për të zgjidhur detyrat e përditshme dhe për të bashkëpunuar në dokumente teksti, spreadsheet-e dhe prezantime. Të gjitha skedarët e shtuar në dhomë përdoren automatikisht si kontekst gjatë bisedave tuaja me bisedën.",
+   "s": "Një bisedë e gjithanshme e mundësuar nga modeli i tekstit që keni zgjedhur. Përdoreni për të zgjidhur detyrat e përditshme dhe për të bashkëpunuar në dokumente teksti, fletëllogaritëse dhe prezantime. Të gjithë skedarët e shtuar në dhomë përdoren automatikisht si kontekst gjatë bisedave tuaja."
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The services are named \"Kërkim me IA\" and \"Agjentët dhe mjetet e IA\" elsewhere.",
+   "was": "Kërkimi IA kërkon agjentë dhe mjete IA.",
+   "s": "Kërkimi me IA kërkon Agjentët dhe mjetet e IA."
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"Paksesimet\" is not a word, so the tab name cannot be understood.",
+   "was": "Paksesimet",
+   "s": "Aksesi"
+  },
+  {
+   "id": "Common:ActionCannotBeUndone",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"veprim\" is masculine: \"ky veprim\", not \"kjo veprim\".",
+   "was": "<1>Ju lutem vini re:</1> kjo veprim nuk mund të anulohet.",
+   "s": "<1>Ju lutem vini re:</1> ky veprim nuk mund të anulohet."
+  },
+  {
+   "id": "Common:ActionRequired",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reads as \"the requested action\" instead of saying that an action is required.",
+   "was": "Veprimi i kërkuar",
+   "s": "Kërkohet veprim"
+  },
+  {
+   "id": "Common:ActivateLicense",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"licensë\" is a misspelling of \"licencë\", which other strings use.",
+   "was": "Aktivizoni licensën",
+   "s": "Aktivizoni licencën"
+  },
+  {
+   "id": "Common:ActivateLicenseActivated",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Licensa\" is a misspelling of \"Licenca\", which other strings use.",
+   "was": "Licensa u aktivizua",
+   "s": "Licenca u aktivizua"
+  },
+  {
+   "id": "Common:ActivatePurchaseBuyLicense",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"licensë\" is a misspelling of \"licencë\", which other strings use.",
+   "was": "Për të blerë licensë, klikoni butonin më poshtë.",
+   "s": "Për të blerë licencë, klikoni butonin më poshtë."
+  },
+  {
+   "id": "Common:ActivateUploadDescr",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"licensën\" is a misspelling of \"licencën\", which other strings use.",
+   "was": "Për të aktivizuar licensën tuaj, ngarkoni atë më poshtë dhe klikoni Aktivizo.",
+   "s": "Për të aktivizuar licencën tuaj, ngarkojeni më poshtë dhe klikoni Aktivizo."
+  },
+  {
+   "id": "Common:AddedRoomTags",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reads as \"the added tags\" instead of reporting that the tags were added.",
+   "was": "Etiketat e shtuara.",
+   "s": "Etiketat u shtuan."
+  },
+  {
+   "id": "Common:AdditionalBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, here the English word is used.",
+   "was": "Backup shtesë",
+   "s": "Kopje rezervë shtesë"
+  },
+  {
+   "id": "Common:AdditionalBackups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, here the English word is used.",
+   "was": "Backup-e shtesë",
+   "s": "Kopje rezervë shtesë"
+  },
+  {
+   "id": "Common:AdditionalBackupsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, here the English word is used, and the status lacks a verb.",
+   "was": "Backup-et shtesë të çaktivizuara",
+   "s": "Kopjet rezervë shtesë janë çaktivizuar"
+  },
+  {
+   "id": "Common:AdditionalBackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, and \"mbush\" is informal.",
+   "was": "Backup-et shtesë nuk janë në dispozicion — mbush portofolin",
+   "s": "Kopjet rezervë shtesë nuk janë në dispozicion — mbushni portofolin"
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, and the label runs into the price without a colon.",
+   "was": "Backup-e shtesë {{currency}} për 1 backup. <1>Detajet</1>.",
+   "s": "Kopje rezervë shtesë: {{currency}} për 1 kopje rezervë. <1>Detajet</1>."
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, and the label runs into the price without a colon.",
+   "was": "Backup-e shtesë {{currency}} për 1 backup. <1>Mbushni dhe aktivizoni</1> funksionet e backup-it",
+   "s": "Kopje rezervë shtesë: {{currency}} për 1 kopje rezervë. <1>Mbushni portofolin dhe aktivizoni</1> funksionet e kopjes rezervë"
+  },
+  {
+   "id": "Common:AdditionalBackupsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, here the English word is used.",
+   "was": "<1>Backup-e shtesë</1> ({{currency}} për 1 backup)",
+   "s": "<1>Kopje rezervë shtesë</1> ({{currency}} për 1 kopje rezervë)"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article is missing in \"menynë hapësirës së punës\".",
+   "was": "Zgjidhni nëse dëshironi të shfaqni lidhje me burime shtesë në menynë hapësirës së punës.",
+   "s": "Zgjidhni nëse dëshironi të shfaqni lidhje me burime shtesë në menynë e hapësirës së punës."
+  },
+  {
+   "id": "Common:AdditionalResourcesSubtitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: links to resources are \"lidhje me burime\", as in the sibling description.",
+   "was": "Konfiguroni shfaqjen e lidhjeve në burime të dobishme për përdoruesit tuaj.",
+   "s": "Konfiguroni shfaqjen e lidhjeve me burime të dobishme për përdoruesit tuaj."
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "style",
+   "sev": "major",
+   "d": "\"Kufi shpenzimesh përgjithmonë\" (spending limit forever) is a broken word-for-word calque; lifetime is \"gjithsej\" elsewhere.",
+   "was": "Kufi shpenzimesh përgjithmonë.",
+   "s": "Kufiri i shpenzimeve gjithsej."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "style",
+   "sev": "major",
+   "d": "\"Kufiri përgjithmonë\" (limit forever) is a broken word-for-word calque; lifetime is \"gjithsej\" elsewhere.",
+   "was": "Kufiri përgjithmonë për përdorues: {{amount}}. Shpenzimet për përdorues janë te <1>Kontaktet</1>.",
+   "s": "Kufiri gjithsej për përdorues: {{amount}}. Shpenzimet për përdorues janë te <1>Kontaktet</1>."
+  },
+  {
+   "id": "Common:AdjustStorageToExactAmount",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Kutizoni\" is not a word and \"sasinë të saktë\" has the wrong linking article.",
+   "was": "Kutizoni ruajtjen në sasinë të saktë që ju kërkoni",
+   "s": "Përshtatni hapësirën ruajtëse në sasinë e saktë që ju nevojitet"
+  },
+  {
+   "id": "Common:AdminAdjustment",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says \"correction of the administrators\" instead of a change in their number.",
+   "was": "Korrigjimi i administratorëve",
+   "s": "Ndryshimi i numrit të administratorëve"
+  },
+  {
+   "id": "Common:AgentsPinLimitMessage",
+   "type": "style",
+   "sev": "minor",
+   "d": "Mixes the informal \"gozhdosh\" with the formal \"Zhgozhdoni\".",
+   "was": "Nuk mund të gozhdosh më shumë se 10 agjentë në krye. Zhgozhdoni disa nga ata që janë të gozhduar aktualisht.",
+   "s": "Nuk mund të gozhdoni më shumë se 10 agjentë në krye. Zhgozhdoni disa nga ata që janë të gozhduar aktualisht."
+  },
+  {
+   "id": "Common:AllRooms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After \"Të gjitha\" the noun must be definite: \"dhomat\".",
+   "was": "Të gjitha dhoma",
+   "s": "Të gjitha dhomat"
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Kur është e vërtetë\" (when it is a truth) hides that the setting value is true, and \"adresimin e stilit\" means addressing of the style.",
+   "was": "Kur është e vërtetë, kërkesat do të përdorin gjithmonë adresimin e stilit të rrugës.",
+   "s": "Kur vlera është true, kërkesat do të përdorin gjithmonë adresimin sipas stilit të rrugës."
+  },
+  {
+   "id": "Common:AmazonRegionTip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Translates the S3 bucket as a pail that \"dwells\" somewhere; the sibling tip uses \"bucket\".",
+   "was": "Futni rajonin AWS ku banon kova juaj e Amazon.",
+   "s": "Futni rajonin AWS ku ndodhet bucket-i juaj i Amazon."
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"pronë\" means real estate, not a setting property (\"veti\"), and the address is informal.",
+   "was": "Kjo është një pronë opsionale; ndryshoje vetëm nëse dëshiron të provosh një pikë tjetër shërbimi.",
+   "s": "Kjo është një veti opsionale; ndryshojeni vetëm nëse dëshironi të provoni një pikë tjetër shërbimi."
+  },
+  {
+   "id": "Common:ArbiterIntroDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The clitic must agree with the singular \"pyetjes\": \"i përgjigjen\", not \"u përgjigjen\".",
+   "was": "Disa ekspertë të IA u përgjigjen pyetjes suaj paralelisht; një arbitër sintetizon përgjigjet e tyre në një përgjigje të vetme të peshuar.",
+   "s": "Disa ekspertë të IA i përgjigjen pyetjes suaj paralelisht; një arbitër sintetizon përgjigjet e tyre në një përgjigje të vetme të peshuar."
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The Albanian spelling is \"verdikt\", not \"verdict\".",
+   "was": "Bëni një pyetje, merrni përgjigje të pavarura nga disa ekspertë të IA dhe lëreni arbitrin t'i peshojë ato për një verdict të vetëm të arsyetuar.",
+   "s": "Bëni një pyetje, merrni përgjigje të pavarura nga disa ekspertë të IA dhe lëreni arbitrin t'i peshojë ato për një verdikt të vetëm të arsyetuar."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The number is placed after the noun, so it reads as \"expert agent No. 1\".",
+   "was": "Kjo do të fshijë agjentin ekspert {{count}} dhe arbitrin tuaj, pastaj do të fillojë një bisedë të re konfigurimi. Magjistari i konfigurimit vetë do të ruhet. Kjo nuk mund të zhbëhet.",
+   "s": "Kjo do të fshijë {{count}} agjent ekspert dhe arbitrin tuaj, pastaj do të fillojë një bisedë të re konfigurimi. Magjistari i konfigurimit vetë do të ruhet. Kjo nuk mund të zhbëhet."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The number is placed after the noun, so it reads as \"expert agents No. 3\".",
+   "was": "Kjo do të fshijë agjentët ekspertë {{count}} dhe arbitrin tuaj, pastaj do të fillojë një bisedë të re konfigurimi. Magjistari i konfigurimit vetë do të ruhet. Kjo nuk mund të zhbëhet.",
+   "s": "Kjo do të fshijë {{count}} agjentë ekspertë dhe arbitrin tuaj, pastaj do të fillojë një bisedë të re konfigurimi. Magjistari i konfigurimit vetë do të ruhet. Kjo nuk mund të zhbëhet."
+  },
+  {
+   "id": "Common:ArbiterStartSetupWizard",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"magjistrarin\" is a misspelling of \"magjistarin\", the word used in the sibling strings.",
+   "was": "Nis magjistrarin e konfigurimit",
+   "s": "Nis magjistarin e konfigurimit"
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The action label is left in English.",
+   "was": "Ask AI",
+   "s": "Pyet IA"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Pytni\" is a typo, and \"ask a question\" is \"bëj një pyetje\".",
+   "was": "Pytni çdo pyetje ose përshkruani se çfarë ju nevojitet.",
+   "s": "Bëni çdo pyetje ose përshkruani se çfarë ju nevojitet"
+  },
+  {
+   "id": "Common:AutoBackupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\"; \"Bëni rezervë automatike\" reads as making a reserve.",
+   "was": "Bëni rezervë automatike të të dhënave tuaja sipas një orari, që të mund t'i rivendosni më vonë nëse ju duhen.",
+   "s": "Krijoni automatikisht kopje rezervë të të dhënave tuaja sipas një orari, që të mund t'i rivendosni më vonë nëse është e nevojshme."
+  },
+  {
+   "id": "Common:AvailableLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"nën planin\" is a word-for-word calque of \"under the plan\", and limit is \"kufi\" in related strings.",
+   "was": "<1>Limiti i disponueshëm nën planin aktual:</1> {{amount}}",
+   "s": "<1>Kufiri i disponueshëm sipas planit aktual:</1> {{amount}}"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Dispono\" is a verb (possess), not the adjective \"available\".",
+   "was": "Dispono {{mcpServers}}",
+   "s": "{{mcpServers}} të disponueshëm"
+  },
+  {
+   "id": "Common:Backup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, here the English word is used.",
+   "was": "Backup",
+   "s": "Kopje rezervë"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The full stop at the end of the sentence is missing.",
+   "was": "Skedari rezervë nuk mund të ruhet në hapësirën e plotësimit të formularit pasi ky lloj hapësire mund të përmbajë vetëm formularë PDF",
+   "s": "Skedari rezervë nuk mund të ruhet në hapësirën e plotësimit të formularit pasi ky lloj hapësire mund të përmbajë vetëm formularë PDF."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, here the English word is used.",
+   "was": "Po mbushim portofolin tuaj dhe po aktivizojmë backup-et shtesë. Kjo zakonisht zgjat vetëm pak sekonda.",
+   "s": "Po mbushim portofolin tuaj dhe po aktivizojmë kopjet rezervë shtesë. Kjo zakonisht zgjat vetëm pak sekonda."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackStepActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, here the English word is used.",
+   "was": "Po aktivizohen backup-et shtesë",
+   "s": "Po aktivizohen kopjet rezervë shtesë"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is \"kopje rezervë\" elsewhere, here the English word is used.",
+   "was": "Backup-et shtesë u aktivizuan",
+   "s": "Kopjet rezervë shtesë u aktivizuan"
+  }
+ ]
+}

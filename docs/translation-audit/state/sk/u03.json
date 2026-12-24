@@ -1,0 +1,792 @@
+{
+ "lang": "sk",
+ "unit": "u03",
+ "at": "2026-12-24T15:32:50.332Z",
+ "hashes": "1253e242d31b442f5684a7984c868450f4fcceed3fbef3e0a72ec0d9562831321b8267e40bc4ce9e098965f46a41bd7cd2f0ef2ce1e90dc82832d07d09fe753db0f5bfac8bf1f0d7ad71bc0b911ed48dd629812e9fe7b78d57be2928b818d6c726e7cb861b1a8a3b8cb4c293fd0ffd5b893105f72a9302172aa3ffa34872e95fb6b9e30fe34b982501d1fdab0e02daf9d5523b116d58bb5e2bfa6d3aa7865901d37563597e41507404f682272c4bbdf005a0840e4764c76462ec33120d7aec7c58c8d5b5e269eb6abeac884957f90909688ce093a85c61e673f6391e44dc9d397078863b00de82249bab33a89f724e0ec0bc2e436cb0365138c8d3b8cccdcf18baea9559bf44e165758dafe7af4e4a4b91118b6f840a52e748a753979903e29ff9f0d764815c248ad52f71336552f6d15602c74e311ae45645ef2b590b4f29e8b8f260a45a6dfe3b5c35259c1898f39f47ebd0ae0614c1f7512161a035b4c71a5875ce97b6fd30aaef6759d9c97f55c6ec2a8d3cca62cc9d14c926e6606ca4b9828cecc48c972b672154b1e5bfb8f0e4f0e48c97d516bfeb9bb7a5df129750252c15c6fb5e1d4915ec09b72c030d1893e366a6e306345fba9c359b299569c3d67e987cb061928465cf778f63a1c395ff9764b32bcc736f236f230e3851dbae11a2de766bac0c0628e717ae11a5a675e727dba4c731b4e9ea9d41bf36ec55f5656296add519e35650ae2a12b1ce1aeb410ae2a7a2aace38873a4acb34d9e37efb7c9521a19ec20be44caa6772d9e3375ed4ea6829543db5db232ed68d00de730c9a327de3cc7e88f83249c27278b9d9afb4d126a1c4580649f12b55956d55fdc5e6afffe48ec0df56a8ff3e9d687d1af7f125f8bea9afa8aece06aabb29c88ed188b034b2472f35998134e176c44bf5a7bd4e33add46fc8bbb73fa6fa04404ff1d7abc7e98b88c4c647aa739aa8104fbe0b973e84bb3190926435e29b65912b1d59adc5e5129d099a6c2328a934e007c131e617060cfaa6268e1007474fc2bb2f972e29d505399d36292a316cba652dfd1bedb687b9cfd28613152360c699a32eabb39028698d1b6df61ab7b1397b4c0615f0d2465836620522ff2fb9e647216ce7b08483b0c298889d9675abcc881d58e7e1e5c6ba0b141554fc99ebeacca348e952517a4d905017c5e01aaadbb25f5ab0959361364bf2ef422e2baf3c7f22a080f16919b7e19c2f751db869c23e183ed0513a2d3bfa73871a32bc7babc8926dddbcdbf7ed59ccdbf4cd28e079a2913e699c2f30f7920b6fca58ec8d7a42367035bc068802a4885df3855d48d497c49580c518660becf28c6fe90c458366846136358fccc96cac04b56e235251c77d6567115d91987bcb51531c2c6210bace61eb6322d1c940eb4078491171303ca939824c93e852312ef1538fe8f0bea3f9fd053dacaf6dae574dad2fcb73d0175a4416dc0f61ad1c119a5baa4ef00604930318eb9a4970ddc8e3ec25e8eefb6dbec6d84310db27c30b72d3ce308095b9a6b64ed4332b4d185f8dd71d0808eb16159082efcb6a646dd6fef6b0a36153ca72f94af1a6a00978fcaeee8d648f810292287c51a2dc458be91fc31905bec00fc261b9bffef706b9cb20e64d6d3f729fbf805ca49477034af7ca156dc8e352cb071e1088d8e4fcdb1d5f33f3261d3822343d59abe28c7988b0db22139b68244b16f75981445c4823f9cfc9c0b3b68f89e4c43e59a0a2bf1020e37cc7d22147b8535ca42d4fba5f980b28a3336fb7f83a5caaa5026f443c7eada64df13558d269343e9e061805063ef556a7193e1774017bf8570f6f1e5f50cfaf4f7fffe71dde40d8ba2155dc12a10190b9ecf802cf5caa0a159a691992b94e59ed46bfd4003441cfd1a08cdc764606afa93bbe658a3de17e345c42b406eace70892e88ee269c2a06b3e5f17d7bbe2bf5b5f8e99444835d2165e6aaae8c421b8c2ec7920c895110477910e37edd29167324cdafef82b8f8b01f7f6bfd945aa96b153f2a17ba07a2c25d4c333823b75a724a30f5a94ba942dd731eadd80965060570aaca66d4dabbcc0e7910f31574d147725987632781cd34f18c0644ec292173d03afa983172c09cc0169bd2a427b462b5f52781f72a5b6f48773d9eb6e15dd50cac704a4822082d8b5098d288736c8a31621c51bedf53d008ca775f7ca720e7dd52f3ce95a13c3d9073ecf8bff6ec9840cbc79b5479ded3602ac800e81a12681fcaf627c0796ac91e943c1c8d5b97f89912dae4de662deb7b5237c503a23ce29e132c9405950a5f577399d0c5850a32fce504ad712124498b3327cb6234a94462b40cc697250d0ecc5aee6892a0ff2f8f8710e72e72b6915cd317ab831ae1e9416a13893f3c1ee36f261e4e4155447b53e9bd768867736b9240f1877d178a8eedbc00e66a549d638a50c0371409d725ff7beba525e1df66790083bc19296a666faec43a05fb38522638d4a0a95eb8eaef789741f386696e543b2c2a61e49df93adb600a9e48e41a4842a81b2059a61e0422ffc77c19f13c32ddc7f528289d0c4da6b0903eed1476acf1f95af0783597e91e7a89d2cd9395558bf3f9d3a82346a0445bceaf367f0d6ef7226c12ed63c74fa93b336ccc13ba1c1b603aead112d209f3751dc733117d1d27370bab50d3672a7f7daff33eaaee56a09352b94f8ac7e112010bb9d0ba4da402b36c450d81303617e9e0c817",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomAddPlaceholder",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An input placeholder ends with a full stop that the English and the sibling placeholder do not have.",
+   "was": "Pridajte ľudí podľa mena alebo e-mailu.",
+   "s": "Pridajte ľudí podľa mena alebo e-mailu"
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Zoznam Vašich hostí' has a capitalised pronoun mid-sentence and attaches 'your' to the guests instead of the list.",
+   "was": "Pridajte existujúce kontakty pracovného priestoru. Alebo pozvite nových používateľov osobne cez e-mail. Noví používatelia budú pridaní do zoznamu Vašich hostí.",
+   "s": "Pridajte existujúce kontakty pracovného priestoru alebo pozvite nových používateľov osobne cez e-mail. Noví používatelia budú pridaní do vášho zoznamu hostí."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'univerzívny' is not a Slovak word, and 'samoautorizácia v agentovi ako hosť' is an ungrammatical calque.",
+   "was": "Vytvorte univerzívny odkaz na samoautorizáciu v agentovi ako hosť.",
+   "s": "Vytvorte univerzálny odkaz, cez ktorý sa ľudia môžu pripojiť k agentovi ako hostia."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'link' should be 'odkaz', and 'vlastná autorizácia v agentovi' is a calque that does not say that the link lets members join.",
+   "was": "Vytvorte univerzálny link pre členov na vlastnú autorizáciu v agentovi.",
+   "s": "Vytvorte univerzálny odkaz, cez ktorý sa členovia môžu pripojiť k agentovi."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'univerzívny' is not a Slovak word, and 'sebaautorizácia v priestore ako hosť' is an ungrammatical calque.",
+   "was": "Vytvorte univerzívny odkaz na sebaautorizáciu v priestore ako hosť.",
+   "s": "Vytvorte univerzálny odkaz, cez ktorý sa ľudia môžu pripojiť k priestoru ako hostia."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'univerzívny' is not a Slovak word, and 'sebaautorizácia v miestnosti ako hosť' is an ungrammatical calque.",
+   "was": "Vytvorte univerzívny odkaz na sebaautorizáciu v miestnosti ako hosť.",
+   "s": "Vytvorte univerzálny odkaz, cez ktorý sa ľudia môžu pripojiť k miestnosti ako hostia."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'link' should be 'odkaz', and 'vlastná autorizácia v miestnosti' is a calque that does not say that the link lets members join.",
+   "was": "Vytvorte univerzálny link pre členov na vlastnú autorizáciu v miestnosti.",
+   "s": "Vytvorte univerzálny odkaz, cez ktorý sa členovia môžu pripojiť k miestnosti."
+  },
+  {
+   "id": "Common:KeyChangedDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The user name stands uninflected after 'kľúč', and the subject of 'vygeneruje' is missing, so it reads as if the key generates a key.",
+   "was": "Šifrovací kľúč {{user}} sa zmenil od posledného zobrazenia. Môže k tomu dôjsť, keď vygeneruje nový kľúč (napr. po strate prístupu k starému) — ale môže to tiež naznačovať vydávanie sa za inú osobu.",
+   "s": "Šifrovací kľúč používateľa {{user}} sa od posledného zobrazenia zmenil. Môže k tomu dôjsť, keď si používateľ vygeneruje nový kľúč (napr. po strate prístupu k starému) — ale môže to tiež naznačovať vydávanie sa za inú osobu."
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label starts with a lowercase letter, unlike the parallel 'Prvýkrát videný'.",
+   "was": "naposledy videný: {{date}}",
+   "s": "Naposledy videný: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'kým neoverili' is third person plural past, so the sentence says that somebody else did not verify the change instead of 'until you have verified it'.",
+   "was": "Nezdieľajte so týmto používateľom zašifrované súbory, kým neoverili zmenu prostredníctvom iného kanála.",
+   "s": "Nezdieľajte s týmto používateľom zašifrované súbory, kým zmenu neoveríte prostredníctvom iného kanála."
+  },
+  {
+   "id": "Common:KeySetupNotStored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Administrators are 'administrátori' in most of the interface, not 'správcovia'.",
+   "was": "Vaša prístupová fráza ani obnovovacia fráza sa neukladajú na server. Nikto, ani správcovia, ich za vás nemôže obnoviť.",
+   "s": "Vaša prístupová fráza ani obnovovacia fráza sa neukladajú na server. Nikto, ani administrátori, ich za vás nemôže obnoviť."
+  },
+  {
+   "id": "Common:KnowledgeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'zverejnený' says the content may be published, while the note only warns that it may be revealed in the conversation.",
+   "was": "Nahrajte súbory zo svojho počítača alebo z pracovného priestoru, aby ste chatu poskytli lepší kontext. Poznámka: časť nahraného obsahu alebo celý obsah môže byť počas konverzácie zverejnený.",
+   "s": "Nahrajte súbory zo svojho počítača alebo z pracovného priestoru, aby ste chatu poskytli lepší kontext. Poznámka: časť nahraného obsahu alebo celý obsah sa môže počas konverzácie odhaliť."
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The description starts with the infinitive 'Zapnúť' like a button, while it is a sentence addressed to the user.",
+   "was": "Zapnúť znalostnú bázu pre AI agentov. Systém bude indexovať vaše dokumenty pomocou modelu {{modelName}} na podporu vyhľadávania na základe otázok vo vašich údajoch. Táto funkcia sa zameriava na nájdenie relevantných informácií, ale negeneruje zhrnutia ani nevykonáva globálnu analýzu.",
+   "s": "Zapnite znalostnú bázu pre AI agentov. Systém bude indexovať vaše dokumenty pomocou modelu {{modelName}} na podporu vyhľadávania na základe otázok vo vašich údajoch. Táto funkcia sa zameriava na nájdenie relevantných informácií, ale negeneruje zhrnutia ani nevykonáva globálnu analýzu."
+  },
+  {
+   "id": "Common:LastModifiedBy",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'by' is lost: the label before a user name says only 'last modified'.",
+   "was": "Naposledy upravené",
+   "s": "Naposledy upravil/a"
+  },
+  {
+   "id": "Common:LastOpened",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Posledný otvorený' means 'the last one opened', not the time when the file was last opened.",
+   "was": "Posledný otvorený",
+   "s": "Naposledy otvorené"
+  },
+  {
+   "id": "Common:LearnHowItIsCounted",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Naučte sa' tells the user to study; the link means 'find out', as in 'Zistiť viac', and it needs no full stop.",
+   "was": "Naučte sa, ako sa to počíta.",
+   "s": "Zistiť, ako sa to počíta"
+  },
+  {
+   "id": "Common:LibraryHeroTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The page headline uses the infinitive like a button, while its subtitle addresses the user with imperatives.",
+   "was": "Vytvárať dokumenty z hotových šablón",
+   "s": "Vytvárajte dokumenty z hotových šablón"
+  },
+  {
+   "id": "Common:LibrarySampleDocuments",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section title prompts the user, so the imperative is needed instead of the infinitive.",
+   "was": "Vybrať si šablónu na vyplnenie",
+   "s": "Vyberte si šablónu na vyplnenie"
+  },
+  {
+   "id": "Common:LibraryStatsSubtitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'AI-riadeným' is an English-style compound that is not formed this way in Slovak.",
+   "was": "Profesionálne šablóny s AI-riadeným zberom údajov",
+   "s": "Profesionálne šablóny so zberom údajov pomocou AI"
+  },
+  {
+   "id": "Common:LibraryStatsTemplates",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'šablóny' is the wrong case after a large number, and the language name cannot stand uninflected after 'v'.",
+   "was": "{{count}} šablóny dostupné v {{language}}",
+   "s": "{{count}} šablón dostupných v jazyku {{language}}"
+  },
+  {
+   "id": "Common:LibraryStatsTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'na dosah vašich prstov' is a word-for-word calque of the idiom; Slovak says 'na dosah ruky'.",
+   "was": "Hotové šablóny na dosah vašich prstov",
+   "s": "Hotové šablóny na dosah ruky"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The language name cannot stand uninflected directly after 'v'.",
+   "was": "Prehliadajte {{count}} šablón dostupných v {{language}}",
+   "s": "Prehliadajte {{count}} šablón dostupných v jazyku {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep1DescShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The library is called 'galéria' here, while the section is named 'Knižnica'.",
+   "was": "Prehliadajte dostupné šablóny v galérii",
+   "s": "Prehliadajte dostupné šablóny v knižnici"
+  },
+  {
+   "id": "Common:LibraryStep2Desc",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'podelte sa s ňou na vyplnenie' is an unidiomatic calque; share is 'zdieľať' in the interface.",
+   "was": "Personalizujte si šablónu a podelte sa s ňou na vyplnenie",
+   "s": "Prispôsobte si šablónu a zdieľajte ju na vyplnenie"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button is labelled 'Použiť túto šablónu', and the closing quotation marks are straight instead of Slovak ones.",
+   "was": "Kliknite na „Použiť šablónu\" a pridajte kópiu do „Moich formulárov\". Odtiaľ môžete upraviť polia formulára, nastaviť priebeh vypĺňania a zdieľať ho s príjemcami. Po vyplnení sa výsledky zhromažďujú automaticky.",
+   "s": "Kliknutím na „Použiť túto šablónu“ pridáte kópiu do „Moich formulárov“. Odtiaľ môžete upraviť polia formulára, nastaviť priebeh vypĺňania a zdieľať ho s príjemcami. Po vyplnení sa výsledky zhromažďujú automaticky."
+  },
+  {
+   "id": "Common:LicenseExpiredRestriction",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'vypršla' instead of 'vypršala'.",
+   "was": "Nie je možné pridať nových používateľov ani vytvoriť nové miestnosti. Licencia vypršla.",
+   "s": "Nie je možné pridať nových používateľov ani vytvoriť nové miestnosti. Licencia vypršala."
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The licence grace period is 'obdobie odkladu' in the sibling strings, not 'dodatočná lehota'.",
+   "was": "Licencia vypršala. Dodatočná lehota začala <1>{{date}}</1>",
+   "s": "Licencia vypršala. Obdobie odkladu začalo <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LimitTimeBlockFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space type is named 'Priestor na vypĺňanie formulárov', not 'na vyplňovanie', and it is not capitalised mid-sentence.",
+   "was": "V Priestore na vyplňovanie formulárov je hlavný odkaz platný na neobmedzený čas.",
+   "s": "V priestore na vypĺňanie formulárov je hlavný odkaz platný na neobmedzený čas."
+  },
+  {
+   "id": "Common:LinkBlockedByAdminWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Admin is 'administrátor' in most of the interface, not 'správca'.",
+   "was": "Tento odkaz je zablokovaný správcom a nebude fungovať pre externých používateľov",
+   "s": "Tento odkaz je zablokovaný administrátorom a nebude fungovať pre externých používateľov"
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is filled with 'neobmedzené', which gives the ungrammatical 'odkaz je platný neobmedzené'.",
+   "was": "Tento odkaz je platný <1>{{date}}</1>",
+   "s": "Trvanie platnosti tohto odkazu: <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToastDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'nastaveníach' instead of 'nastaveniach'.",
+   "was": "Upravte limit v nastaveníach alebo vytvorte nový odkaz na zapnutie registrácie nových používateľov.",
+   "s": "Upravte limit v nastaveniach alebo vytvorte nový odkaz na zapnutie registrácie nových používateľov."
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The title of a contact picker reads as the command 'Show contacts' instead of 'Contact list'.",
+   "was": "Zobraziť kontakty",
+   "s": "Zoznam kontaktov"
+  },
+  {
+   "id": "Common:LiveChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The toggle says 'Živý chat', while the toasts it triggers call the same feature 'Online chat'.",
+   "was": "Živý chat",
+   "s": "Online chat"
+  },
+  {
+   "id": "Common:LoadingIsComplete",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'dokončené 100%' copies the broken English word order; Slovak needs 'na 100 %'.",
+   "was": "Načítanie je dokončené 100%",
+   "s": "Načítanie je dokončené na 100 %"
+  },
+  {
+   "id": "Common:Location",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lokalita' is a geographic locality; the location of a file is 'umiestnenie', as in 'Otvoriť umiestnenie'.",
+   "was": "Lokalita",
+   "s": "Umiestnenie"
+  },
+  {
+   "id": "Common:Login",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The key labels a credentials field and a profile tab, but the text is the button action 'Sign in'.",
+   "was": "Prihlásiť sa",
+   "s": "Prihlásenie"
+  },
+  {
+   "id": "Common:LogoutButton",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The reflexive 'sa' is capitalised.",
+   "was": "Odhlásiť Sa",
+   "s": "Odhlásiť sa"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says 'Create form' instead of 'Save as PDF form'.",
+   "was": "Vytvoriť formulár",
+   "s": "Uložiť ako PDF formulár"
+  },
+  {
+   "id": "Common:ManyEmails",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'e -mailov' is broken by a space, and 'analyzovalo sa' does not tell the user that too many addresses were recognised.",
+   "was": "Analyzovalo sa príliš veľa e -mailov",
+   "s": "Rozpoznaných bolo príliš veľa e-mailových adries"
+  },
+  {
+   "id": "Common:MaxNumber",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'až 5 používateľov' reads as 'as many as'; an upper limit is 'najviac'.",
+   "was": "Maximálny počet <1>(až {{usersCount}} používateľov)</1>",
+   "s": "Maximálny počet <1>(najviac {{usersCount}} používateľov)</1>"
+  },
+  {
+   "id": "Common:MediaError",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Média URL' is English word order with no agreement.",
+   "was": "Média URL sa nepodarilo načítať",
+   "s": "Adresu URL média sa nepodarilo načítať"
+  },
+  {
+   "id": "Common:MobileEditPdfNotAvailableInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Desktop mode is rendered as 'work desktop mode', while the sibling message says 'režim pre stolné počítače'.",
+   "was": "Nepodporovaná akcia. Prepnite sa do režimu pracovnej plochy, aby ste mohli upravovať súbory PDF alebo vytvárať PDF formuláre.",
+   "s": "Nepodporovaná akcia. Prepnite do režimu pre stolné počítače, aby ste mohli upravovať súbory PDF alebo vytvárať PDF formuláre."
+  },
+  {
+   "id": "Common:MoveItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'prvkov' in the genitive does not agree with 'presunuté', and the form is wrong for 2-4 items.",
+   "was": "<2>{{qty}} prvkov</2> úspešne presunuté do <1>{{folderName}}</1>",
+   "s": "<2>Prvky ({{qty}})</2> boli úspešne presunuté do <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:MoveOrCopy",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Kopírovať' is capitalised in the middle of the menu item.",
+   "was": "Presunúť alebo Kopírovať",
+   "s": "Presunúť alebo kopírovať"
+  },
+  {
+   "id": "Common:MoveToTrashItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Tieto {{itemCount}} položky' is wrong for five and more items.",
+   "was": "Tieto {{itemCount}} položky sa presunú do Koša.",
+   "s": "Vybraté položky ({{itemCount}}) budú presunuté do Koša."
+  },
+  {
+   "id": "Common:NewMonthlyPrice",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label is in the accusative, and 'mesiacová' is not a Slovak adjective.",
+   "was": "Novú mesiacovú cenu",
+   "s": "Nová mesačná cena"
+  },
+  {
+   "id": "Common:NoAIAgentsSearchDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'neodpovedajú' means 'do not answer'; matching is 'nezodpovedajú', and the filter is singular.",
+   "was": "Žiadni agenti neodpovedajú vašim aktuálnym filtrom. Upravte filter alebo ho vymažte, aby ste videli všetkých dostupných agentov.",
+   "s": "Vášmu aktuálnemu filtru nezodpovedajú žiadni agenti. Upravte filter alebo ho vymažte, aby ste videli všetkých dostupných agentov."
+  },
+  {
+   "id": "Common:NoActiveSubscription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'predplatné' is neuter, but the adjectives are feminine.",
+   "was": "Žiadna aktívna predplatné",
+   "s": "Žiadne aktívne predplatné"
+  },
+  {
+   "id": "Common:NoBackupsUsedInMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Žiadne zálohy nepoužité' has a broken double negation, and the month name cannot stand uninflected after 'v'.",
+   "was": "Žiadne zálohy nepoužité v {{month}}",
+   "s": "V mesiaci {{month}} neboli použité žiadne zálohy"
+  },
+  {
+   "id": "Common:NoModelsFound",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order copies English; sibling strings say 'Nenašli sa žiadni...'.",
+   "was": "Žiadne modely nájdené",
+   "s": "Nenašli sa žiadne modely"
+  },
+  {
+   "id": "Common:NoSpendingActivity",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'aktivita výdavkov' is a word-for-word calque that Slovak does not use.",
+   "was": "Žiadna aktivita výdavkov za toto obdobie",
+   "s": "Žiadne výdavky za toto obdobie"
+  },
+  {
+   "id": "Common:NoTransactionsFilter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The first sentence is broken and reads 'Mismatching transactions with this filter'.",
+   "was": "Nezodpovedajúce transakcie s týmto filtrom. Skúste iný alebo odstráňte filter, aby ste zobrazili všetky transakcie.",
+   "s": "Tomuto filtru nezodpovedajú žiadne transakcie. Skúste iný alebo odstráňte filter, aby ste zobrazili všetky transakcie."
+  },
+  {
+   "id": "Common:NoWalletTransaction",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The empty-state title has a full stop that the parallel titles do not have.",
+   "was": "Zatiaľ žiadne transakcie.",
+   "s": "Zatiaľ žiadne transakcie"
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Pouze' is Czech.",
+   "was": "Pouze platiteľ môže spravovať túto sekciu. <1>Zistiť viac</1>",
+   "s": "Túto sekciu môže spravovať iba platiteľ. <1>Zistiť viac</1>"
+  },
+  {
+   "id": "Common:OpenFileMessage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The commas around the relative clause are missing.",
+   "was": "Dokument ktorý otvoríte sa pre rýchlejšie prezeranie a úpravu prekonvertuje na formát Office Open XML.",
+   "s": "Dokument, ktorý otvoríte, sa na rýchle prezeranie a úpravu prekonvertuje do formátu Office Open XML."
+  },
+  {
+   "id": "Common:OrSelectFromAvailableMatches",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'zhodení' comes from throwing something down; matches are 'zhody'.",
+   "was": "Alebo vyberte z dostupných zhodení",
+   "s": "Alebo vyberte z dostupných zhôd"
+  },
+  {
+   "id": "Common:Other",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The masculine singular 'Iný' does not fit a category of files; the other 'Other' label is 'Ostatné'.",
+   "was": "Iný",
+   "s": "Ostatné"
+  },
+  {
+   "id": "Common:PartialPaymentDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'účtovaná vo vašom obvyklom dátume' is ungrammatical, and the billing cycle is 'fakturačné obdobie' in the parallel tooltip.",
+   "was": "V budúcnosti bude celá suma účtovaná raz za každý platobný cyklus vo vašom obvyklom dátume fakturácie.",
+   "s": "Následne sa bude celá suma účtovať raz za fakturačné obdobie v deň vašej pravidelnej fakturácie."
+  },
+  {
+   "id": "Common:PartialPaymentNoDate",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'amount' is lost, so the text reads 'for the selected GB'.",
+   "was": "Dnes platíte len za vybranú {{storageUnit}} na zostávajúce dni do dátumu fakturácie.",
+   "s": "Dnes platíte len za vybrané množstvo {{storageUnit}} na zostávajúce dni do dátumu fakturácie."
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'amount' is lost, so the text reads 'for the selected GB'.",
+   "was": "Dnes platíte len za vybranú {{storageUnit}}, a to na zostávajúce dni do dátumu fakturácie ({{startDate}} až {{endDate}}).",
+   "s": "Dnes platíte len za vybrané množstvo {{storageUnit}} na zostávajúce dni do dátumu fakturácie ({{startDate}} až {{endDate}})."
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFile",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'password' in 'password-protected' is lost.",
+   "was": "Súbor <1>{{fileName}}</1> sa nachádza v chránenej miestnosti. Zadajte heslo pre túto miestnosť.",
+   "s": "Súbor <1>{{fileName}}</1> sa nachádza v miestnosti chránenej heslom. Zadajte heslo k tejto miestnosti"
+  },
+  {
+   "id": "Common:PaymentMethodDesc",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Platí plán' reads as 'the plan is valid'; the meaning 'is used to pay for' is lost.",
+   "was": "Platí plán a doplnenia peňaženky.",
+   "s": "Používa sa na platby za plán a doplnenia peňaženky."
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedBanner",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'postupujte podľa tohto odkazu' is a calque of 'follow this link' and means to act according to the link.",
+   "was": "<1>Platobná metóda odpojená.</1> Ak chcete nejakú pridať, postupujte podľa tohto odkazu. <2>Pridať platobnú metódu</2>",
+   "s": "<1>Platobná metóda odpojená.</1> Ak chcete nejakú pridať, prejdite na tento odkaz. <2>Pridať platobnú metódu</2>"
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'znížiť úroveň tímu' means lowering the level of the team instead of the number of admins, and the rest of the sentence is broken.",
+   "was": "Chcete znížiť úroveň tímu na <1>{{usersCount}}</1> administrátorov pri súčasnom počte takýchto používateľov v pracovnom priestore - <1>{{currentUsersCount}}</1>.",
+   "s": "Chcete znížiť počet administrátorov na <1>{{usersCount}}</1>, ale v pracovnom priestore ich je aktuálne <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:PortalQuotaLimitWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'je na dosiahnutie' means 'is to be achieved', not that the limit is about to be reached.",
+   "was": "Limit kvóty pracovného priestoru je na dosiahnutie.",
+   "s": "Limit kvóty pracovného priestoru bude čoskoro dosiahnutý."
+  },
+  {
+   "id": "Common:PortalRestriction",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "VPN (sieť) is feminine, but 'zapnuté' is neuter.",
+   "was": "Vaša IP adresa nie je uvedená v zozname povolených IP adries pre prístup do tohto pracovného priestoru. Vypnite VPN, ak je zapnuté, a znovu načítajte stránku alebo na prihlásenie použite inú IP adresu.",
+   "s": "Vaša IP adresa nie je uvedená v zozname povolených IP adries pre prístup do tohto pracovného priestoru. Vypnite VPN, ak je zapnutá, a znovu načítajte stránku alebo na prihlásenie použite inú IP adresu."
+  },
+  {
+   "id": "Common:PreparationPortalDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "With the polite plural 'budete' the participle is 'presmerovaní', as in the other strings.",
+   "was": "Po dokončení procesu obnovenia budete automaticky presmerovaný do pracovného priestoru.",
+   "s": "Po dokončení procesu obnovenia budete automaticky presmerovaní do pracovného priestoru."
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'váš pracovného priestoru' mixes the nominative and the genitive.",
+   "was": "Šifrovanie prebieha úplne vo vašom prehliadači, takže súbory môžu čítať iba ľudia, ktorých pozvete. Spoliehate sa na kód, ktorý poskytuje váš pracovného priestoru — keď reláciu nepoužívate, uzamknite ju.",
+   "s": "Šifrovanie prebieha úplne vo vašom prehliadači, takže súbory môžu čítať iba ľudia, ktorých pozvete. Spoliehate sa na kód, ktorý poskytuje váš pracovný priestor — keď reláciu nepoužívate, uzamknite ju."
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Most strings say 'end-to-end šifrovanie', not 'koncové šifrovanie'.",
+   "was": "Koncové šifrovanie na strane klienta",
+   "s": "End-to-end šifrovanie na strane klienta"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Most strings say 'end-to-end šifrovanie', not 'koncovo šifrované'.",
+   "was": "Súbory v tejto miestnosti sú koncovo šifrované",
+   "s": "Súbory v tejto miestnosti sú chránené end-to-end šifrovaním"
+  },
+  {
+   "id": "Common:PrivateRoomsSectionNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Most strings say 'end-to-end šifrovanie', not 'koncovo šifrované'.",
+   "was": "Súbory sú tu koncovo šifrované: prečítať si ich môžu iba členovia miestnosti.",
+   "s": "Súbory sú tu chránené end-to-end šifrovaním: čítať ich môžu iba členovia miestnosti."
+  },
+  {
+   "id": "Common:ProtectedFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same download dialog calls these files 'chránené súbory'.",
+   "was": "Zabezpečené súbory",
+   "s": "Chránené súbory"
+  },
+  {
+   "id": "Common:ProvideBrandedExperience",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'značkovanú skúsenosť' is a word-for-word calque that makes no sense in Slovak.",
+   "was": "Poskytujte značkovanú skúsenosť pre vašich konečných používateľov",
+   "s": "Poskytnite svojim koncovým používateľom prostredie s vašou značkou"
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'autorizujte' needs an object and does not tell the user to sign in.",
+   "was": "Táto miestnosť je otvorená v režime <1>{{roomMode}}</1>. Ak máte účet v tomto pracovnom priestore, prosím, autorizujte.",
+   "s": "Táto miestnosť je otvorená v režime <1>{{roomMode}}</1>. Ak máte účet v tomto pracovnom priestore, prihláste sa."
+  },
+  {
+   "id": "Common:ReactivateLink",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Znovuaktivovať' is not an existing verb; it is written as two words.",
+   "was": "Znovuaktivovať odkaz",
+   "s": "Znova aktivovať odkaz"
+  },
+  {
+   "id": "Common:RecipientBasedFilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filling is 'vypĺňanie' in the rest of the interface, not 'vyplňovanie'.",
+   "was": "Vyplňovanie na základe role príjemcu",
+   "s": "Vypĺňanie na základe role príjemcu"
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The name stands before the noun as in English, so the phrase is not connected.",
+   "was": "{{recipientName}} polia príjemcu",
+   "s": "Polia príjemcu {{recipientName}}"
+  },
+  {
+   "id": "Common:ReconnectStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button uses the imperative, while other buttons, such as 'Pripojiť znova', use the infinitive.",
+   "was": "Znova pripojte úložisko",
+   "s": "Znova pripojiť úložisko"
+  },
+  {
+   "id": "Common:RecoveryFileNotSelected",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Recovery error' is reduced to 'an error occurred', and the backup file is 'záložný súbor' elsewhere.",
+   "was": "Vyskytla sa chyba. Nie je vybratý zálohový súbor.",
+   "s": "Chyba obnovenia. Nie je vybratý záložný súbor."
+  },
+  {
+   "id": "Common:RemainingBalanceAfterPurchase",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Balance is translated as 'balíček' (package).",
+   "was": "Zostávajúci balíček po kúpe: {{currency}}",
+   "s": "Zostatok po nákupe: {{currency}}"
+  },
+  {
+   "id": "Common:RemainingPeriod",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Period is translated as 'bodka' (full stop) instead of a time period.",
+   "was": "Zostávajúci bodka",
+   "s": "Zostávajúce obdobie"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The tag name stands before the noun as in English.",
+   "was": "<1>{{tag}}</1> tag odstránený.",
+   "s": "Tag <1>{{tag}}</1> bol odstránený."
+  },
+  {
+   "id": "Common:RequestsProcessedInMonth",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The month name cannot stand uninflected after 'v'; the sibling string says 'V mesiaci {{month}}'.",
+   "was": "Požiadavky spracované v {{month}}",
+   "s": "Požiadavky spracované v mesiaci {{month}}"
+  },
+  {
+   "id": "Common:RequiredField",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A required form field is 'povinné pole'; the sibling message also says 'povinné'.",
+   "was": "Požadované pole",
+   "s": "Povinné pole"
+  },
+  {
+   "id": "Common:ResetAndStartFilling",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'plniť' means filling a container; filling in a form is 'vypĺňať'.",
+   "was": "Resetovať a začať plniť",
+   "s": "Resetovať a začať vypĺňať"
+  },
+  {
+   "id": "Common:ResetKey",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Obnoviť kľúč' means 'restore the key', while the button irreversibly resets it; the block above it says 'Resetovať šifrovací kľúč'.",
+   "was": "Obnoviť kľúč",
+   "s": "Resetovať kľúč"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'akcia nie je zvratená' does not say that the action cannot be undone.",
+   "was": "Ak váš účet nie je súčasťou záložného súboru, stratíte prístup. Uistite sa, že obnovujete správny záložný súbor, pretože táto akcia nie je zvratená.",
+   "s": "Ak váš účet nie je súčasťou záložného súboru, stratíte prístup. Uistite sa, že obnovujete správny záložný súbor, pretože túto akciu nie je možné vrátiť späť."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAcknowledge",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'prekryté' means covered; overwritten data is 'prepísané'.",
+   "was": "Potvrdzujem, že všetky aktuálne údaje budú prekryté.",
+   "s": "Beriem na vedomie, že všetky aktuálne údaje budú prepísané."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmBoldText",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Zamýšľate' means 'you intend'; the warning says that the user is about to do it.",
+   "was": "Zamýšľate obnoviť pracovný priestor zo záložného súboru.",
+   "s": "Chystáte sa obnoviť pracovný priestor zo záložného súboru."
+  },
+  {
+   "id": "Common:Reviewing",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The access level 'reviewing' is translated as 'prehliadanie' (viewing), which is a different permission.",
+   "was": "prehliadanie",
+   "s": "revidovanie"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A history entry reads as the command 'Set the lifetime' instead of a completed action.",
+   "was": "Nastaviť dobu používania <1>{{data}}</1> pre všetky súbory v miestnosti",
+   "s": "Pre všetky súbory v miestnosti bola nastavená doba používania <1>{{data}}</1>"
+  },
+  {
+   "id": "Common:RoomManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "User is 'používateľ' everywhere else, not 'užívateľ'.",
+   "was": "Administrácia a archivácia miestností, pozývanie a správa užívateľov. K miestnosti je možné priradiť niekoľko administrátorov.",
+   "s": "Administrácia a archivácia miestností, pozývanie a správa používateľov. K miestnosti je možné priradiť niekoľko administrátorov."
+  },
+  {
+   "id": "Common:RoomRemoveUser",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Icon changed' instead of 'User removed'.",
+   "was": "Ikonka zmenená",
+   "s": "Používateľ odstránený."
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The room name stands before the noun as in English.",
+   "was": "<bold>{{roomName}}</bold> tagy miestnosti",
+   "s": "Tagy miestnosti <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The phrase follows a user name in the nominative, so 'Ján bola pridelená rola' is ungrammatical.",
+   "was": "bola pridelená rola",
+   "s": "má pridelenú rolu"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'backup of a room', while the option is a room in which the backup is stored.",
+   "was": "Záloha miestnosti",
+   "s": "Miestnosť na zálohy"
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Nepripnuté' means 'not pinned'; the toast reports that rooms were unpinned, 'odopnuté' as in the sibling strings.",
+   "was": "Nepripnuté miestnosti: {{count}}",
+   "s": "Odopnuté miestnosti: {{count}}"
+  },
+  {
+   "id": "Common:SalesDepartmentRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The genitive says that the sales department makes the request, while the user sends it to the department.",
+   "was": "Žiadosť obchodného oddelenia",
+   "s": "Žiadosť na obchodné oddelenie"
+  }
+ ]
+}

@@ -1,0 +1,1056 @@
+{
+ "lang": "zh-CN",
+ "unit": "u05",
+ "at": "2026-12-24T13:47:57.142Z",
+ "hashes": "f6324699dcd66ea488e7497079ef173054d092f4e3e2f0f2066f84268e35e209f400bff449db983a3de6c66cde1afebfadc460dbae569ec275aaa002fb96d6c870c933f53548af447c027cbd256d7c6c3430d77e3c2f4e7685463d59c8a340c199b1921c51fbca59b58262c287d8b9d62bc1ca4330ecd0079e6356428506f189168d7d1473dd8002e028596739fd100b69e28fda33a48d9209c8ad3f8b238dc9b3babc3353490486ed84f5daf6a411daa30ba6ecb16bd722769cbdf96864485fe023f791265c13cf20e33f0ceee0c245f415030316b56cdbe009ab7bca9de540d9ba6cc0178f17606564b0c11ebb5575b602c219e0eca7eb5af00f3b35003b4d4cb71b66f4abfddd2f6470f138762fa6e3407a3b691b2ad43a7600bc8e92e3f889eb45a3eed5de2bbf1fcfedd92b43ea4469620e3eeff783ce92a196e33a6406226601c1c3f848425ab60332d1c6ad4756c01f0bffe2864285cf68504b5658c2a8d095187484b6dc8e5eba839a240371fd0f47d0867f3cc4bf1d6c34df3803825d0684445ccc8eefbb58a040d56cfed4142a5b8d203a92ba05f7a79cac47fd218b1bdd6ee2dc6549998ff5fda87851b0ebd937d986147783f95e0ab145b88ab05881c6d81b53113a06ebff9702d1d5c8e859a2dd45cc8ea434d0720438220f3ac048e23427143a4b2594bbbf00b1c0708c687dd0e52aa81349370db39e8fe5c641ed419b90aad8107462b885b2b05c0d40a99886f8891dec24977c4fc7f2e918fca9bff5e866581b9720212b24dd0f041f6de0cb7f2baaf406c9e49df78bfc79ff51a96ebc74a4ddeaf7c75e292a8dd2c61238e6c94fee808e29343e673b79b0d9102fdb32179de0cc581f964cae8f881bfb0336b53a81ccb642029f586b2b639c294750896631d2936a6871d7523d4638ee20d11f5b7377e2eccc58316bd82e69a1ad92e23576f4db9d4990aed28505fcfa343e847550ca17ea7ba407c24c85cadde2f782c0d1d224266783448a9b12ac07decb1cd88e1c2d13e46bfa88528327cbf296e78375e794a294b861c53fdef3ae94b61fed0a1d710184240de6a06db90bfa5f2cb28f63ff9bd4848d70bfffafe05d4af2eec90d506eb870f3c3e287f4e4c14bd1ee13f66efd39836feafd803ff02562d76a44f93f2c8e26d26e5e6d62486ce2e83219a17bc7c673ff9f9e018f7e5f7553a18a26dab848c5d452cb5456a758a9d632412c820c8c11a863c329f380047245d34894a79e1619f43c06ae74831011d5323527f406291940b47715c97bdc6dff1f31870c867951a201391a6597735df22b8cb1b9b848f29906229db0e6aef75cc2fa288694721c01c076a6c5df9354d04be1e13521519f88eb852acf19b50550de6e0a888ddec206b7cc2aef96870e2be31e29800f914271dadf7ce4e045893bf4272f319a80e03d7dc3e0d8af8f967db3dddd979d6f1ecc49fd948f624c23d404bfa0e40a630ff91cf2a269ce9fc775fa30822a7021937cfae10d11a2f21db0b8d2ee3ed7720cb84510ea24e5f1ced66940949b289a2ec0b0b63cb650d81a3530ddd8d2056ae34b8bf4713fce109492e13438ef4125e1ea62de71121c68eb4f56bd82851c00a73fa9cf2cd44e51d4e6b9bd4b107ebb785d9fc7c97b49925fbf2e7aa5507026f7c287b840bc58c71e73fa1e7d910347064c01aba0b75cf408975c222fdfa8753ef367170f9fabeef5cb05ec50c8e2da0db789a0c79544ba26eae6c9909b6427ad4863daca8d3aa13307b92ea896bce95f2d0d640bd4b6d2d10ebfbcba6844873d5c150e5e140b84150b9db0ab39c05c2e4334e38b570068ca27aa0cb6ae6590433c6657a5f2c8ddbdf972d6c8f5946ec69b9624b325c3d41b14a3fd80d27c982283a90657d9d55ce2114e79bdce5e900d9042d2b158eb318c4087df9891c258eba1b576c49425fe025a79f325c0e53cf72049c155aa2131addab5c9f71f54d2f1c5d035831ebc1ada4785f8921b1eb950e912b7261e8fb5159a799034da838802acafc78343b77850751e69e55112f0f0853d04ae2c125d81e2f2fc52fb08ef7c3ebb93e1c91a1cb467c7cc63d72328060b0214a49a0c5f6c0c5ab5c50de6e7227be760a649a7bce9a8b8ffbb739aadc4936dd9da3efd5fd56715791817bf97761cb5d06378773bc70730edec218375cf3369c08a95bee481327fd9c7d7890e34bc8d7a5e8eb6756f683305f11029c30e3b631a87b345feb0eb10475375a32bb756cbcfe3c6ae8d8d3b38bbc3e20fdcf5e5821ecc093dd1b5075858d2d7aebb7a66bddf85d7599846770d447fc10005148331e71a9de59d0a531b2e913ed8f080f228b9ba72f7b54c52b32572791f2dfc32b43f95a4775e22cf1d6086e21ef538d8878cd7e194afd621caf185aa990f1671ad0ea7b224c5a98b3ec86f9b4562e44377304c0cf896da73f38683798d9d474a9cec183c6caf5ed31ce9415b4cbcc57565f8ba8f4dd2c2946e4ddfe838b06512b0d8125ab220b9a0d058cb7d7ef5541fa08669f290b90d2d6b3322e8cca28395b4fb615fec6619b50a4a4d986efdbd5b9fe1fd93c0b3feb3810585b2697276d1c67d95e971262ea498",
+ "findings": [
+  {
+   "id": "Editor:SelectFilesType",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'选择类型的文件' is a broken phrase (literally 'select type's file'), and the colon is half-width.",
+   "was": "选择类型的文件: {{fileType}}",
+   "s": "选择文件类型：{{fileType}}"
+  },
+  {
+   "id": "EmptyView:CreateFormSpaceDescriptionOption",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'启用' means to enable or activate the workspace, while the text invites the user to start working in it.",
+   "was": "创建表单空间以启用工作区",
+   "s": "创建表单空间，开始使用工作区"
+  },
+  {
+   "id": "EmptyView:CreateRoomDescriotionOption",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'启用' means to enable or activate the workspace, while the text invites the user to start working in it.",
+   "was": "创建房间以启用工作区",
+   "s": "创建房间，开始使用工作区"
+  },
+  {
+   "id": "EmptyView:EmptyViewDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quick actions are '快捷操作' everywhere else, and the phrase reads as 'start using quick operations' instead of 'get started with them'.",
+   "was": "开始使用快速操作：",
+   "s": "通过快捷操作开始使用："
+  },
+  {
+   "id": "EmptyView:MigrationDataDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'{{organizationName}} Workspace' is a separate product name, but '工作区' is the word for the user's own workspace here, so the import source is misnamed.",
+   "was": "将数据从{{organizationName}}的工作区、Google Workspace 或 Nextcloud 迁移到{{productName}}。",
+   "s": "将数据从 {{organizationName}} Workspace、Google Workspace 或 Nextcloud 迁移到{{productName}}。"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order '启用…给其他用户' is copied from English and is ungrammatical in Chinese.",
+   "was": "启用外部链接访问权限给其他用户。",
+   "s": "为其他用户启用外部链接访问权限。"
+  },
+  {
+   "id": "Files:DeletingPermanently",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a progress label, but it reads as the command 'Delete permanently'; sibling statuses use '正在…'.",
+   "was": "永久删除",
+   "s": "正在永久删除"
+  },
+  {
+   "id": "Files:DeletingVersion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a progress label, but it reads as the command 'Delete version'; sibling statuses use '正在…'.",
+   "was": "删除版本",
+   "s": "正在删除版本"
+  },
+  {
+   "id": "Files:EmptyFormFolderProgressDescriptionText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The status and folder are named '进行中'; '处理中' means the system is processing the forms.",
+   "was": "此板块会显示处理中的表单。",
+   "s": "此板块会显示进行中的表单。"
+  },
+  {
+   "id": "Files:EmptyFormFolderProgressHeaderText",
+   "type": "style",
+   "sev": "minor",
+   "d": "'空空如也哦' is a playful chat tone that does not fit a neutral business interface.",
+   "was": "这里还空空如也哦",
+   "s": "此处暂无内容"
+  },
+  {
+   "id": "Files:EmptyFormSubFolderProgressDescriptionText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The status and folder are named '进行中'; '处理中' means the system is processing the forms.",
+   "was": "您可以在此处看到处理中的表单，即用户已开始填写但尚未完成的表单。",
+   "s": "您可以在此处看到进行中的表单，即用户已开始填写但尚未完成的表单。"
+  },
+  {
+   "id": "Files:ExportingIndex",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a progress label, but it reads as the command 'Export index'; sibling statuses use '正在…'.",
+   "was": "导出索引",
+   "s": "正在导出索引"
+  },
+  {
+   "id": "Files:FileDownloadingIsRestricted",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'在此房间内的下载文件受到限制' is broken and reads as 'the downloaded files in this room are restricted'.",
+   "was": "在此房间内的下载文件受到限制。",
+   "s": "此房间限制下载文件。"
+  },
+  {
+   "id": "Files:FinalizeVersion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The menu command 'Finalize version' is translated as the noun 'final version', so the action is lost.",
+   "was": "最终版本",
+   "s": "确定最终版本"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is called '工作区' in the interface, not '门户'.",
+   "was": "为知识库准备文件需要付费，与门户上的其他 AI 功能相同。",
+   "s": "为知识库准备文件需要付费，与工作区中的其他 AI 功能相同。"
+  },
+  {
+   "id": "Files:LastActivity",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'近期活动' means 'recent activities', while the column shows the time of the last activity.",
+   "was": "近期活动",
+   "s": "上次活动"
+  },
+  {
+   "id": "Files:LifetimeDialogDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The warning that some files already exceed the lifetime is lost, and '建议有效期' reads as a recommended lifetime rather than the one being set.",
+   "was": "文件有效期的倒计时从文件创建日期开始。在此房间中，超过建议有效期的文件会在您启用此设置后删除。",
+   "s": "文件有效期的倒计时从文件创建日期开始。此房间中的部分文件已超过拟设的有效期，启用此设置后将被删除。"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a progress label, but it reads as the command 'Mark as read'; sibling statuses use '正在…'.",
+   "was": "标记为已读",
+   "s": "正在标记为已读"
+  },
+  {
+   "id": "Files:NewInFolder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'新建' is the verb 'create', while the panel lists new files in the folder.",
+   "was": "文件夹中新建",
+   "s": "文件夹中的新内容"
+  },
+  {
+   "id": "Files:NewInRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'新建' is the verb 'create', while the panel lists new files in the room.",
+   "was": "房间中新建",
+   "s": "房间中的新内容"
+  },
+  {
+   "id": "Files:NewInRooms",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'新建' is the verb 'create', while the panel lists new files in the rooms.",
+   "was": "多个房间中新建",
+   "s": "各房间中的新内容"
+  },
+  {
+   "id": "Files:NoAccessSectionTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The particle '的' before '权限' is missing, which leaves the sentence ungrammatical.",
+   "was": "抱歉，您没有访问此部分权限",
+   "s": "抱歉，您没有访问此部分的权限"
+  },
+  {
+   "id": "Files:PersonalFolderErasureWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'在 30 天内删除' means deletion at any time within 30 days, while the files are deleted after 30 days.",
+   "was": "您的用户类型已更改为访客。个人文件将在 30 天内删除。",
+   "s": "您的用户类型已更改为访客。个人文件将在 30 天后删除。"
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The toast confirms a completed action, but without '已' it reads as the command 'Remove from Recent'.",
+   "was": "从“最近”移除",
+   "s": "已从“最近”中移除"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'空格' is a space character, while the text means gaps in the numbering, and '使用偏移量填补' is meaningless to a user.",
+   "was": "重新排序操作将移除索引中的空格。文件将按顺序重新编制索引，并使用偏移量填补缺失的索引。",
+   "s": "重新排序操作将消除索引中的空缺。文件将按顺序重新编制索引，并依次移位以填补缺失的索引。"
+  },
+  {
+   "id": "Files:SyncWithDatabaseSuccess",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "Characters are missing ('所有单后台' instead of '所有表单将在后台'), so the message cannot be understood.",
+   "was": "所有单后台与外部数据库同步",
+   "s": "所有表单将在后台与外部数据库同步"
+  },
+  {
+   "id": "Files:TemplateRoomCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text is a noun phrase ('the room created with the template') instead of a message that the room has been created.",
+   "was": "使用模板<1>«{{title}}»</1>创建的房间。",
+   "s": "已基于模板<1>«{{title}}»</1>创建房间。"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a number, and the measure word '个' between it and the noun is missing.",
+   "was": "复制{{element}}元素",
+   "s": "复制{{element}}个元素"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a number, and the measure word '个' between it and the noun is missing.",
+   "was": "移动{{element}}元素",
+   "s": "移动{{element}}个元素"
+  },
+  {
+   "id": "FilesTour:TourAiAssistant",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence makes the AI supply the details, while the user is asked to add the details the AI needs.",
+   "was": "直接在 {{sectionName}} 中开始 AI 对话。让它查找或整理文件、总结文档或起草文本，并补充任务所需的任何细节。",
+   "s": "直接在 {{sectionName}} 中开始 AI 对话。让它查找或整理文件、总结文档或起草文本，并向它提供完成任务所需的详细信息。"
+  },
+  {
+   "id": "FilesTour:TourAiAssistantTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "你的 AI 助手",
+   "s": "您的 AI 助手"
+  },
+  {
+   "id": "FilesTour:TourCreateFirst",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "创建文档或上传你自己的文件。你添加的所有内容都会出现在 {{sectionName}} 中，可随时整理、编辑和共享。",
+   "s": "创建文档或上传您自己的文件。您添加的所有内容都会出现在 {{sectionName}} 中，可随时整理、编辑和共享。"
+  },
+  {
+   "id": "FilesTour:TourDemoPreview",
+   "type": "style",
+   "sev": "minor",
+   "d": "The informal '你' is used instead of '您', and a section is spelled '板块', not '版块', everywhere else.",
+   "was": "本导览使用示例文件来展示该版块的工作方式。这些示例与你自己的文件相互独立。",
+   "s": "本导览使用示例文件来展示该板块的工作方式。这些示例与您自己的文件相互独立。"
+  },
+  {
+   "id": "FilesTour:TourFilesOverview",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "“文件”是你创建、上传和整理文档的地方。打开文件即可在浏览器中处理，或在他人需要访问时共享它。",
+   "s": "“文件”是您创建、上传和整理文档的地方。打开文件即可在浏览器中处理，或在他人需要访问时共享它。"
+  },
+  {
+   "id": "FilesTour:TourFilesOverviewTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "你的日常文件",
+   "s": "您的日常文件"
+  },
+  {
+   "id": "FilesTour:TourPlacesRecent",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "{{sectionName}} — 你最近处理过的内容。",
+   "s": "{{sectionName}} — 您最近处理过的内容。"
+  },
+  {
+   "id": "FilesTour:TourPlacesShared",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "{{sectionName}} — 他人与你共享的文件和文件夹。",
+   "s": "{{sectionName}} — 他人与您共享的文件和文件夹。"
+  },
+  {
+   "id": "FilesTour:TourSharedAccess",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "{{sharedBy}} 显示共享该项目的人，{{accessLevel}} 显示你的权限。如果需要更多访问权限，请联系共享者。",
+   "s": "{{sharedBy}} 显示共享该项目的人，{{accessLevel}} 显示您的权限。如果需要更多访问权限，请联系共享者。"
+  },
+  {
+   "id": "FilesTour:TourSharedAccessTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "谁共享的，以及你能做什么",
+   "s": "谁共享的，以及您能做什么"
+  },
+  {
+   "id": "FilesTour:TourSharedEmpty",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "目前还没有人与你共享任何内容。一旦有人向你开放访问权限，文件和文件夹就会出现在这里。",
+   "s": "目前还没有人与您共享任何内容。一旦有人向您开放访问权限，文件和文件夹就会出现在这里。"
+  },
+  {
+   "id": "FilesTour:TourSharedEmptyTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "你的列表暂时是空的",
+   "s": "您的列表暂时是空的"
+  },
+  {
+   "id": "FilesTour:TourSharedList",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "他人与你共享的文件和文件夹会出现在 {{sectionName}} 中。打开文件即可在浏览器中处理——原文件保留在原处，因此所有人处理的都是同一个共享文件。",
+   "s": "他人与您共享的文件和文件夹会出现在 {{sectionName}} 中。打开文件即可在浏览器中处理——原文件保留在原处，因此所有人处理的都是同一个共享文件。"
+  },
+  {
+   "id": "FilesTour:TourSharedListTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "与你共享",
+   "s": "与您共享"
+  },
+  {
+   "id": "FillPDFDialog:FillPDFDialogTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'填写为' is an unfinished phrase meaning 'fill in the value as', while the dialog asks how the form should be filled in.",
+   "was": "填写为",
+   "s": "选择填写方式"
+  },
+  {
+   "id": "FormsTour:FormsBlank",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "这是供人们填写的 PDF 表单。上传你已有的表单，或无需离开工作区即可从模板库中选择模板。",
+   "s": "这是供人们填写的 PDF 表单。上传您已有的表单，或无需离开工作区即可从模板库中选择模板。"
+  },
+  {
+   "id": "FormsTour:FormsComplete",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called '回复' in the interface, not '答复'.",
+   "was": "已提交的副本会进入 {{complete}} 并保存在那里，每人一份。开启结果收集后，每一份答复还会成为电子表格中的一行——每个字段一列，可直接排序或制作图表。",
+   "s": "已提交的副本会进入 {{complete}} 并保存在那里，每人一份。开启结果收集后，每一份回复还会成为电子表格中的一行——每个字段一列，可直接排序或制作图表。"
+  },
+  {
+   "id": "FormsTour:FormsCompleteTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called '回复' in the interface, and '收齐' claims that every response has already come in.",
+   "was": "答复已收齐",
+   "s": "回复集中收集"
+  },
+  {
+   "id": "FormsTour:FormsCreateFirstTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "现在做一个属于你的",
+   "s": "现在创建属于您自己的空间"
+  },
+  {
+   "id": "FormsTour:FormsDemoPreview",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "本导览使用一个示例表单空间来展示表单，以及草稿和已提交副本的去向。此示例与你自己的空间相互独立。",
+   "s": "本导览使用一个示例表单空间来展示表单，以及草稿和已提交副本的去向。此示例与您自己的空间相互独立。"
+  },
+  {
+   "id": "FormsTour:FormsEmpty",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "本导览中的空间只是示例。当有人邀请你加入某个空间时，它会出现在此列表中。打开它即可找到你可以填写的表单。",
+   "s": "本导览中的空间只是示例。当有人邀请您加入某个空间时，它会出现在此列表中。打开它即可找到您可以填写的表单。"
+  },
+  {
+   "id": "FormsTour:FormsEmptyTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "你的列表暂时是空的",
+   "s": "您的列表暂时是空的"
+  },
+  {
+   "id": "FormsTour:FormsFillYourself",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "要自己填写表单？表单启动后，选择“填写”或打开表单，填写你自己的副本。在你提交之前，草稿会保留在 {{inProgress}} 中。",
+   "s": "要自己填写表单？表单启动后，选择“填写”或打开表单，填写您自己的副本。在您提交之前，草稿会保留在 {{inProgress}} 中。"
+  },
+  {
+   "id": "FormsTour:FormsItemMember",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "每一行都是你可以访问的表单空间。打开它即可找到要填写的表单，以及你自己的草稿或已提交的副本。",
+   "s": "每一行都是您可以访问的表单空间。打开它即可找到要填写的表单，以及您自己的草稿或已提交的副本。"
+  },
+  {
+   "id": "FormsTour:FormsOverview",
+   "type": "style",
+   "sev": "minor",
+   "d": "The informal '你' is used instead of '您', and form responses are called '回复', not '答复'.",
+   "was": "在“表单”中，你可以准备表单、共享以供填写并收集填写完成的副本。每个表单空间都会将表单及其答复保存在一起。",
+   "s": "在“表单”中，您可以准备表单、共享以供填写并收集填写完成的副本。每个表单空间都会将表单及其回复保存在一起。"
+  },
+  {
+   "id": "FormsTour:FormsPlacesTemplates",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "{{templates}} — 你保存的表单空间模板。",
+   "s": "{{templates}} — 您保存的表单空间模板。"
+  },
+  {
+   "id": "FormsTour:FormsSpace",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; the tour uses the informal '你'.",
+   "was": "表单空间将你的 PDF 表单、填写表单的人以及每一份已提交的副本汇集在一起。我们来看看示例空间的内部。",
+   "s": "表单空间将您的 PDF 表单、填写表单的人以及每一份已提交的副本汇集在一起。我们来看看示例空间的内部。"
+  },
+  {
+   "id": "FormsTour:FormsSpaceTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called '回复' in the interface, not '答复'.",
+   "was": "表单与答复，集于一处",
+   "s": "表单与回复，集于一处"
+  },
+  {
+   "id": "GroupingRooms:AddToGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A room group is '组' in this dialog ('组名称', '房间组'); '群组' is a group of users.",
+   "was": "添加到群组",
+   "s": "添加到组"
+  },
+  {
+   "id": "GroupingRooms:CreateAGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A room group is '组' in this dialog ('创建新组', '房间组'); '群组' is a group of users.",
+   "was": "创建群组",
+   "s": "创建组"
+  },
+  {
+   "id": "GroupingRooms:DeleteGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A room group is '组' in this dialog ('移除组', '房间组'); '群组' is a group of users.",
+   "was": "删除群组",
+   "s": "删除组"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroupsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A room group is '组' in this dialog, not '群组' (a group of users), and '保存但隐藏' is clumsy for groups that are kept but hidden.",
+   "was": "群组将被保存但隐藏。请在“个人资料”>“文件管理”中重新启用。",
+   "s": "组将会保留，但会被隐藏。请在“个人资料”>“文件管理”中重新启用。"
+  },
+  {
+   "id": "GroupingRooms:GroupHasBeenDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A room group is '组' in this dialog ('组名称', '房间组'); '群组' is a group of users.",
+   "was": "群组已被删除",
+   "s": "该组已被删除"
+  },
+  {
+   "id": "GroupingRooms:GroupIsEmpty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A room group is '组' in this dialog ('组名称', '房间组'); '群组' is a group of users.",
+   "was": "群组为空",
+   "s": "该组为空"
+  },
+  {
+   "id": "GroupingRooms:ManageGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A room group is '组' in this dialog ('组名称', '房间组'); '群组' is a group of users.",
+   "was": "管理群组",
+   "s": "管理组"
+  },
+  {
+   "id": "GroupingRooms:RemoveFromGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A room group is '组' in this dialog ('组名称', '房间组'); '群组' is a group of users.",
+   "was": "从群组移除",
+   "s": "从组中移除"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFormFromFile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'将文件创建为表单模板' is a wrong verb pattern: one creates a template from a file, not a file into a template.",
+   "was": "将文件创建为表单模板",
+   "s": "从文件创建表单模板"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionDown",
+   "type": "style",
+   "sev": "minor",
+   "d": "The verb '选定' is used as a noun, which is a calque of 'selection'.",
+   "was": "向下扩展选定",
+   "s": "向下扩展选择范围"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionLeft",
+   "type": "style",
+   "sev": "minor",
+   "d": "The verb '选定' is used as a noun, which is a calque of 'selection'.",
+   "was": "向左扩展选定",
+   "s": "向左扩展选择范围"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionRight",
+   "type": "style",
+   "sev": "minor",
+   "d": "The verb '选定' is used as a noun, which is a calque of 'selection'.",
+   "was": "向右扩展选定",
+   "s": "向右扩展选择范围"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionUp",
+   "type": "style",
+   "sev": "minor",
+   "d": "The verb '选定' is used as a noun, which is a calque of 'selection'.",
+   "was": "向上扩展选定",
+   "s": "向上扩展选择范围"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveDown",
+   "type": "style",
+   "sev": "minor",
+   "d": "The verb '选定' is used as a noun, which is a calque of 'selection'.",
+   "was": "向下移动而不改变选定",
+   "s": "向下移动而不改变所选内容"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveLeft",
+   "type": "style",
+   "sev": "minor",
+   "d": "The verb '选定' is used as a noun, which is a calque of 'selection'.",
+   "was": "向左移动而不改变选定",
+   "s": "向左移动而不改变所选内容"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveRight",
+   "type": "style",
+   "sev": "minor",
+   "d": "The verb '选定' is used as a noun, which is a calque of 'selection'.",
+   "was": "向右移动而不改变选定",
+   "s": "向右移动而不改变所选内容"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveUp",
+   "type": "style",
+   "sev": "minor",
+   "d": "The verb '选定' is used as a noun, which is a calque of 'selection'.",
+   "was": "向上移动而不改变选定",
+   "s": "向上移动而不改变所选内容"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysRedoLastUndoneAction",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "An action in software is '操作' (as in '关闭/撤销操作' in the same panel); '行动' is a real-world act.",
+   "was": "重做上次撤销的行动",
+   "s": "重做上次撤销的操作"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUndoLastAction",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "An action in software is '操作' (as in '关闭/撤销操作' in the same panel); '行动' is a real-world act.",
+   "was": "撤销上次的行动",
+   "s": "撤销上次的操作"
+  },
+  {
+   "id": "InfoPanel:FeedLinkWasDeleted",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The error says the link no longer exists, but '已删除链接' reads as a confirmation that the user has just deleted it.",
+   "was": "已删除链接",
+   "s": "链接已被删除"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name 'Complete' is left in English, while the interface calls it '完成'.",
+   "was": "表单回复将自动保存在 Complete 文件夹中，格式为电子表格。",
+   "s": "表单回复将以电子表格的形式自动保存在“完成”文件夹中。"
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The folder is named '完成'; without quotes '已完成文件夹' reads as 'a completed folder'.",
+   "was": "前往已完成文件夹",
+   "s": "前往“完成”文件夹"
+  },
+  {
+   "id": "InviteDialog:InviteMembersManuallyDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'亲自' means that the inviter does it in person, while the text means inviting members individually.",
+   "was": "通过电子邮件亲自邀请新成员加入工作区",
+   "s": "通过电子邮件逐个邀请新成员加入工作区"
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'从未列在' is read as 'never listed', the last sentence loses that the domains are the allowed ones given together with their protocol, and the list is called '允许列表' elsewhere.",
+   "was": "该设置是一种安全措施，可用于防范内容注入攻击。CSP 描述了安全的资源下载源。从未列在\"白名单\"中的资源下载将被阻止。指定域和与之配合的协议。",
+   "s": "该设置是一种安全措施，可用于防范内容注入攻击。CSP 描述了安全的资源下载源。系统将阻止从“允许列表”以外的来源下载资源。请指定允许使用的域名（连同协议）。"
+  },
+  {
+   "id": "JavascriptSdk:CSPInfoBarDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'以确保正确设置工作' is a word-for-word calque that does not make sense in Chinese.",
+   "was": "请为您的工作区启用 HTTPS 协议，以确保正确设置工作。",
+   "s": "请为您的工作区启用 HTTPS 协议，以确保设置正常生效。"
+  },
+  {
+   "id": "JavascriptSdk:CSPInputPlaceholder",
+   "type": "style",
+   "sev": "minor",
+   "d": "'同类格式的链接 URL' is clumsy and redundant, and there is a stray space after the full-width colon.",
+   "was": "输入同类格式的链接 URL： https://example.com",
+   "s": "输入如下格式的 URL：https://example.com"
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Without quotes the label reads as 'cancel the button text' instead of the text of the Cancel button.",
+   "was": "取消按钮文字",
+   "s": "“取消”按钮文字"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleEditor",
+   "type": "style",
+   "sev": "minor",
+   "d": "'试用编辑器嵌入' copies the English noun stack; Chinese needs '嵌入式' before the noun.",
+   "was": "试用编辑器嵌入",
+   "s": "试用嵌入式编辑器"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleFileSelector",
+   "type": "style",
+   "sev": "minor",
+   "d": "'试用文件选择器嵌入' copies the English noun stack; Chinese needs '嵌入式' before the noun.",
+   "was": "试用文件选择器嵌入",
+   "s": "试用嵌入式文件选择器"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleMediaViewer",
+   "type": "style",
+   "sev": "minor",
+   "d": "'试用媒体查看器嵌入' copies the English noun stack; Chinese needs '嵌入式' before the noun.",
+   "was": "试用媒体查看器嵌入",
+   "s": "试用嵌入式媒体查看器"
+  },
+  {
+   "id": "JavascriptSdk:CreateSamplePortal",
+   "type": "style",
+   "sev": "minor",
+   "d": "'试用工作区嵌入' copies the English noun stack; Chinese needs '嵌入式' before the noun.",
+   "was": "试用工作区嵌入",
+   "s": "试用嵌入式工作区"
+  },
+  {
+   "id": "JavascriptSdk:CreateSamplePublicRoom",
+   "type": "style",
+   "sev": "minor",
+   "d": "'试用公共房间嵌入' copies the English noun stack; Chinese needs '嵌入式' before the noun.",
+   "was": "试用公共房间嵌入",
+   "s": "试用嵌入式公共房间"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleRoomSelector",
+   "type": "style",
+   "sev": "minor",
+   "d": "'试用房间选择器嵌入' copies the English noun stack; Chinese needs '嵌入式' before the noun.",
+   "was": "试用房间选择器嵌入",
+   "s": "试用嵌入式房间选择器"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleUploader",
+   "type": "style",
+   "sev": "minor",
+   "d": "'试用上传器嵌入' copies the English noun stack; Chinese needs '嵌入式' before the noun.",
+   "was": "试用上传器嵌入",
+   "s": "试用嵌入式上传器"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleViewer",
+   "type": "style",
+   "sev": "minor",
+   "d": "'试用查看器嵌入' copies the English noun stack; Chinese needs '嵌入式' before the noun.",
+   "was": "试用查看器嵌入",
+   "s": "试用嵌入式查看器"
+  },
+  {
+   "id": "JavascriptSdk:EmbedCodeSuccessfullyCopied",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The success message is replaced by the text of another key ('Get code to insert'), so the user is not told that the code was copied.",
+   "was": "获取要插入的代码",
+   "s": "嵌入代码已成功复制到剪贴板"
+  },
+  {
+   "id": "JavascriptSdk:EnterCount",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'计数' is the act of counting; the field takes a number of items.",
+   "was": "输入计数",
+   "s": "输入数量"
+  },
+  {
+   "id": "JavascriptSdk:EventLog",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The log lists SDK events, which are '事件' in the interface; '活动' means activity.",
+   "was": "活动日志",
+   "s": "事件日志"
+  },
+  {
+   "id": "JavascriptSdk:FileSelectorDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'允许列表' is an allow list, while the text means any file from the list of available files.",
+   "was": "嵌入文件选择器，让用户能够访问允许列表中的文件。",
+   "s": "嵌入文件选择器，让用户能够访问可用文件列表中的任意文件。"
+  },
+  {
+   "id": "JavascriptSdk:FrameId",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'帧' is a video or animation frame; the embedded frame is '框架' in the neighbouring SDK strings.",
+   "was": "帧 ID",
+   "s": "框架 ID"
+  },
+  {
+   "id": "JavascriptSdk:LimitByTime",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'受时间段限制' says that something is subject to a limit, while this is the name of a link setting that is also inserted into '受 … 保护'.",
+   "was": "受时间段限制",
+   "s": "时间段限制"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'不能超过此限制才能上传' joins two contradictory patterns and is ungrammatical.",
+   "was": "文件大小不能超过此限制才能上传。",
+   "s": "大于此大小的文件将无法上传。"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFilesSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence says that the size must not exceed the limit and that files cannot be uploaded at all; the condition is lost.",
+   "was": "文件大小不能超过此限制，无法上传。",
+   "s": "大于此大小的文件将无法上传。"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says to create the element from the config, while the element must be created with the id taken from the config.",
+   "was": "从配置中创建具有 id 的 HTML 元素，并将其插入文档正文中以放置 SDK 框架：",
+   "s": "使用配置中的 id 创建 HTML 元素，并将其插入文档正文中以放置 SDK 框架："
+  },
+  {
+   "id": "JavascriptSdk:NoEventsYet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "These are SDK events, '事件' in the interface; '活动' means activity.",
+   "was": "暂无活动。",
+   "s": "暂无事件。"
+  },
+  {
+   "id": "JavascriptSdk:Page",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'页数' is the total number of pages, while the field takes the number of the page to display.",
+   "was": "显示页面（页数）",
+   "s": "显示页面（页码）"
+  },
+  {
+   "id": "JavascriptSdk:RoomSelectorDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'允许列表' is an allow list, while the text means any room from the list of available rooms.",
+   "was": "嵌入房间选择器，让用户能够访问允许列表中的房间。",
+   "s": "嵌入房间选择器，让用户能够访问可用房间列表中的任意房间。"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Without quotes the label reads as the instruction 'choose the button text' instead of the text of the Select button.",
+   "was": "选择按钮文本",
+   "s": "“选择”按钮文字"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'选择到工作区' is meaningless in Chinese; the sample button opens a selector of items from the workspace.",
+   "was": "选择到工作区",
+   "s": "从工作区选择"
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'选项卡插件' means 'plugins for tabs', while the checkbox controls the Plugins tab of the editor.",
+   "was": "选项卡插件",
+   "s": "“插件”选项卡"
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a stray space after '服务器' in the middle of a Chinese phrase.",
+   "was": "如果当前用户无权从 LDAP 服务器 读取，请启用此选项，并输入具有读取权限的其他用户的凭据。",
+   "s": "如果当前用户无权从 LDAP 服务器读取，请启用此选项，并输入具有读取权限的其他用户的凭据。"
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "source_error",
+   "sev": "major",
+   "d": "Like the English, it says syncing pulls in all the workspace data, while it brings user data from the LDAP server.",
+   "was": "同步会拉取您工作区的所有数据，并在设置发生更改时保持更新——只要有新的用户数据需要导入，随时运行同步即可。",
+   "s": "同步会从您的 LDAP 服务器拉取用户数据，并在工作区中保持更新——只要有新的用户数据需要导入，随时运行同步即可。"
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "It follows the older English text, contains the clumsy '将以以下方式形成', and says the email does not exist instead of that no valid email results.",
+   "was": "请记住：工作区用户电子邮件将从“邮件属性”设置中获取。如果缺少，则将以以下方式形成：“登录属性 + @ + LDAP 域”。如果不存在这样的电子邮件，用户将不会收到任何工作区通知。",
+   "s": "注意：用户的电子邮件取自“邮件属性”设置。如果缺少该属性，则按“登录属性 + @ + LDAP 域”生成。如果两种方式都无法得到有效的电子邮件地址，用户将不会收到通知。"
+  },
+  {
+   "id": "Ldap:LdapGroupFilterTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order '搜索 LDAP 过滤器' reads as 'search for the LDAP filter'; the term is the LDAP search filter.",
+   "was": "使用搜索 LDAP 过滤器选择要导入的组。请注意，只会添加来自这些组的用户。",
+   "s": "使用 LDAP 搜索过滤器选择要导入的组。请注意，只会添加来自这些组的用户。"
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The field expects the login of a user, not a 'login user', and there is a stray space after '服务器'.",
+   "was": "请指定具有 LDAP 服务器 读取访问权限的登录用户。",
+   "s": "请指定具有 LDAP 服务器读取权限的用户的登录名。"
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "source_error",
+   "sev": "major",
+   "d": "Like the English, this subtitle of the LDAP item describes branding and says nothing about LDAP.",
+   "was": "使用此选项为您的用户提供品牌体验。这些设置将对您的所有工作区有效。",
+   "s": "连接您的 LDAP 服务器以导入用户和群组，并让用户使用其 LDAP 凭据登录。"
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "source_error",
+   "sev": "major",
+   "d": "Like the English, this subtitle of the 'Sync LDAP data' item describes company information instead of synchronization.",
+   "was": "指定您的公司信息，添加外部资源链接以及在线办公界面中显示的电子邮件地址。",
+   "s": "手动将用户和群组与您的 LDAP 服务器同步，或设置自动同步。"
+  },
+  {
+   "id": "Ldap:LdapPasswordTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a stray space after '服务器', and the chain of '的' makes the sentence hard to read.",
+   "was": "输入具有从 LDAP 服务器 读取数据的访问权限的用户的密码。",
+   "s": "输入有权从 LDAP 服务器读取数据的用户的密码。"
+  },
+  {
+   "id": "Ldap:LdapPortNumberTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a stray space after '服务器' in the middle of a Chinese phrase.",
+   "was": "输入您的 LDAP 服务器 的端口号。",
+   "s": "输入您的 LDAP 服务器的端口号。"
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings page is named '存储空间管理', not '存储管理'.",
+   "was": "要使用此属性，请在<0>存储管理设置</0>中开启用户配额",
+   "s": "要使用此属性，请在<0>存储空间管理设置</0>中开启用户配额"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Distinguished name is '可分辨名称' in the Group DN tooltip and in standard LDAP terminology, not '专有名称'.",
+   "was": "输入包含要添加的用户的目录的专有名称。",
+   "s": "输入包含要添加的用户的目录的可分辨名称。"
+  },
+  {
+   "id": "Ldap:LdapUserFilterTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order '搜索 LDAP 过滤器' reads as 'search for the LDAP filter'; the term is the LDAP search filter.",
+   "was": "使用搜索 LDAP 过滤器选择必须导入的用户。",
+   "s": "使用 LDAP 搜索过滤器选择必须导入的用户。"
+  },
+  {
+   "id": "Login:LDAPUsernamePlaceholder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The domain is glued to '用户名' without any relation, so the placeholder reads as 'usernameexample.com'.",
+   "was": "用户名{{ldap_domain}}",
+   "s": "{{ldap_domain}} 的用户名"
+  },
+  {
+   "id": "Login:MessageSendPasswordRecoveryInstructionsOnEmail",
+   "type": "style",
+   "sev": "minor",
+   "d": "'指示将发送至其中' is a calque: '指示' is an order, and '其中' does not fit an email address.",
+   "was": "请输入用于注册的邮箱。密码恢复指示将发送至其中。",
+   "s": "请输入用于注册的邮箱。密码恢复说明将发送至该邮箱。"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The button name is not quoted, so '点击发送请求' runs together as one phrase.",
+   "was": "如需注册，请输入您的邮箱并点击发送请求。我们会将激活链接发送到指定地址。",
+   "s": "如需注册，请输入您的邮箱并点击“发送请求”。我们会将激活链接发送到指定地址。"
+  },
+  {
+   "id": "Login:RegisterTextBodyBeforeDomainsList",
+   "type": "style",
+   "sev": "minor",
+   "d": "'在以下位置' (at the following location) is a calque; a list of email domains follows.",
+   "was": "在以下位置拥有邮箱账户的用户可注册：",
+   "s": "拥有以下域名邮箱账户的用户可注册："
+  },
+  {
+   "id": "Login:UserIsAlreadyRegistered",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'另一封电子邮件' is another email message, while the user must continue with another email address.",
+   "was": "用户 <1>{{email}}</1>已在此工作区中注册，请输入您的密码或返回继续使用另一封电子邮件。",
+   "s": "用户 <1>{{email}}</1> 已在此工作区中注册，请输入您的密码，或返回并使用其他邮箱继续。"
+  },
+  {
+   "id": "MainBar:RequestActivation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'请求再次激活' asks to be activated a second time, while the link sends the email again, also on the workspace deactivation and deletion pages.",
+   "was": "请求再次激活",
+   "s": "再次请求发送邮件"
+  },
+  {
+   "id": "MainBar:StorageQuotaHeader",
+   "type": "style",
+   "sev": "minor",
+   "d": "'存储空间数量' (number of storage spaces) is wrong usage; storage space has a size, not a count.",
+   "was": "存储空间数量即将超出限制：{{currentValue}}/{{maxValue}}",
+   "s": "存储空间即将超出限制：{{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:TenantCustomQuotaDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence sends the user to the settings to delete files, while only the quota is changed there.",
+   "was": "您可以在<1>存储空间管理设置</1>中删除不必要的文件，或更改配额。",
+   "s": "您可以删除不必要的文件，或在<1>存储空间管理设置</1>中更改配额。"
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace is called '空间' in one place, which is the word for a form space, and '工作区' in the other.",
+   "was": "您已成功将您的域名连接到您的 IP 地址。要编辑空间地址设置，您需要设置未来的工作区名称",
+   "s": "您已成功将您的域名连接到您的 IP 地址。要编辑工作区地址设置，您需要设置未来的工作区名称"
+  },
+  {
+   "id": "Management:DeleteWarning",
+   "type": "style",
+   "sev": "minor",
+   "d": "'完全访问工作区' is a word-for-word calque that reads as 'to fully access the workspace'.",
+   "was": "最后一个完全访问工作区无法被删除",
+   "s": "无法删除最后一个具有完全访问权限的工作区"
+  },
+  {
+   "id": "Management:DomainNotFound",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is '域名' on this page, and '进行查阅' (consult a reference) is the wrong verb for checking settings.",
+   "was": "未找到域，请在 DNS 设置中进行查阅",
+   "s": "未找到域名，请检查 DNS 设置"
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says that the system will otherwise complete the backup automatically, while it will disable automatic backups and stop the running ones.",
+   "was": "存储加密可能需要一定时间，在此过程中，工作区将不可用。请确保有足够的存储空间，并且所有数据已备份。请提前禁用自动备份功能，并停止所有正在运行的备份。否则，系统将自动完成备份。",
+   "s": "存储加密可能需要一定时间，在此过程中，工作区将不可用。请确保有足够的存储空间，并且所有数据已备份。请提前禁用自动备份功能，并停止所有正在运行的备份。否则，系统将自动执行这些操作。"
+  }
+ ]
+}

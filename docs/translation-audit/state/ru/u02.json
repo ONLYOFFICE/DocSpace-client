@@ -1,0 +1,552 @@
+{
+ "lang": "ru",
+ "unit": "u02",
+ "at": "2026-12-24T13:19:19.427Z",
+ "hashes": "584a2b2e2de1eda39f2298580335161629b8ec15de30995ec5c63f14c8537d40644f55517b997adf4d9d32c8da2b32cc880a26821d17abc86ced4f86e5a3825138e3071a4a600d32add7eeeae0bd0cc3f3ff61614a060133d8f73704e5a840970e7da5e28b13b046dc26cc7f2be34327f8389b81dc076a4b4918a3c319694894dfa4036434ed288066d89bae190339739765f8a3b23b7958e8f5e1d39575d7f07240039c99c627b5a534024a333e1779e743ed100d54829868da442d7a44b91227a39b2c33d5d05ce938ecc33a42aa48473c7a989394ad4a3ef475b8a7a6a88f32c1e3684bb42450bc9630d16aef253c470e122173bc7d9fc9a28ed54dba09d777300f47207c34af14c84ca89cf056cb49fa2462246229047beb99aae47b4d65071d068264f1a9baa4c4bf6faee21db54127471e4fe2771d7f294658a27bfa6a63a32b4b01e4942e866985823f4e333f49ea5ff00dfe27f5870aa941185293296026c2b37ed408944f8d6f3dd4c1c8f1741259085c9aede88be94cdde2d218055db8f40e1136ffe2df4361a6eeaa8852b57bfb23121d34930e783401eb157d9483f2a8ddb472d201afe9fcb7ed09bce97c94ef43747c222dd6e981b97889f25a3ab558d51195959844177a06dfddfdfee7fe437114ce37e2f24ba0ca7823d1d02f896d0d625b9cee125896133f4a725cba1cda1b8c13c1439541cbcd5e8a10cfb352cbe7ded402b8bcffd2e2a6f583f1f0cd91a7b1f000d2065c5c1fc57633940c8aa984637890451410524bf53bafe5259d2f5d8ff3266275358e74ae358a052e57cdbebd1bfedef272b6f82662ce19f51c218f7ca5651537734d649dc4ff1519bef0e4b7015810a6ab51e4266901778c8c872df599978d4d4d26e1feca1556f3397df155f688e0a735a60e029563f7cafa6515fc26b6134daee89dfeafa2ba84a7dc9a064d23ae4fd5a5217ab4c8a86a6f1e55fffd7b56bbe4d15d73ead225f3767e5d84ee6e04bb04c31fb0d8463a8e04a2b188eec1ea2dfe42298bb948eaf10e1153a0a1d3907e25df245308b90732024123b75bcf9e72ceaabcdf0ec74bba7e6f7e852e5e1c1b5aa9f02ec81a4a73172d51768f05c4fcef026e7eb2a66f8efa4694d03e65eb31df296d207e290689a7f8821f0e006810a70254b1ad7ccb3b0acb339064dbaf62627f83eda8c970b619073a92e676872204de8a4c9d8df1bffe2d83ccd5cd168e2f5ca7f75087be723884b590d11d0e67f57bd4239a4e1c640fa47eb1272f394665132ee6b45977798844ca186a03c93525e42d727f91a00ef94f23c2ba9a40b0176ae824c092302bcac8a30fdaa153586ce08665f09ae7d453d235034d9ddaba87887720dc0a12bc27c994696de45580019c052f8528da9d25e634d9699bccdc974572994b9968dbc04631b4728cf15215ee1d6112ba99bc1441e585d7fe9af075c8e95ff321af3596199786753397c1b8f828bbd00b38b23c12ac221954ecb6175e093f8f4d2229be81b2012f1841cc18edd1ad492a452d43451dc002d2b63a144b83dd99c02edca4b80e030166fadfa4ee2ae9b8a23c8459eef7427ee1d198bb7fd7220d0e18bebdf289210018025b5a4dfe9bc21e6330ea8d382a272f8677a522067a97ca2f22ff0d2796033aded14a4fbb21b46243156fd98edde9494b1aa2cc4fbe0cacb23dbe87356f17611e948e3479c8dca1ed981e86c8734e5f42f40257105525f4dfeabbc5484813ce458ce48758dfcc1ca244b78e2d8291cfe624c24f648e0d60f12c33e9006b34853659fa28e209a7369354693a214d0ce14422b1baa9e826a853bb1ae01d123e27d2f7269f11feb3813b4379d99a028465855e4accb197b0f7da587c6181035c395bc12d17c5bb3f6df61e6dcec4493affd16fe2f282bf14c6b0231af61adc6383c46c94e6c1bd915bbb000fd3b5be7fd75e022b2f9d0c27270ba9a8175f485e5845ebcc1cd2d4fc57773c7c1e9e58b963a8e8475444b0928ccb12946f00938ac9c940d8708dacfb11b11840c6170563b38198f5f1de61af21355ea61d93d86e1efdb1e46304dc1af3a8ee41efd56e65626e04db7991ce15a6b4dda99aec7b224b8e2a37c40aeda9df63903f2add29cb79832aa19a23b983fef0027384430ec64ce41fc8e506ad0b10a3d659b38f9cdb5df0ea92e88f03bfe16b5ea830b065cf23b83ddf81fc6c6e6618e433d143dc3bb917032617f2105c8d168532e476cb6c70a44fecbd155200021862252c6b73c0d4605192c7a99e328b38900b258e538c1511057db79074756156c993464218fb9fc547423a3995f08e2816021da9578c8d48f2aff696a7b1f696af1bf696ed2402bad54af8c0da55fc8953c510a76c8563d2778d8907323f8e0957dac15b70d402624882d9619aec4342900f2a36fc2142601c4e3480e85ffc6395e4e1f10d18550ea972c34e665bade2dd34074aa925ac6ff341f5d80706e427ed31aaf6e0326af1bc6f4c3bf59afa3a1df810f3e2a848b6e7856f0913522fc311c66089e02fda08eb35ea75c07eb683ad29957e31d7bcce9b704e3db17c04dfc2eafe6a345e1f07a3dd9187d930a7856975cfed6e8db875e1a0b2967165e31058538120990f1f2e7297eb6fd4643c16fca398dc70b5ed09a7101f7dd0fbe7cbb6620a3c9dfe988833ce022a0acbe7262a6c72306b4415720e0e5e6a1c02c4af0dea2d99cd3efa0b30f08ec311a75517d8ebfd8e1a1ee711f06cd9572833a03826bd6b276d93806527d129512f38e3a96c42869714f9ac384f81b859f882",
+ "findings": [
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ваше заполнение сохранено' is a calque nobody would write, and the advice is to follow the form's progress, not changes in it.",
+   "was": "Ваше заполнение сохранено, следите за изменениями в форме.",
+   "s": "Ваша часть формы сохранена. Следите за ходом заполнения."
+  },
+  {
+   "id": "Common:BadgeMyDraftTitle",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'My' is lost, although the badge marks the current user's own draft.",
+   "was": "Черновик",
+   "s": "Мой черновик"
+  },
+  {
+   "id": "Common:BadgeYourTurnTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "The badge addresses the reader ('your completion'), but the translation speaks of a 'current user' in technical jargon.",
+   "was": "Эта форма требует заполнения текущим пользователем",
+   "s": "Вам нужно заполнить эту форму"
+  },
+  {
+   "id": "Common:BilledByProvider",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'paid via OpenAI', while the row shows the amount the AI provider itself charged.",
+   "was": "Оплачено через {{provider}}",
+   "s": "Начислено провайдером {{provider}}"
+  },
+  {
+   "id": "Common:BilledByProviderGeneric",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'paid via the provider', while the row shows the amount the provider itself charged.",
+   "was": "Оплачено через провайдера",
+   "s": "Начислено провайдером"
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text is shown when the service is disabled, but it says that the service is already enabled on the Services page.",
+   "was": "Встроенный ИИ-сервис, включенный на странице <1>Сервисы</1>",
+   "s": "Встроенный ИИ-сервис (можно включить на странице <1>Сервисы</1>)"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition 'с' requires the instrumental case: 'с более чем N администраторами'.",
+   "was": "Тарифные планы с более чем {{peopleNumber}} администраторов доступны только по запросу.",
+   "s": "Тарифные планы с более чем {{peopleNumber}} администраторами доступны только по запросу."
+  },
+  {
+   "id": "Common:ChangeTheRoomOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other strings about changing an owner say 'Сменить владельца', including the menu item for the same action.",
+   "was": "Изменить владельца комнаты",
+   "s": "Сменить владельца комнаты"
+  },
+  {
+   "id": "Common:ChooseFromList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a button label, and buttons use the infinitive (compare 'Выбрать из рабочего пространства').",
+   "was": "Выберите из списка",
+   "s": "Выбрать из списка"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Country' is translated as 'язык' (language) under the heading 'Выберите страну'.",
+   "was": "Выберите язык для просмотра доступных шаблонов форм",
+   "s": "Выберите страну для просмотра доступных шаблонов форм"
+  },
+  {
+   "id": "Common:CopyItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine 'скопирована' is wrong: this string is shown for files, folders have a separate string.",
+   "was": "<2>{{title}}</2> успешно скопирована в <1>{{folderName}}</1>",
+   "s": "Файл <2>{{title}}</2> успешно скопирован в <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:CopyItems",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'N элементов успешно скопированы' breaks agreement, and the genitive plural is wrong for 2-4 items.",
+   "was": "<2>{{qty}} элементов</2> успешно скопированы в <1>{{folderName}}</1>",
+   "s": "<2>Элементы ({{qty}})</2> успешно скопированы в <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:CreatedBy",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A table column header must not end with a colon; the English has none.",
+   "was": "Кем создано:",
+   "s": "Кем создано"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallConfirmIntro",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'In a moment' became 'in the near future', which suggests a long wait instead of an immediate setup.",
+   "was": "Задайте один и тот же вопрос нескольким экспертам ИИ и позвольте арбитру взвесить их ответы — затем получите единственный хорошо обоснованный вердикт. Мы всё настроим в ближайшее время.",
+   "s": "Задайте один и тот же вопрос нескольким экспертам ИИ и позвольте арбитру взвесить их ответы — затем получите единственный хорошо обоснованный вердикт. Мы всё настроим за пару минут."
+  },
+  {
+   "id": "Common:DashboardInstallBulletCreateRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Попадает в единый обзор' and 'гонка за вложениями' are word-for-word calques.",
+   "was": "Каждая заполненная форма попадает в единый обзор — больше никакой гонки за вложениями в почте.",
+   "s": "Все заполненные формы собраны в одном месте — больше не нужно искать вложения в почте."
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says 'Invite your team', while the English is 'Ready for the whole team' and the description below says that no invites are needed.",
+   "was": "Пригласите свою команду",
+   "s": "Доступно всей команде"
+  },
+  {
+   "id": "Common:DashboardInstallConfirmIntro",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'In a moment' became 'in the near future', which suggests a long wait instead of an immediate setup.",
+   "was": "Создавайте формы, делитесь ими с командой и просматривайте все ответы в одном месте. Мы всё настроим для вас в ближайшее время.",
+   "s": "Создавайте формы, делитесь ими с командой и просматривайте все ответы в одном месте. Мы всё настроим для вас за пару минут."
+  },
+  {
+   "id": "Common:DashboardInstallDoneTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The module can be 'Формы', which gives 'Формы установлен'; a noun is needed for agreement.",
+   "was": "{{module}} установлен",
+   "s": "Модуль «{{module}}» установлен"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The warning lost its condition and consequence: wait until setup is finished, cancelling means starting over.",
+   "was": "Не закрывайте это окно",
+   "s": "Не закрывайте это окно до завершения настройки: если вы отмените ее, придется начать заново."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The progress step says 'Create a blank form' as a command, while the English is 'Adding your first form'.",
+   "was": "Создать пустую форму",
+   "s": "Добавление вашей первой формы"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankFormDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The interface calls it 'PDF-форма'; 'PDF-бланк' occurs only here.",
+   "was": "Пустой PDF-бланк, чтобы вы могли начать прямо сейчас",
+   "s": "Пустая PDF-форма, чтобы вы могли сразу начать работу"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The progress step says 'Create a room', while the English is 'Setting things up'.",
+   "was": "Создать комнату",
+   "s": "Настройка"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The progress step says 'Invite everyone' as a command, while the English is 'Inviting your team'.",
+   "was": "Пригласить всех",
+   "s": "Приглашение вашей команды"
+  },
+  {
+   "id": "Common:DeleteFormSpaceConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plural 'доступы' is jargon; the sibling dialogs say 'права доступа пользователей'.",
+   "was": "Пространство <strong>\"{{roomName}}\"</strong> будет удалено без возможности восстановления. Все данные и доступы пользователей будут потеряны.",
+   "s": "Пространство <strong>\"{{roomName}}\"</strong> будет удалено без возможности восстановления. Все данные и права доступа пользователей будут потеряны."
+  },
+  {
+   "id": "Common:DeleteItemsForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Эти 2 элементов' is wrong for 2-4 items; a form that does not depend on the number is needed.",
+   "was": "Эти {{itemCount}} элементов будут удалены навсегда. Вы уверены?",
+   "s": "Выбранные элементы ({{itemCount}}) будут удалены навсегда. Вы уверены?"
+  },
+  {
+   "id": "Common:DeleteKnowledgeBaseConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plural 'доступы' is jargon; the sibling dialogs say 'права доступа пользователей'.",
+   "was": "База знаний <1>\"{{name}}\"</1> будет удалена без возможности восстановления. Все данные и доступы пользователей будут потеряны.",
+   "s": "База знаний <1>\"{{name}}\"</1> будет удалена без возможности восстановления. Все данные и права доступа пользователей будут потеряны."
+  },
+  {
+   "id": "Common:DeleteKnowledgeBases",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plural 'доступы' is jargon; the sibling dialogs say 'права доступа пользователей'.",
+   "was": "Выбранные <1>базы знаний ({{count}})</1> будут удалены без возможности восстановления. Все данные и доступы пользователей будут потеряны.",
+   "s": "Выбранные <1>базы знаний ({{count}})</1> будут удалены без возможности восстановления. Все данные и права доступа пользователей будут потеряны."
+  },
+  {
+   "id": "Common:DeleteRoomConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plural 'доступы' is jargon; the dialog for several rooms says 'права доступа пользователей'.",
+   "was": "Комната <strong>\"{{roomName}}\"</strong> будет удалена без возможности восстановления. Все данные и доступы пользователей будут потеряны.",
+   "s": "Комната <strong>\"{{roomName}}\"</strong> будет удалена без возможности восстановления. Все данные и права доступа пользователей будут потеряны."
+  },
+  {
+   "id": "Common:DeleteSkillSetConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plural 'доступы' is jargon; the sibling dialogs say 'права доступа пользователей'.",
+   "was": "Набор навыков <1>\"{{name}}\"</1> будет удален без возможности восстановления. Все данные и доступы пользователей будут потеряны.",
+   "s": "Набор навыков <1>\"{{name}}\"</1> будет удален без возможности восстановления. Все данные и права доступа пользователей будут потеряны."
+  },
+  {
+   "id": "Common:DeleteSkillSets",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plural 'доступы' is jargon; the sibling dialogs say 'права доступа пользователей'.",
+   "was": "Выбранные <1>наборы навыков ({{count}})</1> будут удалены без возможности восстановления. Все данные и доступы пользователей будут потеряны.",
+   "s": "Выбранные <1>наборы навыков ({{count}})</1> будут удалены без возможности восстановления. Все данные и права доступа пользователей будут потеряны."
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Удаление этого тега удалит его' is a clumsy tautology.",
+   "was": "Удаление этого тега удалит его из всех комнат, в которых он используется.",
+   "s": "Этот тег будет удален из всех комнат, в которых он используется."
+  },
+  {
+   "id": "Common:DenyAccessDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Просмотр' and 'редактирование' require the genitive but share the instrumental object of 'управление'.",
+   "was": "Нет доступа для просмотра, редактирования или управления файлами и папками.",
+   "s": "Нет прав на просмотр и редактирование файлов и папок, а также на управление ими."
+  },
+  {
+   "id": "Common:DenyAccessDescriptionDocument",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Просмотр' and 'редактирование' require the genitive but share the instrumental object of 'управление'.",
+   "was": "Нет доступа для просмотра, редактирования или управления этим файлом.",
+   "s": "Нет прав на просмотр и редактирование этого файла, а также на управление им."
+  },
+  {
+   "id": "Common:DisableNotifications",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Disable' for settings is 'Отключить' everywhere else; 'Выключить' occurs only here.",
+   "was": "Выключить уведомления",
+   "s": "Отключить уведомления"
+  },
+  {
+   "id": "Common:DocsConnectTrialDaysLeft",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The countdown always reaches 1-4, giving 'Осталось 1 бесплатных дней'.",
+   "was": "Осталось {{count}} бесплатных дней",
+   "s": "Осталось бесплатных дней: {{count}}"
+  },
+  {
+   "id": "Common:DocsConnectUsersAmount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive plural is wrong for 1-4, 21 and similar numbers; use a form that does not depend on the number.",
+   "was": "{{count}} пользователей",
+   "s": "Пользователей: {{count}}"
+  },
+  {
+   "id": "Common:DocumentAgentEnable",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Агент' is animate in this interface ('Создать агента', 'Включить ИИ-агентов'), so the accusative is 'агента'.",
+   "was": "Включить Документ-агент",
+   "s": "Включить Документ-агента"
+  },
+  {
+   "id": "Common:DocumentAgentModelHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Дешевле чатовой' is slang unsuitable for a settings hint.",
+   "was": "Модель, на которой выполняется каждая задача Документ-агента. Длинные задачи стоят дороже, поэтому может подойти модель дешевле чатовой.",
+   "s": "Модель, на которой выполняется каждая задача Документ-агента. Длинные задачи стоят дороже, поэтому может подойти более дешевая модель, чем в чате."
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An extra colon that the English does not have; the label is also followed by '(example.com)' in the domain settings.",
+   "was": "Домен:",
+   "s": "Домен"
+  },
+  {
+   "id": "Common:DueToday",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This is a heading over the amount due, but the translation is a command that reads like a button.",
+   "was": "Оплатить сегодня",
+   "s": "К оплате сегодня"
+  },
+  {
+   "id": "Common:DuplicateItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine 'продублирована' is wrong: this string is shown for files, folders have a separate string.",
+   "was": "<2>{{title}}</2> успешно продублирована",
+   "s": "Файл <2>{{title}}</2> успешно продублирован"
+  },
+  {
+   "id": "Common:EditExternalUserCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive plural is wrong for 1-4, 21 and similar numbers; use a form that does not depend on the number.",
+   "was": "{{externalCount}} внешних пользователей",
+   "s": "Внешних пользователей: {{externalCount}}"
+  },
+  {
+   "id": "Common:EditUserCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive plural is wrong for 1-4, 21 and similar numbers; use a form that does not depend on the number.",
+   "was": "{{count}} пользователей рабочего пространства",
+   "s": "Пользователей рабочего пространства: {{count}}"
+  },
+  {
+   "id": "Common:EditUserInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The number is of users who are editing, but 'редактируются' says that they are being edited.",
+   "was": "<1>Уже редактируются:</1> {{editingCount}}",
+   "s": "<1>Уже редактируют:</1> {{editingCount}}"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledStandaloneAdminDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is inserted as 'ИИ-чаты', giving 'в ИИ-чаты' where the prepositional case is required.",
+   "was": "Подключите собственный ИИ-сервис, чтобы использовать расширенные возможности в рабочем пространстве. После добавления он будет доступен всем пользователям в {{aiChats}}.",
+   "s": "Подключите собственный ИИ-сервис, чтобы использовать расширенные возможности в рабочем пространстве. После добавления он будет доступен всем пользователям в разделе «{{aiChats}}»."
+  },
+  {
+   "id": "Common:EmptyKnowledgeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is inserted as 'ИИ-чат', giving 'контекста в ИИ-чат' where the prepositional case is required.",
+   "was": "Файлы, загруженные сюда, индексируются и используются в качестве контекста в {{aiChat}}. Добавьте файлы (размером до 10 МБ каждый), чтобы задавать вопросы, генерировать контент или работать с вашей информацией.",
+   "s": "Файлы, загруженные сюда, индексируются и используются в качестве контекста на вкладке «{{aiChat}}». Добавьте файлы (размером до 10 МБ каждый), чтобы задавать вопросы, генерировать контент или работать с вашей информацией."
+  },
+  {
+   "id": "Common:EmptyResultsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is inserted as 'ИИ-чат', giving 'созданные в ИИ-чат'; also 'он' in the second sentence has no clear antecedent.",
+   "was": "Файлы, созданные в {{aiChat}}, будут автоматически появляться здесь. Каждый раз, когда вы генерируете контент, начинаете общение или отправляете сообщение с результатом, он сохраняется в этом разделе.",
+   "s": "Файлы, созданные на вкладке «{{aiChat}}», автоматически появляются здесь. Начните чат, сгенерируйте контент или отправьте сообщение с результатом, и результат сохранится в этом разделе."
+  },
+  {
+   "id": "Common:EmptyRoomsDescriptionText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is inserted as 'Комнаты' or 'Формы', giving 'в Комнаты' where the prepositional case is required.",
+   "was": "Создайте первую комнату в {{sectionName}}.",
+   "s": "Создайте первую комнату в разделе «{{sectionName}}»."
+  },
+  {
+   "id": "Common:EmptyShareDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Room content' means the content of rooms in general; the singular 'комнаты' points to one unknown room.",
+   "was": "Здесь находятся файлы и папки, доступ к которым вам предоставили другие участники рабочего пространства. Ваши собственные файлы и содержимое комнаты здесь не отображаются.",
+   "s": "Здесь находятся файлы и папки, доступ к которым вам предоставили другие участники рабочего пространства. Ваши собственные файлы и содержимое комнат здесь не отображаются."
+  },
+  {
+   "id": "Common:EnableAiRoomsTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Names an 'ИИ-пространство' that exists nowhere in the interface; the dialog enables the section called 'ИИ-чат'.",
+   "was": "Активировать ИИ-пространство?",
+   "s": "Включить ИИ-чат?"
+  },
+  {
+   "id": "Common:EncryptedReencryptPartialFailure",
+   "type": "style",
+   "sev": "minor",
+   "d": "The stacked endings 'зашифрованный(-х) файл(-ов)' are hard to read and never agree with the number.",
+   "was": "{{count}} зашифрованный(-х) файл(-ов) не удалось сделать доступными новым участникам. Повторите попытку позже.",
+   "s": "Не удалось сделать зашифрованные файлы доступными новым участникам: {{count}}. Повторите попытку позже."
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is 'загрузить' everywhere; 'выгруженный' occurs only here and suggests a download.",
+   "was": "Не удалось завершить шифрование выгруженного файла. Возможно, он не откроется — удалите его и загрузите снова.",
+   "s": "Не удалось завершить шифрование загруженного файла. Возможно, он не откроется — удалите его и загрузите снова."
+  },
+  {
+   "id": "Common:EnterDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Field placeholders address the user with 'Введите', but this one uses the infinitive.",
+   "was": "Ввести описание",
+   "s": "Введите описание"
+  },
+  {
+   "id": "Common:EnterName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Field placeholders address the user with 'Введите'; the field names rooms, agents and groups, for which the word is 'название'.",
+   "was": "Ввести имя",
+   "s": "Введите название"
+  },
+  {
+   "id": "Common:EnterURL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Field placeholders address the user with 'Введите', but this one uses the infinitive.",
+   "was": "Ввести URL-адрес",
+   "s": "Введите URL-адрес"
+  },
+  {
+   "id": "Common:FilesRejectedDueToFormat",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'2 файлов было отклонено' is wrong for 1-4 files; use a form that does not depend on the number.",
+   "was": "{{count}} файлов было отклонено из-за неподдерживаемого формата.",
+   "s": "Отклонено файлов из-за неподдерживаемого формата: {{count}}."
+  },
+  {
+   "id": "Common:FilesSuccessfullyUploadedToFolder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive plural is wrong for 2-4 items; use a form that does not depend on the number.",
+   "was": "<2>{{qty}} элементов</2> успешно загружено в <1>{{folderName}}</1>",
+   "s": "<2>Элементы ({{qty}})</2> успешно загружены в <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:FoldersAndFilesWillBeCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An extra final period: neither the English nor the parallel 'Файлы и папки не будут скопированы' has one.",
+   "was": "Папки и файлы будут скопированы в место назначения.",
+   "s": "Папки и файлы будут скопированы в место назначения"
+  },
+  {
+   "id": "Common:FoldersTrashMoveCompleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is inserted as 'Корзина', giving 'перемещены в Корзина'; the sibling strings add 'раздел'.",
+   "was": "Папки перемещены в {{sectionName}}.",
+   "s": "Папки перемещены в раздел {{sectionName}}."
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'На 2 дней' is wrong for 1-4 and 21-24 days; the English avoids this with a colon.",
+   "was": "на {{count}} дней",
+   "s": "количество дней: {{count}}"
+  },
+  {
+   "id": "Common:ForcePathStyle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'forced change of the path style'; the S3 option forces the use of path-style addressing.",
+   "was": "Принудительное изменение стиля пути",
+   "s": "Принудительно использовать адресацию в стиле пути (path-style)"
+  },
+  {
+   "id": "Common:FreeDaysLeft",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The countdown always reaches 1-4, giving 'Осталось 1 бесплатных дней'.",
+   "was": "Осталось {{count}} бесплатных дней",
+   "s": "Осталось бесплатных дней: {{count}}"
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The comparison 'так же, как отключить левое меню' is broken: an infinitive has nothing to attach to.",
+   "was": "Вы можете отключить заголовок в мобильной версии, чтобы ограничить доступ к разделам рабочего пространства (так же, как отключить левое меню в десктопной версии).",
+   "s": "Вы можете отключить заголовок в мобильной версии, чтобы ограничить доступ к разделам рабочего пространства (аналогично отключению левого меню в десктопной версии)."
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Представил свою часть' is a calque and assumes that the user is male.",
+   "was": "Представил свою часть. Форма отправлена следующему получателю.",
+   "s": "Часть формы заполнена и отправлена. Форма передана следующему получателю."
+  },
+  {
+   "id": "Common:Inactive",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The badge stands next to 'Предыдущая подписка', which is feminine, so 'Неактивный' does not agree.",
+   "was": "Неактивный",
+   "s": "Неактивна"
+  },
+  {
+   "id": "Common:IncorrectPassword",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown when a wrong password is entered; 'Некорректный' means badly formed, and the passphrase error already says 'Неверная'.",
+   "was": "Некорректный пароль",
+   "s": "Неверный пароль"
+  },
+  {
+   "id": "Common:InstructionsDescriptionAgentExample",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Keep the text concise' is lost: 'выразительно' means expressively.",
+   "was": "Пример: «Вы — PR-ассистент на основе искусственного интеллекта, который помогает писать и редактировать пресс-релизы. Сохраняйте профессиональный, уверенный и доброжелательный по отношению к СМИ тон. Выделяйте ключевые сообщения, избегайте жаргонизмов и пишите выразительно и увлекательно».",
+   "s": "Пример: «Вы — PR-ассистент на основе искусственного интеллекта, который помогает писать и редактировать пресс-релизы. Сохраняйте профессиональный, уверенный и доброжелательный по отношению к СМИ тон. Четко выделяйте ключевые сообщения, избегайте жаргонизмов и пишите кратко и увлекательно»."
+  },
+  {
+   "id": "Common:IntegrationServiceHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The list of verbs is broken: 'Создавайте, редактируйте' needs a conjunction before the object.",
+   "was": "Создавайте, редактируйте офисные файлы и работайте над ними совместно прямо в {{serviceName}}",
+   "s": "Создавайте и редактируйте офисные файлы, работайте над ними совместно прямо в {{serviceName}}"
+  }
+ ]
+}

@@ -1,0 +1,1787 @@
+{
+ "lang": "cs",
+ "unit": "terms",
+ "at": "2026-12-24T14:28:54.362Z",
+ "terms": {
+  "room": "místnost",
+  "folder": "složka",
+  "file": "soubor",
+  "form": "formulář",
+  "form space": "prostor pro formuláře",
+  "template": "šablona",
+  "workspace": "pracovní prostor",
+  "member": "člen",
+  "guest": "host",
+  "user": "uživatel",
+  "group": "skupina",
+  "owner": "vlastník",
+  "Full admin": "supersprávce",
+  "Room admin": "administrátor místnosti",
+  "Room manager": "správce místnosti",
+  "Agent manager": "manažer agenta",
+  "Form manager": "správce formulářů",
+  "administrator (generic)": "správce / administrátor (administrátor in billing counts)",
+  "viewer": "prohlížeč",
+  "form filler": "vyplňovatel formulářů",
+  "content creator": "tvůrce obsahu",
+  "payer": "plátce",
+  "quota": "kvóta",
+  "storage": "úložiště",
+  "backup": "záloha",
+  "restore": "obnovit",
+  "plugin": "zásuvný modul",
+  "add-on": "doplněk",
+  "subscription": "předplatné",
+  "plan": "tarif",
+  "tariff plan": "tarifní plán",
+  "grace period": "doba odkladu",
+  "payment method": "platební metoda",
+  "wallet": "peněženka",
+  "top up": "doplnit",
+  "credit": "kredit",
+  "invoice": "faktura",
+  "billing": "fakturace",
+  "link": "odkaz",
+  "share": "sdílet",
+  "archive": "archiv",
+  "trash": "koš",
+  "tag": "tag",
+  "webhook": "webhook",
+  "session": "relace",
+  "two-factor authentication": "dvoufázové ověření",
+  "client secret": "tajný klíč klienta",
+  "encryption key": "šifrovací klíč",
+  "passphrase": "přístupová fráze",
+  "watermark": "vodoznak",
+  "notification": "oznámení",
+  "theme (interface)": "motiv",
+  "knowledge base": "znalostní báze",
+  "skill": "dovednost",
+  "AI agent": "AI agent",
+  "AI agents & tools": "AI agenti a nástroje",
+  "AI search": "vyhledávání AI",
+  "AI Chat": "AI Chat",
+  "AI Arbiter": "AI Arbitr",
+  "AI provider": "poskytovatel AI",
+  "fill out": "vyplnit",
+  "delete": "smazat",
+  "remove": "odebrat / odstranit",
+  "disable (user, account)": "deaktivovat",
+  "enable (user, account)": "aktivovat",
+  "retry": "zkusit znovu"
+ },
+ "findings": [
+  {
+   "id": "Common:RoomCreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The action that creates a new link is labelled 'Copying the password'.",
+   "was": "Kopírování hesla",
+   "s": "Vytvořit nový odkaz"
+  },
+  {
+   "id": "Files:CreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The action that creates a new link is labelled 'Copying the password'.",
+   "was": "Kopírování hesla",
+   "s": "Vytvořit nový odkaz"
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'schedule of the update' instead of upgrading the subscription plan.",
+   "was": "Plán aktualizace",
+   "s": "Upgrade tarifu"
+  },
+  {
+   "id": "Common:UpgradePlan",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The button reads 'schedule of the update'; it must be a verb about upgrading the subscription plan.",
+   "was": "Plán aktualizace",
+   "s": "Upgradovat tarif"
+  },
+  {
+   "id": "Common:TopUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Doplatit' means to pay the remaining difference; topping up the wallet is 'doplnit' in the neighbouring buttons.",
+   "was": "Doplatit",
+   "s": "Doplnit"
+  },
+  {
+   "id": "Common:WalletTopUpRequired",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'Top-up' is left in the text; the interface uses 'doplnění'.",
+   "was": "Top-up je nutné: {{currency}}",
+   "s": "Je nutné doplnění: {{currency}}"
+  },
+  {
+   "id": "Common:TopUpAndActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sibling buttons use 'Doplnit', this one uses 'Dobít' for the same action.",
+   "was": "Dobít a aktivovat",
+   "s": "Doplnit a aktivovat"
+  },
+  {
+   "id": "Common:TopUpAndMakeCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sibling buttons use 'Doplnit', this one uses 'Dobít' for the same action.",
+   "was": "Dobít a vytvořit kopii",
+   "s": "Doplnit a vytvořit kopii"
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sibling buttons use 'Doplnit a ...', this one uses 'Dobít' and an ampersand.",
+   "was": "Dobít & Upgradovat",
+   "s": "Doplnit a upgradovat"
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The wallet is called 'your account', so the user does not learn what to top up.",
+   "was": "Pro opětovné aktivování předplatného, prosím, doplňte zůstatek na svém účtu přes Služby. Jakmile bude platba dokončena, vaše dodatečné úložiště bude zpět k dispozici.",
+   "s": "Chcete-li předplatné znovu aktivovat, doplňte prosím peněženku přes Služby. Jakmile bude platba dokončena, vaše dodatečné úložiště bude opět k dispozici."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Says the account is about to be deleted, while it is only disabled.",
+   "was": "Pozor! Chystáte se smazat svůj účet.",
+   "s": "Pozor! Chystáte se deaktivovat svůj účet."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Quotes a button 'Delete my account' that does not exist; the button is 'Deaktivovat můj účet'.",
+   "was": "Kliknutím na \"Smazat můj účet\" souhlasíte s našimi <1>Zásadami ochrany osobních údajů.</1>",
+   "s": "Kliknutím na \"Deaktivovat můj účet\" souhlasíte s našimi <1>Zásadami ochrany osobních údajů.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Says the account was deleted, while it was only disabled.",
+   "was": "Váš účet byl úspěšně smazán.",
+   "s": "Váš účet je deaktivován"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Speaks of deleting the account instead of disabling it and has the broken 'prostoru pracovního prostoru'.",
+   "was": "Pokud jste vlastníkem tohoto prostoru pracovního prostoru, musíte před odstraněním svého účtu převést vlastnictví na jiného uživatele. Chcete-li pokračovat, zvolte nového vlastníka.",
+   "s": "Jako vlastník tohoto pracovního prostoru musíte před deaktivací svého účtu převést vlastnictví na jiného uživatele. Chcete-li pokračovat, zvolte nového vlastníka."
+  },
+  {
+   "id": "Common:UsersCannotBeAdded",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Vypnuté kontakty' (switched-off contacts) is not used of people; the status is called 'Deaktivováno'.",
+   "was": "Vypnuté kontakty nelze přidat do místnosti.",
+   "s": "Deaktivované kontakty nelze přidat do místnosti"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu button and the status use 'deaktivovat', the dialog uses 'zakázat' (forbid) for the same action.",
+   "was": "Zakázat uživatele",
+   "s": "Deaktivovat uživatele"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu button and the status use 'deaktivovat', the dialog uses 'zakázat' for the same action.",
+   "was": "Zakázat uživatele",
+   "s": "Deaktivovat uživatele"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu button and the status use 'deaktivovat', the dialog uses 'zakázat' for the same action.",
+   "was": "Zakázat hosta",
+   "s": "Deaktivovat hosta"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuests",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular 'hosta' for several guests, and 'zakázat' instead of 'deaktivovat' used by the button and the status.",
+   "was": "Zakázat hosta",
+   "s": "Deaktivovat hosty"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu button uses 'Aktivovat', the dialog uses 'Povolit' for the same action.",
+   "was": "Povolit uživatele",
+   "s": "Aktivovat uživatele"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu button uses 'Aktivovat', the dialog uses 'Povolit' for the same action.",
+   "was": "Povolit uživatele",
+   "s": "Aktivovat uživatele"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu button uses 'Aktivovat', the dialog uses 'Povolit' for the same action.",
+   "was": "Povolit hosta",
+   "s": "Aktivovat hosta"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A noun on a button, and 'povolit' instead of 'aktivovat' used by the menu.",
+   "was": "Povolení hostů",
+   "s": "Aktivovat hosty"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'zakázat/povolit' for users while the button and status use 'deaktivovat/aktivovat'.",
+   "was": "Zakázané uživatele můžete později v případě potřeby odstranit nebo povolit. Všimněte si, že nemůžete zakázat uživatele, jako je Vlastník a vy sami.",
+   "s": "Deaktivované uživatele můžete později v případě potřeby smazat nebo aktivovat. Upozorňujeme, že nemůžete deaktivovat vlastníka ani sami sebe."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'zakázat' for a guest while the button and status use 'deaktivovat'.",
+   "was": "Pokud tohoto hosta zakážete, nebude se moci přihlásit k pracovnímu prostoru.",
+   "s": "Pokud tohoto hosta deaktivujete, nebude se moci přihlásit do pracovního prostoru."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'zakázat' for guests while the button and status use 'deaktivovat'.",
+   "was": "Pokud tyto hosty zakážete, nebudou se moci přihlásit k pracovnímu prostoru.",
+   "s": "Pokud tyto hosty deaktivujete, nebudou se moci přihlásit do pracovního prostoru."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'zakázat/povolit' for guests while the button and status use 'deaktivovat/aktivovat'.",
+   "was": "Zakázané hosty můžete později v případě potřeby odstranit nebo povolit.",
+   "s": "Deaktivované hosty můžete později v případě potřeby smazat nebo aktivovat."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'zakázat' for a user while the button and status use 'deaktivovat'.",
+   "was": "Pokud tohoto uživatele zakážete, nebude se moci přihlásit do pracovního prostoru, zatímco jeho dokumenty a data zůstanou nedotčeny.",
+   "s": "Pokud tohoto uživatele deaktivujete, nebude se moci přihlásit do pracovního prostoru, ale jeho dokumenty a data zůstanou nedotčeny."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'zakázat' for users while the button and status use 'deaktivovat'.",
+   "was": "Pokud tyto uživatele zakážete, nebudou se moci přihlásit do pracovního prostoru, zatímco jejich dokumenty a data zůstanou nedotčeny.",
+   "s": "Pokud tyto uživatele deaktivujete, nebudou se moci přihlásit do pracovního prostoru, ale jejich dokumenty a data zůstanou nedotčeny."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'povolit' for a guest while the button uses 'aktivovat'.",
+   "was": "Pokud tohoto hosta povolíte, bude se moci znovu přihlásit k pracovnímu prostoru.",
+   "s": "Pokud tohoto hosta aktivujete, bude se moci znovu přihlásit do pracovního prostoru."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'povolit' for guests while the button uses 'aktivovat'.",
+   "was": "Pokud tyto hosty povolíte, budou se moci znovu přihlásit do pracovního prostoru.",
+   "s": "Pokud tyto hosty aktivujete, budou se moci znovu přihlásit do pracovního prostoru."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'povolit' for a user while the button uses 'aktivovat'.",
+   "was": "Pokud tohoto uživatele povolíte, bude se moci znovu přihlásit do pracovního prostoru a získat přístup ke svým dokumentům a datům.",
+   "s": "Pokud tohoto uživatele aktivujete, bude se moci znovu přihlásit do pracovního prostoru a získat přístup ke svým dokumentům a datům."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'povolit' for users while the button uses 'aktivovat'.",
+   "was": "Pokud tyto uživatele povolíte, budou se moci znovu přihlásit do pracovního prostoru a získat přístup ke svým dokumentům a datům.",
+   "s": "Pokud tyto uživatele aktivujete, budou se moci znovu přihlásit do pracovního prostoru a získat přístup ke svým dokumentům a datům."
+  },
+  {
+   "id": "DeleteProfileEverDialog:ActionCannotBeUndoneGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Zakázaní hosté' (forbidden guests) while the status is 'Deaktivováno'.",
+   "was": "Vybraní zakázaní hosté budou odstraněni z pracovního prostoru. Tuto akci nelze vrátit zpět.",
+   "s": "Vybraní deaktivovaní hosté budou odstraněni z pracovního prostoru. Tuto akci nelze vrátit zpět."
+  },
+  {
+   "id": "DeleteProfileEverDialog:ActionCannotBeUndoneUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Zakázaní uživatelé' (forbidden users) while the status is 'Deaktivováno'.",
+   "was": "Vybraní zakázaní uživatelé budou z pracovního prostoru odstraněni. Tuto akci nelze vrátit zpět.",
+   "s": "Vybraní deaktivovaní uživatelé budou odstraněni z pracovního prostoru. Tuto akci nelze vrátit zpět."
+  },
+  {
+   "id": "Common:DeleteRoomConfirm",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated 'pokoj' (bedroom) instead of 'místnost', and the quotes round the name are lost.",
+   "was": "Pokoj <strong>{{roomName}}</strong> bude trvale smazán. Všechna data a přístupy uživatelů budou ztraceny.",
+   "s": "Místnost <strong>\"{{roomName}}\"</strong> bude trvale smazána. Všechna data a přístupy uživatelů budou ztraceny."
+  },
+  {
+   "id": "Common:DeleteRoomWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated 'pokoj' (bedroom) instead of 'místnost'.",
+   "was": "Rozumím následkům a chci smazat pokoj.",
+   "s": "Rozumím následkům a chci smazat místnost"
+  },
+  {
+   "id": "Common:GoToRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated 'pokoj' (bedroom) instead of 'místnost'.",
+   "was": "jít do pokoje",
+   "s": "přejít do místnosti"
+  },
+  {
+   "id": "Common:RoomToArchiveMove",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated 'pokoj' (bedroom) instead of 'místnost'.",
+   "was": "Pokoj přesunut do {{sectionName}}",
+   "s": "Místnost přesunuta do {{sectionName}}"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Pokoj' instead of 'místnost', with the non-existent form 'Pokojí' and a wrong section name.",
+   "was": "Pokojí zahrnuté v skupině budou zobrazeny v sekci <strong>Všechny pokoje</strong>.",
+   "s": "Místnosti zahrnuté ve skupině budou zobrazeny v sekci <strong>Všechny místnosti</strong>."
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are called 'prostory' (spaces) and 'skupinit' is not a Czech word.",
+   "was": "Můžete skupinit prostory do složek a snadno mezi nimi přepínat.",
+   "s": "Místnosti můžete seskupovat do složek a snadno mezi nimi přepínat."
+  },
+  {
+   "id": "JavascriptSdk:FilesSearchDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated 'pokoj', and in the plural, instead of 'místnost'.",
+   "was": "Vyhledávání souborů v otevřené složce/pokojích.",
+   "s": "Vyhledávání souborů v otevřené složce/místnosti."
+  },
+  {
+   "id": "Settings:DefineQuotaPerRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated 'pokoj', and the toggle uses a noun instead of a verb.",
+   "was": "Definice kvóty na pokoj",
+   "s": "Definovat kvótu na místnost"
+  },
+  {
+   "id": "Settings:DefineQuotaPerUser",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toggle label is a noun ('Definition of') instead of a verb.",
+   "was": "Definice kvóty na uživatele",
+   "s": "Definovat kvótu na uživatele"
+  },
+  {
+   "id": "Settings:DefineQuotaPerAIChat",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toggle label is a noun instead of a verb, and AI Chat is spelled with a hyphen.",
+   "was": "Definice kvóty na AI-Chat",
+   "s": "Definovat kvótu na AI Chat"
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room admin is called 'správce místnosti', which is the name of a different role (Room manager); the folder name also differs from the interface.",
+   "was": "Správci místností mohou vytvářet a spravovat místnosti, zvát nové uživatele a přidělovat role správce místnosti nebo nižší. Správci místností mohou do prostoru nahrávat formuláře a mají plný přístup do složek Dokončeno a V procesu.",
+   "s": "Administrátoři místností mohou vytvářet a spravovat místnosti, zvát nové uživatele a přidělovat role administrátora místnosti nebo nižší. Administrátoři místností mohou do prostoru nahrávat formuláře a mají plný přístup ke složkám Dokončeno a Probíhá."
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The In progress folder is called 'V procesu' while the interface shows 'Probíhá'.",
+   "was": "Vyplňovatelé formulářů mohou vyplňovat formuláře a zobrazovat pouze své dokončené/zahájené formuláře ve složkách Dokončeno a V procesu.",
+   "s": "Vyplňovatelé formulářů mohou vyplňovat formuláře a zobrazovat pouze své dokončené/zahájené formuláře ve složkách Dokončeno a Probíhá."
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The In progress folder is called 'V procesu' while the interface shows 'Probíhá'.",
+   "was": "Uživatelé mohou nahrávat formuláře do prostoru a mají plný přístup ke složkám Dokončeno a V procesu.",
+   "s": "Uživatelé mohou nahrávat formuláře do prostoru a mají plný přístup ke složkám Dokončeno a Probíhá."
+  },
+  {
+   "id": "Common:WantLeaveRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room admin is called 'správce místnosti', which is the Room manager role.",
+   "was": "Opravdu chcete opustit tuto místnost? Budete se do ní moci znovu připojit prostřednictvím nového pozvání od správce místnosti.",
+   "s": "Opravdu chcete opustit tuto místnost? Budete se do ní moci znovu připojit prostřednictvím nového pozvání od administrátora místnosti."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room admin is called 'správce místnosti', which is the Room manager role.",
+   "was": "Host <strong>{{userName}}</strong> bude přesunut do sekce {{membersSection}} a bude mu přiřazen typ <strong>'{{ secondType }}'</strong>. Správci místností mohou vytvářet a spravovat přidělené místnosti, zvát nové uživatele a přidělovat role správce místnosti a nižší. Správci místností mají přístup do sekce {{documentsSection}}.",
+   "s": "Host <strong>{{userName}}</strong> bude přesunut do sekce {{membersSection}} a bude mu přiřazen typ <strong>'{{ secondType }}'</strong>. Administrátoři místností mohou vytvářet a spravovat přidělené místnosti, zvát nové uživatele a přidělovat role administrátora místnosti a nižší. Administrátoři místností mají přístup do sekce {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room admin is called 'správce místnosti' (the Room manager role), and 'vytvářet stránky' (create pages) is invented.",
+   "was": "Vybraní hosté budou přesunuti do sekce {{membersSection}} a bude jim přiřazen typ <strong>'{{ secondType }}'</strong>. Správci místností mohou vytvářet stránky a spravovat přiřazené místnosti, zvát nové uživatele a přidělovat role správce místnosti a nižší. Správci místností mají přístup do sekce {{documentsSection}}.",
+   "s": "Vybraní hosté budou přesunuti do sekce {{membersSection}} a bude jim přiřazen typ <strong>'{{ secondType }}'</strong>. Administrátoři místností mohou vytvářet a spravovat přidělené místnosti, zvát nové uživatele a přidělovat role administrátora místnosti a nižší. Administrátoři místností mají přístup do sekce {{documentsSection}}."
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfoGroups",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room admins are called 'správci místností', which is the Room manager role.",
+   "was": "Pomocí této šablony budou moci vytvářet místnosti pouze <1>supersprávci</1> a <1>správci místností</1> z vybraných skupin.",
+   "s": "Pomocí této šablony budou moci vytvářet místnosti pouze <1>supersprávci</1> a <1>administrátoři místností</1> z vybraných skupin."
+  },
+  {
+   "id": "Settings:SetDefaultRoomQuota",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room admins are called 'správce místnosti', which is the Room manager role.",
+   "was": "Nastavení výchozí kvóty úložiště pro místnosti v tomto pracovním prostoru. Později ji může správce místnosti upravit pro každou místnost zvlášť.",
+   "s": "Nastavte výchozí kvótu úložiště pro místnosti v tomto pracovním prostoru – administrátoři místností ji mohou později upravit pro jednotlivé místnosti."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is labelled 'Manažer agenta', and Result storage is 'úložiště výsledků' in the sibling descriptions.",
+   "was": "Správci agentů mohou spravovat přiděleného AI agenta, přidávat nové uživatele a přidělovat role pod svou úrovní.\nMohou použít chat, nahrávat soubory znalostí, pracovat s úložištěm Result a spravovat nastavení chatu.",
+   "s": "Manažeři agentů mohou spravovat přiděleného AI agenta, zvát nové uživatele a přidělovat role pod svou úrovní.\nMohou používat chat, nahrávat soubory znalostí, pracovat s úložištěm výsledků a spravovat nastavení chatu."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Viewer role is 'Prohlížeč' everywhere, here it is 'Diváci' (spectators).",
+   "was": "Diváci mohou prohlížet soubory pouze v úložišti výsledků s výstupy generovanými ostatními.\nNemají přístup do chatu ani do znalostní báze.",
+   "s": "Prohlížeči mohou pouze zobrazovat soubory v úložišti výsledků s výstupy vytvořenými ostatními.\nNemají přístup k chatu ani ke znalostní bázi."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Tvorci' is a misspelling of the role name 'Tvůrci obsahu'.",
+   "was": "Tvorci obsahu mohou používat chat a pracovat se soubory v úložišti výsledků.\nMohou nahrávat soubory do znalostní báze, ale nemohou spravovat uživatele nebo přistupovat k nastavení agenta.",
+   "s": "Tvůrci obsahu mohou používat chat a pracovat se soubory v úložišti výsledků.\nMohou nahrávat soubory do znalostní báze, ale nemohou spravovat uživatele ani přistupovat k nastavení agenta."
+  },
+  {
+   "id": "Common:RoleFormFiller",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Plnidatel' is not a Czech word; the descriptions call the role 'vyplňovatel formulářů'.",
+   "was": "Plnidatel formulářů",
+   "s": "Vyplňovatel formulářů"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The forms room is called a 'section', and Form managers are 'Správci formulářů' in the interface.",
+   "was": "Spravujte, kdo může přistupovat do této sekce formulářů. Přidejte administrátory formulářů a manažery formulářů, abyste mohli kontrolovat oprávnění.",
+   "s": "Spravujte, kdo má přístup k tomuto prostoru pro formuláře. Přidejte administrátory a správce formulářů, abyste mohli řídit oprávnění."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The forms room is called 'prostor pro formuláře' in the interface, and the plan is 'tarif'.",
+   "was": "Spravujte svůj plán předplatného a platební údaje pro tuto místnost formulářů.",
+   "s": "Spravujte svůj tarif předplatného a platební údaje pro tento prostor pro formuláře."
+  },
+  {
+   "id": "Common:PlanCost",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing counts admins as 'administrátoři' elsewhere (price per admin, order summary).",
+   "was": "{{admins}} správců | {{price}} / měs.",
+   "s": "{{admins}} administrátorů | {{price}} / měs."
+  },
+  {
+   "id": "Common:PlanLimits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing counts admins as 'administrátoři' elsewhere (price per admin, order summary).",
+   "was": "{{admins}} správců | {{rooms}} místností | {{storage}}",
+   "s": "{{admins}} administrátorů | {{rooms}} místností | {{storage}}"
+  },
+  {
+   "id": "Common:PerUserYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The monthly variant says 'za administrátora/měsíc', the yearly one 'na správce/rok'.",
+   "was": "<1>{{price}}</1> na správce/rok",
+   "s": "<1>{{price}}</1> za administrátora/rok"
+  },
+  {
+   "id": "Common:CannotChangePlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing counts admins as 'administrátoři' elsewhere.",
+   "was": "Tarif nelze změnit, protože použitý objem úložiště nebo počet správců přesahuje omezení zvoleného tarifu:",
+   "s": "Tarif nelze změnit, protože použitý objem úložiště nebo počet administrátorů přesahuje omezení zvoleného tarifu:"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling banners say 'počet administrátorů', here the word 'number' is lost and 'správce' is used.",
+   "was": "Limity pro úložiště a správce budou brzy překročeny.",
+   "s": "Limit pro úložný prostor a počet administrátorů bude brzy překročen"
+  },
+  {
+   "id": "Settings:BackupCreatedError",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Administrátora' and 'Vašeho' are capitalised in the middle of the sentence, and a comma is missing.",
+   "was": "Došlo k chybě. Prosím kontaktujte Vašeho Administrátora.",
+   "s": "Došlo k chybě. Kontaktujte prosím svého administrátora."
+  },
+  {
+   "id": "Common:RoomOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' everywhere else, here 'majitel'.",
+   "was": "Majitel místnosti",
+   "s": "Vlastník místnosti"
+  },
+  {
+   "id": "Common:AgentOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' everywhere else, here 'majitel'.",
+   "was": "Majitel agenta",
+   "s": "Vlastník agenta"
+  },
+  {
+   "id": "Common:AppointNewOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' everywhere else, here 'majitel'.",
+   "was": "Jmenovali jste nového majitele.",
+   "s": "Jmenovali jste nového vlastníka."
+  },
+  {
+   "id": "Common:LeaveRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One text calls the same role both 'majitel' and 'vlastník'.",
+   "was": "Majitelem této místnosti jste vy. Než místnost opustíte, musíte roli vlastníka převést na jiného uživatele.",
+   "s": "Jste vlastníkem této místnosti. Než místnost opustíte, musíte roli vlastníka převést na jiného uživatele."
+  },
+  {
+   "id": "Common:LeftAndAppointNewOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' everywhere else, here 'majitel'.",
+   "was": "Opustili jste místnost a určili nového majitele.",
+   "s": "Opustili jste místnost a jmenovali nového vlastníka"
+  },
+  {
+   "id": "Common:RoomChangeOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' everywhere else, here 'majitel'.",
+   "was": "Majitel místnosti se změnil.",
+   "s": "Vlastník místnosti byl změněn."
+  },
+  {
+   "id": "Common:InsufficientFundsWithContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer role is labelled 'Plátce', here 'platitel'.",
+   "was": "Vaše peněženka má nedostatečný zůstatek. Prosím, kontaktujte platitele (<1>{{email}}</1>), aby ji doplnil a zkuste nákup znovu.",
+   "s": "Vaše peněženka má nedostatečný zůstatek. Kontaktujte prosím plátce (<1>{{email}}</1>), aby ji doplnil, a zkuste nákup znovu."
+  },
+  {
+   "id": "Common:NoPaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer role is labelled 'Plátce', here 'platitel'.",
+   "was": "Chcete-li mít přístup k placeným službám, připojte platební metodu. Osoba, která ji přidá, bude automaticky přiřazena jako platitel tohoto účtu.",
+   "s": "Chcete-li mít přístup k placeným službám, připojte platební metodu. Osoba, která ji přidá, bude automaticky přiřazena jako plátce tohoto účtu."
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer role is labelled 'Plátce', here 'platitel'.",
+   "was": "Pouze platitel může spravovat tuto sekci. <1>Zjistit více</1>",
+   "s": "Tuto sekci může spravovat pouze plátce. <1>Zjistit více</1>"
+  },
+  {
+   "id": "Common:ReachedOutPayerForPayment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer role is labelled 'Plátce', here 'platitel'.",
+   "was": "Chcete-li připojit novou platební metodu, kontaktujte platitele",
+   "s": "Chcete-li připojit novou platební metodu, kontaktujte plátce"
+  },
+  {
+   "id": "Common:PaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All actions around it say 'platební metoda' (add, link, unlinked), the title says 'způsob platby'.",
+   "was": "Způsob platby",
+   "s": "Platební metoda"
+  },
+  {
+   "id": "Common:WalletTopUpPaymentMethodSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dominant term is 'platební metoda', here 'způsob platby'.",
+   "was": "Způsob platby byl úspěšně uložen.",
+   "s": "Vaše platební metoda byla úspěšně uložena."
+  },
+  {
+   "id": "Common:WalletTopUpStepCardSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dominant term is 'platební metoda', here 'způsob platby'.",
+   "was": "Způsob platby uložen",
+   "s": "Platební metoda uložena"
+  },
+  {
+   "id": "Common:ServiceLimitsNoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dominant term is 'platební metoda', here 'způsob platby'.",
+   "was": "Limity útraty vyžadují způsob platby. Můžete je nastavit ještě před aktivací AI agentů a nástrojů nebo vyhledávání AI.",
+   "s": "Limity útraty vyžadují platební metodu. Můžete je nastavit ještě před aktivací AI agentů a nástrojů nebo vyhledávání AI."
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The grace period is called 'okamžitá lhůta' (immediate deadline), the opposite of a deferral.",
+   "was": "Okamžitá lhůta je aktivní <1>od {{fromDate}} do {{byDate}}</1> (zbylo dní: {{delayDaysCount}}).",
+   "s": "Doba odkladu platí <1>od {{fromDate}} do {{byDate}}</1> (zbývající dny: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'doba odkladu' elsewhere, here 'přechodová doba' (transition period).",
+   "was": "Přechodová doba je aktivní <1>od {{fromDate}} do {{byDate}}</1> (zbylo dní: <2>{{delayDaysCount}}</2>). Během této doby nemohou administrátoři vytvářet nové místnosti ani přidávat nové uživatele. Jakmile skončí přechodová doba, pracovní prostor bude nedostupný, dokud není aktivována nová licence.",
+   "s": "Doba odkladu platí <1>od {{fromDate}} do {{byDate}}</1> (zbývající dny: <2>{{delayDaysCount}}</2>). Během této doby nemohou administrátoři vytvářet nové místnosti ani přidávat nové uživatele. Jakmile doba odkladu skončí, pracovní prostor bude nedostupný, dokud nebude aktivována nová licence."
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'doba odkladu' elsewhere, here 'dodatečná lhůta'.",
+   "was": "Licence vypršela. Dodatečná lhůta začala <1>{{date}}</1>",
+   "s": "Licence vypršela. Doba odkladu začala <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:CurrentPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' in the plan titles and buttons, here the calque 'plán'.",
+   "was": "Aktuální plán",
+   "s": "Aktuální tarif"
+  },
+  {
+   "id": "Common:AvailableLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "<1>Dostupný limit v rámci aktuálního plánu:</1> {{amount}}",
+   "s": "<1>Dostupný limit v rámci aktuálního tarifu:</1> {{amount}}"
+  },
+  {
+   "id": "Common:CustomizeYourPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same phrase in BusinessSuggestion says 'tarif', here 'plán'.",
+   "was": "Přizpůsobte svůj plán {{plan}}",
+   "s": "Přizpůsobte si svůj tarif {{plan}}"
+  },
+  {
+   "id": "Common:DiscoverAppsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Váš plán {{planName}} obsahuje aplikace pro ukládání, správu a automatizaci dokumentů. Podívejte se, co jednotlivé aplikace umí, nebo se do práce pusťte hned.",
+   "s": "Váš tarif {{planName}} obsahuje aplikace pro ukládání, správu a automatizaci dokumentů. Podívejte se, co jednotlivé aplikace umí, nebo se do práce pusťte hned."
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Nezahrnuto do vašeho aktuálního plánu",
+   "s": "Není součástí vašeho aktuálního tarifu"
+  },
+  {
+   "id": "Common:PayerHandOverHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Chcete-li předat správu plateb, změňte e-mail zákazníka ve Stripe na e-mail jiného supersprávce. Peněženka, karta i plán zůstanou beze změny.",
+   "s": "Chcete-li předat správu plateb, změňte e-mail zákazníka ve Stripe na e-mail jiného supersprávce. Peněženka, karta i tarif zůstanou beze změny."
+  },
+  {
+   "id": "Common:PayerResponsibleForBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Plátce dobíjí peněženku, mění plán a spravuje kartu.",
+   "s": "Plátce doplňuje peněženku, mění tarif a spravuje kartu."
+  },
+  {
+   "id": "Common:PaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Platí plán a dobití peněženky.",
+   "s": "Platí se z ní tarif a doplnění peněženky."
+  },
+  {
+   "id": "Common:PlanPaymentOverdue",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Nelze přidávat nové uživatele, vytvářet nové místnosti, šifrované místnosti ani AI agenty. Platba za plán {{planName}} je po splatnosti.",
+   "s": "Nelze přidávat nové uživatele, vytvářet nové místnosti, šifrované místnosti ani AI agenty. Platba za tarif {{planName}} je po splatnosti."
+  },
+  {
+   "id": "Common:PreviousPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "<1>Předchozí plán:</1> {{amount}} <2>({{price}}/měsíc)</2>",
+   "s": "<1>Předchozí tarif:</1> {{amount}} <2>({{price}}/měsíc)</2>"
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Překročena kvóta úložiště. Uvolněte místo nebo upgradujte svůj plán, a poté to zkuste znovu.",
+   "s": "Kvóta úložiště překročena. Uvolněte místo nebo upgradujte svůj tarif a poté to zkuste znovu."
+  },
+  {
+   "id": "Common:ServiceManagementUnavailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Správa doplňků není během doby odkladu dostupná a v tomto období nebudou za doplňky účtovány žádné poplatky. Pro obnovení plné funkčnosti prosím přejděte na plán {{planName}}.",
+   "s": "Správa doplňků není během doby odkladu dostupná a v tomto období nebudou za doplňky účtovány žádné poplatky. Pro obnovení plné funkčnosti prosím přejděte na tarif {{planName}}."
+  },
+  {
+   "id": "Common:UnknownPayerForOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Plán, peněženka i doplňky fungují dál. Aby mohl někdo dobíjet peněženku a měnit plán, změňte e-mail zákazníka ve Stripe na e-mail supersprávce.",
+   "s": "Tarif, peněženka i doplňky fungují dál. Aby mohl někdo doplňovat peněženku a měnit tarif, změňte e-mail zákazníka ve Stripe na e-mail supersprávce."
+  },
+  {
+   "id": "Common:UnknownPayerOwnerUnpaid",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Chcete-li zaplatit plán, změňte e-mail zákazníka ve Stripe na e-mail supersprávce.",
+   "s": "Chcete-li zaplatit tarif, změňte e-mail zákazníka ve Stripe na e-mail supersprávce."
+  },
+  {
+   "id": "DocsConnect:PlanPurchased",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Váš plán byl zakoupen",
+   "s": "Váš tarif byl zakoupen"
+  },
+  {
+   "id": "DocsConnect:PreviousPlanTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Váš předchozí plán {{service}}",
+   "s": "Váš předchozí tarif {{service}}"
+  },
+  {
+   "id": "Payments:NotPossibleRoomRestoring",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling message says 've vašem aktuálním tarifu', here 'plánu'.",
+   "was": "Obnovení této místnosti není možné, protože je dosažen limit pro počet místností zahrnutých ve vašem aktuálním plánu.",
+   "s": "Obnovení této místnosti není možné, protože je dosažen limit pro počet místností zahrnutých ve vašem aktuálním tarifu."
+  },
+  {
+   "id": "Settings:IncludedInBusiness",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The name of the Business plan is translated as 'obchodní plán' (a company's business plan).",
+   "was": "Zahrnuto v obchodním plánu",
+   "s": "Zahrnuto v tarifu Business"
+  },
+  {
+   "id": "UploadPanel:NotEnoughStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tarif' elsewhere, here the calque 'plán'.",
+   "was": "Uvolněte místo nebo upgradujte svůj plán a poté to zkuste znovu.",
+   "s": "Uvolněte místo nebo upgradujte svůj tarif a poté to zkuste znovu."
+  },
+  {
+   "id": "Common:AddTag",
+   "type": "style",
+   "sev": "major",
+   "d": "Informal singular imperative 'Přidej' in a formal interface.",
+   "was": "Přidej tag",
+   "s": "Přidat tag"
+  },
+  {
+   "id": "Common:TagsPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in the tag manager, here 'značka'.",
+   "was": "Přidat značku",
+   "s": "Přidat tag"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in the tag manager, here 'značka'.",
+   "was": "Vytvořit značku",
+   "s": "Vytvořit tag"
+  },
+  {
+   "id": "Common:AddedRoomTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in the tag manager, here 'značka'.",
+   "was": "Přidané značky.",
+   "s": "Tagy přidány."
+  },
+  {
+   "id": "Common:DeletedRoomTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in the tag manager, here 'štítek'.",
+   "was": "Odstraněné štítky.",
+   "s": "Tagy odstraněny."
+  },
+  {
+   "id": "Common:NoTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in the tag manager, here 'štítek'.",
+   "was": "Žádné štítky",
+   "s": "Žádné tagy"
+  },
+  {
+   "id": "Common:TagAlreadyExists",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in the tag manager, here 'značka'.",
+   "was": "Značka \"{{tagName}}\" již existuje",
+   "s": "Tag \"{{tagName}}\" již existuje"
+  },
+  {
+   "id": "Files:RoomTagsTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in the tag manager, here 'značka'.",
+   "was": "Značky se použijí pro místnost, která bude vytvořena na základě této šablony.",
+   "s": "Tagy se použijí pro místnost, která bude vytvořena na základě této šablony."
+  },
+  {
+   "id": "Webhooks:Webhooks",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The page title is the literal calque 'web hooks', while every string on the page says 'webhook'.",
+   "was": "Webové háčky",
+   "s": "Webhooky"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the literal calque 'webové háčky' and drops the invitation to read the guide.",
+   "was": "Průvodce webovými háčky",
+   "s": "Další informace najdete v průvodci webhooky."
+  },
+  {
+   "id": "Settings:DeveloperToolsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the literal calque 'webové háčky' instead of 'webhooky'.",
+   "was": "Integrujte, rozšiřujte a automatizujte {{organizationName}} {{editorsName}} a {{productName}} pomocí nástrojů pro vývojáře — od Docs Connect a Embed SDK po webové háčky a aplikace OAuth. Začněte výběrem nástroje níže.",
+   "s": "Integrujte, rozšiřujte a automatizujte {{organizationName}} {{editorsName}} a {{productName}} pomocí nástrojů pro vývojáře — od Docs Connect a Embed SDK po webhooky a aplikace OAuth. Začněte výběrem nástroje níže."
+  },
+  {
+   "id": "Settings:DeveloperToolsDescriptionStandalone",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the literal calque 'webové háčky' instead of 'webhooky'.",
+   "was": "Integrujte, rozšiřujte a automatizujte {{organizationName}} {{editorsName}} a {{productName}} pomocí nástrojů pro vývojáře — od Embed SDK a webových háčků po aplikace OAuth a klíče API. Začněte výběrem nástroje níže.",
+   "s": "Integrujte, rozšiřujte a automatizujte {{organizationName}} {{editorsName}} a {{productName}} pomocí nástrojů pro vývojáře — od Embed SDK a webhooků po aplikace OAuth a klíče API. Začněte výběrem nástroje níže."
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrationsDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The English plural 'webhooks' is left in the sentence.",
+   "was": "Použijte webhooks k odesílání dat do vašeho vlastního systému nebo připojte formuláře k tisícům služeb přes Zapier.",
+   "s": "Použijte webhooky k odesílání dat do vašeho vlastního systému nebo připojte formuláře k tisícům služeb přes Zapier."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The English plural 'webhooks' is left in the text, and 'audit výkonnosti' is a calque.",
+   "was": "Pomocí webhooků můžete provádět vlastní akce na straně jakékoli aplikace nebo webové stránky, kterou používáte, na základě různých událostí v aplikaci {{organizationName}} {{productName}}.\nZde můžete vytvářet a spravovat všechny své webhooks, konfigurovat je a procházet historii každého webhooku pro audit jejich výkonnosti.",
+   "s": "Pomocí webhooků můžete spouštět vlastní akce v jiných aplikacích nebo na webových stránkách, kdykoli v {{organizationName}} {{productName}} nastanou určité události.\nZde můžete webhooky vytvářet a spravovat, podle potřeby je konfigurovat a v historii sledovat, jak jednotlivé webhooky fungují."
+  },
+  {
+   "id": "Webhooks:CreateWebhook",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Vytvoření webhooku",
+   "s": "Vytvořit webhook"
+  },
+  {
+   "id": "Webhooks:DeleteWebhook",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a menu item that needs a verb.",
+   "was": "Odstranění webhooku",
+   "s": "Smazat webhook"
+  },
+  {
+   "id": "Webhooks:Retry",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun ('repetition') on a button; Retry is 'Zkusit znovu' elsewhere.",
+   "was": "Opakování",
+   "s": "Zkusit znovu"
+  },
+  {
+   "id": "Webhooks:Response",
+   "type": "terminology",
+   "sev": "major",
+   "d": "An HTTP response is 'odpověď', not 'reakce'.",
+   "was": "Reakce",
+   "s": "Odpověď"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Forma' is a shape or mould; a form is 'formulář'.",
+   "was": "Forma zastavena",
+   "s": "Formulář zastaven"
+  },
+  {
+   "id": "Webhooks:FormSubmit",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The event list item says only 'Sent' and does not name the form.",
+   "was": "Odesláno",
+   "s": "Formulář odeslán"
+  },
+  {
+   "id": "Webhooks:FolderTrashed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Zlikvidována' means destroyed; the folder is only moved to the trash, as FileTrashed says.",
+   "was": "Složka zlikvidována",
+   "s": "Složka byla přesunuta do koše"
+  },
+  {
+   "id": "Common:Sessions",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Sezení' is a sitting or meeting; login sessions are 'relace' on the same page.",
+   "was": "Sezení",
+   "s": "Relace"
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Dvoufázové ověření', here 'dvoufaktorové ověřování'.",
+   "was": "Povolit dvoufaktorové ověřování a zabezpečit pracovní prostor",
+   "s": "Povolte dvoufázové ověření a zabezpečte svůj pracovní prostor"
+  },
+  {
+   "id": "Confirm:TfaTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Dvoufázové ověření', here 'dvoufaktorové ověřování'.",
+   "was": "Dvoufaktorové ověřování povoleno pro zabezpečený přístup",
+   "s": "Dvoufázové ověření povoleno pro zabezpečený přístup"
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The client secret has two names in one text ('klientské tajemství', 'důvěrný klientský klíč').",
+   "was": "Pokud resetujete klientské tajemství, budou zrušeny všechny aktivní souhlasy a autorizace. Pro použití dalšího souhlasu je třeba použít nový důvěrný klientský klíč. Mějte na paměti, že všichni uživatelé budou muset znovu vyplnit obrazovku souhlasu.",
+   "s": "Pokud resetujete tajný klíč klienta, budou zrušeny všechny aktivní souhlasy a autorizace. Pro použití dalšího souhlasu je třeba použít nový tajný klíč klienta. Mějte na paměti, že všichni uživatelé budou muset znovu vyplnit obrazovku souhlasu."
+  },
+  {
+   "id": "OAuth:ResetHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The client secret is named differently in every string; 'tajný klíč' is the settled word for a secret.",
+   "was": "Obnovení důvěrného klientského klíče",
+   "s": "Resetovat tajný klíč klienta"
+  },
+  {
+   "id": "OAuth:ClientSecretResetSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The client secret is named differently in every string; 'tajný klíč' is the settled word for a secret.",
+   "was": "Úspěšné resetování klientského tajemství",
+   "s": "Tajný klíč klienta byl úspěšně resetován"
+  },
+  {
+   "id": "OAuth:SecretCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The client secret is named differently in every string; 'tajný klíč' is the settled word for a secret.",
+   "was": "Tajemství klienta úspěšně zkopírováno do schránky",
+   "s": "Tajný klíč klienta byl úspěšně zkopírován do schránky"
+  },
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The client secret has two different names in one text.",
+   "was": "PKCE není formou ověřování klienta a PKCE nenahrazuje klientský důvěrný klíč ani jiný typ ověřování klienta. PKCE se doporučuje i v případě, že klient používá důvěrný klientský klíč nebo jinou formu ověřování klienta, například private_key_jwt.<br/> <strong>Poznámka</strong>: Protože PKCE nenahrazuje ověřování klienta, neumožňuje zacházet s veřejným klientem jako s důvěrným.",
+   "s": "PKCE není formou ověřování klienta a PKCE nenahrazuje tajný klíč klienta ani jiný typ ověřování klienta. PKCE se doporučuje i v případě, že klient používá tajný klíč klienta nebo jinou formu ověřování klienta, například private_key_jwt.<br/> <strong>Poznámka</strong>: Protože PKCE nenahrazuje ověřování klienta, neumožňuje zacházet s veřejným klientem jako s důvěrným."
+  },
+  {
+   "id": "Common:KnowledgeDisabledSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 'znalostní báze' everywhere else, here 'základna znalostí'.",
+   "was": "Základna znalostí byla úspěšně vypnuta.",
+   "s": "Znalostní báze byla úspěšně vypnuta"
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 'znalostní báze' everywhere else, here 'knihovna znalostí'; 'semantického' lacks the diacritic.",
+   "was": "Knihovna znalostí je momentálně deaktivována. Pro aktivaci semantického vyhledávání a zpracování dokumentů pro vaše AI agenty, prosím, nakonfigurujte poskytovatele embeddingů v nastavení pracovního prostoru.",
+   "s": "Znalostní báze je momentálně deaktivována. Chcete-li pro své AI agenty aktivovat sémantické vyhledávání a zpracování dokumentů, nakonfigurujte prosím poskytovatele embeddingů v nastavení pracovního prostoru."
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product is 'AI Arbitr' in all other strings, here the English spelling.",
+   "was": "AI Arbiter",
+   "s": "AI Arbitr"
+  },
+  {
+   "id": "Common:AIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Written 'AI-Chat' with a hyphen, while the button and other strings use 'AI Chat'.",
+   "was": "AI-Chat",
+   "s": "AI Chat"
+  },
+  {
+   "id": "Settings:AIChatQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Written 'AI-Chat' with a hyphen, while other strings use 'AI Chat'.",
+   "was": "Kvóta AI-Chatu byla úspěšně zakázána.",
+   "s": "Kvóta AI Chatu byla úspěšně zakázána."
+  },
+  {
+   "id": "Settings:AIChatQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Written 'AI-Chat' with a hyphen, while other strings use 'AI Chat'.",
+   "was": "Kvóta AI-Chatu byla úspěšně povolena.",
+   "s": "Kvóta AI Chatu byla úspěšně povolena."
+  },
+  {
+   "id": "Settings:QuotaPerAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Written 'AI-Chat' with a hyphen, while other strings use 'AI Chat'.",
+   "was": "Kvóta na AI-Chat",
+   "s": "Kvóta na AI Chat"
+  },
+  {
+   "id": "Settings:QuotasDescriptionWithAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Written 'AI-Chat' with a hyphen, while other strings use 'AI Chat'.",
+   "was": "Nastavte limity úložiště pro uživatele, místnosti a AI-Chat.",
+   "s": "Nastavte limity úložiště pro uživatele, místnosti a AI Chat."
+  },
+  {
+   "id": "Settings:SetDefaultAIChatQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Written 'AI-Chat' with a hyphen, while other strings use 'AI Chat'.",
+   "was": "Nastavte výchozí kvótu úložiště pro agenty, sady dovedností a znalostní báze v AI-Chatu – později ji lze upravit pro každý z nich zvlášť.",
+   "s": "Nastavte výchozí kvótu úložiště pro agenty, sady dovedností a znalostní báze v AI Chatu – později ji lze upravit pro každou položku zvlášť."
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is 'Vyhledávání AI' in all other strings, here 'AI Vyhledávání'.",
+   "was": "AI Vyhledávání vyžaduje AI agenty a nástroje.",
+   "s": "Vyhledávání AI vyžaduje AI agenty a nástroje."
+  },
+  {
+   "id": "Settings:UserQuotaDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Quota is the feminine 'kvóta'; 'uživatelský kvót' does not exist.",
+   "was": "Uživatelský kvót byl úspěšně zakázán.",
+   "s": "Uživatelská kvóta byla úspěšně zakázána."
+  },
+  {
+   "id": "Notifications:SettingUpNotifications",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Oznámení', its settings title says 'upozornění'.",
+   "was": "Nastavení upozornění",
+   "s": "Nastavení oznámení"
+  },
+  {
+   "id": "Notifications:FileActivityNotify",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Oznámení', here 'upozornění'.",
+   "was": "Upozornění na aktivitu souborů",
+   "s": "Oznámení o aktivitě souborů"
+  },
+  {
+   "id": "Notifications:SuccessDisconnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notifications are 'oznámení' in the interface, here 'notifikace'.",
+   "was": "{{serviceName}} bylo úspěšně odpojeno jako notifikační kanál. Tam nebudou odesílány žádné další notifikace.",
+   "s": "{{serviceName}} byl úspěšně odpojen jako kanál oznámení. Oznámení tam již nebudou odesílána."
+  },
+  {
+   "id": "Notifications:SuccessConnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notifications are 'oznámení' in the interface, here 'notifikační'.",
+   "was": "{{serviceName}} bylo úspěšně připojeno jako notifikační kanál. Nyní tam budete dostávat aktualizace.",
+   "s": "{{serviceName}} byl úspěšně připojen jako kanál oznámení. Nyní tam budete dostávat aktualizace."
+  },
+  {
+   "id": "Profile:NotificationsChannels",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notifications are 'oznámení' in the interface, here 'notifikační'.",
+   "was": "Notifikační kanály",
+   "s": "Kanály oznámení"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notifications are 'oznámení' in the interface, here 'telegramové notifikace'.",
+   "was": "Váš účet @{{username}} je propojený pro telegramové notifikace. Můžete se od tohoto účtu odpojit. V tomto případě nebudete dostávat notifikace.",
+   "s": "Váš účet @{{username}} je propojen pro oznámení přes Telegram. Můžete se od tohoto účtu odpojit. V takovém případě nebudete oznámení dostávat."
+  },
+  {
+   "id": "Settings:DeleteTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An interface theme is 'motiv'; 'téma' is a topic.",
+   "was": "Odstranit téma",
+   "s": "Smazat motiv"
+  },
+  {
+   "id": "Settings:DeleteThemeForever",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An interface theme is 'motiv'; 'téma' is a topic.",
+   "was": "Smazat téma navždy?",
+   "s": "Smazat motiv navždy?"
+  },
+  {
+   "id": "Settings:DeleteThemeNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An interface theme is 'motiv'; 'téma' is a topic.",
+   "was": "Téma bude trvale odstraněno. Tuto akci nebude možné vrátit zpět.",
+   "s": "Motiv bude trvale smazán. Tuto akci nebude možné vrátit zpět."
+  },
+  {
+   "id": "WebPlugins:PluginSamples",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'zásuvný modul' on the same page, here 'plugin'.",
+   "was": "Ukázky pluginů",
+   "s": "Ukázky zásuvných modulů"
+  },
+  {
+   "id": "WebPlugins:PluginLoadedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'zásuvný modul' on the same page, here 'plugin'.",
+   "was": "Plugin načten úspěšně",
+   "s": "Zásuvný modul byl úspěšně načten"
+  },
+  {
+   "id": "WebPlugins:PluginSDKInstruction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'zásuvný modul' on the same page, here 'plugin'.",
+   "was": "<1>Přečtěte si pokyny</1> a vytvořte si vlastní pluginy.",
+   "s": "<1>Přečtěte si pokyny</1> a vytvořte si vlastní zásuvné moduly."
+  },
+  {
+   "id": "WebPlugins:PluginNoDefaultExport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'zásuvný modul' on the same page, here 'plugin'.",
+   "was": "Modul pluginu nemá výchozí export",
+   "s": "Zásuvný modul nemá výchozí export"
+  },
+  {
+   "id": "Common:BuildWithProductDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'zásuvný modul' in the interface, here 'plugin'.",
+   "was": "Rozšiřte své řešení pomocí nástrojů pro vývojáře, API a pluginů.",
+   "s": "Rozšiřte své řešení pomocí nástrojů pro vývojáře, API a zásuvných modulů."
+  },
+  {
+   "id": "DashboardTour:DashboardDevTools",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'zásuvný modul' in the interface, here 'plugin'.",
+   "was": "Toto je vaše centrum pro vývojáře: API, SDK, pluginy, webhooky a další. Kliknutím na libovolnou kartu se dozvíte více nebo začnete.",
+   "s": "Toto je vaše centrum pro vývojáře: API, SDK, zásuvné moduly, webhooky a další. Kliknutím na libovolnou kartu se dozvíte více nebo začnete."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English; the interface shows 'Dokončeno'.",
+   "was": "Odpovědi na formuláře jsou automaticky ukládány ve složce Complete jako tabulka.",
+   "s": "Odpovědi na formuláře se automaticky ukládají ve složce Dokončeno jako tabulka."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The folder is shown as 'Dokončeno', here 'Dokončené'.",
+   "was": "Přejít do složky Dokončené",
+   "s": "Přejít do složky Dokončeno"
+  },
+  {
+   "id": "CompletedForm:DescriptionForRegisteredUser",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The folder is shown as 'Dokončeno', here 'Kompletní', so the user cannot find it.",
+   "was": "Vyplněný formulář PDF je vám k dispozici ve složce Kompletní.",
+   "s": "Vyplněný formulář PDF je vám k dispozici ve složce Dokončeno."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The folders are shown as 'Probíhá' and 'Dokončeno', here 'Rozpracované' and 'Kompletní'.",
+   "was": "V systémových složkách se ukládají kopie formulářů v různých fázích dokončení. Formuláře, které se vyplňují, jsou uloženy ve složce Rozpracované a dokončené formuláře jsou uloženy ve složce Kompletní.",
+   "s": "V systémových složkách se ukládají kopie formulářů v různých fázích dokončení. Formuláře, které se vyplňují, jsou uloženy ve složce Probíhá a dokončené formuláře jsou uloženy ve složce Dokončeno."
+  },
+  {
+   "id": "Common:StartFilling",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Plnit' is to fill a container; filling a form is 'vyplňovat', and a menu item needs an infinitive.",
+   "was": "Začněte plnit",
+   "s": "Začít vyplňovat"
+  },
+  {
+   "id": "Common:StopFilling",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Plnit' is to fill a container; filling a form is 'vyplňovat'.",
+   "was": "Přestat plnit",
+   "s": "Zastavit vyplňování"
+  },
+  {
+   "id": "Common:ResetAndStartFilling",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Plnit' is to fill a container; filling a form is 'vyplňovat'.",
+   "was": "Resetovat a začít plnit",
+   "s": "Resetovat a začít vyplňovat"
+  },
+  {
+   "id": "Common:HistoryStopDate",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Plnění' is not used of forms, and the variable cannot stand in the instrumental without a noun.",
+   "was": "Plnění bylo zastaveno <1>{{userName}}</1>",
+   "s": "Vyplňování zastavil(a) <1>{{userName}}</1>"
+  },
+  {
+   "id": "FormsTour:FormsShare",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quotes the menu item with 'plnit'; it must match the corrected 'Začít vyplňovat'.",
+   "was": "Formulář spustíte tak, že v jeho nabídce zvolíte Začněte plnit. Pak sdílejte jeho odkaz nebo pozvěte lidi do prostoru s rolí {{formFiller}}. Ti mohou zvolit Vyplnit nebo formulář otevřít a vyplnit vlastní kopii.",
+   "s": "Formulář spustíte tak, že v jeho nabídce zvolíte Začít vyplňovat. Pak sdílejte jeho odkaz nebo pozvěte lidi do prostoru s rolí {{formFiller}}. Ti mohou zvolit Vyplnit nebo formulář otevřít a vyplnit vlastní kopii."
+  },
+  {
+   "id": "Common:RecipientsFromTheForm",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Odběratelé' are customers or subscribers; form recipients are 'příjemci' everywhere else.",
+   "was": "Odběratelé z formuláře",
+   "s": "Příjemci z formuláře"
+  },
+  {
+   "id": "InfoPanel:FormRoomNoSubmissionsYet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A submission is 'odeslání' in the interface, here it is called a response.",
+   "was": "Zatím žádné odpovědi.",
+   "s": "Zatím žádná odeslání."
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submitted copies are 'odeslané' elsewhere, here 'předložené / předložení' (presented).",
+   "was": "Každá složka obsahuje všechny předložené kopie konkrétního formuláře, uspořádané podle předložení.",
+   "s": "Každá složka obsahuje všechny odeslané kopie konkrétního formuláře, uspořádané podle odeslání."
+  },
+  {
+   "id": "Common:FreeDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Volných dnů' means days off or available days; these are days free of charge.",
+   "was": "Počet zbývajících volných dnů: {{count}}",
+   "s": "Zbývající dny zdarma: {{count}}"
+  },
+  {
+   "id": "Common:PortalLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as a limit on the number of portals instead of the spending limit of the portal.",
+   "was": "Limit portálů",
+   "s": "Limit portálu"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Částka' is a sum of money; this is an amount of storage.",
+   "was": "Částka ({{storageUnit}})",
+   "s": "Množství ({{storageUnit}})"
+  },
+  {
+   "id": "Settings:StoragePeriod",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Skladování' is warehousing of goods; retention of log data is 'uchovávání'.",
+   "was": "Doba skladování",
+   "s": "Doba uchovávání"
+  },
+  {
+   "id": "Common:ChangeShedule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'change of the planned thing' instead of saying that a change is scheduled.",
+   "was": "Změna plánovaného",
+   "s": "Naplánovaná změna"
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToastDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Nestařte' is a broken word; it should tell the user to adjust the limit.",
+   "was": "Nestařte limit v nastavení nebo vytvořte nový odkaz, abyste povolili nové registrace uživatelů.",
+   "s": "Upravte limit v nastavení nebo vytvořte nový odkaz, abyste povolili nové registrace uživatelů."
+  },
+  {
+   "id": "OAuth:Access",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label ends with a dangling preposition 'na' before a list of scopes.",
+   "was": "Přístup na",
+   "s": "Přístup"
+  },
+  {
+   "id": "Common:CustomizeCover",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Kryt' is a physical casing; a room cover image is 'obal', and the menu item needs a verb.",
+   "was": "Přizpůsobení krytu",
+   "s": "Přizpůsobit obal"
+  },
+  {
+   "id": "Common:Reset",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb; reset is 'Resetovat' in the dialogs.",
+   "was": "Obnovení",
+   "s": "Resetovat"
+  },
+  {
+   "id": "Common:CreateRoom",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button; the sibling buttons say 'Vytvořit ...'.",
+   "was": "Vytvoření místnosti",
+   "s": "Vytvořit místnost"
+  },
+  {
+   "id": "Common:CreateVirtualDataRoom",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button; the sibling buttons say 'Vytvořit ...'.",
+   "was": "Vytvoření virtuální datové místnosti",
+   "s": "Vytvořit virtuální datovou místnost"
+  },
+  {
+   "id": "Common:CopyPassword",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a link that performs an action; Copy link is 'Kopírovat odkaz'.",
+   "was": "Kopírování hesla",
+   "s": "Kopírovat heslo"
+  },
+  {
+   "id": "Common:CopySharedLink",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a menu item; Copy link is 'Kopírovat odkaz'.",
+   "was": "Kopírování sdíleného odkazu",
+   "s": "Kopírovat sdílený odkaz"
+  },
+  {
+   "id": "Common:AssignOwner",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Přiřazení vlastníka",
+   "s": "Přiřadit vlastníka"
+  },
+  {
+   "id": "Common:EnableNotifications",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a menu item, while its pair says 'Zakázat oznámení'.",
+   "was": "Povolení oznámení",
+   "s": "Povolit oznámení"
+  },
+  {
+   "id": "Common:AddUserToRoom",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on an action link that needs a verb.",
+   "was": "Přidání uživatele do místnosti",
+   "s": "Přidat uživatele do místnosti"
+  },
+  {
+   "id": "Common:ChangeQuota",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on an action, while the sibling says 'Zakázat kvótu'.",
+   "was": "Změna kvóty",
+   "s": "Změnit kvótu"
+  },
+  {
+   "id": "Common:SelectNewImage",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Výběr nového obrázku",
+   "s": "Vybrat nový obrázek"
+  },
+  {
+   "id": "Common:SetToDefault",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a menu action that needs a verb.",
+   "was": "Nastavení na výchozí hodnotu",
+   "s": "Nastavit na výchozí hodnotu"
+  },
+  {
+   "id": "Common:ConfirmPayment",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Potvrzení platby",
+   "s": "Potvrdit platbu"
+  },
+  {
+   "id": "Common:UploadLicenseFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun in a field prompt that asks for an action.",
+   "was": "Nahrání licenčního souboru",
+   "s": "Nahrát licenční soubor"
+  },
+  {
+   "id": "Common:ManageNotifications",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button; Manage is 'Spravovat' elsewhere.",
+   "was": "Správa",
+   "s": "Spravovat"
+  },
+  {
+   "id": "Files:DeleteTemplateAction",
+   "type": "style",
+   "sev": "minor",
+   "d": "Shown as the question 'Delete template?', where the noun reads wrongly; sibling titles say 'Smazat ...?'.",
+   "was": "Odstranění šablony",
+   "s": "Smazat šablonu"
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a checkbox that switches an action on.",
+   "was": "Vytvoření nové složky v úložišti",
+   "s": "Vytvořit novou složku v úložišti"
+  },
+  {
+   "id": "OAuth:GenerateToken",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Generování tokenu",
+   "s": "Vygenerovat token"
+  },
+  {
+   "id": "PeopleTranslations:NameChangeButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Název' is the name of a thing; a person's name is 'jméno', and the button needs a verb.",
+   "was": "Změna názvu",
+   "s": "Změnit jméno"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button, while the plural says 'Odstranit hosty'.",
+   "was": "Odstranění hosta",
+   "s": "Odstranit hosta"
+  },
+  {
+   "id": "PeopleTranslations:ResetAuth",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a menu item that needs a verb.",
+   "was": "Obnovení ověřování",
+   "s": "Resetovat ověření"
+  },
+  {
+   "id": "Profile:LogoutFrom",
+   "type": "style",
+   "sev": "minor",
+   "d": "The question needs a verb, not the noun 'Odhlášení'.",
+   "was": "Odhlášení z {{platform}} {{browser}}?",
+   "s": "Odhlásit se z {{platform}} {{browser}}?"
+  },
+  {
+   "id": "Profile:TerminateAllSessions",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Ukončení všech relací kromě aktuální",
+   "s": "Ukončit všechny relace kromě aktuální"
+  },
+  {
+   "id": "Settings:CreateNewSecretKey",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Vytvoření nového tajného klíče",
+   "s": "Vytvořit nový tajný klíč"
+  },
+  {
+   "id": "Settings:RestoreToDefault",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Obnovení výchozího nastavení",
+   "s": "Obnovit výchozí nastavení"
+  },
+  {
+   "id": "Settings:SendInviteLetter",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a checkbox that switches an action on.",
+   "was": "Odeslání zvacího dopisu",
+   "s": "Odeslat zvací dopis"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetter",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a checkbox that switches an action on.",
+   "was": "Odeslání uvítacího dopisu",
+   "s": "Odeslat uvítací dopis"
+  },
+  {
+   "id": "Settings:UploadToServer",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button, and upload is 'nahrát', not 'odeslat'.",
+   "was": "Odeslání na server",
+   "s": "Nahrát na server"
+  },
+  {
+   "id": "SingleSignOn:GenerateCertificate",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on an action link that needs a verb.",
+   "was": "Generování nového certifikátu s vlastním podpisem",
+   "s": "Vygenerovat nový certifikát s vlastním podpisem"
+  },
+  {
+   "id": "ChangePortalOwner:ChangeUser",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on an action link that needs a verb.",
+   "was": "Změna uživatele",
+   "s": "Změnit uživatele"
+  },
+  {
+   "id": "EmptyView:CreateDocument",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Vytvoření nového dokumentu",
+   "s": "Vytvořit nový dokument"
+  },
+  {
+   "id": "EmptyView:CreateForm",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Vytvoření nového formuláře PDF",
+   "s": "Vytvořit nový PDF formulář"
+  },
+  {
+   "id": "EmptyView:CreateFormSpaceTitleOption",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Vytvoření nového prostoru pro formuláře",
+   "s": "Vytvořit nový prostor pro formuláře"
+  },
+  {
+   "id": "EmptyView:CreateNewFileTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Vytvoření nového souboru",
+   "s": "Vytvořit nový soubor"
+  },
+  {
+   "id": "EmptyView:CreatePresentation",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Vytvoření nové prezentace",
+   "s": "Vytvořit novou prezentaci"
+  },
+  {
+   "id": "EmptyView:CreateRoomTitleOption",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Vytvoření nové místnosti",
+   "s": "Vytvořit novou místnost"
+  },
+  {
+   "id": "EmptyView:CreateSpreadsheet",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Vytvoření nové tabulky",
+   "s": "Vytvořit novou tabulku"
+  },
+  {
+   "id": "EmptyView:InviteNewUsers",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Pozvání nových uživatelů",
+   "s": "Pozvat nové uživatele"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on an action option, while the siblings say 'Sdílet ...'.",
+   "was": "Sdílení místnosti se všemi uživateli",
+   "s": "Sdílet místnost se všemi uživateli"
+  }
+ ]
+}

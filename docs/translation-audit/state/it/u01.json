@@ -1,0 +1,336 @@
+{
+ "lang": "it",
+ "unit": "u01",
+ "at": "2026-12-24T13:41:23.132Z",
+ "hashes": "4c1896e19c89f881307ad9986f7b89772b2f44c5698e86e24b613fd0d577314dd49b4f2a217d9b631c9c1d62917bfe56214551084c0d8a3c1043fbba23d404a7107b0bbacebcbaa062a4b4d5406fe420fb028a9bf27e5936da796ccadc09d52299b8fbc4ae16ff4b72b73a44c4c9f89dde903e5b71c7d2f7cd2028ddef5e183901966ff56289d9ce0226e56b30af79401eda121f946e6f9e3d016c2c7c4e9a808a3dbbd06c5246083e92cb0a87d793d179e38e74ba50852ff27e7322b9ea89d40680210aba1d7aafdb6ea225e721482ec5834fb1d444cd146a132cf26c524608592ec8e63e92cb0a751ef9779f1c7572abf1eb03788273ccba5c177011520fc003a26c0bda1e1673e927e2242258a70a36f7c72ffad934a98e8591439e0c5b6208ded0e6dc27d6a71eda1bce0a56f96f8a3d0dcdf803f9ba58a65f392839dc4452703fe5a7eed86132908ce340cedf95706ed9d603882308bb5bc497270282c12c5730ad5d599bddd24c6890da89b5203c3e914932c17c4cf40abbe556bbf364122da7152b804d34c30ed6023723fb65f8ceacc4b1c4159a661c8fdf9e3c096e21f318b5ca0356993867eb0ba6bf036cf768fe722af2dda0036b624bb0a4951dc4be4823d8a67e04eb65ea94cfdd8b0e365b99b1210be2c48e851537baa85ade08de3a6a71cb9b7f6258bafd0a5651d89cdce6cfe20dfed082d700611dea657e92da0d485380e3829d735a57e537993715f1f878acaff097df204c4b2af0b02d135272e209a89d152d8a385eea341ca7b580ca9cb7b4216fbf49d6d8c472099245ba15097b0c767c342524c2eb630ebf5ea04261cf3e2c1ead4a56c3cf7e4853ce9bc0088bb32acfc7a6afe350593653a6ad1c190abd0521a53ce2c9334d83c077b7bc804aa50b4d70caa68f641d72f74f9d75c3e637b8bac8ce80dc46a341cfb0876e52266346a31571f906a889fa7bf9711da3baf637a93fdc438e80c4470b44bb15cbe6fc116b8ab8f453aeace81ffdf57d7b0a7256f02bc524bf8fb9a7047dbaa551ff70d126d647fdd3fd05c723022b267af31e7a5d51db88f1a949d0d39de899e918fc3cd0f57f2c3e7b727f10b521a48d94ca1c6e166853a3d81c882a1a3fff67e7efd3b3f0f87635d4cc3dff8187093e62c1fef3b0c9fb2eb4812a0928c7fd88b2d8d2a8d31f941a43c81ac5c267de394da8c8d44ee9ef15cdfbe8c9a90e429ee703ff761034ec273ef56544fdac29ebe90e12da65855eafad15c820ed73085ec5561895c45a93d53d132907198b878cab09158a5412cf1e71cc50bf3bbf792dc17815e36c39a42f7d6a7d56ed216cebfa0858cc434c154655cd82a7070503add70c921b82b847d408566a4a9c6a42208ca39d025628b563dbadeb61c8e4e4824405d27a44594c47e4819062693abddf26ab31ccb4adc3e931ca42c829908ac884cef2d5ac3fceedc5570d5cf4fe2d749bbe13bb76d16745b2c202679890cf81b77b6044195f0b5a1485fe2565c840586519ddb2abc539a3272d4ca9db766606ca7ad36d32be2aaba4a164ab9ecb2681ec7da3809ef643069dc49aa03668c71bef26ae6f923ccd43b1757fefbf8dc70543bc266b541e225b9d93ced330ef8fbe2be7dd7b148a6ecbad3ab1a01f26637fcd6db64c42c5630464d5851c21e5ba8ea06e5a2f5f93df9502d6a8060f5283013e871e6b073e5a2d68e15f475cd8c1dee2e9a1c3d573f8a7f2f0b2d5ac5cc478efd0dcabf2b3d9972aa824eefa306e41c262fe914ae74bec1b6f9a95852785cdd578493357859d8ea6d9730b4c6f4df8030540517bf95dac3ffe9c0dc1bf46739a439df7a120c258c16eb6e77a94fb24d6e7bd583341a4cb443092e873f158703d0c3495824b85207a9fa0dcaf4d47fbac2a4a2f97bedbd7814f3ca3a09803a5f85a545a89d1b20c1a50f36d790a433dd7477870a276b24361e8e28064684d0fcbe00568ed008be5cf7a89665f02385079586a12acadc233952f7259b636b6519e532786d309e2eea215983ae805db95922e19edaf96c9c21d0194f8cfb96fcd3501c6ddffce",
+ "findings": [
+  {
+   "id": "AiSuggestions:AiFormCheckTheAnswers",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'for errors' is lost, so the label no longer says what the check looks for.",
+   "was": "Controlla le risposte",
+   "s": "Controlla se ci sono errori nelle risposte"
+  },
+  {
+   "id": "AiSuggestions:AiFormCreateAReportFromTheForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All the other AI suggestions call this output 'report', only this pair says 'rapporto'.",
+   "was": "Crea un rapporto dal modulo",
+   "s": "Crea un report dal modulo"
+  },
+  {
+   "id": "AiSuggestions:AiFormCreateAReportFromTheFormPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All the other AI suggestions call this output 'report', only this pair says 'rapporto'.",
+   "was": "Crea un rapporto dal modulo allegato: che cosa raccoglie, che cosa dicono le risposte e quali conclusioni ne derivano. Mostra la struttura proposta prima di salvare qualsiasi cosa. Se queste informazioni non sono disponibili, chiedimi il pubblico di riferimento e la lunghezza preferita.",
+   "s": "Crea un report dal modulo allegato: che cosa raccoglie, che cosa dicono le risposte e quali conclusioni ne derivano. Mostra la struttura proposta prima di salvare qualsiasi cosa. Se queste informazioni non sono disponibili, chiedimi il pubblico di riferimento e la lunghezza preferita."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt asks to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Rinomina la cartella all'interno della cartella corrente e mostra la modifica proposta prima di applicarla. Se queste informazioni non sono disponibili, chiedimi il nuovo nome.",
+   "s": "Rinomina la cartella corrente e mostra la modifica proposta prima di applicarla. Se queste informazioni non sono disponibili, chiedimi il nuovo nome."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Salva l'elemento come modello tra i modelli' copies the garbled English and does not say that the current form is saved.",
+   "was": "Salva l'elemento come modello tra i modelli di modulo disponibili, con una struttura chiara e riutilizzabile. Se queste informazioni non sono disponibili, chiedimi il nome del modello, il caso d'uso previsto e le modifiche da applicare.",
+   "s": "Salva il modulo corrente come modello con una struttura chiara e riutilizzabile. Se queste informazioni non sono disponibili, chiedimi il nome del modello, il caso d'uso previsto e le modifiche da applicare."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Salva l'elemento come modello tra i modelli' copies the garbled English and does not say that the current room is saved.",
+   "was": "Salva l'elemento come modello tra i modelli di stanza disponibili, con una struttura chiara e riutilizzabile. Se queste informazioni non sono disponibili, chiedimi il nome del modello, il caso d'uso previsto e le modifiche da applicare.",
+   "s": "Salva la stanza corrente come modello con una struttura chiara e riutilizzabile. Se queste informazioni non sono disponibili, chiedimi il nome del modello, il caso d'uso previsto e le modifiche da applicare."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Aggiorna il modello tra i modelli di stanza disponibili' copies the garbled English; one selected template is updated.",
+   "was": "Aggiorna il modello tra i modelli di stanza disponibili e mostra la modifica proposta prima di applicarla. Se queste informazioni non sono disponibili, chiedimi il nome del modello, il caso d'uso previsto e le modifiche da applicare.",
+   "s": "Aggiorna il modello di stanza selezionato e mostra la modifica proposta prima di applicarla. Se queste informazioni non sono disponibili, chiedimi il nome del modello, il caso d'uso previsto e le modifiche da applicare."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Ripristina una stanza nel cestino' reads as restoring the room into the trash; the preposition must be 'dal'.",
+   "was": "Ripristina una stanza nel cestino delle stanze e mostra che cosa verrà ripristinato prima di eseguire l'azione. Se queste informazioni non sono disponibili, chiedimi gli elementi esatti da ripristinare e l'eventuale destinazione.",
+   "s": "Ripristina una stanza dal cestino delle stanze e mostra che cosa verrà ripristinato prima di eseguire l'azione. Se queste informazioni non sono disponibili, chiedimi gli elementi esatti da ripristinare e l'eventuale destinazione."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The singular says only one code is valid, while the whole most recently generated set is valid.",
+   "was": "Ogni codice può essere utilizzato una sola volta. Puoi ottenere nuovi codici in qualsiasi momento. È valido solo il codice generato più di recente.",
+   "s": "Ogni codice può essere utilizzato una sola volta. Puoi ottenere nuovi codici in qualsiasi momento. Sono validi solo i codici generati più di recente."
+  },
+  {
+   "id": "ChangePortalOwner:AppointAdmin",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The item continues 'Il proprietario dello spazio di lavoro può:' and needs an infinitive, not an imperative.",
+   "was": "Nomina amministratori",
+   "s": "Nominare amministratori"
+  },
+  {
+   "id": "ChangePortalOwner:BackupPortal",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The item continues 'Il proprietario dello spazio di lavoro può:' and needs an infinitive, not a noun phrase; 'dello spazio di lavoro' is also not in the English.",
+   "was": "Backup dei dati dello spazio di lavoro",
+   "s": "Eseguire il backup dei dati"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Typo 'com', and the text says 'do the same with the administrators' instead of having the same abilities as they do; the list also needs an infinitive.",
+   "was": "Fai lo stesso com gli amministratori",
+   "s": "Fare le stesse cose degli amministratori"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The item continues 'Il proprietario dello spazio di lavoro può:' and needs an infinitive, not an imperative.",
+   "was": "Imposta i diritti di accesso",
+   "s": "Impostare i diritti di accesso"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period and the comma after the conditional clause are missing.",
+   "was": "Se abiliti questi ospiti potranno accedere di nuovo allo spazio di lavoro",
+   "s": "Se abiliti questi ospiti, potranno accedere di nuovo allo spazio di lavoro."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'assegnati al tipo di utente' means 'assigned to the kind of user' and loses the name of the User type.",
+   "was": "Gli ospiti selezionati saranno spostati nella sezione {{membersSection}} e assegnati al tipo di utente. Gli utenti hanno una propria sezione {{documentsSection}}, possono creare e modificare file, ma non possono creare stanze.",
+   "s": "Gli ospiti selezionati verranno spostati nella sezione {{membersSection}} e verrà loro assegnato il tipo Utente. Gli utenti hanno una propria sezione {{documentsSection}}, possono creare e modificare file, ma non possono creare stanze."
+  },
+  {
+   "id": "Common:AIFeaturesActivateDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Attivale' is feminine but refers to the masculine 'agenti e strumenti'.",
+   "was": "<1>Gli agenti e strumenti IA non sono attivi.</1> Attivale per creare agenti con la propria base di conoscenza, condividerli con il tuo team e lasciare che eseguano attività nelle tue app.",
+   "s": "<1>Gli agenti e strumenti IA non sono attivi.</1> Attivali per creare agenti con la propria base di conoscenza, condividerli con il tuo team e lasciare che eseguano attività nelle tue app."
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'portale' is used for what the interface calls 'spazio di lavoro'.",
+   "was": "Il portafoglio del portale non ha fondi sufficienti. Contatta il tuo pagatore per ricaricarlo",
+   "s": "Il portafoglio dello spazio di lavoro non ha fondi sufficienti. Contatta il tuo pagatore per ricaricarlo"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The entity is called 'agente' everywhere in the interface; 'progetto' is its old name.",
+   "was": "Modifica progetto",
+   "s": "Modifica agente"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name 'progetto' for an agent, so the user cannot find the 'project settings'.",
+   "was": "Il modello di questo progetto non è più disponibile. Scegli un altro modello nelle impostazioni del progetto per continuare a chattare.",
+   "s": "Il modello di questo agente non è più disponibile. Scegli un altro modello nelle impostazioni dell'agente per continuare a chattare."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names 'progetto' and 'manager del progetto' for the agent and its 'gestore'.",
+   "was": "Il modello di questo progetto non è più disponibile. Chiedi a un manager del progetto di scegliere un altro modello.",
+   "s": "Il modello di questo agente non è più disponibile. Chiedi a un gestore dell'agente di scegliere un altro modello."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name 'progetto IA' for what the interface calls an agent.",
+   "was": "Questo progetto IA non è più disponibile",
+   "s": "Questo agente non è più disponibile"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names 'progetto', 'stanze delle istruzioni' and 'stanze della conoscenza' instead of agent, skill sets and knowledge bases.",
+   "was": "Un progetto che riunisce un modello, stanze delle istruzioni e stanze della conoscenza per le chat dei suoi membri.",
+   "s": "Un agente che riunisce un modello, set di competenze e basi di conoscenza per le chat dei suoi membri."
+  },
+  {
+   "id": "Common:AIProviderOutOfCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term is 'fornitore di IA', with the preposition.",
+   "was": "Il fornitore IA ha esaurito i crediti",
+   "s": "Il fornitore di IA ha esaurito i crediti"
+  },
+  {
+   "id": "Common:About",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "As a standalone page title 'Informazioni su' ends in a dangling preposition.",
+   "was": "Informazioni su",
+   "s": "Informazioni"
+  },
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses an infinitive where the parallel banner and its own description address the user with 'Attiva'.",
+   "was": "Attivare la ricerca IA per iniziare",
+   "s": "Attiva la ricerca IA per iniziare"
+  },
+  {
+   "id": "Common:ActivateTariffLicenseExpired",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'La sua' is mixed with the informal 'tu' used in the sibling strings, and could be read as 'his/her licence'.",
+   "was": "La sua licenza è scaduta il {{date}}.",
+   "s": "La tua licenza è scaduta il {{date}}"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'a vita' means for a person's lifetime; the limit selector calls this period 'in totale'.",
+   "was": "Limite di spesa a vita.",
+   "s": "Limite di spesa totale."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'a vita' means for a person's lifetime; the limit selector calls this period 'in totale'.",
+   "was": "Limite a vita per utente: {{amount}}. La spesa per utente è in <1>Contatti</1>.",
+   "s": "Limite totale per utente: {{amount}}. La spesa per utente è in <1>Contatti</1>."
+  },
+  {
+   "id": "Common:AdjustStorageToExactAmount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'importo' is a sum of money, not an amount of storage, and formal 'ha bisogno' clashes with the informal 'Regola'.",
+   "was": "Regola lo spazio di archiviazione all'esatto importo di cui ha bisogno",
+   "s": "Regola lo spazio di archiviazione sulla quantità esatta di cui hai bisogno"
+  },
+  {
+   "id": "Common:AgentProfileDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period of the sentence is missing.",
+   "was": "Scegli il modello di IA che questo agente utilizzerà nelle chat",
+   "s": "Scegli il modello di IA che questo agente utilizzerà nelle chat."
+  },
+  {
+   "id": "Common:AgentsPinLimitMessage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Sblocca' means unlock; the unpin action is called 'Rimuovi pin'.",
+   "was": "Non puoi fissare più di 10 agenti in alto. Sblocca alcuni degli agenti attualmente fissati.",
+   "s": "Non puoi fissare più di 10 agenti in alto. Rimuovi il pin da alcuni degli agenti attualmente fissati."
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The section is now called 'Chat IA'; 'stanze IA' is its old name.",
+   "was": "L'IA è stata disattivata. Le stanze IA non saranno disponibili finché il superamministratore non la riattiverà.",
+   "s": "L'IA è stata disattivata. La Chat IA non sarà disponibile finché il superamministratore non la riattiverà."
+  },
+  {
+   "id": "Common:Alert",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Allerta' is a state of alarm in Italian; a notification title is 'Attenzione'.",
+   "was": "Allerta",
+   "s": "Attenzione"
+  },
+  {
+   "id": "Common:AmazonCSE",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired option says 'Crittografia lato server', so this one should be 'lato client'.",
+   "was": "Crittografia sul lato client",
+   "s": "Crittografia lato client"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Importo' is a sum of money; the field holds a quantity of storage in gigabytes.",
+   "was": "Importo ({{storageUnit}})",
+   "s": "Quantità ({{storageUnit}})"
+  },
+  {
+   "id": "Common:ArbiterYesResetEverything",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'ripristina' means restore, while the dialog it confirms deletes the agents and is titled 'Reimposta'.",
+   "was": "Sì, ripristina tutto",
+   "s": "Sì, reimposta tutto"
+  },
+  {
+   "id": "Common:ArchivedRoomsAction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural article and verb are used with the singular noun 'stanza'.",
+   "was": "Le stanza sono archiviate",
+   "s": "Le stanze sono archiviate"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Chiedi qualsiasi domanda' is a wrong collocation: a question is 'fatta' in Italian; the final period is also not in the English.",
+   "was": "Chiedi qualsiasi domanda o descrivi cosa ti serve.",
+   "s": "Fai qualsiasi domanda o descrivi cosa ti serve"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'tornare più tardi' means 'come back later' and loses the reference to the assignment.",
+   "was": "Il modulo è stato inviato con successo a {{roomName}}. Assegna i ruoli dei destinatari agli utenti selezionati per abilitare la compilazione del modulo. Vuoi procedere ora o tornare più tardi?",
+   "s": "Il modulo è stato inviato con successo a {{roomName}}. Assegna i ruoli dei destinatari agli utenti selezionati per abilitare la compilazione del modulo. Vuoi procedere ora o farlo più tardi?"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The adjective must follow the noun in an Italian heading.",
+   "was": "Disponibili {{mcpServers}}",
+   "s": "{{mcpServers}} disponibili"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'portale' is used for what the interface calls 'spazio di lavoro'.",
+   "was": "Pagamento in attesa. Non appena i fondi arrivano nel tuo portafoglio, paga il piano entro il {{date}} per evitare il blocco del portale.",
+   "s": "Pagamento in attesa. Non appena i fondi arrivano nel tuo portafoglio, paga il piano entro il {{date}} per evitare il blocco dello spazio di lavoro."
+  }
+ ]
+}

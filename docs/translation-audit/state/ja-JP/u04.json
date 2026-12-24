@@ -1,0 +1,648 @@
+{
+ "lang": "ja-JP",
+ "unit": "u04",
+ "at": "2026-12-24T14:03:07.042Z",
+ "hashes": "f9ed71395448d512c1b1c2b1e0f6b654de94a061196585f1e56272844f3139034086c4241e5a781a1b511db4f80e90ea6cfeb6e5b0a03da28c39ad84feeb610c355622915f095259db1f40f85d582c659b694c9a5c12af3752b8ae16fe58e2ffc3858d964fe89b3d21b0f784b1a3e1664d94a31addf1c0f414ce359c7cdb24043c79add67f6b778ebd67576277eed3b3cee875ab8279e0d7268e802993af0e13fa6f2c317c6e3606102f1c576965cd5e65814216cab28c17205cdf3a8305deaaf0ea80a3217ba6781244815f7ec8028aef4e5a1b1d7296fd0d4e4b2550bb7b8beea838bcf884b85e9730ffc6d30de3a90bdc0b9cf416cff828592470d2850f42ceb224f49bd782eb24f46365a1cd598a79d222a64237fee5049312d29d83e7e72bb81c7a93b511b7bd5920abecf170ffb85babed853e19a56314a42595bb3b35522e170614ee48383fbbd3fbf0dd5bb7cc996d9bbe3b8c007620bd8c2fdf6a0b9efb9b175f967ed9d7f88cf78e1cfddc9cb0ae9a118d0a920637cf4ffeee85e2719aa2496686980695cbbeebe4d187536dd82582bc03767b43abd6066d7b79baeabc4053fc597fb75d016a4e8d632bba81d8643bb9cd6b9bd7f6affcd5e9618858f16d530f8c56299a29c6a42259ac55785bc1cf42339ba96e197e001f8c0173a3d7812db8c4b04ea91a5f699e3a5cfb41d7327573ef84de41adf12070936db03e4c04d22c0016f8c2b18351e4e7fe8208535f99b1c862042f380b306ae15858c1b32880a36a055131fa825c73654fcfa295e4e121bd66e88ad67356982ac151e32a4bee5eb30138056d9294af330b02db573dabe8fb97209501b46affa92e33a80dd9b4980258d5d495dcdabac046293fc298859226970ab94990f52f8ed989fa186f588fd3bc5e12b11bf40899f7c8460304bdd28d8152666c1bb914c82a3f49cec315b0cf8a880f1592eb195af3202cb2adec7f4be82824446be5ab907d6e35180e543129f83bcfd09e3a72a7a899593c0092780e3a7190b5c7d584285d7763b35d96fbc3b60510ff3c60342944a8b1ff0d9c219eb74b623fa3aff4394f0783c291c479624e8fd323844fde463b10926c4e12d38044fd7fd54a137b29feb19b45bb58e759712a4d86e75857f15e946c5cf411f34357928892c726dd266fc3f180cd9ea2edb1834e2f94915285955fece692fa4093f2b79448706532a8cd6d31afb65e98b709a37df010bb8445d58a287370d1168388736973b28290100e5d182f99156cdbd4002cd2e1a456b3f21b4f69c7cc53b654622ddad12c4dcc3456c3e95336c3dc6bf307b61c93f2fffdb015a9510c72d4d405a98d913eb4de286789741e32951c41ef4df4901c380cec9d28d3fe7710d0e34979371f6f773159e6cfa06e640448640c8c601e5730ef9cd516b14401a61149e12e91b366ad93d372db8825b10b14806019b9a2b185967b749a0f6c7fd0d11f012c9efb61d546406dcf3252541cbe65f1d320a5bac3497df055fcf73a088358377496a1c6d409a15cd8e8bc492b3f81ad2d818b374557a773fd354ac6de1fcf26447475b1e0d037c42acab2e03a8f37a41d47b9ab0dc73c3781b152cca2bdb1cb70c25ad2a30040812bef9f1e512357232a91c9f4e3b31423f9f9374a7f86bdd4327f006a693b508b9686999f9629414fee1aa9c3d30ed952396b4321fb12411068f987779cf14c32f67cb09f981142ea86ccd208b1eb25f9310e584e1af32c85bf988dc63b5be2b6bf992da80262fdd1a46d580961b58cf9f62b29592fc2ff53af4597d996afb5ea3cc6c92c71be1a7e7f4b19feb5e193719136567728311b54bf46cd1431eee2f9beaead4220f7be47b8a428d1cdad1d646265ba29e078ad5407fb53650b4c13f09f463cdc6a1ecbba945991c36d877b5be07c0d50022404345737fcaea1b157e28748a8f720d97e7d493b8f7edac8682bcb48be339e64c64ba44dd1134311b246dbd90e954fd73f1663088cc37565cd0e12c0636975e2fcb42b4d50773247b9e941122b7a38ed4eb21537566ea2658b370a3fd95ac89ff3e4a01a15c939a661edd87c60645d57f5a8eba32df5f554216191dff6c661d578808ee6721bd0efa9e7826cd158ce9886cf3639648729760d8f9b93c4e9f985a48199ea60919e0c3dc19975111aa33a45646b4868e63f3817e6dcae645b2ad5278499143bddf881bb8b4321f1bd8feb422b24253967c90e649dd8786c6c9512e07009216cebd63f01cdf19fcccbfa822d4be618cf0228d4eda1d5c9ddff6b02f4ef53493728a54f4bab07a1dde6f320b6db8a4ae592a33a0768151aa5cb61ef4c86461e881183b720f4d37adb7346e72e4fd263957a0b8a7e0c4234db084c0f60dca6e09ccbac1cfca93088ba02424cde54567a7868508d63f32e3ba36512b2d97445c0b49f7b862f2f8d2061086a1c14c5c93eb9fc452fdff220533f03509fc7e682f67a392a5ba9e1dce44858faf15b1578efe95aed60eeedf03b63e475b34b58f7b60aacbb1c427008c1be3e785034bb82b8c49858e63cebef238d66fa04535624c841b69786d1c4b3844ac8f0879136af4b1b54dc5588bbc30a5ce681129e14c4f816b87300a2d41a4b969ae2b6e166350a6623bd393189c8fdabfd7d5189d7e912",
+ "findings": [
+  {
+   "id": "Common:SectionMoveNotification",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date is glued to the section name, so it reads as moved to \"Trash <date>\" instead of on that date.",
+   "was": "ファイルは{{sectionName}} {{date}}に移動されます",
+   "s": "ファイルは{{date}}に{{sectionName}}へ移動されます"
+  },
+  {
+   "id": "Common:Shared",
+   "type": "style",
+   "sev": "minor",
+   "d": "A status label is 「〜済み」 in Japanese; 「共有された」 is an unfinished attributive form.",
+   "was": "共有された",
+   "s": "共有済み"
+  },
+  {
+   "id": "Common:SharedLinks",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared link is 「共有リンク」 in the other strings.",
+   "was": "共有されたリンク",
+   "s": "共有リンク"
+  },
+  {
+   "id": "Common:ShowMore",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button reveals the remaining list items, but the text says \"show details\"; View more is 「もっと見る」.",
+   "was": "詳細を表示する",
+   "s": "もっと見る"
+  },
+  {
+   "id": "Common:SignUpWithLinkedIn",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The brand name is spelled LinkedIn.",
+   "was": "Linkedinでサインアップする",
+   "s": "LinkedInでサインアップする"
+  },
+  {
+   "id": "Common:SignUpWithNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling buttons say 「サインアップする」, not 「登録」.",
+   "was": "Nextcloudで登録",
+   "s": "Nextcloudでサインアップする"
+  },
+  {
+   "id": "Common:SkipDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The file is kept in the destination folder, but the translation says it stays in its original place.",
+   "was": "ファイルはコピーされません。元のファイルは元の場所に保持されます。",
+   "s": "ファイルはコピーされません。元のファイルは保存先のフォルダに保持されます。"
+  },
+  {
+   "id": "Common:Source",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「送信元」 means the sender; the column shows where the transaction came from (file, room, form space).",
+   "was": "送信元",
+   "s": "発生元"
+  },
+  {
+   "id": "Common:StartedFillingItOut",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The translation says \"selected group\", which has nothing to do with the source.",
+   "was": "選択されたグループ",
+   "s": "記入を開始しました。"
+  },
+  {
+   "id": "Common:StoragePaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 「チャージ」 in the interface, not 「入金」.",
+   "was": "ウォレットへの入金とストレージの有効化を行っています。通常は数秒で完了します。",
+   "s": "ウォレットへのチャージとストレージの有効化を行っています。通常は数秒で完了します。"
+  },
+  {
+   "id": "Common:StorageRestrictions",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Folders are not mentioned, and 「アクションを起こさないと」 is a calque.",
+   "was": "アクションを起こさないと、ファイルのアップロード、作成、編集が、空き容量を確保するまで制限されます。",
+   "s": "対処しない場合、空き容量を確保するまで、ファイルやフォルダのアップロード、作成、編集が制限されます。"
+  },
+  {
+   "id": "Common:StorageTariffDeactivated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「お支払い未払い」 repeats the word for payment and is broken Japanese.",
+   "was": "追加ストレージのサブスクリプションは、お支払い未払いにより停止されました。",
+   "s": "追加ストレージのサブスクリプションは、未払いにより停止されました"
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The usage is rounded to the nearest unit, but the translation rounds the amount of money to a gigabyte.",
+   "was": "有料請求期間が終了するまで、{{amount}} のアクセスはそのまま維持されます。次の期間開始時にストレージが新しい制限を超えた場合、実際の使用量に応じて、最も近い{{storageUnit}}に四捨五入された金額が請求されます。",
+   "s": "有料請求期間が終了するまで、{{amount}}の容量をすべて引き続き利用できます。次の期間の開始時にストレージ使用量が新しい上限を超えている場合は、最も近い{{storageUnit}}単位に丸めた実際の使用量に基づいて請求されます。"
+  },
+  {
+   "id": "Common:SuccessfullyCompletedOperation",
+   "type": "style",
+   "sev": "major",
+   "d": "Plain form 「完了した」 in a message where the interface uses the polite form.",
+   "was": "操作は正常に完了した。",
+   "s": "操作は正常に完了しました。"
+  },
+  {
+   "id": "Common:SystemThemeDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"System settings\" became \"system behaviour\" (動作).",
+   "was": "システムの動作に合わせて、ライトテーマとダークテーマを自動で切り替えます。",
+   "s": "システム設定に合わせて、ライトテーマとダークテーマを自動で切り替えます。"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The object is called 「フォームスペース」 in the interface, not 「フォームルーム」.",
+   "was": "このフォームルームへのアクセス権限を管理します。権限を制御するには、フォーム管理者とフォームマネージャーを追加してください。",
+   "s": "このフォームスペースへのアクセス権限を管理します。権限を制御するには、フォーム管理者とフォームマネージャーを追加してください。"
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The object is called 「フォームスペース」 in the interface, not 「フォームルーム」.",
+   "was": "このフォームルームのサブスクリプションプランと支払い情報を管理してください。",
+   "s": "このフォームスペースのサブスクリプションプランと支払い情報を管理してください。"
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Organized by submission\" means grouped per submission, not sorted in order of submission.",
+   "was": "各フォルダには、特定のフォームの提出されたすべてのコピーが、提出順に整理されて格納されています。",
+   "s": "各フォルダには、特定のフォームの提出されたすべてのコピーが、提出ごとに整理されて格納されています。"
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The passive 「提出されていないユーザー」 makes the users the thing that is submitted.",
+   "was": "各フォルダは特定のフォームに対応しており、記入を開始したものの、まだ提出されていないユーザーのドラフトファイルが含まれています。",
+   "s": "各フォルダは特定のフォームに対応しており、記入を開始したものの、まだ提出していないユーザーのドラフトファイルが含まれています。"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label shows the days remaining, but the translation reads as the total length of the trial.",
+   "was": "試用期間{{count}}日",
+   "s": "試用期間：残り{{count}}日"
+  },
+  {
+   "id": "Common:TryBusiness",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan name is written \"Business\" on the plan label, not in capitals.",
+   "was": "BUSINESSを試す",
+   "s": "Businessを試す"
+  },
+  {
+   "id": "Common:Unpin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Deleting the pin\" is a calque; the related messages say 「固定を解除」.",
+   "was": "固定の削除",
+   "s": "固定を解除"
+  },
+  {
+   "id": "Common:UpgradeAutomationApiTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same API is named 「Automation API」 in the Docs Connect strings.",
+   "was": "オートメーションAPI",
+   "s": "Automation API"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemSupportHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The sibling headers of the banner and the English end with a period.",
+   "was": "技術サポート",
+   "s": "技術サポート。"
+  },
+  {
+   "id": "Common:Uploader",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The title names the uploader tool of the JavaScript SDK, but the translation means \"the person who uploaded\"; the tool is 「アップローダー」 elsewhere.",
+   "was": "アップロードした人",
+   "s": "アップローダー"
+  },
+  {
+   "id": "Common:Usage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「使用法」 means \"how to use\"; the section shows consumption of the service.",
+   "was": "使用法",
+   "s": "利用状況"
+  },
+  {
+   "id": "Common:UseHttp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The protocol is written HTTP, and the sibling checkbox says 「SSLを使用する」.",
+   "was": "Httpを使用します",
+   "s": "HTTPを使用する"
+  },
+  {
+   "id": "Common:UseTemplate",
+   "type": "style",
+   "sev": "major",
+   "d": "A button that performs an action is worded as a request to the user (\"please use this template\").",
+   "was": "このテンプレートをご利用ください",
+   "s": "このテンプレートを使用"
+  },
+  {
+   "id": "Common:UserEmptyDescription",
+   "type": "style",
+   "sev": "major",
+   "d": "「現れるでしょう」 is a literal future tense that sounds like a prediction.",
+   "was": "管理者がアップロードしたファイルやフォルダはここに現れるでしょう。",
+   "s": "管理者がアップロードしたファイルやフォルダはここに表示されます。"
+  },
+  {
+   "id": "Common:View",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button is a verb (open and view), but 「ビュー」 is the noun for a view mode.",
+   "was": "ビュー",
+   "s": "表示"
+  },
+  {
+   "id": "Common:VirtualDataRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plain dictionary forms where the interface addresses the user in the polite form.",
+   "was": "高度なファイルセキュリティと透明性のためにVDRを使用する。透かしを設定し、すべてのコンテンツを自動的にインデックス化して追跡し、ダウンロードとコピーを制限する。",
+   "s": "高度なファイルセキュリティと透明性のためにVDRを使用します。透かしを設定し、すべてのコンテンツを自動的にインデックス化して追跡し、ダウンロードとコピーを制限できます。"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackStepDone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 「チャージ」 in the interface, not 「入金」.",
+   "was": "ウォレットに{{price}}を入金しました",
+   "s": "ウォレットに{{price}}をチャージしました"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is 「エージェントマネージャー」, and the sibling dialogs say 「退出」 for leaving.",
+   "was": "このエージェントを本当に離れますか？エージェント管理者の新規招待により、再度参加することが可能になります。",
+   "s": "このエージェントから退出してもよろしいですか？エージェントマネージャーからの新しい招待により再び参加することができます。"
+  },
+  {
+   "id": "Common:WantLeaveRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「退室の手続きしても」 lacks the particle を, and the question about leaving the room is turned into one about a procedure.",
+   "was": "このまま退室の手続きしてもよろしいですか？ルーム管理者による新たな招待で再び参加することができます。",
+   "s": "このルームから退出してもよろしいですか？ルーム管理者からの新しい招待により再び参加することができます。"
+  },
+  {
+   "id": "Common:WantToContinue",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Half-width question mark where the other Japanese strings use the full-width one.",
+   "was": "このまま続けますか?",
+   "s": "このまま続けますか？"
+  },
+  {
+   "id": "Common:WelcomeFeature3",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are 「回答」 in the interface, not 「レスポンス」.",
+   "was": "レスポンスを自動で分析・処理する",
+   "s": "回答を自動で分析・処理"
+  },
+  {
+   "id": "Common:WhenBalanceDropsTo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 「チャージ」 in the interface, not 「補充」.",
+   "was": "残高が{{min}}まで減少すると、ウォレットは自動的に{{max}}まで補充されます。",
+   "s": "残高が{{min}}まで減少すると、ウォレットは自動的に{{max}}までチャージされます。"
+  },
+  {
+   "id": "Common:WhiteLabelLogoSubtitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The source says that we generate the logo from the entered text; the translation tells the user to create it.",
+   "was": "ライトテーマおよびダークテーマ用に、背景が透明なロゴ（PNG、SVG、JPG）をアップロードするか、下の欄にロゴ名を入力してすぐに作成してください。",
+   "s": "ライトテーマおよびダークテーマ用に、背景が透明なロゴ（PNG、SVG、JPG）をアップロードするか、下の欄にテキストを入力してください。テキストからロゴを自動的に生成します。"
+  },
+  {
+   "id": "Common:YouLeftTheRoom",
+   "type": "style",
+   "sev": "minor",
+   "d": "The honorific passive 「退室されました」 does not fit a message about the user's own action; the siblings say 「から退出しました」.",
+   "was": "正常に退室されました。",
+   "s": "ルームから退出しました"
+  },
+  {
+   "id": "CompletedForm:CompletedFormDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「フォームが完成させ」 joins a subject with a causative verb, and the ending is in the plain form.",
+   "was": "フォームが完成させ、保存された",
+   "s": "フォームの記入が完了し、保存されました"
+  },
+  {
+   "id": "CompletedForm:FillItOutAgain",
+   "type": "style",
+   "sev": "minor",
+   "d": "The link label is worded as a request to the user instead of an action.",
+   "was": "もう一度記入してください",
+   "s": "もう一度記入する"
+  },
+  {
+   "id": "CompletedForm:FormFinalized",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "「フォームが確定済み」 is an unfinished sentence for a heading.",
+   "was": "フォームが確定済み",
+   "s": "フォームが確定しました"
+  },
+  {
+   "id": "CompletedForm:FormVDRYouFirstRecepientDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is 「受信者」 in the interface, not 「受領者」.",
+   "was": "あなたは最初の受領者として、このフォームへの記入が割り当てられています。通知はあなたのメールアドレスに送信されています。今すぐ記入を開始するか、記入リンクをコピーして後で戻ることができます。",
+   "s": "あなたは最初の受信者として、このフォームへの記入が割り当てられています。通知はあなたのメールアドレスに送信されています。今すぐ記入を開始するか、記入リンクをコピーして後で戻ることができます。"
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "The account is disabled, but the translation says it is about to be deleted.",
+   "was": "ご注意！アカウントを削除しようとしています。",
+   "s": "ご注意ください！アカウントを無効にしようとしています。"
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "The quoted button is left in English and says \"Delete my account\", while the button is 「自分のアカウントを無効にする」.",
+   "was": "\"Delete my account\" をクリックすると、<1>プライバシーポリシー</1> に同意したことになります。",
+   "s": "「自分のアカウントを無効にする」をクリックすると、<1>プライバシーポリシー</1>に同意したことになります。"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "The account was disabled, but the translation says it was deleted.",
+   "was": "お客様のアカウントは正常に削除されました。",
+   "s": "お客様のアカウントは無効になりました"
+  },
+  {
+   "id": "Confirm:EmailAndPasswordCopiedToClipboard",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The toast confirms a finished copy, but the translation reads as a command to copy; email is 「メールアドレス」.",
+   "was": "メールとパスワードをクリップボードにコピー",
+   "s": "メールアドレスとパスワードをクリップボードにコピーしました"
+  },
+  {
+   "id": "Confirm:EnterPhone",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is cut off after 「入力し」.",
+   "was": "携帯電話番号を入力し",
+   "s": "携帯電話番号を入力してください"
+  },
+  {
+   "id": "Confirm:GetSuitableAppDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The platforms are left hanging after the end of the sentence, and \"for\" stays in English.",
+   "was": "Google Authenticatorなどの互換性のあるアプリを使用してください <1>Android</1> と <4>iOS</4>、または Authenticator for <8>Windows Phone</8>。",
+   "s": "<1>Android</1>および<4>iOS</4>用のGoogle Authenticatorや、<8>Windows Phone</8>用のAuthenticatorなど、互換性のあるアプリを使用してください。"
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message appears after the workspace was deactivated, but it says the user's account was.",
+   "was": "お客様のアカウントは正常に無効化されました。10秒後に<1>サイト</1>にリダイレクトされます。",
+   "s": "ワークスペースは正常に停止されました。10秒後に<1>サイト</1>にリダイレクトされます。"
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message appears after the workspace was reactivated, but it says the user's account was.",
+   "was": "あなたのアカウントは正常に再有効化されました。10秒後に<1>ワークスペース</1>にリダイレクトされます。",
+   "s": "ワークスペースは正常に再有効化されました。10秒後に<1>ワークスペース</1>にリダイレクトされます。"
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message appears after the workspace was deleted, but it says the user's account was; \"site\" is left in English.",
+   "was": "お客様のアカウントは正常に削除されました。10秒後に<1>site</1>にリダイレクトされます。",
+   "s": "ワークスペースは正常に削除されました。10秒後に<1>サイト</1>にリダイレクトされます。"
+  },
+  {
+   "id": "Consent:ConsentSubHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "「データにアクセスを要求します」 has the wrong particle; it must be 「データへのアクセス」.",
+   "was": "<1>{{nameApp}}</1>は、<strong>お客様の{{organizationName}} {{productName}}アカウント</strong>で以下のデータにアクセスを要求します：",
+   "s": "<1>{{nameApp}}</1>が、<strong>お客様の{{organizationName}} {{productName}}アカウント</strong>の以下のデータへのアクセスを求めています："
+  },
+  {
+   "id": "Consent:SignedInAs",
+   "type": "style",
+   "sev": "minor",
+   "d": "A plain-form clause 「サインインしている：」 is unnatural as a label before an email address.",
+   "was": "次のアカウントにサインインしている：",
+   "s": "サインイン中のアカウント："
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The label precedes the site the user continues to, but the translation only says \"continue:\".",
+   "was": "続ける：",
+   "s": "続行先："
+  },
+  {
+   "id": "ConvertDialog:InfoCreateFileIn",
+   "type": "style",
+   "sev": "minor",
+   "d": "Plain form 「作成された」 in a message where the interface uses the polite form.",
+   "was": "新しい'{{fileTitle}}'ファイルが'{{folderTitle}}'に作成された",
+   "s": "新しいファイル'{{fileTitle}}'が'{{folderTitle}}'に作成されました"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The document is saved as a PDF form; the translation says that a PDF form is saved.",
+   "was": "PDFフォームを保存するにはパスワードを入力してください",
+   "s": "PDFフォームとして保存するにはパスワードを入力してください"
+  },
+  {
+   "id": "ConvertPasswordDialog:CreationError",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The second sentence has no final period although the first one has.",
+   "was": "ファイル作成エラー。誤ったパスワードが入力されました",
+   "s": "ファイル作成エラー。誤ったパスワードが入力されました。"
+  },
+  {
+   "id": "CreateEditRoomDialog:ChooseRoomType",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The dialog title does not say that it is about a room, and \"choose from the type\" is not the meaning.",
+   "was": "タイプから選択する",
+   "s": "ルームのタイプを選択する"
+  },
+  {
+   "id": "CreateEditRoomDialog:ChooseSetType",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The user chooses the type, not something from the type.",
+   "was": "スペースのタイプから選択する",
+   "s": "スペースのタイプを選択する"
+  },
+  {
+   "id": "CreateEditRoomDialog:Diagonal",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「対角線」 is the geometric line; the orientation of a watermark next to 「横方向」 is 「斜め」.",
+   "was": "対角線",
+   "s": "斜め方向"
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetimeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 「有効期間」, and an expiry date (有効期限) cannot \"start\".",
+   "was": "このルーム内のファイルを、定義した期間後に自動的に削除するようにファイルの有効期限を設定します。有効期限は、ファイルのアップロード日または作成日から開始します。",
+   "s": "このルーム内のファイルを、定義した期間後に自動的に削除するようにファイルの有効期間を設定します。有効期間は、ファイルのアップロード日または作成日から始まります。"
+  },
+  {
+   "id": "CreateEditRoomDialog:FilesOlderThan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「より古いファイル：」 is a fragment meaning \"older files\" and does not lead to the period entered after it.",
+   "was": "より古いファイル：",
+   "s": "次の期間を過ぎたファイル："
+  },
+  {
+   "id": "CreateEditRoomDialog:Position",
+   "type": "style",
+   "sev": "minor",
+   "d": "The placement of a watermark is 「位置」; 「ポジション」 suggests a job or role.",
+   "was": "ポジション",
+   "s": "位置"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The string ends with a Latin period, and the first sentence has no predicate.",
+   "was": "ルームごとに設定されたストレージ容量制限。この値を変更したり、ストレージの制限をオフにすることができます.",
+   "s": "ルームごとに設定されたストレージ容量制限です。この値を変更したり、ストレージの制限をオフにしたりすることができます。"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The storage name is put before \"third-party\" in a broken word order, the folder name has double quotation marks, and folder is 「フォルダ」.",
+   "was": "ファイルは、{{thirdpartyTitle}} サードパーティのストレージの「\"{{thirdpartyFolderName}}\"」フォルダーに保存されています。\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "ファイルは、サードパーティストレージ{{thirdpartyTitle}}の「{{thirdpartyFolderName}}」フォルダに保存されています。\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "DataReassignmentDialog:RoomsOnlyReassignment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling string says 「連絡先」 and 「転送」, not 「コンタクト」 and 「移転」.",
+   "was": "コンタクトによって作成されたルームを移転します。",
+   "s": "連絡先によって作成されたルームを転送します。"
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesAndFoldersForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The particle を stands inside the tags before the counts and breaks the sentence.",
+   "was": "<strong>ファイルを（{{filesCount}}）</strong>と<strong>フォルダを（{{foldersCount}}）</strong>削除しようとしています。",
+   "s": "<strong>ファイル（{{filesCount}}）</strong>と<strong>フォルダ（{{foldersCount}}）</strong>を削除しようとしています。"
+  },
+  {
+   "id": "DeleteDialog:DeleteFoldersForever",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "「永遠に」 is not in the source or in the parallel string for files, and folder is 「フォルダ」.",
+   "was": "<strong>{{foldersCount}}個のフォルダー</strong>を永遠に削除しようとしています。",
+   "s": "<strong>{{foldersCount}}個のフォルダ</strong>を削除しようとしています。"
+  },
+  {
+   "id": "DeleteDialog:DeleteItemForeverConfirm",
+   "type": "style",
+   "sev": "minor",
+   "d": "The object is put after a colon and the string ends with a Latin period, unlike the sibling strings.",
+   "was": "削除しようとしています：<strong>{{name}}</strong>.",
+   "s": "<strong>{{name}}</strong>を削除しようとしています。"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A full polite sentence on a button; the sibling is 「ゲストの削除」.",
+   "was": "ユーザーを削除します",
+   "s": "ユーザーの削除"
+  },
+  {
+   "id": "DeleteProfileEverDialog:PersonalDataDeletionInfo",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The asterisks that refer to the footnote are lost, and there are stray spaces round 「ワークスペース」.",
+   "was": "選択したユーザーの個人データ、{{sectionNameFirst}} および {{sectionNameSecond}} セクション内のすべての個人ファイルとフォルダは完全に削除されます。ルームなどの共通セクションに保存されているユーザーのファイルとフォルダは ワークスペース に残ります。",
+   "s": "選択したユーザーの個人データ、{{sectionNameFirst}} および {{sectionNameSecond}} セクション*内のすべての個人ファイルとフォルダは完全に削除されます。ルームなどの共通セクション*に保存されている選択したユーザーのファイルとフォルダはワークスペースに残ります。"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "The account is disabled, but the translation speaks of deleting it.",
+   "was": "現在、このワークスペースの所有者になっているので、自分のアカウントを削除する前に、他のユーザーに所有権を譲渡する必要があります。新しい所有者を選択してください。",
+   "s": "あなたはこのワークスペースの所有者であるため、アカウントを無効にする前に、他のユーザーに所有権を譲渡する必要があります。続行するには、新しい所有者を選択してください。"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "The instructions are for disabling the account, but the translation says deleting the profile.",
+   "was": "プロファイル削除の手順をメールアドレスに送信します。",
+   "s": "アカウントを無効にする手順をメールアドレスに送信します"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The translation mentions API keys that are not in the source and omits scaling the service and the online editing engine.",
+   "was": "{{productName}}のエディタ（ドキュメント、スプレッドシート、プレゼンテーション、フォーム、PDF）を自社のプラットフォームに組み込みましょう。ご自身のAPIキーでクラウドインスタンスを起動し、柔軟なサブスクリプションでユーザーにリアルタイム共同編集を提供できます。",
+   "s": "{{productName}}（ドキュメント、スプレッドシート、プレゼンテーション、フォーム、PDF用のオンライン編集エンジン）を自社のインフラストラクチャに組み込みましょう。クラウドインスタンスを作成し、ユーザーにリアルタイム共同編集を提供し、柔軟なサブスクリプションでサービスを拡張できます。"
+  },
+  {
+   "id": "DocsConnect:ChipAutomationApi",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same feature is named 「Automation API」 in the other Docs Connect strings.",
+   "was": "オートメーションAPI（Dev Pack）",
+   "s": "Automation API（Dev Pack）"
+  },
+  {
+   "id": "DocsConnect:ChipWhiteLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "White label is spelled 「ホワイトラベル」 in the other string.",
+   "was": "ホワイトレーベル（Dev Pack）",
+   "s": "ホワイトラベル（Dev Pack）"
+  },
+  {
+   "id": "DocsConnect:OfDays",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text follows the number of remaining days, so 「7 14日中」 has the wrong order in Japanese.",
+   "was": "{{count}}日中",
+   "s": "/ {{count}}日"
+  },
+  {
+   "id": "DocsConnect:PlusPerUserPerMonth",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plus sign belongs to the price, not to 「ユーザーあたり」.",
+   "was": "+ユーザーあたり{{price}}／月",
+   "s": "ユーザーあたり+{{price}}／月"
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The Dev Pack is not mentioned, and 30 days became one month.",
+   "was": "1か月間の無料試用が利用可能です。クレジットカードは不要です。",
+   "s": "Dev Packを含む30日間の無料試用をご利用いただけます。クレジットカードは不要です。"
+  }
+ ]
+}

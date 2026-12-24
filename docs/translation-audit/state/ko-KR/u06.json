@@ -1,0 +1,848 @@
+{
+ "lang": "ko-KR",
+ "unit": "u06",
+ "at": "2026-12-24T14:50:37.364Z",
+ "hashes": "5d3a3dec9c7a764d907837678bcd070f1a9e6b3dcaf324e4ed4edfee318bb15329b78952fe3d633a46b1c7b1755513a8af9d5e9d48be41fd7196746db5aa3af8455a9a0969fd21166e2f49642b6f998bd7bf79933db4f0bf2fe634e6794551ad8a321741180fe64d41af2fda21dbf2d40693920dbb3e4972aafb9ed11d55b7f51f4f187820652e79b0dff22bb71863ba64d6b4a3974afedc7f0c545735d88d4c7ecb20f0b4535f5ac913ae2c92aa233c9d94ac38a5d49a515894df478bb2222e45a72a1011e5edb78fc6bb26e41998737212de3f85b2f8f91519b981c243265a0978c1d421b5deeaf0e073213f203b073c198c609912cca9a18840270fb480942ba3ccc5faa51541f4ba6451bcc4c1027a6f9424e623f12cbdfdf57a43f329ecf4dc78797fe714012fb2a4a5f68b25cb812531eb0f465f4d2a3ad76a895e6bb9e2a3c520270ef467b341d8b8c13ae209bbac3ed32a2dc14530bd6551e37e058ea072c445a0a04f9b9d72e658244e1f9c14dc28e77e68639dde99c112cbd1382cde0dc901639844c0fe8ff4ef8e9c768e189e4e94e272f533c73f1fdb00629c89e16fc283ee52c5b4b0c3fec96bf925ba0f3fcbceae2d98def69a1b4c7bc015213b93aa92b9ad734914ea02ccd9e0c78939ea55b0027a3a1102c5546b5d5edaf0546eeecd48d7d26ff8d27eaff8567b0216e8681962c8fd057ec93706fb86ff6255447ecfbae6db3826f3a45c7222ed314a89d6b602394afe77122fa6d1ac6aa6cb97d8abd7c4e993d3e305ff661fc93365041322b8845569b5da6cf887d17cc60819708fcdfec741a575794c17f6ee47061216684bd48eebf23871543fa2a1a9ca50353a07a8eeb2ed36d68988e1f3b9bfb2bd77aa714ca81107f3d03a534e0290bda608b2e031e630ae86649d10023fe506b490c87d0234cf2427a91eab8edf21214f991fc96c2c7235da422b0807e63b65773e0adfd82cba770d6e3832dbe477da153f5246b13a56c9b96e420802628358824c15fe0353ed6c51db2a862133d25203dcd96efede85db32173ecbf8003fc8bc36fa97c5757a77f78665df697afcae33a1102eea612e19a5aab60a6674328892ffade86c384a515013519a329644709da772cc7a8818c50cdf555951f174084a29750ef6526401f1b52b80cd737e27f47fa8e829bda152d400dbc5534654ed15fcc4751406f771fd99dcbc36f2e4988853bd16f0e67b2e28f4ef7b19c7893ece0de84257d0475b4c34e85ec35974fd5b343d921ad364c94d52e41bb3c1ff90128a42947327d5d61a2e550953aed85108db428f77ca29b7be5b85b40c7be25b8c7b16490be519f590c32b6f8149f5e9b93b82c31177ddf4fb023a6f3183d526b153feb9761553762cd3bc621db453d2a2b0dd6cdeedc7e5ebbea8de6bb0468e6054adddc530776cb98c921b99b65b146dcae2e619f59f89099f6864dd57b3f5c8eb51a89a6cb8f069382efa24c7c876ef17251cb35b6b9a8f7a0da99b4057422b980b6b6796dfc26801faba3542924fd5e38d67768eb1aec5d4d8caf12de83cebebd9bd2d979583b1759ce3eaa5bfaa18406da7866bfe553e128108346046022da06b90495bf0dc9ca75d7570ab7f5a84b91619d0bbc53d88f6eb961fa169fae3a0b1033fb0bc070b01bafce405b8057f5e76705dac6c92a37b1621a678e91136c240ad1b53c53457546bafc6383f9551869c51648d8370f009dfe5c9269fa071c3006bdfd0769564307c611a19bfcb917c6556b9082ef11ca79d41ea65a814d78a1b308c30f330f7dd4c16419ae891e80f3f9786d1768f855fa534e3027b87986b0c5ec39e6048657ef2b5053fecddf94c7a1ff09dfb441410e70b85881dafb0b9e9e2c4f11b48efdd5460d56ffba20fa4e159250f6f1b75f304d1f17ebd56fc2d9125d58beaec0cc6e0740cd04fe222bf5a6962bcc5ba038206452e19fb1b11a0239b28a9e5bc12cb9f87712303b583c2d7a9b6fb2d53c5a2a566a36610df8ad3fcec05d14e65d9ddf9e09727b10aa7cab987adb2f67198f21e7635ddd5e919b63d8eed6984b24f208286802c2b6f1c8e0ef854d1d5a98cf28f2556e6d4f9dcebd4d629f06b24b14d1602bed1be17e94808db262eecff19ba8111deea553e20a407cd6311f5d34b828167da56c1db9ec2895e3b1c4e588605d3089a8959ae4d8da38392f37a0103ea6015dc8949a448bbae6b6eb1ba6454c0ad9927f9d85f5e6334a0523cbf902a39703b3e72bb45d84a928f3ae7b40fb27bdbabfc441045c7c2f7601983804cad7a98b259c60c7cb91dfb3f286573833dcefab51ba38d963f502a1e7ca837e1d6b66ddaaaabdeaa1ba58aef2e9e4cdea726053c57a211d392ff63832b562bd2001b0845c142001483e34f5920a4165d1c7b9ebef2b9c6b6099c75abf2f2e89d4480ca254eaf73b3fc0aa7d127e926be6f7e161e5f58ea9a65c96e1b0922f6361ac18007b675f3a3932af68236482be67a0fb408a9ba295fbcfb379014cd135703cbe93076222ee77b635c222d496af8f0975551e84723e313e2",
+ "findings": [
+  {
+   "id": "Notifications:Badges",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling is '배지', as in the description of this section; '뱃지' is non-standard.",
+   "was": "뱃지",
+   "s": "배지"
+  },
+  {
+   "id": "Notifications:IsNotValid",
+   "type": "style",
+   "sev": "minor",
+   "d": "Shown in brackets after 'Email' next to the sibling '설정되지 않음', so a short label is needed, not a full sentence.",
+   "was": "유효하지 않습니다",
+   "s": "유효하지 않음"
+  },
+  {
+   "id": "OAuth:AccessGranted",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "It is a column header above a date, but the translation is a full success message.",
+   "was": "액세스 권한이 부여되었습니다",
+   "s": "액세스 권한 부여일"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'문서 공간' is an outdated name of the workspace, and the final period is missing.",
+   "was": "이 애플리케이션을 삭제하면 유효한 모든 동의 및 인증이 철회됩니다. 사용자가 이 앱에 대한 동의 화면을 열려고 시도할 경우 문서 공간에서 오류가 발생하고 사용자는 지정된 리디렉션 URL로 리디렉션됩니다",
+   "s": "이 애플리케이션을 삭제하면 유효한 모든 동의 및 인증이 철회됩니다. 사용자가 이 앱에 대한 동의 화면을 열려고 시도할 경우 워크스페이스에서 오류가 발생하고 사용자는 지정된 리디렉션 URL로 리디렉션됩니다."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'문서 공간' is an outdated name of the workspace; the interface says '워크스페이스'.",
+   "was": "이러한 애플리케이션을 삭제하면 유효한 모든 동의 및 인증이 철회됩니다. 사용자가 이러한 앱에 대한 동의 화면을 열려고 시도할 경우 문서 공간에서 오류가 발생하고 사용자는 지정된 리디렉션 URL로 리디렉션됩니다.",
+   "s": "이러한 애플리케이션을 삭제하면 유효한 모든 동의 및 인증이 철회됩니다. 사용자가 이러한 앱에 대한 동의 화면을 열려고 시도할 경우 워크스페이스에서 오류가 발생하고 사용자는 지정된 리디렉션 URL로 리디렉션됩니다."
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Spacing error: '없을테니' must be written '없을 테니'.",
+   "was": "이 토큰은 API 호출을 통해 계정(<1>{{supportEmail}}</1>)에 액세스하는 데 사용될 수 있습니다. 누구와도 공유하지 마세요. 또한 다시 볼 수 없을테니 지금 토큰을 복사해 두세요.",
+   "s": "이 토큰은 API 호출을 통해 계정(<1>{{supportEmail}}</1>)에 액세스하는 데 사용될 수 있습니다. 누구와도 공유하지 마세요. 또한 다시 볼 수 없을 테니 지금 토큰을 복사해 두세요."
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'URL redirection' while the field holds the redirect URLs; other strings call them '리디렉션 URL'.",
+   "was": "URL 리디렉션",
+   "s": "리디렉션 URL"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period of the last sentence is missing.",
+   "was": "{{name}} 서비스에서 {{organizationName}} {{productName}} 인증 데이터 사용에 대한 동의를 철회하면 {{organizationName}} {{productName}}에서 자동으로 {{name}}에 로그인하는 것을 중단합니다. {{name}}의 계정은 삭제되지 않습니다",
+   "s": "{{name}} 서비스에서 {{organizationName}} {{productName}} 인증 데이터 사용에 대한 동의를 철회하면 {{organizationName}} {{productName}}에서 자동으로 {{name}}에 로그인하는 것을 중단합니다. {{name}}의 계정은 삭제되지 않습니다."
+  },
+  {
+   "id": "OAuth:ScopesHelp",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'앱의 액세스하는 것을' is ungrammatical, and 'exactly' is lost.",
+   "was": "범위는 모든 사용자 관련 데이터에 대한 앱의 액세스하는 것을 제한하는 데 사용되며, 필요한 액세스 유형을 지정할 수 있도록 합니다.",
+   "s": "범위는 모든 사용자 관련 데이터에 대한 앱의 액세스를 제한하는 데 사용되며, 필요한 액세스 유형을 정확하게 지정할 수 있도록 합니다."
+  },
+  {
+   "id": "OAuth:SupportAndLegalInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "The ampersand is copied from English; Korean labels here use '및'.",
+   "was": "지원 & 법률 정보",
+   "s": "지원 및 법률 정보"
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'제출 일시 중단하여 편집하시겠습니까' lacks the object particle and reads broken; the dialog text says '일시 중지'.",
+   "was": "제출 일시 중단하여 편집하시겠습니까?",
+   "s": "편집을 위해 제출을 일시 중지하시겠습니까?"
+  },
+  {
+   "id": "Payments:NewUsersWillExceedMembersLimit",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: '유로' (euro) instead of '유료' (paid).",
+   "was": "현재 사용 중인 요금제에 포함된 관리자 수가 한도에 도달했기 때문에 새로운 유로 사용자를 추가할 수 없습니다.",
+   "s": "현재 사용 중인 요금제에 포함된 관리자 수가 한도에 도달했기 때문에 새로운 유료 사용자를 추가할 수 없습니다."
+  },
+  {
+   "id": "PeopleTranslations:DisabledEmployeeStatus",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A status label reads the same as the 'Disable' action button; a state needs '비활성화됨'.",
+   "was": "비활성화",
+   "s": "비활성화됨"
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'add users' is lost: only renaming and removing users are mentioned.",
+   "was": "이 그룹은 LDAP에서 로드되었습니다. 이름을 변경하거나 사용자를 제거해야 하는 경우 LDAP 디렉토리를 참고하세요.",
+   "s": "이 그룹은 LDAP에서 로드되었습니다. 이름을 변경하거나 사용자를 추가 또는 제거해야 하는 경우 LDAP 디렉토리를 참고하세요."
+  },
+  {
+   "id": "PeopleTranslations:WithoutGroup",
+   "type": "style",
+   "sev": "minor",
+   "d": "'그룹 없이' is an adverbial phrase; a filter value needs a nominal label.",
+   "was": "그룹 없이",
+   "s": "그룹 없음"
+  },
+  {
+   "id": "Profile:AutoDeleteTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Spacing error: '이상된' must be '이상 된'.",
+   "was": "60일 이상된 모든 세션은 자동으로 삭제됩니다.",
+   "s": "60일 이상 된 모든 세션은 자동으로 삭제됩니다."
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Desktop Editors stays in English elsewhere, and '데스크탑' is a non-standard spelling.",
+   "was": "데스크탑 편집기 설정과 동기화",
+   "s": "Desktop Editors 설정과 동기화"
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Desktop Editors stays in English elsewhere, 'current' is lost and '간을' is awkward.",
+   "was": "데스크탑 편집기의 테마에 따라 라이트 테마와 다크 테마 간을 자동으로 전환합니다.",
+   "s": "Desktop Editors의 현재 테마에 따라 라이트 테마와 다크 테마를 자동으로 전환합니다."
+  },
+  {
+   "id": "Profile:TerminateAllSessions",
+   "type": "style",
+   "sev": "minor",
+   "d": "It is an action link, but the translation is a full request sentence.",
+   "was": "현재 세션을 제외한 모든 세션을 종료하세요",
+   "s": "현재 세션을 제외한 모든 세션 종료"
+  },
+  {
+   "id": "RoomsTour:RoomsMembers",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for access rights is '액세스 권한', not '접근 권한'.",
+   "was": "정보 패널에서 방 멤버와 역할을 확인하세요. 멤버를 관리할 수 있다면 사람들을 초대하고 각자에게 필요한 접근 권한을 선택하세요.",
+   "s": "정보 패널에서 방 멤버와 역할을 확인하세요. 멤버를 관리할 수 있다면 사람들을 초대하고 각자에게 필요한 액세스 권한을 선택하세요."
+  },
+  {
+   "id": "RoomsTour:RoomsTemplates",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for access rights is '액세스 권한', not '접근 권한'.",
+   "was": "방을 템플릿으로 저장해 설정, 폴더, 파일을 재사용하세요. 템플릿에서 새 방을 만든 다음, 작업을 시작하기 전에 멤버와 접근 권한을 확인하세요.",
+   "s": "방을 템플릿으로 저장해 설정, 폴더, 파일을 재사용하세요. 템플릿에서 새 방을 만든 다음, 작업을 시작하기 전에 멤버와 액세스 권한을 확인하세요."
+  },
+  {
+   "id": "SMTPSettings:SenderEmailAddress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring field of the same form calls the sender '발신자'.",
+   "was": "보내는 사람 이메일 주소",
+   "s": "발신자 이메일 주소"
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialog",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted status does not match the label shown in the interface, '보류 중'.",
+   "was": "'보류' 상태의 선택된 사용자에게 초대장이 다시 전송됩니다.",
+   "s": "'보류 중' 상태의 선택된 사용자에게 초대장이 다시 전송됩니다."
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialogMessage",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The status is shown as '활성' in the interface; '액티브' is a transliteration used nowhere else.",
+   "was": "사용자가 초대를 수락하면, 상태가 '액티브'로 변경됩니다.",
+   "s": "사용자가 초대를 수락하면, 상태가 '활성'으로 변경됩니다."
+  },
+  {
+   "id": "Settings:AIChatQuotaDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'AI 채팅' without a hyphen.",
+   "was": "AI-채팅 할당량이 비활성화되었습니다.",
+   "s": "AI 채팅 할당량이 비활성화되었습니다."
+  },
+  {
+   "id": "Settings:AIChatQuotaEnabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'AI 채팅' without a hyphen.",
+   "was": "AI-채팅 할당량이 활성화되었습니다.",
+   "s": "AI 채팅 할당량이 활성화되었습니다."
+  },
+  {
+   "id": "Settings:AboutDataImport",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'import configuration' (configuring the import) became '구성 가져오기' (importing a configuration).",
+   "was": "데이터 가져오기에는 데이터 업로드, 파싱, 구성 가져오기, 가져오기 등 여러 단계가 포함됩니다. 백업 파일은 {{organizationName}} {{productName}} 서버에 24시간 동안 저장된 후 자동으로 삭제됩니다.",
+   "s": "데이터 가져오기에는 데이터 업로드, 파싱, 가져오기 구성, 가져오기 등 여러 단계가 포함됩니다. 백업 파일은 {{organizationName}} {{productName}} 서버에 24시간 동안 저장된 후 자동으로 삭제됩니다."
+  },
+  {
+   "id": "Settings:AddTrustedDomain",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Spacing error '수있는', and a button label should be nominal, without the object particle.",
+   "was": "신뢰할 수있는 도메인을 추가",
+   "s": "신뢰할 수 있는 도메인 추가"
+  },
+  {
+   "id": "Settings:AppsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'기본 메뉴' reads as 'default menu' instead of 'main menu', and '접근 권한' breaks the term '액세스 권한'.",
+   "was": "워크스페이스에서 사용 가능한 앱을 관리하세요. 활성화된 앱은 접근 권한이 있는 사용자의 기본 메뉴에 표시됩니다.",
+   "s": "워크스페이스에서 사용 가능한 앱을 관리하세요. 활성화된 앱은 액세스 권한이 있는 사용자의 메인 메뉴에 표시됩니다."
+  },
+  {
+   "id": "Settings:CheckUnsupportedFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The hint above quotes this link as '지원되지 않는 파일 확인', so the label must match and be nominal.",
+   "was": "지원되지 않는 파일을 확인하세요",
+   "s": "지원되지 않는 파일 확인"
+  },
+  {
+   "id": "Settings:CustomDomainName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Custom' is '사용자 지정' across the interface, not '맞춤'.",
+   "was": "맞춤 도메인 이름",
+   "s": "사용자 지정 도메인 이름"
+  },
+  {
+   "id": "Settings:CustomDomains",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Custom' is '사용자 지정' across the interface, not '사용자 정의'.",
+   "was": "사용자 정의 도메인",
+   "s": "사용자 지정 도메인"
+  },
+  {
+   "id": "Settings:CustomTitlesWelcome",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same page is called '환영 페이지' in its description and in the success message.",
+   "was": "웰컴 페이지",
+   "s": "환영 페이지"
+  },
+  {
+   "id": "Settings:CustomizationDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Still follows the old English ('This subsection allows you to change the look...').",
+   "was": "이 하위 섹션에서는 워크스페이스 외관을 변경할 수 있습니다. 브랜드에 맞는 회사 로고, 이름 및 텍스트를 사용하세요.",
+   "s": "브랜드에 맞는 로고, 이름, 텍스트로 워크스페이스의 외관을 사용자 지정하세요."
+  },
+  {
+   "id": "Settings:DNSSettingsMobile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Spacing error: '저희측' must be '저희 측'.",
+   "was": "지원팀에 요청을 보내면 저희측 전문가가 설정을 도와드릴 것입니다.",
+   "s": "지원팀에 요청을 보내면 저희 측 전문가가 설정을 도와드릴 것입니다."
+  },
+  {
+   "id": "Settings:DefineQuotaPerAIChat",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'AI 채팅' without a hyphen.",
+   "was": "AI-채팅당 할당량 정의",
+   "s": "AI 채팅당 할당량 정의"
+  },
+  {
+   "id": "Settings:DeveloperToolsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The product name ends in a vowel sound in Korean, so the object particle must be '를'.",
+   "was": "개발자 도구로 {{organizationName}} {{editorsName}} 및 {{productName}}을 통합하고 확장하고 자동화하세요 — Docs Connect와 임베드 SDK부터 웹훅과 OAuth 앱까지. 아래에서 도구를 선택해 시작하세요.",
+   "s": "개발자 도구로 {{organizationName}} {{editorsName}} 및 {{productName}}를 통합하고 확장하고 자동화하세요 — Docs Connect와 임베드 SDK부터 웹훅과 OAuth 앱까지. 아래에서 도구를 선택해 시작하세요."
+  },
+  {
+   "id": "Settings:DeveloperToolsDescriptionStandalone",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The product name ends in a vowel sound in Korean, so the object particle must be '를'.",
+   "was": "개발자 도구로 {{organizationName}} {{editorsName}} 및 {{productName}}을 통합하고 확장하고 자동화하세요 — 임베드 SDK와 웹훅부터 OAuth 앱과 API 키까지. 아래에서 도구를 선택해 시작하세요.",
+   "s": "개발자 도구로 {{organizationName}} {{editorsName}} 및 {{productName}}를 통합하고 확장하고 자동화하세요 — 임베드 SDK와 웹훅부터 OAuth 앱과 API 키까지. 아래에서 도구를 선택해 시작하세요."
+  },
+  {
+   "id": "Settings:DocumentServiceDisableCertificat",
+   "type": "style",
+   "sev": "minor",
+   "d": "'인증서 인증' is a clumsy rendering of certificate verification, and a full sentence stands in the brackets of a label.",
+   "was": "인증서 인증 비활성화(안전하지 않습니다)",
+   "s": "인증서 확인 비활성화(안전하지 않음)"
+  },
+  {
+   "id": "Settings:DuplicateNoun",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The column marks duplicate accounts found during import; '복제' is the action of copying, the noun is '중복'.",
+   "was": "복제",
+   "s": "중복"
+  },
+  {
+   "id": "Settings:GroupsSectionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'가져오기 됩니다' is not a Korean verb form.",
+   "was": "이전 단계에서 선택한 사용자는 {{serviceName}}에서 생성된 그룹으로 가져오기 됩니다. 그룹은 <1>{{sectionName}}</1> 섹션에 나타납니다.",
+   "s": "이전 단계에서 선택한 사용자를 {{serviceName}}에서 생성된 그룹으로 가져옵니다. 그룹은 <1>{{sectionName}}</1> 섹션에 나타납니다."
+  },
+  {
+   "id": "Settings:IPSecuritySettingDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows the old English text and contains calques ('로그인 가능성을 제한', 'CIDR 마스킹').",
+   "was": "선택된 IP 주소로 로그인 가능성을 제한하도록 IP 보안을 구성하세요. IPv4 형식, IP 범위 또는 CIDR 마스킹의 정확한 IP 주소를 사용하세요. IP 보안은 워크스페이스 소유자에게는 적용되지 않으며 워크스페이스 소유자는 모든 IP 주소에서 워크스페이스에 액세스할 수 있습니다.",
+   "s": "로그인 액세스를 특정 IP 주소로 제한하세요. 정확한 IPv4 주소, IP 범위 또는 CIDR 표기법을 입력할 수 있습니다. 참고: 소유자는 이러한 제한과 관계없이 언제든지 모든 IP 주소에서 워크스페이스에 액세스할 수 있습니다."
+  },
+  {
+   "id": "Settings:ImportFilesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'가져오기 됩니다' is not a Korean verb form.",
+   "was": "사용자 파일 및 문서는 <1>{{sectionName}}</1>(으)로 가져오기 됩니다.",
+   "s": "사용자 파일 및 문서를 <1>{{sectionName}}</1>(으)로 가져옵니다."
+  },
+  {
+   "id": "Settings:ImportSectionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'가져오기할' is not a Korean verb form; it should be '가져올'.",
+   "was": "가져오기할 섹션을 선택하세요. 워크스페이스의 해당 섹션에 표시됩니다.",
+   "s": "가져올 섹션을 선택하세요. 워크스페이스의 해당 섹션에 표시됩니다."
+  },
+  {
+   "id": "Settings:ImportSectionDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is '공유 파일 및 폴더', which needs the particle '를', not '을'.",
+   "was": "{{importSectionName}}을 가져오려면 먼저 \"<1>{{sectionName}}</1>\" 옵션을 활성화하세요.",
+   "s": "{{importSectionName}}를 가져오려면 먼저 \"<1>{{sectionName}}</1>\" 옵션을 활성화하세요."
+  },
+  {
+   "id": "Settings:InviteViaContacts",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is '연락처', so '을' gives '연락처을'; the option label is also written as a sentence with a period.",
+   "was": "멤버를 {{sectionName}}을 통해 초대하세요.",
+   "s": "{{sectionName}}를 통해 멤버 초대"
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the broken English word order ('license-limiting admins'), and '라이센스' is a misspelling of '라이선스'.",
+   "was": "라이센스 제한 관리자:",
+   "s": "관리자 라이선스 한도:"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing space between sentences, invalid verb form '가져오기하려는' and the misspelling '라이센스'.",
+   "was": "라이센스 제한 카운터는 워크스페이스의 기존 계정과 가져오기하려는 새 사용자로 구성됩니다. 이미 워크스페이스 계정이 있는 사용자를 가져오기하면 해당 사용자는 카운터에 다시 계산되지 않습니다.{{organizationName}} {{productName}} 라이센스를 사용하면 최대 {{maxLimit}}명의 사용자를 보유할 수 있습니다.",
+   "s": "라이선스 한도 카운터는 워크스페이스의 기존 계정과 가져오려는 새 사용자로 구성됩니다. 이미 워크스페이스 계정이 있는 사용자를 가져오면 해당 사용자는 카운터에 다시 계산되지 않습니다. {{organizationName}} {{productName}} 라이선스를 사용하면 최대 {{maxLimit}}명의 사용자를 보유할 수 있습니다."
+  },
+  {
+   "id": "Settings:Lifetime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'(min)' was read as 'minimum': the label says 'minimum retention time' instead of the session lifetime in minutes.",
+   "was": "최소 유지 시간(분)",
+   "s": "수명(분)"
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A banner header has a final period that the English and sibling titles do not have.",
+   "was": "워크스페이스를 안전하게 보호하세요.",
+   "s": "워크스페이스를 안전하게 보호하세요"
+  },
+  {
+   "id": "Settings:OAuthDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'사용하십시오' differs from the '-세요' register of the page, and '액세스 등 작업에' lacks a particle.",
+   "was": "{{organizationName}} {{productName}} API를 인증 및 파일 액세스 등 작업에 사용하십시오.",
+   "s": "{{organizationName}} {{productName}} API를 인증 및 파일 액세스 등의 작업에 사용하세요."
+  },
+  {
+   "id": "Settings:PortalRenamingNote",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'공간' is the outdated word for the workspace and now means a form space; English says just 'your old address'.",
+   "was": "<strong>참고:</strong> 저장 버튼을 클릭하면 신규 사용자가 이전 공간 주소를 사용할 수 없게 됩니다.",
+   "s": "<strong>참고:</strong> 저장 버튼을 클릭하면 신규 사용자가 이전 주소를 사용할 수 없게 됩니다."
+  },
+  {
+   "id": "Settings:ProjectsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'가져오기됩니다' is not a Korean verb form.",
+   "was": "각 프로젝트는 이 프로젝트의 모든 문서와 사용자를 포함하는 방으로 가져오기됩니다. 프로젝트 관리자가 방의 소유자가 됩니다.",
+   "s": "각 프로젝트를 이 프로젝트의 모든 문서와 사용자를 포함하는 방으로 가져옵니다. 프로젝트 관리자가 방의 소유자가 됩니다."
+  },
+  {
+   "id": "Settings:QuotaPerAIChat",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'AI 채팅' without a hyphen.",
+   "was": "AI-채팅당 할당량",
+   "s": "AI 채팅당 할당량"
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'빈칸' is an empty cell or gap; the dialog resets a document template.",
+   "was": "빈칸의 현재 상태를 기본 상태로 초기화하시겠습니까?\n이 작업은 되돌릴 수 없습니다.",
+   "s": "템플릿의 현재 상태를 기본 상태로 재설정하시겠습니까?\n이 작업은 되돌릴 수 없습니다."
+  },
+  {
+   "id": "Settings:RestAPIDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The product name ends in a vowel sound in Korean, so the object particle must be '를'.",
+   "was": "{{organizationName}} {{productName}}을 기반으로 자체 생산성 플랫폼을 구축하고 팀, 고객 및 파트너와 문서를 공동 작업하세요.",
+   "s": "{{organizationName}} {{productName}}를 기반으로 자체 생산성 플랫폼을 구축하고 팀, 고객 및 파트너와 문서를 공동 작업하세요."
+  },
+  {
+   "id": "Settings:SelectUserTypes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'type' is '유형' in this section of the interface, including user account types, not '타입'.",
+   "was": "사용자 타입 선택",
+   "s": "사용자 유형 선택"
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'가져오기할', '가져오기되며' and '가져오기한' are not Korean verb forms.",
+   "was": "목록에서 {{organizationName}} {{productName}}로 가져오기할 사용자를 선택하세요. Google Workspace의 사용자는 이름/성 없이 가져오기되며 대신 이메일 이름이 사용됩니다. 가져오기한 후 사용자 이름을 변경할 수 있습니다. {{organizationName}} {{productName}}에 이미 존재하는 사용자는 초록색으로 하이라이트 표시되며 기본적으로 선택되어 있지 않습니다.",
+   "s": "목록에서 {{organizationName}} {{productName}}로 가져올 사용자를 선택하세요. Google Workspace의 사용자는 이름/성 없이 가져오며 대신 이메일 이름이 사용됩니다. 가져온 후 사용자 이름을 변경할 수 있습니다. {{organizationName}} {{productName}}에 이미 존재하는 사용자는 초록색으로 하이라이트 표시되며 기본적으로 선택되어 있지 않습니다."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The space between the organization and product names is missing, and '가져오기할' is not a Korean verb form.",
+   "was": "목록에서 {{organizationName}} {{productName}}로 가져오기할 사용자를 선택하세요. 이메일이 있는 사용자만 선택할 수 있습니다. {{organizationName}}{{productName}}에 이미 존재하는 사용자는 초록색으로 하이라이트 표시되며 기본적으로 선택되어 있지 않습니다.",
+   "s": "목록에서 {{organizationName}} {{productName}}로 가져올 사용자를 선택하세요. 이메일이 있는 사용자만 선택할 수 있습니다. {{organizationName}} {{productName}}에 이미 존재하는 사용자는 초록색으로 하이라이트 표시되며 기본적으로 선택되어 있지 않습니다."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'가져오기할' is not a Korean verb form; it should be '가져올'.",
+   "was": "목록에서 {{organizationName}} {{productName}}로 가져오기할 사용자를 선택하세요. {{organizationName}} {{productName}}에 이미 존재하는 사용자는 초록색으로 하이라이트 표시되며 기본적으로 선택되어 있지 않습니다.",
+   "s": "목록에서 {{organizationName}} {{productName}}로 가져올 사용자를 선택하세요. {{organizationName}} {{productName}}에 이미 존재하는 사용자는 초록색으로 하이라이트 표시되며 기본적으로 선택되어 있지 않습니다."
+  },
+  {
+   "id": "Settings:SetDefaultAIChatQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'AI 채팅' without a hyphen.",
+   "was": "AI-채팅의 에이전트, 스킬 세트 및 지식 기반에 대한 기본 스토리지 할당량을 설정하세요. 나중에 각각에 대해 개별적으로 조정할 수 있습니다.",
+   "s": "AI 채팅의 에이전트, 스킬 세트 및 지식 기반에 대한 기본 스토리지 할당량을 설정하세요. 나중에 각각에 대해 개별적으로 조정할 수 있습니다."
+  },
+  {
+   "id": "Settings:SettingPasswordDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'도출하기 어려운' (hard to derive) is a wrong word for a password that is hard to crack, and the text follows the old English.",
+   "was": "더욱 안전하고 도출하기 어려운 비밀번호를 적용하려면 비밀번호 강도 설정을 구성하세요.",
+   "s": "계정을 안전하게 보호하고 비밀번호를 쉽게 알아낼 수 없도록 비밀번호 요구 사항을 설정하세요."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'효율성' is efficiency, not effectiveness, and the sentence says one checks it by setting the strength.",
+   "was": "비밀번호 강도를 설정하여 추측 및 무차별 대입 공격에 대한 비밀번호의 효율성을 확인할 수 있습니다.",
+   "s": "비밀번호 강도 설정을 사용하면 비밀번호가 추측 및 무차별 대입 공격을 얼마나 효과적으로 막아낼지 결정할 수 있습니다."
+  },
+  {
+   "id": "Settings:ThirdPartyBodyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Help Center is called '도움말 센터' everywhere else.",
+   "was": "<2>지원 센터</2>에서 자세한 방법을 확인하세요.",
+   "s": "<2>도움말 센터</2>에서 자세한 방법을 확인하세요."
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'입장' is entering a physical place; accessing a workspace is '액세스'.",
+   "was": "이중 인증은 사용자가 워크스페이스에 보다 안전하게 입장할 수 있는 방법입니다. 사용자는 자격 증명을 입력한 후 최초 워크스페이스 로그인 시 지정한 휴대폰 번호로 수신한 SMS의 코드 또는 인증 애플리케이션의 코드를 입력해야 합니다.",
+   "s": "이중 인증은 사용자가 워크스페이스에 보다 안전하게 액세스할 수 있는 방법입니다. 사용자는 자격 증명을 입력한 후 최초 워크스페이스 로그인 시 지정한 휴대폰 번호로 수신한 SMS의 코드 또는 인증 애플리케이션의 코드를 입력해야 합니다."
+  },
+  {
+   "id": "Settings:UseDigits",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'숫자를 사용하여' is an unfinished phrase ('by using digits'), not a checkbox label.",
+   "was": "숫자를 사용하여",
+   "s": "숫자 사용"
+  },
+  {
+   "id": "Settings:UseUpperCase",
+   "type": "style",
+   "sev": "minor",
+   "d": "The object particle leaves the label unfinished; the sibling is '특수 문자 사용'.",
+   "was": "대문자를 사용",
+   "s": "대문자 사용"
+  },
+  {
+   "id": "Settings:UsersSectionDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'기본값으로써' uses the wrong particle (instrument instead of capacity) and is unnatural here.",
+   "was": "\"사용자\" 섹션에는 이전 단계에서 선택한 사용자가 포함됩니다. 기본값으로써 항상 활성화되어 있으며 선택 취소할 수 없습니다.",
+   "s": "\"사용자\" 섹션에는 이전 단계에서 선택한 사용자가 포함됩니다. 기본적으로 항상 활성화되어 있으며 선택 취소할 수 없습니다."
+  },
+  {
+   "id": "Settings:WantToContinueQuota",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The choice is to continue the import or to change the quota, but the translation asks whether to keep or change the quota.",
+   "was": "사용자 스토리지 할당량을 계속 유지하거나 변경하시겠습니까?",
+   "s": "계속하시겠습니까, 아니면 사용자 스토리지 할당량을 변경하시겠습니까?"
+  },
+  {
+   "id": "Settings:WebhooksDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'웹사이트의 측면에서' is a calque of 'on the side of' that nobody would write.",
+   "was": "{{organizationName}} {{productName}}의 다양한 이벤트를 기반으로 사용 중인 모든 애플리케이션이나 웹사이트의 측면에서 사용자 지정 작업을 수행합니다.",
+   "s": "{{organizationName}} {{productName}}의 다양한 이벤트를 기반으로 사용 중인 모든 애플리케이션이나 웹사이트에서 사용자 지정 작업을 수행합니다."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "There is no '계정' section in the interface; the section is called '연락처'.",
+   "was": "'계정' 섹션의 항목에 대한 싱글 사인온 속성의 대응.",
+   "s": "'연락처' 섹션의 항목에 대한 싱글 사인온 속성의 대응."
+  },
+  {
+   "id": "SingleSignOn:CustomEntryButton",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'login' is lost: the field sets the caption of the login button.",
+   "was": "사용자 지정 버튼 캡션",
+   "s": "사용자 지정 로그인 버튼 캡션"
+  },
+  {
+   "id": "SingleSignOn:SPEntityId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'entity' is spelled '엔터티' in the identity provider fields of the same page.",
+   "was": "서비스 공급자 엔티티 ID(메타데이터 XML 링크)",
+   "s": "서비스 공급자 엔터티 ID(메타데이터 XML 링크)"
+  },
+  {
+   "id": "SingleSignOn:StandardDecryptionAlgorithm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is '복호화' in the rest of the interface, not '해독'.",
+   "was": "기본 해독 알고리즘",
+   "s": "기본 복호화 알고리즘"
+  },
+  {
+   "id": "SingleSignOn:UsedFor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label asks for the purpose of the certificate; '사용' reads as 'use' or 'enable'.",
+   "was": "사용",
+   "s": "용도"
+  },
+  {
+   "id": "SingleSignOn:spDecryptStatements",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is '복호화' in the rest of the interface, not '해독'.",
+   "was": "어설션 해독",
+   "s": "어설션 복호화"
+  },
+  {
+   "id": "TenantList:MorePortals",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'그중' is one word in Korean.",
+   "was": "두 개 이상의 계정을 보유하고 있습니다. 그 중 하나를 선택하세요",
+   "s": "두 개 이상의 계정을 보유하고 있습니다. 그중 하나를 선택하세요"
+  },
+  {
+   "id": "Translations:SubNewForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'공백' means whitespace or a gap; the menu item creates a blank form, called '빈 양식' elsewhere.",
+   "was": "공백",
+   "s": "빈 양식"
+  },
+  {
+   "id": "UploadPanel:UploadingAndConversion",
+   "type": "style",
+   "sev": "minor",
+   "d": "The ampersand is copied from English; Korean labels here use '및'.",
+   "was": "업로드 & 변환",
+   "s": "업로드 및 변환"
+  },
+  {
+   "id": "WebPlugins:PluginSDKAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled '플러그인 SDK', but its description leaves 'Plugin SDK' in English.",
+   "was": "Plugin SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 아래 목록에서 플러그인을 활성화하거나 직접 만든 플러그인을 ZIP 파일로 업로드하세요. 샘플 플러그인의 소스 코드는 {{github}}에서 제공됩니다.",
+   "s": "플러그인 SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 아래 목록에서 플러그인을 활성화하거나 직접 만든 플러그인을 ZIP 파일로 업로드하세요. 샘플 플러그인의 소스 코드는 {{github}}에서 제공됩니다."
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same name appears both as 'Plugin SDK' and '플러그인 SDK' in one string.",
+   "was": "Plugin SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 아래에서 샘플 플러그인을 살펴보세요. 소스 코드는 {{github}}에서 제공됩니다. 워크스페이스에서 활성화하려면 개발자 도구의 <1>플러그인 SDK</1>로 이동하세요.",
+   "s": "플러그인 SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 아래에서 샘플 플러그인을 살펴보세요. 소스 코드는 {{github}}에서 제공됩니다. 워크스페이스에서 활성화하려면 개발자 도구의 <1>플러그인 SDK</1>로 이동하세요."
+  },
+  {
+   "id": "WebPlugins:PluginSDKListDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled '플러그인 SDK', but its description leaves 'Plugin SDK' in English.",
+   "was": "Plugin SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 아래 목록에서 플러그인을 활성화하세요. 샘플 플러그인의 소스 코드는 {{github}}에서 제공됩니다.",
+   "s": "플러그인 SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 아래 목록에서 플러그인을 활성화하세요. 샘플 플러그인의 소스 코드는 {{github}}에서 제공됩니다."
+  },
+  {
+   "id": "WebPlugins:PluginSDKNoUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled '플러그인 SDK', but its description leaves 'Plugin SDK' in English.",
+   "was": "Plugin SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 샘플 플러그인의 소스 코드는 {{github}}에서 제공됩니다.",
+   "s": "플러그인 SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 샘플 플러그인의 소스 코드는 {{github}}에서 제공됩니다."
+  },
+  {
+   "id": "WebPlugins:PluginSDKUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled '플러그인 SDK', but its description leaves 'Plugin SDK' in English.",
+   "was": "Plugin SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 직접 만든 플러그인을 ZIP 파일로 업로드하세요. 업로드한 플러그인은 본인만 사용할 수 있습니다. 샘플 플러그인의 소스 코드는 {{github}}에서 제공됩니다.",
+   "s": "플러그인 SDK를 사용하여 새로운 기능을 추가하거나, 타사 서비스를 연결하거나, 기존 환경을 개선하세요. 직접 만든 플러그인을 ZIP 파일로 업로드하세요. 업로드한 플러그인은 본인만 사용할 수 있습니다. 샘플 플러그인의 소스 코드는 {{github}}에서 제공됩니다."
+  },
+  {
+   "id": "Webhooks:Before",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The label stands before the end time of a range, where '이전' reads as 'previous'.",
+   "was": "이전",
+   "s": "종료"
+  },
+  {
+   "id": "Webhooks:DeliveryDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'배송' is the shipping of goods; webhook delivery is '전송', as in the column header.",
+   "was": "배송 날짜",
+   "s": "전송 날짜"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'배송' is the shipping of goods; webhook delivery is '전송', as in the column header.",
+   "was": "배송 시간",
+   "s": "전송 시간"
+  },
+  {
+   "id": "Webhooks:EnableSSL",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'인증' is authentication; verification of the certificate is '확인', as in the hint beside it.",
+   "was": "SSL 인증 활성화",
+   "s": "SSL 확인 활성화"
+  },
+  {
+   "id": "Webhooks:FailedToConnect",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'에게' is used only for people and animals; a host needs '에'.",
+   "was": "이 페이로드를 전송하지 못했습니다: 호스트에게 연결하는 데 실패했습니다",
+   "s": "이 페이로드를 전송하지 못했습니다: 호스트에 연결하는 데 실패했습니다"
+  },
+  {
+   "id": "Webhooks:FormSubmit",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Form' is lost, so in the list of webhook events it is unclear what was submitted.",
+   "was": "제출됨",
+   "s": "양식이 제출되었습니다"
+  },
+  {
+   "id": "Webhooks:From",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The particle '부터' stands before the time field, while in Korean it can only follow the time.",
+   "was": "부터",
+   "s": "시작"
+  },
+  {
+   "id": "Webhooks:NoResultsMatched",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'다른 항목' (another item) should be another filter, and '삭제' suggests deleting instead of clearing the filter.",
+   "was": "이 필터와 일치하는 결과가 없습니다. 모든 항목을 보려면 다른 항목을 사용하거나 필터를 삭제하세요.",
+   "s": "이 필터와 일치하는 결과가 없습니다. 다른 필터를 사용하거나 필터를 지워 모든 항목을 확인하세요."
+  },
+  {
+   "id": "Webhooks:SSLVerification",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'인증' is authentication; verification of the certificate is '확인', as in the hint under this title.",
+   "was": "SSL 인증",
+   "s": "SSL 확인"
+  },
+  {
+   "id": "Webhooks:SecretKeyWarning",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'검색' is searching; the point is that the saved key cannot be viewed again.",
+   "was": "시크릿 키를 저장한 후에는 다시 검색할 수 없습니다. 이 시크릿 키를 분실했거나 잊어버린 경우 재설정할 수 있지만, 이 시크릿 키를 사용하는 모든 통합을 업데이트해야 합니다.",
+   "s": "시크릿 키를 저장한 후에는 다시 확인할 수 없습니다. 이 시크릿 키를 분실했거나 잊어버린 경우 재설정할 수 있지만, 이 시크릿 키를 사용하는 모든 통합을 업데이트해야 합니다."
+  },
+  {
+   "id": "Webhooks:SendEverything",
+   "type": "style",
+   "sev": "minor",
+   "d": "A radio option is written as a request sentence with a period.",
+   "was": "모든 것을 보내세요.",
+   "s": "모두 전송"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Only 'Webhooks guide' is left of the sentence that invites the user to read it to learn more.",
+   "was": "웹훅 가이드",
+   "s": "자세한 내용은 웹훅 가이드를 읽어보세요."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows the old English with calques: '웹 사이트 측면에서' and '성능을 감사' (audit performance) instead of tracking how each webhook works.",
+   "was": "웹훅을 사용하면 {{organizationName}} {{productName}}의 다양한 이벤트를 기반으로 사용 중인 응용 프로그램 또는 웹 사이트 측면에서 사용자 정의 작업을 수행할 수 있습니다.\n여기에서 모든 웹훅을 생성 및 관리하고, 구성하고, 모든 웹훅의 기록을 찾아 성능을 감사할 수 있습니다.",
+   "s": "웹훅을 사용하면 {{organizationName}} {{productName}}에서 특정 이벤트가 발생할 때마다 다른 앱이나 웹사이트에서 사용자 지정 작업을 트리거할 수 있습니다.\n여기에서 웹훅을 생성 및 관리하고, 필요에 맞게 구성하고, 기록 로그에서 각 웹훅의 작동 상태를 확인하세요."
+  },
+  {
+   "id": "Wizard:ErrorLicenseBody",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling used elsewhere is '라이선스', and the final period is missing.",
+   "was": "유효하지 않은 라이센스입니다. 올바른 파일을 선택해주세요",
+   "s": "유효하지 않은 라이선스입니다. 올바른 파일을 선택해주세요."
+  },
+  {
+   "id": "Wizard:ErrorUploadLicenseFile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling used elsewhere is '라이선스', not '라이센스'.",
+   "was": "라이센스 파일을 선택해주세요",
+   "s": "라이선스 파일을 선택해주세요"
+  },
+  {
+   "id": "Wizard:LicenseLink",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling used elsewhere is '라이선스', not '라이센스'.",
+   "was": "라이센스 계약",
+   "s": "라이선스 계약"
+  },
+  {
+   "id": "Wizard:PlaceholderLicense",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling used elsewhere is '라이선스', not '라이센스'.",
+   "was": "라이센스 파일",
+   "s": "라이선스 파일"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Spacing error: '만료 된' must be '만료된'.",
+   "was": "잘못된 이메일 또는 유효 기간이 만료 된 링크",
+   "s": "잘못된 이메일 또는 유효 기간이 만료된 링크"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Spacing error: '연결해야합니다' must be '연결해야 합니다'.",
+   "was": "관련된 타사 계정을 찾을 수 없습니다. 먼저 프로필 편집 페이지에서 소셜 네트워킹 계정을 연결해야합니다.",
+   "s": "관련된 타사 계정을 찾을 수 없습니다. 먼저 프로필 편집 페이지에서 소셜 네트워킹 계정을 연결해야 합니다."
+  },
+  {
+   "id": "login/Errors:SsoError",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'인터넷 서버 오류' says 'Internet server error' instead of 'internal server error'.",
+   "was": "인터넷 서버 오류입니다.",
+   "s": "내부 서버 오류입니다."
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is spelled '싱글 사인온' everywhere else.",
+   "was": "싱글 사인-온이 비활성화되었습니다",
+   "s": "싱글 사인온이 비활성화되었습니다"
+  }
+ ]
+}

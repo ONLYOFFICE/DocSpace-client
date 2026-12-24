@@ -1,0 +1,464 @@
+{
+ "lang": "es",
+ "unit": "u04",
+ "at": "2026-12-24T13:29:37.304Z",
+ "hashes": "9ce026f4435de454da535852ffb999c4ca713e42830799a53becb226d30a497b46a28a6597f387f562cc3aa515b9b9630d8b1b4522d9269bd1dbd5e78549b6afc22ab9be2ad81be9291ac1bf2eeff4db4fa982f3a5f085c6eacbdd28e778f0b4b48c8ac92902897948a8d78a99a9cb6cd9bc50b852586131e77244bd374708f2e5a9da7ae3e09d5ee6908f63f0bc5aded2d966c236ce7608ba45f5105ffff00e9cb42e2a6b89700dfa355199521ddab47ad1ba571e1d997345add0ac36696c26e31d70d117174da36f262c21494114cb9751c0042121abbfb06d3b468e1e988acf87a95537a2a10118220bb0041c082bdbcdb6187ea03d6e5e4b2a27ab506344506ccf04f979dae87e8370a4a7704b5be91044770b25a54ec6decaa4a0bb237842788073a1cfce4fbd590c794eff0b6e6030c123411f65f686f6d5099ba04b01737f940fd67e4838c58d488aff4e1f6c7b8725bfd4a7454d89a587b6fd1b3d43fcb6f8270a0ba0f5f376835be2a309896ac76b0ebdf4c8f68a290d476f3e89aeac3404d1635391ed9ea6cb9ecb2427cb28037ddbfd2cb516446a53994d0a53993e657de271f7172c37f23e3fe42f3fea3ca6d81dd4e47bab8ca7242404fabc7965aeab470718b1ee01d9715e2166f34009b96fa7776e7d1ac58f2eb0c7f4be71200f8e441822cd08aee170d47f195cfb2e8daccf463b73558966fd431e183ee82f7c98e4cebb0c685852fa065356dae10b822dfaa32bcae6da852623aa99544e451e0e171b37b37b403035b05570233b3361cb91af137f4144aaaee23b7fce115529dfe316a2ff5c4afe9bcbb276d7c57020c6ff2fba6062aa7d9a55d5d2d9bbdb027484040bed3759dc012647c4d73465791d1115d09d0da3d2a4f9f9bc19c929bc7cbba582308c49273b0429971804b63e575cdb09eed2697f9c7ebf55487a5f4c31857d9c5dd8ba43e3c70d16b07722fb4993bb56e1ab61486be58e94c833393344f6428d2ed23185456867d3b04489cd982b1b312d244f32012cb8fd5df99502de98b9031a6e8fc97df5c258db428c8734814f7df09a75d9aa4f691dc4f575d69eaca0c6cb7f5450d55c0fcc54c94ae082e8714bf983331d7c5c9decbbb92c159230a5e8a8965ad814efb000bdd039ee696e06ec5792d039f09ceb5db7d078940ec93a0cd2f80fdd51a76c5f4e7504addf35951fea8844b6953fb7e4a1e7533dd5f20d4ce5da0112a614ae04ab3571297212551017436dcc01ea98d1e4ad0ac62e1e353041af79d3d847c331bb195b7f1327776a46705475940f47c688ddd0b7a50595d118af20e18f509cbeea4d1ab27ace72d4b350fa7dbc2b763ca3b254372b6bdee910e237b8ac1c6aa9f57fdd589febc2966ebc44b6fb36b748a49c02c2f6dc017d7aa11469c89830f2c739e796138d8258f508e4fe4b5afdfd7c3c4c67957bb298c7704a4a1c1f209c58b18ba3ac29463095405e72fea5e0069c88d6dd6b8e1c2a1cc0c26e535578ff21529b676d10835c5f2b7358c2428071a79980ab210f0c1786666425f7fb8490df6e202d1b1dd457b330614d239295375a3bc3df7cd23c9e5ae66a7b30ce16f685df95fe491340b4da8742a4b73807d7061ff876fe7f9025882383c8e177d69a06c5ebdbdca171a4a89d19cefb8623da9780c5a79dc17007ad4a38ab55d3f9fd8070e72aff66fcdee1810c0dd9cdf3b285a9b464785f0c73ba1d5511556e3a557c0c3e0ad6eabe1c7c11e3a2425e89f36715aa30232bca4c56dd24713e4d07b3ccc6078cccafa6fffd8a4bf1213b829d8903f08835d96a953e65bb5699fa4f776ed4f0cf6c0d554a96fe548138eef0faded32c71a964b92edf5f038a8e8779fd41e05c3dd462398e68f07bb3f15faf5a058e54b75f96ca6a77cb945f35a44d271b9346b63f9df218ab53b39335ebbc38b87c06ee3ddfbaa2f8a9dd86e22b0980906e7e084e3689b87030703105e0c42b1e4cd43beb76f5bb9a2b78e8633462a59af59de6a8fd47ae338d3a41b4467f0defebcd8d168f979b55cf66567a583ca4f7fb3fc1668ef09850565521634e2b67c87f19515d65b5fed14190cdb6bcc741ef4d4a7c3f2dceeed0b849139b3977a1f5e0555f924f952e5e4393e6511c98e61f925fe4ab190366f578f645a2b91a42fb0eb82f32545ef1fdeb88155de26a2851530d20b914e3cb3e4f48ccb9893816be1248a925b53c814e9217a8b0553fd157ccf8c30b211aa86a5193f4640a5410fb70961bcf10bc133c99fcb601df9869cfafd61d71c313cbaa09ad1c37285276cf0ca6deabfcb0775caf778fa7e689097c437a48664b781e3bb7dd99f789d76925b509262274c2ff0ab93dcfffa00b8a67632ae318e04c0f6f3705ca6cfa60b5c5f5887a21015e43112f2d888876cde5ee5d20010a76c30218ea49253ff662aa362febdbb766e037c70f3323a57578255e7b4bdaeb2e4214c7e682f66efaaedbe82ceb1dc3902197bf176c002f07cec82f026ac06145f6af7ca916d78d7409f93ac82817b17bb6d6646a4ffa121978735501eb4111abd314a14d0093dd2395bd8d50f2776ab140a8f0cf4d8d96fe9453fa50acf9fcaa41f88db99ef5539805b0bcfb12485b6542f9cb6c604911b7a4bd35f6550a9a048e608ff18b12",
+ "findings": [
+  {
+   "id": "Common:Shared",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label marks a single entry that already has access, but it is in the plural.",
+   "was": "Compartidos",
+   "s": "Compartido"
+  },
+  {
+   "id": "Common:ShowFeedbackAndSupport",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Feedback' is left in English and does not match the link itself, which is labelled 'Sugerencias y ayuda'.",
+   "was": "Mostrar enlace al Feedback y Soporte",
+   "s": "Mostrar enlace a Sugerencias y ayuda"
+  },
+  {
+   "id": "Common:StartedFillingItOut",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'El relleno' means stuffing or padding, so the history entry does not say that the user started filling out the form.",
+   "was": "Ha empezado el relleno",
+   "s": "Ha empezado a rellenarlo."
+  },
+  {
+   "id": "Common:StopFillingBody",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Volver a rellenar' says the form can never be filled out again, while the source says the stopped filling cannot be resumed; it is also the filling that stops, not the form.",
+   "was": "¿Está seguro de que desea detener el rellenado? Será imposible volver a rellenar este formulario después de la cancelación. El formulario se detendrá en la etapa actual. El archivo será marcado como “Detenido”.",
+   "s": "¿Está seguro de que desea detener el rellenado? Será imposible reanudar el rellenado de este formulario después de la cancelación. El rellenado se detendrá en la etapa en la que se encuentre. El archivo se marcará como \"Detenido\"."
+  },
+  {
+   "id": "Common:StorageQuotaReset",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says that the quota was made the default one, while it was reset to the default value.",
+   "was": "La cuota de almacenamiento se ha establecido correctamente como predeterminada.",
+   "s": "La cuota de almacenamiento se ha restablecido correctamente al valor predeterminado."
+  },
+  {
+   "id": "Common:StorageRestrictions",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Sin acción' is a calque and the singular 'estará restringida' does not agree with the three subjects.",
+   "was": "Sin acción, la subida, creación y edición de archivos y carpetas estará restringida hasta que libere espacio.",
+   "s": "Si no toma medidas, la carga, la creación y la edición de archivos y carpetas estarán restringidas hasta que libere espacio."
+  },
+  {
+   "id": "Common:StorageUponRequest",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before the subject of the sentence.",
+   "was": "Almacenamiento adicional que supere {{amount}} está disponible bajo solicitud.",
+   "s": "El almacenamiento adicional que supere {{amount}} está disponible bajo solicitud."
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is always 'GB', which is masculine, so 'a la GB más cercana' is wrong.",
+   "was": "Podrá mantener su acceso completo a {{amount}} hasta el final del periodo de facturación pagado. Si su almacenamiento supera el nuevo límite al inicio del siguiente periodo, se le cobrará el uso real, redondeado a la {{storageUnit}} más cercana.",
+   "s": "Podrá mantener su acceso completo a {{amount}} hasta el final del periodo de facturación pagado. Si su almacenamiento supera el nuevo límite al inicio del siguiente periodo, se le cobrará el uso real, redondeado al {{storageUnit}} más cercano."
+  },
+  {
+   "id": "Common:SuccessEmptyAction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept; in Spanish the section name must follow 'Sección'.",
+   "was": "{{sectionName}} sección vaciada",
+   "s": "Sección {{sectionName}} vaciada"
+  },
+  {
+   "id": "Common:TagsPlaceholder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'etiqueta'.",
+   "was": "Añada etiqueta",
+   "s": "Añada una etiqueta"
+  },
+  {
+   "id": "Common:ThirdPartyDisconnectPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before a service name such as Google Drive is wrong, and 'afectar' needs the preposition 'a'.",
+   "was": "¿Está seguro de que desea eliminar el {{service}}? Esto no afectará su cuenta {{account}} de ninguna manera.",
+   "s": "¿Está seguro de que desea eliminar {{service}}? Esto no afectará a su cuenta de {{account}} de ninguna manera."
+  },
+  {
+   "id": "Common:TitleShowActions",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Acciones con archivo' is a calque with a missing article.",
+   "was": "Mostrar acciones con archivo",
+   "s": "Mostrar acciones del archivo"
+  },
+  {
+   "id": "Common:TitleShowFolderActions",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Las acciones con la carpeta' is a calque.",
+   "was": "Mostrar las acciones con la carpeta",
+   "s": "Mostrar acciones de la carpeta"
+  },
+  {
+   "id": "Common:TopUpCreditsChargeHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'añadas tu' in an interface that addresses the user formally.",
+   "was": "El importe introducido se cobrará después de que añadas tu método de pago",
+   "s": "El importe introducido se cobrará después de que añada su método de pago"
+  },
+  {
+   "id": "Common:TopUpCreditsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The whole text uses the informal 'tú' while the interface uses 'usted'.",
+   "was": "Introduce el importe que te gustaría añadir a tu saldo de créditos. En el siguiente paso, deberás añadir un método de pago de forma segura a través de Stripe.",
+   "s": "Introduzca el importe que desea añadir a su saldo de créditos. En el siguiente paso, deberá añadir un método de pago de forma segura a través de Stripe."
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "style",
+   "sev": "minor",
+   "d": "Tour text uses infinitives instead of the formal imperative used in the other steps, and the role names are capitalised unlike in the interface.",
+   "was": "Gestionar quién puede acceder a este espacio de formularios. Añadir Administradores de Formularios y Gestores de Formularios para controlar los permisos.",
+   "s": "Gestione quién puede acceder a este espacio de formularios. Añada administradores de formularios y gestores de formularios para controlar los permisos."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The form space is called 'sala de formularios' instead of 'espacio de formularios', and the infinitive does not match the other tour steps.",
+   "was": "Gestionar su plan de suscripción y detalles de pago para esta sala de formularios.",
+   "s": "Gestione su plan de suscripción y los detalles de pago para este espacio de formularios."
+  },
+  {
+   "id": "Common:TourCollectData",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperatives while the neighbouring tour steps use 'usted'.",
+   "was": "Configura la recopilación automática de datos de formularios completados. Exporta los resultados a XLSX o conecta una base de datos MySQL.",
+   "s": "Configure la recopilación automática de datos de formularios completados. Exporte los resultados a XLSX o conecte una base de datos MySQL."
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The verbs 'completar' and 'enviar' are left without their object, so the sentence is unfinished.",
+   "was": "Cada carpeta corresponde a un formulario específico y contiene archivos borrador de personas que comenzaron a completar, pero que aún no han enviado.",
+   "s": "Cada carpeta corresponde a un formulario específico y contiene archivos borrador de personas que empezaron a rellenarlo, pero que aún no lo han enviado."
+  },
+  {
+   "id": "Common:TourLibrary",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperatives while the neighbouring tour steps use 'usted'.",
+   "was": "Explora plantillas de formularios prediseñadas. Elige una plantilla para crear rápidamente un formulario nuevo sin tener que empezar desde cero.",
+   "s": "Explore plantillas de formularios prediseñadas. Elija una plantilla para crear rápidamente un formulario nuevo sin tener que empezar desde cero."
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The number is the days remaining, but the text reads as the total length of the trial.",
+   "was": "Prueba de {{count}} días",
+   "s": "Prueba: quedan {{count}} días"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationAboutShort",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Aprende' in an interface that uses 'usted'.",
+   "was": "Aprende más sobre {{license}} Edition en el <1>sitio web oficial</1>",
+   "s": "Obtenga más información sobre {{license}} Edition en el <1>sitio web oficial</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationSupport",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition before the URL is missing; the sibling string has 'Obtenga asistencia técnica en'.",
+   "was": "Obtener asistencia técnica <1>{{helpUrl}}</1>",
+   "s": "Obtenga asistencia técnica en <1>{{helpUrl}}</1>"
+  },
+  {
+   "id": "Common:UsageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Costos' is Latin American usage in a locale written in European Spanish ('ordenador').",
+   "was": "Revise sus gastos por servicio. Los servicios basados en el uso muestran los costos reales; las suscripciones muestran su cargo mensual para el período seleccionado.",
+   "s": "Revise sus gastos por servicio. Los servicios basados en el uso muestran los costes reales; las suscripciones muestran su cargo mensual para el período seleccionado."
+  },
+  {
+   "id": "Common:UseHttp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The checkbox label is an imperative while the sibling is 'Usar SSL', and the acronym HTTP is written 'Http'.",
+   "was": "Utilice Http",
+   "s": "Usar HTTP"
+  },
+  {
+   "id": "Common:UseTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A button label must be in the infinitive like the other buttons, not an instruction to the user.",
+   "was": "Utilice esta plantilla",
+   "s": "Usar esta plantilla"
+  },
+  {
+   "id": "Common:UserLimitDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Define' is an informal imperative (or a third person); the interface uses 'usted'.",
+   "was": "Define el número de usuarios que pueden unirse a través de este enlace de invitación.",
+   "s": "Defina el número de usuarios que pueden unirse a través de este enlace de invitación."
+  },
+  {
+   "id": "Common:ViewTiles",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Iconos' means icons; the tile view is called 'vista de mosaico' elsewhere.",
+   "was": "Iconos",
+   "s": "Mosaico"
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared links are called 'enlaces externos' here and 'enlaces compartidos' in the interface.",
+   "was": "Todos los enlaces externos de esta sala se activarán, y su contenido estará disponible para todos los que tengan el enlace. ¿Desea restaurar la sala?",
+   "s": "Todos los enlaces compartidos de esta sala se activarán, y su contenido estará disponible para todos los que tengan el enlace. ¿Desea restaurar la sala?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared links are called 'enlaces externos' here and 'enlaces compartidos' in the interface.",
+   "was": "Todos los enlaces externos de las salas restauradas se activarán, y su contenido estará disponible para todos los que tengan el enlace a la sala. ¿Desea restaurar las salas?",
+   "s": "Todos los enlaces compartidos de las salas restauradas se activarán, y su contenido estará disponible para todos los que tengan el enlace a la sala. ¿Desea restaurar las salas?"
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text is shown when no payment method exists, but it says that no payment was added.",
+   "was": "No ha añadido ningún pago",
+   "s": "No ha añadido ningún método de pago"
+  },
+  {
+   "id": "CompletedForm:FormSectionCompleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Completado' does not agree with 'Sección', and 'de formularios' turns a section of the form into the Forms section.",
+   "was": "Sección de formularios Completado",
+   "s": "Sección del formulario completada"
+  },
+  {
+   "id": "CompletedForm:FormVDRSectionCompletedDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The last sentence about the email notification is missing.",
+   "was": "La parte asignada del formulario PDF se ha completado correctamente. El estado de rellenado del formulario puede ser monitoreado en la sala y mediante el panel de estado de rellenado.",
+   "s": "La parte asignada del formulario PDF se ha completado correctamente. El estado de rellenado del formulario se puede supervisar en la sala y mediante el panel de estado de rellenado. Se enviará una notificación por correo electrónico cuando el formulario se haya completado en su totalidad."
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Asegurar la seguridad adicional' is a clumsy tautology with a wrong article.",
+   "was": "La autenticación de dos factores está activada para asegurar la seguridad adicional. Introduzca su número de teléfono móvil para continuar trabajando en el espacio de trabajo. Es necesario que introduzca el número de teléfono en el formato internacional con el código de país.",
+   "s": "La autenticación de dos factores está activada para proporcionar seguridad adicional. Introduzca su número de teléfono móvil para continuar trabajando en el espacio de trabajo. Es necesario que introduzca el número de teléfono en formato internacional con el código de país."
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown after the workspace is deactivated, but says that the user's account was deactivated (mistake copied from English).",
+   "was": "Su cuenta se ha desactivado correctamente. En 10 segundos será redirigido al <1>sitio</1>.",
+   "s": "Su espacio de trabajo se ha desactivado correctamente. En 10 segundos será redirigido al <1>sitio</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown after the workspace is reactivated, but says that the user's account was reactivated (mistake copied from English).",
+   "was": "Su cuenta se ha reactivado correctamente. En 10 segundos será redirigido al <1>espacio de trabajo</1>.",
+   "s": "Su espacio de trabajo se ha reactivado correctamente. En 10 segundos será redirigido al <1>espacio de trabajo</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The link text 'site' is left in English, and the message says the account was deleted while it was the workspace.",
+   "was": "Su cuenta ha sido eliminada correctamente. En 10 segundos será redirigido a <1>site</1>.",
+   "s": "Su espacio de trabajo se ha eliminado correctamente. En 10 segundos será redirigido al <1>sitio</1>."
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text is followed by a link to the site, but the preposition that joins them is missing.",
+   "was": "Para continuar",
+   "s": "Para continuar en"
+  },
+  {
+   "id": "ConvertDialog:InfoCreateFileIn",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the quoted file name is missing and the definite article is lost.",
+   "was": "Un archivo nuevo'{{fileTitle}}' ha sido creado en '{{folderTitle}}'",
+   "s": "El nuevo archivo '{{fileTitle}}' se ha creado en '{{folderTitle}}'"
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Número de serie' is a product serial number; here it is the ordinal number of the item in the list.",
+   "was": "Active la indización automática para indexar archivos y carpetas por número de serie. La ordenación por número se establecerá de forma predeterminada para todos los usuarios.",
+   "s": "Active la indización automática para indexar archivos y carpetas por número de orden. La ordenación por número se establecerá de forma predeterminada para todos los usuarios."
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrations",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Necesitas', while the description right below it uses 'usted'.",
+   "was": "¿Necesitas más integraciones?",
+   "s": "¿Necesita más integraciones?"
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomBarDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Access rights is 'derechos de acceso' in the interface, and 'seleccionados' should agree with 'tipo'.",
+   "was": "Esta sala está disponible para cualquier persona que tenga el enlace. El acceso para usuarios externos se proporciona en función del tipo de permisos de acceso seleccionados.",
+   "s": "Esta sala está disponible para cualquier persona que tenga el enlace. El acceso para usuarios externos se proporciona en función del tipo de derechos de acceso seleccionado."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The In progress folder is 'En progreso' here while the interface label is 'En curso'.",
+   "was": "Las carpetas del sistema almacenan copias de formularios en diferentes etapas de finalización. Los formularios que se están completando se almacenan en la carpeta En progreso y los formularios completados se almacenan en la carpeta Completado.",
+   "s": "Las carpetas del sistema almacenan copias de formularios en diferentes etapas de finalización. Los formularios que se están rellenando se almacenan en la carpeta En curso y los formularios completados se almacenan en la carpeta Completado."
+  },
+  {
+   "id": "CreateEditRoomDialog:RoomEditing",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The dialog edits one room, but the title is in the plural.",
+   "was": "Edición de las salas",
+   "s": "Edición de la sala"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Sobre todo' means 'above all'; the source means that the service must be connected first.",
+   "was": "Sobre todo, debe conectar el servicio correspondiente en la sección \"Integración\". En caso contrario, la conexión no será posible.",
+   "s": "Primero, debe conectar el servicio correspondiente en la sección \"Integración\". En caso contrario, la conexión no será posible."
+  },
+  {
+   "id": "DataReassignmentDialog:DescriptionDataReassignment",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Without articles 'creadas por contacto' reads as 'created per contact'.",
+   "was": "Transferiremos archivos compartidos y salas creadas por contacto.",
+   "s": "Transferiremos los archivos compartidos y las salas creados por el contacto."
+  },
+  {
+   "id": "DataReassignmentDialog:NoteDataReassignment",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ojo' is colloquial and out of register for a formal warning.",
+   "was": "Ojo: esta acción no se puede deshacer.",
+   "s": "Nota: esta acción no se puede deshacer."
+  },
+  {
+   "id": "DeleteDialog:DeleteItemForeverConfirm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The personal 'a' is used only for people, but the variable is a file or folder name.",
+   "was": "Está a punto de eliminar a <strong>{{name}}</strong>.",
+   "s": "Está a punto de eliminar <strong>{{name}}</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The object is called 'plantilla de sala' in the rest of the interface, not 'sala de plantilla'.",
+   "was": "¿Realmente desea eliminar la sala de plantilla <1>«{{templateName}}»</1>? La plantilla no se podrá restaurar.",
+   "s": "¿Realmente desea eliminar la plantilla de sala <1>«{{templateName}}»</1>? La plantilla no se podrá restaurar."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplates",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Two typos: 'pas' for 'las' and 'resaturar' for 'restaurar'.",
+   "was": "¿Realmente desea eliminar pas plantillas de sala seleccionadas? No se podrán resaturar.",
+   "s": "¿Realmente desea eliminar las plantillas de sala seleccionadas? No se podrán restaurar."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The admin is named right after the colon, so 'un administrador que realice' is wrong, and the instruction 'Reasignar' must be an imperative.",
+   "was": "{{warningMessageMyDocuments}} Todos los archivos compartidos, así como las salas creadas por este contacto, se reasignarán automáticamente a un administrador que realice la eliminación: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Reasignar datos manualmente para elegir otro usuario de destino para la reasignación.",
+   "s": "{{warningMessageMyDocuments}} Todos los archivos compartidos, así como las salas creadas por este contacto, se reasignarán automáticamente al administrador que realiza la eliminación: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Reasigne los datos manualmente para elegir otro usuario de destino para la reasignación."
+  },
+  {
+   "id": "DeleteProfileEverDialog:PersonalDataDeletionInfo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The footnote asterisk is duplicated around the section names.",
+   "was": "Los datos personales, así como todos los archivos y carpetas personales en las secciones* {{sectionNameFirst}} y {{sectionNameSecond}}* de los usuarios seleccionados, se eliminarán permanentemente. Los archivos y carpetas de los usuarios seleccionados que se guarden en las secciones comunes*, como las salas, permanecerán en el espacio de trabajo.",
+   "s": "Los datos personales, así como todos los archivos y carpetas personales en las secciones {{sectionNameFirst}} y {{sectionNameSecond}}* de los usuarios seleccionados, se eliminarán permanentemente. Los archivos y carpetas de los usuarios seleccionados que se guarden en las secciones comunes*, como las salas, permanecerán en el espacio de trabajo."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the owner is deleting the account, but the account is only disabled.",
+   "was": "Como propietario de este espacio de trabajo, debe transferir su propiedad a otro usuario antes de poder eliminar su cuenta. Por favor, elija un nuevo propietario para proceder.",
+   "s": "Como propietario de este espacio de trabajo, debe transferir su propiedad a otro usuario antes de poder desactivar su cuenta. Por favor, elija un nuevo propietario para continuar."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Speaks about deleting the profile, but the dialog disables the account.",
+   "was": "Enviar las instrucciones para eliminar el perfil a la dirección de correo electrónico",
+   "s": "Enviar las instrucciones para desactivar la cuenta a la dirección de correo electrónico"
+  },
+  {
+   "id": "DocsConnect:AnonymousSupport",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Soporte anónimo' reads as anonymous technical support; the setting allows access without authentication.",
+   "was": "Soporte anónimo",
+   "s": "Acceso anónimo"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows an older source: adds own API keys and loses the online editing engine, infrastructure and service scaling.",
+   "was": "Integre los editores de {{productName}} (documentos, hojas de cálculo, presentaciones, formularios y PDF) en su propia plataforma. Cree instancias en la nube con sus propias claves de API y permita que los usuarios coediten en tiempo real con una suscripción flexible.",
+   "s": "Integre {{productName}}, un motor de edición en línea para documentos, hojas de cálculo, presentaciones, formularios y PDF, en su propia infraestructura. Cree instancias en la nube, active la coedición en tiempo real para sus usuarios y escale su servicio con una suscripción flexible."
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The information that Dev Pack is included is missing, and '30-day' became 'one month'.",
+   "was": "Hay disponible una prueba gratuita de un mes. No se requiere tarjeta de crédito.",
+   "s": "Hay disponible una prueba gratuita de 30 días, con Dev Pack incluido. No se requiere tarjeta de crédito."
+  }
+ ]
+}

@@ -1,0 +1,496 @@
+{
+ "lang": "pt-BR",
+ "unit": "u04",
+ "at": "2026-12-24T13:44:28.684Z",
+ "hashes": "eddadf51e8273446782f095d3a1560d110144c39671236da33d3aeed3530d788e4701080a8e4b9e86d11c38043a75ecbc6af586bc33e6205be2a14cec182bf8d5bb3b9be77a41470177ac1bf9205f1ff46c7f9e37459fa0554dd6d5634a728c158836d8596952edc7bc2031d14b59597a4592c5fa3960bed8c1b975f422dbeac83d608f0626c7c95150bdef8c1a540a38c73b7b80f16e48992813af31b16a6719cb477fe2a4a7eb36fd91d8e3fe1acbbc552714c240b697d4b2e5fdd7914af679afbab72c7f88d7076f669ade4db68cccf35a328dd8f6cda3eba693ec923988aac39d360579c4b52f6c20bb0359c225bde105d8e8e82f2805e4bcaf65f4aec86506cbe1d6bf10d07be1d3dbefa564b5b71eda2dd3986ee7db1c01104b9928a2c472a1acfa1cfce4fbd5919d36ad815407d62ba030924dd221df44e98e4a55cb7b93d706f18b04838bc54d817b853dd8ba7936c3f51ff3256bc0f9a58016dda24624a0cdf7da322d8f385650d40778a3d5f68d9c8bdfd2c9e647140f07dfe24f2824818848817fa422a910ecba5ca7c343d20f353d0fdf660260e360f9327360fd2658aa9581c9f1c4666c1cf080a2623b5658c70c14a9df8303597898d4169d79a3fb0102beb7787c294f2ff216634da5d16d8e5bd11f446ec0ed4ac5ce7a08718649d5a12d493212125d247865a5cfb63c7accfb30eb108377e58b13a83d6669528273686ef0c68095d7376457b4055069fc692a32bcae626f4727fa899aad6372374c3efc4d2c05a6f3b9cafc49492b0852f7132ce25b78e2cdf242b3e8806c83a8810be7d0aa2cdf99bcbfac3925dc5520c14b0ee2d366a9651988ead9107cfc415a20692d6df6f8c01267262f89f9626d85801595a8aafe72ffad1456eaef232efc0b481c696bcf428e62997b1559476d02ebc9da6037ed2cf43b91feee598a0d1306556d272de6b805cadf5b077674bb1bfbb562b3f720e6be5cc01142f0f092065f72e0b2e2270b1537ca7e25789cd3600e10fcf7f147b2f88709102f6d3745378656ec1c96d2c16fec9e111b21e13f38547904f72e4c4d69f8a635f7c4e2f6b820fb107d412abe23b364fcec6cea917e21a9b59636c72f0f6f5d072eb958fe9aa0734a896e9514802745e11d757ded3b10b8d5792ae60ba47a06cbff3a658b20e2f8702b9adfaee7b7639053977d2d10eb8490064e082d5f8cc2daf22f1f0cd5d6a0754d938fe0191d0cb4249cee58fadc4651fe9f23c5cc498d13c1a8737611dfffbfa5779d31c3dc331bb19c2be906276b2dd93ed636a19d38930414c195f2e2f69dd55899e9abf8a8cbc3f5aac4b6972d4b3503c5ceef0763ca3b2e0fc9c652bf049bd4108ac1cc6311bcb5a29780dc29640b07add06b97fd2c14e7649d59685df662d361599ae8b6d068b67f5f55bd0e4f1dc15b7fc01f0efb1ab8f3501aaec1da0aacde2151a0db2c662caed82bdd6d6e880c5b082a56fa7a827ab0cc8ae63990e6acc61b3779161cb028fe76878208e5632556355c2109259275444d8434833b326449cd22fee200c59202de72c843e371f556f5583781e74fb548cef9884493bf06a5d3f71f4dda8a7506acde30de02d64ecc5b759f7b776b859ddb186fe159c8e4bcacfa875b5cfc0dd7ec1915b26f574c1ffd008e71d91e8b4b637086a03174efeeadb67022f6c80e8b178510a442176c79b0e7c7c740cb8c8a359be63df10d32ba59a0807b124f9c3263c6bd670ff0fa060069ed0c2e4b49049f55dc34b4313f72996a18eb1c5441167701efba60a1b2944b613bc03883f7f7f52e6a4a600a7bb561ae0e3523c7ef0cf31ac30c7a8f802bf38eef0faecf5e3e4f2db71ae0d13c36c1a8f49df12c2e990bf7b17e172c628c66dfd6a567c6420478adb470377cba27337dc397bdcbfdbf58431b1c467d249e1ed35bc384c48acb7d55ce1224f932cfe1d8bd2f598e37924df0264d25ada8ada628ebca4100e0706ec7750fe6dac26bda403587a02f7b21d316098f4776b70891a43b48fde4ee0efeb3d06e9938a983f7052d3b9d22f4bb3600b2f7459761cbe89496837669710863cd3ef6d237a4985cd11c3b706aba50842dbf7f1ce77c1bd1065441854634331ffa10475740ef4e3f9a6dfa97a562b8eb5bbf30b6f587078fd328cb6ec291358387985e24431439fe6be2d50cd37db4aa557c01dd67955f6c2e74bc17438b2b632f5dcae17469e2a0c1a7e6db06ed70f03196e0b13b9d698ea20145bdd3074b8ab5acd0466ca82fffdbf968f1f01d8ce1bf3046b48567e98ce913f7c3b2d66676fc6b0775caf2af70d2adc7cbdc12f4b7722c39945b8f49fe183ec7879daaa2a9b0301a5adc300aa07b20b8acbb4360f24c14c0f62f739f2a772ff5d9b6361a121015e4390b7aff9156ccde512f744743922cd2c45387e1f1f490dd1904a3f78d6f011a1c70fcec79d89ca85ead146578f5bb93fc7e682f6c57a8e17eccf3856c3901b4e68cda16d7648fe56a9d4458b20e733aaaa2f899bd4d671bdde11bb8b556dddb6b45af2a79fd23d86e93866fb13e7d314d70be6de13187f56c37ff8a41184d7caf0cfd6f5a8f8fb996e3bfa8ece3bd1b3d605ef5e67b21c69674fb52f1bcafe2e959730c49f79dc8272d506091bd125344a3019e3",
+ "findings": [
+  {
+   "id": "Common:SelectExtensionFiles",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept; the file type must follow the noun 'arquivos'.",
+   "was": "Selecione {{extension}} arquivos",
+   "s": "Selecione arquivos {{extension}}"
+  },
+  {
+   "id": "Common:SelectTypeFiles",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a plural such as 'documentos' or 'planilhas', so the singular masculine article gives 'Selecione o planilhas'.",
+   "was": "Selecione o {{type}}",
+   "s": "Selecione {{type}}"
+  },
+  {
+   "id": "Common:SelectorEmptyScreenHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After 'nenhum' the two nouns must be joined by 'ou', not 'e'.",
+   "was": "Nenhum arquivo e pasta aqui ainda",
+   "s": "Nenhum arquivo ou pasta aqui ainda"
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product is called 'espaço de trabalho' in the interface, not 'portal', and the article is missing before 'Agentes'.",
+   "was": "Defina limites de gastos para todo o portal e por usuário. <1>Um único limite abrange tanto Agentes e ferramentas de IA quanto a Pesquisa com IA.</1>",
+   "s": "Defina limites de gastos para todo o espaço de trabalho e por usuário. <1>Um único limite abrange tanto os Agentes e ferramentas de IA quanto a Pesquisa com IA.</1>"
+  },
+  {
+   "id": "Common:SetToDefault",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The action resets the quota or limit to the default value, but 'Definir como padrão' means making the current value the default.",
+   "was": "Definir como padrão",
+   "s": "Redefinir para o padrão"
+  },
+  {
+   "id": "Common:SharePermissionsEntityAccessScope",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable carries an article, so the text reads 'de a sala' or 'de a pasta' instead of the contraction 'da'; to be fixed together with ShareTheRoom and ShareTheFolder.",
+   "was": "<1>{{accessType}}</1> poderá <3>{{accessRights}}</3> {{shareContents}} de {{shareParent}}.",
+   "s": "<1>{{accessType}}</1> poderá <3>{{accessRights}}</3> {{shareContents}} da {{shareParent}}."
+  },
+  {
+   "id": "Common:ShareTheFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Used only as {{shareParent}} after 'de', where the article gives 'de a pasta'; the article must move into the sentence (SharePermissionsEntityAccessScope) as 'da'.",
+   "was": "a pasta",
+   "s": "pasta"
+  },
+  {
+   "id": "Common:ShareTheRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Used only as {{shareParent}} after 'de', where the article gives 'de a sala'; the article must move into the sentence (SharePermissionsEntityAccessScope) as 'da'.",
+   "was": "a sala",
+   "s": "sala"
+  },
+  {
+   "id": "Common:SignUpWithLinkedIn",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The brand name is spelled 'LinkedIn'.",
+   "was": "Cadastre-se com Linkedin",
+   "s": "Cadastre-se com LinkedIn"
+  },
+  {
+   "id": "Common:SignUpWithNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling buttons say 'Cadastre-se com ...' without an article.",
+   "was": "Cadastrar-se com o Nextcloud",
+   "s": "Cadastre-se com Nextcloud"
+  },
+  {
+   "id": "Common:SoftwareLicense",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The set phrase is 'licença de software', not 'licença para software'.",
+   "was": "Licença para software",
+   "s": "Licença de software"
+  },
+  {
+   "id": "Common:SpreadsheetGenerated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "This success toast reports a finished action, but the present passive reads as a general rule; the sibling toast says 'foi atualizada' and 'cópias concluídas'.",
+   "was": "A planilha para {{formName}} é gerada com base em todas as cópias preenchidas",
+   "s": "A planilha de {{formName}} foi gerada com base em todas as cópias concluídas"
+  },
+  {
+   "id": "Common:StorageQuotaReset",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The quota was reset to the default value, but the text says that it was made the default.",
+   "was": "Cota de armazenamento definida com êxito como padrão.",
+   "s": "Cota de armazenamento redefinida para o padrão com sucesso."
+  },
+  {
+   "id": "Common:SuccessDeleteThirdParty",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The toast reports a finished deletion, so 'é excluído' is the wrong tense, and 'de terceiros' is attached to the service name unnaturally.",
+   "was": "O {{service}} de terceiros é excluído",
+   "s": "O serviço de terceiros {{service}} foi excluído"
+  },
+  {
+   "id": "Common:SuccessfullyCompletedOperation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'operação' in a full sentence.",
+   "was": "Operação foi concluída com sucesso.",
+   "s": "A operação foi concluída com sucesso."
+  },
+  {
+   "id": "Common:TourCollectData",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other steps of the tour address the user with the imperative; this one uses infinitives in full sentences.",
+   "was": "Configurar coleta automática de dados de formulários preenchidos. Exportar resultados para XLSX ou conectar um banco de dados MySQL.",
+   "s": "Configure a coleta automática de dados de formulários preenchidos. Exporte os resultados para XLSX ou conecte um banco de dados MySQL."
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition is missing in 'arquivos rascunho'.",
+   "was": "Cada pasta corresponde a um formulário específico e contém arquivos rascunho de pessoas que começaram a preencher, mas ainda não enviaram.",
+   "s": "Cada pasta corresponde a um formulário específico e contém arquivos de rascunho de pessoas que começaram a preencher, mas ainda não enviaram."
+  },
+  {
+   "id": "Common:TrashAutoDeleteWarning",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is always 'Lixeira', which needs the article: 'na Lixeira', not 'em Lixeira'.",
+   "was": "Os itens em {{sectionName}} são excluídos automaticamente após 30 dias.",
+   "s": "Os itens na {{sectionName}} são excluídos automaticamente após 30 dias."
+  },
+  {
+   "id": "Common:TrashFunctionalityDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name 'Lixeira' needs the article: 'na Lixeira' and 'da Lixeira'.",
+   "was": "Todos os itens excluídos de {{appName}} são movidos para cá. Você pode restaurar itens excluídos por engano ou excluí-los permanentemente. Os itens em {{sectionName}} são excluídos automaticamente após 30 dias. Observe que os itens excluídos de {{sectionName}} não podem ser restaurados.",
+   "s": "Todos os itens excluídos de {{appName}} são movidos para cá. Você pode restaurar itens excluídos por engano ou excluí-los permanentemente. Os itens na {{sectionName}} são excluídos automaticamente após 30 dias. Observe que os itens excluídos da {{sectionName}} não podem ser restaurados."
+  },
+  {
+   "id": "Common:TrashMoveConfirmation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is always 'Lixeira', which needs the article: 'para a Lixeira'.",
+   "was": "Exibir notificação ao mover itens para {{sectionName}}",
+   "s": "Exibir notificação ao mover itens para a {{sectionName}}"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The label shows the days remaining, but 'Teste 5 dias' is a broken phrase that reads as the length of the trial.",
+   "was": "Teste {{count}} dias",
+   "s": "Período de teste: {{count}} dias restantes"
+  },
+  {
+   "id": "Common:UnarchivedRoomsAction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The toast reports a finished action, so 'são desarquivadas' is the wrong tense; the singular toast says 'foi desarquivada'.",
+   "was": "As salas são desarquivadas.",
+   "s": "As salas foram desarquivadas."
+  },
+  {
+   "id": "Common:Upgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is an action button and needs the verb, like 'Fazer upgrade do plano'.",
+   "was": "Upgrade",
+   "s": "Fazer upgrade"
+  },
+  {
+   "id": "Common:UploadPicture",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The button also uploads room logos and covers, so 'foto' is too narrow; any image is meant.",
+   "was": "Carregar foto",
+   "s": "Carregar imagem"
+  },
+  {
+   "id": "Common:UsersJoined",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The number counts users who joined through the link themselves, not users who were added; the related string says 'entraram por este link'.",
+   "was": "Usuários adicionados:",
+   "s": "Usuários que entraram:"
+  },
+  {
+   "id": "Common:ViewTiles",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Azulejos' are ceramic wall tiles; the view option is called 'blocos' in the files tour.",
+   "was": "Azulejos",
+   "s": "Blocos"
+  },
+  {
+   "id": "Common:WalletTopUpSecuredByStripe",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Stripe takes the masculine article in the other strings ('pelo Stripe', 'o Stripe').",
+   "was": "Protegido pela Stripe",
+   "s": "Protegido pelo Stripe"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is called 'gerente de agentes' in the interface; there is no agent administrator.",
+   "was": "Você realmente deseja sair deste agente? Você poderá ingressar novamente por meio de um novo convite enviado por um administrador do agente.",
+   "s": "Você realmente deseja sair deste agente? Você poderá ingressar novamente por meio de um novo convite enviado por um gerente de agentes."
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Shared links' is 'links compartilhados' in the interface; 'links externos' is a different label.",
+   "was": "Todos os links externos desta sala ficarão ativos e seu conteúdo estará disponível para todos que possuem o link. Você quer restaurar a sala?",
+   "s": "Todos os links compartilhados desta sala ficarão ativos e seu conteúdo estará disponível para todos que possuem o link. Você quer restaurar a sala?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Shared links' is 'links compartilhados' in the interface; 'links externos' is a different label.",
+   "was": "Todos os links externos nas salas restauradas ficarão ativos e seu conteúdo estará disponível para todos com os links das salas. Quer restaurar as salas?",
+   "s": "Todos os links compartilhados nas salas restauradas ficarão ativos e seu conteúdo estará disponível para todos com os links das salas. Quer restaurar as salas?"
+  },
+  {
+   "id": "Common:WebSearchAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other strings call this feature 'pesquisa na Web', not 'busca na Web'.",
+   "was": "Busca na Web",
+   "s": "Pesquisa na Web"
+  },
+  {
+   "id": "Common:WelcomeToAIForms",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The singular 'ao' does not agree with the plural 'Formulários'.",
+   "was": "Bem-vindo ao Formulários de IA",
+   "s": "Bem-vindo aos Formulários de IA"
+  },
+  {
+   "id": "Common:WhiteLabelTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Accordingly upon upload' became 'according to the upload'; the logo is resized proportionally when it is uploaded.",
+   "was": "Os tamanhos são mostrados para as telas Retina. Para os monitores com resoluções padrão, a largura e a altura do logotipo serão redimensionadas de acordo com o upload.",
+   "s": "Os tamanhos são mostrados para telas Retina. Para telas com resolução padrão, a largura e a altura do logotipo serão redimensionadas proporcionalmente durante o upload."
+  },
+  {
+   "id": "Common:WouldYouLikeToEnableAutoTopUps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Enable' is 'ativar' in the interface, not 'habilitar'.",
+   "was": "Deseja habilitar recargas automáticas para que seu saldo nunca acabe?",
+   "s": "Deseja ativar recargas automáticas para que seu saldo nunca acabe?"
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text is shown when no payment method was added, but it speaks about a payment.",
+   "was": "Você não adicionou nenhum pagamento",
+   "s": "Você não adicionou nenhum método de pagamento"
+  },
+  {
+   "id": "Common:YouWillBeContacted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button of this form says 'Enviar solicitação', while 'pedido' reads as a purchase order.",
+   "was": "A equipe de vendas entrará em contato com você após a criação do pedido.",
+   "s": "A equipe de vendas entrará em contato com você após a criação da solicitação."
+  },
+  {
+   "id": "CompletedForm:CompletedFormDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The auxiliary verb is missing, so the message is not a sentence.",
+   "was": "Seu formulário preenchido e salvo",
+   "s": "Seu formulário foi preenchido e salvo"
+  },
+  {
+   "id": "Confirm:ConnectAppDescription",
+   "type": "missing_content",
+   "sev": "critical",
+   "d": "The beginning 'Scan the ... code' is lost, so the first sentence has no verb and the instruction is unclear.",
+   "was": "QR fornecido usando seu aplicativo autenticador. Como alternativa, insira manualmente a chave secreta fornecida no seu aplicativo: <1>{{ secretKey }}</1>.",
+   "s": "Escaneie o código QR fornecido usando seu aplicativo autenticador. Como alternativa, insira manualmente a chave secreta fornecida no seu aplicativo: <1>{{ secretKey }}</1>."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, but the warning says that it will be deleted.",
+   "was": "Atenção! Você está prestes a apagar sua conta.",
+   "s": "Atenção! Você está prestes a desativar sua conta."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The quoted button is called 'Desativar minha conta'; the text says 'delete my account'.",
+   "was": "Ao clicar em \"Apagar minha conta\", você concorda com nossa <1>política de privacidade.</1>",
+   "s": "Ao clicar em \"Desativar minha conta\", você concorda com nossa <1>política de privacidade.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account was disabled, but the message says that it was deleted.",
+   "was": "Sua conta foi excluída com sucesso.",
+   "s": "Sua conta foi desativada"
+  },
+  {
+   "id": "Confirm:GetCode",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a button label and needs the infinitive like the other buttons.",
+   "was": "Obtenha código",
+   "s": "Obter código"
+  },
+  {
+   "id": "Confirm:LoginRegistryButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Aderir' means to adhere or sign on to a cause or contract; the invitations say 'participar'.",
+   "was": "Aderir",
+   "s": "Participar"
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Mobile' is lost in the second sentence, and 'enabled' is 'ativada' in the interface, not 'habilitada'.",
+   "was": "A autenticação de dois fatores está habilitada para fornecer segurança adicional. Insira seu número de telefone para continuar a trabalhar no espaço de trabalho. O número de celular deve ser inserido usando um formato internacional com o código de país.",
+   "s": "A autenticação de dois fatores está ativada para fornecer segurança adicional. Insira seu número de celular para continuar a trabalhar no espaço de trabalho. O número de celular deve ser inserido no formato internacional com o código do país."
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the workspace was deactivated, but it says that the user's account was deactivated.",
+   "was": "Sua conta foi desativada com sucesso. Em 10 segundos você será redirecionado para o <1>site</1>.",
+   "s": "Seu espaço de trabalho foi desativado com sucesso. Em 10 segundos você será redirecionado para o <1>site</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the workspace was reactivated, but it says that the user's account was reactivated.",
+   "was": "Sua conta foi reativada com sucesso. Em 10 segundos você será redirecionado para o <1>espaço de trabalho</1>.",
+   "s": "Seu espaço de trabalho foi reativado com sucesso. Em 10 segundos você será redirecionado para o <1>espaço de trabalho</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the whole workspace was deleted, but it says that the user's account was removed.",
+   "was": "Sua conta foi removida com sucesso. Em 10 segundos você será redirecionado para o <1>site</1>.",
+   "s": "Seu espaço de trabalho foi excluído com sucesso. Em 10 segundos você será redirecionado para o <1>site</1>."
+  },
+  {
+   "id": "Confirm:TfaTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Enabled' is 'ativada' in the interface, not 'habilitada'.",
+   "was": "Autenticação de dois fatores habilitada para acesso seguro",
+   "s": "Autenticação de dois fatores ativada para acesso seguro"
+  },
+  {
+   "id": "Consent:ConsentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept: 'regidos pela App política de privacidade e termos' does not connect the app name to the policy, and 'pelos' is missing before 'termos'.",
+   "was": "Os dados compartilhados com <strong>{{displayName}}</strong> serão regidos pela <strong>{{nameApp}}</strong> <6>política de privacidade</6> e <6>termos de serviço</6>. Você pode revogar esse consentimento a qualquer momento nas configurações de sua conta {{organizationName}} {{productName}}.",
+   "s": "Os dados compartilhados com <strong>{{displayName}}</strong> serão regidos pela <6>política de privacidade</6> e pelos <6>termos de serviço</6> de <strong>{{nameApp}}</strong>. Você pode revogar esse consentimento a qualquer momento nas configurações de sua conta {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The application name follows this text, and without a preposition it reads 'Para continuar App', as if the app itself were continued.",
+   "was": "Para continuar",
+   "s": "Para continuar em"
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetimeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Vida útil do arquivo', and the text uses two names for it in neighbouring sentences.",
+   "was": "Defina o tempo de vida do arquivo para excluir automaticamente os arquivos dessa sala após um período definido. A vida útil começa na data de upload/criação do arquivo.",
+   "s": "Defina a vida útil do arquivo para excluir automaticamente os arquivos desta sala após um período definido. A vida útil começa na data de upload/criação do arquivo."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageRoomAdminNoStorageAlert",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word 'do' is repeated.",
+   "was": "Para conectar um armazenamento de terceiros, você precisa adicionar o serviço correspondente na seção Integração das configurações do do espaço de trabalho. Entre em contato com o proprietário ou o superadministrador para ativar a integração.",
+   "s": "Para conectar um armazenamento de terceiros, você precisa adicionar o serviço correspondente na seção Integração das configurações do espaço de trabalho. Entre em contato com o proprietário ou o superadministrador para ativar a integração."
+  },
+  {
+   "id": "DeepLink:DownloadApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a button label and needs the infinitive like the other download buttons.",
+   "was": "Baixe o aplicativo",
+   "s": "Baixar o aplicativo"
+  },
+  {
+   "id": "DeepLink:OpenInApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a button label and needs the infinitive like the other buttons.",
+   "was": "Abra no aplicativo",
+   "s": "Abrir no aplicativo"
+  },
+  {
+   "id": "DeepLink:RememberChoice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The checkbox makes the system remember the choice, but the translation tells the user to remember it.",
+   "was": "Lembre-se da escolha ao abrir documentos na próxima vez",
+   "s": "Lembrar a escolha ao abrir documentos na próxima vez"
+  },
+  {
+   "id": "DeepLink:StayInBrowser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a button label and needs the infinitive like the other buttons.",
+   "was": "Fique no navegador",
+   "s": "Continuar no navegador"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'A um administrador realizando a exclusão' is an ungrammatical calque, and the admin named after the colon needs the definite article.",
+   "was": "{{warningMessageMyDocuments}} Todos os arquivos compartilhados, assim como salas criadas por este contato, serão reatribuídos automaticamente a um administrador realizando a exclusão: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Reatribua os dados manualmente para escolher outro usuário de destino para a reatribuição.",
+   "s": "{{warningMessageMyDocuments}} Todos os arquivos compartilhados, assim como as salas criadas por este contato, serão reatribuídos automaticamente ao administrador que está realizando a exclusão: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Reatribua os dados manualmente para escolher outro usuário de destino para a reatribuição."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, but the text speaks about deleting it.",
+   "was": "Sendo proprietário deste espaço de trabalho, você deve transferir a propriedade para outro usuário antes de excluir sua conta. Escolha um novo proprietário para continuar.",
+   "s": "Como proprietário deste espaço de trabalho, você deve transferir a propriedade para outro usuário antes de desativar sua conta. Escolha um novo proprietário para continuar."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The instructions are for disabling the account, but the text says deleting the profile.",
+   "was": "Enviar as instruções de exclusão de perfil para o endereço de e-mail",
+   "s": "Enviar as instruções para desativar a conta para o endereço de e-mail"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "It mentions API keys that the English no longer has and loses the editing engine, the own infrastructure and scaling the service.",
+   "was": "Incorpore os editores do {{productName}} — documentos, planilhas, apresentações, formulários e PDFs — à sua própria plataforma. Crie instâncias na nuvem com suas chaves de API e permita que os usuários coeditem em tempo real com uma assinatura flexível.",
+   "s": "Incorpore o {{productName}} — um mecanismo de edição on-line para documentos, planilhas, apresentações, formulários e PDFs — à sua própria infraestrutura. Crie instâncias na nuvem, ative a coedição em tempo real para seus usuários e dimensione seu serviço com uma assinatura flexível."
+  },
+  {
+   "id": "DocsConnect:ReducedUsers",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The row shows how many users are removed from the plan; 'usuários reduzidos' says that the users themselves were made smaller.",
+   "was": "Usuários reduzidos",
+   "s": "Redução de usuários"
+  }
+ ]
+}

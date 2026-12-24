@@ -1,0 +1,688 @@
+{
+ "lang": "en",
+ "unit": "u03",
+ "at": "2026-12-24T13:08:32.802Z",
+ "hashes": "836a3b10138706ac3f2a9162a0631d27fcf00fc13e67e4b2dcaf41545583dad30903b38abde75759dcce16fa8b9cefb585dceb480ee7c1bdab3936922395d602f3f8e4ba5f6eed7a24fa4cb3affce9aa05367402b9f7d3e93db26cb5f08e9005209643ff76686480dd311851711062e855ad4006c8539e656d0901c9d35be95fb51479cd5c4b6a06d26397ec241cd09868650c4bc61b0ee59425c8b55719de48d8f94943c5ebd3e00738df6cf533c1247b530752a421c42fb3c1e3d660557d1982f8924ee912bc6a11fd95187ca1c578525009a60ad58c0c90a92770c5d53ec1e0169a5e1a8890af3c76b8d8950017eab70f1f319045bfa559d11413148a2a68f0119ff1f66a244aa99f0e9487a95e81112b15e429435cfc811bc1b6332383909eabc661f973f6cfe3096a61433b851cf5c361409d7bdc6b015e6e04fffc58a2cd213dcc634c0ee60dd87bcadbed9c740c24f660db73f30d43d3477f0e252039087eb83722f4bd4d0cef256aef43e53b63be045e7c9bed0aa5257f40e49ac5a7d15dea4676fad870f9c447138848ae5eae5e6806e80faa3f94eae7d51af4492715c52a207b30fa25b616d25ca47e18650f316bbc4cef5965a68b2943ed3727d4f17e7cb0695c485ef8faa14bbc88bccc7048d4e2cc730d2e0d2ea80215c0a09d5aa994cb4422207214d4a09dd884f51cdf0a819d127b6c17feb27b43aaa4f055edb1db245068d773d1f80c46c2589cf693a8b5b03694d0343a4a63dc89a56bf9056f37c366ce2f9f4caa3476ad4d69614a9a129825337e5d02c6cf08221c51e1aad2dea2421e1f6d822d999bcb5b33e738481f9591c078501b9375646d55f8690aaa7d9a46b9e24ea9da3d2f421cfb5aa5adf4c338c0d3ed1ca5ad47734e88ad65c94aff5cf0f8e404bc576cd58a2acee5a3e52bbbe5752fec9a4cd146f2605536be3ca0c2e74e9180e47a32466bf37166545e2ab15ecc99c41602ad5d314a73279d99e4ed1786eb6266fd2439bbfcb3891215a388c2340be399dee94cc9c2e95606a9cd9f5be6a760d593db1713d56b15959932b74f0fd6af07296878263d57f53b2a72d38b7a9c825580d22f62a6c121b9d8f0ff6c4bd1387bbfac86d5d6541efac97faa31161eb2031616e2b6d30feeffce74b6849aaf02c0e07fa80723359790b3ab0aae38cbf33546fecc553010e4d89361a7b067401a778f00c4ff7aaa01e4f45cd50e7532b9cd6f6db59a183e68bb3a2d7c804e9c2531b69668aa0e6a93f32d05ba57c7b329cbbf27e7c6411a765b79f15261cc2eca588e4a2e8ea75aa75a90442cafa5a097c48d1ff785f0ba9ab109a0d54be3d88ede44edd03620315636b81e2949a844769c949c3ac0069ed9122506362ccb20a6385978eb197dce6a41ef5aeecb974e08753da16991f61e4c7bfd0219f2d962252aa6d44dae64fd87afb3259c916b18361721842fec79e5c271a7c822d398a9a39038648199c48b3837b0832ea87bac208ac4329cb529c5e44196b8c448711db6ace5b89cdcb006b6ee9ee52b3fbeeeece5c78ee49614d12cf1017821ebd6feb0d0d4c0d08765b3f815d25bdb37dcbb092005353883a901517cbb1b458b6ae3972f329d822d2d5177c826799da01024397da028619e93a170485b7bbada5be404f6b18db874a91fd457fc906b4630c10320980b08236dbdd831f6f578ab386070db4b7aa8660e7b32b91b7cafea2d8bceb672cc3b740142238435b55d5eda6746c6830e84d24d197887fdef6816aa5af66e6191f929b5f4fc07fac9f1954daa9a46241ed51b01f7fde2a1987c5eed9508bb0f268266a524ad84c33947c04c5f7302e0c57b7d676a4c9bec7f70594fb75ee554b60d2560d7f4daf45c2d95f5fa72ac811856b104cd0d48371af4e687018bd1f584c61b2600671917ed361fb09238d21c22f97bdb92fd0e572f7bbefb9a86b5d12c54d4c5e9a21d4420ed43c497597ee520384931c4791011d296f2e944304e5c2e9a3cb160b4b2af5d3245f888473ad7c0ae740983bec8bbc0248ed213e3d236060d5e4b986003a0eda83de931b275f9ef4465a351b61e9c7c225ced277d7c0cfb29b26e46362fd40edc855110ffc06793c697ae2211806d5252648346efe029b23c951192b57b554a38264e837316b1302ac511f5c1d523544b687b589defe3bf62b6c631f9c1070b3c9874efa37738c1cb6a6da5ef8ee0ee69d5d46742ceeea39861b8544ebb132756e4a68feb28f5245e18acd2ab0266884c3b3dee1b04dae481b0b6fe9563dbe8b739060e98dda5708d3e34b6c944ab0234b6b7cc022c5c88bccdd865ca6b6a0bcdb0908c3157e5a9bb5c188c97e867d1a5067160a1685bd3bc94868a30c67c086122453eaf2fa5f146f8fe41c8520332c5019f167667162ded7b72660e7cba457193ce35f45a6a5c4e65c92a7461f3899982b68cbb0ebd9f17df40f64262140b74437731fc473b13bffdcc74e753f8bf88fd61b9e9a0781f5410177e3e3ff03851626083322faa41a75f8016a2f5aacb71fe49383aa2d7bf416f43a1baa828933d8f1126088c882dcb98351a9dbb0189195983c7dee594c108ff0c47f437f57fb01b4190fe5db61876495fe623d3cd142a306ef4767b4e5841516c72d33f0e9b36a081410327b9cd5a0643a2a65cf3034740035875088c8c75f861ab0bcdd1394655000415685f6085802f44b5cb3cf8b064cdea4fb644d5c3c6",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "\"Or invite new users...\" is a sentence fragment split off from the first sentence.",
+   "was": "Add existing workspace contacts. Or invite new users personally via email. New users will be added to your Guests list.",
+   "s": "Add existing workspace contacts or invite new users personally via email. New users will be added to your Guests list."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Self-authorization in the agent\" is a calque that does not tell the user the link lets people join as guests.",
+   "was": "Create a universal link for self-authorization in the agent as a guest.",
+   "s": "Create a universal link that lets people join the agent as guests."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Link for members for self-authorization in the agent\" is an unnatural calque with a doubled \"for\".",
+   "was": "Create a universal link for members for self-authorization in the agent.",
+   "s": "Create a universal link that lets members join the agent."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Self-authorization in the space\" is a calque that does not tell the user the link lets people join as guests.",
+   "was": "Create a universal link for self-authorization in the space as a guest.",
+   "s": "Create a universal link that lets people join the space as guests."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Self-authorization in the room\" is a calque that does not tell the user the link lets people join as guests.",
+   "was": "Create a universal link for self-authorization in the room as a guest.",
+   "s": "Create a universal link that lets people join the room as guests."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Link for members for self-authorization in the room\" is an unnatural calque with a doubled \"for\".",
+   "was": "Create a universal link for members for self-authorization in the room.",
+   "s": "Create a universal link that lets members join the room."
+  },
+  {
+   "id": "Common:ItemsSuccessfullyUploaded",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uploaded files are called \"elements\", while the interface otherwise calls them \"items\" (the key and comment also say items).",
+   "was": "Uploaded elements: {{count}}",
+   "s": "Uploaded items: {{count}}"
+  },
+  {
+   "id": "Common:KnowledgeBaseDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Comma splice joins two independent clauses in the last sentence.",
+   "was": "Give AI agents access to a knowledge base. Your documents are indexed using the text-embedding-3-small model, so agents can search and answer questions based on your data. This feature is built for finding relevant information, it doesn't generate summaries or perform broader analysis.",
+   "s": "Give AI agents access to a knowledge base. Your documents are indexed using the text-embedding-3-small model, so agents can search and answer questions based on your data. This feature is built for finding relevant information; it doesn't generate summaries or perform broader analysis."
+  },
+  {
+   "id": "Common:KnowledgeUnavailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Knowledge Base\" is capitalized unlike \"Knowledge base\" in all sibling strings.",
+   "was": "Knowledge Base unavailable",
+   "s": "Knowledge base unavailable"
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Knowledge base\" is capitalized mid-sentence, unlike the other sentences that mention the knowledge base.",
+   "was": "The Knowledge base is currently disabled. To activate semantic search and document processing for your AI agents, please configure the embeddings provider in the workspace settings.",
+   "s": "The knowledge base is currently disabled. To activate semantic search and document processing for your AI agents, please configure the embeddings provider in the workspace settings."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Knowledge base\" is capitalized mid-sentence, unlike the other sentences that mention the knowledge base.",
+   "was": "The Knowledge base is currently disabled. To activate semantic search and document processing for AI agents, please contact the Full admin to configure the embeddings provider.",
+   "s": "The knowledge base is currently disabled. To activate semantic search and document processing for AI agents, please contact the Full admin to configure the embeddings provider."
+  },
+  {
+   "id": "Common:LeaveTheFormSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item has an article while the siblings \"Leave agent\", \"Leave knowledge base\" and \"Leave skill set\" do not.",
+   "was": "Leave the space",
+   "s": "Leave space"
+  },
+  {
+   "id": "Common:LeaveTheRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item has an article while the siblings \"Leave agent\", \"Leave knowledge base\" and \"Leave skill set\" do not.",
+   "was": "Leave the room",
+   "s": "Leave room"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The text quotes a \"Use Template\" button, but the button (Common:UseTemplate) is labeled \"Use this template\".",
+   "was": "Click \"Use Template\" to add a copy to My Forms. From there you can edit the form fields, set up the filling flow, and share it with recipients. Once filled, the results are collected automatically.",
+   "s": "Click \"Use this template\" to add a copy to My Forms. From there you can edit the form fields, set up the filling flow, and share it with recipients. Once filled, the results are collected automatically."
+  },
+  {
+   "id": "Common:LicenseExpiredRestriction",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After \"cannot\" the two forbidden actions must be joined with \"or\", not \"and\".",
+   "was": "Cannot add new users and create new rooms. License has expired.",
+   "s": "Cannot add new users or create new rooms. License has expired."
+  },
+  {
+   "id": "Common:LimitTimeBlockPublicRoomDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article in \"with time limit\".",
+   "was": "In a Public room, the main link is valid for an unlimited time period. You can create additional links with time limit.",
+   "s": "In a Public room, the main link is valid for an unlimited time period. You can create additional links with a time limit."
+  },
+  {
+   "id": "Common:LinkBlockedByAdminWarning",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before \"admin\".",
+   "was": "This link is blocked by admin and won't work for external users",
+   "s": "This link is blocked by an admin and won't work for external users"
+  },
+  {
+   "id": "Common:LinkCopySuccessWithCustomFilter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Is successfully copied\" is the wrong tense for a completed action; sibling strings use \"has been copied\".",
+   "was": "The link to the file with the enabled <strong>Custom filter</strong> is successfully copied to the clipboard.",
+   "s": "The link to the file with the enabled <strong>Custom filter</strong> has been successfully copied to the clipboard."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "getDate() returns a duration that already includes the suffix (\"in 5 days\"), so the tooltip reads \"will expire in in 5 days\"; the sibling LinkExpireAfter has no \"in\".",
+   "was": "The file shared by link will expire in <1>{{date}}</1>",
+   "s": "The file shared by link will expire <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkSettingsLimitExceeded",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "The limit is reached, not exceeded: registration closes as soon as it is reached, as LinkSettingsLimitDescription says.",
+   "was": "Registration via the link is no longer available since the limit has been exceeded.",
+   "s": "Registration via the link is no longer available since the limit has been reached."
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToast",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "The limit is reached, not exceeded: registration closes as soon as it is reached, as LinkSettingsLimitDescription says.",
+   "was": "Registration via the link is no longer available since the limit has been exceeded.",
+   "s": "Registration via the link is no longer available since the limit has been reached."
+  },
+  {
+   "id": "Common:ListAccounts",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "As a panel title \"List accounts\" reads as a command; a noun phrase is needed, like the sibling \"Room list\".",
+   "was": "List accounts",
+   "s": "Account list"
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "As a dialog title \"List contacts\" reads as a command; a noun phrase is needed, like the sibling \"Room list\".",
+   "was": "List contacts",
+   "s": "Contact list"
+  },
+  {
+   "id": "Common:LoadingIsComplete",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: \"complete 100%\" is not English.",
+   "was": "Loading is complete 100%",
+   "s": "Loading is 100% complete"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Editors header\" lacks the possessive; an attributive noun should be singular.",
+   "was": "Logo for the editors header",
+   "s": "Logo for the editor header"
+  },
+  {
+   "id": "Common:ManageGroupRooms",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article or plural in \"Manage group of rooms\".",
+   "was": "Manage group of rooms",
+   "s": "Manage room groups"
+  },
+  {
+   "id": "Common:ManageGroupSpaces",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article or plural in \"Manage group of spaces\".",
+   "was": "Manage group of spaces",
+   "s": "Manage space groups"
+  },
+  {
+   "id": "Common:MaxLengthExceeded",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "\"A user name or another local part\" is wrong wording: the user name is itself the local part of the email address.",
+   "was": "The maximum length of a user name or another local part is 64 characters.",
+   "s": "The maximum length of the user name (local part) of an email address is 64 characters."
+  },
+  {
+   "id": "Common:MigrateAutoRenewsBalanceFirst",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is capitalized mid-sentence, while the same dialog and all other strings use \"wallet\".",
+   "was": "Then {{price}}/mo auto-renews using your Wallet balance first. If the balance is insufficient, the remaining amount will be charged to your default payment method.",
+   "s": "Then {{price}}/mo auto-renews using your wallet balance first. If the balance is insufficient, the remaining amount will be charged to your default payment method."
+  },
+  {
+   "id": "Common:MigrateAutoRenewsBalanceFirstYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is capitalized mid-sentence, while the same dialog and all other strings use \"wallet\".",
+   "was": "Then {{price}}/year auto-renews using your Wallet balance first. If the balance is insufficient, the remaining amount will be charged to your default payment method.",
+   "s": "Then {{price}}/year auto-renews using your wallet balance first. If the balance is insufficient, the remaining amount will be charged to your default payment method."
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Tariff charges\" is not American English for subscription billing, and the same dialog says \"New plan\".",
+   "was": "Tariff charges are moving from Stripe to your wallet.",
+   "s": "Plan charges are moving from Stripe to your wallet."
+  },
+  {
+   "id": "Common:MigrateCurrentTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog calls the same thing \"tariff\" here and \"plan\" in \"New plan starts\".",
+   "was": "Current tariff",
+   "s": "Current plan"
+  },
+  {
+   "id": "Common:MobileEditPdfNotAvailableInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Superfluous article in \"the desktop mode\".",
+   "was": "Unsupported action. Please switch to the desktop mode to be able to edit PDFs or create PDF forms.",
+   "s": "Unsupported action. Please switch to desktop mode to be able to edit PDFs or create PDF forms."
+  },
+  {
+   "id": "Common:MobileStartFillingPdfNotAvailableInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Superfluous article in \"the desktop mode\".",
+   "was": "Unsupported action. Please switch to the desktop mode to fill out PDF forms.",
+   "s": "Unsupported action. Please switch to desktop mode to fill out PDF forms."
+  },
+  {
+   "id": "Common:MonthSpend",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Month spend\" is not idiomatic; the adjective is needed, as in the sibling \"Monthly charge\".",
+   "was": "Month spend",
+   "s": "Monthly spend"
+  },
+  {
+   "id": "Common:MonthUsage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Month usage\" is not idiomatic; the adjective is needed, as in the sibling \"Monthly charge\".",
+   "was": "Month usage",
+   "s": "Monthly usage"
+  },
+  {
+   "id": "Common:MoveItems",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Files and folders are called \"elements\", while the interface otherwise calls them \"items\".",
+   "was": "<2>{{qty}} elements</2> successfully moved to <1>{{folderName}}</1>",
+   "s": "<2>{{qty}} items</2> successfully moved to <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:MultiplyOverwrite",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Comma splice, and \"with the version update\" is an awkward calque.",
+   "was": "Several folders will be merged into one, files will be overwritten with the version update",
+   "s": "Several folders will be merged into one, and files with the same names will be overwritten with a version update"
+  },
+  {
+   "id": "Common:NeedMoreGoToAddons",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Superfluous article before the page name \"Add-ons\".",
+   "was": "Need more? Go to the <1>Add-ons</1>",
+   "s": "Need more? Go to <1>Add-ons</1>"
+  },
+  {
+   "id": "Common:NewVersionAvailable",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb \"is\" is missing.",
+   "was": "A new version of the website available",
+   "s": "A new version of the website is available"
+  },
+  {
+   "id": "Common:NoFindingsFound",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "\"Findings\" means conclusions of research, not search results; the title is shown when a filter returns nothing.",
+   "was": "No findings",
+   "s": "No results found"
+  },
+  {
+   "id": "Common:NoFindingsFound2",
+   "type": "source_error",
+   "sev": "major",
+   "d": "\"No findings found\" is a tautology and \"findings\" is the wrong word for search results.",
+   "was": "No findings found",
+   "s": "No results found"
+  },
+  {
+   "id": "Common:OAuthOpenidName",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The protocol name is written as one word, OpenID.",
+   "was": "Open ID",
+   "s": "OpenID"
+  },
+  {
+   "id": "Common:OrderSummary",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title Case, while other headings of the billing section use sentence case (\"Payment method\", \"Plan upgrade\").",
+   "was": "Order Summary",
+   "s": "Order summary"
+  },
+  {
+   "id": "Common:PaidPlanDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing articles before the plan name and \"subscription\".",
+   "was": "You are using {{planName}} plan. Subscription will be automatically renewed on {{finalDate}}",
+   "s": "You are using the {{planName}} plan. Your subscription will be automatically renewed on {{finalDate}}"
+  },
+  {
+   "id": "Common:PassphraseMustBeDifferent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Different from current\" lacks an article and a noun.",
+   "was": "New passphrase must be different from current",
+   "s": "New passphrase must be different from the current one"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The folder is mentioned for the first time, so \"a password-protected folder\" is needed, then \"the password for the folder\".",
+   "was": "File <1>{{fileName}}</1> is located in the password-protected folder. Please enter a password for the folder",
+   "s": "File <1>{{fileName}}</1> is located in a password-protected folder. Please enter the password for the folder"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFolder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The parent folder is mentioned for the first time, so \"a password-protected folder\" is needed, then \"the password for that folder\".",
+   "was": "Folder <1>{{folderName}}</1> is located in the password-protected folder. Please enter a password for the folder",
+   "s": "Folder <1>{{folderName}}</1> is located in a password-protected folder. Please enter the password for that folder"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The room is mentioned for the first time, so \"a password-protected room\" is needed, then \"the password for the room\".",
+   "was": "File <1>{{fileName}}</1> is located in the password-protected room. Please enter a password for the room",
+   "s": "File <1>{{fileName}}</1> is located in a password-protected room. Please enter the password for the room"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFolder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The room is mentioned for the first time, so \"a password-protected room\" is needed, then \"the password for the room\".",
+   "was": "Folder <1>{{folderName}}</1> is located in the password-protected room. Please enter a password for the room",
+   "s": "Folder <1>{{folderName}}</1> is located in a password-protected room. Please enter the password for the room"
+  },
+  {
+   "id": "Common:PayAsYouGoFromWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is capitalized mid-sentence, while other strings use \"wallet\".",
+   "was": "Pay-as-you-go, billed from your Wallet",
+   "s": "Pay-as-you-go, billed from your wallet"
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Payment delay is activated\" is a calque; the interface calls this state \"grace period\".",
+   "was": "Payment delay is activated",
+   "s": "Grace period is active"
+  },
+  {
+   "id": "Common:PlanPaymentOverdue",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The list is not parallel: \"add new users, create new rooms, encrypted rooms or AI agents\" mixes verbs and nouns.",
+   "was": "Cannot add new users, create new rooms, encrypted rooms or AI agents. {{planName}} plan payment overdue.",
+   "s": "Cannot add new users or create new rooms, encrypted rooms or AI agents. {{planName}} plan payment overdue."
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "source_error",
+   "sev": "major",
+   "d": "\"New tariff's limitation is X of storage\" and \"your current used storage\" are ungrammatical calques, and the dialog is about a plan.",
+   "was": "New tariff's limitation is <1>{{storageValue}}</1> of storage, and your current used storage is <1>{{currentStorageValue}}</1>.",
+   "s": "The new plan's storage limit is <1>{{storageValue}}</1>, and you are currently using <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before \"current number\", and \"such users\" is awkward.",
+   "was": "You wish to downgrade the team to <1>{{usersCount}}</1> admins, and current number of such users in the workspace is <1>{{currentUsersCount}}</1>.",
+   "s": "You wish to downgrade the team to <1>{{usersCount}}</1> admins, and the current number of admins in the workspace is <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:PortalLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface calls the portal \"workspace\" almost everywhere.",
+   "was": "Portal limit",
+   "s": "Workspace limit"
+  },
+  {
+   "id": "Common:PortalRestoring",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: \"Workspace restoring\" says that the workspace restores something.",
+   "was": "Workspace restoring",
+   "s": "Restoring workspace"
+  },
+  {
+   "id": "Common:PortalRestriction",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Turn off a VPN if it's enabled\" and \"allowed IP addresses to access\" are awkward, and the interface says \"sign in\", not \"log in\".",
+   "was": "Your IP address is not included in the list of allowed IP addresses to access this workspace. Turn off a VPN if it's enabled and reload the page, or use another IP address to log in.",
+   "s": "Your IP address is not in the list of IP addresses allowed to access this workspace. Turn off your VPN if it's enabled and reload the page, or use another IP address to sign in."
+  },
+  {
+   "id": "Common:PreparationPortalDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Restoring process\" is not idiomatic; RestoreBackupWarningText says \"restore process\".",
+   "was": "Once the restoring process is over, you'll be automatically redirected to the workspace.",
+   "s": "Once the restore process is over, you'll be automatically redirected to the workspace."
+  },
+  {
+   "id": "Common:PreparationPortalTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Workspace restoring\" is not a correct noun phrase.",
+   "was": "Workspace restoring is underway",
+   "s": "Workspace restoration is underway"
+  },
+  {
+   "id": "Common:PriceDetails",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title Case, while other billing headings use sentence case.",
+   "was": "Price Details",
+   "s": "Price details"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyUploadDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Upload any type files\" is ungrammatical.",
+   "was": "Upload any type files from your personal device",
+   "s": "Upload files of any type from your personal device"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyUploadTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Device\" is capitalized mid-phrase without a reason.",
+   "was": "Upload from your Device",
+   "s": "Upload from your device"
+  },
+  {
+   "id": "Common:PrivateRoomsBackupWarningTitle",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "The title contradicts the text under it, which says that only the keys are left out and that the restored workspace does contain the rooms.",
+   "was": "Encrypted rooms are not backed up",
+   "s": "Encrypted room files cannot be opened after a restore"
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface calls the portal \"workspace\" almost everywhere.",
+   "was": "A promo code can be redeemed once the portal has a saved card. Nothing is charged: the card is only saved to your account.",
+   "s": "A promo code can be redeemed once the workspace has a saved card. Nothing is charged: the card is only saved to your account."
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "source_error",
+   "sev": "major",
+   "d": "\"Please authorize\" is a false friend: the verb needs an object, and the user is asked to sign in.",
+   "was": "This room is opened in the <1>{{roomMode}}</1> mode. If you have an account in this workspace, please authorize.",
+   "s": "This room is opened in the <1>{{roomMode}}</1> mode. If you have an account in this workspace, please sign in."
+  },
+  {
+   "id": "Common:PublicRoomCreationDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is written \"Public room\" in the sibling strings of this file.",
+   "was": "Public Rooms cannot be created because external sharing is disabled.",
+   "s": "Public rooms cannot be created because external sharing is disabled."
+  },
+  {
+   "id": "Common:RepeatInvitation",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Repeat invitation\" is a calque; the button resends the invitation.",
+   "was": "Repeat invitation",
+   "s": "Resend invitation"
+  },
+  {
+   "id": "Common:RestoreRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The dialog is about the specific selected room, so the indefinite article is wrong.",
+   "was": "Are you sure you want to restore a room?",
+   "s": "Are you sure you want to restore this room?"
+  },
+  {
+   "id": "Common:RestoreRooms",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The dialog is about the specific selected rooms, so a determiner is needed.",
+   "was": "Are you sure you want to restore rooms?",
+   "s": "Are you sure you want to restore these rooms?"
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The section is called \"Result storage\" here, but its tab (Common:ResultStorage) is labeled \"Chat outputs\".",
+   "was": "Content creators can use the chat and work with files in Result storage.\nThey can upload files to the knowledge base but can’t manage users or access agent settings.",
+   "s": "Content creators can use the chat and work with files in Chat outputs.\nThey can upload files to the knowledge base but can’t manage users or access agent settings."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The section is called \"Result storage\" here, but its tab (Common:ResultStorage) is labeled \"Chat outputs\".",
+   "was": "Agent managers can manage the assigned AI agent, invite new users, and assign roles below their level.\nThey can use the chat, upload knowledge files, work with Result storage, and manage chat settings.",
+   "s": "Agent managers can manage the assigned AI agent, invite new users, and assign roles below their level.\nThey can use the chat, upload knowledge files, work with Chat outputs, and manage chat settings."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The section is called \"Result storage\" here, but its tab (Common:ResultStorage) is labeled \"Chat outputs\".",
+   "was": "Viewers can only view files in Result storage with outputs generated by others.\nThey do not have access to the chat or the knowledge base.",
+   "s": "Viewers can only view files generated by others in Chat outputs.\nThey do not have access to the chat or the knowledge base."
+  },
+  {
+   "id": "Common:RoleContentCreatorDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Superfluous comma before \"or\" splits a two-part predicate.",
+   "was": "Content creators can create and edit files in the room, but can't manage users, or access settings.",
+   "s": "Content creators can create and edit files in the room, but can't manage users or access settings."
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The system folder is named \"In process\", not \"In Process\".",
+   "was": "Form fillers can fill out forms and view only their completed/started forms within the Complete and In Process folders.",
+   "s": "Form fillers can fill out forms and view only their completed/started forms within the Complete and In process folders."
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The system folder is named \"In process\", not \"In Process\".",
+   "was": "Users can upload forms to the space and have full access to the Complete and In Process folders.",
+   "s": "Users can upload forms to the space and have full access to the Complete and In process folders."
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The system folder is named \"In process\", not \"In Process\".",
+   "was": "Room admins can create and manage rooms, invite new users and assign roles of room admin or lower. Room admins can upload forms to the space and have full access to the Complete and In Process folders.",
+   "s": "Room admins can create and manage rooms, invite new users and assign roles of room admin or lower. Room admins can upload forms to the space and have full access to the Complete and In process folders."
+  },
+  {
+   "id": "Common:RoomExternalLinkRevoked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"New Link\" is capitalized while \"Previous link\" in the same string is not.",
+   "was": "Previous link <1>«{{linkTitle}}»</1> revoked <br/> New Link <1>«{{linkTitle}}»</1> created",
+   "s": "Previous link <1>«{{linkTitle}}»</1> revoked <br/> New link <1>«{{linkTitle}}»</1> created"
+  },
+  {
+   "id": "Common:RoomFormBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is named \"Form filler\", and \"will have Form Filler permission\" lacks an article.",
+   "was": "This space is available to anyone with the link. External users will have Form Filler permission for all the forms.",
+   "s": "This space is available to anyone with the link. External users will have the Form filler role for all the forms."
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Articles are missing, and \"Set lifetime\" reads as a command instead of a history entry.",
+   "was": "Set lifetime of <1>{{data}}</1> for all files in room",
+   "s": "Lifetime of <1>{{data}}</1> set for all files in the room"
+  },
+  {
+   "id": "Common:RoomName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title Case, while the sibling labels \"Agent name\" and \"Link name\" use sentence case.",
+   "was": "Room Name",
+   "s": "Room name"
+  },
+  {
+   "id": "Common:RoomShareLinkRestrictionActivated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The phrase is a word-for-word calque and does not read as English.",
+   "was": "File content copy, file downloading and printing restriction activated.",
+   "s": "Copying file content, downloading and printing files are restricted."
+  },
+  {
+   "id": "Common:RoomsQuotaAlmostExhausted",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"The quota of rooms is almost exhausted\" is a calque; the rest of the interface speaks of reaching the room limit.",
+   "was": "The quota of rooms is almost exhausted.",
+   "s": "The room limit is almost reached."
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "style",
+   "sev": "major",
+   "d": "\"Eliminate the mismatch in the conflicting parameter\" is an unclear calque that does not tell the user what to do.",
+   "was": "Please eliminate the mismatch in the conflicting parameter to proceed or keep your active pricing plan.",
+   "s": "To proceed, please resolve the conflict with the new plan's limits, or keep your current pricing plan."
+  },
+  {
+   "id": "Common:SearchEmptyRoomsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article in \"clear filter\".",
+   "was": "No rooms match this filter. Try a different one or clear filter to view all rooms.",
+   "s": "No rooms match this filter. Try a different one or clear the filter to view all rooms."
+  }
+ ]
+}

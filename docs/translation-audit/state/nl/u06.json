@@ -1,0 +1,1560 @@
+{
+ "lang": "nl",
+ "unit": "u06",
+ "at": "2026-12-24T14:46:58.682Z",
+ "hashes": "ef09ddba2a4eaa7d02c1f59340d3e115fde14b3ea8c920d79dde7bf8696e6e27cc0132da0b41950895b4582305e496103632d9479de060c0b5894449585e141035cdf761520373f6aa66e76a5574fe97bb3778a65201dc50a30c27bd3e34d4694cf43261997c66b11dd2cf1794b5902da35e4c5fd58374b7a439c377442ee71917461ecff73e926df08f8f4275946c54428cf408a5afcadd844231ab40af0e7e6704203847b5324dae54914f92aa1698e539099384da2f37589434225f3f4044fd70d9ff29bfc88008f9b699402a9549ffc4a4e87319143d34d7038a1706d3e5b47a55a408c7689765c59928a2cd8877c577b6cd28c9c95b5d1c65e3b9ca5a59fa33d36b5ec3601e73e5c973b468e72ed4b00ae2b17eeadd246322c6bd07b5af0aaab85359da5dadebb94c5212570a319478172b0eced2e8741f450a0f0598c7a84e5244b254a6419a147ca27e3c52c80bf0b75276d67d49a6354169b6c7cad51a7ed50105e944b2999fcea5a7b6066e91bc68f307d41be87b03fc14fcf7c89213a6ceb4132759acb77c4df53dae7fbcd469c60ea4b0784cbe838d9e279582d94c28a5fa7c6ed3ede3330a9db6b55829d2ad7268955551723f469eb6ee4f376e8cf67123eb48bd4b64d1241ef0528714e1608b607b7748e38619b150a2bf193f52d1ed510a5aa9d9fea5ff32fd212a70055563d84eec2d0b0f2fcd23db1cbb3fe6a2220111f7f3921451f3c97f3c7ed10f0a52c9903cb10389fe2769137f8c5e8d1633f69f49245ea55d6b76dd39c933f409783df44efbd9c3b1bc1833b660728f3532f304aeaa98821d437d2a25250698039112b07384fcbfa45be97f811d4b4d10680797bedbe62a907954f819ea391c3c78559c9b4b17d6d3960069c97c27c5d2b6fde0690fa763ec68c63519927846ba0e0361112122db03e98d68fedc6f2121ee6a5005fa816150a0ab91a32f724f0bba682fecbe121718392eab9c055770364037feb23abd9be918971b71c37f6427ce61d13b6d56d3b5ba68c9c08aa378e17c30ea653b32e2fd14210cab37331c4c2aa5cfe765e04689e3685ea12368a4a4e572d22ed7a42aec5afcabd19c5bb3f802bf652d4e0dd39a8018b913ab4744a1eef30b6e00606759158c9a466efcd3f25a32d73c8dc063ad15b58d082639a37c03a0f206eaa64ef84c88736f0d0dd8e1d38cc47c44cbce488ce95fa53255c6f979d75c4115d208d2bcae63d84afc600868ec801c2e92b209ab0149c0ccf6dce7ad1125662bfa143636af55e0bf9f3ee285cfcb47d4bb15c616c03f373dbafdf0322fc3f231d030208d5cf0823126cec84256ac06b45d5fcf336c55742a9b0729ccd9c1d554b0a30da971b945a8a6badbde476edb0e02b26750fd9998d2274ab6c991da05283c3591c6178eb7f6a8befde064d3c5ea7cd47fb98c751feafbfc540b3db81829455dae73835a43ab6f1a58520ec11a593b8a553409fa8f337d0689ac006e3f34ffb2a3135947e1b0bacffb80b4ea958f9c92abbe44cf739ebcb6bccbd36e25c174ce2c8d2f33de5227e0b15afdde040f25fbbc329efeedd698c0503e7ffd2f5430cd85fbb108fb9ad82ff3ce9189c3d08d65007f3ae163f117c0226eeab08461c978829147034699f1881a0f717c1438634ac71bd424bab94319e7a5365ad85ab27ea5086c0ca1edf4687ddc41eaf43564320185096b79610ba09957460850c3d1030eaeabf7cc88359948ab26c6ad0695922a150530e838c44299833247977a777fd5febf0c499641c3d91f8ee7f5e6890dd79ba98965961502ce0108cbcab0a95a6b0429876e08424e9c492fa37bf9c8a869361f6397c97bbab2be2e32586b3b3369a0fea28fc73d063deb4886874f1cd45d1c97e3c3e5a3e48ad6e045ec47f1c266188d0ca2e028c77de1246f13165ef023d0e42dbbb2ed8ab716bd6113af064a043c12973a2aec4bbcdb27078bdb694c74227965abda3308ef4bbb7f38849cbbb077c6674299d1618ca3509d81aefdd3747cba6879f56095d76d94ef8ea6dc70784296f8cb9f663b61bb1da904d4e0ae4436f36f55d9fb5574dfac94def72b9cd4d16ba766d13008a9948f4a227634e87c90f500197a74ffff24311539c20dddb5c228de0c68977c5a2bd30008b0033c18b68a2647f981b67adc50b11be186d6173f52584708f3c8cf796d0d4e701a17420b44ecb6f6b2d40dc457645049a0f918995e407795546c63f61359fc3e1f623c4887be0c536fa5ff3d7fd4606c224e7d067d46001529ae14f1098cd896beac89ad3e814a4e7cfc4a19167631a3c64b93e6c423d43e97a78bc616d56c59578253a14fe224703329f13af2ef95672767805e0b24c5a2e61a1cea052ca6de995bfe791f161f3875ab140934f295319b20dc1c7b6fa5d059cd126f7718fde39d6554bc569d0998a39e365ba2819129c8741948f92810a0d83fa06f42ec7ecd333ece1589bba2bc23b9e423fcb71116142f258ec5f7ef17980d76f3bdb359a8bd4143ec7520fdd04bb6ed1294f61428be4ca59ed5dc84135c788bef46",
+ "findings": [
+  {
+   "id": "Notifications:DailyFeed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English noun stacking; Dutch needs 'feed van ...' here.",
+   "was": "Dagelijkse {{organizationName}} {{productName}} feed",
+   "s": "Dagelijkse feed van {{organizationName}} {{productName}}"
+  },
+  {
+   "id": "Notifications:UsefulTips",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English noun stacking; Dutch needs a preposition.",
+   "was": "Handige {{organizationName}} {{productName}} tips",
+   "s": "Handige tips voor {{organizationName}} {{productName}}"
+  },
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Note' is left in English and 'client authenticatie' is written apart while the same text also has 'cliëntauthenticatie'.",
+   "was": "PKCE is geen vorm van cliëntauthenticatie en PKCE vervangt geen client secret of een ander type cliëntauthenticatie. PKCE wordt aanbevolen, zelfs als een client een client secret of een andere vorm van client authenticatie zoals private_key_jwt gebruikt.<br/> <strong>Note</strong>: Omdat PKCE geen vervanging is voor client authenticatie, staat het niet toe om een public client als vertrouwelijk te behandelen.",
+   "s": "PKCE is geen vorm van clientauthenticatie en PKCE vervangt geen client secret of een ander type clientauthenticatie. PKCE wordt aanbevolen, zelfs als een client een client secret of een andere vorm van clientauthenticatie zoals private_key_jwt gebruikt.<br/> <strong>Opmerking</strong>: Omdat PKCE geen vervanging is voor clientauthenticatie, staat het niet toe om een public client als vertrouwelijk te behandelen."
+  },
+  {
+   "id": "OAuth:AllowedOrigins",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The field takes several origins, but the translation is singular.",
+   "was": "Toegestane oorsprong",
+   "s": "Toegestane oorsprongen"
+  },
+  {
+   "id": "OAuth:AllowedOriginsHelpButton",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Compound with an abbreviation needs a hyphen.",
+   "was": "URL's die hier worden toegevoegd, worden gebruikt om de beveiliging van OAuth doorverwijzingen te verbeteren.",
+   "s": "URL's die hier worden toegevoegd, worden gebruikt om de beveiliging van OAuth-doorverwijzingen te verbeteren."
+  },
+  {
+   "id": "OAuth:AppIcon",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch compounds are not written as two words.",
+   "was": "App icoon",
+   "s": "App-icoon"
+  },
+  {
+   "id": "OAuth:AppName",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch compounds are not written as two words.",
+   "was": "App naam",
+   "s": "App-naam"
+  },
+  {
+   "id": "OAuth:AuthButton",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch compounds are not written as two words.",
+   "was": "Auth knop",
+   "s": "Auth-knop"
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Labels a field that shows the authorization link, but the translation reads as the action 'authorize the link'.",
+   "was": "Link autoriseren",
+   "s": "Autorisatielink"
+  },
+  {
+   "id": "OAuth:ClientCopy",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with 'ID' needs a hyphen.",
+   "was": "Client ID succesvol gekopieerd naar klembord",
+   "s": "Client-ID succesvol gekopieerd naar klembord"
+  },
+  {
+   "id": "OAuth:ClientHelpButton",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Note' and 'enterprise admin' are left in English, compounds are split, and redirect URI became URL.",
+   "was": "Inloggegevens voor het gebruik van OAuth 2.0 als uw Authenticatietype.<br/> <strong>Note:</strong> Elke enterprise admin die het client ID van de app kent, zal in staat zijn om informatie over de app op te vragen, inclusief app naam, authenticatietype, app scopes en redirect URL.",
+   "s": "Inloggegevens voor het gebruik van OAuth 2.0 als uw authenticatietype.<br/> <strong>Opmerking:</strong> Elke bedrijfsbeheerder die de client-ID van de app kent, kan informatie over de app opvragen, inclusief de app-naam, het authenticatietype, de app-scopes en de redirect-URI."
+  },
+  {
+   "id": "OAuth:DisableApplicationNote",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Note' is left in English and the sentence is a dangling subordinate clause ('That all users ...').",
+   "was": "<strong>Note:</strong> Dat alle gebruikers opnieuw het instemmingsscherm moeten invullen",
+   "s": "<strong>Opmerking:</strong> Alle gebruikers moeten het instemmingsscherm opnieuw invullen"
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Several applications are disabled, but the last sentence speaks of one.",
+   "was": "Als u deze toepassingen uitschakelt, worden alle actieve toestemmingen en autorisaties ingetrokken. Indien nodig kunt u de uitgeschakelde toepassing later weer inschakelen.",
+   "s": "Als u deze toepassingen uitschakelt, worden alle actieve toestemmingen en autorisaties ingetrokken. Indien nodig kunt u de uitgeschakelde toepassingen later weer inschakelen."
+  },
+  {
+   "id": "OAuth:GenerateTokenDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'API calls' and 'OAuth stroom' are compounds that need a hyphen, and 'stroom' is a literal rendering of 'flow'.",
+   "was": "Door een toegangstoken voor ontwikkelaars te genereren, kunt u zonder autorisatie API calls doen voor uw account. Om toegangstokens voor andere gebruikers te krijgen, past u de standaard OAuth stroom toe.",
+   "s": "Door een toegangstoken voor ontwikkelaars te genereren, kunt u zonder autorisatie API-calls doen voor uw account. Om toegangstokens voor andere gebruikers te krijgen, past u de standaard OAuth-flow toe."
+  },
+  {
+   "id": "OAuth:GenerateTokenNote",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Note' is left in English.",
+   "was": "<strong>Note:</strong> Als u een nieuw token genereert, is het vorige token niet langer geldig.",
+   "s": "<strong>Opmerking:</strong> Als u een nieuw token genereert, is het vorige token niet langer geldig."
+  },
+  {
+   "id": "OAuth:GenerateTokenScope",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'gescoped apps' is neither inflected nor Dutch.",
+   "was": "Voor gescoped apps heeft het token dezelfde scope als de app.",
+   "s": "Voor apps met een scope krijgt het token dezelfde scope als de app."
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'API calls' is a compound that needs a hyphen.",
+   "was": "Dit token kan gebruikt worden om toegang te krijgen tot uw account (<1>{{supportEmail}}</1>) via API calls. Deel dit met niemand. Zorg ervoor dat u dit token nu kopieert, want u ziet het niet meer terug.",
+   "s": "Dit token kan gebruikt worden om toegang te krijgen tot uw account (<1>{{supportEmail}}</1>) via API-calls. Deel dit met niemand. Zorg ervoor dat u dit token nu kopieert, want u ziet het niet meer terug."
+  },
+  {
+   "id": "OAuth:NoOAuthAppHeader",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen.",
+   "was": "Geen OAuth toepassingen",
+   "s": "Geen OAuth-toepassingen"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Renders an older English text and garbles the purpose ('access to the API for authorization and further actions, etc.').",
+   "was": "Gebruik OAuth 2.0 om toegang te krijgen tot de {{organizationName}} {{productName}} API voor autorisatie en verdere acties zoals toegang tot bestanden, enz. Hier kunt u een nieuwe toepassing registreren, uw gemaakte apps in de lijst beheren, uitschakelen en inschakelen.",
+   "s": "Gebruik OAuth 2.0 om toegang tot de API van {{organizationName}} {{productName}} te autoriseren en acties uit te voeren, zoals het openen van bestanden. Registreer hier nieuwe toepassingen en beheer ze of schakel ze in of uit vanuit de lijst."
+  },
+  {
+   "id": "OAuth:OAuthHeaderBlock",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The Dutch plural is \"URL's\" and the compound needs a hyphen.",
+   "was": "OAuth URLs",
+   "s": "OAuth-URL's"
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURL",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English noun stacking; not a valid Dutch compound.",
+   "was": "Privacybeleid URL",
+   "s": "URL van privacybeleid"
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURLHelpButton",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Zorg voor een URL link' is a literal calque; the user must enter a link.",
+   "was": "Zorg voor een URL link naar uw Privacybeleid dat moet voldoen aan de toepasselijke wet- en regelgeving en dat duidelijk maakt hoe u persoonsgegevens verzamelt, gebruikt, deelt, bewaart en anderszins verwerkt.",
+   "s": "Geef een link op naar uw privacybeleid, dat moet voldoen aan de toepasselijke wet- en regelgeving en duidelijk moet maken hoe u persoonsgegevens verzamelt, gebruikt, deelt, bewaart en anderszins verwerkt."
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field label reads as an action 'redirect URLs', and the plural 'URLS' is misspelled.",
+   "was": "URLS doorverwijzen",
+   "s": "Redirect-URL's"
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, and 'client secret' lacks its article.",
+   "was": "Als u client secret opnieuw instelt, worden alle actieve toestemmingen en autorisaties ingetrokken. Voor het toepassen van de volgende instemming moet u een nieuw client secret gebruiken. Houd er rekening mee dat alle gebruikers opnieuw het instemmingsscherm moeten invullen",
+   "s": "Als u het client secret opnieuw instelt, worden alle actieve toestemmingen en autorisaties ingetrokken. Voor het toepassen van de volgende instemming moet u een nieuw client secret gebruiken. Houd er rekening mee dat alle gebruikers opnieuw het instemmingsscherm moeten invullen."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "grammar",
+   "sev": "critical",
+   "d": "The sentence is broken: the verb 'intrekt' is missing and {{name}} is cut off by commas, so it cannot be understood.",
+   "was": "Zodra u de toestemming voor het gebruik van de {{organizationName}} {{productName}} auth gegevens in de diensten, {{name}}, {{organizationName}} {{productName}} automatisch stoppen met inloggen op {{name}}. Uw account op {{name}} zal niet verwijderd worden.",
+   "s": "Zodra u de toestemming voor het gebruik van de authenticatiegegevens van {{organizationName}} {{productName}} in de dienst {{name}} intrekt, stopt {{organizationName}} {{productName}} automatisch met het aanmelden bij {{name}}. Uw account bij {{name}} wordt niet verwijderd."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "grammar",
+   "sev": "critical",
+   "d": "The verb 'intrekt' is missing, and 'stoppen met loggen' speaks of event logging instead of signing in.",
+   "was": "Zodra u de toestemming voor het gebruik van de {{organizationName}} {{productName}} auth gegevens in de diensten, {{organizationName}} {{productName}} automatisch stoppen met loggen. Uw accounts worden niet verwijderd.",
+   "s": "Zodra u de toestemming voor het gebruik van de authenticatiegegevens van {{organizationName}} {{productName}} in de diensten intrekt, stopt {{organizationName}} {{productName}} automatisch met het aanmelden bij deze diensten. Uw accounts worden niet verwijderd."
+  },
+  {
+   "id": "OAuth:RevokeConsentLogin",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition 'bij' is missing before {{name}}.",
+   "was": "Als u een automatische aanmelding {{name}} wilt vernieuwen met {{organizationName}} {{productName}}, wordt u gevraagd om toegang te verlenen tot uw {{productName}} accountgegevens.",
+   "s": "Als u de automatische aanmelding bij {{name}} via {{organizationName}} {{productName}} wilt vernieuwen, wordt u gevraagd om toegang te verlenen tot uw {{productName}}-accountgegevens."
+  },
+  {
+   "id": "OAuth:RevokeConsentLoginGroup",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with the product name needs a hyphen.",
+   "was": "Als u een automatische aanmelding wilt vernieuwen met {{organizationName}} {{productName}}, wordt u gevraagd om toegang te verlenen tot uw {{productName}} accountgegevens.",
+   "s": "Als u een automatische aanmelding wilt vernieuwen met {{organizationName}} {{productName}}, wordt u gevraagd om toegang te verlenen tot uw {{productName}}-accountgegevens."
+  },
+  {
+   "id": "OAuth:ScopesHeader",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Two loose nouns; Dutch needs one compound.",
+   "was": "Toegang scopes",
+   "s": "Toegangsscopes"
+  },
+  {
+   "id": "OAuth:SignIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other 'Sign in with ...' buttons use 'Aanmelden met'.",
+   "was": "Inloggen met {{organizationName}} {{productName}}",
+   "s": "Aanmelden met {{organizationName}} {{productName}}"
+  },
+  {
+   "id": "OAuth:TermsOfServiceURL",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English noun stacking; not a valid Dutch compound.",
+   "was": "Servicevoorwaarden URL",
+   "s": "URL van servicevoorwaarden"
+  },
+  {
+   "id": "OAuth:WebsiteUrl",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with an abbreviation needs a hyphen.",
+   "was": "Website URL",
+   "s": "Website-URL"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The permission is an imperative, while its pair 'Read' is the infinitive 'Lezen'.",
+   "was": "Schrijf",
+   "s": "Schrijven"
+  },
+  {
+   "id": "PDFFormDialog:PDFFormIsReadyToast",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'PDF-formulier' needs a hyphen, as everywhere else.",
+   "was": "PDF formulier <1>{{filename}}</1> is klaar om ingevuld te worden.",
+   "s": "PDF-formulier <1>{{filename}}</1> is klaar om ingevuld te worden."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description2",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal 'je' in an interface that uses 'u'.",
+   "was": "Je kunt het later hervatten om door te gaan met het verzamelen van antwoorden.",
+   "s": "U kunt het later hervatten om door te gaan met het verzamelen van antwoorden."
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark is not a Dutch question; other dialog titles use the infinitive.",
+   "was": "Pauzeer inzendingen om te bewerken?",
+   "s": "Inzendingen pauzeren om te bewerken?"
+  },
+  {
+   "id": "People:MessageEmailActivationInstuctionsSentOnEmail",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'e-mail activatie instructies' is split into three words and the tag phrase has English word order.",
+   "was": "De e-mail activatie instructies zijn verzonden naar het <1>{{email}}</1> e-mailadres.",
+   "s": "De instructies voor e-mailactivatie zijn verzonden naar het e-mailadres <1>{{email}}</1>."
+  },
+  {
+   "id": "People:RemoveUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order for a dialog title.",
+   "was": "Verwijderen gebruiker",
+   "s": "Gebruiker verwijderen"
+  },
+  {
+   "id": "PeopleTranslations:AccountLoginType",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Two loose nouns; Dutch needs a compound or a preposition.",
+   "was": "Account inlogtype",
+   "s": "Inlogtype van account"
+  },
+  {
+   "id": "PeopleTranslations:DeleteSelfProfile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling an account is 'uitschakelen' and its status is 'Uitgeschakeld' elsewhere.",
+   "was": "Account deactiveren",
+   "s": "Account uitschakelen"
+  },
+  {
+   "id": "PeopleTranslations:DisableUserButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired button 'Enable' is 'Inschakelen' and Common:Disable is 'Uitschakelen'.",
+   "was": "Schakel uit",
+   "s": "Uitschakelen"
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling a user is 'uitschakelen' elsewhere, and 'LDAP-directory' needs a hyphen.",
+   "was": "Deze gebruikersaccount wordt geladen vanuit LDAP. Raadpleeg de LDAP directory als u de gebruikersnaam en het e-mailadres wilt wijzigen of een gebruiker wilt deactiveren.",
+   "s": "Deze gebruikersaccount wordt geladen vanuit LDAP. Raadpleeg de LDAP-directory als u de gebruikersnaam en het e-mailadres wilt wijzigen of een gebruiker wilt uitschakelen."
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'LDAP-directory' needs a hyphen.",
+   "was": "Deze groep wordt vanuit LDAP geladen. Raadpleeg de LDAP directory als u de naam moet wijzigen of gebruikers moet toevoegen of verwijderen.",
+   "s": "Deze groep wordt vanuit LDAP geladen. Raadpleeg de LDAP-directory als u de naam moet wijzigen of gebruikers moet toevoegen of verwijderen."
+  },
+  {
+   "id": "PeopleTranslations:PendingInviteTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Status of one user, but the translation is plural.",
+   "was": "Uitnodigingen in afwachting",
+   "s": "Uitnodiging in afwachting"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Plural 'ze' refers to a single guest.",
+   "was": "Gast <strong>{{userName}}</strong> zal verwijderd worden uit alle kamers waarin u ze heeft uitgenodigd. Deze actie kan niet ongedaan worden gemaakt.",
+   "s": "Gast <strong>{{userName}}</strong> wordt verwijderd uit alle kamers waarvoor u deze gast hebt uitgenodigd. Deze actie kan niet ongedaan worden gemaakt."
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The product name Desktop Editors is garbled and the compound is split.",
+   "was": "Synchroniseren met desktop Editor instellingen",
+   "s": "Synchroniseren met de instellingen van Desktop Editors"
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Desktop Editors is a product name, not a common noun.",
+   "was": "Schakel automatisch tussen lichte en donkere thema's, afhankelijk van het huidige thema van de desktop editors.",
+   "s": "Schakel automatisch tussen lichte en donkere thema's, afhankelijk van het huidige thema van Desktop Editors."
+  },
+  {
+   "id": "Profile:NotificationsChannels",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a linking 's', as in 'Meldingsinstellingen'.",
+   "was": "Meldingkanalen",
+   "s": "Meldingskanalen"
+  },
+  {
+   "id": "Profile:ShowBackupCodes",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is written as one word after the hyphen.",
+   "was": "Back-up codes tonen",
+   "s": "Back-upcodes tonen"
+  },
+  {
+   "id": "Profile:TelegramAccount",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with a name needs a hyphen.",
+   "was": "Telegram account",
+   "s": "Telegram-account"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnect",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Telegram verbreken' means 'break Telegram'; an account is 'losgekoppeld', as the dialog text says.",
+   "was": "Telegram verbreken",
+   "s": "Telegram loskoppelen"
+  },
+  {
+   "id": "Profile:TwoFactorDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Twee-factor authenticatie' and 'authenticator app' are split compounds.",
+   "was": "Twee-factor authenticatie via een authenticator app is ingeschakeld voor alle gebruikers door de beheerder.",
+   "s": "Tweefactorauthenticatie via een authenticator-app is door de beheerder ingeschakeld voor alle gebruikers."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word stacking; the text does not read as Dutch.",
+   "was": "Authenticator toepassingsconfiguratie zal worden gereset.",
+   "s": "De configuratie van de authenticator-app wordt gereset."
+  },
+  {
+   "id": "RoomsTour:RoomsCreateFirstTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'hem' has no antecedent in this heading, and 'van uzelf maken' is not idiomatic.",
+   "was": "Maak hem nu van uzelf",
+   "s": "Maak nu uw eigen kamer"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch compounds are not written as two words.",
+   "was": "Host login",
+   "s": "Hostlogin"
+  },
+  {
+   "id": "SMTPSettings:HostPassword",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Split compound with a stray capital.",
+   "was": "Host Wachtwoord",
+   "s": "Hostwachtwoord"
+  },
+  {
+   "id": "SMTPSettings:SenderDisplayName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Zender' is a transmitter or TV channel; the sender of mail is 'afzender', and the word order is English.",
+   "was": "Zender weergavenaam",
+   "s": "Weergavenaam van afzender"
+  },
+  {
+   "id": "SMTPSettings:SenderEmailAddress",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Zender' is a transmitter or TV channel; the sender of mail is 'afzender'.",
+   "was": "E-mailadres zender",
+   "s": "E-mailadres van afzender"
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialog",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user list shows this status as 'in afwachting', not 'In behandeling'.",
+   "was": "De uitnodiging wordt opnieuw verzonden naar de geselecteerde gebruikers met de status 'In behandeling'.",
+   "s": "De uitnodiging wordt opnieuw verzonden naar de geselecteerde gebruikers met de status 'Uitnodiging in afwachting'."
+  },
+  {
+   "id": "Settings:APIGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The verb is lost, the compound is split, and the sibling link says 'Lees de OAuth 2.0-handleiding'.",
+   "was": "API Gids",
+   "s": "Lees de API-handleiding"
+  },
+  {
+   "id": "Settings:APIKeyExpired",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'API-sleutel' needs a hyphen, as elsewhere.",
+   "was": "Deze API sleutel is verlopen en niet langer actief",
+   "s": "Deze API-sleutel is verlopen en niet langer actief"
+  },
+  {
+   "id": "Settings:AboutDataImport",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'back-up bestand' and the servers compound are split.",
+   "was": "Het importeren van gegevens bestaat uit verschillende stappen: gegevens uploaden, parseren, importconfiguratie en importeren. Uw back-up bestand wordt gedurende 24 uur opgeslagen op de {{organizationName}} {{productName}} servers, en daarna wordt het automatisch verwijderd.",
+   "s": "Het importeren van gegevens bestaat uit verschillende stappen: gegevens uploaden, parseren, importconfiguratie en importeren. Uw back-upbestand wordt gedurende 24 uur opgeslagen op de servers van {{organizationName}} {{productName}} en daarna automatisch verwijderd."
+  },
+  {
+   "id": "Settings:AdManagement",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The settings item is left in English while its description is Dutch.",
+   "was": "Ad Management",
+   "s": "Advertentiebeheer"
+  },
+  {
+   "id": "Settings:AdminsMessageMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Beheerder Bericht Instellingen' is a word-by-word copy of English, and settings are not 'a way to contact'.",
+   "was": "Beheerder Bericht Instellingen is een manier om contact op te nemen met de superbeheerder.",
+   "s": "Met de instellingen voor het beheerdersbericht kunnen mensen contact opnemen met de superbeheerder."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'in all editors of the product and the organization'; the switch works across the product and the organization's editors.",
+   "was": "Schakel AI-agenten en -tools in of uit in alle editors van {{productName}} en {{organizationName}}. Wanneer uitgeschakeld, wordt de sectie {{aiSettings}} verborgen, worden AI-agenten niet beschikbaar voor alle gebruikers en zijn betaalde {{organizationName}} {{aiServices}} niet meer toegankelijk. Uw interactiegeschiedenis wordt veilig bewaard en volledig hersteld als u {{aiServices}} weer inschakelt.",
+   "s": "Schakel AI-agenten en -tools in of uit in {{productName}} en de editors van {{organizationName}}. Als ze zijn uitgeschakeld, wordt de sectie {{aiSettings}} verborgen, zijn AI-agenten voor geen enkele gebruiker beschikbaar en zijn betaalde {{organizationName}} {{aiServices}} niet meer toegankelijk. Uw interactiegeschiedenis wordt veilig bewaard en volledig hersteld als u {{aiServices}} weer inschakelt."
+  },
+  {
+   "id": "Settings:ApiKeyCopied",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'API-sleutel' needs a hyphen, as elsewhere.",
+   "was": "API sleutel gekopieerd",
+   "s": "API-sleutel gekopieerd"
+  },
+  {
+   "id": "Settings:ApiKeys",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'API-sleutels' needs a hyphen, as elsewhere.",
+   "was": "API sleutels",
+   "s": "API-sleutels"
+  },
+  {
+   "id": "Settings:ApiKeysDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Admin is 'beheerder' in the interface.",
+   "was": "Als eigenaar/admin kunt u alle API-sleutels in deze werkruimte bekijken en beheren.",
+   "s": "Als eigenaar of beheerder kunt u alle API-sleutels in deze werkruimte bekijken en beheren."
+  },
+  {
+   "id": "Settings:BackupFile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'back-upbestand' is one word.",
+   "was": "Back-up bestand",
+   "s": "Back-upbestand"
+  },
+  {
+   "id": "Settings:BackupFileUploading",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'back-upbestand' is one word.",
+   "was": "Back-up bestand wordt geüpload naar de server. Een moment geduld.",
+   "s": "Back-upbestand wordt geüpload naar de server. Een moment geduld."
+  },
+  {
+   "id": "Settings:BlankPresentation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Stray capital, unlike 'Leeg document' and 'Lege spreadsheet' in the same list.",
+   "was": "Lege Presentatie",
+   "s": "Lege presentatie"
+  },
+  {
+   "id": "Settings:BruteForceProtection",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Split compound; a preposition is needed.",
+   "was": "Brute force bescherming",
+   "s": "Bescherming tegen brute force"
+  },
+  {
+   "id": "Settings:BruteForceProtectionDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'brute-force-aanvallen' is split.",
+   "was": "Stel een limiet in voor mislukte aanmeldpogingen om uw werkruimte te beschermen tegen brute-force aanvallen. Zodra de limiet is bereikt, wordt het bijbehorende IP-adres tijdelijk geblokkeerd of moet een CAPTCHA worden ingevuld, indien ingeschakeld.",
+   "s": "Stel een limiet in voor mislukte aanmeldpogingen om uw werkruimte te beschermen tegen brute-force-aanvallen. Zodra de limiet is bereikt, wordt het bijbehorende IP-adres tijdelijk geblokkeerd of moet een CAPTCHA worden ingevuld, indien ingeschakeld."
+  },
+  {
+   "id": "Settings:BruteForceProtectionDescriptionMobile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'brute-force-aanvallen' is split, and 'aanmeldpogingen' is the form used elsewhere.",
+   "was": "Om de werkruimte tegen brute-force aanvallen te beschermen, kunt u het aantal mislukte aanmeldingspogingen door de gebruiker beperken.",
+   "s": "Om de werkruimte tegen brute-force-aanvallen te beschermen, kunt u het aantal mislukte aanmeldpogingen door de gebruiker beperken."
+  },
+  {
+   "id": "Settings:ByApp",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'authenticator-app' is hyphenated elsewhere.",
+   "was": "Via authenticator app",
+   "s": "Via authenticator-app"
+  },
+  {
+   "id": "Settings:ChooseBackupFile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'back-upbestand' is one word.",
+   "was": "Kies het back-up bestand",
+   "s": "Kies het back-upbestand"
+  },
+  {
+   "id": "Settings:ConfirmEmailSended",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Bevestiging e-mail' is a split compound.",
+   "was": "Bevestiging e-mail is gestuurd naar {{ownerName}}",
+   "s": "Bevestigingsmail is verzonden naar {{ownerName}}"
+  },
+  {
+   "id": "Settings:CreateNewSecretKeyDialogDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'API-sleutel' needs a hyphen, as elsewhere.",
+   "was": "Deel uw API sleutel met niemand en stel deze niet publiekelijk beschikbaar!",
+   "s": "Deel uw API-sleutel met niemand en stel deze niet publiekelijk beschikbaar!"
+  },
+  {
+   "id": "Settings:CustomTitlesDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Without quotes the field name gives 'het veld Van van', which reads as a doubled word.",
+   "was": "Stel de standaardtitel in die wordt weergegeven op de Welkomstpagina en in het veld Van van e-mailmeldingen.",
+   "s": "Stel de standaardtitel in die wordt weergegeven op de welkomstpagina en in het veld \"Van\" van e-mailmeldingen."
+  },
+  {
+   "id": "Settings:CustomTitlesSettingsNavDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Without quotes 'het veld Van van' reads as a doubled word, and 'Instellingen welkomstpagina is een manier' does not agree.",
+   "was": "Instellingen welkomstpagina is een manier om de standaardtitel van de werkruimte te wijzigen die op de welkomstpagina van uw werkruimte wordt weergegeven. Dezelfde naam wordt ook gebruikt voor het veld Van van de e-mailmeldingen van uw werkruimte.",
+   "s": "Met de instellingen van de welkomstpagina kunt u de standaardtitel wijzigen die op de welkomstpagina van uw werkruimte wordt weergegeven. Dezelfde naam wordt ook gebruikt voor het veld \"Van\" van de e-mailmeldingen van uw werkruimte."
+  },
+  {
+   "id": "Settings:DNSSettingsNavDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'DNS Instellingen' is a split compound and does not agree with 'is'.",
+   "was": "DNS Instellingen is een manier om een alternatieve URL voor uw werkruimte in te stellen.",
+   "s": "Met de DNS-instellingen kunt u een alternatieve URL voor uw werkruimte instellen."
+  },
+  {
+   "id": "Settings:DataImportAdminLimitExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Admin limiet' and 'beheerderslimiet' name the same thing in one string.",
+   "was": "Admin limiet overschreden. Om verder te gaan, pas dan het aantal beheerders aan of verhoog de beheerderslimiet.",
+   "s": "Beheerderslimiet overschreden. Om verder te gaan, past u het aantal beheerders aan of verhoogt u de beheerderslimiet."
+  },
+  {
+   "id": "Settings:DataImportProcessing",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'processing of imported data'; the step is the import itself being in progress.",
+   "was": "Verwerking van geïmporteerde gegevens",
+   "s": "Gegevens worden geïmporteerd"
+  },
+  {
+   "id": "Settings:DefaultTemplateApplied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is 'sjabloon' everywhere else.",
+   "was": "Er is een nieuwe standaardtemplate toegepast.",
+   "s": "Er is een nieuw standaardsjabloon toegepast."
+  },
+  {
+   "id": "Settings:DefaultTemplateRestored",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'standaardsjabloon' is one word.",
+   "was": "Het standaard sjabloon is hersteld.",
+   "s": "Het standaardsjabloon is hersteld."
+  },
+  {
+   "id": "Settings:DeletePortalInfo",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with a name needs a hyphen.",
+   "was": "Voordat u de werkruimte verwijdert, moet u ervoor zorgen dat automatische facturatie is uitgeschakeld. U kunt de status van automatische facturatie controleren in <1>uw Stripe klantenportaal</1>.",
+   "s": "Voordat u de werkruimte verwijdert, moet u ervoor zorgen dat automatische facturatie is uitgeschakeld. U kunt de status van automatische facturatie controleren in <1>uw Stripe-klantenportaal</1>."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Developer Tools' in the menu.",
+   "was": "Zichtbaarheid van Ontwikkelaarstools",
+   "s": "Zichtbaarheid van Developer Tools"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Developer Tools' in the menu.",
+   "was": "Kies of alle gebruikers (behalve gasten) de sectie Ontwikkelaarstools kunnen zien, of beperk dit tot alleen de eigenaar en superbeheerders door Uitgeschakeld te selecteren.",
+   "s": "Kies of alle gebruikers (behalve gasten) de sectie Developer Tools kunnen zien, of beperk dit tot alleen de eigenaar en superbeheerders door Uitgeschakeld te selecteren."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Developer Tools' in the menu; here it has a third name.",
+   "was": "Met deze instelling kunt u het gedeelte Ontwikkelaarshulpmiddelen zichtbaar maken voor alle gebruikers, behalve gasten.",
+   "s": "Met deze instelling kunt u de sectie Developer Tools zichtbaar maken voor alle gebruikers, behalve gasten."
+  },
+  {
+   "id": "Settings:DocumentServiceAdvancedSettings",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'serverinstellingen' is one word.",
+   "was": "Geavanceerde server instellingen",
+   "s": "Geavanceerde serverinstellingen"
+  },
+  {
+   "id": "Settings:DocumentServiceAuthHeader",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'autorisatieheader' is one word.",
+   "was": "Autorisatie header",
+   "s": "Autorisatieheader"
+  },
+  {
+   "id": "Settings:DocumentServiceAuthHeaderSubtitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'standaardheader' is one word.",
+   "was": "Laat leeg om de standaard header te gebruiken",
+   "s": "Laat leeg om de standaardheader te gebruiken"
+  },
+  {
+   "id": "Settings:DocumentServiceShow",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired link is the infinitive 'Verbergen'.",
+   "was": "Toon",
+   "s": "Tonen"
+  },
+  {
+   "id": "Settings:DownloadLog",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Left as in English; the message beside it calls the file 'logbestand'.",
+   "was": "Download log",
+   "s": "Logbestand downloaden"
+  },
+  {
+   "id": "Settings:DuplicateNoun",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A noun column header for duplicate accounts is translated as the verb 'to duplicate'.",
+   "was": "Dupliceren",
+   "s": "Duplicaat"
+  },
+  {
+   "id": "Settings:EnterNumber",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The field takes a number of attempts (a quantity), which is 'aantal', not 'nummer'.",
+   "was": "Voer nummer in",
+   "s": "Voer aantal in"
+  },
+  {
+   "id": "Settings:GroupsSectionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: in Dutch the name follows 'sectie'.",
+   "was": "Gebruikers die u in de vorige stap hebt geselecteerd, worden geïmporteerd in groepen die zijn gemaakt in {{serviceName}}. Groepen verschijnen in de <1>{{sectionName}}</1> sectie.",
+   "s": "Gebruikers die u in de vorige stap hebt geselecteerd, worden geïmporteerd in groepen die zijn gemaakt in {{serviceName}}. Groepen verschijnen in de sectie <1>{{sectionName}}</1>."
+  },
+  {
+   "id": "Settings:IPSecurity",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with an abbreviation needs a hyphen.",
+   "was": "IP beveiliging",
+   "s": "IP-beveiliging"
+  },
+  {
+   "id": "Settings:IPSecurityMobileDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'IP Beveiliging' needs a hyphen, and 'beperken vanaf alle IP-adressen behalve' is hard to follow.",
+   "was": "IP Beveiliging wordt gebruikt om het inloggen op de werkruimte te beperken vanaf alle IP-adressen behalve bepaalde adressen.",
+   "s": "IP-beveiliging wordt gebruikt om aanmelden bij de werkruimte te blokkeren vanaf alle IP-adressen, behalve bepaalde adressen."
+  },
+  {
+   "id": "Settings:Import",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The link starts the action, but 'Import' is only a noun in Dutch.",
+   "was": "Import",
+   "s": "Importeren"
+  },
+  {
+   "id": "Settings:ImportSectionDisabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: the option name must follow 'optie'.",
+   "was": "Om {{importSectionName}} te importeren, schakel eerst de \"<1>{{sectionName}}</1>\" optie in.",
+   "s": "Om {{importSectionName}} te importeren, schakelt u eerst de optie \"<1>{{sectionName}}</1>\" in."
+  },
+  {
+   "id": "Settings:IncludedInBusiness",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing and the compound is split.",
+   "was": "Inbegrepen in Business plan",
+   "s": "Inbegrepen in het Business-plan"
+  },
+  {
+   "id": "Settings:KeyLifetime",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Two loose nouns, half of them English; an API key is 'sleutel'.",
+   "was": "Levensduur key",
+   "s": "Levensduur van sleutel"
+  },
+  {
+   "id": "Settings:LDAP",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with an abbreviation needs a hyphen.",
+   "was": "LDAP instellingen",
+   "s": "LDAP-instellingen"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'al een de werkruimte-account hebben' is broken, and 'licentielimiet teller' is a split compound.",
+   "was": "De licentielimiet teller bestaat uit: reeds bestaande accounts in de werkruimte en nieuwe gebruikers die u wilt importeren. Als u gebruikers importeert die al een de werkruimte-account hebben, zullen zij niet meer worden meegeteld in de teller. Met uw {{organizationName}} {{productName}}-licentie kunt u maximaal {{maxLimit}} gebruikers hebben.",
+   "s": "De teller van de licentielimiet bestaat uit: reeds bestaande accounts in de werkruimte en nieuwe gebruikers die u wilt importeren. Als u gebruikers importeert die al een account in de werkruimte hebben, worden zij niet opnieuw meegeteld. Met uw {{organizationName}} {{productName}}-licentie kunt u maximaal {{maxLimit}} gebruikers hebben."
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal 'je' while the rest of the same banner uses 'uw'.",
+   "was": "Beveilig je werkruimte",
+   "s": "Beveilig uw werkruimte"
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'tweefactorauthenticatie' is one word; the campaign title is a call to action.",
+   "was": "Twee-factor authenticatie inschakelen om uw werkruimte te beveiligen",
+   "s": "Schakel tweefactorauthenticatie in om uw werkruimte te beveiligen"
+  },
+  {
+   "id": "Settings:NoEventsHereYet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Evenementen' are festivals or conferences; audit events are 'gebeurtenissen'.",
+   "was": "Hier zijn nog geen evenementen",
+   "s": "Hier zijn nog geen gebeurtenissen"
+  },
+  {
+   "id": "Settings:NoUsersInBackup",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'back-upbestanden' is one word.",
+   "was": "Geen gebruikers gevonden. Probeer het opnieuw of upload andere back-up bestanden.",
+   "s": "Geen gebruikers gevonden. Probeer het opnieuw of upload andere back-upbestanden."
+  },
+  {
+   "id": "Settings:OAuthDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says authentication instead of authorization.",
+   "was": "Gebruik de {{organizationName}} {{productName}} API voor authenticatie en acties zoals bestandstoegang en meer.",
+   "s": "Gebruik de API van {{organizationName}} {{productName}} voor autorisatie en acties zoals bestandstoegang en meer."
+  },
+  {
+   "id": "Settings:PortalRenamingNote",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Note:' is left in English and followed by its own translation 'Let op:'.",
+   "was": "<strong>Note:</strong> Let op: zodra u op Opslaan klikt, werkt uw oude adres niet meer voor nieuwe gebruikers.",
+   "s": "<strong>Let op:</strong> Zodra u op Opslaan klikt, werkt uw oude adres niet meer voor nieuwe gebruikers."
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'u ... willen' does not agree, and 'het blanco' is not a noun; the page calls it a template.",
+   "was": "Bent u zeker dat u de huidige staat van het blanco willen herstellen naar de standaardinstellingen?\nU kunt deze actie niet ongedaan maken.",
+   "s": "Weet u zeker dat u de huidige staat van het sjabloon wilt herstellen naar de standaardinstelling?\n U kunt deze actie niet ongedaan maken."
+  },
+  {
+   "id": "Settings:SMTPSettings",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with an abbreviation needs a hyphen.",
+   "was": "SMTP Instellingen",
+   "s": "SMTP-instellingen"
+  },
+  {
+   "id": "Settings:SecretKeyDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same object is 'secret key' in the other texts of this page.",
+   "was": "De geheime sleutel is succesvol verwijderd",
+   "s": "De secret key is succesvol verwijderd"
+  },
+  {
+   "id": "Settings:SecretKeyEdited",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same object is 'secret key' in the other texts of this page.",
+   "was": "De geheime sleutel is succesvol bewerkt",
+   "s": "De secret key is succesvol bewerkt"
+  },
+  {
+   "id": "Settings:SelectFileDescriptionGoogle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'back-upbestanden' is one word and the name needs a preposition.",
+   "was": "Selecteer de Google Workspace back-up bestanden om het importeren van gegevens te starten. U kunt meerdere bestanden selecteren. Zodra het uploaden en analyseren van de gegevens voltooid is, wordt de volgende stap automatisch gestart.",
+   "s": "Selecteer de back-upbestanden van Google Workspace om het importeren van gegevens te starten. U kunt meerdere bestanden selecteren. Zodra het uploaden en analyseren van de gegevens voltooid is, wordt de volgende stap automatisch gestart."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionNextcloud",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'back-upbestand' is one word and the name needs a preposition.",
+   "was": "Selecteer het Nextcloud back-up bestand om het importeren van gegevens te starten. Er kan slechts één bestand worden geselecteerd. Zodra het uploaden en analyseren van de gegevens voltooid is, wordt de volgende stap automatisch gestart.",
+   "s": "Selecteer het back-upbestand van Nextcloud om het importeren van gegevens te starten. Er kan slechts één bestand worden geselecteerd. Zodra het uploaden en analyseren van de gegevens voltooid is, wordt de volgende stap automatisch gestart."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The name part of the email is used, not the whole email address.",
+   "was": "Vink gebruikers aan uit de lijst om te importeren in {{organizationName}} {{productName}}. Gebruikers van Google Workspace worden geïmporteerd zonder Voornaam / Achternaam, en in plaats daarvan wordt hun e-mailadres gebruikt. Namen van gebruikers kunnen na het importeren worden gewijzigd. Gebruikers die al bestaan in {{organizationName}} {{productName}} zijn aangegeven met een groene kleur en zijn niet standaard aangevinkt.",
+   "s": "Vink gebruikers aan uit de lijst om te importeren in {{organizationName}} {{productName}}. Gebruikers van Google Workspace worden geïmporteerd zonder voornaam / achternaam; in plaats daarvan wordt de naam uit hun e-mailadres gebruikt. Namen van gebruikers kunnen na het importeren worden gewijzigd. Gebruikers die al bestaan in {{organizationName}} {{productName}} zijn aangegeven met een groene kleur en zijn niet standaard aangevinkt."
+  },
+  {
+   "id": "Settings:SettingPasswordDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'veilig en moeilijker te kraken te houden' does not work grammatically.",
+   "was": "Stel wachtwoordvereisten in om accounts veilig en moeilijker te kraken te houden.",
+   "s": "Stel wachtwoordvereisten in om accounts veilig te houden en moeilijker te kraken te maken."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Wachtwoordsterkte instellingen' and 'brute-force aanvallen' are split compounds, and the subject does not agree with 'is'.",
+   "was": "Wachtwoordsterkte instellingen is een manier om te bepalen hoe effectief een wachtwoord is bij het weerstaan van raden en brute-force aanvallen.",
+   "s": "Met de instellingen voor wachtwoordsterkte kunt u bepalen hoe goed een wachtwoord bestand is tegen raden en brute-force-aanvallen."
+  },
+  {
+   "id": "Settings:StartEmbedding",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Embed is 'insluiten' in the rest of the interface.",
+   "was": "Inbedden starten",
+   "s": "Insluiten starten"
+  },
+  {
+   "id": "Settings:SuccessfullySaveGreetingSettingsMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Welkomstpagina Instellingen' is a split compound with a stray capital.",
+   "was": "Welkomstpagina Instellingen zijn met succes opgeslagen",
+   "s": "De instellingen van de welkomstpagina zijn met succes opgeslagen"
+  },
+  {
+   "id": "Settings:ThirdPartyAuthorization",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Toestemming van Derden' means permission given by third parties; the page sets up authorization for third-party services.",
+   "was": "Toestemming van Derden",
+   "s": "Autorisatie voor diensten van derden"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Vertrouwde Mail Domeininstellingen' is broken Dutch, and the setting takes mail domains, not servers.",
+   "was": "Vertrouwde Mail Domeininstellingen is een manier om de mailservers te specificeren die gebruikt worden voor de zelfregistratie van gebruikers.",
+   "s": "Met de instellingen voor vertrouwde maildomeinen kunt u opgeven welke e-maildomeinen zijn toegestaan voor zelfregistratie van gebruikers."
+  },
+  {
+   "id": "Settings:TwoFactorAuth",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'tweefactorauthenticatie' is one word.",
+   "was": "Twee-factor authenticatie",
+   "s": "Tweefactorauthenticatie"
+  },
+  {
+   "id": "Settings:TwoFactorAuthEnableDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'tweefactorauthenticatie' is one word.",
+   "was": "Schakel twee-factor authenticatie in voor veiligere toegang.",
+   "s": "Schakel tweefactorauthenticatie in voor veiligere toegang."
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'tweefactorauthenticatie' is one word, spelled a second way here, and the app is 'authenticator-app' elsewhere.",
+   "was": "Twee-factor-authenticatie is een veiligere manier voor gebruikers om de werkruimte te betreden. Nadat de inloggegevens zijn ingevoerd, moet de gebruiker de code invoeren van de sms die naar de mobiele telefoon is gestuurd met het nummer dat bij de eerste aanmelding bij de werkruimte is opgegeven, of de code van een verificatietoepassing.",
+   "s": "Tweefactorauthenticatie is een veiligere manier voor gebruikers om toegang te krijgen tot de werkruimte. Nadat de inloggegevens zijn ingevoerd, moet de gebruiker de code invoeren uit de sms die is verzonden naar het telefoonnummer dat bij de eerste aanmelding bij de werkruimte is opgegeven, of de code uit een authenticator-app."
+  },
+  {
+   "id": "Settings:TypesAndPrivileges",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The heading loses 'types' and 'Beheerder accounts' is a split compound.",
+   "was": "<1>Beheerder accounts en hun rechten</1> <br> <br> <2>Superbeheerder</2> <br> Configuratie van de werkruimte, aanmaken en beheren van kamers, mogelijkheid om gebruikers uit te nodigen en te beheren in de werkruimte en in virtuele kamers, mogelijkheid om toegangsrechten te beheren. <br> <br> <3>Kamerbeheerder</3> <br> Beheer en archivering van kamers, uitnodigen en beheren van gebruikers. Aan een kamer kunnen meerdere beheerders worden toegewezen. <br> <br> <4>Gebruiker</4> <br> Gebruikers kunnen bestanden in de kamer maken en bewerken, maar kunnen geen kamers maken, gebruikers beheren of instellingen openen.",
+   "s": "<1>Typen beheerdersaccounts en hun rechten</1> <br> <br> <2>Superbeheerder</2> <br> Configuratie van de werkruimte, aanmaken en beheren van kamers, mogelijkheid om gebruikers uit te nodigen en te beheren in de werkruimte en in virtuele kamers, mogelijkheid om toegangsrechten te beheren. <br> <br> <3>Kamerbeheerder</3> <br> Beheer en archivering van kamers, uitnodigen en beheren van gebruikers. Aan een kamer kunnen meerdere beheerders worden toegewezen. <br> <br> <4>Gebruiker</4> <br> Gebruikers kunnen bestanden in de kamer maken en bewerken, maar kunnen geen kamers maken, gebruikers beheren of instellingen openen."
+  },
+  {
+   "id": "Settings:UnsupportedFilesDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'back-upbestanden' is one word.",
+   "was": "Een aantal back-up bestanden wordt niet ondersteund. Klik op \"Controleer niet-ondersteunde bestanden\" om de lijst met niet-ondersteunde items te downloaden",
+   "s": "Een aantal back-upbestanden wordt niet ondersteund. Klik op \"Controleer niet-ondersteunde bestanden\" om de lijst met niet-ondersteunde items te downloaden"
+  },
+  {
+   "id": "Settings:UseSpecialChar",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Typed characters are 'tekens', as in the length setting beside it; 'karakters' is an anglicism.",
+   "was": "Gebruik speciale karakters",
+   "s": "Gebruik speciale tekens"
+  },
+  {
+   "id": "Settings:WebhooksDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'aan de zijkant van' means physically at the side edge of an application.",
+   "was": "Voer aangepaste acties uit aan de zijkant van elke applicatie of website die u gebruikt, op basis van verschillende gebeurtenissen in {{organizationName}} {{productName}}.",
+   "s": "Voer aangepaste acties uit in elke applicatie of website die u gebruikt, op basis van verschillende gebeurtenissen in {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatching",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Section heading left in English while its tooltip speaks of 'attributen'.",
+   "was": "Attribute mapping",
+   "s": "Attribuuttoewijzing"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "There is no 'Accounts' section; it is called 'Contacten' in the interface, and the compounds and word order are English.",
+   "was": "De correspondentie van de Single Sign-On attributen met de items van de \"Accounts\" sectie.",
+   "s": "De overeenkomst tussen de Single Sign-On-attributen en de items van de sectie \"Contacten\"."
+  },
+  {
+   "id": "SingleSignOn:CustomEntryButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word stacking; the adjective agrees with the button instead of the caption.",
+   "was": "Aangepaste aanmeldingsknop bijschrift",
+   "s": "Aangepast bijschrift van aanmeldknop"
+  },
+  {
+   "id": "SingleSignOn:CustomEntryTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with 'dienst' needs a hyphen, and one logs in 'bij', not 'in', a workspace.",
+   "was": "Het bijschrift voor de knop die wordt gebruikt om in te loggen in de werkruimte met de Single Sign-On dienst",
+   "s": "Het bijschrift voor de knop die wordt gebruikt om u met de Single Sign-On-dienst aan te melden bij de werkruimte"
+  },
+  {
+   "id": "SingleSignOn:HideAuthPage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen.",
+   "was": "Verberg auth pagina",
+   "s": "Verberg auth-pagina"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrl",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'eindpunt-URL' needs a hyphen.",
+   "was": "Identity provider single logout eindpunt URL",
+   "s": "Eindpunt-URL voor single logout van identity provider"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrlTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'eenmalige afmelding' means logging out one time only, and the Service provider is not translated in the labels.",
+   "was": "De URL die wordt gebruikt voor de eenmalige afmelding aan de kant van de dienstverlener",
+   "s": "De URL die wordt gebruikt voor single logout aan de kant van de Service provider"
+  },
+  {
+   "id": "SingleSignOn:MetadataLoadError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Metadata is 'metadata' elsewhere on this page and in the product.",
+   "was": "Metagegevensbestand niet overgezet",
+   "s": "Metadatabestand niet overgezet"
+  },
+  {
+   "id": "SingleSignOn:NameIDFormat",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen.",
+   "was": "NameID formaat",
+   "s": "NameID-formaat"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Redirect-binding' needs a hyphen to match 'POST-'.",
+   "was": "Service provider assertion consumer URL (ondersteunt POST- en Redirect binding)",
+   "s": "Service provider assertion consumer URL (ondersteunt POST- en Redirect-binding)"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Service provider is not translated in the labels, and assertions are 'asserties' on this page.",
+   "was": "Het URL-adres van de dienstverlener waar hij de verklaringen van de Identity provider ontvangt en verwerkt",
+   "s": "Het URL-adres van de Service provider waar deze de asserties van de Identity provider ontvangt en verwerkt"
+  },
+  {
+   "id": "SingleSignOn:SPEntityIdTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One string names the same party 'dienstverlener' and 'Service provider', and 'XML URL-adres' lacks a hyphen.",
+   "was": "Het XML URL-adres van de dienstverlener dat kan worden gedownload en gebruikt door de Identity provider om de Service provider eenduidig te identificeren",
+   "s": "Het XML-URL-adres van de Service provider dat door de Identity provider kan worden gedownload en gebruikt om de Service provider eenduidig te identificeren"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'POST- en Redirect-binding' needs hyphens.",
+   "was": "Service provider single logout URL (ondersteunt POST en Redirect binding):",
+   "s": "Service provider single logout URL (ondersteunt POST- en Redirect-binding):"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURLTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'eenmalig uitloggen' means logging out one time only, not single logout.",
+   "was": "De URL die wordt gebruikt voor het eenmalig uitloggen aan de kant van de Identity provider",
+   "s": "De URL die wordt gebruikt voor single logout aan de kant van de Identity provider"
+  },
+  {
+   "id": "SingleSignOn:ServiceProviderSettingsDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compounds need hyphens.",
+   "was": "Configureer Service Provider instellingen en voeg Service Provider certificaten toe voor Single Sign-On.",
+   "s": "Configureer Service Provider-instellingen en voeg Service Provider-certificaten toe voor Single Sign-On."
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrl",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'eindpunt-URL' needs a hyphen.",
+   "was": "Identity provider single sign-on eindpunt URL",
+   "s": "Eindpunt-URL voor single sign-on van identity provider"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrlTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'eenmalige aanmelding' reads as signing in one time only; the feature is 'Single Sign-On' everywhere on this page.",
+   "was": "De URL die wordt gebruikt voor de eenmalige aanmelding aan de kant van de Identity provider",
+   "s": "De URL die wordt gebruikt voor single sign-on aan de kant van de Identity provider"
+  },
+  {
+   "id": "SingleSignOn:SpMetadata",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The description under this heading says 'metadata'.",
+   "was": "{{organizationName}} service provider-metagegevens",
+   "s": "{{organizationName}} service provider-metadata"
+  },
+  {
+   "id": "SingleSignOn:StandardDecryptionAlgorithm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Standaard ontcijferen algoritme' stacks a verb on a noun; decryption is 'ontsleuteling' on this page.",
+   "was": "Standaard ontcijferen algoritme",
+   "s": "Standaard ontsleutelingsalgoritme"
+  },
+  {
+   "id": "SingleSignOn:UploadXML",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Metadata is 'metadata' elsewhere on this page and in the product.",
+   "was": "Metagegevens uit XML laden om de vereiste velden automatisch te vullen.",
+   "s": "Metadata uit XML laden om de vereiste velden automatisch in te vullen."
+  },
+  {
+   "id": "SingleSignOn:idpCertificates",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order; the heading needs a preposition.",
+   "was": "Identity provider openbare certificaten",
+   "s": "Openbare certificaten van identity provider"
+  },
+  {
+   "id": "SingleSignOn:idpCertificatesTooltip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'versleuteling' is encryption; the certificates are used for decryption.",
+   "was": "De publieke certificaten van de Identity Provider die worden gebruikt voor de verificatie of versleuteling (of beide) van de verzoeken en antwoorden van de Identity provider.",
+   "s": "De openbare certificaten van de Identity provider die worden gebruikt voor de verificatie of ontsleuteling (of beide) van de verzoeken en antwoorden van de Identity provider."
+  },
+  {
+   "id": "SingleSignOn:idpSignExitRequest",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'verify and sign logout requests'; the option only verifies their signature.",
+   "was": "Verifieer en onderteken uitlogverzoeken",
+   "s": "Verifieer ondertekening van uitlogverzoeken"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The verb 'Sign' is left in English.",
+   "was": "Sign auth-verzoeken",
+   "s": "Onderteken auth-verzoeken"
+  },
+  {
+   "id": "SingleSignOn:spCertificates",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen.",
+   "was": "Service provider certificaten",
+   "s": "Service provider-certificaten"
+  },
+  {
+   "id": "SingleSignOn:spSignResponseRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring checkboxes use the imperative 'Onderteken'.",
+   "was": "Ondertekenen van uitlogreacties",
+   "s": "Onderteken uitlogreacties"
+  },
+  {
+   "id": "SmartBanner:SmartBannerAppName",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'dokumenten' is misspelled.",
+   "was": "{{organizationName}}-dokumenten",
+   "s": "{{organizationName}}-documenten"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ChangeData",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'data' reads as dates in Dutch; profile details are 'gegevens'.",
+   "was": "Wijzig data en wachtwoord",
+   "s": "Wijzig gegevens en wachtwoord"
+  },
+  {
+   "id": "Translations:FolderTitleDocuSign",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with a name needs a hyphen.",
+   "was": "DocuSign account",
+   "s": "DocuSign-account"
+  },
+  {
+   "id": "Translations:FolderTitleDropBox",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling folder is 'Box-map'; this one is left as in English.",
+   "was": "Dropbox directory",
+   "s": "Dropbox-map"
+  },
+  {
+   "id": "Translations:FolderTitleGoogle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling folder is 'Box-map'; this one is left as in English.",
+   "was": "Google directory",
+   "s": "Google-map"
+  },
+  {
+   "id": "Translations:FolderTitleSharePoint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling folder is 'Box-map'; this one is left as in English.",
+   "was": "SharePoint directory",
+   "s": "SharePoint-map"
+  },
+  {
+   "id": "Translations:FolderTitleSkyDrive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling folder is 'Box-map'; this one is left as in English.",
+   "was": "OneDrive directory",
+   "s": "OneDrive-map"
+  },
+  {
+   "id": "Translations:FolderTitleWebDav",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling folder is 'Box-map'; this one is left as in English.",
+   "was": "WebDAV Directory",
+   "s": "WebDAV-map"
+  },
+  {
+   "id": "Translations:FolderTitleYandex",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling folder is 'Box-map'; this one is left as in English.",
+   "was": "Yandex Directory",
+   "s": "Yandex-map"
+  },
+  {
+   "id": "Translations:FolderTitlekDrive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling folder is 'Box-map'; this one is left as in English.",
+   "was": "kDrive directory",
+   "s": "kDrive-map"
+  },
+  {
+   "id": "Translations:ThirdPartyInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'information from third parties'; the item edits the connection details of a third-party service.",
+   "was": "Wijzig de info van derden",
+   "s": "Gegevens van externe dienst wijzigen"
+  },
+  {
+   "id": "WebPlugins:PluginIsNotCompatible",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal 'alsjeblieft' in an interface that uses 'u', and the compound is split.",
+   "was": "De plugin SDK-versie komt niet overeen met de versie van {{organizationName}} {{productName}}. Werk alsjeblieft bij naar een compatibele versie.",
+   "s": "De versie van de Plugin SDK komt niet overeen met de versie van {{organizationName}} {{productName}}. Werk bij naar een compatibele versie."
+  },
+  {
+   "id": "Webhooks:EnterTargetId",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with 'ID' needs a hyphen.",
+   "was": "Voer target ID in",
+   "s": "Voer target-ID in"
+  },
+  {
+   "id": "Webhooks:EventID",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Left in English; an event is 'gebeurtenis' in this dialog.",
+   "was": "Event ID",
+   "s": "Gebeurtenis-ID"
+  },
+  {
+   "id": "Webhooks:EventTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Evenement' is a festival or conference; a webhook event is 'gebeurtenis', as in the trigger label.",
+   "was": "Evenementtijd",
+   "s": "Tijd van gebeurtenis"
+  },
+  {
+   "id": "Webhooks:EventType",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Evenement' is a festival or conference; a webhook event is 'gebeurtenis', as in the trigger label.",
+   "was": "Type evenement",
+   "s": "Type gebeurtenis"
+  },
+  {
+   "id": "Webhooks:FileTrashed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'naar prullenbak gedaan' is not idiomatic; files are moved.",
+   "was": "Bestand naar prullenbak gedaan",
+   "s": "Bestand naar prullenbak verplaatst"
+  },
+  {
+   "id": "Webhooks:FolderTrashed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'naar prullenbak gedaan' is not idiomatic; folders are moved.",
+   "was": "Map naar prullenbak gedaan",
+   "s": "Map naar prullenbak verplaatst"
+  },
+  {
+   "id": "Webhooks:IndividualEvents",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Evenement' is a festival or conference; a webhook event is 'gebeurtenis', as in the trigger label.",
+   "was": "Individuele evenementen",
+   "s": "Individuele gebeurtenissen"
+  },
+  {
+   "id": "Webhooks:PayloadUrl",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with an abbreviation needs a hyphen.",
+   "was": "Payload URL",
+   "s": "Payload-URL"
+  },
+  {
+   "id": "Webhooks:SecretKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The placeholder and the warning of the same field say 'secret key'.",
+   "was": "Geheime sleutel",
+   "s": "Secret key"
+  },
+  {
+   "id": "Webhooks:SecretKeyHint",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'webhook geheim' and 'payload URL' are split compounds, and the field is called 'secret key'.",
+   "was": "Door een webhook geheim in te stellen, kunt u verzoeken verifiëren die naar de payload URL worden gestuurd.",
+   "s": "Door een secret key voor de webhook in te stellen, kunt u verzoeken verifiëren die naar de payload-URL worden gestuurd."
+  },
+  {
+   "id": "Webhooks:SettingsWebhook",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch compounds are not written as two words.",
+   "was": "Webhook instellingen",
+   "s": "Webhookinstellingen"
+  },
+  {
+   "id": "Webhooks:State",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same column is 'Status' in the plugin table; 'Staat' also means country.",
+   "was": "Staat",
+   "s": "Status"
+  },
+  {
+   "id": "Webhooks:WebhookCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other created events and the button of this dialog use 'aangemaakt' / 'aanmaken'.",
+   "was": "Webhook gemaakt",
+   "s": "Webhook aangemaakt"
+  },
+  {
+   "id": "Webhooks:WebhookDetails",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch compounds are not written as two words.",
+   "was": "Webhook details",
+   "s": "Webhookdetails"
+  },
+  {
+   "id": "Webhooks:WebhookEditedSuccessfully",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch compounds are not written as two words.",
+   "was": "Webhook configuratie succesvol bewerkt",
+   "s": "Webhookconfiguratie succesvol bewerkt"
+  },
+  {
+   "id": "Webhooks:WebhookHistory",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch compounds are not written as two words.",
+   "was": "Webhook geschiedenis",
+   "s": "Webhookgeschiedenis"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Only 'Webhooks Gids' is left: 'read ... to learn more' is lost and the compound is split.",
+   "was": "Webhooks Gids",
+   "s": "Lees de webhookhandleiding voor meer informatie."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Renders an older English text: 'aan de kant van elke toepassing of website die u gebruikt' instead of other apps, and 'whenever specific events happen' is lost.",
+   "was": "Gebruik webhooks om aangepaste acties uit te voeren aan de kant van elke toepassing of website die u gebruikt op basis van verschillende gebeurtenissen in {{organizationName}} {{productName}}.\nHier kunt u al uw webhooks aanmaken en beheren, ze configureren en door de geschiedenis van elke webhook bladeren om hun prestaties te controleren.",
+   "s": "Gebruik webhooks om aangepaste acties in andere apps of websites te activeren wanneer er specifieke gebeurtenissen plaatsvinden in {{organizationName}} {{productName}}.\nMaak en beheer hier uw webhooks, configureer ze naar wens en bekijk het geschiedenislogboek om te volgen hoe elke webhook presteert."
+  },
+  {
+   "id": "login/Errors:ErrorExpiredActivationLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'link' everywhere else, including the neighbouring error messages.",
+   "was": "Koppeling is verlopen",
+   "s": "Link is verlopen"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'social media account' is a split compound, and the user must connect the account, not 'make a connection with' it.",
+   "was": "Kan het geassocieerde account van de derde partij niet vinden. U moet eerst verbinding maken met uw social media account op de profielbewerkingspagina.",
+   "s": "Kan het gekoppelde account van derden niet vinden. U moet eerst uw socialmedia-account koppelen op de pagina voor profielbewerking."
+  },
+  {
+   "id": "login/Errors:OAuthClientEmpty",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with 'ID' needs a hyphen.",
+   "was": "Client ID kon niet worden gevonden",
+   "s": "Client-ID kon niet worden gevonden"
+  },
+  {
+   "id": "login/Errors:SsoAttributesNotFound",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "SAML assertion attributes became 'confirmation characteristics'; the SSO page calls them 'asserties' and 'attributen'.",
+   "was": "Authenticatie mislukt (bevestigingskenmerken niet gevonden)",
+   "s": "Authenticatie mislukt (assertie-attributen niet gevonden)"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says blocked instead of disabled.",
+   "was": "Single Sign-on is geblokkeerd",
+   "s": "Single Sign-On is uitgeschakeld"
+  },
+  {
+   "id": "login/Errors:SsoSettingsEmptyToken",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'authenticatietoken' is one word, as in the neighbouring errors.",
+   "was": "Authenticatie token kon niet worden gevonden",
+   "s": "Authenticatietoken kon niet worden gevonden"
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says blocked instead of disabled; the account status is 'Uitgeschakeld'.",
+   "was": "Deze gebruiker is geblokkeerd",
+   "s": "Deze gebruiker is uitgeschakeld"
+  }
+ ]
+}

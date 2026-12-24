@@ -1,0 +1,816 @@
+{
+ "lang": "ro",
+ "unit": "u01",
+ "at": "2026-12-24T13:57:28.964Z",
+ "hashes": "99691509182edaf40d213b8ef09bce2a48a78533fbc53b2803caf1cf0a1a1b453b141d39fb1a029ab147d3536deb52562d1617890998c4153ac99beb43d199ca5fb10512a835c468ca441a690c4eea490bed11f84352e2041b416f59e5b63fd765442f8d8f4a36d4798bc07290f72fdd56a8af633826907663c1cd3a2aeca90a5e0745d3595e71fd33aaf17ddce4f251b2949d56863322eca33d333b559d5fe970a0b0707ee0c88ae030a11b3ee2319072fc727acbb85ceb43529591589ac29fea9c668a71c3edead85a5ff19b76476fcb027fef2be072521f3e07607ee0c88a153bd67de030a11b362152089ea987ad4bd7613ce025399cc730f64661e4d51e6600e8fd578725eb8b8be2752df7a198297ad1af3a8bf3e82cb16b78501baaa01cac08a7b72bb833b294ac76f0a4bae970a00eef3655acda17df04e5562814187fe1156fdb71217b17568f92be9652eff0663197c6acf11c369002801c9e922fcba649f5a3b20fe6c31c1a2c5c9e53a02c8de6aa12356b510575192b32331fea30c2067d5308bdf7be7e063307d40b2980a8da6ed3315774e1f7f0b50b74b6516528d3f0e3e7d19c8e045e19189ab7769968f9d7a96f4ad8c8526965cee90eb82c09e6e69fcea1840961ddca7b688f5997fa96fb23168a722cb1b2ea8b5fbe691cacc0dc4037b0987d2208a4f0a48c9441a5baf3994c2f7bf27d52184db41fdb605e8511174953923e95346de97ac635a47e4c4fad67f6953c3a2a23a035a0649d6dcc67a182d55232b2ed2ab6f2cb990edd197ee7f81490894a5ab1ab49f2000628889a41c80d94ecb333b90059b9767e321a55ddd4a2f1e568036cf39d9f0078c0e66b2e364e9c7674a596398e2c1d269fbdd57ef017d3da6098e02944330cafb90a8597a20076abb826b74e1e47bccaf0a6300fdc3ede81ad80dc8e5696291ee2840238cc46a39e9327b16b7b90d97eb575a9b0a6892dbccfbdf3bc229c0b18e2b209fbdea620a742107ac156eb22d100e792ac40a2402cd60a85e2a1a025e0fb530d0ccd69d4356831ddbd799ef46395fc4522c7fb729ce72a817f3429f423b1aeedce0f246a7419be2fae3eec464a037222765c4acd208abbb71928bd1771adff6753bf5dad5dc8041566a05c73f0b1d5bbe0b05c9a636bed796b12e9a4ccabbddd9fcb9af40f20890116aced3961bb42eac351e11db63bfff4d063b269dc7256bffc3b7ffe654a19a7966f75cf7fd5db50f0213c6534845eafe9e3f98ded73061cd9f0e16ca4d6979c0e301c4c6d28a116649502374ea9b37a18c1c7faead84d32c29540a0074639443e1e892facef065429488b70d2307e6e6a0181eaab029cafa817ba4a2c4d2ace436b238559152a9ba67238468b33cf42d32cf2cfc8b9e85331384ca3fc0084faa89753476b3209ff7752f4e0105ccfe5c834ef16f840dff192519e1590707e89ec7621dd2f65b78c740fbbe665d0e26b096f328f4a5c2e0916afe7508e03e47c0f3b43dd78f89c14bf9c9f7f4af8a42ee93ab0c759da99891b75c664b585187baf96ef53538a1d8ebf3c9c44644d01ad8bca825a4f4b877c9ad52ebe78a1ba6fcfbec150d5c7892eb943d64422b75178cf7d45c651a7c7396a59e58db319eb977dd1a3bc5ee91ec8b7925b3c4368e8a58d71a6c3d11cbb4d73e972148468d4ec6a252956095cdb421e0f4dcdd536b5f3b3eab54fba413699b331376f3bb525d3e573a7d1199fa23cd897e2c3a751fb2394451b63c0b94d7e3b6206239ef4a7aa0fa9f88d198b19a49c50c91bf2cdab98d94fc9ccb5f611ce15063b75dc5a2d9b068bcae328014b112c3fe0cd035941d8b9361efd334ab1dafcb75fd5e065206232f15c65ce7cde19d0909472c6a97f1b2abb86dd9278ba46ce831a4a762cf4f5814f27d1824e6491b62dde316e35877b5f42261a4b676782eed37593449ab2438cd9b2f229533032572939a2899eea094620b1738932e80817c1d421f8844084cdf5fef44a9d59e1890c4832fdb445554677a31b13b796df9500bec3606dc552e9a17527069de2214e325796ffce",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFindLargeFilesPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'întrebați-mă domeniul de foldere și o dimensiune' is a calque: one cannot 'întreba' a size, and 'domeniul de foldere' is not Romanian.",
+   "was": "Găsiți cele mai mari fișiere din secțiunea Fișiere, ordonați-le după dimensiune și arătați unde se află. Dacă aceste informații nu sunt furnizate, întrebați-mă domeniul de foldere și o dimensiune minimă opțională.",
+   "s": "Găsiți cele mai mari fișiere din secțiunea Fișiere, ordonați-le după dimensiune și arătați unde se află. Dacă aceste informații nu sunt furnizate, întrebați-mă în ce foldere să căutați și, opțional, care este dimensiunea minimă a fișierelor."
+  },
+  {
+   "id": "AiSuggestions:FilesFindPossibleDuplicatesPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'domeniul de foldere' is a word-for-word calque of 'folder scope' that does not read as Romanian.",
+   "was": "Găsiți posibile fișiere duplicate comparând numele, dimensiunile și datele modificării, fără a șterge nimic. Dacă aceste informații nu sunt furnizate, întrebați-mă domeniul de foldere și dacă să comparați nume, dimensiuni, date sau conținut.",
+   "s": "Găsiți posibile fișiere duplicate comparând numele, dimensiunile și datele modificării, fără a șterge nimic. Dacă aceste informații nu sunt furnizate, întrebați-mă în ce foldere să căutați și dacă să comparați nume, dimensiuni, date sau conținut."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderOrganizeThisFolderPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong: a confirmation is requested ('a cere'), not 'întrebat'.",
+   "was": "Propuneți o structură clară de foldere pentru folderul curent și arătați planul de mutare înainte de a aplica orice modificare. Dacă aceste informații nu sunt furnizate, întrebați-mă regulile de grupare preferate și o confirmare înainte de a muta ceva.",
+   "s": "Propuneți o structură clară de foldere pentru folderul curent și arătați planul de mutare înainte de a aplica orice modificare. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez regulile de grupare preferate și să confirm înainte de a muta ceva."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake and says to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Redenumiți folderul din folderul curent și arătați modificarea propusă înainte de a o aplica. Dacă aceste informații nu sunt furnizate, întrebați-mă noul nume.",
+   "s": "Redenumiți folderul curent și arătați modificarea propusă înainte de a o aplica. Dacă aceste informații nu sunt furnizate, întrebați-mă noul nume."
+  },
+  {
+   "id": "AiSuggestions:FilesOrganizeFilesIntoFoldersPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong: a confirmation is requested ('a cere'), not 'întrebat'.",
+   "was": "Organizați fișierele în foldere în secțiunea Fișiere; propuneți un plan clar înainte de a face modificări. Dacă aceste informații nu sunt furnizate, întrebați-mă regulile de grupare preferate și o confirmare înainte de a muta ceva.",
+   "s": "Organizați fișierele în foldere în secțiunea Fișiere; propuneți un plan clar înainte de a face modificări. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez regulile de grupare preferate și să confirm înainte de a muta ceva."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong: a confirmation is requested ('a cere'), not 'întrebat'.",
+   "was": "Propuneți cum să organizați în foldere fișierele din lista Recente curentă, fără a muta încă nimic. Dacă aceste informații nu sunt furnizate, întrebați-mă regulile de grupare preferate și o confirmare înainte de a muta ceva.",
+   "s": "Propuneți cum să organizați în foldere fișierele din lista Recente curentă, fără a muta încă nimic. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez regulile de grupare preferate și să confirm înainte de a muta ceva."
+  },
+  {
+   "id": "AiSuggestions:FilesSuggestFilesToCleanUpPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'domeniul de foldere' is a word-for-word calque of 'folder scope' that does not read as Romanian.",
+   "was": "Identificați fișierele mari, vechi, duplicate sau nefolosite care ar putea fi eliminate în siguranță și explicați fiecare sugestie fără a șterge nimic. Dacă aceste informații nu sunt furnizate, întrebați-mă domeniul de foldere, pragul de vechime sau dimensiune și fișierele care trebuie excluse.",
+   "s": "Identificați fișierele mari, vechi, duplicate sau nefolosite care ar putea fi eliminate în siguranță și explicați fiecare sugestie fără a șterge nimic. Dacă aceste informații nu sunt furnizate, întrebați-mă ce foldere să verificați, care este pragul de vechime sau dimensiune și ce fișiere trebuie excluse."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrashPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong ('a cere' is needed), and the section is named 'Coș de gunoi'.",
+   "was": "Ștergeți definitiv toate elementele din coșul de reciclare doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Ștergeți definitiv toate elementele din coșul de gunoi doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez elementele exacte și să confirm înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong ('a cere' is needed), and the section is named 'Coș de gunoi'.",
+   "was": "Analizați elementele din coșul de reciclare și identificați ce pare sigur de șters definitiv, fără a șterge încă nimic. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Analizați elementele din coșul de gunoi și identificați ce pare sigur de șters definitiv, fără a șterge încă nimic. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez elementele exacte și să confirm înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatSInTrashPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă un proprietar, tip sau interval' is ungrammatical ('a cere' is needed), and the section is named 'Coș de gunoi'.",
+   "was": "Afișați fișierele și folderele aflate în prezent în coșul de reciclare, cu tipul, locația inițială și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, tip sau interval de date opțional pentru a restrânge lista.",
+   "s": "Afișați fișierele și folderele aflate în prezent în coșul de gunoi, cu tipul, locația inițială și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, cereți-mi, opțional, un proprietar, un tip sau un interval de date pentru a restrânge lista."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceOrganizeFormsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong: a confirmation is requested ('a cere'), not 'întrebat'.",
+   "was": "Propuneți un mod clar de organizare a formularelor din spațiul de formulare curent înainte de a aplica orice modificare. Dacă aceste informații nu sunt furnizate, întrebați-mă regulile de grupare preferate și o confirmare înainte de a muta ceva.",
+   "s": "Propuneți un mod clar de organizare a formularelor din spațiul de formulare curent înainte de a aplica orice modificare. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez regulile de grupare preferate și să confirm înainte de a muta ceva."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Salvați elementul ca șablon printre șabloanele disponibile' copies the garbled English; what is saved is the current form.",
+   "was": "Salvați elementul ca șablon printre șabloanele de formular disponibile, într-o structură clară și reutilizabilă. Dacă aceste informații nu sunt furnizate, întrebați-mă numele șablonului, cazul de utilizare vizat și modificările de aplicat.",
+   "s": "Salvați formularul curent ca șablon, cu o structură clară și reutilizabilă. Dacă aceste informații nu sunt furnizate, întrebați-mă numele șablonului, cazul de utilizare vizat și modificările de aplicat."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashDeletePermanentlyPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong ('a cere' is needed), and the section is named 'Coș de gunoi'.",
+   "was": "Ștergeți definitiv elementele din coșul de reciclare pentru formulare doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Ștergeți definitiv elementele din coșul de gunoi pentru formulare doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez elementele exacte și să confirm înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashWhatSDeletedPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă un proprietar, tip sau interval' is ungrammatical ('a cere' is needed), and the section is named 'Coș de gunoi'.",
+   "was": "Afișați formularele și spațiile de formulare aflate în prezent în coșul de reciclare, cu tipul și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, tip sau interval de date opțional pentru a restrânge lista.",
+   "s": "Afișați formularele și spațiile de formulare aflate în prezent în coșul de gunoi, cu tipul și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, cereți-mi, opțional, un proprietar, un tip sau un interval de date pentru a restrânge lista."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomOrganizeContentPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong: a confirmation is requested ('a cere'), not 'întrebat'.",
+   "was": "Propuneți o structură clară de foldere pentru sala curentă și arătați planul de mutare înainte de a aplica modificările. Dacă aceste informații nu sunt furnizate, întrebați-mă regulile de grupare preferate și o confirmare înainte de a muta ceva.",
+   "s": "Propuneți o structură clară de foldere pentru sala curentă și arătați planul de mutare înainte de a aplica modificările. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez regulile de grupare preferate și să confirm înainte de a muta ceva."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong: a confirmation is requested ('a cere'), not 'întrebat'.",
+   "was": "Ștergeți o sală arhivată din arhiva sălilor doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Ștergeți o sală arhivată din arhiva sălilor doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez elementele exacte și să confirm înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveShowRoomArchivePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă un proprietar, tip sau interval' is ungrammatical; 'a cere' is needed.",
+   "was": "Afișați sălile arhivate, grupate după tip sau după data arhivării, cu o scurtă descriere pentru fiecare sală. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, tip sau interval de date opțional pentru a restrânge lista.",
+   "s": "Afișați sălile arhivate, grupate după tip sau după data arhivării, cu o scurtă descriere pentru fiecare sală. Dacă aceste informații nu sunt furnizate, cereți-mi, opțional, un proprietar, un tip sau un interval de date pentru a restrânge lista."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong: a confirmation is requested ('a cere'), not 'întrebat'.",
+   "was": "Arhivați sălile selectate dintre sălile mele favorite doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Arhivați sălile selectate dintre sălile mele favorite doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez elementele exacte și să confirm înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong: a confirmation is requested ('a cere'), not 'întrebat'.",
+   "was": "Arhivați sălile inactive dintre sălile recente doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Arhivați sălile inactive dintre sălile recente doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez elementele exacte și să confirm înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:RoomsShowRoomsIManagePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The enumeration mixes indefinite and definite nouns ('setări, participanți sau accesul').",
+   "was": "Afișați sălile în care pot gestiona setări, participanți sau accesul. Grupați-le după tipul sălii și indicați pe scurt rolul meu de administrare.",
+   "s": "Afișați sălile în care pot gestiona setările, participanții sau accesul. Grupați-le după tipul sălii și indicați pe scurt rolul meu de administrare."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Salvați elementul ca șablon printre șabloanele disponibile' copies the garbled English; what is saved is the current room.",
+   "was": "Salvați elementul ca șablon printre șabloanele de sală disponibile, într-o structură clară și reutilizabilă. Dacă aceste informații nu sunt furnizate, întrebați-mă numele șablonului, cazul de utilizare vizat și modificările de aplicat.",
+   "s": "Salvați sala curentă ca șablon, cu o structură clară și reutilizabilă. Dacă aceste informații nu sunt furnizate, întrebați-mă numele șablonului, cazul de utilizare vizat și modificările de aplicat."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Actualizați șablonul printre șabloanele disponibile' copies the garbled English and makes no sense in Romanian.",
+   "was": "Actualizați șablonul printre șabloanele de sală disponibile și arătați modificarea propusă înainte de a o aplica. Dacă aceste informații nu sunt furnizate, întrebați-mă numele șablonului, cazul de utilizare vizat și modificările de aplicat.",
+   "s": "Actualizați șablonul de sală selectat și arătați modificarea propusă înainte de a o aplica. Dacă aceste informații nu sunt furnizate, întrebați-mă numele șablonului, cazul de utilizare vizat și modificările de aplicat."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashDeletePermanentlyPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... o confirmare' is wrong ('a cere' is needed), and the section is named 'Coș de gunoi'.",
+   "was": "Ștergeți definitiv elementele din coșul de reciclare al sălilor doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, întrebați-mă elementele exacte și o confirmare înainte de orice acțiune ireversibilă.",
+   "s": "Ștergeți definitiv elementele din coșul de gunoi al sălilor doar după ce arătați impactul și cereți confirmare. Dacă aceste informații nu sunt furnizate, cereți-mi să precizez elementele exacte și să confirm înainte de orice acțiune ireversibilă."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashWhatSDeletedPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă un proprietar, tip sau interval' is ungrammatical ('a cere' is needed), and the section is named 'Coș de gunoi'.",
+   "was": "Afișați sălile aflate în prezent în coșul de reciclare, cu tipul, proprietarul și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, tip sau interval de date opțional pentru a restrânge lista.",
+   "s": "Afișați sălile aflate în prezent în coșul de gunoi, cu tipul, proprietarul și data ștergerii, atunci când este disponibilă. Dacă aceste informații nu sunt furnizate, cereți-mi, opțional, un proprietar, un tip sau un interval de date pentru a restrânge lista."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeFindFilesFromAPersonPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă ... un interval de date sau un tip de fișier' is ungrammatical; 'a cere' is needed.",
+   "was": "Găsiți fișierele primite de la o persoană printre fișierele partajate cu mine și returnați cele mai relevante rezultate. Dacă aceste informații nu sunt furnizate, întrebați-mă numele persoanei și, opțional, un interval de date sau un tip de fișier.",
+   "s": "Găsiți fișierele primite de la o persoană printre fișierele partajate cu mine și returnați cele mai relevante rezultate. Dacă aceste informații nu sunt furnizate, cereți-mi numele persoanei și, opțional, un interval de date sau un tip de fișier."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeWhatSSharedWithMePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'întrebați-mă un proprietar, interval de date sau tip' is ungrammatical; 'a cere' is needed.",
+   "was": "Afișați fișierele și folderele partajate cu mine, grupate după proprietar sau sursă, cu o scurtă descriere pentru fiecare element. Dacă aceste informații nu sunt furnizate, întrebați-mă un proprietar, interval de date sau tip de fișier opțional pentru a restrânge lista.",
+   "s": "Afișați fișierele și folderele partajate cu mine, grupate după proprietar sau sursă, cu o scurtă descriere pentru fiecare element. Dacă aceste informații nu sunt furnizate, cereți-mi, opțional, un proprietar, un interval de date sau un tip de fișier pentru a restrânge lista."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Solicitare unui nou' is a broken phrase with a wrong case and no noun; the button requests new backup codes.",
+   "was": "Solicitare unui nou",
+   "s": "Solicitare coduri noi"
+  },
+  {
+   "id": "ChangeEmailDialog:EmailChangeTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition is missing: 'adresa de e-mail', as in the rest of the dialog.",
+   "was": "Modificarea adresei e-mail",
+   "s": "Modificarea adresei de e-mail"
+  },
+  {
+   "id": "ChangePhoneDialog:ChangePhoneInstructionSent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject lacks the definite article that this sentence requires.",
+   "was": "Instrucțiuni de schimbare a numărului de telefon au fost trimise cu succes.",
+   "s": "Instrucțiunile de schimbare a numărului de telefon au fost trimise cu succes."
+  },
+  {
+   "id": "ChangePortalOwner:BackupPortal",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative addressed to the reader is used for an item in the list of the owner's rights ('Proprietarul poate:').",
+   "was": "Creați o copie de rezervă a datelor din spațiul de lucru",
+   "s": "Crearea unei copii de rezervă a datelor"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An imperative is used for an item in the list of the owner's rights, 'ca și administratori' lacks the article, and cedilla letters are used.",
+   "was": "Faceţi aceleaşi lucruri ca și administratori",
+   "s": "Aceleași acțiuni ca administratorii"
+  },
+  {
+   "id": "ChangePortalOwner:ManagePortal",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative addressed to the reader is used for an item in the list of the owner's rights ('Proprietarul poate:').",
+   "was": "Gestionați configurarea spațiului de lucru",
+   "s": "Gestionarea configurării spațiului de lucru"
+  },
+  {
+   "id": "ChangePortalOwner:ManageUser",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative addressed to the reader is used for an item in the list of the owner's rights ('Proprietarul poate:').",
+   "was": "Gestionați conturile de utilizator",
+   "s": "Gestionarea conturilor de utilizator"
+  },
+  {
+   "id": "ChangePortalOwner:PortalOwnerCan",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'poate:' is followed by a list of noun phrases ('Numire administratori', 'Configurare drepturi de acces'), which does not connect grammatically.",
+   "was": "Proprietarul spațiului de lucru poate:",
+   "s": "Drepturile proprietarului spațiului de lucru:"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'utilizatorii cu rol Proprietar sau dumneavoastră înșivă' is ungrammatical (the object needs 'pe') and suggests several owners.",
+   "was": "Puteți șterge sau activa ulterior utilizatorii dezactivați, dacă este cazul. Rețineți că nu puteți dezactiva utilizatorii cu rol Proprietar sau dumneavoastră înșivă.",
+   "s": "Puteți șterge sau activa ulterior utilizatorii dezactivați, dacă este cazul. Rețineți că nu puteți dezactiva proprietarul și nici propriul cont."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The reflexive pronoun is missing ('nu va putea conecta'), and 'this guest' became 'a guest'.",
+   "was": "Dacă dezactivați un invitat, acesta nu va putea conecta la spațiul de lucru.",
+   "s": "Dacă dezactivați acest invitat, acesta nu se va putea conecta la spațiul de lucru."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Misspelled 'aceștii' and missing reflexive pronoun ('nu vor putea conecta').",
+   "was": "Dacă dezactivați invitații, aceștii nu vor putea conecta la spațiul de lucru.",
+   "s": "Dacă dezactivați acești invitați, aceștia nu se vor putea conecta la spațiul de lucru."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The string is about one user but says 'acești utilizatori', followed by the singular 'acesta'.",
+   "was": "Dacă dezactivați acești utilizatori, acesta nu va putea să se conecteze la spațiul de lucru, în timp ce documentele și datele asociate vor rămâne intacte.",
+   "s": "Dacă dezactivați acest utilizator, acesta nu se va putea conecta la spațiul de lucru, dar documentele și datele sale vor rămâne intacte."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Plural 'acești utilizatori' is followed by the singular 'acesta nu va putea'.",
+   "was": "Dacă dezactivați acești utilizatori, acesta nu va putea să se conecteze la spațiul de lucru, în timp ce documentele și datele asociate vor rămâne intacte.",
+   "s": "Dacă dezactivați acești utilizatori, aceștia nu se vor putea conecta la spațiul de lucru, dar documentele și datele lor vor rămâne intacte."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The reflexive pronoun is missing ('va putea conecta'), and 'this guest' became 'a guest'.",
+   "was": "Dacă activați un invitat, acesta va putea conecta din nou la spațiul de lucru.",
+   "s": "Dacă activați acest invitat, acesta se va putea conecta din nou la spațiul de lucru."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Misspelled 'aceștii' and missing reflexive pronoun ('vor putea conecta').",
+   "was": "Dacă activați invitații, aceștii vor putea conecta din nou la spațiul de lucru.",
+   "s": "Dacă activați acești invitați, aceștia se vor putea conecta din nou la spațiul de lucru."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The string is about several users, but the translation speaks of one user.",
+   "was": "Dacă activați acest utilizator, acesta se va putea conecta din nou la spațiul de lucru și va putea accesa documentele și datele.",
+   "s": "Dacă activați acești utilizatori, aceștia se vor putea conecta din nou la spațiul de lucru și își vor putea accesa documentele și datele."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'îi se va stabili tip de utilizator' and 'propria lor secțiunea' are ungrammatical.",
+   "was": "Invitatul <strong>{{userName}}</strong> va fi deplasat în secțiunea {{membersSection}} și îi se va stabili tip de utilizator. Utilizatorii au propria lor secțiunea {{documentsSection}}, pot crea și modifica fișiere, dar nu pot crea săli.",
+   "s": "Invitatul <strong>{{userName}}</strong> va fi mutat în secțiunea {{membersSection}} și i se va atribui tipul Utilizator. Utilizatorii au propria lor secțiune {{documentsSection}}, pot crea și modifica fișiere, dar nu pot crea săli."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'li se vor stabili tip de utilizator' and 'propria lor secțiunea' are ungrammatical.",
+   "was": "Invitații selectați vor fi deplasați în secțiunea {{membersSection}} și li se vor stabili tip de utilizator. Utilizatorii au propria lor secțiunea {{documentsSection}}, pot crea și modifica fișiere, dar nu pot crea săli.",
+   "s": "Invitații selectați vor fi mutați în secțiunea {{membersSection}} și li se va atribui tipul Utilizator. Utilizatorii au propria lor secțiune {{documentsSection}}, pot crea și modifica fișiere, dar nu pot crea săli."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'îi se va' must be 'i se va', the role name is 'Administrator de sală', and cedilla letters are mixed with the correct comma-below ones.",
+   "was": "Invitatul <strong>{{userName}}</strong> va fi deplasat în secțiunea {{membersSection}} și îi se va stabili tipul <strong>'{{ secondType }}'</strong>. Administratorii sălii pot crea şi gestiona sălile atribuite, invita noi utilizatori şi atribui roluri de Administrator sală și de nivel inferior. Administratorii sălii pot accesa secţiunea {{documentsSection}}.",
+   "s": "Invitatul <strong>{{userName}}</strong> va fi mutat în secțiunea {{membersSection}} și i se va atribui tipul <strong>'{{ secondType }}'</strong>. Administratorii de sală pot crea și gestiona sălile atribuite, invita utilizatori noi și atribui roluri de Administrator de sală și de nivel inferior. Administratorii de sală au acces la secțiunea {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The role name is 'Administrator de sală', not 'Administrator sală', and cedilla letters are mixed with the correct comma-below ones.",
+   "was": "Invitații selectați vor fi deplasați în secțiunea {{membersSection}} și li se va stabili tipul <strong>'{{ secondType }}'</strong>. Administratorii sălii pot crea şi gestiona sălile atribuite, invita noi utilizatori şi atribui roluri de Administrator sală și de nivel inferior. Administratorii sălii pot accesa secţiunea {{documentsSection}}.",
+   "s": "Invitații selectați vor fi mutați în secțiunea {{membersSection}} și li se va atribui tipul <strong>'{{ secondType }}'</strong>. Administratorii de sală pot crea și gestiona sălile atribuite, invita utilizatori noi și atribui roluri de Administrator de sală și de nivel inferior. Administratorii de sală au acces la secțiunea {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeNote",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'schimba tipul pentru superadministratorul și pentru dvs.' is an ungrammatical calque.",
+   "was": "<1>Notă:</1> nu puteți schimba tipul pentru superadministratorul și pentru dvs.",
+   "s": "<1>Notă:</1> nu puteți schimba tipul superadministratorului și nici propriul tip."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'automatically' is lost, so the user is not told that the rooms are reassigned without any action.",
+   "was": "Sălile create de acest utilizator vor fi reatribuite contului dvs. Pentru a reatribui sălile unei alte persoane, faceți clic pe link-ul corespunzător de mai jos.",
+   "s": "Sălile create de acest utilizator vor fi atribuite automat contului dvs. Pentru a reatribui sălile unei alte persoane, faceți clic pe link-ul corespunzător de mai jos."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says the files were shared by the user instead of shared files created by them, and 'dvs' lacks its period.",
+   "was": "Toate fișierele care au fost partajate de acest utilizator vor fi <1>atribuite automat contului dvs în 30 de zile</1>. Pentru a reatribui sălile/fișierele partajate unei alte persoane, faceți clic pe link-ul corespunzător de mai jos.",
+   "s": "Toate fișierele partajate create de acest utilizator vor fi <1>atribuite automat contului dvs. în 30 de zile</1>. Pentru a reatribui sălile/fișierele partajate unei alte persoane, faceți clic pe link-ul corespunzător de mai jos."
+  },
+  {
+   "id": "ChangeUserTypeDialog:SuccessChangeGuestType",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject lacks the definite article; compare 'Tipul utilizatorului a fost modificat'.",
+   "was": "Tip de invitat a fost modificat cu succes",
+   "s": "Tipul invitatului a fost modificat cu succes"
+  },
+  {
+   "id": "Common:AIAgentsEmptyScreenTent",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'here' is lost and the informal 'Vezi' breaks the pattern of the sibling hints ('Detaliile sălilor aici').",
+   "was": "Vezi detalii despre agenții IA",
+   "s": "Detaliile agenților IA aici"
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is named 'Chat cu IA' in the sidebar and settings, but 'Chat IA' on its button.",
+   "was": "Chat IA",
+   "s": "Chat cu IA"
+  },
+  {
+   "id": "Common:AIExaPricingNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Service fee is 'comision de serviciu' everywhere else, and the sibling OpenRouter note uses the definite 'Prețurile'.",
+   "was": "<1>Prețuri Exa</1>, plus o taxă de serviciu de {{percent}}%",
+   "s": "<1>Prețurile Exa</1>, plus un comision de serviciu de {{percent}}%"
+  },
+  {
+   "id": "Common:AIFeaturesActivateDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The pronoun 'Activați-le' does not agree with the masculine 'activi' of the previous sentence and with 'a-i lăsa'.",
+   "was": "<1>Agenții și instrumentele IA nu sunt activi.</1> Activați-le pentru a crea agenți cu propria bază de cunoștințe, a-i partaja cu echipa dvs. și a-i lăsa să execute sarcini în toate aplicațiile dvs.",
+   "s": "<1>Agenții și instrumentele IA nu sunt activi.</1> Activați-i pentru a crea agenți cu propria bază de cunoștințe, a-i partaja cu echipa dvs. și a-i lăsa să execute sarcini în toate aplicațiile dvs."
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space after the last '>' in the path is missing.",
+   "was": "Istoricul detaliat al tranzacțiilor, statisticile de utilizare și gestionarea serviciului sunt disponibile în Facturare > Suplimente >Agenți și instrumente IA.",
+   "s": "Istoricul detaliat al tranzacțiilor, statisticile de utilizare și gestionarea serviciului sunt disponibile în Facturare > Suplimente > Agenți și instrumente IA."
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface calls it 'spațiu de lucru', not 'portal'.",
+   "was": "Nu există fonduri suficiente în portofelul portalului. Contactați plătitorul dvs. pentru a-l alimenta",
+   "s": "Nu există fonduri suficiente în portofelul spațiului de lucru. Contactați plătitorul dvs. pentru a-l alimenta"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button opens the settings of an agent; the old name 'proiect' appears nowhere else in the interface.",
+   "was": "Editați proiectul",
+   "s": "Editați agentul"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 'agent' in the interface, so the user cannot find 'setările proiectului'.",
+   "was": "Modelul acestui proiect nu mai este disponibil. Alegeți alt model în setările proiectului pentru a continua conversația.",
+   "s": "Modelul acestui agent nu mai este disponibil. Alegeți alt model în setările agentului pentru a continua conversația."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 'agent' and the role 'Manager de agent'; there is no 'manager de proiect' in the interface.",
+   "was": "Modelul acestui proiect nu mai este disponibil. Cereți unui manager de proiect să aleagă alt model.",
+   "s": "Modelul acestui agent nu mai este disponibil. Cereți unui manager de agent să aleagă alt model."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 'agent IA' in the interface, not 'proiect IA'.",
+   "was": "Acest proiect IA nu mai este disponibil",
+   "s": "Acest agent IA nu mai este disponibil"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names 'proiect', 'săli de instrucțiuni' and 'săli de cunoștințe' instead of agent, 'seturi de abilități' and 'baze de cunoștințe'.",
+   "was": "Un proiect care reunește un model, săli de instrucțiuni și săli de cunoștințe pentru chaturile membrilor săi.",
+   "s": "Un agent care reunește un model, seturi de abilități și baze de cunoștințe pentru chaturile membrilor săi."
+  },
+  {
+   "id": "Common:AIProvider",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term is 'furnizor IA', as in 'Furnizorul IA a rămas fără credite'.",
+   "was": "Furnizor de IA",
+   "s": "Furnizor IA"
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of several selected models and of automating tasks instead of one chosen model and solving tasks; 'în sala' is ungrammatical.",
+   "was": "Un chat universal pe baza modelelor text selectate. Folosiți chat-ul pentru a automatiza o mulțime de sarcini zilnice și colaborați la documente text, foile de calcul și prezentări. Toate fișierele adăugate în sala sunt folosite automat ca context în conversațiile cu chat-ul.",
+   "s": "Un chat versatil, bazat pe modelul de text ales de dvs. Folosiți-l pentru a rezolva sarcini zilnice și a colabora la documente text, foi de calcul și prezentări. Toate fișierele adăugate în sală sunt folosite automat drept context în conversațiile cu chatul."
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject lacks the article ('Instrumente ... au fost activate'), and 'service' is lost.",
+   "was": "Instrumente de IA au fost activate cu succes.",
+   "s": "Serviciul de instrumente IA a fost activat cu succes."
+  },
+  {
+   "id": "Common:AccessLevel",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Access is 'acces' ('drepturi de acces'); 'permisiune' is the term for permission.",
+   "was": "Nivel de permisiune",
+   "s": "Nivel de acces"
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The plural 'accese' means fits or attacks in Romanian; access rights take the singular 'acces'.",
+   "was": "Accese",
+   "s": "Acces"
+  },
+  {
+   "id": "Common:Action",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Uses the cedilla letter 'ţ' instead of the correct 'ț', unlike 'Acțiuni'.",
+   "was": "Acţiune",
+   "s": "Acțiune"
+  },
+  {
+   "id": "Common:ActivateLicense",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Uses the cedilla letter 'ţ' instead of the correct 'ț'.",
+   "was": "Activare licenţă",
+   "s": "Activare licență"
+  },
+  {
+   "id": "Common:ActivatePaidTariffExpiration",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period.",
+   "was": "Abonamentul dvs expiră pe {{date}}.",
+   "s": "Abonamentul dvs. expiră pe {{date}}."
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "style",
+   "sev": "minor",
+   "d": "'dvs' lacks its period, 'mesaj email' is not Romanian, and 'personale' stands far from its noun.",
+   "was": "Pentru termeni și condiții de reînnoire personale, contactați managerul dvs personal sau trimiteți un mesaj email la <1>{{email}}</1>",
+   "s": "Pentru condiții personalizate de reînnoire, contactați managerul dvs. dedicat sau scrieți-ne la <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:ActivateRenewSubscriptionHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Reînnoire abonamentul' has the wrong case; a genitive is required.",
+   "was": "Reînnoire abonamentul {{license}}",
+   "s": "Reînnoirea abonamentului {{license}}"
+  },
+  {
+   "id": "Common:ActivateRenewalDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'renewal' became 'actualizarea' (update), 'already' is lost, and the button is labelled 'Activați', not 'Activare'.",
+   "was": "Pentru a activa actualizarea cumpărată, încărcați-o mai jos și faceți clic pe butonul Activare.",
+   "s": "Pentru a activa reînnoirea deja cumpărată, încărcați-o mai jos și faceți clic pe butonul Activați."
+  },
+  {
+   "id": "Common:ActivateTariffDescrConnections",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period, and the pronoun is redundant in Romanian.",
+   "was": "Dvs utilizați {{organizationName}} {{productName}} {{license}}.",
+   "s": "Utilizați {{organizationName}} {{productName}} {{license}}."
+  },
+  {
+   "id": "Common:ActivateTariffDescrUsers",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period, and the pronoun is redundant in Romanian.",
+   "was": "Dvs utilizați {{organizationName}} {{productName}} {{license}} pentru <1>{{editingCount}}/{{limit}}</1> utilizatori.",
+   "s": "Utilizați {{organizationName}} {{productName}} {{license}} pentru <1>{{editingCount}}/{{limit}}</1> utilizatori."
+  },
+  {
+   "id": "Common:ActivateTariffLicenseExpired",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition before a full date: 'pe {{date}}', as in the sibling strings.",
+   "was": "Licența dumneavoastră a expirat în {{date}}.",
+   "s": "Licența dumneavoastră a expirat pe {{date}}"
+  },
+  {
+   "id": "Common:ActivateTariffLicenseTrialExpiration",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period.",
+   "was": "Versiunea dvs de încercare expiră pe {{date}}.",
+   "s": "Versiunea dvs. de încercare expiră pe {{date}}."
+  },
+  {
+   "id": "Common:ActivateUploadDescr",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button named in the text is labelled 'Activați', not 'Activare'.",
+   "was": "Pentru a activa licența, încărcați-o mai jos și faceți clic pe butonul Activare.",
+   "s": "Pentru a activa licența, încărcați-o mai jos și faceți clic pe butonul Activați."
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Continuă?' reads as 'does it continue?' instead of asking the user, and '{{organizationName}} IA' keeps the English word order.",
+   "was": "Adăugarea creditelor va activa automat {{organizationName}} IA și va face modelele disponibile tuturor utilizatorilor. Continuă?",
+   "s": "Adăugarea creditelor va activa automat IA {{organizationName}} și va face modelele disponibile tuturor utilizatorilor. Continuați?"
+  },
+  {
+   "id": "Common:AdditionalBackupsNotAvailable",
+   "type": "style",
+   "sev": "minor",
+   "d": "The informal 'alimentează' addresses the user as 'tu' in a sentence, while the interface uses the polite form.",
+   "was": "Copii de rezervă suplimentare indisponibile — alimentează portofelul",
+   "s": "Copii de rezervă suplimentare indisponibile — alimentați portofelul"
+  },
+  {
+   "id": "Common:AdditionalDiskStorage",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Stocare suplimentară a discului' means additional storing of the disk; the string is about extra disk space.",
+   "was": "Stocare suplimentară a discului",
+   "s": "Spațiu de stocare suplimentar pe disc"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters 'ţ' and 'ş' are mixed with the correct 'ț' and 'ș' in one sentence.",
+   "was": "Alegeţi dacă doriţi să afişaţi linkurile către resurse suplimentare în meniul spațiului de lucru.",
+   "s": "Alegeți dacă doriți să afișați linkurile către resurse suplimentare în meniul spațiului de lucru."
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'pe viață' means for a person's whole life; the other AI limit strings say 'în total'.",
+   "was": "Limită de cheltuieli pe viață.",
+   "s": "Limită totală de cheltuieli."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'pe viață' means for a person's whole life; the other AI limit strings say 'în total'.",
+   "was": "Limită pe viață per utilizator: {{amount}}. Cheltuielile per utilizator sunt în <1>Contacte</1>.",
+   "s": "Limită totală per utilizator: {{amount}}. Cheltuielile per utilizator sunt în <1>Contacte</1>."
+  },
+  {
+   "id": "Common:AgentProfileDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing.",
+   "was": "Alegeți modelul IA pe care îl va folosi acest agent în chaturi",
+   "s": "Alegeți modelul IA pe care îl va folosi acest agent în chaturi."
+  },
+  {
+   "id": "Common:AgentRenamed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the agent's room was renamed, while the agent itself was renamed.",
+   "was": "Sala <1>«{{oldRoomTitle}}»</1> a agentului a fost redenumită <2>«{{roomTitle}}»</2>",
+   "s": "Agentul <1>«{{oldRoomTitle}}»</1> a fost redenumit în <2>«{{roomTitle}}»</2>"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is now named 'Chat cu IA'; 'Sălile IA' is its old name.",
+   "was": "IA a fost dezactivată. Sălile IA nu vor fi disponibile până când superadministratorul o reactivează.",
+   "s": "IA a fost dezactivată. Chatul cu IA nu va fi disponibil până când superadministratorul o reactivează."
+  },
+  {
+   "id": "Common:AllTypesAvailableForEditing",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'toate tipuri de fișiere pot fi editate' lacks the article and turns the noun phrase into a clause.",
+   "was": "toate tipuri de fișiere pot fi editate în {{organizationName}}",
+   "s": "toate tipurile de fișiere care pot fi editate în {{organizationName}}"
+  },
+  {
+   "id": "Common:AmazonBucketTip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Uses cedilla letters 'ţ' instead of the correct 'ț'.",
+   "was": "Introduceţi numele unic al bucket-ului Amazon S3 unde doriţi să stocaţi copiile de rezervă.",
+   "s": "Introduceți numele unic al bucket-ului Amazon S3 unde doriți să stocați copiile de rezervă."
+  },
+  {
+   "id": "Common:AmazonRegionTip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Uses the cedilla letter 'ţ' instead of the correct 'ț'.",
+   "was": "Indicaţi regiunea AWS unde se află bucket-ul dvs. Amazon.",
+   "s": "Indicați regiunea AWS unde se află bucket-ul dvs. Amazon."
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Uses cedilla letters 'ţ' instead of the correct 'ț', and a comma splices two sentences.",
+   "was": "Aceasta este o proprietate opţională, modificaţi-o numai dacă doriţi să încercaţi un alt punct final al serviciului.",
+   "s": "Aceasta este o proprietate opțională; modificați-o numai dacă doriți să încercați un alt punct final al serviciului."
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Suma' is an amount of money; the field takes a quantity of storage in gigabytes.",
+   "was": "Suma ({{storageUnit}})",
+   "s": "Cantitate ({{storageUnit}})"
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'și 5 mai multe' is a word-for-word calque that is not Romanian; 'and 5 more' is 'și încă 5'.",
+   "was": "și <1>{{count}} mai multe</1>",
+   "s": "și <1>încă {{count}}</1>"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'agentul dvs. expert de {{count}}' is garbled; the number is the count of agents.",
+   "was": "Aceasta va șterge agentul dvs. expert de {{count}} și arbitrul, apoi va porni o nouă conversație de configurare. Expertul de configurare în sine va fi păstrat. Această acțiune nu poate fi anulată.",
+   "s": "Această acțiune va șterge {{count}} agent expert și arbitrul dvs., apoi va porni o nouă conversație de configurare. Expertul de configurare în sine va fi păstrat. Această acțiune nu poate fi anulată."
+  },
+  {
+   "id": "Common:ArchiveEmptyScreen",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters are mixed with comma-below ones, and 'puteți arhiva ... şi le restaurați' breaks the parallel construction.",
+   "was": "Puteţi arhiva sălile pe care nu le folosiţi şi le restaurați în spațiul de lucru în orice moment sau puteţi opta să le ştergeţi definitiv. Aceste săli vor apărea aici.",
+   "s": "Puteți arhiva sălile pe care nu le folosiți și le puteți restaura în spațiul de lucru în orice moment sau le puteți șterge definitiv. Aceste săli vor apărea aici."
+  },
+  {
+   "id": "Common:ArchiveRoom",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Uses the cedilla letter 'ţ' next to the correct 'ț'.",
+   "was": "Sunteţi pe cale să arhivați o sală.",
+   "s": "Sunteți pe cale să arhivați o sală."
+  },
+  {
+   "id": "Common:ArchiveRooms",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Uses the cedilla letter 'ţ' next to the correct 'ț'.",
+   "was": "Sunteţi pe cale să arhivați săli.",
+   "s": "Sunteți pe cale să arhivați săli."
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The menu action is left in English.",
+   "was": "Ask AI",
+   "s": "Întrebați IA"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'descrie ce ai nevoie' lacks the preposition 'de', 'întreabă orice întrebare' is a calque, the tone is informal, and a period was added to the placeholder.",
+   "was": "Întreabă orice întrebare sau descrie ce ai nevoie.",
+   "s": "Puneți orice întrebare sau descrieți de ce aveți nevoie"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective stands before the noun as in English; Romanian needs 'servere MCP disponibile'.",
+   "was": "Disponibile {{mcpServers}}",
+   "s": "{{mcpServers}} disponibile"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface calls it 'spațiu de lucru', not 'portal'.",
+   "was": "Plată în așteptare. După ce fondurile ajung în portofelul dvs., plătiți planul înainte de {{date}} pentru a evita blocarea portalului.",
+   "s": "Plată în așteptare. După ce fondurile ajung în portofelul dvs., plătiți planul înainte de {{date}} pentru a evita blocarea spațiului de lucru."
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'din lista' must be 'din listă', and 'fișierele respective' does not say that these are the files of the deleted items.",
+   "was": "Dacă ștergeți un element din lista, se șterg și toate fișierele respective. Această acțiune nu poate fi anulată. Pentru a șterge toate fișierele folosiți link-ul:",
+   "s": "Dacă ștergeți elemente din listă, se vor șterge și fișierele corespunzătoare acestora. Această acțiune nu poate fi anulată. Pentru a șterge toate fișierele, folosiți link-ul:"
+  }
+ ]
+}

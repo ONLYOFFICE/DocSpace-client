@@ -1,0 +1,888 @@
+{
+ "lang": "fr",
+ "unit": "u06",
+ "at": "2026-12-24T13:33:10.577Z",
+ "hashes": "e20834a3596f42411261b01216ac8cf04460bbc21e43d72d11d48fa8530ce54ae39ba0c3d71eb81e42125cae99329610de43a7176f2214a421e81e4e8cea8b5c2a9c509910a29dc4210bc693b74289e24b7a4d2c286a4e58bac75fd6373f80640770612629e2b87eccacbf5a44e2a4ed565053c322a7111ba43947562b64bd7e6a4966ce8c953463a39083456a4f6e119df0953f85845510834cba62180ded8a7ce3fabd35b997c64a5427c692aa2e03507eb766353fd49658942c5f55b07a939e2f9a3b4b8d3537a3f222e2194ab7a9662e4c1cefe104f5dfedc8adfe368261e6a103a9f189bfc99ac2ba1fa2cde2be5d2e0cc8eb747373874b9260caebf719601cddae86be07ef8565e3d2c52c80285289341fbad9c6589e757c915e19da66e44e7c3be5d668d97fa72f64e06a7d4d498db88445392bbfd481fe86ec4b962d333c57c1ba8f347d3721ac0ecf88185cee8e8aff6746ed781ea9a73e8be3a2bbadf49dfe3efc242e3b5e72a16aea4eef97b767e907f6abb458956d0619eab51d88fb42ec1b757a5f59482845f43cee905d39e397d5799125338d12d6772681267f3a4f35c265917db215836c48ef05cd7bc4e7c2beb6252496e72c79ec3d8e91be69cec395604a316248570e3f62edbf53f3026670f2a3a4ff199b892b1f96647de6318171c163329cbe3330c9de206a46dc6fdd719bf9e1e3c7b3a0f5ce87aa43f43b81697c0db01451a713925993e6f8ecfcaa9eee905de2ac83adb2bcebd8a053ecb665ec1f0c3d0a87346613c9336cc5a73631c80adcf6e9eb189da470258b385446a39f2c642bf23db5c85fc9f94a153055f30d5c6b013f92f45ecbdd87e9e2566727c7ec4ff52dbc1c2374a122bf9e3034caecb875d0da10139522312cbc6dc34a622bdfb7a3b9754effea0c1ffef62c1d761064cec6e9f6d709431b1721212cc7bb41e8f9374b96534515706056602342f7fe68ae5b59af91220dcc557af8fddf841a148f3c01a9f938adcf80ee02e61a2281775f2a3237de10055074266c2f56295e0f3c109f78c7dc0b080769b4af3a643c1e8e3f8f6fdca638b4179f3ed464138b7ecf26638bdd1484c3a91b7713d03430d8f7e4b390143c9733cd460a4b2dbcbfe0323514a3bd13dafb8e78ec944b8d6f4f7f1579f73de1f3a10ff11a067a2bc86380826eeceaff621eae0c4d548677cd561a8fa7bfa4c7cc592abcc00e11c760d100293c182a49d1701da18b7fee85be12392c803315a542939504dc36a8cc037a9defed3899b44d3f60cf603eac08256576684ed9acaea5444ac2c75010fa9e7f9888a0e651dec1f1e8e5a75a7d287c72d8ed14087bb74283e5783957a203f9dfdabf6ec37334b0bc4444521ce3c4590233bc6355fff0db2a658cfd8e58c5dc4e310088bd4657a6bbd8d2c582140ca020328fd6b98ca11eb867705c2dee836f08b712327a5f6c44497ec6551e24ac4a86086a4c35152abda6af8d1035545b69d73f7d8787984109bf89d1af893cfe6186ce91bd558abde542b122bd279d651cbb3871b25495ba2e427ac9add61b2d814a97d694ec92da57e4d8f037f9130b0968834538d58c39893f98c2b201b840a686d7bae3da027411127d64b0229ed2dd54efd008125067663f74acfb48857004c255169b2546ca3e360a150d43ef0c4e7e94f14b25aa005d74740bdd12c2478e3f38891fd0864ccb5400c3bbfe3a5b9eb74788983df6dff51d95769a1d5ce52120301e33d219379f4b8a342502bbb593cf4faf86821a1ebcb237e98e2faaac7d58b8d1fd3a1d75d0b0da6fb70849d8690039767bb2a3f8bdc1a7c4fa0bc1e93403ded9d65b15f857864dcc26798966900d2bd8853de3f273c25cafc2c8c7d89c37cacb3140d11add2520c79543fd9a427e9c549c7e8c161b43a4e0ab4ba324b17de828c649b04de83523e3a6f2bf5054b64f6e0537da88b56c4086f7f0c09426ce17f669827ae6dcae36a47593fdbe2661f0f2f47ac818cbf6ca83deec7f42f9d078044c809cb8585a4387631c0431931987b2eaeaed2b49cfa22347633dd1eec13810d8d99ebc8e7c78b742af3d5b99a9b959692fe54d04e9521e78e238f46a30eb658edc84f2728d1042716f5bb95dd02396f3d25473e6bfc95844d01bc98cb818b90e3f104c480736ab8439da20d50ea353434f4681a7e2862dc95ca44e75579a65238ca0d172d40fb6e7e223ed937f645f4da6336ec76d2bea779018afcf4f3105d008ad7fed66f0963c42677de1cec3c368e912c3989ee0f0261a245633ecd8b5e1a5ea0cddb3801f15e10a47c9196c5b7f082eba1b64654708faed774f38c6078c62e650874884d38dac8bda63ca5e966518b885050dd010e113d06f9e7fec0af195cad565c1bac470716596efd01b0ed51c7b8cdb58021e89cfb8611ab28c2ccfea7554cfcc76004a16d7c05eedbd377e8e6a28102dc220a253731e20d0def3a96d1aae6483ca263309ceef86b6f94b8adbb495c2451ddd2c98dcc15a4d3e591778f027d850d459e40c86a4b1ca66f17f8bd4651cc905c016a0dd",
+ "findings": [
+  {
+   "id": "Notifications:SuccessConnected",
+   "type": "style",
+   "sev": "minor",
+   "d": "'là-bas' is a calque of 'there' that no French writer would use for a notification channel.",
+   "was": "{{serviceName}} a été connecté avec succès en tant que canal de notification. Vous recevrez désormais des mises à jour là-bas.",
+   "s": "{{serviceName}} a été connecté avec succès en tant que canal de notification. Vous y recevrez désormais les mises à jour."
+  },
+  {
+   "id": "Notifications:SuccessDisconnected",
+   "type": "style",
+   "sev": "minor",
+   "d": "'là-bas' is a calque of 'there' that no French writer would use for a notification channel.",
+   "was": "{{serviceName}} a été déconnecté avec succès en tant que canal de notification. Les notifications ne seront plus envoyées là-bas.",
+   "s": "{{serviceName}} a été déconnecté avec succès en tant que canal de notification. Les notifications n'y seront plus envoyées."
+  },
+  {
+   "id": "OAuth:AllowedOrigins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The web term 'origin' (scheme, host, port) is 'origine' in French, not 'source'.",
+   "was": "Sources autorisées",
+   "s": "Origines autorisées"
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label of the field with the authorization link is translated as a command to authorize a link.",
+   "was": "Autoriser le lien",
+   "s": "Lien d'autorisation"
+  },
+  {
+   "id": "OAuth:BasicInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Information' must be plural in this section heading.",
+   "was": "Information de base",
+   "s": "Informations de base"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'espace documentaire' is an outdated name; the interface calls it 'espace de travail'.",
+   "was": "Si vous supprimez cette application, tous les consentements et autorisations actifs seront révoqués. Si un utilisateur tente d'ouvrir l'écran de consentement pour cette application, une erreur se produira dans l'espace documentaire et l'utilisateur sera redirigé vers l'URL de redirection spécifiée.",
+   "s": "Si vous supprimez cette application, tous les consentements et autorisations actifs seront révoqués. Si un utilisateur tente d'ouvrir l'écran de consentement pour cette application, une erreur se produira dans l'espace de travail et l'utilisateur sera redirigé vers l'URL de redirection spécifiée."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The text starts with several applications and then speaks of 'cette application', and 'espace documentaire' is an outdated name for 'espace de travail'.",
+   "was": "Si vous supprimez ces applications, tous les consentements et autorisations actifs seront révoqués. Si un utilisateur tente d'ouvrir l'écran de consentement pour cette application, une erreur se produira dans l'espace documentaire et l'utilisateur sera redirigé vers l'URL de redirection spécifiée.",
+   "s": "Si vous supprimez ces applications, tous les consentements et autorisations actifs seront révoqués. Si un utilisateur tente d'ouvrir l'écran de consentement pour l'une de ces applications, une erreur se produira dans l'espace de travail et l'utilisateur sera redirigé vers l'URL de redirection spécifiée."
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The last sentence speaks of one application while several are being disabled.",
+   "was": "Si vous désactivez ces applications, tous les consentements et autorisations actifs seront révoqués. Si nécessaire, vous pouvez activer l'application désactivée ultérieurement.",
+   "s": "Si vous désactivez ces applications, tous les consentements et autorisations actifs seront révoqués. Si nécessaire, vous pourrez réactiver les applications désactivées ultérieurement."
+  },
+  {
+   "id": "OAuth:GenerateTokenScope",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'applications à portée' is unclear and scope is called 'champs d'application' in the rest of the OAuth settings.",
+   "was": "Pour les applications à portée, le jeton aura la même portée que l'application.",
+   "s": "Pour les applications dotées de champs d'application, le jeton aura les mêmes champs d'application que l'application."
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The text follows an older English version: it does not say that access to the API is authorized, and the wording is clumsy.",
+   "was": "Utilisez OAuth 2.0 pour accéder à {{organizationName}} {{productName}} pour l'autorisation et d'autres actions telles que l'accès aux fichiers, etc. Ici, vous pouvez enregistrer une nouvelle application, gérer vos applications créées dans la liste, les désactiver et les activer.",
+   "s": "Utilisez OAuth 2.0 pour autoriser l'accès à l'API {{organizationName}} {{productName}} et effectuer des actions telles que l'accès aux fichiers. Enregistrez ici de nouvelles applications et gérez-les, activez-les ou désactivez-les depuis la liste."
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field label 'Redirect URLs' is translated as a verb, '(it) redirects the URLs'.",
+   "was": "Redirige les URLs",
+   "s": "URL de redirection"
+  },
+  {
+   "id": "OAuth:RedirectsURLSHelpButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text says that the application contains sensitive information, while the user is sent back with that information.",
+   "was": "Après qu'un utilisateur a autorisé avec succès une application, le serveur d'autorisation redirige l'utilisateur vers l'application contenant des informations sensibles.",
+   "s": "Après qu'un utilisateur a autorisé avec succès une application, le serveur d'autorisation le redirige vers l'application en transmettant des informations sensibles."
+  },
+  {
+   "id": "OAuth:ScopesHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The noun 'Access' in the heading is translated as a verb, 'go to the scopes'.",
+   "was": "Accéder aux champs d'application",
+   "s": "Champs d'application des accès"
+  },
+  {
+   "id": "People:RemoveUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The dialog removes a user from a room, but 'Supprimer' says that the user is deleted.",
+   "was": "Supprimer l'utilisateur",
+   "s": "Retirer l'utilisateur"
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'supprimer' reads as deleting the user instead of removing them from the room, and 'l'achèvement d'un formulaire' is not how form filling is called.",
+   "was": "Vous êtes sur le point de supprimer un utilisateur de la salle. Veuillez noter que cet utilisateur participe activement à l'achèvement d'un formulaire. Si vous continuez, tous les formulaires auxquels il participe seront interrompus à leur étape.",
+   "s": "Vous êtes sur le point de retirer un utilisateur de la salle. Veuillez noter que cet utilisateur participe activement au remplissage de formulaires. Si vous continuez, tous les formulaires auxquels il participe seront interrompus à leur étape."
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyConnected",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The reflexive form says that the provider connected itself; the user connected it.",
+   "was": "Le fournisseur s'est connecté avec succès",
+   "s": "Le fournisseur a été connecté avec succès"
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyDisconnected",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong tense: 'est déconnecté avec succès' does not report a completed action.",
+   "was": "Le fournisseur est déconnecté avec succès",
+   "s": "Le fournisseur a été déconnecté avec succès"
+  },
+  {
+   "id": "SMTPSettings:EnterDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other placeholders of the same form use the infinitive 'Saisir'.",
+   "was": "Entrez le domaine",
+   "s": "Saisir le domaine"
+  },
+  {
+   "id": "SMTPSettings:EnterLogin",
+   "type": "style",
+   "sev": "minor",
+   "d": "The English word 'login' is left in; French interfaces say 'identifiant'.",
+   "was": "Saisir le login",
+   "s": "Saisir l'identifiant"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes the login name for the host, but the label says 'connection of the host'.",
+   "was": "Connexion de l'hôte",
+   "s": "Identifiant de l'hôte"
+  },
+  {
+   "id": "SMTPSettings:SendTestMail",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, and the settings description quotes this button as 'Envoyer un e-mail de test'.",
+   "was": "Envoyer message de test",
+   "s": "Envoyer un e-mail de test"
+  },
+  {
+   "id": "Settings:APIGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The verb of the link is lost, while the sibling OAuth link says 'Lire le guide'.",
+   "was": "Guide de l'API",
+   "s": "Lire le guide de l'API"
+  },
+  {
+   "id": "Settings:AccountsWithoutEmails",
+   "type": "style",
+   "sev": "minor",
+   "d": "'remplir une adresse' is a wrong collocation; an address is 'renseignée'.",
+   "was": "Nous avons trouvé <1>{{users}} utilisateurs</1> sans adresse e-mail. Vous pouvez remplir leurs adresses e-mail ou continuer sans cette action.",
+   "s": "Nous avons trouvé <1>{{users}} utilisateurs</1> sans adresse e-mail. Vous pouvez renseigner leurs adresses e-mail ou continuer sans cette action."
+  },
+  {
+   "id": "Settings:AdminsMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The setting lets people write to the administrator, but the title says the message comes from the administrator.",
+   "was": "Message de l'administrateur",
+   "s": "Message à l'administrateur"
+  },
+  {
+   "id": "Settings:AdminsMessageMobileDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The setting lets people write to the administrator, but its name says the message comes from the administrator.",
+   "was": "Les paramètres du message de l'administrateur permettent de contacter le super-administrateur.",
+   "s": "Les paramètres du message à l'administrateur permettent de contacter le super-administrateur."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variables make a broken phrase ('les ONLYOFFICE Agents et outils IA payants'), and DocSpace is presented as an editor.",
+   "was": "Activez ou désactivez les agents et outils IA dans tous les éditeurs de {{productName}} et {{organizationName}}. Lorsqu’ils sont désactivés, la section {{aiSettings}} est masquée, les agents IA deviennent indisponibles pour tous les utilisateurs et les {{organizationName}} {{aiServices}} payants ne sont plus accessibles. Votre historique d’interactions est conservé en sécurité et entièrement restauré si vous réactivez {{aiServices}}.",
+   "s": "Activez ou désactivez les agents et outils IA dans {{productName}} et les éditeurs {{organizationName}}. Lorsqu’ils sont désactivés, la section {{aiSettings}} est masquée, les agents IA deviennent indisponibles pour tous les utilisateurs et les services payants {{aiServices}} de {{organizationName}} ne sont plus accessibles. Votre historique d’interactions est conservé en sécurité et entièrement restauré si vous réactivez {{aiServices}}."
+  },
+  {
+   "id": "Settings:ApiKeysCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other cards of the Developer Tools page address the user with the imperative, not the infinitive.",
+   "was": "Créer et gérer toutes les clés API pour votre {{organizationName}} {{productName}}.",
+   "s": "Créez et gérez toutes les clés API pour votre {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Settings:ApiKeysShareDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The text follows an older English version: the advice to keep the keys private is lost and only one key is mentioned.",
+   "was": "Ne partagez pas votre clé API avec d'autres personnes et ne l'exposez pas dans le navigateur ou dans un autre code côté client.",
+   "s": "Gardez vos clés API privées — ne les partagez pas et ne les exposez pas dans le navigateur ou dans un autre code côté client."
+  },
+  {
+   "id": "Settings:BackupCreatedError",
+   "type": "style",
+   "sev": "minor",
+   "d": "'S'il vous plaît contactez' lacks a comma and is a calque; the interface uses 'Veuillez'.",
+   "was": "Une erreur s'est produite. S'il vous plaît contactez votre administrateur.",
+   "s": "Une erreur s'est produite. Veuillez contacter votre administrateur."
+  },
+  {
+   "id": "Settings:BlankForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other items of the same template list use 'vierge' for 'blank'.",
+   "was": "Formulaire PDF {{organizationName}} vide",
+   "s": "Formulaire PDF {{organizationName}} vierge"
+  },
+  {
+   "id": "Settings:ByApp",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The accent is missing in 'À', and the definite article points to an application not mentioned before.",
+   "was": "A l'aide de l'application d'authentification",
+   "s": "À l'aide d'une application d'authentification"
+  },
+  {
+   "id": "Settings:DNSSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The support team is called 'équipe de support' in the other settings texts, including the mobile version of this one.",
+   "was": "Vous souhaitez une URL personnalisée pour votre espace de travail ? Contactez notre équipe d'assistance, elle vous aidera à la configurer.",
+   "s": "Vous souhaitez une URL personnalisée pour votre espace de travail ? Contactez notre équipe de support, elle vous aidera à la configurer."
+  },
+  {
+   "id": "Settings:DNSSettingsHint",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the colon is missing.",
+   "was": "Saisissez le nom de domaine comme suit:",
+   "s": "Saisissez le nom de domaine comme suit :"
+  },
+  {
+   "id": "Settings:DataImportComplete",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The step title is a broken sentence without an article.",
+   "was": "Importation des données s'est terminée",
+   "s": "Importation des données terminée"
+  },
+  {
+   "id": "Settings:DetailedHelpCenter",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Help Center' is left in English, while the rest of the interface says 'Centre d'aide'.",
+   "was": "Instructions détaillées dans notre <1>Help Center</1>",
+   "s": "Instructions détaillées dans notre <1>Centre d'aide</1>"
+  },
+  {
+   "id": "Settings:DisableAiServicesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order in '{{organizationName}} IA' and a dangling gerund: the changes do not disable the AI.",
+   "was": "En désactivant {{organizationName}} IA, les changements suivants prendront effet :",
+   "s": "Si vous désactivez l'IA {{organizationName}}, les changements suivants prendront effet :"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing in 'de espace de travail', and the word 'internal' is lost.",
+   "was": "Adresse du service de documents pour les demandes provenant de espace de travail",
+   "s": "Adresse du service de documents pour les demandes internes provenant de l'espace de travail"
+  },
+  {
+   "id": "Settings:EnterNumber",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes a quantity of attempts, which is 'nombre'; 'numéro' is an identifying number.",
+   "was": "Entrez le numéro",
+   "s": "Saisir un nombre"
+  },
+  {
+   "id": "Settings:EnterTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes a duration in seconds, but the placeholder asks for the time of day.",
+   "was": "Entrez l'heure",
+   "s": "Saisir la durée"
+  },
+  {
+   "id": "Settings:ErrorOccuredDownloadLog",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong article: errors not mentioned before need 'Des', not 'Les'.",
+   "was": "Les erreurs se sont produites lors de l’importation des données. Téléchargez le journal pour les vérifier.",
+   "s": "Des erreurs se sont produites lors de l’importation des données. Téléchargez le journal pour les vérifier."
+  },
+  {
+   "id": "Settings:ImportCompleteDescriptionGoogle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The full sentence starts without the article.",
+   "was": "Importation des données de Google Workspace vers {{organizationName}} {{productName}} est terminée !",
+   "s": "L'importation des données de Google Workspace vers {{organizationName}} {{productName}} est terminée !"
+  },
+  {
+   "id": "Settings:ImportCompleteDescriptionNextcloud",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The full sentence starts without the article.",
+   "was": "Importation des données de Nextcloud vers {{organizationName}} {{productName}} est terminée !",
+   "s": "L'importation des données de Nextcloud vers {{organizationName}} {{productName}} est terminée !"
+  },
+  {
+   "id": "Settings:ImportCompleteDescriptionWorkspace",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The full sentence starts without the article.",
+   "was": "Importation des données de {{organizationName}} Workspace vers {{organizationName}} {{productName}} est terminée !",
+   "s": "L'importation des données de {{organizationName}} Workspace vers {{organizationName}} {{productName}} est terminée !"
+  },
+  {
+   "id": "Settings:ImportProcessingDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing at the start, and there is no period between the two sentences.",
+   "was": "Migration des données est en cours d'exécution Veuillez patienter.",
+   "s": "La migration des données est en cours. Veuillez patienter."
+  },
+  {
+   "id": "Settings:ImportSectionDescription",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The words 'de l'espace' are duplicated.",
+   "was": "Sélectionnez les sections à importer. Ces sections apparaîtront dans les sections appropriées de l'espace de l'espace de travail.",
+   "s": "Sélectionnez les sections à importer. Elles apparaîtront dans les sections correspondantes de l'espace de travail."
+  },
+  {
+   "id": "Settings:LastUpdate",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the colon is missing.",
+   "was": "Dernière mise à jour: {{date}}",
+   "s": "Dernière mise à jour : {{date}}"
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon before the number that follows is missing, and the word 'license' is lost.",
+   "was": "Limite autorisée des Administrateurs",
+   "s": "Limite d'administrateurs de la licence :"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The space before the colon is missing, and 'de nouveaux utilisateurs' and 'un compte de l'espace de travail' use wrong articles and prepositions.",
+   "was": "Le compteur de la limite autorisée inclut: les comptes existants dans l'espace de travail et de nouveaux utilisateurs que vous souhaitez importer. Lors de l'importation, le compteur ne prend pas en compte les utilisateurs qui ont déjà un compte de l'espace de travail. Votre licence de {{organizationName}} {{productName}} vous permet d'avoir {{maxLimit}} utilisateurs au maximum.",
+   "s": "Le compteur de la limite de licence inclut : les comptes existants dans l'espace de travail et les nouveaux utilisateurs que vous souhaitez importer. Si vous importez des utilisateurs qui ont déjà un compte dans l'espace de travail, ils ne seront pas comptés une nouvelle fois. Votre licence {{organizationName}} {{productName}} vous permet d'avoir {{maxLimit}} utilisateurs au maximum."
+  },
+  {
+   "id": "Settings:LoginHistoryTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Histoire' is a story or the study of the past; a log of events is 'historique'.",
+   "was": "Histoire de connexion",
+   "s": "Historique des connexions"
+  },
+  {
+   "id": "Settings:LoginLatestText",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Juste l'activité' is colloquial and wrong as a sentence subject.",
+   "was": "Juste l'activité la plus récente est affichée sur cette page. Les données elles-mêmes sont conservées pendant la période spécifiée dans le champ ci-dessous (180 jours maximum).",
+   "s": "Seule l'activité la plus récente est affichée sur cette page. Les données elles-mêmes sont conservées pendant la période spécifiée dans le champ ci-dessous (180 jours maximum)."
+  },
+  {
+   "id": "Settings:NewColorScheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The edit dialog of the same item calls a color scheme 'jeu de couleurs'.",
+   "was": "Nouvelle palette de couleurs",
+   "s": "Nouveau jeu de couleurs"
+  },
+  {
+   "id": "Settings:NumberOfActiveEmployees",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon before the number is missing.",
+   "was": "Nombre d'employés actifs {{count}}",
+   "s": "Nombre d'employés actifs : {{count}}"
+  },
+  {
+   "id": "Settings:PortalRenamingModalText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the question mark is missing.",
+   "was": "Vous êtes sur le point de renommer votre espace de travail. Êtes-vous sûr de vouloir continuer?",
+   "s": "Vous êtes sur le point de renommer votre espace de travail. Êtes-vous sûr de vouloir continuer ?"
+  },
+  {
+   "id": "Settings:ProjectsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'en tant qu'une salle' is ungrammatical: no article follows 'en tant que'.",
+   "was": "Chaque projet est importé en tant qu'une salle comportant tous les documents et les utilisateurs du projet. Le chef du projet devient le propriétaire de la salle.",
+   "s": "Chaque projet est importé en tant que salle contenant tous les documents et les utilisateurs du projet. Le chef de projet devient le propriétaire de la salle."
+  },
+  {
+   "id": "Settings:SelectUsersWithEmail",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong article: 'ayant l'adresse e-mail' refers to one specific address.",
+   "was": "Sélectionnez les utilisateurs ayant l'adresse e-mail",
+   "s": "Sélectionnez les utilisateurs ayant une adresse e-mail"
+  },
+  {
+   "id": "Settings:SelectedUsersCounter",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the colon is missing.",
+   "was": "Sélection: {{selectedUsers}}/{{totalUsers}} utilisateurs",
+   "s": "Sélection : {{selectedUsers}}/{{totalUsers}} utilisateurs"
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Resistance to guessing is lost, and 'l'efficacité à résister' is a clumsy calque.",
+   "was": "Les paramètres de force du mot de passe permettent de déterminer l'efficacité d'un mot de passe à résister aux attaques par force brute.",
+   "s": "Les paramètres de force du mot de passe permettent de déterminer l'efficacité d'un mot de passe face aux tentatives de le deviner et aux attaques par force brute."
+  },
+  {
+   "id": "Settings:StoragePeriod",
+   "type": "style",
+   "sev": "minor",
+   "d": "A field label does not take an article.",
+   "was": "La période de stockage",
+   "s": "Période de stockage"
+  },
+  {
+   "id": "Settings:Top5rooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The parallel heading for users says 'Top 5', and the space before the colon is missing.",
+   "was": "Cinq salles qui utilisent le plus d'espace de stockage:",
+   "s": "Top 5 des salles par utilisation de stockage :"
+  },
+  {
+   "id": "Settings:TotalStorage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the colon is missing.",
+   "was": "Espace de stockage total: {{size}}",
+   "s": "Espace de stockage total : {{size}}"
+  },
+  {
+   "id": "Settings:UnsupportedFilesDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The quoted link name has no quotation marks, so it merges with the sentence and makes it unreadable.",
+   "was": "Certains fichiers de sauvegarde ne sont pas pris en charge. Cliquez sur Vérifiez les fichiers non pris en charge pour télécharger la liste des éléments non pris en charge.",
+   "s": "Certains fichiers de sauvegarde ne sont pas pris en charge. Cliquez sur « Vérifiez les fichiers non pris en charge » pour télécharger la liste des éléments non pris en charge."
+  },
+  {
+   "id": "Settings:UseDigits",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing.",
+   "was": "Utiliser chiffres",
+   "s": "Utiliser des chiffres"
+  },
+  {
+   "id": "Settings:UseSpecialChar",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, and the password hints call them 'caractères spéciaux'.",
+   "was": "Utiliser symboles spéciaux",
+   "s": "Utiliser des caractères spéciaux"
+  },
+  {
+   "id": "Settings:UseUpperCase",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing.",
+   "was": "Utiliser majuscules",
+   "s": "Utiliser des majuscules"
+  },
+  {
+   "id": "Settings:UsedStorage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the colon is missing.",
+   "was": "Utilisé: {{size}}",
+   "s": "Utilisé : {{size}}"
+  },
+  {
+   "id": "Settings:WantToCancelDataImport",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the question mark is missing.",
+   "was": "Voulez-vous annuler l'importation des données?",
+   "s": "Voulez-vous annuler l'importation des données ?"
+  },
+  {
+   "id": "Settings:WebhooksDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other cards of the Developer Tools page address the user with the imperative, not the infinitive.",
+   "was": "Exécuter des actions personnalisées pour toute application ou site web que vous utilisez, en fonction de divers événements dans {{organizationName}} {{productName}}.",
+   "s": "Exécutez des actions personnalisées dans toute application ou tout site web que vous utilisez, en fonction de divers événements dans {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "There is no 'Comptes' section any more; the section is called 'Contacts'.",
+   "was": "La correspondance entre les attributs de l’authentification unique et les entrées de la section \"Comptes\".",
+   "s": "La correspondance entre les attributs de l’authentification unique et les entrées de la section \"Contacts\"."
+  },
+  {
+   "id": "SingleSignOn:CertificateExist",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong article: an indefinite certificate is meant.",
+   "was": "Le certificat avec le même type d’action existe déjà.",
+   "s": "Un certificat avec le même type d’action existe déjà"
+  },
+  {
+   "id": "SingleSignOn:CustomEntryButton",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Légende' is a caption of a picture; the text on a button is 'libellé'.",
+   "was": "Légende du bouton de connexion personnalisée",
+   "s": "Libellé personnalisé du bouton de connexion"
+  },
+  {
+   "id": "SingleSignOn:CustomEntryTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Légende' is a caption of a picture; the text on a button is 'libellé'.",
+   "was": "Légende du bouton utilisé pour se connecter à l’espace de travail avec le service d’authentification unique (Single Sign-On)",
+   "s": "Libellé du bouton utilisé pour se connecter à l’espace de travail avec le service d’authentification unique (Single Sign-On)"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrl",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'point final' means a full stop; an endpoint is 'point de terminaison', as in the other strings.",
+   "was": "URL du point final de déconnexion unique du fournisseur d'identité",
+   "s": "URL du point de terminaison de déconnexion unique du fournisseur d'identité"
+  },
+  {
+   "id": "SingleSignOn:ProviderURLTooltip",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Identity' is lost, so it is unclear which of the two SSO providers is meant.",
+   "was": "ID de l’entité du fournisseur (URL de l’émetteur)",
+   "s": "ID de l’entité du fournisseur d'identité (URL de l’émetteur)"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrl",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "An endpoint is 'point de terminaison'; the paired logout field uses yet another word.",
+   "was": "URL du point d’accès à l’authentification unique du fournisseur d'identité",
+   "s": "URL du point de terminaison d'authentification unique du fournisseur d'identité"
+  },
+  {
+   "id": "SingleSignOn:spSignExitRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring checkbox says 'Signer les demandes'; 'des' means only some of them.",
+   "was": "Signer des demandes de déconnexion",
+   "s": "Signer les demandes de déconnexion"
+  },
+  {
+   "id": "SingleSignOn:spSignResponseRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring checkboxes use the verb 'Signer', but this one is a noun.",
+   "was": "Signature des réponses de déconnexion",
+   "s": "Signer les réponses de déconnexion"
+  },
+  {
+   "id": "Translations:FolderTitleSkyDrive",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'de OneDrive' lacks elision; the WebDAV, Yandex and kDrive names do without the preposition.",
+   "was": "Répertoire de OneDrive",
+   "s": "Répertoire OneDrive"
+  },
+  {
+   "id": "Translations:SubNewForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Blanc' is the color white; an empty document is 'vierge'.",
+   "was": "Blanc",
+   "s": "Vierge"
+  },
+  {
+   "id": "Translations:ThirdPartyInfo",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'informations sur les tiers' means information about other people, not the connection data of a third-party service.",
+   "was": "Modifier les informations sur les tiers",
+   "s": "Modifier les informations du service tiers"
+  },
+  {
+   "id": "WebPlugins:DeletePluginDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The circumflex is missing in 'Êtes-vous'.",
+   "was": "Ce module complémentaire ne sera plus disponible pour les utilisateurs de l'espace de travail. Etes-vous sûr de vouloir continuer ?",
+   "s": "Ce module complémentaire ne sera plus disponible pour les utilisateurs de l'espace de travail. Êtes-vous sûr de vouloir continuer ?"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'module complémentaire SDK' is a plugin named SDK, not the SDK for plugins.",
+   "was": "Étendez les fonctionnalités à l'aide du module complémentaire SDK",
+   "s": "Étendez les fonctionnalités à l'aide du SDK de modules complémentaires"
+  },
+  {
+   "id": "WebPlugins:OrUploadPlugin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is 'téléverser' in the interface; 'importer' is used for data import.",
+   "was": "ou <1>importer un module complémentaire</1>",
+   "s": "ou <1>téléverser un module complémentaire</1>"
+  },
+  {
+   "id": "WebPlugins:PluginDeletedSuccessfully",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence has no article and uses the wrong tense.",
+   "was": "Module complémentaire est supprimé avec succès",
+   "s": "Module complémentaire supprimé avec succès"
+  },
+  {
+   "id": "WebPlugins:PluginSDKAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled 'SDK de modules complémentaires' but the text says 'Plugin SDK', and upload is 'téléverser' in the interface.",
+   "was": "Utilisez le Plugin SDK pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Activez un module complémentaire dans la liste ci-dessous ou importez le vôtre sous forme de fichier ZIP. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}.",
+   "s": "Utilisez le SDK de modules complémentaires pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Activez un module complémentaire dans la liste ci-dessous ou téléversez le vôtre sous forme de fichier ZIP. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}."
+  },
+  {
+   "id": "WebPlugins:PluginSDKAiDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is 'téléverser' in the interface; 'importer' is used for data import.",
+   "was": "Décrivez le module complémentaire dont vous avez besoin et l'IA le générera pour vous dans le chat IA, ou importez le vôtre sous forme de fichier ZIP. Activez des modules complémentaires dans la liste ci-dessous. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}.",
+   "s": "Décrivez le module complémentaire dont vous avez besoin et l'IA le générera pour vous dans le chat IA, ou téléversez le vôtre sous forme de fichier ZIP. Activez des modules complémentaires dans la liste ci-dessous. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}."
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same thing is called 'Plugin SDK' and 'SDK de modules complémentaires' within one text.",
+   "was": "Utilisez le Plugin SDK pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Parcourez les exemples de modules complémentaires ci-dessous, dont le code source est disponible sur {{github}}. Accédez à la section <1>SDK de modules complémentaires</1> dans les Outils de développement pour les activer dans votre espace de travail.",
+   "s": "Utilisez le SDK de modules complémentaires pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Parcourez les exemples de modules complémentaires ci-dessous, dont le code source est disponible sur {{github}}. Accédez à la section <1>SDK de modules complémentaires</1> dans les Outils de développement pour les activer dans votre espace de travail."
+  },
+  {
+   "id": "WebPlugins:PluginSDKListDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled 'SDK de modules complémentaires' but the text says 'Plugin SDK'.",
+   "was": "Utilisez le Plugin SDK pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Activez un module complémentaire dans la liste ci-dessous. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}.",
+   "s": "Utilisez le SDK de modules complémentaires pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Activez un module complémentaire dans la liste ci-dessous. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}."
+  },
+  {
+   "id": "WebPlugins:PluginSDKNoUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled 'SDK de modules complémentaires' but the text says 'Plugin SDK'.",
+   "was": "Utilisez le Plugin SDK pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}.",
+   "s": "Utilisez le SDK de modules complémentaires pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}."
+  },
+  {
+   "id": "WebPlugins:PluginSDKUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled 'SDK de modules complémentaires' but the text says 'Plugin SDK', and upload is 'téléverser' in the interface.",
+   "was": "Utilisez le Plugin SDK pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Importez votre propre module complémentaire sous forme de fichier ZIP : il fonctionnera uniquement pour vous. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}.",
+   "s": "Utilisez le SDK de modules complémentaires pour ajouter de nouvelles fonctionnalités, connecter des services tiers ou améliorer l'expérience existante. Téléversez votre propre module complémentaire sous forme de fichier ZIP : il fonctionnera uniquement pour vous. Les exemples de modules complémentaires sont fournis avec leur code source sur {{github}}."
+  },
+  {
+   "id": "WebPlugins:UploadPlugin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is 'téléverser' in the interface; 'importer' is used for data import.",
+   "was": "Importer un module complémentaire",
+   "s": "Téléverser un module complémentaire"
+  },
+  {
+   "id": "WebPlugins:UploadPluginAccessWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upload is 'téléverser' in the interface; 'importer' is used for data import.",
+   "was": "L'accès ne peut pas être modifié après l'importation. Pour le modifier, supprimez le module complémentaire et importez-le à nouveau.",
+   "s": "L'accès ne peut pas être modifié après le téléversement. Pour le modifier, supprimez le module complémentaire et téléversez-le à nouveau."
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Délai' is how long the delivery takes; the field shows when it happened.",
+   "was": "Délai de livraison",
+   "s": "Heure de livraison"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other events in the list are a noun with a participle, and the notification says 'Formulaire arrêté'.",
+   "was": "Arrêt du formulaire",
+   "s": "Formulaire arrêté"
+  },
+  {
+   "id": "Webhooks:NoResultsMatched",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'articles' means goods or press articles; list items are 'éléments'.",
+   "was": "Aucun résultat ne correspond à ce filtre. Essayez-en un autre ou effacez le filtre pour afficher tous les articles.",
+   "s": "Aucun résultat ne correspond à ce filtre. Essayez-en un autre ou effacez le filtre pour afficher tous les éléments."
+  },
+  {
+   "id": "Webhooks:Request",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "An HTTP request is 'requête', as in the headings inside this very tab.",
+   "was": "Demande",
+   "s": "Requête"
+  },
+  {
+   "id": "Webhooks:SecretKeyHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field is called 'URL de la charge utile' and HTTP requests are 'requêtes', but this hint says 'payload' and 'demandes'.",
+   "was": "La définition d'un secret pour le webhook permet de vérifier les demandes envoyées à l'URL du payload.",
+   "s": "La définition d'un secret pour le webhook permet de vérifier les requêtes envoyées à l'URL de la charge utile."
+  },
+  {
+   "id": "Webhooks:SelectDeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Délai' is how long the delivery takes; the button picks the hours of delivery.",
+   "was": "Sélectionner le délai de livraison",
+   "s": "Sélectionner l'heure de livraison"
+  },
+  {
+   "id": "Webhooks:WebhookRedilivered",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'redélivré' is not a French word for a repeated delivery.",
+   "was": "Webhook redélivré",
+   "s": "Webhook livré à nouveau"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The call to read the guide to learn more is lost.",
+   "was": "Guide sur les webhooks",
+   "s": "Lisez le guide sur les webhooks pour en savoir plus."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The text follows an older English version: it promises to download the history, and 'sur le côté de n'importe quelle application' is a calque.",
+   "was": "Utilisez les webhooks pour effectuer des actions personnalisées sur le côté de n'importe quelle application ou site web que vous utilisez en fonction de divers événements dans {{organizationName}} {{productName}}.\nIci, vous pouvez créer et gérer tous vos webhooks, les configurer et télécharger l'historique de chaque webhook pour vérifier leur efficacité.",
+   "s": "Utilisez les webhooks pour déclencher des actions personnalisées dans d'autres applications ou sites web lorsque des événements spécifiques se produisent dans {{organizationName}} {{productName}}.\nCréez et gérez vos webhooks ici, configurez-les selon vos besoins et consultez l'historique pour suivre le fonctionnement de chacun d'eux."
+  },
+  {
+   "id": "Wizard:ErrorInstanceId",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Identité' is not an ID; the field itself is called 'identifiant d'instance'.",
+   "was": "Identité d'instance non valide",
+   "s": "Identifiant d'instance non valide"
+  },
+  {
+   "id": "Wizard:ErrorPassword",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The sentence starts with a lowercase letter, and 'pré-requis' is a misspelled and wrong word for requirements.",
+   "was": "le mot de passe ne répond pas aux pré-requis de sécurité",
+   "s": "Le mot de passe ne répond pas aux exigences"
+  },
+  {
+   "id": "Wizard:License",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text is followed by the plural link 'Accords de licence', so the singular 'du' does not agree.",
+   "was": "Acceptez les termes du",
+   "s": "Acceptez les termes des"
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon is not in the source, and the neighbouring label 'Langue' has none.",
+   "was": "Fuseau horaire :",
+   "s": "Fuseau horaire"
+  },
+  {
+   "id": "login/Errors:ErrorInvalidActivationLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "With the article the phrase is a sentence without a verb.",
+   "was": "Le lien d'activation non valide",
+   "s": "Lien d'activation non valide"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Third-party' is lost, and 'Premièrement vous devez' and 'page d'édition du profil' are calques.",
+   "was": "Impossible de trouver le compte associé. Premièrement vous devez connecter votre compte de réseau social à la page d'édition du profil.",
+   "s": "Impossible de trouver le compte tiers associé. Vous devez d'abord connecter votre compte de réseau social sur la page de modification du profil."
+  },
+  {
+   "id": "login/Errors:OAuthClientEmpty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The client ID is called 'identifiant du client' elsewhere, and it is not a number.",
+   "was": "Le numéro identifiant du client n'a pas été trouvé",
+   "s": "L'identifiant du client n'a pas été trouvé"
+  },
+  {
+   "id": "login/Errors:RecaptchaInvalid",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The product name is spelled reCAPTCHA, and the adjective has a stray capital.",
+   "was": "Recaptcha Invalide",
+   "s": "reCAPTCHA non valide"
+  },
+  {
+   "id": "login/Errors:SsoAttributesNotFound",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text says that a statement of the attributes was not found instead of the attributes of the SAML assertion, and the accent in 'Échec' is missing.",
+   "was": "Echec d'authentification (affirmation des attributs non trouvée)",
+   "s": "Échec de l'authentification (attributs d'assertion introuvables)"
+  },
+  {
+   "id": "login/Errors:SsoAuthFailed",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The accent in 'Échec' and the article are missing.",
+   "was": "Echec d'authentification",
+   "s": "Échec de l'authentification"
+  }
+ ]
+}

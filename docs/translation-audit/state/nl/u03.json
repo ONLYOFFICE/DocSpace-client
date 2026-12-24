@@ -1,0 +1,856 @@
+{
+ "lang": "nl",
+ "unit": "u03",
+ "at": "2026-12-24T14:45:16.320Z",
+ "hashes": "6c246c10c9ce24573b8483b6d0a3d615c8dd52e13116c254a5d530481d401c42027a2732c4aa6f8700d8ebe049a2c680b1da285ec600afb444aab9496cf2db43e0acfae6f6f7ed8310ad22477018eb171d5cabbcd9b096e91458df230d22dd831faa2dff554e317eac5d62a1aff756ea109851f8019e6b79431e160ee757e95f520e825098b2cef8f1f9c0b64b587f675ad26147ceb2fa2786d7d4f9677ca224db26ad0b6126559bfe66a2d1b27c04c2556d1437db6994ecc7432cca0a77a59b91e7d7b6ec4302d7b2d71936a5272f1da68c918a7b5ff94985c82770e9661ca59c3d0b47779d4f6617f2ebeb1252a554e94510e8df546a340c10ed02bb9680f5bb31bdcda8636a3b3f9b609b871bd4f7a5713cbc5d6cb48ecaa9bf21eb28c27f1aa4eecccb6d4b23d845521d97b0a212fee7cac2e5039caf37fc94ef93382a9046073dcccf632127ca12f5eaa8cd7126248e640edb3550e443d3a06d12ecad357ed49cfbcf71f69a011ff3636b5e251cebe71f565af65c3a483a6791746cae5d8a9d51e5657c745cbc0cd7266ebf74a674a6dc7f17719e8d3be7587e0eb14927c6bdfb6aa47ecb3552b7c91b3d6ddf01f0afff6bfa2900b4fc4f949711c503a2946e7cb04d4c433d10af21bf2f4e116ced0a7aa1cc730d2e0d2ea12883892f21c831dfd7722f33a43698a1561a96e35723a27c666dd3b404228d91fe841791383a235513e99c401ed1f80b50b7d09d3c324bda5f9e4c29e83a4ad23c28119e94421437c3d191a66b4caadb3801aa97676838de45fd5fab49497ef6078d0680273901ae867f203d275fdf5035379f3210ff126a1eeba02b36d6b973786d5526ea30c4a71d184f4180db7694a085c79038e2d65fb1e878f418c0f0dc53395162021395f85c46f84ee8ab2e3902648814d498aed10c3e7e3922c9429ce651ca0a77bb225521703fc0c7ad31b16021de6ada0e511f808d8f4bd920cc7e554cda153cbc51bf6413aa2fbba7c32ed6a242b2029a35ecd95a54714619e33003aa47421bf75c0d482554e9350522c1843c337da561ecc37ecd82a61468b34b973441e14258cebf38edee1265836ff45b83e4e7e2213e09c24b473a210804d4876a1274d4612cc6eb7a78d520f8472fc1dcc50f8e0d353b410af76be73f8c5f4f0888917865a0430aced697915a3d2ea3b75d4d2d7d4c9361a5da1820d77f13f5022c7aaa64f5c4b9200d8cb598004090d280183efef03a2d5cf465dccf3cb6965c3eff3099497c3a9e99ecb850925672220a4949ef546910fb895990ca58283d2d2b36fa05048b879fded7924b5731ddb09232359a2dca7b633a0b183723d5818db3737f4e445c8da8c1445eccf3175ed1be435ea3e53b2d7d4dc287b03d7fd5bf1bb55809e16bd14188a03c225748a7d230e8408f401350fedcb6088d8dfa161af8b80daf4689f6fa35c7b9785a4c3bfc1ed46d0ebc8ab389d4530833bdf669f7e8fbc614ac02604d864b2e961eca1ce9f9fac30c7df824f0ec5604a3226b408bd7001f8ea72d6fe5ce084ddc06bec2180daf0ae73c7196ded7d6fe74e17e059f3541bffc1f9ca56bbbdd46eb5f0535f7a64f7b0cbdbb1b458b7038082e9936b4f80b14b47379e8a16441b7dd2d8059652c748754476539f8b1a15fd7b1794274040ce35067c314e997143b0320869444df6592ccc90746b55188ec20738248c4dbec9101cb74df9eb0b04cd2d9af071fa181d5d6db93a62397c7e98d8a7f156263fb1d879c662e0f29f7900d5836c48fa82d89d1deab616427a342972b14a4b28d806b36c400781d48bee92dd63d89b4d2b71fbaeecd5f9e2b3f5034b6571c0c4cac38b346c2754989b1552621e8b0a4083bcadfe8c4b99ab865177695552595355b16ea7981e18c81232f5f5b077e14de1d25d10c6a396127385b9d14e9f5368a9bc162ca599f7bbe8a63cabb49081906ca9535840e1b3d1e5c021991e520e59151d07c680cff7a65ad4265deab898be401ac9b0387599792cccb300a130b731ab42ebb3975314dc5e4724b6cf3504a0deceab9a3996e04ab461d3e0f692669129854b73ce219a81bb937c22f264a771748096cddf5e387b48f03b9b599f5301e1ae0e81237fd2b61cab576b777179660488bb63b553fdbd8189ee0be7d258b49217cc2f55ec7d992b775be2ded1d6b5db945014be0fc9bfd6340303eb30cfd30bece4a028c2b8ff7b6d0c061d3c09ab581a9738516cf45cec14c5099389950dc546000a06688f7285207571cdae46dd420ec45e4d45e91230213ea6896b5c64204126a479f73ac15de10456c675e63bc79c1eeb91066f69eca458eb4b4aa0596bf042149ed52cf4bbd1c882fe91a76bb080539cbe0186ddc707da35f50ee34a829a1c2ab73b492bc2523fb2cc5de6b9a46a540e2e3d61f2cb96c78f81032519621546ec728463f2effd74fb86e4f7b1fe5e810a1573e5c872fef4f08abef1dcbb32a158989ef43fb702af8c125fb42be089685b66a1344f55eae8ebb6dd691ec5405120c13f9c4234334168f0eb8680cdb5ce460bdbacd572525518387345a7ab5af321cb6472793ed7d9d294e89d63383228bee56920aaa5752d74bfd1cdc7b2d765a1dff5c201793f1cdbd999f9fdcf21704ad5982be40cbde72109800ce647b2401ca9c01da86cf3207daa3d1358acf4f8e82b7bbe9c99c08125edc1581d9923bd9ae40ddf3f6b135786e1abac372",
+ "findings": [
+  {
+   "id": "Common:KeyChangedDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Imitatie' (imitation) does not convey that someone is posing as the user, and plural 'zij genereren' does not agree with the single {{user}}.",
+   "was": "De versleutelingssleutel van {{user}} is gewijzigd sinds de laatste keer dat u deze heeft gezien. Dit kan gebeuren wanneer zij een nieuwe sleutel genereren (bijv. na verlies van toegang tot de oude) — maar het kan ook wijzen op imitatie.",
+   "s": "De versleutelingssleutel van {{user}} is gewijzigd sinds de laatste keer dat u deze heeft gezien. Dit kan gebeuren wanneer de gebruiker een nieuwe sleutel genereert (bijv. na verlies van toegang tot de oude) — maar het kan er ook op wijzen dat iemand zich als deze gebruiker voordoet."
+  },
+  {
+   "id": "Common:KeyChangedReasonAttack",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Imiteren' means to mimic; impersonating someone is 'zich voordoen als'.",
+   "was": "Iemand probeert de gebruiker te imiteren. Als u geen sleutelwijziging verwachtte, behandel dit dan als verdacht.",
+   "s": "Iemand probeert zich voor te doen als de gebruiker. Als u geen sleutelwijziging verwachtte, behandel dit dan als verdacht."
+  },
+  {
+   "id": "Common:KeyChangedReasonReset",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular 'de gebruiker heeft' is followed by plural 'hun' and 'zij ... waren'.",
+   "was": "De gebruiker heeft hun versleutelingssleutels gereset nadat zij hun wachtzin waren vergeten.",
+   "s": "De gebruiker heeft de eigen versleutelingssleutels gereset na het vergeten van de wachtzin."
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Genereert geen samenvattingen of voert globale analyses uit' leaves the second verb without a negation, so it can read as if global analysis is performed.",
+   "was": "Schakel een kennisbank in voor AI-agenten. Het systeem zal uw documenten indexeren met behulp van het {{modelName}}-model om vraaggebaseerde zoekopdrachten door uw gegevens te ondersteunen. Deze functie richt zich op het vinden van relevante informatie, maar genereert geen samenvattingen of voert globale analyses uit.",
+   "s": "Schakel een kennisbank in voor AI-agenten. Het systeem zal uw documenten indexeren met behulp van het {{modelName}}-model om vraaggebaseerde zoekopdrachten door uw gegevens te ondersteunen. Deze functie richt zich op het vinden van relevante informatie, maar genereert geen samenvattingen en voert geen globale analyses uit."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other strings say 'embeddingprovider', not 'embeddingsprovider', and the imperative does not connect with the 'Om ... te' clause.",
+   "was": "De kennisbank is momenteel uitgeschakeld. Om semantisch zoeken en documentverwerking voor uw AI-agenten te activeren, configureer alstublieft de embeddingsprovider in de instellingen van de werkruimte.",
+   "s": "De kennisbank is momenteel uitgeschakeld. Configureer de embeddingprovider in de instellingen van de werkruimte om semantisch zoeken en documentverwerking voor uw AI-agenten te activeren."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other strings say 'embeddingprovider', not 'embeddingsprovider', and two 'om ... te' clauses are stacked in one sentence.",
+   "was": "De kennisbank is momenteel uitgeschakeld. Om semantisch zoeken en documentverwerking voor AI-agenten te activeren, neemt u contact op met de superbeheerder om de embeddingsprovider te configureren.",
+   "s": "De kennisbank is momenteel uitgeschakeld. Neem contact op met de superbeheerder om de embeddingprovider te configureren en zo semantisch zoeken en documentverwerking voor AI-agenten te activeren."
+  },
+  {
+   "id": "Common:LastModifiedBy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling label 'Last modified' is 'Laatst gewijzigd', not 'aangepast'.",
+   "was": "Laatst aangepast door",
+   "s": "Laatst gewijzigd door"
+  },
+  {
+   "id": "Common:LeaveTheFormSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling menu items use the infinitive: 'Agent verlaten', 'Kennisbank verlaten'.",
+   "was": "Verlaat de ruimte",
+   "s": "Ruimte verlaten"
+  },
+  {
+   "id": "Common:LeaveTheRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling menu items use the infinitive: 'Agent verlaten', 'Kennisbank verlaten'.",
+   "was": "Verlaat de kamer",
+   "s": "Kamer verlaten"
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Sjabloon' is a het-word in the library page texts ('dit sjabloon', 'Kies het'), so 'deze' does not agree; 'bewerk en vul deze in' is also clumsy.",
+   "was": "Selecteer een sjabloon, bewerk en vul deze in, en verzamel vervolgens de antwoorden en analyseer deze met AI-agenten",
+   "s": "Selecteer een sjabloon, bewerk het en vul het in, en verzamel en analyseer vervolgens de antwoorden met AI-agenten"
+  },
+  {
+   "id": "Common:LibraryStatsTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Op een handbereik' is not Dutch; the fixed expression is 'binnen handbereik'.",
+   "was": "Kant-en-klare sjablonen op een handbereik",
+   "s": "Kant-en-klare sjablonen binnen handbereik"
+  },
+  {
+   "id": "Common:LibraryStep2Desc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same library page uses 'het/dit sjabloon', here it is 'de sjabloon'.",
+   "was": "Pas de sjabloon aan en deel deze voor invulling",
+   "s": "Pas het sjabloon aan en deel het om te laten invullen"
+  },
+  {
+   "id": "Common:LibraryTemplateFormat",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Opmaak' means text formatting or layout; the label shows the file format (DOCX, PDF).",
+   "was": "Opmaak",
+   "s": "Formaat"
+  },
+  {
+   "id": "Common:LibraryTemplateHowTo",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Hoe dit sjabloon te gebruiken' is a calque of 'How to use'.",
+   "was": "Hoe dit sjabloon te gebruiken",
+   "s": "Zo gebruikt u dit sjabloon"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The text quotes a button 'Sjabloon gebruiken', while the button reads 'Gebruik deze sjabloon'.",
+   "was": "Klik op „Sjabloon gebruiken\" om een kopie toe te voegen aan „Mijn formulieren\". Van daaruit kunt u de formuliervelden bewerken, de invulstroom instellen en het delen met ontvangers. Zodra het is ingevuld, worden de resultaten automatisch verzameld.",
+   "s": "Klik op „Gebruik deze sjabloon” om een kopie toe te voegen aan „Mijn formulieren”. Van daaruit kunt u de formuliervelden bewerken, de invulstroom instellen en het formulier delen met ontvangers. Zodra het is ingevuld, worden de resultaten automatisch verzameld."
+  },
+  {
+   "id": "Common:LinkCopySuccessWithCustomFilter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Met ingeschakeld aangepaste filter' lacks the article and the adjective ending.",
+   "was": "De link naar het bestand met ingeschakeld <strong>aangepaste filter</strong> is succesvol naar het klembord gekopieerd.",
+   "s": "De link naar het bestand met het ingeschakelde <strong>aangepaste filter</strong> is succesvol naar het klembord gekopieerd."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "{{date}} is a relative duration such as 'over 5 dagen', so 'verloopt op over 5 dagen' is broken; the sibling LinkExpireAfter has no preposition.",
+   "was": "Het bestand dat via de link is gedeeld, verloopt op <1>{{date}}</1>",
+   "s": "Het bestand dat via de link is gedeeld, verloopt <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkSettingsJoinedUsers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Zijn aangesloten' means are connected; the label under the counter is about people who joined via the link.",
+   "was": "Gebruikers zijn via deze link aangesloten",
+   "s": "Gebruikers die via deze link lid zijn geworden"
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition is missing; the sibling title is 'Lijst met accounts'.",
+   "was": "Lijst contacten",
+   "s": "Lijst met contacten"
+  },
+  {
+   "id": "Common:LiveChatOff",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A chat cannot be 'verbroken' (only a connection can); the toast confirms that live chat was turned off.",
+   "was": "Live chat is met succes verbroken",
+   "s": "Live chat is succesvol uitgeschakeld"
+  },
+  {
+   "id": "Common:LiveChatOn",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Werd met succes verbonden' is a calque in the wrong tense for a toast that confirms live chat was turned on.",
+   "was": "Live chat werd met succes verbonden",
+   "s": "Live chat is succesvol ingeschakeld"
+  },
+  {
+   "id": "Common:LoadingIsComplete",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order: the percentage must precede 'voltooid'.",
+   "was": "Laden is voltooid 100%",
+   "s": "Laden is 100% voltooid"
+  },
+  {
+   "id": "Common:LogoAbout",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'De Over pagina' is an English-style split compound.",
+   "was": "Logo voor de Over pagina",
+   "s": "Logo voor de pagina Over"
+  },
+  {
+   "id": "Common:MainHeaderSelectAll",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The verb has a capital in the middle of the phrase, which Dutch does not use.",
+   "was": "Alles Selecteren",
+   "s": "Alles selecteren"
+  },
+  {
+   "id": "Common:ManageGroupRooms",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Beheer groep kamers' is a word-for-word calque; the interface calls them 'kamergroepen'.",
+   "was": "Beheer groep kamers",
+   "s": "Kamergroepen beheren"
+  },
+  {
+   "id": "Common:ManageGroupSpaces",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Beheer groep ruimtes' is a word-for-word calque.",
+   "was": "Beheer groep ruimtes",
+   "s": "Groepen ruimtes beheren"
+  },
+  {
+   "id": "Common:ManagerTypesDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Types' is lost and the compound 'beheerdersaccounts' is split.",
+   "was": "Beheerder accounts en hun rechten",
+   "s": "Typen beheerdersaccounts en hun rechten"
+  },
+  {
+   "id": "Common:MediaError",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen.",
+   "was": "Media URL kon niet worden geladen",
+   "s": "Media-URL kon niet worden geladen"
+  },
+  {
+   "id": "Common:MigrateAutoRenewsBalanceFirst",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Standaardbetaalmethode' and 'portemonneesaldo' are single words in Dutch.",
+   "was": "Daarna wordt {{price}}/maand automatisch verlengd, waarbij eerst uw portemonnee-saldo wordt gebruikt. Als het saldo onvoldoende is, wordt het resterende bedrag in rekening gebracht op uw standaard betaalmethode.",
+   "s": "Daarna wordt {{price}}/maand automatisch verlengd, waarbij eerst uw portemonneesaldo wordt gebruikt. Als het saldo onvoldoende is, wordt het resterende bedrag in rekening gebracht op uw standaardbetaalmethode."
+  },
+  {
+   "id": "Common:MigrateAutoRenewsBalanceFirstYear",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Standaardbetaalmethode' and 'portemonneesaldo' are single words in Dutch.",
+   "was": "Daarna wordt {{price}}/jaar automatisch verlengd, waarbij eerst uw portemonnee-saldo wordt gebruikt. Als het saldo onvoldoende is, wordt het resterende bedrag in rekening gebracht op uw standaard betaalmethode.",
+   "s": "Daarna wordt {{price}}/jaar automatisch verlengd, waarbij eerst uw portemonneesaldo wordt gebruikt. Als het saldo onvoldoende is, wordt het resterende bedrag in rekening gebracht op uw standaardbetaalmethode."
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Tariefkosten worden verplaatst' is a calque; costs are not 'verplaatst', and the thing charged is the plan.",
+   "was": "Tariefkosten worden verplaatst van Stripe naar uw portemonnee.",
+   "s": "De kosten van uw tariefplan worden voortaan via uw portemonnee afgerekend in plaats van via Stripe."
+  },
+  {
+   "id": "Common:MigrateCurrentTariff",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Tarief' means rate or price; the plan is 'tariefplan' in the interface.",
+   "was": "Huidig tarief",
+   "s": "Huidig tariefplan"
+  },
+  {
+   "id": "Common:MobileAndroid",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The app name Documents is translated here but kept in the App Store sibling string.",
+   "was": "Download {{organizationName}} Documenten op Google Play",
+   "s": "Download {{organizationName}} Documents op Google Play"
+  },
+  {
+   "id": "Common:MobileEditPdfNotAvailableInfo",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'PDF-formulieren' needs a hyphen, as in the sibling string.",
+   "was": "Niet-ondersteunde handeling. Schakel over naar de desktopmodus om PDF's te bewerken of PDF formulieren te maken.",
+   "s": "Niet-ondersteunde handeling. Schakel over naar de desktopmodus om PDF's te bewerken of PDF-formulieren te maken."
+  },
+  {
+   "id": "Common:MobileStartFillingPdfNotAvailableInfo",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Onondersteunde' is not a Dutch word; the sibling string says 'Niet-ondersteunde handeling'.",
+   "was": "Onondersteunde actie. Schakel over naar de desktopmodus om PDF-formulieren in te vullen.",
+   "s": "Niet-ondersteunde handeling. Schakel over naar de desktopmodus om PDF-formulieren in te vullen."
+  },
+  {
+   "id": "Common:MoveToTrashItems",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing; the singular string says 'naar de Prullenbak'.",
+   "was": "Deze {{itemCount}} items zullen worden verplaatst naar Prullenbak.",
+   "s": "Deze {{itemCount}} items worden verplaatst naar de Prullenbak."
+  },
+  {
+   "id": "Common:MultiplyOverwrite",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Versie update' is a split compound and 'overschreven met de versie update' is an unclear calque.",
+   "was": "Verschillende mappen worden samengevoegd tot één map, bestanden worden overschreven met de versie update",
+   "s": "Verschillende mappen worden samengevoegd tot één map en bestanden met dezelfde naam worden overschreven door een nieuwe versie"
+  },
+  {
+   "id": "Common:NewVersionAvailable",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb 'is' is missing.",
+   "was": "Een nieuwe versie van de website beschikbaar",
+   "s": "Er is een nieuwe versie van de website beschikbaar"
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Startend vanaf' is a calque of 'starting from'; the sibling string says 'factuur bedraagt ... vanaf'.",
+   "was": "Uw volgende maandelijkse rekening bedraagt {{currency}}, startend vanaf {{date}}",
+   "s": "Uw volgende maandelijkse factuur bedraagt {{currency}} vanaf {{date}}"
+  },
+  {
+   "id": "Common:NoAIAgentsSearchDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The first sentence is a fragment without a main verb.",
+   "was": "Geen agenten die overeenkomen met uw huidige filter. Pas de filter aan of wis deze om alle beschikbare agenten te zien.",
+   "s": "Er zijn geen agenten die overeenkomen met uw huidige filter. Pas het filter aan of wis het om alle beschikbare agenten te zien."
+  },
+  {
+   "id": "Common:NoActiveSubscription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Abonnement' is a het-word, so after 'geen' the adjective has no -e.",
+   "was": "Geen actieve abonnement",
+   "s": "Geen actief abonnement"
+  },
+  {
+   "id": "Common:NoFindingsFound",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Bevindingen' are conclusions of research; the title says that the filter or search returned no results.",
+   "was": "Geen bevindingen gevonden",
+   "s": "Geen resultaten"
+  },
+  {
+   "id": "Common:NoFindingsFound2",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Bevindingen' are conclusions of research; the message says that the date filter returned no results.",
+   "was": "Geen bevindingen gevonden",
+   "s": "Geen resultaten gevonden"
+  },
+  {
+   "id": "Common:NoTransactionsFilter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Een andere' does not agree with 'dit filter'; the invoice sibling says 'een ander filter'.",
+   "was": "Geen transacties komen overeen met dit filter. Probeer een andere of verwijder het filter om alle transacties te bekijken.",
+   "s": "Er zijn geen transacties die aan dit filter voldoen. Probeer een ander filter of verwijder het filter om alle transacties te bekijken."
+  },
+  {
+   "id": "Common:NoUpcomingPaymentsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A period was added that neither the English nor the sibling empty-state texts have.",
+   "was": "Nog geen actieve abonnementen of geplande betalingen.",
+   "s": "Nog geen actieve abonnementen of geplande betalingen"
+  },
+  {
+   "id": "Common:NoWalletTransaction",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "This is a title; the sibling titles such as 'Nog geen facturen' have no period.",
+   "was": "Nog geen transacties.",
+   "s": "Nog geen transacties"
+  },
+  {
+   "id": "Common:NotFoundLanguage",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The translation program is reduced to 'de vertaling'.",
+   "was": "Kunt u uw taal niet vinden? Neem contact met ons op via <1>{{supportEmail}}</1> om deel te nemen aan de vertaling en beloningen te krijgen.",
+   "s": "Kunt u uw taal niet vinden? Neem contact met ons op via <1>{{supportEmail}}</1> om deel te nemen aan het vertaalprogramma en beloningen te krijgen."
+  },
+  {
+   "id": "Common:OpenFileMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The format is called Office Open XML, not 'Open Office XML', and the informal 'je' breaks the formal register.",
+   "was": "Het bestand dat je opent zal worden geconverteerd naar het Open Office XML formaat voor snellere weergave en bewerking.",
+   "s": "Het documentbestand dat u opent, wordt geconverteerd naar het Office Open XML-formaat zodat u het snel kunt bekijken en bewerken."
+  },
+  {
+   "id": "Common:OpenLocation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Open locatie' reads as an open (accessible) location; the sibling commands use the infinitive, as in 'AI-instellingen openen'.",
+   "was": "Open locatie",
+   "s": "Locatie openen"
+  },
+  {
+   "id": "Common:OpenSavedDocument",
+   "type": "style",
+   "sev": "minor",
+   "d": "Articles are missing and saving a file is 'opslaan', so the document is 'opgeslagen', not 'bewaard'.",
+   "was": "Open bewaard document in nieuwe tab",
+   "s": "Opgeslagen document openen in een nieuw tabblad"
+  },
+  {
+   "id": "Common:OverwriteTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'versie-update' is written as two words.",
+   "was": "Overschrijven met versie update",
+   "s": "Overschrijven met versie-update"
+  },
+  {
+   "id": "Common:PaidPlanDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before the plan name and the compound needs a hyphen.",
+   "was": "U gebruikt {{planName}} plan. Het abonnement wordt automatisch verlengd op {{finalDate}}",
+   "s": "U gebruikt het {{planName}}-plan. Het abonnement wordt automatisch verlengd op {{finalDate}}"
+  },
+  {
+   "id": "Common:PasswordAccess",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Wachtwoord toegang",
+   "s": "Wachtwoordtoegang"
+  },
+  {
+   "id": "Common:PasswordMinimumLength",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Minimum lengte' is a split compound.",
+   "was": "Minimum lengte",
+   "s": "Minimumlengte"
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The state is the grace period, which is 'respijtperiode' in the interface; 'betalingsuitstel' says that payment was postponed.",
+   "was": "Betalingsuitstel is geactiveerd",
+   "s": "Respijtperiode is actief"
+  },
+  {
+   "id": "Common:PlanActivated",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with the plan name needs a hyphen, as in 'Uw {{planName}}-plan'.",
+   "was": "{{planName}} plan geactiveerd",
+   "s": "{{planName}}-plan geactiveerd"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Tarief' means rate, while the plan is 'tariefplan', and the sentence is a clumsy calque.",
+   "was": "De beperking van het nieuwe tarief is <1>{{storageValue}}</1> aan opslag, en uw huidige gebruikte opslag is <1>{{currentStorageValue}}</1>.",
+   "s": "De opslaglimiet van het nieuwe tariefplan is <1>{{storageValue}}</1> en u gebruikt momenteel <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The English two-word spelling is kept; a Dutch compound cannot be split.",
+   "was": "Plan upgrade",
+   "s": "Upgrade van tariefplan"
+  },
+  {
+   "id": "Common:PreparingForAI",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Voorbereiding op AI' means getting ready for the arrival of AI; the file is being prepared for use by AI.",
+   "was": "Voorbereiding op AI",
+   "s": "Bezig met voorbereiden voor AI"
+  },
+  {
+   "id": "Common:ProvideBrandedExperience",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Bieden' takes an indirect object without 'voor', and 'merkervaring' is the marketing term brand experience, not a branded interface.",
+   "was": "Bied een merkervaring voor uw eindgebruikers",
+   "s": "Bied uw eindgebruikers een ervaring in uw eigen huisstijl"
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Gelieve te autoriseren' asks the user to grant permission; the user has to sign in.",
+   "was": "Deze kamer wordt geopend in de <1>{{roomMode}}</1> modus. Indien u een account heeft in deze werkruimte, gelieve dan te autoriseren.",
+   "s": "Deze kamer is geopend in de modus <1>{{roomMode}}</1>. Als u een account heeft in deze werkruimte, meld u dan aan."
+  },
+  {
+   "id": "Common:PublicRoomInfo",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'registeren', the verb list is not parallel, and embed is 'insluiten' in the interface.",
+   "was": "Deel documenten om ze te bekijken, bewerken, opmerkingen te plaatsen of te beoordelen zonder te registeren. U kunt deze kamer ook in elke webinterface integreren.",
+   "s": "Deel documenten om ze zonder registratie te laten bekijken, bewerken, beoordelen of van opmerkingen te laten voorzien. U kunt deze kamer ook in elke webinterface insluiten."
+  },
+  {
+   "id": "Common:PublicRoomLabel",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Public room type is 'Openbare kamer' everywhere else, not 'publiek'.",
+   "was": "Publiek",
+   "s": "Openbaar"
+  },
+  {
+   "id": "Common:PunycodeDomain",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen.",
+   "was": "Punycode domeinen worden niet ondersteund",
+   "s": "Punycode-domeinen worden niet ondersteund"
+  },
+  {
+   "id": "Common:PunycodeLocalPart",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Punycode lokaal deel' is a string of nouns that does not form a Dutch phrase.",
+   "was": "Punycode lokaal deel wordt niet ondersteund",
+   "s": "Een lokaal deel in Punycode wordt niet ondersteund"
+  },
+  {
+   "id": "Common:ReactivateLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the object must precede the infinitive.",
+   "was": "Heractiveren link",
+   "s": "Link opnieuw activeren"
+  },
+  {
+   "id": "Common:RecipientBasedFilling",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before 'rol' is missing.",
+   "was": "Invullen op basis van rol van de ontvanger",
+   "s": "Invullen op basis van de rol van de ontvanger"
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Placing the role name in front of 'ontvangervelden' copies English word order.",
+   "was": "{{recipientName}} ontvangervelden",
+   "s": "Velden van ontvanger {{recipientName}}"
+  },
+  {
+   "id": "Common:RecoveryKitHowTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Hoe te gebruiken' is a calque of 'How to use'.",
+   "was": "Hoe te gebruiken",
+   "s": "Zo gebruikt u het"
+  },
+  {
+   "id": "Common:RecoveryKitStorageTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Hoe te bewaren' is a calque of 'How to store'.",
+   "was": "Hoe te bewaren",
+   "s": "Zo bewaart u het"
+  },
+  {
+   "id": "Common:RecoveryPhraseInputHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "'24-woordige' is not used in Dutch; the related text says 'zin van ... woorden'.",
+   "was": "Voer uw 24-woordige herstelzin in om de toegang tot uw sleutel te herstellen. Vervolgens wordt u gevraagd een nieuwe wachtzin in te stellen.",
+   "s": "Voer uw herstelzin van 24 woorden in om de toegang tot uw sleutel te herstellen. Vervolgens wordt u gevraagd een nieuwe wachtzin in te stellen."
+  },
+  {
+   "id": "Common:ReducedAdmins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Verminderde beheerders' means diminished admins; the row shows how many admins are taken off the plan.",
+   "was": "Verminderde beheerders",
+   "s": "Minder beheerders"
+  },
+  {
+   "id": "Common:RegistrationEmail",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Registratie e-mailadres' is a split compound.",
+   "was": "Uw registratie e-mailadres",
+   "s": "Uw e-mailadres voor registratie"
+  },
+  {
+   "id": "Common:RemainingPeriod",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Period' was translated as the punctuation mark ('punt'); the label means the remaining time of the subscription.",
+   "was": "Overgebleven punt",
+   "s": "Resterende periode"
+  },
+  {
+   "id": "Common:Remove",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Confirm buttons use the infinitive ('Verplaatsen', 'Opslaan', 'Verlaten'), not the imperative.",
+   "was": "Verwijder",
+   "s": "Verwijderen"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: in Dutch the noun 'tag' precedes the name.",
+   "was": "<1>{{tag}}</1> tag verwijderd.",
+   "s": "Tag <1>{{tag}}</1> verwijderd."
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular 'deze gebruiker' is continued with plural 'hun', 'zij' and 'hen', and 'Alles wat zij echter' misplaces 'echter'.",
+   "was": "Deze gebruiker uit de versleutelde kamer verwijderen? Hun omhulde sleutel wordt verwijderd uit elk bestaand bestand, zodat zij geen nieuwe kopieën meer kunnen downloaden. Alles wat zij echter al hebben ontsleuteld op hun apparaat kan voor hen nog steeds toegankelijk zijn.",
+   "s": "Deze gebruiker uit de versleutelde kamer verwijderen? De omhulde sleutel van deze gebruiker wordt uit elk bestaand bestand verwijderd, zodat hij of zij geen nieuwe kopieën meer kan downloaden. Alles wat de gebruiker al op het eigen apparaat heeft ontsleuteld, kan echter toegankelijk blijven."
+  },
+  {
+   "id": "Common:RenewalChargeOrderTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Standaardbetaalmethode' and 'portemonneesaldo' are single words in Dutch.",
+   "was": "Uw portemonnee-saldo wordt als eerste gebruikt. Als er onvoldoende saldo is, wordt het resterende bedrag in rekening gebracht op uw standaard betaalmethode.",
+   "s": "Uw portemonneesaldo wordt als eerste gebruikt. Als er onvoldoende saldo is, wordt het resterende bedrag in rekening gebracht op uw standaardbetaalmethode."
+  },
+  {
+   "id": "Common:RenewsOnDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Verlengen' is transitive in Dutch, so a subscription 'wordt verlengd'.",
+   "was": "Verlengt op {{date}}",
+   "s": "Wordt verlengd op {{date}}"
+  },
+  {
+   "id": "Common:ResetAndStartFilling",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Vullen' means to fill a container; filling out a form is 'invullen'.",
+   "was": "Resetten en beginnen met vullen",
+   "s": "Resetten en beginnen met invullen"
+  },
+  {
+   "id": "Common:ResetApplication",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, as in the other 'authenticator-app' strings.",
+   "was": "Authenticator app resetten",
+   "s": "Authenticator-app resetten"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAcknowledge",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Akkoord gaan' requires 'ermee' before a dat-clause, and the user acknowledges the fact rather than agrees to it.",
+   "was": "Ik ga akkoord dat alle huidige gegevens worden overschreven.",
+   "s": "Ik begrijp dat alle huidige gegevens worden overschreven."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Herstel back-up' can read as a noun phrase; the other restore actions use the infinitive.",
+   "was": "Herstel back-up",
+   "s": "Back-up herstellen"
+  },
+  {
+   "id": "Common:RestoreHere",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling selector buttons use the infinitive: 'Hier opslaan', 'Hierheen verplaatsen'.",
+   "was": "Herstel hier",
+   "s": "Hier herstellen"
+  },
+  {
+   "id": "Common:Review",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The imperative 'Beoordeel' is a command, while the label names a room type and an access right.",
+   "was": "Beoordeel",
+   "s": "Beoordelen"
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Agent instellingen' is a split compound.",
+   "was": "Contentmakers kunnen gebruikmaken van de chat en werken met bestanden in de resultatenopslag.\nZe kunnen bestanden uploaden naar de kennisbank, maar ze kunnen geen gebruikers beheren of toegang krijgen tot agent instellingen.",
+   "s": "Contentmakers kunnen gebruikmaken van de chat en werken met bestanden in de resultatenopslag.\nZe kunnen bestanden uploaden naar de kennisbank, maar ze kunnen geen gebruikers beheren of toegang krijgen tot agentinstellingen."
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The folder names are placed before 'mappen' in English word order.",
+   "was": "Formuliervullers kunnen formulieren invullen en alleen hun voltooide/gestarte formulieren bekijken in de Voltooid en In behandeling mappen.",
+   "s": "Formuliervullers kunnen formulieren invullen en alleen hun voltooide/gestarte formulieren bekijken in de mappen Voltooid en In behandeling."
+  },
+  {
+   "id": "Common:RoleViewerDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A singular countable noun without an article is ungrammatical; the right covers files in general.",
+   "was": "Bestand bekijken.",
+   "s": "Bestanden bekijken."
+  },
+  {
+   "id": "Common:RoomCopyLinkPassword",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Link wachtwoord' is a split compound.",
+   "was": "Kopieer link wachtwoord",
+   "s": "Linkwachtwoord kopiëren"
+  },
+  {
+   "id": "Common:RoomExternalLinkRevoked",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Link' has a stray capital in the middle of the phrase.",
+   "was": "Eerdere link <1>«{{linkTitle}}»</1> ingetrokken <br/> Nieuwe Link <1>«{{linkTitle}}»</1> aangemaakt",
+   "s": "Eerdere link <1>«{{linkTitle}}»</1> ingetrokken <br/> Nieuwe link <1>«{{linkTitle}}»</1> aangemaakt"
+  },
+  {
+   "id": "Common:RoomFilesLifetime",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'De bestand levensduur' is a split compound that reads as a wrong article.",
+   "was": "De bestand levensduur is ingesteld op {{days}} {{period}} in deze kamer",
+   "s": "De levensduur van bestanden is ingesteld op {{days}} {{period}} in deze kamer"
+  },
+  {
+   "id": "Common:RoomIndexingDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The nominalised infinitive takes 'automatisch' without -e.",
+   "was": "Automatische indexeren van bestanden uitgeschakeld in de kamer",
+   "s": "Automatisch indexeren van bestanden uitgeschakeld in de kamer"
+  },
+  {
+   "id": "Common:RoomIndexingEnabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The nominalised infinitive takes 'automatisch' without -e.",
+   "was": "Automatische indexeren van bestanden ingeschakeld in de kamer",
+   "s": "Automatisch indexeren van bestanden ingeschakeld in de kamer"
+  },
+  {
+   "id": "Common:RoomLifeTimeDisabled",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Bestand levensduur' is a split compound.",
+   "was": "Bestand levensduur uitgeschakeld in de kamer",
+   "s": "Levensduur van bestanden uitgeschakeld in de kamer"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry reads as a command to set the lifetime instead of a record that it was set.",
+   "was": "Stel levensduur in van <1>{{data}}</1> voor alle bestanden in kamer",
+   "s": "Levensduur van <1>{{data}}</1> ingesteld voor alle bestanden in de kamer"
+  },
+  {
+   "id": "Common:RoomPinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plural and the agent strings say 'vastgepind'.",
+   "was": "Kamer gepind",
+   "s": "Kamer vastgepind"
+  },
+  {
+   "id": "Common:RoomRemoveUserConfirmationText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Singular 'deze gebruiker' is continued with plural 'zij betrokken zijn'.",
+   "was": "U staat op het punt om een gebruiker uit de kamer te verwijderen. Houd er rekening mee dat deze gebruiker actief deelneemt aan het invullen van formulieren. Als u doorgaat, worden alle formulieren waarbij zij betrokken zijn, bij hun huidige stap gestopt.",
+   "s": "U staat op het punt om een gebruiker uit de kamer te verwijderen. Houd er rekening mee dat deze gebruiker actief deelneemt aan het invullen van formulieren. Als u doorgaat, worden alle formulieren waarbij de gebruiker betrokken is, bij de huidige stap van deze gebruiker gestopt."
+  },
+  {
+   "id": "Common:RoomSelector",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in 'kamerselectie' elsewhere.",
+   "was": "Kamer selectie",
+   "s": "Kamerselectie"
+  },
+  {
+   "id": "Common:RoomShareLinkPassword",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Wachtwoord toegang ingeschakeld.",
+   "s": "Wachtwoordtoegang ingeschakeld."
+  },
+  {
+   "id": "Common:RoomUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Niet gepint' says the room was not pinned (and is misspelled); the agent string says 'losgemaakt'.",
+   "was": "Kamer niet gepint",
+   "s": "Kamer losgemaakt"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'role' is lost, so the history entry says only that the user 'has been assigned'.",
+   "was": "heeft toegewezen gekregen",
+   "s": "heeft de rol toegewezen gekregen"
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "grammar",
+   "sev": "critical",
+   "d": "The second sentence is garbled and cannot be understood.",
+   "was": "U kunt niet meer dan 10 kamers bovenaan vastpinnen. Verwijder pinnen momenteel zijn gepind.",
+   "s": "U kunt niet meer dan 10 kamers bovenaan vastpinnen. Maak enkele van de momenteel vastgepinde kamers los."
+  },
+  {
+   "id": "Common:RoomsQuotaAlmostExhausted",
+   "type": "style",
+   "sev": "minor",
+   "d": "A number of rooms cannot be 'opgebruikt'; the message is about the room limit.",
+   "was": "Het aantal kamers is bijna opgebruikt.",
+   "s": "De limiet voor het aantal kamers is bijna bereikt."
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Ongepinde' is not a Dutch word; the agent string says 'losgemaakt'.",
+   "was": "Ongepinde kamers: {{count}}",
+   "s": "Kamers losgemaakt: {{count}}"
+  },
+  {
+   "id": "Common:SearchBlock",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Written as two words it reads as the command 'search block'.",
+   "was": "Zoek blok",
+   "s": "Zoekblok"
+  },
+  {
+   "id": "Common:SearchEmptyRoomsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Een andere' does not agree with 'dit filter'.",
+   "was": "Er komen geen kamers overeen met dit filter. Probeer een andere of wis het filter om alle kamers te bekijken.",
+   "s": "Er komen geen kamers overeen met dit filter. Probeer een ander filter of wis het filter om alle kamers te bekijken."
+  }
+ ]
+}

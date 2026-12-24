@@ -1,0 +1,480 @@
+{
+ "lang": "tr",
+ "unit": "u01",
+ "at": "2026-12-24T14:38:21.490Z",
+ "hashes": "3c7ba8ab3312cf9bf758c81766be5dbda997f7ce861e6dcaf5ec12d56c48697df31e4cbf2ce498565dfeb710abe3904a53cd2f0eb6ea37734f156904185cbf05a325b5f4437c45bdaa0e3e0c2bf1cbc95a62a43813510349b5ee0ff6ed6b118ffa37b36e3c719ed108b415769ef8758ea6afc4ec0a9a0ddc8c68ac22200a980839cae967eb07f8fb9ee591a42307fb1de087444cf6926f75595712e47ce8da9dd9d9b86ce6a7673e24ec85204b204c51d6c16d5094bf4b261351bf6e451502c9c53cd10ffbb2d0c3e59167e7df603270176da1a02505f7c1d1ba457de6a7673e22b2588524ec8520c00cabd549de68ee50b2084a6bc60d321d62960acc74fae107b24cffa35e5ec1c1bf0cf5abcdc5c009bf38a389a54606176354776f206ad20c5ab8e45cd5501be087d0a9e635f27dd9d92cfdd27607284b62d8956e66cd03f3ded41dd079efd94b5ae5283cb4cbebe35f3f6e73f50f8775d86bcefb1d5bc51cd2ca952545fdd676bd9a6ac71a80e5f1933abd465ccbef9317e1dcfbe4151106970ee9430996dbc5cac0e0cfdfcbc04dc2c5b23374121a390d30c63fad316f478814a5b8391798f6313509e856332e697ccb1007a7b57b1b3558fcc97ca6d328c13b811f6c0c0353c246c6bcfc2dbcd912314abed508961763903933c12f800c5addea2e3b48de00262354e635ff978c2aef8203f83185822f540bc7c129dd1c18f596ee69e355c19967bbcfe40ab999c6af46eec9400efa18c0aba41154002f2ee6255f44b2ab5dda416d7357fb791dbcf7150e4c3b88bc35489ccc4c7d49b7cf654eadae8c419f2115f07f01fdc408e330d4a797c5b33a7c7046fb6a3ffad272bc8077412b752a89845a1d5f625683ff0aef1cdf2fab641c3ac832b2c0bb631382c597a2754dacbf587846807afd0c4b0c84237e61260b7880dc684d47b303b698c607ef684db5aba88989f00e411606ad5d990b277651e63f7f0ee26fa0686d9c5b2dae90e36c21c4e1bab640e1df2b4500ca781f306219b57b2cd8e1a01d59f4266cc941bdbdcf15c16e0ba2a84bd497dcbae6fc0e1874b767d0b4b05f575b7ad0793d51d06adf424d489d75e658119d63604566c54d750a093d1254c52739ff672a5272d4f415616c437fd31d1d61e99b0afe1570e65847eefcb98b0ed75a2caaf0a44c144e3029b016f24596ce482302b4e879118c0acc860e2349e7f8dbe44e95cb943ea8bc7552c25c01ce683f5704026fa622b0fe6d3782889573377998f298f2b6a9d34ed14b2be598bc8a0f1dcdc06ca71503977aed9cd5f2a945721e7cc30e319cede5316be5656cf0adab8eec5308a8f0624d3a1f26f20b7aa940bdb6413e8c5fd23c27a9c0e178f1ed7afc7277013f8a80053ef889e1703d61151d4b4435e4206900b6684040f01e5197e840dc37cdb656b32a31c459a12403c424bf9997058cae1296768fd1cbc1a78a4a3fc0551d11dcf4d19e580b166c05284a05b3b9962a632cb6eae15550d40edae5a9cbff049ce0cd7016466151f20d6aaab3c60829f557bb83d7ccdf54b45ef80f66d10cd88d2d37a0535b7458f537aabed458e84de6d52ef9b4b5112b04b9404d407bac5137c45a5a6e477e9625b43d823a76a1f9aa918e504e4eb55afd00ce488b1096b0f9d4c38875077ad910fb989ac28d15f3107bdfa1fed1b08ebbbfb1a65f50360f1f4c481598b3eaf10b8152cebe7c2e060251a6f9e3d742e36429efffc27e54feaeb4954ae70729789683846c486187e7c733a487c37314a3cbe66558149858f43443f935d8e898698629774298ffce8358755221f5f8c718de611de6bc6cf7e5901c55ec893a79418071b78d6441276b28e7254cb9a0fdcc38e9ec5a51a1fcb36a8b6b95d31c665ec4431370b735d829f388aff30f814fc54c2fcaeccd2cde3da761b42766b818823042e5864c5bd991ff99c2bd0760bc3eadb1311e15373f9a53bce56ca2aa62938979509cec2ce0111a3abecac498c563a491126963175e9a5c20d2203dfac411ce177e9b38b2e083c97f873007d845d3270fc033cd79253da9544a",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderOrganizeThisFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before moving anything.",
+   "was": "Geçerli klasör için anlaşılır bir klasör yapısı önerin ve herhangi bir değişiklik uygulamadan önce taşıma planını gösterin. Bu bilgi verilmemişse tercih edilen gruplama kurallarını ve herhangi bir şeyi taşımadan önce onay isteyip istemediğimi bana sorun.",
+   "s": "Geçerli klasör için anlaşılır bir klasör yapısı önerin ve herhangi bir değişiklik uygulamadan önce taşıma planını gösterin. Bu bilgi verilmemişse tercih edilen gruplama kurallarını bana sorun ve herhangi bir şeyi taşımadan önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Geçerli klasördeki klasörü yeniden adlandırın ve uygulamadan önce önerilen değişikliği gösterin. Bu bilgi verilmemişse yeni adı bana sorun.",
+   "s": "Geçerli klasörü yeniden adlandırın ve uygulamadan önce önerilen değişikliği gösterin. Bu bilgi verilmemişse yeni adı bana sorun."
+  },
+  {
+   "id": "AiSuggestions:FilesOrganizeFilesIntoFoldersPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before moving anything.",
+   "was": "Dosyalar bölümündeki dosyaları klasörlere ayırın; değişiklik yapmadan önce anlaşılır bir plan önerin. Bu bilgi verilmemişse tercih edilen gruplama kurallarını ve herhangi bir şeyi taşımadan önce onay isteyip istemediğimi bana sorun.",
+   "s": "Dosyalar bölümündeki dosyaları klasörlere ayırın; değişiklik yapmadan önce anlaşılır bir plan önerin. Bu bilgi verilmemişse tercih edilen gruplama kurallarını bana sorun ve herhangi bir şeyi taşımadan önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before moving anything.",
+   "was": "Geçerli Son dosyalar listesindeki dosyaların klasörlere nasıl ayrılabileceğini önerin; henüz hiçbir şeyi taşımayın. Bu bilgi verilmemişse tercih edilen gruplama kurallarını ve herhangi bir şeyi taşımadan önce onay isteyip istemediğimi bana sorun.",
+   "s": "Geçerli Son dosyalar listesindeki dosyaların klasörlere nasıl ayrılabileceğini önerin; henüz hiçbir şeyi taşımayın. Bu bilgi verilmemişse tercih edilen gruplama kurallarını bana sorun ve herhangi bir şeyi taşımadan önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrashPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before a destructive action.",
+   "was": "Çöp kutusundaki tüm öğeleri yalnızca sonuçlarını gösterip onay istedikten sonra kalıcı olarak silin. Bu bilgi verilmemişse tam olarak hangi öğelerin silineceğini ve geri alınamayan her işlemden önce onay isteyip istemediğimi bana sorun.",
+   "s": "Çöp kutusundaki tüm öğeleri yalnızca sonuçlarını gösterip onay istedikten sonra kalıcı olarak silin. Bu bilgi verilmemişse tam olarak hangi öğelerin silineceğini bana sorun ve geri alınamayan her işlemden önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before a destructive action.",
+   "was": "Çöp kutusundaki öğeleri inceleyin ve kalıcı olarak silinmesi güvenli görünenleri belirleyin; henüz hiçbir şeyi silmeyin. Bu bilgi verilmemişse tam olarak hangi öğelerin söz konusu olduğunu ve geri alınamayan her işlemden önce onay isteyip istemediğimi bana sorun.",
+   "s": "Çöp kutusundaki öğeleri inceleyin ve kalıcı olarak silinmesi güvenli görünenleri belirleyin; henüz hiçbir şeyi silmeyin. Bu bilgi verilmemişse tam olarak hangi öğelerin söz konusu olduğunu bana sorun ve geri alınamayan her işlemden önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceOrganizeFormsPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before moving anything.",
+   "was": "Herhangi bir değişiklik uygulamadan önce geçerli form alanındaki formların düzenlenmesi için anlaşılır bir yol önerin. Bu bilgi verilmemişse tercih edilen gruplama kurallarını ve herhangi bir şeyi taşımadan önce onay isteyip istemediğimi bana sorun.",
+   "s": "Herhangi bir değişiklik uygulamadan önce geçerli form alanındaki formların düzenlenmesi için anlaşılır bir yol önerin. Bu bilgi verilmemişse tercih edilen gruplama kurallarını bana sorun ve herhangi bir şeyi taşımadan önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:FormsFavoritesFindTheFormYouNeed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other suggestion chips use the short imperative ('bul', 'özetle'), this one addresses the user formally.",
+   "was": "İhtiyacınız olan formu bulun",
+   "s": "Gereken formu bul"
+  },
+  {
+   "id": "AiSuggestions:FormsTrashDeletePermanentlyPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before a destructive action.",
+   "was": "Form çöp kutusundaki öğeleri yalnızca sonuçlarını gösterip onay istedikten sonra kalıcı olarak silin. Bu bilgi verilmemişse tam olarak hangi öğelerin silineceğini ve geri alınamayan her işlemden önce onay isteyip istemediğimi bana sorun.",
+   "s": "Form çöp kutusundaki öğeleri yalnızca sonuçlarını gösterip onay istedikten sonra kalıcı olarak silin. Bu bilgi verilmemişse tam olarak hangi öğelerin silineceğini bana sorun ve geri alınamayan her işlemden önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomOrganizeContentPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before moving anything.",
+   "was": "Geçerli oda için anlaşılır bir klasör yapısı önerin ve değişiklikleri uygulamadan önce taşıma planını gösterin. Bu bilgi verilmemişse tercih edilen gruplama kurallarını ve herhangi bir şeyi taşımadan önce onay isteyip istemediğimi bana sorun.",
+   "s": "Geçerli oda için anlaşılır bir klasör yapısı önerin ve değişiklikleri uygulamadan önce taşıma planını gösterin. Bu bilgi verilmemişse tercih edilen gruplama kurallarını bana sorun ve herhangi bir şeyi taşımadan önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before a destructive action.",
+   "was": "Oda arşivindeki arşivlenmiş bir odayı yalnızca sonuçlarını gösterip onay istedikten sonra silin. Bu bilgi verilmemişse tam olarak hangi öğelerin silineceğini ve geri alınamayan her işlemden önce onay isteyip istemediğimi bana sorun.",
+   "s": "Oda arşivindeki bir odayı yalnızca sonuçlarını gösterip onay istedikten sonra silin. Bu bilgi verilmemişse tam olarak hangi öğelerin silineceğini bana sorun ve geri alınamayan her işlemden önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before a destructive action.",
+   "was": "Favori odalarım arasındaki seçili odaları yalnızca sonuçlarını gösterip onay istedikten sonra arşivleyin. Bu bilgi verilmemişse tam olarak hangi öğelerin arşivleneceğini ve geri alınamayan her işlemden önce onay isteyip istemediğimi bana sorun.",
+   "s": "Favori odalarım arasındaki seçili odaları yalnızca sonuçlarını gösterip onay istedikten sonra arşivleyin. Bu bilgi verilmemişse tam olarak hangi öğelerin arşivleneceğini bana sorun ve geri alınamayan her işlemden önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesFindAFavoriteRoomPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The objects of 'hatırlıyorsam' are in mixed cases: 'Adı, etiketi' lack the accusative ending that the other items have.",
+   "was": "Favorilerim arasında bir oda bulun. Adı, etiketi, bir katılımcıyı veya bir dosyayı hatırlıyorsam bunları bana sorun.",
+   "s": "Favorilerim arasında bir oda bulun. Odanın adı, etiketi, katılımcısı veya dosyası gibi hatırladığım ayrıntıları bana sorun."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before a destructive action.",
+   "was": "Son odalar arasındaki etkin olmayan odaları yalnızca sonuçlarını gösterip onay istedikten sonra arşivleyin. Bu bilgi verilmemişse tam olarak hangi öğelerin arşivleneceğini ve geri alınamayan her işlemden önce onay isteyip istemediğimi bana sorun.",
+   "s": "Son odalar arasındaki etkin olmayan odaları yalnızca sonuçlarını gösterip onay istedikten sonra arşivleyin. Bu bilgi verilmemişse tam olarak hangi öğelerin arşivleneceğini bana sorun ve geri alınamayan her işlemden önce onayımı alın."
+  },
+  {
+   "id": "AiSuggestions:RoomsShowRoomsWithExternalAccessPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that links themselves can access the rooms instead of rooms accessible through links; public link is also 'genel bağlantı' elsewhere.",
+   "was": "Konukların, harici kullanıcıların veya herkese açık bağlantıların erişebildiği odaları gösterin. Tüm odaları mı yoksa belirli bir oda türünü mü istediğimi sorun.",
+   "s": "Konukların veya harici kullanıcıların erişebildiği ya da genel bağlantılar üzerinden erişilebilen odaları gösterin. Tüm odaları mı yoksa belirli bir oda türünü mü istediğimi sorun."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashDeletePermanentlyPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt tells the AI to ask whether the user wants confirmation instead of asking for confirmation before a destructive action.",
+   "was": "Oda çöp kutusundaki öğeleri yalnızca sonuçlarını gösterip onay istedikten sonra kalıcı olarak silin. Bu bilgi verilmemişse tam olarak hangi öğelerin silineceğini ve geri alınamayan her işlemden önce onay isteyip istemediğimi bana sorun.",
+   "s": "Oda çöp kutusundaki öğeleri yalnızca sonuçlarını gösterip onay istedikten sonra kalıcı olarak silin. Bu bilgi verilmemişse tam olarak hangi öğelerin silineceğini bana sorun ve geri alınamayan her işlemden önce onayımı alın."
+  },
+  {
+   "id": "ChangePortalOwner:AppointAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other items of the same list of owner rights use the short imperative ('yönet', 'ayarla'), this one uses the formal form.",
+   "was": "Yöneticiler atayın",
+   "s": "Yönetici ata"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeContactType",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'İletişim türü' means type of communication; the dialog changes the type of a person in Contacts ('Kişiler').",
+   "was": "İletişim türünü değiştir",
+   "s": "Kişi türünü değiştir"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray guillemets with a space before the closing one around the section name, unlike the sibling strings.",
+   "was": "Konuk <strong>{{userName}}</strong>, {{membersSection}} bölümüne taşınacak ve Kullanıcı türüne atanacaktır. Kullanıcıların kendi «{{documentsSection}} » bölümü vardır, dosya oluşturabilir ve düzenleyebilirler fakat oda oluşturamazlar.",
+   "s": "Konuk <strong>{{userName}}</strong>, {{membersSection}} bölümüne taşınacak ve Kullanıcı türüne atanacaktır. Kullanıcıların kendi {{documentsSection}} bölümü vardır, dosya oluşturabilir ve düzenleyebilirler fakat oda oluşturamazlar."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Kullanıcı türü atanacaktır' does not agree with the subject 'konuklar'; the dative 'türüne' is needed.",
+   "was": "Seçilen konuklar {{membersSection}} bölümüne taşınacak ve Kullanıcı türü atanacaktır. Kullanıcıların kendi {{documentsSection}} bölümü vardır, dosya oluşturabilir ve düzenleyebilirler fakat oda oluşturamazlar.",
+   "s": "Seçilen konuklar {{membersSection}} bölümüne taşınacak ve Kullanıcı türüne atanacaktır. Kullanıcıların kendi {{documentsSection}} bölümü vardır, dosya oluşturabilir ve düzenleyebilirler fakat oda oluşturamazlar."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'30 gün içinde' means at any time within 30 days, while it happens after 30 days; 'contact' is also rendered as guest.",
+   "was": "Bu konuk tarafından oluşturulan tüm paylaşılan dosyalar <1>30 gün içinde otomatik olarak size atanacaktır</1>. Odaları/paylaşılan dosyaları başka bir kişiye atamak için aşağıdaki ilgili bağlantıya tıklayın.",
+   "s": "Bu kişi tarafından oluşturulan tüm paylaşılan dosyalar <1>30 gün sonra otomatik olarak size atanacaktır</1>. Odaları/paylaşılan dosyaları başka bir kişiye atamak için aşağıdaki ilgili bağlantıya tıklayın."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'30 gün içinde' means at any time within 30 days, while the files are deleted after 30 days; 'contact' is also rendered as guest.",
+   "was": "Bu konuğun {{sectionName}} bölümündeki tüm dosya ve klasörler <1>30 gün içinde kalıcı olarak silinecektir</1>.",
+   "s": "Bu kişinin {{sectionName}} bölümündeki tüm dosya ve klasörler <1>30 gün sonra kalıcı olarak silinecektir</1>."
+  },
+  {
+   "id": "Common:AIApiKeysDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Sağlayıcının API anahtarınızı' has mismatched possessives, and token is 'belirteç' in the AI prices and usage strings, not 'token'.",
+   "was": "Bir modeli kendi anahtarınızla çalıştırmak için sağlayıcının API anahtarınızı bağlayın. Anahtarınız önceliklidir: bu modele yapılan istekler OpenRouter yerine doğrudan sağlayıcıya gider. Sağlayıcı kullanılan tokenler için size fatura keser ve cüzdanınızdan bu tutar üzerinden yalnızca %{{percent}} hizmet ücreti alınır.",
+   "s": "Bir modeli kendi anahtarınızla çalıştırmak için sağlayıcınızın API anahtarını bağlayın. Anahtarınız önceliklidir: bu modele yapılan istekler OpenRouter yerine doğrudan sağlayıcıya gider. Sağlayıcı kullanılan belirteçler için size fatura keser ve cüzdanınızdan bu tutar üzerinden yalnızca %{{percent}} hizmet ücreti alınır."
+  },
+  {
+   "id": "Common:AIApiKeysDescriptionNoPercent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Sağlayıcının API anahtarınızı' has mismatched possessives, and token is 'belirteç' in the AI prices and usage strings, not 'token'.",
+   "was": "Bir modeli kendi anahtarınızla çalıştırmak için sağlayıcının API anahtarınızı bağlayın. Anahtarınız önceliklidir: bu modele yapılan istekler OpenRouter yerine doğrudan sağlayıcıya gider. Sağlayıcı kullanılan tokenler için size fatura keser ve cüzdanınızdan bu tutar üzerinden yalnızca bir hizmet ücreti alınır.",
+   "s": "Bir modeli kendi anahtarınızla çalıştırmak için sağlayıcınızın API anahtarını bağlayın. Anahtarınız önceliklidir: bu modele yapılan istekler OpenRouter yerine doğrudan sağlayıcıya gider. Sağlayıcı kullanılan belirteçler için size fatura keser ve cüzdanınızdan bu tutar üzerinden yalnızca bir hizmet ücreti alınır."
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFee",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Token is 'belirteç' in the prices shown on the same page, but 'token' here.",
+   "was": "Modeller OpenRouter üzerinden çalışır ve gösterilen fiyatlar OpenRouter ücretleridir. BYOK olarak işaretlenen modeller ise kendi sağlayıcı anahtarınızla çalışır: sağlayıcı kullanılan tokenler için size fatura keser ve cüzdanınızdan bu tutar üzerinden yalnızca %{{percent}} hizmet ücreti alınır.",
+   "s": "Modeller OpenRouter üzerinden çalışır ve gösterilen fiyatlar OpenRouter ücretleridir. BYOK olarak işaretlenen modeller ise kendi sağlayıcı anahtarınızla çalışır: sağlayıcı kullanılan belirteçler için size fatura keser ve cüzdanınızdan bu tutar üzerinden yalnızca %{{percent}} hizmet ücreti alınır."
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFeeNoPercent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Token is 'belirteç' in the prices shown on the same page, but 'token' here.",
+   "was": "Modeller OpenRouter üzerinden çalışır ve gösterilen fiyatlar OpenRouter ücretleridir. BYOK olarak işaretlenen modeller ise kendi sağlayıcı anahtarınızla çalışır: sağlayıcı kullanılan tokenler için size fatura keser ve cüzdanınızdan bu tutar üzerinden yalnızca bir hizmet ücreti alınır.",
+   "s": "Modeller OpenRouter üzerinden çalışır ve gösterilen fiyatlar OpenRouter ücretleridir. BYOK olarak işaretlenen modeller ise kendi sağlayıcı anahtarınızla çalışır: sağlayıcı kullanılan belirteçler için size fatura keser ve cüzdanınızdan bu tutar üzerinden yalnızca bir hizmet ücreti alınır."
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The button says 'project', but the entity is called an agent ('ajan') everywhere in the interface.",
+   "was": "Projeyi düzenle",
+   "s": "Ajanı düzenle"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Sends the user to 'project settings', which do not exist; the entity is called an agent.",
+   "was": "Bu projenin modeli artık kullanılamıyor. Sohbete devam etmek için proje ayarlarından başka bir model seçin.",
+   "s": "Bu ajanın modeli artık kullanılamıyor. Sohbete devam etmek için ajan ayarlarından başka bir model seçin."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Names a 'project manager' role that does not exist; the role is the agent manager ('ajan sorumlusu').",
+   "was": "Bu projenin modeli artık kullanılamıyor. Bir proje yöneticisinden başka bir model seçmesini isteyin.",
+   "s": "Bu ajanın modeli artık kullanılamıyor. Bir ajan sorumlusundan başka bir model seçmesini isteyin."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Says 'AI project' for what the interface calls an agent.",
+   "was": "Bu AI projesi artık kullanılamıyor",
+   "s": "Bu ajan artık kullanılamıyor"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names project, instruction rooms and knowledge rooms; the interface says agent, skill sets and knowledge bases.",
+   "was": "Üyelerinin sohbetleri için bir modeli, talimat odalarını ve bilgi odalarını bir araya getiren proje.",
+   "s": "Üyelerinin sohbetleri için bir modeli, beceri setlerini ve bilgi tabanlarını bir araya getiren ajan."
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is called 'AI araması' in all other strings, not 'AI Arama'.",
+   "was": "AI Arama, AI ajanları ve araçları gerektirir.",
+   "s": "AI araması, AI ajanları ve araçlarını gerektirir."
+  },
+  {
+   "id": "Common:AIUsageChargedFromWallet",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Bakiyenizden ücretlendirilir' is a calque; a charge is deducted from the balance.",
+   "was": "AI kullanımı cüzdan bakiyenizden ücretlendirilir.",
+   "s": "AI kullanım ücreti cüzdan bakiyenizden düşülür."
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "style",
+   "sev": "minor",
+   "d": "The plural 'accesses' is a calque; a tab about access is named in the singular.",
+   "was": "Erişimler",
+   "s": "Erişim"
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Özel yöneticiniz' reads as 'your private administrator'; an account manager on the vendor's side is meant.",
+   "was": "Kişisel yenileme şartlarınızı öğrenmek için özel yöneticinizle iletişime geçin veya <1>{{email}}</1> adresinden bize yazın",
+   "s": "Kişisel yenileme şartlarınızı öğrenmek için size atanan müşteri temsilcisiyle iletişime geçin veya <1>{{email}}</1> adresinden bize yazın"
+  },
+  {
+   "id": "Common:ActivateTariffDescrConnections",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix fixed after the variable gives forms like \"Geliştirici'sini\"; the word 'sürüm' must carry the ending.",
+   "was": "{{organizationName}} {{productName}} {{license}}'sini kullanıyorsunuz.",
+   "s": "{{organizationName}} {{productName}} {{license}} sürümünü kullanıyorsunuz."
+  },
+  {
+   "id": "Common:ActivateTariffDescrUsers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'you are using 5/10 users for the product' instead of using the product for that many users.",
+   "was": "{{organizationName}} {{productName}} {{license}} için <1>{{editingCount}}/{{limit}}</1> kullanıcı kullanıyorsunuz.",
+   "s": "{{organizationName}} {{productName}} {{license}} sürümünü <1>{{editingCount}}/{{limit}}</1> kullanıcı için kullanıyorsunuz."
+  },
+  {
+   "id": "Common:AddUsersOrGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button mixes singular and plural and uses the formal form, unlike 'Kullanıcı ekle'.",
+   "was": "Kullanıcı veya gruplar ekleyin",
+   "s": "Kullanıcı veya grup ekle"
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label and the price run together without a colon, so the sentence reads as broken; the service is also 'Ek yedeklemeler' elsewhere.",
+   "was": "Ek yedekler 1 yedek için {{currency}}. <1>Ayrıntılar</1>.",
+   "s": "Ek yedeklemeler: yedekleme başına {{currency}}. <1>Ayrıntılar</1>."
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Yedekleme özelliklerini yükleyin' means install or upload the backup features; the link is about topping up the wallet.",
+   "was": "Ek yedekler 1 yedek için {{currency}}. Yedekleme özelliklerini <1>yükleyin ve etkinleştirin</1>",
+   "s": "Ek yedeklemeler: yedekleme başına {{currency}}. Yedekleme özellikleri için <1>para yükleyin ve etkinleştirin</1>"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The sentence starts with a lowercase letter.",
+   "was": "çalışma alanı menüsünde ek kaynakların bağlantılarını görüntülemek isteyip istemediğinizi seçin.",
+   "s": "Çalışma alanı menüsünde ek kaynakların bağlantılarını görüntülemek isteyip istemediğinizi seçin."
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ömür boyu' refers to a person's whole life; the same limit period is called 'toplam' in the limit settings.",
+   "was": "Ömür boyu harcama limiti.",
+   "s": "Toplam harcama limiti."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ömür boyu' refers to a person's whole life; the same limit period is called 'toplam' in the limit settings.",
+   "was": "Kullanıcı başına ömür boyu limit: {{amount}}. Kullanıcı başına harcamalar <1>Kişiler</1> bölümündedir.",
+   "s": "Kullanıcı başına toplam limit: {{amount}}. Kullanıcı başına harcamalar <1>Kişiler</1> bölümündedir."
+  },
+  {
+   "id": "Common:AdminAdjustment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'administrator setting'; the row shows the change in the number of admins.",
+   "was": "Yönetici ayarı",
+   "s": "Yönetici sayısı değişikliği"
+  },
+  {
+   "id": "Common:AmazonRegionTip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An Amazon S3 bucket is called a folder here, while the bucket field next to it says 'bucket'.",
+   "was": "Amazon klasörünüzün bulunduğu AWS bölgesini girin.",
+   "s": "Amazon bucket'ınızın bulunduğu AWS bölgesini girin."
+  },
+  {
+   "id": "Common:AmazonCSE",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired option in the same list is 'Sunucu Taraflı Şifreleme', so this one needs the same form.",
+   "was": "İstemci Tarafında Şifreleme",
+   "s": "İstemci Taraflı Şifreleme"
+  },
+  {
+   "id": "Common:Amount",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The label is for sums of money, which are 'tutar'; 'miktar' is a quantity.",
+   "was": "Miktar",
+   "s": "Tutar"
+  },
+  {
+   "id": "Common:AmountSelection",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The section is for choosing a sum of money, which is 'tutar'; 'miktar' is a quantity.",
+   "was": "Miktar seçimi",
+   "s": "Tutar seçimi"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Tutarı' has a stray possessive ending and means a sum of money, while the field is a quantity of storage.",
+   "was": "Tutarı ({{storageUnit}})",
+   "s": "Miktar ({{storageUnit}})"
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'3 daha fazla' is a word-for-word calque; Turkish says '3 tane daha', as the sibling strings do.",
+   "was": "ve <1>{{count}} daha fazla</1>",
+   "s": "ve <1>{{count}} tane daha</1>"
+  },
+  {
+   "id": "Common:ArbiterRemoveExpert",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object has no accusative ending; a noun after the variable has to carry it.",
+   "was": "{{name}} kaldır",
+   "s": "{{name}} uzmanını kaldır"
+  },
+  {
+   "id": "Common:Assign",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button label is a dictionary infinitive ('to assign'); buttons use the imperative.",
+   "was": "Atamak",
+   "s": "Ata"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix fixed after the variable breaks vowel harmony for most room names; a noun has to carry the ending.",
+   "was": "Form başarıyla {{roomName}}'e gönderildi. Form doldurmayı etkinleştirmek için seçilen kullanıcılara alıcı rolleri atayın. Şimdi devam etmek ister misiniz yoksa daha sonra mı geri dönmek istersiniz?",
+   "s": "Form başarıyla {{roomName}} alanına gönderildi. Form doldurmayı etkinleştirmek için seçilen kullanıcılara alıcı rolleri atayın. Şimdi devam etmek ister misiniz yoksa daha sonra mı geri dönmek istersiniz?"
+  },
+  {
+   "id": "Common:Authentication",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Doğrulama' alone means validation; authentication is 'kimlik doğrulama' in the other strings.",
+   "was": "Doğrulama",
+   "s": "Kimlik doğrulama"
+  },
+  {
+   "id": "Common:Backup",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The section and service are called 'yedekleme' elsewhere; 'yedek' is a single copy or a spare.",
+   "was": "Yedek",
+   "s": "Yedekleme"
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The term for link is 'bağlantı', not the English loan 'link'.",
+   "was": "Listeden herhangi bir öğe silerseniz bu öğe ile ilgili dosyalar da silinir. Bu işlem geri alınamaz. Tüm dosyaları silmek için linke tıklayın:",
+   "s": "Listeden herhangi bir öğe silerseniz bu öğe ile ilgili dosyalar da silinir. Bu işlem geri alınamaz. Tüm dosyaları silmek için bağlantıya tıklayın:"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackProcessingHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Cüzdanınız yükleniyor' means the wallet is loading, not that money is being added; the service is also 'ek yedeklemeler' elsewhere.",
+   "was": "Cüzdanınız yükleniyor ve ek yedekler etkinleştiriliyor. Bu genellikle birkaç saniye sürer.",
+   "s": "Cüzdanınıza para yükleniyor ve ek yedeklemeler etkinleştiriliyor. Bu genellikle birkaç saniye sürer."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackStepActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is called 'Ek yedeklemeler' on the backup page.",
+   "was": "Ek yedekler etkinleştiriliyor",
+   "s": "Ek yedeklemeler etkinleştiriliyor"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is called 'Ek yedeklemeler' on the backup page.",
+   "was": "Ek yedekler etkinleştirildi",
+   "s": "Ek yedeklemeler etkinleştirildi"
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "lang": "fi",
+ "unit": "u01",
+ "at": "2026-12-24T15:49:08.744Z",
+ "hashes": "6b834244f7b7ea5d1895a5a43b5dc0bd0d3951e30d09943b2ffe253e69ed7df328f340683dbb9d75f100a9ae6966fd8905c30b3e152735da729aa279d4add7c3639beff68964ed86fa6716c9265ef3dd926501693283071801df64d6feb0a662401b7c8baef2648fca7cdd7dbf7d51bb14aebab2633cd4b76ef514b6cab1b4a63660e441346b1438769778cf42cc04bb3bc3e52756afbf867c84a57ccb2d681e057e4cb96c54d1567c825d9c329fc5981e402404667689ec328338cdb902caa38e54598a1166400c7e62b191a583635afb82aac699c83e6358cad0cb6c54d156017c4cd07c825d9c6e40dfbdb9fe458b1ccc1f4f6153affbc4e9655dc1421e9ecb6e494966dfa673ab61e995704a703aabbb5ebc9b6635b26ee1231528941297225c96cb86d31ceb3bc3804d7ab0937a057e09b0c3b24cd879885e57a1a9522eea7e39a06be9dc69543eb7092797a81cf655e79a144f2a4b2d117b28e9407d33959d7b5ba923a31f463ad9b86b8ff39d030f98cc9ec03c61943fc5cd260b048ac469b8bdaa4a57176e53911872fbed589c482a66e866a412efa1d82a6fbb68d41b5a69e0c1b9dc77579185dc33239196ab0d13d2a503ed2809e41cbabf6a7b45e1aeb8ea2d150a6e475f5aead2b2eadb9a296c3d26d5dc696ee100d7c5981878225cb005ad92464a5b4acc837ab07d8f83a72d97615a3d81eca48dd881355f48e49959859898120c855f85685a1db135990db57f912196952406b95df8905f8707d5780d885bfd69b6b536f1ff101d98ef8166c0820e6c6cb6b5725a6986f90b5e5362087d4ba15ceade38247f82b6e8da13369d03f6ed1bc7bbd0a0af9292a8e45aa3e3ac9692df8ee548354ff86b63c8db9b8039bd0a5347a2d9d1dc16f90cd4ad255c268236fd790500dcbd89666f432386d7d214246222a180dc57a8e2dd1670ec11ba5d821b44a9b87952cbe1de47da391b5721e6766ad59df2cfe900b8c9680b13b43471e768c9f4112f4178a595ff0ec061ba9b58799c54d2b4179bb3fa3e3e1b3323cf2549c76a1f8aced96a03e2359b06789c12af9659be3d5947c8e82e36a790af08b1b2553b3fa464914c27e11723ff40c08c58d8247d14b1a62d8cb6ff6774bc5aad4add150f903f38250d4e28ddc965efa3a7bab9ea84903a73247da366813117e15f44c615c745bd2fdfc2c3fa2fee3678bd9b82c24e0dda6695dbea84989b02b87b3e3fa10bd99d977c9971a8db769add8bee5eafd5aa7462d2bcc5b2c5b267b37dd18ae285e43c49364ba012d45ea069b8a2155228180cc81bec77009e70b48d74c8737b3b22ec6edb3d7773d330973ebce71e13482be088b2fcf47dda42d9129af0ab978d912d678c898a4f6f5fb703b5acd34b2825540fa8f8b5975be4fb731ba1a44065b2617a9e7794515023ebe18147dad6cab5fed12b0939624304b46949c85a77541d5d8054e30e0ee78deb279545f2ce4ece571b0f1dbb1d94a72a6b676a13c63c4b3bcc337c30b678300a38a69aff45fb82dcfd4a92a0702a6f838cb8c9abd4208ae0a5fef24ea619716b9f6408c63e156b954bcaae155f27851106c59093c8f5be5b98b999c60a1abc33c4bae187a43bdb2217c66101829f99610f7927b5c9f0b7ccb1f82316fd68ad72ced1b8af07da80e139528d56c38db84eddf49001529aba0f79996bc8a439b04e4b337bbea30399a0aba1dbab3830d6fcfc90ce1c815a7c9fce56f27ea7260e9d752a7a7c52e4d444fe8fab38c1a669ad5811323034ccba2c26cf8e7dd92e6e58f9a1cdd05a795fe7d11d53cf47436b6b61c80328eff67e320e5d153075d65d98d47ab377247096fdee5ce69b6a6506eb2726bcdfa6784d40aae45fdafe996c616c6491edddc2d47fb22d3165da4c7186866580c551814f560d3f1c0d56e9f136bbb5c1418fefc076d7d6c6137a43a6eeee3774c0bbc32c0b2d0eccd961c2cbfe55232b9e95aa20432efce456b9a654ad1465db656444455e895ea61a0c71c461e28b5f2d5514aaf398108a61466b86c2a0814242514d2eaa03a55817012693f084d1c6",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFavoritesCompareFavoriteFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Vertailla' governs the partitive, so the nominative 'mitkä kohteet ... vertaillaan' is the wrong case.",
+   "was": "Vertaa suosikkitiedostojani ja nosta esiin merkittävimmät yhtäläisyydet, erot ja ristiriidat. Jos näitä tietoja ei ole annettu, kysy minulta, mitkä kohteet, ryhmät tai ajanjaksot vertaillaan ja millä kriteereillä.",
+   "s": "Vertaa suosikkitiedostojani ja nosta esiin merkittävimmät yhtäläisyydet, erot ja ristiriidat. Jos näitä tietoja ei ole annettu, kysy minulta, mitä kohteita, ryhmiä tai ajanjaksoja vertaillaan ja millä kriteereillä."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the assistant to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Nimeä nykyisessä kansiossa oleva kansio uudelleen ja näytä ehdotettu muutos ennen sen toteuttamista. Jos näitä tietoja ei ole annettu, kysy minulta uutta nimeä.",
+   "s": "Nimeä nykyinen kansio uudelleen ja näytä ehdotettu muutos ennen sen toteuttamista. Jos näitä tietoja ei ole annettu, kysy minulta uutta nimeä."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCompareSelectedFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Vertailla' governs the partitive, so the nominative 'mitkä kohteet ... vertaillaan' is the wrong case.",
+   "was": "Vertaa valittuja tiedostoja ja nosta esiin merkittävät yhtäläisyydet, erot, muutokset ja ristiriidat. Jos näitä tietoja ei ole annettu, kysy minulta, mitkä kohteet, ryhmät tai ajanjaksot vertaillaan ja millä kriteereillä.",
+   "s": "Vertaa valittuja tiedostoja ja nosta esiin merkittävät yhtäläisyydet, erot, muutokset ja ristiriidat. Jos näitä tietoja ei ole annettu, kysy minulta, mitä kohteita, ryhmiä tai ajanjaksoja vertaillaan ja millä kriteereillä."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCompareGroupsOrPeriodsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Vertailla' governs the partitive, so the nominative 'mitkä kohteet ... vertaillaan' is the wrong case.",
+   "was": "Vertaa ryhmiä tai ajanjaksoja nykyisen lomaketilan valmiissa lähetyksissä ja nosta esiin merkittävimmät yhtäläisyydet ja erot. Jos näitä tietoja ei ole annettu, kysy minulta, mitkä kohteet, ryhmät tai ajanjaksot vertaillaan ja millä kriteereillä.",
+   "s": "Vertaa ryhmiä tai ajanjaksoja nykyisen lomaketilan valmiissa lähetyksissä ja nosta esiin merkittävimmät yhtäläisyydet ja erot. Jos näitä tietoja ei ole annettu, kysy minulta, mitä kohteita, ryhmiä tai ajanjaksoja vertaillaan ja millä kriteereillä."
+  },
+  {
+   "id": "AiSuggestions:FormsFavoritesCompareFavoriteSpacesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Vertailla' governs the partitive, so the nominative 'mitkä kohteet ... vertaillaan' is the wrong case.",
+   "was": "Vertaa suosikkilomaketilojani tarkoituksen, lomakkeiden, osallistujien, käyttöoikeuksien ja keräämisen tilan perusteella. Jos näitä tietoja ei ole annettu, kysy minulta, mitkä kohteet, ryhmät tai ajanjaksot vertaillaan ja millä kriteereillä.",
+   "s": "Vertaa suosikkilomaketilojani tarkoituksen, lomakkeiden, osallistujien, käyttöoikeuksien ja keräämisen tilan perusteella. Jos näitä tietoja ei ole annettu, kysy minulta, mitä kohteita, ryhmiä tai ajanjaksoja vertaillaan ja millä kriteereillä."
+  },
+  {
+   "id": "AiSuggestions:RoomsShowRoomsWithExternalAccessPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that public links themselves get into the rooms instead of rooms being accessible through public links.",
+   "was": "Näytä huoneet, joihin vieraat, ulkoiset käyttäjät tai julkiset linkit pääsevät. Kysy, haluanko kaikki huoneet vai tietyn huonetyypin.",
+   "s": "Näytä huoneet, joihin vieraat tai ulkoiset käyttäjät pääsevät tai joihin pääsee julkisten linkkien kautta. Kysy, haluanko kaikki huoneet vai tietyn huonetyypin."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says only the single last generated code is valid, although the whole most recent set is valid, which misleads the user.",
+   "was": "Jokaista koodia voi käyttää vain kerran. Voit hankkia uusia koodeja milloin tahansa. Vain viimeksi luotu koodi on voimassa.",
+   "s": "Jokaista koodia voi käyttää vain kerran. Voit hankkia uusia koodeja milloin tahansa. Vain viimeksi luodut koodit ovat voimassa."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The button requests a new set of codes, so the singular 'uusi' is wrong; the plural is needed.",
+   "was": "Pyydä uusi",
+   "s": "Pyydä uudet"
+  },
+  {
+   "id": "ChangePhoneDialog:ChangePhoneInstructionSent",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The compound is split; it must be 'vaihto-ohjeet'.",
+   "was": "Puhelimen vaihto ohjeet on lähetetty onnistuneesti.",
+   "s": "Puhelimen vaihto-ohjeet on lähetetty onnistuneesti."
+  },
+  {
+   "id": "ChangePortalOwner:AppointAdmin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Administrators are 'ylläpitäjät' here but 'järjestelmänvalvojat' in the same list and in the rest of the interface.",
+   "was": "Nimeä ylläpitäjät",
+   "s": "Nimeä järjestelmänvalvojat"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Refers to one user ('tämän käyttäjän') with the plural 'he eivät voi ... heidän'.",
+   "was": "Jos otat tämän käyttäjän pois käytöstä, he eivät voi kirjautua työtilaan, mutta heidän asiakirjansa ja tietonsa säilyvät.",
+   "s": "Jos otat tämän käyttäjän pois käytöstä, hän ei voi kirjautua työtilaan, mutta hänen asiakirjansa ja tietonsa säilyvät."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Heidän asiakirjoihinsa' means other people's documents after the singular 'hän'; the possessive suffix alone is needed.",
+   "was": "Jos otat tämän käyttäjän käyttöön, hän voi taas kirjautua työtilaan ja pääsee käsiksi heidän asiakirjoihinsa ja tietoihinsa.",
+   "s": "Jos otat tämän käyttäjän käyttöön, hän voi taas kirjautua työtilaan ja pääsee käsiksi asiakirjoihinsa ja tietoihinsa."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeContactType",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Yhteystyyppi' means connection type; the dialog changes the type of a contact (a person).",
+   "was": "Muuta yhteystyyppiä",
+   "s": "Muuta yhteyshenkilön tyyppiä"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the guest is assigned 'a user type' instead of the type called User, so the new type is not named.",
+   "was": "Vieras <strong>{{userName}}</strong> siirretään {{membersSection}}-osioon ja hänelle osoitetaan käyttäjätyyppi. Käyttäjillä on oma {{documentsSection}}-osio, he voivat luoda ja muokata tiedostoja, mutta eivät voi luoda huoneita.",
+   "s": "Vieras <strong>{{userName}}</strong> siirretään {{membersSection}}-osioon ja hänelle määrätään tyyppi Käyttäjä. Käyttäjillä on oma {{documentsSection}}-osio, he voivat luoda ja muokata tiedostoja, mutta eivät voi luoda huoneita."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the guests are assigned 'a user type' instead of the type called User, so the new type is not named.",
+   "was": "Valitut vieraat siirretään {{membersSection}}-osioon ja heille osoitetaan käyttäjätyyppi. Käyttäjillä on oma {{documentsSection}}-osionsa, he voivat luoda ja muokata tiedostoja, mutta eivät voi luoda huoneita.",
+   "s": "Valitut vieraat siirretään {{membersSection}}-osioon ja heille määrätään tyyppi Käyttäjä. Käyttäjillä on oma {{documentsSection}}-osio, he voivat luoda ja muokata tiedostoja, mutta eivät voi luoda huoneita."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A quoted name followed by a separate 'tyyppi' is an ungrammatical split compound; the type name must follow the noun.",
+   "was": "Vieras <strong>{{userName}}</strong> siirretään {{membersSection}}-osioon ja hänelle määrätään <strong>'{{ secondType }}'</strong> tyyppi. Pääjärjestelmänvalvojat voivat käyttää asetuksia, hallita ja arkistoida huoneita, kutsua uusia käyttäjiä ja määrittää rooleja, jotka ovat heidän tasoaan alempia. Pääjärjestelmänvalvojilla on pääsy {{documentsSection}}-osioon.",
+   "s": "Vieras <strong>{{userName}}</strong> siirretään {{membersSection}}-osioon ja hänelle määrätään tyyppi <strong>'{{ secondType }}'</strong>. Pääjärjestelmänvalvojat voivat käyttää asetuksia, hallita ja arkistoida huoneita, kutsua uusia käyttäjiä ja määrittää rooleja, jotka ovat heidän tasoaan alempia. Pääjärjestelmänvalvojilla on pääsy {{documentsSection}}-osioon."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A quoted name followed by a separate 'tyyppi' is an ungrammatical split compound; the type name must follow the noun.",
+   "was": "Valitut vieraat siirretään {{membersSection}}-osioon ja heille määrätään <strong>'{{ secondType }}'</strong> tyyppi. Pääjärjestelmänvalvojat voivat käyttää asetuksia, hallita ja arkistoida huoneita, kutsua uusia käyttäjiä ja määrittää rooleja, jotka ovat heidän tasoaan alempia. Pääjärjestelmänvalvojilla on pääsy {{documentsSection}}-osioon.",
+   "s": "Valitut vieraat siirretään {{membersSection}}-osioon ja heille määrätään tyyppi <strong>'{{ secondType }}'</strong>. Pääjärjestelmänvalvojat voivat käyttää asetuksia, hallita ja arkistoida huoneita, kutsua uusia käyttäjiä ja määrittää rooleja, jotka ovat heidän tasoaan alempia. Pääjärjestelmänvalvojilla on pääsy {{documentsSection}}-osioon."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeMessage",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Käyttäjät siirretään tyypiksi' (users are moved to be a type) is a calque that does not work in Finnish.",
+   "was": "Käyttäjät, joiden tyyppi on <strong>’{{ firstType }}’</strong>, siirretään tyypiksi <strong>’{{ secondType }}’</strong>.",
+   "s": "Käyttäjien, joiden tyyppi on <strong>’{{ firstType }}’</strong>, uudeksi tyypiksi vaihdetaan <strong>’{{ secondType }}’</strong>."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'To another person' is lost, and rooms are 'ordered' (määrätä) rather than transferred.",
+   "was": "Tämän käyttäjän luomat huoneet määrätään automaattisesti sinulle. Määrätäksesi huoneet uudelleen, klikkaa alla olevaa linkkiä.",
+   "s": "Tämän käyttäjän luomat huoneet siirretään automaattisesti sinulle. Jos haluat siirtää huoneet toiselle henkilölle, klikkaa alla olevaa linkkiä."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Yhteys' is a connection, not a contact person, and '30 päivän kuluessa' means within 30 days instead of after 30 days.",
+   "was": "Kaikki tämän yhteyden luomat jaetut tiedostot <1>määrätään automaattisesti sinulle 30 päivän kuluessa</1>. Määrätäksesi huoneet/jaetut tiedostot toiselle henkilölle, klikkaa alla olevaa linkkiä.",
+   "s": "Kaikki tämän yhteyshenkilön luomat jaetut tiedostot <1>siirretään automaattisesti sinulle 30 päivän kuluttua</1>. Jos haluat siirtää huoneet/jaetut tiedostot toiselle henkilölle, klikkaa alla olevaa linkkiä."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Yhteys' is a connection, not a contact person, and '30 päivän kuluessa' means within 30 days instead of after 30 days.",
+   "was": "Kaikki tämän yhteyden tiedostot ja kansiot {{sectionName}}-osiossa <1>poistetaan lopullisesti 30 päivän kuluessa</1>.",
+   "s": "Kaikki tämän yhteyshenkilön tiedostot ja kansiot {{sectionName}}-osiossa <1>poistetaan lopullisesti 30 päivän kuluttua</1>."
+  },
+  {
+   "id": "ChangeUserTypeDialog:SuccessChangeUserType",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the user's status (tila) was changed instead of the user type.",
+   "was": "Käyttäjän tila muutettu onnistuneesti",
+   "s": "Käyttäjän tyyppi muutettu onnistuneesti"
+  },
+  {
+   "id": "Common:AIAgentAccessRedirectNote",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Ohjaat automaattisesti' says that the user steers something; the user is redirected, and 'in 5 seconds' is '5 sekunnin kuluttua'.",
+   "was": "Ohjaat automaattisesti {{sectionName}}-osioon 5 sekunnissa.",
+   "s": "Sinut ohjataan automaattisesti {{sectionName}}-osioon 5 sekunnin kuluttua."
+  },
+  {
+   "id": "Common:AIApiKeysDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Palveluntarjoajan oma API-avaimesi' is ungrammatical: 'own' attaches to the provider although the key is the user's.",
+   "was": "Yhdistä palveluntarjoajan oma API-avaimesi, jotta voit käyttää mallia sillä. Avaimesi on etusijalla: kyseisen mallin pyynnöt menevät suoraan palveluntarjoajalle eivätkä OpenRouterin kautta. Palveluntarjoaja laskuttaa sinulta käytetyt tokenit, ja lompakostasi veloitetaan vain {{percent}} %:n palvelumaksu tästä summasta.",
+   "s": "Yhdistä oma palveluntarjoajan API-avaimesi, jotta voit käyttää mallia sillä. Avaimesi on etusijalla: kyseisen mallin pyynnöt menevät suoraan palveluntarjoajalle eivätkä OpenRouterin kautta. Palveluntarjoaja laskuttaa sinulta käytetyt tokenit, ja lompakostasi veloitetaan vain {{percent}} %:n palvelumaksu tästä summasta."
+  },
+  {
+   "id": "Common:AIApiKeysDescriptionNoPercent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Palveluntarjoajan oma API-avaimesi' is ungrammatical: 'own' attaches to the provider although the key is the user's.",
+   "was": "Yhdistä palveluntarjoajan oma API-avaimesi, jotta voit käyttää mallia sillä. Avaimesi on etusijalla: kyseisen mallin pyynnöt menevät suoraan palveluntarjoajalle eivätkä OpenRouterin kautta. Palveluntarjoaja laskuttaa sinulta käytetyt tokenit, ja lompakostasi veloitetaan vain palvelumaksu tästä summasta.",
+   "s": "Yhdistä oma palveluntarjoajan API-avaimesi, jotta voit käyttää mallia sillä. Avaimesi on etusijalla: kyseisen mallin pyynnöt menevät suoraan palveluntarjoajalle eivätkä OpenRouterin kautta. Palveluntarjoaja laskuttaa sinulta käytetyt tokenit, ja lompakostasi veloitetaan vain palvelumaksu tästä summasta."
+  },
+  {
+   "id": "Common:AIModelPrice",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Syöte-tokenit' has a wrong hyphen and a nominative first part, unlike 'tulostokenit' beside it.",
+   "was": "{{inputPrice}}/M syöte-tokenit | {{outputPrice}}/M tulostokenit",
+   "s": "{{inputPrice}}/M syötetokenit | {{outputPrice}}/M tulostokenit"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The entity is called an agent everywhere in the interface; 'projekti' is its old name.",
+   "was": "Muokkaa projektia",
+   "s": "Muokkaa agenttia"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name 'projekti' for an agent, so the user cannot find the settings mentioned.",
+   "was": "Tämän projektin malli ei ole enää käytettävissä. Valitse projektin asetuksista toinen malli jatkaaksesi chattailua.",
+   "s": "Tämän agentin malli ei ole enää käytettävissä. Valitse agentin asetuksista toinen malli jatkaaksesi chattailua."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names for the agent and the role; the role is 'agentin hallinnoija'.",
+   "was": "Tämän projektin malli ei ole enää käytettävissä. Pyydä projektin hallinnoijaa valitsemaan toinen malli.",
+   "s": "Tämän agentin malli ei ole enää käytettävissä. Pyydä agentin hallinnoijaa valitsemaan toinen malli."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name 'AI-projekti' for what the interface calls an agent.",
+   "was": "Tämä AI-projekti ei ole enää käytettävissä",
+   "s": "Tämä agentti ei ole enää käytettävissä"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names for the agent, skill sets and knowledge bases.",
+   "was": "Projekti, joka yhdistää mallin, ohjehuoneet ja tietohuoneet jäsentensä chatteja varten.",
+   "s": "Agentti, joka yhdistää mallin, taitokokoelmat ja tietämyskannat jäsentensä chatteja varten."
+  },
+  {
+   "id": "Common:AccessLevel",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Pääsyasoikeus' is not a word; the label means the level of access rights.",
+   "was": "Pääsyasoikeus",
+   "s": "Käyttöoikeustaso"
+  },
+  {
+   "id": "Common:ActivateRenewSubscriptionHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'New {{license}} subscription' instead of the action of renewing, and the compound lacks its hyphen.",
+   "was": "Uusi {{license}} tilaus",
+   "s": "Uudista {{license}}-tilaus"
+  },
+  {
+   "id": "Common:ActivateRenewalDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lataa se alapuolelta' reads as downloading the renewal from below, while the user must upload the file there.",
+   "was": "Aktivoidaksesi jo ostamasi uudistuksen, lataa se alapuolelta ja klikkaa Aktivoi-painiketta.",
+   "s": "Aktivoidaksesi jo ostamasi jatkotilauksen lataa sen tiedosto palveluun alla ja klikkaa Aktivoi-painiketta."
+  },
+  {
+   "id": "Common:ActivateSwithToProHeader",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The license is a single word (Yritys, Kehittäjä), so there must be no space before the hyphen.",
+   "was": "Vaihda täyteen {{license}} -versioon",
+   "s": "Vaihda täyteen {{license}}-versioon"
+  },
+  {
+   "id": "Common:ActivateToProBannerHeaderTrial",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The license is a single word (Yritys, Kehittäjä), so there must be no space before the hyphen.",
+   "was": "Osta täysi {{license}} -versio saadaksesi:",
+   "s": "Osta täysi {{license}}-versio saadaksesi:"
+  },
+  {
+   "id": "Common:ActivateUploadDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lataa se alta' reads as downloading the license from below, while the user must upload it there; the button name is also not marked.",
+   "was": "Aktivoidaksesi lisenssisi, lataa se alta ja klikkaa aktivoi.",
+   "s": "Aktivoidaksesi lisenssisi lataa lisenssitiedosto palveluun alla ja klikkaa Aktivoi-painiketta."
+  },
+  {
+   "id": "Common:AdditionalBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ylimääräinen' suggests superfluous, and the same service is 'lisävarmuuskopiot' in the price and activation texts.",
+   "was": "Ylimääräinen varmuuskopio",
+   "s": "Lisävarmuuskopio"
+  },
+  {
+   "id": "Common:AdditionalBackups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ylimääräiset' suggests superfluous, and the same service is 'lisävarmuuskopiot' in the price and activation texts.",
+   "was": "Ylimääräiset varmuuskopiot",
+   "s": "Lisävarmuuskopiot"
+  },
+  {
+   "id": "Common:AdditionalBackupsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ylimääräiset' suggests superfluous, and the same service is 'lisävarmuuskopiot' in the price and activation texts.",
+   "was": "Ylimääräiset varmuuskopiot poistettu käytöstä",
+   "s": "Lisävarmuuskopiot poistettu käytöstä"
+  },
+  {
+   "id": "Common:AdditionalBackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ylimääräiset' suggests superfluous, and the same service is 'lisävarmuuskopiot' in the price and activation texts.",
+   "was": "Ylimääräiset varmuuskopiot eivät ole käytettävissä — lataa lompakko",
+   "s": "Lisävarmuuskopiot eivät ole käytettävissä — lataa lompakko"
+  },
+  {
+   "id": "Common:AdditionalBackupsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ylimääräiset' suggests superfluous, and the same service is 'lisävarmuuskopiot' in the price and activation texts.",
+   "was": "<1>Ylimääräiset varmuuskopiot</1> ({{currency}} per 1 varmuuskopio)",
+   "s": "<1>Lisävarmuuskopiot</1> ({{currency}} per 1 varmuuskopio)"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Menussa' is colloquial for 'valikossa', and the comma before the subordinate clause is missing.",
+   "was": "Valitse haluatko näyttää linkit lisäresursseihin työtilan menussa.",
+   "s": "Valitse, haluatko näyttää linkit lisäresursseihin työtilan valikossa."
+  },
+  {
+   "id": "Common:AdditionalResourcesSubtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Helpottaviin resursseihin' (resources that ease) is not 'helpful resources', and the display of links became a list of links.",
+   "was": "Määritä käyttäjillesi lista linkeistä helpottaviin resursseihin.",
+   "s": "Määritä hyödyllisiin resursseihin johtavien linkkien näyttäminen käyttäjillesi."
+  },
+  {
+   "id": "Common:AdditionalStorage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lisää {{amount}}' reads as the command 'Add 10 GB', while the line states how much extra storage is gained.",
+   "was": "Lisää {{amount}}",
+   "s": "{{amount}} lisää"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Elinikäinen' means lasting for a person's life; the limit covers the total spending, which the limit options call 'yhteensä'.",
+   "was": "Elinikäinen kulutusraja.",
+   "s": "Kulujen kokonaisraja."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Elinikäinen' means lasting for a person's life; the limit covers the user's total spending.",
+   "was": "Käyttäjäkohtainen elinikäinen raja: {{amount}}. Käyttäjäkohtaiset kulut löytyvät kohdasta <1>Yhteystiedot</1>.",
+   "s": "Käyttäjäkohtainen kokonaisraja: {{amount}}. Käyttäjäkohtaiset kulut löytyvät kohdasta <1>Yhteystiedot</1>."
+  },
+  {
+   "id": "Common:AgentRenamed",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Nimennettiin' is not a word, and the new name lacks a case or a connecting word.",
+   "was": "Agentti <1>«{{oldRoomTitle}}»</1> nimennettiin uudelleen <2>«{{roomTitle}}»</2>",
+   "s": "Agentti <1>«{{oldRoomTitle}}»</1> nimettiin uudelleen nimellä <2>«{{roomTitle}}»</2>"
+  },
+  {
+   "id": "Common:AllTypesAvailableForEditing",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label is a noun phrase inserted into a sentence, but the Finnish is a full clause ('all file types are editable').",
+   "was": "kaikki tiedostotyypit ovat muokattavissa {{organizationName}}:ssa",
+   "s": "kaikki tiedostotyypit, joita voi muokata sovelluksessa {{organizationName}}"
+  },
+  {
+   "id": "Common:AmazonBucketTip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The space is on the wrong side of the hyphen: it must be 'Amazon S3 -säiliön'.",
+   "was": "Syötä sen Amazon S3- säiliön uniikki nimi, johon haluat säilöä varmuuskopiosi.",
+   "s": "Syötä sen Amazon S3 -säiliön yksilöllinen nimi, johon haluat tallentaa varmuuskopiosi."
+  },
+  {
+   "id": "Common:AmazonCSE",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Asiakkaan puolen' refers to a customer's side; client-side is 'asiakaspuolen', parallel to 'palvelinpuolen'.",
+   "was": "Asiakkaan puolen salaus",
+   "s": "Asiakaspuolen salaus"
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Kun totta' is a broken word-for-word fragment without a subject or a verb.",
+   "was": "Kun totta, pyynnöt käyttävät aina polkutyylistä osoitusta.",
+   "s": "Kun arvo on tosi, pyynnöissä käytetään aina polkutyylistä osoitusta."
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'you can change it only if you want to' instead of advising to change it only in that case.",
+   "was": "Tämä on valinnainen ominaisuus; voit muuttaa sitä vain, jos haluat kokeilla erilaista palvelun päätepistettä.",
+   "s": "Tämä on valinnainen ominaisuus; muuta sitä vain, jos haluat kokeilla toista palvelun päätepistettä."
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Summa' is a sum of money or a total; this field takes an amount of storage in gigabytes.",
+   "was": "Summa ({{storageUnit}})",
+   "s": "Määrä ({{storageUnit}})"
+  },
+  {
+   "id": "Common:ArbiterNonAdminDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Asettamaan se' means to place it; setting up a feature is 'määrittää'.",
+   "was": "AI-välimies on käytettävissä vain järjestelmänvalvojille. Pyydä pääjärjestelmänvalvojaa asettamaan se.",
+   "s": "AI-välimies on käytettävissä vain järjestelmänvalvojille. Pyydä pääjärjestelmänvalvojaa määrittämään se."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Toimialue' is a network domain; here the domain is the subject area named after the text.",
+   "was": "Luon {{count}} asiantuntija-agentin ja 1 välimiehen toimialueelle",
+   "s": "Luon {{count}} asiantuntija-agentin ja 1 välimiehen aihealueelle"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Toimialue' is a network domain instead of a subject area, and a number above one needs the partitive 'agenttia'.",
+   "was": "Luon {{count}} asiantuntija-agentin ja 1 välimiehen toimialueelle",
+   "s": "Luon {{count}} asiantuntija-agenttia ja 1 välimiehen aihealueelle"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A number above one needs the partitive 'asiantuntija-agenttiasi'.",
+   "was": "Tämä poistaa {{count}} asiantuntija-agenttisi ja välimiehen, ja käynnistää sitten uuden asennuskeskustelun. Itse ohjattu asennus säilytetään. Tätä toimintoa ei voi kumota.",
+   "s": "Tämä poistaa {{count}} asiantuntija-agenttiasi ja välimiehen ja käynnistää sitten uuden asennuskeskustelun. Itse ohjattu asennus säilytetään. Tätä toimintoa ei voi kumota."
+  },
+  {
+   "id": "Common:ArchiveEmptyScreen",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Palauttaa' needs the illative 'työtilaan', not 'työtilassa'.",
+   "was": "Voit arkistoida huoneita, joita et käytä, ja palauttaa ne työtilassa milloin tahansa tai poistaa ne lopullisesti. Nämä huoneet ilmestyvät tähän.",
+   "s": "Voit arkistoida huoneita, joita et käytä, ja palauttaa ne työtilaan milloin tahansa tai poistaa ne lopullisesti. Nämä huoneet ilmestyvät tähän."
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Kysy mitä tahansa kysymystä' is an ungrammatical calque, and the placeholder has an extra final period.",
+   "was": "Kysy mitä tahansa kysymystä tai kuvaile, mitä tarvitset.",
+   "s": "Kysy mitä tahansa tai kuvaile, mitä tarvitset"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Saatavilla MCP-palvelimet' is not a noun phrase; the heading needs 'saatavilla olevat'.",
+   "was": "Saatavilla {{mcpServers}}",
+   "s": "Saatavilla olevat {{mcpServers}}"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, and the space type is 'lomakkeiden täyttötila' in its title.",
+   "was": "Varmuuskopiotiedostoa ei voi tallentaa Lomakkeentäyttötilaan, koska tämä tilatyyppi voi sisältää vain PDF-lomakkeita",
+   "s": "Varmuuskopiotiedostoa ei voi tallentaa lomakkeiden täyttötilaan, koska tämä tilatyyppi voi sisältää vain PDF-lomakkeita."
+  }
+ ]
+}

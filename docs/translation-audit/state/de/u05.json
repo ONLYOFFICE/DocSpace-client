@@ -1,0 +1,560 @@
+{
+ "lang": "de",
+ "unit": "u05",
+ "at": "2026-12-24T13:34:45.544Z",
+ "hashes": "abf07264833b9de33a95cd1938f9d8b0de9db1ea6b3579e597e6125368c1e2097e393db99fc96f916c016ff4a4e9f685187e027bb4a24f6bcb2f59cf3ac85b2488e9b0f52a037ae90b5c68eea69d5897f3ecc99270e4a22de2ad88109a47c1976e4996e89ebc9863528d30eb5b6045032f4d736d2fdc12961cb782a9072027b8d11e940091a28f5d925a4a854cd9070b7fbe5353a5dd78cdb4b4b721d4694cb2b3b8a853de9cedc7e9ad9dbc604ac40866b350e8f93f459656e50e61387c56cda1c29f04d88f047ddfaed8d2bb9f8b3095f9e48f06280ad1656eca74fcd34d04380a5205e29e152537d6be7e662002299f1dfcb7062cc5aae74418f3b7a07cc2da9c2bc39fce6256ed9fc69f7a8e8031eeb97c769d6ad438d99c03e7799b318cc562216f422d058a4d66fad882880b98d28ea73bab1cb11080f241c334d51b65e3c136d51edaa6ce358820d8473591194727c98d929f9c4388dd53ca5ff7c060cfe3ecc9821ad47a84b5d45da82047dedd86c98f19814099a8dc6499facdc045631f2777d1a08a933e8b172527759e3820f79c41baeee3036e06b1e56a4cf8b236a01eeffa65f5937d52e175344adaf419f853b5d2b3a4639e6cc14f729fa2be8a98c60786b921ed96f11b138d63df0b39489f2f30a8541fefa54740e3bc0e5e43c83d9bfe1c3208aa560b912481a1d6d7aabbab269d68be4f1022156a3c86c8bf659a8f21914330ba6f74dc1638261df592097c19bd28ec9adee428d451b3644c9b0e6849718ec4d50c5b75549977e26364b515ea2615d5d77c4d6482422e05d60acc707d0430391eccc93ad935412316671215ba4f7648866f0694ec4d42184d2a24b39f10793b8cdca3594d5b44197a02ef5bf658d95193eec5d63aebfe0ee63ba98de855ac11c97740ca40ea4c182de4c1c4cc4115b5fe9f8cdc4d57878ba3466f615fde087f95de0128652ad71c228d06942477d9a0564b602c0fc9a1549fffe4b279af2c045a959a2dad486d6ce30e97b675887b48821b3b2504788ecdc9c0461dea824ea4d4dd875cec119f0d43bd0686a8bf7d2932088b08e8782478646583dd4c2c11e2650eb3e0bfbd6cd369433f6c96202934cad1967df557832384a5517d915316cd246c6694caee2a138696271f0f47d4b5e4e9705810ccdc5b5204aac72681866b4023d35c2b824823bbb44eb5375adc970354a5ed6ae70f768e5d2d06fc7503706aa558295fa854b32d29c599e051da71aa776a3193e1bb6effebad3acc22466b76939e85637698c83a7b9c84a5039d6949f7bee2d390d0d406205564af2c0f4d6c9748386c9acf6363c4de54d38f4f4e5a0c1e7464cd98382fda02343fcdc1658427d4e9e193eec6eec84f175a3d8825a20b784f2966ee97c53eaddafba35f788622fccf92f4ede97b7beba74bcc84d8ab99a0d28b42e2ae4fa1033c0256821824b4db6362dc115515039ec83ba8df3deccbe5e4baa8db90a1c4f0c892ed16ab1e0869aac9fbe508c5e261cd9337efb06f212f7db515d92127dc72278ea039c0b12aaad92b11ae43f8ac6a7751ac834843ff0c48b2f5eecf36eeece8cb284dc64bf3d051142535867b48418bb7574b17267ad9f493d1202d904803587e28f02f5e7394bf4b5deacc113ca774491a1115979ea4a84d843ecb0e291fd7c7947b9c0e239fad502c49dadc72cd61d29cc22857b680ef9c4f842423fa240f25c77febdd3f2cc486a85494d0b3ede6fe9ef3459e4e1f19840071c45478af0525ba5b162905698647e2fabe0e3644e197f74522c575600a9d1a043e3454e1cddbd71a7b1eac54bdffe8f5023f1a19890841f3087dd978fa737d22cc40edf861f2d9d6c87f5b6ec6e96d7fedb7d916651d9ea556195fcf1ac8d1305786afcbd026a28d11959a6a6c90df3c7418307ad6621a59cce6618a75b8d4261f4f1500703116314be62f00a02049e890578ea269598cb4454c9a5638f77e23073e949ec8cb7ef94458bb93c2cd03807abb7bebe7f73abeba206b93b90b9d6e83b4dc771a758936097008edf1563aaae2871d0da4756e0ecebbd24b3c3beba2c1a2e2bb9a715fb4b27c8d05e05ed35047af48a87b4ab41ccc06e600750394c496b227dbf4ea49f87e39740a2260e4492a9655468952075fa6b85b142b9284237537e1c5f62445ea3be4768b3356d3c7ea3555112755f169ddd228e5e9f5160cb93d44e67d2cb859aabce50438109fde8afcc15afa48bde6910160638a57cd2cca3919a6cdf084379c79aae31499376640a4c9018e65a7b237ac61b582d6c24dc41eafe9319b9dce176dfb3f8408e5007f9aff047ff49c7fb28204cbea0cd0c00c60e9cd3687491d1ab4a865d987d231307379a28511ea9eaa6e489bf5f13971df433a096d5cd79a3d5989f7e5a40e1a6bca692c6af7dba2be6b782e3c2b0703cf7f6f96dae8491de94ac657544becfe25acb7da11891654170ab2e0ea17ad47bfff5a6041ade3c7aa56340d0de89e85114ff34d5817748bec138a0609092e021048864c9657adbcc15f3d1562b2538bbc7f6c941e3ac9210cd4932a765a6de846993d234aad121a9d8b708485bb4d405310954e11a902",
+ "findings": [
+  {
+   "id": "DocsConnect:UserActivitySubtitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'eindeutige Benutzeraktivität' is a calque that reads as 'unambiguous activity'; the metric is the activity of unique users.",
+   "was": "Verfolgen Sie die eindeutige Benutzeraktivität",
+   "s": "Verfolgen Sie die Aktivität einzelner Benutzer"
+  },
+  {
+   "id": "EmptyView:CollaborationRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is named 'Raum für Zusammenarbeit' in the interface; 'Kollaborationsraum' appears only here.",
+   "was": "Willkommen im Kollaborationsraum",
+   "s": "Willkommen im Raum für Zusammenarbeit"
+  },
+  {
+   "id": "EmptyView:CreateSpreadsheet",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Tabellenblatt' is a single sheet inside a spreadsheet, not a spreadsheet file.",
+   "was": "Ein neues Tabellenblatt erstellen",
+   "s": "Eine neue Tabelle erstellen"
+  },
+  {
+   "id": "Files:AddedToClipboard",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'in der Zwischenablage hinzugefügt' uses the wrong preposition and case; items are 'Elemente' in the interface.",
+   "was": "Objekte in der Zwischenablage hinzugefügt",
+   "s": "Elemente zur Zwischenablage hinzugefügt"
+  },
+  {
+   "id": "Files:DeletingVersion",
+   "type": "style",
+   "sev": "minor",
+   "d": "A progress message reads as a command to delete the version.",
+   "was": "Version löschen",
+   "s": "Version wird gelöscht"
+  },
+  {
+   "id": "Files:ExportingIndex",
+   "type": "style",
+   "sev": "minor",
+   "d": "A progress message reads as a command to export the index.",
+   "was": "Index exportieren",
+   "s": "Index wird exportiert"
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence follows 'The file lifetime is set to 5 days' and means 'after that'; 'the following files' announces a list that does not exist, and 'nach Papierkorb' is ungrammatical.",
+   "was": "Die folgenden Dateien werden nach {{sectionName}} verschoben.",
+   "s": "Danach werden die Dateien in den {{sectionName}} verschoben."
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "style",
+   "sev": "minor",
+   "d": "A progress message reads as a command to mark the item as read.",
+   "was": "Als gelesen markieren",
+   "s": "Wird als gelesen markiert"
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "style",
+   "sev": "minor",
+   "d": "A progress message is identical to the button label 'Move to trash' and reads as a command.",
+   "was": "In den Papierkorb verschieben",
+   "s": "Wird in den Papierkorb verschoben"
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Aus den Letzten' is not understandable German; the list is named 'Zuletzt verwendete Dateien'.",
+   "was": "Aus den Letzten entfernt",
+   "s": "Aus den zuletzt verwendeten Dateien entfernt"
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date becomes the subject, so it reads as if the date were moved, and 'nach Papierkorb' is ungrammatical.",
+   "was": "{{date}} wird nach {{sectionName}} verschoben",
+   "s": "Wird am {{date}} in den {{sectionName}} verschoben"
+  },
+  {
+   "id": "Files:TooltipElementCopyMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the infinitive must follow its object, as in the sibling move message.",
+   "was": "Kopieren {{element}}",
+   "s": "{{element}} kopieren"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the infinitive must follow its object, as in '{{element}} Element(e) verschieben'.",
+   "was": "Kopieren {{element}} Element(e)",
+   "s": "{{element}} Element(e) kopieren"
+  },
+  {
+   "id": "Files:WarningMoveToFormRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'das PDF-Formular {{organizationName}}' reads as a form with that name; any PDF form of that vendor is meant.",
+   "was": "Die Datei kann nicht in diesen Space verschoben werden. Bitte versuchen Sie, das PDF-Formular {{ organizationName }} zu verschieben.",
+   "s": "Die Datei kann nicht in diesen Space verschoben werden. Bitte versuchen Sie, ein {{ organizationName }} PDF-Formular zu verschieben."
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date becomes the subject, so it reads as if the date were deleted.",
+   "was": "{{date}} wird dauerhaft gelöscht",
+   "s": "Wird am {{date}} dauerhaft gelöscht"
+  },
+  {
+   "id": "FormsTour:FormsCreateFirst",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The gallery is named 'Vorlagegalerie' everywhere else.",
+   "was": "Erstellen Sie einen Formular-Space von Grund auf, aus einer gespeicherten Vorlage oder aus der Vorlagengalerie. Fügen Sie Ihre Formulare hinzu, geben Sie sie zum Ausfüllen frei und prüfen Sie die eingereichten Kopien.",
+   "s": "Erstellen Sie einen Formular-Space von Grund auf, aus einer gespeicherten Vorlage oder aus der Vorlagegalerie. Fügen Sie Ihre Formulare hinzu, geben Sie sie zum Ausfüllen frei und prüfen Sie die eingereichten Kopien."
+  },
+  {
+   "id": "GroupingRooms:EditRoomGroups",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the infinitive must follow its object, as in 'Space-Gruppen bearbeiten'.",
+   "was": "Bearbeiten Raumgruppen",
+   "s": "Raumgruppen bearbeiten"
+  },
+  {
+   "id": "GroupingRooms:RoomGrouping",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'Raumgruppierung' in its messages and 'Space-Gruppierung' in the sibling title.",
+   "was": "Raumgruppenbildung",
+   "s": "Raumgruppierung"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Räumengruppierung' is a malformed compound, and the article is missing, unlike in the 'enabled' message.",
+   "was": "Räumengruppierung ist deaktiviert",
+   "s": "Die Raumgruppierung ist deaktiviert"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysActions",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Durchführung von Handlungen zu Elementen' is a calque with a wrong preposition.",
+   "was": "Durchführung von Handlungen zu ausgewählten Elementen",
+   "s": "Aktionen mit ausgewählten Elementen"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysApplicationActions",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Handlungen der Anwendung' is a calque; software actions are 'Aktionen'.",
+   "was": "Handlungen der Anwendung",
+   "s": "Anwendungsaktionen"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysClearAll",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Auswahl löschen' can be read as deleting the selected items, while the hotkey only clears the selection.",
+   "was": "Auswahl löschen",
+   "s": "Gesamte Auswahl aufheben"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysClose",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Handlung schließen' makes no sense: Esc closes the window or undoes an action.",
+   "was": "Handlung schließen/rückgängig machen",
+   "s": "Schließen/Aktion rückgängig machen"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCutSelected",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'in der Zwischenablage ausschneiden' says the items are cut inside the clipboard; the accusative is needed.",
+   "was": "Ausgewählte Elemente in der Zwischenablage ausschneiden",
+   "s": "Ausgewählte Elemente in die Zwischenablage ausschneiden"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectAll",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'auswählens' instead of 'auswählen'.",
+   "was": "Alle sichtbaren Ordner und Dateien auswählens",
+   "s": "Alle sichtbaren Ordner und Dateien auswählen"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'und 5 mehr' is a calque; the identical Common string correctly says 'weitere'.",
+   "was": "und <1>{{count}} mehr</1>",
+   "s": "und <1>{{count}} weitere</1>"
+  },
+  {
+   "id": "InfoPanel:RoomsEmptyScreenTent",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Siehe Details von Räumen hier' is a word-for-word calque, unlike the sibling strings.",
+   "was": "Siehe Details von Räumen hier",
+   "s": "Details zu Räumen finden Sie hier"
+  },
+  {
+   "id": "InfoPanel:StorageType",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Speicherplatz' is the amount of space; the label names the type of storage.",
+   "was": "Art des Speicherplatzes",
+   "s": "Speichertyp"
+  },
+  {
+   "id": "JavascriptSdk:CSPDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'in den' fits only 'einbetten'; 'verknüpfen' needs 'mit dem'.",
+   "was": "Geben Sie die Adresse des Dienstes ein, in den Sie den Arbeitsbereich einbetten oder verknüpfen möchten.",
+   "s": "Geben Sie die Adresse des Dienstes ein, in den Sie den Arbeitsbereich einbetten oder mit dem Sie ihn verknüpfen möchten."
+  },
+  {
+   "id": "JavascriptSdk:CodeTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "German nouns are capitalised; the heading is shown as 'HTML code'.",
+   "was": "code",
+   "s": "Code"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateInstallStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'deren' has no feminine or plural noun to refer to after a service name.",
+   "was": "Fügen Sie die {{organizationName}} {{productName}} Integration in {{serviceName}} aus deren App-Verzeichnis hinzu.",
+   "s": "Fügen Sie die {{organizationName}} {{productName}} Integration aus dem App-Verzeichnis von {{serviceName}} hinzu."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorInstallStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'deren' has no matching noun to refer to after a service name.",
+   "was": "Installieren Sie die {{organizationName}} {{productName}} App für {{serviceName}} aus deren App-Store.",
+   "s": "Installieren Sie die {{organizationName}} {{productName}} App für {{serviceName}} aus dem zugehörigen Marketplace."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Artikel' means goods or articles, not files and folders, and 'on one page' is lost.",
+   "was": "Anzahl der Artikel",
+   "s": "Anzahl der Elemente pro Seite"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The singular 'Ordner' has no article, so the sentence is ungrammatical.",
+   "was": "Ordner, der diese Größe überschreitet, kann nicht hochgeladen werden.",
+   "s": "Ordner, die diese Größe überschreiten, können nicht hochgeladen werden."
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Wird die Gesamtgröße das Limit überschreiten' is a wrong future tense in a conditional clause.",
+   "was": "Begrenzt die Gesamtgröße aller gleichzeitig hochgeladenen Dateien. Wird die Gesamtgröße das Limit überschreiten, wird der Upload nicht gestartet.",
+   "s": "Begrenzt die Gesamtgröße aller gleichzeitig hochgeladenen Dateien. Überschreitet die Gesamtgröße das Limit, wird der Upload nicht gestartet."
+  },
+  {
+   "id": "JavascriptSdk:Menu",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Left' is lost, while the tooltip of this checkbox speaks about 'das linke Menü'.",
+   "was": "Menü",
+   "s": "Linkes Menü"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Dokumenttext' means the text of a document, while the HTML body is meant; the SDK frame is 'SDK-Frame' in the sibling step.",
+   "was": "Erstellen Sie ein HTML-Element mit der ID aus der Konfiguration und fügen Sie es in den Dokumenttext ein, um den SDK-Rahmen zu platzieren:",
+   "s": "Erstellen Sie ein HTML-Element mit der ID aus der Konfiguration und fügen Sie es in den Body des Dokuments ein, um den SDK-Frame zu platzieren:"
+  },
+  {
+   "id": "JavascriptSdk:RightPanelCollapsed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'collapsible right side' instead of 'right panel collapsed'; the panel is 'Leiste' in the neighbouring labels.",
+   "was": "Zusammenklappbare rechte Seite",
+   "s": "Rechte Leiste eingeklappt"
+  },
+  {
+   "id": "JavascriptSdk:SDKDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'verweisen Sie auf die' tells the user to point others to the library instead of consulting it, and 'es' does not agree with the parameters.",
+   "was": "Das Embed SDK ermöglicht es Ihnen, den gesamten Arbeitsbereich oder einen Teil davon in Ihre Web-Oberfläche einzubetten. Wählen Sie fertige Modi mit vordefinierten Parametern oder einen benutzerdefinierten, um es manuell zu konfigurieren. Um mehr über das SDK zu erfahren, verweisen Sie auf die ",
+   "s": "Das Embed SDK ermöglicht es Ihnen, den gesamten Arbeitsbereich oder einen Teil davon in Ihre Web-Oberfläche einzubetten. Wählen Sie einen fertigen Modus mit vordefinierten Parametern oder den benutzerdefinierten, um sie manuell zu konfigurieren. Weitere Informationen zum SDK finden Sie in der "
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text is a string of words without a verb and cannot be understood.",
+   "was": "Verbinden als Paketversion immer die neueste",
+   "s": "Bei der Verbindung als Paket wird immer die neueste Version verwendet"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'In den Arbeitsbereich auswählen' is ungrammatical and gives the wrong direction; the sample button selects items from the workspace.",
+   "was": "In den Arbeitsbereich auswählen",
+   "s": "Aus dem Arbeitsbereich auswählen"
+  },
+  {
+   "id": "JavascriptSdk:VoidReturn",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Leer' means empty, while the log entry says that the event returned no value.",
+   "was": "Leer",
+   "s": "Kein Rückgabewert"
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the wrong English: syncing brings user data from the LDAP server, it does not take over all workspace data when settings change.",
+   "was": "Die Synchronisierung übernimmt alle Daten Ihres Arbeitsbereichs und hält sie bei jeder Änderung der Einstellungen aktuell – führen Sie sie aus, sobald Sie neue Benutzerdaten übernehmen möchten.",
+   "s": "Die Synchronisierung übernimmt Benutzerdaten von Ihrem LDAP-Server und hält sie im Arbeitsbereich aktuell – führen Sie sie aus, sobald Sie neue Benutzerdaten übernehmen möchten."
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'distinguished name' is reduced to 'name', so the user would enter a plain directory name instead of the DN.",
+   "was": "Geben Sie den Namen des Verzeichnisses ein, das die Gruppen enthält, die Sie hinzufügen möchten.",
+   "s": "Geben Sie den Distinguished Name (DN) des Verzeichnisses ein, das die Gruppen enthält, die Sie hinzufügen möchten."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Groups are added to the section, which is now called 'Kontakte', not to 'workspace accounts'.",
+   "was": "Aktivieren Sie diese Option, wenn Sie Gruppen vom LDAP-Server zu Arbeitsbereichskonten hinzufügen möchten. Bitte beachten Sie, dass nur Benutzer, die zu diesen Gruppen gehören, hinzugefügt werden.",
+   "s": "Aktivieren Sie diese Option, wenn Sie Gruppen vom LDAP-Server zu den Kontakten des Arbeitsbereichs hinzufügen möchten. Bitte beachten Sie, dass nur Benutzer, die zu diesen Gruppen gehören, hinzugefügt werden."
+  },
+  {
+   "id": "Ldap:LdapLoginAttributeTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Benutzeranmeldung' is the act of signing in, while the attribute holds the user's login name.",
+   "was": "Geben Sie das Objektattribut ein, das der Benutzeranmeldung entspricht.",
+   "s": "Geben Sie das Objektattribut ein, das dem Anmeldenamen des Benutzers entspricht."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the wrong English: the subtitle of the LDAP settings item describes branding and misleads the user.",
+   "was": "Verwenden Sie diese Option, um Ihren Nutzern ein markengerechtes Erlebnis zu bieten. Diese Einstellungen werden für alle Ihre Arbeitsbereiche wirksam sein.",
+   "s": "Verbinden Sie Ihren LDAP-Server, um Benutzer und Gruppen zu importieren und Benutzern die Anmeldung mit ihren LDAP-Anmeldedaten zu ermöglichen."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the wrong English: the subtitle of the 'LDAP-Daten synchronisieren' item describes company information and misleads the user.",
+   "was": "Geben Sie Ihre Unternehmensinformationen an, fügen Sie Links zu externen Ressourcen und E-Mail-Adressen hinzu, die in der Benutzeroberfläche angezeigt werden.",
+   "s": "Synchronisieren Sie Benutzer und Gruppen manuell mit Ihrem LDAP-Server oder richten Sie die automatische Synchronisierung ein."
+  },
+  {
+   "id": "Ldap:LdapSyncDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted toggle is labelled 'Auto-Synchronisierung', not 'Automatische Synchronisierung'.",
+   "was": "Halten Sie Ihre Daten mit den Änderungen auf Ihrem LDAP-Server aktuell. Aktivieren Sie \"Automatische Synchronisierung\" und legen Sie einen Zeitplan für die automatische Aktualisierung fest.",
+   "s": "Halten Sie Ihre Daten mit den Änderungen auf Ihrem LDAP-Server aktuell. Aktivieren Sie \"Auto-Synchronisierung\" und legen Sie einen Zeitplan für die automatische Aktualisierung fest."
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'distinguished name' is reduced to 'name', so the user would enter a plain directory name instead of the DN.",
+   "was": "Geben Sie den Namen des Verzeichnisses mit den Benutzern ein, die Sie hinzufügen möchten.",
+   "s": "Geben Sie den Distinguished Name (DN) des Verzeichnisses mit den Benutzern ein, die Sie hinzufügen möchten."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'auf die Arbeitsbereich' has the wrong gender and preposition.",
+   "was": "In 10 Sekunden werden Sie auf die <1>Arbeitsbereich</1> weitergeleitet",
+   "s": "In 10 Sekunden werden Sie zum <1>Arbeitsbereich</1> weitergeleitet"
+  },
+  {
+   "id": "Login:MessageSendPasswordRecoveryInstructionsOnEmail",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'E-Mail eingeben, das Sie' has the wrong gender, and 'daran gesendet' is wrong for an address; the instructions are for password recovery.",
+   "was": "Bitte E-Mail eingeben, das Sie bei der Registrierung verwendet haben. Anleitungen zur Änderung eines Passworts werden daran gesendet.",
+   "s": "Bitte geben Sie die E-Mail-Adresse ein, die Sie bei der Registrierung verwendet haben. Die Anleitung zur Passwortwiederherstellung wird an diese Adresse gesendet."
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Für Registrierung' lacks the article, and 'an dieser Adresse gesendet' uses the wrong case.",
+   "was": "Für Registrierung geben Sie Ihre E-Mail-Adresse ein und klicken Sie auf Anfrage senden. Der Link zur Aktivierung Ihres Kontos wird an dieser Adresse gesendet.",
+   "s": "Um sich zu registrieren, geben Sie Ihre E-Mail-Adresse ein und klicken Sie auf Anfrage senden. Eine Nachricht mit einem Link zur Aktivierung Ihres Kontos wird an die angegebene Adresse gesendet."
+  },
+  {
+   "id": "Login:RegisterTextBodyBeforeDomainsList",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Für Registrierung sollen Benutzer E-Mail-Konten hier haben' is broken German.",
+   "was": "Für Registrierung sollen Benutzer E-Mail-Konten hier haben:",
+   "s": "Die Registrierung ist für Benutzer mit einem E-Mail-Konto in folgenden Domains möglich:"
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "style",
+   "sev": "minor",
+   "d": "Missing articles and calques such as 'den Wert 1 Jahr zu setzen'.",
+   "was": "Lebensdauer der Sitzung ist standardmäßig 20 Minuten. Wählen Sie diese Option aus, um den Wert 1 Jahr zu setzen. Für benutzerdefinierte Werte öffnen Sie Einstellungen.",
+   "s": "Die Sitzungsdauer beträgt standardmäßig 20 Minuten. Wählen Sie diese Option aus, um sie auf 1 Jahr festzulegen. Um einen eigenen Wert festzulegen, öffnen Sie die Einstellungen."
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A limit is exceeded, not a number; the sibling headers say 'Das Limit ... wird bald überschritten'.",
+   "was": "Die Anzahl von Agenten, Skill-Sets und Wissensdatenbanken wird bald überschritten sein: {{currentValue}} / {{maxValue}}",
+   "s": "Das Limit für die Anzahl der Agenten, Skill-Sets und Wissensdatenbanken wird bald überschritten: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'aktualisieren' means to update or refresh; the sibling strings say 'Tarifplan erweitern' for an upgrade.",
+   "was": "<1>Klicken Sie hier</1>, um Ihren Tarifplan zu aktualisieren.",
+   "s": "<1>Klicken Sie hier</1>, um Ihren Tarifplan zu erweitern."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'aktualisieren' means to update or refresh; the sibling strings say 'Tarifplan erweitern' for an upgrade.",
+   "was": "Entfernen Sie die überflüssigen Dateien oder <1>klicken Sie hier</1>, um Ihren Tarifplan zu aktualisieren.",
+   "s": "Entfernen Sie die überflüssigen Dateien oder <1>klicken Sie hier</1>, um Ihren Tarifplan zu erweitern."
+  },
+  {
+   "id": "MainBar:RequestActivation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'request a renewed activation', while the link only resends the email, also on the deactivation and deletion pages.",
+   "was": "Erneute Aktivierung anfordern",
+   "s": "E-Mail erneut anfordern"
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A limit is exceeded, not a number; the sibling headers say 'Das Limit ... wird bald überschritten'.",
+   "was": "Die Anzahl von Räumen wird bald überschritten sein: {{currentValue}} / {{maxValue}}",
+   "s": "Das Limit für die Anzahl der Räume wird bald überschritten: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Differs from the sibling headers in wording and has an extra final period.",
+   "was": "Limits für Speicherplatz und Admins werden bald überschritten sein.",
+   "s": "Das Limit für Speicherplatz und Anzahl der Administratoren wird bald überschritten"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A limit is exceeded, not a number, and the header has an extra final period unlike its siblings.",
+   "was": "Die Anzahl der Admins wird bald überschritten sein: {{currentValue}} / {{maxValue}}.",
+   "s": "Das Limit für die Anzahl der Administratoren wird bald überschritten: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'aktualisieren' means to update or refresh; the sibling strings say 'Tarifplan erweitern' for an upgrade.",
+   "was": "Sobald das Limit erreicht ist, werden alle Benutzer nur mit Benutzerberechtigungen hinzugefügt. Um weitere Administratoren hinzufügen zu können, <1>klicken Sie hier</1>, um Ihren Tarifplan zu aktualisieren.",
+   "s": "Sobald das Limit erreicht ist, werden alle Benutzer nur mit Benutzerberechtigungen hinzugefügt. Um weitere Administratoren hinzufügen zu können, <1>klicken Sie hier</1>, um Ihren Tarifplan zu erweitern."
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'aktualisieren' means to update or refresh; the sibling strings say 'Tarifplan erweitern' for an upgrade.",
+   "was": "Alle Benutzer werden nur mit Benutzerberechtigungen hinzugefügt. Um weitere Administratoren hinzufügen zu können, <1>klicken Sie hier</1>, um Ihren Tarifplan zu aktualisieren.",
+   "s": "Alle Benutzer werden nur mit Benutzerberechtigungen hinzugefügt. Um weitere Administratoren hinzufügen zu können, <1>klicken Sie hier</1>, um Ihren Tarifplan zu erweitern."
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Space-Adresseinstellungen' leaves the old name; a workspace is 'Arbeitsbereich', and 'Space' now means a form space.",
+   "was": "Sie haben Ihre Domain erfolgreich mit Ihrer IP-Adresse verbunden. Um die Space-Adresseinstellungen zu bearbeiten, müssen Sie den zukünftigen Arbeitsbereichsnamen festlegen",
+   "s": "Sie haben Ihre Domain erfolgreich mit Ihrer IP-Adresse verbunden. Um die Adresseinstellungen des Arbeitsbereichs zu bearbeiten, müssen Sie den zukünftigen Arbeitsbereichsnamen festlegen"
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The last sentence says that the backups will be run automatically, while it means that they will be disabled and stopped automatically.",
+   "was": "Die Speicherverschlüsselung kann einige Zeit in Anspruch nehmen. Die Arbeitsbereiche sind während des Vorgangs nicht verfügbar. Stellen Sie sicher, dass Sie über genügend Speicherplatz verfügen und Ihre Daten gesichert sind. Vergessen Sie nicht, automatische Backups zu deaktivieren und alle laufenden zu stoppen. Andernfalls werden sie automatisch durchgeführt.",
+   "s": "Die Speicherverschlüsselung kann einige Zeit in Anspruch nehmen. Die Arbeitsbereiche sind während des Vorgangs nicht verfügbar. Stellen Sie sicher, dass Sie über genügend Speicherplatz verfügen und Ihre Daten gesichert sind. Vergessen Sie nicht, automatische Backups zu deaktivieren und alle laufenden zu stoppen. Andernfalls geschieht dies automatisch."
+  },
+  {
+   "id": "Management:NotifyUsers",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox label is phrased as a command to the user instead of an option.",
+   "was": "Benachrichtigen Sie die Benutzer, dass der Arbeitsbereich nicht verfügbar sein wird",
+   "s": "Benutzer benachrichtigen, dass der Arbeitsbereich nicht verfügbar sein wird"
+  },
+  {
+   "id": "Management:SettingsDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the second workspace is applied to all workspaces, while the settings are what will apply to them.",
+   "was": "Diese Einstellungen sind verfügbar, sobald der zweite Arbeitsbereich erstellt und auf alle Ihre Arbeitsbereiche angewendet wurde.",
+   "s": "Diese Einstellungen sind verfügbar, sobald ein zweiter Arbeitsbereich erstellt wurde, und gelten dann für alle Ihre Arbeitsbereiche."
+  },
+  {
+   "id": "Management:VisitSpace",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox label is phrased as an invitation to visit instead of an option.",
+   "was": "Besuchen Sie diesen Arbeitsbereich nach der Erstellung",
+   "s": "Diesen Arbeitsbereich nach der Erstellung öffnen"
+  }
+ ]
+}

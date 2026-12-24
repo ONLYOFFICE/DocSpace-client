@@ -1,0 +1,808 @@
+{
+ "lang": "zh-CN",
+ "unit": "u03",
+ "at": "2026-12-24T13:46:19.663Z",
+ "hashes": "bc30a4353b611fe8809ab403e2c772c43346bc0307130bc91d698317a7ca37b3da71792a0dbc73bcd01b2b08aea7b97a8ceeb7cf40e0c9996b6eba9220f64a68e8c59011cd6f5a8d138e659342ed843ac2411c45d86ff260ed01264940a3c19356d8aa050d948737a9b8640a60667a46cc5024168b0e91fe2931ec7be2c5e95f783b5c565a2481aa504468786a08f94efcdfb58e276693a3169ac9f55430515cb1a7b3efdb5fa192d277366e38352bc92f58cbb2a05010f949811a974406f2e52fd4e7d471a87b10df824d7607b50909cc5fe41395a737cf807f01713db217cce94f64722a62246d07f65387d567419fd96c70fe3cf79f6637cafa001ddda628923354fd045db495da4f41859144f775db2343a323a4a6734001390f1c846b1b90a9ca374054aafcfb52abc55b440631ffcabe8c50758da40e4ded775766b71d164543a271220f6e5a633180e118cab1e3f6344cebc9388c8c92ee768faaa5adafac0557fdbca830c2f875bf008fe11b1b2409922864a49c83c75b7348f4b272346e1cf77f7719d2888119eb409cb0e4b0e4b6ae57d67a265c67ac4c70bee803bcc83584e0749ece6c137de835d4f446c64e36345f7792ab256e7a6a3498182e55e40aa3e70a0918759dd44ff1ef951a614026af6a47528d528ddab9f8331e16911257e35b31ce5954021e1615cc3a154776432ef6f1303f63d66304802181f0961ae766437abb9ca226c1b5b0bc0c66f3724a0eed853cebb81f8d1ef663360ec30d04396d8758434caaa47837eb5bca3e130c58423bd9222cef8aebbb4b03947f50e60c250ae222f7bd662c65555ef5d7706ca3689173ba57d79683ead5b91f34b0b00482b096554b004dab74b464a76ea39957117ead1a3698d7364e6370a60afe11842c887ee963bab0f8eaa00fba63f2844b0c164ca6d5a5633a883ec117b5635be0b0f8b1b79ec2029066613e89d25c7a6b413a0a6fc81745a63728e3c3e810af3873aea77fddab78e104a4ad71c54897496b690b669a4f202788d7566e1d791b06a029847b377afccd2040ea3e362a08b6d603790c00e71d3800d2cae798d8eb39528b7b7ed342db92323598af120544c071172d2bab531db2fe6f261cf3ccdbacf3c9a49704f2cfae1d84e9f2d2d173d2f5b69e26f57c9290e9175506d226135f6c62fbf398f8e4aab2559ca016dc9361caa2f44b1190298cbb3a22a0c8f4c0b75af99a7704b8f89a058e0cf36f38c52fdc41a8fe1b15c514bdf0f9b2862e541249cf1e6adf9639197262aa2c5f9f3f3ff4e78642ca5813aeb88c82cd82cde3a8454a3211b8a4f8abc0b9a065c5fa58df52546613d6f3f6467f532983e139fa07abb0e3396f1fd71fd325dbe3e7fe176756403544dc748f2b0e0ff937931ce94290ed83897532a678ec4d188f445bced8f0bae52c895b4ca103355fd3a57c073a760412c949771aa80fcd3154e9e336b56f03ffcefdd9abb17a083448346fb0e66b889be23cf675bd54f036df7a65183eeb54d5ce4864ed5138aed4b2c69051733c8f33310d74fff6ab95db9b6692c1eb9f4ed6feb73bb70644af571ffe44cd02076a6194937e208fbdd860b9e7957880458bf1425e3c7160e00cd81fa7da366792d9224517db0a3b220626732d2215cad7ae0b7adfb3d658bb38e1c43ed4c5dafba43a8769422fed9d812a1c0d9a2b9343c946db08f3580c0411abe28d61b6af54305909893fe49d0351d86c6378f2fbbfdc60ceff1b5bf2534e593fe64a80dc957ba1effb8be08555b5acac37e3b4d9c5ed1ed934308ef976f45249a5e384f0b85b6bdf98dbf9d92e4741e6bc28a84b1243ca34dc6c0e42c74161b07d61c2a02cdc90f608407106b8ab89c9ec0ec0b744d5c41c22cfe5d7ead3b610110d2c2508afdbd921004eb7f09637b401893d10ca1d3e057c6f54f7c41dac44690937df926e2e5e3c4fd3e3f189872850566d051f2b3079c571907d2845d90bd56a18bccdd68d50e52b867e2be77996050c71be900a835ff4d2ec35b04f47d8d58bbe259ccdf5f7bfb92af0118d57422d60b03e7c53281a5690f2d4f0401368d5a3605c1339d1b5b4e236a6bfc0f015b8b6296fbcedce12d18ed786c3e7083a27d277f7a4d04dabe47dbfc019824b3931eb73a2f86517ee8f77969642b3d8846954d5a1f02f746349567e8842bf85e99b56a575cd6e4f626e3c968d4863a42eca15ecc19ec0c1967c0f4c482c75454d0a3d85f4f73ead2a5252b902047f38785e213ff17a967bf78fcbdae47353ca19826b43829ad1229444a529cb8b6b7664200cf3f6766466fe4ad1753afe1dce16c769272b2334e62fdaaa656e0e3bbaf3e9f1417deca8df41413c7495aaaa0841bb7fbbc1256a8f83834822c65b784f3929df1f7a18ddbc7276bfab127fe91c76b1c59a51ae94ea57bb614e34a7af6a0c08f09ad86cc6b602e0ec645745d36d0d691b627a3a76376a33d8eed5de2bbf1f66053821a6e1f43c384aeaa22780136d5d0dc5d5bcd42147d6d40b6258dfcc3bbac047b5598e2106772c6a69a79cfc3bfd21fe0fb62d1bc00ff48ea434d0d357f3743a10948af07374c466dbf545147f13a748b4b6bbf7aae0a2d5c8e859a2dde8623b340ef55f8a8edc19f3826dd3151cd33f0b50de6654001f04b8bbcdc6c5f0941c4c500f64a1378967126b49123c6a811d297b338252052e7bdf419e772cc170d422d03e830f806bfb10b5c7",
+ "findings": [
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "Calque of 'self-authorization': 自行授权 means granting permission oneself, while the link lets people join as guests.",
+   "was": "创建通用链接，供访客在智能体中自行授权。",
+   "s": "创建通用链接，用户可通过该链接以访客身份自行加入智能体。"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "Calque of 'self-authorization': 自行授权 means granting permission oneself, while the link lets members join.",
+   "was": "创建通用链接，供成员在智能体中自行授权。",
+   "s": "创建通用链接，成员可通过该链接自行加入智能体。"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "Calque of 'self-authorization': 自我授权 is unnatural and does not say that the link lets people join as guests.",
+   "was": "创建通用链接以便访客在空间内进行自我授权。",
+   "s": "创建通用链接，用户可通过该链接以访客身份自行加入空间。"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "Calque of 'self-authorization': 自我授权 is unnatural and does not say that the link lets people join as guests.",
+   "was": "创建通用链接以便访客在房间内进行自我授权。",
+   "s": "创建通用链接，用户可通过该链接以访客身份自行加入房间。"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "Calque of 'self-authorization': 自我授权 is unnatural and does not say that the link lets members join.",
+   "was": "为成员创建通用链接，以便在房间中进行自我授权。",
+   "s": "创建通用链接，成员可通过该链接自行加入房间。"
+  },
+  {
+   "id": "Common:LeaveTheAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling menu items (room, space, knowledge base, skill set) and the toast YouLeftTheAgent use 退出, only this one uses 离开.",
+   "was": "离开智能体",
+   "s": "退出智能体"
+  },
+  {
+   "id": "Common:LeaveAgentConversationsWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Leaving a room, space or agent (YouLeftTheAgent) is 退出 elsewhere, here 离开.",
+   "was": "确定要离开此智能体吗？您与它的对话（包括其中的文件）将被永久删除。您可以通过智能体管理员的新邀请重新加入，但您的对话不会恢复。",
+   "s": "确定要退出此智能体吗？您与它的对话（包括其中的文件）将被永久删除。您可以通过智能体管理员的新邀请重新加入，但您的对话不会恢复。"
+  },
+  {
+   "id": "Common:LeaveAgentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Leaving a room, space or agent (YouLeftTheAgent) is 退出 elsewhere, here 离开.",
+   "was": "作为当前所有者，您必须在离开此智能体前将所有权转移给其他用户。",
+   "s": "作为当前所有者，您必须在退出此智能体前将所有权转移给其他用户。"
+  },
+  {
+   "id": "Common:Library",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section holds form templates and is called 模板库 elsewhere; 文档库 means a document library.",
+   "was": "文档库",
+   "s": "模板库"
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form responses are 回复 in this interface; 响应 is a technical (server) response.",
+   "was": "选择一个模板，编辑并填写内容，然后使用 AI 智能体收集和分析响应",
+   "s": "选择一个模板，编辑并填写内容，然后使用 AI 智能体收集和分析回复"
+  },
+  {
+   "id": "Common:LibraryStatsTemplates",
+   "type": "style",
+   "sev": "minor",
+   "d": "Word-for-word 在 {{language}} 中有 reads as a place, not as templates in a given language.",
+   "was": "在 {{language}} 中有 {{count}} 个模板可用",
+   "s": "提供 {{count}} 个 {{language}} 模板"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "style",
+   "sev": "minor",
+   "d": "Word-for-word '{{language}} 中可用的' is unnatural for templates in a given language.",
+   "was": "浏览 {{language}} 中可用的 {{count}} 个模板",
+   "s": "浏览 {{count}} 个 {{language}} 模板"
+  },
+  {
+   "id": "Common:LibraryTemplateAboutText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Straight ASCII quotes are used in Chinese text where the rest of the interface uses “”.",
+   "was": "这是一个现成的表单模板，您可以将其作为文档的起点使用。选择它，根据您的需求自定义字段，然后共享以供填写。填写完成的表单保存在\"我的表单\"中，您可以在那里查看、下载或使用 AI 智能体进行处理。",
+   "s": "这是一个现成的表单模板，您可以将其作为文档的起点使用。选择它，根据您的需求自定义字段，然后共享以供填写。填写完成的表单保存在“我的表单”中，您可以在那里查看、下载或使用 AI 智能体进行处理。"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button is labelled 使用此模板, not 使用模板, and straight ASCII quotes are used instead of “”.",
+   "was": "点击\"使用模板\"将副本添加到\"我的表单\"。在那里，您可以编辑表单字段、设置填写流程并与接收者共享。填写完成后，结果将自动收集。",
+   "s": "点击“使用此模板”将副本添加到“我的表单”。在那里，您可以编辑表单字段、设置填写流程并与接收者共享。填写完成后，结果将自动收集。"
+  },
+  {
+   "id": "Common:LibraryTemplateSize",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "尺寸 means physical dimensions, while the label shows the file size.",
+   "was": "尺寸",
+   "s": "大小"
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An ASCII period and half-width parentheses and colon are used inside Chinese text, and the date range is placed after the verb unnaturally.",
+   "was": "宽限期正在生效 <1>从 {{fromDate}} 到 {{byDate}}</1> (剩余天数: <2>{{delayDaysCount}}</2>). 在此期间，管理员无法创建新房间或添加新用户。一旦宽限期结束，工作区将无法使用，直到激活新的许可证为止。",
+   "s": "宽限期<1>从 {{fromDate}} 到 {{byDate}}</1> 有效（剩余天数：<2>{{delayDaysCount}}</2>）。在此期间，管理员无法创建新房间或添加新用户。宽限期结束后，工作区将无法使用，直到激活新的许可证为止。"
+  },
+  {
+   "id": "Common:LinkHasExpired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "关注 is 'follow' in the social-network sense (subscribe), not opening a link.",
+   "was": "您关注的链接已过期。",
+   "s": "您访问的链接已过期。"
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The dialog title is rendered as a command 'show the contact list', unlike the sibling 账户列表.",
+   "was": "显示联系人列表",
+   "s": "联系人列表"
+  },
+  {
+   "id": "Common:LiveChatOff",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The feature is called 在线客服 on the toggle itself, and 已结束 says a conversation ended rather than the feature was turned off.",
+   "was": "实时聊天已结束",
+   "s": "在线客服已断开连接"
+  },
+  {
+   "id": "Common:LiveChatOn",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The feature is called 在线客服 on the toggle itself, and 已开始 says a conversation started rather than the feature was connected.",
+   "was": "实时聊天已开始",
+   "s": "在线客服已成功连接"
+  },
+  {
+   "id": "Common:LogoCompact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English 'Logo' is left in while the settled term and the neighbouring label use 徽标.",
+   "was": "紧凑左菜单Logo",
+   "s": "紧凑左侧菜单徽标"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English 'Logo' is left in while the settled term and the neighbouring label use 徽标.",
+   "was": "编辑器标头Logo",
+   "s": "编辑器标头徽标"
+  },
+  {
+   "id": "Common:LogoForEditors",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English 'logo' is left in while the settled term is 徽标.",
+   "was": "{{editorName}}编辑器 logo",
+   "s": "{{editorName}}编辑器徽标"
+  },
+  {
+   "id": "Common:LogoForViewer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English 'logo' is left in while the settled term is 徽标.",
+   "was": "{{diagramViewer}} logo",
+   "s": "{{diagramViewer}}徽标"
+  },
+  {
+   "id": "Common:LogoLightSmall",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English 'Logo' is left in while the settled term is 徽标.",
+   "was": "工作区的标头 Logo",
+   "s": "工作区标头徽标"
+  },
+  {
+   "id": "Common:LogoLogin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English 'Logo' is left in while the settled term is 徽标.",
+   "was": "用于登录页面和电子邮件的Logo",
+   "s": "用于登录页面和电子邮件的徽标"
+  },
+  {
+   "id": "Common:MCPDescriptionServers",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI chat is AI 对话 by the settled term, not AI 聊天.",
+   "was": "使用管理员设置的 {{mcpServers}}，为 AI 聊天提供数据提取、摘要生成、智能建议等额外功能。",
+   "s": "使用管理员设置的 {{mcpServers}}，为 AI 对话提供数据提取、摘要生成、智能建议等额外功能"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says 'Make a form', while the command is now 'Save as PDF form'.",
+   "was": "制作表单",
+   "s": "另存为 PDF 表单"
+  },
+  {
+   "id": "Common:ManyEmails",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says too many mail messages were parsed, while the error is about too many email addresses.",
+   "was": "解析的邮件过多",
+   "s": "解析到的电子邮件地址过多"
+  },
+  {
+   "id": "Common:MaxNumber",
+   "type": "style",
+   "sev": "minor",
+   "d": "最多 is repeated twice and does not work as a field label for the maximum number.",
+   "was": "最多 <1>(最多 {{usersCount}} 个用户)</1>",
+   "s": "最大数量 <1>（最多 {{usersCount}} 个用户）</1>"
+  },
+  {
+   "id": "Common:MaximumNumberOfExternalLinksCreated",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as a label 'the maximum number for creating external links', while the tooltip says that the maximum has already been reached.",
+   "was": "创建外部链接的最大数量",
+   "s": "创建的外部链接数量已达上限"
+  },
+  {
+   "id": "Common:MergeAndOverwrite",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "重写 means to rewrite; overwriting files is 覆盖, as in the other strings.",
+   "was": "合并和重写",
+   "s": "合并并覆盖"
+  },
+  {
+   "id": "Common:MigrateStep1Title",
+   "type": "style",
+   "sev": "minor",
+   "d": "通过 Stripe 的账单今天停止 is a word-for-word phrase: a bill cannot 'stop'; billing (计费) does.",
+   "was": "通过 Stripe 的账单今天停止",
+   "s": "通过 Stripe 的计费将于今天停止"
+  },
+  {
+   "id": "Common:MigrateWalletCurrencyNote",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Wallet credits are 积分 everywhere else, here 信用点.",
+   "was": "钱包信用点以 {{currency}} 存储和使用",
+   "s": "钱包积分以 {{currency}} 存储和使用"
+  },
+  {
+   "id": "Common:MobileIos",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The app name 'Documents' is translated here but kept in the Google Play counterpart, so the same app has two names.",
+   "was": "在App Store上下载{{organizationName}}文档",
+   "s": "在App Store上下载{{organizationName}} Documents"
+  },
+  {
+   "id": "Common:Months",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The unit follows a number ('6 月'), which reads as the month of June; a duration needs 个月.",
+   "was": "月",
+   "s": "个月"
+  },
+  {
+   "id": "Common:MultiplyOverwrite",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "重写 means to rewrite; overwriting files is 覆盖, as in the other strings.",
+   "was": "多个文件夹将合并为一个文件夹，文件将被新版本重写",
+   "s": "多个文件夹将合并为一个文件夹，文件将被新版本覆盖"
+  },
+  {
+   "id": "Common:NewRoomWillExceedLimit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The plan is called 套餐; 费用版本 ('fee version') is not understandable as a tariff plan.",
+   "was": "由于当前费用版本的房间数量已达上限，因此无法创建该房间。",
+   "s": "由于当前套餐包含的房间数量已达上限，因此无法创建该房间。"
+  },
+  {
+   "id": "Common:NoInvoicesFilter",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The filter is 筛选 in this interface and in the sibling empty states, here 过滤器.",
+   "was": "没有与此过滤器匹配的发票。请尝试其他过滤器，或清除过滤器以查看所有发票。",
+   "s": "没有符合此筛选条件的发票。请尝试其他筛选条件，或清除筛选条件以查看所有发票。"
+  },
+  {
+   "id": "Common:NoPaymentMethodDesc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Payer role is 付款人 by the settled term, here 付款者.",
+   "was": "如需访问付费服务，请关联一种支付方式。添加支付方式的人将自动成为该账户的付款者。",
+   "s": "如需访问付费服务，请关联一种支付方式。添加支付方式的人将自动成为该账户的付款人。"
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The plan is 套餐 by the settled term, here 方案.",
+   "was": "不包含在您当前的方案中",
+   "s": "不包含在您当前的套餐中"
+  },
+  {
+   "id": "Common:NumberOfAIChatItemsAccordingToTariff",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The tariff plan is 套餐; 费用版本 ('fee version') is not understandable.",
+   "was": "您的费用版本的智能体、技能集和知识库数量为：{{currentValue}}/{{maxValue}}",
+   "s": "您的套餐包含的智能体、技能集和知识库数量：{{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Common:NumberOfRoomsAccordingToTariff",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The tariff plan is 套餐; 费用版本 ('fee version') is not understandable.",
+   "was": "您的费用版本的房间数量为：{{currentValue}}/{{maxValue}}",
+   "s": "您的套餐包含的房间数量：{{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Common:OAuthAiReadDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI chats are AI 对话 by the settled term, not AI 聊天.",
+   "was": "查看 AI 聊天和设置",
+   "s": "查看 AI 对话和设置"
+  },
+  {
+   "id": "Common:OAuthAiWriteDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI chats are AI 对话 by the settled term, not AI 聊天.",
+   "was": "与 AI 聊天，查看和管理 AI 聊天和设置",
+   "s": "与 AI 对话，查看和管理 AI 对话和设置"
+  },
+  {
+   "id": "Common:OpenSavedDocument",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "标签 alone is the term for a tag; a browser tab is 标签页.",
+   "was": "在新标签中打开已保存的文件",
+   "s": "在新标签页中打开已保存的文档"
+  },
+  {
+   "id": "Common:OverwriteDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says the files will exist as different versions and does not say that the new file replaces the existing one, unlike the English and the sibling string.",
+   "was": "文件与同名文件将作为不同版本存在。",
+   "s": "新文件将作为新版本替换现有文件。"
+  },
+  {
+   "id": "Common:PaidPlanDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The plan is 套餐 by the settled term; 版本 means a version.",
+   "was": "您正在使用{{planName}}版本。订阅将在{{finalDate}}自动续订",
+   "s": "您正在使用{{planName}}套餐。订阅将在{{finalDate}}自动续订"
+  },
+  {
+   "id": "Common:PartialPaymentNoDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Selected amount of GB' became 所选金额 (a sum of money), and 'the remaining days until the billing date' is garbled.",
+   "was": "今天，只需支付所选金额{{storageUnit}}，即可享受结算日期剩余天数的服务。",
+   "s": "今天，您只需为所选的 {{storageUnit}} 数量支付截至结算日剩余天数的费用。"
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Selected amount of GB' became 所选金额 (a sum of money), and 'the remaining days until the billing date' is garbled.",
+   "was": "今天，只需支付所选金额{{storageUnit}}，即可获得结算日期（{{startDate}} 至 {{endDate}}）剩余天数的服务。",
+   "s": "今天，您只需为所选的 {{storageUnit}} 数量支付截至结算日剩余天数（{{startDate}} 至 {{endDate}}）的费用。"
+  },
+  {
+   "id": "Common:Payer",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Payer role is 付款人 by the settled term and in most strings, here 付款者.",
+   "was": "付款者",
+   "s": "付款人"
+  },
+  {
+   "id": "Common:PayerResponsibleForBilling",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Payer role is 付款人 by the settled term, here 付款者.",
+   "was": "付款者为钱包充值、更改套餐并管理银行卡。",
+   "s": "付款人为钱包充值、更改套餐并管理银行卡。"
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "付款延迟已激活 is a calque; the interface calls this state 宽限期.",
+   "was": "付款延迟已激活",
+   "s": "宽限期已生效"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedBanner",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Payment method is 支付方式 by the settled term and in the neighbouring strings, here 付款方式.",
+   "was": "<1>付款方式已取消关联。</1> 要添加付款方式，请点击此链接。<2>添加付款方式</2>",
+   "s": "<1>支付方式已取消关联。</1>要添加支付方式，请点击此链接。<2>添加支付方式</2>"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Payment method is 支付方式 by the settled term and in the neighbouring strings, here 付款方式.",
+   "was": "<1>付款方式已取消关联。</1> 要添加付款方式，请联系付款人 <2>{{email}}</2>",
+   "s": "<1>支付方式已取消关联。</1>要添加支付方式，请联系付款人 <2>{{email}}</2>"
+  },
+  {
+   "id": "Common:PerBackup",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order '$X每 1 次备份' follows the English and is not grammatical Chinese.",
+   "was": "{{currency}}每 1 次备份",
+   "s": "每次备份 {{currency}}"
+  },
+  {
+   "id": "Common:PerStorageWitnMinValue",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'per' is lost, so the price and the amount stand side by side as two unrelated numbers; the sibling PerStorage has a slash.",
+   "was": "{{currency}} {{amount}}/月 <1>(最低 {{minValue}} {{storageUnit}})</1>",
+   "s": "{{currency}}/{{amount}}/月 <1>（最低 {{minValue}} {{storageUnit}}）</1>"
+  },
+  {
+   "id": "Common:PerUserMonth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The yearly counterpart says 每位管理员, here 每个管理员.",
+   "was": "<1>{{price}}</1> 每个管理员/月",
+   "s": "<1>{{price}}</1> 每位管理员/月"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The plan is 套餐 by the settled term, here 定价方案, and the storage limit is not named as a limit.",
+   "was": "新定价方案的存储量为 <1>{{storageValue}}</1>，而您目前使用的存储量为 <1>{{currentStorageValue}}</1>。",
+   "s": "新套餐的存储空间上限为 <1>{{storageValue}}</1>，而您目前已使用的存储空间为 <1>{{currentStorageValue}}</1>。"
+  },
+  {
+   "id": "Common:PlusMore",
+   "type": "style",
+   "sev": "minor",
+   "d": "'+N 更多' is a word-for-word calque of '+N more'.",
+   "was": "+{{count}} 更多",
+   "s": "另有 {{count}} 个"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray spaces surround 工作区, and 您信任您的…代码 does not convey that security relies on that code.",
+   "was": "加密完全在您的浏览器中运行，因此只有您邀请的人才能读取文件。您信任您的 工作区 提供的代码 — 不使用时请锁定会话。",
+   "s": "加密完全在您的浏览器中运行，因此只有您邀请的人才能读取文件。加密的安全性依赖于您的工作区所提供的代码 — 不使用时请锁定会话。"
+  },
+  {
+   "id": "Common:PrivateRoomDocServiceNotSupported",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The workspace is 工作区 by the settled term, here 工作空间.",
+   "was": "无法创建加密房间：连接到此工作空间的编辑器无法处理加密文件。",
+   "s": "无法创建加密房间：连接到此工作区的编辑器无法处理加密文件。"
+  },
+  {
+   "id": "Common:PrivateRoomOwnerCannotBeDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Disabling a user is 禁用 everywhere else, here 停用.",
+   "was": "未停用：拥有加密房间的账户无法停用。请先更改其每个加密房间的所有者。",
+   "s": "未禁用：拥有加密房间的账户无法禁用。请先更改其每个加密房间的所有者。"
+  },
+  {
+   "id": "Common:PrivateRoomReplacedKeyBarText_one",
+   "type": "style",
+   "sev": "minor",
+   "d": "为…密钥加密的 is a calque of 'encrypted for a key' and reads as if the key itself were being encrypted.",
+   "was": "此处有 {{count}} 个文件是为您已不再拥有的加密密钥加密的。您当前的密钥无法打开它。",
+   "s": "此处有 {{count}} 个文件是使用您已不再拥有的加密密钥加密的。您当前的密钥无法打开它。"
+  },
+  {
+   "id": "Common:PrivateRoomReplacedKeyBarText_other",
+   "type": "style",
+   "sev": "minor",
+   "d": "为…密钥加密的 is a calque of 'encrypted for a key' and reads as if the key itself were being encrypted.",
+   "was": "此处有 {{count}} 个文件是为您已不再拥有的加密密钥加密的。您当前的密钥无法打开它们。",
+   "s": "此处有 {{count}} 个文件是使用您已不再拥有的加密密钥加密的。您当前的密钥无法打开它们。"
+  },
+  {
+   "id": "Common:PrivateRoomsBackupWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The workspace is 工作区 and restore is 恢复 by the settled terms, here 工作空间 and 还原.",
+   "was": "备份不包含加密房间的加密密钥。从备份还原的工作空间无法打开其加密房间中的文件。",
+   "s": "备份不包含加密房间的加密密钥。从备份恢复的工作区无法打开其加密房间中的文件。"
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The portal is called 工作区 in this interface, here 门户.",
+   "was": "门户保存银行卡后即可兑换优惠码。不会扣取任何费用：银行卡仅会保存到您的账户。",
+   "s": "工作区保存银行卡后即可兑换优惠码。不会扣取任何费用：银行卡仅会保存到您的账户。"
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "请授权 asks the user to grant permission, while the user is asked to sign in.",
+   "was": "此房间以<1>{{roomMode}}</1>模式开启。如果您已拥有此工作区账户，请授权。",
+   "s": "此房间以<1>{{roomMode}}</1>模式开启。如果您已拥有此工作区账户，请登录。"
+  },
+  {
+   "id": "Common:ReachedOutPayerForPayment",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Payer role is 付款人 by the settled term, here 付款者.",
+   "was": "如需关联新的支付方式，请联系付款者",
+   "s": "如需关联新的支付方式，请联系付款人"
+  },
+  {
+   "id": "Common:ReadyToFillOut",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "准备填写 means 'preparing to fill out', while the status says that the form is ready to be filled out.",
+   "was": "准备填写",
+   "s": "可以填写"
+  },
+  {
+   "id": "Common:RecipientBasedFillingDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The room type is 虚拟数据室, here 虚拟数据房间.",
+   "was": "在虚拟数据房间（VDR）中与其他接收者共同填写原始表单。",
+   "s": "在虚拟数据室（VDR）中与其他接收者共同填写原始表单。"
+  },
+  {
+   "id": "Common:ReducedAdmins",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reads as the command 'reduce admins', while the row label names the number of admins being removed.",
+   "was": "减少管理员",
+   "s": "减少的管理员数量"
+  },
+  {
+   "id": "Common:RemainingPeriod",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "剩余点 means 'remaining points', a meaningless label for the remaining subscription period.",
+   "was": "剩余点",
+   "s": "剩余期限"
+  },
+  {
+   "id": "Common:RemovedFromFavorites",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The action is 从收藏中移除, but the toast says 删除, which suggests that the file was deleted.",
+   "was": "已从收藏中删除",
+   "s": "已从收藏中移除"
+  },
+  {
+   "id": "Common:RepeatInvitation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "重复邀请 reads as 'duplicate invitation', while the button sends the invitation again.",
+   "was": "重复邀请",
+   "s": "重新发送邀请"
+  },
+  {
+   "id": "Common:RequiredField",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The standard UI term for a required field is 必填字段; 必要字段 is a literal rendering.",
+   "was": "必要字段",
+   "s": "必填字段"
+  },
+  {
+   "id": "Common:Reset",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other reset actions use 重置, only this button uses 重设.",
+   "was": "重设",
+   "s": "重置"
+  },
+  {
+   "id": "Common:RestoreAll",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is 恢复 by the settled term and on the neighbouring actions, here 还原.",
+   "was": "全部还原",
+   "s": "全部恢复"
+  },
+  {
+   "id": "Common:ResultStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The AI chat is 对话 by the settled term, here 聊天.",
+   "was": "聊天输出",
+   "s": "对话输出"
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "结果存储 does not match the name of the tab (Chat outputs), so the user cannot find the section.",
+   "was": "内容创作者可以使用对话功能并使用结果存储中的文件。\n他们可以上传文件到知识库，但无法管理用户或访问智能体设置。",
+   "s": "内容创作者可以使用对话功能并处理“对话输出”中的文件。\n他们可以上传文件到知识库，但无法管理用户或访问智能体设置。"
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "结果存储 does not match the name of the tab (Chat outputs), and chat is 聊天 here but 对话 in the sibling role descriptions.",
+   "was": "智能体管理员可以管理分配的 AI 智能体，邀请新用户，并分配低于其级别的角色。\n他们可以使用聊天功能，上传知识文件，使用结果存储，并管理聊天设置。",
+   "s": "智能体管理员可以管理分配的 AI 智能体，邀请新用户，并分配低于其级别的角色。\n他们可以使用对话功能，上传知识文件，处理“对话输出”中的文件，并管理对话设置。"
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Viewers' is lost and 其他人生成的输出结果存储中的文件 is garbled; the section name also does not match its tab.",
+   "was": "只能查看其他人生成的输出结果存储中的文件。\n他们无法访问对话或知识库。",
+   "s": "查看者只能查看“对话输出”中由其他人生成的文件。\n他们无法访问对话或知识库。"
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The folder is named 进行中, not 正在处理中, and the role is 表单填写者, not 填表人.",
+   "was": "填表人可以填写表单，并且能在“完成”和“正在处理中”文件夹中，仅查看他们已完成/已开始的表单。",
+   "s": "表单填写者可以填写表单，并且只能在“完成”和“进行中”文件夹中查看自己已完成/已开始的表单。"
+  },
+  {
+   "id": "Common:RoleNewUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI chats are 对话 by the settled term, here 聊天.",
+   "was": "仅进入受邀加入的房间，查看 AI 智能体生成的结果和共享聊天。不能创建房间和 AI 智能体。对{{sectionName}}拥有完全访问权限。",
+   "s": "仅可访问受邀加入的房间，查看 AI 智能体生成的结果和共享对话。不能创建房间和 AI 智能体。对{{sectionName}}拥有完全访问权限。"
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The folder is named 进行中, not 正在处理中, and 'assign roles' became 'set permissions'.",
+   "was": "房间管理员可以创建和管理房间、邀请新用户并为他人设置房间管理员或更低级别的权限。房间管理员可以将表单上传到空间，并拥有“完成”和“正在处理中”文件夹的完全访问权限。",
+   "s": "房间管理员可以创建和管理房间、邀请新用户并分配房间管理员或更低级别的角色。房间管理员可以将表单上传到空间，并拥有“完成”和“进行中”文件夹的完全访问权限。"
+  },
+  {
+   "id": "Common:RoomGroupAdded",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A group of users is 群组 by the settled term, here 组.",
+   "was": "组已添加。",
+   "s": "群组已添加。"
+  },
+  {
+   "id": "Common:RoomGroupAddedCount",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A group of users is 群组 by the settled term, here 组.",
+   "was": "组已添加 ({{count}})。",
+   "s": "群组已添加 ({{count}})。"
+  },
+  {
+   "id": "Common:RoomGroupRemove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the group was deleted, while it was only removed from the room; the user group is also 群组.",
+   "was": "组已删除",
+   "s": "群组已移除"
+  },
+  {
+   "id": "Common:RoomManagerDescription",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "The period between the two sentences is lost, so they run together into an unreadable phrase.",
+   "was": "房间管理和存档，用户邀请和管理可为房间指派多名管理员。",
+   "s": "房间管理和存档，用户邀请和管理。可为房间指派多名管理员。"
+  },
+  {
+   "id": "Common:RoomNotificationsDisabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The completed state needs 已; without it the toast is a bare noun phrase, unlike the sibling toasts.",
+   "was": "房间通知禁用",
+   "s": "房间通知已禁用"
+  },
+  {
+   "id": "Common:RoomNotificationsEnabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The completed state needs 已; without it the toast is a bare noun phrase, unlike the sibling toasts.",
+   "was": "房间通知启用",
+   "s": "房间通知已启用"
+  },
+  {
+   "id": "Common:RoomPublicBarDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says access depends on 'your settings' instead of the selected type of access rights.",
+   "was": "任何人都能通过此链接访问该房间。外部用户的访问权限取决于您的设置。",
+   "s": "任何人都能通过此链接访问该房间。外部用户的访问权限取决于所选的访问权限类型。"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The room is called 空间 (space), a different object here; the sibling RoomQuotaReached says 房间.",
+   "was": "空间配额限制即将达到。",
+   "s": "房间配额限制即将达到。"
+  },
+  {
+   "id": "Common:RoomRemoveUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the user was deleted, while the user was only removed from the room (移除用户).",
+   "was": "用户已删除。",
+   "s": "用户已移除。"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Room is translated as 空间 (space), which can be read as backup storage space; the description under it speaks of 房间.",
+   "was": "备份空间",
+   "s": "备份房间"
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pinning is 置顶 on the buttons and in the other toasts, here 固定.",
+   "was": "您不能将超过 10 个房间固定在顶部。取消固定一些当前固定的房间。",
+   "s": "最多只能置顶 10 个房间。请先取消置顶部分当前已置顶的房间。"
+  },
+  {
+   "id": "Common:RoomsPinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pinning is 置顶 on the buttons and in the single-room toast, here 固定.",
+   "was": "已固定的房间：{{count}}",
+   "s": "已置顶的房间：{{count}}"
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "未固定 means 'not pinned' rather than 'have been unpinned', and pinning is 置顶 elsewhere.",
+   "was": "未固定的房间：{{count}}",
+   "s": "已取消置顶的房间：{{count}}"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The option to keep the current plan is lost and the text does not tell the user to resolve the conflict with the new plan's limits; the plan is also 套餐.",
+   "was": "要更改目前的定价方案，请确保您的需求与该方案所提供的服务相符。",
+   "s": "要继续，请先解决与新套餐限制的冲突，或保留您当前的套餐。"
+  },
+  {
+   "id": "Common:SearchEmptyRoomsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The filter is 筛选 in this interface and in the sibling empty states, here 过滤.",
+   "was": "没有符合此过滤条件的房间。请尝试另一个过滤条件或清除条件以查看所有房间。",
+   "s": "没有符合此筛选条件的房间。请尝试其他筛选条件或清除筛选条件以查看所有房间。"
+  }
+ ]
+}

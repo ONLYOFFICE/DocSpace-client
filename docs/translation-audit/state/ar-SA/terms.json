@@ -1,0 +1,1979 @@
+{
+ "lang": "ar-SA",
+ "unit": "terms",
+ "at": "2026-12-24T14:52:14.959Z",
+ "terms": {
+  "room": "غرفة",
+  "folder": "مجلد",
+  "file": "ملف",
+  "document": "مستند",
+  "form": "نموذج",
+  "form space / form room": "مساحة النماذج",
+  "template": "قالب",
+  "workspace / portal": "مساحة العمل",
+  "member": "عضو",
+  "guest": "ضيف",
+  "user": "مستخدم",
+  "group": "مجموعة",
+  "owner": "مالك",
+  "Full admin": "المسؤول العام",
+  "administrator / admin": "مسؤول (not مشرف)",
+  "room admin": "مسؤول الغرفة",
+  "room manager": "مدير الغرفة",
+  "role": "دور",
+  "editor (application)": "محرر، الجمع: محررات",
+  "editor (person)": "محرر، الجمع: محررون",
+  "viewer (role, application)": "عارض",
+  "content creator": "منشئ المحتوى",
+  "form filler": "معبّئ النماذج",
+  "quota": "حصة",
+  "storage": "التخزين / مساحة التخزين",
+  "backup": "نسخة احتياطية / النسخ الاحتياطي",
+  "backup codes": "الرموز الاحتياطية",
+  "restore": "استعادة",
+  "plugin": "مكون إضافي، الجمع: المكونات الإضافية",
+  "add-on": "إضافة، الجمع: الإضافات",
+  "subscription": "اشتراك",
+  "plan": "خطة",
+  "tariff plan": "خطة التعرفة",
+  "payer": "الدافع",
+  "wallet": "محفظة",
+  "top up": "شحن",
+  "credits": "الرصيد / الأرصدة",
+  "billing": "الفوترة",
+  "invoice": "فاتورة",
+  "link": "رابط",
+  "access rights": "حقوق الوصول",
+  "permissions": "الصلاحيات",
+  "archive": "الأرشيف",
+  "trash": "المحذوفات",
+  "tag": "وسم",
+  "webhook": "ويب هوك",
+  "third-party": "طرف ثالث / جهة خارجية",
+  "domain": "نطاق",
+  "port": "منفذ",
+  "attribute (LDAP, SSO)": "سمة",
+  "theme": "سمة",
+  "AI": "الذكاء الاصطناعي",
+  "AI agent": "وكيل الذكاء الاصطناعي",
+  "AI agents & tools": "وكلاء وأدوات الذكاء الاصطناعي",
+  "AI provider": "مزود الذكاء الاصطناعي",
+  "chat": "دردشة",
+  "knowledge base": "قاعدة المعرفة",
+  "skill": "مهارة",
+  "version": "إصدار",
+  "version history": "سجل الإصدارات",
+  "notification": "إشعار",
+  "upload": "رفع",
+  "download": "تنزيل",
+  "lock / unlock (file)": "قفل / إلغاء القفل",
+  "embed": "تضمين",
+  "single sign-on": "تسجيل الدخول الموحد"
+ },
+ "findings": [
+  {
+   "id": "Common:Payer",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The label names the person who pays but the translation says 'Payment method'; every other string calls this person الدافع.",
+   "was": "طريقة الدفع",
+   "s": "الدافع"
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer is called الدافع everywhere else, not المُسدِّد.",
+   "was": "يمكن للمُسدِّد فقط إدارة هذا القسم. <1>اعرف المزيد</1>",
+   "s": "يمكن للدافع فقط إدارة هذا القسم. <1>اعرف المزيد</1>"
+  },
+  {
+   "id": "Common:Credit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The transaction filter 'Credit' (funds added, opposite of debit) is translated as 'also'; its pair Debit is مدين.",
+   "was": "أيضاً",
+   "s": "دائن"
+  },
+  {
+   "id": "Files:NewInRoom",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'New in folder' instead of 'New in room'; the dialog has a separate title for folders.",
+   "was": "جديد في المجلد",
+   "s": "جديد في الغرفة"
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the action 'cancel the button's text' instead of naming the text of the Cancel button.",
+   "was": "إلغاء نص الزر",
+   "s": "نص زر الإلغاء"
+  },
+  {
+   "id": "Common:Documents",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Documents' is translated as 'files', so the document category cannot be told from Files; the term is مستندات.",
+   "was": "ملفات",
+   "s": "المستندات"
+  },
+  {
+   "id": "Editor:DocumentsFileType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Documents are called مستندات in the rest of the interface, not وثائق.",
+   "was": "وثائق",
+   "s": "مستندات"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlApi",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Document' is translated as 'file'; the term is مستند.",
+   "was": "عنوان خدمة تعديل الملف",
+   "s": "عنوان خدمة تحرير المستندات"
+  },
+  {
+   "id": "Common:FormTemplates",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'ready-made templates' and drops 'form'; the section lists form templates.",
+   "was": "قوالب جاهزة",
+   "s": "قوالب النماذج"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'PDF form' became just 'file'.",
+   "was": "أدخل كلمة مرور لحفظها بصيغة ملف",
+   "s": "أدخل كلمة مرور للحفظ كنموذج PDF"
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionFormRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Forms are translated as files and documents; the string is about the forms of a form space.",
+   "was": "سيتم إعادة إنشاء الروابط إلى جميع الملفات في المساحة. وستصبح الروابط السابقة إلى ملفات المساحة والمستندات المضمنة غير متاحة.",
+   "s": "سيتم إعادة إنشاء الروابط إلى جميع النماذج في المساحة. وستصبح الروابط السابقة إلى نماذج المساحة والنماذج المضمنة غير متاحة."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionFormRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Forms are translated as files and documents; the string is about the forms of a form space.",
+   "was": "سيتم إعادة إنشاء الروابط إلى جميع الملفات في المساحة. وستصبح الروابط السابقة إلى ملفات المساحة والمستندات المضمنة غير متاحة.",
+   "s": "سيتم إعادة إنشاء الروابط إلى جميع النماذج في المساحة. وستصبح الروابط السابقة إلى نماذج المساحة والنماذج المضمنة غير متاحة."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The form space is called مساحة النماذج in all other strings, including the same tour.",
+   "was": "إدارة خطة اشتراكك وتفاصيل الدفع الخاصة بغرفة النماذج هذه.",
+   "s": "إدارة خطة اشتراكك وتفاصيل الدفع الخاصة بمساحة النماذج هذه."
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Rooms are translated as spaces; a separate string covers grouping of spaces.",
+   "was": "يمكنكم تجميع المساحات في مجلدات والتبديل بينها بسهولة.",
+   "s": "يمكنكم تجميع الغرف في مجلدات والتبديل بينها بسهولة."
+  },
+  {
+   "id": "Common:RoomRenamed",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'Room' is left in the Arabic sentence.",
+   "was": "Room <1>«{{oldRoomTitle}}»</1> تم تغيير اسمها إلى <2>«{{roomTitle}}»</2>",
+   "s": "تم تغيير اسم الغرفة <1>«{{oldRoomTitle}}»</1> إلى <2>«{{roomTitle}}»</2>"
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin must be المسؤول العام according to the glossary, not المشرف العام.",
+   "was": "تواصل مع المشرف العام لتفعيل الذكاء الاصطناعي والدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتشغيل المهام عبر تطبيقاتك.",
+   "s": "تواصل مع المسؤول العام لتفعيل الذكاء الاصطناعي والدردشة مع وكلائك، والوصول إلى قاعدة معرفتهم، والسماح لهم بتشغيل المهام عبر تطبيقاتك."
+  },
+  {
+   "id": "Common:ContactAdminToActivateAI",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin must be المسؤول العام according to the glossary, not المشرف العام.",
+   "was": "<1>وكلاء وأدوات الذكاء الاصطناعي غير نشطة.</1> تواصل مع المشرف العام لتفعيل وكلاء وأدوات الذكاء الاصطناعي وإنشاء وكلاء ذكاء اصطناعي جدد.",
+   "s": "<1>وكلاء وأدوات الذكاء الاصطناعي غير نشطة.</1> تواصل مع المسؤول العام لتفعيل وكلاء وأدوات الذكاء الاصطناعي وإنشاء وكلاء ذكاء اصطناعي جدد."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin must be المسؤول العام according to the glossary, not المشرف العام.",
+   "was": "يتيح هذا القسم للمستخدمين العمل مع وكلاء الذكاء الاصطناعي — المساعدين الأذكياء للتعامل مع المستندات والمهام الأخرى.\nلبدء استخدامها، يجب أن يتم تفعيل خدمة وكلاء وأدوات الذكاء الاصطناعي من قِبل المشرف العام.",
+   "s": "يتيح هذا القسم للمستخدمين العمل مع وكلاء الذكاء الاصطناعي — المساعدين الأذكياء للتعامل مع المستندات والمهام الأخرى.\nلبدء استخدامها، يجب أن يتم تفعيل خدمة وكلاء وأدوات الذكاء الاصطناعي من قِبل المسؤول العام."
+  },
+  {
+   "id": "Common:EmptyAIDisabledContactAdminDesc",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin must be المسؤول العام according to the glossary, not المشرف العام.",
+   "was": "تواصل مع المشرف العام لتفعيل وكلاء وأدوات الذكاء الاصطناعي وإنشاء وكلاء بقاعدة معرفتهم الخاصة، ومشاركتهم مع فريقك، والسماح لهم بتشغيل المهام عبر تطبيقاتك.",
+   "s": "تواصل مع المسؤول العام لتفعيل وكلاء وأدوات الذكاء الاصطناعي وإنشاء وكلاء بقاعدة معرفتهم الخاصة، ومشاركتهم مع فريقك، والسماح لهم بتشغيل المهام عبر تطبيقاتك."
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin must be المسؤول العام according to the glossary, not المسؤول الكامل.",
+   "was": "جميع نماذج الذكاء الاصطناعي في مساحة العمل هذه معطلة. تواصل مع المسؤول الكامل لتفعيلها.",
+   "s": "جميع نماذج الذكاء الاصطناعي في مساحة العمل هذه معطلة. تواصل مع المسؤول العام لتفعيلها."
+  },
+  {
+   "id": "Settings:AdminsMessageMobileDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is rendered as 'workspace administrator', a different role that the glossary forbids, and مسئول is a spelling not used elsewhere.",
+   "was": "إعدادات رسالة المسئول هي طريقة للتواصل مع مسئول مساحة العمل.",
+   "s": "إعدادات رسالة المسؤول هي طريقة للتواصل مع المسؤول العام."
+  },
+  {
+   "id": "Common:WantLeaveRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room admin is spelled مسئول here and مسؤول everywhere else.",
+   "was": "هل تريد حقاً مغادرة هذه الغرفة؟ سيمكنك الانضمام مجدداً للغرفة من خلال دعوة جديدة من مسئول الغرفة.",
+   "s": "هل تريد حقاً مغادرة هذه الغرفة؟ سيمكنك الانضمام مجدداً للغرفة من خلال دعوة جديدة من مسؤول الغرفة."
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room admin is called مشرف الغرفة instead of مسؤول الغرفة, and the Complete and In Process folders are not named as in the sibling role description.",
+   "was": "يمكن لمشرفي الغرف إنشاء وإدارة الغرف، ودعوة مستخدمين جدد وتعيين أدوار مشرف الغرفة أو أدنى. يمكن لمشرفي الغرف تحميل النماذج إلى المساحة والحصول على وصول كامل إلى مجلدات الاكتمال والمراحل الجارية.",
+   "s": "يمكن لمسؤولي الغرف إنشاء وإدارة الغرف، ودعوة مستخدمين جدد وتعيين أدوار مسؤول الغرفة أو أدنى. يمكن لمسؤولي الغرف رفع النماذج إلى المساحة ولديهم حق الوصول الكامل إلى مجلدي \"مكتمل\" و\"قيد المعالجة\"."
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Complete and In Process folders are called 'completion and ongoing stages', unlike the names in the sibling role description.",
+   "was": "يمكن لمعبئي النماذج تعبئة النماذج وعرض النماذج المكتملة/التي بدأت فقط داخل مجلدات الاكتمال والمراحل الجارية.",
+   "s": "يمكن لمعبّئي النماذج تعبئة النماذج وعرض النماذج المكتملة/التي بدأوها فقط داخل مجلدي \"مكتمل\" و\"قيد المعالجة\"."
+  },
+  {
+   "id": "Common:RoomManagerDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Admins are called مدراء, the word used for the Room manager role, instead of مسؤولين.",
+   "was": "إدارة الغرف والأرشفة ودعوة المستخدم وإدارتها. يمكن تعيين عدة مدراء للغرفة.",
+   "s": "إدارة الغرف وأرشفتها، ودعوة المستخدمين وإدارتهم. يمكن تعيين عدة مسؤولين للغرفة."
+  },
+  {
+   "id": "Settings:Admins",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Admins are called مسؤولون in the rest of the interface, not مشرفون.",
+   "was": "المشرفون",
+   "s": "المسؤولون"
+  },
+  {
+   "id": "Common:ManagerTypesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Admin is مسؤول in the rest of the interface, not مشرف.",
+   "was": "أنواع حسابات المشرفين وامتيازاتهم",
+   "s": "أنواع حسابات المسؤولين وامتيازاتهم"
+  },
+  {
+   "id": "Settings:TypesAndPrivileges",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The heading calls admins مشرفين while the roles listed below it are called مسؤول.",
+   "was": "<1>أنواع حسابات المشرفين وامتيازاتهم</1> <br> <br> <2>المسؤول العام</2> <br> تهيئة مساحة العمل، وإنشاء الغرف وإدارتها، والقدرة على دعوة المستخدمين وإدارتهم في مساحة العمل وفي الغرف الافتراضية، والقدرة على إدارة حقوق الوصول. <br> <br> <3>مسؤول الغرفة</3> <br> إدارة الغرف وأرشفتها، ودعوة المستخدمين وإدارتهم. يمكن تعيين عدة مسؤولين للغرفة الواحدة. <br> <br> <4>مستخدم</4> <br> يمكن للمستخدمين إنشاء الملفات وتحريرها في الغرفة، لكن لا يمكنهم إنشاء غرف أو إدارة المستخدمين أو الوصول إلى الإعدادات.",
+   "s": "<1>أنواع حسابات المسؤولين وامتيازاتهم</1> <br> <br> <2>المسؤول العام</2> <br> تهيئة مساحة العمل، وإنشاء الغرف وإدارتها، والقدرة على دعوة المستخدمين وإدارتهم في مساحة العمل وفي الغرف الافتراضية، والقدرة على إدارة حقوق الوصول. <br> <br> <3>مسؤول الغرفة</3> <br> إدارة الغرف وأرشفتها، ودعوة المستخدمين وإدارتهم. يمكن تعيين عدة مسؤولين للغرفة الواحدة. <br> <br> <4>مستخدم</4> <br> يمكن للمستخدمين إنشاء الملفات وتحريرها في الغرفة، لكن لا يمكنهم إنشاء غرف أو إدارة المستخدمين أو الوصول إلى الإعدادات."
+  },
+  {
+   "id": "Common:PerUserMonth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Admin is مسؤول in the other price strings, not مشرف; there is also a stray space before the slash.",
+   "was": "<1>{{price}}</1> لكل مشرف /شهر",
+   "s": "<1>{{price}}</1> لكل مسؤول/شهر"
+  },
+  {
+   "id": "Common:PerUserYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Admin is مسؤول in the other price strings, not مشرف.",
+   "was": "<1>{{price}}</1> لكل مشرف/سنة",
+   "s": "<1>{{price}}</1> لكل مسؤول/سنة"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Admins are called مشرفين instead of مسؤولين and the phrase 'with more than N admins' is garbled.",
+   "was": "تتوفر خطط الأسعار مع المزيد من {{peopleNumber}} مشرفين عند الطلب فقط.",
+   "s": "خطط الأسعار التي تشمل أكثر من {{peopleNumber}} من المسؤولين متاحة عند الطلب فقط."
+  },
+  {
+   "id": "DataReassignmentDialog:ProcessComplete",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Administrator is مسؤول in the rest of the interface, not مشرف.",
+   "was": "يمكنك إغلاق هذه الصفحة. سيتم إعلام المشرف حين تكتمل العملية من خلال رسالة بريد الكتروني.",
+   "s": "يمكنك إغلاق هذه الصفحة. عند اكتمال العملية، سيتم إعلام المسؤول المعني عبر البريد الإلكتروني."
+  },
+  {
+   "id": "Payments:NumberOfUsersAccordingToTariff",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tariff plan is written خطة التعريف ('definition plan') instead of خطة التعرفة, and admins are called مشرفين instead of مسؤولين.",
+   "was": "عدد المشرفين وفقًا لخطة التعريف الخاصة بك: {{currentValue}}/{{maxValue}}",
+   "s": "عدد المسؤولين وفقًا لخطة التعرفة الخاصة بك: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "خطتك التعريفية means 'introductory plan' instead of 'tariff plan', and admins are called مشرفين instead of مسؤولين.",
+   "was": "عند الوصول إلى الحد، سيتم إضافة جميع المستخدمين بصلاحيات المستخدم فقط. لتتمكن من إضافة المزيد من المشرفين، <1>أنقر هنا</1> لترقية خطتك التعريفية.",
+   "s": "عند الوصول إلى الحد، سيتم إضافة جميع المستخدمين بصلاحيات المستخدم فقط. لتتمكن من إضافة المزيد من المسؤولين، <1>انقر هنا</1> لترقية خطة التعرفة الخاصة بك."
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "خطتك التعريفية means 'introductory plan' instead of 'tariff plan'.",
+   "was": "سيتم إضافة جميع المستخدمين بصلاحيات المستخدم فقط. لتتمكن من إضافة المزيد من المسؤولين، <1> انقر هنا </1> لترقية خطتك التعريفية.",
+   "s": "سيتم إضافة جميع المستخدمين بصلاحيات المستخدم فقط. لتتمكن من إضافة المزيد من المسؤولين، <1>انقر هنا</1> لترقية خطة التعرفة الخاصة بك."
+  },
+  {
+   "id": "Common:ChangeUserPermissions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tariff plan is written خطة التعريف ('definition plan') instead of خطة التعرفة.",
+   "was": "غيّر أذونات المستخدم للأشخاص المدعوين أو <1>قم بترقية خطة التعريف الخاصة بك</1>.",
+   "s": "غيّر صلاحيات المستخدم للأشخاص المدعوين أو <1>قم بترقية خطة التعرفة الخاصة بك</1>."
+  },
+  {
+   "id": "Common:NumberOfRoomsAccordingToTariff",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tariff plan is written خطة التعريف ('definition plan') instead of خطة التعرفة.",
+   "was": "عدد الغرف وفقًا لخطة التعريف الخاصة بك: {{currentValue}}/{{maxValue}}",
+   "s": "عدد الغرف وفقًا لخطة التعرفة الخاصة بك: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Common:NumberOfAIChatItemsAccordingToTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is خطة التعرفة in the rest of the interface, not خطة التعريفة.",
+   "was": "عدد الوكلاء ومجموعات المهارات وقواعد المعرفة وفقًا لخطة التعريفة الخاصة بك: {{currentValue}}/{{maxValue}}",
+   "s": "عدد الوكلاء ومجموعات المهارات وقواعد المعرفة وفقًا لخطة التعرفة الخاصة بك: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tariff plan is written خطة التعريف ('definition plan') instead of خطة التعرفة.",
+   "was": "<1>انقر هنا</1> لترقية خطة التعريف الخاصة بك.",
+   "s": "<1>انقر هنا</1> لترقية خطة التعرفة الخاصة بك."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tariff plan is written خطة التعريف ('definition plan') instead of خطة التعرفة.",
+   "was": "قم بإزالة الملفات غير الضرورية أو <1>انقر هنا</1> لترقية خطة التعريف الخاصة بك.",
+   "s": "قم بإزالة الملفات غير الضرورية أو <1>انقر هنا</1> لترقية خطة التعرفة الخاصة بك."
+  },
+  {
+   "id": "Common:GroupMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Role is دور everywhere else; وظيفة means job or function.",
+   "was": "يمكن إضافة المجموعات إلى غرفة مع وظيفة {{roleName}} كحد أقصى. ومع ذلك، يمكنك تغيير وظائف المستخدمين الفرديين في المجموعة بعد إضافتها بنجاح.",
+   "s": "يمكن إضافة المجموعات إلى الغرفة بدور {{roleName}} كحد أقصى. ومع ذلك، يمكنك تغيير أدوار المستخدمين الفرديين في المجموعة بعد إضافتها بنجاح."
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Role is دور everywhere else; وظيفة means job or function.",
+   "was": "تم تعيين الوظيفة",
+   "s": "تم تعيين الدور"
+  },
+  {
+   "id": "Common:ContentCreator",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is called منشئو المحتوى in its descriptions but صانع المحتوى in its name.",
+   "was": "صانع المحتوى",
+   "s": "منشئ المحتوى"
+  },
+  {
+   "id": "Common:GuestAgentMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Content creator role is called منشئ المحتوى in the role descriptions, not صانع محتوى.",
+   "was": "لا يمكن تعيين الضيوف كصانع محتوى.\nمسؤولو الغرف والمسؤولون العامون والمستخدمون فقط مؤهلون لهذا الدور.",
+   "s": "لا يمكن تعيين الضيوف كمنشئي محتوى.\nمسؤولو الغرف والمسؤولون العامون والمستخدمون فقط مؤهلون لهذا الدور."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The Form Filler role is rendered as 'filling of questionnaires' instead of معبّئو النماذج.",
+   "was": "سيؤدي التحرير إلى إيقاف عمليات الإرسال وإخفاء النموذج عن مُلء الاستبيانات.",
+   "s": "سيؤدي التحرير إلى إيقاف عمليات الإرسال مؤقتًا وإخفاء النموذج عن معبّئي النماذج."
+  },
+  {
+   "id": "Common:Viewer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same role and the same embed preset are called عارض in the role list and the other strings.",
+   "was": "مشاهد",
+   "s": "عارض"
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Viewer role is named عارض in the role list, but its description speaks of مشاهدين.",
+   "was": "يمكن للمشاهدين فقط عرض الملفات الموجودة في مخزن النتائج مع المخرجات التي تم إنشاؤها بواسطة الآخرين.\nليس لديهم إمكانية الوصول إلى الدردشة أو قاعدة المعرفة.",
+   "s": "يمكن للعارضين فقط عرض الملفات الموجودة في مخزن النتائج مع المخرجات التي تم إنشاؤها بواسطة الآخرين.\nليس لديهم إمكانية الوصول إلى الدردشة أو قاعدة المعرفة."
+  },
+  {
+   "id": "Common:ResetEncryptionKeysWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room owner is مالك الغرفة in the rest of the interface, not صاحب.",
+   "was": "سيؤدي هذا إلى إزالة كل مفتاح تشفير مسجل في حسابك. ستفقد الوصول إلى جميع الملفات المشفرة الحالية. يمكن لأصحاب الغرف مشاركة الملفات مجدداً باستخدام مفتاحك الجديد، لكن أي شيء لا تُعاد مشاركته لا يمكن استرداده. يؤثر هذا الإجراء على كل جهاز سجّلت الدخول منه، وليس هذا الجهاز فحسب.",
+   "s": "سيؤدي هذا إلى إزالة كل مفتاح تشفير مسجل في حسابك. ستفقد الوصول إلى جميع الملفات المشفرة الحالية. يمكن لمالكي الغرف مشاركة الملفات مجدداً باستخدام مفتاحك الجديد، لكن أي شيء لا تُعاد مشاركته لا يمكن استرداده. يؤثر هذا الإجراء على كل جهاز سجّلت الدخول منه، وليس هذا الجهاز فحسب."
+  },
+  {
+   "id": "Common:UpgradeEditorsUnavailableNote",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Editors here are applications, but المحررين with a human plural means people who edit; the applications are المحررات.",
+   "was": "يرجى ملاحظة أن المحررين لن يكونوا متاحين أثناء الترقية.",
+   "s": "يرجى ملاحظة أن المحررات لن تكون متاحة أثناء الترقية."
+  },
+  {
+   "id": "Common:UpgradeApiIntegrationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Editors here are applications, but المحررين means people who edit; the applications are المحررات.",
+   "was": "ادمج المحررين مباشرةً في منتجك أو سير عملك.",
+   "s": "أدمج المحررات مباشرةً في منتجك أو سير عملك."
+  },
+  {
+   "id": "Common:UpgradeDeveloperDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Editors here are applications, but المحررين means people who edit; the applications are المحررات.",
+   "was": "للشركات التي ترغب في تخصيص المحررين ودمجهم في منتجها الخاص",
+   "s": "للشركات التي ترغب في تخصيص المحررات ودمجها في منتجها الخاص"
+  },
+  {
+   "id": "Common:UpgradeEnterpriseDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Editors here are applications, but المحررين means people who edit; the applications are المحررات.",
+   "was": "للشركات التي ترغب في دمج المحررين في المنصة التي تستخدمها",
+   "s": "للشركات التي ترغب في دمج المحررات في المنصة التي تستخدمها"
+  },
+  {
+   "id": "Common:UpgradeWhiteLabelingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Editors here are applications, but المحررين means people who edit; the applications are المحررات.",
+   "was": "خصّص المحررين بعلامتك التجارية لتتوافق مع منتجك.",
+   "s": "خصّص المحررات بعلامتك التجارية لتتوافق مع منتجك."
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Editors here are applications, but المحررين means people who edit; the applications are المحررات.",
+   "was": "شعار ترويسة المحررين",
+   "s": "شعار ترويسة المحررات"
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Editors here are applications, but للمحررين means people who edit; the applications are المحررات.",
+   "was": "يرجى ملاحظة: يمكنك تمكين لغات RTL لواجهة مساحة العمل في وضع بيتا. سيكون دعم RTL للمحررين متاحًا قريبًا.",
+   "s": "يرجى ملاحظة: يمكنك تمكين لغات RTL لواجهة مساحة العمل في وضع بيتا. سيكون دعم RTL للمحررات متاحًا قريبًا."
+  },
+  {
+   "id": "Common:Plugins",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugins and the paid Add-ons are both called الإضافات; the plugin term in all dialogs is المكون الإضافي.",
+   "was": "الإضافات",
+   "s": "المكونات الإضافية"
+  },
+  {
+   "id": "Common:PluginEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is مكون إضافي in the plugin settings and dialogs, not مُلحق.",
+   "was": "تم تمكين المُلحق",
+   "s": "تم تمكين المكون الإضافي"
+  },
+  {
+   "id": "Common:PluginDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is مكون إضافي in the plugin settings and dialogs, not ملحق.",
+   "was": "تم تعطيل الملحق",
+   "s": "تم تعطيل المكون الإضافي"
+  },
+  {
+   "id": "Common:BuildWithProductDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugins are called الإضافات, which is the name of the paid Add-ons; the plugin term is المكونات الإضافية.",
+   "was": "وسّع حلّك بأدوات المطورين وواجهات برمجة التطبيقات والإضافات.",
+   "s": "وسّع حلّك بأدوات المطورين وواجهات برمجة التطبيقات والمكونات الإضافية."
+  },
+  {
+   "id": "DashboardTour:DashboardDevTools",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugins are called الإضافات (the paid Add-ons) and webhooks is left in Latin letters.",
+   "was": "هذا هو مركز المطورين الخاص بك: واجهات برمجة التطبيقات، وحزم SDK، والإضافات، وwebhooks، والمزيد. انقر على أي بطاقة لمعرفة المزيد أو للبدء.",
+   "s": "هذا هو مركز المطورين الخاص بك: واجهات برمجة التطبيقات، وحزم SDK، والمكونات الإضافية، وويب هوك، والمزيد. انقر على أي بطاقة لمعرفة المزيد أو للبدء."
+  },
+  {
+   "id": "DocsConnect:ChipPlugins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugins are called الإضافات, the word for the paid Add-ons shown in the same section.",
+   "was": "الإضافات والماكرو",
+   "s": "المكونات الإضافية والماكرو"
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The checkbox shows the Plugins tab, but the translation says 'additions of the tab'.",
+   "was": "إضافات علامة التبويب",
+   "s": "علامة تبويب المكونات الإضافية"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is مكون إضافي in the rest of this section, not ملحق.",
+   "was": "قم بتوسيع الوظائف باستخدام SDK الملحقات",
+   "s": "قم بتوسيع الوظائف باستخدام SDK المكونات الإضافية"
+  },
+  {
+   "id": "WebPlugins:PluginSDK",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugins are called الإضافات, the word for the paid Add-ons; the plugin term is المكونات الإضافية.",
+   "was": "SDK الإضافات",
+   "s": "SDK المكونات الإضافية"
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The link text calls plugins الإضافات while the same sentence and the rest of the section use المكونات الإضافية.",
+   "was": "استخدم Plugin SDK لإضافة وظائف جديدة أو ربط خدمات الجهات الخارجية أو تحسين التجربة الحالية. تصفح المكونات الإضافية النموذجية أدناه، مع شيفرتها المصدرية المتاحة على {{github}}. انتقل إلى <1>SDK الإضافات</1> في أدوات المطورين لتمكينها لمساحة العمل الخاصة بك.",
+   "s": "استخدم Plugin SDK لإضافة وظائف جديدة أو ربط خدمات الجهات الخارجية أو تحسين التجربة الحالية. تصفح المكونات الإضافية النموذجية أدناه، مع شيفرتها المصدرية المتاحة على {{github}}. انتقل إلى <1>SDK المكونات الإضافية</1> في أدوات المطورين لتمكينها لمساحة العمل الخاصة بك."
+  },
+  {
+   "id": "WebPlugins:PluginSamples",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugins are called الاضافات (also missing the hamza) instead of المكونات الإضافية.",
+   "was": "عينات الاضافات",
+   "s": "نماذج المكونات الإضافية"
+  },
+  {
+   "id": "WebPlugins:PluginSDKInstruction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugins are called الإضافات, the word for the paid Add-ons; the plugin term is المكونات الإضافية.",
+   "was": "<1>اقرأ التعليمات</1> لإنشاء الإضافات الخاصة بك.",
+   "s": "<1>اقرأ التعليمات</1> لإنشاء المكونات الإضافية الخاصة بك."
+  },
+  {
+   "id": "WebPlugins:PluginLoadedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is called الإضافة, the word for a paid Add-on; the plugin term is المكون الإضافي.",
+   "was": "تم تحميل الإضافة بنجاح",
+   "s": "تم تحميل المكون الإضافي بنجاح"
+  },
+  {
+   "id": "WebPlugins:PluginIsNotCompatible",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is called الإضافة, the word for a paid Add-on; the plugin term is المكون الإضافي.",
+   "was": "إصدار SDK الخاص بالإضافة لا يتوافق مع إصدار {{organizationName}} {{productName}}. يرجى التحديث إلى إصدار متوافق.",
+   "s": "إصدار SDK الخاص بالمكون الإضافي لا يتوافق مع إصدار {{organizationName}} {{productName}}. يرجى التحديث إلى إصدار متوافق."
+  },
+  {
+   "id": "Common:AddTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is وسم in the tag list, menu and dialogs, not علامة.",
+   "was": "أضف علامة",
+   "s": "أضف وسمًا"
+  },
+  {
+   "id": "Common:TagsPlaceholder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object of the verb must be in the accusative: وسمًا.",
+   "was": "أضف وسم",
+   "s": "أضف وسمًا"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Tag is called إشارة (signal, mention) here and وسم in the identical string Common:CreateTag.",
+   "was": "إنشاء إشارة",
+   "s": "إنشاء وسم"
+  },
+  {
+   "id": "Common:AddedRoomTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tags are وسوم in the rest of the interface, not علامات.",
+   "was": "تمت إضافة العلامات.",
+   "s": "تمت إضافة الوسوم."
+  },
+  {
+   "id": "Common:DeletedRoomTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tags are وسوم in the rest of the interface, not علامات.",
+   "was": "تمت إزالة العلامات.",
+   "s": "تمت إزالة الوسوم."
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is وسم in the rest of the interface, and the word order is broken.",
+   "was": "<1>{{tag}}</1> تمت إزالة العلامة.",
+   "s": "تمت إزالة الوسم <1>{{tag}}</1>."
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is وسم in the rest of the interface, not علامة.",
+   "was": "التغييرات التي تطرأ على هذه العلامة ستؤثر على جميع الغرف التي تُستخدم فيها.",
+   "s": "ستؤثر التغييرات التي تطرأ على هذا الوسم على جميع الغرف التي يُستخدم فيها."
+  },
+  {
+   "id": "Common:TrashSection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section name lacks the article that the other strings use when they refer to it: المحذوفات.",
+   "was": "محذوفات",
+   "s": "المحذوفات"
+  },
+  {
+   "id": "Common:MoveToSection",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Without the article it reads 'move to deleted items'; the section is المحذوفات.",
+   "was": "انقل إلى محذوفات",
+   "s": "انقل إلى المحذوفات"
+  },
+  {
+   "id": "Common:MoveToTrashItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is called المحذوفات in the menu, not سلة المهملات.",
+   "was": "سيتم نقل هذا العنصر إلى سلة المهملات.",
+   "s": "سيتم نقل هذا العنصر إلى المحذوفات."
+  },
+  {
+   "id": "Common:MoveToTrashItems",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is called المحذوفات in the menu, not سلة المهملات, and the number is placed wrongly.",
+   "was": "سيتم نقل هذه العناصر {{itemCount}} إلى سلة المهملات.",
+   "s": "سيتم نقل هذه العناصر ({{itemCount}}) إلى المحذوفات."
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is called المحذوفات in the menu, not سلة المحذوفات.",
+   "was": "جارٍ النقل إلى سلة المحذوفات",
+   "s": "جارٍ النقل إلى المحذوفات"
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "الحديث reads as 'the conversation'; the section is called الملفات الأخيرة.",
+   "was": "أُزيل من الحديث",
+   "s": "أُزيل من الملفات الأخيرة"
+  },
+  {
+   "id": "Webhooks:Webhooks",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page title says خطافات الويب while everything on the page says ويب هوك.",
+   "was": "خطافات الويب",
+   "s": "ويب هوك"
+  },
+  {
+   "id": "Settings:DeveloperToolsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhooks are called ويب هوك on their own page, not خطافات الويب, and the product name Embed SDK is half translated.",
+   "was": "أدمج {{organizationName}} {{editorsName}} و{{productName}} ووسّعهما وأتمتهما باستخدام أدوات المطورين — من Docs Connect وتضمين SDK إلى خطافات الويب وتطبيقات OAuth. اختر أداة أدناه للبدء.",
+   "s": "أدمج {{organizationName}} {{editorsName}} و{{productName}} ووسّعهما وأتمتهما باستخدام أدوات المطورين — من Docs Connect وEmbed SDK إلى ويب هوك وتطبيقات OAuth. اختر أداة أدناه للبدء."
+  },
+  {
+   "id": "Settings:DeveloperToolsDescriptionStandalone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhooks are called ويب هوك on their own page, not خطافات الويب, and the product name Embed SDK is half translated.",
+   "was": "أدمج {{organizationName}} {{editorsName}} و{{productName}} ووسّعهما وأتمتهما باستخدام أدوات المطورين — من تضمين SDK وخطافات الويب إلى تطبيقات OAuth ومفاتيح API. اختر أداة أدناه للبدء.",
+   "s": "أدمج {{organizationName}} {{editorsName}} و{{productName}} ووسّعهما وأتمتهما باستخدام أدوات المطورين — من Embed SDK وويب هوك إلى تطبيقات OAuth ومفاتيح API. اختر أداة أدناه للبدء."
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrationsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word webhooks is left in Latin letters while the interface uses ويب هوك.",
+   "was": "استخدم الـ webhooks لإرسال البيانات إلى نظامك الخاص، أو ربط النماذج بآلاف الخدمات عبر Zapier.",
+   "s": "استخدم ويب هوك لإرسال البيانات إلى نظامك الخاص، أو اربط النماذج بآلاف الخدمات عبر Zapier."
+  },
+  {
+   "id": "Webhooks:EventToTriggerThisWebhook",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word webhook is left in Latin letters while the rest of the page uses ويب هوك.",
+   "was": "حدث لتشغيل هذا الـ webhook",
+   "s": "الحدث الذي يشغّل الويب هوك هذا"
+  },
+  {
+   "id": "Webhooks:WebhookCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word Webhook is left in Latin letters while the rest of the page uses ويب هوك.",
+   "was": "تم إنشاء Webhook",
+   "s": "تم إنشاء الويب هوك"
+  },
+  {
+   "id": "Webhooks:WebhookDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word Webhook is left in Latin letters while the rest of the page uses ويب هوك.",
+   "was": "تم تعطيل الـWebhook",
+   "s": "تم تعطيل الويب هوك"
+  },
+  {
+   "id": "Webhooks:WebhookEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word Webhook is left in Latin letters while the rest of the page uses ويب هوك.",
+   "was": "تم تفعيل Webhook",
+   "s": "تم تفعيل الويب هوك"
+  },
+  {
+   "id": "Webhooks:WebhookRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word Webhook is left in Latin letters while the rest of the page uses ويب هوك.",
+   "was": "تمت إزالة الـ Webhook",
+   "s": "تمت إزالة الويب هوك"
+  },
+  {
+   "id": "Webhooks:WebhookWasDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word Webhook is left in Latin letters while the rest of the page uses ويب هوك.",
+   "was": "تم حذف هذا الـ Webhook",
+   "s": "تم حذف الويب هوك هذا"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Only 'Webhook guide' is translated; the invitation to read it to learn more is lost.",
+   "was": "دليل ويب هوك",
+   "s": "اقرأ دليل ويب هوك لمعرفة المزيد."
+  },
+  {
+   "id": "Common:RestoreBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is استعادة in all other strings, including the dialog of this page, not استرجاع.",
+   "was": "استرجاع",
+   "s": "استعادة"
+  },
+  {
+   "id": "Common:Backup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective lacks the article: the term is النسخ الاحتياطي.",
+   "was": "النسخ احتياطي",
+   "s": "النسخ الاحتياطي"
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Backup codes are reserve sign-in codes, not 'data backup codes'; the text of this dialog says الرموز الاحتياطية.",
+   "was": "رموز النسخ الاحتياطي",
+   "s": "الرموز الاحتياطية"
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Backup codes are reserve sign-in codes, not 'data backup codes'; the text of this dialog says الرموز الاحتياطية.",
+   "was": "رموز النسخ الاحتياطي:",
+   "s": "الرموز الاحتياطية:"
+  },
+  {
+   "id": "Settings:QuotaPerRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is حصة in the sibling string 'Quota per user' and everywhere else.",
+   "was": "الحد المسموح به لكل غرفة",
+   "s": "الحصة لكل غرفة"
+  },
+  {
+   "id": "Common:UserQuotaReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word quota is lost; the sibling strings say الحد الأقصى لحصة.",
+   "was": "تم الوصول إلى الحد المخصص للمستخدم.",
+   "s": "تم الوصول إلى الحد الأقصى لحصة المستخدم."
+  },
+  {
+   "id": "Common:CustomQuota",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Singular 'Custom quota' is translated in the plural, unlike the neighbouring الحصة الافتراضية.",
+   "was": "الحصص المخصصة",
+   "s": "الحصة المخصصة"
+  },
+  {
+   "id": "Common:PortalLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل in the interface, not البوابة.",
+   "was": "حد البوابة",
+   "s": "حد مساحة العمل"
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل in the interface, not البوابة.",
+   "was": "لا يوجد رصيد كافٍ في محفظة البوابة. تواصل مع الدافع لشحنها",
+   "s": "لا يوجد رصيد كافٍ في محفظة مساحة العمل. تواصل مع الدافع لشحنها"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل in the interface, not البوابة.",
+   "was": "في انتظار الدفع. بمجرد وصول الأموال إلى محفظتك، ادفع ثمن الخطة قبل {{date}} لتجنب حظر البوابة.",
+   "s": "في انتظار الدفع. بمجرد وصول الأموال إلى محفظتك، ادفع ثمن الخطة قبل {{date}} لتجنب حظر مساحة العمل."
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل in the interface, not البوابة.",
+   "was": "الرصيد غير كافٍ. اشحن {{amount}} اليوم لتجنب حظر البوابة بعد {{date}}.",
+   "s": "الرصيد غير كافٍ. اشحن {{amount}} اليوم لتجنب حظر مساحة العمل بعد {{date}}."
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل in the interface, not البوابة.",
+   "was": "يمكن استخدام الرمز الترويجي بمجرد أن تكون للبوابة بطاقة محفوظة. لن يتم خصم أي مبلغ: يتم حفظ البطاقة في حسابك فقط.",
+   "s": "يمكن استخدام الرمز الترويجي بمجرد أن تكون لمساحة العمل بطاقة محفوظة. لن يتم خصم أي مبلغ: يتم حفظ البطاقة في حسابك فقط."
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل in the interface, not البوابة.",
+   "was": "عيّن حدود الإنفاق للبوابة بأكملها ولكل مستخدم. <1>يشمل حد واحد كلًا من وكلاء وأدوات الذكاء الاصطناعي وبحث الذكاء الاصطناعي.</1>",
+   "s": "عيّن حدود الإنفاق لمساحة العمل بأكملها ولكل مستخدم. <1>يشمل حد واحد كلًا من وكلاء وأدوات الذكاء الاصطناعي وبحث الذكاء الاصطناعي.</1>"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called مساحة العمل in the interface, not البوابة.",
+   "was": "تحضير الملفات لقاعدة المعرفة مدفوع، مثل وظائف الذكاء الاصطناعي الأخرى على البوابة.",
+   "s": "تحضير الملفات لقاعدة المعرفة مدفوع، مثل ميزات الذكاء الاصطناعي الأخرى في مساحة العمل."
+  },
+  {
+   "id": "Ldap:LdapPortNumber",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A network port is منفذ; بوابة means portal or gateway.",
+   "was": "رقم البوابة",
+   "s": "رقم المنفذ"
+  },
+  {
+   "id": "Ldap:LdapPortNumberTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A network port is منفذ, not بوابة, and 'LDAP server' became 'LDAP directory'.",
+   "was": "أدخل رقم البوابة لدليل LDAP.",
+   "s": "أدخل رقم المنفذ لخادم LDAP الخاص بك."
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeStartTlsTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A network port is منفذ, not بوابة, and the adjective does not agree in gender.",
+   "was": "يوفر StartTLS طريقة لترقية اتصال النص العادي إلى اتصال مشفر (TLS أو SSL) بدلاً من استخدام بوابة منفصل للاتصال المشفر.",
+   "s": "يوفر StartTLS طريقة لترقية اتصال النص العادي إلى اتصال مشفر (TLS أو SSL) بدلاً من استخدام منفذ منفصل للاتصال المشفر."
+  },
+  {
+   "id": "Common:DatabasePort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A network port is منفذ in the other settings, not مرفأ (harbour).",
+   "was": "مرفأ",
+   "s": "المنفذ"
+  },
+  {
+   "id": "Settings:AddTrustedDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is نطاق in the rest of the interface, not مجال.",
+   "was": "إضافة مجال موثوق به",
+   "s": "إضافة نطاق موثوق به"
+  },
+  {
+   "id": "Settings:CustomDomainName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is نطاق in the rest of the interface, not مجال.",
+   "was": "اسم المجال المخصص",
+   "s": "اسم النطاق المخصص"
+  },
+  {
+   "id": "Settings:CustomDomains",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is نطاق in the rest of the interface, not مجال.",
+   "was": "المجالات المخصصة",
+   "s": "النطاقات المخصصة"
+  },
+  {
+   "id": "Settings:DNSSettingsHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is نطاق in the rest of the interface, not مجال.",
+   "was": "أدخل اسم المجال مثل هذا:",
+   "s": "أدخل اسم النطاق على هذا النحو:"
+  },
+  {
+   "id": "Ldap:LdapAttributeMapping",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An LDAP attribute is سمة, as in the SSO settings and 'Group Attribute'; ميزة means feature or advantage.",
+   "was": "تعيين الميزات",
+   "s": "تعيين السمات"
+  },
+  {
+   "id": "Ldap:LdapUserAttribute",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An LDAP attribute is سمة, as in the neighbouring 'Group Attribute'; ميزة means feature.",
+   "was": "ميزة المستخدم",
+   "s": "سمة المستخدم"
+  },
+  {
+   "id": "Ldap:LdapLoginAttribute",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An LDAP attribute is سمة, as in 'Group Attribute'; ميزة means feature.",
+   "was": "ميزة تسجيل الدخول",
+   "s": "سمة تسجيل الدخول"
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttribute",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An LDAP attribute is سمة, as in 'Group Attribute'; ميزة means feature.",
+   "was": "ميزة اسم المجموعة",
+   "s": "سمة اسم المجموعة"
+  },
+  {
+   "id": "Ldap:LdapAdvancedSettingsTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "User attributes are سمات; ميزات means features.",
+   "was": "اختر ميزات المستخدم التي تريد مزامنتها مع خادم LDAP الخاص بك.",
+   "s": "اختر سمات المستخدم التي تريد مزامنتها مع خادم LDAP الخاص بك."
+  },
+  {
+   "id": "Ldap:LdapGroupAttributeTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Object attribute' became ميزة هدف ('feature of a goal'); it is سمة الكائن.",
+   "was": "أدخل ميزة هدف المجموعة التي تحدد المستخدمين الذين تتضمنهم هذه المجموعة.",
+   "s": "أدخل سمة كائن المجموعة التي تحدد المستخدمين الذين تتضمنهم هذه المجموعة."
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttributeTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Object attribute' became ميزة الهدف ('feature of the goal'); it is سمة الكائن.",
+   "was": "الرجاء تحديد ميزة الهدف التي تتوافق مع اسم المجموعة.",
+   "s": "الرجاء تحديد سمة الكائن التي تتوافق مع اسم المجموعة."
+  },
+  {
+   "id": "Ldap:LdapGroupUserAttributeTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Object attribute' became ميزة هدف ('feature of a goal'); it is سمة الكائن.",
+   "was": "أدخل ميزة هدف المستخدم لتحديد ما إذا كان هذا المستخدم عضوًا في المجموعات.",
+   "s": "أدخل سمة كائن المستخدم المستخدمة لتحديد ما إذا كان هذا المستخدم عضوًا في المجموعات."
+  },
+  {
+   "id": "Ldap:LdapLoginAttributeTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Object attribute' became ميزة الهدف ('feature of the goal'); it is سمة الكائن.",
+   "was": "أدخل ميزة الهدف المناسبة لتسجيل دخول المستخدم.",
+   "s": "أدخل سمة الكائن المقابلة لتسجيل دخول المستخدم."
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetterTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Mail Attribute is سمة البريد; ميزة means feature.",
+   "was": "إذا تم تحديده، فسيتلقى جميع المستخدمين الجدد خطاب ترحيب. يتوفر فقط عند تعيين ميزة البريد إلى LDAP.",
+   "s": "إذا تم تحديده، فسيتلقى جميع المستخدمين الجدد خطاب ترحيب. يتوفر فقط عند تعيين سمة البريد إلى LDAP."
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The word attribute is translated two ways in one string (ميزة and خاصية) and domain is مجال instead of نطاق.",
+   "was": "ملاحظة: يُؤخذ البريد الإلكتروني للمستخدم من إعداد \"ميزة البريد\". إذا كان مفقودًا، يتم تكوينه على النحو التالي: \"خاصية تسجيل الدخول + @ + مجال LDAP\". وإذا لم تُنتج أي من الطريقتين بريدًا إلكترونيًا صالحًا، فلن يتلقى المستخدم أي إشعارات.",
+   "s": "ملاحظة: يُؤخذ البريد الإلكتروني للمستخدم من إعداد \"سمة البريد\". إذا كان مفقودًا، يتم تكوينه على النحو التالي: \"سمة تسجيل الدخول + @ + نطاق LDAP\". وإذا لم تُنتج أي من الطريقتين بريدًا إلكترونيًا صالحًا، فلن يتلقى المستخدم أي إشعارات."
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An LDAP attribute is سمة in the settled wording, not خاصية.",
+   "was": "لتتمكن من استخدام هذه الخاصية، قم بتمكين حصة للمستخدم في <0>إعدادات إدارة مساحة التخزين</0>",
+   "s": "لتتمكن من استخدام هذه السمة، قم بتمكين حصة المستخدم في <0>إعدادات إدارة مساحة التخزين</0>"
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An LDAP attribute is سمة in the settled wording, not خاصية.",
+   "was": "لتعيين حصة تخزين للمستخدم، أضف خاصية في دليل LDAP (على سبيل المثال، UsersQuotaLimit) وأدخل قيمة عددية لهذه الخاصية. سيتم عرض قيمة الحصة بالبايتات. هنا، حدد اسم الخاصية فقط. سيتم تطبيق هذه الخاصية فقط أثناء الإعداد الأول ويمكن تغييرها لاحقًا يدويًا في قسم {{contactsName}}.",
+   "s": "لتعيين حصة تخزين للمستخدم، أضف سمة في دليل LDAP (على سبيل المثال، UsersQuotaLimit) وأدخل قيمة عددية صحيحة لهذه السمة. سيتم عرض قيمة الحصة بالبايتات. هنا، حدد اسم السمة فقط. سيتم تطبيق هذه السمة فقط أثناء الإعداد الأول ويمكن تغييرها لاحقًا يدويًا في قسم {{contactsName}}."
+  },
+  {
+   "id": "Common:SystemTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Theme is سمة in the title and description of this setting; قالب means template.",
+   "was": "استخدم قالب النظام",
+   "s": "استخدم سمة النظام"
+  },
+  {
+   "id": "Settings:DeleteThemeForever",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Theme is سمة in the button that opens this dialog, not مظهر.",
+   "was": "هل تريد حذف المظهر نهائيًا؟",
+   "s": "هل تريد حذف السمة نهائيًا؟"
+  },
+  {
+   "id": "Settings:DeleteThemeNotice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "الموضوع means topic; an interface theme is سمة.",
+   "was": "سيتم حذف الموضوع بشكل دائم. لن تتمكن من التراجع عن هذا الإجراء.",
+   "s": "سيتم حذف السمة بشكل دائم. لن تتمكن من التراجع عن هذا الإجراء."
+  },
+  {
+   "id": "Settings:LimitThemesTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Themes are called قوالب, which means templates; an interface theme is سمة.",
+   "was": "يمكنك فقط إنشاء 3 قوالب مخصصة. لإنشاء واحدة جديدة ، يجب عليك حذف أحد القوالب السابقة.",
+   "s": "يمكنك إنشاء 3 سمات مخصصة فقط. لإنشاء سمة جديدة، يجب عليك حذف إحدى السمات السابقة."
+  },
+  {
+   "id": "Common:DisableNotifications",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notifications are إشعارات in the opposite menu item and everywhere else, not تنبيهات.",
+   "was": "تعطيل التنبيهات",
+   "s": "تعطيل الإشعارات"
+  },
+  {
+   "id": "Common:EnableNotifications",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hamza is missing in الإشعارات.",
+   "was": "تفعيل الاشعارات",
+   "s": "تفعيل الإشعارات"
+  },
+  {
+   "id": "Files:VersionHistory",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'date of the copy'; the other strings say سجل الإصدارات.",
+   "was": "تاريخ النسخة",
+   "s": "سجل الإصدارات"
+  },
+  {
+   "id": "Common:ShowVersionHistory",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hamza is missing in الإصدارات.",
+   "was": "عرض سجل الاصدارات",
+   "s": "عرض سجل الإصدارات"
+  },
+  {
+   "id": "Files:FinalizeVersion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The menu action 'Finalize version' is translated as the noun 'final copy'.",
+   "was": "النسخة النهائية",
+   "s": "اعتماد الإصدار النهائي"
+  },
+  {
+   "id": "Common:DeleteVersion",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Version is إصدار; حذف النسخة reads as deleting a copy.",
+   "was": "حذف النسخة",
+   "s": "حذف الإصدار"
+  },
+  {
+   "id": "Files:DeletingVersion",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Version is إصدار; النسخة reads as a copy.",
+   "was": "جارٍ حذف النسخة",
+   "s": "جارٍ حذف الإصدار"
+  },
+  {
+   "id": "Common:DeleteVersionDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Version is إصدار; the text reads as if a copy of the file were deleted.",
+   "was": "أنتم على وشك حذف نسخة من الملف. لن يكون من الممكن عرضها أو استعادتها بعد الآن. هل أنتم متأكدون من المتابعة؟",
+   "s": "أنتم على وشك حذف إصدار من الملف. لن يكون من الممكن عرضه أو استعادته بعد الآن. هل أنتم متأكدون من المتابعة؟"
+  },
+  {
+   "id": "Common:BlockFile",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The menu item locks a file, and its opposite is إلغاء القفل, but this one says حظر (ban).",
+   "was": "حظر",
+   "s": "قفل"
+  },
+  {
+   "id": "Common:Embed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is تضمين in the other strings; إدراج means insert.",
+   "was": "إدراج",
+   "s": "تضمين"
+  },
+  {
+   "id": "Common:EmbeddingSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embedding is تضمين in the text of the same panel, not دمج, and the hamza is missing in إعدادات.",
+   "was": "اعدادات الدمج",
+   "s": "إعدادات التضمين"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Access rights are حقوق الوصول; امكانيات الوصول means accessibility options.",
+   "was": "تعيين امكانيات الوصول",
+   "s": "تعيين حقوق الوصول"
+  },
+  {
+   "id": "Common:AccessRights",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights are حقوق الوصول in most strings; أذونات is used for permissions.",
+   "was": "أذونات الوصول",
+   "s": "حقوق الوصول"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights are حقوق الوصول in most strings, not صلاحيات الوصول.",
+   "was": "تم تغيير صلاحيات الوصول",
+   "s": "تم تغيير حقوق الوصول"
+  },
+  {
+   "id": "Settings:SingleSignOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is تسجيل الدخول الموحد in the other strings.",
+   "was": "الدخول الموحد",
+   "s": "تسجيل الدخول الموحد"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrlTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Reads 'address of the user's link', and single sign-on is تسجيل الدخول الموحد, not الدخول الأحادي.",
+   "was": "عنوان رابط المستخدم للدخول الأحادي من جانب مزود الهوية",
+   "s": "عنوان URL المستخدم لتسجيل الدخول الموحد من جانب مزود الهوية"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is تسجيل الدخول الموحد in the other strings, not الأحادي.",
+   "was": "تسجيل الدخول الأحادي غير مفعل",
+   "s": "تسجيل الدخول الموحد معطل"
+  },
+  {
+   "id": "Common:TopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is شحن in the other wallet buttons; إعادة الشحن means recharge again.",
+   "was": "إعادة الشحن",
+   "s": "شحن الرصيد"
+  },
+  {
+   "id": "Common:TopUpWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is شحن in the other wallet strings, not إضافة رصيد.",
+   "was": "إضافة رصيد إلى المحفظة",
+   "s": "شحن المحفظة"
+  },
+  {
+   "id": "Common:AutoTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Auto top-up is الشحن التلقائي in the other wallet strings, not تعبئة.",
+   "was": "تعبئة تلقائية",
+   "s": "شحن تلقائي"
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is شحن الرصيد in the sibling buttons, not تعبئة.",
+   "was": "تعبئة وترقية",
+   "s": "شحن الرصيد والترقية"
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is شحن in the sibling hints, not تعبئة.",
+   "was": "سيتم تعبئة محفظتك بمبلغ <1>{{currency}}</1> وسيتم شراء التخزين المحدد تلقائيًا. تُقرَّب مبالغ التعبئة إلى أقرب دولار كامل.",
+   "s": "سيتم شحن محفظتك بمبلغ <1>{{currency}}</1> وسيتم شراء التخزين المحدد تلقائيًا. تُقرَّب مبالغ الشحن لأعلى إلى أقرب دولار كامل."
+  },
+  {
+   "id": "Common:TopUpTakeSomeTimeToComplete",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top-up is شحن in the other wallet strings, and the verb does not agree with التعبئة.",
+   "was": "قد يستغرق التعبئة بعض الوقت حتى تكتمل",
+   "s": "قد يستغرق الشحن بعض الوقت حتى يكتمل"
+  },
+  {
+   "id": "Common:WalletTopUpSuccessTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is شحن in the other wallet strings, not تعبئة.",
+   "was": "تمت تعبئة المحفظة",
+   "s": "تم شحن المحفظة"
+  },
+  {
+   "id": "Common:UpgradeAIToolsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface and the glossary use الذكاء الاصطناعي.",
+   "was": "أدوات AI",
+   "s": "أدوات الذكاء الاصطناعي"
+  },
+  {
+   "id": "Files:AITools",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface and the glossary use الذكاء الاصطناعي.",
+   "was": "أدوات AI",
+   "s": "أدوات الذكاء الاصطناعي"
+  },
+  {
+   "id": "Common:UpgradeBothSolutionsInclude",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface and the glossary use الذكاء الاصطناعي.",
+   "was": "يتضمن كلا الحلين أدوات AI، والتحرير عبر الهاتف، والقابلية للتوسع والتجميع، والدعم التقني.",
+   "s": "يتضمن كلا الحلين أدوات الذكاء الاصطناعي، والتحرير عبر الهاتف، والقابلية للتوسع والتجميع، والدعم التقني."
+  },
+  {
+   "id": "Common:UpgradeFullFeatureSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface and the glossary use الذكاء الاصطناعي.",
+   "was": "يتضمن أدوات AI، والتحرير عبر الهاتف، والقابلية للتوسع والتجميع، والدعم التقني.",
+   "s": "يتضمن أدوات الذكاء الاصطناعي، والتحرير عبر الهاتف، والقابلية للتوسع والتجميع، والدعم التقني."
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The same name is محكّم الذكاء الاصطناعي in Common:ArbiterTitle, and 'AI محكّم' is not Arabic word order.",
+   "was": "AI محكّم",
+   "s": "محكّم الذكاء الاصطناعي"
+  },
+  {
+   "id": "Common:DashboardAIArbiterDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "راجع إصدارات المستندات واكتشف التعارضات ودع AI يقترح الحل الفائز — كل ذلك في مكان واحد.",
+   "s": "راجع إصدارات المستندات واكتشف التعارضات ودع الذكاء الاصطناعي يقترح الحل الفائز — كل ذلك في مكان واحد."
+  },
+  {
+   "id": "Common:DashboardArbiterInstallBulletAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "حكم AI الموزون",
+   "s": "حكم موزون من الذكاء الاصطناعي"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallConfirmIntro",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "اطرح نفس السؤال على عدة خبراء AI ودع المحكّم يوازن إجاباتهم — ثم احصل على حكم واحد مدروس. سنهيئ كل شيء في لحظة.",
+   "s": "اطرح نفس السؤال على عدة خبراء ذكاء اصطناعي ودع المحكّم يوازن إجاباتهم — ثم احصل على حكم واحد مدروس. سنهيئ كل شيء في لحظة."
+  },
+  {
+   "id": "Common:DocumentAgentEnableHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is دردشة الذكاء الاصطناعي in the rest of the interface.",
+   "was": "يمكن للمستخدمين إسناد مهام المستندات إلى الوكيل من دردشة AI.",
+   "s": "يمكن للمستخدمين إسناد مهام المستندات إلى الوكيل من دردشة الذكاء الاصطناعي."
+  },
+  {
+   "id": "Common:GenerateWithAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "توليد باستخدام AI",
+   "s": "توليد باستخدام الذكاء الاصطناعي"
+  },
+  {
+   "id": "Common:LinkPreviewDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "تعاون في الغرف، واجمع البيانات عبر النماذج، وأدر الملفات، وأتمت سير عمل المستندات باستخدام AI دون تبديل الأدوات.",
+   "s": "تعاون في الغرف، واجمع البيانات عبر النماذج، وأدر الملفات، وأتمت سير عمل المستندات باستخدام الذكاء الاصطناعي دون تبديل الأدوات."
+  },
+  {
+   "id": "WebPlugins:CreateWithAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "إنشاء باستخدام AI",
+   "s": "إنشاء باستخدام الذكاء الاصطناعي"
+  },
+  {
+   "id": "WebPlugins:PluginSDKAiDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters and the AI chat is called محادثة AI instead of دردشة الذكاء الاصطناعي.",
+   "was": "صف المكون الإضافي الذي تحتاجه وسيقوم AI بإنشائه لك في محادثة AI، أو ارفع مكونك الإضافي الخاص كملف ZIP. قم بتمكين المكونات الإضافية من القائمة أدناه. تتوفر الشيفرة المصدرية للمكونات الإضافية النموذجية على {{github}}.",
+   "s": "صف المكون الإضافي الذي تحتاجه وسيقوم الذكاء الاصطناعي بإنشائه لك في دردشة الذكاء الاصطناعي، أو ارفع مكونك الإضافي الخاص كملف ZIP. قم بتمكين المكونات الإضافية من القائمة أدناه. تتوفر الشيفرة المصدرية للمكونات الإضافية النموذجية على {{github}}."
+  },
+  {
+   "id": "AiSuggestions:FormsCreateAFormWithAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "إنشاء نموذج باستخدام AI",
+   "s": "إنشاء نموذج باستخدام الذكاء الاصطناعي"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceCreateAFormWithAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "إنشاء نموذج باستخدام AI",
+   "s": "إنشاء نموذج باستخدام الذكاء الاصطناعي"
+  },
+  {
+   "id": "Metadata:AIBusy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI provider is مزود الذكاء الاصطناعي in the rest of the interface.",
+   "was": "مزود AI مشغول. حاول مرة أخرى بعد دقيقة.",
+   "s": "مزود الذكاء الاصطناعي مشغول. حاول مرة أخرى بعد دقيقة."
+  },
+  {
+   "id": "Metadata:FillWithAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "الملء باستخدام AI",
+   "s": "الملء باستخدام الذكاء الاصطناعي"
+  },
+  {
+   "id": "Metadata:AIFilled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "تمت التعبئة بواسطة AI",
+   "s": "تمت التعبئة بواسطة الذكاء الاصطناعي"
+  },
+  {
+   "id": "Metadata:AINoModelTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI model is نموذج الذكاء الاصطناعي in the rest of the interface.",
+   "was": "لم يتم تحديد نموذج AI",
+   "s": "لم يتم تحديد نموذج ذكاء اصطناعي"
+  },
+  {
+   "id": "Metadata:AIAddInstructions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "إضافة تعليمات لـ AI",
+   "s": "إضافة تعليمات للذكاء الاصطناعي"
+  },
+  {
+   "id": "Metadata:AIPromptPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "أضف تعليمات لـ AI (اختياري)",
+   "s": "أضف تعليمات للذكاء الاصطناعي (اختياري)"
+  },
+  {
+   "id": "Metadata:AIChangesUndone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "تم التراجع عن جميع تغييرات AI.",
+   "s": "تم التراجع عن جميع تغييرات الذكاء الاصطناعي."
+  },
+  {
+   "id": "Metadata:AIEmptyContent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "لا يحتوي هذا الملف على أي محتوى يمكن أن يعالجه AI. أضف بعض النص وحاول مرة أخرى.",
+   "s": "لا يحتوي هذا الملف على أي محتوى يمكن أن يعالجه الذكاء الاصطناعي. أضف بعض النص وحاول مرة أخرى."
+  },
+  {
+   "id": "Metadata:AIFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "تعذّر على AI معالجة الطلب. حاول مرة أخرى لاحقًا.",
+   "s": "تعذّر على الذكاء الاصطناعي معالجة الطلب. حاول مرة أخرى لاحقًا."
+  },
+  {
+   "id": "Metadata:AIFillDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "سيحلل AI المحتوى ويقترح قيمًا للحقول الفارغة. راجع الاقتراحات قبل الحفظ.",
+   "s": "سيحلل الذكاء الاصطناعي المحتوى ويقترح قيمًا للحقول الفارغة. راجع الاقتراحات قبل الحفظ."
+  },
+  {
+   "id": "Metadata:AINoChanges",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "لم يعثر AI على قيم جديدة في المحتوى.",
+   "s": "لم يعثر الذكاء الاصطناعي على قيم جديدة في المحتوى."
+  },
+  {
+   "id": "Metadata:AINothingToFill",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "أضف أولًا قالب بيانات وصفية أو حقولًا مخصصة إلى هذا العنصر، ثم املأه باستخدام AI.",
+   "s": "أضف أولًا قالب بيانات وصفية أو حقولًا مخصصة إلى هذا العنصر، ثم املأه باستخدام الذكاء الاصطناعي."
+  },
+  {
+   "id": "Metadata:AINothingToRead",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "تعذّر على AI قراءة محتوى هذا العنصر.",
+   "s": "تعذّر على الذكاء الاصطناعي قراءة محتوى هذا العنصر."
+  },
+  {
+   "id": "Metadata:AISuggestDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "يمكن لـ AI توليد حقول مخصصة وقيم من المحتوى.",
+   "s": "يمكن للذكاء الاصطناعي توليد حقول مخصصة وقيم من المحتوى."
+  },
+  {
+   "id": "Metadata:AITimeout",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "لم يُنهِ AI المعالجة في الوقت المحدد. حاول مرة أخرى لاحقًا.",
+   "s": "لم يُنهِ الذكاء الاصطناعي المعالجة في الوقت المحدد. حاول مرة أخرى لاحقًا."
+  },
+  {
+   "id": "Metadata:AIUnsupportedFormat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written in Latin letters while the interface uses الذكاء الاصطناعي.",
+   "was": "لا يستطيع AI قراءة الملفات بهذا التنسيق.",
+   "s": "لا يستطيع الذكاء الاصطناعي قراءة الملفات بهذا التنسيق."
+  },
+  {
+   "id": "Common:AiChatAIOffStandaloneAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI provider is مزود الذكاء الاصطناعي in the rest of the interface, not موفّر.",
+   "was": "اربط موفّر ذكاء اصطناعي لإنشاء وكلاء لهم مجموعات مهاراتهم وقواعد معرفتهم الخاصة، ومشاركتهم مع فريقك.",
+   "s": "اربط مزود ذكاء اصطناعي لإنشاء وكلاء لهم مجموعات مهاراتهم وقواعد معرفتهم الخاصة، ومشاركتهم مع فريقك."
+  },
+  {
+   "id": "JavascriptSdk:Chat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is دردشة in the rest of the interface, not محادثة.",
+   "was": "محادثة",
+   "s": "دردشة"
+  },
+  {
+   "id": "Common:ActivateAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chats are دردشات الذكاء الاصطناعي in the interface, not محادثات.",
+   "was": "فعّل البحث على الويب لجلب معلومات فورية من الإنترنت إلى محادثات الذكاء الاصطناعي.",
+   "s": "فعّل البحث على الويب لجلب معلومات فورية من الإنترنت إلى دردشات الذكاء الاصطناعي."
+  },
+  {
+   "id": "Common:AgentProfileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chats are دردشات in the interface, not محادثات.",
+   "was": "اختر نموذج الذكاء الاصطناعي الذي سيستخدمه هذا الوكيل في المحادثات.",
+   "s": "اختر نموذج الذكاء الاصطناعي الذي سيستخدمه هذا الوكيل في الدردشات."
+  },
+  {
+   "id": "Common:WebSearchEngineDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chats are دردشات الذكاء الاصطناعي in the interface, not محادثات.",
+   "was": "استخدم محرك بحث على الويب لتعزيز محادثات الذكاء الاصطناعي بمعلومات فورية من الإنترنت",
+   "s": "استخدم محرك بحث على الويب لتعزيز دردشات الذكاء الاصطناعي بمعلومات فورية من الإنترنت"
+  },
+  {
+   "id": "Common:EmptyFavoritesAgentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent chats are دردشات in the interface, not محادثات.",
+   "was": "قوموا بتمييز الملفات التي تم إنشاؤها في محادثات وكلاء الذكاء الاصطناعي بنجمة لإبقائها في متناول أيديكم.",
+   "s": "قوموا بتمييز الملفات التي تم إنشاؤها في دردشات وكلاء الذكاء الاصطناعي بنجمة لإبقائها في متناول أيديكم."
+  },
+  {
+   "id": "Common:EmptyRecentAgentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent chats are دردشات in the interface, not محادثات.",
+   "was": "الملفات التي تم إنشاؤها مؤخرًا في محادثات وكلاء الذكاء الاصطناعي تظهر هنا وتبقى لمدة 90 يومًا.",
+   "s": "الملفات التي تم إنشاؤها مؤخرًا في دردشات وكلاء الذكاء الاصطناعي تظهر هنا وتبقى لمدة 90 يومًا."
+  },
+  {
+   "id": "Common:DownloadAs",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Download is تنزيل next to this menu item; تحميل is also used for upload, so the direction is ambiguous.",
+   "was": "تحميل بصيغة",
+   "s": "تنزيل بصيغة"
+  },
+  {
+   "id": "Common:DownloadOperationTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Download is تنزيل in the interface; تحميل is also used for upload, so the direction is ambiguous.",
+   "was": "جاري تحميل الملف",
+   "s": "جارٍ تنزيل الملف"
+  },
+  {
+   "id": "Common:AccessPasswordMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is تنزيل in the interface; تحميل is also used for upload.",
+   "was": "هذا الملف محمي. يُرجى إدخال كلمة المرور للوصول إليه أو تحميله بصيغته الأصلية.",
+   "s": "هذا الملف محمي. يُرجى إدخال كلمة المرور للوصول إليه أو تنزيله بصيغته الأصلية."
+  },
+  {
+   "id": "Common:FileProtectionMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is تنزيل in the interface; تحميل is also used for upload.",
+   "was": "هذه الملفات محمية. يُرجى محاولة إدخال كلمة المرور لجميع الملفات. إن لم تتذكروا كلمة المرور وتحتاجون إلى الملفات، يمكنكم تحميلها بصيغتها الأصلية أو حذفها من القائمة ثم تحميل بقية الملفات.",
+   "s": "هذه الملفات محمية. يُرجى محاولة إدخال كلمة المرور لجميع الملفات. إن لم تتذكروا كلمة المرور وتحتاجون إلى الملفات، يمكنكم تنزيلها بصيغتها الأصلية أو إزالتها من القائمة ثم تنزيل بقية الملفات."
+  },
+  {
+   "id": "Common:RoomDenyDownloadDisabled",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Downloading is تنزيل in the interface; تحميل reads as uploading in a message about restrictions.",
+   "was": "التحميل والنسخ مسموحان",
+   "s": "التنزيل والنسخ مسموحان"
+  },
+  {
+   "id": "Common:RoomDenyDownloadEnabled",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Downloading is تنزيل in the interface; تحميل reads as uploading in a message about restrictions.",
+   "was": "التحميل والنسخ محظوران",
+   "s": "التنزيل والنسخ محظوران"
+  },
+  {
+   "id": "Common:Uploading",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Upload is رفع in the upload buttons; جارٍ التحميل is the text used for 'Loading...'.",
+   "was": "جارٍ التحميل",
+   "s": "جارٍ الرفع"
+  },
+  {
+   "id": "Files:UploadingProgress",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Upload is رفع in the upload buttons; جارٍ التحميل is the text used for 'Loading...'.",
+   "was": "جارٍ التحميل: {{progress}}٪",
+   "s": "جارٍ الرفع: {{progress}}٪"
+  },
+  {
+   "id": "UploadPanel:Uploads",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Upload is رفع in the upload buttons; التحميلات is what Arabic interfaces commonly call downloads.",
+   "was": "التحميلات",
+   "s": "عمليات الرفع"
+  },
+  {
+   "id": "UploadPanel:Uploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تم التحميل also means downloaded or loaded.",
+   "was": "تم التحميل",
+   "s": "تم الرفع"
+  },
+  {
+   "id": "UploadPanel:FilesUploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تم التحميل also means downloaded or loaded.",
+   "was": "تم التحميل: {{count}}",
+   "s": "تم الرفع: {{count}}"
+  },
+  {
+   "id": "UploadPanel:FilesNotUploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download or load.",
+   "was": "لم يتم تحميلها: {{count}}",
+   "s": "لم يتم رفعها: {{count}}"
+  },
+  {
+   "id": "UploadPanel:UploadedOfTotal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تم التحميل also means downloaded or loaded.",
+   "was": "تم التحميل: {{uploaded}} من {{total}}",
+   "s": "تم الرفع: {{uploaded}} من {{total}}"
+  },
+  {
+   "id": "UploadPanel:UploadFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download or load.",
+   "was": "فشل التحميل",
+   "s": "فشل الرفع"
+  },
+  {
+   "id": "UploadPanel:UploadingError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download or load.",
+   "was": "خطأ في التحميل",
+   "s": "خطأ في الرفع"
+  },
+  {
+   "id": "UploadPanel:UploadingAndConversion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download or load.",
+   "was": "التحميل والتحويل",
+   "s": "الرفع والتحويل"
+  },
+  {
+   "id": "UploadPanel:FileTooLargeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download.",
+   "was": "يمكنك تحميل ملفات يصل حجمها إلى {{size}}.",
+   "s": "يمكنك رفع ملفات يصل حجمها إلى {{size}}."
+  },
+  {
+   "id": "Common:ErrorUploadingFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download or load.",
+   "was": "حدث خطأ أثناء تحميل الملفات: {{count}}",
+   "s": "حدث خطأ أثناء رفع الملفات: {{count}}"
+  },
+  {
+   "id": "Common:FileFormatNotAllowed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download or load.",
+   "was": "لا يمكن تحميل هذا الملف لأن صيغته غير مدعومة.",
+   "s": "لا يمكن رفع هذا الملف لأن صيغته غير مسموح بها."
+  },
+  {
+   "id": "Common:ItemsSuccessfullyUploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download or load.",
+   "was": "العناصر التي تم تحميلها: {{count}}",
+   "s": "العناصر التي تم رفعها: {{count}}"
+  },
+  {
+   "id": "Common:SingleUploadWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download.",
+   "was": "يمكن تحميل ملف أو مجلد واحد فقط في المرة الواحدة. يُرجى اختيار عنصر واحد.",
+   "s": "يمكن رفع ملف أو مجلد واحد فقط في المرة الواحدة. يُرجى اختيار عنصر واحد."
+  },
+  {
+   "id": "Common:GuestCantCreateOrUploadTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Upload is رفع in the upload buttons; here تحميلها reads as if guests could not download files.",
+   "was": "لا يمكن للضيوف إنشاء الملفات أو تحميلها.",
+   "s": "لا يمكن للضيوف إنشاء الملفات أو رفعها."
+  },
+  {
+   "id": "Common:EmptyKnowledgeTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download or load.",
+   "was": "لم يتم تحميل أي ملفات بعد",
+   "s": "لم يتم رفع أي ملفات بعد"
+  },
+  {
+   "id": "Common:UploadLicenseFile",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Upload is رفع in the other upload buttons; تحميل ملف الترخيص reads as downloading the licence.",
+   "was": "تحميل ملف الترخيص",
+   "s": "رفع ملف الترخيص"
+  },
+  {
+   "id": "Common:UploadPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the other upload buttons; تحميل also means download.",
+   "was": "تحميل نموذج PDF",
+   "s": "رفع نموذج PDF"
+  },
+  {
+   "id": "Common:UploadPicture",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the other upload buttons; تحميل also means download.",
+   "was": "تحميل صورة",
+   "s": "رفع صورة"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyUploadTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the other upload buttons; تحميل also means download.",
+   "was": "التحميل من جهازك",
+   "s": "الرفع من جهازك"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the other upload buttons; تحميل also means download.",
+   "was": "حمّل ملفات من أي نوع من جهازك الشخصي",
+   "s": "ارفع ملفات من أي نوع من جهازك الشخصي"
+  },
+  {
+   "id": "Common:DashboardE2eRoomsDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Upload is رفع in the interface; 'encrypted before تحميل' can be read as before downloading.",
+   "was": "غرف مشفّرة من طرف إلى طرف. تُشفَّر الملفات على جهازك قبل التحميل ولا يمكن قراءتها إلا للأشخاص الذين تدعوهم.",
+   "s": "غرف مشفّرة من طرف إلى طرف. تُشفَّر الملفات على جهازك قبل الرفع ولا يمكن قراءتها إلا للأشخاص الذين تدعوهم."
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the other upload buttons; تحميل also means download.",
+   "was": "تحميل من الجهاز",
+   "s": "رفع من الجهاز"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the other upload buttons; تحميل also means download.",
+   "was": "قم بتحميل أي نوع من الملفات من جهازك الشخصي",
+   "s": "ارفع أي نوع من الملفات من جهازك الشخصي"
+  },
+  {
+   "id": "EmptyView:UploadFromPortalTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Upload is رفع in the other upload buttons; تحميل من التخزين reads as downloading from storage.",
+   "was": "تحميل من التخزين",
+   "s": "رفع من التخزين"
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseUploadDeviceDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the other upload buttons; تحميل also means download.",
+   "was": "قم بتحميل الملفات من جهازك",
+   "s": "ارفع الملفات من جهازك"
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseUploadStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the other upload buttons; تحميل also means download.",
+   "was": "قم بتحميل الملفات من مستنداتك أو غرفك",
+   "s": "ارفع الملفات من مستنداتك أو غرفك"
+  },
+  {
+   "id": "EmptyView:SkillSetUploadStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the other upload buttons; تحميل also means download.",
+   "was": "قم بتحميل ملفات Markdown (.md) من مستنداتك أو غرفك",
+   "s": "ارفع ملفات Markdown (.md) من مستنداتك أو غرفك"
+  },
+  {
+   "id": "Settings:UploadToServer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the other upload buttons; تحميل also means download.",
+   "was": "تحميل إلى الخادم",
+   "s": "رفع إلى الخادم"
+  },
+  {
+   "id": "Settings:WantToCancelUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the identical question in Common; تحميل also means download.",
+   "was": "هل تريد إلغاء التحميل؟",
+   "s": "هل تريد إلغاء الرفع؟"
+  },
+  {
+   "id": "Settings:BackupFileUploading",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is رفع in the upload buttons; تحميل also means download.",
+   "was": "يتم الآن تحميل ملف النسخ الاحتياطي إلى الخادم. انتظر من فضلك.",
+   "s": "يتم الآن رفع ملف النسخ الاحتياطي إلى الخادم. انتظر من فضلك."
+  },
+  {
+   "id": "JavascriptSdk:UploadMode",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring setting 'Upload limits' says الرفع; تحميل also means download.",
+   "was": "وضع التحميل",
+   "s": "وضع الرفع"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSize",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring setting 'Upload limits' says الرفع; تحميل also means download.",
+   "was": "الحد الأقصى للحجم الإجمالي للتحميل",
+   "s": "الحد الأقصى للحجم الإجمالي للرفع"
+  },
+  {
+   "id": "JavascriptSdk:AllowedFileTypes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring setting 'Upload limits' says الرفع; تحميل also means download.",
+   "was": "حدد أنواع الملفات التي يُسمح للمستخدمين بتحميلها.",
+   "s": "حدد أنواع الملفات التي يُسمح للمستخدمين برفعها."
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleUploader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Uploader is a tool for رفع; أداة التحميل reads as a downloader.",
+   "was": "جرّب تضمين أداة التحميل",
+   "s": "جرّب تضمين أداة الرفع"
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Uploader is a tool for رفع; أداة تحميل reads as a downloader.",
+   "was": "تضمين أداة تحميل للسماح للمستخدمين بتحميل الملفات إلى المجلد المحدد.",
+   "s": "قم بتضمين أداة رفع للسماح للمستخدمين برفع الملفات إلى المجلد المحدد."
+  },
+  {
+   "id": "JavascriptSdk:UploaderPresetInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Uploader is a tool for رفع; أداة التحميل reads as a downloader.",
+   "was": "قم بتضمين أداة التحميل حتى يتمكن المستخدمون من تحميل المستندات إلى مساحة عملك دون الحاجة للتسجيل. اختر أنواع الملفات المسموح بها للتحميل.",
+   "s": "قم بتضمين أداة الرفع حتى يتمكن المستخدمون من رفع المستندات إلى مساحة عملك دون الحاجة للتسجيل. اختر أنواع الملفات المسموح برفعها."
+  }
+ ]
+}

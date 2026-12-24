@@ -1,0 +1,656 @@
+{
+ "lang": "vi",
+ "unit": "u05",
+ "at": "2026-12-24T15:00:15.999Z",
+ "hashes": "ab75fb911f8c3274243872e8e6fb0d012d0093455bae32a1a50bd76698cbe2099dc6f2700cddfac0631358980d93b7ccd1f1a4fd2e11d090fcd2ff547c5b2e38fd988b43b22a7cd61258f80b7a8fb40ec346af46d7af0e0d2ff1455ef93bbf90b3a1d2ac08219f51600c53baa23ef3df0de663cce05ed38335324866937ce9c23b582e103cfd7fd44ec5e045e58dda890ac8a516f442462ff92d55d5448424584e6ca700bec65a21317eece5bb4854c62e85f3ae3696f3c33e2689e11edda60d4ea39af4982c1b6d1e2b4f81d4be51ff946d1fb91d09b1b1e90bea7d218f75b2f98cd77855edf43b7ffee07eb989d647ca77b14fc31a9cfb0b081d0cdb1eec833745b060faef370124b9e46fca6e8195ff444082a5e81eb7d071eb57ccece6a2f9dbf61b9448b6acecccbab6e29710dfdba3c8b11691f04d3fecf67651d269b0812c277d0406bb91b5000106496ef206f51528669b6e63547bd5982833dcb81655370480eb9bcb1073a1e38e4b6b43a5064347b00b4489214b3b231570de032cd20c06536aed7d1abfefe8f1f2c747365db843be9651fa3fb15208f7464c9ee074a6ff36158fed62f948c5feecdca5659cc77a0ce448afeb668da46d3984a47004aad4e0f395a44c757ae71e582706852267f4e638e261a0be4691bf61d8ea447f7443e6e2cd48297ff20ba9493f305db148893d29c8ce3b5fed02c64973e13d5b1fbd4920cbf16eef114fb82a88148c2d90228bfed892290aef596adf4da127d83c6c0cea74e5900df76086946036407c08e2399f339bceae21929dbbf5af7d5186c7dca1cdf841a8f6546845b4d80fb857b2abe9b5db71e5bea341209dab2c41092b9ecf6862d1909734d0334e88ebc5f51163e97fb79d9727366dad1049401288b308cd80c6c42d6d9fdbbb18c4710a8ebc0ce8b1dd9de0789097895a8739fc961faf0d387a7907a766a60f1bfbbb71e0a3419148440ba24dcad9632bb1ef4aaa6c7a55e37430ee55934663ae6f40d532afa6c72cf274c77542c2fbc6595277446c395bf6314de9c313062e6a6c19059ee6b4b8ac675f96a793dbf404d0eb5fd755cfe54ee0b9165daf0c4b4ebe244d8f4c65d198bba999fe4366e20e681a79c462ade954c5bf10376f53f3b9e7aac0638889106c7c38f04219dc027ec4ab0f69264c7c760936d78b9619d03ce99edec9c51ab5239adba21b7df1dcb66932f6aaf1a2a5be92eed4d987958a3cb9eab1fa11506c21f0b7c3808709b6288a3c156df8a74de9c88105e157800c9e2229d6f6a86c5f23c82f71174e6c852e3a339556f0b11911552ac1ba93974b114f0722422f9e650d70b93a10faf756ee1a860a05a7bb1a9205241c258f074dc61e6bc359bbd3151b628cc43852cdd3d6ea534d6c821e31a8b536dbb03f7c1aebbbe56a82bff687ce3d781e536d19dd66020915692703b37d56baaeb23818a6ba73a897fb354b7f89702fbbf9c949cf58031e641341a52fa442f99e314e8f6002fe711ae1a740efcf040564c3b3eaceee02392912ed66a67ef2879f6bdad58c2babbe832dc259be23e28af1351584353ec7f423765518e6a8cd8face61569d1f29eaad8eeffd449690e06b1b34d810e9d202d598dd83fc63371328e2ab42ffcb522ff793b836fad1b80ba7abb0b009f58d0b0a95d9271f22ae5ddd7bcbbb7a99b66fcf62d45fac70e661458d009330086e8c04c8749176f2c6140add5fca2d0b6c0a0635fcc8aa506b28102f33ef4d68930649be49d238e1611b34178fb4015fe077c582412f36eb5dea237f98d874b81427c6a69585576edb315a4ad5098d350e2e70e57af732689ead8b3fa29aa7703c96123ba3fa4242fd6c897f46ec6a473f81c536d934bba1de618e3bc930b046babdd3370cfdd38dbeb95c0a22aeb810c22412ab19945c28b94ebd775c1be8f89a945d1ac29be64da6177ffecd2342049de446ea7b38b6866b7943724a760db38be25483e5f636b6ee93371287fd2a0fecc67354979d2618b4ab867f4a099a29b8bf81268cc5a8a05efc86e21bbc5f2e75ac6826bd889decb5981bfd2e623a0fcbcda9fb471995727dceecfbaaa5f01094d26bead2432b859070750723717a27b9d2f946dff2d012aab291ed945e0c855e93ef922765c455204e6cabf844a15d5090e320a583bf2165fabab15cd07b0a896726ba625b491becf8608d160bf5d8fb4957179e8f2971a0d4c30e6fd71172fbae0847f89d32873d51b48db21c9bfdc9e420e2683552599a6f266fb789c69fc8cc04e6172cbc78813bc8d22bd78660094d10c81b2d3a1d374be363e3540b57150c947b16305379c8e41b7a0c57639114ccfc1bf2e88febcead549c43a128cd8e19e61e37bb04701b6ac08549a0a1e7fa8315dfb231d39b4ef80b0226602cde42806066889c819ba8c6413ed71f6d920f280a6f896daf19f8894e056bd1e302f82609c84237c67b0eb913b0c274fd9d8f173417d35bce81f90070df220e40dc1bfed059d503a62fe01db59dd61718c41a600f0d63f9999d92c1388c91ca0983988165aaf8ddd02a0645756bd8423043fc28a45f7ad3a1cfa74bde87cfd4ca6616970aa20d551f45c",
+ "findings": [
+  {
+   "id": "DocsConnect:UserActivitySubtitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'hoạt động riêng biệt' says separate activities, while the metric counts unique users.",
+   "was": "Theo dõi hoạt động riêng biệt của người dùng",
+   "s": "Theo dõi hoạt động của người dùng duy nhất"
+  },
+  {
+   "id": "DocsConnect:ViewerUsage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'sử dụng xem' is an ungrammatical noun phrase; the metric counts viewers used against the limit.",
+   "was": "Mức sử dụng xem",
+   "s": "Mức sử dụng trình xem"
+  },
+  {
+   "id": "Editor:FileLocation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Go to Documents' while the button opens the folder that holds the current file.",
+   "was": "Đi tới Tài liệu",
+   "s": "Mở vị trí tệp"
+  },
+  {
+   "id": "EmptyView:CreateDocumentDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'lớn' attaches to 'văn bản' and reads as processing of large texts instead of vast functionality.",
+   "was": "Tận dụng chức năng xử lý văn bản lớn.",
+   "s": "Tận dụng các chức năng xử lý văn bản phong phú."
+  },
+  {
+   "id": "EmptyView:UploadFromPortalTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Capitalised 'Lưu trữ' is the name of the Archive section, so the button reads as 'Upload from Archive'.",
+   "was": "Tải lên từ Lưu trữ",
+   "s": "Tải lên từ kho lưu trữ"
+  },
+  {
+   "id": "Errors:ErrorEmptyResponse",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says there was no reply, while a response was received but it was empty.",
+   "was": "Không có hồi đáp",
+   "s": "Phản hồi trống"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Without the passive 'được' it reads as the administrators who added something, not those who were added.",
+   "was": "Quản trị viên đã thêm sẽ có thể tạo phòng bằng mẫu này.",
+   "s": "Các quản trị viên được thêm sẽ có thể tạo phòng bằng mẫu này."
+  },
+  {
+   "id": "Files:ArchiveAction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'kho lưu trữ' is the storage elsewhere, so this destructive action reads as emptying the storage; the section is named 'Lưu trữ'.",
+   "was": "Làm trống kho lưu trữ",
+   "s": "Làm trống mục Lưu trữ"
+  },
+  {
+   "id": "Files:CopyLinkPassword",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Word order is reversed: it says 'copy the password link' instead of copying the password of the link.",
+   "was": "Sao chép liên kết mật khẩu",
+   "s": "Sao chép mật khẩu liên kết"
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'trong lưu trữ' lacks a noun head and can be read as 'in the archive'; the storage is 'kho lưu trữ'.",
+   "was": "Tạo một thư mục mới trong lưu trữ",
+   "s": "Tạo một thư mục mới trong kho lưu trữ"
+  },
+  {
+   "id": "Files:DeletingPermanently",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A progress status needs 'Đang' as in the sibling statuses; without it this reads as a command.",
+   "was": "Xóa vĩnh viễn",
+   "s": "Đang xóa vĩnh viễn"
+  },
+  {
+   "id": "Files:Duplicating",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Duplicate action is 'Nhân bản' in Common:Duplicate; 'sao chép' is the separate Copy action.",
+   "was": "Đang sao chép",
+   "s": "Đang nhân bản"
+  },
+  {
+   "id": "Files:ErrorDuplicateItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Duplicate action is 'Nhân bản' in Common:Duplicate; 'sao chép' is the separate Copy action.",
+   "was": "Lỗi khi sao chép <2>{{title}}</2>",
+   "s": "Lỗi khi nhân bản <2>{{title}}</2>"
+  },
+  {
+   "id": "Files:ExportRoomIndexAlreadyInProgressError",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'đã được tiến hành' says the export has already been carried out instead of being in progress.",
+   "was": "Việc xuất chỉ mục phòng đã được tiến hành. Vui lòng chờ cho đến khi quá trình xuất hiện tại hoàn tất để bắt đầu xuất mới.",
+   "s": "Việc xuất chỉ mục phòng đang được tiến hành. Vui lòng chờ cho đến khi quá trình xuất hiện tại hoàn tất rồi mới bắt đầu lần xuất mới."
+  },
+  {
+   "id": "Files:ExportingIndex",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A progress status needs 'Đang'; without it this reads as a command.",
+   "was": "Xuất chỉ mục",
+   "s": "Đang xuất chỉ mục"
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Sau khi ... sẽ' leaves an unfinished subordinate clause; the sentence means 'After that, files will be moved'.",
+   "was": "Sau khi các tệp sẽ được chuyển đến {{sectionName}}.",
+   "s": "Sau đó, các tệp sẽ được chuyển đến {{sectionName}}."
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A stray comma separates the subject from the verb.",
+   "was": "Thư mục {{folderTitle}}, được đổi tên thành {{newFoldedTitle}}",
+   "s": "Thư mục {{folderTitle}} đã được đổi tên thành {{newFoldedTitle}}"
+  },
+  {
+   "id": "Files:MarkAsRevision",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'sửa đổi' alone is the verb 'to modify'; a revision is 'bản sửa đổi'.",
+   "was": "Đánh dấu là sửa đổi",
+   "s": "Đánh dấu là bản sửa đổi"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A progress status needs 'Đang' and 'là'; without them this reads as a command.",
+   "was": "Đánh dấu đã đọc",
+   "s": "Đang đánh dấu là đã đọc"
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A progress status needs 'Đang'; without it this reads as a command.",
+   "was": "Chuyển vào thùng rác",
+   "s": "Đang chuyển vào thùng rác"
+  },
+  {
+   "id": "Files:OpenedViaLink",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'truy cập' is the verb 'to access'; the string names the access level, which is 'quyền truy cập'.",
+   "was": "Đã mở qua liên kết: truy cập <strong>{{access}}</strong>.",
+   "s": "Đã mở qua liên kết: quyền truy cập <strong>\"{{access}}\"</strong>."
+  },
+  {
+   "id": "Files:RoomAccessRedirectNote",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'trong 5 giây' means for or within 5 seconds; a delay is 'sau 5 giây'.",
+   "was": "Bạn sẽ được chuyển đến phần {{sectionName}} tự động trong 5 giây.",
+   "s": "Bạn sẽ được tự động chuyển đến phần {{sectionName}} sau 5 giây."
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The date is the subject, so it says that the date itself will be moved.",
+   "was": "{{date}} sẽ được chuyển đến {{sectionName}}",
+   "s": "Sẽ được chuyển đến {{sectionName}} vào {{date}}"
+  },
+  {
+   "id": "Files:SharePDFFormModalDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'sao chép ở đó' says the copying takes place there; copying into the space is 'sao chép vào đó'.",
+   "was": "Một không gian mới sẽ được tạo và biểu mẫu PDF sẽ được sao chép ở đó. Sau đó, bạn có thể mời những người dùng khác điền vào biểu mẫu trong không gian.",
+   "s": "Một không gian mới sẽ được tạo và biểu mẫu PDF sẽ được sao chép vào đó. Sau đó, bạn có thể mời những người dùng khác điền vào biểu mẫu trong không gian."
+  },
+  {
+   "id": "Files:WaitOperation",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "An operation is 'thao tác' in the other messages; 'hoạt động' means activity.",
+   "was": "Chờ cho hoạt động hiện tại hoàn thành",
+   "s": "Chờ cho thao tác hiện tại hoàn thành"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The date is the subject, so it says that the date itself will be deleted.",
+   "was": "{{date}} sẽ bị xóa vĩnh viễn",
+   "s": "Sẽ bị xóa vĩnh viễn vào {{date}}"
+  },
+  {
+   "id": "FormGallery:ErrorViewHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Thư viện ảnh' is a photo gallery, while this is the template gallery; 'hiện đang tạm thời' is also redundant.",
+   "was": "Thư viện ảnh hiện đang tạm thời không khả dụng",
+   "s": "Thư viện mẫu tạm thời không khả dụng"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Reads as 'the room group is disabled'; the message is about the grouping feature, and turning a feature off is 'tắt'.",
+   "was": "Nhóm phòng bị vô hiệu hóa",
+   "s": "Đã tắt tính năng nhóm phòng"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as 'the room group is turned on'; the message is about the grouping feature.",
+   "was": "Nhóm phòng được bật",
+   "s": "Đã bật tính năng nhóm phòng"
+  },
+  {
+   "id": "GroupingRooms:SpaceGroupingDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Reads as 'the space group is disabled'; the message is about the grouping feature, and turning a feature off is 'tắt'.",
+   "was": "Nhóm không gian bị vô hiệu hóa",
+   "s": "Đã tắt tính năng nhóm không gian"
+  },
+  {
+   "id": "GroupingRooms:SpaceGroupingEnabled",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as 'the space group is turned on'; the message is about the grouping feature.",
+   "was": "Nhóm không gian được bật",
+   "s": "Đã bật tính năng nhóm không gian"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelectedItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order; it must say that the text of the selected items is copied.",
+   "was": "Sao chép các mục đã chọn văn bản",
+   "s": "Sao chép văn bản của các mục đã chọn"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionLeft",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'lựa chọn bên trái' reads as extending the left selection; the direction is 'sang trái'.",
+   "was": "Mở rộng lựa chọn bên trái",
+   "s": "Mở rộng lựa chọn sang trái"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionRight",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'lựa chọn bên phải' reads as extending the right selection; the direction is 'sang phải'.",
+   "was": "Mở rộng lựa chọn bên phải",
+   "s": "Mở rộng lựa chọn sang phải"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysRedoLastUndoneAction",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'undone' is lost, so it says to repeat the last action rather than redo what was undone.",
+   "was": "Thực hiện lại hành động cuối cùng",
+   "s": "Thực hiện lại hành động vừa hoàn tác"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUploadingObjects",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A section heading is rendered as a running progress status; the sibling headings are 'Tạo mục' and 'Chọn mục'.",
+   "was": "Đang tải lên các mục",
+   "s": "Tải lên mục"
+  },
+  {
+   "id": "InfoPanel:Administration",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Quản lý' is the manager role or management; the heading over administrators is 'Quản trị'.",
+   "was": "Quản lý",
+   "s": "Quản trị"
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Complete folder is named 'Hoàn thành' in the interface, not 'Hoàn tất'.",
+   "was": "Đi đến thư mục Hoàn tất",
+   "s": "Đi đến thư mục Hoàn thành"
+  },
+  {
+   "id": "InfoPanel:GoToDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Đến ngày' reads as the end of a range, 'until date', instead of the action of going to a date.",
+   "was": "Đến ngày",
+   "s": "Đi tới ngày"
+  },
+  {
+   "id": "InfoPanel:Resolution",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Nghị quyết' is a resolution adopted by a meeting; the resolution of an image is 'độ phân giải'.",
+   "was": "Nghị quyết",
+   "s": "Độ phân giải"
+  },
+  {
+   "id": "InviteDialog:InviteViaLinkDescriptionAccounts",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'universal link' is left in after 'liên kết', so the word is doubled; the sibling strings say 'liên kết phổ quát'.",
+   "was": "Tạo một liên kết universal link để tự ủy quyền trong không gian làm việc",
+   "s": "Tạo một liên kết phổ quát để tự xác thực trong không gian làm việc"
+  },
+  {
+   "id": "JavascriptSdk:CSPDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Without 'nơi' it says that the service is what the user wants to embed, not the place to embed the workspace.",
+   "was": "Nhập địa chỉ dịch vụ mà bạn muốn nhúng hoặc kết nối không gian làm việc.",
+   "s": "Nhập địa chỉ của dịch vụ nơi bạn muốn nhúng hoặc kết nối không gian làm việc."
+  },
+  {
+   "id": "JavascriptSdk:ElementItself",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The element is 'phần tử' in the neighbouring labels; 'yếu tố' means a factor.",
+   "was": "Bản thân yếu tố",
+   "s": "Chính phần tử đó"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSize",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'total' is lost, so the limit cannot be told apart from the per-file limit.",
+   "was": "Kích thước tải lên tối đa",
+   "s": "Tổng kích thước tải lên tối đa"
+  },
+  {
+   "id": "JavascriptSdk:MultipleFolders",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order; the quantifier goes before the noun as in 'Nhiều tệp'.",
+   "was": "Thư mục nhiều",
+   "s": "Nhiều thư mục"
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Reviewing documents is 'đánh giá' as in Common:Review; 'xem lại' means to view again.",
+   "was": "Nhúng một phòng công cộng để cho phép người dùng xem, chỉnh sửa, nhận xét hoặc xem lại tất cả các tài liệu được lưu trữ ở đó mà không cần đăng ký",
+   "s": "Nhúng một phòng công cộng để cho phép người dùng xem, chỉnh sửa, nhận xét hoặc đánh giá tất cả các tài liệu được lưu trữ ở đó mà không cần đăng ký"
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the user to always use the latest version, while the note says that a package connection always uses it.",
+   "was": "Để kết nối gói, hãy luôn sử dụng phiên bản mới nhất",
+   "s": "Khi kết nối dưới dạng gói, phiên bản mới nhất luôn được sử dụng"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'choose text for the button' while the field holds the text of the Select button.",
+   "was": "Chọn chữ cho Nút",
+   "s": "Văn bản nút Chọn"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Chọn đến' is ungrammatical; the sample button selects items from the workspace.",
+   "was": "Chọn đến không gian làm việc",
+   "s": "Chọn từ không gian làm việc"
+  },
+  {
+   "id": "JavascriptSdk:Subtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Phụ đề' is a film caption; a secondary heading is 'tiêu đề phụ'.",
+   "was": "Phụ đề",
+   "s": "Tiêu đề phụ"
+  },
+  {
+   "id": "JavascriptSdk:SubtitleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Phụ đề' is a film caption; a secondary heading is 'tiêu đề phụ'.",
+   "was": "Phụ đề với nhận xét hoặc mô tả bổ sung cho thư mục hiện tại.",
+   "s": "Tiêu đề phụ với nhận xét hoặc mô tả bổ sung cho thư mục hiện tại."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Follows the wrong English and says that all workspace data is pulled in, while the sync brings user data from the LDAP server.",
+   "was": "Đồng bộ sẽ kéo toàn bộ dữ liệu không gian làm việc của bạn về và luôn cập nhật mỗi khi cài đặt thay đổi - hãy chạy đồng bộ bất cứ khi nào bạn có dữ liệu người dùng mới cần đưa vào.",
+   "s": "Đồng bộ hóa sẽ lấy dữ liệu người dùng từ máy chủ LDAP của bạn và luôn cập nhật dữ liệu đó trong không gian làm việc — hãy chạy đồng bộ hóa bất cứ khi nào bạn có dữ liệu người dùng mới cần đưa vào."
+  },
+  {
+   "id": "Ldap:LdapCertificateConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A certificate is 'chứng chỉ' in all the other LDAP strings, not 'chứng nhận'.",
+   "was": "Xác nhận chứng nhận",
+   "s": "Xác nhận chứng chỉ"
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'enter a special name into the folder'; the field needs the distinguished name (tên phân biệt) of the directory.",
+   "was": "Nhập tên đặc biệt vào thư mục chứa các nhóm bạn muốn thêm.",
+   "s": "Nhập tên phân biệt của thư mục chứa các nhóm bạn muốn thêm."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The section is no longer called 'Tài khoản'; it is 'Liên lạc' in the interface.",
+   "was": "Bật tùy chọn này nếu bạn muốn thêm các nhóm từ máy chủ LDAP vào Tài Khoản không gian làm việc. Xin lưu ý rằng chỉ những người dùng từ các nhóm này mới được thêm vào.",
+   "s": "Bật tùy chọn này nếu bạn muốn thêm các nhóm từ máy chủ LDAP vào phần Liên lạc của không gian làm việc. Xin lưu ý rằng chỉ những người dùng thuộc các nhóm này mới được thêm vào."
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'người dùng Đăng nhập' is meaningless; the field needs the login name of a user with read access.",
+   "was": "Xin hãy chỉ định người dùng Đăng nhập có quyền truy cập đọc máy chủ LDAP.",
+   "s": "Vui lòng chỉ định tên đăng nhập của người dùng có quyền truy cập đọc máy chủ LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Follows the wrong English and describes branding under the LDAP settings item, which misleads the user.",
+   "was": "Sử dụng tùy chọn này để cung cấp trải nghiệm với thương hiệu cho người dùng của bạn. Các cài đặt này sẽ có hiệu lực cho tất cả các không gian làm việc của bạn.",
+   "s": "Kết nối máy chủ LDAP của bạn để nhập người dùng và nhóm, đồng thời cho phép người dùng đăng nhập bằng thông tin đăng nhập LDAP của họ."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Follows the wrong English and describes company information under the LDAP sync item, which misleads the user.",
+   "was": "Nêu rõ thông tin công ty của bạn, thêm liên kết đến tài nguyên bên ngoài và địa chỉ email được hiển thị trong giao diện văn phòng trực tuyến.",
+   "s": "Đồng bộ hóa người dùng và nhóm với máy chủ LDAP của bạn theo cách thủ công hoặc thiết lập đồng bộ hóa tự động."
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUnrecognizedError",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The last word is cut off: 'không xác' must be 'không xác định'.",
+   "was": "Lỗi không xác",
+   "s": "Lỗi không xác định"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedCa",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'chứng chỉ' is missing after 'Cơ quan cấp', so the name of the Certificate Authority is broken.",
+   "was": "Cơ quan cấp đã cấp chứng chỉ này không đáng tin cậy",
+   "s": "Cơ quan cấp chứng chỉ đã cấp chứng chỉ này không đáng tin cậy"
+  },
+  {
+   "id": "Ldap:LdapSyncDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted toggle is labelled 'Tự động đồng bộ hóa', not 'Tự động đồng bộ'.",
+   "was": "Luôn cập nhật dữ liệu của bạn với các thay đổi từ máy chủ LDAP. Bật ‘Tự động đồng bộ’ và đặt lịch để tự động cập nhật.",
+   "s": "Luôn cập nhật dữ liệu của bạn với các thay đổi từ máy chủ LDAP. Bật ‘Tự động đồng bộ hóa’ và đặt lịch để tự động cập nhật."
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'enter the distinguished name into the folder' instead of the distinguished name of the directory.",
+   "was": "Nhập tên phân biệt vào thư mục chứa các người dùng bạn muốn thêm.",
+   "s": "Nhập tên phân biệt của thư mục chứa những người dùng bạn muốn thêm."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Trong 10 giây' means within or for 10 seconds; a delay is 'Sau 10 giây'.",
+   "was": "Trong 10 giây, bạn sẽ được chuyển hướng đến <1>không gian làm việc</1>",
+   "s": "Sau 10 giây, bạn sẽ được chuyển hướng đến <1>không gian làm việc</1>"
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaHeader",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'sắp vượt quá' has no object, so it does not say that a limit is about to be exceeded, as the sibling headers do.",
+   "was": "Số lượng tác nhân, bộ kỹ năng và cơ sở kiến thức sắp vượt quá: {{currentValue}} / {{maxValue}}",
+   "s": "Sắp vượt quá giới hạn số lượng tác nhân, bộ kỹ năng và cơ sở kiến thức: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is 'gói cước' in the sibling banners, not 'gói dịch vụ'.",
+   "was": "<1>Nhấp vào đây</1> để nâng cấp gói dịch vụ của bạn.",
+   "s": "<1>Nhấp vào đây</1> để nâng cấp gói cước của bạn."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is 'gói cước' in the sibling banners, and a file is 'tệp', not 'tập tin'.",
+   "was": "Xóa các tập tin không cần thiết hoặc <1>nhấp vào đây</1> để nâng cấp gói dịch vụ của bạn.",
+   "s": "Xóa các tệp không cần thiết hoặc <1>nhấp vào đây</1> để nâng cấp gói cước của bạn."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the room is about to exceed'; the number and the limit are lost, and the space after the colon is missing.",
+   "was": "Phòng sắp vượt quá:{{currentValue}} / {{maxValue}}",
+   "s": "Sắp vượt quá giới hạn số lượng phòng: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'number of' admins is lost and there is an extra full stop, unlike the sibling headers.",
+   "was": "Sắp vượt quá giới hạn lưu trữ và quản trị viên.",
+   "s": "Sắp vượt quá giới hạn về không gian lưu trữ và số lượng quản trị viên"
+  },
+  {
+   "id": "MainBar:StorageLimitHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the slash is missing.",
+   "was": "Đã đạt đến giới hạn không gian lưu trữ: {{currentValue}}/ {{maxValue}}",
+   "s": "Đã đạt đến giới hạn không gian lưu trữ: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageQuotaHeader",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'sắp vượt quá' has no object, so the limit is not mentioned, and the space after the colon is missing.",
+   "was": "Dung lượng lưu trữ sắp vượt quá:{{currentValue}} / {{maxValue}}",
+   "s": "Sắp vượt quá giới hạn dung lượng lưu trữ: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Spaces after the colon and around the slash are missing, a full stop is added, and the limit is not mentioned.",
+   "was": "Sắp vượt quá số lượng quản trị viên:{{currentValue}}/{{maxValue}}.",
+   "s": "Sắp vượt quá giới hạn số lượng quản trị viên: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is 'gói cước' and User permissions are 'quyền Người dùng' in the sibling banner; 'bình thường' is added and 'further' is lost.",
+   "was": "Khi đạt đến giới hạn, tất cả người dùng sẽ chỉ được thêm là Người dùng bình thường. Để có thể thêm quản trị viên, hãy <1>nhấp vào đây</1> để nâng cấp gói dịch vụ của bạn.",
+   "s": "Khi đạt đến giới hạn, tất cả người dùng sẽ chỉ được thêm với quyền Người dùng. Để có thể thêm quản trị viên khác, hãy <1>nhấp vào đây</1> để nâng cấp gói cước của bạn."
+  },
+  {
+   "id": "MainBar:UserTariffLimitHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the slash is missing.",
+   "was": "Đã đạt đến giới hạn số lượng quản trị viên: {{currentValue}}/ {{maxValue}}",
+   "s": "Đã đạt đến giới hạn số lượng quản trị viên: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is 'gói cước' and User permissions are 'quyền Người dùng' in the sibling banner; 'bình thường' is added and 'further' is lost.",
+   "was": "Tất cả người dùng sẽ chỉ được thêm là Người dùng bình thường. Để có thể thêm quản trị viên, hãy <1>nhấp vào đây</1> để nâng cấp gói dịch vụ của bạn.",
+   "s": "Tất cả người dùng sẽ chỉ được thêm với quyền Người dùng. Để có thể thêm quản trị viên khác, hãy <1>nhấp vào đây</1> để nâng cấp gói cước của bạn."
+  },
+  {
+   "id": "Management:ChangeDomainDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'định lại cấu hình' is broken word order; reconfigure is 'cấu hình lại'.",
+   "was": "Việc thay đổi tên miền có thể gây ra một số lỗi hệ thống. Sau khi thay đổi tên miền, bạn sẽ cần định lại cấu hình các cài đặt sau: thư, tài khoản, tham số jabber.",
+   "s": "Việc thay đổi tên miền có thể khiến một số hệ thống gặp lỗi. Sau khi thay đổi tên miền, bạn sẽ cần cấu hình lại các cài đặt sau: thư, tài khoản, tham số Jabber."
+  },
+  {
+   "id": "Management:DecryptStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bộ nhớ' suggests memory, and the paired button EncryptStorage says 'lưu trữ'; the storage is 'kho lưu trữ'.",
+   "was": "Giải mã bộ nhớ",
+   "s": "Giải mã kho lưu trữ"
+  },
+  {
+   "id": "Management:EncryptDataDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'bộ nhớ' suggests memory; the storage is 'kho lưu trữ'.",
+   "was": "{{organizationName}} sử dụng mã hóa AES-256 để bảo vệ dữ liệu ở trạng thái nghỉ trong bộ nhớ.",
+   "s": "{{organizationName}} sử dụng mã hóa AES-256 để bảo vệ dữ liệu ở trạng thái nghỉ trong kho lưu trữ."
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'bộ nhớ' suggests memory; the storage is 'kho lưu trữ', and 'nó' has no clear referent.",
+   "was": "Việc mã hóa bộ nhớ có thể mất thời gian. Các không gian làm việc sẽ không khả dụng trong quá trình này. Hãy đảm bảo rằng bạn có đủ dung lượng lưu trữ và dữ liệu của bạn đã được sao lưu. Đừng quên tắt sao lưu tự động và dừng tất cả các sao lưu đang thực hiện. Nếu không, nó sẽ được thực hiện tự động.",
+   "s": "Việc mã hóa kho lưu trữ có thể mất thời gian. Các không gian làm việc sẽ không khả dụng trong quá trình này. Hãy đảm bảo rằng bạn có đủ dung lượng lưu trữ và dữ liệu của bạn đã được sao lưu. Đừng quên tắt sao lưu tự động và dừng tất cả các bản sao lưu đang chạy. Nếu không, việc này sẽ được thực hiện tự động."
+  },
+  {
+   "id": "Management:EncryptStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Mã hóa lưu trữ' lacks a noun and can be read as archive encryption; the storage is 'kho lưu trữ'.",
+   "was": "Mã hóa lưu trữ",
+   "s": "Mã hóa kho lưu trữ"
+  },
+  {
+   "id": "Management:MoreDetails",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a stray space inside the link tag.",
+   "was": "Để biết thêm chi tiết về cách dừng các dịch vụ, xin vui lòng tham khảo <1>{{link}} </1> của chúng tôi.",
+   "s": "Để biết thêm chi tiết về cách dừng các dịch vụ, xin vui lòng tham khảo <1>{{link}}</1> của chúng tôi."
+  },
+  {
+   "id": "Management:StorageEncrypted",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Bộ nhớ' suggests memory; the storage is 'kho lưu trữ'.",
+   "was": "Bộ nhớ đã được mã hóa",
+   "s": "Kho lưu trữ đã được mã hóa"
+  }
+ ]
+}

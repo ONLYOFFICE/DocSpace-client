@@ -1,0 +1,2064 @@
+{
+ "lang": "nl",
+ "unit": "terms",
+ "at": "2026-12-24T14:42:15.003Z",
+ "terms": {
+  "room": "kamer",
+  "folder": "map",
+  "file": "bestand",
+  "form": "formulier",
+  "PDF form": "PDF-formulier",
+  "form space": "formulierruimte",
+  "template": "sjabloon",
+  "workspace": "werkruimte",
+  "member": "lid",
+  "guest": "gast",
+  "user": "gebruiker",
+  "group": "groep",
+  "owner": "eigenaar",
+  "Full admin": "superbeheerder",
+  "room admin": "kamerbeheerder",
+  "room manager": "kamermanager",
+  "agent manager": "agentmanager",
+  "viewer (role)": "lezer",
+  "editor": "editor",
+  "form filler": "formuliervuller",
+  "content creator": "contentmaker",
+  "AI agent": "AI-agent",
+  "AI agents & tools": "AI-agenten en -tools",
+  "quota": "quota",
+  "storage": "opslag",
+  "backup": "back-up",
+  "restore": "herstellen",
+  "plugin": "plug-in",
+  "add-on": "add-on",
+  "subscription": "abonnement",
+  "plan": "plan / tariefplan",
+  "wallet": "portemonnee",
+  "top up": "opwaarderen",
+  "credits": "credits",
+  "payer": "betaler",
+  "billing": "facturering",
+  "grace period": "respijtperiode",
+  "invoice": "factuur",
+  "link": "link",
+  "share": "delen",
+  "embed": "insluiten",
+  "archive": "archief",
+  "trash": "prullenbak",
+  "tag": "tag",
+  "notification": "melding",
+  "API key": "API-sleutel",
+  "secret key": "secret key",
+  "third-party services": "diensten van derden",
+  "Developer Tools": "Developer Tools",
+  "sign in": "aanmelden",
+  "log out": "uitloggen",
+  "encryption key": "versleutelingssleutel",
+  "passphrase": "wachtzin",
+  "knowledge base": "kennisbank",
+  "skill": "vaardigheid",
+  "app": "app",
+  "lock": "vergrendelen",
+  "disable": "uitschakelen",
+  "delete": "verwijderen",
+  "submission": "inzending",
+  "response (form)": "antwoord",
+  "report": "rapport",
+  "virtual data room": "virtuele datakamer"
+ },
+ "findings": [
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer' everywhere; 'ruimte' is the term for a form space.",
+   "was": "Een veelzijdige chat aangedreven door uw gekozen tekstmodel. Gebruik het om alledaagse taken op te lossen en samen te werken aan tekstdocumenten, spreadsheets en presentaties. Alle bestanden die aan de ruimte worden toegevoegd, worden automatisch gebruikt als context tijdens uw gesprekken met de chat.",
+   "s": "Een veelzijdige chat aangedreven door uw gekozen tekstmodel. Gebruik het om alledaagse taken op te lossen en samen te werken aan tekstdocumenten, spreadsheets en presentaties. Alle bestanden die aan de kamer worden toegevoegd, worden automatisch gebruikt als context tijdens uw gesprekken met de chat."
+  },
+  {
+   "id": "Common:ChangeRoomOwner",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Wijzig de eigenaar van de ruimte",
+   "s": "Wijzig de eigenaar van de kamer"
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Wijzigingen aan deze tag zullen alle ruimtes beïnvloeden waar deze wordt gebruikt.",
+   "s": "Wijzigingen aan deze tag zullen alle kamers beïnvloeden waar deze wordt gebruikt."
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoMembers",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Voeg bestaande leden toe aan de ruimte.",
+   "s": "Voeg bestaande leden toe aan de kamer."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Maak een universele link voor zelfautorisatie in de ruimte als gast.",
+   "s": "Maak een universele link voor zelfautorisatie in de kamer als gast."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Maak een universele link voor leden voor zelfautorisatie in de ruimte.",
+   "s": "Maak een universele link voor leden voor zelfautorisatie in de kamer."
+  },
+  {
+   "id": "Common:LicenseExpiredRestriction",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Rooms are 'kamers', not 'ruimtes' (spaces).",
+   "was": "Kan geen nieuwe gebruikers toevoegen en nieuwe ruimtes aanmaken. Licentie is verlopen.",
+   "s": "Kan geen nieuwe gebruikers toevoegen en nieuwe kamers aanmaken. Licentie is verlopen."
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Rooms are 'kamers', and the grace period is 'respijtperiode' elsewhere, not 'overgangsperiode' (transition period).",
+   "was": "De overgangsperiode is actief <1>van {{fromDate}} tot {{byDate}}</1> (resterende dagen: <2>{{delayDaysCount}}</2>). Gedurende deze tijd kunnen beheerders geen nieuwe ruimtes aanmaken of nieuwe gebruikers toevoegen. Zodra de overgangsperiode eindigt, wordt de werkruimte onbeschikbaar totdat een nieuwe licentie is geactiveerd.",
+   "s": "De respijtperiode is actief <1>van {{fromDate}} tot {{byDate}}</1> (resterende dagen: <2>{{delayDaysCount}}</2>). Gedurende deze tijd kunnen beheerders geen nieuwe kamers aanmaken of nieuwe gebruikers toevoegen. Zodra de respijtperiode eindigt, wordt de werkruimte onbeschikbaar totdat een nieuwe licentie is geactiveerd."
+  },
+  {
+   "id": "Common:LicenseGracePeriodInfo",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Rooms are 'kamers', not 'ruimtes' (spaces).",
+   "was": "Gedurende deze tijd kunnen beheerders geen nieuwe ruimtes aanmaken of nieuwe gebruikers toevoegen. Nadat de respijtperiode is afgelopen, zal de werkruimte onbeschikbaar zijn totdat een nieuwe licentie is geactiveerd.",
+   "s": "Gedurende deze tijd kunnen beheerders geen nieuwe kamers aanmaken of nieuwe gebruikers toevoegen. Nadat de respijtperiode is afgelopen, zal de werkruimte onbeschikbaar zijn totdat een nieuwe licentie is geactiveerd."
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Grace period is 'respijtperiode' elsewhere, not 'overgangsperiode' (transition period).",
+   "was": "Licentie is verlopen. De overgangsperiode begon op <1>{{date}}</1>",
+   "s": "Licentie is verlopen. De respijtperiode begon op <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:GracePeriodActivatedDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Wachtperiode' means waiting period; the grace period is 'respijtperiode'.",
+   "was": "Tijdens de wachtperiode kunnen beheerders geen nieuwe gebruikers toevoegen en geen nieuwe kamers, versleutelde kamers of AI-agenten aanmaken. Na de vervaldatum van de wachtperiode wordt de werkruimte onbeschikbaar totdat de betaling is verricht.",
+   "s": "Tijdens de respijtperiode kunnen beheerders geen nieuwe gebruikers toevoegen en geen nieuwe kamers, versleutelde kamers of AI-agenten aanmaken. Na de vervaldatum van de respijtperiode wordt de werkruimte onbeschikbaar totdat de betaling is verricht."
+  },
+  {
+   "id": "Common:GracePeriodActivatedInfo",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Wachtperiode' means waiting period; the grace period is 'respijtperiode'.",
+   "was": "De wachtperiode is van kracht <1>van {{fromDate}} tot {{byDate}}</1> (resterende dagen: {{delayDaysCount}}).",
+   "s": "De respijtperiode is van kracht <1>van {{fromDate}} tot {{byDate}}</1> (resterende dagen: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'grace' left in; the term is 'respijtperiode'.",
+   "was": "De grace-periode is actief <1>vanaf {{fromDate}} tot {{byDate}}</1> (resterende dagen: {{delayDaysCount}}).",
+   "s": "De respijtperiode is actief <1>van {{fromDate}} tot {{byDate}}</1> (resterende dagen: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFile",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte', and 'wachtwoordbeveiligde' is one word.",
+   "was": "Bestand <1>{{fileName}}</1> bevindt zich in de wachtwoord beveiligde ruimte. Voer alstublieft een wachtwoord in voor de ruimte.",
+   "s": "Bestand <1>{{fileName}}</1> bevindt zich in de wachtwoordbeveiligde kamer. Voer alstublieft een wachtwoord in voor de kamer."
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFolder",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Map <1>{{folderName}}</1> bevindt zich in de wachtwoordbeveiligde ruimte. Voer alstublieft een wachtwoord in voor de ruimte.",
+   "s": "Map <1>{{folderName}}</1> bevindt zich in de wachtwoordbeveiligde kamer. Voer alstublieft een wachtwoord in voor de kamer."
+  },
+  {
+   "id": "Common:PlanLimits",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Rooms are 'kamers', not 'ruimtes' (spaces).",
+   "was": "{{admins}} beheerders | {{rooms}} ruimtes | {{storage}}",
+   "s": "{{admins}} beheerders | {{rooms}} kamers | {{storage}}"
+  },
+  {
+   "id": "Common:RoleContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte', and the role is one word: 'contentmaker'.",
+   "was": "Content makers kunnen bestanden in de ruimte aanmaken en bewerken, maar kunnen geen gebruikers beheren of instellingen openen.",
+   "s": "Contentmakers kunnen bestanden in de kamer aanmaken en bewerken, maar kunnen geen gebruikers beheren of instellingen openen."
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Teruggevonden' means found again, not restored, and room is 'kamer'.",
+   "was": "Ruimte teruggevonden uit {{sectionName}}",
+   "s": "Kamer hersteld uit {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Export van ruimte-index opgeslagen in {{sectionName}}",
+   "s": "Export van de kamerindex opgeslagen in {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte'; here 'ruimte' reads as disk space.",
+   "was": "De quota-limiet voor de ruimte wordt bijna bereikt.",
+   "s": "De quotalimiet voor de kamer wordt bijna bereikt."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte'; here 'ruimte' reads as disk space.",
+   "was": "De quota voor de ruimte is bereikt.",
+   "s": "De quotalimiet voor de kamer is bereikt."
+  },
+  {
+   "id": "Common:RoomSpaceQuotaExceeded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Three separate nouns do not form a Dutch phrase; the sibling strings say 'Ruimtequota van de ...'.",
+   "was": "Kamer ruimte quota overschreden ({{size}}).",
+   "s": "Ruimtequota van de kamer overschreden ({{size}})."
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Opslaglimiet van de ruimte overschreden (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Opslaglimiet van de kamer overschreden (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte', and backup is spelled 'back-up'.",
+   "was": "Backup-ruimte",
+   "s": "Back-up van kamer"
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte', and the compound is one word.",
+   "was": "<bold>{{roomName}}</bold> ruimte tags",
+   "s": "<bold>{{roomName}}</bold> kamertags"
+  },
+  {
+   "id": "Common:RoomToArchiveMove",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "English 'Room' left untranslated.",
+   "was": "Room verplaatst naar {{sectionName}}",
+   "s": "Kamer verplaatst naar {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomManagerDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room administration is 'kamerbeheer'; the string mixes 'ruimte' and 'kamer'.",
+   "was": "Ruimtebeheer en archivering, uitnodiging en beheer van gebruikers. Er kunnen meerdere beheerders aan de kamer worden toegewezen.",
+   "s": "Kamerbeheer en archivering, uitnodiging en beheer van gebruikers. Er kunnen meerdere beheerders aan de kamer worden toegewezen."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionCustomRoom",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The same room is called 'ruimte' and 'kamer' in one text.",
+   "was": "Links naar alle bestanden in de ruimte worden verwijderd. Eerdere links naar bestanden in de kamer en ingesloten documenten zullen niet meer beschikbaar zijn.",
+   "s": "Links naar alle bestanden in de kamer worden verwijderd. Eerdere links naar bestanden in de kamer en ingesloten documenten zullen niet meer beschikbaar zijn."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The same room is called 'ruimte' and 'kamer' in one text.",
+   "was": "Links naar alle bestanden in de ruimte worden verwijderd. Eerdere links naar bestanden in de kamer en ingesloten documenten zullen niet meer beschikbaar zijn.",
+   "s": "Links naar alle bestanden in de kamer worden verwijderd. Eerdere links naar bestanden in de kamer en ingesloten documenten zullen niet meer beschikbaar zijn."
+  },
+  {
+   "id": "Common:SelectorInfoBarOfVDRDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Virtual Data Room is 'virtuele datakamer' and room is 'kamer'; here both are 'ruimte'.",
+   "was": "Deel uw formulier via een Virtuele Dataruimte. Wijs deelnemers aan de ruimte rollen toe, zodat ze het formulier dienovereenkomstig kunnen invullen. Selecteer een bestaande ruimte of maak er een nieuwe aan.",
+   "s": "Deel uw formulier via een Virtuele datakamer. Wijs deelnemers aan de kamer rollen toe, zodat ze het formulier dienovereenkomstig kunnen invullen. Selecteer een bestaande kamer of maak er een nieuwe aan."
+  },
+  {
+   "id": "Common:VirtualDataRoom",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'datakamer' is one word in Dutch.",
+   "was": "Virtuele Data Kamer",
+   "s": "Virtuele datakamer"
+  },
+  {
+   "id": "Common:CreateVirtualDataRoom",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'datakamer' is one word in Dutch.",
+   "was": "Creëer een virtuele data kamer",
+   "s": "Creëer een virtuele datakamer"
+  },
+  {
+   "id": "Common:RecipientBasedFillingDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'datakamer' is one word in Dutch.",
+   "was": "Vul het originele formulier samen met andere ontvangers in een virtuele data kamer (VDR) in.",
+   "s": "Vul het originele formulier samen met andere ontvangers in een virtuele datakamer (VDR) in."
+  },
+  {
+   "id": "Common:SelectorVDREmptyScreenDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'datakamer' is one word in Dutch.",
+   "was": "Maak een Virtuele Data Kamer om uw formulier te delen en rollen toe te wijzen aan de deelnemers in de kamer voor het invullen ervan.",
+   "s": "Maak een Virtuele datakamer om uw formulier te delen en rollen toe te wijzen aan de deelnemers in de kamer voor het invullen ervan."
+  },
+  {
+   "id": "EmptyView:VirtualDataRoomEmptyTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'datakamer' is one word in Dutch.",
+   "was": "Welkom bij de Virtuele Data Kamer",
+   "s": "Welkom bij de Virtuele datakamer"
+  },
+  {
+   "id": "Common:ThirdPartyStorageDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Gebruik diensten van derden als gegevensopslag voor deze ruimte. U kunt een nieuwe map aanmaken of een bestaande map selecteren in de aangesloten opslag.",
+   "s": "Gebruik diensten van derden als gegevensopslag voor deze kamer. U kunt een nieuwe map aanmaken of een bestaande map selecteren in de aangesloten opslag."
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The room is called 'ruimte' and 'kamer' in one text, and shared links are 'gedeelde', not 'externe'.",
+   "was": "Alle externe links in deze ruimte worden actief en het materiaal is beschikbaar voor iedereen die de link gebruikt. Wilt u de kamer herstellen?",
+   "s": "Alle gedeelde links in deze kamer worden actief en de inhoud is beschikbaar voor iedereen met de link. Wilt u de kamer herstellen?"
+  },
+  {
+   "id": "Common:ArchiveEmptyScreen",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Rooms are called 'ruimtes' and then 'kamers' in one text.",
+   "was": "U kunt ruimtes die u niet gebruikt archiveren en op elk moment in de werkruimte herstellen of definitief verwijderen. Deze kamers worden hier weergegeven.",
+   "s": "U kunt kamers die u niet gebruikt archiveren en op elk moment in de werkruimte herstellen of definitief verwijderen. Deze kamers worden hier weergegeven."
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocumentsDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Bescherm alle documenten in deze ruimte met watermerken.\nAls een document al een watermerk bevat, wordt deze niet vervangen.\nWanneer deze instelling is ingeschakeld, kunnen documenten alleen als PDF's worden gedownload om ervoor te zorgen dat het watermerk intact blijft.",
+   "s": "Bescherm alle documenten in deze kamer met watermerken.\nAls een document al een watermerk bevat, wordt dit niet vervangen.\nWanneer deze instelling is ingeschakeld, kunnen documenten alleen als PDF's worden gedownload om ervoor te zorgen dat het watermerk intact blijft."
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetimeDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte', and 'bestands levensduur' is not a Dutch compound.",
+   "was": "Stel bestands levensduur in om de bestanden in deze ruimte automatisch na een bepaalde periode te verwijderen. De levensduur begint op de datum van het uploaden/aanmaken van het bestand.",
+   "s": "Stel de levensduur van bestanden in om de bestanden in deze kamer automatisch na een bepaalde periode te verwijderen. De levensduur begint op de datum van het uploaden/aanmaken van het bestand."
+  },
+  {
+   "id": "Files:LifetimeDialogDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Het aftellen van de levensduur begint vanaf de aanmaakdatum van het bestand. Sommige bestanden in deze ruimte overschrijden de voorgestelde levensduur en zullen worden verwijderd zodra u de instelling inschakelt.",
+   "s": "Het aftellen van de levensduur begint vanaf de aanmaakdatum van het bestand. Sommige bestanden in deze kamer overschrijden de voorgestelde levensduur en zullen worden verwijderd zodra u de instelling inschakelt."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Rooms are 'kamers', not 'ruimtes', and 'bestemminggebruiker' is misspelled.",
+   "was": "{{warningMessageMyDocuments}} Alle gedeelde bestanden en ruimtes die door deze contactpersoon zijn gemaakt, worden automatisch toegewezen aan een beheerder die de verwijdering uitvoert: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Wijs gegevens handmatig toe om een andere bestemminggebruiker voor toewijzing te kiezen.",
+   "s": "{{warningMessageMyDocuments}} Alle gedeelde bestanden en kamers die door deze contactpersoon zijn gemaakt, worden automatisch toegewezen aan een beheerder die de verwijdering uitvoert: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Wijs gegevens handmatig toe om een andere gebruiker voor de toewijzing te kiezen."
+  },
+  {
+   "id": "DeleteProfileEverDialog:PersonalDataDeletionInfo",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Rooms are 'kamers', not 'ruimtes' (spaces).",
+   "was": "Persoonsgegevens, alle persoonlijke bestanden en mappen in de secties {{sectionNameFirst}} en {{sectionNameSecond}}* van geselecteerde gebruikers worden permanent verwijderd. Bestanden en mappen van geselecteerde gebruikers in gemeenschappelijke secties* zoals ruimtes blijven behouden in de werkruimte.",
+   "s": "Persoonsgegevens, alle persoonlijke bestanden en mappen in de secties {{sectionNameFirst}} en {{sectionNameSecond}}* van de geselecteerde gebruikers worden permanent verwijderd. Bestanden en mappen van de geselecteerde gebruikers in gemeenschappelijke secties* zoals kamers blijven behouden in de werkruimte."
+  },
+  {
+   "id": "GroupingRooms:RoomAddedToGroup",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "De geselecteerde ruimte is toegevoegd aan <1>{{groupName}}</1>.",
+   "s": "De geselecteerde kamer is toegevoegd aan <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomRemovedFromGroup",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "De geselecteerde ruimte is verwijderd uit <1>{{groupName}}</1>.",
+   "s": "De geselecteerde kamer is verwijderd uit <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomGrouping",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Kammer' is a typo for 'kamer'.",
+   "was": "Kammergroepering",
+   "s": "Kamergroepering"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Kammer' is a typo for 'kamer'.",
+   "was": "Kammergroepering is uitgeschakeld",
+   "s": "Kamergroepering is uitgeschakeld"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Kammer' is a typo for 'kamer'.",
+   "was": "Kammergroepering is ingeschakeld",
+   "s": "Kamergroepering is ingeschakeld"
+  },
+  {
+   "id": "CompletedForm:FormVDRNextRecepientDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is 'kamer', not 'ruimte' (space).",
+   "was": "Er is al een melding naar de gebruiker gestuurd die als eerste ontvanger is toegewezen, om hen te vragen het formulier in te vullen. U kunt naar de ruimte navigeren of de link om het formulier in te vullen delen met de deelnemers.",
+   "s": "Er is al een melding naar de gebruiker gestuurd die als eerste ontvanger is toegewezen, om hen te vragen het formulier in te vullen. U kunt naar de kamer navigeren of de link om het formulier in te vullen delen met de deelnemers."
+  },
+  {
+   "id": "Files:LeaveRoomFormFillingWarning",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The room admin role is 'kamerbeheerder', not 'ruimtebeheerder'.",
+   "was": "U bent momenteel toegewezen aan het voltooien van formulieren in deze ruimte. Vertrek zal deze formulieren bij uw stap laten stilstaan. U kunt alleen opnieuw deelnemen via een nieuwe uitnodiging van een ruimtebeheerder.",
+   "s": "U bent momenteel toegewezen aan het voltooien van formulieren in deze ruimte. Vertrek zal deze formulieren bij uw stap laten stilstaan. U kunt alleen opnieuw deelnemen via een nieuwe uitnodiging van een kamerbeheerder."
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'forms', 'Form Admins' and 'Form Managers' are left in English.",
+   "was": "Beheer wie toegang heeft tot deze forms-ruimte. Voeg Form Admins en Form Managers toe om de rechten te beheren.",
+   "s": "Beheer wie toegang heeft tot deze formulierruimte. Voeg formulierbeheerders en formuliermanagers toe om de rechten te beheren."
+  },
+  {
+   "id": "Common:FormAdmins",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'Form' left in and the compound is split.",
+   "was": "Form beheerders",
+   "s": "Formulierbeheerders"
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Left in English while other roles are translated.",
+   "was": "Form managers",
+   "s": "Formuliermanagers"
+  },
+  {
+   "id": "Common:FormEditor",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "English 'Form' left in; form is 'formulier'.",
+   "was": "Form Editor",
+   "s": "Formuliereditor"
+  },
+  {
+   "id": "Common:FormDataCollection",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'Form data' left in and the compound is split.",
+   "was": "Form data verzameling",
+   "s": "Verzameling van formuliergegevens"
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The role is one word, 'kamerbeheerder', and is spelled two ways in one text.",
+   "was": "Kamer beheerders kunnen kamers aanmaken en beheren, nieuwe gebruikers uitnodigen en rollen van kamerbeheerder of onder hun niveau toewijzen. Kamer beheerders kunnen formulieren uploaden naar de ruimte en hebben volledige toegang tot de Voltooid en In behandeling mappen.",
+   "s": "Kamerbeheerders kunnen kamers aanmaken en beheren, nieuwe gebruikers uitnodigen en de rol van kamerbeheerder of lager toewijzen. Kamerbeheerders kunnen formulieren uploaden naar de ruimte en hebben volledige toegang tot de mappen Voltooid en In behandeling."
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'Users' left in; the role is 'gebruikers'.",
+   "was": "Users kunnen formulieren uploaden naar de ruimte en hebben volledige toegang tot de Voltooid en In behandeling mappen.",
+   "s": "Gebruikers kunnen formulieren uploaden naar de ruimte en hebben volledige toegang tot de mappen Voltooid en In behandeling."
+  },
+  {
+   "id": "Common:RoomAdmin",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The role is written as one word, 'kamerbeheerder', in every other string.",
+   "was": "Kamer beheerder",
+   "s": "Kamerbeheerder"
+  },
+  {
+   "id": "Common:RoomManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room manager (a role in a room) and Room admin (a user type) both read 'kamerbeheerder'; 'agentmanager' already shows the form for manager.",
+   "was": "Kamerbeheerder",
+   "s": "Kamermanager"
+  },
+  {
+   "id": "Common:RoleRoomManagerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room manager must differ from Room admin, which is 'kamerbeheerder'.",
+   "was": "Kamerbeheerders kunnen de toegewezen kamers beheren, nieuwe gebruikers uitnodigen en rollen onder hun niveau toewijzen.",
+   "s": "Kamermanagers kunnen de toegewezen kamers beheren, nieuwe gebruikers uitnodigen en rollen onder hun niveau toewijzen."
+  },
+  {
+   "id": "Common:UserMaxAvailableRoleWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room manager and Room admin are both 'kamerbeheerder', so the text says only room admins can be room admins.",
+   "was": "Gasten en gebruikers kunnen niet worden toegewezen als Kamerbeheerder. Alleen kamer- en superbeheerders zijn geschikt voor de opgegeven rol.",
+   "s": "Gasten en gebruikers kunnen niet worden toegewezen als Kamermanager. Alleen kamer- en superbeheerders zijn geschikt voor de opgegeven rol."
+  },
+  {
+   "id": "Common:PrivateLinkAddressUnavailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room manager must differ from Room admin, which is 'kamerbeheerder'.",
+   "was": "Het linkadres kan niet worden geopend met uw huidige versleutelingssleutel. Vraag een andere kamerbeheerder om de link te kopiëren of maak een nieuwe.",
+   "s": "Het linkadres kan niet worden geopend met uw huidige versleutelingssleutel. Vraag een andere kamermanager om de link te kopiëren of maak een nieuwe."
+  },
+  {
+   "id": "Settings:PrivateRoomLinksDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room manager must differ from Room admin, which is 'kamerbeheerder'.",
+   "was": "Sta kamereigenaren en kamerbeheerders toe om externe links te maken naar versleutelde kamers en naar de bestanden en mappen daarin. Als deze instelling is uitgeschakeld, werken bestaande links niet totdat ze weer wordt ingeschakeld.",
+   "s": "Sta kamereigenaren en kamermanagers toe om externe links te maken naar versleutelde kamers en naar de bestanden en mappen daarin. Als deze instelling is uitgeschakeld, werken bestaande links niet totdat ze weer wordt ingeschakeld."
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "style",
+   "sev": "major",
+   "d": "Informal 'je' in a formal interface and English 'agent admin' left in.",
+   "was": "Wil je deze agent echt verlaten? Je kunt er via een nieuwe uitnodiging door een agent admin weer bij aansluiten.",
+   "s": "Wilt u deze agent echt verlaten? U kunt er via een nieuwe uitnodiging van een agentbeheerder weer aan deelnemen."
+  },
+  {
+   "id": "Common:UserEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Admins are 'beheerders' everywhere else.",
+   "was": "Bestanden en mappen die door admins zijn geüpload zullen hier verschijnen.",
+   "s": "Bestanden en mappen die door beheerders zijn geüpload, zullen hier verschijnen."
+  },
+  {
+   "id": "Notifications:AdminSetupRequired",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Admin setup' is left in English.",
+   "was": "Admin setup vereist",
+   "s": "Configuratie door beheerder vereist"
+  },
+  {
+   "id": "Common:ContentCreator",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in the agent role description.",
+   "was": "Content maker",
+   "s": "Contentmaker"
+  },
+  {
+   "id": "Common:GuestAgentMaxAvailableRoleWarning",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The role name is one word: 'contentmaker'.",
+   "was": "Gasten kunnen niet worden toegewezen als Content maker.\nAlleen kamerbeheerders, superbeheerders en gebruikers komen in aanmerking voor deze rol.",
+   "s": "Gasten kunnen niet worden toegewezen als Contentmaker.\nAlleen kamerbeheerders, superbeheerders en gebruikers komen in aanmerking voor deze rol."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Viewer role is called 'Lezer' in the interface, not 'Kijker'.",
+   "was": "Kijkers kunnen alleen bestanden in de resultatenopslag bekijken met outputs die door anderen zijn gegenereerd.\nZe hebben geen toegang tot de chat of de kennisbank.",
+   "s": "Lezers kunnen alleen bestanden in de resultatenopslag bekijken met outputs die door anderen zijn gegenereerd.\nZe hebben geen toegang tot de chat of de kennisbank."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Result storage' is left in English; the sibling role descriptions say 'resultatenopslag'.",
+   "was": "Agentmanagers kunnen de toegewezen AI-agent beheren, nieuwe gebruikers uitnodigen en rollen toewijzen onder hun niveau.\nZe kunnen de chat gebruiken, kennisbestanden uploaden, met Result storage werken en chatinstellingen beheren.",
+   "s": "Agentmanagers kunnen de toegewezen AI-agent beheren, nieuwe gebruikers uitnodigen en rollen toewijzen onder hun niveau.\nZe kunnen de chat gebruiken, kennisbestanden uploaden, met de resultatenopslag werken en chatinstellingen beheren."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Form filler role is called 'Formuliervuller' everywhere else.",
+   "was": "Bewerken zal inzendingen pauzeren en het formulier verbergen voor Formulierinvullers.",
+   "s": "Bewerken zal inzendingen pauzeren en het formulier verbergen voor Formuliervullers."
+  },
+  {
+   "id": "Common:RoleReviewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reviewing is 'beoordelen' in all other role descriptions; 'herzien' means revise.",
+   "was": "Bewerkingen met bestaande bestanden: bekijken, herzien, opmerkingen plaatsen.",
+   "s": "Bewerkingen met bestaande bestanden: bekijken, beoordelen, opmerkingen plaatsen."
+  },
+  {
+   "id": "Common:FormFilingRoomInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Members are 'leden', as in the sibling form space description.",
+   "was": "Maak, bewerk of upload PDF-formulieren in de ruimte. Nodig deelnemers en gasten uit om formulieren in te vullen. Bekijk de ingevulde kopieën en analyseer de gegevens die automatisch in een spreadsheet worden verzameld.",
+   "s": "Maak, bewerk of upload PDF-formulieren in de ruimte. Nodig leden en gasten uit om formulieren in te vullen. Bekijk de ingevulde kopieën en analyseer de gegevens die automatisch in een spreadsheet worden verzameld."
+  },
+  {
+   "id": "Common:RoomOwner",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in 'kamereigenaren' elsewhere.",
+   "was": "Kamer eigenaar",
+   "s": "Kamereigenaar"
+  },
+  {
+   "id": "Common:RoomChangeOwner",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'kamereigenaar' is one word.",
+   "was": "Kamer eigenaar gewijzigd.",
+   "s": "Kamereigenaar gewijzigd."
+  },
+  {
+   "id": "Common:AgentOwner",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in 'agentmanager'.",
+   "was": "Agent eigenaar",
+   "s": "Agenteigenaar"
+  },
+  {
+   "id": "Files:TemplateOwner",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Sjabloon eigenaar",
+   "s": "Sjablooneigenaar"
+  },
+  {
+   "id": "CompletedForm:FormOwner",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Formulier eigenaar",
+   "s": "Formuliereigenaar"
+  },
+  {
+   "id": "Common:RoomName",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Kamer Naam",
+   "s": "Kamernaam"
+  },
+  {
+   "id": "Common:AgentName",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Agent naam",
+   "s": "Agentnaam"
+  },
+  {
+   "id": "Files:RoomTemplate",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in 'ruimtesjabloon'.",
+   "was": "Kamer sjabloon",
+   "s": "Kamersjabloon"
+  },
+  {
+   "id": "Common:FormTemplates",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in 'formuliersjabloon' elsewhere.",
+   "was": "Formulier sjablonen",
+   "s": "Formuliersjablonen"
+  },
+  {
+   "id": "Common:LinkName",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Link naam",
+   "s": "Linknaam"
+  },
+  {
+   "id": "Common:LinkSettings",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Link instellingen",
+   "s": "Linkinstellingen"
+  },
+  {
+   "id": "Common:RoomNotificationsEnabled",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in 'AI-agentmeldingen'.",
+   "was": "Kamer meldingen ingeschakeld",
+   "s": "Kamermeldingen ingeschakeld"
+  },
+  {
+   "id": "Common:RoomNotificationsDisabled",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in 'AI-agentmeldingen'.",
+   "was": "Kamer meldingen uitgeschakeld",
+   "s": "Kamermeldingen uitgeschakeld"
+  },
+  {
+   "id": "PDFFormDialog:PDFform",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The same label is 'PDF-formulier' elsewhere, and Dutch requires the hyphen.",
+   "was": "PDF formulier",
+   "s": "PDF-formulier"
+  },
+  {
+   "id": "Common:UploadPDFForm",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'PDF-formulier' needs a hyphen, as in the other strings.",
+   "was": "Upload PDF formulier",
+   "s": "Upload PDF-formulier"
+  },
+  {
+   "id": "Files:SharePDFFormModalTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'PDF-formulier' needs a hyphen, as in the other strings.",
+   "was": "Deel PDF formulier",
+   "s": "Deel PDF-formulier"
+  },
+  {
+   "id": "EmptyView:CreateForm",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'PDF-formulier' needs a hyphen, as in the other strings.",
+   "was": "Maak een nieuw PDF formulier",
+   "s": "Maak een nieuw PDF-formulier"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The English is 'Save as PDF form'; the translation still says 'Create form'.",
+   "was": "Maak formulier aan",
+   "s": "Opslaan als PDF-formulier"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still names the old 'oform' format instead of the PDF form.",
+   "was": "Voer een wachtwoord in om op te slaan als oform",
+   "s": "Voer een wachtwoord in om op te slaan als PDF-formulier"
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace is 'werkruimte' in the interface, not 'portaal', and top up is 'opwaarderen'.",
+   "was": "Er is niet genoeg tegoed in de portemonnee van het portaal. Neem contact op met uw betaler om deze aan te vullen",
+   "s": "Er is niet genoeg tegoed in de portemonnee van de werkruimte. Neem contact op met uw betaler om deze op te waarderen"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace is 'werkruimte', not 'portaal', and the plan is not the 'abonnement' (subscription).",
+   "was": "Betaling in behandeling. Zodra het geld in uw portemonnee staat, betaalt u het abonnement vóór {{date}} om blokkering van het portaal te voorkomen.",
+   "s": "Betaling in behandeling. Zodra het geld in uw portemonnee staat, betaalt u het tariefplan vóór {{date}} om blokkering van de werkruimte te voorkomen."
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Credits are 'credits', top up is 'opwaarderen' and the workspace is 'werkruimte' elsewhere.",
+   "was": "Onvoldoende tegoeden. Vul vandaag {{amount}} bij om blokkering van het portaal na {{date}} te voorkomen.",
+   "s": "Onvoldoende credits. Waardeer vandaag {{amount}} op om blokkering van de werkruimte na {{date}} te voorkomen."
+  },
+  {
+   "id": "Common:PortalLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace is 'werkruimte' in the interface, not 'portal'.",
+   "was": "Portallimiet",
+   "s": "Limiet voor de werkruimte"
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace is 'werkruimte' in the interface, not 'portaal'.",
+   "was": "Een promocode kan worden ingewisseld zodra het portaal een opgeslagen kaart heeft. Er wordt niets in rekening gebracht: de kaart wordt alleen in uw account opgeslagen.",
+   "s": "Een promocode kan worden ingewisseld zodra de werkruimte een opgeslagen kaart heeft. Er wordt niets in rekening gebracht: de kaart wordt alleen in uw account opgeslagen."
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace is 'werkruimte' in the interface, not 'portal'.",
+   "was": "Stel uitgavenlimieten in voor de hele portal en per gebruiker. <1>Eén limiet geldt voor zowel AI-agenten en -tools als AI-zoeken.</1>",
+   "s": "Stel uitgavenlimieten in voor de hele werkruimte en per gebruiker. <1>Eén limiet geldt voor zowel AI-agenten en -tools als AI-zoeken.</1>"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace is 'werkruimte', not 'portaal', and 'is betaald' reads as 'has been paid'.",
+   "was": "Het voorbereiden van bestanden voor een kennisbank is betaald, net als andere AI-functies op het portaal.",
+   "s": "Voor het voorbereiden van bestanden voor een kennisbank moet worden betaald, net als voor andere AI-functies in de werkruimte."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionWorkspace",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The product name 'Workspace' is lost, so the text names the wrong backup file.",
+   "was": "Selecteer het {{organizationName}} back-up bestand om het importeren van gegevens te starten. Zodra het uploaden en analyseren van de gegevens voltooid is, wordt de volgende stap automatisch gestart.",
+   "s": "Selecteer het back-upbestand van {{organizationName}} Workspace om het importeren van gegevens te starten. Zodra het uploaden en analyseren van de gegevens voltooid is, wordt de volgende stap automatisch gestart."
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Documentruimte' names nothing in the interface; the workspace is 'werkruimte'.",
+   "was": "Als u deze toepassing verwijdert, worden alle actieve toestemmingen en autorisaties ingetrokken. Als een gebruiker het instemmingsscherm voor deze app probeert te openen, zal er een fout optreden in de documentruimte en wordt de gebruiker doorverwezen naar de opgegeven redirect URL.",
+   "s": "Als u deze toepassing verwijdert, worden alle actieve toestemmingen en autorisaties ingetrokken. Als een gebruiker het instemmingsscherm voor deze app probeert te openen, zal er een fout optreden in de werkruimte en wordt de gebruiker doorverwezen naar de opgegeven redirect-URL."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Documentruimte' names nothing in the interface; the workspace is 'werkruimte'.",
+   "was": "Als u deze toepassingen verwijdert, worden alle actieve toestemmingen en autorisaties ingetrokken. Als een gebruiker het instemmingsscherm voor deze app probeert te openen, zal er een fout optreden in de documentruimte en wordt de gebruiker doorverwezen naar de opgegeven redirect URL.",
+   "s": "Als u deze toepassingen verwijdert, worden alle actieve toestemmingen en autorisaties ingetrokken. Als een gebruiker het instemmingsscherm voor een van deze apps probeert te openen, zal er een fout optreden in de werkruimte en wordt de gebruiker doorverwezen naar de opgegeven redirect-URL."
+  },
+  {
+   "id": "Common:Plugins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dominant and official spelling is 'plug-in'.",
+   "was": "Plugins",
+   "s": "Plug-ins"
+  },
+  {
+   "id": "WebPlugins:PluginDeletedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spelled 'plug-in' in the rest of the interface.",
+   "was": "Plugin succesvol verwijderd",
+   "s": "Plug-in succesvol verwijderd"
+  },
+  {
+   "id": "WebPlugins:PluginLoadedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spelled 'plug-in' in the rest of the interface.",
+   "was": "Plugin succesvol geladen",
+   "s": "Plug-in succesvol geladen"
+  },
+  {
+   "id": "WebPlugins:PluginNoDefaultExport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spelled 'plug-in' in the rest of the interface.",
+   "was": "De pluginmodule heeft geen standaardexport",
+   "s": "De plug-inmodule heeft geen standaardexport"
+  },
+  {
+   "id": "WebPlugins:PluginNotRegistered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spelled 'plug-in' in the rest of the interface.",
+   "was": "Het script is uitgevoerd, maar heeft geen plugin met de naam \"{{pluginName}}\" geregistreerd",
+   "s": "Het script is uitgevoerd, maar heeft geen plug-in met de naam \"{{pluginName}}\" geregistreerd"
+  },
+  {
+   "id": "WebPlugins:PluginSamples",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same samples are called 'voorbeeld-plug-ins' in the text beside it.",
+   "was": "Plugin-voorbeelden",
+   "s": "Voorbeeld-plug-ins"
+  },
+  {
+   "id": "WebPlugins:PluginSDKInstruction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spelled 'plug-in' in the rest of the interface.",
+   "was": "<1>Lees de instructies</1> om uw eigen plugins te bouwen.",
+   "s": "<1>Lees de instructies</1> om uw eigen plug-ins te bouwen."
+  },
+  {
+   "id": "Common:DataBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is spelled 'back-up' everywhere else.",
+   "was": "Data backup",
+   "s": "Back-up van gegevens"
+  },
+  {
+   "id": "Notifications:FileActivityNotify",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notifications are 'meldingen' in the interface, and the word order is English.",
+   "was": "Bestandsactiviteit notificaties",
+   "s": "Meldingen over bestandsactiviteit"
+  },
+  {
+   "id": "Notifications:LdapEmailTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notifications are 'meldingen' in the interface.",
+   "was": "Deze gebruikersaccount wordt geladen vanuit LDAP. Het e-mailadres van de gebruiker is niet gespecificeerd, en het huidige adres is automatisch gegenereerd en kan niet worden gebruikt om notificaties te verzenden.",
+   "s": "Deze gebruikersaccount wordt geladen vanuit LDAP. Het e-mailadres van de gebruiker is niet gespecificeerd, en het huidige adres is automatisch gegenereerd en kan niet worden gebruikt om meldingen te verzenden."
+  },
+  {
+   "id": "Notifications:SuccessConnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notifications are 'meldingen' in the interface, and the last sentence has English word order.",
+   "was": "{{serviceName}} is succesvol verbonden als notificatiekanaal. U ontvangt nu updates daar.",
+   "s": "{{serviceName}} is succesvol verbonden als meldingskanaal. U ontvangt daar voortaan updates."
+  },
+  {
+   "id": "Notifications:SuccessDisconnected",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Er worden ... meer naar toe gestuurd' is ungrammatical, and notifications are 'meldingen'.",
+   "was": "{{serviceName}} is succesvol losgekoppeld als notificatiekanaal. Er worden geen notificaties meer naar toe gestuurd.",
+   "s": "{{serviceName}} is succesvol losgekoppeld als meldingskanaal. Er worden geen meldingen meer naartoe gestuurd."
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notifications are 'meldingen' in the interface, and Telegram takes a capital.",
+   "was": "Uw @{{username}} account is verbonden voor telegram notificaties. U kunt zich van dit account loskoppelen. In dat geval ontvangt u geen notificaties.",
+   "s": "Uw @{{username}}-account is verbonden voor Telegram-meldingen. U kunt dit account loskoppelen. In dat geval ontvangt u geen meldingen."
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is 'tariefplan' in most strings; 'prijsplan' is a second word for the same thing, and 'dan' is missing.",
+   "was": "De prijsplannen met meer {{peopleNumber}} beheerders zijn alleen beschikbaar op aanvraag.",
+   "s": "De tariefplannen met meer dan {{peopleNumber}} beheerders zijn alleen beschikbaar op aanvraag."
+  },
+  {
+   "id": "Common:ChangePricingPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is 'tariefplan' in most strings, not 'prijsplan'.",
+   "was": "Wijzig prijsplan",
+   "s": "Wijzig tariefplan"
+  },
+  {
+   "id": "Common:ChooseNewPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is 'tariefplan' in most strings, not 'prijsplan'.",
+   "was": "Wilt u een nieuw prijsplan kiezen?",
+   "s": "Wilt u een nieuw tariefplan kiezen?"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is 'tariefplan' in most strings, not 'prijsplan'.",
+   "was": "Verhelp de discrepantie in de conflicterende parameter om door te gaan of behoud uw actieve prijsplan.",
+   "s": "Verhelp de discrepantie in de conflicterende parameter om door te gaan of behoud uw actieve tariefplan."
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is 'tariefplan' in the sibling banners, not 'prijsplan'.",
+   "was": "U kunt de overbodige agenten, vaardighedensets of kennisbanken verwijderen of <1>hier klikken</1> om een meer geschikt prijsplan voor de werkruimte te vinden.",
+   "s": "U kunt de overbodige agenten, vaardighedensets of kennisbanken verwijderen of <1>hier klikken</1> om een geschikter tariefplan voor de werkruimte te vinden."
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is 'tariefplan' in the sibling banners, not 'prijsplan'.",
+   "was": "U kunt de overbodige kamers archiveren of <1>hier klikken</1> om een meer geschikt prijsplan voor de werkruimte te vinden.",
+   "s": "U kunt de overbodige kamers archiveren of <1>hier klikken</1> om een geschikter tariefplan voor de werkruimte te vinden."
+  },
+  {
+   "id": "Common:CurrentPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Identical to 'Current subscription'; the plan is 'plan' or 'tariefplan'.",
+   "was": "Huidig abonnement",
+   "s": "Huidig tariefplan"
+  },
+  {
+   "id": "Common:EditPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Identical to 'Edit subscription'; the plan is 'plan' or 'tariefplan'.",
+   "was": "Abonnement bewerken",
+   "s": "Tariefplan bewerken"
+  },
+  {
+   "id": "Common:PlanPaymentOverdue",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Betaling is vervallen' can read as cancelled rather than overdue, and the plan is not an 'abonnement'.",
+   "was": "Kan geen nieuwe gebruikers toevoegen en geen nieuwe kamers, versleutelde kamers of AI-agenten aanmaken. Betaling voor het {{planName}}-abonnement is vervallen.",
+   "s": "Kan geen nieuwe gebruikers toevoegen en geen nieuwe kamers, versleutelde kamers of AI-agenten aanmaken. Betaling voor het {{planName}}-plan is achterstallig."
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is 'tariefplan' in the other upgrade texts; 'abonnement' is subscription.",
+   "was": "Opslagquotum overschreden. Maak ruimte vrij of upgrade uw abonnement en probeer het opnieuw.",
+   "s": "Opslagquotum overschreden. Maak ruimte vrij of upgrade uw tariefplan en probeer het opnieuw."
+  },
+  {
+   "id": "UploadPanel:NotEnoughStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is 'tariefplan' in the other upgrade texts; 'abonnement' is subscription.",
+   "was": "Maak ruimte vrij of upgrade uw abonnement en probeer het opnieuw.",
+   "s": "Maak ruimte vrij of upgrade uw tariefplan en probeer het opnieuw."
+  },
+  {
+   "id": "Common:AvailableLimit",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Limiet' is a de-word, so the adjective needs -e, and the article is missing.",
+   "was": "<1>Beschikbaar limiet onder huidig plan:</1> {{amount}}",
+   "s": "<1>Beschikbare limiet onder het huidige plan:</1> {{amount}}"
+  },
+  {
+   "id": "Common:PortalQuotaLimitWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Limiet' takes 'de', and the sibling string says 'quota-limiet'.",
+   "was": "Het quotumlimiet van de werkruimte is bijna bereikt.",
+   "s": "De quotalimiet van de werkruimte is bijna bereikt."
+  },
+  {
+   "id": "Common:AvailableCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Credits are 'credits' in most billing strings, not 'tegoeden'.",
+   "was": "Beschikbare tegoeden",
+   "s": "Beschikbare credits"
+  },
+  {
+   "id": "DocsConnect:WalletInsufficient",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Credits are 'credits' in most billing strings, not 'tegoeden'.",
+   "was": "Beschikbare tegoeden: {{amount}} | Onvoldoende saldo",
+   "s": "Beschikbare credits: {{amount}} | Onvoldoende saldo"
+  },
+  {
+   "id": "DocsConnect:RemainingCreditsAfter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Credits are 'credits' in most billing strings, not 'tegoeden'.",
+   "was": "Resterende tegoeden na aankoop: {{amount}}",
+   "s": "Resterende credits na aankoop: {{amount}}"
+  },
+  {
+   "id": "Common:MigrateWalletCurrencyNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'portemonnee' and credits are 'credits' in the interface.",
+   "was": "Wallet-tegoeden worden opgeslagen en gebruikt in {{currency}}",
+   "s": "Credits in de portemonnee worden opgeslagen en gebruikt in {{currency}}"
+  },
+  {
+   "id": "Common:TopUpCoverOverdueDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Credits are 'credits' in most billing strings, not 'tegoeden'.",
+   "was": "Voeg tegoeden toe om de achterstallige betaling te dekken. In de volgende stap koppelt u veilig een betaalmethode via Stripe.",
+   "s": "Voeg credits toe om de achterstallige betaling te dekken. In de volgende stap koppelt u veilig een betaalmethode via Stripe."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackProcessingTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Credits are 'credits' in most billing strings.",
+   "was": "Tegoed toevoegen aan uw portemonnee",
+   "s": "Credits toevoegen aan uw portemonnee"
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Kredietscore' means credit score; the field sets the balance up to which the wallet is topped up.",
+   "was": "Breng de kredietscore terug naar",
+   "s": "Saldo aanvullen tot"
+  },
+  {
+   "id": "Common:Credit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Krediet' means a loan; in transaction history next to 'Debet' the term is 'Credit'.",
+   "was": "Krediet",
+   "s": "Credit"
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'portemonnee' in the interface, not 'wallet'.",
+   "was": "Activeer AI om met uw agenten te chatten, toegang te krijgen tot hun kennisbank en ze taken te laten uitvoeren in uw apps. AI-gebruik wordt in rekening gebracht via uw walletsaldo.",
+   "s": "Activeer AI om met uw agenten te chatten, toegang te krijgen tot hun kennisbank en ze taken te laten uitvoeren in uw apps. AI-gebruik wordt in rekening gebracht via uw portemonneesaldo."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'portemonnee' in the interface, not 'wallet'.",
+   "was": "Om AI-agenten te maken en te gebruiken, verbindt u uw wallet en schakelt u de service voor AI-agenten en -tools in via de werkruimte-instellingen. Daarna kunt u werken met AI-agenten en samenwerken met uw team.",
+   "s": "Om AI-agenten te maken en te gebruiken, verbindt u uw portemonnee en schakelt u de service voor AI-agenten en -tools in via de werkruimte-instellingen. Daarna kunt u werken met AI-agenten en samenwerken met uw team."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'portemonnee' in the interface, not 'wallet'.",
+   "was": "Verbind uw wallet en schakel AI-agenten en -tools in",
+   "s": "Verbind uw portemonnee en schakel AI-agenten en -tools in"
+  },
+  {
+   "id": "Common:NoWalletTransactionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'portemonnee' in the interface, not 'wallet'.",
+   "was": "Zodra u de wallet begint te gebruiken, wordt de betalingsgeschiedenis hier weergegeven.",
+   "s": "Zodra u de portemonnee begint te gebruiken, wordt de betalingsgeschiedenis hier weergegeven."
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Voer saldo aan' is not Dutch for topping up and the wallet is not mentioned.",
+   "was": "Back-ups niet beschikbaar — voer saldo aan",
+   "s": "Back-ups niet beschikbaar — waardeer portemonnee op"
+  },
+  {
+   "id": "Common:AdditionalBackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings, not 'bijladen'.",
+   "was": "Extra back-ups niet beschikbaar — laad portemonnee bij",
+   "s": "Extra back-ups niet beschikbaar — waardeer portemonnee op"
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says to top up the backup features; it is the wallet that is topped up.",
+   "was": "Extra back-ups {{currency}} per 1 back-up. Back-upfuncties <1>aanvullen en activeren</1>",
+   "s": "Extra back-ups {{currency}} per 1 back-up. <1>Opwaarderen en activeren</1> van back-upfuncties"
+  },
+  {
+   "id": "Common:AutomaticTopUps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The singular label says 'Automatische opwaardering'.",
+   "was": "Automatische aanvullingen",
+   "s": "Automatische opwaarderingen"
+  },
+  {
+   "id": "Common:AutoTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third word for the same feature; elsewhere it is 'opwaarderen'.",
+   "was": "Auto bijvullen",
+   "s": "Automatisch opwaarderen"
+  },
+  {
+   "id": "Common:AutoTopUpBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature name should match 'Automatisch opwaarderen'.",
+   "was": "<1>Automatisch aanvullen.</1> Wanneer de credits onder {{min}} dalen, wordt uw portemonnee automatisch aangevuld tot {{max}}.",
+   "s": "<1>Automatisch opwaarderen.</1> Wanneer de credits onder {{min}} dalen, wordt uw portemonnee automatisch aangevuld tot {{max}}."
+  },
+  {
+   "id": "Common:PromoCreditsFootnote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature name should match 'Automatisch opwaarderen'.",
+   "was": "Promocredits worden als eerste gebruikt en kunnen niet worden terugbetaald. Automatisch aanvullen houdt alleen rekening met gekochte credits.",
+   "s": "Promocredits worden als eerste gebruikt en kunnen niet worden terugbetaald. Automatisch opwaarderen houdt alleen rekening met gekochte credits."
+  },
+  {
+   "id": "Common:WouldYouLikeToEnableAutoTopUps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Automatic top-ups are 'automatische opwaarderingen' elsewhere, and a balance does not 'leeglopen'.",
+   "was": "Zou u automatische aanvullingen willen inschakelen, zodat uw saldo nooit leegloopt?",
+   "s": "Wilt u automatische opwaarderingen inschakelen, zodat uw saldo nooit opraakt?"
+  },
+  {
+   "id": "Common:TopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action is 'opwaarderen' in most strings; the button should use the same verb.",
+   "was": "Aanvullen",
+   "s": "Opwaarderen"
+  },
+  {
+   "id": "Common:TopUpAndActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling button and most strings say 'opwaarderen'.",
+   "was": "Aanvullen & activeren",
+   "s": "Opwaarderen & activeren"
+  },
+  {
+   "id": "Common:TopUpAndMakeCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling button and most strings say 'opwaarderen'.",
+   "was": "Aanvullen & kopie maken",
+   "s": "Opwaarderen & kopie maken"
+  },
+  {
+   "id": "Common:TopUpAndPay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling button and most strings say 'opwaarderen'.",
+   "was": "Aanvullen & betalen",
+   "s": "Opwaarderen & betalen"
+  },
+  {
+   "id": "Common:TopUpAndRenew",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling button and most strings say 'opwaarderen'.",
+   "was": "Aanvullen & verlengen",
+   "s": "Opwaarderen & verlengen"
+  },
+  {
+   "id": "DocsConnect:TopUpAndBuy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling button and most strings say 'opwaarderen'.",
+   "was": "Aanvullen & kopen",
+   "s": "Opwaarderen & kopen"
+  },
+  {
+   "id": "Common:TopUpWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings, not 'bijladen'.",
+   "was": "Laad portemonnee bij",
+   "s": "Portemonnee opwaarderen"
+  },
+  {
+   "id": "Common:TopUpCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings, not 'bijladen'.",
+   "was": "Laad credits bij",
+   "s": "Credits opwaarderen"
+  },
+  {
+   "id": "Common:TopUpBeforeNextPayment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings, not 'bijvullen'.",
+   "was": "Vul {{amount}} bij vóór {{date}} om uw volgende betaling te dekken.",
+   "s": "Waardeer vóór {{date}} {{amount}} op om uw volgende betaling te dekken."
+  },
+  {
+   "id": "Common:TopUpTakeSomeTimeToComplete",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The top-up is 'opwaardering' in most strings.",
+   "was": "De aanvulling kan even duren om te voltooien.",
+   "s": "Het kan even duren voordat de opwaardering is voltooid"
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings, not 'opladen'.",
+   "was": "Om uw abonnement te reactiveren, kunt u uw portemonnee opladen via Services. Zodra de betaling is voltooid, wordt uw extra opslagruimte weer beschikbaar.",
+   "s": "Om uw abonnement te reactiveren, kunt u uw portemonnee opwaarderen via Services. Zodra de betaling is voltooid, wordt uw extra opslagruimte weer beschikbaar."
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Oplaadtarieven' means charging rates; it is the top-up amounts that are rounded up, and 'volle dollar' has the wrong article.",
+   "was": "Uw portemonnee wordt opgewaardeerd met <1>{{currency}}</1> en de geselecteerde opslag wordt automatisch aangeschaft. Oplaadtarieven worden afgerond naar het volgende volle dollar.",
+   "s": "Uw portemonnee wordt opgewaardeerd met <1>{{currency}}</1> en de geselecteerde opslag wordt automatisch aangeschaft. Opwaardeerbedragen worden naar boven afgerond op hele dollars."
+  },
+  {
+   "id": "DocsConnect:TopUpHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Oplaadtarieven' means charging rates; it is the top-up amounts that are rounded up, and 'volle dollar' has the wrong article.",
+   "was": "Uw portemonnee wordt opgewaardeerd met <1>{{amount}}</1> en het geselecteerde abonnement wordt automatisch aangeschaft. Oplaadtarieven worden afgerond naar het volgende volle dollar.",
+   "s": "Uw portemonnee wordt opgewaardeerd met <1>{{amount}}</1> en het geselecteerde abonnement wordt automatisch aangeschaft. Opwaardeerbedragen worden naar boven afgerond op hele dollars."
+  },
+  {
+   "id": "Common:WalletTopUpRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings, not 'bijvullen'.",
+   "was": "Bijvullen vereist: {{currency}}",
+   "s": "Opwaarderen vereist: {{currency}}"
+  },
+  {
+   "id": "Common:InsufficientFundsContactPayerShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings.",
+   "was": "Neem contact op met uw betaler om de portemonnee aan te vullen",
+   "s": "Neem contact op met uw betaler om de portemonnee op te waarderen"
+  },
+  {
+   "id": "Common:InsufficientFundsWithContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings, not 'bijvullen'.",
+   "was": "Uw portemonnee heeft onvoldoende saldo. Neem contact op met de betaler (<1>{{email}}</1>) om deze bij te vullen en probeer de aankoop opnieuw.",
+   "s": "Uw portemonnee heeft onvoldoende saldo. Neem contact op met de betaler (<1>{{email}}</1>) om deze op te waarderen en probeer de aankoop opnieuw."
+  },
+  {
+   "id": "Common:InsufficientFundsWithTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings.",
+   "was": "Uw portemonnee heeft onvoldoende saldo. Vul alstublieft <1>uw portemonnee aan</1> en probeer de aankoop opnieuw.",
+   "s": "Uw portemonnee heeft onvoldoende saldo. <1>Waardeer uw portemonnee op</1> en probeer de aankoop opnieuw."
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings.",
+   "was": "Uw portemonnee heeft onvoldoende saldo. Gelieve uw portemonnee aan te vullen.",
+   "s": "Uw portemonnee heeft onvoldoende saldo. Waardeer uw portemonnee op."
+  },
+  {
+   "id": "Common:InsufficientCreditsContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings.",
+   "was": "Er zijn niet genoeg credits voor de geselecteerde opslagruimte. Neem contact op met uw betaler (<1>{{payerContact}}</1>) om de portemonnee aan te vullen, of kies een kleinere hoeveelheid.",
+   "s": "Er zijn niet genoeg credits voor de geselecteerde opslagruimte. Neem contact op met uw betaler (<1>{{payerContact}}</1>) om de portemonnee op te waarderen, of kies een kleinere hoeveelheid."
+  },
+  {
+   "id": "DocsConnect:InsufficientCreditsForSubscription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings.",
+   "was": "Er zijn niet genoeg credits voor het geselecteerde {{service}}-abonnement. Neem contact op met uw betaler (<1>{{payerContact}}</1>) om de portemonnee aan te vullen, of kies minder gebruikers.",
+   "s": "Er zijn niet genoeg credits voor het geselecteerde {{service}}-abonnement. Neem contact op met uw betaler (<1>{{payerContact}}</1>) om de portemonnee op te waarderen, of kies minder gebruikers."
+  },
+  {
+   "id": "DocsConnect:TopUpWalletHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings.",
+   "was": "Er zijn niet genoeg credits voor het geselecteerde {{service}}-abonnement. Vul uw portemonnee aan en kom daarna terug om de aankoop te voltooien.",
+   "s": "Er zijn niet genoeg credits voor het geselecteerde {{service}}-abonnement. Waardeer uw portemonnee op en kom daarna terug om de aankoop te voltooien."
+  },
+  {
+   "id": "MainBar:WalletLowBalanceContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings.",
+   "was": "Neem contact op met de Betaler (<1>{{payerContact}}</1>) om de portemonnee aan te vullen en onderbrekingen van betaalde diensten te voorkomen.",
+   "s": "Neem contact op met de Betaler (<1>{{payerContact}}</1>) om de portemonnee op te waarderen en onderbrekingen van betaalde diensten te voorkomen."
+  },
+  {
+   "id": "MainBar:WalletLowBalanceDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings.",
+   "was": "Vul uw portemonnee aan om onderbrekingen van betaalde diensten te voorkomen. <1>Aanvullen</1>",
+   "s": "Waardeer uw portemonnee op om onderbrekingen van betaalde diensten te voorkomen. <1>Opwaarderen</1>"
+  },
+  {
+   "id": "Common:PayerResponsibleForBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' in most strings, not 'opladen'.",
+   "was": "De betaler laadt de portemonnee op, wijzigt het plan en beheert de kaart.",
+   "s": "De betaler waardeert de portemonnee op, wijzigt het plan en beheert de kaart."
+  },
+  {
+   "id": "Common:BillingOverview",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Factuuroverzicht' means a list of invoices; the section is 'Facturering' and invoices are a separate page.",
+   "was": "Factuuroverzicht",
+   "s": "Factureringsoverzicht"
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing is 'facturering' in the interface, not 'facturatie'.",
+   "was": "We konden geen contactpersoon vinden die overeenkomt met het Stripe-e-mailadres. Facturatie en add-ons blijven werken, maar wij raden aan contact op te nemen met de eigenaar van de werkruimte om een nieuwe betaler toe te wijzen.",
+   "s": "We konden geen contactpersoon vinden die overeenkomt met het Stripe-e-mailadres. Facturering en add-ons blijven werken, maar wij raden aan contact op te nemen met de eigenaar van de werkruimte om een nieuwe betaler toe te wijzen."
+  },
+  {
+   "id": "Common:BillingPortalNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing is 'facturering' in the interface, not 'facturatie'.",
+   "was": "Ga voor volledig facturatie- en abonnementenbeheer naar de werkruimte.",
+   "s": "Ga voor volledig beheer van facturering en abonnementen naar de werkruimte."
+  },
+  {
+   "id": "Common:APIKey",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Other strings use 'API-sleutel', and Dutch requires the hyphen.",
+   "was": "API Sleutel",
+   "s": "API-sleutel"
+  },
+  {
+   "id": "Settings:ApiKeys",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Other strings use 'API-sleutels', and Dutch requires the hyphen.",
+   "was": "API sleutels",
+   "s": "API-sleutels"
+  },
+  {
+   "id": "Settings:ApiKeyCopied",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Other strings use 'API-sleutel', and Dutch requires the hyphen.",
+   "was": "API sleutel gekopieerd",
+   "s": "API-sleutel gekopieerd"
+  },
+  {
+   "id": "Settings:APIKeyExpired",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Other strings use 'API-sleutel', and Dutch requires the hyphen.",
+   "was": "Deze API sleutel is verlopen en niet langer actief",
+   "s": "Deze API-sleutel is verlopen en niet langer actief"
+  },
+  {
+   "id": "Settings:CreateNewSecretKeyDialogDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Other strings use 'API-sleutel', and Dutch requires the hyphen.",
+   "was": "Deel uw API sleutel met niemand en stel deze niet publiekelijk beschikbaar!",
+   "s": "Deel uw API-sleutel met niemand en stel deze niet publiekelijk beschikbaar!"
+  },
+  {
+   "id": "Settings:SecretKeyDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same object is 'secret key' in the dialogs that lead to this message.",
+   "was": "De geheime sleutel is succesvol verwijderd",
+   "s": "De secret key is succesvol verwijderd"
+  },
+  {
+   "id": "Settings:SecretKeyEdited",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same object is 'secret key' in the dialogs that lead to this message.",
+   "was": "De geheime sleutel is succesvol bewerkt",
+   "s": "De secret key is succesvol bewerkt"
+  },
+  {
+   "id": "Webhooks:SecretKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The placeholder and the warning for this field say 'secret key'.",
+   "was": "Geheime sleutel",
+   "s": "Secret key"
+  },
+  {
+   "id": "Webhooks:State",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same label is 'Status' for plugins; 'Staat' is a calque.",
+   "was": "Staat",
+   "s": "Status"
+  },
+  {
+   "id": "Webhooks:Response",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The related strings call the POST response 'antwoord'.",
+   "was": "Reactie",
+   "s": "Antwoord"
+  },
+  {
+   "id": "CreateEditRoomDialog:ConfigureDatabaseConnection",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The path must match the section title 'Diensten van derden'.",
+   "was": "Configureer de databaseverbinding in Integratie → Derde partij-services",
+   "s": "Configureer de databaseverbinding in Integratie → Diensten van derden"
+  },
+  {
+   "id": "Common:SuccessDeleteThirdParty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "It is a third-party service ('dienst van derden'), not an external party, that is deleted.",
+   "was": "Externe partij {{service}} is verwijderd",
+   "s": "Dienst van derden {{service}} is verwijderd"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Developer Tools' in the menu.",
+   "was": "Zichtbaarheid van Ontwikkelaarstools",
+   "s": "Zichtbaarheid van Developer Tools"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Developer Tools' in the menu.",
+   "was": "Kies of alle gebruikers (behalve gasten) de sectie Ontwikkelaarstools kunnen zien, of beperk dit tot alleen de eigenaar en superbeheerders door Uitgeschakeld te selecteren.",
+   "s": "Kies of alle gebruikers (behalve gasten) de sectie Developer Tools kunnen zien, of beperk dit tot alleen de eigenaar en superbeheerders door Uitgeschakeld te selecteren."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Developer Tools' in the menu; this is a third name for it.",
+   "was": "Met deze instelling kunt u het gedeelte Ontwikkelaarshulpmiddelen zichtbaar maken voor alle gebruikers, behalve gasten.",
+   "s": "Met deze instelling kunt u de sectie Developer Tools zichtbaar maken voor alle gebruikers, behalve gasten."
+  },
+  {
+   "id": "Settings:TwoFactorAuth",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch writes 'tweefactorauthenticatie' as one word, as one string already does.",
+   "was": "Twee-factor authenticatie",
+   "s": "Tweefactorauthenticatie"
+  },
+  {
+   "id": "Settings:TwoFactorAuthEnableDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch writes 'tweefactorauthenticatie' as one word.",
+   "was": "Schakel twee-factor authenticatie in voor veiligere toegang.",
+   "s": "Schakel tweefactorauthenticatie in voor veiligere toegang."
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch writes 'tweefactorauthenticatie' as one word.",
+   "was": "Twee-factor authenticatie inschakelen om uw werkruimte te beveiligen",
+   "s": "Tweefactorauthenticatie inschakelen om uw werkruimte te beveiligen"
+  },
+  {
+   "id": "Profile:TwoFactorDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch writes 'tweefactorauthenticatie' and 'authenticator-app' as compounds.",
+   "was": "Twee-factor authenticatie via een authenticator app is ingeschakeld voor alle gebruikers door de beheerder.",
+   "s": "Tweefactorauthenticatie via een authenticator-app is door de beheerder ingeschakeld voor alle gebruikers."
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch writes 'tweefactorauthenticatie' as one word.",
+   "was": "Twee-factor-authenticatie is een veiligere manier voor gebruikers om de werkruimte te betreden. Nadat de inloggegevens zijn ingevoerd, moet de gebruiker de code invoeren van de sms die naar de mobiele telefoon is gestuurd met het nummer dat bij de eerste aanmelding bij de werkruimte is opgegeven, of de code van een verificatietoepassing.",
+   "s": "Tweefactorauthenticatie is een veiligere manier voor gebruikers om de werkruimte te betreden. Nadat de inloggegevens zijn ingevoerd, moet de gebruiker de code invoeren van de sms die naar de mobiele telefoon is gestuurd met het nummer dat bij de eerste aanmelding bij de werkruimte is opgegeven, of de code van een verificatietoepassing."
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch writes 'tweefactorauthenticatie' as one word.",
+   "was": "De twee-factor authenticatie is ingeschakeld om extra beveiliging te bieden. Voer uw mobiele telefoonnummer in om door te gaan met werken in de werkruimte. Het mobiele telefoonnummer moet ingevoerd worden in een internationaal formaat, met landcode.",
+   "s": "Tweefactorauthenticatie is ingeschakeld om extra beveiliging te bieden. Voer uw mobiele telefoonnummer in om door te gaan met werken in de werkruimte. Het mobiele telefoonnummer moet ingevoerd worden in een internationaal formaat, met landcode."
+  },
+  {
+   "id": "Common:AIAgent",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "All other strings write 'AI-agent' with a hyphen.",
+   "was": "AI agent",
+   "s": "AI-agent"
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The same label is 'AI-Chat' elsewhere, and Dutch requires the hyphen.",
+   "was": "AI Chat",
+   "s": "AI-Chat"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The button is 'AI-Chat' elsewhere, and the compound with 'knop' needs hyphens.",
+   "was": "Elk voltooid bestand krijgt een naam met een nummer, de naam van de inzender en de indieningsdatum. Gebruik de AI Chat knop om vragen te stellen of samenvattingen te krijgen over inzendingen.",
+   "s": "Elk voltooid bestand krijgt een naam met een nummer, de naam van de inzender en de indieningsdatum. Gebruik de AI-Chat-knop om vragen te stellen of samenvattingen te krijgen over inzendingen."
+  },
+  {
+   "id": "Common:AIProvider",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "All other strings write 'AI-provider' with a hyphen.",
+   "was": "AI provider",
+   "s": "AI-provider"
+  },
+  {
+   "id": "Common:AIRoomTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Other strings write 'AI-kamers' with a hyphen.",
+   "was": "AI Kamer",
+   "s": "AI-kamer"
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same title is 'AI-arbiter' elsewhere.",
+   "was": "AI Arbiter",
+   "s": "AI-arbiter"
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Other strings write 'MCP-server' with a hyphen.",
+   "was": "MCP server",
+   "s": "MCP-server"
+  },
+  {
+   "id": "Common:MCPServers",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Other strings write 'MCP-servers' with a hyphen.",
+   "was": "MCP servers",
+   "s": "MCP-servers"
+  },
+  {
+   "id": "Common:MCPSettingTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Other strings write 'MCP-servers' with a hyphen.",
+   "was": "MCP servers",
+   "s": "MCP-servers"
+  },
+  {
+   "id": "Common:AINewChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is 'chat' in all neighbouring labels; other strings already say 'nieuwe chat'.",
+   "was": "Nieuw gesprek",
+   "s": "Nieuwe chat"
+  },
+  {
+   "id": "Common:FoldersTrashMoveCompleted",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Folders are 'mappen'; 'folders' means leaflets in Dutch.",
+   "was": "Folders verplaatst naar {{sectionName}}.",
+   "s": "Mappen verplaatst naar {{sectionName}}."
+  },
+  {
+   "id": "Common:FoldersTrashMoveCompletedCount",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Folders are 'mappen'; 'folders' means leaflets in Dutch.",
+   "was": "Folders verplaatst naar {{sectionName}} ({{count}}).",
+   "s": "Mappen verplaatst naar {{sectionName}} ({{count}})."
+  },
+  {
+   "id": "Common:PasswordProtectedFolder",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Folder is 'map', and 'wachtwoord beschermd' is not a Dutch compound.",
+   "was": "Folder <1>{{folderName}}</1> is wachtwoord beschermd. Vul alstublieft het wachtwoord in.",
+   "s": "Map <1>{{folderName}}</1> is met een wachtwoord beveiligd. Voer het wachtwoord in"
+  },
+  {
+   "id": "Common:TitleShowFolderActions",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Folder is 'map' in the interface.",
+   "was": "Toon de folder acties",
+   "s": "Toon mapacties"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The folder is called 'Voltooid' in the other strings, not 'Complete'.",
+   "was": "Formulierantwoorden worden automatisch opgeslagen in de map Complete als spreadsheet.",
+   "s": "Formulierantwoorden worden automatisch opgeslagen in de map Voltooid als spreadsheet."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The folder is called 'Voltooid' in the other strings, not 'Complete'.",
+   "was": "Ga naar de map Complete",
+   "s": "Ga naar de map Voltooid"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It asks to select a language ('taal') instead of a country, and templates are 'sjablonen'.",
+   "was": "Select een taal om de beschikbare formulier templates te bekijken",
+   "s": "Selecteer een land om de beschikbare formuliersjablonen te bekijken"
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplateWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is 'sjabloon' in the interface.",
+   "was": "Ik begrijp de gevolgen en wil de template verwijderen.",
+   "s": "Ik begrijp de gevolgen en wil het sjabloon verwijderen"
+  },
+  {
+   "id": "Settings:DefaultTemplateApplied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is 'sjabloon' in the interface.",
+   "was": "Er is een nieuwe standaardtemplate toegepast.",
+   "s": "Er is een nieuw standaardsjabloon toegepast."
+  },
+  {
+   "id": "Common:CollectResultsInXlsxDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Werkblad' is a sheet inside a file; spreadsheet is 'spreadsheet' everywhere else, and form responses are 'antwoorden'.",
+   "was": "Formulierreacties worden automatisch opgeslagen in werkbladen. Werkbladen worden aangemaakt in dezelfde map waar de ingevulde formulierkopieën worden opgeslagen. Er wordt een apart XLSX-bestand gegenereerd voor elk formulier. Elke rij vertegenwoordigt een enkel ingevuld formulier, en de kolommen corresponderen met de velden van het formulier.",
+   "s": "Formulierantwoorden worden automatisch opgeslagen in spreadsheets. Spreadsheets worden aangemaakt in dezelfde map waar de ingevulde formulierkopieën worden opgeslagen. Er wordt een apart XLSX-bestand gegenereerd voor elk formulier. Elke rij vertegenwoordigt een enkel ingevuld formulier, en de kolommen corresponderen met de velden van het formulier."
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A form submission is 'inzending' in the interface.",
+   "was": "{{count}} tabellen worden aangemaakt na de eerste formulierverzending",
+   "s": "{{count}} tabellen worden aangemaakt na de eerste formulierinzending"
+  },
+  {
+   "id": "Common:FileLinkExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'link' in the interface; 'koppeling' is used for connections.",
+   "was": "De bestandskoppeling die u probeert te openen bestaat niet of is verlopen.",
+   "s": "De bestandslink die u probeert te openen bestaat niet of is verlopen."
+  },
+  {
+   "id": "login/Errors:ErrorExpiredActivationLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'link' in the interface; 'koppeling' is used for connections.",
+   "was": "Koppeling is verlopen",
+   "s": "Link is verlopen"
+  },
+  {
+   "id": "Files:VersionHistory",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in 'Toon versiegeschiedenis'.",
+   "was": "Versie geschiedenis",
+   "s": "Versiegeschiedenis"
+  },
+  {
+   "id": "Common:EncryptionKeysReload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption keys are 'versleutelingssleutels' in the interface.",
+   "was": "Encryptiesleutels moeten opnieuw worden ingevoerd",
+   "s": "Versleutelingssleutels moeten opnieuw worden ingevoerd"
+  },
+  {
+   "id": "Common:PassphraseTooShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Passphrase is 'wachtzin' in all other strings.",
+   "was": "De wachtwoordzin moet minimaal {{length}} tekens bevatten",
+   "s": "De wachtzin moet minimaal {{length}} tekens bevatten"
+  },
+  {
+   "id": "Common:BlockFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired action is 'Ontgrendelen' and the status is 'vergrendeld', so locking a file is 'Vergrendelen'.",
+   "was": "Blokkeren",
+   "s": "Vergrendelen"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, not deleted ('verwijderen').",
+   "was": "Als eigenaar van deze werkruimte moet u het eigendom overdragen aan een andere gebruiker voordat u uw account kunt verwijderen. Kies een nieuwe eigenaar om verder te gaan.",
+   "s": "Als eigenaar van deze werkruimte moet u het eigendom overdragen aan een andere gebruiker voordat u uw account kunt deactiveren. Kies een nieuwe eigenaar om verder te gaan."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, not deleted, and 'emailadres' is misspelled.",
+   "was": "Stuur de instructies voor het verwijderen van het profiel naar het emailadres",
+   "s": "Stuur de instructies voor het deactiveren van het account naar het e-mailadres"
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, not deleted ('verwijderen').",
+   "was": "Let op! U staat op het punt uw account te verwijderen.",
+   "s": "Let op! U staat op het punt uw account te deactiveren."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Quotes the button as 'delete my account' while the button says 'Mijn account deactiveren'.",
+   "was": "Door op ‛Mijn account verwijderen‛ te klikken, gaat u akkoord met ons <1>Privacybeleid.</1>",
+   "s": "Door op \"Mijn account deactiveren\" te klikken, gaat u akkoord met ons <1>Privacybeleid.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account has been disabled, not deleted ('verwijderd').",
+   "was": "Uw account is met succes verwijderd.",
+   "s": "Uw account is gedeactiveerd"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Disabled is 'uitgeschakeld'; 'geblokkeerd' means blocked.",
+   "was": "Single Sign-on is geblokkeerd",
+   "s": "Single sign-on is uitgeschakeld"
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "A disabled user is 'uitgeschakeld'; 'geblokkeerd' means blocked.",
+   "was": "Deze gebruiker is geblokkeerd",
+   "s": "Deze gebruiker is uitgeschakeld"
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling a user is 'uitschakelen' in the user menu.",
+   "was": "Deze gebruikersaccount wordt geladen vanuit LDAP. Raadpleeg de LDAP directory als u de gebruikersnaam en het e-mailadres wilt wijzigen of een gebruiker wilt deactiveren.",
+   "s": "Deze gebruikersaccount wordt geladen vanuit LDAP. Raadpleeg de LDAP-directory als u de gebruikersnaam en het e-mailadres wilt wijzigen of een gebruiker wilt uitschakelen."
+  },
+  {
+   "id": "OAuth:SignIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other 'Sign in with' buttons say 'Aanmelden met'.",
+   "was": "Inloggen met {{organizationName}} {{productName}}",
+   "s": "Aanmelden met {{organizationName}} {{productName}}"
+  },
+  {
+   "id": "Profile:SuccessLogout",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logging out is 'uitloggen' in the dialog that leads to this message.",
+   "was": "De actieve verbinding werd afgemeld: {{platform}}, {{browser}}",
+   "s": "De actieve verbinding is uitgelogd: {{platform}}, {{browser}}"
+  },
+  {
+   "id": "JavascriptSdk:CSPDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is 'insluiten' in the interface, not 'inbedden'.",
+   "was": "Voer het adres van de service in waar u de werkruimte wilt inbedden of verbinden.",
+   "s": "Voer het adres van de service in waar u de werkruimte wilt insluiten of verbinden."
+  },
+  {
+   "id": "Settings:StartEmbedding",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is 'insluiten' in the interface, not 'inbedden'.",
+   "was": "Inbedden starten",
+   "s": "Insluiten starten"
+  },
+  {
+   "id": "Common:DiscoverApps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Apps are 'apps' in the settings and notifications; 'toepassingen' is used for OAuth applications.",
+   "was": "Ontdek de toepassingen",
+   "s": "Ontdek de apps"
+  },
+  {
+   "id": "Common:DiscoverAppsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Apps are 'apps' in the settings and notifications; 'toepassingen' is used for OAuth applications.",
+   "was": "Uw {{planName}}-plan omvat toepassingen voor het opslaan, beheren en automatiseren van documenten. Bekijk wat elke toepassing doet of ga direct aan de slag.",
+   "s": "Uw {{planName}}-plan omvat apps voor het opslaan, beheren en automatiseren van documenten. Bekijk wat elke app doet of ga direct aan de slag."
+  },
+  {
+   "id": "Common:DiscoverAppsWorkspaceDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Apps are 'apps' in the settings and notifications; 'toepassingen' is used for OAuth applications.",
+   "was": "Uw werkruimte omvat toepassingen voor het opslaan en beheren van documenten en het automatiseren van documentworkflows. Bekijk wat elke toepassing kan doen of ga direct aan de slag.",
+   "s": "Uw werkruimte omvat apps voor het opslaan en beheren van documenten en het automatiseren van documentworkflows. Bekijk wat elke app kan doen of ga direct aan de slag."
+  },
+  {
+   "id": "Common:DownloadReportBtnText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Report is 'rapport' in the related strings, including the save message.",
+   "was": "Download verslag",
+   "s": "Rapport downloaden"
+  },
+  {
+   "id": "Common:DeletePermanently",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is 'Definitief verwijderen' elsewhere.",
+   "was": "Blijvend verwijderen",
+   "s": "Definitief verwijderen"
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Permanently' is lost from the warning.",
+   "was": "Het bestand wordt {{date}} verwijderd",
+   "s": "Het bestand wordt {{date}} definitief verwijderd"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same command is 'Prullenbak leegmaken' in the trash menu.",
+   "was": "Prullenbak legen",
+   "s": "Prullenbak leegmaken"
+  },
+  {
+   "id": "Common:Restore",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button should use the infinitive like the other restore actions; 'Herstel' also reads as the noun.",
+   "was": "Herstel",
+   "s": "Herstellen"
+  },
+  {
+   "id": "Common:ManageNotifications",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Beheer' reads as the noun 'management'; the same action is 'Beheren' elsewhere.",
+   "was": "Beheer",
+   "s": "Beheren"
+  },
+  {
+   "id": "Common:SelectAction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Select is 'selecteren' in the rest of the interface.",
+   "was": "Kiezen",
+   "s": "Selecteren"
+  },
+  {
+   "id": "Common:CancelChange",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the object must precede the infinitive.",
+   "was": "Annuleren wijziging",
+   "s": "Wijziging annuleren"
+  },
+  {
+   "id": "Common:RoomMembersRemoveUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the object must precede the infinitive.",
+   "was": "Verwijderen gebruiker",
+   "s": "Gebruiker verwijderen"
+  },
+  {
+   "id": "People:RemoveUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the object must precede the infinitive.",
+   "was": "Verwijderen gebruiker",
+   "s": "Gebruiker verwijderen"
+  },
+  {
+   "id": "ChangeEmailDialog:EmailChangeTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A split compound noun where the matching password dialog has an action.",
+   "was": "E-mail wijziging",
+   "s": "E-mailadres wijzigen"
+  }
+ ]
+}

@@ -1,0 +1,3310 @@
+{
+ "lang": "sq-AL",
+ "unit": "terms",
+ "at": "2026-12-24T16:01:59.761Z",
+ "terms": {
+  "AI": "IA",
+  "AI agents & tools": "Agjentët dhe mjetet e IA",
+  "AI agent": "agjent IA",
+  "AI chat": "bisedë IA",
+  "room": "dhomë",
+  "folder": "dosje",
+  "file": "skedar",
+  "form": "formular",
+  "form space": "hapësirë formularësh",
+  "form filler": "plotësues i formularit",
+  "submission": "dorëzim",
+  "template": "model",
+  "workspace": "hapësirë pune",
+  "member": "anëtar",
+  "guest": "mysafir",
+  "user": "përdorues",
+  "group": "grup",
+  "owner": "pronar",
+  "Full admin": "superadministrator",
+  "administrator": "administrator",
+  "manager": "menaxher",
+  "editor": "redaktues",
+  "viewer": "shikues",
+  "content creator": "krijues i përmbajtjes",
+  "quota": "kuotë",
+  "storage": "hapësirë ruajtëse / ruajtje",
+  "backup": "kopje rezervë",
+  "backup code": "kod rezervë",
+  "restore": "rivendos",
+  "reset": "rivendos",
+  "plugin": "shtojcë",
+  "add-on": "shtesë",
+  "subscription": "abonim",
+  "plan": "plan",
+  "payment method": "mënyrë pagese",
+  "payer": "pagues",
+  "wallet": "portofol",
+  "top up": "mbush / rimbushje",
+  "credit": "kredit",
+  "invoice": "faturë",
+  "billing": "faturim",
+  "link": "lidhje",
+  "share": "ndaj",
+  "access": "akses",
+  "access rights": "të drejta aksesi",
+  "invite": "fto",
+  "archive": "arkiv",
+  "trash": "kosh",
+  "tag": "etiketë",
+  "API key": "çelës API",
+  "third-party": "i palës së tretë / i palëve të treta",
+  "authentication": "autentifikim",
+  "token": "token",
+  "encryption": "enkriptim",
+  "decryption": "dekriptim",
+  "passphrase": "frazëkalim",
+  "watermark": "filigran",
+  "knowledge base": "bazë njohurish",
+  "skill": "aftësi",
+  "MCP server": "server MCP",
+  "Developer Tools": "Mjetet e Zhvilluesit",
+  "history": "historik",
+  "move": "zhvendos",
+  "edit": "redakto",
+  "delete": "fshi",
+  "remove": "hiq",
+  "enable": "aktivizo",
+  "disable": "çaktivizo",
+  "embed": "ngulit"
+ },
+ "findings": [
+  {
+   "id": "Common:AIChatBenefitAgentsAndSkillSets",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI\" is \"IA\" in the rest of the interface.",
+   "was": "Përshtateni AI-në me detyrat tuaja me agjentë dhe grupe aftësish",
+   "s": "Përshtateni IA-në me detyrat tuaja me agjentë dhe grupe aftësish"
+  },
+  {
+   "id": "Common:AIInterruptedLimitReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI\" is \"IA\" in the rest of the interface.",
+   "was": "Përgjigjja u ndërpre: u arrit kufiri i shpenzimeve të AI",
+   "s": "Përgjigjja u ndërpre: u arrit kufiri i shpenzimeve të IA"
+  },
+  {
+   "id": "Common:AIPaused",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI\" is \"IA\" in the rest of the interface.",
+   "was": "AI është pezulluar",
+   "s": "IA është pezulluar"
+  },
+  {
+   "id": "Common:AIProviderOutOfCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The provider is \"ofruesi i IA\" elsewhere, here \"AI\".",
+   "was": "Ofruesit të AI i kanë mbaruar kreditet",
+   "s": "Ofruesit të IA i kanë mbaruar kreditet"
+  },
+  {
+   "id": "Common:DocumentAgentEnableHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is \"biseda IA\" elsewhere, here \"AI\".",
+   "was": "Përdoruesit mund t'ia besojnë agjentit detyra me dokumente nga biseda e AI.",
+   "s": "Përdoruesit mund t'ia besojnë agjentit detyra me dokumente nga biseda IA."
+  },
+  {
+   "id": "Common:OAuthAiName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI\" is \"IA\" in the rest of the interface.",
+   "was": "AI",
+   "s": "IA"
+  },
+  {
+   "id": "Common:OAuthAiReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI\" is \"IA\" in the rest of the interface.",
+   "was": "Shiko bisedat me AI dhe cilësimet e AI",
+   "s": "Shikoni bisedat me IA dhe cilësimet e IA"
+  },
+  {
+   "id": "Common:OAuthAiWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI\" is \"IA\" in the rest of the interface.",
+   "was": "Bisedoni me AI, shikoni dhe menaxhoni bisedat me AI dhe cilësimet e AI",
+   "s": "Bisedoni me IA, shikoni dhe menaxhoni bisedat me IA dhe cilësimet e IA"
+  },
+  {
+   "id": "Common:UnlockAIDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes \"IA\" and \"AI\" in one string and calls editors \"redaktorët\" instead of \"redaktuesit\".",
+   "was": "Aktivizoni agjentët dhe mjetet e IA për të biseduar me AI, për të ekzekutuar agjentë dhe për të lidhur mjete të jashtme — në të gjithë redaktorët dhe aplikacionet. Fuqizuar nga OpenRouter.",
+   "s": "Aktivizoni agjentët dhe mjetet e IA për të biseduar me IA, për të ekzekutuar agjentë dhe për të lidhur mjete të jashtme — në të gjithë redaktuesit dhe aplikacionet. Fuqizuar nga OpenRouter."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes \"IA\" and \"AI\", uses \"redaktorët\" for editors, and \"historia\"/\"restaurohet\" instead of the usual \"historiku\"/\"rivendoset\".",
+   "was": "Aktivizoni ose çaktivizoni agjentët dhe mjetet e IA në të gjithë redaktorët e {{productName}} dhe {{organizationName}}. Kur çaktivizohen, seksioni {{aiSettings}} fshihet, agjentët AI bëhen të padisponueshëm për të gjithë përdoruesit dhe {{organizationName}} {{aiServices}} me pagesë nuk mund të aksesohen më. Historia e ndërveprimeve tuaja mbahet e sigurt dhe restaurohet plotësisht nëse aktivizoni përsëri {{aiServices}}.",
+   "s": "Aktivizoni ose çaktivizoni agjentët dhe mjetet e IA në të gjithë redaktuesit e {{productName}} dhe {{organizationName}}. Kur çaktivizohen, seksioni {{aiSettings}} fshihet, agjentët IA bëhen të padisponueshëm për të gjithë përdoruesit dhe {{organizationName}} {{aiServices}} me pagesë nuk mund të aksesohen më. Historiku i ndërveprimeve tuaja mbahet i sigurt dhe rivendoset plotësisht nëse aktivizoni përsëri {{aiServices}}."
+  },
+  {
+   "id": "WebPlugins:CreateWithAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI\" is \"IA\" in the rest of the interface.",
+   "was": "Krijoni me AI",
+   "s": "Krijoni me IA"
+  },
+  {
+   "id": "WebPlugins:PluginSDKAiDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI\" is \"IA\" in the rest of the interface.",
+   "was": "Përshkruani shtojcën që ju nevojitet dhe AI do ta gjenerojë për ju në bisedën me AI, ose ngarkoni shtojcën tuaj si skedar ZIP. Aktivizoni shtojcat nga lista më poshtë. Mostrat e shtojcave vijnë me kodin burimor në {{github}}.",
+   "s": "Përshkruani shtojcën që ju nevojitet dhe IA do ta gjenerojë për ju në bisedën IA, ose ngarkoni shtojcën tuaj si skedar ZIP. Aktivizoni shtojcat nga lista më poshtë. Mostrat e shtojcave vijnë me kodin burimor në {{github}}."
+  },
+  {
+   "id": "Common:AIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same feature is \"Bisedë IA\" on the button; the stray dash is wrong.",
+   "was": "Bisedë - IA",
+   "s": "Bisedë IA"
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is \"Arbitri i IA\" on its own page; this is English word order.",
+   "was": "IA Arbitër",
+   "s": "Arbitri i IA"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled \"Bisedë IA\", not \"IA Chat\".",
+   "was": "Çdo skedar i përfunduar emërtohet me një numër, emrin e dorëzuesit dhe datën e dorëzimit. Përdorni butonin IA Chat për të bërë pyetje ose për të marrë përmbledhje mbi dorëzimet.",
+   "s": "Çdo skedar i përfunduar emërtohet me një numër, emrin e dorëzuesit dhe datën e dorëzimit. Përdorni butonin Bisedë IA për të bërë pyetje ose për të marrë përmbledhje mbi dorëzimet."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"chat-in\" and \"Result storage\" are left in English while the sibling role descriptions translate them, and \"ftohin\" is a typo.",
+   "was": "Menaxherët e Agjentëve mund të menaxhojnë agjentin IA të caktuar, të ftohin përdorues të rinj dhe të caktojnë rolet nën nivelin e tyre.\nAta mund të përdorin chat-in, të ngarkojnë skedarë njohurish, të punojnë me Result storage, dhe të menaxhojnë cilësimet e chat-it.",
+   "s": "Menaxherët e agjentëve mund të menaxhojnë agjentin IA të caktuar, të ftojnë përdorues të rinj dhe të caktojnë role nën nivelin e tyre.\nAta mund të përdorin bisedën, të ngarkojnë skedarë njohurish, të punojnë me ruajtjen e rezultateve dhe të menaxhojnë cilësimet e bisedës."
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English word order; other strings say \"Serverë MCP\".",
+   "was": "MCP server",
+   "s": "Server MCP"
+  },
+  {
+   "id": "Common:MCPSettingTitle",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Left in English while Common:MCPServers is translated.",
+   "was": "MCP servers",
+   "s": "Serverë MCP"
+  },
+  {
+   "id": "Common:CopyFolderItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"dosje\" everywhere else, not \"folder\".",
+   "was": "Folderi <2>{{title}}</2> është kopjuar me sukses në <1>{{folderName}}</1>",
+   "s": "Dosja <2>{{title}}</2> u kopjua me sukses në <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:DuplicateFolderItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"dosje\" everywhere else, and the action is duplicating, not copying.",
+   "was": "Folderi <2>{{title}}</2> është kopjuar me sukses",
+   "s": "Dosja <2>{{title}}</2> u duplikua me sukses"
+  },
+  {
+   "id": "Common:DuplicateItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says \"copied\" although the action is named duplicate (Duplikim).",
+   "was": "<2>{{title}}</2> është kopjuar me sukses",
+   "s": "<2>{{title}}</2> u duplikua me sukses"
+  },
+  {
+   "id": "Common:MoveFolderItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"dosje\" everywhere else, not \"folder\".",
+   "was": "Folderi <2>{{title}}</2> është zhvendosur me sukses në <1>{{folderName}}</1>",
+   "s": "Dosja <2>{{title}}</2> u zhvendos me sukses në <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:FromTemplateRoomInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses \"folderët\" and \"fajljet\" instead of \"dosjet\" and \"skedarët\".",
+   "was": "Krijo një dhomë bazuar në një model. Të gjitha cilësimet, përdoruesit, folderët dhe fajljet do të merren nga modeli i dhomës i zgjedhur.",
+   "s": "Krijoni një dhomë bazuar në një model. Të gjitha cilësimet, përdoruesit, dosjet dhe skedarët do të merren nga modeli i dhomës i zgjedhur."
+  },
+  {
+   "id": "Common:StorageRestrictions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"dosje\" everywhere else, not \"folder\".",
+   "was": "Pa veprim, ngarkimi, krijimi dhe redaktimi i skedarëve dhe folderëve do të kufizohet derisa të çlironi hapësirë.",
+   "s": "Pa veprim, ngarkimi, krijimi dhe redaktimi i skedarëve dhe dosjeve do të kufizohet derisa të lironi hapësirë."
+  },
+  {
+   "id": "Common:WithSubfolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"dosje\" everywhere else, and the plural is required.",
+   "was": "Me nënfolder",
+   "s": "Me nëndosje"
+  },
+  {
+   "id": "Common:MoveToFolderMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"nënfolderin\" next to \"dosjen\" in one string, and informal address.",
+   "was": "Nuk mund ta zhvendosësh dosjen në nënfolderin e saj",
+   "s": "Nuk mund ta zhvendosni dosjen në nëndosjen e saj"
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses \"folderet/folderin\" instead of \"dosjet/dosjen\".",
+   "was": "Folderet e sistemit ruajnë kopje të formularëve në faza të ndryshme të plotësimit. Formularët që po plotësohen ruhen në folderin \"Në proces\", ndërsa formularët e kompletuar ruhen në folderin \"I kompletuar\".",
+   "s": "Dosjet e sistemit ruajnë kopje të formularëve në faza të ndryshme të plotësimit. Formularët që po plotësohen ruhen në dosjen \"Në proces\", ndërsa formularët e përfunduar ruhen në dosjen \"I kompletuar\"."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"dosje\" everywhere else, not \"folder\".",
+   "was": "Folderat e Sistemit",
+   "s": "Dosjet e sistemit"
+  },
+  {
+   "id": "CreateEditRoomDialog:RootFolderLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"dosje\" everywhere else, not \"folder\".",
+   "was": "Folder rrënjë",
+   "s": "Dosja rrënjë"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"dosje\" everywhere else, not \"folder\".",
+   "was": "Skedarët ruhen në një ruajtje të palës së tretë {{thirdpartyTitle}} në folderin \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "Skedarët ruhen në një ruajtje të palës së tretë {{thirdpartyTitle}} në dosjen \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesAndFoldersForever",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"foldet\" is a broken word for folders, and \"shuar\" (extinguish) is used instead of \"fshi\" (delete).",
+   "was": "Jeni duke shuar <strong>skedarët ({{filesCount}})</strong> dhe <strong>foldet ({{foldersCount}})</strong>.",
+   "s": "Jeni gati të fshini <strong>skedarët ({{filesCount}})</strong> dhe <strong>dosjet ({{foldersCount}})</strong>."
+  },
+  {
+   "id": "Common:DropzoneFilesSecondary",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English \"or\" is left in and \"fajlle\" is a broken word for files.",
+   "was": "or hidhni fajlle këtu",
+   "s": "ose hidhni skedarët këtu"
+  },
+  {
+   "id": "Common:FileCurrentlyEditedBy",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English \"File\" is left in; the term is \"skedar\".",
+   "was": "File-i po redaktohet nga:",
+   "s": "Skedari po redaktohet nga:"
+  },
+  {
+   "id": "Common:FileVersionRemoved",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Fajz versioni\" is not a word.",
+   "was": "Fajz versioni është fshirë: V.{{version}}.",
+   "s": "Versioni i skedarit u fshi: V.{{version}}."
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreviewHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Watermark is \"filigran\" and files \"skedarë\" elsewhere; \"marka ujësimi\" (irrigation mark) is a wrong calque.",
+   "was": "Kjo paraqitje e imazhit tregon përafërsisht se si do të shfaqet marka ujësimi në fajljet tuaja.",
+   "s": "Kjo pamje paraprake tregon përafërsisht se si do të shfaqet filigrani në skedarët tuaj."
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreview",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Parapri Shumëzimë\" is unreadable (something like multiplication), not watermark preview.",
+   "was": "Parapri Shumëzimë",
+   "s": "Pamje paraprake e filigranit"
+  },
+  {
+   "id": "Common:RoomWatermarkSet",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun needs the definite singular \"Filigrani\", as in the paired \"disabled\" message.",
+   "was": "Filigranë për skedarët në dhomë është aktivizuar",
+   "s": "Filigrani për skedarët në dhomë është aktivizuar"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarkElements",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"elementë filigranë\" lacks the genitive.",
+   "was": "Shtoni elementë filigranë",
+   "s": "Shtoni elemente të filigranit"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocuments",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"to documents\" is lost although the same English is translated in full elsewhere.",
+   "was": "Shtoni filigranë",
+   "s": "Shtoni filigranë në dokumente"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"fajljet\", \"kriera\", \"ri-përshajohen\" and \"dhënat\" are broken words; files are \"skedarët\" and reassign is \"ricaktoj\".",
+   "was": "{{warningMessageMyDocuments}} Të gjitha fajljet e ndarë si dhe dhomat e kriera nga ky kontakt do të ri-përshajohen automatikisht tek një administrator që kryen fshirjen: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Ri-përshajohen dhënat manualisht për të zgjedhur një përdorues tjetër për ri-përshanim.",
+   "s": "{{warningMessageMyDocuments}} Të gjithë skedarët e ndarë, si dhe dhomat e krijuara nga ky kontakt, do t'i ricaktohen automatikisht administratorit që kryen fshirjen: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Ricaktoni të dhënat manualisht për të zgjedhur një përdorues tjetër për ricaktimin."
+  },
+  {
+   "id": "JavascriptSdk:FileContentCopy",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"fajllit\" instead of \"skedarit\", and the sense is reversed to \"restricted copy of the content\".",
+   "was": "Kopje e kufizuar e përmbajtjes së fajllit",
+   "s": "Kufizimi i kopjimit të përmbajtjes së skedarit"
+  },
+  {
+   "id": "Files:PersonalFolderErasureWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says folders instead of files, and Guest is \"Mysafir\", not \"Vizitor\".",
+   "was": "Lloji juaj i përdoruesit është ndryshuar në Vizitor. Dosjet personale do të fshihen brenda 30 ditësh.",
+   "s": "Lloji juaj i përdoruesit është ndryshuar në Mysafir. Skedarët personalë do të fshihen pas 30 ditësh."
+  },
+  {
+   "id": "Wizard:PlaceholderLicense",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Dosja\" means folder; a license file is \"skedar\".",
+   "was": "Dosja juaj e licencës",
+   "s": "Skedari juaj i licencës"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to select a language instead of a country, and uses \"forma\" for form.",
+   "was": "Zgjidhni një gjuhë për të naviguar modelet e formave të disponueshme",
+   "s": "Zgjidhni një shtet për të shfletuar modelet e disponueshme të formularëve"
+  },
+  {
+   "id": "Common:FormEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is \"formular\"; \"forma\" means shape.",
+   "was": "Redaktuesi i Formave",
+   "s": "Redaktuesi i formularëve"
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is \"formular\"; \"forma\" means shape.",
+   "was": "Menaxherët e formave",
+   "s": "Menaxherët e formularëve"
+  },
+  {
+   "id": "Common:FormAdmins",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Adminëtorë\" is not a word; the role is \"administrator\".",
+   "was": "Adminëtorë të formularëve",
+   "s": "Administratorët e formularëve"
+  },
+  {
+   "id": "Common:FormTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is \"formular\" and template is \"model\"; \"Forma shabllone\" reads as shapes.",
+   "was": "Forma shabllone",
+   "s": "Modele formularësh"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Says only \"create form\"; \"Save as PDF\" is lost and \"formë\" means shape.",
+   "was": "Krijo formë",
+   "s": "Ruani si formular PDF"
+  },
+  {
+   "id": "Common:NewPDFForm",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"new PDF format\" instead of form.",
+   "was": "Format PDF i ri",
+   "s": "Formular i ri PDF"
+  },
+  {
+   "id": "EmptyView:CreateForm",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"create a new PDF format\" instead of form.",
+   "was": "Krijoni një format të ri PDF",
+   "s": "Krijoni një formular të ri PDF"
+  },
+  {
+   "id": "Files:FormRoomCreationLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"one of the PDF formats\" instead of forms.",
+   "was": "Krijimi bazuar në disa skedarë dhe dosje nuk është i disponueshëm për këtë lloj hapësire. Për të krijuar një të tillë, shko te {{sectionName}} ose përdor një nga format PDF.",
+   "s": "Krijimi bazuar në disa skedarë dhe dosje nuk është i disponueshëm për këtë lloj hapësire. Për të krijuar një hapësirë të tillë, shkoni te seksioni {{sectionName}} ose përdorni një nga formularët PDF."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionFormRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says links to all \"formats\" instead of forms.",
+   "was": "Lidhjet me të gjitha format në hapësirë do të rigjenerohen. Lidhjet e mëparshme me formularët e hapësirës dhe formularët e integruar do të bëhen të padisponueshme.",
+   "s": "Lidhjet me të gjithë formularët në hapësirë do të rigjenerohen. Lidhjet e mëparshme me formularët e hapësirës dhe formularët e integruar do të bëhen të padisponueshme."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionFormRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says links to all \"formats\" instead of forms.",
+   "was": "Lidhjet me të gjitha format në hapësirë do të rigjenerohen. Lidhjet e mëparshme me formularët e hapësirës dhe formularët e integruar do të bëhen të padisponueshme.",
+   "s": "Lidhjet me të gjithë formularët në hapësirë do të rigjenerohen. Lidhjet e mëparshme me formularët e hapësirës dhe formularët e integruar do të bëhen të padisponueshme."
+  },
+  {
+   "id": "Common:RoleFormFiller",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is \"plotësues i formularit\" elsewhere; \"forma\" means shape.",
+   "was": "Plotësues i formës",
+   "s": "Plotësues i formularit"
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"formu\" is a broken word for form, and submission is \"dorëzim\", not \"paraqitje\".",
+   "was": "Çdo dosje përmban të gjitha kopjet e paraqitura të një formu specifik, të organizuara sipas paraqitjes.",
+   "s": "Çdo dosje përmban të gjitha kopjet e dorëzuara të një formulari të caktuar, të organizuara sipas dorëzimit."
+  },
+  {
+   "id": "Common:TourPlusButtonTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is \"formular\"; \"forma\" means shapes.",
+   "was": "Shto forma",
+   "s": "Shtoni formularë"
+  },
+  {
+   "id": "Common:WelcomeFeature1",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is \"formular\" and template is \"model\".",
+   "was": "Krijoni forma PDF nga shabllone ose nga zero",
+   "s": "Krijoni formularë PDF nga modele ose nga zero"
+  },
+  {
+   "id": "Common:WelcomeFeature1Title",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"creation of the Smart Shape\"; smart belongs to creation and form is \"formular\".",
+   "was": "Krijimi i Formës Inteligjente",
+   "s": "Krijim inteligjent i formularëve"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is \"formular\", not \"formë\".",
+   "was": "Futni një fjalëkalim për ta ruajtur si formë PDF",
+   "s": "Futni një fjalëkalim për ta ruajtur si formular PDF"
+  },
+  {
+   "id": "Files:WarningCopyToFormRoomServal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is \"formular\"; also \"at the same time\" instead of \"one at a time\".",
+   "was": "Kopjimi i disa skedarëve në hapësirën e plotësimit të formularit nuk mbështetet. Kopjo një formë PDF {{ organizationName }} në të njëjtën kohë.",
+   "s": "Kopjimi i disa skedarëve në hapësirën e plotësimit të formularit nuk mbështetet. Kopjoni nga një formular PDF {{ organizationName }} në çdo herë."
+  },
+  {
+   "id": "Files:LeaveRoomFormFillingWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Second mention of forms is \"forma\" instead of \"formularë\".",
+   "was": "Ju jeni aktualisht i caktuar për plotësimin e formularëve në këtë hapësirë. Largimi do të ndalojë ato forma në hapin tuaj. Ju mund të rilidheni vetëm përmes një ftese të re nga një administrator i dhomës.",
+   "s": "Ju jeni aktualisht i caktuar për plotësimin e formularëve në këtë hapësirë. Largimi do t'i ndalojë ata formularë në hapin tuaj. Mund të ribashkoheni vetëm përmes një ftese të re nga një administrator i dhomës."
+  },
+  {
+   "id": "Common:RoomRemoveUserConfirmationText",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The first sentence (you are about to remove a user) is lost, and forms are \"formë\".",
+   "was": "Ju lutemi vini re se ky përdorues po merr pjesë aktive në plotësimin e formularit. Nëse vazhdoni, çdo formë në të cilën ata përfshihen do të ndalet në hapin e tyre.",
+   "s": "Jeni gati të hiqni një përdorues nga dhoma. Ju lutemi vini re se ky përdorues po merr pjesë aktive në plotësimin e formularit. Nëse vazhdoni, çdo formular në të cilin ai është i përfshirë do të ndalet në hapin e tij."
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The first sentence (you are about to remove a user) is lost, and forms are \"formë\".",
+   "was": "Ju lutemi vini re se ky përdorues po merr pjesë aktive në plotësimin e formularit. Nëse vazhdoni, çdo formë në të cilën ata përfshihen do të ndalet në hapin e tyre.",
+   "s": "Jeni gati të hiqni një përdorues nga dhoma. Ju lutemi vini re se ky përdorues po merr pjesë aktive në plotësimin e formularit. Nëse vazhdoni, çdo formular në të cilin ai është i përfshirë do të ndalet në hapin e tij."
+  },
+  {
+   "id": "Files:EmptyFormSubFolderDoneDescriptionText",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word \"forms\" is missing, so the sentence is broken.",
+   "was": "Këtu do të gjeni që janë plotësuar plotësisht nga përdorues të tjerë.",
+   "s": "Këtu do të gjeni formularët që janë plotësuar tërësisht nga përdorues të tjerë."
+  },
+  {
+   "id": "Settings:BlankForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Formulë\" means formula, not form.",
+   "was": "Formulë PDF e zbrazët {{organizationName}}",
+   "s": "Formular PDF bosh {{organizationName}}"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Common:FormStoppedNotify says \"Formulari u ndal\"; \"forma\" means shape.",
+   "was": "Forma ndaloi",
+   "s": "Formulari u ndal"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is \"formular\" and template is \"model\".",
+   "was": "Krijoni shabllon të formës bosh",
+   "s": "Krijoni model formulari bosh"
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submissions are \"dorëzime\" elsewhere; \"dërgime\" is used only here.",
+   "was": "Dërgimet e përfunduara",
+   "s": "Dorëzimet e përfunduara"
+  },
+  {
+   "id": "Common:WelcomeFeature2",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submissions are \"dorëzime\"; \"paraqitjet\" reads as appearances.",
+   "was": "Monitoroni progresin dhe paraqitjet menjëherë",
+   "s": "Monitoroni menjëherë progresin dhe dorëzimet"
+  },
+  {
+   "id": "AiSuggestions:AiFormBreakDownTheAnswersPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submissions are \"dorëzime\"; \"dërgesat\" means parcels.",
+   "was": "Tregoni si shpërndahen përgjigjet e këtij formulari: numrin për secilën fushë me zgjedhje dhe si shpërndahen dërgesat me kalimin e kohës. Përmendni fushat që keni përdorur. Nëse ky informacion nuk është dhënë, pyetni mua se cilat fusha duhet zbërthyer së pari.",
+   "s": "Tregoni si shpërndahen përgjigjet e këtij formulari: numrin për secilën fushë me zgjedhje dhe si shpërndahen dorëzimet me kalimin e kohës. Përmendni fushat që keni përdorur. Nëse ky informacion nuk është dhënë, pyetni mua se cilat fusha duhet zbërthyer së pari."
+  },
+  {
+   "id": "Common:DashboardInstallBulletCreateRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A submitted form is \"i dorëzuar\" elsewhere, not \"i dërguar\" (sent).",
+   "was": "Çdo formular i dërguar përfundon në një pasqyrë të vetme — nuk ka më nevojë të gjurmoni bashkëngjitjet e e-mailit.",
+   "s": "Çdo formular i dorëzuar përfundon në një pasqyrë të vetme — nuk ka më nevojë të gjurmoni bashkëngjitjet e emailit."
+  },
+  {
+   "id": "Webhooks:FormSubmit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submitted is \"u dorëzua\" elsewhere, not \"u dërgua\" (sent).",
+   "was": "Formulari u dërgua",
+   "s": "Formulari u dorëzua"
+  },
+  {
+   "id": "InfoPanel:FormRoomResultsFolderNote",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The text is corrupted and unreadable.",
+   "was": "Dos eatave do tëfaqet pas dëimit të parë të formularit",
+   "s": "Dosja e rezultateve do të shfaqet pas dorëzimit të parë të formularit."
+  },
+  {
+   "id": "Common:FormStartedToFill",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filling a form is \"plotësoj\"; \"mbush\" is for filling a container.",
+   "was": "Filloi të mbushej.",
+   "s": "Filloi plotësimin."
+  },
+  {
+   "id": "Common:SelectorInfoBarTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filling a form is \"plotësim\", not \"mbushje\".",
+   "was": "Dërgoni në dhomë për mbushje",
+   "s": "Dërgoni në dhomë për plotësim"
+  },
+  {
+   "id": "Files:Template",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, including the Templates section.",
+   "was": "Shabllon",
+   "s": "Model"
+  },
+  {
+   "id": "Files:TemplateName",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"module name\" instead of template name.",
+   "was": "Emri i Modulit",
+   "s": "Emri i modelit"
+  },
+  {
+   "id": "Files:TemplateRemoved",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English \"Template\" is left in and the agreement is broken.",
+   "was": "Template të dhoma të zgjedhura janë fshirë",
+   "s": "Modelet e zgjedhura të dhomave janë fshirë"
+  },
+  {
+   "id": "Files:DeleteTemplateAction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Fshini shabllonin",
+   "s": "Fshini modelin"
+  },
+  {
+   "id": "Files:SaveAsTemplate",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"modelo\" is not Albanian.",
+   "was": "Ruani si modelo",
+   "s": "Ruani si model"
+  },
+  {
+   "id": "Files:RoomTemplate",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Modelo\" is not Albanian.",
+   "was": "Modelo i dhomës",
+   "s": "Modeli i dhomës"
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplates",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"qendrueshmëritë\" (stabilities) is not templates, and the sentence is ungrammatical.",
+   "was": "A ju vërtetë doni të fshani qendrueshmëritë e dhoma të zgjedhura? Ato nuk mund të rivendosen.",
+   "s": "Dëshironi vërtet të fshini modelet e zgjedhura të dhomave? Ato nuk mund të rivendosen."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplateWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in the same dialog, not \"shabllon\".",
+   "was": "I kuptoj pasojat dhe dua të fshij shabllonin",
+   "s": "I kuptoj pasojat dhe dua të fshij modelin"
+  },
+  {
+   "id": "Common:EmptyLibrary",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, and \"shabllonë\" is misspelt.",
+   "was": "Nuk ka shabllonë të disponueshëm në këtë bibliotekë.",
+   "s": "Nuk ka modele të disponueshme në këtë bibliotekë."
+  },
+  {
+   "id": "Common:FromTemplateGallery",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Nga galeria e shablloneve",
+   "s": "Nga galeria e modeleve"
+  },
+  {
+   "id": "Common:FromTemplateGalleryDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Krijoni një hapësirë me një formular të gatshëm nga galeria e shablloneve. Mund ta modifikoni formularin dhe të ftoni anëtarët ta plotësojnë.",
+   "s": "Krijoni një hapësirë me një formular të gatshëm nga galeria e modeleve. Mund ta redaktoni formularin dhe të ftoni anëtarët ta plotësojnë."
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Zgjidhni një shabllon, redaktoni dhe plotësoni, më pas mbledhni dhe analizoni përgjigjet me agjentë IA",
+   "s": "Zgjidhni një model, redaktojeni dhe plotësojeni, më pas mbledhni dhe analizoni përgjigjet me agjentë IA"
+  },
+  {
+   "id": "Common:LibraryHeroTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Krijoni dokumente nga shabllone të gatshme",
+   "s": "Krijoni dokumente nga modele të gatshme"
+  },
+  {
+   "id": "Common:LibrarySampleDocuments",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\", and filling in a form is \"plotësoj\", not \"mbush\".",
+   "was": "Zgjidhni një shabllon për të mbushur",
+   "s": "Zgjidhni një model për ta plotësuar"
+  },
+  {
+   "id": "Common:LibraryStatsSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Shabllone profesionale me mbledhje të të dhënave të mbështetura nga IA",
+   "s": "Modele profesionale me mbledhje të të dhënave të mbështetur nga IA"
+  },
+  {
+   "id": "Common:LibraryStatsTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "{{count}} shabllone të disponueshme në {{language}}",
+   "s": "{{count}} modele të disponueshme në {{language}}"
+  },
+  {
+   "id": "Common:LibraryStatsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Shabllone të gatshme vetëm me një klikim",
+   "s": "Modele të gatshme vetëm me një klikim"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\", and \"Shoh\" is first person instead of an instruction.",
+   "was": "Shoh {{count}} shabllone të disponueshme në {{language}}",
+   "s": "Shfletoni {{count}} modele të disponueshme në {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep1DescShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Shohni shabllonët e disponueshëm në bibliotekë",
+   "s": "Shfletoni modelet e disponueshme në bibliotekë"
+  },
+  {
+   "id": "Common:LibraryStep1Title",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Zgjidhni një shabllon",
+   "s": "Zgjidhni një model"
+  },
+  {
+   "id": "Common:LibraryStep2Desc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\", and filling is \"plotësim\", not \"mbushje\".",
+   "was": "Personalizoni shabllonin dhe ndajeni për mbushje",
+   "s": "Personalizoni modelin dhe ndajeni për plotësim"
+  },
+  {
+   "id": "Common:LibraryTemplateAbout",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Rreth këtij shablloni",
+   "s": "Rreth këtij modeli"
+  },
+  {
+   "id": "Common:LibraryTemplateAboutText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Ky është një shabllon formulari i gatshëm që mund ta përdorni si pikënisje për dokumentin tuaj. Zgjidheni, personalizoni fushat sipas nevojave tuaja, pastaj ndajeni për plotësim. Formularët e plotësuara ruhen te «Formularët e mi», ku mund t'i rishikoni, shkarkoni ose përpunoni me agjentë IA.",
+   "s": "Ky është një model formulari i gatshëm që mund ta përdorni si pikënisje për dokumentin tuaj. Zgjidheni, personalizoni fushat sipas nevojave tuaja, pastaj ndajeni për plotësim. Formularët e plotësuar ruhen te «Formularët e mi», ku mund t'i rishikoni, shkarkoni ose përpunoni me agjentë IA."
+  },
+  {
+   "id": "Common:LibraryTemplateHowTo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Si të përdorni këtë shabllon",
+   "s": "Si ta përdorni këtë model"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Klikoni «Përdor shabllonin» për të shtuar një kopje te «Formularët e mi». Prej aty mund të redaktoni fushat e formularit, të konfiguroni rrjedhën e plotësimit dhe ta ndani me marrësit. Pasi të plotësohet, rezultatet mblidhen automatikisht.",
+   "s": "Klikoni «Përdorni modelin» për të shtuar një kopje te «Formularët e mi». Prej aty mund të redaktoni fushat e formularit, të konfiguroni rrjedhën e plotësimit dhe ta ndani me marrësit. Pasi të plotësohet, rezultatet mblidhen automatikisht."
+  },
+  {
+   "id": "Common:TemplateGallery",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Galeria e shablloneve",
+   "s": "Galeria e modeleve"
+  },
+  {
+   "id": "Common:TourLibrary",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" and form is \"formular\"; \"shabllonë\" is also misspelt.",
+   "was": "Shohni shabllone forma të gatshme. Zgjidhni një shabllonë për të krijuar shpejt një formular të ri pa filluar nga e para.",
+   "s": "Shfletoni modele të gatshme formularësh. Zgjidhni një model për të krijuar shpejt një formular të ri pa filluar nga e para."
+  },
+  {
+   "id": "Common:UseTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Përdorni këtë shabllon",
+   "s": "Përdorni këtë model"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordFormCaption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Futni një fjalëkalim për të ruajtur shabllonin",
+   "s": "Futni një fjalëkalim për të ruajtur modelin"
+  },
+  {
+   "id": "EmptyView:FormFromGalleryOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Zgjidhni një formular PDF të gatshëm në galerinë e shablloneve dhe shtojeni në hapësirë.",
+   "s": "Zgjidhni një formular PDF të gatshëm në galerinë e modeleve dhe shtojeni në hapësirë."
+  },
+  {
+   "id": "FormsTour:FormsCreateFirst",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses both \"model\" and \"shabllon\" for template in one sentence.",
+   "was": "Krijoni një hapësirë formularësh nga e para, nga një model i ruajtur ose nga galeria e shablloneve. Shtoni formularët tuaj, ndajini për plotësim dhe rishikoni kopjet e dorëzuara.",
+   "s": "Krijoni një hapësirë formularësh nga e para, nga një model i ruajtur ose nga galeria e modeleve. Shtoni formularët tuaj, ndajini për plotësim dhe rishikoni kopjet e dorëzuara."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFormFromFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Krijoni shabllon formulari nga skedari",
+   "s": "Krijoni model formulari nga skedari"
+  },
+  {
+   "id": "Metadata:FieldNameFreedOnSave",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in the other metadata strings, not \"shabllon\".",
+   "was": "Ky emër mbetet i zënë derisa të ruani shabllonin. Ruajeni fillimisht atë dhe më pas përdoreni këtë emër.",
+   "s": "Ky emër mbetet i zënë derisa të ruani modelin. Ruajeni fillimisht atë dhe më pas përdoreni këtë emër."
+  },
+  {
+   "id": "Settings:DefaultTemplateApplied",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English \"Template-i\" is left in the text.",
+   "was": "Template-i i paracaktuar i ri është aplikuar.",
+   "s": "Modeli i ri i paracaktuar u aplikua."
+  },
+  {
+   "id": "Settings:DefaultTemplateRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" and restore is \"rivendos\"; \"rikuperua\" is recovery.",
+   "was": "Shablloni i paracaktuar u rikuperua.",
+   "s": "Modeli i paracaktuar u rivendos."
+  },
+  {
+   "id": "Settings:DefaultTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Caktoni shabllone të paracaktuara për DOCX, XLSX, PPTX dhe formularë PDF. Këto shabllone aplikohen automatikisht kur përdoruesit krijojnë dokumente të reja, bazuar në gjuhën dhe rajonin e tyre. Ngarkoni shabllone të reja ose rikthejini ato në të paracaktuara.",
+   "s": "Caktoni modele të paracaktuara për DOCX, XLSX, PPTX dhe formularë PDF. Këto modele aplikohen automatikisht kur përdoruesit krijojnë dokumente të reja, bazuar në gjuhën dhe rajonin e tyre. Ngarkoni modele të reja ose rikthejini ato në të paracaktuarat."
+  },
+  {
+   "id": "Settings:DocumentTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is \"model\" in most strings, not \"shabllon\".",
+   "was": "Shabllonet e dokumenteve",
+   "s": "Modelet e dokumenteve"
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Rooms are \"dhomat\"; \"ambientet\" is used only in stray strings.",
+   "was": "Ndryshimet tek kjo etiketë do të ndikojnë në të gjitha ambientet ku përdoret.",
+   "s": "Ndryshimet te kjo etiketë do të ndikojnë në të gjitha dhomat ku përdoret."
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Rooms are \"dhomat\", not \"ambientet\", and \"midiset\" is a typo.",
+   "was": "Ju mund të gruponi ambientet në dosje dhe të kaloni lehtësisht midiset e tyre.",
+   "s": "Mund t'i gruponi dhomat në dosje dhe të kaloni lehtësisht midis tyre."
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"a group of gifts\" instead of a group of rooms.",
+   "was": "Jeni gati të fshini një grup dhaturash. Jeni të sigurt se dëshironi të vazhdoni?",
+   "s": "Jeni gati të fshini një grup dhomash. Jeni të sigurt që dëshironi të vazhdoni?"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"i fiksuar\" means fixed; it should say disabled.",
+   "was": "Grupimi i dhomave është i fiksuar",
+   "s": "Grupimi i dhomave është i çaktivizuar"
+  },
+  {
+   "id": "GroupingRooms:GroupHasBeenDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"zhdukur\" means vanished; deleted is \"u fshi\".",
+   "was": "Grupi është zhdukur",
+   "s": "Grupi u fshi"
+  },
+  {
+   "id": "GroupingRooms:DeleteGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Fshij\" reads as first person; the other delete actions say \"Fshini\".",
+   "was": "Fshij grupin",
+   "s": "Fshini grupin"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Heq\" is first person (I remove); a button needs the imperative.",
+   "was": "Heq grupin",
+   "s": "Hiqni grupin"
+  },
+  {
+   "id": "GroupingRooms:GroupIcon",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Uses the plural \"of groups\" for the icon of one group.",
+   "was": "Ikonë Grupash",
+   "s": "Ikona e grupit"
+  },
+  {
+   "id": "Common:DeleteItemForever",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"zhduket\" means disappears; deleted is \"fshihet\".",
+   "was": "Ky element do të zhduket përgjithmonë. Jeni të sigurt?",
+   "s": "Ky element do të fshihet përgjithmonë. Jeni të sigurt?"
+  },
+  {
+   "id": "Common:DeleteItemsForever",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"zhduken\" means disappear; deleted is \"fshihen\", and the singular string says \"element\".",
+   "was": "Këto {{itemCount}} artikuj do të zhduken përgjithmonë. Jeni të sigurt?",
+   "s": "Këto {{itemCount}} elemente do të fshihen përgjithmonë. Jeni të sigurt?"
+  },
+  {
+   "id": "Common:DeleteAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Fshij\" reads as first person; the other delete actions say \"Fshini\".",
+   "was": "Fshij agjentin",
+   "s": "Fshini agjentin"
+  },
+  {
+   "id": "Common:DeleteKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Fshij\" reads as first person; the other delete actions say \"Fshini\".",
+   "was": "Fshij çelësin e enkriptimit",
+   "s": "Fshini çelësin e enkriptimit"
+  },
+  {
+   "id": "Common:DeleteTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is \"etiketë\" elsewhere, and \"Fshij\" reads as first person.",
+   "was": "Fshij tag",
+   "s": "Fshini etiketën"
+  },
+  {
+   "id": "Common:EditTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is \"etiketë\" elsewhere; the English word is left in.",
+   "was": "Redakto tag",
+   "s": "Redaktoni etiketën"
+  },
+  {
+   "id": "Common:DeleteVersion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Fshij\" reads as first person; the other delete actions say \"Fshini\".",
+   "was": "Fshij versionin",
+   "s": "Fshini versionin"
+  },
+  {
+   "id": "Common:Skip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Anashkaloj\" is first person (I skip); a button needs the imperative.",
+   "was": "Anashkaloj",
+   "s": "Anashkaloni"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Mikëkundër\" is not a word; Guest is \"Mysafiri\".",
+   "was": "Mikëkundër <strong>{{userName}}</strong> do të zhvendoset në seksionin {{membersSection}} dhe do të caktohet tipi <strong>'{{ secondType }}'</strong>. Administratorët e dhomës mund të krijojnë dhe menaxhojnë dhomat e ndarë, ftojnë përdorues të rinj dhe caktojnë role Administrator dhome dhe më poshtë. Administratorët e dhomës kanë akses në seksionin {{documentsSection}}.",
+   "s": "Mysafiri <strong>{{userName}}</strong> do të zhvendoset në seksionin {{membersSection}} dhe do t'i caktohet tipi <strong>'{{ secondType }}'</strong>. Administratorët e dhomës mund të krijojnë dhe menaxhojnë dhomat e caktuara, të ftojnë përdorues të rinj dhe të caktojnë role Administrator dhome dhe më poshtë. Administratorët e dhomës kanë akses në seksionin {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Guests are called \"Pjesëtarët\" (members), which reverses the meaning.",
+   "was": "Pjesëtarët e zgjedhur do të zhvendosen në seksionin {{membersSection}} dhe do të caktohet tipi <strong>'{{ secondType }}'</strong>. Administratorët e dhomës mund të krijojnë dhe menaxhojnë dhomat e ndarë, të ftojnë përdorues të rinj dhe të ndajnë role Administrator dhome dhe më poshtë. Administratorët e dhomës kanë akses në seksionin {{documentsSection}}.",
+   "s": "Mysafirët e zgjedhur do të zhvendosen në seksionin {{membersSection}} dhe do t'u caktohet tipi <strong>'{{ secondType }}'</strong>. Administratorët e dhomës mund të krijojnë dhe menaxhojnë dhomat e caktuara, të ftojnë përdorues të rinj dhe të caktojnë role Administrator dhome dhe më poshtë. Administratorët e dhomës kanë akses në seksionin {{documentsSection}}."
+  },
+  {
+   "id": "Common:ExternalLinksDisabledForGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guest type is \"Mysafir\"; \"të ftuarit\" means any invited people.",
+   "was": "Të ftuarit nuk mund të hyjnë në këtë dhomë sepse lidhjet e jashtme janë çaktivizuara nga administratori juaj.",
+   "s": "Mysafirët nuk mund të hyjnë në këtë dhomë sepse lidhjet e jashtme janë çaktivizuar nga administratori juaj."
+  },
+  {
+   "id": "Common:FormSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guest type is \"Mysafir\"; \"të ftuar\" means any invited people.",
+   "was": "Krijoni, redaktoni ose ngarkoni formularë PDF. Ftoni anëtarë dhe të ftuar t'i plotësojnë ata, shqyrtoni kopjet e plotësuara dhe analizoni përgjigjet në një fletëllogaritje.",
+   "s": "Krijoni, redaktoni ose ngarkoni formularë PDF. Ftoni anëtarë dhe mysafirë t'i plotësojnë, shqyrtoni kopjet e plotësuara dhe analizoni përgjigjet në një fletëllogaritëse."
+  },
+  {
+   "id": "Common:GuestApprovalNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses \"i ftuari\" and \"mysafirëve\" for guest in one sentence.",
+   "was": "Pasi të aprovohet, i ftuari i përbashkët do të shtohet në listën e mysafirëve në {{sectionName}}.",
+   "s": "Pasi të miratohet, mysafiri i ndarë do të shtohet në listën tuaj të mysafirëve në {{sectionName}}."
+  },
+  {
+   "id": "Common:GuestCantCreateOrUploadTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guest type is \"Mysafir\"; \"të ftuarit\" means any invited people.",
+   "was": "Të ftuarit nuk mund të krijojnë ose ngarkojnë skedarë.",
+   "s": "Mysafirët nuk mund të krijojnë ose ngarkojnë skedarë."
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guests list is \"Mysafirët\", not \"të ftuarit\".",
+   "was": "Shtoni kontaktet ekzistuese të hapësirës së punës. Ose ftoni përdorues të rinj personalisht me email. Përdorues të rinj do të shtohen në listën tuaj të të ftuarve.",
+   "s": "Shtoni kontaktet ekzistuese të hapësirës së punës. Ose ftoni përdorues të rinj personalisht me email. Përdoruesit e rinj do të shtohen në listën tuaj të mysafirëve."
+  },
+  {
+   "id": "Common:NotFoundFilterGuestsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses \"mysafir\" and \"të ftuarve\" for guest in one string.",
+   "was": "Asnjë mysafir nuk përputhet me kërkimin tuaj. Ju lutemi rregulloni parametrat e kërkimit ose pastroni fushën e kërkimit për të parë listën e plotë të të ftuarve.",
+   "s": "Asnjë mysafir nuk përputhet me kërkimin tuaj. Ju lutemi rregulloni parametrat e kërkimit ose pastroni fushën e kërkimit për të parë listën e plotë të mysafirëve."
+  },
+  {
+   "id": "Common:NotFoundGuestsDescriptionAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guest type is \"Mysafir\"; \"të ftuarit\" means any invited people.",
+   "was": "Të ftuarit e rinj do të shtohen këtu pasi t'i ftoni te agjenti.",
+   "s": "Mysafirët e rinj do të shtohen këtu pasi t'i ftoni te agjenti."
+  },
+  {
+   "id": "AiSuggestions:RoomsShowRoomsWithExternalAccessPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guest type is \"Mysafir\", not \"të ftuar\".",
+   "was": "Shfaqni dhomat që janë të akseshme për të ftuar, përdorues të jashtëm ose përmes lidhjeve publike. Pyetni nëse dua të gjitha dhomat apo një tip të caktuar dhome.",
+   "s": "Shfaqni dhomat që janë të aksesueshme për mysafirë, përdorues të jashtëm ose përmes lidhjeve publike. Pyetni nëse dua të gjitha dhomat apo një tip të caktuar dhome."
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guest type is \"Mysafir\", not \"të ftuar\", and access is \"akses\".",
+   "was": "Skedarët dhe dosjet tuaja personale në seksionin {{sectionName}} do të <1>fshihen</1> pasi të ftuarit nuk kanë qasje në këtë seksion. Skedarët mbeten të disponueshëm për shikim dhe shkarkim <1>për 30 ditë</1>.",
+   "s": "Skedarët dhe dosjet tuaja personale në seksionin {{sectionName}} do të <1>fshihen</1> pasi mysafirët nuk kanë akses në këtë seksion. Skedarët mbeten të disponueshëm për shikim dhe shkarkim <1>për 30 ditë</1>."
+  },
+  {
+   "id": "InfoPanel:GuestsEmptyScreenText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guest type is \"Mysafir\", not \"të ftuar\".",
+   "was": "Shikoni detajet e të ftuarve këtu",
+   "s": "Shikoni detajet e mysafirëve këtu"
+  },
+  {
+   "id": "PeopleTranslations:SuccessChangeGuestStatus",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guest type is \"Mysafir\", not \"i ftuar\".",
+   "was": "Statusi i të ftuarit u ndryshua me sukses",
+   "s": "Statusi i mysafirit u ndryshua me sukses"
+  },
+  {
+   "id": "Settings:InvitationSettingsMobile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guest type is \"Mysafir\", not \"të ftuar\".",
+   "was": "Konfiguroni opsionet e ftesës për anëtarët e brendshëm dhe të ftuarit e jashtëm të hapësirës suaj të punës.",
+   "s": "Konfiguroni opsionet e ftesës për anëtarët e brendshëm dhe mysafirët e jashtëm të hapësirës suaj të punës."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuest",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Aktifizoni\" is a typo for \"Aktivizoni\".",
+   "was": "Aktifizoni mysafirin",
+   "s": "Aktivizoni mysafirin"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Remove is \"hiq\"; \"Fshini\" is used for the separate Delete guest action.",
+   "was": "Fshini mysafirin",
+   "s": "Hiqni mysafirin"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Remove is \"hiq\"; \"Fshini\" is used for the separate Delete action.",
+   "was": "Fshini mysafirët",
+   "s": "Hiqni mysafirët"
+  },
+  {
+   "id": "Common:RoomRemoveUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the user was deleted, but they were only removed from the room.",
+   "was": "Përdoruesi u fshi",
+   "s": "Përdoruesi u hoq."
+  },
+  {
+   "id": "Common:RemoveFromList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says delete from list; remove is \"hiq\".",
+   "was": "Fshini nga lista",
+   "s": "Hiqni nga lista"
+  },
+  {
+   "id": "Common:RemovedFromList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says deleted from list; removed is \"u hoq\".",
+   "was": "Fshirë nga lista",
+   "s": "U hoq nga lista"
+  },
+  {
+   "id": "Common:RemoveFromFavorites",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says delete from favorites; remove is \"hiq\".",
+   "was": "Fshini nga të preferuarat",
+   "s": "Hiqni nga të preferuarat"
+  },
+  {
+   "id": "Common:RemovedFromFavorites",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says deleted instead of removed, and has a stray quotation mark at the end.",
+   "was": "Fshirë nga të preferuarat\"",
+   "s": "U hoq nga të preferuarat"
+  },
+  {
+   "id": "PeopleTranslations:DisabledEmployeeStatus",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "A status label reads as the command \"Disable\".",
+   "was": "Çaktivizoni",
+   "s": "I çaktivizuar"
+  },
+  {
+   "id": "Common:ServiceIsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled is \"i çaktivizuar\" elsewhere, not \"i fikur\" (switched off).",
+   "was": "Shërbimi është fikur",
+   "s": "Shërbimi është i çaktivizuar"
+  },
+  {
+   "id": "Settings:DisableAiServices",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Shkaktivizoni\" is not a word; disable is \"Çaktivizoni\".",
+   "was": "Shkaktivizoni {{aiServices}}",
+   "s": "Çaktivizoni {{aiServices}}"
+  },
+  {
+   "id": "Common:RoomAdministration",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Administrata\" is a government administration; the activity is \"administrimi\".",
+   "was": "Administrata",
+   "s": "Administrimi"
+  },
+  {
+   "id": "InfoPanel:Administration",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Administrata\" is a government administration; the activity is \"administrimi\".",
+   "was": "Administrata",
+   "s": "Administrimi"
+  },
+  {
+   "id": "Common:PrivateRoomOwnerCannotBeDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room owner is \"pronar\" elsewhere, not \"zotërues\".",
+   "was": "Nuk u çaktivizua: një llogari që zotëron një dhomë të enkriptuar nuk mund të çaktivizohet. Fillimisht ndryshoni zotëruesin e secilës prej dhomave të saj të enkriptuara.",
+   "s": "Nuk u çaktivizua: një llogari që zotëron një dhomë të enkriptuar nuk mund të çaktivizohet. Fillimisht ndryshoni pronarin e secilës prej dhomave të saj të enkriptuara."
+  },
+  {
+   "id": "Common:PrivateRoomsKeptWithAccount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room owner is \"pronar\" elsewhere, not \"zotërues\".",
+   "was": "Të dhënat u ricaktuan, por disa dhoma të enkriptuara mbetën te kjo llogari: askush që mund t'i marrë nuk ka çelës enkriptimi. Një superadministrator që është anëtar i një dhome të tillë mund të ndryshojë zotëruesin e saj.",
+   "s": "Të dhënat u ricaktuan, por disa dhoma të enkriptuara mbetën te kjo llogari: askush që mund t'i marrë nuk ka çelës enkriptimi. Një superadministrator që është anëtar i një dhome të tillë mund të ndryshojë pronarin e saj."
+  },
+  {
+   "id": "Settings:ApiKeysDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is \"pronar\" elsewhere, not \"zotërues\".",
+   "was": "Si zotërues/administrator, mund të shikoni dhe menaxhoni të gjithë çelësat API në këtë hapësirë pune.",
+   "s": "Si pronar ose administrator, mund të shikoni dhe menaxhoni të gjithë çelësat API të kësaj hapësire pune."
+  },
+  {
+   "id": "Settings:PrivateRoomLinksDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room owner is \"pronar\" elsewhere, not \"zotërues\".",
+   "was": "Lejo zotëruesit dhe menaxherët e dhomave të krijojnë lidhje të jashtme për dhomat e enkriptuara dhe për skedarët e dosjet e tyre. Kur ky cilësim është i çaktivizuar, lidhjet ekzistuese nuk funksionojnë derisa të aktivizohet përsëri.",
+   "s": "Lejoni pronarët dhe menaxherët e dhomave të krijojnë lidhje të jashtme për dhomat e enkriptuara dhe për skedarët e dosjet e tyre. Kur ky cilësim është i çaktivizuar, lidhjet ekzistuese nuk funksionojnë derisa të aktivizohet përsëri."
+  },
+  {
+   "id": "CompletedForm:DescriptionForAnonymous",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The form owner is \"Pronari i formularit\" in the same window, not \"zotëruesi\".",
+   "was": "Formulari juaj PDF i dorëzuar iu caktua një numër unik i formularit. Për të kontrolluar statusin, ju lutemi kontaktoni zotëruesin e formularit.",
+   "s": "Formularit tuaj PDF të dorëzuar iu caktua një numër unik. Për të kontrolluar statusin, ju lutemi kontaktoni pronarin e formularit."
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Pagesi\" is not a word; the role is \"Paguesi\".",
+   "was": "Vetëm Pagesi mund të menaxhojë këtë seksion. <1>Mësoni më shumë</1>",
+   "s": "Vetëm Paguesi mund ta menaxhojë këtë seksion. <1>Mësoni më shumë</1>"
+  },
+  {
+   "id": "Common:BillingPaymentMethodCardDesc",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says payment details instead of payer details, and the card agreement is broken.",
+   "was": "Kartat e lidhur dhe detajet e pagesës",
+   "s": "Karta e lidhur dhe detajet e paguesit"
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product editors are \"redaktuesit\" elsewhere, not \"redaktorët\", and an article is missing.",
+   "was": "Ju lutemi kini parasysh: mund të aktivizoni gjuhët RTL për ndërfaqen hapësirës së punës në modalitetin beta. Mbështetja RTL për redaktorët do të jetë e disponueshme së shpejti.",
+   "s": "Ju lutemi kini parasysh: mund të aktivizoni gjuhët RTL për ndërfaqen e hapësirës së punës në modalitetin beta. Mbështetja RTL për redaktuesit do të jetë e disponueshme së shpejti."
+  },
+  {
+   "id": "Common:FixInSkillEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is \"redaktues\" elsewhere, not \"editor\".",
+   "was": "Korrigjo në editorin e aftësive",
+   "s": "Korrigjoni në redaktuesin e aftësive"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editors are \"redaktuesit\" elsewhere, and \"headerin\" is left in English.",
+   "was": "Logo për headerin e editorëve",
+   "s": "Logo për kokën e redaktuesve"
+  },
+  {
+   "id": "Common:LogoForEditors",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is \"redaktues\" elsewhere, not \"redaktor\".",
+   "was": "Logoja për redaktorin {{editorName}}",
+   "s": "Logo për redaktuesin {{editorName}}"
+  },
+  {
+   "id": "Common:IntegrationInstallOwnStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is \"redaktues\" elsewhere, not \"redaktor\".",
+   "was": "Zbatoni API-në {{organizationName}} {{productName}} në aplikacionin tuaj: gjeneroni një konfigurim të redaktorit me URL-në e dokumentit, URL-në e kthimit të thirrjes dhe çelësin, ngarkoni redaktorin në faqen tuaj dhe trajtoni kthimin e thirrjes për ta ruajtur dokumentin e redaktuar përsëri në ruajtjen tuaj.",
+   "s": "Zbatoni API-në {{organizationName}} {{productName}} në aplikacionin tuaj: gjeneroni një konfigurim të redaktuesit me URL-në e dokumentit, URL-në e kthimit të thirrjes dhe çelësin, ngarkoni redaktuesin në faqen tuaj dhe trajtoni kthimin e thirrjes për ta ruajtur dokumentin e redaktuar përsëri në ruajtjen tuaj."
+  },
+  {
+   "id": "Common:UpgradeApiIntegrationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editors are \"redaktuesit\" elsewhere, not \"redaktorët\".",
+   "was": "Integroni redaktorët drejtpërdrejt në produktin ose rrjedhën tuaj të punës.",
+   "s": "Integroni redaktuesit drejtpërdrejt në produktin ose rrjedhën tuaj të punës."
+  },
+  {
+   "id": "Common:UpgradeDeveloperDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editors are \"redaktuesit\" elsewhere, not \"redaktorët\".",
+   "was": "Për bizneset që duan të personalizojnë dhe të integrojnë redaktorët në produktin e tyre",
+   "s": "Për bizneset që duan të personalizojnë dhe të integrojnë redaktuesit në produktin e tyre"
+  },
+  {
+   "id": "Common:UpgradeEditorsUnavailableNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editors are \"redaktuesit\" elsewhere, not \"redaktorët\".",
+   "was": "Ju lutemi, kini parasysh se redaktorët nuk do të jenë të disponueshëm gjatë përmirësimit.",
+   "s": "Ju lutemi, kini parasysh se redaktuesit nuk do të jenë të disponueshëm gjatë përmirësimit."
+  },
+  {
+   "id": "Common:UpgradeEnterpriseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editors are \"redaktuesit\" elsewhere, not \"redaktorët\".",
+   "was": "Për bizneset që duan të integrojnë redaktorët në platformën që përdorin",
+   "s": "Për bizneset që duan të integrojnë redaktuesit në platformën që përdorin"
+  },
+  {
+   "id": "Common:UpgradeWhiteLabelingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editors are \"redaktuesit\" elsewhere, not \"redaktorët\".",
+   "was": "Personalizoni redaktorët me markën tuaj për t'iu përshtatur produktit tuaj.",
+   "s": "Personalizoni redaktuesit me markën tuaj për t'iu përshtatur produktit tuaj."
+  },
+  {
+   "id": "FillPDFDialog:FillOutDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is \"redaktues\" elsewhere, not \"redaktor\".",
+   "was": "Plotësoni fushat e formularit origjinal në dritaren e redaktorit.",
+   "s": "Plotësoni fushat e formularit origjinal në dritaren e redaktuesit."
+  },
+  {
+   "id": "JavascriptSdk:AllTypesSupportedByEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editors are \"redaktuesit\" elsewhere, not \"redaktorët\".",
+   "was": "Të gjitha llojet e mbështetura nga redaktorët e {{organizationName}}",
+   "s": "Të gjitha llojet e mbështetura nga redaktuesit e {{organizationName}}"
+  },
+  {
+   "id": "Common:DiagramViewer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Viewer is \"shikues\" in all other strings.",
+   "was": "Shfaqësi i Diagramit",
+   "s": "Shikuesi i diagrameve"
+  },
+  {
+   "id": "Common:EditAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Edit is \"redaktoj\" in the other edit actions, not \"modifikoj\".",
+   "was": "Modifiko agjentin",
+   "s": "Redaktoni agjentin"
+  },
+  {
+   "id": "Common:EditSkill",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Edit is \"redaktoj\" in the other edit actions, not \"modifikoj\".",
+   "was": "Modifiko aftësinë",
+   "s": "Redaktoni aftësinë"
+  },
+  {
+   "id": "Common:EditButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Edit is \"Redaktoni\" in the other edit actions; \"Editoni\" is an anglicism.",
+   "was": "Editoni",
+   "s": "Redaktoni"
+  },
+  {
+   "id": "Common:EditIndex",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Edit is \"Redaktoni\" in the other edit actions; \"Editoni\" is an anglicism.",
+   "was": "Editoni indeksin",
+   "s": "Redaktoni indeksin"
+  },
+  {
+   "id": "Common:EditPrivateRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Common:EditRoom says \"Redaktoni dhomën\"; here \"Ndrysho\".",
+   "was": "Ndrysho dhomën e enkriptuar",
+   "s": "Redaktoni dhomën e enkriptuar"
+  },
+  {
+   "id": "PeopleTranslations:EditGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Edit is \"Redaktoni\" in the other edit actions; \"Editoni\" is an anglicism.",
+   "was": "Editoni grupin",
+   "s": "Redaktoni grupin"
+  },
+  {
+   "id": "Profile:EditPhoto",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Edit is \"Redaktoni\" in the other edit actions; \"Editoni\" is an anglicism.",
+   "was": "Editoni foton",
+   "s": "Redaktoni foton"
+  },
+  {
+   "id": "Common:BuyStorage",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"hapësire mbajtëse\" (holding space) is used only here and the button is clumsy; storage is \"hapësirë ruajtëse\".",
+   "was": "Bëni blerje hapësire mbajtëse",
+   "s": "Blini hapësirë ruajtëse"
+  },
+  {
+   "id": "Common:StorageAdded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says only \"the added space\"; \"ruajtëse\" is needed to mean storage.",
+   "was": "Hapësira e shtuar",
+   "s": "Hapësira ruajtëse e shtuar"
+  },
+  {
+   "id": "InfoPanel:HistoryThirdParty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storages are \"depo\" only here; elsewhere \"hapësira ruajtëse\".",
+   "was": "Shfaqja e historikut nuk ofrohet për dhoma publike me depo të lidhura të palëve të treta",
+   "s": "Shfaqja e historikut nuk ofrohet për dhoma publike me hapësira ruajtëse të lidhura të palëve të treta"
+  },
+  {
+   "id": "MainBar:StorageAndAIAgentsHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage space is \"hapësira ruajtëse\" in the sibling banners; \"magazinimit\" means warehousing.",
+   "was": "Kufiri për hapësirën e magazinimit dhe numrin e agjentëve, grupeve të aftësive dhe bazave të njohurive është gati të tejkalohet",
+   "s": "Kufiri për hapësirën ruajtëse dhe numrin e agjentëve, grupeve të aftësive dhe bazave të njohurive është gati të tejkalohet"
+  },
+  {
+   "id": "MainBar:StorageAndAIAgentsLimitHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage space is \"hapësira ruajtëse\" in the sibling banners; \"magazinimit\" means warehousing.",
+   "was": "Është arritur kufiri për hapësirën e magazinimit dhe numrin e agjentëve, grupeve të aftësive dhe bazave të njohurive",
+   "s": "Është arritur kufiri për hapësirën ruajtëse dhe numrin e agjentëve, grupeve të aftësive dhe bazave të njohurive"
+  },
+  {
+   "id": "MainBar:StorageAndRoomHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage space is \"hapësira ruajtëse\" in the sibling banners; \"magazinimit\" means warehousing.",
+   "was": "Kufiri për hapësirën e magazinimit dhe numrin e dhomave është gati të tejkalohet",
+   "s": "Kufiri për hapësirën ruajtëse dhe numrin e dhomave është gati të tejkalohet"
+  },
+  {
+   "id": "MainBar:StorageAndRoomLimitHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage space is \"hapësira ruajtëse\" in the sibling banners; \"magazinimit\" means warehousing.",
+   "was": "Është arritur kufiri për hapësirën e magazinimit dhe numrin e dhomave",
+   "s": "Është arritur kufiri për hapësirën ruajtëse dhe numrin e dhomave"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Kvotë ruajtja\" is broken; the term is \"Kuota e ruajtjes\".",
+   "was": "Kvotë ruajtja është vendosur për çdo dhomë. Mund të ndryshoni këtë vlerë ose të fikni kufirin e ruajtjes.",
+   "s": "Kuota e ruajtjes është vendosur për çdo dhomë. Mund ta ndryshoni këtë vlerë ose ta çaktivizoni kufirin e ruajtjes."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionFormSpace",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Kvotë ruajtja\" is broken; the term is \"Kuota e ruajtjes\".",
+   "was": "Kvotë ruajtja është vendosur për çdo hapësirë. Mund të ndryshoni këtë vlerë ose të fikni kufirin e ruajtjes.",
+   "s": "Kuota e ruajtjes është vendosur për çdo hapësirë. Mund ta ndryshoni këtë vlerë ose ta çaktivizoni kufirin e ruajtjes."
+  },
+  {
+   "id": "Common:UserQuotaReached",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Kutizimi\" is not a word and quota is lost.",
+   "was": "Kutizimi i përdoruesit ka arritur kufirin.",
+   "s": "Kufiri i kuotës së përdoruesit është arritur."
+  },
+  {
+   "id": "Common:AutoBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Rezervë\" alone means reserve; a backup is \"kopje rezervë\".",
+   "was": "Rezervë automatike",
+   "s": "Kopje rezervë automatike"
+  },
+  {
+   "id": "Common:AvailableBackups",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"Kthyeshjet\" is not a word, so the label is unreadable.",
+   "was": "Kthyeshjet e disponueshme",
+   "s": "Kopjet rezervë të disponueshme"
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Rezervimet\" means bookings, not backups.",
+   "was": "Krijoni skedarë rezervë për të mbrojtur të dhënat tuaja. Rezervimet mund të krijohen manualisht ose automatikisht.",
+   "s": "Krijoni skedarë rezervë për të mbrojtur të dhënat tuaja. Kopjet rezervë mund të krijohen manualisht ose automatikisht."
+  },
+  {
+   "id": "Common:BackupList",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"a spare list\" instead of a list of backups.",
+   "was": "Lista rezervë",
+   "s": "Lista e kopjeve rezervë"
+  },
+  {
+   "id": "Common:BackupProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Ruajtja\" is the word for saving and storage, not for backup.",
+   "was": "Ruajtja: {{progress}}%",
+   "s": "Kopja rezervë: {{progress}}%"
+  },
+  {
+   "id": "Common:BackupsAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Arkivimet\" means archivings, a different function; a backup is \"kopje rezervë\".",
+   "was": "Arkivimet e disponueshme — {{currency}} për arkivim",
+   "s": "Kopje rezervë të disponueshme — {{currency}} për kopje rezervë"
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Arkivimet\" means archivings, a different function; a backup is \"kopje rezervë\".",
+   "was": "Arkivimet nuk janë në dispozicion — mbush portofolin",
+   "s": "Kopjet rezervë nuk janë në dispozicion — mbushni portofolin"
+  },
+  {
+   "id": "Common:DataBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Rezerva\" alone means reserve; a backup is \"kopje rezervë\".",
+   "was": "Rezerva e të dhënave",
+   "s": "Kopja rezervë e të dhënave"
+  },
+  {
+   "id": "Common:EnableAutomaticBackup",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"rezervimin\" means booking, not backup.",
+   "was": "Aktivizoni rezervimin automatik.",
+   "s": "Aktivizoni kopjen rezervë automatike."
+  },
+  {
+   "id": "Common:PreparingBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"rezervës\" alone means reserve; a backup is \"kopje rezervë\".",
+   "was": "Përgatitja e rezervës",
+   "s": "Po përgatitet kopja rezervë"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"a spare room\"; the option means a room for the backup.",
+   "was": "Dhoma rezervë",
+   "s": "Dhoma e kopjeve rezervë"
+  },
+  {
+   "id": "Common:TemporaryStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Rezerva\" alone means reserve, and the section is labelled \"Backup\", not \"Rezervë\".",
+   "was": "Rezerva juaj ruhet në seksionin 'Rezervë', dhe do të keni 24 orë kohë për ta shkarkuar pasi të krijohet.",
+   "s": "Kopja juaj rezervë ruhet në seksionin \"Backup\" dhe do të keni 24 orë kohë për ta shkarkuar pasi të krijohet."
+  },
+  {
+   "id": "ChangePortalOwner:BackupPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Rezervo\" means book or reserve, not back up.",
+   "was": "Rezervo të dhënat e hapësirës së punës",
+   "s": "Krijoni kopje rezervë të të dhënave"
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Backed up and automatic backups became \"saved\" and \"automatic saving\", so the user would switch off the wrong thing.",
+   "was": "Enkriptimi i ruajtjes mund të zgjasë. Hapësirat e punës do të jenë të padisponueshme gjatë këtij procesi. Sigurohuni që keni hapësirë të mjaftueshme dhe që të dhënat tuaja janë të ruajtura. Mos harroni të çaktivizoni ruajtjen automatike dhe të ndaloni të gjitha që janë në zhvillim. Përndryshe, kjo do të bëhet automatikisht.",
+   "s": "Enkriptimi i ruajtjes mund të zgjasë. Hapësirat e punës do të jenë të padisponueshme gjatë këtij procesi. Sigurohuni që keni hapësirë të mjaftueshme ruajtëse dhe që të dhënat tuaja kanë kopje rezervë. Mos harroni të çaktivizoni kopjet rezervë automatike dhe të ndaloni të gjitha ato që janë në zhvillim. Përndryshe, kjo do të bëhet automatikisht."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesTitle",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "Says \"title of the backup codes\"; these are \"kodet rezervë\" in the profile and on the login page.",
+   "was": "Titulli i kodeve të kopjes së sigurisë",
+   "s": "Kodet rezervë"
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup codes are \"kodet rezervë\" in the profile and on the login page.",
+   "was": "kodet e kopjes së sigurisë:",
+   "s": "kodet rezervë:"
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup codes are \"kodet rezervë\" in the profile and on the login page.",
+   "was": "Përdorni kodet e kopjes së sigurisë për të hyrë kur nuk keni akses në telefonin tuaj.",
+   "s": "Përdorni kodet rezervë për t'u identifikuar kur nuk keni akses në telefonin tuaj."
+  },
+  {
+   "id": "Common:Reset",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Rindizni\" means restart; resetting settings is \"Rivendosni\" elsewhere.",
+   "was": "Rindizni",
+   "s": "Rivendosni"
+  },
+  {
+   "id": "PeopleTranslations:ResetAuth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Rifilloni\" means start again; reset is \"rivendos\" elsewhere.",
+   "was": "Rifilloni autentifikimin",
+   "s": "Rivendosni autentifikimin"
+  },
+  {
+   "id": "Common:RestoreRoom",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Asks whether to restart the room instead of restoring it.",
+   "was": "A jeni i sigurt që dëshironi të rindizni një dhomë?",
+   "s": "Jeni i sigurt që dëshironi të rivendosni një dhomë?"
+  },
+  {
+   "id": "Common:RestoreRooms",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Asks whether to restart rooms instead of restoring them.",
+   "was": "A jeni të sigurt që doni të rindizni disa dhoma?",
+   "s": "Jeni i sigurt që dëshironi të rivendosni dhomat?"
+  },
+  {
+   "id": "Common:RestoreAllRooms",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Asks whether to restart all rooms instead of restoring them.",
+   "was": "A jeni të sigurt që doni të rindizni të gjitha dhomat?",
+   "s": "Jeni i sigurt që dëshironi të rivendosni të gjitha dhomat?"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is \"rivendos\" and backup is \"kopje rezervë\"; \"kopjen e sigurt\" reads as the safe copy.",
+   "was": "Kthehu kopjen e sigurt",
+   "s": "Rivendosni kopjen rezervë"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmBoldText",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Je të gati\" is broken and informal, and restore is \"rivendos\", not \"rikuperoj\".",
+   "was": "Je të gati të rikuperoni hapësirën e punës nga një skedar backup.",
+   "s": "Jeni gati të rivendosni hapësirën e punës nga një skedar rezervë."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is \"rivendos\" and a backup file is \"skedar rezervë\" elsewhere.",
+   "was": "Nëse llogaria juaj nuk është përfshirë në skedarin e backup-ut, do të humbni aksesin. Ju lutemi sigurohuni që po rikuperoni skedarin e backup-ut të saktë, pasi ky veprim nuk mund të zhbëhet.",
+   "s": "Nëse llogaria juaj nuk është përfshirë në skedarin rezervë, do të humbni aksesin. Ju lutemi sigurohuni që po rivendosni skedarin e duhur rezervë, pasi ky veprim nuk mund të zhbëhet."
+  },
+  {
+   "id": "Common:PortalRestoring",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is \"rivendos\"; \"restaurim\" is used for monuments.",
+   "was": "Restaurimi i hapësirës së punës",
+   "s": "Rivendosja e hapësirës së punës"
+  },
+  {
+   "id": "Common:PreparationPortalTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is \"rivendos\"; \"restaurim\" is used for monuments.",
+   "was": "Restaurimi i hapësirës së punës është duke u zhvilluar",
+   "s": "Rivendosja e hapësirës së punës është në zhvillim"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses \"restauruar\" and informal \"restaurosh\", while the single-room message says \"rivendosni\".",
+   "was": "Të gjitha lidhjet e ndara në dhomat e restauruara do të bëhen aktive dhe përmbajtja e tyre do të jetë e disponueshme për të gjithë me lidhjet e dhomës. Dëshiron të restaurosh dhomat?",
+   "s": "Të gjitha lidhjet e ndara në dhomat e rivendosura do të bëhen aktive dhe përmbajtja e tyre do të jetë e disponueshme për të gjithë me lidhjet e dhomave. Dëshironi t'i rivendosni dhomat?"
+  },
+  {
+   "id": "Payments:CannotRestoreRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is \"rivendos\" elsewhere, not \"restauroj\".",
+   "was": "Dhoma nuk mund të restaurohet",
+   "s": "Dhoma nuk mund të rivendoset"
+  },
+  {
+   "id": "Webhooks:RoomRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is \"rivendos\", and the sibling events use the verb form.",
+   "was": "Dhoma e restauruar",
+   "s": "Dhoma u rivendos"
+  },
+  {
+   "id": "WebPlugins:PluginDeletedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is \"shtojcë\" elsewhere; the English word is left in.",
+   "was": "Plugin u fshi me sukses",
+   "s": "Shtojca u fshi me sukses"
+  },
+  {
+   "id": "WebPlugins:PluginNotRegistered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is \"shtojcë\" elsewhere; the English word is left in.",
+   "was": "Skripti u ekzekutua, por nuk regjistroi asnjë plugin me emrin \"{{pluginName}}\"",
+   "s": "Skripti u ekzekutua, por nuk regjistroi asnjë shtojcë me emrin \"{{pluginName}}\""
+  },
+  {
+   "id": "WebPlugins:PluginSDK",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name is \"Plugin SDK\" in every description; \"Shtojca SDK\" is an odd half-translation.",
+   "was": "Shtojca SDK",
+   "s": "Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses \"Plugin SDK\" and \"Shtojca SDK\" for the same section in one string.",
+   "was": "Përdorni Plugin SDK për të shtuar funksionalitete të reja, për të lidhur shërbime të palëve të treta ose për të përmirësuar përvojën ekzistuese. Shfletoni mostrat e shtojcave më poshtë, me kodin burimor të disponueshëm në {{github}}. Shkoni te <1>Shtojca SDK</1> në Mjetet e Zhvilluesit për t’i aktivizuar për hapësirën tuaj të punës.",
+   "s": "Përdorni Plugin SDK për të shtuar funksionalitete të reja, për të lidhur shërbime të palëve të treta ose për të përmirësuar përvojën ekzistuese. Shfletoni mostrat e shtojcave më poshtë, me kodin burimor të disponueshëm në {{github}}. Shkoni te <1>Plugin SDK</1> në Mjetet e Zhvilluesit për t’i aktivizuar për hapësirën tuaj të punës."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named \"Mjetet e Zhvilluesit\", not \"Veglat\".",
+   "was": "Dukshmëria e Veglave të Zhvilluesit",
+   "s": "Dukshmëria e Mjeteve të Zhvilluesit"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named \"Mjetet e Zhvilluesit\", not \"Veglat\".",
+   "was": "Zgjidhni nëse të gjithë përdoruesit (përveç mysafirëve) mund ta shohin seksionin \"Veglat e zhvilluesit\", ose kufizojeni vetëm te pronari dhe superadministratorët duke zgjedhur Çaktivizuar.",
+   "s": "Zgjidhni nëse të gjithë përdoruesit (përveç mysafirëve) mund ta shohin seksionin \"Mjetet e Zhvilluesit\", ose kufizojeni vetëm te pronari dhe superadministratorët duke zgjedhur Çaktivizuar."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named \"Mjetet e Zhvilluesit\", not \"Veglat\".",
+   "was": "Ky cilësim ju lejon të bëni seksionin \"Veglat e zhvilluesit\" të dukshëm për të gjithë përdoruesit, përveç mysafirëve.",
+   "s": "Ky cilësim ju lejon ta bëni seksionin \"Mjetet e Zhvilluesit\" të dukshëm për të gjithë përdoruesit, përveç mysafirëve."
+  },
+  {
+   "id": "Common:CancelSubscription",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"Anuloftimin\" is not a word; the button is unreadable.",
+   "was": "Anuloftimin e abonimit",
+   "s": "Anuloni abonimin"
+  },
+  {
+   "id": "Common:CurrentSubscription",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"Shtatëllimi\" is not a word; subscription is \"abonim\".",
+   "was": "Shtatëllimi aktual",
+   "s": "Abonimi aktual"
+  },
+  {
+   "id": "Common:PaidPlanDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Nëshkrimi\" is a misspelt \"signature\"; subscription is \"abonim\".",
+   "was": "Po përdorni planin {{planName}}. Nëshkrimi do të rinovohet automatikisht më {{finalDate}}",
+   "s": "Po përdorni planin {{planName}}. Abonimi do të rinovohet automatikisht më {{finalDate}}"
+  },
+  {
+   "id": "Common:SubscriptionAutoRenewedOn",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Nëshkrimi\" is a misspelt \"signature\"; subscription is \"abonim\".",
+   "was": "Nëshkrimi do të rinovohet automatikisht më {{finalDate}}",
+   "s": "Abonimi do të rinovohet automatikisht më {{finalDate}}"
+  },
+  {
+   "id": "Common:SubscriptionDeactivated",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Nëshkrimi\" is a misspelt \"signature\"; subscription is \"abonim\".",
+   "was": "Nëshkrimi u çaktivizua — mungesë pagese",
+   "s": "Abonimi u çaktivizua — mospagesë"
+  },
+  {
+   "id": "Common:SubscriptionWillBeAutomaticallyRenewed",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Nëshkrimi\" is a misspelt \"signature\"; subscription is \"abonim\".",
+   "was": "Nëshkrimi do të rinovohet automatikisht <1>më datën {{finalDate}}</1>",
+   "s": "Abonimi do të rinovohet automatikisht <1>më {{finalDate}}</1>"
+  },
+  {
+   "id": "Common:StorageTariffDeactivated",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"Përkundergjegjësimi\" is not a word; subscription is \"abonim\".",
+   "was": "Përkundergjegjësimi juaj i ruajtjes shtesë është çaktivizuar për shkak të mos pagesës.",
+   "s": "Abonimi juaj për hapësirë ruajtëse shtesë është çaktivizuar për shkak të mospagesës"
+  },
+  {
+   "id": "Common:UpgradePlan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A button that needs a verb reads \"the plan of the upgrade\".",
+   "was": "Plani i përmirësimit",
+   "s": "Përmirësoni planin"
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Two nouns are put side by side in English order.",
+   "was": "Plani përmirësim",
+   "s": "Përmirësimi i planit"
+  },
+  {
+   "id": "Common:FreeDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ditë të lira\" means days off; free of charge is \"falas\".",
+   "was": "Kanë mbetur {{count}} ditë të lira",
+   "s": "Kanë mbetur {{count}} ditë falas"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Portofoliqi\", \"paqindur\" and \"portofoligonë\" are broken words.",
+   "was": "Portofoliqi juaj ka fonde të paqindur. Ju lutemi mbushni portofoligonë tuaj.",
+   "s": "Portofoli juaj nuk ka fonde të mjaftueshme. Ju lutemi mbushni portofolin tuaj."
+  },
+  {
+   "id": "Common:TopUpCredits",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Ripopulloni\" means repopulate; topping up is \"mbush\".",
+   "was": "Ripopulloni kredite",
+   "s": "Mbushni kreditet"
+  },
+  {
+   "id": "Common:TopUpInProgress",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Rifillim\" means restart, not top-up.",
+   "was": "Rifillim në proces",
+   "s": "Rimbushja në proces"
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Përditëso\" means update; upgrade is \"përmirëso\", and the sibling buttons say \"Mbush &\".",
+   "was": "Rimbush dhe Përditëso",
+   "s": "Mbush & Përmirëso"
+  },
+  {
+   "id": "Common:TopUp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Mbusheni\" means \"get filled\" or \"fill it\"; the related buttons use \"Mbushni\".",
+   "was": "Mbusheni",
+   "s": "Mbushni"
+  },
+  {
+   "id": "Common:BillingWalletCardDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top-up is \"rimbushje\" elsewhere; \"rikarikim\" is used only here.",
+   "was": "Bilanci, rikarikim dhe historiku i transaksioneve",
+   "s": "Bilanci, rimbushja dhe historiku i transaksioneve"
+  },
+  {
+   "id": "Common:WalletToppedUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"the wallet was added to him\"; the wallet was topped up.",
+   "was": "Portofoli iu shtua me sukses.",
+   "s": "Portofoli u rimbush me sukses"
+  },
+  {
+   "id": "Common:WalletTopUpRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"plotësim\" is form filling; top-up is \"rimbushje\".",
+   "was": "Nevojitet plotësim: {{currency}}",
+   "s": "Nevojitet rimbushje: {{currency}}"
+  },
+  {
+   "id": "Common:NoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is \"mënyrë pagese\" on the section title and buttons, here \"metodë\".",
+   "was": "Nuk ka metodë pagese të lidhur",
+   "s": "Nuk ka mënyrë pagese të lidhur"
+  },
+  {
+   "id": "Common:PaymentMethodLinked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is \"mënyra e pagesës\" on the section title, here \"metoda\".",
+   "was": "Metoda e pagesës u lidh",
+   "s": "Mënyra e pagesës u lidh"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is \"mënyra e pagesës\" on the section title, here \"metoda\".",
+   "was": "Metoda e pagesës u shkëput",
+   "s": "Mënyra e pagesës u shkëput"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is \"Shtoni mënyrën e pagesës\" elsewhere, here \"metodën\".",
+   "was": "<1>Metoda e pagesës u shkëput.</1> Për të shtuar një, ju lutemi ndiqni këtë lidhje. <2>Shtoni metodën e pagesës</2>",
+   "s": "<1>Mënyra e pagesës u shkëput.</1> Për të shtuar një, ju lutemi ndiqni këtë lidhje. <2>Shtoni mënyrën e pagesës</2>"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is \"mënyra e pagesës\" on the section title, here \"metoda\".",
+   "was": "<1>Metoda e pagesës u shkëput.</1> Për të shtuar një, ju lutemi kontaktoni paguesin <2>{{email}}</2>",
+   "s": "<1>Mënyra e pagesës u shkëput.</1> Për të shtuar një, ju lutemi kontaktoni paguesin <2>{{email}}</2>"
+  },
+  {
+   "id": "Common:TopUpCoverOverdueDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is \"mënyrë pagese\" elsewhere, here \"metodë\".",
+   "was": "Shtoni kredite për të mbuluar pagesën e vonuar. Në hapin e ardhshëm do të lidhni një metodë pagese me siguri nëpërmjet Stripe.",
+   "s": "Shtoni kredite për të mbuluar pagesën e vonuar. Në hapin e ardhshëm do të lidhni një mënyrë pagese me siguri nëpërmjet Stripe."
+  },
+  {
+   "id": "Common:TopUpCoverOverdueHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is \"mënyrë pagese\" elsewhere, here \"metodë\".",
+   "was": "Shuma minimale e nevojshme për të mbuluar pagesën e vonuar është <1>{{price}}</1>. Shuma e futur do të tarifohet pasi të lidhni metodën tuaj të pagesës.",
+   "s": "Shuma minimale e nevojshme për të mbuluar pagesën e vonuar është <1>{{price}}</1>. Shuma e futur do të tarifohet pasi të lidhni mënyrën tuaj të pagesës."
+  },
+  {
+   "id": "Common:TopUpCreditsChargeHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is \"mënyrë pagese\" and charge is \"tarifohet\" in the sibling hint; \"ngarkohet\" is upload.",
+   "was": "Shuma e futur do të ngarkohet pasi të shtoni metodën tuaj të pagesës",
+   "s": "Shuma e futur do të tarifohet pasi të shtoni mënyrën tuaj të pagesës"
+  },
+  {
+   "id": "Common:TopUpCreditsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is \"mënyrë pagese\" elsewhere, here \"metodë\".",
+   "was": "Shkruani shumën që dëshironi të shtoni në bilancin e krediteve tuaja. Në hapin tjetër, do t'ju duhet të shtoni një metodë pagese me siguri nëpërmjet Stripe.",
+   "s": "Shkruani shumën që dëshironi të shtoni në bilancin e krediteve tuaja. Në hapin tjetër, do t'ju duhet të shtoni një mënyrë pagese me siguri nëpërmjet Stripe."
+  },
+  {
+   "id": "Common:WalletTopUpStepCardSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired message says \"Mënyra juaj e pagesës u ruajt\", here \"metoda\".",
+   "was": "Metoda e pagesës u ruajt",
+   "s": "Mënyra e pagesës u ruajt"
+  },
+  {
+   "id": "Common:AnyoneWithLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is \"lidhje\" elsewhere, not \"link\".",
+   "was": "Kushdo që ka linkun",
+   "s": "Kushdo që ka lidhjen"
+  },
+  {
+   "id": "Common:LinkLifetimeExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is \"lidhje\" elsewhere, not \"link\", and access is \"akses\".",
+   "was": "Qasja përmes këtij linku nuk është më e disponueshme pasi ka skaduar kohëzgjatja e tij.",
+   "s": "Aksesi përmes kësaj lidhjeje nuk është më i disponueshëm pasi ka skaduar kohëzgjatja e saj."
+  },
+  {
+   "id": "Common:LinkSettingsExpired",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"liênci\" is a broken word; link is \"lidhje\".",
+   "was": "Regjistrimi përmes këtij liênci nuk është më i disponueshëm pasi ka skaduar.",
+   "s": "Regjistrimi përmes kësaj lidhjeje nuk është më i disponueshëm pasi ka skaduar kohëzgjatja e saj."
+  },
+  {
+   "id": "Common:LinkSettingsJoinedUsers",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"liênku\" is a broken word; link is \"lidhje\".",
+   "was": "Përdoruesit iu bashkuan përmes këtij liênku",
+   "s": "Përdoruesit u bashkuan përmes kësaj lidhjeje"
+  },
+  {
+   "id": "Common:UserLimitDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"liênku të ftonit\" is broken; invite link is \"lidhje ftese\".",
+   "was": "Përcaktoni numrin e përdoruesve që mund të bashkohen përmes këtij liênku të ftonit.",
+   "s": "Përcaktoni numrin e përdoruesve që mund të bashkohen përmes kësaj lidhjeje ftese."
+  },
+  {
+   "id": "Common:CopySharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared links are \"lidhjet e ndara\"; \"shpërndarë\" means distributed.",
+   "was": "Kopjoni lidhjen e shpërndarë",
+   "s": "Kopjoni lidhjen e ndarë"
+  },
+  {
+   "id": "Common:EditSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared links are \"lidhjet e ndara\"; \"shpërndarë\" means distributed.",
+   "was": "Redaktoni lidhjen e shpërndarë",
+   "s": "Redaktoni lidhjen e ndarë"
+  },
+  {
+   "id": "Common:FullAccessDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling descriptions say \"Ndarje … komentim dhe riemërtim\".",
+   "was": "Shpërndarje, redaktim, shqyrtim, komente dhe ndryshim emri.",
+   "s": "Ndarje, redaktim, shqyrtim, komentim dhe riemërtim."
+  },
+  {
+   "id": "Common:RoomMembersAvailableViaSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared links are \"lidhjet e ndara\"; \"shpërndarë\" means distributed.",
+   "was": "Hapësira në dispozicion përmes lidhjes së shpërndarë",
+   "s": "Hapësira në dispozicion përmes lidhjes së ndarë"
+  },
+  {
+   "id": "Files:RoomAvailableViaSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared links are \"lidhjet e ndara\"; \"shpërndarë\" means distributed.",
+   "was": "Hapësira në dispozicion përmes lidhjes së shpërndarë",
+   "s": "Hapësira në dispozicion përmes lidhjes së ndarë"
+  },
+  {
+   "id": "Common:Shared",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Share is \"ndaj\" elsewhere; \"shpërndarë\" means distributed.",
+   "was": "Shpërndarë",
+   "s": "Ndarë"
+  },
+  {
+   "id": "Common:ShareFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Share this document\" is \"Ndani këtë dokument\"; here \"Shpërndani\".",
+   "was": "Shpërndani këtë dosje",
+   "s": "Ndani këtë dosje"
+  },
+  {
+   "id": "Common:ShareInTheRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Share is \"ndaj\" elsewhere; \"shpërndaj\" means distribute.",
+   "was": "Shpërndaje në dhomë",
+   "s": "Ndani në dhomë"
+  },
+  {
+   "id": "Common:ShareToFillOut",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Share is \"ndaj\" elsewhere; \"shpërndaj\" means distribute.",
+   "was": "Shpërndajeni për të plotësuar",
+   "s": "Ndani për plotësim"
+  },
+  {
+   "id": "PeopleTranslations:ShareGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Share is \"ndaj\"; \"shpërndaj mysafirin\" reads as dispersing the guest.",
+   "was": "Shpërndaj mysafirin",
+   "s": "Ndani mysafirin"
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared files are \"skedarët e ndarë\", and \"Për të i caktuar\" is ungrammatical.",
+   "was": "Të gjithë skedarët e shpërndarë që janë krijuar nga ky kontakt do të <1>ju caktohen automatikisht juve pas 30 ditësh</1>. Për të i caktuar dhomat/skedarët e shpërndarë një personi tjetër, klikoni lidhjen përkatëse më poshtë.",
+   "s": "Të gjithë skedarët e ndarë të krijuar nga ky kontakt do t'ju <1>caktohen automatikisht pas 30 ditësh</1>. Për t'ia ricaktuar dhomat/skedarët e ndarë një personi tjetër, klikoni lidhjen përkatëse më poshtë."
+  },
+  {
+   "id": "Common:AdminAccessRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Kërkohet qasje e administratorit",
+   "s": "Kërkohet aksesi i administratorit"
+  },
+  {
+   "id": "Common:AIProjectInviteSourcesAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Qasja në grupet e aftësive dhe bazat e njohurive të agjentit",
+   "s": "Aksesi në grupet e aftësive dhe bazat e njohurive të agjentit"
+  },
+  {
+   "id": "Common:DeleteAIAgents",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "<1>Agjentët e zgjedhur ({{count}})</1> do të fshihen përgjithmonë. Të gjitha të dhënat dhe qasja e përdoruesve do të humbasin.",
+   "s": "<1>Agjentët e zgjedhur ({{count}})</1> do të fshihen përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin."
+  },
+  {
+   "id": "Common:DeleteKnowledgeBases",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "<1>Bazat e njohurive ({{count}})</1> që keni zgjedhur do të fshihen përgjithmonë. Të gjitha të dhënat dhe qasja e përdoruesve do të humbasin.",
+   "s": "<1>Bazat e njohurive ({{count}})</1> që keni zgjedhur do të fshihen përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin."
+  },
+  {
+   "id": "Common:DeleteRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\", and \"Dhoma(t)\" is clumsy.",
+   "was": "Dhoma(t) e zgjedhura <strong>({{count}})</strong> do të fshihen përgjithmonë. Të gjitha të dhënat dhe qasja e përdoruesve do të humbasin.",
+   "s": "<strong>Dhomat e zgjedhura ({{count}})</strong> do të fshihen përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin."
+  },
+  {
+   "id": "Common:DeleteSkillSets",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "<1>Grupet e aftësive ({{count}})</1> që keni zgjedhur do të fshihen përgjithmonë. Të gjitha të dhënat dhe qasja e përdoruesve do të humbasin.",
+   "s": "<1>Grupet e aftësive ({{count}})</1> që keni zgjedhur do të fshihen përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin."
+  },
+  {
+   "id": "Common:DenyAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Refuzoni qasjen",
+   "s": "Refuzoni aksesin"
+  },
+  {
+   "id": "Common:EncryptedAccessPending",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Qasja në pritje",
+   "s": "Aksesi në pritje"
+  },
+  {
+   "id": "Common:EncryptedAccessRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "{{user}} tani ka qasje në të gjithë skedarët e enkriptuar të dhomës.",
+   "s": "{{user}} tani ka akses në të gjithë skedarët e enkriptuar të dhomës."
+  },
+  {
+   "id": "Common:Error403Text",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Na vjen keq, qasja u refuzua.",
+   "s": "Na vjen keq, aksesi u refuzua."
+  },
+  {
+   "id": "Common:KeyChangedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Çelësi i enkriptimit i {{user}} ka ndryshuar që herën e fundit që e keni parë. Kjo mund të ndodhë kur ata gjenerojnë një çelës të ri (p.sh. pas humbjes së qasjes ndaj atij të vjetrit) — por mund të tregojë gjithashtu imitim.",
+   "s": "Çelësi i enkriptimit i {{user}} ka ndryshuar që herën e fundit që e keni parë. Kjo mund të ndodhë kur ata gjenerojnë një çelës të ri (p.sh. pas humbjes së aksesit te i vjetri) — por mund të tregojë gjithashtu imitim."
+  },
+  {
+   "id": "Common:NoAccessAIAgentTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Na vjen keq, nuk keni qasje në këtë agjent IA",
+   "s": "Na vjen keq, nuk keni akses në këtë agjent IA"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyBenefitKDF",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Rikthejeni qasjen me frazën tuaj të rikuperimit.",
+   "s": "Rivendosni aksesin me frazën tuaj të rikuperimit."
+  },
+  {
+   "id": "Common:RecoverTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Rikuperimi i qasjes",
+   "s": "Rikuperimi i aksesit"
+  },
+  {
+   "id": "Common:RecoveryKitWhatText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Kjo frazë prej {{wordCount}} fjalësh është mënyra e vetme për të rikthyer qasjen në skedarët tuaj të enkriptuar nëse harroni frazëkalimin. {{organizationName}} {{productName}} nuk mund ta rikuperojë atë për ju.",
+   "s": "Kjo frazë prej {{wordCount}} fjalësh është mënyra e vetme për të rivendosur aksesin në skedarët tuaj të enkriptuar nëse harroni frazëkalimin. {{organizationName}} {{productName}} nuk mund ta rikuperojë atë për ju."
+  },
+  {
+   "id": "Common:RecoveryPhraseInputHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Vendosni frazën tuaj 24-fjalësh të rikuperimit për të rivendosur qasjen në çelësin tuaj. Do t'ju kërkohet pastaj të caktoni një frazëkalim të ri.",
+   "s": "Vendosni frazën tuaj 24-fjalëshe të rikuperimit për të rivendosur aksesin në çelësin tuaj. Do t'ju kërkohet pastaj të caktoni një frazëkalim të ri."
+  },
+  {
+   "id": "Common:ResetEncryptionKeysWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\"; signed in is \"i identifikuar\", not \"i kyçur\".",
+   "was": "Kjo heq çdo çelës enkriptimi të regjistruar në llogarinë tuaj. Do të humbisni qasjen në të gjithë skedarët ekzistues të enkriptuar. Pronarët e dhomave mund t'i ndajnë përsëri skedarët me çelësin tuaj të ri, por çdo gjë që nuk ndahet përsëri nuk mund të rikuperohet. Ky veprim prek çdo pajisje ku jeni i kyçur, jo vetëm këtë.",
+   "s": "Kjo heq çdo çelës enkriptimi të regjistruar në llogarinë tuaj. Do të humbisni aksesin në të gjithë skedarët ekzistues të enkriptuar. Pronarët e dhomave mund t'i ndajnë përsëri skedarët me çelësin tuaj të ri, por çdo gjë që nuk ndahet përsëri nuk mund të rikuperohet. Ky veprim prek çdo pajisje ku jeni i identifikuar, jo vetëm këtë."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Shikuesit mund të shikojnë vetëm skedarët në ruajtjen e rezultateve me rezultate të gjeneruara nga të tjerët.\nAta nuk kanë qasje në bisedë apo në bazën e njohurive.",
+   "s": "Shikuesit mund të shikojnë vetëm skedarët në ruajtjen e rezultateve me rezultate të gjeneruara nga të tjerët.\nAta nuk kanë akses në bisedë apo në bazën e njohurive."
+  },
+  {
+   "id": "Common:RoleContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" and edit is \"redaktoj\" in the sibling role descriptions.",
+   "was": "Krijuesit e përmbajtjes mund të krijojnë dhe modifikojnë skedarë në dhomë, por nuk mund të menaxhojnë përdoruesit ose të kenë qasje te cilësimet.",
+   "s": "Krijuesit e përmbajtjes mund të krijojnë dhe redaktojnë skedarë në dhomë, por nuk mund të menaxhojnë përdoruesit ose të kenë akses te cilësimet."
+  },
+  {
+   "id": "Common:RoomPublicBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses both \"qasja\" and \"aksesit\" for access in one sentence.",
+   "was": "Kjo dhomë është e disponueshme për këdo me lidhjen. Qasja për përdoruesit e jashtëm ofrohet sipas llojit të të drejtave të aksesit të zgjedhur.",
+   "s": "Kjo dhomë është e disponueshme për këdo me lidhjen. Aksesi për përdoruesit e jashtëm ofrohet sipas llojit të zgjedhur të të drejtave të aksesit."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses both \"qasja\" and \"aksesit\" for access in one sentence.",
+   "was": "Kjo dhomë është e disponueshme për këdo me lidhjen. Qasja për përdoruesit e jashtëm ofrohet sipas llojit të të drejtave të aksesit të zgjedhur.",
+   "s": "Kjo dhomë është e disponueshme për këdo me lidhjen. Aksesi për përdoruesit e jashtëm ofrohet sipas llojit të zgjedhur të të drejtave të aksesit."
+  },
+  {
+   "id": "Common:ShareDocumentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Siguroni qasje në dokument dhe vendosni nivelet e lejeve.",
+   "s": "Jepni akses në dokument dhe vendosni nivelet e lejeve."
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\"; the text also says access to an external link instead of via it.",
+   "was": "Aktivizoni qasjen në lidhje të jashtme për përdoruesit e tjerë.",
+   "s": "Aktivizoni aksesin përmes lidhjes së jashtme për përdoruesit e tjerë."
+  },
+  {
+   "id": "Files:AccessToTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Qasje në model",
+   "s": "Aksesi në model"
+  },
+  {
+   "id": "Files:AccessSettingsTitle",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"Kaqëso setting\" is unreadable and partly English.",
+   "was": "Kaqëso setting",
+   "s": "Cilësimet e aksesit"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomProtectedNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Kjo dhomë e mbron përmbajtjen e saj, ndërsa baza e njohurive nuk e ruan atë mbrojtje. Kushdo që ka qasje në bazën e njohurive dhe çdo agjent IA i lidhur me të do të mund ta lexojë përmbajtjen e kopjuar.",
+   "s": "Kjo dhomë e mbron përmbajtjen e saj, ndërsa baza e njohurive nuk e ruan atë mbrojtje. Kushdo që ka akses në bazën e njohurive dhe çdo agjent IA i lidhur me të do të mund ta lexojë përmbajtjen e kopjuar."
+  },
+  {
+   "id": "JavascriptSdk:RoomSelectorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Vendosni një përzgjedhës dhomash për t'i lejuar përdoruesit të kenë qasje në çdo dhomë nga lista e atyre të disponueshme.",
+   "s": "Vendosni një përzgjedhës dhomash për t'i lejuar përdoruesit të kenë akses në çdo dhomë nga lista e atyre të disponueshme."
+  },
+  {
+   "id": "PortalUnavailable:AccessingProblemContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Nëse keni probleme me qasjen në këtë hapësirë pune, ju lutem kontaktoni administratorin.",
+   "s": "Nëse keni probleme me aksesin në këtë hapësirë pune, ju lutemi kontaktoni administratorin."
+  },
+  {
+   "id": "Settings:AppsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Menaxhoni se cilat aplikacione janë të disponueshme në hapësirën tuaj të punës. Aplikacionet e aktivizuara do të shfaqen në menunë kryesore për përdoruesit që kanë qasje në to.",
+   "s": "Menaxhoni se cilat aplikacione janë të disponueshme në hapësirën tuaj të punës. Aplikacionet e aktivizuara do të shfaqen në menynë kryesore për përdoruesit që kanë akses në to."
+  },
+  {
+   "id": "Settings:IPSecurityWarningHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses both \"qasja\" and \"akses\" for access in one string.",
+   "was": "Së pari, duhet të specifikoni IP-në tuaj aktuale ose diapazonin e IP-së së cilës i përket adresa juaj aktuale e IP-së, përndryshe qasja në hapësirën tuaj të punës do të bllokohet menjëherë pasi të ruani cilësimet. Pronari i hapësirës së punës do të ketë akses në hapësirën e punës nga çdo adresë IP.",
+   "s": "Së pari, duhet të specifikoni IP-në tuaj aktuale ose diapazonin e IP-së të cilit i përket adresa juaj aktuale IP, përndryshe aksesi në hapësirën tuaj të punës do të bllokohet menjëherë pasi të ruani cilësimet. Pronari do të ketë akses në hapësirën e punës nga çdo adresë IP."
+  },
+  {
+   "id": "Editor:UsersWithoutAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is \"akses\" in most strings, not \"qasje\".",
+   "was": "Disa përdorues që dëshironi të përmendni nuk kanë qasje në dhomë: {{users}}",
+   "s": "Disa përdorues që dëshironi të përmendni nuk kanë akses në dhomë: {{users}}"
+  },
+  {
+   "id": "Common:MoveToTrashItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named \"Kosh\", not \"Koshi i plehrave\".",
+   "was": "Ky artikull do të zhvendoset te Koshi i plehrave.",
+   "s": "Ky element do të zhvendoset në Kosh."
+  },
+  {
+   "id": "Common:MoveToTrashItems",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"te Koshit\" is the wrong case, and the section is named \"Kosh\".",
+   "was": "Këta {{itemCount}} artikuj do të zhvendosen te Koshit i plehrave.",
+   "s": "Këto {{itemCount}} elemente do të zhvendosen në Kosh."
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Says \"movement to the garbage place\"; the section is \"Kosh\".",
+   "was": "Lëvizja në vendin e plehrave",
+   "s": "Po zhvendoset në Kosh"
+  },
+  {
+   "id": "Files:ArchiveEmptyScreenUser",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"akrivuar\" is a typo for \"arkivuar\".",
+   "was": "Dhomat që janë akrivuar do të shfaqen këtu.",
+   "s": "Dhomat që janë arkivuar do të shfaqen këtu."
+  },
+  {
+   "id": "Common:MoveTo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Moving files is \"zhvendos\" in dialogs and notifications; \"lëviz\" is for moving about.",
+   "was": "Lëvizni në",
+   "s": "Zhvendosni në"
+  },
+  {
+   "id": "Common:MoveHere",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Moving files is \"zhvendos\" in dialogs and notifications; \"lëviz\" is for moving about.",
+   "was": "Lëvizni këtu",
+   "s": "Zhvendosni këtu"
+  },
+  {
+   "id": "Common:MoveOrCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Moving files is \"zhvendos\" in dialogs and notifications; \"lëviz\" is for moving about.",
+   "was": "Lëvizni ose kopjoni",
+   "s": "Zhvendosni ose kopjoni"
+  },
+  {
+   "id": "Common:MoveToOperation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Moving files is \"zhvendos\" in dialogs and notifications; \"lëviz\" is for moving about.",
+   "was": "Duke lëvizur",
+   "s": "Duke zhvendosur"
+  },
+  {
+   "id": "Files:MoveToPublicRoomTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Moving files is \"zhvendos\" in dialogs and notifications, not \"lëviz\".",
+   "was": "Lëvizni në dhomë publike",
+   "s": "Zhvendosni në dhomë publike"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The count is placed after the noun as if it were a name, and moving is \"zhvendos\".",
+   "was": "Lëvizni elementet {{element}}",
+   "s": "Zhvendosni {{element}} elemente"
+  },
+  {
+   "id": "Files:ErrorMoveItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Moving files is \"zhvendos\" in dialogs and notifications, not \"lëviz\".",
+   "was": "Gabim duke lëvizur <2>{{title}}</2> në <1>{{folderName}}</1>",
+   "s": "Gabim gjatë zhvendosjes së <2>{{title}}</2> në <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorMoveItems",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Moving files is \"zhvendos\" in dialogs and notifications, not \"lëviz\".",
+   "was": "Gabim duke lëvizur <2>{{qty}} elemente</2> në <1>{{folderName}}</1>",
+   "s": "Gabim gjatë zhvendosjes së <2>{{qty}} elementeve</2> në <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:WarningMoveToFormRoomServal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses both \"zhvendosja\" and \"lëvizni\", and says \"at the same time\" instead of \"one at a time\".",
+   "was": "Zhvendosja e disa skedarëve në hapësirën e plotësimit të formularit nuk mbështetet. Lëvizni një formular PDF {{ organizationName }} në të njëjtën kohë.",
+   "s": "Zhvendosja e disa skedarëve në hapësirën e plotësimit të formularit nuk mbështetet. Zhvendosni nga një formular PDF {{ organizationName }} në çdo herë."
+  },
+  {
+   "id": "Common:AmazonCSE",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "Kriptimi nga ana e klientit",
+   "s": "Enkriptimi nga ana e klientit"
+  },
+  {
+   "id": "Common:AmazonSSE",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "Kriptimi nga ana e serverit",
+   "s": "Enkriptimi nga ana e serverit"
+  },
+  {
+   "id": "Common:ServerSideEncryptionMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "Metoda e kriptimit nga ana e serverit",
+   "s": "Metoda e enkriptimit nga ana e serverit"
+  },
+  {
+   "id": "Common:EncryptedDownloadPartial",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decrypt is \"dekriptoj\" in most strings, not \"deshifroj\".",
+   "was": "Këta skedarë nuk mund të deshifroheshin dhe u lanë jashtë arkivit: {{fileNames}}",
+   "s": "Këta skedarë nuk mund të dekriptoheshin dhe u lanë jashtë arkivit: {{fileNames}}"
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplaced",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "Ky skedar u kriptua për një çelës kriptimi që nuk e keni më. Çelësi juaj aktual nuk mund ta hapë.",
+   "s": "Ky skedar u enkriptua për një çelës enkriptimi që nuk e keni më. Çelësi juaj aktual nuk mund ta hapë."
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplacedHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "U kriptua për një çelës kriptimi që nuk e keni më. Çelësi juaj aktual nuk mund ta hapë.",
+   "s": "U enkriptua për një çelës enkriptimi që nuk e keni më. Çelësi juaj aktual nuk mund ta hapë."
+  },
+  {
+   "id": "Common:EncryptedFileUnlockToOpen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "Zhbllokoni çelësin tuaj të kriptimit për të hapur këtë skedar.",
+   "s": "Zhbllokoni çelësin tuaj të enkriptimit për të hapur këtë skedar."
+  },
+  {
+   "id": "Common:EncryptionDecryptAllFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is \"dekriptim\" in most strings; Files:DecryptAllFailed has the same English.",
+   "was": "Dështoi deshifrimi i të gjithë skedarëve të zgjedhur",
+   "s": "Dështoi dekriptimi i të gjithë skedarëve të zgjedhur"
+  },
+  {
+   "id": "Common:EncryptionDecryptPartialFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is \"dekriptim\" in most strings; Files:DecryptPartialFailed has the same English.",
+   "was": "Deshifrimi dështoi: {{fileNames}}",
+   "s": "Dështoi dekriptimi: {{fileNames}}"
+  },
+  {
+   "id": "Common:EncryptionLockedCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "Asgjë nuk u kopjua ose u zhvendos sepse çelësi juaj i kriptimit është i bllokuar. Zhbllokojeni dhe provoni përsëri.",
+   "s": "Asgjë nuk u kopjua ose u zhvendos sepse çelësi juaj i enkriptimit është i bllokuar. Zhbllokojeni dhe provoni përsëri."
+  },
+  {
+   "id": "Common:EncryptionLockedUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "Skedari nuk u ngarkua sepse çelësi juaj i kriptimit është i bllokuar. Zhbllokojeni dhe provoni përsëri.",
+   "s": "Skedari nuk u ngarkua sepse çelësi juaj i enkriptimit është i bllokuar. Zhbllokojeni dhe provoni përsëri."
+  },
+  {
+   "id": "Common:NoEncryptionKeyMarkHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "Ky person nuk ka konfiguruar ende një çelës kriptimi. Nuk mund të ftohet derisa të krijojë një të tillë.",
+   "s": "Ky person nuk ka konfiguruar ende një çelës enkriptimi. Nuk mund të ftohet derisa të krijojë një të tillë."
+  },
+  {
+   "id": "Common:PrivateRoomReplacedKeyBarText_one",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "{{count}} skedar këtu u kriptua për një çelës kriptimi që nuk e keni më. Çelësi juaj aktual nuk mund ta hapë.",
+   "s": "{{count}} skedar këtu u enkriptua për një çelës enkriptimi që nuk e keni më. Çelësi juaj aktual nuk mund ta hapë."
+  },
+  {
+   "id": "Common:PrivateRoomReplacedKeyBarText_other",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "{{count}} skedarë këtu u kriptuan për një çelës kriptimi që nuk e keni më. Çelësi juaj aktual nuk mund t'i hapë.",
+   "s": "{{count}} skedarë këtu u enkriptuan për një çelës enkriptimi që nuk e keni më. Çelësi juaj aktual nuk mund t'i hapë."
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\".",
+   "was": "Çelësat e papërdorur të kriptimit u fshinë",
+   "s": "Çelësat e papërdorur të enkriptimit u fshinë"
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is \"enkriptim\" elsewhere, not \"kriptim\", and the plural is needed.",
+   "was": "Për llogarinë tuaj ruhen edhe {{count}} çelës kriptimi që nuk përdoren. Skedarët e ndarë vetëm me ta nuk mund të hapen.",
+   "s": "Për llogarinë tuaj ruhen edhe {{count}} çelësa enkriptimi që nuk përdoren. Skedarët e ndarë vetëm me ta nuk mund të hapen."
+  },
+  {
+   "id": "Files:ClientSearchDecryptingNames",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decrypt is \"dekriptoj\" in most strings, not \"deshifroj\".",
+   "was": "Po deshifrohen emrat e skedarëve… {{decrypted}}/{{total}}",
+   "s": "Po dekriptohen emrat e skedarëve… {{decrypted}}/{{total}}"
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeUnencrypted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Unencrypted is \"i paenkriptuar\" elsewhere, not \"i pakriptuar\".",
+   "was": "Komunikimi i pakriptuar",
+   "s": "Komunikim i paenkriptuar"
+  },
+  {
+   "id": "SingleSignOn:idpCertificatesTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is \"dekriptim\" in most strings, not \"deshifrim\".",
+   "was": "Certifikatat publike të ofruesit të identitetit përdoren për verifikimin ose deshifrimin (ose të dyja) e kërkesave dhe përgjigjeve nga ofruesi i identitetit.",
+   "s": "Certifikatat publike të ofruesit të identitetit që përdoren për verifikimin ose dekriptimin (ose të dyja) e kërkesave dhe përgjigjeve nga ofruesi i identitetit."
+  },
+  {
+   "id": "SingleSignOn:spDecryptStatements",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decrypt is \"dekriptoj\" in most strings, not \"deshifroj\".",
+   "was": "Deshifroni pohimet",
+   "s": "Dekriptoni pohimet"
+  },
+  {
+   "id": "Management:EncryptData",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Ekriptoni\" is a typo for \"Enkriptoni\".",
+   "was": "Ekriptoni të dhënat në pushim",
+   "s": "Enkriptoni të dhënat në pushim"
+  },
+  {
+   "id": "Management:EncryptDataDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ekriptimin\" is a typo and \"përdorni\" addresses the user instead of stating what the product uses.",
+   "was": "{{organizationName}} përdorni ekriptimin AES-256 për të mbrojtur të dhënat në pushim në ruajtje.",
+   "s": "{{organizationName}} përdor enkriptimin AES-256 për të mbrojtur të dhënat në pushim në ruajtje."
+  },
+  {
+   "id": "Management:EncryptStorage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Ekriptoni\" is a typo for \"Enkriptoni\".",
+   "was": "Ekriptoni ruajtjen",
+   "s": "Enkriptoni ruajtjen"
+  },
+  {
+   "id": "Management:StorageEncrypted",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ekriptua\" is a typo for \"enkriptua\".",
+   "was": "Ruajtja u ekriptua",
+   "s": "Ruajtja u enkriptua"
+  },
+  {
+   "id": "Settings:TwoFactorAuthEnableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is \"autentifikimi me dy faktorë\" in its own title, here \"vërtetimin\".",
+   "was": "Aktivizo vërtetimin me dy faktorë për një akses më të sigurt.",
+   "s": "Aktivizoni autentifikimin me dy faktorë për një akses më të sigurt."
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses \"autentifikimi\" and \"vërtetimi\" for authentication in one string.",
+   "was": "Autentifikimi me dy faktorë është një mënyrë më e sigurt për përdoruesit për të hyrë në hapësirën e punës. Pasi të futen kredencialet, përdoruesi do të duhet të fusë kodin nga SMS-ja e marrë në celular me numrin që është specifikuar në hyrjen e parë në hapësirën e punës ose kodin nga një aplikacion vërtetimi.",
+   "s": "Autentifikimi me dy faktorë është një mënyrë më e sigurt për përdoruesit për të hyrë në hapësirën e punës. Pasi të futen kredencialet, përdoruesi do të duhet të fusë kodin nga SMS-ja e marrë në celular me numrin që është specifikuar në hyrjen e parë në hapësirën e punës ose kodin nga një aplikacion autentifikimi."
+  },
+  {
+   "id": "Confirm:EnterAppCodeTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The app is \"aplikacioni i autentifikimit\" elsewhere, here \"vërtetimit\".",
+   "was": "Futni kodin nga aplikacioni i vërtetimit",
+   "s": "Futni kodin nga aplikacioni i autentifikimit"
+  },
+  {
+   "id": "ResetApplicationDialog:SuccessResetApplication",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"autentifikim\" in the same dialog, here \"vërtetimin\".",
+   "was": "Cilësimet e aplikacionit për vërtetimin janë rivendosur me sukses.",
+   "s": "Cilësimet e aplikacionit për autentifikim u rivendosën me sukses."
+  },
+  {
+   "id": "DocsConnect:AnonymousNoHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"autentifikim\"; \"të vërtetuar\" reads as proven users.",
+   "was": "(Vetëm përdoruesit e vërtetuar mund të kenë akses te dokumentet)",
+   "s": "(Vetëm përdoruesit e autentifikuar mund të kenë akses te dokumentet)"
+  },
+  {
+   "id": "DocsConnect:AnonymousSupportDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"autentifikim\" in most strings, not \"vërtetim\".",
+   "was": "Lejoni përdoruesit pa vërtetim të kenë akses te dokumentet",
+   "s": "Lejoni përdoruesit pa autentifikim të kenë akses te dokumentet"
+  },
+  {
+   "id": "OAuth:AuthenticationMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"autentifikim\" in most strings, not \"vërtetim\".",
+   "was": "Metoda e vërtetimit",
+   "s": "Metoda e autentifikimit"
+  },
+  {
+   "id": "SingleSignOn:AdvancedSettingsTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"autentifikim\" in the SSO settings, here \"vërtetim\"; formal and informal imperatives are mixed.",
+   "was": "Fshihni faqen e paracaktuar të vërtetimit dhe ridrejto automatikisht te shërbimi SSO.",
+   "s": "Fshihni faqen e paracaktuar të autentifikimit dhe ridrejtoni automatikisht te shërbimi SSO."
+  },
+  {
+   "id": "SingleSignOn:idpAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"shenjën\" is a mark; the sibling settings say \"nënshkrimin\" (signature), and authentication is \"autentifikim\".",
+   "was": "Verifikoni shenjën e përgjigjeve të vërtetimit",
+   "s": "Verifikoni nënshkrimin e përgjigjeve të autentifikimit"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"autentikimit\" is a third spelling of \"autentifikimit\".",
+   "was": "Nënshkrimi i kërkesave të autentikimit",
+   "s": "Nënshkrimi i kërkesave të autentifikimit"
+  },
+  {
+   "id": "SingleSignOn:SsoIntro",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"autentifikim\" in the SSO settings, here \"vërtetim\".",
+   "was": "Aktivizoni vërtetimin e palëve të treta përmes SAML, duke u ofruar përdoruesve një mënyrë më të shpejtë, më të lehtë dhe më të sigurt për të hyrë në hapësirën e punës.",
+   "s": "Aktivizoni autentifikimin e palëve të treta përmes SAML, duke u ofruar përdoruesve një mënyrë më të shpejtë, më të lehtë dhe më të sigurt për të hyrë në hapësirën e punës."
+  },
+  {
+   "id": "login/Errors:SsoSettingsCantCreateUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Token is \"token\" in the interface, not \"shenjë\" (sign), and authentication is \"autentifikim\".",
+   "was": "Përdoruesi nuk mund të krijohej me këtë shenjë vërtetimi",
+   "s": "Përdoruesi nuk mund të krijohej me këtë token autentifikimi"
+  },
+  {
+   "id": "login/Errors:SsoSettingsEmptyToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Token is \"token\" in the interface, not \"shenjë\" (sign), and authentication is \"autentifikim\".",
+   "was": "Shenja e vërtetimit nuk mund të gjendej",
+   "s": "Tokeni i autentifikimit nuk mund të gjendej"
+  },
+  {
+   "id": "login/Errors:SsoSettingsNotValidToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Token is \"token\" in the interface, not \"shenjë\" (sign), and authentication is \"autentifikim\".",
+   "was": "Shenja e vërtetimit e pavlefshme",
+   "s": "Token autentifikimi i pavlefshëm"
+  },
+  {
+   "id": "OAuth:DeveloperTokenCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field is named \"Tokeni\"; \"shenja\" means sign or mark.",
+   "was": "Shenja e zhvilluesit u kopjua me sukses në kujtesën e fragmenteve",
+   "s": "Tokeni i zhvilluesit u kopjua me sukses në kujtesën e fragmenteve"
+  },
+  {
+   "id": "OAuth:GenerateToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field is named \"Tokeni\"; \"shenja\" means sign or mark.",
+   "was": "Gjeneroni shenjën",
+   "s": "Gjeneroni tokenin"
+  },
+  {
+   "id": "OAuth:GenerateTokenDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field is named \"Tokeni\"; \"shenjë\" means sign or mark.",
+   "was": "Duke gjeneruar një shenjë hyrjeje zhvilluesi, do të jeni në gjendje të bëni thirrje API për llogarinë tuaj pa autorizim. Për të marrë shenja aksesi për përdoruesit e tjerë, aplikoni rrjedhën standarde të OAuth.",
+   "s": "Duke gjeneruar një token aksesi zhvilluesi, do të jeni në gjendje të bëni thirrje API për llogarinë tuaj pa autorizim. Për të marrë tokenë aksesi për përdoruesit e tjerë, përdorni rrjedhën standarde të OAuth."
+  },
+  {
+   "id": "OAuth:GenerateTokenNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field is named \"Tokeni\"; here it is called \"kod\" (code).",
+   "was": "<strong>Shënim:</strong> Nëse krijoni një kod të ri, ai i mëparshmi nuk do të jetë më i vlefshëm.",
+   "s": "<strong>Shënim:</strong> Nëse gjeneroni një token të ri, ai i mëparshmi nuk do të jetë më i vlefshëm."
+  },
+  {
+   "id": "OAuth:GenerateTokenScope",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field is named \"Tokeni\"; here it is called \"kodi\" (code), and \"të njëjtin shtrirje\" has the wrong gender.",
+   "was": "Për aplikacionet me shtrirje, kodi do të ketë të njëjtin shtrirje si aplikacioni.",
+   "s": "Për aplikacionet me shtrirje, tokeni do të ketë të njëjtën shtrirje si aplikacioni."
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Token is called \"kod\" and \"shenjë\" in one string while the field is \"Tokeni\".",
+   "was": "Ky kod mund të përdoret për të hyrë në llogarinë tuaj (<1>{{supportEmail}}</1>) nëpërmjet thirrjeve API. Mos e ndani me askënd. Sigurohuni që ta kopjoni këtë shenjë tani pasi nuk do ta shihni më.",
+   "s": "Ky token mund të përdoret për të hyrë në llogarinë tuaj (<1>{{supportEmail}}</1>) nëpërmjet thirrjeve API. Mos e ndani me askënd. Sigurohuni që ta kopjoni këtë token tani pasi nuk do ta shihni më."
+  },
+  {
+   "id": "OAuth:InvalidToken",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"token\" is masculine; the adjective is feminine.",
+   "was": "Token i pavlefshme",
+   "s": "Token i pavlefshëm"
+  },
+  {
+   "id": "OAuth:RevokeDialogDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog is titled \"Revokoni tokenin\"; here the token is \"shenjë\".",
+   "was": "Çdo integrim që përdor këtë shenjë nuk do të jetë më në gjendje të hyjë në API. Ju nuk mund ta zhbëni këtë veprim.",
+   "s": "Çdo integrim që përdor këtë token nuk do të jetë më në gjendje të hyjë në API. Ky veprim nuk mund të zhbëhet."
+  },
+  {
+   "id": "OAuth:RevokeDialogEnterToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog is titled \"Revokoni tokenin\"; here the token is \"shenjë\" and revocation \"anulim\".",
+   "was": "Futni shenjën për të konfirmuar anulimin:",
+   "s": "Futni tokenin për të konfirmuar revokimin:"
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is \"bazë njohurish\" elsewhere, not \"bazë e dijeve\".",
+   "was": "Aktivizoni një bazë të dijeve për agjentët IA. Sistemi do të indeksojë dokumentet tuaja duke përdorur modelin {{modelName}} për të mbështetur kërkimin e bazuar në pyetje përmes të dhënave tuaja. Kjo veçori fokusohet në gjetjen e informacionit relevant, por nuk gjeneron përmbledhje apo nuk kryen analiza globale.",
+   "s": "Aktivizoni një bazë njohurish për agjentët IA. Sistemi do të indeksojë dokumentet tuaja duke përdorur modelin {{modelName}} për të mbështetur kërkimin e bazuar në pyetje përmes të dhënave tuaja. Kjo veçori fokusohet në gjetjen e informacionit përkatës, por nuk gjeneron përmbledhje dhe nuk kryen analiza globale."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is \"baza e njohurive\" elsewhere, and disabled is \"çaktivizuar\", not \"e fikur\".",
+   "was": "Baza e dijes është e fikur për momentin. Për të aktivizuar kërkimin semantik dhe përpunimin e dokumenteve për agjentët tuaj IA, ju lutemi konfiguroni ofruesin e embedding-ve në cilësimet e hapësirës së punës.",
+   "s": "Baza e njohurive është e çaktivizuar për momentin. Për të aktivizuar kërkimin semantik dhe përpunimin e dokumenteve për agjentët tuaj IA, ju lutemi konfiguroni ofruesin e embeddings në cilësimet e hapësirës së punës."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is \"baza e njohurive\" elsewhere, and disabled is \"çaktivizuar\", not \"e fikur\".",
+   "was": "Baza e dijes është aktualisht e fikur. Për të aktivizuar kërkimin semantik dhe përpunimin e dokumenteve për agjentët IA, ju lutemi kontaktoni superadministratorin për të konfiguruar ofruesin e embedding-ve.",
+   "s": "Baza e njohurive është aktualisht e çaktivizuar. Për të aktivizuar kërkimin semantik dhe përpunimin e dokumenteve për agjentët IA, ju lutemi kontaktoni superadministratorin për të konfiguruar ofruesin e embeddings."
+  },
+  {
+   "id": "Common:ChatHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A log of events is \"historiku\", as in the info panel; \"historia\" is a story.",
+   "was": "Historia e bisedave",
+   "s": "Historiku i bisedave"
+  },
+  {
+   "id": "Common:NoDocsConnectTransactionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Transaction history is \"historiku i transaksioneve\" in the sibling strings.",
+   "was": "Pasi të abonoheni, historia e transaksioneve dhe pagesat do të shfaqen këtu.",
+   "s": "Pasi të abonoheni, historiku i transaksioneve dhe tarifat do të shfaqen këtu."
+  },
+  {
+   "id": "Common:NoHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A log of events is \"historik\"; \"Asnjë histori\" reads as \"no story\".",
+   "was": "Asnjë histori",
+   "s": "Nuk ka historik"
+  },
+  {
+   "id": "Common:NoWalletTransactionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A log of payments is \"historiku\" in the sibling strings, not \"historia\".",
+   "was": "Pasi të filloni të përdorni portofolin, historia e pagesave do të shfaqet këtu.",
+   "s": "Pasi të filloni të përdorni portofolin, historiku i pagesave do të shfaqet këtu."
+  },
+  {
+   "id": "Common:SubmenuHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The panel contents call it \"historiku\"; \"Histori\" is a story.",
+   "was": "Histori",
+   "s": "Historiku"
+  },
+  {
+   "id": "Common:TransactionHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Other billing strings say \"historiku i transaksioneve\".",
+   "was": "Historia e transaksioneve",
+   "s": "Historiku i transaksioneve"
+  },
+  {
+   "id": "Common:TransactionsLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Other billing strings say \"historiku i transaksioneve\"; \"periudhen\" is misspelt.",
+   "was": "Faqja shfaq 25 transaksione të fundit për periudhen e zgjedhur. Historia e plotë e transaksioneve është e disponueshme përmes butonit \"{{buttonName}}\".",
+   "s": "Faqja shfaq 25 transaksionet e fundit për periudhën e zgjedhur. Historiku i plotë i transaksioneve është i disponueshëm përmes butonit \"{{buttonName}}\"."
+  },
+  {
+   "id": "DocsConnect:RealtimeCollaborationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Version history is \"historiku i versioneve\", not \"histori versionesh\" (story).",
+   "was": "Bashkë-redaktoni me komente, përmendje, rishikim, histori versionesh dhe një bisedë të integruar.",
+   "s": "Bashkëredaktoni me komente, përmendje, rishikim, historik versionesh dhe një bisedë të integruar."
+  },
+  {
+   "id": "Files:VersionHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Common:ShowVersionHistory says \"historikun\"; the history is of several versions.",
+   "was": "Historia e versionit",
+   "s": "Historiku i versioneve"
+  },
+  {
+   "id": "Common:ShowVersionHistory",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The history is of versions, not of one version.",
+   "was": "Shfaqni historikun e versionit",
+   "s": "Shfaqni historikun e versioneve"
+  },
+  {
+   "id": "Files:MarkAsVersion",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"verion\" is a typo for \"version\".",
+   "was": "Shënoni si verion",
+   "s": "Shënoni si version"
+  },
+  {
+   "id": "Settings:DisableAiServicesAgentsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Interaction history is a log, \"historiku\", not \"historia\".",
+   "was": "Agjentët IA do të fshihen për të gjithë përdoruesit (historia e ndërveprimit do të ruhet).",
+   "s": "Agjentët IA do të fshihen për të gjithë përdoruesit (historiku i ndërveprimeve do të ruhet)."
+  },
+  {
+   "id": "Settings:LoginHistoryTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A log of events is \"historiku\", not \"historia\" (story).",
+   "was": "Historia e hyrjes",
+   "s": "Historiku i hyrjeve"
+  },
+  {
+   "id": "Webhooks:WebhookHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A log of events is \"historiku\", not \"historia\" (story).",
+   "was": "Historia e Webhook-ut",
+   "s": "Historiku i webhook-ut"
+  },
+  {
+   "id": "Webhooks:DeleteWebhook",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object needs the accusative \"webhook-un\".",
+   "was": "Fshini webhook-u",
+   "s": "Fshini webhook-un"
+  },
+  {
+   "id": "Webhooks:DeleteWebhookForeverQuestion",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object needs the accusative \"webhook-un\".",
+   "was": "Fshini Webhook-u përgjithmonë?",
+   "s": "Të fshihet webhook-u përgjithmonë?"
+  },
+  {
+   "id": "FilesSettings:CancellaionNotification",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notification is \"njoftim\" in every other string, not \"lajmërim\".",
+   "was": "Mos e shfaq më lajmërimin për anulim.",
+   "s": "Mos e shfaq më njoftimin për anulimin"
+  },
+  {
+   "id": "Common:LightTheme",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"e lehtë\" means not heavy or easy; a light theme is \"e çelët\".",
+   "was": "Tema e lehtë",
+   "s": "Tema e çelët"
+  },
+  {
+   "id": "Common:SystemThemeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"të lehta\" means not heavy or easy; a light theme is \"e çelët\".",
+   "was": "Kaloni automatikisht midis temave të lehta dhe të errëta bazuar në cilësimet e sistemit tuaj.",
+   "s": "Kaloni automatikisht midis temave të çelëta dhe të errëta bazuar në cilësimet e sistemit tuaj."
+  },
+  {
+   "id": "Common:WhiteLabelLogoSubtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"të lehta\" means not heavy or easy; a light theme is \"e çelët\".",
+   "was": "Ngarkoni logon tuaj me sfond transparent (PNG, SVG, ose JPG) për temat e lehta dhe të errëta, ose thjesht shkruani tekstin tuaj më poshtë dhe ne do të krijojmë një logo për ju.",
+   "s": "Ngarkoni logon tuaj me sfond transparent (PNG, SVG ose JPG) për temat e çelëta dhe të errëta, ose thjesht shkruani tekstin tuaj më poshtë dhe ne do të krijojmë një logo për ju."
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"të lehta\" means not heavy or easy; a light theme is \"e çelët\".",
+   "was": "Kaloni automatikisht midis temave të lehta dhe të errëta në varësi të temës aktuale të Redaktuesve të Desktopit.",
+   "s": "Kaloni automatikisht midis temave të çelëta dhe të errëta në varësi të temës aktuale të Redaktuesve të Desktopit."
+  },
+  {
+   "id": "Common:Embed",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Ngjit\" is the Paste command; the action opens the embedding settings.",
+   "was": "Ngjit",
+   "s": "Ngulitni"
+  },
+  {
+   "id": "Common:EmbeddingSettings",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Says \"embedded settings\" instead of settings for embedding.",
+   "was": "Cilësimet e ngulitura",
+   "s": "Cilësimet e ngulitjes"
+  },
+  {
+   "id": "Common:EmbeddingBarDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"URL-në r\" and the doubled \"administratori i superadministratori\" are broken, and embedding is \"ngulitje\" in the same bar.",
+   "was": "Përfshirja do të funksionojë vetëm për URL-në r specifikuara nga administratori i superadministratori në cilësimet e JavaScript SDK.",
+   "s": "Ngulitja do të funksionojë vetëm për URL-të e specifikuara nga superadministratori në cilësimet e JavaScript SDK."
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Embedni një uploader\" is English with Albanian endings; other strings say \"Ngulitni\" and \"Ngarkuesi\".",
+   "was": "Embedni një uploader për të lejuar përdoruesit të ngarkojnë skedarë në dosjen e zgjedhur.",
+   "s": "Ngulitni një ngarkues për t'i lejuar përdoruesit të ngarkojnë skedarë në dosjen e zgjedhur."
+  },
+  {
+   "id": "JavascriptSdk:UploaderPresetInfo",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Embedni uploader-in\" is English with Albanian endings; other strings say \"Ngulitni\" and \"Ngarkuesi\".",
+   "was": "Embedni uploader-in që përdoruesit të mund të ngarkojnë dokumente në hapësirën tuaj të punës pa regjistrim. Zgjidhni llojet e skedarëve të lejuar për ngarkimin.",
+   "s": "Ngulitni ngarkuesin që përdoruesit të mund të ngarkojnë dokumente në hapësirën tuaj të punës pa regjistrim. Zgjidhni llojet e skedarëve të lejuara për ngarkim."
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleUploader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uploader is \"Ngarkuesi\" in Common:Uploader; here English is left in.",
+   "was": "Provoni ngulitjen e Uploaderit",
+   "s": "Provoni ngulitjen e ngarkuesit"
+  },
+  {
+   "id": "Common:Duplicate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A context-menu command is given as a noun (\"the duplication\"); a verb is needed.",
+   "was": "Duplikimi",
+   "s": "Duplikoni"
+  },
+  {
+   "id": "ChangePasswordDialog:PasswordChangeTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Ndyshoni\" is a typo for \"Ndryshoni\".",
+   "was": "Ndyshoni fjalëkalimin",
+   "s": "Ndryshoni fjalëkalimin"
+  },
+  {
+   "id": "Common:LinkSettingsLimitExceeded",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Registrimi\" is a typo for \"Regjistrimi\".",
+   "was": "Registrimi përmes lidhjes nuk është më i disponueshëm pasi kufiri është kaluar.",
+   "s": "Regjistrimi përmes lidhjes nuk është më i disponueshëm pasi kufiri është kaluar."
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToast",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Registrimi\" is a typo for \"Regjistrimi\".",
+   "was": "Registrimi përmes lidhjes nuk është më i disponueshëm pasi kufiri është kaluar.",
+   "s": "Regjistrimi përmes lidhjes nuk është më i disponueshëm pasi kufiri është kaluar."
+  },
+  {
+   "id": "Common:PassphraseTooShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Passphrase is \"frazëkalim\" in all other strings.",
+   "was": "Fraza e fjalëkalimit duhet të ketë të paktën {{length}} karaktere",
+   "s": "Frazëkalimi duhet të ketë të paktën {{length}} karaktere"
+  },
+  {
+   "id": "EmptyView:VirtualDataRoomEmptyTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Makes the data virtual; the room type is \"Dhoma virtuale e të dhënave\".",
+   "was": "Mirë se vini në dhomën e të dhënave virtuale",
+   "s": "Mirë se vini në dhomën virtuale të të dhënave"
+  },
+  {
+   "id": "Common:SelectorInfoBarOfVDRDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is \"dhomë virtuale e të dhënave\" elsewhere.",
+   "was": "Ndani formularin tuaj përmes një Dhome të Dhënash Virtuale. Caktoni role marrësish për pjesëmarrësit e dhomës që ata të mund të plotësojnë formularin përkatësisht. Zgjidhni një dhomë ekzistuese ose krijoni një të re.",
+   "s": "Ndani formularin tuaj përmes një dhome virtuale të të dhënave. Caktoni role marrësish për pjesëmarrësit e dhomës që ata të mund ta plotësojnë formularin sipas tyre. Zgjidhni një dhomë ekzistuese ose krijoni një të re."
+  },
+  {
+   "id": "CreateEditRoomDialog:ConfigureDatabaseConnection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings page is named \"Shërbime të palëve të treta\"; \"Shërbime të treta\" means third services.",
+   "was": "Konfiguro lidhjen me bazën e të dhënave në Integrime → Shërbime të treta",
+   "s": "Konfiguroni lidhjen me bazën e të dhënave në Integrimi → Shërbime të palëve të treta"
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomConfirmation",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"ruaajtëse\" is a typo for \"ruajtëse\".",
+   "was": "Të vazhdohet pa e lidhur hapësirën ruaajtëse?\nJu keni zgjedhur një opsion ruajtjeje të palëve të treta që nuk është lidhur ende. Nëse vazhdoni pa e lidhur shërbimin, ky opsion nuk do të shtohet.",
+   "s": "Të vazhdohet pa e lidhur hapësirën ruajtëse?\nJu keni zgjedhur një opsion ruajtjeje të palëve të treta që nuk është lidhur ende. Nëse vazhdoni pa e lidhur shërbimin, ky opsion nuk do të shtohet."
+  }
+ ]
+}

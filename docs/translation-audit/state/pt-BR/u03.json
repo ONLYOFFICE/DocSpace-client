@@ -1,0 +1,632 @@
+{
+ "lang": "pt-BR",
+ "unit": "u03",
+ "at": "2026-12-24T13:44:25.591Z",
+ "hashes": "1041a5c2187a528357900c75f753b03fe0eceb3ab1ef561d0e564da9496db98bc16d4d760d8eeb87934a401fa38e5e0587cc0eae8dfb385bfa0b4d907edca94fc865183570044646fc530e8b46798843c89eab4daa3efc38699716f1cf135c6862745eb062d5bc6fe9aec0bd904a3423535cdc85a7cccf0bcd322c95fc74e95f16c878a43395eb3a541f869764045b03bf73337c341c2aa4715e0fb36271845fe8ad0a4be2470c401b88ce0ab6e842cdeba305cc066c18c92ab0dda9387e60276ba99ffd34f5d882072bc34536e479f87ad67badc3ff49f43385d7d455d3f84dd455f7d6e2b1c54f44c47f66f773c51e132fcd3556ba751ecb634f63dc5f37a08a5d75aebad58a1099add68aa7ea9cda350062cb45e15dc852bb07d31c2141a7dd73a9fa7209693e9d0873d403c10a5d00d858abf56c175e85967c9280bb6af6c6413cc95a75585a1a351018968f17476f1f393b7c0b939843d3127ac1dac0bf82ad8e2d32262114af4e83cbd5783bed4d2237c5999e3c6bb2f652cf43eef4215b205c1cc2bee36358ca9ddfc4953409340937bdf679f6dc056cf2273463967904fa0c300e9a73c8af547b95f6a51f67e3761c7358e2d407a68bb8e1d4183b0318d77cb00e3dead31fd578c1daa4801189f4b174c61228b728b73a151a5f6628fb159b8de563661dbafe6628d1ea6b4fe953cc9f36606c17d82dc5223074bebb74b2090a8667e67e0fd7999be2732cd1b86c21a5f0189a90afe81524c051bf40069a50c656f4a67d4caa8e75960253dee7bf59840664f5efb1111546fd68ccf21a3d714f32c18397bae1602b6108b65ec9e4b42e738a927f5e736ca26d55cdf97db0cc077367972548660fc617a6df3e31a6241bd298c31ca237d8a3a21ab7e321075cb70a888b37f9386a0f3a99da6383cdee6ccfd95f9dc9f28d8b804f387e8c007beb8293a95092ffb5ce1a5c74a647de14ddf14344ed2f0a500db6905f3dcc9552ce7ed08aab53919e5bd8d67ae10e72ecc29e272963ba489fdc66b182e5799bb17a444eda2011c93f37c34c25985ba8993dc90781131e3a4a1414007c39780de0ddf06aa738213ab43f9eaabb54ebb58c1e218c9e1977b386f5b47c47fe92f6f92346ef01e17fd9919a8b7a434ad309668c71651c0ceba4aa7bc1536791e1cc166c36e96998304358b6c1e2e9a87c39156d609c71dadd284097832822a0842ba5cf709e3a6d759b8fafb273183ea34130d9feb59b83569f7c3d25e646fa77f0cecfbbdbf273b6502cda1722a5e198aeffcf8fb87017c5756b2fea743de33de3adf4012ef7d34b383e3092b42b90948061a29f9411c4fded1896ddccc2fb4d3b8d6aeb6c20d8b665a2ccbbd9e6dc59420fc4238e319fb37e6477b92c8bc1954ed81c14fc0272f6fc733d82e4ed3be9979adbbd0fdc7b6ab401288ffe4e1629fba990626b7fc2d397702860610e3653c1d3864175d629c7709bad0ecdb9c1845b1a6551f136c397b78a322c853268fc7933a6ab87b42177d790bea5b46be3fd7677d0da3f5f557c4aa1411397195968b655a7a73fd6fe0f3609476bb9c65ae8846ac9c694f57cd771b1fa5204291c2d2bbb1b458be4b06c03c95c37045df5900c4aec6aaf17f40004c013e1bff0c9a2f527d5d996d290c6d48420ef94e2e1a3eea02bacd3c2d5a8b8635c65149558cbc61eaf53a5fb889d014c542dac3bc174b411e29efa5914ade00f57038ea52bd58cd6ec8098beb1a553e0694c148a5dc9e834ead12507688fa975554c508565ac8a5bffc3c86599df9bf7301ae64e0df90911d06daaef65bf4e010cfb60711cf3ebf26f9b1425bacdecde9867be68aba76be983b6daa4e2d2f731d21905e2ce6f74a5cf459c8738091f3f48c0a1e331480c4e6ebc4ea90f17b8b23cc9c2d7206ca6689a3bc369750677db3b98556710e7eb4ac48191cb3c1a4bed42bb13bedbeb828f5b3215f3d180dd4af431333ba141c7b39832e5a07bd536514b5ab3a6760da0637f045b38650fedfd4abd236f7be3438a911d09475e206e37a76f9c120b98ee6311f8b8ef5728796f2dd5d0983de461e872b0adc145869390b944ef57d59a7e23136de8aabacf76baa50ea895c45ca344ff11246538c88e44ef25d50053962e913c3546b5229271fe7e4134947200675c5c4c5338e2cb9eb1cb4cf71d001b9960c506941c021c6780027deb2135d4f3d06d12ee7306c2a288d795d87262a41f0fec84c98c863c5d56ab2221db8c34de5f77e551ebae3105dae4e8ddf47973fe0a8d689396cf5f4a2af48b00aa55255724ad5d950f18424bbcf7cc2c39994b4eb5991026bee98c7893e62de46d92ae19e8d0172e36bb13688d660667b0e83073a459470cbf92e893dd988f8c1fbb605e1344f1df977581380808a4e977d7411f0190e5f2c9f40f3973e75efb40b02af1c1da5cc3c619373ac891ef6190dd5745033e8bf40d58aec873b590dd1302618144cc3f489a2eb34413e772760faa776a49e1b2a92c3db6d55c3a9d00014ac81150371b7bfd8278a2051bb2c9c248f272932afddc3f0b5eb9c3fd84994c8e29b2430d6f69aebb26b1555d2cfe5742ce6dd22715d60370a9270630ad116794b6756a70acd7cead07efbfaab37af4d90b406ea4fe5696a95df3759b4e0873c865ec44de96d807ce1bc70a343b3f03b0c515737857011226808cef5c548bad0e71f985c253d0673f13d38f136a6e",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "The infinitive 'Adicionar' and the imperative 'convide' are mixed in one instruction, and the second sentence is a fragment starting with 'Ou'.",
+   "was": "Adicionar contatos existentes do espaço de trabalho. Ou convide novos usuários pessoalmente por e-mail. Novos usuários serão adicionados à sua lista de Convidados.",
+   "s": "Adicione contatos existentes do espaço de trabalho ou convide novos usuários pessoalmente por e-mail. Novos usuários serão adicionados à sua lista de Convidados."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Autorização automática no agente' is a calque that does not say the link lets people join the agent as guests.",
+   "was": "Crie um link universal para autorização automática no agente como convidado.",
+   "s": "Crie um link universal que permite entrar no agente como convidado."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Para membros para autoautorização no agente' is an unnatural calque with a doubled 'para'.",
+   "was": "Crie um link universal para membros para autoautorização no agente.",
+   "s": "Crie um link universal que permite que membros entrem no agente."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Autoautorização no espaço' is a calque nobody would write, and the infinitive differs from the sibling descriptions that say 'Crie'.",
+   "was": "Criar um link universal para autoautorização no espaço como convidado.",
+   "s": "Crie um link universal que permite entrar no espaço como convidado."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Autoautorização na sala' is a calque nobody would write, and the infinitive differs from the sibling descriptions that say 'Crie'.",
+   "was": "Criar um link universal para autoautorização na sala como convidado.",
+   "s": "Crie um link universal que permite entrar na sala como convidado."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Para membros para autoautorização na sala' is an unnatural calque with a doubled 'para'.",
+   "was": "Criar um link universal para membros para autoautorização na sala.",
+   "s": "Crie um link universal que permite que membros entrem na sala."
+  },
+  {
+   "id": "Common:Inviter",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Convidador' is not used in Brazilian interfaces; the label before the name of the inviting user is 'Convidado por'.",
+   "was": "Convidador",
+   "s": "Convidado por"
+  },
+  {
+   "id": "Common:KeyChangedActiveFor",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A completed period with 'por' needs the preterite 'esteve', not the imperfect 'estava'.",
+   "was": "Esta chave estava ativa por {{duration}}.",
+   "s": "Esta chave esteve ativa por {{duration}}."
+  },
+  {
+   "id": "Common:KeyChangedDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Personificação' is a false friend for 'impersonation' (it means personification); the sibling string says 'se passar pelo usuário'.",
+   "was": "A chave de criptografia de {{user}} mudou desde a última vez que você a viu. Isso pode acontecer quando ela gera uma nova chave (por exemplo, após perder o acesso à antiga) — mas também pode indicar personificação.",
+   "s": "A chave de criptografia de {{user}} mudou desde a última vez que você a viu. Isso pode acontecer quando a pessoa gera uma nova chave (por exemplo, após perder o acesso à antiga) — mas também pode indicar que alguém está tentando se passar por ela."
+  },
+  {
+   "id": "Common:KeyChangedFirstSeen",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The line describes the key fingerprint ('impressão digital'), so the participle must be feminine.",
+   "was": "Visto pela primeira vez: {{date}}",
+   "s": "Vista pela primeira vez: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label starts with a lowercase letter unlike its sibling, and the participle must be feminine because it describes the key fingerprint.",
+   "was": "visto pela última vez: {{date}}",
+   "s": "Vista pela última vez: {{date}}"
+  },
+  {
+   "id": "Common:KeyCreatedOn",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label describes a key ('chave'), so the participle must be feminine.",
+   "was": "Criado em",
+   "s": "Criada em"
+  },
+  {
+   "id": "Common:KnowledgeSelectIn",
+   "type": "style",
+   "sev": "minor",
+   "d": "Button labels use the infinitive in the interface; this one is an imperative.",
+   "was": "Selecione no espaço de trabalho",
+   "s": "Selecionar no espaço de trabalho"
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The instruction needs the imperative 'Ative', and 'suportar a busca' is a calque of 'support'.",
+   "was": "Ativar uma base de conhecimento para os agentes de IA. O sistema indexará seus documentos usando o modelo {{modelName}} para suportar a busca baseada em perguntas em seus dados. Este recurso foca em encontrar informações relevantes, mas não gera resumos nem realiza análises globais.",
+   "s": "Ative uma base de conhecimento para os agentes de IA. O sistema indexará seus documentos usando o modelo {{modelName}} para permitir a busca baseada em perguntas nos seus dados. Este recurso foca em encontrar informações relevantes, mas não gera resumos nem realiza análises globais."
+  },
+  {
+   "id": "Common:LastUsed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Último usado' means 'the last one used'; the column shows when the API key was last used.",
+   "was": "Último usado",
+   "s": "Último uso"
+  },
+  {
+   "id": "Common:LearnHowItIsCounted",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Aprenda como é contado' is a word-for-word calque; links of this kind say 'Saiba'.",
+   "was": "Aprenda como é contado",
+   "s": "Saiba como é feita a contagem"
+  },
+  {
+   "id": "Common:LeaveKnowledgeBaseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The owner is called 'dono' and 'proprietário' in one message; the interface term is 'proprietário'.",
+   "was": "Você é o dono desta base de conhecimento. Antes de sair dela, você deve transferir a função de proprietário para outro usuário.",
+   "s": "Você é o proprietário desta base de conhecimento. Antes de sair dela, você deve transferir a função de proprietário para outro usuário."
+  },
+  {
+   "id": "Common:LeaveRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The owner is called 'dono' and 'proprietário' in one message; the interface term is 'proprietário'.",
+   "was": "Você é o dono desta sala. Antes de sair da sala, você deve transferir a função de proprietário para outro usuário.",
+   "s": "Você é o proprietário desta sala. Antes de sair da sala, você deve transferir a função de proprietário para outro usuário."
+  },
+  {
+   "id": "Common:LeaveSkillSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The owner is called 'dono' and 'proprietário' in one message; the interface term is 'proprietário'.",
+   "was": "Você é o dono deste conjunto de habilidades. Antes de sair dele, você deve transferir a função de proprietário para outro usuário.",
+   "s": "Você é o proprietário deste conjunto de habilidades. Antes de sair dele, você deve transferir a função de proprietário para outro usuário."
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The clauses are joined by a comma splice before 'em seguida', and 'edite' lacks its object.",
+   "was": "Escolha um modelo, edite e preencha-o, em seguida, colete e analise as respostas com agentes de IA",
+   "s": "Escolha um modelo, edite-o e preencha-o e, em seguida, colete e analise as respostas com agentes de IA"
+  },
+  {
+   "id": "Common:LimitResets",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Redefine' is transitive and lacks an object; the limit itself is reset, so the passive is needed.",
+   "was": "Redefine em {{date}}.",
+   "s": "Será redefinido em {{date}}."
+  },
+  {
+   "id": "Common:LimitSpentOf",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Redefine' is transitive and lacks an object; the limit itself is reset, so the passive is needed.",
+   "was": "Gasto de {{spent}} de {{limit}}. Redefine em {{date}}.",
+   "s": "Gasto de {{spent}} de {{limit}}. Será redefinido em {{date}}."
+  },
+  {
+   "id": "Common:LimitSpentOfPercent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Redefine' is transitive and lacks an object; the limit itself is reset, so the passive is needed.",
+   "was": "<1>Gasto de {{spent}} de {{limit}} ({{percent}}%).</1> Redefine em {{date}}.",
+   "s": "<1>Gasto de {{spent}} de {{limit}} ({{percent}}%).</1> Será redefinido em {{date}}."
+  },
+  {
+   "id": "Common:LimitTimeBlockFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space type is called 'espaço de preenchimento de formulários' (plural, lowercase) in the rest of the interface.",
+   "was": "Em um espaço de Preenchimento de formulário, o link principal é válido por um período de tempo ilimitado.",
+   "s": "Em um espaço de preenchimento de formulários, o link principal é válido por um período de tempo ilimitado."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The inserted relative date already contains 'em' ('em 5 dias'), so the sentence reads 'expirará em em 5 dias'.",
+   "was": "O arquivo compartilhado por link expirará em <1>{{date}}</1>",
+   "s": "O arquivo compartilhado por link expirará <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the word 'ilimitado', so the sentence reads 'por um período de ilimitado'.",
+   "was": "Este link é válido por um período de <1>{{date}}</1>",
+   "s": "Este link é válido por tempo <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkSettingsExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Registration via a link is 'registro' in the other messages of this panel, including the toast text shown with this one, but 'cadastro' here.",
+   "was": "O cadastro via este link não está mais disponível, pois seu prazo de validade expirou.",
+   "s": "O registro por meio deste link não está mais disponível, pois seu prazo de validade expirou."
+  },
+  {
+   "id": "Common:LinkSettingsLimitDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Registration via a link is 'registro' in the other messages of this panel, but 'cadastro' here.",
+   "was": "Ao atingir este limite, o cadastro via link ficará indisponível",
+   "s": "Ao atingir este limite, o registro por meio do link ficará indisponível"
+  },
+  {
+   "id": "Common:ListAccounts",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a panel title for a list of accounts, but 'Listar contas' reads as a command.",
+   "was": "Listar contas",
+   "s": "Lista de contas"
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a dialog title for a list of contacts, but 'Listar contatos' reads as a command.",
+   "was": "Listar contatos",
+   "s": "Lista de contatos"
+  },
+  {
+   "id": "Common:LoadingIsComplete",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Está completo 100%' copies the broken English word order.",
+   "was": "O carregamento está completo 100%",
+   "s": "Carregamento 100% concluído"
+  },
+  {
+   "id": "Common:LockNowForgetsDevice",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Este dispositivo está lembrado' is an unnatural calque of 'is remembered'.",
+   "was": "Este dispositivo está lembrado. Depois que você bloquear a chave, ele pedirá sua senha de acesso novamente.",
+   "s": "Este dispositivo foi memorizado. Depois que você bloquear a chave, ele pedirá sua senha de acesso novamente."
+  },
+  {
+   "id": "Common:ManyEmails",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The error is that there are too many addresses, but the translation reads like a report that many addresses were processed.",
+   "was": "Muitos endereços de e-mail foram processados",
+   "s": "Foram detectados endereços de e-mail demais"
+  },
+  {
+   "id": "Common:MarkdownSupported",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Markdown compatível' says that Markdown is compatible, not that the field supports Markdown.",
+   "was": "Markdown compatível",
+   "s": "Compatível com Markdown"
+  },
+  {
+   "id": "Common:MaxNumber",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept: 'Máx. número' is not Portuguese.",
+   "was": "Máx. número <1>(até {{usersCount}} usuários)</1>",
+   "s": "Número máx. <1>(até {{usersCount}} usuários)</1>"
+  },
+  {
+   "id": "Common:MinCurrency",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation of 'mínimo' is 'mín.', as in the sibling strings 'máx.' and 'mín.'.",
+   "was": "min {{currency}}",
+   "s": "mín. {{currency}}"
+  },
+  {
+   "id": "Common:MobileMac",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The system name is written 'macOS', as in the English.",
+   "was": "Baixar {{organizationName}} Desktop Editors para Mac OS",
+   "s": "Baixar {{organizationName}} Desktop Editors para macOS"
+  },
+  {
+   "id": "Common:MoveToArchive",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before the section name is missing, so 'para Arquivo' can be read as 'to file'; the neighbour says 'Mover para a Lixeira'.",
+   "was": "Mover para Arquivo",
+   "s": "Mover para o Arquivo"
+  },
+  {
+   "id": "Common:MoveToTrashItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before 'Lixeira', which the menu item has.",
+   "was": "Este item será movido para Lixeira.",
+   "s": "Este item será movido para a Lixeira."
+  },
+  {
+   "id": "Common:MoveToTrashItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before 'Lixeira', which the menu item has.",
+   "was": "Estes {{itemCount}} itens serão movidos para Lixeira.",
+   "s": "Estes {{itemCount}} itens serão movidos para a Lixeira."
+  },
+  {
+   "id": "Common:NewRoomWillExceedLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "English word order is kept: 'o limite foi atingido para o número de salas' is unnatural.",
+   "was": "Não é possível criar esta sala, pois o limite foi atingido para o número de salas incluídas em seu plano atual.",
+   "s": "Não é possível criar esta sala, pois o limite de salas incluídas em seu plano atual foi atingido."
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same sentence in the price details dialog calls the bill 'fatura', which is the billing term.",
+   "was": "Sua próxima conta mensal será de {{currency}} a partir de {{date}}",
+   "s": "Sua próxima fatura mensal será de {{currency}} a partir de {{date}}"
+  },
+  {
+   "id": "Common:NoFindingsFound2",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Descoberta' means a discovery; the message says that the filter returned no results, as in the sibling string.",
+   "was": "Nenhuma descoberta encontrada",
+   "s": "Nenhum resultado encontrado"
+  },
+  {
+   "id": "Common:NoUpcomingPaymentsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A full stop is added that the English and the sibling descriptions of this section do not have.",
+   "was": "Nenhuma assinatura ativa ou pagamento agendado ainda.",
+   "s": "Nenhuma assinatura ativa ou pagamento agendado ainda"
+  },
+  {
+   "id": "Common:NotFoundUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling messages use the pattern 'Nenhum ... encontrado'.",
+   "was": "Usuários não encontrados",
+   "s": "Nenhum usuário encontrado"
+  },
+  {
+   "id": "Common:OAuthAiReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "In the list of permissions 'View' is 'Exibir' for contacts, files and profile, but 'Ver' here.",
+   "was": "Ver os chats de IA e as configurações de IA",
+   "s": "Exibir os chats de IA e as configurações de IA"
+  },
+  {
+   "id": "Common:OAuthAiWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "In the list of permissions 'View and manage' is 'Exibir e gerenciar' for contacts, files and profile, but 'visualizar' here.",
+   "was": "Conversar com a IA, visualizar e gerenciar os chats de IA e as configurações de IA",
+   "s": "Conversar com a IA, exibir e gerenciar os chats de IA e as configurações de IA"
+  },
+  {
+   "id": "Common:OAuthRoomsReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "In the list of permissions 'View' is 'Exibir' for contacts, files and profile, but 'Ver' here.",
+   "was": "Ver todas as salas",
+   "s": "Exibir todas as salas"
+  },
+  {
+   "id": "Common:OAuthRoomsWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "In the list of permissions 'View and manage' is 'Exibir e gerenciar' for contacts, files and profile, but 'Visualizar' here.",
+   "was": "Visualizar e gerenciar todas as salas",
+   "s": "Exibir e gerenciar todas as salas"
+  },
+  {
+   "id": "Common:OrSelectFromAvailableMatches",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Selecione de entre' is not used in Brazilian Portuguese; the preposition is 'entre'.",
+   "was": "Ou selecione de entre as correspondências disponíveis",
+   "s": "Ou selecione entre as correspondências disponíveis"
+  },
+  {
+   "id": "Common:OriginalCopy",
+   "type": "style",
+   "sev": "minor",
+   "d": "This is a toggle label and needs the infinitive, like the same option in 'Salvar a cópia do arquivo no formato original'.",
+   "was": "Salve uma cópia do arquivo no formato original",
+   "s": "Salvar uma cópia do arquivo no formato original"
+  },
+  {
+   "id": "Common:Other",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label names a group of miscellaneous files, so the plural is needed.",
+   "was": "Outro",
+   "s": "Outros"
+  },
+  {
+   "id": "Common:PartialPaymentNoDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Valor selecionado' is a sum of money; the text speaks of the selected quantity of storage.",
+   "was": "Hoje, você paga apenas o valor selecionado de {{storageUnit}} referente aos dias restantes até a data de faturamento.",
+   "s": "Hoje, você paga apenas pela quantidade selecionada de {{storageUnit}} referente aos dias restantes até a data de faturamento."
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Valor selecionado' is a sum of money; the text speaks of the selected quantity of storage.",
+   "was": "Hoje, você paga apenas o valor selecionado de {{storageUnit}} referente aos dias restantes até a data de faturamento ({{startDate}} a {{endDate}}).",
+   "s": "Hoje, você paga apenas pela quantidade selecionada de {{storageUnit}} referente aos dias restantes até a data de faturamento ({{startDate}} a {{endDate}})."
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'O atraso de pagamento está ativado' says that lateness was switched on; this state is called 'período de carência' in the interface.",
+   "was": "O atraso de pagamento está ativado",
+   "s": "O período de carência está ativo"
+  },
+  {
+   "id": "Common:PaymentMethodDetailsStripe",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Stripe is masculine in all other strings ('no Stripe', 'do Stripe').",
+   "was": "Os dados de pagamento são armazenados com segurança na Stripe",
+   "s": "Os dados de pagamento são armazenados com segurança no Stripe"
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Rebaixar a equipe' means to demote the team; here the number of admins is reduced.",
+   "was": "Você deseja rebaixar a equipe para <1>{{usersCount}}</1> administradores, e o número atual desses usuários no espaço de trabalho é <1>{{currentUsersCount}}</1>.",
+   "s": "Você deseja reduzir a equipe para <1>{{usersCount}}</1> administradores, e o número atual desses usuários no espaço de trabalho é <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:PreviousPlan",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'/month' is left in English.",
+   "was": "<1>Plano anterior:</1> {{amount}} <2>({{price}}/month)</2>",
+   "s": "<1>Plano anterior:</1> {{amount}} <2>({{price}}/mês)</2>"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyUploadDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The upload action is 'carregar' in the menus and in the other encrypted room strings; 'enviar' is used for send and submit.",
+   "was": "Envie arquivos de qualquer tipo do seu dispositivo pessoal",
+   "s": "Carregue arquivos de qualquer tipo do seu dispositivo pessoal"
+  },
+  {
+   "id": "Common:PrivateRoomFolderDownloadNotSupported",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Não é compatível nas salas' is a calque of 'not supported'; an action is not 'compatível' in a place.",
+   "was": "O download de pastas não é compatível nas salas criptografadas.",
+   "s": "Não há suporte para o download de pastas nas salas criptografadas."
+  },
+  {
+   "id": "Common:PrivateRoomRenameNotSupported",
+   "type": "style",
+   "sev": "minor",
+   "d": "'A renomeação ainda não é compatível' is a calque of 'not supported'; an action is not 'compatível'.",
+   "was": "A renomeação de arquivos criptografados ainda não é compatível.",
+   "s": "Ainda não há suporte para renomear arquivos criptografados."
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Autorize' has no object and does not tell the user to sign in.",
+   "was": "Esta sala está aberta no modo <1>{{roomMode}}</1>. Se você possui uma conta neste espaço de trabalho, autorize.",
+   "s": "Esta sala está aberta no modo <1>{{roomMode}}</1>. Se você possui uma conta neste espaço de trabalho, faça login."
+  },
+  {
+   "id": "Common:PublicRoomLabel",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label is a type of 'sala', so it must be feminine like 'Personalizada' and 'Criptografada'.",
+   "was": "Público",
+   "s": "Pública"
+  },
+  {
+   "id": "Common:ReadInstructions",
+   "type": "style",
+   "sev": "minor",
+   "d": "Button and link labels use the infinitive, like 'Ler documentação da API'; this one is an imperative.",
+   "was": "Leia as instruções",
+   "s": "Ler as instruções"
+  },
+  {
+   "id": "Common:ReducedAdmins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Administradores reduzidos' describes the admins as reduced; the row shows by how many the number of admins is reduced.",
+   "was": "Administradores reduzidos",
+   "s": "Redução de administradores"
+  },
+  {
+   "id": "Common:RemainingPeriod",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Period' is translated as 'ponto' (full stop) instead of a period of time.",
+   "was": "Ponto restante",
+   "s": "Período restante"
+  },
+  {
+   "id": "Common:RestoreBackupWarningText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Concluída' does not agree with 'processo de restauração', which is masculine.",
+   "was": "Seu espaço de trabalho ficará indisponível durante o processo de restauração. Assim que for concluída, todas as alterações feitas após o ponto de restauração selecionado serão perdidas.",
+   "s": "Seu espaço de trabalho ficará indisponível durante o processo de restauração. Assim que ele for concluído, todas as alterações feitas após o ponto de restauração selecionado serão perdidas."
+  },
+  {
+   "id": "Common:RestrictionDownloadCopyRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The dominant pair in the interface is 'ativar/desativar', not 'desabilitar'.",
+   "was": "Não é possível desabilitar a restrição de download e cópia de dados porque essa configuração é aplicada no nível da sala para todos os arquivos.",
+   "s": "Não é possível desativar a restrição de download e cópia de dados porque essa configuração é aplicada no nível da sala para todos os arquivos."
+  },
+  {
+   "id": "Common:RetryAfterQuotaUpgrade",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Atualizar a cota' reads as refreshing the quota; the user has to increase it.",
+   "was": "Tentar novamente após atualizar a cota",
+   "s": "Tentar novamente após aumentar a cota"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a history entry about a completed action, but it reads as a command, and the sibling entries say 'tempo de vida'.",
+   "was": "Definir a vida útil de <1>{{data}}</1> para todos os arquivos na sala",
+   "s": "Tempo de vida de <1>{{data}}</1> definido para todos os arquivos na sala"
+  },
+  {
+   "id": "Common:RoomManagerDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Archiving' is the action 'arquivamento'; 'arquivo de salas' means a file or an archive of rooms.",
+   "was": "Administração e arquivo de salas, convite e gestão de usuários. Vários administradores podem ser atribuídos à sala.",
+   "s": "Administração e arquivamento de salas, convite e gestão de usuários. Vários administradores podem ser atribuídos à sala."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionCustomRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The files of this specific room need the article, as in the sibling string for public rooms.",
+   "was": "Os links para todos os arquivos da sala serão excluídos. Os links anteriores para arquivos de sala e documentos incorporados ficarão indisponíveis.",
+   "s": "Os links para todos os arquivos da sala serão excluídos. Os links anteriores para os arquivos da sala e os documentos incorporados ficarão indisponíveis."
+  },
+  {
+   "id": "Common:RoomShareLinkRestrictionActivated",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The translation says that copying and downloading are activated, while the message says they are restricted.",
+   "was": "Cópia de conteúdo de arquivo, download de arquivo e restrição de impressão ativados.",
+   "s": "Restrição de cópia de conteúdo, download e impressão de arquivos ativada."
+  },
+  {
+   "id": "Common:RoomSpaceQuotaExceeded",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final full stop is missing, unlike the English and the same message for knowledge bases.",
+   "was": "Cota de espaço da sala excedida ({{size}})",
+   "s": "Cota de espaço da sala excedida ({{size}})."
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Alguns' and 'fixados' do not agree with 'salas', and 'solte' does not match the term 'desafixar'.",
+   "was": "Você não pode fixar mais de 10 salas no topo. Solte alguns que estão fixados no momento.",
+   "s": "Você não pode fixar mais de 10 salas no topo. Desafixe algumas das que estão fixadas no momento."
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Liberadas' means released or made available; the singular of the same message says 'desafixada'.",
+   "was": "Salas liberadas: {{count}}",
+   "s": "Salas desafixadas: {{count}}"
+  },
+  {
+   "id": "Common:SalesDepartmentRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The user writes to the sales department, but the title says that the request comes from it.",
+   "was": "Solicitação do departamento de vendas",
+   "s": "Solicitação ao departamento de vendas"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Keeping the current plan is the alternative, but the translation makes it a purpose of removing the conflict.",
+   "was": "Elimine a incompatibilidade no parâmetro conflitante para prosseguir ou manter seu plano de preços ativo.",
+   "s": "Elimine a incompatibilidade no parâmetro conflitante para prosseguir ou mantenha seu plano de preços ativo."
+  }
+ ]
+}

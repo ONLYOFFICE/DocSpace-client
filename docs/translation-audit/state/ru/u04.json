@@ -1,0 +1,664 @@
+{
+ "lang": "ru",
+ "unit": "u04",
+ "at": "2026-12-24T13:19:25.339Z",
+ "hashes": "096657079687b624465bc7a9859b92f13b1af09f3687040dc4bd3859f1e4562c8db924e5cd78022c7ca3fd9335bcd68e655a12bf4160222bcd18d8f56b3b89ae8a84bb91cd0739a3d6fdefb3a706f6b61a26242390736f6ecd69d486a0191c205eeb69cefd8137a1303f103c2af7118c308b9ce1b404e54243bef731223b514852aac5e5dabe8b7769e9e0f46b4f4bfe161402dfb66bc5990876015b48ec21949705e24e7325450b5d7c10eae3f98cf30e2264244da32da96840e23bc73bbe62e81bcfc1dd10edb54ace2f65e2578753852065575abe7ba92d898d80edfd5232c5eeeae26a0e13f9d4fce6744606ed487cf7835a0c1f1e5220cebf388785774bd0585ed1273421275ed145daed420a7864eb6483abd0a5c1e126711088ef1f5581937c2c5661768bcbf5ac964f0a31ea4ef9c4cb48128520fc9f5b722a45779c88c9250cef01483888f7b301f94d2aaadc4d2fa0d25976274359fe8f22e0bf2c531acbf81f0e35b5543cb3fbfb63d63c4aac609290a9f31230787da62b887baf6553e4d7b9074b07228e77a05a024fd0a5e26a4248bc5beef2f36de8bb0e79122e1df27afe5e09a8dd36f755e5eec52c6d07aee11936e44fe0f392ce569482a2c278182a4d9c0e11c6e8dba214fcb3169dcd8b360f04b8048e3b6166a7f70966b17dd2b20cce129c640addb5ab470d4d53bfd7a7e238bd058e4936d1b1c26491eea56afe769da4a6c7a97c4573b37eaf4b68c692d728430b53340d1d470fa32f5fce07b678bb1ec5df7a72a2e6968385663374e8f55949d5caa373d6a82bd76f075432be385ba056408a806c39e3cba0e0cc1ef5fb71cece0c570d45aa5b01bd88bb4d18ce41c6d8db4093f620152b7c3afca9933d4f01a80914af0dd668493f8d7ca8d1d7a4adacb6e6edbe69a83d956185a2e9bcb4bc3e4dc0ad2bca71f489267784d0f47e872cc55353e3efe9756c1753939aa5082400f0926be5e3e69e73abc0e0d9bc4b6beb890e1203827a97e9da711fbda4efa6b6d5de2b7ec622b96e7679ad74707210fb6f9c6c0f9c58a0f9a7ab760e4aaa31c8987ebc2cc15f1237fdfefddbf1d2af24d9a1d3ad54f0b5b5c8be766a5d9992a3154ebc153de5db31506b58227bf4a896ff6ea75f172f96cbc248e74e11965792dda4b7ef193847cd49c3b1de6d3f73a736cbbd221b6b2b096ae5f9de3598658e097fd331c31d87ad1659db0dfc408901326ed90148befb6353d0196016b5beba8f1ebea754f31690c57432e7884f7c04c5d0b748a240780edb0b47d26518e66e1ca261b1831caf06b04c1091cb68c7c9121ee9c6d7360fa876940b697809d1b1b7993af1a8344089c943d673fc1cbbf4221923f4ab50ad6300e7c7966b9e3e7ed4c87c02e98f3cfa4a9b738e6208372d667b2131f965f99ee061a030373bea53b8601101b9cba1582fddf74145e9ac49a7001361d1c6090ed63f0279c78be8ed76bcc5050be33fd8a6ee42e9464c3d362540a774c9fcb66010d83eb557cff2c4dc52b2cdeb2193e23d8e18426237b8cff7120c2e6236f475c16d5422eb395e8ab99178cef4b53a04d0f274e70a8021aff58faeaa91e8f7f44adee73e925429bf9a89290a3250acc2093a3ecccc43787a0ad2ab5450575744a5bbcbb3c5f5aa758a9ef151828be6e0ce1f25940f4cd2c73061c9284941596fef6f1a1f79a219a309954ae3a492da4d42481d1928df7cf293391580a274c5c93853a6774169b2c321fa55c3d0ad327c64c3478d7ee8ccd00f8ed84fd6efc3e0ac00b6368f91ff7ff8bd84d6d3ce763c38d13569c3e0e2aba5080623bace01fef293a8b6bb34a0a124bb413c1a829852fcf0cd1bd22a87cf785f4251ad3866ab842587a647ebcf8bc6f630a3262f7225b299e1d8366c943444c57f2c814745ae8fc4e6169253cd7fdc8a4755915b224d28117e05092e44e52aefbcc572fb444d7aaaae8a72ea70aafebe6e5528598114a36b7b46443aec6b57715e62ddd28011ee1a48299c21fa63f8fcf468e13c0133f8d8f283224664f9a4aa568ce4070c2e5ad9147fd2c6e42a74a719903525060fbb9a0cd23f1f0f160a16e7435239bf62d7d2d3c967fcd7f4d2b1c4e44407fd64a42b2d8921dc135b63c913221efad1dd74a2755fc0a6233433ab6b25821a1ce6c52dbed49b1b6b24c22465f399714eac80deb0a1f6f06403d130fb7cb3c0ffd51a82bcaa267fd7de4b26711075d6bb6278cf03ac15609c0007aaafab867e9b254c24f76c7b70aab7831ff2a013f14cfe488488ad1cd918d947793728a53ccc25f32f291e756c023f0f60d08eb5b24d75f79fc21e781e9f0b92429152567f79da29acff87a7ce157ce869379f0b8a17ffa14d11d74c0f862f1ae3048054490d483a5705725a3b693dd9fa25e165f06745cfc9f6384d82a30cf8fff8ffa7e79ea71fbd78d4b161293c5bf6e4fb35b81d29cff04922873bc7e682f66f4f9ed2f1011bcffff0e246f91ce7fa8a7cc6bba485458b2d6363c118a49e4b4f20a5ee8a99b7bb439788504c42cbaf127c205b93262810f0b434e16b3b0d6d802765c46d2d1d2cf77b88f1f293ac5c2ab0299ce95f1f5ba384f490aa896f95ac877fad9fd27785baa9767c118c62a212b7a207f03948a28e68d8d254ba181c",
+ "findings": [
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Агенты' is animate, so the accusative after 'распространяется на' is 'ИИ-агентов', not 'ИИ-агенты'.",
+   "was": "Установите лимиты расходов для всего портала и для каждого пользователя. <1>Один лимит распространяется и на ИИ-агенты и инструменты, и на ИИ-поиск.</1>",
+   "s": "Установите лимиты расходов для всего портала и для каждого пользователя. <1>Один лимит распространяется и на ИИ-агентов и инструменты, и на ИИ-поиск.</1>"
+  },
+  {
+   "id": "Common:SetAILimitDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Literal calque: 'the sum the AI services may cost this user' reads unnaturally in Russian.",
+   "was": "Укажите максимальную сумму, которую ИИ-сервисы могут стоить этому пользователю за период.",
+   "s": "Укажите максимальную сумму, которую этот пользователь может потратить на ИИ-сервисы за период."
+  },
+  {
+   "id": "Common:ShareAndCollect",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Собрать' is left without an object, so the title reads as an unfinished phrase; responses are what is collected.",
+   "was": "Предоставить доступ и собрать",
+   "s": "Предоставить доступ и собрать ответы"
+  },
+  {
+   "id": "Common:ShareFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Permission levels' is 'уровни доступа' in the identical sentence for documents, but 'уровни разрешений' here.",
+   "was": "Предоставить доступ к папке и установить уровни разрешений.",
+   "s": "Предоставить доступ к папке и установить уровни доступа."
+  },
+  {
+   "id": "Common:SharePermissionsEntityAccessScope",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The code inserts nouns such as 'просмотр' as the right, so the text reads 'сможет просмотр содержимое в папка'; the sentence must not depend on a verb.",
+   "was": "<1>{{accessType}}</1> сможет <3>{{accessRights}}</3> {{shareContents}} в {{shareParent}}.",
+   "s": "<1>{{accessType}}</1> — доступное действие: <3>{{accessRights}}</3> ({{shareContents}} в {{shareParent}})."
+  },
+  {
+   "id": "Common:ShareTheFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The only use inserts this word after the preposition 'в' in SharePermissionsEntityAccessScope, so the nominative gives 'в папка'.",
+   "was": "папка",
+   "s": "папке"
+  },
+  {
+   "id": "Common:ShareTheRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The only use inserts this word after the preposition 'в' in SharePermissionsEntityAccessScope, so the nominative gives 'в комната'.",
+   "was": "комната",
+   "s": "комнате"
+  },
+  {
+   "id": "Common:Shared",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label is shown next to a person in the contact selector, and a person cannot be 'предоставлен в общий доступ'; the phrase is also not normal Russian.",
+   "was": "Предоставлен в общий доступ",
+   "s": "Доступ предоставлен"
+  },
+  {
+   "id": "Common:SharedBy",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The string is a table column header and a filter group title, so the trailing colon, absent in English, is wrong.",
+   "was": "Предоставил доступ:",
+   "s": "Предоставил доступ"
+  },
+  {
+   "id": "Common:SignUpWithNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling 'Sign up with ...' buttons say 'с помощью', only Nextcloud and WeChat say 'через'.",
+   "was": "Зарегистрироваться через Nextcloud",
+   "s": "Зарегистрироваться с помощью Nextcloud"
+  },
+  {
+   "id": "Common:SignUpWithWechat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling 'Sign up with ...' buttons say 'с помощью', only Nextcloud and WeChat say 'через'.",
+   "was": "Зарегистрироваться через WeChat",
+   "s": "Зарегистрироваться с помощью WeChat"
+  },
+  {
+   "id": "Common:SpaceUsersOnly",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label is also the subject of the access sentences ('<1>...</1> может ...'), where 'Только для пользователей ... может' is broken.",
+   "was": "Только для пользователей рабочего пространства",
+   "s": "Только пользователи рабочего пространства"
+  },
+  {
+   "id": "Common:SpreadsheetUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'The spreadsheet for {{formName}}' lost 'for', so the form name reads as the name of the spreadsheet; the sibling SpreadsheetGenerated has 'для'.",
+   "was": "Электронная таблица {{formName}} обновлена на основе всех завершенных копий",
+   "s": "Электронная таблица для {{formName}} обновлена на основе всех завершенных копий"
+  },
+  {
+   "id": "Common:StoragePaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface writes 'кошелек' without 'ё' in most strings.",
+   "was": "Пополняем ваш кошелёк и активируем хранилище. Обычно это занимает несколько секунд.",
+   "s": "Пополняем ваш кошелек и активируем хранилище. Обычно это занимает несколько секунд."
+  },
+  {
+   "id": "Common:StoragePaywallCallbackProcessingTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface writes 'платеж' without 'ё' in almost all strings.",
+   "was": "Обрабатываем ваш платёж",
+   "s": "Обрабатываем ваш платеж"
+  },
+  {
+   "id": "Common:StorageQuotaReset",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Успешно установлена по умолчанию' does not say that the quota was reset to the default value.",
+   "was": "Квота хранилища успешно установлена по умолчанию.",
+   "s": "Для квоты хранилища успешно установлено значение по умолчанию."
+  },
+  {
+   "id": "Common:SystemThemeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text tells the user to switch themes themselves ('переключайтесь'), while the setting makes the interface do it automatically.",
+   "was": "Автоматически переключайтесь между светлой и темной темами в соответствии с настройками вашей системы.",
+   "s": "Автоматически переключать светлую и темную темы в соответствии с настройками вашей системы."
+  },
+  {
+   "id": "Common:TariffAdminAdjustmentWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Назначенных вам администраторов' means admins assigned to you; the charge depends on the number of admins you have assigned.",
+   "was": "Ваш текущий лимит в {{admins}} администраторов сохраняется до конца расчетного периода. Если вы превысите новый лимит, плата будет начисляться исходя из назначенных вам администраторов.",
+   "s": "Ваш текущий лимит в {{admins}} администраторов сохраняется до конца расчетного периода. Если вы превысите новый лимит, плата будет начисляться исходя из количества назначенных администраторов."
+  },
+  {
+   "id": "Common:ToUseAddProvider",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variables are inserted in the nominative ('База знаний', 'ИИ-провайдер'), giving 'использовать База знаний' and 'подключите один ИИ-провайдер' instead of 'одного ИИ-провайдера'.",
+   "was": "Чтобы использовать {{value}}, сначала подключите хотя бы один {{aiProvider}}.",
+   "s": "Для использования функции «{{value}}» сначала должен быть подключен хотя бы один {{aiProvider}}."
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The second verb is capitalised, unlike the sibling buttons 'Пополнить и оплатить' and 'Пополнить и продлить'.",
+   "was": "Пополнить и Обновить",
+   "s": "Пополнить и обновить"
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Amounts are rounded UP to the next whole dollar, not to the nearest one; also 'кошелёк' is written 'кошелек' elsewhere.",
+   "was": "Ваш кошелёк будет пополнен на <1>{{currency}}</1>, а выбранное хранилище будет куплено автоматически. Суммы пополнения округляются до ближайшего целого доллара.",
+   "s": "Ваш кошелек будет пополнен на <1>{{currency}}</1>, а выбранное хранилище будет куплено автоматически. Суммы пополнения округляются в большую сторону до целого доллара."
+  },
+  {
+   "id": "Common:TopUpCreditsChargeHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface does not use 'ё' here; the parallel string TopUpCoverOverdueHint writes 'Введенная'.",
+   "was": "Введённая сумма будет списана после добавления способа оплаты",
+   "s": "Введенная сумма будет списана после добавления способа оплаты"
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Еще не отправили' has no object and 'черновики файлов' is a calque of 'draft files'.",
+   "was": "Каждая папка соответствует определенной форме и содержит черновики файлов от пользователей, которые начали заполнение, но еще не отправили.",
+   "s": "Каждая папка соответствует определенной форме и содержит черновики пользователей, которые начали заполнять форму, но еще не отправили ее."
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{count}} дней' is wrong for 1-4 and 21 days, and the text does not say that these are the days left.",
+   "was": "{{count}} дней пробного периода",
+   "s": "Пробный период: осталось {{count}} дн."
+  },
+  {
+   "id": "Common:TryBusiness",
+   "type": "style",
+   "sev": "minor",
+   "d": "The button addresses the user in the imperative, while action buttons use the infinitive ('Попробовать еще раз').",
+   "was": "Попробуйте тарифный план Business",
+   "s": "Попробовать тарифный план Business"
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Учётной' and 'ещё' are written with 'ё', unlike most of the interface, and 'доступ только для них' is a wrong construction.",
+   "was": "Для вашей учётной записи хранится ещё ключей шифрования: {{count}}. Они не используются. Файлы, к которым был открыт доступ только для них, открыть нельзя.",
+   "s": "Для вашей учетной записи хранится еще ключей шифрования: {{count}}. Они не используются. Файлы, доступ к которым был предоставлен только этим ключам, открыть нельзя."
+  },
+  {
+   "id": "Common:UpgradeGetTechAssistance",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition before the address is missing ('at'), so the link hangs after the sentence.",
+   "was": "Получить техническую помощь <1>{{helpUrl}}</1>",
+   "s": "Получить техническую помощь на <1>{{helpUrl}}</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationSupport",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition before the address is missing, so the link hangs after the sentence.",
+   "was": "Получить техническую помощь <1>{{helpUrl}}</1>",
+   "s": "Получить техническую помощь на <1>{{helpUrl}}</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemSupportDescr",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Quick' is lost.",
+   "was": "Получайте профессиональную помощь по всем возникшим вопросам.",
+   "s": "Получайте быструю профессиональную помощь по всем возникшим вопросам."
+  },
+  {
+   "id": "Common:UsageDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Service' is 'сервис' in the interface, not 'услуга'.",
+   "was": "Просматривайте расходы по услугам. Услуги с оплатой по факту использования показывают фактические затраты; подписки отображают ежемесячную плату за выбранный период.",
+   "s": "Просматривайте расходы по сервисам. Для сервисов с оплатой по факту использования показаны фактические затраты, для подписок — ежемесячная плата за выбранный период."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackErrorHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface writes 'кошелек' and 'еще' without 'ё' in most strings.",
+   "was": "Ваша карта успешно сохранена. Пожалуйста, попробуйте пополнить кошелёк ещё раз.",
+   "s": "Ваша карта успешно сохранена. Пожалуйста, попробуйте пополнить кошелек еще раз."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface writes 'платеж' without 'ё' in almost all strings.",
+   "was": "Обрабатываем ваш платёж. Обычно это занимает несколько секунд.",
+   "s": "Обрабатываем ваш платеж. Обычно это занимает несколько секунд."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackProcessingTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Пополнение кредитов в кошельке' is not idiomatic: a wallet is topped up, credits are added to it.",
+   "was": "Пополнение кредитов в кошельке",
+   "s": "Зачисление кредитов в кошелек"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface writes 'кошелек' without 'ё' in most strings.",
+   "was": "Добавление {{price}} в ваш кошелёк",
+   "s": "Добавление {{price}} в ваш кошелек"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackStepDone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface writes 'кошелек' without 'ё' in most strings.",
+   "was": "Кошелёк пополнен на {{price}}",
+   "s": "Кошелек пополнен на {{price}}"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackSuccessHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface writes 'кошелек' without 'ё' in most strings.",
+   "was": "Добавлено в ваш кошелёк и готово к использованию",
+   "s": "Добавлено в ваш кошелек и готово к использованию"
+  },
+  {
+   "id": "Common:WalletTopUpErrorTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface writes 'платеж' without 'ё' in almost all strings.",
+   "was": "Платёж не выполнен",
+   "s": "Платеж не выполнен"
+  },
+  {
+   "id": "Common:WalletTopUpStepCardSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Written with 'ё', while the sibling WalletTopUpPaymentMethodSaved writes 'сохранен'.",
+   "was": "Способ оплаты сохранён",
+   "s": "Способ оплаты сохранен"
+  },
+  {
+   "id": "Common:WalletTopUpSuccessTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface writes 'кошелек' without 'ё'; the sibling WalletRefilled is 'Кошелек пополнен'.",
+   "was": "Кошелёк пополнен",
+   "s": "Кошелек пополнен"
+  },
+  {
+   "id": "Common:WebSearchPoweredByNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface writes 'учетная' and 'кошелек' without 'ё', and 'кошелек' is not capitalised in mid-sentence.",
+   "was": "Веб-поиск и веб-краулинг работают на базе Exa — учётная запись Exa и дополнительная настройка не требуются. Использование оплачивается через ваш Кошелёк.",
+   "s": "Веб-поиск и веб-краулинг работают на базе Exa — учетная запись Exa и дополнительная настройка не требуются. Использование оплачивается через ваш кошелек."
+  },
+  {
+   "id": "Common:WelcomeFeature1",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The four welcome cards mix the infinitive and the imperative ('Отслеживайте').",
+   "was": "Создать PDF-формы из шаблонов или с нуля",
+   "s": "Создавайте PDF-формы из шаблонов или с нуля"
+  },
+  {
+   "id": "Common:WelcomeFeature3",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The four welcome cards mix the infinitive and the imperative ('Отслеживайте').",
+   "was": "Автоматически анализировать и обрабатывать ответы",
+   "s": "Автоматически анализируйте и обрабатывайте ответы"
+  },
+  {
+   "id": "Common:WelcomeFeature4",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The four welcome cards mix the infinitive and the imperative ('Отслеживайте').",
+   "was": "Экспортировать результаты напрямую в ваши системы",
+   "s": "Экспортируйте результаты напрямую в ваши системы"
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text is shown when no payment method has been added, but it says that the user has not added a payment.",
+   "was": "Вы не добавили ни одного платежа",
+   "s": "Вы не добавили ни одного способа оплаты"
+  },
+  {
+   "id": "Confirm:EnterEmailHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field header uses the infinitive, while the sibling headers say 'Введите код' and 'Введите номер мобильного телефона'.",
+   "was": "Ввести адрес электронной почты",
+   "s": "Введите адрес электронной почты"
+  },
+  {
+   "id": "Confirm:GetSuitableApp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Suitable' is 'подходящее', not 'соответствующее', and getting an app is 'скачать': 'загрузить' means upload in the interface.",
+   "was": "Загрузите соответствующее приложение",
+   "s": "Скачайте подходящее приложение"
+  },
+  {
+   "id": "Confirm:InviteQuotaErrorCustomizedBody",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'На страницу Войти' puts a button verb where a noun is needed; other strings call it 'страница входа'.",
+   "was": "Вы будете перенаправлены на страницу <1>Войти</1> через 10 секунд",
+   "s": "Вы будете перенаправлены на страницу <1>входа</1> через 10 секунд"
+  },
+  {
+   "id": "Confirm:PortalRemoveTitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, unlike in English and in the sibling confirmations.",
+   "was": "Пожалуйста, подтвердите, что вы хотите удалить рабочее пространство",
+   "s": "Пожалуйста, подтвердите, что вы хотите удалить рабочее пространство."
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the whole workspace was deactivated, but it says that the user's account was deactivated.",
+   "was": "Ваш аккаунт успешно деактивирован. Через 10 секунд вы будете перенаправлены на <1>сайт</1>.",
+   "s": "Ваше рабочее пространство успешно деактивировано. Через 10 секунд вы будете перенаправлены на <1>сайт</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the workspace was reactivated, but it says that the user's account was reactivated.",
+   "was": "Ваша учетная запись успешно повторно активирована. Через 10 секунд вы будете перенаправлены в <1>рабочее пространство</1>.",
+   "s": "Ваше рабочее пространство успешно активировано повторно. Через 10 секунд вы будете перенаправлены в <1>рабочее пространство</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the whole workspace was deleted, but it says that the user's account was deleted.",
+   "was": "Ваш аккаунт успешно удален. Через 10 секунд вы будете перенаправлены на <1>сайт</1>.",
+   "s": "Ваше рабочее пространство успешно удалено. Через 10 секунд вы будете перенаправлены на <1>сайт</1>."
+  },
+  {
+   "id": "Confirm:TermsAndConditions",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Соглашаетесь с тем, что принимаете' is a tautology, and 'understand' is lost.",
+   "was": "Продолжая, вы соглашаетесь с тем, что принимаете наши <1>Условия использования</1> и <2>Положение о конфиденциальности</2>.",
+   "s": "Продолжая, вы подтверждаете, что ознакомились с нашими документами <1>Условия использования</1> и <2>Положение о конфиденциальности</2> и принимаете их."
+  },
+  {
+   "id": "Consent:ConsentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The user's name is inserted in the nominative right after 'Данные', and the app name likewise hangs without a noun.",
+   "was": "Данные <strong>{{displayName}}</strong>, к которым предоставлен доступ, будут регулироваться <6>Политикой конфиденциальности</6> и <6>Условиями использования</6> <strong>{{nameApp}}</strong>. Вы можете отозвать это согласие в любое время в настройках вашей учетной записи {{organizationName}} {{productName}}.",
+   "s": "Данные пользователя <strong>{{displayName}}</strong>, к которым предоставлен доступ, будут регулироваться <6>Политикой конфиденциальности</6> и <6>Условиями использования</6> приложения <strong>{{nameApp}}</strong>. Вы можете отозвать это согласие в любое время в настройках вашей учетной записи {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The app name follows this text as a link, so without a preposition it reads 'Чтобы продолжить <app>'.",
+   "was": "Чтобы продолжить",
+   "s": "Чтобы продолжить работу в"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocuments",
+   "type": "style",
+   "sev": "minor",
+   "d": "This is a switch label, not an instruction to the user; the sibling switches do not use the imperative.",
+   "was": "Добавьте водяные знаки в документы",
+   "s": "Добавлять водяные знаки в документы"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocumentsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Downloaded' is translated as 'загружать', the word used for upload, so the text says that only PDFs can be uploaded.",
+   "was": "Защитите все документы в этой комнате водяными знаками.\nЕсли документ уже содержит водяной знак, он не будет заменен.\nЕсли эта настройка включена, документы можно будет загружать только в формате PDF, чтобы гарантировать сохранение водяного знака.",
+   "s": "Защитите все документы в этой комнате водяными знаками.\nЕсли документ уже содержит водяной знак, он не будет заменен.\nЕсли эта настройка включена, документы можно будет скачивать только в формате PDF, чтобы гарантировать сохранение водяного знака."
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Серийный номер' is a product serial number; files are indexed by 'порядковый номер'. The string also contains invisible zero-width characters.",
+   "was": "Включите автоматическую индексацию для индексации файлов и папок по серийному номеру. Сортировка по номеру будет установлена ​​по умолчанию для всех пользователей.",
+   "s": "Включите автоматическую индексацию для индексации файлов и папок по порядковому номеру. Сортировка по номеру будет установлена по умолчанию для всех пользователей."
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomConfirmation",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Service' is 'сервис', not 'услуга', and 'сторонний вариант хранения' does not name the third-party storage.",
+   "was": "Продолжить без подключения хранилища?\nВы выбрали сторонний вариант хранения, который еще не подключен. Если вы продолжите без подключения услуги, эта опция не будет добавлена.",
+   "s": "Продолжить без подключения хранилища?\nВы выбрали стороннее хранилище, которое еще не подключено. Если вы продолжите без подключения сервиса, этот вариант не будет добавлен."
+  },
+  {
+   "id": "CreateEditRoomDialog:FilesOlderThan",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label is followed by a number and a period, and 'созданы ранее, чем: 12 дней' does not agree with it.",
+   "was": "Файлы созданы ранее, чем:",
+   "s": "Файлы старше:"
+  },
+  {
+   "id": "CreateEditRoomDialog:FormRoomBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'External users' are 'внешние пользователи' in the link and room settings strings; 'сторонний' is used for third-party services.",
+   "was": "Это пространство доступно всем, у кого есть ссылка. Сторонние пользователи получат права заполнителя формы для всех форм.",
+   "s": "Это пространство доступно всем, у кого есть ссылка. Внешние пользователи получат права заполнителя формы для всех форм."
+  },
+  {
+   "id": "CreateEditRoomDialog:GoToIntegrations",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A link label should use the infinitive, and the settings section is called 'Интеграция', as in the neighbouring strings.",
+   "was": "Перейдите в раздел «Интеграции»",
+   "s": "Перейти в раздел «Интеграция»"
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'External users' are 'внешние пользователи' in the link and room settings strings; 'сторонний' is used for third-party services.",
+   "was": "Эта комната доступна всем, у кого есть ссылка. Доступ сторонним пользователям предоставляется в зависимости от выбранного типа прав доступа.",
+   "s": "Эта комната доступна всем, у кого есть ссылка. Доступ внешним пользователям предоставляется в зависимости от выбранного типа прав доступа."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Service' is 'сервис' in the interface and in the sibling alert, not 'услуга'.",
+   "was": "Предварительно необходимо подключить соответствующую услугу в разделе «Интеграция». В противном случае подключение будет невозможно.",
+   "s": "Предварительно необходимо подключить соответствующий сервис в разделе «Интеграция». В противном случае подключение будет невозможно."
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreviewHelp",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Roughly' is lost, so the preview is presented as exact.",
+   "was": "Это изображение предварительного просмотра показывает, как водяной знак будет отображаться в ваших файлах.",
+   "s": "Это изображение предварительного просмотра показывает, как примерно водяной знак будет отображаться в ваших файлах."
+  },
+  {
+   "id": "DataReassignmentDialog:Interrupted",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Could not be transferred' reports what has happened; 'не могут быть переданы' says that the data can never be transferred.",
+   "was": "Прервано, некоторые данные не могут быть переданы",
+   "s": "Прервано, некоторые данные не удалось передать"
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesAndFoldersForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The bracketed number stands before a genitive plural ('(1) файлов'), which is wrong for many numbers and not how counts are written.",
+   "was": "Вы собираетесь удалить <strong>({{filesCount}}) файлов</strong> и <strong>({{foldersCount}}) папок</strong>.",
+   "s": "Вы собираетесь удалить <strong>файлы ({{filesCount}})</strong> и <strong>папки ({{foldersCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The bracketed number stands before a genitive plural ('(1) файлов'), which is wrong for many numbers and not how counts are written.",
+   "was": "Вы собираетесь удалить <strong>({{filesCount}}) файлов</strong>.",
+   "s": "Вы собираетесь удалить <strong>файлы ({{filesCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteFoldersForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The bracketed number stands before a genitive plural ('(1) папок'), which is wrong for many numbers and not how counts are written.",
+   "was": "Вы собираетесь удалить <strong>({{foldersCount}}) папок</strong>.",
+   "s": "Вы собираетесь удалить <strong>папки ({{foldersCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescriptionPlural",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The bracketed number stands before a genitive plural ('(2) элементов'), which is wrong for many numbers and not how counts are written.",
+   "was": "Вы собираетесь удалить <1>({{count}}) элементов</1> из списка. Продолжить?",
+   "s": "Вы собираетесь удалить <1>элементы ({{count}})</1> из списка. Продолжить?"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The code inserts lowercase 'гость' or 'гости', giving 'гости будет удален' and 'созданные этим гость'.",
+   "was": "{{userCaption}} будет удален из всех комнат, в которые он был приглашен. Документы, созданные этим {{userCaption}} в комнатах, будут автоматически переназначены владельцам комнат.",
+   "s": "Из всех комнат, в которые были отправлены приглашения, будут удалены: {{userCaption}}. Документы, созданные в комнатах ({{userCaption}}), будут автоматически переназначены владельцам комнат."
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows an older English text: it mentions API keys that are not in the source and omits scaling the service and the online editing engine.",
+   "was": "Встраивайте редакторы {{productName}} — документы, таблицы, презентации, формы и PDF — в свою собственную платформу. Создавайте облачные экземпляры с вашими ключами API и позволяйте пользователям совместно редактировать документы в реальном времени по гибкой подписке.",
+   "s": "Встраивайте {{productName}} — движок для онлайн-редактирования документов, таблиц, презентаций, форм и PDF-файлов — в собственную инфраструктуру. Создавайте облачные экземпляры, обеспечивайте пользователям совместное редактирование в реальном времени и масштабируйте сервис с помощью гибкой подписки."
+  },
+  {
+   "id": "DocsConnect:ChipWhiteLabel",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The feature name is left in English, while UpgradeWhiteLabelingTitle translates it as 'Собственный брендинг'.",
+   "was": "White-label (Dev Pack)",
+   "s": "Собственный брендинг (Dev Pack)"
+  },
+  {
+   "id": "DocsConnect:DaysCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'{{count}} дней' is wrong for 1-4 and 21-24 days; the other Docs Connect strings use 'дн.'.",
+   "was": "{{count}} дней",
+   "s": "{{count}} дн."
+  },
+  {
+   "id": "DocsConnect:DropInIntegrationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Docs API' is the name of the interface; the reversed 'API Docs' reads as API documentation.",
+   "was": "API Docs и WOPI, более 40 готовых коннекторов и примеры для любого языка программирования.",
+   "s": "Docs API и WOPI, более 40 готовых коннекторов и примеры для любого языка программирования."
+  },
+  {
+   "id": "DocsConnect:FileSizeLimitsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Download limits' became 'ограничения загрузки', the word for upload, and 'максимальные ограничения' is a calque.",
+   "was": "Настройте максимальные ограничения загрузки для обработки документов",
+   "s": "Настройте максимальный размер скачиваемых файлов для обработки документов"
+  },
+  {
+   "id": "DocsConnect:FileSizeLimitsTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A hyphen is used where a dash is needed.",
+   "was": "Значение ограничено {{limit}} байт ({{size}}) - это максимальный размер файла, допустимый для обработки документов.",
+   "s": "Значение ограничено {{limit}} байт ({{size}}) — это максимальный размер файла, допустимый для обработки документов."
+  },
+  {
+   "id": "DocsConnect:GetStartedDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Совместные и совместимые' is an awkward calque: editors are not 'совместные', they support collaboration.",
+   "was": "Встраивайте облачные редакторы документов, таблиц, презентаций и PDF — совместные и совместимые с MS Office, с собственными ключами. Устанавливать сервер не нужно.",
+   "s": "Встраивайте облачные редакторы документов, таблиц, презентаций и PDF — с поддержкой совместной работы, совместимые с MS Office и с вашими собственными ключами. Устанавливать сервер не нужно."
+  },
+  {
+   "id": "DocsConnect:MaxDownloadBytesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Downloaded' is translated as 'загрузить', the word used for upload.",
+   "was": "Максимальное количество байт, которое можно загрузить (например, 104857600 = 100 МБ)",
+   "s": "Максимальное количество байт, которое можно скачать (например, 104857600 = 100 МБ)"
+  },
+  {
+   "id": "DocsConnect:PerUserPerMonth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same price on this page is written 'за пользователя в месяц'; 'за пользователя/месяц' reads as 'per user or month'.",
+   "was": "{{price}} за пользователя/месяц",
+   "s": "{{price}} за пользователя в месяц"
+  },
+  {
+   "id": "DocsConnect:PlusPerUserPerMonth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same price on this page is written 'за пользователя в месяц'; 'за пользователя/месяц' reads as 'per user or month'.",
+   "was": "+{{price}} за пользователя/месяц",
+   "s": "+{{price}} за пользователя в месяц"
+  },
+  {
+   "id": "DocsConnect:PromoDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "A software 'engine' is 'движок', not 'механизм'.",
+   "was": "Добавьте в свою экосистему полнофункциональный механизм редактирования документов. Создайте экземпляр, чтобы подключить независимые от хранилища редакторы документов, таблиц, презентаций и PDF — с помощью <1>более 50 готовых коннекторов</1> для платформ, которые вы уже используете, или подключитесь к собственной платформе через API. Один экземпляр можно подключить к нескольким платформам.",
+   "s": "Добавьте в свою экосистему полнофункциональный движок для редактирования документов. Создайте экземпляр, чтобы подключить независимые от хранилища редакторы документов, таблиц, презентаций и PDF — с помощью <1>более 50 готовых коннекторов</1> для платформ, которые вы уже используете, или подключитесь к собственной платформе через API. Один экземпляр можно подключить к нескольким платформам."
+  },
+  {
+   "id": "DocsConnect:ReportGenerationHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name 'Файлы' is inserted in the nominative, giving 'в Файлы'; other strings write 'в разделе'.",
+   "was": "Формирование отчета может занять некоторое время. Как только он будет готов, он будет сохранен в {{sectionName}}.",
+   "s": "Формирование отчета может занять некоторое время. Готовый отчет будет сохранен в разделе «{{sectionName}}»."
+  }
+ ]
+}

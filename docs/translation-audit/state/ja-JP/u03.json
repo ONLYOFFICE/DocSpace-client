@@ -1,0 +1,728 @@
+{
+ "lang": "ja-JP",
+ "unit": "u03",
+ "at": "2026-12-24T14:02:40.257Z",
+ "hashes": "4d1aeb03358b0ade929e59c8bf53144722553851defea6129ead96938c60ee3e20d389d27c9acf05ce5a2c89f723f34a3e513709014789729c1e57a03263fa6b9ba69617fb459ff4d570334342bdfdc4baf578e92183c2806288dd615c639d0fd35a10e55b79f74bca703af620c81539d192539e4498a6156b9a03ae8daee95f6f79758ffbb2099f612c3e40b683197707afa58d9e6eaac97ec87a038a1095d36aeee91f96d3201f013a8ada003326b7b2a6649c1ac39b2f4ffa852c47d83e6b310dcf475b9f99e24a07365ab97f746e8fe2344816f555adad1d31cd5493005277d8d65c19d02467ae072aaa3e09cfde3dede93c8695b3cbeb8ed9261ad97c6de733930dd7d6a6a44c40dcc25c12507c51d262a01f8af77ded0bdfd80d34023a55501a5346304b252f2f10541961703390e466bd65bff3924e275c9d53b908489d5ee30cd38caebcf79f15f019886d08eb1b94e946aa05d75db4e1449e4eb23c273b9c8af0b772aad8a3cf034d903fd0c12b6b010667d5527846a25f23bd0f54d098ebdce9ff813b7ed1dd00a1fe25782578e9433f480134ade641917b15ea072bc858c49c93b4ee86b8d56006a0fd87a6cc91fcfd307b881acefde66412f7315bd0c9bca44b4bb5798b6ff8ca24a9d98adeef115794405b405b83adca961e160194d8cb224b3dac7ded1e16016fc5ad0c659312c444431c3f316e2f55e669a129a81a54eca6662e8daff75d46250c667b1b40a2141013326bd63189aca4d6f6f7659e643a0c54224caa34fe79501b8d2f26a91677496d06807f0459bc2f80da0826e571685b1113d8f42ec0a81a5ef5d7707114bf37b848b827fd4cae6e273547680ee8f942a5d4968381d22e54ff63a9fa397ce11351663698950793c85247123781113de0609432c1e08453b04f9f8c1d3e190337d292a1b0677231eb47d8077598e94a2efcd67d03ba558597df6442e83f7a22446502e77030ad5e9afadbd374a0374bc3c48bb40ec6d6594170d52b5420ed46083f5b7c666349d84ea69382a5103f0bba98916c4202990d2342097e41a6bcb15355afd993c445d917ed9adf9b96f7846476c430a1e9773431e75052cf544b5cd6995e7a74ab29460531e53e781653ed8f244e32469947e27758806ff3b07c8838dce31e420a018b9877d15f3ea88eda5d228b5c65123ed9e81a1e37ee936167a90e6c105b736e86b1f78eb505658019f2b6e61ac67acadd90183e877293b76303bac0d1a919163add526645ae06e1fe12f93e5385cea9bfbbbd226c9362d7ea956533ca588a3855da34dc34dc58311959b45e1982998c3ae7a065fbfcf15c5254bdbf5d57a8d059c2a60e6ad40c36a0870949187a350bb98705fe89a63b30b7790dd5b7e8d210585d8761ba093c0966c46ee85ddf6cedee128b822599fa86331a6accb62a9b4663b427919dacd60380f0ce05ac7bbf0d0e19d03873052e09295433b598dde403dab1ac989d4c16b7ae96e5090d98d80cba384c007aa84b3d8e5eab8e99e766d918df4fb966080957bd9b22c84afc65dc6d7e4dd9f6446dba4673d6fe9e093047f1a313f6345c11e028d9226d62fb8ad67724d3e272e20c83458b9b4dacc43f77fb42bd99e71448bb9ff405fffc3a3c32465d3032c0921d0a8a112aa6c289bfc968137024ab95f59581416ffee2b65bcfb0b49160b7b6e34aa5970f25c62f4f962894dd94b96b8ca48976d7dec9717fa2731208fb7c41d5775b00b2cb709436651fcb4901838c4c03d7a6518420a5919c1f4e158369d6634c11be2dd59c51247c51b26f07741356fdcd34f7a091ae6099bd9a99009a65dc24c680070a4648193fa660ebb85616412daf112c7dd85df170999732c2c69165807530ee08ecdfd30593bb86b726e530c8cb963f7d90bce7dab089123c52b26721c94d6c109d24684b047a8f1130eea75462c1f9f58cdfef54f18925c480aec010949939f2af9f422c01b0a1196124f92df675ccbbbc108bc938277a09f70aa8e730b3835f6fa22721a65221ae885e144afe051acb0dab3b1c101e697b16223d5bcfe6eebb9ca37cbd53afc1632e4f31cea8ead5327915139599a0fd543938db9120670d6fbd261af97c12bb1c0d5b7dd982800592481499a0c5d085f47090c545a32abbd2c55d6cfbbe1cd8842065b9f0ea54844a16338ce9cc08533e7933f2b3b08a73d7b7ce1bbd2aeddf5538736004117cbf0cf9510105875c4f77213ef4aad224a4eba2298cabdb4d5a50ff415ec7878e690e572edae4d5f5a5f2d68a133ceebde709fff41a9a362dc8bd4480122ef7c66cd9bcab01d9c7d649af7fc84d5cdaaad6d1ae81394f0b448759e6fa313e1cd700787d86a73a13872fec4ff531e30b986702470a5b757b9f38ab31ea74bd30786c93973ecb7635f5926f09d04aa542e843080768643ed552e349ad476014637dfaa4a2d623b745d3e62e3687c7f5328755293a8b8218bd741fc62a48333f85c1a124f482bfcf770140796c8157373146a386d784bbf804c316b4a565e84ef13dc4e246da35115f145aa50dd0ed0878ad0470f1e184502379c1e211add99ee93cf4e657df930a493bc949b737e57295b5396ccd6a5504ecdf774414625e84dd9205ec65bf80ac6d843d0b47629fe1ed605a3615b01ac63c9286891e4ee0ed9c0c6ac8c924dea8d0f5ee8ebdfd1bc2157a8252399096320e981edcb7e8596ce49dc0030afff77df0f3",
+ "findings": [
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "「自己認証」 is a calque (self-authentication) that hides the meaning: the link lets people join the agent as guests",
+   "was": "エージェント内でゲストとして自己認証するためのユニバーサルリンクを作成する。",
+   "s": "ゲストとしてエージェントに参加できる共通リンクを作成します。"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "「自己認証」 is a calque (self-authentication) that hides the meaning: the link lets members join the agent",
+   "was": "メンバー向けに、エージェント内での自己認証用ユニバーサルリンクを作成する。",
+   "s": "メンバーがエージェントに参加できる共通リンクを作成します。"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "「自己認証」 is a calque (self-authentication) that hides the meaning: the link lets people join the space as guests",
+   "was": "ゲストとしてスペースで自己認証を行うためのユニバーサルリンクを作成する",
+   "s": "ゲストとしてスペースに参加できる共通リンクを作成します。"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "「自己認証」 is a calque (self-authentication) that hides the meaning: the link lets people join the room as guests",
+   "was": "ゲストとしてルームで自己認証を行うためのユニバーサルリンクを作成する",
+   "s": "ゲストとしてルームに参加できる共通リンクを作成します。"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "「自己認証」 is a calque (self-authentication) that hides the meaning: the link lets members join the room",
+   "was": "メンバー用のユニバーサルリンクを作成し、ルームで自己認証を行えるようにする",
+   "s": "メンバーがルームに参加できる共通リンクを作成します。"
+  },
+  {
+   "id": "Common:LastModifiedDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Last\" is lost and the same date is called 「最終更新日」 in LastModified",
+   "was": "変更日",
+   "s": "最終更新日"
+  },
+  {
+   "id": "Common:LastOpened",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The column shows a date and time, but the translation means \"the last opened item\"",
+   "was": "最後に開いた項目",
+   "s": "最後に開いた日時"
+  },
+  {
+   "id": "Common:LastUsed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The column shows when an API key was last used, but the translation means \"the last used item\"",
+   "was": "最後に使用した項目",
+   "s": "最終使用日時"
+  },
+  {
+   "id": "Common:LeaveAgentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Leaving is 「退出」 in the button and sibling strings, not 「離れる」",
+   "was": "現在の所有者として、このエージェントを離れる前に所有権を別のユーザーに移転する必要があります。",
+   "s": "現在の所有者として、このエージェントから退出する前に所有権を別のユーザーに譲渡する必要があります。"
+  },
+  {
+   "id": "Common:LeaveTheAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Leaving is 「退出」 in the button and the sibling menu items, not 「離れる」",
+   "was": "エージェントを離れる",
+   "s": "エージェントから退出"
+  },
+  {
+   "id": "Common:LeaveTheFormSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Leaving is 「退出」 in the button and the sibling menu items, not 「離れる」",
+   "was": "スペースを離れる",
+   "s": "スペースから退出"
+  },
+  {
+   "id": "Common:LibraryStatsTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "「指先から」 is a literal calque of \"at your fingertips\"",
+   "was": "指先からすぐに使えるテンプレート",
+   "s": "すぐに使える既製テンプレートをお手元に"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The counter 「件」 after the number is missing, unlike in LibraryStatsTemplates",
+   "was": "{{language}}で利用可能な{{count}}のテンプレートを閲覧",
+   "s": "{{language}}で利用可能な{{count}}件のテンプレートを閲覧"
+  },
+  {
+   "id": "Common:LibraryTemplateFormat",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label is the file format; 「書式」 means text formatting",
+   "was": "書式",
+   "s": "ファイル形式"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button name lacks \"this\" and does not match the button \"Use this template\"",
+   "was": "「テンプレートを使用」をクリックして、「マイフォーム」にコピーを追加します。そこからフォームフィールドを編集し、入力フローを設定して、受信者と共有できます。入力が完了すると、結果は自動的に収集されます。",
+   "s": "「このテンプレートを使用」をクリックして、「マイフォーム」にコピーを追加します。そこからフォームフィールドを編集し、入力フローを設定して、受信者と共有できます。入力が完了すると、結果は自動的に収集されます。"
+  },
+  {
+   "id": "Common:LicenseExpired",
+   "type": "extra_content",
+   "sev": "critical",
+   "d": "A literal \"({date})\" that is not in the source is shown to the user as is",
+   "was": "ライセンスの有効期限が切れました ({date})",
+   "s": "ライセンスの有効期限が切れました"
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Grace period is 「猶予期間」 in the sibling license strings, not 「グレース期間」",
+   "was": "ライセンスの有効期限が切れています。グレース期間は<1>{{date}}</1>から開始されました。",
+   "s": "ライセンスの有効期限が切れています。猶予期間は<1>{{date}}</1>から開始されました。"
+  },
+  {
+   "id": "Common:LimitTimeBlockFormRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "「無制限の時間有効です」 is an ungrammatical-sounding calque",
+   "was": "フォーム記入スペースでは、メインリンクは無制限の時間有効です。",
+   "s": "フォーム記入スペースでは、メインリンクは無期限で有効です。"
+  },
+  {
+   "id": "Common:LimitTimeBlockPublicRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "「無制限の時間有効です」 is an ungrammatical-sounding calque",
+   "was": "パブリックルームでは、メインリンクは無制限の時間有効です。時間制限付きの追加リンクを作成できます。",
+   "s": "パブリックルームでは、メインリンクは無期限で有効です。有効期限付きの追加リンクを作成できます。"
+  },
+  {
+   "id": "Common:LinkRemoved",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast reads like a status label; sibling toasts say 「削除されました」",
+   "was": "リンク削除済み",
+   "s": "リンクが削除されました"
+  },
+  {
+   "id": "Common:LinkValidUntil",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A date and time follow, but the text says \"until the following period\"",
+   "was": "このリンクは次の期間まで有効です：",
+   "s": "このリンクの有効期限："
+  },
+  {
+   "id": "Common:LiveChatOff",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast is in the plain form, while all messages use the polite form",
+   "was": "ライブチャットが正常に切断された",
+   "s": "ライブチャットが正常に切断されました"
+  },
+  {
+   "id": "Common:LiveChatOn",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast is in the plain form, while all messages use the polite form",
+   "was": "ライブチャットが正常に接続された",
+   "s": "ライブチャットが正常に接続されました"
+  },
+  {
+   "id": "Common:Location",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The file location is 「場所」 in \"Open location\"; 「ロケーション」 is an unneeded transliteration",
+   "was": "ロケーション",
+   "s": "場所"
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term is 「MCPサーバー」 without a space",
+   "was": "MCP サーバー",
+   "s": "MCPサーバー"
+  },
+  {
+   "id": "Common:MCPServers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term is 「MCPサーバー」 without a space",
+   "was": "MCP サーバー",
+   "s": "MCPサーバー"
+  },
+  {
+   "id": "Common:MCPSettingTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term is 「MCPサーバー」 without a space",
+   "was": "MCP サーバー",
+   "s": "MCPサーバー"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The command saves the document as a PDF form, but the translation says \"Create a PDF form\"",
+   "was": "PDFフォームを作成",
+   "s": "PDFフォームとして保存"
+  },
+  {
+   "id": "Common:MaxCurrency",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads \"the maximum value of $5\" instead of \"at most $5\"",
+   "was": "{{currency}} の最大値",
+   "s": "最大 {{currency}}"
+  },
+  {
+   "id": "Common:MergeAndOverwrite",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Merge is 「マージ」 in the title and text of the same dialog, not 「結合」",
+   "was": "結合＆上書き",
+   "s": "マージして上書き"
+  },
+  {
+   "id": "Common:MinCurrency",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads \"the minimum value of $5\" instead of \"at least $5\"",
+   "was": "{{currency}} の最小値",
+   "s": "最小 {{currency}}"
+  },
+  {
+   "id": "Common:MobileAndroid",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The store name is written \"Google Play\", with a space",
+   "was": "GooglePlayで{{organizationName}} Documentsを入手する",
+   "s": "Google Playで{{organizationName}} Documentsを入手する"
+  },
+  {
+   "id": "Common:MobileEditPdfNotAvailableInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "The first sentence is a bare noun phrase with a full stop; the sibling message says 「操作です」",
+   "was": "サポートされていない操作。PDFを編集したり、PDFフォームを作成したりするには、デスクトップモードに切り替えてください。",
+   "s": "サポートされていない操作です。PDFを編集したり、PDFフォームを作成したりするには、デスクトップモードに切り替えてください。"
+  },
+  {
+   "id": "Common:MobileIos",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The store name is \"App Store\" with a space, and the app name \"Documents\" is kept in English in the Android string",
+   "was": "AppStoreで{{organizationName}}ドキュメントをダウンロードする",
+   "s": "App Storeで{{organizationName}} Documentsをダウンロードする"
+  },
+  {
+   "id": "Common:Months",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It is a unit after a number (\"3 months\"); 「3月」 reads as March",
+   "was": "月",
+   "s": "か月"
+  },
+  {
+   "id": "Common:NewTotalStorage",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"New\" is lost, so the amount after the change is not told from the current one",
+   "was": "合計ストレージ（{{storageUnit}}）",
+   "s": "新しい合計ストレージ（{{storageUnit}}）"
+  },
+  {
+   "id": "Common:NewVersionAvailable",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads like a news headline \"website of a new version published\" instead of saying a new version is available",
+   "was": "新バージョンのウェブサイトを公開",
+   "s": "ウェブサイトの新しいバージョンが利用可能です"
+  },
+  {
+   "id": "Common:Next",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A button that goes to the next step is 「次へ」, paired with 「前へ」",
+   "was": "次",
+   "s": "次へ"
+  },
+  {
+   "id": "Common:NoAISearchTransactions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Transaction is 「取引」 in all other billing strings",
+   "was": "AI検索のトランザクションはまだありません",
+   "s": "AI検索の取引はまだありません"
+  },
+  {
+   "id": "Common:NoAISearchTransactionsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Transaction history is 「取引履歴」 in all other billing strings",
+   "was": "AI検索が使用されると、トランザクション履歴と料金がここに表示されます。",
+   "s": "AI検索が使用されると、取引履歴と料金がここに表示されます。"
+  },
+  {
+   "id": "Common:NoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Linking a payment method is 「連携」 in the button and statuses, not 「リンク」",
+   "was": "支払い方法がリンクされていません",
+   "s": "支払い方法が連携されていません"
+  },
+  {
+   "id": "Common:NotFoundLanguage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Doubled full stop 「。.」 at the end",
+   "was": "言語が見つかりませんか？翻訳に参加して報酬を得るには、<1>{{supportEmail}}</1>までご連絡ください。.",
+   "s": "言語が見つかりませんか？翻訳に参加して報酬を得るには、<1>{{supportEmail}}</1>までご連絡ください。"
+  },
+  {
+   "id": "Common:OAuthFilesReadDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The verb \"View\" is missing, so the permission does not say what is allowed",
+   "was": "すべてのファイルとフォルダ",
+   "s": "すべてのファイルとフォルダを表示する"
+  },
+  {
+   "id": "Common:OAuthOpenidName",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "OpenID is a protocol name and is not translated",
+   "was": "オープンID",
+   "s": "OpenID"
+  },
+  {
+   "id": "Common:OpenFileMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「表示、編集するように」 is ungrammatical for the purpose clause",
+   "was": "開いた文書ファイルは、より高速に表示、編集するようにOffice Open XML形式に変換されます。",
+   "s": "開いた文書ファイルは、すばやく表示・編集できるようにOffice Open XML形式に変換されます。"
+  },
+  {
+   "id": "Common:OrSelectFromAvailableMatches",
+   "type": "style",
+   "sev": "minor",
+   "d": "「利用可能な一致から」 is a calque that is hard to understand",
+   "was": "または利用可能な一致から選択",
+   "s": "または一致する候補から選択"
+  },
+  {
+   "id": "Common:PageOfTotalPage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「1の10」 is a word-for-word rendering of \"1 of 10\" and makes no sense in Japanese",
+   "was": "{{page}}の{{totalPage}}",
+   "s": "{{page}} / {{totalPage}}"
+  },
+  {
+   "id": "Common:PassphraseLimitMessage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The code appends a colon, so the title is shown with 「。:」",
+   "was": "パスフレーズには、以下が含まれていなければなりません。",
+   "s": "パスフレーズに必要な条件"
+  },
+  {
+   "id": "Common:PasswordLimitDigits",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「桁」 means number of places; the requirement is numeric characters",
+   "was": "桁",
+   "s": "数字"
+  },
+  {
+   "id": "Common:PasswordLimitMessage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The code appends a colon, so the title is shown with 「。:」",
+   "was": "パスワードには、以下が含まれていなければなりません。",
+   "s": "パスワードに必要な条件"
+  },
+  {
+   "id": "Common:PasswordLimitSpecialSymbols",
+   "type": "style",
+   "sev": "minor",
+   "d": "The standard term is 「特殊文字」",
+   "was": "特殊な文字",
+   "s": "特殊文字"
+  },
+  {
+   "id": "Common:PasswordSuccessfullyCopied",
+   "type": "style",
+   "sev": "minor",
+   "d": "Headline-like noun phrase; sibling copy toasts say 「コピーされました」",
+   "was": "パスワードのコピーに成功",
+   "s": "パスワードがコピーされました"
+  },
+  {
+   "id": "Common:People",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「方々」 is an honorific \"those persons\" and cannot be a section name for imported users",
+   "was": "方々",
+   "s": "ユーザー"
+  },
+  {
+   "id": "Common:PerStorage",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"per\" is lost, the price and the size just stand side by side",
+   "was": "{{currency}}　{{amount}}/月",
+   "s": "{{amount}}あたり{{currency}}/月"
+  },
+  {
+   "id": "Common:PerStorageWitnMinValue",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The English word \"per\" is left in the text",
+   "was": "{{currency}} per {{amount}}/month <1>(最小 {{minValue}} {{storageUnit}})</1>",
+   "s": "{{amount}}あたり{{currency}}/月 <1>(最小 {{minValue}}{{storageUnit}})</1>"
+  },
+  {
+   "id": "Common:PerUserMonth",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"per admin\" is lost: reads \"price, administrator / monthly fee\"",
+   "was": "<1>{{price}}</1> 管理者 / 月額",
+   "s": "管理者1人あたり<1>{{price}}</1>/月"
+  },
+  {
+   "id": "Common:PerUserYear",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "「管理者/年あたり」 after the price is a calque with broken word order",
+   "was": "<1>{{price}}</1> 管理者/年あたり",
+   "s": "管理者1人あたり<1>{{price}}</1>/年"
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The second number is of admins, not of all users, and 「したい場合、現在…です」 does not connect",
+   "was": "チームを<1>{{usersCount}}</1>人の管理者にダウングレードしたい場合、現在、ワークスペースのユーザー数は<1>{{currentUsersCount}}</1>人です。",
+   "s": "チームを管理者<1>{{usersCount}}</1>人にダウングレードしようとしていますが、現在のワークスペースの管理者数は<1>{{currentUsersCount}}</1>人です。"
+  },
+  {
+   "id": "Common:PlusMore",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「+N件以上」 means \"N or more\", but exactly N further items are meant",
+   "was": "+{{count}}件以上",
+   "s": "他{{count}}件"
+  },
+  {
+   "id": "Common:PreparingForAI",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the AI is being prepared, while the file is being prepared for AI",
+   "was": "AIの準備中",
+   "s": "AI用に準備中"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray spaces around 「ワークスペース」, and browser is spelled 「ブラウザ」 in the interface",
+   "was": "暗号化はすべてお使いのブラウザー内で実行されるため、ファイルを読めるのは招待した相手だけです。お使いの ワークスペース が配信するコードを信頼することになります。使用していないときはセッションをロックしてください。",
+   "s": "暗号化はすべてお使いのブラウザ内で実行されるため、ファイルを読めるのは招待した相手だけです。お使いのワークスペースが配信するコードを信頼することになります。使用していないときはセッションをロックしてください。"
+  },
+  {
+   "id": "Common:ReadyToFillOut",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast is in the plain form and says \"can fill out right now\" instead of that the form is ready",
+   "was": "今すぐ記入できる",
+   "s": "記入の準備ができました"
+  },
+  {
+   "id": "Common:RecipientBasedFilling",
+   "type": "style",
+   "sev": "minor",
+   "d": "「受信者の役割での入力」 does not say that filling is based on the recipients' roles",
+   "was": "受信者の役割での入力",
+   "s": "受信者の役割に基づく記入"
+  },
+  {
+   "id": "Common:RecoverDescribeYourProblemPlaceholder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Problem\" became \"question\", and 「ご質問を説明ください」 is ungrammatical",
+   "was": "ご質問を説明ください",
+   "s": "問題の内容をご説明ください"
+  },
+  {
+   "id": "Common:RecoveryFileNotSelected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The message is about restoring from a backup, which is 「復元」 on the same page, not 「回復」",
+   "was": "回復エラー。回復ファイルが選択されていません。",
+   "s": "復元エラー。復元ファイルが選択されていません。"
+  },
+  {
+   "id": "Common:RemovedFromFavorites",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast is the same as the command \"Remove from favorites\" and does not say that it is done",
+   "was": "お気に入りから削除",
+   "s": "お気に入りから削除されました"
+  },
+  {
+   "id": "Common:MarkedAsFavorite",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast reads as the command \"Add to favorites\" and does not say that it is done",
+   "was": "お気に入りに追加",
+   "s": "お気に入りに追加されました"
+  },
+  {
+   "id": "Common:RestoreBackupWarningText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is 「復元」 everywhere, also in the next sentence, not 「リストア」",
+   "was": "ワークスペースはリストアプロセス中に使用できなくなります。復元が完了すると、選択した復元ポイントの日付以降に行われたすべての変更が失われます。",
+   "s": "ワークスペースは復元中に使用できなくなります。復元が完了すると、選択した復元ポイント以降に行われたすべての変更が失われます。"
+  },
+  {
+   "id": "Common:Restricted",
+   "type": "style",
+   "sev": "minor",
+   "d": "「制限された」 is an unfinished attributive form and cannot stand alone as a label",
+   "was": "制限された",
+   "s": "制限付き"
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is labeled 「チャットの出力」 in the interface, so 「結果ストレージ」 cannot be found, and knowledge base is 「ナレッジベース」",
+   "was": "コンテンツ作成者はチャットを使用したり、結果ストレージ内のファイルを操作したりできます。\n知識ベースにファイルをアップロードすることはできますが、ユーザーの管理やエージェントの設定へのアクセスはできません。",
+   "s": "コンテンツ作成者はチャットを使用したり、「チャットの出力」内のファイルを操作したりできます。\nナレッジベースにファイルをアップロードすることはできますが、ユーザーの管理やエージェントの設定へのアクセスはできません。"
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English \"Result\" is left in; the section is labeled 「チャットの出力」, and role is 「役割」",
+   "was": "エージェントマネージャーは、割り当てられたAIエージェントの管理、新規ユーザーの招待、および自身のレベル以下のロールの割り当てを行うことができます。\nチャットの使用、ナレッジファイルのアップロード、Resultストレージでの作業、およびチャット設定の管理が可能です。",
+   "s": "エージェントマネージャーは、割り当てられたAIエージェントの管理、新規ユーザーの招待、および自分より下のレベルの役割の割り当てを行うことができます。\nチャットの使用、ナレッジファイルのアップロード、「チャットの出力」での作業、およびチャット設定の管理が可能です。"
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is labeled 「チャットの出力」 in the interface, and 「彼らは」 is a calque",
+   "was": "閲覧者は、他のユーザーが生成した出力を含む結果ストレージ内のファイルのみを閲覧できます。\n彼らはチャットやナレッジベースへのアクセス権を持っていません。",
+   "s": "閲覧者は、「チャットの出力」内にある、他のユーザーが生成したファイルの閲覧のみ可能です。\nチャットやナレッジベースへのアクセス権はありません。"
+  },
+  {
+   "id": "Common:RoomDenyDownloadDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says the restriction was lifted; the translation reads \"unlimited downloads and copies\"",
+   "was": "無制限のダウンロードとコピー",
+   "s": "ダウンロードとコピーの制限が解除されました"
+  },
+  {
+   "id": "Common:RoomDenyDownloadEnabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says downloading and copying became restricted; the translation is a noun phrase \"limited download and copy\"",
+   "was": "制限付きのダウンロードとコピー",
+   "s": "ダウンロードとコピーが制限されました"
+  },
+  {
+   "id": "Common:RoomExternalLinkRevoked",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The revocation has already happened, but it is in the present/future tense next to a past 「作成されました」",
+   "was": "以前のリンク <1>「{{linkTitle}}」</1> は取り消されます <br/> 新しいリンク <1>「{{linkTitle}}」</1> が作成されました",
+   "s": "以前のリンク <1>「{{linkTitle}}」</1> は取り消されました <br/> 新しいリンク <1>「{{linkTitle}}」</1> が作成されました"
+  },
+  {
+   "id": "Common:RoomLifeTimeDisabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "The history entry describes a state instead of the change, and the setting is named 「ファイルの有効期間」",
+   "was": "ルームでファイルの有効期限は無効です",
+   "s": "ルームでファイルの有効期間が無効になりました"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is named 「有効期間」 (a duration), and the history entry reads as a command",
+   "was": "ルーム内のすべてのファイルの有効期限を <1>{{data}}</1> に設定",
+   "s": "ルーム内のすべてのファイルの有効期間が <1>{{data}}</1> に設定されました"
+  },
+  {
+   "id": "Common:RoomNotificationsDisabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast is an unfinished phrase that does not say the notifications were just turned off",
+   "was": "ルームの通知が無効",
+   "s": "ルームの通知が無効になりました"
+  },
+  {
+   "id": "Common:RoomNotificationsEnabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast is an unfinished phrase that does not say the notifications were just turned on",
+   "was": "ルームの通知が有効",
+   "s": "ルームの通知が有効になりました"
+  },
+  {
+   "id": "Common:RoomRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong particle: 「ルーム名…を…に変更されました」 mixes an object with a passive verb",
+   "was": "ルーム名<1>«{{oldRoomTitle}}»</1>を<2>«{{roomTitle}}»</2>に変更されました。",
+   "s": "ルーム名が<1>«{{oldRoomTitle}}»</1>から<2>«{{roomTitle}}»</2>に変更されました"
+  },
+  {
+   "id": "Common:RoomUnpinned",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「固定を削除されました」 has a wrong particle, and a pin is released, not deleted",
+   "was": "ルームの固定を削除されました",
+   "s": "ルームの固定が解除されました"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "style",
+   "sev": "minor",
+   "d": "The plain form 「割り当てられた」 differs from the polite form of the other history entries",
+   "was": "に次の役割が割り当てられた：",
+   "s": "に次の役割が割り当てられました："
+  },
+  {
+   "id": "Common:RoomWatermarkDisabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "Describes a state instead of the change that has just happened",
+   "was": "ルーム内のファイルの透かしは無効です",
+   "s": "ルーム内のファイルの透かしが無効になりました"
+  },
+  {
+   "id": "Common:RoomWatermarkSet",
+   "type": "style",
+   "sev": "minor",
+   "d": "Describes a state instead of the change that has just happened",
+   "was": "ルーム内のファイルの透かしは有効です",
+   "s": "ルーム内のファイルの透かしが有効になりました"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The option is a room where the backup is stored; the translation means \"backup of a room\"",
+   "was": "ルームのバックアップ",
+   "s": "バックアップ用ルーム"
+  },
+  {
+   "id": "Common:RoomsModuleDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The three places are not parallel: 「作成するか、選択するか、…に保存できます」 does not say the backup is saved to the first two",
+   "was": "バックアップ専用の新しいルームを作成するか、既存のルームを選択するか、あなたの{{roomName}}に保存できます。",
+   "s": "バックアップは、専用に作成する新しいルーム、既存のルーム、または{{roomName}}に保存できます。"
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"rooms that are not pinned\" instead of the number of rooms just unpinned",
+   "was": "固定されていないルーム：{{count}}",
+   "s": "固定を解除したルーム：{{count}}"
+  },
+  {
+   "id": "Common:SameEmail",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「同じメール」 means the same message; the address is meant",
+   "was": "同じメールを使用することはできません",
+   "s": "同じメールアドレスを使用することはできません"
+  },
+  {
+   "id": "Common:SaveOriginalFormatMessage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says \"save the copied file\" instead of saving a copy of the file, and format is 「形式」 in the sibling string",
+   "was": "コピーしたファイルを元のフォーマットで保存する",
+   "s": "ファイルのコピーを元の形式で保存する"
+  },
+  {
+   "id": "Common:SearchEmptyRoomsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The advice ends as a statement 「表示します」; sibling strings use 「表示してください」",
+   "was": "このフィルターに一致するルームはありません。別のフィルターを試すか、フィルターをクリアしてすべてのルームを表示します。",
+   "s": "このフィルターに一致するルームはありません。別のフィルターを試すか、フィルターをクリアしてすべてのルームを表示してください。"
+  }
+ ]
+}

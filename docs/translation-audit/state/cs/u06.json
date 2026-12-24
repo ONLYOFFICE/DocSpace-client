@@ -1,0 +1,1160 @@
+{
+ "lang": "cs",
+ "unit": "u06",
+ "at": "2026-12-24T14:34:33.153Z",
+ "hashes": "d3cee43df42640c0ecc9961df92e4d78d0eb72dace930ae57a05b91dcf8c4bfbfed1f3bdc1f7698699db1eea530ecf9ed2c07eb92c5a104a95de53e6c24748031ddf5c2446f81b5b871e81683e772102d717c16ecf0e7f9707a6b8bb25127e410dc3e8e2d56b8e671a6ff92c78a78aca5fd858792d56d464420e586a4eafe41ef36d174e0fdc798b107f21009578c796cc58a19230f998504da5a770136713e2840ba17a920c94c50936d4e992aa57ca09a8b1422f32a777589412e7b36de5295c0dd567deb9450de3cafff461ead23c13293fd148e1ba66f7e416d6b594a5452ee9fdab79d7800addf374d161dd397698e6efba166448028a4465e365a8d6628ba99ed2767a8f705ce0c7a7d92c3824634f53fb411a7fbda9632d461266392bb0f96943ec18401a3b22d91ed562d33a83e8c6e3dc64b9672f1766e389f43db92575090c63b4d0a2e86081d50db089d8edd6410e57a8d31c5b9decfa24c2a1011bdaff9bc110c94ffcd12b12915d458cebc3d43f048adb7d4f97f16af291a8594a30c81d8ead191f0673eae510327cccbf3e3b0dd212333ef29ae951826b774dd1c7b32bccf17c053a4d4c119688038d55162ed1709da945ac67d87e020a9e2d7fcd17b8039acf2a8e6a450ada82895cfda61ab5c5608407beed5c9204f1d3ecc88b6bfc93c803b22e680b1ec9de630063dbf59ade48dbb70c4091dbca7607f93e5e74e72a7822ae3f3536e6e0b69f934f4887e1e467f93e7c62d94c3c502285d75da966e8f62e132d3a217c25b1c93381af10a6290cee5dd9344ae241dd2d70fbda7ce9a8c5cf581146424504e8a1d4e673c9307903c7495ba016d809c64a641da5466443cc89642ce409612c96822eabb7b9d0faf95b1c59cf5da102e795abd07cdad43c0728601787fc5b70a96e9d659bcbe3cf57ad0c7d115f6216353a9821217d669a8595a7a7e6fbf3acaa5464eaa01b5a673d0c505e0570f089ee7b5171dd09be35f2167d7cdc92d97246e96789e07ce9eb61e9f0b2eabdc835c23e21963e857f070c0b3a4e16b6b4b43c0cf10b2f7d32a5c6b20f461eb152e37da760cd4c6a3c16c54745f00f3a66f6c553bd792fac4ff1d4ca85c0825728518b3cf2a41aeef3b4b8ab11761c27bc773bf38b58d7ff99e827b0bc93b9bec5d4213760a367e093412b3b8d0a994c881158e99c1b4882ca7ac43d0c007e89a179229f6b329e899b1382d33dde6b73297a69fa16092ac0ab726892a8f80866810c76b6320f8756128459a08bad4b96f16daa6af1e129900198adf9b86ffe4af6981855cb70cba4927c491de4e586f1e379e0bb2e1ca9228f2a220665477828c72f3b866a472aea1e241322b17d1c4f89e1b7b38bca4b3c9bc0ea912ebff28e62f49678a1b82792d77c3fcd86a58b1fe09d40a6088183edf6702f83d0ad98b98cc7f006c56044cdcbc9355c3eb7656b79cafe68b3726da623b7a58c79a15b23c6b040110bb450166892a58c9ff45590629b71c498fdd92322362476bd5853029c253756700cffdca2ef163d0f4b7979dd7fe889994475cc2135469d231815487d3f9584c0ad62a80df7c53446b11fbdbdb3e9548699f050eba73245b98ff1d86e8265298410e57712bf2008fb2f8c583db80de1f57d62961185c9dcd6a7efa7898b275c170d94a21fd8de076ac88ea36a215c207b9af1f5c3e9ca7f2d7eafab8677e5ebdb03303cee98a7a18015d2020f7815a6397b0ae4aa83d01351ed60aef08f371c0f218a448aab2e3220337fb7d0734442285e136a3bbc2eca23d46078418e6cab5804055026eb51004dd1c2263f49702ddf4dcf6c039d0734386b42e2bd3a1c14e6b0c0583d2a4a2c0b7c496762004902284fbc03b93bb4647bf012fbf85b8bbe3f1469a8752b605db46a5753282b83859de45219f3126fcceabf1bdd153be40e60727d1b57a855cdc75b625a3d36fff00f6fca8b1935cf55e1557ecf23838c7f597dfa8477077bd4338884fa9bfaac1cdc08ad3cd751b544b9bac211beeb3f63b2f3498fa05bd64b0ac0233430bbea888d856fccc445f6e19429d8d91a76d8ac902f3bcf627c061ce15cbbbdf507acceaafd401464783d698a8a76e8e40019d7596feb31d2203a04225e1af619403b800ac1bf5861e1a105be561e95b3eb0a450dcfd0d74b394cf16743d7091c088423c3b6c6e314c5916a25edbaf580898c509fa3dbf7ff42c5c42c54a8f57e84eec420be8b4d7641d3a07dd1444b5235b41c6e7568f07206b53da3ab352e7fb46e354d807da89580c4da185abe8bdb8da4783f2a9562433b4597975691872c625520be54fa4b29b142a1992affea04640b3ced67717b19dfe8befb7b5b32681415951f812cac4f3ffeb30b2c28e530f1632025e8279324ab0558611db67e88fa2b90e616fac81f39b44aae510911782d88c3de0311da67d813e3e2ae6e7ffce7906c201893ad60fb87ffd80d6ec2942a066a93f8ff58f5684910f4b5fa9c45078c4e347cfb459346a4a2afd8f9b5456c9d9de241eaf05cb8c2a5b97eaa166060c53a13cc85d797",
+ "findings": [
+  {
+   "id": "Notifications:AdminSetupRequired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'required configuration of the administration' instead of saying that an administrator has to set the channel up.",
+   "was": "Požadovaná konfigurace administrace",
+   "s": "Vyžaduje nastavení správcem"
+  },
+  {
+   "id": "Notifications:IsNotValid",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label is appended to the masculine 'E-mail', so the neuter 'platné' does not agree.",
+   "was": "Není platné",
+   "s": "Není platný"
+  },
+  {
+   "id": "OAuth:AccessGranted",
+   "type": "style",
+   "sev": "minor",
+   "d": "The label stands over the date when access was granted; 'Udělený přístup' names the access itself.",
+   "was": "Udělený přístup",
+   "s": "Přístup udělen"
+  },
+  {
+   "id": "OAuth:AllowedOrigins",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The field takes several origins, but the translation is singular.",
+   "was": "Povolený původ",
+   "s": "Povolené původy"
+  },
+  {
+   "id": "OAuth:ClientCopy",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation ID is written 'Id', unlike everywhere else.",
+   "was": "Id klienta úspěšně zkopírováno do schránky",
+   "s": "ID klienta bylo úspěšně zkopírováno do schránky"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Prostor pro dokumenty' is not a name used in the interface; the workspace is 'pracovní prostor'.",
+   "was": "Pokud tuto aplikaci odstraníte, budou zrušeny všechny aktivní souhlasy a oprávnění. Pokud se uživatel pokusí otevřít obrazovku souhlasu pro tuto aplikaci, dojde k chybě v prostoru pro dokumenty a uživatel bude přesměrován na zadanou adresu URL přesměrování.",
+   "s": "Pokud tuto aplikaci odstraníte, budou zrušeny všechny aktivní souhlasy a oprávnění. Pokud se uživatel pokusí otevřít obrazovku souhlasu pro tuto aplikaci, dojde v pracovním prostoru k chybě a uživatel bude přesměrován na zadanou adresu URL přesměrování."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uses 'prostor pro dokumenty' instead of 'pracovní prostor' and switches from several applications to 'this application'.",
+   "was": "Pokud tyto aplikace odstraníte, budou zrušeny všechny aktivní souhlasy a oprávnění. Pokud se uživatel pokusí otevřít obrazovku souhlasu pro tuto aplikaci, dojde k chybě v prostoru pro dokumenty a uživatel bude přesměrován na zadanou adresu URL přesměrování.",
+   "s": "Pokud tyto aplikace odstraníte, budou zrušeny všechny aktivní souhlasy a oprávnění. Pokud se uživatel pokusí otevřít obrazovku souhlasu pro některou z těchto aplikací, dojde v pracovním prostoru k chybě a uživatel bude přesměrován na zadanou adresu URL přesměrování."
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text is about several applications, but the last sentence speaks of one ('zakázanou aplikaci').",
+   "was": "Pokud tyto aplikace zakážete, budou všechny aktivní souhlasy a oprávnění zrušeny. V případě potřeby můžete zakázanou aplikaci povolit později.",
+   "s": "Pokud tyto aplikace zakážete, budou všechny aktivní souhlasy a oprávnění zrušeny. V případě potřeby můžete zakázané aplikace povolit později."
+  },
+  {
+   "id": "OAuth:Expires",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dangling preposition 'na' is wrong before the date that follows after a colon.",
+   "was": "Platnost končí na",
+   "s": "Platnost končí"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Garbled syntax ('pro přístup k ... API pro autorizaci a další akce') that hides the meaning: authorizing access to the API.",
+   "was": "Použijte OAuth 2.0 pro přístup k {{organizationName}} {{productName}} API pro autorizaci a další akce, jako je přístup k souborům atd. Zde můžete zaregistrovat novou aplikaci, spravovat vytvořené aplikace v seznamu, zakázat je a povolit.",
+   "s": "Použijte OAuth 2.0 k autorizaci přístupu k {{organizationName}} {{productName}} API a k provádění akcí, jako je přístup k souborům. Zde můžete registrovat nové aplikace a v seznamu je spravovat, povolovat nebo zakazovat."
+  },
+  {
+   "id": "OAuth:Read",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The 'read' permission column is translated as the invitation 'Read (this)'.",
+   "was": "Přečtěte si",
+   "s": "Čtení"
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'redirecting of URLs', while the field takes the URLs to redirect to.",
+   "was": "Přesměrování adres URL",
+   "s": "Adresy URL pro přesměrování"
+  },
+  {
+   "id": "OAuth:RegisterNewApp",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Registrace nové aplikace",
+   "s": "Registrovat novou aplikaci"
+  },
+  {
+   "id": "OAuth:Revoke",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button that needs a verb.",
+   "was": "Odvolání",
+   "s": "Odvolat"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "A stray full stop splits the sentence and the product name in two, and the word order is broken.",
+   "was": "Po odvolání souhlasu s použitím {{organizationName}} {{productName}} autorizačních údajů ve službě {{name}}, {{organizationName}}. {{productName}} se automaticky přestane přihlašovat do služby {{name}}. Váš účet v {{name}} nebude smazán.",
+   "s": "Jakmile odvoláte souhlas s použitím autorizačních údajů {{organizationName}} {{productName}} ve službě {{name}}, {{organizationName}} {{productName}} vás přestane automaticky přihlašovat do služby {{name}}. Váš účet v {{name}} nebude smazán."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Přestane přihlašovat' lacks its object, and the product name is wedged between the preposition and its noun.",
+   "was": "Po odvolání souhlasu s použitím {{organizationName}} {{productName}} autorizačních údajů ve službách, {{organizationName}} {{productName}} automaticky přestane přihlašovat. Vaše účty nebudou smazány.",
+   "s": "Jakmile odvoláte souhlas s použitím autorizačních údajů {{organizationName}} {{productName}} ve službách, {{organizationName}} {{productName}} vás do nich přestane automaticky přihlašovat. Vaše účty nebudou smazány."
+  },
+  {
+   "id": "OAuth:RevokeDialogHeader",
+   "type": "style",
+   "sev": "minor",
+   "d": "Also a menu action, which needs a verb like the neighbouring items.",
+   "was": "Odvolání tokenu",
+   "s": "Odvolat token"
+  },
+  {
+   "id": "OAuth:Secret",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field label is the adjective 'secret (thing)' instead of the client's secret key.",
+   "was": "Tajné",
+   "s": "Tajný klíč"
+  },
+  {
+   "id": "OAuth:SignIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A sign-in button: the other ones say 'Přihlásit se pomocí ...', not an instruction.",
+   "was": "Přihlaste se pomocí {{organizationName}} {{productName}}",
+   "s": "Přihlásit se pomocí {{organizationName}} {{productName}}"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The 'write' permission column is translated as 'Write to (somebody)'.",
+   "was": "Napište na",
+   "s": "Zápis"
+  },
+  {
+   "id": "PeopleTranslations:EmailChangeButton",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Emailovou' is spelled 'e-mailovou' in the rest of the interface.",
+   "was": "Změnit emailovou adresu",
+   "s": "Změnit e-mailovou adresu"
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Disabling a user is 'deaktivovat', not 'zakázat'.",
+   "was": "Tento uživatelský účet je načten z LDAP. Pokud potřebujete změnit uživatelské jméno a e-mailovou adresu nebo uživatele zakázat, nahlédněte do adresáře LDAP.",
+   "s": "Tento uživatelský účet je načten z LDAP. Pokud potřebujete změnit uživatelské jméno a e-mailovou adresu nebo uživatele deaktivovat, nahlédněte do adresáře LDAP."
+  },
+  {
+   "id": "PeopleTranslations:PendingInviteTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that an invitation is still awaited, while it has been sent and not accepted yet.",
+   "was": "Čeká se na pozvání",
+   "s": "Čekající pozvánka"
+  },
+  {
+   "id": "Profile:ChangePasswordAfterLoggingOut",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun phrase on a checkbox that offers an action.",
+   "was": "Změna hesla po odhlášení",
+   "s": "Změnit heslo po odhlášení"
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Desktop Editors stays in English elsewhere, and the option needs a verb.",
+   "was": "Synchronizace s nastavením desktopového editoru",
+   "s": "Synchronizovat s nastavením Desktop Editors"
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The product name Desktop Editors is turned into 'editors of the desktop (surface)'.",
+   "was": "Automatické přepínání mezi světlými a tmavými motivy v závislosti na aktuálním motivu editorů plochy.",
+   "s": "Automatické přepínání mezi světlým a tmavým motivem v závislosti na aktuálním motivu Desktop Editors."
+  },
+  {
+   "id": "Profile:ErrorAccountAlreadyUse",
+   "type": "grammar",
+   "sev": "major",
+   "d": "No verb: reads 'linked account already used by another user' as a noun phrase.",
+   "was": "Propojený účet již používaný jiným uživatelem",
+   "s": "Propojený účet již používá jiný uživatel"
+  },
+  {
+   "id": "Profile:TelegramAccount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order; Czech puts the name after the noun, as in 'Účet DocuSign'.",
+   "was": "Telegram účet",
+   "s": "Účet Telegram"
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The generic authenticator app is presented as a product called Authenticator; elsewhere it is 'aplikace pro ověřování'.",
+   "was": "Konfigurace aplikace Authenticator bude resetována.",
+   "s": "Konfigurace aplikace pro ověřování bude resetována."
+  },
+  {
+   "id": "SMTPSettings:EnterPort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling placeholders use 'Zadejte'.",
+   "was": "Zadat port",
+   "s": "Zadejte port"
+  },
+  {
+   "id": "SMTPSettings:HostPassword",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Heslo hosta' means the password of a guest, a user type in this product; the host server is meant.",
+   "was": "Heslo hosta",
+   "s": "Heslo k hostiteli"
+  },
+  {
+   "id": "SMTPSettings:SenderDisplayName",
+   "type": "style",
+   "sev": "major",
+   "d": "'Displejové jméno' is a calque nobody uses; the Czech term is 'zobrazované jméno'.",
+   "was": "Displejové jméno odesílatele",
+   "s": "Zobrazované jméno odesílatele"
+  },
+  {
+   "id": "SMTPSettings:SenderEmailAddress",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "English title case is wrong in Czech.",
+   "was": "E-mailová Adresa Odesílatele",
+   "s": "E-mailová adresa odesílatele"
+  },
+  {
+   "id": "Settings:APIKeyExpired",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The subject of 'není aktivní' is the validity, not the key.",
+   "was": "Platnost tohoto klíče API vypršela a již není aktivní.",
+   "s": "Platnost tohoto klíče API vypršela a klíč již není aktivní"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'in all editors of {{productName}} and {{organizationName}}' although the workspace and the editors are meant, and {{aiServices}} does not fit the case required around it.",
+   "was": "Zapněte nebo vypněte AI agenty a nástroje ve všech editorech {{productName}} a {{organizationName}}. Při deaktivaci je sekce {{aiSettings}} skryta, AI agenti se stanou nedostupnými pro všechny uživatele a placené {{organizationName}} {{aiServices}} již nebudou dostupné. Historie interakcí je bezpečně uložena a plně obnovena, pokud {{aiServices}} znovu zapnete.",
+   "s": "Zapněte nebo vypněte AI agenty a nástroje v {{productName}} a v editorech {{organizationName}}. Při vypnutí je sekce {{aiSettings}} skryta, AI agenti přestanou být dostupní pro všechny uživatele a placená služba {{organizationName}} {{aiServices}} již nebude přístupná. Historie interakcí zůstane bezpečně uložena a plně se obnoví, pokud službu {{aiServices}} znovu zapnete."
+  },
+  {
+   "id": "Settings:ApiKeyCopied",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast names 'a copied API key' instead of reporting that the key was copied.",
+   "was": "Zkopírovaný klíč API",
+   "s": "Klíč API byl zkopírován"
+  },
+  {
+   "id": "Settings:ApiKeyLifetime",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Po: X dnů' has the wrong case after 'po'.",
+   "was": "<1>Životnost je nastavena.</1> Tajný klíč bude deaktivován po: {{days}} dnů",
+   "s": "<1>Životnost je nastavena.</1> Tajný klíč bude deaktivován za {{days}} dnů"
+  },
+  {
+   "id": "Settings:ApiKeysCardDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Všechna' is neuter and does not agree with the masculine 'klíče'.",
+   "was": "Vytvářejte a spravujte všechna API klíče pro vaše {{organizationName}} {{productName}}.",
+   "s": "Vytvářejte a spravujte všechny klíče API pro vaše {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The calque 'Zákazem ... budou vytvářeny' and an unquoted option name make the sentence hard to parse.",
+   "was": "Zákazem vytváření odkazů v {{myDocuments}} budou nové odkazy vytvářeny pouze s typem Pouze uživatelé pracovního prostoru.",
+   "s": "Pokud zakážete vytváření odkazů v sekci {{myDocuments}}, budou se nové odkazy vytvářet pouze s typem „Pouze uživatelé pracovního prostoru“."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The calque 'Zákazem ... budou vytvářeny' and an unquoted option name make the sentence hard to parse.",
+   "was": "Zákazem vytváření odkazů v {{rooms}} budou nové odkazy vytvářeny pouze s typem Pouze uživatelé pracovního prostoru.",
+   "s": "Pokud zakážete vytváření odkazů v sekci {{rooms}}, budou se nové odkazy vytvářet pouze s typem „Pouze uživatelé pracovního prostoru“."
+  },
+  {
+   "id": "Settings:BlankPresentation",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'Prázdaná'.",
+   "was": "Prázdaná prezentace",
+   "s": "Prázdná prezentace"
+  },
+  {
+   "id": "Settings:BlankSpreadsheet",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'spreadsheet' is left in; the interface says 'tabulka'.",
+   "was": "Prázdný spreadsheet",
+   "s": "Prázdná tabulka"
+  },
+  {
+   "id": "Settings:CheckUnsupportedFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A noun on an action link, and the description quotes this link as 'Zkontrolovat nepodporované soubory'.",
+   "was": "Kontrola nepodporovaných souborů",
+   "s": "Zkontrolovat nepodporované soubory"
+  },
+  {
+   "id": "Settings:ChooseBackupFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun where the label prompts the user to choose a file.",
+   "was": "Výběr záložního souboru",
+   "s": "Vyberte záložní soubor"
+  },
+  {
+   "id": "Settings:ConfirmEmailSended",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The bare name after 'odeslán' has no case, and the adjective for this purpose is 'potvrzovací'.",
+   "was": "Potvrzující e-mail byl odeslán {{ownerName}}",
+   "s": "Potvrzovací e-mail byl odeslán uživateli {{ownerName}}"
+  },
+  {
+   "id": "Settings:CreateNewSecretKeyDialogDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Nesdílejte ... nikomu' has the wrong government, and 'nezveřejňujte veřejně' is a tautology.",
+   "was": "Nesdílejte svůj API klíč nikomu ani jej nezveřejňujte veřejně!",
+   "s": "Nesdílejte svůj klíč API s nikým ani jej nikde nezveřejňujte!"
+  },
+  {
+   "id": "Settings:CustomTitlesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Welcome page is 'uvítací stránka' in the neighbouring strings, here 'úvodní'.",
+   "was": "Upravte výchozí název pracovního prostoru, který se zobrazuje na úvodní stránce a v poli Od v e-mailových oznámeních.",
+   "s": "Nastavte výchozí název pracovního prostoru, který se zobrazuje na uvítací stránce a v poli Od v e-mailových oznámeních."
+  },
+  {
+   "id": "Settings:CustomTitlesWelcome",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is called 'uvítací stránka' in its own description and in the save message.",
+   "was": "Úvodní stránka",
+   "s": "Uvítací stránka"
+  },
+  {
+   "id": "Settings:DisableAiServices",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the nominative 'AI agenti a nástroje', which cannot be the object of 'Zakázat'.",
+   "was": "Zakázat {{aiServices}}",
+   "s": "Zakázat službu {{aiServices}}"
+  },
+  {
+   "id": "Settings:DisableAiServicesAgentsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Interakční historie' (an interactive history) is called 'historie interakcí' in the settings description.",
+   "was": "AI agenti budou skryti pro všechny uživatele (interakční historie zůstane zachována).",
+   "s": "AI agenti budou skryti pro všechny uživatele (historie interakcí zůstane zachována)."
+  },
+  {
+   "id": "Settings:DisableAiServicesConfirm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The nominative variable does not fit as the object, and the word order with 'kdykoli' at the end is English.",
+   "was": "Je možné znovu aktivovat {{aiServices}} kdykoli. Jste si jisti, že chcete pokračovat?",
+   "s": "Službu {{aiServices}} můžete kdykoli znovu povolit. Jste si jisti, že chcete pokračovat?"
+  },
+  {
+   "id": "Settings:DisableAiServicesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A comma splits the sentence, the word order is English and 'platí' does not say that the changes will take effect.",
+   "was": "Po deaktivaci {{organizationName}} AI, následující změny platí:",
+   "s": "Po deaktivaci {{organizationName}} AI se projeví následující změny:"
+  },
+  {
+   "id": "Settings:DisableAiServicesServicesDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Platné' means valid, not paid.",
+   "was": "Platné {{aiServices}} budou deaktivovány.",
+   "s": "Placená služba {{aiServices}} bude deaktivována."
+  },
+  {
+   "id": "Settings:DocsConnectPromoTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks whether installing Document Server is unnecessary, while the heading addresses people who have no Document Server.",
+   "was": "Není potřeba instalovat Document Server?",
+   "s": "Nemáte vlastní Document Server?"
+  },
+  {
+   "id": "Settings:DocumentService",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Dokumentační služba' is a documentation service; the document editing service is meant.",
+   "was": "Dokumentační služba",
+   "s": "Služba Document Service"
+  },
+  {
+   "id": "Settings:DocumentServiceAuthHeaderSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field above is 'Autorizační hlavička', the hint calls the header 'záhlaví'.",
+   "was": "Pro použití výchozího záhlaví ponechte prázdné",
+   "s": "Pro použití výchozí hlavičky ponechte prázdné"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlApi",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The broken word 'Adres' and a wrong 'služby Dokumentu' with a capital letter.",
+   "was": "Adres editovací služby Dokumentu",
+   "s": "Adresa služby pro úpravu dokumentů"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Internal' is lost, although it is what distinguishes this address.",
+   "was": "Adresa služby Document Service pro požadavky z pracovního prostoru",
+   "s": "Adresa služby Document Service pro interní požadavky z pracovního prostoru"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlPortal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is 'Document Service' in the field above, here 'Dokumentová služba'.",
+   "was": "Adresa pracovního prostoru pro interní požadavky z Dokumentové služby",
+   "s": "Adresa pracovního prostoru pro interní požadavky ze služby Document Service"
+  },
+  {
+   "id": "Settings:ImportFromGoogle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The product name Google Workspace is translated as a workspace of Google; the other strings keep it.",
+   "was": "Import z pracovního prostoru Google",
+   "s": "Import z Google Workspace"
+  },
+  {
+   "id": "Settings:ImportFromPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The product name '{{organizationName}} Workspace' is translated and reads as this very workspace; the completion message keeps it.",
+   "was": "Import z pracovního prostoru {{organizationName}}",
+   "s": "Import z {{organizationName}} Workspace"
+  },
+  {
+   "id": "Settings:ImportSectionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same word is 'oddíly' in one sentence and 'sekce' in the next.",
+   "was": "Vyberte oddíly pro import. Objeví se v odpovídajících sekcích pracovního prostoru.",
+   "s": "Vyberte sekce pro import. Zobrazí se v odpovídajících sekcích pracovního prostoru."
+  },
+  {
+   "id": "Settings:ImportSectionDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Pro import' needs a genitive, but the inserted section name is in the nominative.",
+   "was": "Pro import {{importSectionName}} nejprve povolte možnost \"<1>{{sectionName}}</1>\".",
+   "s": "Chcete-li importovat {{importSectionName}}, nejprve povolte možnost \"<1>{{sectionName}}</1>\"."
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Copies the broken English word order: 'License restriction Administrators:'.",
+   "was": "Omezení licence Administrátoři:",
+   "s": "Licenční limit administrátorů:"
+  },
+  {
+   "id": "Settings:LimitThemesTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Starts with 'motivy' and goes on with 'témata', so 'nové' and 'jedno' do not agree.",
+   "was": "Můžete vytvořit pouze 3 vlastní motivy. Chcete-li vytvořit nové, musíte odstranit jedno z předchozích témat.",
+   "s": "Můžete vytvořit pouze 3 vlastní motivy. Chcete-li vytvořit nový, musíte odstranit jeden z předchozích motivů."
+  },
+  {
+   "id": "Settings:NoEmail",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'EMAIL' is spelled 'e-mail' in the rest of the interface.",
+   "was": "ŽÁDNÝ EMAIL",
+   "s": "ŽÁDNÝ E-MAIL"
+  },
+  {
+   "id": "Settings:NotModified",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Nemodifikováno' is a calque; the interface uses 'upravit'.",
+   "was": "Nemodifikováno",
+   "s": "Neupraveno"
+  },
+  {
+   "id": "Settings:PortalDeletionEmailSended",
+   "type": "style",
+   "sev": "minor",
+   "d": "The explanation in brackets is torn away from the address it explains.",
+   "was": "Na adresu {{ownerEmail}} byl odeslán odkaz pro potvrzení operace (e-mailová adresa vlastníka pracovního prostoru).",
+   "s": "Odkaz pro potvrzení operace byl odeslán na adresu {{ownerEmail}} (e-mailová adresa vlastníka pracovního prostoru)."
+  },
+  {
+   "id": "Settings:PortalRenamingModalText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the masculine singular 'jistý' and a capital 'Váš', while the other dialogs say 'Jste si jisti'.",
+   "was": "Chystáte se přejmenovat Váš pracovní prostor. Jste si jistý, že chcete pokračovat?",
+   "s": "Chystáte se přejmenovat svůj pracovní prostor. Jste si jisti, že chcete pokračovat?"
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Tato akce nebude možné zrušit' has the nominative instead of the accusative.",
+   "was": "Jste si jisti, že chcete resetovat aktuální stav šablony na její výchozí stav?\nTato akce nebude možné zrušit.",
+   "s": "Jste si jisti, že chcete resetovat aktuální stav šablony na její výchozí stav?\nTuto akci nebude možné vrátit zpět."
+  },
+  {
+   "id": "Settings:RestAPIDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Produktivní platforma' is a platform that is productive, not a platform for productivity.",
+   "was": "Vytvořte si vlastní produktivní platformu založenou na {{organizationName}} {{productName}} a spolupracujte nad dokumenty s týmy, klienty a partnery.",
+   "s": "Vytvořte si vlastní platformu pro produktivitu založenou na {{organizationName}} {{productName}} a spolupracujte na dokumentech s týmy, klienty a partnery."
+  },
+  {
+   "id": "Settings:SMTPSettings",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order and capital; compare 'Nastavení LDAP'.",
+   "was": "SMTP Nastavení",
+   "s": "Nastavení SMTP"
+  },
+  {
+   "id": "Settings:SaveToApply",
+   "type": "style",
+   "sev": "major",
+   "d": "'Proveďte aplikaci' is a calque that does not say the changes will be applied.",
+   "was": "Kliknutím na tlačítko <strong>Uložit</strong> v dolní části proveďte aplikaci.",
+   "s": "Změny použijete kliknutím na tlačítko <strong>Uložit</strong> v dolní části."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionWorkspace",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The product name '{{organizationName}} Workspace' is translated and reads as this very workspace.",
+   "was": "Vyberte soubor zálohy pracovního prostoru {{organizationName}} a spusťte import dat. Po dokončení nahrávání a analýzy dat se automaticky spustí další krok.",
+   "s": "Vyberte záložní soubor {{organizationName}} Workspace a spusťte import dat. Po dokončení nahrávání a analýzy dat se automaticky spustí další krok."
+  },
+  {
+   "id": "Settings:SharedFilesAndFoldersDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Některé přístupová práva' does not agree in gender.",
+   "was": "Soubory a složky sdílené ostatními uživateli budou importovány do <1>{{sectionName}}</1>.<br><1>Upozorňujeme:</1> při importu mohou být některé přístupová práva ztraceny.",
+   "s": "Soubory a složky sdílené ostatními uživateli budou importovány do <1>{{sectionName}}</1>.<br><1>Upozorňujeme:</1> při importu mohou být některá přístupová práva ztracena."
+  },
+  {
+   "id": "Settings:Submit",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The button sends a request to the team; 'Potvrdit' means confirm.",
+   "was": "Potvrdit",
+   "s": "Odeslat"
+  },
+  {
+   "id": "Settings:ThirdPartyBodyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Help Center is 'Centrum nápovědy' elsewhere, and 'instructions' became 'information'.",
+   "was": "Podrobné informace ve <2>Středisku nápovědy</2>.",
+   "s": "Podrobné pokyny v našem <2>Centru nápovědy.</2>"
+  },
+  {
+   "id": "Settings:Top5rooms",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Nejpoužívanějších' says the rooms are used most often; they take up the most storage, as in the users heading.",
+   "was": "5 nejpoužívanějších místností podle využití úložného prostoru:",
+   "s": "5 největších místností podle využití úložiště:"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "The setting takes email domains, not mail servers, and the neighbouring strings say 'e-mailové domény' and 'vlastní registrace'.",
+   "was": "Nastavení důvěryhodné poštovní domény je způsob, jak určit poštovní servery používané pro samoregistraci uživatelů.",
+   "s": "Nastavení důvěryhodných e-mailových domén je způsob, jak určit e-mailové domény povolené pro vlastní registraci uživatelů."
+  },
+  {
+   "id": "Settings:TwoFactorAuthSave",
+   "type": "style",
+   "sev": "major",
+   "d": "'Pro aplikaci' reads as 'for the application' instead of applying the changes.",
+   "was": "Klikněte na tlačítko <strong>Uložit</strong> níže pro aplikaci.",
+   "s": "Změny použijete kliknutím na tlačítko <strong>Uložit</strong> níže."
+  },
+  {
+   "id": "Settings:UnsupportedFilesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A backup file is 'záložní soubor' elsewhere; 'zálohovací' means one that makes backups.",
+   "was": "Některé zálohovací soubory nejsou podporovány. Klikněte na „Zkontrolovat nepodporované soubory“ a stáhněte si seznam nepodporovaných položek.",
+   "s": "Některé záložní soubory nejsou podporovány. Klikněte na „Zkontrolovat nepodporované soubory“ a stáhněte si seznam nepodporovaných položek."
+  },
+  {
+   "id": "Settings:UsersSectionDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says the section cannot be cancelled, while it cannot be unselected.",
+   "was": "Sekce „Uživatelé“ obsahuje uživatele, které jste vybrali v předchozím kroku. Ve výchozím nastavení je vždy zapnutá a nelze ji zrušit.",
+   "s": "Sekce „Uživatelé“ obsahuje uživatele, které jste vybrali v předchozím kroku. Ve výchozím nastavení je vždy zapnutá a její výběr nelze zrušit."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Soulad' means harmony, not mapping, and the interface has no 'Účty' section: it is called 'Kontakty'.",
+   "was": "Soulad atributů Single Sign-On s položkami v sekci „Účty“.",
+   "s": "Přiřazení atributů jednotného přihlášení k položkám v sekci „Kontakty“."
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrlTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Jednorázové odhlášení' is a one-time logout; single logout is 'jednotné odhlášení', as in the field label.",
+   "was": "Adresa URL použitá pro jednorázové odhlášení na straně poskytovatele služeb",
+   "s": "Adresa URL použitá pro jednotné odhlášení na straně poskytovatele služeb"
+  },
+  {
+   "id": "SingleSignOn:MetadataLoadError",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Převeden' means converted; the file could not be loaded.",
+   "was": "Soubor s metadaty nebyl převeden",
+   "s": "Soubor s metadaty se nepodařilo načíst"
+  },
+  {
+   "id": "SingleSignOn:PlaceholderCert",
+   "type": "style",
+   "sev": "minor",
+   "d": "Nouns in a placeholder that should tell the user what to do.",
+   "was": "Vkládání nebo psaní textu",
+   "s": "Vložte nebo zadejte text"
+  },
+  {
+   "id": "SingleSignOn:ProviderURLTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Entity ID became 'identity of the entity'; the field label says 'ID subjektu'.",
+   "was": "Identita subjektu poskytovatele identit (adresa URL vydavatele)",
+   "s": "ID subjektu poskytovatele identit (adresa URL vydavatele)"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "SAML assertions are 'tvrzení' in the field label and elsewhere, here 'potvrzení' (confirmations).",
+   "was": "Adresa URL poskytovatele služeb, kde přijímá a zpracovává potvrzení od poskytovatele identit",
+   "s": "Adresa URL poskytovatele služeb, na které přijímá a zpracovává tvrzení od poskytovatele identit"
+  },
+  {
+   "id": "SingleSignOn:SPEntityIdTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Poskytovatele služeb XML' attaches XML to the provider instead of the address.",
+   "was": "Adresa URL poskytovatele služeb XML, kterou může poskytovatel identit stáhnout a použít k jednoznačné identifikaci poskytovatele služeb",
+   "s": "Adresa URL souboru XML poskytovatele služeb, který může poskytovatel identit stáhnout a použít k jednoznačné identifikaci poskytovatele služeb"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "'Single Logout' is left in English, while the other fields say 'jednotné odhlášení'.",
+   "was": "URL pro Single Logout poskytovatele služeb (podpora vazeb POST a přesměrování):",
+   "s": "Adresa URL jednotného odhlášení poskytovatele služeb (podpora vazeb POST a přesměrování):"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURLTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Jednorázové odhlášení' is a one-time logout; single logout is 'jednotné odhlášení'.",
+   "was": "Adresa URL použitá pro jednorázové odhlášení na straně poskytovatele identit",
+   "s": "Adresa URL použitá pro jednotné odhlášení na straně poskytovatele identit"
+  },
+  {
+   "id": "SingleSignOn:TurnOnSSO",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a toggle and the clumsy 'jednotného přihlašovacího ověřování'.",
+   "was": "Povolení jednotného přihlašovacího ověřování",
+   "s": "Povolit ověřování pomocí jednotného přihlášení"
+  },
+  {
+   "id": "SingleSignOn:UsedFor",
+   "type": "style",
+   "sev": "minor",
+   "d": "An instruction to the user where a field label is needed.",
+   "was": "Použijte pro",
+   "s": "Použít pro"
+  },
+  {
+   "id": "SingleSignOn:idpAuthRequest",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The verb 'verify' is lost: the checkbox reads 'signature of reactions to verification requests'.",
+   "was": "Podpis reakcí na žádosti o ověření",
+   "s": "Ověřovat podpisy odpovědí na žádosti o ověření"
+  },
+  {
+   "id": "SingleSignOn:idpSignExitRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'signature of requests to verify logout' instead of verifying the signatures of logout requests.",
+   "was": "Podpis žádostí o ověření odhlášení",
+   "s": "Ověřovat podpisy žádostí o odhlášení"
+  },
+  {
+   "id": "SingleSignOn:idpSignResponseRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'require signature of responses when verifying logout' instead of verifying the signatures of logout responses.",
+   "was": "Požadovat podpis odpovědí při ověření odhlášení",
+   "s": "Ověřovat podpisy odpovědí na odhlášení"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a checkbox, while the neighbouring one uses a verb ('Dešifrovat tvrzení').",
+   "was": "Podepisování žádostí o ověření",
+   "s": "Podepisovat žádosti o ověření"
+  },
+  {
+   "id": "SingleSignOn:spSignExitRequest",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The verb 'sign' is lost, so the checkbox only says 'logout requests'.",
+   "was": "Žádosti o odhlášení",
+   "s": "Podepisovat žádosti o odhlášení"
+  },
+  {
+   "id": "SingleSignOn:spSignResponseRequest",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a checkbox, while the neighbouring one uses a verb ('Dešifrovat tvrzení').",
+   "was": "Podepisování odpovědí na odhlášení",
+   "s": "Podepisovat odpovědi na odhlášení"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ChangeData",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on an action link, and personal details are 'údaje', not 'data'.",
+   "was": "Změna dat a hesla",
+   "s": "Změnit údaje a heslo"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ContinueToProduct",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label must be an infinitive, not an instruction.",
+   "was": "Pokračujte do pracovního prostoru",
+   "s": "Pokračovat do pracovního prostoru"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ReviewAccountDetails",
+   "type": "style",
+   "sev": "major",
+   "d": "'Zhodnocení Vašich údajů účtu' is a calque (to evaluate your data of the account).",
+   "was": "Prosím, věnujte chvíli zhodnocení Vašich údajů účtu:",
+   "s": "Věnujte prosím chvíli kontrole údajů svého účtu:"
+  },
+  {
+   "id": "Translations:FolderTitleBoxNet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The name of the Box cloud storage is translated as a mailbox or clipboard.",
+   "was": "Adresář schránky",
+   "s": "Adresář Box"
+  },
+  {
+   "id": "Translations:TrashItemsDeleteSuccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the nominative 'Koš', which is wrong straight after 'z'.",
+   "was": "Vybrané položky byly úspěšně odstraněny z {{sectionName}}",
+   "s": "Vybrané položky byly úspěšně odstraněny ze sekce {{sectionName}}"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Plugin SDK became 'a set of SDK plugins'; the name stays 'Plugin SDK' on this page.",
+   "was": "Rozšíření funkcí pomocí sady zásuvných modulů SDK",
+   "s": "Rozšiřte funkce pomocí Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:GoToRepo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Úložiště' is the storage in this product; the button opens a source code repository.",
+   "was": "Přejít do úložiště",
+   "s": "Přejít do repozitáře"
+  },
+  {
+   "id": "WebPlugins:NeedSettings",
+   "type": "style",
+   "sev": "minor",
+   "d": "A status label addressed to the user, unlike its counterpart 'Není třeba zadávat nastavení'.",
+   "was": "Potřebujete zadat nastavení",
+   "s": "Je třeba zadat nastavení"
+  },
+  {
+   "id": "Webhooks:Before",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The end of a time range next to 'Od' is 'Do', not 'Před'.",
+   "was": "Před",
+   "s": "Do"
+  },
+  {
+   "id": "Webhooks:Delivery",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Dodávka' is a delivery of goods (or a van); delivering a webhook is 'doručení'.",
+   "was": "Dodávka",
+   "s": "Doručení"
+  },
+  {
+   "id": "Webhooks:DeliveryDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Dodání' is used of goods; webhooks are 'doručení' elsewhere.",
+   "was": "Datum dodání",
+   "s": "Datum doručení"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Doba' is a duration, while the field shows the moment of delivery.",
+   "was": "Doba doručení",
+   "s": "Čas doručení"
+  },
+  {
+   "id": "Webhooks:EnableSSL",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun next to the paired option 'Zakázat', which is a verb.",
+   "was": "Povolení ověřování SSL",
+   "s": "Povolit ověřování SSL"
+  },
+  {
+   "id": "Webhooks:FileCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'a copied file', while the sibling events have the form 'Soubor stažen'.",
+   "was": "Zkopírovaný soubor",
+   "s": "Soubor zkopírován"
+  },
+  {
+   "id": "Webhooks:FileCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'a created file', while the sibling events have the form 'Soubor stažen'.",
+   "was": "Vytvořený soubor",
+   "s": "Soubor vytvořen"
+  },
+  {
+   "id": "Webhooks:FileDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'a deleted file', while the sibling events have the form 'Soubor stažen'.",
+   "was": "Smazaný soubor",
+   "s": "Soubor odstraněn"
+  },
+  {
+   "id": "Webhooks:FileMoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'moving of a file', while the sibling events have the form 'Soubor stažen'.",
+   "was": "Přesun souboru",
+   "s": "Soubor přesunut"
+  },
+  {
+   "id": "Webhooks:FileRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'a restored file', while the sibling events have the form 'Soubor stažen'.",
+   "was": "Obnovený soubor",
+   "s": "Soubor obnoven"
+  },
+  {
+   "id": "Webhooks:FileUploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'an uploaded file', while the sibling events have the form 'Soubor stažen'.",
+   "was": "Nahraný soubor",
+   "s": "Soubor nahrán"
+  },
+  {
+   "id": "Webhooks:FolderCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'a copied folder', while the sibling events have the form 'Složka stažena'.",
+   "was": "Zkopírovaná složka",
+   "s": "Složka zkopírována"
+  },
+  {
+   "id": "Webhooks:FolderCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'a created folder', while the sibling events have the form 'Složka stažena'.",
+   "was": "Vytvořená složka",
+   "s": "Složka vytvořena"
+  },
+  {
+   "id": "Webhooks:FolderMoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'moving of a folder', while the sibling events have the form 'Složka stažena'.",
+   "was": "Přesunutí složky",
+   "s": "Složka přesunuta"
+  },
+  {
+   "id": "Webhooks:FolderUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'update of a folder', while the sibling events have the form 'Složka stažena'.",
+   "was": "Aktualizace složky",
+   "s": "Složka aktualizována"
+  },
+  {
+   "id": "Webhooks:FormFilledOut",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'a filled-out form', while the sibling events have the form 'Soubor stažen'.",
+   "was": "Vyplněný formulář",
+   "s": "Formulář vyplněn"
+  },
+  {
+   "id": "Webhooks:GroupCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'a created group', while its siblings are 'Skupina odstraněna' and 'Skupina aktualizována'.",
+   "was": "Vytvořená skupina",
+   "s": "Skupina vytvořena"
+  },
+  {
+   "id": "Webhooks:IndividualEvents",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Individuální' means personal or tailored; separately chosen events are 'jednotlivé'.",
+   "was": "Individuální události",
+   "s": "Jednotlivé události"
+  },
+  {
+   "id": "Webhooks:PayloadUrl",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payload is 'payload' in the other webhook strings, here a 'data package'.",
+   "was": "URL adresa datového balíčku",
+   "s": "Adresa URL pro payload"
+  },
+  {
+   "id": "Webhooks:Request",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The tab says 'Žádost', while its contents are called 'požadavek POST'.",
+   "was": "Žádost",
+   "s": "Požadavek"
+  },
+  {
+   "id": "Webhooks:RequestPostHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The header is 'hlavička' in the copy message and in the response heading, here 'záhlaví'.",
+   "was": "Záhlaví požadavku POST",
+   "s": "Hlavička požadavku POST"
+  },
+  {
+   "id": "Webhooks:ResponseHeaderCopied",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun phrase 'successful copying of ...' instead of a message like its three siblings.",
+   "was": "Úspěšné zkopírování hlavičky odpovědi POST do schránky",
+   "s": "Hlavička odpovědi POST úspěšně zkopírována do schránky"
+  },
+  {
+   "id": "Webhooks:RoomArchived",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'an archived room', while the sibling events have the form 'Místnost obnovena'.",
+   "was": "Archivovaná místnost",
+   "s": "Místnost archivována"
+  },
+  {
+   "id": "Webhooks:SecretKeyHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The payload became 'užitečné zatížení' (load capacity) and the secret key 'tajemství'.",
+   "was": "Nastavení tajemství webhooku umožňuje ověřit požadavky odeslané na adresu URL užitečného zatížení.",
+   "s": "Nastavení tajného klíče webhooku umožňuje ověřovat požadavky odeslané na adresu URL pro payload."
+  },
+  {
+   "id": "Webhooks:SecretKeyWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Můžete jej obnovit' says that the lost key can be recovered, which contradicts the first sentence; it can only be reset.",
+   "was": "Po uložení tajného klíče jej nelze znovu získat. Pokud jste tento tajný klíč ztratili nebo zapomněli, můžete jej obnovit, ale všechny integrace využívající tento tajný klíč bude nutné aktualizovat.",
+   "s": "Po uložení tajného klíče jej nelze znovu získat. Pokud jste tento tajný klíč ztratili nebo zapomněli, můžete jej resetovat, ale všechny integrace využívající tento tajný klíč bude nutné aktualizovat."
+  },
+  {
+   "id": "Webhooks:SelectDeliveryTime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Dodání' is used of goods; webhooks are 'doručení' elsewhere.",
+   "was": "Zvolte čas dodání",
+   "s": "Vyberte čas doručení"
+  },
+  {
+   "id": "Webhooks:SendEverything",
+   "type": "style",
+   "sev": "minor",
+   "d": "A radio option worded as a request to the user to send everything.",
+   "was": "Pošlete všechno",
+   "s": "Odesílat vše"
+  },
+  {
+   "id": "Webhooks:UserCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'creation of a user', while the sibling has the form 'Uživatel aktualizován'.",
+   "was": "Vytvoření uživatele",
+   "s": "Uživatel vytvořen"
+  },
+  {
+   "id": "Webhooks:UserInvited",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is named 'an invited user', while the sibling has the form 'Uživatel aktualizován'.",
+   "was": "Pozvaný uživatel",
+   "s": "Uživatel pozván"
+  },
+  {
+   "id": "Webhooks:WebhookDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The toast names 'a switched-off webhook', while its pair is 'Webhook povolen'.",
+   "was": "Webhook vypnutý",
+   "s": "Webhook zakázán"
+  },
+  {
+   "id": "Webhooks:WebhookEditedSuccessfully",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun phrase 'successful editing' instead of a message that something was done.",
+   "was": "Úspěšná úprava konfigurace webhooku",
+   "s": "Konfigurace webhooku byla úspěšně upravena"
+  },
+  {
+   "id": "Webhooks:WebhookRedilivered",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast names 'repeated delivery' instead of reporting that the webhook was delivered again.",
+   "was": "Opětovné doručení webhooku",
+   "s": "Webhook byl znovu doručen"
+  },
+  {
+   "id": "Wizard:License",
+   "type": "style",
+   "sev": "minor",
+   "d": "The label of a consent checkbox is worded as an order to the user.",
+   "was": "Přijměte podmínky ",
+   "s": "Přijímám podmínky "
+  },
+  {
+   "id": "Wizard:LicenseLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The link continues 'podmínky ...' and needs the genitive.",
+   "was": "Licenční ujednání",
+   "s": "licenčního ujednání"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'First' was attached to the page ('on the first page of profile editing'), and 'Nemůže najít' has no subject.",
+   "was": "Nemůže najít přidružený účet třetí strany. Nejdříve musíte na první straně úpravy profilu připojit účet sociální sítě.",
+   "s": "Přidružený účet třetí strany nelze najít. Nejprve musíte na stránce úpravy profilu připojit svůj účet sociální sítě."
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'jednotné přihlášení' elsewhere, here it is left in English.",
+   "was": "Funkce Single Sign-on je zakázána",
+   "s": "Jednotné přihlášení je zakázáno"
+  },
+  {
+   "id": "login/Errors:SsoSettingsNotValidToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same token is 'autentizační' in the two neighbouring messages.",
+   "was": "Neplatný ověřovací token",
+   "s": "Neplatný autentizační token"
+  }
+ ]
+}

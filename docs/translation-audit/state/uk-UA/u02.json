@@ -1,0 +1,568 @@
+{
+ "lang": "uk-UA",
+ "unit": "u02",
+ "at": "2026-12-24T14:21:29.245Z",
+ "hashes": "0d58f125320cf21b6a727cbe8d00117e590570d17f3b3b38a21155d86f10e73a5f34a91b7f127adf7f0672d09ce6dbde69f88521d7a7e06782aaf6e1d04bf9473bb73c7cf2076530edb2fd46e0bd9371bfed65eba0eb069278aa0f513d908df10e7d7bb113235ffaf371cb191ffb4327f5619082dc07eff7a470be2eff3f0be0dfa43df634ed0d68b08353c518acf1b82fbbe7a2d5472e5cbeabd9c2a4c1d853bc6ff14fe2445e999f533035632a400c73dfd5f9257d7bd64f35022534679dc5005c11c3e1b4de8e840697b4d93c4a527718f395d0b6ad2d4ac7c2399df730a79e9b3d94d1f23d6adabc37e83037da5767257981a3e7231e58a39d13b22e7d67d77c23fae867eef9e4857da39a9c946a8d67ec84ec84e4196e23d3602db1d1219844599815424722a4c4a98696cf058e480866ac34c38f3060cce072b14400d13b17639d149f768d3c99476bd716b9d507acbd010dfee982f0a8874bde01e57519d40d7662a57092e1216f3d4fdd15d01d4b866176f9516ef9521f7fffecae489c7510f8e70d16d36ecc4d63e331dae30af40562e36f5cd03d6fd27dcff74d3336e433af3fc94e0526b6c2fbee5297cb04c36679d0cac9892aca5bcd7e77d9e5a333ececbd20cb3144682bc53ee438da221a0bd4f3e493e860f960f9bfa56c39a1a9e549625bc619d8c5f82114fef1a39e5d925060c63544279fd16e6a0467253575a085737ed10b665ef0935af7a39a3f9ea707d546c6552258ee33ee03d213c37512eb5fdd04a3d50c66f8efbaf8b313d17716c9ab4ddffa7eeee4ac7c5052a17324df023dba144dc14ac64ddfc6f65dc0218f8f326515bea24d647e19f125b9ecbb7063981f57c1bfc16049b4eb2725999834e79ec4ae6b7f51be30c485fb9bb81d370440a00194be76d02ac8664cf08652b30bff6e0115f3498ba69c1b76794cff2084df2ce60b67e82082c3017202d3ab77fcf0c6b5dee4bde72df549d4bd68a4ace876163f741e07b242014969c40dbe59d8cb3e74923cbf9379efe034f31e53d86a86b4e2ae0fb2277c1af9f2774f41230fe4ea7c4db13070f641f79b2389fa2f414232788e79b9d2c9c694431ca0dda3b748532bc04f09bf377610d9073e469455876bd0e603ea36a6e417cb9187b45dd249d2ac3d32874a4ea67ccb6f53ea77aa479f9cc8cd754d77f2e5ff975b86a2ddaa271edee7cefb30ab6c48490c935a2d5cd3975a39087675df94132072c829c2091d0eb86ed869239a1b7a6796789a34afa3e3321e342415cf7185394d8316295a7a5f7f334ce4c4633ed325330a52c6fff7474d883ac417376543e2d4a297db912c83c94ac6bf2edfd872673d9cf5aab8d9b5c42465ce255b23c931fa28c7e14d022efad9dbf6b7a31eb36efea16fff63b58b74118ce8df176d01d2de193b3fd36378be3aee1dc68100b011edcb36cdd933fbf544c2c0431d3a7404103b57eac13f1af9e404e7d06d36f05baf193ef4600b2fe3cb1604aef125905e5bc177dcb1a99e91063bda1a5513e15499db03a27f2c86690d834211cf60f22eaf99a4c91faf20a0b32b024cd5c825050f998757eebfdff1e0cbb736b88f3f9cab7153c0235a79bcf4fcd2cbf49a9ea90d52a55ab9e61aa6ae7c0e808bec00fa837ddbc1b71debcada2b4821c1f154ce9b1932ab7ac002e0a104762545d71d6d891d7b6d342bb4e1eae92bbb90695cd25fec68e71563a210fc7921f16287e9091dea7132256760fe0c2cd97fa8715daa5896e4db158005a14fd50503bf661df1118ecc4a6aacef7669acf8ab1e59d213bccdd7f0159e9d45c514cd6afc493ae9e083d4d897c26d31352ea68d3bf8e9ba1dd753fb233cc22a16ab90b98c4c1a9856e7c7785ccdbbe3f5b8ce1839e93078661b37679715242101f282223993396d2e3b2c15de05a1fbaa77b92ea088d6477d9d9c91f609295d44546d5b705c0179ee94e9d45bd5d137536d590759fd78df3fcc0058b9471336e65444b09245b8bc8fd93e0171d347a10532f3762deb2bc44fc617b5aeeb5e8c623e2b788fb4ad8a6b1abe2c875883d28b3c6e8eecdda0eaaa51530e9ccecad624f165179f906761ffbf7c4822091c361fe60df5287ac96e8392997c5253042ea387e2ca43e434c3022da08f2b8d9444abd76cb0122731d4830914365b340b94907486ab335d9c4822d03b9374c6f10cd828f76c6ec9544692c9513c0ece9bc95345a59f525363a9c8e4766dfe48b0a2d7bd15d805de3bc6e51987a926bb8b13a069899a09e251fbaba59b39831511dbd8afc3dddbe59ad02f4642bf6dea3131896a13ec0a8e28bd684241cfd542739003d8024f0dd80287b2d80252d4d1d2b39e8574bbb97fd7d894cefff0faeba5086ddc89626ed81457ba985ef2869897ebc4c21c39aee669f823cc5b37bc4c9745af8d97eeb569f787298ce1d35b550e6356a359da9aa1b4f39c016d38664ec02c310593555ccb87930d24b139d7f49c84b5aec198ea0079031123f6b7fc8fa30dfa5d4d15f82fc375cdae68ca4a32ba94334a013dc860950bc275040cdb832e78a32360ddaf53ed3071686d959bdc1308631a6e28e53ddb4e4c7b755cd1fe5787716b4726fa4eb9a401ee2161339a4c2f7b6634138c1b4cb395598ef57ce1dab044c1d8e381bcd182ff7211f20a63a74e67deb9d9230b5003fb61fea11d0f38ac30bbd6b7540321fedf639679736bf48bd14b382b956da3cb7fede6dd2dea0268aef8a30ead838a3f3be091533d08ce5daeae92ae7c824dce12e0e52e3aa79947a4c952d3ce",
+ "findings": [
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The infinitive \"поповнити\" does not work as a call to action inside a status sentence; the imperative is needed.",
+   "was": "Резервні копії недоступні — поповнити гаманець",
+   "s": "Резервні копії недоступні — поповніть гаманець"
+  },
+  {
+   "id": "Common:BilledByProvider",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"paid via the provider\", while the row shows the amount the provider itself charged.",
+   "was": "Оплачено через {{provider}}",
+   "s": "Рахунок від {{provider}}"
+  },
+  {
+   "id": "Common:BilledByProviderGeneric",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"paid via the provider\", while the row shows the amount the provider itself charged.",
+   "was": "Оплачено через постачальника",
+   "s": "Рахунок від постачальника"
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown when the service is disabled but says it is enabled, and the page name is left in English although it is \"Послуги\" in the interface.",
+   "was": "Вбудований сервіс AI, увімкнено на сторінці <1>Services</1>",
+   "s": "Вбудований сервіс AI (можна увімкнути на сторінці <1>Послуги</1>)"
+  },
+  {
+   "id": "Common:ByErasure",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Стирання\" is a literal calque; the interface calls removing files \"видалення\".",
+   "was": "Стирання",
+   "s": "Видалення"
+  },
+  {
+   "id": "Common:ByMonth",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The tab groups spending by months; the singular \"за місяцем\" is unnatural and does not match the sibling tab \"За сервісами\".",
+   "was": "За місяцем",
+   "s": "За місяцями"
+  },
+  {
+   "id": "Common:CachedInputCurrency",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring price columns call input \"Ввід\", here it is \"введення\".",
+   "was": "Кешоване введення ({{currency}}/1M)",
+   "s": "Кешований ввід ({{currency}}/1M)"
+  },
+  {
+   "id": "Common:CancellationScheduled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Зміна заплановано\" breaks agreement; sibling strings say \"Заплановано зміну\".",
+   "was": "Зміна заплановано: Скасування підписки, {{fromSize}} → {{toSize}}",
+   "s": "Заплановано зміну: скасування підписки, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:ChangeShedule",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "It is a status \"a change is scheduled\", but the translation reads as an action \"change what is scheduled\".",
+   "was": "Змінити заплановане",
+   "s": "Заплановано зміну"
+  },
+  {
+   "id": "Common:ChooseAIAgentDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"З яким ... поспілкуватися з AI\" doubles the preposition phrase and makes the sentence incoherent.",
+   "was": "Виберіть агента, з яким ви хочете поспілкуватися з AI щодо вибраного файлу. Ви можете вибрати існуючого агента.",
+   "s": "Виберіть агента, у якому ви хочете обговорити вибраний файл з AI. Ви можете вибрати наявного агента."
+  },
+  {
+   "id": "Common:ChooseAnother",
+   "type": "style",
+   "sev": "minor",
+   "d": "Button label needs the infinitive like other buttons, and it refers to an image (neuter), not a masculine noun.",
+   "was": "Виберіть інший",
+   "s": "Вибрати інше"
+  },
+  {
+   "id": "Common:ChooseFromList",
+   "type": "style",
+   "sev": "minor",
+   "d": "Button label needs the infinitive like other buttons.",
+   "was": "Виберіть зі списку",
+   "s": "Вибрати зі списку"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to select a language instead of a country.",
+   "was": "Виберіть мову, щоб переглянути доступні шаблони форм.",
+   "s": "Виберіть країну, щоб переглянути доступні шаблони форм"
+  },
+  {
+   "id": "Common:Content",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Зміст\" means a table of contents or meaning; what a room, agent or file contains is \"вміст\", as in other strings.",
+   "was": "Зміст",
+   "s": "Вміст"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallConfirmIntro",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Найближчим часом\" means \"in the near future\" instead of \"in a moment\", and \"однакове запитання\" is not idiomatic for \"the same question\".",
+   "was": "Поставте однакове запитання кільком експертам AI і дозвольте арбітру зважити їхні відповіді — а потім отримайте єдиний добре обґрунтований вердикт. Ми налаштуємо все найближчим часом.",
+   "s": "Поставте одне й те саме запитання кільком експертам AI і дозвольте арбітру зважити їхні відповіді — а потім отримайте єдиний добре обґрунтований вердикт. Ми налаштуємо все за мить."
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says \"Invite your team\", while the text now says it is ready for the whole team and no invites are needed.",
+   "was": "Запросіть свою команду",
+   "s": "Готово для всієї команди"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Only \"don't close this window\" is translated; the condition and the warning about starting over are lost.",
+   "was": "Не закривайте це вікно",
+   "s": "Не закривайте це вікно до завершення налаштування — якщо ви скасуєте його, доведеться почати спочатку."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Progress step \"Adding your first form\" is still translated as the command \"Create a blank form\".",
+   "was": "Створити порожню форму",
+   "s": "Додавання вашої першої форми"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Progress step \"Setting things up\" is still translated as the command \"Create a room\".",
+   "was": "Створити кімнату",
+   "s": "Виконується налаштування"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Progress step \"Inviting your team\" is still translated as the command \"Invite everyone\".",
+   "was": "Запросити всіх",
+   "s": "Запрошення вашої команди"
+  },
+  {
+   "id": "Common:DecryptionPortalTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Tautology \"процес ... в процесі\", an extra period in a title, and a structure different from the paired encryption title.",
+   "was": "Процес дешифрування в процесі виконання.",
+   "s": "Виконується процес розшифрування"
+  },
+  {
+   "id": "Common:DeleteAIAgents",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The impersonal \"буде видалено\" needs the accusative, which for animate \"агенти\" is \"агентів\".",
+   "was": "Вибрані <1>агенти ({{count}})</1> буде безповоротно видалено. Усі дані та доступ користувачів буде втрачено.",
+   "s": "Вибраних <1>агентів ({{count}})</1> буде безповоротно видалено. Усі дані та доступ користувачів буде втрачено."
+  },
+  {
+   "id": "Common:DeleteItemsForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Ці 5 елементи\" is wrong for every number except 2-4; the number must stand apart from the noun.",
+   "was": "Ці {{itemCount}} елементи будуть безповоротно видалені. Ви впевнені?",
+   "s": "Ці елементи ({{itemCount}}) буде безповоротно видалено. Ви впевнені?"
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Видалення ... видалить\" is a clumsy tautology; the sibling DeleteNamedTagConfirmation is phrased naturally.",
+   "was": "Видалення цього тегу видалить його з усіх кімнат, де він використовується.",
+   "s": "Цей тег буде видалено з усіх кімнат, де він використовується."
+  },
+  {
+   "id": "Common:DisableDownload",
+   "type": "style",
+   "sev": "minor",
+   "d": "Setting label uses the imperative \"Обмежте\" addressed to the user, while other options use the infinitive.",
+   "was": "Обмежте копіювання вмісту файлу, а також завантаження та друк файлу",
+   "s": "Обмежити копіювання вмісту файлу, а також завантаження та друк файлу"
+  },
+  {
+   "id": "Common:DocsConnectTrialDaysLeft",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Безкоштовних днів\" does not agree with numbers such as 1, 2 or 21; FreeDaysLeft puts the number at the end.",
+   "was": "Залишилося {{count}} безкоштовних днів",
+   "s": "Залишилося безкоштовних днів: {{count}}"
+  },
+  {
+   "id": "Common:DocsConnectUsersAmount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Користувачів\" after the number is wrong for 1, 2-4, 21 and so on.",
+   "was": "{{count}} користувачів",
+   "s": "Користувачів: {{count}}"
+  },
+  {
+   "id": "Common:DomainIpAddress",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"В якості\" is a calque from Russian that is not used in this sense in Ukrainian.",
+   "was": "Домени в якості IP-адрес не підтримуються",
+   "s": "Домени у вигляді IP-адрес не підтримуються"
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Зміна розкладу\" means \"a change of the schedule\" instead of \"a change is scheduled\".",
+   "was": "Зміна розкладу: Коригування сховища, {{fromSize}} → {{toSize}}",
+   "s": "Заплановано зміну: коригування сховища, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:DownloadAndOpenReport",
+   "type": "style",
+   "sev": "minor",
+   "d": "Button label is written as a sentence in the imperative with a period; buttons use the infinitive.",
+   "was": "Завантажте та відкрийте звіт.",
+   "s": "Завантажити та відкрити звіт"
+  },
+  {
+   "id": "Common:DownloadApps",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for an application is \"застосунок\", not \"програма\".",
+   "was": "Завантажити програми",
+   "s": "Завантажити застосунки"
+  },
+  {
+   "id": "Common:DropzoneTitleSecondary",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This variant is for a single file, but the translation says \"files\".",
+   "was": "або перетягніть файли сюди",
+   "s": "або перетягніть файл сюди"
+  },
+  {
+   "id": "Common:DueToday",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"urgent today\" instead of labelling the amount to be paid today.",
+   "was": "Терміново сьогодні",
+   "s": "До сплати сьогодні"
+  },
+  {
+   "id": "Common:EditExternalUserCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive plural after the number is wrong for 1, 2-4, 21 and so on.",
+   "was": "{{externalCount}} зовнішніх користувачів",
+   "s": "Зовнішніх користувачів: {{externalCount}}"
+  },
+  {
+   "id": "Common:EditUserCount",
+   "type": "grammar",
+   "sev": "critical",
+   "d": "Word order is broken: it reads \"5 of the workspace of users\".",
+   "was": "{{count}} робочого простору користувачів",
+   "s": "Користувачів робочого простору: {{count}}"
+  },
+  {
+   "id": "Common:EditUserLimit",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive plural after the number is wrong for 1, 2-4, 21 and so on.",
+   "was": "<1>Ваш ліміт:</1> {{limit}} користувачів",
+   "s": "<1>Ваш ліміт користувачів:</1> {{limit}}"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledStandaloneAdminDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra comma after the adverbial phrase \"Після додавання\".",
+   "was": "Підключіть власну службу AI, щоб розблокувати розширені функції у робочому просторі. Після додавання, вона буде доступна всім користувачам у {{aiChats}}.",
+   "s": "Підключіть власну службу AI, щоб розблокувати розширені функції у робочому просторі. Після додавання вона буде доступна всім користувачам у {{aiChats}}."
+  },
+  {
+   "id": "Common:EmptyEmail",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Not a single address was analysed\" is a literal rendering of \"parsed\" and does not tell the user that no address was recognised.",
+   "was": "Не проаналізовано жодної адреси електронної пошти",
+   "s": "Не розпізнано жодної адреси електронної пошти"
+  },
+  {
+   "id": "Common:EmptyKnowledgeTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The negated impersonal form needs the genitive singular; \"жодні файли не завантажено\" is ungrammatical.",
+   "was": "Ще жодні файли не завантажено.",
+   "s": "Ще не завантажено жодного файлу"
+  },
+  {
+   "id": "Common:EnabledApps",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for an app is \"застосунок\", not \"програма\".",
+   "was": "Увімкнені програми",
+   "s": "Увімкнені застосунки"
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerKeyMismatch",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Singular \"they\" is copied as the plural \"їхній\" although one user is named.",
+   "was": "Неможливо передати право власності користувачу {{user}}: їхній ключ шифрування змінився і не був підтверджений як довірений. Повторно перевірте ключ і спробуйте знову.",
+   "s": "Неможливо передати право власності користувачу {{user}}: його ключ шифрування змінився і не був підтверджений як довірений. Повторно перевірте ключ і спробуйте знову."
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerNoKeys",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Singular \"they\" is copied as the plural \"у них\", \"їх\" although one user is named.",
+   "was": "Неможливо передати право власності користувачу {{user}}: у них ще не налаштовані ключі шифрування. Попросіть їх згенерувати ключі в профілі, а потім спробуйте знову.",
+   "s": "Неможливо передати право власності користувачу {{user}}: у нього ще не налаштовані ключі шифрування. Попросіть його згенерувати ключі в профілі, а потім спробуйте знову."
+  },
+  {
+   "id": "Common:EncryptedReencryptPartialFailure",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Зашифрований(-их) файл(-ів)\" is unreadable and does not agree with \"доступними\".",
+   "was": "{{count}} зашифрований(-их) файл(-ів) не вдалося зробити доступними новим учасникам. Спробуйте пізніше.",
+   "s": "Не вдалося зробити зашифровані файли ({{count}}) доступними новим учасникам. Спробуйте пізніше."
+  },
+  {
+   "id": "Common:EnterName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field is for the name of a room, agent or group, which is \"назва\"; \"ім'я\" is a person's name.",
+   "was": "Введіть ім'я",
+   "s": "Введіть назву"
+  },
+  {
+   "id": "Common:FileFormatNotAllowed",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The format is not allowed by the settings, not unsupported.",
+   "was": "Цей файл не може бути завантажений, оскільки його формат не підтримується.",
+   "s": "Цей файл не можна завантажити, оскільки його формат не дозволено."
+  },
+  {
+   "id": "Common:FileLinkExpired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Посилання закінчило термін дії\" is ungrammatical, and \"який\" refers to the file instead of the link.",
+   "was": "Посилання на файл, який ви намагаєтеся відкрити, не існує або закінчило термін дії.",
+   "s": "Посилання на файл, яке ви намагаєтеся відкрити, не існує або термін його дії закінчився."
+  },
+  {
+   "id": "Common:FileMovedTo",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The entry is about one file, but the translation says \"files\".",
+   "was": "Файли переміщено до «{{folderTitle}}»",
+   "s": "Файл переміщено до «{{folderTitle}}»"
+  },
+  {
+   "id": "Common:FileVersionRemoved",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The history entry reads \"a deleted version of the file\" instead of reporting the event like the other entries.",
+   "was": "Видалена версія файлу: V.{{version}}.",
+   "s": "Версію файлу видалено: V.{{version}}."
+  },
+  {
+   "id": "Common:FilesRejectedDueToFormat",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"{{count}} файли були\" is wrong for every number except 2-4.",
+   "was": "{{count}} файли були відхилені через непідтримуваний формат.",
+   "s": "Файлів відхилено через непідтримуваний формат: {{count}}."
+  },
+  {
+   "id": "Common:FilesRemovedNotify",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same history event is \"видалено\" in FileDeletedCount and elsewhere.",
+   "was": "Файли вилучено.",
+   "s": "Файли видалено."
+  },
+  {
+   "id": "Common:FilledOutForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry describes an action of the user, but the translation is a noun phrase \"a filled-out form\".",
+   "was": "Заповнена форма.",
+   "s": "Заповнено форму."
+  },
+  {
+   "id": "Common:FillingFormRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The type is \"заповнення форм\" (plural) in all other strings.",
+   "was": "Заповнення форми",
+   "s": "Заповнення форм"
+  },
+  {
+   "id": "Common:FolderLinkExpired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Посилання закінчило термін дії\" is ungrammatical; the validity period is what ends.",
+   "was": "Посилання на папку, яке ви намагаєтеся відкрити, не існує або закінчило термін дії.",
+   "s": "Посилання на папку, яке ви намагаєтеся відкрити, не існує або термін його дії закінчився."
+  },
+  {
+   "id": "Common:FoldersRemovedNotify",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same history event is \"видалено\" in FolderDeletedCount and elsewhere.",
+   "was": "Папки вилучено.",
+   "s": "Папки видалено."
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"На 1 днів\", \"на 2 днів\" is wrong; the English deliberately puts the number at the end.",
+   "was": "на {{count}} днів",
+   "s": "на кількість днів: {{count}}"
+  },
+  {
+   "id": "Common:FormCompletelyFilled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry describes an action, but the translation is a noun phrase \"a completely filled-out form\".",
+   "was": "Повністю заповнена форма.",
+   "s": "Форму повністю заповнено."
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Переглядати\" cannot govern the instrumental \"поданням\", and \"подання\" reads as the act of submitting rather than the submitted forms.",
+   "was": "Користувачі, які можуть переглядати та керувати поданням форм.",
+   "s": "Користувачі, які можуть переглядати подані форми та керувати ними."
+  },
+  {
+   "id": "Common:FormPartiallyFilled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry describes an action, but the translation is a noun phrase \"a filled-out part of the form\".",
+   "was": "Заповнена частина форми.",
+   "s": "Заповнено частину форми."
+  },
+  {
+   "id": "Common:FormTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section lists templates of forms; other strings say \"шаблони форм\".",
+   "was": "Шаблони форми",
+   "s": "Шаблони форм"
+  },
+  {
+   "id": "Common:FullAccessDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Reviewing\" is the editor permission \"рецензування\"; \"перегляд\" means viewing.",
+   "was": "Операції з файлами та папками: спільний доступ, створення, завантаження, редагування, перегляд, переміщення та видалення.",
+   "s": "Операції з файлами та папками: спільний доступ, створення, завантаження, редагування, рецензування, переміщення та видалення."
+  },
+  {
+   "id": "Common:FullAccessDescriptionDocument",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Reviewing\" is the editor permission \"рецензування\"; \"перегляд\" means viewing.",
+   "was": "Спільний доступ, редагування, перегляд, коментування та перейменування.",
+   "s": "Спільний доступ, редагування, рецензування, коментування та перейменування."
+  },
+  {
+   "id": "Common:GoToStripe",
+   "type": "style",
+   "sev": "minor",
+   "d": "Button label needs the infinitive like the sibling \"Перейти до ...\" buttons.",
+   "was": "Перейдіть до Stripe",
+   "s": "Перейти до Stripe"
+  },
+  {
+   "id": "Common:GuestApprovalNote",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra comma after the adverbial phrase \"Після схвалення\".",
+   "was": "Після схвалення, спільного гостя буде додано до вашого списку гостей у {{sectionName}}.",
+   "s": "Спільного гостя після схвалення буде додано до вашого списку гостей у {{sectionName}}."
+  },
+  {
+   "id": "Common:HistoryStopDate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The bare name after \"зупинено\" stays in the nominative, so it is unclear who stopped the filling.",
+   "was": "Заповнення зупинено <1>{{userName}}</1>",
+   "s": "Заповнення зупинено користувачем <1>{{userName}}</1>"
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural \"Надіслали\" is used for one user, and recipient is \"одержувач\" elsewhere.",
+   "was": "Надіслали свою частину. Форма була надіслана наступному отримувачу.",
+   "s": "Надіслано свою частину. Форму надіслано наступному одержувачу."
+  },
+  {
+   "id": "Common:IncorrectFirstName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Ім'я користувача\" means a username, while the field is the first name; \"невірне\" is also a Russianism here.",
+   "was": "Невірне ім'я користувача",
+   "s": "Неправильне ім'я"
+  },
+  {
+   "id": "Common:IncorrectLastName",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Невірне\" in the sense of incorrect is a Russianism; sibling errors say \"неправильний\".",
+   "was": "Невірне прізвище",
+   "s": "Неправильне прізвище"
+  },
+  {
+   "id": "Common:IndividualRightsShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same tooltip for rooms says \"Індивідуальні права\"; \"особисті\" means personal.",
+   "was": "Особисті права",
+   "s": "Індивідуальні права"
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The interface calls it \"робочий простір\", not \"портал\".",
+   "was": "Недостатньо кредитів. Поповніть на {{amount}} сьогодні, щоб уникнути блокування порталу після {{date}}.",
+   "s": "Недостатньо кредитів. Поповніть на {{amount}} сьогодні, щоб уникнути блокування робочого простору після {{date}}."
+  },
+  {
+   "id": "Common:IntegrationConfigureOwnStep",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Співавторство\" is joint authorship; the editor feature is \"спільне редагування\".",
+   "was": "Налаштуйте URL Document Server, URL файлу, URL зворотного виклику та конфігурацію, підписану JWT, щоб увімкнути безпечне редагування та співавторство.",
+   "s": "Налаштуйте URL Document Server, URL файлу, URL зворотного виклику та конфігурацію, підписану JWT, щоб увімкнути безпечне та спільне редагування."
+  }
+ ]
+}

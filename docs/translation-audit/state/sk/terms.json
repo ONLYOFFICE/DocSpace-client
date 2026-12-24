@@ -1,0 +1,1998 @@
+{
+ "lang": "sk",
+ "unit": "terms",
+ "at": "2026-12-24T15:29:46.973Z",
+ "terms": {
+  "room": "miestnosť",
+  "folder": "priečinok",
+  "file": "súbor",
+  "form": "formulár",
+  "form space": "priestor pre formuláre",
+  "form filling space": "priestor na vypĺňanie formulárov",
+  "template": "šablóna",
+  "workspace": "pracovný priestor",
+  "member": "člen",
+  "guest": "hosť",
+  "user": "používateľ",
+  "group": "skupina",
+  "owner": "vlastník",
+  "room manager": "manažér miestnosti",
+  "agent manager": "manažér agenta",
+  "form manager": "manažér formulárov",
+  "room admin": "administrátor miestnosti",
+  "full admin": "supersprávca",
+  "editor (app)": "editor",
+  "viewer (app)": "prehliadač",
+  "viewer (role)": "čitateľ",
+  "reviewer": "recenzent",
+  "commenter": "komentátor",
+  "form filler": "vyplňovateľ formulára",
+  "content creator": "tvorca obsahu",
+  "recipient": "príjemca",
+  "quota": "kvóta",
+  "storage": "úložisko",
+  "backup": "záloha",
+  "restore": "obnoviť",
+  "plugin": "plugin",
+  "add-on": "doplnok",
+  "subscription": "predplatné",
+  "tariff plan": "tarifný plán",
+  "payer": "platiteľ",
+  "payment method": "platobná metóda",
+  "wallet": "peňaženka",
+  "top up (verb)": "doplniť",
+  "auto top-up": "automatické dobíjanie",
+  "credit": "kredit",
+  "invoice": "faktúra",
+  "billing": "fakturácia",
+  "link": "odkaz",
+  "share": "zdieľať",
+  "access rights": "prístupové práva",
+  "archive": "archív",
+  "trash": "kôš",
+  "tag": "tag",
+  "webhook": "webhook",
+  "API key": "kľúč API",
+  "third-party": "tretej strany",
+  "domain name": "názov domény",
+  "sign in": "prihlásiť sa",
+  "two-factor authentication": "dvojfaktorové overenie",
+  "single sign-on": "jednotné prihlásenie",
+  "encryption key": "šifrovací kľúč",
+  "passphrase": "prístupová fráza",
+  "recovery phrase": "obnovovacia fráza",
+  "watermark": "vodoznak",
+  "knowledge base": "znalostná báza",
+  "skill": "zručnosť",
+  "AI agent": "AI agent",
+  "AI agents & tools": "AI agenti a nástroje",
+  "AI provider": "poskytovateľ AI",
+  "submission": "odoslanie / odoslaný formulár",
+  "notification": "upozornenie",
+  "session": "relácia",
+  "delete": "odstrániť",
+  "developer tools": "nástroje pre vývojárov"
+ },
+ "findings": [
+  {
+   "id": "Common:EnableNotifications",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Disable notifications', the opposite of the action.",
+   "was": "Vypnúť upozornenia",
+   "s": "Zapnúť upozornenia"
+  },
+  {
+   "id": "Common:UsersCannotBeAdded",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The negation is lost: the text says disabled contacts can be added.",
+   "was": "Zakázaní kontakty je možné pridať do miestnosti.",
+   "s": "Deaktivované kontakty nie je možné pridať do miestnosti"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the account was deleted, while it was only disabled.",
+   "was": "Váš účet bol úspešne odstránený.",
+   "s": "Váš účet je deaktivovaný"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Speaks of deleting the profile, while the account is only disabled.",
+   "was": "Odošlite pokyny na odstránenie profilu na e-mail",
+   "s": "Odoslať pokyny na deaktiváciu účtu na e-mailovú adresu"
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Unreadable nonsense words, and the wallet is called 'portfolio'.",
+   "was": "Nasazdie fašímatické zálohy — doplniť portfélio",
+   "s": "Zálohy nie sú dostupné — doplňte peňaženku"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The wallet is rendered with the invented word 'penică' and the sentence is broken.",
+   "was": "Vaše penică má nedostatočné fondy. Prosím, doplnte fondy v penici.",
+   "s": "Vo vašej peňaženke nie je dostatok prostriedkov. Doplňte si peňaženku."
+  },
+  {
+   "id": "Common:LeaveAgentDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The agent is turned into an agency ('agentúra'); owner is also not the settled term.",
+   "was": "Ako súčasný majiteľ, musíte previesť vlastníctvo inému používateľovi pred odchodom z tejto agentúry.",
+   "s": "Ako súčasný vlastník musíte pred opustením tohto agenta previesť vlastníctvo na iného používateľa."
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'New tariff's limitation' is translated as 'new speed limit'.",
+   "was": "Nový limit rýchlosti je <1>{{storageValue}}</1> úložiska a váš aktuálne využívaný objem úložiska je <1>{{currentStorageValue}}</1>.",
+   "s": "Limit nového tarifného plánu je <1>{{storageValue}}</1> úložiska a aktuálne využívate <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means 'update schedule' instead of upgrading the plan.",
+   "was": "Plán aktualizácie",
+   "s": "Aktualizácia plánu"
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Reads as the action 'cancel the button text' instead of 'text of the Cancel button'.",
+   "was": "Zrušiť text tlačidla",
+   "s": "Text tlačidla Zrušiť"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the action 'choose the button text' instead of 'text of the Select button'.",
+   "was": "Vybrať text Tlačidla",
+   "s": "Text tlačidla Vybrať"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The word 'Amount' is left in English inside braces.",
+   "was": "{Amount} ({{storageUnit}})",
+   "s": "Množstvo ({{storageUnit}})"
+  },
+  {
+   "id": "Common:PortalLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'limit of portals' (number of portals) instead of the limit for the portal.",
+   "was": "Limit portálov",
+   "s": "Limit portálu"
+  },
+  {
+   "id": "Common:AgentOwner",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'agent' is not in the genitive and owner should be 'vlastník'.",
+   "was": "Majiteľ agent",
+   "s": "Vlastník agenta"
+  },
+  {
+   "id": "Common:AIProjectChangeOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in the other change-owner strings.",
+   "was": "Zmeniť majiteľa agenta",
+   "s": "Zmeniť vlastníka agenta"
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Novým majiteľom musí byť supersprávca alebo administrátor miestnosti. Používatelia a hostia nemôžu vlastniť agenta.",
+   "s": "Novým vlastníkom musí byť supersprávca alebo administrátor miestnosti. Používatelia a hostia nemôžu vlastniť agenta."
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerLeaveInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Novým majiteľom musí byť supersprávca alebo administrátor miestnosti. Používatelia a hostia nemôžu vlastniť agenta. Ak agenta tiež opustíte, vaše konverzácie s ním vrátane súborov v nich budú natrvalo odstránené.",
+   "s": "Novým vlastníkom musí byť supersprávca alebo administrátor miestnosti. Používatelia a hostia nemôžu vlastniť agenta. Ak agenta tiež opustíte, vaše konverzácie s ním vrátane súborov v nich budú natrvalo odstránené."
+  },
+  {
+   "id": "Common:EnableThirdPartyIntegration",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Požiadajte prosím majiteľa alebo supersprávcu, aby zapnul príslušnú službu v sekcii Integrácia v nastaveniach pracovného priestoru.",
+   "s": "Požiadajte prosím vlastníka alebo supersprávcu, aby zapnul príslušnú službu v sekcii Integrácia v nastaveniach pracovného priestoru."
+  },
+  {
+   "id": "Common:KnowledgeBaseOwnerSelectorInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Majiteľom znalostnej bázy sa môže stať iba administrátor miestnosti alebo supersprávca",
+   "s": "Vlastníkom znalostnej bázy sa môže stať iba administrátor miestnosti alebo supersprávca"
+  },
+  {
+   "id": "Common:LeaveKnowledgeBaseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One string uses both 'majiteľ' and 'vlastník' for owner, and role is 'rola', not 'úloha' (task).",
+   "was": "Vy ste majiteľom tejto znalostnej bázy. Skôr ako ju opustíte, musíte odovzdať úlohu vlastníka inému používateľovi.",
+   "s": "Ste vlastníkom tejto znalostnej bázy. Skôr ako ju opustíte, musíte odovzdať rolu vlastníka inému používateľovi."
+  },
+  {
+   "id": "Common:LeaveRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One string uses both 'majiteľ' and 'vlastník' for owner, and role is 'rola', not 'úloha' (task).",
+   "was": "Vy ste majiteľom tejto miestnosti. Skôr ako opustíte miestnosť, musíte odovzdať úlohu vlastníka inému používateľovi.",
+   "s": "Ste vlastníkom tejto miestnosti. Skôr ako miestnosť opustíte, musíte odovzdať rolu vlastníka inému používateľovi."
+  },
+  {
+   "id": "Common:LeaveSkillSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One string uses both 'majiteľ' and 'vlastník' for owner, and role is 'rola', not 'úloha' (task).",
+   "was": "Vy ste majiteľom tejto sady zručností. Skôr ako ju opustíte, musíte odovzdať úlohu vlastníka inému používateľovi.",
+   "s": "Ste vlastníkom tejto sady zručností. Skôr ako ju opustíte, musíte odovzdať rolu vlastníka inému používateľovi."
+  },
+  {
+   "id": "Common:Owner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The singular is 'Majiteľ' while the plural and most strings use 'vlastník'.",
+   "was": "Majiteľ",
+   "s": "Vlastník"
+  },
+  {
+   "id": "Common:OwnerCandidatesLoadFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Členov miestnosti sa nepodarilo načítať, takže teraz nemožno vybrať nového majiteľa. Zatvorte panel a skúste to znova.",
+   "s": "Členov miestnosti sa nepodarilo načítať, takže teraz nemožno vybrať nového vlastníka. Zatvorte panel a skúste to znova."
+  },
+  {
+   "id": "Common:PeopleSelectorInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Majiteľom miestnosti sa môže stať iba administrátor miestnosti alebo supersprávca",
+   "s": "Vlastníkom miestnosti sa môže stať iba administrátor miestnosti alebo supersprávca"
+  },
+  {
+   "id": "Common:PortalOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Majiteľ pracovného priestoru",
+   "s": "Vlastník pracovného priestoru"
+  },
+  {
+   "id": "Common:RoomOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The change-owner strings call the same person 'vlastník miestnosti'.",
+   "was": "Majiteľ miestnosti",
+   "s": "Vlastník miestnosti"
+  },
+  {
+   "id": "Common:SkillSetOwnerSelectorInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Majiteľom sady zručností sa môže stať iba administrátor miestnosti alebo supersprávca",
+   "s": "Vlastníkom sady zručností sa môže stať iba administrátor miestnosti alebo supersprávca"
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Nemohli sme nájsť kontakt zodpovedajúci e-mailu Stripe. Odporúčame obrátiť sa na majiteľa pracovného priestoru a zvoliť nového platiteľa.",
+   "s": "Nemohli sme nájsť kontakt zodpovedajúci e-mailu Stripe. Odporúčame obrátiť sa na vlastníka pracovného priestoru a zvoliť nového platiteľa."
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Nemohli sme nájsť kontakt zodpovedajúci e-mailu Stripe. Fakturácia a doplnky budú fungovať ďalej, ale odporúčame obrátiť sa na majiteľa pracovného priestoru a priradiť nového platiteľa.",
+   "s": "Nemohli sme nájsť kontakt zodpovedajúci e-mailu Stripe. Fakturácia a doplnky budú fungovať ďalej, ale odporúčame obrátiť sa na vlastníka pracovného priestoru a priradiť nového platiteľa."
+  },
+  {
+   "id": "ChangePortalOwner:ChangeInstruction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Ak chcete zmeniť majiteľa, vyberte prosím nižšie meno nového majiteľa.",
+   "s": "Ak chcete zmeniť vlastníka, vyberte prosím nižšie meno nového vlastníka."
+  },
+  {
+   "id": "ChangePortalOwner:ChangeOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Common:OwnerChange has 'Zmeniť vlastníka' for the same action.",
+   "was": "Zmeniť majiteľa",
+   "s": "Zmeniť vlastníka"
+  },
+  {
+   "id": "ChangePortalOwner:NewPortalOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Nový majiteľ pracovného priestoru",
+   "s": "Nový vlastník pracovného priestoru"
+  },
+  {
+   "id": "ChangePortalOwner:PortalOwnerCan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Majiteľ pracovného priestoru môže:",
+   "s": "Vlastník pracovného priestoru môže:"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageRoomAdminNoStorageAlert",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Ak chcete pripojiť úložisko tretej strany, musíte pridať príslušnú službu v sekcii Integrácia v nastaveniach pracovného priestoru. Obráťte sa na majiteľa alebo supersprávcu, aby integráciu zapnul.",
+   "s": "Ak chcete pripojiť úložisko tretej strany, musíte pridať príslušnú službu v sekcii Integrácia v nastaveniach pracovného priestoru. Obráťte sa na vlastníka alebo supersprávcu, aby integráciu zapnul."
+  },
+  {
+   "id": "Settings:CommonFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Pre súbory v sekcii Spoločné súbory bude vytvorená samostatná miestnosť (miestnosť Spoločné súbory). Prístup do tejto miestnosti budú mať iba supersprávcovia. Majiteľom miestnosti bude štandardne používateľ, ktorý import spustil: {{user}} (Vy).",
+   "s": "Pre súbory v sekcii Spoločné súbory bude vytvorená samostatná miestnosť (miestnosť Spoločné súbory). Prístup do tejto miestnosti budú mať iba supersprávcovia. Vlastníkom miestnosti bude predvolene používateľ, ktorý import spustil: {{user}} (Vy)."
+  },
+  {
+   "id": "Confirm:ConfirmOwnerPortalSuccessMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Majiteľ bol úspešne zmenený. Za 10 sekúnd budete presmerovaní.",
+   "s": "Vlastník bol úspešne zmenený. Za 10 sekúnd budete presmerovaní."
+  },
+  {
+   "id": "Confirm:ConfirmOwnerPortalTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Potvrďte prosím, že chcete zmeniť majiteľa na {{newOwner}}.",
+   "s": "Potvrďte prosím, že chcete zmeniť vlastníka na {{newOwner}}."
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Váš účet {{organizationName}} {{productName}} bol úspešne deaktivovaný. Majiteľ alebo supersprávca môže váš deaktivovaný účet trvalo odstrániť.",
+   "s": "Váš účet {{organizationName}} {{productName}} bol úspešne deaktivovaný. Vlastník alebo supersprávca môže váš deaktivovaný účet natrvalo odstrániť."
+  },
+  {
+   "id": "Management:DeleteRequestSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Žiadosť o odstránenie bola úspešne odoslaná na e-mailovú adresu majiteľa <1>{{email}}</1>",
+   "s": "Žiadosť o odstránenie bola úspešne odoslaná na e-mailovú adresu vlastníka <1>{{email}}</1>"
+  },
+  {
+   "id": "Management:DeleteSetupPortalText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 'vlastník' in most of the interface.",
+   "was": "Chystáte sa trvalo odstrániť pracovný priestor <1>{{domain}}</1> so všetkými údajmi a účtami. Žiadosť o odstránenie <1>{{domain}}</1> bude odoslaná majiteľovi na e-mailovú adresu <1>{{email}}</1>.",
+   "s": "Chystáte sa natrvalo odstrániť pracovný priestor <1>{{domain}}</1> so všetkými údajmi a účtami. Žiadosť o odstránenie <1>{{domain}}</1> bude odoslaná vlastníkovi na e-mailovú adresu <1>{{email}}</1>."
+  },
+  {
+   "id": "Common:EmptyFolder",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'složka' is Czech and the settled term is 'priečinok'.",
+   "was": "Táto složka je prázdna",
+   "s": "Tento priečinok je prázdny"
+  },
+  {
+   "id": "Common:FolderSizeExceedsLimit",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Složka' is Czech and the settled term is 'priečinok'.",
+   "was": "Složka je príliš veľká. Maximálna veľkosť je {{maxSize}}.",
+   "s": "Priečinok je príliš veľký. Maximálna veľkosť je {{maxSize}}."
+  },
+  {
+   "id": "Common:FoldersSizeExceedsLimit",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Složky' is Czech and the settled term is 'priečinok'.",
+   "was": "Složky sú príliš veľké. Maximálna veľkosť je {{maxSize}}.",
+   "s": "Priečinky sú príliš veľké. Maximálna veľkosť je {{maxSize}}."
+  },
+  {
+   "id": "Common:FileMovedTo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "Súbor presunutý do zložky «{{folderTitle}}»",
+   "s": "Súbor presunutý do priečinka «{{folderTitle}}»"
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "Táto zložka je dostupná prostredníctvom zdieľaného odkazu z nadradenej zložky, ale môžete vytvoriť vlastný externý odkaz so špecifickými oprávneniami.",
+   "s": "Tento priečinok je dostupný prostredníctvom zdieľaného odkazu z nadradeného priečinka, ale môžete vytvoriť vlastný externý odkaz so špecifickými oprávneniami."
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, and the title has an extra full stop.",
+   "was": "Zložka dostupná cez odkaz na nadradenú zložku.",
+   "s": "Priečinok dostupný cez odkaz na nadradený priečinok"
+  },
+  {
+   "id": "Common:FoldersTrashMoveCompleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "Zložky presunuté do {{sectionName}}.",
+   "s": "Priečinky presunuté do {{sectionName}}."
+  },
+  {
+   "id": "Common:FoldersTrashMoveCompletedCount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "Zložky presunuté do {{sectionName}} ({{count}}).",
+   "s": "Priečinky presunuté do {{sectionName}} ({{count}})."
+  },
+  {
+   "id": "Common:PasswordProtectedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "Zložka <1>{{folderName}}</1> je chránená heslom. Prosím, zadajte heslo.",
+   "s": "Priečinok <1>{{folderName}}</1> je chránený heslom. Prosím, zadajte heslo"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, and 'password' in 'password-protected' is lost.",
+   "was": "Zložka <1>{{folderName}}</1> sa nachádza v chránenej zložke. Prosím, zadajte heslo pre zložku.",
+   "s": "Priečinok <1>{{folderName}}</1> sa nachádza v priečinku chránenom heslom. Prosím, zadajte heslo k tomuto priečinku"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, and 'password' in 'password-protected' is lost.",
+   "was": "Zložka <1>{{folderName}}</1> sa nachádza v chránenej miestnosti. Prosím, zadajte heslo k miestnosti.",
+   "s": "Priečinok <1>{{folderName}}</1> sa nachádza v miestnosti chránenej heslom. Prosím, zadajte heslo k miestnosti"
+  },
+  {
+   "id": "Common:PreventDownloadFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One string calls folders both 'priečinok' and 'zložka'.",
+   "was": "Zapnite toto nastavenie, aby ste zablokovali sťahovanie súborov a priečinkov z tejto zdieľanej zložky cez odkaz.",
+   "s": "Zapnite toto nastavenie, aby ste zablokovali sťahovanie súborov a priečinkov z tohto priečinka zdieľaného cez odkaz"
+  },
+  {
+   "id": "Common:ShareFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "Zdieľajte túto zložku",
+   "s": "Zdieľať tento priečinok"
+  },
+  {
+   "id": "Common:ShareFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "Poskytnite prístup do zložky a nastavte úrovne oprávnení.",
+   "s": "Poskytnite prístup k priečinku a nastavte úrovne oprávnení."
+  },
+  {
+   "id": "Common:ShareTheFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "zložka",
+   "s": "priečinok"
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesAndFoldersForever",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok', and the text says deletion 'will continue' instead of warning about it.",
+   "was": "Mazanie <strong>súborov ({{filesCount}})</strong> a <strong>zložiek ({{foldersCount}})</strong> bude pokračovať.",
+   "s": "Chystáte sa odstrániť <strong>súbory ({{filesCount}})</strong> a <strong>priečinky ({{foldersCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteFoldersForever",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Folder is 'priečinok', and 'Máte vykonať odstránenie' tells the user to delete instead of warning.",
+   "was": "Máte vykonať odstránenie <strong>zložiek ({{foldersCount}})</strong>.",
+   "s": "Chystáte sa odstrániť <strong>priečinky ({{foldersCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:FolderPermanentlyDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "Zložka bude trvale odstránená z {{trashSection}}.",
+   "s": "Priečinok bude natrvalo odstránený z {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FoldersPermanentlyDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "Zložky budú trvale odstránené z {{trashSection}}.",
+   "s": "Priečinky budú natrvalo odstránené z {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:MoveFilesAndFoldersToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "<1>Súbory ({{filesCount}})</1> a <1>zložky ({{foldersCount}})</1> budú presunuté do Koša, kde ich môžete 30 dní obnoviť. Potom budú natrvalo vymazané.",
+   "s": "<1>Súbory ({{filesCount}})</1> a <1>priečinky ({{foldersCount}})</1> budú presunuté do Koša, kde ich môžete 30 dní obnoviť. Potom budú natrvalo odstránené."
+  },
+  {
+   "id": "DeleteDialog:MoveFoldersToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'zložka'.",
+   "was": "<1>Zložky ({{foldersCount}})</1> budú presunuté do Koša, kde ich môžete 30 dní obnoviť. Potom budú natrvalo vymazané.",
+   "s": "<1>Priečinky ({{foldersCount}})</1> budú presunuté do Koša, kde ich môžete 30 dní obnoviť. Potom budú natrvalo odstránené."
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'zradiť' and 'priečienok' are not Slovak words.",
+   "was": "Môžete miestnosti zradiť do priečienok a ľahko medzi nimi prepínať.",
+   "s": "Miestnosti môžete zoskupovať do priečinkov a ľahko medzi nimi prepínať."
+  },
+  {
+   "id": "GroupingRooms:RoomGrouping",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Skupinovanie' is not a Slovak word; the parallel setting for spaces uses 'Zoskupovanie'.",
+   "was": "Skupinovanie miestností",
+   "s": "Zoskupovanie miestností"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Skupinovanie' is not a Slovak word; the parallel setting for spaces uses 'Zoskupovanie'.",
+   "was": "Skupinovanie miestností je deaktivované",
+   "s": "Zoskupovanie miestností je vypnuté"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Skĺbenie' means joining or combining, not grouping.",
+   "was": "Skĺbenie miestností je zapnuté",
+   "s": "Zoskupovanie miestností je zapnuté"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSize",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'adresár'.",
+   "was": "Maximálna veľkosť adresára",
+   "s": "Maximálna veľkosť priečinka"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Folder is translated as 'category' and size as 'amount'.",
+   "was": "Kategória väčšia ako toto množstvo nebude nahraná.",
+   "s": "Priečinok väčší ako táto veľkosť sa nenahrá."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizePerFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'adresár'.",
+   "was": "Maximálna veľkosť adresára na adresár",
+   "s": "Maximálna veľkosť jedného priečinka"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFoldersSizeDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Složky' is Czech, and upload is 'nahrať', not 'načítať' (load).",
+   "was": "Složky väčšie ako táto veľkosť sa nenačítajú.",
+   "s": "Priečinky väčšie ako táto veľkosť sa nenahrajú."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFilesSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Súpisy' means inventories, not files, and upload is 'nahrať'.",
+   "was": "Súpisy väčšie ako táto veľkosť sa nenačítajú.",
+   "s": "Súbory väčšie ako táto veľkosť sa nenahrajú."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'adresár'.",
+   "was": "Viaceré adresáre",
+   "s": "Viaceré priečinky"
+  },
+  {
+   "id": "JavascriptSdk:MultipleFoldersDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'priečkov' means partition walls; the word for folders is misspelled.",
+   "was": "Používatelia môžu v jednom kroku nahrať niekoľko priečkov.",
+   "s": "Používatelia môžu v jednom kroku nahrať niekoľko priečinkov."
+  },
+  {
+   "id": "JavascriptSdk:SelectDestinationFolder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'složku' is Czech, 'nahradené' means replaced instead of uploaded, and the agreement is broken.",
+   "was": "Vyberte složku, kde sa uložia nahradené obsah.",
+   "s": "Vyberte priečinok, do ktorého sa uloží nahraný obsah."
+  },
+  {
+   "id": "JavascriptSdk:SingleFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' and upload is 'nahrať' everywhere else.",
+   "was": "Načítať sa môže len jeden adresár naraz.",
+   "s": "Naraz je možné nahrať len jeden priečinok."
+  },
+  {
+   "id": "JavascriptSdk:SingleFileDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'nahložiť' is not a word, and 'at a time' is translated as 'at the moment'.",
+   "was": "Momentálne je možné nahložiť iba jeden súbor.",
+   "s": "Naraz je možné nahrať len jeden súbor."
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' and upload is 'nahrať' everywhere else; 'uploader' is left in English.",
+   "was": "Vložte uploader, aby používatelia mohli načítať súbory do vybraného adresára.",
+   "s": "Vložte nástroj na nahrávanie, aby používatelia mohli nahrávať súbory do vybraného priečinka."
+  },
+  {
+   "id": "JavascriptSdk:UploadFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'priečinok' everywhere else, not 'adresár'.",
+   "was": "Používatelia môžu nahrávať celé adresáre so svojou štruktúrou.",
+   "s": "Používatelia môžu nahrávať celé priečinky so zachovaním ich štruktúry."
+  },
+  {
+   "id": "Common:OAuthRoomsWriteDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'miestnosť'; 'izba' is a room in a flat or hotel.",
+   "was": "Zobraziť a spravovať všetky izby",
+   "s": "Zobraziť a spravovať všetky miestnosti"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'miestnosť'; the section is called 'Všetky miestnosti', not 'Všetky izby'.",
+   "was": "Izby zahrnuté v skupine budú zobrazené v sekcii <strong>Všetky izby</strong>.",
+   "s": "Miestnosti zahrnuté v skupine budú zobrazené v sekcii <strong>Všetky miestnosti</strong>."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Room is translated as 'miest' (places, seats).",
+   "was": "Limit kvóty miest bol dosiahnutý.",
+   "s": "Bol dosiahnutý limit kvóty miestnosti."
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The room is missing and 'Prekročen', 'uložného' are misspelled; the parallel strings have 'Prekročený limit úložiska agenta'.",
+   "was": "Prekročen limit uložného miesta (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Prekročený limit úložiska miestnosti (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The forms room is called a 'section of forms' instead of 'priestor pre formuláre'.",
+   "was": "Spravujte, kto môže pristupovať k tejto sekcii formulárov. Pridajte Administrátorov formulárov a Manažerov formulárov na riadenie práv.",
+   "s": "Spravujte, kto má prístup k tomuto priestoru pre formuláre. Pridajte administrátorov formulárov a manažérov formulárov na riadenie oprávnení."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The forms room is called a 'section of forms' instead of 'priestor pre formuláre'.",
+   "was": "Spravujte váš predplatný plán a údaje o platbe pre túto sekciu formulárov.",
+   "s": "Spravujte svoje predplatné a platobné údaje pre tento priestor pre formuláre."
+  },
+  {
+   "id": "Common:SelectorFormRoomEmptyScreenDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space is called 'priestor na vypĺňanie formulárov' elsewhere.",
+   "was": "Ak chcete zdieľať svoj formulár a zbierať odpovede, vytvorte si priestor na vyplnenie formulárov.",
+   "s": "Ak chcete zdieľať svoj formulár a zbierať odpovede, vytvorte si priestor na vypĺňanie formulárov."
+  },
+  {
+   "id": "Files:WarningCopyToFormRoomServal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space is called 'priestor na vypĺňanie formulárov' elsewhere.",
+   "was": "Kopírovanie viacerých súborov do priestoru na vyplnenie formulárov nie je podporované. Kopírujte jeden {{ organizationName }} PDF formulár naraz.",
+   "s": "Kopírovanie viacerých súborov do priestoru na vypĺňanie formulárov nie je podporované. Kopírujte naraz iba jeden {{ organizationName }} PDF formulár."
+  },
+  {
+   "id": "Files:WarningMoveToFormRoomServal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space is called 'priestor na vypĺňanie formulárov' elsewhere.",
+   "was": "Presunutie viacerých súborov do priestoru na vyplnenie formulárov nie je podporované. Premiestňujte jeden {{ organizationName }} PDF formulár naraz.",
+   "s": "Presúvanie viacerých súborov do priestoru na vypĺňanie formulárov nie je podporované. Presúvajte naraz iba jeden {{ organizationName }} PDF formulár."
+  },
+  {
+   "id": "Common:AddTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in most strings; the same English is 'Pridať tag' in Common:TagsPlaceholder.",
+   "was": "Pridať štítok",
+   "s": "Pridať tag"
+  },
+  {
+   "id": "Common:NoTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in most strings, not 'štítok'.",
+   "was": "Žiadne štítky",
+   "s": "Žiadne tagy"
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'tohto značky' has the wrong gender, and tag is 'tag' elsewhere.",
+   "was": "Zmeny tohto značky ovplyvnia všetky miestnosti, kde je použitá.",
+   "s": "Zmeny tohto tagu ovplyvnia všetky miestnosti, kde je použitý."
+  },
+  {
+   "id": "Common:CreateTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in most strings; 'značka' is used for brand.",
+   "was": "Vytvoriť značku",
+   "s": "Vytvoriť tag"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in most strings; 'značka' is used for brand.",
+   "was": "Vytvoriť značku",
+   "s": "Vytvoriť tag"
+  },
+  {
+   "id": "Common:DeleteNamedTagConfirmation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in most strings; 'značka' is used for brand.",
+   "was": "Odstránením značky <1>{{tagName}}</1> ju odstránite zo všetkých miestností, kde je použitá.",
+   "s": "Odstránením tagu <1>{{tagName}}</1> ho odstránite zo všetkých miestností, kde je použitý."
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'tohto značky' has the wrong gender, and tag is 'tag' elsewhere.",
+   "was": "Odstránenie tohto značky ju odstráni zo všetkých miestností, kde je použitá.",
+   "s": "Odstránením tohto tagu ho odstránite zo všetkých miestností, kde je použitý."
+  },
+  {
+   "id": "Files:RoomTagsTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'tag' in most strings, not 'štítok'.",
+   "was": "Štítky sa použijú na miestnosť, ktorá bude vytvorená na základe tejto šablóny.",
+   "s": "Tagy sa použijú na miestnosť, ktorá bude vytvorená na základe tejto šablóny."
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Manager is 'manažér' for the other roles; 'správca' means administrator.",
+   "was": "Správcovia formulárov",
+   "s": "Manažéri formulárov"
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Roles are translated as tasks, 'Result' is left in English, and agent manager is 'manažér agenta' elsewhere.",
+   "was": "Správcovia agentov môžu spravovať prideleného AI agenta, pozvať nových používateľov a prideliť úlohy nižšie ako ich vlastná úroveň.\nMôžu použiť chat, nahrávať znalostné súbory, pracovať s Result úložiskom a spravovať nastavenia chatu.",
+   "s": "Manažéri agentov môžu spravovať prideleného AI agenta, pozývať nových používateľov a prideľovať roly nižšie ako ich vlastná úroveň.\nMôžu používať chat, nahrávať znalostné súbory, pracovať s úložiskom výsledkov a spravovať nastavenia chatu."
+  },
+  {
+   "id": "Settings:PrivateRoomLinksDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room manager is 'manažér miestnosti'; 'správca' reads as room admin.",
+   "was": "Povoliť vlastníkom a správcom miestností vytvárať externé odkazy na šifrované miestnosti a ich súbory a priečinky. Keď je toto nastavenie vypnuté, existujúce odkazy nefungujú, kým sa znova nezapne.",
+   "s": "Povoliť vlastníkom a manažérom miestností vytvárať externé odkazy na šifrované miestnosti a ich súbory a priečinky. Keď je toto nastavenie vypnuté, existujúce odkazy nefungujú, kým sa znova nezapne."
+  },
+  {
+   "id": "Files:LeaveRoomFormFillingWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room admin is 'administrátor miestnosti' everywhere else.",
+   "was": "Momentálne ste v tomto priestore priradení k dokončovaniu formulárov. Odchod z tohto priestoru zastaví tieto formuláre na vašom kroku. Opätovne sa môžete pripojiť len prostredníctvom novej pozvánky od správcu miestnosti.",
+   "s": "Momentálne ste v tomto priestore priradení k dokončovaniu formulárov. Odchod z tohto priestoru zastaví tieto formuláre na vašom kroku. Opätovne sa môžete pripojiť len prostredníctvom novej pozvánky od administrátora miestnosti."
+  },
+  {
+   "id": "Common:FormAdmins",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'Administátori'.",
+   "was": "Administátori formulárov",
+   "s": "Administrátori formulárov"
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Full admin is 'supersprávca' by the glossary.",
+   "was": "Všetky AI modely v tomto pracovnom priestore sú deaktivované. Kontaktujte svojho superadministrátora, aby ich aktivoval.",
+   "s": "Všetky AI modely v tomto pracovnom priestore sú deaktivované. Kontaktujte svojho supersprávcu, aby ich aktivoval."
+  },
+  {
+   "id": "Common:PlanCost",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paid admins of the plan are 'administrátori' in all other billing strings.",
+   "was": "{{admins}} správcov | {{price}} / mes.",
+   "s": "{{admins}} administrátorov | {{price}} / mes."
+  },
+  {
+   "id": "Common:PlanLimits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paid admins of the plan are 'administrátori' in all other billing strings.",
+   "was": "{{admins}} správcov | {{rooms}} miestností | {{storage}}",
+   "s": "{{admins}} administrátorov | {{rooms}} miestností | {{storage}}"
+  },
+  {
+   "id": "Common:RoleFormFiller",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Plnený formulára' is ungrammatical and does not name a person who fills in forms.",
+   "was": "Plnený formulára",
+   "s": "Vyplňovateľ formulára"
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The role is described by a clunky clause that repeats itself and lacks the closing comma.",
+   "was": "Používatelia, ktorí vyplňujú formuláre môžu vypĺňať formuláre a prezerať len svoje dokončené/začaté formuláre v priečinkoch Vyplnené a V procese.",
+   "s": "Vyplňovatelia formulárov môžu vypĺňať formuláre a prezerať len svoje dokončené/začaté formuláre v priečinkoch Vyplnené a V procese."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'pre vyplňujúcich formulár' is ungrammatical; hiding from someone takes 'pred'.",
+   "was": "Úprava pozastaví odosielanie a skryje formulár pre vyplňujúcich formulár.",
+   "s": "Úprava pozastaví odosielanie a skryje formulár pred vyplňovateľmi formulára."
+  },
+  {
+   "id": "Common:RoleViewer",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Prehliadač' is a viewer application or browser, while this is a role of a person.",
+   "was": "Prehliadač",
+   "s": "Čitateľ"
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The role gets a third name, 'Prezerávatelia', and knowledge base is 'znalostná báza', not 'databáza znalostí'.",
+   "was": "Prezerávatelia môžu prezerať súbory iba v úložisku výsledkov s výstupmi generovanými inými.\nNemajú prístup do chatu ani do databázy znalostí.",
+   "s": "Čitatelia môžu iba prezerať súbory v úložisku výsledkov s výstupmi, ktoré vygenerovali iní.\nNemajú prístup do chatu ani k znalostnej báze."
+  },
+  {
+   "id": "Common:AIProjectInviteSourcesAccessDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The Viewer role is named with the word for a viewer application or browser.",
+   "was": "Každý, kto je pozvaný k tomuto agentovi, získa rolu Prehliadač vo všetkých jeho sadách zručností a znalostných bázach.",
+   "s": "Každý, kto je pozvaný k tomuto agentovi, získa rolu Čitateľ vo všetkých jeho sadách zručností a znalostných bázach."
+  },
+  {
+   "id": "CreateEditRoomDialog:ViewerInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means 'information about the browser', while the watermark shows data of the person viewing the file.",
+   "was": "Informácie o prehliadači",
+   "s": "Informácie o čitateľovi"
+  },
+  {
+   "id": "DocsConnect:LiveViewer",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Counts users with view-only access, but reads as 'living browser'.",
+   "was": "Živý prehliadač",
+   "s": "Živé prezeranie"
+  },
+  {
+   "id": "DocsConnect:LiveViewerSubtitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Prehliadači' is a wrong plural form and names an application instead of people.",
+   "was": "Prehliadači dokumentov iba na čítanie",
+   "s": "Čitatelia dokumentov s prístupom iba na čítanie"
+  },
+  {
+   "id": "DocsConnect:ViewerUsage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The metric counts people who view documents, not the use of a browser.",
+   "was": "Využitie prehliadača",
+   "s": "Využitie čitateľov"
+  },
+  {
+   "id": "DocsConnect:PlanUsersTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Unique viewers are people, but 'prehliadačov' means browsers.",
+   "was": "Zahŕňa {{count}} jedinečných editorov a {{count}} jedinečných prehliadačov za mesiac. Používateľ obsadí miesto pri prvom otvorení dokumentu a ponechá si ho do konca obdobia.",
+   "s": "Zahŕňa {{count}} jedinečných editorov a {{count}} jedinečných čitateľov za mesiac. Používateľ obsadí miesto pri prvom otvorení dokumentu a ponechá si ho do konca obdobia."
+  },
+  {
+   "id": "Common:DiagramViewer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is the name of an application, while 'Zobrazenie diagramu' names an action; media viewer is 'Prehliadač médií'.",
+   "was": "Zobrazenie diagramu",
+   "s": "Prehliadač diagramov"
+  },
+  {
+   "id": "Common:PluginDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'plugin'; 'doplnok' is the paid add-on, and the paired string is 'Plugin aktivovaný'.",
+   "was": "Doplnok deaktivovaný",
+   "s": "Plugin deaktivovaný"
+  },
+  {
+   "id": "DocsConnect:ChipPlugins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'plugin'; 'doplnok' is the paid add-on.",
+   "was": "Doplnky a makrá",
+   "s": "Pluginy a makrá"
+  },
+  {
+   "id": "WebPlugins:PluginDeletedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'plugin'; 'doplnok' is the paid add-on.",
+   "was": "Doplnok bol úspešne odstránený",
+   "s": "Plugin bol úspešne odstránený"
+  },
+  {
+   "id": "WebPlugins:PluginNotRegistered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'plugin'; 'doplnok' is the paid add-on.",
+   "was": "Skript prebehol, ale nezaregistroval žiadny doplnok s názvom \"{{pluginName}}\"",
+   "s": "Skript prebehol, ale nezaregistroval žiadny plugin s názvom \"{{pluginName}}\""
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else.",
+   "was": "Vytvorte univerzálny link pre členov na vlastnú autorizáciu v agentovi.",
+   "s": "Vytvorte univerzálny odkaz pre členov na vlastnú autorizáciu v agentovi."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else.",
+   "was": "Vytvorte univerzálny link pre členov na vlastnú autorizáciu v miestnosti.",
+   "s": "Vytvorte univerzálny odkaz pre členov na vlastnú autorizáciu v miestnosti."
+  },
+  {
+   "id": "Settings:AccessControlMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, 'prepojenie' means a connection.",
+   "was": "Spravujte externé zdieľacie prepojenia a predvolený typ prepojenia.",
+   "s": "Spravujte externé odkazy na zdieľanie a predvolený typ odkazu."
+  },
+  {
+   "id": "Settings:AllowExistingUntilRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, 'prepojenie' means a connection.",
+   "was": "Ponechať existujúce prepojenia do ich odstránenia",
+   "s": "Ponechať existujúce odkazy do ich odstránenia"
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, 'prepojenie' means a connection.",
+   "was": "Zákazom vytvárania prepojení v {{myDocuments}} budú nové prepojenia vytvárané iba s typom Len používatelia pracovného priestoru.",
+   "s": "Pri zákaze vytvárania odkazov v {{myDocuments}} sa budú nové odkazy vytvárať iba s typom Len používatelia pracovného priestoru."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, 'prepojenie' means a connection.",
+   "was": "Zákazom vytvárania prepojení v {{rooms}} budú nové prepojenia vytvárané iba s typom Len používatelia pracovného priestoru.",
+   "s": "Pri zákaze vytvárania odkazov v {{rooms}} sa budú nové odkazy vytvárať iba s typom Len používatelia pracovného priestoru."
+  },
+  {
+   "id": "Settings:DefaultSharingLinkType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, 'prepojenie' means a connection.",
+   "was": "Predvolený typ zdieľacieho prepojenia",
+   "s": "Predvolený typ odkazu na zdieľanie"
+  },
+  {
+   "id": "Settings:DefaultSharingLinkTypeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, 'prepojenie' means a connection.",
+   "was": "Nastavte, ktorý typ prepojenia je predvolene vybraný pri vytváraní zdieľacieho prepojenia používateľmi.",
+   "s": "Nastavte, ktorý typ odkazu je predvolene vybraný, keď používatelia vytvárajú odkaz na zdieľanie."
+  },
+  {
+   "id": "Settings:ExternalSharingLinks",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, 'prepojenie' means a connection.",
+   "was": "Externé zdieľacie prepojenia",
+   "s": "Externé odkazy na zdieľanie"
+  },
+  {
+   "id": "Settings:ExternalSharingLinksDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, 'prepojenie' means a connection.",
+   "was": "Vyberte, či môžu používatelia vytvárať verejné prepojenia.",
+   "s": "Vyberte, či môžu používatelia vytvárať verejné odkazy."
+  },
+  {
+   "id": "Settings:LinksBeforeRestriction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, 'prepojenie' means a connection.",
+   "was": "Vyberte, čo sa stane s prepojeniami vytvorenými pred zavedením obmedzenia:",
+   "s": "Vyberte, čo sa stane s odkazmi vytvorenými pred zavedením obmedzenia:"
+  },
+  {
+   "id": "Settings:LinkStopWorking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, 'prepojenie' means a connection.",
+   "was": "Predtým vytvorené verejné prepojenia prestanú fungovať.",
+   "s": "Predtým vytvorené verejné odkazy prestanú fungovať."
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is 'odkaz' everywhere else, and the message to the specified address is not mentioned.",
+   "was": "Ak sa chcete zaregistrovať, zadajte svoj e-mail a kliknite na tlačidlo Poslať žiadosť. Bude vám zaslané aktivačné prepojenie.",
+   "s": "Ak sa chcete zaregistrovať, zadajte svoj e-mail a kliknite na tlačidlo Poslať žiadosť. Na uvedenú adresu vám pošleme správu s odkazom na aktiváciu účtu."
+  },
+  {
+   "id": "Common:KnowledgeDisabledSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 'znalostná báza' everywhere else.",
+   "was": "Základňa vedomostí bola úspešne vypnutá.",
+   "s": "Znalostná báza bola úspešne vypnutá"
+  },
+  {
+   "id": "Common:KnowledgeEnabledSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 'znalostná báza' everywhere else.",
+   "was": "Základňa vedomostí bola úspešne povolená.",
+   "s": "Znalostná báza bola úspešne zapnutá"
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Knowledge base is translated as plain 'database'; the feature is 'znalostná báza'.",
+   "was": "Analyzujeme a spracovávame tento súbor, aby ho mohla využiť umelá inteligencia ako súčasť databázy. Po dokončení prípravy bude súbor dostupný na vyhľadávanie, vytváranie súhrnov a ďalšie funkcie poháňané umelou inteligenciou.",
+   "s": "Analyzujeme a spracovávame tento súbor, aby ho AI mohla využívať ako súčasť znalostnej bázy. Po dokončení prípravy bude súbor dostupný na vyhľadávanie, vytváranie súhrnov a ďalšie funkcie využívajúce AI."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 'znalostná báza' everywhere else, not 'databáza vedomostí'.",
+   "was": "Tvorcovia obsahu môžu používať chat a pracovať so súbormi v úložisku výsledkov.\nMôžu nahrávať súbory do databázy vedomostí, ale nemôžu spravovať používateľov ani pristupovať k nastaveniam agenta.",
+   "s": "Tvorcovia obsahu môžu používať chat a pracovať so súbormi v úložisku výsledkov.\nMôžu nahrávať súbory do znalostnej bázy, ale nemôžu spravovať používateľov ani pristupovať k nastaveniam agenta."
+  },
+  {
+   "id": "Common:ArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is 'AI Arbiter' in Common:DashboardAIArbiterTitle; 'Arbitr' is not the Slovak spelling.",
+   "was": "AI Arbitr",
+   "s": "AI Arbiter"
+  },
+  {
+   "id": "Common:TopUp",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Informal imperative on a button where the interface uses the infinitive.",
+   "was": "Doplň",
+   "s": "Doplniť"
+  },
+  {
+   "id": "Common:TopUpWallet",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Informal imperative on a button where the interface uses the infinitive.",
+   "was": "Doplň peňaženku",
+   "s": "Doplniť peňaženku"
+  },
+  {
+   "id": "Common:TopUpCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Buttons use the infinitive.",
+   "was": "Doplňte kredity",
+   "s": "Doplniť kredity"
+  },
+  {
+   "id": "Common:TopUpAndPay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring buttons use 'Doplniť' for topping up.",
+   "was": "Dobiť a zaplatiť",
+   "s": "Doplniť a zaplatiť"
+  },
+  {
+   "id": "Common:TopUpAndRenew",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring buttons use 'Doplniť' for topping up.",
+   "was": "Dobiť a obnoviť",
+   "s": "Doplniť a obnoviť"
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the anglicism 'Upgradovať' while the Upgrade button is 'Aktualizovať', and top up is 'doplniť' on the neighbouring buttons.",
+   "was": "Dobiť a Upgradovať",
+   "s": "Doplniť a aktualizovať"
+  },
+  {
+   "id": "DocsConnect:TopUpAndBuy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring buttons use 'Doplniť' for topping up.",
+   "was": "Dobiť a kúpiť",
+   "s": "Doplniť a kúpiť"
+  },
+  {
+   "id": "Common:TopUpTakeSomeTimeToComplete",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Dolievanie' means pouring in more liquid.",
+   "was": "Dolievanie môže chvíľu trvať, kým sa dokončí.",
+   "s": "Dobíjanie môže chvíľu trvať"
+  },
+  {
+   "id": "Common:RecommendedTopUpAmount",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'dopenia'.",
+   "was": "Odporúčaná suma dopenia: {{amount}}",
+   "s": "Odporúčaná suma doplnenia: {{amount}}"
+  },
+  {
+   "id": "Common:WouldYouLikeToEnableAutoTopUps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'Automatické dobíjanie' elsewhere, and what runs out is not named.",
+   "was": "Chceli by ste povoliť automatické dopĺňanie zostatku, aby ste sa nikdy nemuseli obávať, že vám dôjde?",
+   "s": "Chcete zapnúť automatické dobíjanie, aby sa vám nikdy neminul zostatok?"
+  },
+  {
+   "id": "Common:WalletTopUpSuccessTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'dobití' does not agree with the feminine 'Peňaženka'.",
+   "was": "Peňaženka dobití",
+   "s": "Peňaženka doplnená"
+  },
+  {
+   "id": "Common:WalletToppedUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'peňaženka'; here it becomes 'account'.",
+   "was": "Peniaze boli úspešne doplnené na účet.",
+   "s": "Peňaženka bola úspešne doplnená"
+  },
+  {
+   "id": "Common:WalletRefilled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'peňaženka'; here it becomes 'account'.",
+   "was": "Peniaze na účte doplnené",
+   "s": "Peňaženka doplnená"
+  },
+  {
+   "id": "Common:BillingPaymentMethodCardDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payer is 'platiteľ' everywhere else, and 'linked' is attached to the details instead of the card.",
+   "was": "Prepojené údaje karty a platcu",
+   "s": "Prepojená karta a údaje platiteľa"
+  },
+  {
+   "id": "Common:NoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'platobná metóda' everywhere else.",
+   "was": "Žiadna forma platby priradená",
+   "s": "Žiadna pripojená platobná metóda"
+  },
+  {
+   "id": "Common:WalletTopUpPaymentMethodSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'platobná metóda' everywhere else.",
+   "was": "Spôsob platby bol úspešne uložený.",
+   "s": "Platobná metóda bola úspešne uložená."
+  },
+  {
+   "id": "Common:WalletTopUpStepCardSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'platobná metóda' everywhere else.",
+   "was": "Spôsob platby uložený",
+   "s": "Platobná metóda uložená"
+  },
+  {
+   "id": "Common:TopUpDeclinedTopUpAgain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'platobná metóda' everywhere else.",
+   "was": "Platba bola zamietnutá, preto peňaženka nebola dobitá. Skúste ju dobiť znova alebo použite iný spôsob platby.",
+   "s": "Platba bola zamietnutá, preto peňaženka nebola doplnená. Skúste ju doplniť znova alebo použite inú platobnú metódu."
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is 'plán' everywhere else; 'tarif' is not a standard Slovak form.",
+   "was": "Čaká sa na platbu. Hneď ako prostriedky dorazia do vašej peňaženky, zaplaťte tarif do {{date}}, aby ste predišli zablokovaniu portálu.",
+   "s": "Čaká sa na platbu. Hneď ako prostriedky dorazia do vašej peňaženky, zaplaťte plán do {{date}}, aby ste predišli zablokovaniu portálu."
+  },
+  {
+   "id": "Common:GracePeriodAwaitingPaymentNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is 'plán' everywhere else; 'tarif' is not a standard Slovak form.",
+   "was": "<1>Doba odkladu platby: {{fromDate}} – {{byDate}} (zostávajúce dni: {{delayDaysCount}}).</1> Čaká sa na platbu. Hneď ako prostriedky dorazia do vašej peňaženky, zaplaťte tarif, aby ste ho obnovili. Všetky funkcie zostávajú dostupné do {{byDate}}.",
+   "s": "<1>Doba odkladu platby: {{fromDate}} – {{byDate}} (zostávajúce dni: {{delayDaysCount}}).</1> Čaká sa na platbu. Hneď ako prostriedky dorazia do vašej peňaženky, zaplaťte plán, aby ste ho obnovili. Všetky funkcie zostávajú dostupné do {{byDate}}."
+  },
+  {
+   "id": "Common:ChooseNewPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pricing plan is 'cenový plán' or 'tarifný plán', not 'program'.",
+   "was": "Chcete si vybrať nový tarifný program?",
+   "s": "Chcete si vybrať nový cenový plán?"
+  },
+  {
+   "id": "Common:SubscriptionsEmptyDesc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Predplatné tarifu' has wrong case, and tariff plan is 'tarifný plán'.",
+   "was": "Predplatné tarifu a doplnkov sa zobrazí tu",
+   "s": "Tu sa zobrazí predplatné tarifného plánu a doplnkov"
+  },
+  {
+   "id": "Settings:IncludedInBusiness",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan name is 'Business' elsewhere and must not be translated.",
+   "was": "Zahrnuté v Obchodnom pláne",
+   "s": "Zahrnuté v pláne Business"
+  },
+  {
+   "id": "Common:CurrentSubscription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'predplatné' is neuter, the adjective is feminine.",
+   "was": "Aktuálna predplatné",
+   "s": "Aktuálne predplatné"
+  },
+  {
+   "id": "Common:BuyStorage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'úložiisko'.",
+   "was": "Kúpiť úložiisko",
+   "s": "Kúpiť úložisko"
+  },
+  {
+   "id": "Common:AdditionalStorageInfo",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'úložiisko'.",
+   "was": "Ďalšie úložiisko",
+   "s": "Ďalšie úložisko"
+  },
+  {
+   "id": "Common:AdjustStorageToExactAmount",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'úložišisko' and wrong gender in 'presný množstvo'.",
+   "was": "Nastavte úložišisko na presný množstvo, ktoré potrebujete",
+   "s": "Nastavte úložisko na presné množstvo, ktoré potrebujete"
+  },
+  {
+   "id": "Common:ReducedStorage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'Zníženeý'; storage is 'úložisko' in the neighbouring strings.",
+   "was": "Zníženeý úložný priestor",
+   "s": "Znížené úložisko"
+  },
+  {
+   "id": "Settings:StoragePeriod",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'skladovania' is storage of goods in a warehouse; the setting is how long log data is kept.",
+   "was": "Doba skladovania",
+   "s": "Doba uchovávania"
+  },
+  {
+   "id": "Common:DefaultQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Default is 'predvolený' in the other settings.",
+   "was": "Prednastavená kvóta",
+   "s": "Predvolená kvóta"
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings section is called 'Správa úložiska'.",
+   "was": "Aby ste mohli používať tento atribút, povoľte kvóty používateľov v <0>nastaveniach úložísk</0>.",
+   "s": "Ak chcete používať tento atribút, zapnite kvóty používateľov v <0>nastaveniach správy úložiska</0>"
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings section is called 'Správa úložiska', and there is a stray space inside the link.",
+   "was": "Ak chcete nahrávať a vytvárať nové súbory a priečinky, uvoľnite miesto na disku alebo spravujte používateľské kvóty v <1> Nastaveniach spravovania úložiska.</1>",
+   "s": "Ak chcete nahrávať a vytvárať nové súbory a priečinky, uvoľnite miesto na disku alebo spravujte používateľské kvóty v <1>nastaveniach správy úložiska.</1>"
+  },
+  {
+   "id": "MainBar:TenantCustomQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings section is called 'Správa úložiska', and there is a stray space inside the link.",
+   "was": "Nepotrebné súbory môžete odstrániť alebo zmeniť kvótu v <1> Nastaveniach spravovania úložísk.</1>",
+   "s": "Môžete odstrániť nepotrebné súbory alebo zmeniť kvótu v <1>nastaveniach správy úložiska.</1>"
+  },
+  {
+   "id": "Common:AIAgentNotificationsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notification is 'upozornenie' in the settings and in the parallel room string.",
+   "was": "Oznámenia AI agenta deaktivované",
+   "s": "Upozornenia AI agenta sú vypnuté"
+  },
+  {
+   "id": "Common:AIAgentNotificationsEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notification is 'upozornenie' in the settings and in the parallel room string.",
+   "was": "Oznámenia AI agenta aktivované",
+   "s": "Upozornenia AI agenta sú zapnuté"
+  },
+  {
+   "id": "Common:BrandNameSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notification is 'upozornenie' elsewhere.",
+   "was": "Názov vašej značky sa bude zobrazovať v pozvánkach, oznámeniach a na ďalších miestach, kde sa odkazuje na názov vášho pracovného priestoru.",
+   "s": "Názov vašej značky sa bude zobrazovať v pozvánkach, upozorneniach a na ďalších miestach, kde sa uvádza názov vášho pracovného priestoru."
+  },
+  {
+   "id": "Common:BrandNameSubtitleMobile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notification is 'upozornenie' elsewhere.",
+   "was": "Zadajte názov svojej spoločnosti alebo značky, ktorý sa bude zobrazovať v oznámeniach, exportovaných tabuľkách a iných zdrojoch.",
+   "s": "Zadajte názov svojej spoločnosti alebo značky, ktorý sa bude zobrazovať v upozorneniach, exportovaných tabuľkách a iných zdrojoch."
+  },
+  {
+   "id": "FilesSettings:CancellaionNotification",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notification is 'upozornenie' elsewhere.",
+   "was": "Nezobrazovať znova oznámenie o zrušení",
+   "s": "Nezobrazovať znova upozornenie o zrušení"
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notification is 'upozornenie' elsewhere.",
+   "was": "Poznámka: e-mail používateľa sa preberá z nastavenia „Atribút e-mailu“. Ak chýba, vytvorí sa ako „Atribút prihlásenia + @ + LDAP doména“. Ak ani tak nevznikne platný e-mail, používateľ nedostane žiadne oznámenia.",
+   "s": "Poznámka: e-mail používateľa sa preberá z nastavenia „Atribút e-mailu“. Ak chýba, vytvorí sa ako „Atribút prihlásenia + @ + LDAP doména“. Ak ani tak nevznikne platný e-mail, používateľ nebude dostávať upozornenia."
+  },
+  {
+   "id": "Notifications:FileActivityNotify",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page itself is called 'Upozornenia'.",
+   "was": "Notifikácie o aktivite súborov",
+   "s": "Upozornenia o aktivite súborov"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notification is 'upozornenie' elsewhere.",
+   "was": "Váš účet @{{username}} je prepojený na telegramové notifikácie. Môžete sa odpojiť od tohto účtu. V tomto prípade nebudete dostávať notifikácie.",
+   "s": "Váš účet @{{username}} je pripojený na upozornenia cez Telegram. Tento účet môžete odpojiť. V takom prípade nebudete dostávať upozornenia."
+  },
+  {
+   "id": "Settings:CustomTitlesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notification is 'upozornenie' elsewhere.",
+   "was": "Nastavte predvolený názov pracovného priestoru, ktorý sa zobrazuje na uvítacej stránke a v poli Od v e-mailových oznámeniach.",
+   "s": "Nastavte predvolený názov, ktorý sa zobrazuje na uvítacej stránke a v poli Od v e-mailových upozorneniach."
+  },
+  {
+   "id": "Settings:CustomTitlesSettingsNavDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notification is 'upozornenie' elsewhere.",
+   "was": "Nastavenia uvítacej stránky umožňujú zmeniť predvolený názov pracovného priestoru, ktorý sa má zobrazovať na uvítacej stránke vášho pracovného priestoru. Rovnaký názov sa používa aj pre políčko Od v e-mailových oznámeniach vášho pracovného priestoru.",
+   "s": "Nastavenia uvítacej stránky umožňujú zmeniť predvolený názov pracovného priestoru, ktorý sa má zobrazovať na uvítacej stránke vášho pracovného priestoru. Rovnaký názov sa používa aj v poli Od v e-mailových upozorneniach vášho pracovného priestoru."
+  },
+  {
+   "id": "CompletedForm:FormVDRNextRecepientDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is 'príjemca' and notification is 'upozornenie' elsewhere.",
+   "was": "Už bola odoslaná notifikácia používateľovi priradenému ako prvému prijímateľovi, s výzvou k vyplneniu formulára. Môžete prejsť do miestnosti alebo zdieľať odkaz na vyplnenie s účastníkmi.",
+   "s": "Používateľovi priradenému ako prvý príjemca už bolo odoslané upozornenie s výzvou na vyplnenie formulára. Môžete prejsť do miestnosti alebo zdieľať odkaz na vyplnenie s účastníkmi."
+  },
+  {
+   "id": "CompletedForm:FormVDRYouFirstRecepientDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The recipient role is lost ('first person'), and notification is 'upozornenie' elsewhere.",
+   "was": "Boli ste pridelení na vyplnenie formulára ako prvá osoba. Na váš e-mail bola odoslaná notifikácia. Môžete ho vyplniť teraz alebo skopírovať odkaz na vyplnenie a vrátiť sa neskôr.",
+   "s": "Na vyplnenie formulára ste boli priradení ako prvý príjemca. Na váš e-mail bolo odoslané upozornenie. Formulár môžete začať vypĺňať teraz alebo si skopírovať odkaz na vyplnenie a vrátiť sa neskôr."
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is 'príjemca' everywhere else.",
+   "was": "Odovzdali svoju časť. Formulár bol odoslaný ďalšiemu prijímateľovi.",
+   "s": "Odovzdali svoju časť. Formulár bol odoslaný ďalšiemu príjemcovi."
+  },
+  {
+   "id": "CompletedForm:FormVDRFinalizedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The form is called a questionnaire and the recipients participants.",
+   "was": "Dotazník bol vyplnený všetkými účastníkmi a je teraz ukončený. Je dostupný v režime len na čítanie.",
+   "s": "Formulár vyplnili všetci príjemcovia a teraz je dokončený. Je dostupný v režime len na čítanie."
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submitting a form is 'odoslanie' elsewhere, not 'predloženie'.",
+   "was": "Dokončené predloženia",
+   "s": "Dokončené odoslania"
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submitting a form is 'odoslanie' elsewhere, not 'predloženie'.",
+   "was": "Každý priečinok obsahuje všetky predložené kópie konkrétneho formulára, usporiadané podľa predloženia.",
+   "s": "Každý priečinok obsahuje všetky odoslané kópie konkrétneho formulára, usporiadané podľa odoslania."
+  },
+  {
+   "id": "Common:WelcomeFeature2",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submitting a form is 'odoslanie' elsewhere, not 'predloženie'.",
+   "was": "Monitorujte pokrok a predloženia okamžite",
+   "s": "Okamžite sledujte priebeh a odoslané formuláre"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Submission is confused with uploading ('nahrávanie', 'nahrávateľ').",
+   "was": "Každý dokončený súbor je pomenovaný s číslom, menom nahrávateľa a dátumom nahrávania. Použite tlačidlo AI Chat na zadávanie otázok alebo na získanie zhrnutí o nahrávaniach.",
+   "s": "Názov každého dokončeného súboru obsahuje číslo, meno odosielateľa a dátum odoslania. Pomocou tlačidla AI Chat môžete klásť otázky alebo získať súhrny o odoslaných formulároch."
+  },
+  {
+   "id": "InfoPanel:FormRoomNoSubmissionsYet",
+   "type": "style",
+   "sev": "minor",
+   "d": "'žiadne odosielania' names an ongoing process; submissions are submitted forms.",
+   "was": "Zatiaľ žiadne odosielania.",
+   "s": "Zatiaľ neboli odoslané žiadne formuláre."
+  },
+  {
+   "id": "Common:FormStoppedNotify",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The status is 'Zastavený' elsewhere; 'ukončený' reads as completed.",
+   "was": "Formulár bol ukončený.",
+   "s": "Formulár bol zastavený."
+  },
+  {
+   "id": "Profile:TwoFactorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Dvojfaktorové overenie'.",
+   "was": "Správca povolil všetkým používateľom dvojfaktorovú autentifikáciu prostredníctvom aplikácie na overenie totožnosti.",
+   "s": "Správca zapol všetkým používateľom dvojfaktorové overenie pomocou aplikácie na overenie totožnosti."
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Dvojfaktorové overenie', not 'overovanie'.",
+   "was": "Dvojfaktorové overovanie je bezpečnejší spôsob vstupu používateľov do pracovného priestoru. Po zadaní prihlasovacích údajov bude musieť používateľ zadať kód z SMS prijatej na mobilné číslo, ktoré bolo zadané pri prvom prihlásení do pracovného priestoru, alebo kód z autentifikačnej aplikácie.",
+   "s": "Dvojfaktorové overenie je bezpečnejší spôsob vstupu používateľov do pracovného priestoru. Po zadaní prihlasovacích údajov bude musieť používateľ zadať kód z SMS prijatej na mobilné číslo, ktoré bolo zadané pri prvom prihlásení do pracovného priestoru, alebo kód z aplikácie na overenie totožnosti."
+  },
+  {
+   "id": "OAuth:AuthenticationMethod",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Authentication is translated as authorization, a different concept in OAuth.",
+   "was": "Spôsob autorizácie",
+   "s": "Spôsob overenia"
+  },
+  {
+   "id": "OAuth:ClientHelpButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Authentication is translated as authorization, and credentials as permissions.",
+   "was": "Oprávnenia na používanie OAuth 2.0 ako vášho spôsobu autorizácie. <br/> <strong> Poznámka: </strong> Každý firemný administrátor, ktorý pozná ID klienta aplikácie, bude môcť získať informácie o aplikácii vrátane názvu aplikácie, spôsobu autorizácie, rozsahu aplikácie a URI presmerovania.",
+   "s": "Prihlasovacie údaje na používanie OAuth 2.0 ako typu overenia.<br/> <strong>Poznámka:</strong> Každý firemný administrátor, ktorý pozná ID klienta aplikácie, bude môcť získať informácie o aplikácii vrátane názvu aplikácie, typu overenia, rozsahov aplikácie a URI presmerovania."
+  },
+  {
+   "id": "SingleSignOn:AdvancedSettingsTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Authentication page is translated as authorization page.",
+   "was": "Skryť predvolenú autorizačnú stránku a automaticky presmerovať na službu SSO.",
+   "s": "Skryť predvolenú overovaciu stránku a automaticky presmerovať na službu SSO."
+  },
+  {
+   "id": "login/Errors:SsoSettingsCantCreateUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring errors say 'autentifikačný token'; 'autentizačný' is a Czech form.",
+   "was": "Nepodarilo sa vytvoriť používateľa s týmto autentizačným tokenom",
+   "s": "Nepodarilo sa vytvoriť používateľa s týmto autentifikačným tokenom"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Single sign-on is 'Jednotné prihlásenie'; 'Jednoduché' means simple.",
+   "was": "Jednoduché prihlásenie je zakázané",
+   "s": "Jednotné prihlásenie je vypnuté"
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A disabled user is 'deaktivovaný' elsewhere; 'zakázaný' means forbidden.",
+   "was": "Tento používateľ je zakázaný",
+   "s": "Tento používateľ je deaktivovaný"
+  },
+  {
+   "id": "Common:ProviderSsoSetting",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Left in English while the settings page is called 'Jednotné prihlásenie'.",
+   "was": "Single sign-on",
+   "s": "Jednotné prihlásenie"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is left in English while the page calls it 'jednotné prihlásenie'; 'záznammi' is a typo.",
+   "was": "Zhodovanie atribútov Single Sign-On so záznammi v sekcii „Účty“.",
+   "s": "Zhoda atribútov jednotného prihlásenia so záznamami v sekcii „Účty“."
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'redaktorov' are people who edit texts, not the document editors.",
+   "was": "Poznámka: Jazyky RTL môžete povoliť pre rozhranie pracovného priestoru v režime beta. Podpora RTL pre redaktorov bude čoskoro k dispozícii.",
+   "s": "Poznámka: Jazyky RTL môžete povoliť pre rozhranie pracovného priestoru v režime beta. Podpora RTL pre editory bude čoskoro k dispozícii."
+  },
+  {
+   "id": "FillPDFDialog:FillOutDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'redaktora' is a person who edits texts, not the editor application.",
+   "was": "Vyplniť polia pôvodného formulára v okne redaktora.",
+   "s": "Vyplňte polia pôvodného formulára v okne editora."
+  },
+  {
+   "id": "JavascriptSdk:AllTypesSupportedByEditor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'redaktormi' are people who edit texts, not the editor applications.",
+   "was": "Všetky typy podporované redaktormi {{organizationName}}",
+   "s": "Všetky typy podporované editormi {{organizationName}}"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Nástroje pre vývojárov' in the menu.",
+   "was": "Vyberte, či sekciu Vývojárske nástroje môžu vidieť všetci používatelia (okrem hostí), alebo ju obmedzte len na vlastníka a supersprávcov výberom možnosti Vypnuté.",
+   "s": "Vyberte, či sekciu Nástroje pre vývojárov môžu vidieť všetci používatelia (okrem hostí), alebo ju obmedzte len na vlastníka a supersprávcov výberom možnosti Vypnuté."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Nástroje pre vývojárov' in the menu.",
+   "was": "Toto nastavenie vám umožňuje sprístupniť sekciu Vývojárske nástroje všetkým používateľom okrem hostí.",
+   "s": "Toto nastavenie vám umožňuje sprístupniť sekciu Nástroje pre vývojárov všetkým používateľom okrem hostí."
+  },
+  {
+   "id": "Common:UpgradeAutomationApiTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name stays 'Automation API' in the other strings.",
+   "was": "API na automatizáciu",
+   "s": "Automation API"
+  },
+  {
+   "id": "Settings:DNSSettingsHint",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'meno' is a name of a person; a domain has a 'názov'.",
+   "was": "Zadajte meno domény takto:",
+   "s": "Zadajte názov domény takto:"
+  },
+  {
+   "id": "Management:DomainName",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Meno' is a name of a person; a domain has a 'názov'.",
+   "was": "Meno domény",
+   "s": "Názov domény"
+  },
+  {
+   "id": "Management:EnterDomainName",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'meno' is a name of a person; a domain has a 'názov'.",
+   "was": "Zadajte meno domény",
+   "s": "Zadajte názov domény"
+  },
+  {
+   "id": "JavascriptSdk:CSPUrlHelp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'cestných trás' means road routes; also domain name is 'názov domény'.",
+   "was": "Prosím, uveďte iba doménové meno, bez cestných trás alebo ďalších znakov.",
+   "s": "Prosím, uveďte iba názov domény, bez ciest URL alebo ďalších znakov."
+  },
+  {
+   "id": "SingleSignOn:MetadataLoadError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Metadata is 'metadáta' everywhere else.",
+   "was": "Súbor s metaúdajmi nebol prenesený",
+   "s": "Súbor s metadátami nebol prenesený"
+  },
+  {
+   "id": "Settings:DownloadLog",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Log is 'protokol' in the message that refers to this button.",
+   "was": "Stiahnuť log",
+   "s": "Stiahnuť protokol"
+  },
+  {
+   "id": "Common:EnterEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Slovak spelling used in the interface is 'e-mail'.",
+   "was": "Zadajte email",
+   "s": "Zadajte e-mail"
+  },
+  {
+   "id": "Common:EmailErrorMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The Slovak spelling is 'E-mailová'; the same string also writes 'E-mail'.",
+   "was": "Emailová adresa nie je platná. E-mail môžete upraviť dvojitým kliknutím naň.",
+   "s": "E-mailová adresa nie je platná. E-mail môžete upraviť dvojitým kliknutím naň."
+  },
+  {
+   "id": "Settings:NoEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Slovak spelling used in the interface is 'e-mail'.",
+   "was": "ŽIADNY EMAIL",
+   "s": "ŽIADNY E-MAIL"
+  },
+  {
+   "id": "Login:MessageEmailConfirmed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Slovak spelling used in the interface is 'e-mail'.",
+   "was": "Váš email bol úspešne aktivovaný.",
+   "s": "Vaša e-mailová adresa bola úspešne aktivovaná."
+  },
+  {
+   "id": "Login:RecoverContactEmailPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Slovak spelling used in the interface is 'e-mail'.",
+   "was": "Kontaktný email",
+   "s": "Kontaktný e-mail"
+  },
+  {
+   "id": "Common:DeleteFormSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'odstrániť' on the buttons; 'zmazať' is a third word for the same action.",
+   "was": "Zmazať priestor",
+   "s": "Odstrániť priestor"
+  },
+  {
+   "id": "Common:DeleteFormSpaceTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog button says 'Odstrániť'.",
+   "was": "Zmazať tento priestor?",
+   "s": "Odstrániť tento priestor?"
+  },
+  {
+   "id": "Common:DeleteFormSpaceWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog button says 'Odstrániť'.",
+   "was": "Rozumiem následky a chcem zmazať priestor.",
+   "s": "Rozumiem následkom a chcem odstrániť priestor"
+  },
+  {
+   "id": "Common:DeleteKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'odstrániť' on the buttons; 'zmazať' is a third word for the same action.",
+   "was": "Zmazať znalostnú bázu",
+   "s": "Odstrániť znalostnú bázu"
+  },
+  {
+   "id": "Common:DeleteKnowledgeBasesTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog button says 'Odstrániť'.",
+   "was": "Zmazať tieto znalostné bázy?",
+   "s": "Odstrániť tieto znalostné bázy?"
+  },
+  {
+   "id": "Common:DeleteKnowledgeBaseTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog button says 'Odstrániť'.",
+   "was": "Zmazať túto znalostnú bázu?",
+   "s": "Odstrániť túto znalostnú bázu?"
+  },
+  {
+   "id": "Common:DeleteRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'odstrániť' on the buttons; 'zmazať' is a third word for the same action.",
+   "was": "Zmazať miestnosť",
+   "s": "Odstrániť miestnosť"
+  },
+  {
+   "id": "Common:DeleteRoomsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog button says 'Odstrániť'.",
+   "was": "Zmazať tieto miestnosti?",
+   "s": "Odstrániť tieto miestnosti?"
+  },
+  {
+   "id": "Common:DeleteRoomTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog button says 'Odstrániť'.",
+   "was": "Zmazať túto miestnosť?",
+   "s": "Odstrániť túto miestnosť?"
+  },
+  {
+   "id": "Common:DeleteRoomWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog button says 'Odstrániť'.",
+   "was": "Rozumiem následky a chcem zmazať miestnosť.",
+   "s": "Rozumiem následkom a chcem odstrániť miestnosť"
+  },
+  {
+   "id": "Common:DeleteSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'odstrániť' on the buttons; 'zmazať' is a third word for the same action.",
+   "was": "Zmazať sadu zručností",
+   "s": "Odstrániť sadu zručností"
+  },
+  {
+   "id": "Common:DeleteSkillSetsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog button says 'Odstrániť'.",
+   "was": "Zmazať tieto sady zručností?",
+   "s": "Odstrániť tieto sady zručností?"
+  },
+  {
+   "id": "Common:DeleteSkillSetTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog button says 'Odstrániť'.",
+   "was": "Zmazať túto sadu zručností?",
+   "s": "Odstrániť túto sadu zručností?"
+  },
+  {
+   "id": "Common:DeletePermanently",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same English is 'Odstrániť natrvalo' in the AI suggestions, and the Delete button is 'Odstrániť'.",
+   "was": "Vymazať natrvalo",
+   "s": "Odstrániť natrvalo"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Bola ste na pokraji zmazania' is ungrammatical and in the past tense.",
+   "was": "Bola ste na pokraji zmazania skupiny miestností. Chcete pokračovať?",
+   "s": "Chystáte sa odstrániť skupinu miestností. Naozaj chcete pokračovať?"
+  },
+  {
+   "id": "GroupingRooms:RemoveSpaceGroupConfirmation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is 'odstrániť' on the buttons.",
+   "was": "Chystáte sa zmazať skupinu priestorov. Naozaj chcete pokračovať?",
+   "s": "Chystáte sa odstrániť skupinu priestorov. Naozaj chcete pokračovať?"
+  },
+  {
+   "id": "Settings:PortalDeletionHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The text names a button 'Vymazať', while the Delete button is labelled 'Odstrániť'.",
+   "was": "Kliknutím na tlačidlo Vymazať odošlete svoju žiadosť. Túto akciu nemožno vrátiť späť — váš pracovný priestor a jeho údaje nebude možné obnoviť.",
+   "s": "Kliknutím na tlačidlo Odstrániť odošlete svoju žiadosť. Túto akciu nemožno vrátiť späť — váš pracovný priestor a jeho údaje nebude možné obnoviť."
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesForever",
+   "type": "style",
+   "sev": "minor",
+   "d": "A sentence fragment 'Deletion of files.' instead of the warning.",
+   "was": "Mazanie <strong>súborov ({{filesCount}})</strong>.",
+   "s": "Chystáte sa odstrániť <strong>súbory ({{filesCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteItemForeverConfirm",
+   "type": "style",
+   "sev": "minor",
+   "d": "Says deletion 'will be started' instead of asking the user to confirm; unlike the parallel dialogs.",
+   "was": "Mazanie <strong>{{name}}</strong> bude zahájené.",
+   "s": "Chystáte sa odstrániť <strong>{{name}}</strong>."
+  },
+  {
+   "id": "Webhooks:FolderTrashed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'zlikvidovaný' means destroyed; the folder is moved to Trash, as in the parallel file event.",
+   "was": "Priečinok zlikvidovaný",
+   "s": "Priečinok presunutý do koša"
+  },
+  {
+   "id": "Common:RestoreTo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Obnoviť na' does not work with a target folder; the selector asks where to restore.",
+   "was": "Obnoviť na",
+   "s": "Obnoviť do"
+  },
+  {
+   "id": "Common:MoveHere",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Moving files is 'Presunúť' elsewhere; 'Posunúť' is shifting an item in a list.",
+   "was": "Posunúť sem",
+   "s": "Presunúť sem"
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'a 5 viac' is a literal calque; InfoPanel:AndMoreLabel has 'a ďalšie'.",
+   "was": "a <1>{{count}} viac</1>",
+   "s": "a <1>ďalšie ({{count}})</1>"
+  }
+ ]
+}

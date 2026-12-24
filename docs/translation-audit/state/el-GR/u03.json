@@ -1,0 +1,608 @@
+{
+ "lang": "el-GR",
+ "unit": "u03",
+ "at": "2026-12-24T15:36:06.985Z",
+ "hashes": "76b40458adce5208d84162aaece8b95354106b214a548bd6acc9f7b5444edb6f548cbf2c35a7c1a1c6bcda21bda859d2b366dbba30a5a31baed6e8c1037cee249655722ad92ca4c35a8a650bfa6a67aaa4567a1fad61a288d0d234d606db858a3a91be57dd299cc4119d17a7ac57b033cf5c6d76071cfaa42c2b1729355ae95f61489cdbd38d32cdcf1255724bdf9ff1478d4e3b44920f5416ed56f9987ac8c51195dd59e6833d42dffe0421024141d61f2b9a33e03030cd675a345e08aa8bdee6f0dfeb8f9cd5abac2fcd3f7d5190d1d052a6353785607205854709dac1621e9e95cafeb3899c7d29afac9922b2414175c197ce2f31cdeb3566175f3f8d145edd97974aff08c5f6224e802315550880ce06c53e184131950d11ee6bd293e5cd87ff7cacf1111246bd89a32c40c7e9720c9897c5db803a9778a1c544bb78facca00751ffafcb575da3998d535979e56f217fe6292463396410fd41f94520d971ed86232d4d9eb290a5b991f3dcaed0d8c56519d71c2aac9eb189d56fed9373eb61995fb6a8cdf72603c61969a492825e825ee061d46f99f318e85fe9c12452e57ee5ff7f8d1b1d48914364a111f00ebf06c0144335b7af9acbc744a2999b3d3ca148efd787ca79e19d0e3083277095cb3f4ed85c2ed53eb23eb215460cd454678ad75c5b3125c2b63f0954672605f60e3e3733cb123dcaa9a7fab49c7d52fbe2cebc4228aff59d7cae5031f709c374b849919da9308b2b3be906a4e37d5fdc15d8ba4aa66337d0574caa45108f478d2afc3d29566042a7b0871cdd11fa9a146865b73b722c9b1e32e7a5a426eea8490e5db7a42a8631e4e73344a72ee2ec93f7ac44c789b29d4890795eeaa24dce93493f5b832b27a3d36fc98cefcd35c256652e3c1dd5a80653753b85af061a357f9a5ae7d9d26af02bd7552b56924fc808aab41bf1cc0c9bbd4e826ac292f46187e21b7426fd89fb52ea5035353b838f20016b62a35ac6ce27306a5f71be00919c5e67053c4f17e6963e03f9648af1b2204d3ac070abbdfc766c9e5c3228c893ca4995d5896c5ac63d34061f039e81547f53b1a52ee12dc49391b4db8a2fbe4790f3358eca1fb712afcb7844d3d9b705e07081978b9b22fc1112c0589953aa6f3864ef0ea4cd7e1097bc9ca6640f648b06b259d62769ed65e52ef84b9e1d12bd424148ae93610ec61af63ec7434e4dbd7aaab9bad63e505cfdc29116df6fbcb9d34fca9a8ac25259766ef7d3f6a18ab481b45e69723b80ee68a8f557efa68ca72c405681adfa1d0d24f1ca58c73d430aa839a839ccbd6c101f0e1d52e485c64ca8e308418eae0fe48963dc8e6056eae23f7db60db5f595c63c590421ae5332f6a2c6f79825fcc7e94e66037af7f10a8c945bb606c267965aae2b59b8b59adba564c7f68800a1bb087afb04ccc29a9d33df29c21e8ec0e2d5725843530ae4ad3aa6417c152cdbcfa256fd29940af26012d0f9a72c0bfdc2102c437cc34b52b54d85d960828801b38950c68d5b4e7e4c3a6afd4a8860d8187d72032c68474b993ef1424ba981693fe7d6fe77e4a2509d4d0568abb3ce0bfce1ae8c4d7da2a63eb55c8a237b4ed8458bbe981f060d6c49e8f719f3cc7e8b0b527a7b7de47ab3442055145f14ef95317df95bf66c69758d9858b0090bca24c35d9cfc411716a848378b90191b83f3a58fea68ae544fd04f17c35d9b7d03d1084d3f1073cd992f8485473129a44d43bbdef3b8f604298369e9ac356d8ee7a413bafb3c2e2d83e886bfa94cdb904f98fcce1d9912ba6117693c83013e1c7ae1f32d557717fd0df12389cdc7a3ca16981f69ed7d2829460b067970b445cb502beb6670eff5d051ebdd7b75dd588ed63e0094488ec1a2b9280a21bd28de7c2dc677d4dfec5c39f30ff4c66f2b9be5733b1e012355b0b7a3d3377b751c4ad7c01eb5dccb8f01c83d2a3c2e445917deb0d59116700440e243d3ba3be0286cc1cada09f6d0bfb1c2cb029e09162e20e315df447b0ca871643bb7b647c312869c425b2c6b250943f2e0a86e5e6d77aa9fd18354fc288f1527ebd43908742fd37dcc470acde2ea3efa3d6143fe1d4bc75826ccd703f8afce136b72d7e1536ff0f5f28f69c29712b12b43fef0c4420e08c4734ddaff6a1621964d512f74192627dc6d229a8472015d06ed7f35917ec2b242d608953a2873b573e734f965d182f16538524c565cf1eadc8f91b22ea6bb35fc50efde495e87fdf90ef4bba8b0129c46f585e726387e8d04dae4b569a1a37d700bb55482bea9251f5e85b53225522f54919d25525de2176ac8fa6b38cd0791890972cf71514c52c757a3b6ca9c5a4eff5a6a1efa123363c58ad4c3aeb8266a79255a53cdd3465fefe0e8436a5a756771749013f8148228e9badb62156a8094292374856bae3b131559b2a58558ea7c07c0004a2565a745f704db68a7dab81cd23d3ffcc124aa429ccfa26dd253fe8580c4481f622ccb339dcc033f5f58632349cf7e8a9b8067020c42b7cb7951330813162a80171c1fd0c7edd4af0d85b1eb0c8ed9326f11659af8f523961a50b24a614725d36dcdddfa4578f2351ad93065e8c0579bef8bed4394ccfb4fdc82eaf1c7b0286b7b8073df94a75178120aec41f869c89ee34ee788fb911622cbdcbe5750501cb5c5cba1ec4cb34646bbd07372eab5720fda105884dea0210a5997b449ce7bd24ea32d00f800445037d4",
+ "findings": [
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the link is for authorizing yourself in the agent, while it lets other people join the agent as guests.",
+   "was": "Δημιουργήστε έναν καθολικό σύνδεσμο για την εξουσιοδότηση του εαυτού σας ως επισκέπτης στον πράκτορα.",
+   "s": "Δημιουργήστε έναν καθολικό σύνδεσμο με τον οποίο μπορεί κάποιος να συμμετάσχει στον πράκτορα ως επισκέπτης."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of 'automation of authorization' in the agent instead of a link that lets members join it.",
+   "was": "Δημιουργήστε έναν καθολικό σύνδεσμο για τα μέλη για την αυτοματοποίηση εξουσιοδότησης στον πράκτορα.",
+   "s": "Δημιουργήστε έναν καθολικό σύνδεσμο με τον οποίο τα μέλη μπορούν να συμμετάσχουν στον πράκτορα."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the link authorizes yourself in the space, while it lets other people join as guests; the syntax is also broken.",
+   "was": "Δημιουργήστε έναν καθολικό σύνδεσμο για την εξουσιοδότηση στον εαυτό σας στον χώρο ως επισκέπτης.",
+   "s": "Δημιουργήστε έναν καθολικό σύνδεσμο με τον οποίο μπορεί κάποιος να συμμετάσχει στον χώρο ως επισκέπτης."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the link authorizes yourself in the room, while it lets other people join as guests; the syntax is also broken.",
+   "was": "Δημιουργήστε έναν καθολικό σύνδεσμο για την εξουσιοδότηση στον εαυτό σας στο δωμάτιο ως επισκέπτης.",
+   "s": "Δημιουργήστε έναν καθολικό σύνδεσμο με τον οποίο μπορεί κάποιος να συμμετάσχει στο δωμάτιο ως επισκέπτης."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of 'automation of entry' to the room instead of a link that lets members join it.",
+   "was": "Δημιουργήστε έναν καθολικό σύνδεσμο για τα μέλη για την αυτοματοποίηση εισόδου στο δωμάτιο.",
+   "s": "Δημιουργήστε έναν καθολικό σύνδεσμο με τον οποίο τα μέλη μπορούν να συμμετάσχουν στο δωμάτιο."
+  },
+  {
+   "id": "Common:Inviter",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Προσκαλεστής is not an established Greek word; the person who invites is προσκαλών.",
+   "was": "Προσκαλεστής",
+   "s": "Προσκαλών"
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label starts with a lowercase letter, unlike its pair 'Πρώτη εμφάνιση' in the same dialog.",
+   "was": "τελευταία εμφάνιση: {{date}}",
+   "s": "Τελευταία εμφάνιση: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedReasonReset",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The present tense επαναφέρει is used for a completed action; the past επανέφερε is needed.",
+   "was": "Ο χρήστης επαναφέρει τα κλειδιά κρυπτογράφησής του αφού ξέχασε την κωδική φράση.",
+   "s": "Ο χρήστης επανέφερε τα κλειδιά κρυπτογράφησής του αφού ξέχασε την κωδική φράση."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Embeddings' is left in English while other strings say πάροχος ενσωματώσεων, and AI agents are AI πράκτορες elsewhere.",
+   "was": "Η Βάση Γνώσης είναι επί του παρόντος απενεργοποιημένη. Για να ενεργοποιήσετε τη σημασιολογική αναζήτηση και την επεξεργασία εγγράφων για τους πράκτορες Τεχνητής Νοημοσύνης σας, παρακαλούμε να ρυθμίσετε τον πάροχο embeddings στις ρυθμίσεις του χώρου εργασίας.",
+   "s": "Η βάση γνώσης είναι επί του παρόντος απενεργοποιημένη. Για να ενεργοποιήσετε τη σημασιολογική αναζήτηση και την επεξεργασία εγγράφων για τους AI πράκτορές σας, διαμορφώστε τον πάροχο ενσωματώσεων στις ρυθμίσεις του χώρου εργασίας."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Embeddings' is left in English while other strings say πάροχος ενσωματώσεων, and AI agents are AI πράκτορες elsewhere.",
+   "was": "Η Βάση Γνώσης είναι επί του παρόντος απενεργοποιημένη. Για να ενεργοποιήσετε τη σημασιολογική αναζήτηση και την επεξεργασία εγγράφων για τους πράκτορες Τεχνητής Νοημοσύνης, επικοινωνήστε με τον υπερδιαχειριστή για να ρυθμίσει τον πάροχο embeddings.",
+   "s": "Η βάση γνώσης είναι επί του παρόντος απενεργοποιημένη. Για να ενεργοποιήσετε τη σημασιολογική αναζήτηση και την επεξεργασία εγγράφων για τους AI πράκτορες, επικοινωνήστε με τον υπερδιαχειριστή για να διαμορφώσει τον πάροχο ενσωματώσεων."
+  },
+  {
+   "id": "Common:LastActivityDate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The adjective modifies the wrong noun ('last date of activity'); the sibling is 'Ημερομηνία τελευταίας τροποποίησης'.",
+   "was": "Τελευταία ημερομηνία δραστηριότητας",
+   "s": "Ημερομηνία τελευταίας δραστηριότητας"
+  },
+  {
+   "id": "Common:LastOpened",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Last time open' is a calque that does not name the date the file was opened.",
+   "was": "Τελευταία φορά ανοιχτό",
+   "s": "Τελευταίο άνοιγμα"
+  },
+  {
+   "id": "Common:LeaveTheAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling menu items say 'Αποχώρηση από...', while this one reads 'let go of the agent'.",
+   "was": "Αφήστε τον πράκτορα",
+   "s": "Αποχώρηση από τον πράκτορα"
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agents are called AI πράκτορες in the rest of the interface, including the other strings of this page.",
+   "was": "Επιλέξτε ένα πρότυπο, επεξεργαστείτε το και συμπληρώστε το, και στη συνέχεια συλλέξτε και αναλύστε τις απαντήσεις με πράκτορες AI",
+   "s": "Επιλέξτε ένα πρότυπο, επεξεργαστείτε το και συμπληρώστε το, και στη συνέχεια συλλέξτε και αναλύστε τις απαντήσεις με AI πράκτορες"
+  },
+  {
+   "id": "Common:LibraryStatsSubtitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The participle ενισχυμένα does not agree with συλλογή, which it describes.",
+   "was": "Επαγγελματικά πρότυπα με συλλογή δεδομένων ενισχυμένα από AI",
+   "s": "Επαγγελματικά πρότυπα με συλλογή δεδομένων που υποστηρίζεται από AI"
+  },
+  {
+   "id": "Common:LibraryStatsTemplates",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine singular article στην does not agree with language names, which are neuter plural in Greek (Ελληνικά, Αγγλικά).",
+   "was": "{{count}} πρότυπα διαθέσιμα στην {{language}}",
+   "s": "{{count}} πρότυπα διαθέσιμα στη γλώσσα: {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Περιηγήστε is not a valid form of the verb, which also needs the preposition σε, and σε before a language name lacks an article.",
+   "was": "Περιηγήστε {{count}} διαθέσιμα πρότυπα σε {{language}}",
+   "s": "Περιηγηθείτε σε {{count}} πρότυπα διαθέσιμα στη γλώσσα: {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep1DescShort",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The final ν of στην is dropped before β.",
+   "was": "Εξερευνήστε τα διαθέσιμα πρότυπα στην βιβλιοθήκη",
+   "s": "Εξερευνήστε τα διαθέσιμα πρότυπα στη βιβλιοθήκη"
+  },
+  {
+   "id": "Common:LibraryTemplateAboutText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The accusative article στις is followed by a section name in the nominative ('στις «Οι Φόρμες μου»').",
+   "was": "Αυτό είναι ένα έτοιμο πρότυπο φόρμας που μπορείτε να χρησιμοποιήσετε ως αφετηρία για το έγγραφό σας. Επιλέξτε το, προσαρμόστε τα πεδία στις ανάγκες σας και μετά μοιραστείτε το για συμπλήρωση. Οι συμπληρωμένες φόρμες αποθηκεύονται στις «Οι Φόρμες μου», όπου μπορείτε να τις ελέγξετε, να τις κατεβάσετε ή να τις επεξεργαστείτε με AI πράκτορες.",
+   "s": "Αυτό είναι ένα έτοιμο πρότυπο φόρμας που μπορείτε να χρησιμοποιήσετε ως αφετηρία για το έγγραφό σας. Επιλέξτε το, προσαρμόστε τα πεδία στις ανάγκες σας και μετά μοιραστείτε το για συμπλήρωση. Οι συμπληρωμένες φόρμες αποθηκεύονται στην ενότητα «Οι φόρμες μου», όπου μπορείτε να τις ελέγξετε, να τις κατεβάσετε ή να τις επεξεργαστείτε με AI πράκτορες."
+  },
+  {
+   "id": "Common:LibraryTemplateFormat",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Μορφοποίηση means text formatting; the label names the file format (DOCX, PDF).",
+   "was": "Μορφοποίηση",
+   "s": "Μορφή"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quotes a button name that does not exist (the button reads 'Χρησιμοποιήστε αυτό το πρότυπο'), mixes quote styles and puts στις before a nominative section name.",
+   "was": "Κάντε κλικ στο «Χρήση προτύπου» για να προσθέσετε ένα αντίγραφο στις \"Οι φόρμες μου\". Από εκεί μπορείτε να επεξεργαστείτε τα πεδία της φόρμας, να ρυθμίσετε τη ροή συμπλήρωσης και να το μοιραστείτε με τους παραλήπτες. Μόλις συμπληρωθούν, τα αποτελέσματα συλλέγονται αυτόματα.",
+   "s": "Κάντε κλικ στο «Χρησιμοποιήστε αυτό το πρότυπο» για να προσθέσετε ένα αντίγραφο στην ενότητα «Οι φόρμες μου». Από εκεί μπορείτε να επεξεργαστείτε τα πεδία της φόρμας, να ρυθμίσετε τη ροή συμπλήρωσης και να τη μοιραστείτε με τους παραλήπτες. Μόλις συμπληρωθεί η φόρμα, τα αποτελέσματα συλλέγονται αυτόματα."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The inserted duration already contains the preposition ('σε 5 ημέρες'), so the text reads 'σε σε 5 ημέρες'.",
+   "was": "Το αρχείο που μοιράστηκε με σύνδεσμο θα λήξει σε <1>{{date}}</1>",
+   "s": "Το αρχείο που κοινοποιήθηκε με σύνδεσμο θα λήξει <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The variable is the adjective 'απεριόριστο', so without the noun 'χρόνο' the sentence is cut off.",
+   "was": "Ο σύνδεσμος ισχύει για <1>{{date}}</1>",
+   "s": "Ο σύνδεσμος ισχύει για <1>{{date}}</1> χρόνο"
+  },
+  {
+   "id": "Common:LinkNoLongerAvailable",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before the subject is missing.",
+   "was": "Σύνδεσμος δεν είναι πλέον διαθέσιμος",
+   "s": "Ο σύνδεσμος δεν είναι πλέον διαθέσιμος"
+  },
+  {
+   "id": "Common:LinkRemoved",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before the subject is missing.",
+   "was": "Σύνδεσμος αφαιρέθηκε",
+   "s": "Ο σύνδεσμος αφαιρέθηκε"
+  },
+  {
+   "id": "Common:LinkSettingsJoinedUsers",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Συμμετείχαν means 'took part'; the caption explains the counter of users who registered via the link.",
+   "was": "Οι χρήστες συμμετείχαν μέσω αυτού του συνδέσμου",
+   "s": "Χρήστες που εγγράφηκαν μέσω αυτού του συνδέσμου"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The header of the interface is κεφαλίδα in the sibling logo label and elsewhere; επικεφαλίδα is a text heading.",
+   "was": "Λογότυπο για την επικεφαλίδα των προγραμμάτων επεξεργασίας",
+   "s": "Λογότυπο για την κεφαλίδα των προγραμμάτων επεξεργασίας"
+  },
+  {
+   "id": "Common:MobileEditPdfNotAvailableInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Κατάσταση εργασίας means 'working mode', not desktop mode, so the user does not learn where to switch.",
+   "was": "Μη υποστηριζόμενη ενέργεια. Μεταβείτε στην κατάσταση εργασίας για να μπορείτε να επεξεργαστείτε PDF ή να δημιουργήσετε φόρμες PDF.",
+   "s": "Μη υποστηριζόμενη ενέργεια. Μεταβείτε σε κατάσταση επιφάνειας εργασίας για να μπορείτε να επεξεργαστείτε PDF ή να δημιουργήσετε φόρμες PDF."
+  },
+  {
+   "id": "Common:MobileIos",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The app name Documents is translated and inflected here, while the Google Play string keeps it as a name.",
+   "was": "Λήψη {{organizationName}} Εγγράφων από το App Store",
+   "s": "Λήψη {{organizationName}} Documents από το App Store"
+  },
+  {
+   "id": "Common:NewTotalStorage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Συνοτική is not a word (συνολική is meant), and 'new' is lost.",
+   "was": "Συνοτική χωρητικότητα ({{storageUnit}})",
+   "s": "Νέος συνολικός αποθηκευτικός χώρος ({{storageUnit}})"
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Λογοκρισίωση is a nonsense word built on 'censorship' instead of 'bill'.",
+   "was": "Η επόμενη μηνιαία λογοκρισίωση σας θα είναι {{currency}} ξεκινώντας από {{date}}",
+   "s": "Ο επόμενος μηνιαίος λογαριασμός σας θα είναι {{currency}} ξεκινώντας από {{date}}"
+  },
+  {
+   "id": "Common:NoActiveSubscription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Ενεργητική means 'energetic' or 'active voice'; a subscription in force is ενεργή.",
+   "was": "Δεν υπάρχει ενεργητική συνδρομή",
+   "s": "Δεν υπάρχει ενεργή συνδρομή"
+  },
+  {
+   "id": "Common:NoBackupsUsedInMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The month is inserted in the nominative ('Δεκέμβριος 2026'), which is wrong after τον.",
+   "was": "Δεν χρησιμοποιήθηκαν αντίγραφα ασφαλείας τον {{month}}",
+   "s": "Δεν χρησιμοποιήθηκαν αντίγραφα ασφαλείας ({{month}})"
+  },
+  {
+   "id": "Common:NoFindingsFound",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Ευρήματα are research or forensic findings; the title says that a filter returned no results.",
+   "was": "Δεν βρέθηκαν ευρήματα",
+   "s": "Δεν βρέθηκαν αποτελέσματα"
+  },
+  {
+   "id": "Common:NoFindingsFound2",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Ευρήματα are research or forensic findings; the message says that a filter returned no results.",
+   "was": "Δεν βρέθηκαν ευρήματα",
+   "s": "Δεν βρέθηκαν αποτελέσματα"
+  },
+  {
+   "id": "Common:NewFilesDefaultPlace",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name is the plural 'Αρχεία', so 'στο Αρχεία' does not agree.",
+   "was": "Τα νέα έγγραφα αποθηκεύονται από προεπιλογή στο {{sectionName}}",
+   "s": "Τα νέα έγγραφα αποθηκεύονται από προεπιλογή στην ενότητα {{sectionName}}"
+  },
+  {
+   "id": "Common:NoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is μέθοδος πληρωμής in the sibling statuses, not μέσο πληρωμής.",
+   "was": "Δεν είναι συνδεδεμένο μέσο πληρωμής",
+   "s": "Δεν έχει συνδεθεί μέθοδος πληρωμής"
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The second accent before the enclitic is missing (πρόγραμμά σας).",
+   "was": "Δεν περιλαμβάνεται στο τρέχον πρόγραμμα σας",
+   "s": "Δεν περιλαμβάνεται στο τρέχον πρόγραμμά σας"
+  },
+  {
+   "id": "Common:PartialPaymentDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Προχωρώντας is a literal calque of 'moving forward'.",
+   "was": "Προχωρώντας, το πλήρες ποσό θα χρεώνεται μία φορά ανά κύκλο χρέωσης, την τακτική ημερομηνία χρέωσης.",
+   "s": "Στο εξής, το πλήρες ποσό θα χρεώνεται μία φορά ανά κύκλο χρέωσης, κατά την τακτική ημερομηνία χρέωσής σας."
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The second accent before the enclitic is missing (τιμολόγησής σας).",
+   "was": "Σήμερα, πληρώνετε μόνο για τον επιλεγμένο όγκο {{storageUnit}} για τις υπόλοιπες ημέρες μέχρι την ημερομηνία τιμολόγησης σας ({{startDate}} έως {{endDate}}).",
+   "s": "Σήμερα, πληρώνετε μόνο για τον επιλεγμένο όγκο {{storageUnit}} για τις υπόλοιπες ημέρες μέχρι την ημερομηνία τιμολόγησής σας ({{startDate}} έως {{endDate}})."
+  },
+  {
+   "id": "Common:PassphraseTooShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The passphrase is κωδική φράση in all other strings, not φράση πρόσβασης.",
+   "was": "Η φράση πρόσβασης πρέπει να έχει τουλάχιστον {{length}} χαρακτήρες",
+   "s": "Η κωδική φράση πρέπει να έχει τουλάχιστον {{length}} χαρακτήρες"
+  },
+  {
+   "id": "Common:PasswordEntered",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the instruction or action 'Password entry', while the group lists files whose password has already been entered.",
+   "was": "Εισαγωγή κωδικού πρόσβασης",
+   "s": "Ο κωδικός πρόσβασης εισήχθη"
+  },
+  {
+   "id": "Common:PasswordProtectedFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before the subject is missing, and εισάγετε is not the correct imperative.",
+   "was": "Αρχείο <1>{{fileName}}</1> είναι προστατευμένο με κωδικό πρόσβασης. Παρακαλώ εισάγετε τον κωδικό πρόσβασης.",
+   "s": "Το αρχείο <1>{{fileName}}</1> προστατεύεται με κωδικό πρόσβασης. Εισαγάγετε τον κωδικό πρόσβασης"
+  },
+  {
+   "id": "Common:PasswordProtectedFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before the subject is missing, and εισάγετε is not the correct imperative.",
+   "was": "Φάκελος <1>{{folderName}}</1> είναι προστατευμένος με κωδικό πρόσβασης. Παρακαλώ εισάγετε τον κωδικό πρόσβασης.",
+   "s": "Ο φάκελος <1>{{folderName}}</1> προστατεύεται με κωδικό πρόσβασης. Εισαγάγετε τον κωδικό πρόσβασης"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before the subject is missing, and εισάγετε is not the correct imperative.",
+   "was": "Αρχείο <1>{{fileName}}</1> βρίσκεται στον φάκελο με κωδικό πρόσβασης. Παρακαλώ εισάγετε έναν κωδικό για τον φάκελο.",
+   "s": "Το αρχείο <1>{{fileName}}</1> βρίσκεται σε φάκελο που προστατεύεται με κωδικό πρόσβασης. Εισαγάγετε τον κωδικό πρόσβασης για τον φάκελο"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before the subject is missing, and εισάγετε is not the correct imperative.",
+   "was": "Φάκελος <1>{{folderName}}</1> βρίσκεται σε φάκελο με κωδικό πρόσβασης. Παρακαλώ εισάγετε έναν κωδικό για τον φάκελο.",
+   "s": "Ο φάκελος <1>{{folderName}}</1> βρίσκεται σε φάκελο που προστατεύεται με κωδικό πρόσβασης. Εισαγάγετε τον κωδικό πρόσβασης για αυτόν τον φάκελο"
+  },
+  {
+   "id": "Common:PayerResponsibleForBilling",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Φορτώνει means 'loads'; topping up is φορτίζει in this interface.",
+   "was": "Ο πληρωτής φορτώνει το πορτοφόλι, αλλάζει το πρόγραμμα και διαχειρίζεται την κάρτα.",
+   "s": "Ο πληρωτής φορτίζει το πορτοφόλι, αλλάζει το πρόγραμμα και διαχειρίζεται την κάρτα."
+  },
+  {
+   "id": "Common:PerUserLimitContactsHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The deponent verb διαχειρίζονται cannot be passive, so the spending and limits appear to manage something.",
+   "was": "Οι δαπάνες AI ανά χρήστη και τα ατομικά όρια διαχειρίζονται στις <1>Επαφές</1>.",
+   "s": "Η διαχείριση των δαπανών AI ανά χρήστη και των ατομικών ορίων γίνεται στις <1>Επαφές</1>."
+  },
+  {
+   "id": "Common:PluginDisabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast confirms an action, but the text is a noun phrase, 'disabled plugin'.",
+   "was": "Απενεργοποιημένο πρόσθετο",
+   "s": "Το πρόσθετο απενεργοποιήθηκε"
+  },
+  {
+   "id": "Common:PluginEnabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast confirms an action, but the text is a noun phrase, 'enabled plugin'.",
+   "was": "Ενεργοποιημένο πρόσθετο",
+   "s": "Το πρόσθετο ενεργοποιήθηκε"
+  },
+  {
+   "id": "Common:PreventDownloadFile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The final ν of την is dropped before ρ, as in the sibling string.",
+   "was": "Ενεργοποιήστε αυτήν την ρύθμιση για να απενεργοποιήσετε τη λήψη αυτού του αρχείου που κοινοποιήθηκε μέσω συνδέσμου.",
+   "s": "Ενεργοποιήστε αυτήν τη ρύθμιση για να απενεργοποιήσετε τη λήψη αυτού του αρχείου που κοινοποιήθηκε μέσω συνδέσμου."
+  },
+  {
+   "id": "Common:PreventDownloadFolder",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The final ν of την is dropped before ρ, as in the sibling string, and the final period is not in the source.",
+   "was": "Ενεργοποιήστε αυτήν την ρύθμιση για να απενεργοποιήσετε τη λήψη αρχείων και φακέλων από αυτόν τον φάκελο που κοινοποιείται μέσω συνδέσμου.",
+   "s": "Ενεργοποιήστε αυτήν τη ρύθμιση για να απενεργοποιήσετε τη λήψη αρχείων και φακέλων από αυτόν τον φάκελο που κοινοποιείται μέσω συνδέσμου"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'το χώρου εργασίας σας' has the wrong article and case; the subject must be 'ο χώρος εργασίας σας'.",
+   "was": "Η κρυπτογράφηση εκτελείται εξ ολοκλήρου στο πρόγραμμα περιήγησής σας, επομένως τα αρχεία μπορούν να διαβαστούν μόνο από τα άτομα που προσκαλείτε. Βασίζεστε στον κώδικα που παρέχει το χώρου εργασίας σας — κλειδώστε τη συνεδρία σας όταν δεν τη χρησιμοποιείτε.",
+   "s": "Η κρυπτογράφηση εκτελείται εξ ολοκλήρου στο πρόγραμμα περιήγησής σας, επομένως τα αρχεία μπορούν να διαβαστούν μόνο από τα άτομα που προσκαλείτε. Βασίζεστε στον κώδικα που παρέχει ο χώρος εργασίας σας — κλειδώστε τη συνεδρία σας όταν δεν τη χρησιμοποιείτε."
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Υπερβλήθηκε is a wrong passive form for 'was exceeded', and quota is ποσόστωση.",
+   "was": "Το όριο αποθηκευτικού χώρου υπερβλήθηκε. Ελευθερώστε χώρο ή αναβαθμίστε το πρόγραμμά σας και δοκιμάστε ξανά.",
+   "s": "Υπέρβαση της ποσόστωσης αποθηκευτικού χώρου. Ελευθερώστε χώρο ή αναβαθμίστε το πρόγραμμά σας και δοκιμάστε ξανά."
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the recipient name must follow the noun phrase in Greek.",
+   "was": "{{recipientName}} πεδία παραλήπτη",
+   "s": "Πεδία παραλήπτη {{recipientName}}"
+  },
+  {
+   "id": "Common:ReducedAdmins",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Μειωμένοι διαχειριστές' describes the people as diminished; the row shows by how many admins the plan is reduced.",
+   "was": "Μειωμένοι διαχειριστές",
+   "s": "Μείωση διαχειριστών"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The tag name stands outside the sentence because of the English word order.",
+   "was": "<1>{{tag}}</1> αφαιρέθηκε η ετικέτα.",
+   "s": "Η ετικέτα <1>{{tag}}</1> αφαιρέθηκε."
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Αναδιπλωμένο means 'folded'; a wrapped key is a key stored in encrypted form.",
+   "was": "Αφαίρεση αυτού του χρήστη από το κρυπτογραφημένο δωμάτιο; Το αναδιπλωμένο κλειδί του θα αφαιρεθεί από κάθε υπάρχον αρχείο, οπότε δεν θα μπορεί πλέον να κατεβάζει νέα αντίγραφα. Ωστόσο, οτιδήποτε αποκρυπτογράφησε ήδη στη συσκευή του μπορεί να παραμένει προσβάσιμο σε αυτόν.",
+   "s": "Αφαίρεση αυτού του χρήστη από το κρυπτογραφημένο δωμάτιο; Το κρυπτογραφημένο κλειδί του θα αφαιρεθεί από κάθε υπάρχον αρχείο, οπότε δεν θα μπορεί πλέον να κατεβάζει νέα αντίγραφα. Ωστόσο, οτιδήποτε αποκρυπτογράφησε ήδη στη συσκευή του μπορεί να παραμένει προσβάσιμο σε αυτόν."
+  },
+  {
+   "id": "Common:ReportSaveLocation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name is the plural 'Αρχεία', so 'στο Αρχεία' does not agree.",
+   "was": "Η αναφορά θα αποθηκευτεί στο {{sectionName}}",
+   "s": "Η αναφορά θα αποθηκευτεί στην ενότητα {{sectionName}}"
+  },
+  {
+   "id": "Common:RequestsProcessedInMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The month is inserted in the nominative, which is wrong after τον, and 'αιτήματα που επεξεργάστηκαν' reads as if the requests did the processing.",
+   "was": "Αιτήματα που επεξεργάστηκαν τον {{month}}",
+   "s": "Επεξεργασμένα αιτήματα ({{month}})"
+  },
+  {
+   "id": "Common:RestoreBackupResetInfoWarningText",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The genitive plural is accented τρεχόντων, not τρέχοντων.",
+   "was": "Θα γίνει επαναφορά όλων των τρέχοντων κωδικών πρόσβασης. Οι χρήστες του χώρου εργασίας θα λάβουν ένα μήνυμα email με τον σύνδεσμο επαναφοράς της πρόσβασης.",
+   "s": "Θα γίνει επαναφορά όλων των τρεχόντων κωδικών πρόσβασης και οι χρήστες θα λάβουν ένα email με σύνδεσμο για την επαναφορά της πρόσβασης."
+  },
+  {
+   "id": "Common:Review",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Αξιολόγηση means 'evaluation' or 'rating'; reviewing documents is αναθεώρηση and the role is Αναθεωρητής.",
+   "was": "Αξιολόγηση",
+   "s": "Αναθεώρηση"
+  },
+  {
+   "id": "Common:ReviewDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The reviewing right is αναθεώρηση in all other lists of access rights, not ανασκόπηση.",
+   "was": "Προβολή, ανασκόπηση, σχολιασμός.",
+   "s": "Προβολή, αναθεώρηση, σχολιασμός."
+  },
+  {
+   "id": "Common:Reviewing",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'a check is in progress' instead of naming the access right to review.",
+   "was": "Γίνεται έλεγχος",
+   "s": "Αναθεώρηση"
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The room index is ευρετήριο δωματίου in the export command; δείκτης means 'indicator', and 'στο Αρχεία' does not agree.",
+   "was": "Ο δείκτης δωματίου εξήχθη στο {{sectionName}}",
+   "s": "Το ευρετήριο δωματίου εξήχθη στην ενότητα {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomNotificationsDisabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast confirms a completed action but reads as the command 'Disable room notifications'.",
+   "was": "Απενεργοποίηση ειδοποιήσεων δωματίου",
+   "s": "Οι ειδοποιήσεις δωματίου απενεργοποιήθηκαν"
+  },
+  {
+   "id": "Common:RoomNotificationsEnabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast confirms a completed action but reads as the command 'Enable room notifications'.",
+   "was": "Ενεργοποίηση ειδοποιήσεων δωματίου",
+   "s": "Οι ειδοποιήσεις δωματίου ενεργοποιήθηκαν"
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the room name must follow 'Ετικέτες δωματίου'.",
+   "was": "<bold>{{roomName}}</bold> Ετικέτες δωματίου",
+   "s": "Ετικέτες δωματίου <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:RoomToArchiveMove",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before the subject is missing.",
+   "was": "Δωμάτιο μεταφέρθηκε στο {{sectionName}}",
+   "s": "Το δωμάτιο μεταφέρθηκε στο {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'role' is lost, so the history entry reads 'User has been assigned Editor' with no link between the parts.",
+   "was": "έχει εκχωρηθεί",
+   "s": "έχει λάβει τον ρόλο"
+  },
+  {
+   "id": "Common:RoomsModuleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The variable is the Files section, which is not a room, but the text calls it 'your room'.",
+   "was": "Αποθηκεύστε το αντίγραφο ασφαλείας σε ένα νέο δωμάτιο που δημιουργείται ειδικά γι' αυτό, σε ένα υπάρχον δωμάτιο ή στο δωμάτιό σας {{roomName}}.",
+   "s": "Αποθηκεύστε το αντίγραφο ασφαλείας σε ένα νέο δωμάτιο που δημιουργείται ειδικά γι' αυτό, σε ένα υπάρχον δωμάτιο ή στην ενότητα {{roomName}}."
+  },
+  {
+   "id": "Common:RoomsRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The singular toast says διαγράφηκε, as do the knowledge base toasts; the plural says αφαιρέθηκαν.",
+   "was": "Τα δωμάτια αφαιρέθηκαν",
+   "s": "Τα δωμάτια διαγράφηκαν"
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'rooms that are not pinned' instead of the number of rooms just unpinned.",
+   "was": "Μη καρφιτσωμένα δωμάτια: {{count}}",
+   "s": "Ξεκαρφιτσωμένα δωμάτια: {{count}}"
+  },
+  {
+   "id": "Common:SalesDepartmentRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as a request made by the sales department; the user sends a request to it.",
+   "was": "Αίτημα του τμήματος πωλήσεων",
+   "s": "Αίτημα προς το τμήμα πωλήσεων"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the mismatch must be removed in order to keep the current plan, while keeping the plan is the alternative; the wording is also an unclear calque.",
+   "was": "Εξαλείψτε την αναντιστοιχία στην αντικρουόμενη παράμετρο για να συνεχίσετε ή να διατηρήσετε το ενεργό σας πρόγραμμα τιμολόγησης.",
+   "s": "Για να συνεχίσετε, προσαρμόστε την παράμετρο που δεν συμφωνεί με τα όρια του νέου προγράμματος ή διατηρήστε το ενεργό σας πρόγραμμα τιμολόγησης."
+  }
+ ]
+}

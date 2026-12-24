@@ -1,0 +1,808 @@
+{
+ "lang": "sq-AL",
+ "unit": "u03",
+ "at": "2026-12-24T16:07:20.459Z",
+ "hashes": "ba725866383c6594710ca0318f3e4e97f7e2fd024568af2e98786535e1f9b21e9631a7793e06a2660d50e5f4144637989bccf02de7350ec61936ead6f38ee6f9cbb03145f8a6e6a2d623cc14000d8f1e021f969579b876821d1e86b9d400ded24390ed8daf1ef9209696a460c86835c1132e56c1f7b09a34b9fa16f14faae95f3a257b4218bfa0457e2cacb895f8f2391ef67482af27cc60ab17377ac5304ae28248ed4aa4928c1afca064947e3fd6f32f706ed544aeea0a06140bcf566e4e055b2d6eb2188bcc46b4a5d54dc6acbbb268d783a95a52a450fd0955cee46f5ccaf58e9dacf93022a9651c68189138f51041f4c9fa2f13a8adebad8268aaccecebd77f5b38abb5ea854eec1f4c555cb5fc14b98c6a885dee6d6f195d897d988390284489e693910c79eb2ee22cdbe50df56e9f04f871f656e3219ebcaacedbdd70aca5d8bd8087ac374903f7b3b4f230d00153a888e538b9fa371faadb2f9087fee459a2c58d36e706a6a732cb9ee08c3b0d3ffeba3f916aa734c5d6372b27b513ba97c8111fff190b60680c3d7225c488c488fc34edeb2f6796595d01de2181f4786a914441b4ea6a0c7698ce35bbedf1433b6f22c60a523dcc6ed29401137ac36bdf7cb01234308cfb1d2fb71675ac65c068be98cc73eb360d2e54bb43892c9ad2baffefd24ed2b8315723450b4a82ce5f7978755029f50d0edd05cea95dbbdba807eb2a81a7490cb724d96420a78a105682dbd602a23f4673072fb82642a1b10a513e6fd3fce6ea4caa2784f0ace13f2f0967cfbe56450169e3b571be1da151916c0f8674b96932171ad8f4af146d38f3ffc9dcdb2e90b0d9a1c3786d55d37c5f3cab8fe0c055795a4f4b697612887431bb72cbf46613d410a4b5dd9269ecc4c50e265ee7008b47b548e6713fcbb0c73e6a2e236612cd17deed27191b2c566ec66ce8eea4b69aa594b28e06ce90c57970488659658312186ea2471bffc51f1b0cb1d8c282fbc41b481c38af72ee33fe329e1b92323d7194cf76e4f060ee78b7d452d599f391974af4969c137dd1ba88e0d8539428ded0c7e436d051a114f188491091ee350307557031f0d789f42625234dea98f30cd0220e8c0cadf79e8802fb3bd93b5ec6c2feff4923c90446b61c9db0538d9112bd185dbc4357b665e671b3b3b0cd29cd70f3f6cc5fd53d5e7a86fcb69361fc9d1aa3ca9b7b37189022a0b7969c7b6c7d0782b223d32bf1e6183e18389e704e027f2b12e7a2bd20955477d5d16626e1e1e58033582edcddd7d528f3e005e09868bc8bc5757d13e91c2f746ebb71505203d1825541a6edb0c2fad670501da865c7f1e0b2a644ed95da411f747e453cdd11e0253c48af335e02897ae8b47c2869abd06bc36910452e5f785b634d1243db46efe8eef0c11b41ac3b63e4f377581c4de6d5c2521da261291c55865b8c4022979f85bff252340d7b64b28c178a0650cb7e8cfd860d2f63654e361e8e6a209aaebfc569865dd41da4cc65fa72e386dd67db3c49e82977f5b824cef4af2e8301907d9944838040cb908498bd875b14587fd6fe8ff1aa542ea255ac385b0122d717d09ea70afa281a2df3f771b9c9df458b6e8b14af9554546174dcf43f078f345cadee5b120c7fd2db873df6a309176a6c87bdd21bf2abccb73a386aa85c7e2057311b92135681f2860e85b74c06d96c2aac4ffb37423cd0dbdfb725156b8640c494aef66b48ec0f7c269bb1e4bdea026e08c9e31f7204358eb1c4246e6a51892e159795cf66d3bdf32e776d8f4dc1616a85ad7a46285645345a385b13c5dcfc5e3de8366d6b44770e8f033af88378a73b3b7240fedc125e4ad0dd4bd88839f935bdca0af90a1a5aa0e19812929c7bbb017686c3cf35c3f674e190dc8a46818294c477690c6c211080490ea89277464fe218b9ed8bb8c260a17669901275549a3d7b882ea2b2007f9c4ca5c5a72284aa88a013e6ca75ac2adfcbda8ceff48bec320099be4575435901e66484c95ab4ff1cb7dcacab94b01340493d2e0ce932545b42007e541f21ffdd4d8c04bec69652f2141f80a320018208c9b0dc36dc3742fc5be13ae73b5b4208d0996e7d20e8cfb9c6e3e968424f652e8c8dbf68ef42a7be6f4a4bf3420878451ee5c64f64164c5f14b44b4800c1c1792fdb411782b50ebe9fe6b2ac498ecbd189fa59a0213de858e8de6185a39be324f3ac4ac551f038913fef46e51f56dff2d40da92cd287bab8624cddf13818aa84aefc67275973725794a64212dae45befc1e2fb874655ac23141b805c3fbfc9b9d4f14a12c996d4f1c4159805e9a8429541323f1db8df6d48257af0a2a60d9bb00fd486011f5aea5eff50bcf47000e4cc299404316b5b6fc7d4cd6700c5e8e008663f9ecf94c6be27073e228c4194ce7435d6e4c792653ad1189da46928bbcc7c30e92bc8772a19104568d736cef32c81fc9fa4792299d5b10c3c29e46dd9b9843001259c39ea5d8fee56e12bab8efc8edf0f2ecf34285be3bc0d86f99543c3f10318017b6ffbe06d0d107ff40e77140cdc01cb05cfe49ec8ea98b23cf461fa8733af9ae729719b2a89a89c0d42eb7c66e934d02eff53f187b7db7d4127b5269ee3ac7e1abf7bfd302eb845e58e6b701e2ffba25d900a65d3f100c86ab2231ca6bb9e12c25cc1e87a8c9a55dc69864a342376b8445d8c0950f6d4f67003739e77969e848dfeea36739828082447a31be5",
+ "findings": [
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal \"Krijo\" while sibling descriptions use the formal form, and \"vetë-autorizim në agjent\" is a calque nobody understands.",
+   "was": "Krijo një lidhje universale për vetë-autorizim në agjent si mysafir.",
+   "s": "Krijoni një lidhje universale që u lejon njerëzve të bashkohen me agjentin si mysafirë."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal \"Krijo\" while sibling descriptions use the formal form, and \"vetë-autorizim në agjent\" is a calque nobody understands.",
+   "was": "Krijo një lidhje universale për anëtarët për vetë-autorizim në agjent.",
+   "s": "Krijoni një lidhje universale që u lejon anëtarëve të bashkohen me agjentin."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"vetë-autorizimin në hapësirë\" is a calque that does not say the link lets people join as guests.",
+   "was": "Krijoni një lidhje universale për vetë-autorizimin në hapësirë si mysafir.",
+   "s": "Krijoni një lidhje universale që u lejon njerëzve të bashkohen në hapësirë si mysafirë."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"vetë-autorizimin në dhomë\" is a calque that does not say the link lets people join as guests.",
+   "was": "Krijoni një lidhje universale për vetë-autorizimin në dhomë si mysafir.",
+   "s": "Krijoni një lidhje universale që u lejon njerëzve të bashkohen në dhomë si mysafirë."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"vetëautorizim në dhomë\" is a calque that does not say the link lets members join the room.",
+   "was": "Krijoni një lidhje universale për anëtarët për vetëautorizim në dhomë.",
+   "s": "Krijoni një lidhje universale që u lejon anëtarëve të bashkohen në dhomë."
+  },
+  {
+   "id": "Common:KeyChangedAccept",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"besoj\" in the sense of trusting takes the dative, as in the text of the same dialog (\"t'i besoni\").",
+   "was": "Besoni çelësin e ri",
+   "s": "Besojini çelësit të ri"
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label starts with a lowercase letter, unlike the paired \"Parë për herë të parë\".",
+   "was": "parë për herë të fundit: {{date}}",
+   "s": "Parë për herë të fundit: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedReasonAttack",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"të imitojë përdoruesin\" means to mimic the user, not to pose as them.",
+   "was": "Dikush po përpiqet të imitojë përdoruesin. Nëse nuk prisnit një ndryshim çelësi, trajtojeni si të dyshimtë.",
+   "s": "Dikush po përpiqet të hiqet si ky përdorues. Nëse nuk prisnit një ndryshim çelësi, trajtojeni si të dyshimtë."
+  },
+  {
+   "id": "Common:KeySetupIntro",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"ato ... të enkriptuara\" is feminine but refers to the masculine \"skedarët\".",
+   "was": "Dhomat e enkriptuara janë të enkriptuara nga skaji në skaj: çelësi juaj enkripton skedarët në pajisjen tuaj, dhe serveri i ruan ato vetëm të enkriptuara. Konfigurimi kërkon dy hapa.",
+   "s": "Dhomat e enkriptuara janë të enkriptuara nga skaji në skaj: çelësi juaj enkripton skedarët në pajisjen tuaj, dhe serveri i ruan ata vetëm të enkriptuar. Konfigurimi kërkon dy hapa."
+  },
+  {
+   "id": "Common:KeySetupPassphraseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Unlocking the key is \"zhbllokoj\" in the neighbouring strings, not \"shkyç\".",
+   "was": "Shkyç çelësin tuaj kur hapni skedarë të enkriptuar. Vetëm ju e dini.",
+   "s": "Zhbllokon çelësin tuaj kur hapni skedarë të enkriptuar. Vetëm ju e dini."
+  },
+  {
+   "id": "Common:KeysManagementIntro",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"ato ... të enkriptuara\" is feminine but refers to the masculine \"skedarët\".",
+   "was": "Çelësi juaj i enkriptimit mbron skedarët në dhomat e enkriptuara nga skaji në skaj: serveri i ruan ato vetëm të enkriptuara. Frazëkalimi zhbllokon çelësin; fraza e rikuperimit ndihmon të rivendosni aksesin nëse harroni frazëkalimin.",
+   "s": "Çelësi juaj i enkriptimit mbron skedarët në dhomat e enkriptuara nga skaji në skaj: serveri i ruan ata vetëm të enkriptuar. Frazëkalimi zhbllokon çelësin; fraza e rikuperimit ndihmon të rivendosni aksesin nëse harroni frazëkalimin."
+  },
+  {
+   "id": "Common:KnowledgeDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address (\"Ngarko\", \"kompjuteri yt\") while the interface addresses the user formally.",
+   "was": "Ngarko skedarë nga kompjuteri yt ose nga hapësira e punës për të ofruar kontekst më të mirë për bisedën. Shënim: një pjesë ose e gjithë përmbajtja e ngarkuar mund të ekspozohet gjatë bisedës.",
+   "s": "Ngarkoni skedarë nga kompjuteri juaj ose nga hapësira e punës për të ofruar kontekst më të mirë për bisedën. Shënim: një pjesë ose e gjithë përmbajtja e ngarkuar mund të ekspozohet gjatë bisedës."
+  },
+  {
+   "id": "Common:KnowledgeUnavailable",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"e paaktive\" means inactive, not unavailable, and the phrase is not a well-formed statement.",
+   "was": "Baza e njohurive e paaktive",
+   "s": "Baza e njohurive nuk është e disponueshme"
+  },
+  {
+   "id": "Common:LastOpened",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads \"the last ones opened\", while the column header names the time an item was last opened.",
+   "was": "Të fundit të hapur",
+   "s": "Hapur së fundi"
+  },
+  {
+   "id": "Common:LeaveAgentConversationsWarning",
+   "type": "style",
+   "sev": "minor",
+   "d": "The whole warning uses informal address, unlike the rest of the interface and the next string of the same dialog.",
+   "was": "Dëshiron vërtet të largohesh nga ky agjent? Bisedat e tua me të, përfshirë skedarët në to, do të fshihen përgjithmonë. Mund t'i bashkohesh përsëri nëpërmjet një ftese të re nga një menaxher agjenti, por bisedat e tua nuk do të rikthehen.",
+   "s": "Dëshironi vërtet të largoheni nga ky agjent? Bisedat tuaja me të, përfshirë skedarët në to, do të fshihen përgjithmonë. Mund t'i bashkoheni përsëri nëpërmjet një ftese të re nga një menaxher agjenti, por bisedat tuaja nuk do të rikthehen."
+  },
+  {
+   "id": "Common:LibraryStatsCountries",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Disponues\" means holder/possessor, not available.",
+   "was": "Disponues në {{count}} vende",
+   "s": "E disponueshme në {{count}} vende"
+  },
+  {
+   "id": "Common:LibraryStep3Desc",
+   "type": "style",
+   "sev": "minor",
+   "d": "Mixes informal \"Merr\" with formal \"përdorni\" in one sentence.",
+   "was": "Merr rezultate nga formularët e plotësuar dhe përdorni agjentë IA për të përpunuar të dhënat",
+   "s": "Merrni rezultate nga formularët e plotësuar dhe përdorni agjentë IA për të përpunuar të dhënat"
+  },
+  {
+   "id": "Common:LibraryStep3Title",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Mbledh\" is the indicative; the imperative of the verb is \"mblidh\".",
+   "was": "Mbledh dhe analizo",
+   "s": "Mblidh dhe analizo"
+  },
+  {
+   "id": "Common:LibraryTemplateLastRevision",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Revisi\" is not an Albanian word.",
+   "was": "Revisi i fundit",
+   "s": "Rishikimi i fundit"
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"jo-disponibël\" is not an Albanian word; the sibling string says \"e padisponueshme\".",
+   "was": "Periudha e lehtësimit është aktive <1>nga {{fromDate}} deri në {{byDate}}</1> (ditë të mbetura: <2>{{delayDaysCount}}</2>). Gjatë kësaj kohe, administratorët nuk mund të krijojnë dhoma të reja ose të shtojnë përdorues të rinj. Pasi të përfundojë periudha e lehtësimit, hapësira e punës do të bëhet jo-disponibël derisa të aktivizohet një licencë e re.",
+   "s": "Periudha e lehtësimit është aktive <1>nga {{fromDate}} deri në {{byDate}}</1> (ditë të mbetura: <2>{{delayDaysCount}}</2>). Gjatë kësaj kohe, administratorët nuk mund të krijojnë dhoma të reja ose të shtojnë përdorues të rinj. Pasi të përfundojë periudha e lehtësimit, hapësira e punës do të jetë e padisponueshme derisa të aktivizohet një licencë e re."
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"u fillua\" is a wrong passive; a period \"filloi\".",
+   "was": "Licenca ka skaduar. Periudha e lehtësimit u fillua më <1>{{date}}</1>",
+   "s": "Licenca ka skaduar. Periudha e lehtësimit filloi më <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkCopySuccessWithCustomFilter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A stray \"të\" before \"kujtesën\", \"enabled\" is lost, and the clipboard is \"kujtesa e fragmenteve\" in sibling messages.",
+   "was": "Lidhja me skedarin me <strong>Filtër të personalizuar</strong> u kopjua me sukses në të kujtesën e përkohshme.",
+   "s": "Lidhja me skedarin me <strong>Filtër të personalizuar</strong> të aktivizuar u kopjua me sukses në kujtesën e fragmenteve."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a relative time that already has its own preposition (\"në 5 ditë\"), so \"më\" before it is wrong; the sibling string has none.",
+   "was": "Skedari i ndarë përmes lidhjes do të skadojë më <1>{{date}}</1>",
+   "s": "Skedari i ndarë përmes lidhjes do të skadojë <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is \"e pakufizuar\" in the nominative, so the sentence reads \"për një kohë e pakufizuar\" with a wrong case.",
+   "was": "Kjo lidhje është e vlefshme për një kohë <1>{{date}}</1>",
+   "s": "Vlefshmëria e kësaj lidhjeje është <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkName",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"i\" is missing.",
+   "was": "Emri lidhjes",
+   "s": "Emri i lidhjes"
+  },
+  {
+   "id": "Common:LinkSettingsLimitDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"i papërshtatshëm\" means unsuitable, not unavailable.",
+   "was": "Pasi të arrihet ky kufi, regjistrimi përmes lidhjes do të bëhet i papërshtatshëm",
+   "s": "Pasi të arrihet ky kufi, regjistrimi përmes lidhjes do të bëhet i padisponueshëm"
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToastDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Korektoni\" is a misspelled word; adjusting a limit is \"rregulloni\".",
+   "was": "Korektoni kufirin në cilësimet ose krijoni një lidhje të re për të lejuar regjistrimet e përdoruesve të rinj.",
+   "s": "Rregulloni kufirin në cilësimet ose krijoni një lidhje të re për të lejuar regjistrimet e përdoruesve të rinj."
+  },
+  {
+   "id": "Common:ListAccounts",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A panel title is translated as a command; the sibling title is \"Lista e kontakteve\".",
+   "was": "Listoni llogaritë",
+   "s": "Lista e llogarive"
+  },
+  {
+   "id": "Common:LockNow",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button says \"I lock now\" (first person) instead of the imperative.",
+   "was": "Bllokoj tani",
+   "s": "Blloko tani"
+  },
+  {
+   "id": "Common:Login",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Used as a profile tab name and as the label of the account name field, where the command \"Enter\" is wrong; a noun is needed.",
+   "was": "Hyni",
+   "s": "Identifikimi"
+  },
+  {
+   "id": "Common:LowCreditsBalance",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite plural is \"Kreditet\", as in all other strings.",
+   "was": "Kreditë tuaja po mbarojnë. Shtoni më shumë kredite për të shmangur ndërprerjet e agjentëve dhe mjeteve të IA.",
+   "s": "Kreditet tuaja po mbarojnë. Shtoni më shumë kredite për të shmangur ndërprerjet e agjentëve dhe mjeteve të IA."
+  },
+  {
+   "id": "Common:MainHeaderSelectAll",
+   "type": "style",
+   "sev": "minor",
+   "d": "The slashed gender ending looks unfinished; \"select\" is \"zgjidhni\" elsewhere.",
+   "was": "Selektoni të gjithë/a",
+   "s": "Zgjidhni të gjitha"
+  },
+  {
+   "id": "Common:ManyEmails",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"many email addresses were analyzed\", so the user does not see that there are too many.",
+   "was": "Shumë adresa emaili u analizuan",
+   "s": "U gjetën tepër shumë adresa emaili"
+  },
+  {
+   "id": "Common:Media",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Mjetet\" means tools; the filter shows audio and video files.",
+   "was": "Mjetet",
+   "s": "Media"
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Tarifimet e tarifës\" is a tautology; these are the plan charges.",
+   "was": "Tarifimet e tarifës po kalojnë nga Stripe te portofoli juaj.",
+   "s": "Pagesat e planit po kalojnë nga Stripe te portofoli juaj."
+  },
+  {
+   "id": "Common:MigrateCurrentTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same dialog calls it \"Plani i ri\"; \"Tarifa aktuale\" reads as the current fee.",
+   "was": "Tarifa aktuale",
+   "s": "Plani aktual"
+  },
+  {
+   "id": "Common:MobileAndroid",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Documents\" is part of the mobile app name; the translation invites the user to get some documents.",
+   "was": "Merrni dokumente {{organizationName}} në Google Play",
+   "s": "Merrni {{organizationName}} Documents në Google Play"
+  },
+  {
+   "id": "Common:MobileIos",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Documents\" is part of the mobile app name; the translation invites the user to download documents.",
+   "was": "Shkarkoni dokumentet e {{organizationName}} në App Store",
+   "s": "Shkarkoni {{organizationName}} Documents në App Store"
+  },
+  {
+   "id": "Common:MobileLinux",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: the organization name must follow the noun in Albanian.",
+   "was": "Shkarkoni {{organizationName}} Redaktuesit e Desktopit për Linux",
+   "s": "Shkarkoni Redaktuesit e Desktopit {{organizationName}} për Linux"
+  },
+  {
+   "id": "Common:MobileMac",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: the organization name must follow the noun in Albanian.",
+   "was": "Shkarkoni {{organizationName}} Redaktuesit e Desktopit për macOS",
+   "s": "Shkarkoni Redaktuesit e Desktopit {{organizationName}} për macOS"
+  },
+  {
+   "id": "Common:MobileStartFillingPdfNotAvailableInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Desktop mode is \"modaliteti i desktopit\" in the sibling message, here \"mënyrën desktop\".",
+   "was": "Veprim i pambështetur. Ju lutem kaloni në mënyrën desktop për të plotësuar formularë PDF.",
+   "s": "Veprim i pambështetur. Ju lutem kaloni në modalitetin e desktopit për të plotësuar formularë PDF."
+  },
+  {
+   "id": "Common:MobileWin",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: the organization name must follow the noun in Albanian.",
+   "was": "Shkarkoni {{organizationName}} Redaktuesit e Desktopit për Windows",
+   "s": "Shkarkoni Redaktuesit e Desktopit {{organizationName}} për Windows"
+  },
+  {
+   "id": "Common:Next",
+   "type": "style",
+   "sev": "minor",
+   "d": "A slashed gender ending on a button looks unfinished; the paired button is \"E mëparshme\".",
+   "was": "Tjetri/a",
+   "s": "Tjetra"
+  },
+  {
+   "id": "Common:NoAIAgentsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal \"Krijo ... ku e la\" while the interface addresses the user formally.",
+   "was": "Me sa duket nuk ka agjentë të gatshëm për të vazhduar këtë bisedë. Krijo një agjent të ri për ta vazhduar bisedën pikërisht aty ku e la.",
+   "s": "Me sa duket nuk ka agjentë të gatshëm për të vazhduar këtë bisedë. Krijoni një agjent të ri për ta vazhduar bisedën pikërisht aty ku e latë."
+  },
+  {
+   "id": "Common:NoPaymentMethodDesc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"llogari\" is feminine: \"i kësaj llogarie\", not \"i këtij llogarie\".",
+   "was": "Për të aksesuar shërbime me pagesë, ju lutemi lidhni një mënyrë pagese. Personi që e shton automatikisht do të caktohet si Pagues i këtij llogarie.",
+   "s": "Për të aksesuar shërbime me pagesë, ju lutemi lidhni një mënyrë pagese. Personi që e shton automatikisht do të caktohet si Pagues i kësaj llogarie."
+  },
+  {
+   "id": "Common:NoMCPServersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings section is named \"Cilësimet e IA\".",
+   "was": "Shkoni te Cilësimet >> Cilësimet IA >> {{mcpServers}} për të lidhur serverë për këtë agjent IA.",
+   "s": "Shkoni te Cilësimet >> Cilësimet e IA >> {{mcpServers}} për të lidhur serverë për këtë agjent IA."
+  },
+  {
+   "id": "Common:OAuthRoomsReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal \"Shiko\" while all sibling permission descriptions say \"Shikoni\".",
+   "was": "Shiko të gjitha dhomat",
+   "s": "Shikoni të gjitha dhomat"
+  },
+  {
+   "id": "Common:OpenLocation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Hape\" already contains the object pronoun, so it cannot be followed by the object this way.",
+   "was": "Hape vendndodhjen",
+   "s": "Hapni vendndodhjen"
+  },
+  {
+   "id": "Common:Other",
+   "type": "style",
+   "sev": "minor",
+   "d": "The slashed gender ending looks unfinished; the label refers to files (masculine).",
+   "was": "Të tjerë/a",
+   "s": "Të tjerë"
+  },
+  {
+   "id": "Common:PageOfTotalPage",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English \"of\" is left in.",
+   "was": "{{page}} of {{totalPage}}",
+   "s": "{{page}} nga {{totalPage}}"
+  },
+  {
+   "id": "Common:Paid",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label marks a paid feature or paid user (as opposed to \"Falas\"), while \"Paguar\" says that something has been paid.",
+   "was": "Paguar",
+   "s": "Me pagesë"
+  },
+  {
+   "id": "Common:PartialPaymentDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Duke u zhvilluar përpara\" is a meaningless calque of \"Moving forward\".",
+   "was": "Duke u zhvilluar përpara, shuma e plotë do të debitohet një herë për cikël faturimi në datën tuaj të rregullt të faturimit.",
+   "s": "Nga tani e tutje, shuma e plotë do të debitohet një herë për cikël faturimi në datën tuaj të rregullt të faturimit."
+  },
+  {
+   "id": "Common:PartialPaymentNoDate",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal \"po paguan\" while the next sentence of the same text uses the formal form.",
+   "was": "Sot, po paguan vetëm për sasinë e zgjedhur të {{storageUnit}} për ditët që mbeten deri në datën e faturimit.",
+   "s": "Sot po paguani vetëm për sasinë e zgjedhur të {{storageUnit}} për ditët që mbeten deri në datën e faturimit."
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal \"po paguan\" while the next sentence of the same text uses the formal form.",
+   "was": "Sot, po paguan vetëm për sasinë e zgjedhur të {{storageUnit}} për ditët që mbeten deri në datën e faturimit ({{startDate}} deri në {{endDate}}).",
+   "s": "Sot po paguani vetëm për sasinë e zgjedhur të {{storageUnit}} për ditët që mbeten deri në datën e faturimit ({{startDate}} deri në {{endDate}})."
+  },
+  {
+   "id": "Common:PasskeyDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The toggle that shows this message is \"Zhblloko me çelës kalimi\", and unlocking the key is \"zhbllokoj\" elsewhere.",
+   "was": "Shkyçja me çelës kalimi u çaktivizua në këtë pajisje.",
+   "s": "Zhbllokimi me çelës kalimi u çaktivizua në këtë pajisje."
+  },
+  {
+   "id": "Common:PasskeyEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The toggle that shows this message is \"Zhblloko me çelës kalimi\", and unlocking the key is \"zhbllokoj\" elsewhere.",
+   "was": "Shkyçja me çelës kalimi u aktivizua në këtë pajisje.",
+   "s": "Zhbllokimi me çelës kalimi u aktivizua në këtë pajisje."
+  },
+  {
+   "id": "Common:PasskeyEnrollFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The toggle is \"Zhblloko me çelës kalimi\", and unlocking the key is \"zhbllokoj\" elsewhere.",
+   "was": "Shkyçja me çelës kalimi nuk u konfigurua dot në këtë pajisje.",
+   "s": "Zhbllokimi me çelës kalimi nuk u konfigurua dot në këtë pajisje."
+  },
+  {
+   "id": "Common:PasskeyUnlockButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is \"Zhblloko me çelës kalimi\" on the toggle, here \"Shkyçe\".",
+   "was": "Shkyçe me një çelës kalimi",
+   "s": "Zhblloko me një çelës kalimi"
+  },
+  {
+   "id": "Common:PasswordLimitUpperCase",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The list of requirements needs the indefinite form, like \"numra\" and \"karaktere të veçanta\".",
+   "was": "shkronjat e mëdha",
+   "s": "shkronja të mëdha"
+  },
+  {
+   "id": "Common:PasswordMinimumLength",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "A stray quotation mark at the end is shown to the user.",
+   "was": "Gjatësia minimale\"",
+   "s": "Gjatësia minimale"
+  },
+  {
+   "id": "Common:PerUserYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"/në vit\" doubles the slash with a preposition; the monthly counterpart is \"/muaj\".",
+   "was": "<1>{{price}}</1> për administrator/në vit",
+   "s": "<1>{{price}}</1> për administrator/vit"
+  },
+  {
+   "id": "Common:Pin",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Gomë\" means rubber or tyre; the action is pin, paired with \"Zhgozhdoni\".",
+   "was": "Gomë",
+   "s": "Gozhdoni"
+  },
+  {
+   "id": "Common:PinToTop",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"to top\" is lost.",
+   "was": "Gozhdoni",
+   "s": "Gozhdoni në krye"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The space before the value is missing and \"është X i hapësirës ruajtëse\" is ungrammatical.",
+   "was": "Kufizimi i tarifës së re është<1>{{storageValue}}</1> i hapësirës ruajtëse, dhe ruajtja juaj aktuale e përdorur është <1>{{currentStorageValue}}</1>.",
+   "s": "Kufiri i hapësirës ruajtëse të planit të ri është <1>{{storageValue}}</1>, ndërsa aktualisht po përdorni <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PreparationForAIFailedInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "The program speaks in the first person singular and addresses the user informally.",
+   "was": "Nuk munda ta përgatisja skedarin për IA — ekzekuto përsëri përgatitjen.",
+   "s": "Skedari nuk u përgatit dot për IA — ekzekutoni përsëri përgatitjen."
+  },
+  {
+   "id": "Common:Preparing",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The badge shows an ongoing state, while \"Përgatitja\" is just the noun \"the preparation\".",
+   "was": "Përgatitja",
+   "s": "Në përgatitje"
+  },
+  {
+   "id": "Common:PreviousPlan",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Plan para\" is broken: \"para\" is a preposition (or \"money\"), not the adjective previous.",
+   "was": "<1>Plan para:</1> {{amount}} <2>({{price}}/muaj)</2>",
+   "s": "<1>Plani i mëparshëm:</1> {{amount}} <2>({{price}}/muaj)</2>"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"hapësirës së punës juaj\" is in the wrong case, and the statement \"you rely on\" became the command \"rely on\".",
+   "was": "Enkriptimi ekzekutohet tërësisht në shfletuesin tuaj, kështu që skedarët mund t'i lexojnë vetëm personat që ftoni. Mbështeteni te kodi që ofron hapësirës së punës juaj — kyçeni sesionin kur nuk e përdorni.",
+   "s": "Enkriptimi ekzekutohet tërësisht në shfletuesin tuaj, kështu që skedarët mund t'i lexojnë vetëm personat që ftoni. Ju mbështeteni te kodi që ofron hapësira juaj e punës — bllokojeni sesionin kur nuk e përdorni."
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "End-to-end is \"nga skaji në skaj\" in the other strings.",
+   "was": "Enkriptim skaj-më-skaj në anën e klientit",
+   "s": "Enkriptim nga skaji në skaj në anën e klientit"
+  },
+  {
+   "id": "Common:PrivateRoomsSectionNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "End-to-end is \"nga skaji në skaj\" in the other strings.",
+   "was": "Skedarët këtu janë të enkriptuar skaj-më-skaj: vetëm anëtarët e dhomës mund t'i lexojnë.",
+   "s": "Skedarët këtu janë të enkriptuar nga skaji në skaj: vetëm anëtarët e dhomës mund t'i lexojnë."
+  },
+  {
+   "id": "Common:Protected",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The adjective needs its article and must agree with the feminine \"lidhje\".",
+   "was": "mbrojtur",
+   "s": "e mbrojtur"
+  },
+  {
+   "id": "Common:ProvideBrandedExperience",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"përdoruesit e fundit\" means the last users and \"përvojë të markuar\" a marked experience.",
+   "was": "Ofroni një përvojë të markuar për përdoruesit e fundit tuaj",
+   "s": "Ofroni një përvojë me markën tuaj për përdoruesit tuaj fundorë"
+  },
+  {
+   "id": "Common:ProviderSsoSetting",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Hyrja e vetme\" reads as the only entrance; the feature is called \"Single Sign-On\" in the settings.",
+   "was": "Hyrja e vetme",
+   "s": "Single Sign-On"
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"autorizoni\" asks the user to authorize something, while they need to sign in.",
+   "was": "Kjo dhomë është e hapur në mënyrën <1>{{roomMode}}</1>. Nëse keni një llogari në këtë hapësirë pune, ju lutem autorizoni.",
+   "s": "Kjo dhomë është e hapur në modalitetin <1>{{roomMode}}</1>. Nëse keni një llogari në këtë hapësirë pune, ju lutemi identifikohuni."
+  },
+  {
+   "id": "Common:QuotaPaidUserLimitError",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "A stray quotation mark at the end, and the limit is on users (plural), not on one user.",
+   "was": "Kufiri i përdoruesit me pagesë është arritur.\"",
+   "s": "Kufiri i përdoruesve me pagesë është arritur."
+  },
+  {
+   "id": "Common:RecommendedTopUpAmount",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Sasia\" is a quantity; an amount of money is \"shuma\".",
+   "was": "Sasia e rekomanduar për rimbushje: {{amount}}",
+   "s": "Shuma e rekomanduar për rimbushje: {{amount}}"
+  },
+  {
+   "id": "Common:RemainingBalanceAfterPurchase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The wallet balance is \"balanca\" in the sibling billing strings, and the purchase is singular.",
+   "was": "Saldo i mbetur pas blerjeve: {{currency}}",
+   "s": "Balanca e mbetur pas blerjes: {{currency}}"
+  },
+  {
+   "id": "Common:Remember",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Më kujto mua\" reads as \"remind me\"; the login checkbox is \"Më mbaj mend\".",
+   "was": "Më kujto mua",
+   "s": "Më mbaj mend"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order gives an ungrammatical message; the noun must come first and a verb is needed.",
+   "was": "<1>{{tag}}</1> etiketa e hiqur.",
+   "s": "Etiketa <1>{{tag}}</1> u hoq."
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the wrapper of the key is removed instead of the wrapped key, and loses \"no longer\".",
+   "was": "Të hiqet ky përdorues nga dhoma e enkriptuar? Mbështjellësi i çelësit të tyre do të hiqet nga çdo skedar ekzistues, kështu që ata nuk mund të shkarkojnë kopje të reja. Megjithatë, çdo gjë që kanë dekriptuar tashmë në pajisjen e tyre mund të jetë ende e aksesueshme për ta.",
+   "s": "Të hiqet ky përdorues nga dhoma e enkriptuar? Çelësi i tij i mbështjellë do të hiqet nga çdo skedar ekzistues, kështu që ai nuk do të mund të shkarkojë më kopje të reja. Megjithatë, çdo gjë që ka dekriptuar tashmë në pajisjen e tij mund të jetë ende e aksesueshme për të."
+  },
+  {
+   "id": "Common:RenewTheLicense",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Rinikuaj\" is not a word; renew is \"rinovo\".",
+   "was": "Rinikuaj licencën",
+   "s": "Rinovoni licencën"
+  },
+  {
+   "id": "Common:RequiredField",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Fusha e kërkuar\" can be read as the searched field; the sibling error says \"fushë e detyrueshme\".",
+   "was": "Fusha e kërkuar",
+   "s": "Fushë e detyrueshme"
+  },
+  {
+   "id": "Common:ResetEncryptionKeysConfirmation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Shkruajini\" contains a plural object pronoun (\"write them\") that does not fit one word.",
+   "was": "Shkruajini {{token}} për të konfirmuar",
+   "s": "Shkruani {{token}} për të konfirmuar"
+  },
+  {
+   "id": "Common:ResetEncryptionKeysPartialFailure",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"çelës/a\" and \"fshihej/fshiheshin\" are unreadable slashed forms.",
+   "was": "Rivendosja përfundoi, por {{count}} çelës/a nuk mund të fshihej/fshiheshin në server. Provoni përsëri më vonë.",
+   "s": "Rivendosja përfundoi, por disa çelësa ({{count}}) nuk u fshinë dot në server. Provoni përsëri më vonë."
+  },
+  {
+   "id": "Common:ResetSettings",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "\"në fillim\" reads as \"first\" and is not in the source.",
+   "was": "Rivendosni cilësimet në fillim",
+   "s": "Rivendosni cilësimet"
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The Complete folder is named with the command \"Përfundoni\"; the sibling role descriptions say \"Përfunduar\".",
+   "was": "Plotësuesit e formularëve mund të plotësojnë formularët dhe të shikojnë vetëm formularët e tyre të plotësuar/filluar brenda dosjeve Përfundoni dhe Në proces.",
+   "s": "Plotësuesit e formularëve mund të plotësojnë formularët dhe të shikojnë vetëm formularët e tyre të plotësuar/filluar brenda dosjeve Përfunduar dhe Në proces."
+  },
+  {
+   "id": "Common:RoomCover",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"i\" is missing.",
+   "was": "Kapaku dhomës",
+   "s": "Kapaku i dhomës"
+  },
+  {
+   "id": "Common:RoomExternalLinkRevoked",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The space before the title is missing, and the present \"revokohet\" is used for a completed action next to \"u krijua\".",
+   "was": "Lidhja e mëparshme<1>«{{linkTitle}}»</1> revokohet <br/> Lidhja e re <1>«{{linkTitle}}»</1> u krijua",
+   "s": "Lidhja e mëparshme <1>«{{linkTitle}}»</1> u revokua <br/> Lidhja e re <1>«{{linkTitle}}»</1> u krijua"
+  },
+  {
+   "id": "Common:RoomGroupRemove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the group was deleted, while it was only removed from the room.",
+   "was": "Grupi u fshi",
+   "s": "Grupi u hoq"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A history entry is translated as a command, and the space before the value is missing.",
+   "was": "Caktoni jetëgjatësinë prej<1>{{data}}</1> për të gjithë skedarët në dhomë",
+   "s": "Jetëgjatësia prej <1>{{data}}</1> u caktua për të gjithë skedarët në dhomë"
+  },
+  {
+   "id": "Common:RoomLinkSuccessfullyCreatedAndCopied",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Typo: \"LIdhja\" with a capital I.",
+   "was": "LIdhja u krijua me sukses dhe u kopjua në kujtesën e fragmenteve",
+   "s": "Lidhja u krijua me sukses dhe u kopjua në kujtesën e fragmenteve"
+  },
+  {
+   "id": "Common:RoomManager",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"i\" is missing.",
+   "was": "Menaxheri dhomës",
+   "s": "Menaxheri i dhomës"
+  },
+  {
+   "id": "Common:RoomName",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"i\" is missing.",
+   "was": "Emri dhomës",
+   "s": "Emri i dhomës"
+  },
+  {
+   "id": "Common:RoomPinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pinning is \"gozhdoj\" in all sibling messages, and the toast should state a completed action.",
+   "was": "Dhoma e fiksuar",
+   "s": "Dhoma u gozhdua"
+  },
+  {
+   "id": "Common:RoomRemoved",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The indefinite \"Dhomë është hequr\" is ungrammatical.",
+   "was": "Dhomë është hequr",
+   "s": "Dhoma u hoq"
+  },
+  {
+   "id": "Common:RoomRenamed",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "Spaces before both room names are missing, so the words run together.",
+   "was": "Dhoma<1>«{{oldRoomTitle}}»</1> u riemërua në<2>«{{roomTitle}}»</2>",
+   "s": "Dhoma <1>«{{oldRoomTitle}}»</1> u riemërua në <2>«{{roomTitle}}»</2>"
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the room name must follow the noun phrase in Albanian.",
+   "was": "<bold>{{roomName}}</bold> etiketat e dhomës",
+   "s": "Etiketat e dhomës <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"ngjitësh\" (paste) for pin next to \"Zhgozhdoni\", and informal and formal address are mixed.",
+   "was": "Nuk mund të ngjitësh më shumë se 10 dhoma në krye. Zhgozhdoni disa që janë të gozhduara aktualisht.",
+   "s": "Nuk mund të gozhdoni më shumë se 10 dhoma në krye. Zhgozhdoni disa që janë të gozhduara aktualisht."
+  },
+  {
+   "id": "Common:SalesDepartmentRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the request comes from the sales department, while the user sends it to them.",
+   "was": "Kërkesa e departamentit të shitjeve",
+   "s": "Kërkesë për departamentin e shitjeve"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Keeping the current plan is presented as a result of fixing the mismatch instead of the alternative to it.",
+   "was": "Ju lutemi eliminoni mospërputhjen në parametrin kundërshtues për të vazhduar ose mbajtur planin tuaj aktiv të çmimeve.",
+   "s": "Ju lutemi eliminoni mospërputhjen në parametrin që bie ndesh për të vazhduar, ose mbani planin tuaj aktual të çmimeve."
+  }
+ ]
+}

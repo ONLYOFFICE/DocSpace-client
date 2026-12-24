@@ -1,0 +1,656 @@
+{
+ "lang": "it",
+ "unit": "u06",
+ "at": "2026-12-24T13:42:42.257Z",
+ "hashes": "1b1485fd309065672b32df6a6f91645ca7afcb2057ee13743fd124297e76b2a56a8dc1511047b8d492d44f2bb155cf5d7397b3d19467601722238dfbe1ca24236e004b0194acca2bab30db18ab095f344b6603a4f72e7b1ea9e5691a55f7ded74c3d8bbd85e6fbabdadf7db22cd5428fca482e5db9b0a6e67a7a740469150d5ef5392340109e75657a50100616a96f2fe1cfe75ff5340b1d02f472b5e3c327e8dce114a8b4c714ad407f9ca692aabb93874c582e1fbee57058941ad6d5e196d16c7afe489d5d2c58a99b215d87282063036254c3eeb9f3266b9e8fb566c53ef15bf761f3e74997501f6b5c7b93007326720b8e57905a33da4c8465e34c2c41e86daa73f2a4225237d5cb63843b52b9d76b96407665817865cd530f5b41700b64617603812bce0b72055bc491c325c77c3a4a0c6ab786bf86fe522c031795cb4914774944ad1441f9288cefbec5901d6540e923aa8cf69e776329b2cb36ff3c5f9d8fd846d37876f7f26434471124122261545e4119d12904296d907768a49d8551bbd19d5d42da33a13939bfe1329a33b50a881c8088d71c2a255cb50a31ce20d201cb248345cf42e95027f9f51236697f3824baffe595550199f8c447bc7677ded648d8d6e2e25383a18abc3f25ff4490eb68f48b4660a519702c19698d945de5b46ab3ee82a9d93eaf98ed75c327e3cd9431c668b9054c4ef2421479778908d7a6d7f1d661a2e3919a04a7c69f1b8d409eaa011ba240f5ad0fff8d9dc2b7f234889c82af9fb39b1b0f92514f22c933df62d71a317de2bbfcd9fb274973149a2909052081b6e6dd0e979d42e61e24ff7f67e2f3537a95818b68e7966c8d87865cba417e04a45633f730c53cf0f841d970c621ed8664139376a255b18f17779cb49c59ee3412459b89cf65649c975d837e6a07b1173de90c71d8162d031ce9eb2121386143cc1131a7e6bb35917a664456cbf96249aaffdfc8768e9ea6ace611fe32847083c8c9922f7427845611aa04b3376f7b0696c9f4dea71c314f7f01e5ee5cd7fb3339b53ca0e1faf0e2c2b85338623c45bff9a4419f639f4e13ee4f7f8fc81c0864145eeaaaa167ba9c62f307485f35589416736650a307b2e3622479be0d19dd0b44eb95735acc6411b2f2d09586b94579fe83b4274d9bb2c99222d3593513d7e32cb464be653202de025c3417dfa6f5040d08e0b4157ee5b02ade441c5e5cd3821807b7b4fc6290571395b636b8b0875031fd8cd1518c8c8b2719277c18b8d4cea660b2c30a3b471e796743ef8c332d66e8c6b3e1e64e52660286632a61566c46ffb0775c80d589d2202da350e729f749ae3a6995348f80ab090a76bb1581be6e1176009cbce5eecdbc997f40d98fd8ed04d2e678efb8d2b06323899c170ad394709f129aa3d0d3f744d0279af56e9d1869dd84b8fcc197ac795aa664664b359ce203207bf78c526649c321f72bf5abb112ce126af0aca32b2ce5276b2b273ab2d3e28f4af8a87eae5cb66f6ef3cbb33c088d6dec5c8eaf296bab452c84d4606e25888d39ec546f713f9caed46166d0ab267fd3ab1525d64098e611fab0d283b574d867b49ab4cc196a5081f1e83b61d0c87c478387adcf137a5d8c383e0384f5c05799d265d0ed690fb781887ef040aab664ec81cd1cabd4d66ea844700bfc5861b1c69a9e04a69bcaf1fa8e53dc4152894da3d30df8c3ff2a5e70b669cdbc91a0cdc8f9be8d3421d78067f89c8e1cfaa8b004e5c645ebacc12e2cdddc179bcc0d1ba1b0ab02b090f3c11e0033d07a7ef4df52a433907616faf90c1bdf6b7efa2498a97aa4e2d63ae6c52e9fd8f25e510ba4ecf5a3caaff1a69f32d6689aab75ed1a1131bd2971c57e8dfe4fd9e78d03945a7988e482c38d4da75b314258764de4073553fecf4bfea0d3b4398e195aa69389014902bc38c7a9b4c161fd6483d90ed973ea14319f0a721843cbf4d53f55ead09ca74f4cf3f262fcf42e7f6ca18e12fdbecfcd84cc27a7cab3da501ab97d00e20881c6d8dc2f68adc0b908d01095f73a5de890375af1938f94adfa848803e0aff6c01a3b897dd8842eab0925c9719a253ab5461f03701500e17ccba456661508a4382eab5297a6f611f257c7763f3dfde480c197085c19197b6c758caba2bef90ac8cf4c951058c8b512f3e24edbb8c1da071f504357a59026e636b24476efe3d5ee2e268fee2a1f0c606f98ac631cbd8e4c59cfd329ebc20458bbef9f710d98db6400a4924c1cbe3b649b9ca17df10623e10882f627d997e90fe5ba56174f681b019fb497d711703ce078577204ed49cfd5dbf1edc543ac299aebacb121a6b4fcef3ad894c8837ea9415bc1bf26d5d118a7bd6d66dda9fd1e6b8c35580fa94af2b6d7a1a27a763bf8a081104a04838cabc8e41c7b3105ed56e126246973ebfdf21857fbace3d10c4f027b75842e45191758e4336ad2baca910c07828371a24e7c4508fb76a7f3ff92fce206f9facbc8f4538e6d7adcc6990c5dd6592e71895f9030b28e77970f7c0315550d238a5fac47a6689986d3351f31f741e223",
+ "findings": [
+  {
+   "id": "OAuth:AccessGranted",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Accesso permesso' is a word-for-word rendering; granting access is 'concedere', as the other OAuth strings say.",
+   "was": "Accesso permesso",
+   "s": "Accesso concesso"
+  },
+  {
+   "id": "OAuth:AllowedOrigins",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Concesse' means granted or bestowed; origins that are permitted are 'consentite', as in 'Consenti client pubblico'.",
+   "was": "Origini concesse",
+   "s": "Origini consentite"
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label names the authorization link shown in the field, but the translation is a command to authorize the link.",
+   "was": "Autorizza il link",
+   "s": "Link di autorizzazione"
+  },
+  {
+   "id": "OAuth:Client",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Cliente' is a customer; the OAuth client application is 'client', as in the neighbouring strings.",
+   "was": "Cliente",
+   "s": "Client"
+  },
+  {
+   "id": "OAuth:ClientCopy",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'ID cliente' is a customer ID; the OAuth term is 'ID client', used in ClientHelpButton.",
+   "was": "ID cliente copiato con successo negli appunti",
+   "s": "ID client copiato con successo negli appunti"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'spazio documenti' is not the name of the workspace ('spazio di lavoro'), and the final period is missing.",
+   "was": "Se si elimina l'applicazione, tutti i consensi e le autorizzazioni attivi verranno revocati. Se un utente tenta di aprire la schermata di consenso per questa applicazione, si verificherà un errore nello spazio documenti e l'utente verrà reindirizzato all'URL di reindirizzamento specificato",
+   "s": "Se si elimina l'applicazione, tutti i consensi e le autorizzazioni attivi verranno revocati. Se un utente tenta di aprire la schermata di consenso per questa applicazione, si verificherà un errore nello spazio di lavoro e l'utente verrà reindirizzato all'URL di reindirizzamento specificato."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'spazio documenti' is not the name of the workspace ('spazio di lavoro'), and the text switches from several applications to 'questa applicazione'.",
+   "was": "Se si eliminano queste applicazioni, tutti i consensi e le autorizzazioni attivi vengono revocati. Se un utente tenta di aprire la schermata di consenso per questa applicazione, si verificherà un errore nello spazio documenti e l'utente verrà reindirizzato all'URL di reindirizzamento specificato.",
+   "s": "Se si eliminano queste applicazioni, tutti i consensi e le autorizzazioni attivi verranno revocati. Se un utente tenta di aprire la schermata di consenso per una di queste applicazioni, si verificherà un errore nello spazio di lavoro e l'utente verrà reindirizzato all'URL di reindirizzamento specificato."
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The second sentence speaks of one application although several are being disabled.",
+   "was": "Se si disattivano queste applicazioni, tutti i consensi e le autorizzazioni attivi saranno revocati. Se necessario, è possibile abilitare l'applicazione disattivata in un secondo momento.",
+   "s": "Se si disattivano queste applicazioni, tutti i consensi e le autorizzazioni attivi saranno revocati. Se necessario, è possibile abilitare le applicazioni disattivate in un secondo momento."
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal 'proprio account' is mixed with the informal 'tu', and reads as if the token opened the account of whoever uses it.",
+   "was": "Questo token può essere utilizzato per accedere al proprio account (<1>{{supportEmail}}</1>) tramite chiamate API. Non condividerlo con nessuno. Assicurati di copiare questo token ora, perché non verrà più visualizzato.",
+   "s": "Questo token può essere utilizzato per accedere al tuo account (<1>{{supportEmail}}</1>) tramite chiamate API. Non condividerlo con nessuno. Assicurati di copiare questo token ora, perché non verrà più visualizzato."
+  },
+  {
+   "id": "OAuth:Read",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This is the header of the read permission column, not a command to read; a noun is needed.",
+   "was": "Leggi",
+   "s": "Lettura"
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label names redirect URLs, but the translation is the command 'redirect URL'.",
+   "was": "Reindirizza URL",
+   "s": "URL di reindirizzamento"
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'segreto del cliente' is a customer's secret and 'ripristina' means restore; the interface says 'segreto del client' and 'reimpostare'.",
+   "was": "Se si ripristina il segreto del cliente, tutti i consensi e le autorizzazioni attivi saranno revocati. Per applicare il prossimo consenso è necessario utilizzare il nuovo segreto del cliente. Si noti che a tutti gli utenti sarà nuovamente richiesto di completare la schermata di consenso.",
+   "s": "Se si reimposta il segreto del client, tutti i consensi e le autorizzazioni attivi saranno revocati. Per applicare il prossimo consenso è necessario utilizzare il nuovo segreto del client. Si noti che a tutti gli utenti sarà nuovamente richiesto di completare la schermata di consenso."
+  },
+  {
+   "id": "OAuth:ResetHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'cliente' is a customer; the OAuth term is 'segreto del client', used in the success message.",
+   "was": "Reimposta segreto del cliente",
+   "s": "Reimposta segreto del client"
+  },
+  {
+   "id": "OAuth:ScopesHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The noun phrase 'access scopes' is translated as the command 'go to the scopes'.",
+   "was": "Accedi agli scope",
+   "s": "Scope di accesso"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This is the header of the write permission column, not a command to write; a noun is needed.",
+   "was": "Scrivi",
+   "s": "Scrittura"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Drops that only the rooms the current user invited the guest to are affected, so it reads as removal from every room.",
+   "was": "L'ospite <strong>{{userName}}</strong> sarà rimosso da tutte le stanze in cui è stato invitato. Questa azione non può essere annullata.",
+   "s": "L'ospite <strong>{{userName}}</strong> sarà rimosso da tutte le stanze in cui lo hai invitato. Questa azione non può essere annullata."
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestsDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Drops that only the rooms the current user invited the guests to are affected, so it reads as removal from every room.",
+   "was": "Gli ospiti selezionati saranno rimossi da tutte le stanze in cui sono stati invitati. Quest’azione non può essere annullata.",
+   "s": "Gli ospiti selezionati saranno rimossi da tutte le stanze in cui li hai invitati. Questa azione non può essere annullata."
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is called 'Desktop Editors' in the download strings; 'Editor Desktop' is a different spelling of its name.",
+   "was": "Sincronizza con le impostazioni dell'Editor Desktop",
+   "s": "Sincronizza con le impostazioni di Desktop Editors"
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product name 'Desktop Editors' is translated here while the download strings keep it.",
+   "was": "Passa automaticamente dal tema chiaro a quello scuro a seconda del tema corrente degli editor desktop.",
+   "s": "Passa automaticamente dal tema chiaro a quello scuro e viceversa a seconda del tema corrente di Desktop Editors."
+  },
+  {
+   "id": "Profile:EditPhoto",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Foto' is capitalized mid-phrase, which Italian does not do and the other buttons do not have.",
+   "was": "Modifica Foto",
+   "s": "Modifica foto"
+  },
+  {
+   "id": "Profile:TelegramAccountDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Tells the user to click 'Connetti', but the button in this dialog is labelled 'Collega'.",
+   "was": "Per ricevere le notifiche del tuo account su Telegram, segui il link qui sotto oppure fai clic su Connetti.",
+   "s": "Per ricevere le notifiche del tuo account su Telegram, segui il link qui sotto oppure fai clic su Collega."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Resettata' is an anglicism; the action that opens this dialog says 'Reimposta'.",
+   "was": "La configurazione dell'applicazione di autenticazione verrà resettata.",
+   "s": "La configurazione dell'applicazione di autenticazione verrà reimpostata."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Resettare' is an anglicism in the infinitive; the action that opens this dialog says 'Reimposta'.",
+   "was": "Resettare la configurazione dell'applicazione",
+   "s": "Reimposta la configurazione dell'applicazione"
+  },
+  {
+   "id": "ResetApplicationDialog:SuccessResetApplication",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Ripristinate' means restored; the settings were reset, which the interface calls 'reimpostare'.",
+   "was": "Le impostazioni dell’applicazione per l’autenticazione sono state ripristinate con successo.",
+   "s": "Le impostazioni dell’applicazione per l’autenticazione sono state reimpostate con successo."
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialogMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'il loro stato si cambierà su' is not correct Italian.",
+   "was": "Dopo che gli utenti hanno accettato l'invito, il loro stato si cambierà su \"Attivo\".",
+   "s": "Dopo che gli utenti avranno accettato l'invito, il loro stato diventerà \"Attivo\"."
+  },
+  {
+   "id": "Settings:AccountsUsersWithoutEmails",
+   "type": "missing_tag",
+   "sev": "minor",
+   "d": "The tag wraps only the number, while English and the sibling string highlight the number with the word 'utenti'.",
+   "was": "Abbiamo trovato <1>{{users}}</1> utenti senza email. Puoi aggiungere i dati necessari ai loro account nel passaggio successivo.",
+   "s": "Abbiamo trovato <1>{{users}} utenti</1> senza email. Puoi aggiungere i dati necessari ai loro account nel passaggio successivo."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'i {{organizationName}} {{aiServices}} a pagamento' has a wrong article and English word order, and the first sentence limits the switch to the editors.",
+   "was": "Attiva o disattiva gli agenti e gli strumenti IA in tutti gli editor di {{productName}} e {{organizationName}}. Quando disabilitati, la sezione {{aiSettings}} viene nascosta, gli agenti IA diventano non disponibili per tutti gli utenti e i {{organizationName}} {{aiServices}} a pagamento non sono più accessibili. La cronologia delle interazioni viene conservata in modo sicuro e ripristinata completamente se riattivi {{aiServices}}.",
+   "s": "Attiva o disattiva gli agenti e gli strumenti IA in {{productName}} e negli editor {{organizationName}}. Quando sono disabilitati, la sezione {{aiSettings}} viene nascosta, gli agenti IA non sono più disponibili per tutti gli utenti e i servizi {{aiServices}} a pagamento di {{organizationName}} non sono più accessibili. La cronologia delle interazioni viene conservata in modo sicuro e ripristinata completamente se riattivi {{aiServices}}."
+  },
+  {
+   "id": "Settings:DeveloperToolsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Developer tools are 'strumenti per sviluppatori' in the section settings, but 'strumenti di sviluppo' here.",
+   "was": "Integra, estendi e automatizza {{organizationName}} {{editorsName}} e {{productName}} con gli strumenti di sviluppo: da Docs Connect e SDK di incorporamento fino ai webhook e alle app OAuth. Scegli uno strumento qui sotto per iniziare.",
+   "s": "Integra, estendi e automatizza {{organizationName}} {{editorsName}} e {{productName}} con gli strumenti per sviluppatori: da Docs Connect e SDK di incorporamento fino ai webhook e alle app OAuth. Scegli uno strumento qui sotto per iniziare."
+  },
+  {
+   "id": "Settings:DeveloperToolsDescriptionStandalone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Developer tools are 'strumenti per sviluppatori' in the section settings, but 'strumenti di sviluppo' here.",
+   "was": "Integra, estendi e automatizza {{organizationName}} {{editorsName}} e {{productName}} con gli strumenti di sviluppo: dall'SDK di incorporamento e dai webhook fino alle app OAuth e alle chiavi API. Scegli uno strumento qui sotto per iniziare.",
+   "s": "Integra, estendi e automatizza {{organizationName}} {{editorsName}} e {{productName}} con gli strumenti per sviluppatori: dall'SDK di incorporamento e dai webhook fino alle app OAuth e alle chiavi API. Scegli uno strumento qui sotto per iniziare."
+  },
+  {
+   "id": "Settings:DisableAiServicesConfirm",
+   "type": "style",
+   "sev": "major",
+   "d": "Mixes plural 'Potete' with formal 'Desidera' in one message, while the interface addresses the user with 'tu'.",
+   "was": "Potete riabilitare {{aiServices}} in qualsiasi momento. Desidera davvero continuare?",
+   "s": "Puoi riabilitare {{aiServices}} in qualsiasi momento. Vuoi davvero continuare?"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong contraction: before 'spazio' it must be 'dallo', not 'dal'.",
+   "was": "Indirizzo del Document Service per le richieste interne dal spazio di lavoro",
+   "s": "Indirizzo del Document Service per le richieste interne dallo spazio di lavoro"
+  },
+  {
+   "id": "Settings:EmbedSDKDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive and 'vostra' differ from the sibling card descriptions, which use the imperative and 'tu'.",
+   "was": "Incorporare l'intero spazio di lavoro o parte di esso nella vostra interfaccia web.",
+   "s": "Incorpora l'intero spazio di lavoro o parte di esso nella tua interfaccia web."
+  },
+  {
+   "id": "Settings:EnterTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes a duration in seconds, but 'l'ora' asks for a time of day.",
+   "was": "Inserisci l'ora",
+   "s": "Inserisci il tempo"
+  },
+  {
+   "id": "Settings:GotAnyProblems",
+   "type": "style",
+   "sev": "major",
+   "d": "Mixes formal singular 'Ha' with plural 'Contattate', while the interface addresses the user with 'tu'.",
+   "was": "Ha problemi? Contattate il nostro <1>team di supporto</1>",
+   "s": "Hai problemi? Contatta il nostro <1>team di supporto</1>"
+  },
+  {
+   "id": "Settings:IntegrationRequest",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The pronoun 'lo' does not agree with the feminine 'richiesta' it refers to.",
+   "was": "Ti manca un'integrazione o un componente utile in {{organizationName}} {{productName}}? Lascia la tua richiesta al nostro team e lo studieremo.",
+   "s": "Ti manca un'integrazione o un componente utile in {{organizationName}} {{productName}}? Lascia una richiesta al nostro team e la esamineremo."
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Copies the broken English word order; the two nouns are not connected.",
+   "was": "Limite di licenza Amministratori:",
+   "s": "Limite di licenza per gli amministratori:"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'in spazio di lavoro' lacks the article and 'un account spazio di lavoro' lacks the preposition.",
+   "was": "Il contatore del limite di licenza è composto da: account già esistenti in spazio di lavoro e nuovi utenti che si desidera importare. Se importi utenti che già dispongono di un account spazio di lavoro, questi non verranno contati nuovamente nel contatore. La tua licenza {{organizationName}} {{productName}} ti consente di avere un massimo di {{maxLimit}} utenti.",
+   "s": "Il contatore del limite di licenza è composto da: account già esistenti nello spazio di lavoro e nuovi utenti che desideri importare. Se importi utenti che dispongono già di un account nello spazio di lavoro, questi non verranno contati nuovamente nel contatore. La tua licenza {{organizationName}} {{productName}} ti consente di avere un massimo di {{maxLimit}} utenti."
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'È sicuro' while the interface addresses the user with 'tu' ('Sei sicuro di voler...').",
+   "was": "È sicuro di voler reimpostare lo stato corrente del modello al suo stato predefinito?\nNon sarà possibile annullare questa azione.",
+   "s": "Sei sicuro di voler reimpostare lo stato corrente del modello al suo stato predefinito?\nNon sarà possibile annullare questa azione."
+  },
+  {
+   "id": "Settings:SaveToApply",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, unlike in English and in the sibling TwoFactorAuthSave.",
+   "was": "Fai clic sul pulsante <strong>Salva</strong> in basso per applicare",
+   "s": "Fai clic sul pulsante <strong>Salva</strong> in basso per applicare."
+  },
+  {
+   "id": "Settings:SelectUsersWithEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The step is about users who have an email address; the other import strings say 'con email'.",
+   "was": "Seleziona gli utenti con posta elettronica",
+   "s": "Seleziona gli utenti con email"
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'tentativi di indovinare' lacks its object.",
+   "was": "Le impostazioni di complessità della password rappresentano un modo per determinare l'efficacia di una password nel resistere a tentativi di indovinare e ad attacchi di forza bruta.",
+   "s": "Le impostazioni di complessità della password rappresentano un modo per determinare l'efficacia di una password nel resistere ai tentativi di indovinarla e agli attacchi di forza bruta."
+  },
+  {
+   "id": "Settings:Submit",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The value ends with an invisible left-to-right mark (U+200E).",
+   "was": "Invia‎",
+   "s": "Invia"
+  },
+  {
+   "id": "Settings:ThirdPartyBottomDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Ho bisogno di aiuto?' asks 'Do I need help?' in the first person instead of asking the user about problems.",
+   "was": "Ho bisogno di aiuto? Contatta il nostro <2>Team di supporto.</2>",
+   "s": "Hai problemi? Contatta il nostro <2>team di supporto.</2>"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural subject has no article and takes the singular 'è', the setting's name differs from its title 'Domini e-mail affidabili', and it speaks of mail servers instead of domains.",
+   "was": "Impostazioni dominio di posta attendibile è un modo per specificare i server di posta utilizzati per l'autoregistrazione dell'utente.",
+   "s": "Le impostazioni dei domini e-mail affidabili rappresentano un modo per specificare i domini e-mail consentiti per l'autoregistrazione degli utenti."
+  },
+  {
+   "id": "Settings:UnsupportedFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quotes the link as 'Verifica file non supportati', but its label is 'Controlla i file non supportati'.",
+   "was": "Alcuni file di backup non sono supportati. Fai clic su \"Verifica file non supportati\" per scaricare l'elenco degli elementi non supportati",
+   "s": "Alcuni file di backup non sono supportati. Fai clic su \"Controlla i file non supportati\" per scaricare l'elenco degli elementi non supportati"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "There is no 'Account' section in the interface; the section is called 'Contatti'.",
+   "was": "La corrispondenza degli attributi Single Sign-On con le voci della sezione 'Account'.",
+   "s": "La corrispondenza degli attributi Single Sign-On con le voci della sezione 'Contatti'."
+  },
+  {
+   "id": "SingleSignOn:CertificateExist",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite article and the position of 'già' are wrong for announcing that such a certificate exists.",
+   "was": "Il certificato con lo stesso tipo di azione già esiste",
+   "s": "Esiste già un certificato con lo stesso tipo di azione"
+  },
+  {
+   "id": "SingleSignOn:CustomEntryButton",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Didascalia' is a caption under a picture; the text on a button is 'testo'.",
+   "was": "Didascalia del pulsante di accesso personalizzata",
+   "s": "Testo personalizzato del pulsante di accesso"
+  },
+  {
+   "id": "SingleSignOn:CustomEntryTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Didascalia' is a caption under a picture, not button text, and 'accesso' takes 'allo', not 'nello'.",
+   "was": "Didascalia del pulsante utilizzato per effettuare l’accesso nello spazio di lavoro con il servizio Single Sign-On",
+   "s": "Testo del pulsante utilizzato per effettuare l’accesso allo spazio di lavoro con il servizio Single Sign-On"
+  },
+  {
+   "id": "SingleSignOn:MetadataLoadError",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing and 'File metadata' keeps the English word where the interface says 'metadati'.",
+   "was": "File metadata non è stato trasferito",
+   "s": "Il file dei metadati non è stato trasferito"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'URL consumatore asserzione' is unconnected words, and the SAML binding is rendered as 'collegamento' (link) although the setting is labelled 'Binding'.",
+   "was": "URL consumatore asserzione del fornitore di servizi (supporta il collegamento POST e Reindirizzamento)",
+   "s": "URL del consumer di asserzioni del fornitore di servizi (supporta i binding POST e Redirect)"
+  },
+  {
+   "id": "SingleSignOn:SPEntityId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Collegamento' is used where the interface says 'link'.",
+   "was": "ID entità del fornitore di servizi (collegamento ai metadati XML)",
+   "s": "ID entità del fornitore di servizi (link ai metadati XML)"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The SAML binding is rendered as 'collegamento' (link) although the setting is labelled 'Binding', and the binding name Redirect is translated.",
+   "was": "URL di logout singolo del fornitore di servizi (supporta il collegamento POST e reindirizzamento):",
+   "s": "URL di logout singolo del fornitore di servizi (supporta i binding POST e Redirect):"
+  },
+  {
+   "id": "SingleSignOn:SpMetadataDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, unlike in the sibling descriptions.",
+   "was": "Accedi ai metadati del fornitore di servizi per aggiungere {{organizationName}} {{productName}} come fornitore di servizi affidabile nel tuo account del provider di identità",
+   "s": "Accedi ai metadati del fornitore di servizi per aggiungere {{organizationName}} {{productName}} come fornitore di servizi affidabile nel tuo account del provider di identità."
+  },
+  {
+   "id": "SingleSignOn:UploadXMLPlaceholder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'URL ai' copies the English 'URL to'; Italian says 'URL dei'.",
+   "was": "URL ai metadati XML del provider di identità",
+   "s": "URL dei metadati XML del provider di identità"
+  },
+  {
+   "id": "SingleSignOn:idpCertificatesTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'entrambi' must be feminine, as it refers to 'la verifica' and 'la decrittazione'; the other strings also say 'decrittografia'.",
+   "was": "I certificati pubblici del provider di identità utilizzati per la verifica o la decrittazione (o entrambi) delle richieste e delle risposte dal provider di identità.",
+   "s": "I certificati pubblici del provider di identità utilizzati per la verifica o la decrittografia (o entrambe) delle richieste e delle risposte dal provider di identità."
+  },
+  {
+   "id": "SingleSignOn:spDecryptStatements",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive, while the checkboxes beside it use the imperative ('Firma le richieste di logout').",
+   "was": "Decrittografare le asserzioni",
+   "s": "Decrittografa le asserzioni"
+  },
+  {
+   "id": "Translations:FolderTitlekDrive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Lowercase 'directory kDrive', while all sibling storages are called 'Cartella di ...'.",
+   "was": "directory kDrive",
+   "s": "Cartella di kDrive"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'l'SDK del plugin' means the SDK of one plugin; the tool is called 'Plugin SDK' in the descriptions on this page.",
+   "was": "Espandi le funzionalità utilizzando l'SDK del plugin",
+   "s": "Espandi le funzionalità utilizzando il Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:PluginBundleRequestFailed",
+   "type": "style",
+   "sev": "minor",
+   "d": "'non è riuscita con HTTP' is a calque that reads as if HTTP were the means of the request.",
+   "was": "La richiesta a {{url}} non è riuscita con HTTP {{status}}",
+   "s": "La richiesta a {{url}} non è riuscita (HTTP {{status}})"
+  },
+  {
+   "id": "WebPlugins:PluginSDK",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'SDK di Plugin' is ungrammatical, and every description on this page calls the tool 'Plugin SDK'.",
+   "was": "SDK di Plugin",
+   "s": "Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One text names the tool both 'Plugin SDK' and 'SDK di Plugin', and Developer Tools is 'Strumenti per sviluppatori' in the settings.",
+   "was": "Usa il Plugin SDK per aggiungere nuove funzionalità, collegare servizi di terze parti o migliorare l'esperienza esistente. Sfoglia i plugin di esempio qui sotto, con il codice sorgente disponibile su {{github}}. Vai a <1>SDK di Plugin</1> in Strumenti di sviluppo per attivarli nel tuo spazio di lavoro.",
+   "s": "Usa il Plugin SDK per aggiungere nuove funzionalità, collegare servizi di terze parti o migliorare l'esperienza esistente. Sfoglia i plugin di esempio qui sotto, con il codice sorgente disponibile su {{github}}. Vai a <1>Plugin SDK</1> in Strumenti per sviluppatori per attivarli nel tuo spazio di lavoro."
+  },
+  {
+   "id": "Webhooks:Before",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Prima' alone means 'earlier' or 'first'; as the upper bound next to a time picker, paired with 'Da', it does not form a range.",
+   "was": "Prima",
+   "s": "Fino a"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The value is the moment of delivery, but 'tempo di consegna' means how long delivery takes; the sibling says 'Ora dell'evento'.",
+   "was": "Tempo di consegna",
+   "s": "Ora di consegna"
+  },
+  {
+   "id": "Webhooks:DisableSSL",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Feminine 'consigliata' has nothing to agree with; the action of disabling takes the masculine, as in 'Disattiva verifica certificato (non sicuro)'.",
+   "was": "Disabilita (non consigliata)",
+   "s": "Disabilita (non consigliato)"
+  },
+  {
+   "id": "Webhooks:FailedToConnect",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Carico utile' is a freight term; Italian developers say 'payload', as the button 'Visualizza payload grezzo' does.",
+   "was": "Non è stato possibile consegnare questo carico utile: impossibile connettersi all'host",
+   "s": "Non è stato possibile consegnare questo payload: impossibile connettersi all'host"
+  },
+  {
+   "id": "Webhooks:PayloadIsTooLarge",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Carico utile' is a freight term; Italian developers say 'payload', as the button 'Visualizza payload grezzo' does.",
+   "was": "Il carico utile è troppo grande per essere visualizzato.",
+   "s": "Il payload è troppo grande per essere visualizzato."
+  },
+  {
+   "id": "Webhooks:PayloadUrl",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Carico utile' is a freight term; Italian developers say 'payload', as the button 'Visualizza payload grezzo' does.",
+   "was": "URL del carico utile",
+   "s": "URL del payload"
+  },
+  {
+   "id": "Webhooks:SSLHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Carichi utili' is a freight term; Italian developers say 'payload', as the button 'Visualizza payload grezzo' does.",
+   "was": "Per impostazione predefinita, verifichiamo i certificati SSL durante la consegna dei carichi utili.",
+   "s": "Per impostazione predefinita, verifichiamo i certificati SSL durante la consegna dei payload."
+  },
+  {
+   "id": "Webhooks:SecretKeyHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Carico utile' is a freight term where 'payload' is used elsewhere, and the final period is missing.",
+   "was": "L'impostazione di un segreto webhook consente di verificare le richieste inviate all'URL del carico utile",
+   "s": "L'impostazione di un segreto webhook consente di verificare le richieste inviate all'URL del payload."
+  },
+  {
+   "id": "Webhooks:SelectDeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button opens a time-of-day picker, but 'tempo di consegna' means how long delivery takes; the capital is also wrong.",
+   "was": "Seleziona Tempo di consegna",
+   "s": "Seleziona l'ora di consegna"
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older English text: 'trigger in other apps whenever specific events happen' and the history log are not rendered.",
+   "was": "Utilizza i webhook per eseguire azioni personalizzate su qualsiasi applicazione o sito Web che stai utilizzando in base a vari eventi in {{organizationName}} {{productName}}.\nQui puoi creare e gestire tutti i tuoi webhook, configurarli e sfogliare la cronologia di ogni webhook per controllarne le prestazioni.",
+   "s": "Utilizza i webhook per attivare azioni personalizzate in altre app o siti web ogni volta che si verificano eventi specifici in {{organizationName}} {{productName}}.\nCrea e gestisci qui i tuoi webhook, configurali in base alle tue esigenze e consulta la cronologia per verificare il funzionamento di ciascuno."
+  },
+  {
+   "id": "Wizard:ErrorEmail",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Invalido' means disabled or legally void; an address in a wrong format is 'non valido', as in all other errors.",
+   "was": "Indirizzo email invalido",
+   "s": "Indirizzo email non valido"
+  },
+  {
+   "id": "Wizard:ErrorInstanceId",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that an 'ID instance' is invalid instead of the instance ID.",
+   "was": "Istanza ID non valida",
+   "s": "ID istanza non valido"
+  },
+  {
+   "id": "Wizard:ErrorUploadLicenseFile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition is missing; the field beside it says 'file di licenza'.",
+   "was": "Seleziona un file licenza",
+   "s": "Seleziona un file di licenza"
+  },
+  {
+   "id": "Wizard:License",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Followed by the link text it gives 'i termini di Accordi della licenza'; the article is missing.",
+   "was": "Accetta i termini di",
+   "s": "Accetta i termini degli"
+  },
+  {
+   "id": "Wizard:LicenseLink",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The link ends the sentence 'Accetta i termini degli ...', so it needs lowercase, and the set phrase is 'accordi di licenza'.",
+   "was": "Accordi della licenza",
+   "s": "accordi di licenza"
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An extra colon that English and the same label in the settings do not have.",
+   "was": "Fuso orario:",
+   "s": "Fuso orario"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Loses 'third-party' and 'first', writes E' for È, and 'rete sociale' is a calque of 'social network'.",
+   "was": "E' impossibile trovare l'account associato. Collega un account di rete sociale nella pagina di modifica del profilo.",
+   "s": "Impossibile trovare l'account di terze parti associato. Devi prima collegare il tuo account social nella pagina di modifica del profilo."
+  },
+  {
+   "id": "login/Errors:OAuthClientEmpty",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'ID del cliente' is a customer ID; the OAuth term is 'ID client'.",
+   "was": "L’ID del cliente non è stato trovato",
+   "s": "L’ID client non è stato trovato"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The feature is called 'Single Sign-On' everywhere else; 'accesso singolo' reads as 'one login'.",
+   "was": "L'accesso singolo è disattivato",
+   "s": "Il Single Sign-On è disattivato"
+  }
+ ]
+}

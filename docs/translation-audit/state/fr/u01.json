@@ -1,0 +1,296 @@
+{
+ "lang": "fr",
+ "unit": "u01",
+ "at": "2026-12-24T13:30:23.093Z",
+ "hashes": "bbebc25b77d0fdb0afaeda8d264c17702582b0bfe4c87cc8262ee555781e330c6b9803f75cb10042f8916dcf55ed1d32e8639969ee66d0bdc6554ae8e827bb4a9f4607b957d07ebb2d31b4a1913affdf8437054adf556f6a7f130d79932d58bdc7da3fc79e133d94afaa7f9914a3e8b21b215e826173f956d3f3009a10ca5e3bb0a4b2a8a10eccf13765f2446a9170528c2b806e9750acb90a3d3eb5988f045df146ed3835bb2860da6a745f24305307901d9dcf1d4499bddf55ad198cc864a09014ad6d731d7b2e1461b8fe861457d8c7aae8de48f0bdd8b4fb2d1d35bb2860353e3b07da6a745ff137529de60868625a0b639606ad77b1f701cc869dee9eb1bee1459ddffac163b3a33b77d6b70e7c77518a93d6d480c5713ef5bfa75d5e54f64a03247966d0de8c2b0347e52f083bf1464e259e9ec9a8771bd63cb583b46da4011dc6b79eeca9a6dd7ef3fe67402cd5c1cec94e75b6f5ff40eb8669144a68d651209fab08b0a58920c8e04e042ef86b4a56390fb3f5bd404e71ec95b8617bd5db20fa462dcb6ff6e654ff66f96cf070952396e66c0b415fcc2c5fa4b2600a50f1cd0ffcf2e1ae3dc36e3e415bbffd40244a74d6cc2cc94cc646eafd453383947222b0dc0c7c9fcfa4edd9dafb829d636b4d13cfbc8a51713e4047abd4c36af64a5e645f781982d5df2782e52f78289f83741463387ef8a4bb5aee4907c54fd4341cf6b054ecf4b8c13d9e7ddc2a1215ded7ed0ba664a188a0aa247c1cd9049528a69f2ec455013c23e2a2e426342e9154f7e0019baad1bfe340dd45b450f1a6b73f7ad78e4c29bd3dad373b91ceb599690cec97aab778805f5ecae2def0aa44f1ec4671a42b3eb313b0c000c1a69718c5ca8565f1349243eb1a88efc45c00afb9ba1858826c96e4060ea37120af112c187de59868b2e274a680dc46a3513574199e372d4e46a3d1c5121cda60a693fed1c69ac064ef1dc2ea7307f76f09c3ec37b61a594f907f8f9e16460a6b75e95c073c1ecc3dd0e9716f52b950ca11ddb73e64ccaf3d735f1f42050b99efbb6acbbd16e88919d93dd2606565e80d4e485f509a7d92c2320bf06abda55295d0644e2ac74e03a2c67e0b7a046aa54bbc0bacffff6754a5c319003c2453c66a0293bd92bb27b3322b96aa77a89b7029416ceae497cf4818c453122e0f8dd96db627b40bf5795c0c38213a25b2d2da2da9e00c77083e9a19071d7745a38d6aceb83492d2ecb3385bb77e3ab55eaf21aa625eed738507850798f6b3490692933bb0fd77387733b74257028636e3f6edc3315143d6daa5fa002734d02b14979269d43008af31a251efef1b48df345a5c0843b3af2fd10deac0813bb380878376ee7c2fbbe256e21eb88162aa8c63b1090be9588b4fc139f12b3586b32dd7942693947341761ea52eacb89e862756940df22e17e05ee947457e2a1de6b9cb2ff433c9a81368c2695cba2b06f6fa5f6162a0b39c8f72daf0a88b1600b493a71744e37af383f028af518b1e79fba6f2d393a69d9d2bd1f6a8d8abff78a7cda60c889b964d19e1a523d1cacb35543e9e39c05949d40c2246d58eadc1dc460fbe635db81101c58a9f4e64189f413218f5a4a634fbee6cc703a720449102ec0112c4f4334c616ed4af0f22a95a23208bcf910eae3836081a45de7cc64af7fa6353233bdf8ceb91b3eb6d5857dbd5ad94a91b7b6ad67f6f5d5ca1e1fdd371bdc04990d2763e69f8ac996c99050aeafbc02616369d48d61f27f5e5dabfd063a973a47ae736ddd7fb5b4d30d5ce7638644e762c40b4f23fd2f23c6e47b2a134c71b304cbe5a8db4ac8bd105777456fba647e840debf31772641ceb8b09b02a92effde64eb47166d63a19642b1585619abe5d286f065365b4abc52f3e4571a310f8a3d78814ff9acd2baebb6c66d0fb90db01ff66caae73449d487a1f7edbfe68184b243a9d4c8b8605953166de586ee1cde7cca34ad5d0b312f55a251b77f19ba551fb85eb2f6276f527e9730eaf4c6b378cd33a543ece879eb3c49b57ebec9b960644e6fadadd052ce84ffc98837867701",
+ "findings": [
+  {
+   "id": "AiSuggestions:AiFormCheckTheAnswers",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The purpose of the check, \"for errors\", is lost, so the label no longer says what is being looked for.",
+   "was": "Vérifier les réponses",
+   "s": "Rechercher les erreurs dans les réponses"
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The French asks to rename a folder located inside the current folder, while the action renames the current folder itself.",
+   "was": "Renommez le dossier dans le dossier actuel et montrez la modification proposée avant de l'appliquer. Si ces informations ne sont pas fournies, demandez-moi le nouveau nom.",
+   "s": "Renommez le dossier actuel et montrez la modification proposée avant de l'appliquer. Si ces informations ne sont pas fournies, demandez-moi le nouveau nom."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Enregistrez l'élément comme modèle parmi les modèles de formulaire disponibles\" is a garbled calque that does not say what is saved.",
+   "was": "Enregistrez l'élément comme modèle parmi les modèles de formulaire disponibles, dans une structure claire et réutilisable. Si ces informations ne sont pas fournies, demandez-moi le nom du modèle, le cas d'usage prévu et les modifications à appliquer.",
+   "s": "Enregistrez le formulaire actuel comme modèle, avec une structure claire et réutilisable. Si ces informations ne sont pas fournies, demandez-moi le nom du modèle, le cas d'usage prévu et les modifications à appliquer."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Enregistrez l'élément comme modèle parmi les modèles de salle disponibles\" is a garbled calque that does not say what is saved.",
+   "was": "Enregistrez l'élément comme modèle parmi les modèles de salle disponibles, dans une structure claire et réutilisable. Si ces informations ne sont pas fournies, demandez-moi le nom du modèle, le cas d'usage prévu et les modifications à appliquer.",
+   "s": "Enregistrez la salle actuelle comme modèle, avec une structure claire et réutilisable. Si ces informations ne sont pas fournies, demandez-moi le nom du modèle, le cas d'usage prévu et les modifications à appliquer."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Mettez à jour le modèle parmi les modèles de salle disponibles\" is a garbled calque; the selected template is meant.",
+   "was": "Mettez à jour le modèle parmi les modèles de salle disponibles et montrez la modification proposée avant de l'appliquer. Si ces informations ne sont pas fournies, demandez-moi le nom du modèle, le cas d'usage prévu et les modifications à appliquer.",
+   "s": "Mettez à jour le modèle de salle sélectionné et montrez la modification proposée avant de l'appliquer. Si ces informations ne sont pas fournies, demandez-moi le nom du modèle, le cas d'usage prévu et les modifications à appliquer."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Restaurez une salle dans la corbeille\" reads as restoring a room into the trash instead of from it.",
+   "was": "Restaurez une salle dans la corbeille des salles et montrez ce qui sera restauré avant d'appliquer l'action. Si ces informations ne sont pas fournies, demandez-moi les éléments exacts à restaurer et la destination le cas échéant.",
+   "s": "Restaurez une salle depuis la corbeille des salles et montrez ce qui sera restauré avant d'appliquer l'action. Si ces informations ne sont pas fournies, demandez-moi les éléments exacts à restaurer et la destination le cas échéant."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The French says that only one code, the latest, is valid, while the whole most recently generated set is valid.",
+   "was": "Chaque code ne peut être utilisé qu'une seule fois. Vous pouvez obtenir de nouveaux codes à tout moment. Seul le code généré le plus récemment est valable.",
+   "s": "Chaque code ne peut être utilisé qu'une seule fois. Vous pouvez obtenir de nouveaux codes à tout moment. Seuls les codes générés le plus récemment sont valables."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button refers to codes (masculine), but the French uses the feminine \"nouvelles\", which also reads as \"ask for news\".",
+   "was": "Demander de nouvelles",
+   "s": "Demander de nouveaux codes"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Modifier les droits d'accès en remplissage\" is not a valid French construction, and the option name Remplissage is not recognizable.",
+   "was": "Le lien pour ce fichier existe déjà avec le droit d'édition. Modifier les droits d'accès en remplissage ?",
+   "s": "Un lien vers ce fichier existe déjà avec le droit d'édition. Remplacer les droits d'accès par Remplissage ?"
+  },
+  {
+   "id": "ChangePortalOwner:ChangeUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The link lets the user pick a different person, but \"Modifier l'utilisateur\" means editing that user.",
+   "was": "Modifier l’utilisateur",
+   "s": "Changer d'utilisateur"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"les rôles d'administrateur de salle et d'inférieur\" is ungrammatical.",
+   "was": "L'invité <strong>{{userName}}</strong> sera déplacé dans la section {{membersSection}} et se verra attribuer le type <strong>'{{ secondType }}'</strong>. Les administrateurs de salle peuvent créer et gérer les salles qui leur sont attribuées, inviter de nouveaux utilisateurs et attribuer les rôles d'administrateur de salle et d'inférieur. Les administrateurs de salle ont accès à la section {{documentsSection}}.",
+   "s": "L'invité <strong>{{userName}}</strong> sera déplacé dans la section {{membersSection}} et se verra attribuer le type <strong>'{{ secondType }}'</strong>. Les administrateurs de salle peuvent créer et gérer les salles qui leur sont attribuées, inviter de nouveaux utilisateurs et attribuer le rôle d'administrateur de salle et les rôles inférieurs. Les administrateurs de salle ont accès à la section {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"les rôles d'administrateur de salle et d'inférieur\" is ungrammatical.",
+   "was": "Les invités sélectionnés seront déplacés dans la section {{membersSection}} et se verront attribuer le type <strong>'{{ secondType }}'</strong>. Les administrateurs de salle peuvent créer et gérer les salles qui leur sont attribuées, inviter de nouveaux utilisateurs et attribuer les rôles d'administrateur de salle et d'inférieur. Les administrateurs de salle ont accès à la section {{documentsSection}}.",
+   "s": "Les invités sélectionnés seront déplacés dans la section {{membersSection}} et se verront attribuer le type <strong>'{{ secondType }}'</strong>. Les administrateurs de salle peuvent créer et gérer les salles qui leur sont attribuées, inviter de nouveaux utilisateurs et attribuer le rôle d'administrateur de salle et les rôles inférieurs. Les administrateurs de salle ont accès à la section {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeNote",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"de le super-administrateur\" must be contracted to \"du super-administrateur\".",
+   "was": "<1>Remarque :</1> vous ne pouvez pas modifier le type de le super-administrateur ni le vôtre.",
+   "s": "<1>Remarque :</1> vous ne pouvez pas modifier le type du super-administrateur ni le vôtre."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockStandaloneDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chats are called discussions here, while the settled term is chat.",
+   "was": "Les capacités IA sont actuellement désactivées, ce qui signifie que cet agent ne peut pas traiter les discussions ni les tâches. Connectez votre propre service IA pour débloquer des fonctionnalités avancées dans l'espace de travail.",
+   "s": "Les capacités IA sont actuellement désactivées, ce qui signifie que cet agent ne peut pas traiter les chats ni les tâches. Connectez votre propre service IA pour débloquer des fonctionnalités avancées dans l'espace de travail."
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The workspace is called \"portail\", while the interface says espace de travail.",
+   "was": "Le portefeuille du portail ne dispose pas de fonds suffisants. Contactez votre payeur pour le recharger",
+   "s": "Le portefeuille de l'espace de travail ne dispose pas de fonds suffisants. Contactez votre payeur pour le recharger"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button opens the agent settings, but it calls the agent a project, a name used nowhere else in the interface.",
+   "was": "Modifier le projet",
+   "s": "Modifier l'agent"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The agent is called a project, so the user is sent to project settings that do not exist.",
+   "was": "Le modèle de ce projet n'est plus disponible. Choisissez un autre modèle dans les paramètres du projet pour continuer à discuter.",
+   "s": "Le modèle de cet agent n'est plus disponible. Choisissez un autre modèle dans les paramètres de l'agent pour continuer à discuter."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The agent is called a project and the role is named responsable de projet, while the interface has the role Gestionnaire d'agent.",
+   "was": "Le modèle de ce projet n'est plus disponible. Demandez à un responsable de projet de choisir un autre modèle.",
+   "s": "Le modèle de cet agent n'est plus disponible. Demandez à un gestionnaire d'agent de choisir un autre modèle."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The agent is called an AI project, a name used nowhere else in the interface.",
+   "was": "Ce projet IA n'est plus disponible",
+   "s": "Cet agent n'est plus disponible"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names project, instructions rooms and knowledge rooms instead of agent, ensembles de compétences and bases de connaissances.",
+   "was": "Un projet qui associe un modèle, des salles d'instructions et des salles de connaissances pour les chats de ses membres.",
+   "s": "Un agent qui associe un modèle, des ensembles de compétences et des bases de connaissances pour les chats de ses membres."
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The indefinite article \"des\" turns the name of the service into \"some AI agents and tools\".",
+   "was": "La recherche IA nécessite des agents et outils IA.",
+   "s": "La recherche IA nécessite les agents et outils IA."
+  },
+  {
+   "id": "Common:ActivateAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chats are called chats d'IA here, while the feature is named Chat IA / Chats IA.",
+   "was": "Activez la recherche sur le Web pour intégrer des informations en temps réel provenant d'Internet dans les chats d'IA.",
+   "s": "Activez la recherche sur le Web pour intégrer des informations en temps réel provenant d'Internet dans les chats IA."
+  },
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The banner prompts the user in the infinitive, while the twin banner for AI agents and tools uses the imperative Activez.",
+   "was": "Activer la recherche IA pour commencer",
+   "s": "Activez la recherche IA pour commencer"
+  },
+  {
+   "id": "Common:ActivatePurchaseRenewLicense",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"Continue getting\" is lost: the text no longer says that the user keeps the support and updates they already have.",
+   "was": "Pour profiter du support et des mises à jour, achetez un renouvellement.",
+   "s": "Pour continuer à bénéficier du support et des mises à jour, achetez un renouvellement."
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"votre responsable\" reads as the user's own boss instead of the dedicated account manager, and \"les conditions de renouvellement personnelles\" is unnatural.",
+   "was": "Pour obtenir les conditions de renouvellement personnelles, contactez votre responsable ou écrivez-nous à <1>{{email}}</1>",
+   "s": "Pour obtenir vos conditions de renouvellement personnalisées, contactez votre gestionnaire de compte dédié ou écrivez-nous à <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:ActivateToProBannerHeaderTrial",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The elided \"d'\" before the variable gives the broken \"d'Développeur\" for the Developer license.",
+   "was": "Achetez la version complète d'{{license}} pour obtenir :",
+   "s": "Achetez la version {{license}} complète pour obtenir :"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing in \"le menu de espace de travail\".",
+   "was": "Indiquez si vous souhaitez afficher des liens vers des ressources supplémentaires dans le menu de espace de travail.",
+   "s": "Indiquez si vous souhaitez afficher des liens vers des ressources supplémentaires dans le menu de l'espace de travail."
+  },
+  {
+   "id": "Common:AdditionalStorage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective is placed before the amount (\"Supplémentaire 10 Go\"), which is English word order and lacks agreement.",
+   "was": "Supplémentaire {{amount}}",
+   "s": "{{amount}} supplémentaires"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"à vie\" is a calque of lifetime, while the limit options themselves say \"au total\".",
+   "was": "Limite de dépenses à vie.",
+   "s": "Limite de dépenses totale."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Limite à vie\" is a calque of lifetime, while the limit options themselves say \"au total\".",
+   "was": "Limite à vie par utilisateur : {{amount}}. Les dépenses par utilisateur sont disponibles dans <1>Contacts</1>.",
+   "s": "Limite par utilisateur : {{amount}} au total. Les dépenses par utilisateur sont disponibles dans <1>Contacts</1>."
+  },
+  {
+   "id": "Common:AgentProfileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chats are called discussions here, while the settled term is chat.",
+   "was": "Sélectionnez le modèle d'IA à utiliser dans les discussions de cet agent.",
+   "s": "Sélectionnez le modèle d'IA que cet agent utilisera dans les chats."
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes a quantity of storage in gigabytes, but \"Montant\" means a sum of money.",
+   "was": "Montant ({{storageUnit}})",
+   "s": "Quantité ({{storageUnit}})"
+  },
+  {
+   "id": "Common:ArbiterOpenAiArbiter",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The feature name is left in English, while every other string calls it Arbitre IA.",
+   "was": "Ouvrir AI Arbiter",
+   "s": "Ouvrir l'arbitre IA"
+  },
+  {
+   "id": "Common:Assign",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Assigning roles is \"attribuer\" in all related strings, only this button says \"Assigner\".",
+   "was": "Assigner",
+   "s": "Attribuer"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Wallet is left in English, and forfait and portail are used instead of the settled plan and espace de travail.",
+   "was": "Paiement en attente. Dès que les fonds arrivent dans votre wallet, payez le forfait avant le {{date}} pour éviter le blocage du portail.",
+   "s": "Paiement en attente. Dès que les fonds arrivent dans votre portefeuille, payez le plan avant le {{date}} pour éviter le blocage de votre espace de travail."
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space required before a colon in French is missing.",
+   "was": "Si vous supprimez certains éléments de la liste, leurs fichiers correspondants seront également supprimés. Cette action ne peut être annulée. Pour supprimer tous les fichiers, utilisez le lien:",
+   "s": "Si vous supprimez certains éléments de la liste, leurs fichiers correspondants seront également supprimés. Cette action ne peut être annulée. Pour supprimer tous les fichiers, utilisez le lien :"
+  }
+ ]
+}

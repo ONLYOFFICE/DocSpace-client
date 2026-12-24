@@ -1,0 +1,520 @@
+{
+ "lang": "fr",
+ "unit": "u02",
+ "at": "2026-12-24T13:30:50.505Z",
+ "hashes": "7bdd42237fa7f437b1ad7a92f2790e454be652ea4a2b5195695b9142c66cecd4edf85fe713f1897a7d4f9a48f847d72fd2cf922bd9d1d88840d91f17274bad0205c16ee6d67376e4cfbc47de48a70cc3ea78377c3af1985148dea3df4caae6510e7d6d91a57f13a3d1b5476d423fa65602432806e7f16f964aa1212d38d878d0b8049b42b873f300dfc5e1188b45375036cbaca869624f0801b0aa4ee3e66317215488ee588a2b520be93fe98fff2cdc7f3608060e0885c9a9bf326603085ec1378159613de7b551bc5c25d1bb29edd7fa6f2496a5e51986ab2ea8c959afee7ce095d996ad59e4584b6784e28cc20c933882e0c5a7f3b48fbfacf48ccfb30f41c389f0bb7a05d61153e7a63bc56bae2bcec3a57ba57b3230e2f67247c2169647edf3364d3b8ad6e5d55aaa93ce4432edc43719bc5c7332b518a404ce9648ad591dc206ba05f4f7ef122c32e610406c44820fbc0822afc42fd1ae4fba06123141cc55cbcd3a1b34720bbda1c158656c736d3152ed9386cfaa4578a099fe524f8ba6f5fcd27683729d9899921cc730996de0c2d3d0bed5a4a5ea3d2a967b936329251f3c391023b7b39ac6e636d63e1581e1460474c1c2d4a42f76a6e466604d48bcc2f801b4f0e8227e13778f211ad92b810511c07bfce37b7650191e3c94a56b13fda54373b8e406ce2cfd1bea7a1e8f2fe7f87dea19a56ae9ae7a66774c82512caf8447ca31bc7c0d8e24792c4a2e683b9c3185a6c5326b55fb3fb0a6e8e177a23d387e76c1211648342002216159eac7ac11e60ad8a6088c4c8fe6cecda20c11036da80d240cda25a28b63a6081998e3ab63328ba0c9de21b73c876907f9d6fe543297dba4d0095be2fe00f5304a78606e04ef5418720c521e28b115dfbf0ba2178f36a2287babe632e994b4c7d70bc0429989b7ba6188eccb9fda1cb11f91e85573943db051f45f94a3d02d0dc53070b1793543bfe01e1c6cf64a0e2052496ea247425926cf607b3aeff7f9e2d58f4f93b896050a234e38c62c1420793e1692ccb69580181e8844819ebfae3ceb2f95af42d399265631480bd6bcc8bace412f64e087f7f1b31df80fdfefcbe6dff7e06aea0b5099510fb7979fa9e2a2eefdb8194694b19862c50736853b84ffdbd0e5b2e525441cf67e6a94fe4b469e686a50a99ca4825d2f636395981e17cfc19a4cc4222bc9b15fbb9c16a75e89b900ca0d6c043a7725b85dc4b2fad7537fe5c83788340d7887dc71a8bc0173d6cfe568d82b7707ee7dd1908f6fe72382f04133f75dff4b992798315fe5a418e60bffeb6ab6b5b2667a36989e504dd22afacfa33f85ede57a373a8a9f8a60885290ea399da93e6a3b82597cf3827bdcb72d2f34a907837da4113fd9ec0588d084cb8e7ee5b298303019e593897799d990ecaa7fdbd7043c36d7876ff05e7214e48d9b63ddd58270b8359dfdc7e79ace726a408a57f1d33f504734bbf2a1b382fe3078df58f302273f60f70f01ee497aeb10becc4e10780e528226e1f092c0fafb246d4545428fe45d843b4644a4f46933ef8336788be7fb961a9c374403cf0fcfd9be24e7f3abbd763aa3eeaf3fb8667fcb1936158414d35204d2fd57498b3c1b5f4498a0e039230d6b397b221563507fcdb88454e8e29761812f787b484dec8ad30f0f9cb75c1c4487667dfd45e41d2281d2ab37f4e9bbc764ed7664c9dca11a6f74fb0323d08d12da3aa2a6fd76694a09a8497710965c1ec8656d2891fa0356d9981176f0967b354e380bca973b3a3ab3166fcb013f2515a11f5a8296f9204cbe621de33850ad8474d98a22f4060efcd037d9d0c9a41450d45d72737b23ac0cd24b8c8eb1c6e8accdf384bf2a9add8ad31fa6e7349b0a6929278a28b15542b7e3a7b3c9d75f92124f54b48ca054a09750007f7695e91479befe200f012dea9109e00b43aee59e5fe80b19526b3c1e5dafd6f29b54ac1e90a0a470477b176588cf3be4f3bdc9ef293b131576f815d9296b14f3da4f7701a23a58f968100b9d5c9474d6f31826000a931171cd38f89886a3f021501bd053ec7d86b589cbfd22dd6e2fcba73779586a9d75f30d33196f71704f140d609f03a1d78751dafcd35d3f0e70623ebb163155c95b93bce1f8938123ded96a073daa3dba6434cf4140201a94cd66b5ec7bc2dd7af81435b6e11c1cd638a010d6d004282d9d08017141d1711c927fd7a4f51600a78c95e7abbd42feea28b64c8122a137e9b98b9c76da84a33e36de9cd1915d4050cc408669ff19245c8d32a322860c4f7318ed4c8a8e20f0a5584dfee86347dd036f5eaf4ed0567f55af45fe186ff7c74018d28c4e969d7681969d6502969d4b76bc5faa9175767b1101099adc605cb2a8d53659265b72b30e602e55ee33a074fe24b170f50cfd2fcb8e952b1836f9cac67d9a1a241a93d4fb943305dbc1341ee84c2a3ede4bf4127557afcd28fb5a625301898e5343bab0684b5db9521b036bd575da2ef7632b472d57855c98af0a7ab9237c379a91122fade303b3bf5c1c211c6c40c5704e28e69eaa2248e899fceaf60eb17a7b0c94717452aadf2f84937074f06bff1add328a9b5d4522400daf0049f6deb88cf3dd6464af7ee25dfeca0d88dfd20b4fe218e004b9ed0cfba845d1d7f98f15bd4aa80340f72e5258e7d1b55655a22ec3caca448322dfc1bfb39220214add9991075e654c5dc8a246f1e15a71e1f8de4cb846cd4f24f0142be90d7a777f4790691ad013103f2a4af63187b5a8b18dcb5223886f75c29648465c8292e2c2052c2e33869926",
+ "findings": [
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"l'interface espace de travail\" lacks the preposition and article (de l').",
+   "was": "Veuillez noter que vous pouvez activer les langues RTL pour l'interface espace de travail en mode bêta. La prise en charge RTL pour les éditeurs sera bientôt disponible.",
+   "s": "Veuillez noter que vous pouvez activer les langues RTL pour l'interface de l'espace de travail en mode bêta. La prise en charge RTL pour les éditeurs sera bientôt disponible."
+  },
+  {
+   "id": "Common:BrandingSectionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"de espace de travail\" lacks the article and elision.",
+   "was": "Précisez les informations relatives à votre entreprise, ajoutez des liens vers des ressources externes et des adresses e-mail affichées dans l’interface de espace de travail.",
+   "s": "Précisez les informations relatives à votre entreprise, ajoutez des liens vers des ressources externes et des adresses e-mail affichées dans l’interface de l’espace de travail."
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The string is shown when the service is disabled and points to the page where it can be enabled, but the French says it is already enabled.",
+   "was": "Service IA intégré, activé sur la page <1>Services</1>",
+   "s": "Service IA intégré, à activer sur la page <1>Services</1>"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The number is placed after the noun, so the comparison \"more than N administrators\" is broken.",
+   "was": "Les plans tarifaires avec plus d'administrateurs {{peopleNumber}} sont disponibles sur demande uniquement.",
+   "s": "Les plans tarifaires avec plus de {{peopleNumber}} administrateurs sont disponibles sur demande uniquement."
+  },
+  {
+   "id": "Common:ByServices",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A grouping label takes the singular in French, as in the sibling tab \"Par mois\".",
+   "was": "Par services",
+   "s": "Par service"
+  },
+  {
+   "id": "Common:CanceledOperation",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the colon is missing, unlike the sibling \"{{operationName}} : Erreur\".",
+   "was": "{{operationName}}: Annulé",
+   "s": "{{operationName}} : Annulé"
+  },
+  {
+   "id": "Common:CancellationScheduled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling strings all say \"Changement planifié\", and \"Annulation d'abonnement\" lacks the article for the user's own subscription.",
+   "was": "Changement programmé : Annulation d'abonnement, {{fromSize}} → {{toSize}}",
+   "s": "Changement planifié : Annulation de l'abonnement, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:ChangeShedule",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same billing status is called \"Changement planifié\" in the other strings.",
+   "was": "Modification programmée",
+   "s": "Changement planifié"
+  },
+  {
+   "id": "Common:ChangeUserPermissions",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Upgrade\" is reduced to \"modifiez\"; the settled term is \"mettre à niveau\".",
+   "was": "Modifiez les droits d'accès des personnes invitées ou <1>modifiez votre plan tarifaire</1>.",
+   "s": "Modifiez les droits d'accès des personnes invitées ou <1>mettez à niveau votre plan tarifaire</1>."
+  },
+  {
+   "id": "Common:ChangesSavedSuccessfully",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The toast says the changes were applied, while the English says they were saved.",
+   "was": "Les modifications ont été appliquées avec succès",
+   "s": "Les modifications ont été enregistrées avec succès"
+  },
+  {
+   "id": "Common:ChooseAIAgentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"l'agent avec lequel vous souhaitez discuter avec l'IA\" doubles the complement and is broken; the agent is the place of the chat.",
+   "was": "Sélectionnez l'agent avec lequel vous souhaitez discuter avec l'IA au sujet du fichier sélectionné. Vous pouvez choisir un agent existant.",
+   "s": "Sélectionnez l'agent dans lequel vous souhaitez discuter avec l'IA au sujet du fichier sélectionné. Vous pouvez choisir un agent existant."
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The user is told to select a language instead of a country, and a final period was added.",
+   "was": "Sélectionnez une langue pour consulter les modèles de formulaires disponibles.",
+   "s": "Sélectionnez un pays pour consulter les modèles de formulaires disponibles"
+  },
+  {
+   "id": "Common:CollectResultsInXlsxDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"dans le même dossier où\" is incorrect; \"même\" requires \"que\".",
+   "was": "Les réponses des formulaires sont automatiquement enregistrées dans des feuilles de calcul. Les feuilles de calcul sont créées dans le même dossier où sont stockées les copies de formulaire remplies. Un fichier XLSX séparé est généré pour chaque formulaire. Chaque ligne représente un formulaire rempli, et les colonnes correspondent aux champs du formulaire.",
+   "s": "Les réponses des formulaires sont automatiquement enregistrées dans des feuilles de calcul. Les feuilles de calcul sont créées dans le même dossier que les copies de formulaires remplies. Un fichier XLSX séparé est généré pour chaque formulaire. Chaque ligne représente un formulaire rempli, et les colonnes correspondent aux champs du formulaire."
+  },
+  {
+   "id": "Common:Connect",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button connects a third-party storage or service, while \"Se connecter\" means to sign in.",
+   "was": "Se connecter",
+   "s": "Connecter"
+  },
+  {
+   "id": "Common:ContactAdminToActivateAI",
+   "type": "missing_content",
+   "sev": "critical",
+   "d": "The verb \"Contactez le\" is missing, so the second sentence is unreadable.",
+   "was": "<1>Les agents et outils IA ne sont pas actifs.</1> super-administrateur pour activer les agents et outils IA et créer de nouveaux agents IA.",
+   "s": "<1>Les agents et outils IA ne sont pas actifs.</1> Contactez le super-administrateur pour activer les agents et outils IA et créer de nouveaux agents IA."
+  },
+  {
+   "id": "Common:ContainsSpecCharacter",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The list of forbidden characters has an extra space before the colon and an extra final quote.",
+   "was": "Le titre ne peut contenir aucun des caractères suivants : *+ :\"<>?|/\"",
+   "s": "Le titre ne peut contenir aucun des caractères suivants : *+:\"<>?|/"
+  },
+  {
+   "id": "Common:CreateChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The chat is named \"chat\" in the rest of the interface, not \"discussion\".",
+   "was": "Créer une discussion",
+   "s": "Créer un chat"
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order; the feature is called \"Arbitre IA\" in all other strings.",
+   "was": "IA Arbitre",
+   "s": "Arbitre IA"
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says \"Invite your team\", while the description under it says that no invitations are needed.",
+   "was": "Inviter votre équipe",
+   "s": "Prêt pour toute l'équipe"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Only \"Keep this window open\" is left; the warning that canceling means starting over is lost.",
+   "was": "Garder cette fenêtre ouverte",
+   "s": "Veuillez ne pas fermer cette fenêtre avant la fin de la configuration — si vous annulez, vous devrez tout recommencer."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says \"Create a blank form\"; the step status now reads \"Adding your first form\".",
+   "was": "Créer un formulaire vierge",
+   "s": "Ajout de votre premier formulaire"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says \"Create a room\"; the step status now reads \"Setting things up\".",
+   "was": "Créer une salle",
+   "s": "Configuration en cours"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says \"Invite everyone\"; the step status now reads \"Inviting your team\".",
+   "was": "Inviter tout le monde",
+   "s": "Invitation de votre équipe"
+  },
+  {
+   "id": "Common:DefaultAISetupDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing.",
+   "was": "Définissez le modèle par défaut utilisé dans le chat IA et les agents",
+   "s": "Définissez le modèle par défaut utilisé dans le chat IA et les agents."
+  },
+  {
+   "id": "Common:DefaultAISetupTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings name the models \"modèles IA\", not \"modèles d'IA\".",
+   "was": "Modèle d'IA par défaut",
+   "s": "Modèle IA par défaut"
+  },
+  {
+   "id": "Common:DeleteVersionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The pronoun must be feminine because it refers to \"une version\".",
+   "was": "Vous êtes sur le point de supprimer une version de fichier. Il ne sera plus possible de le voir ou de le restaurer. Voulez-vous vraiment continuer ?",
+   "s": "Vous êtes sur le point de supprimer une version de fichier. Il ne sera plus possible de la voir ou de la restaurer. Voulez-vous vraiment continuer ?"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A colon was added to the label, and it lacks the French space too.",
+   "was": "Domaine:",
+   "s": "Domaine"
+  },
+  {
+   "id": "Common:DownloadOperationDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dangling participle: \"Une fois prêts\" refers to \"vous\" instead of the files.",
+   "was": "Une fois prêts, vous pouvez trouver les fichiers dans le dossier de téléchargement de votre navigateur et fermer cet onglet.",
+   "s": "Une fois les fichiers prêts, vous pourrez les trouver dans le dossier de téléchargement de votre navigateur et fermer cet onglet."
+  },
+  {
+   "id": "Common:DueToday",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"À remettre\" is said of homework to hand in; this is the amount to pay today.",
+   "was": "À remettre aujourd'hui",
+   "s": "À payer aujourd'hui"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIEnabledUserDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After \"une fois que\" with a future main clause the future perfect is required.",
+   "was": "Une fois que votre équipe vous invite à collaborer, les agents IA apparaîtront ici, prêts à vous aider avec les documents, la gestion des connaissances et les tâches quotidiennes.",
+   "s": "Une fois que votre équipe vous aura invité à collaborer, les agents IA apparaîtront ici, prêts à vous aider avec les documents, la gestion des connaissances et les tâches quotidiennes."
+  },
+  {
+   "id": "Common:EmptyCompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called \"Formulaires terminés\", but its empty state says \"complétés\".",
+   "was": "Il n'y a pas encore de formulaires complétés.",
+   "s": "Il n'y a pas encore de formulaires terminés."
+  },
+  {
+   "id": "Common:EmptyEmail",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that no email message was analyzed, while the error means that no email address was recognized in the field.",
+   "was": "Aucun e-mail n'a été analysé",
+   "s": "Aucune adresse e-mail détectée"
+  },
+  {
+   "id": "Common:EncryptionDeviceSetupHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The link is part of a sentence addressed to the user, so it needs the imperative, not the infinitive.",
+   "was": "Vous n'avez pas encore de clé de chiffrement. <0>Configurer le chiffrement</0> pour accéder aux fichiers chiffrés.",
+   "s": "Vous n'avez pas encore de clé de chiffrement. <0>Configurez le chiffrement</0> pour accéder aux fichiers chiffrés."
+  },
+  {
+   "id": "Common:EncryptionPortalTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "With the article the title is a sentence without a verb; the decryption title has the correct form.",
+   "was": "Le processus de chiffrement en cours",
+   "s": "Processus de chiffrement en cours"
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Échec du scellement du chiffrement\" and \"ouvrable\" are literal calques that users will not understand.",
+   "was": "Échec du scellement du chiffrement pour le fichier téléversé. Il pourrait ne pas être ouvrable. Veuillez le supprimer et le téléverser à nouveau.",
+   "s": "Impossible de terminer le chiffrement du fichier téléversé. Il risque de ne pas s'ouvrir. Veuillez le supprimer et le téléverser à nouveau."
+  },
+  {
+   "id": "Common:EnterAmount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"le montant entier\" means the full amount, not a whole number.",
+   "was": "Saisissez le montant entier...",
+   "s": "Saisissez un nombre entier..."
+  },
+  {
+   "id": "Common:EnterAnIntegerAmountBetween",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"le montant entier\" means the full amount, not a whole number.",
+   "was": "Saisissez le montant entier entre {{min}} et {{max}}",
+   "s": "Saisissez un nombre entier compris entre {{min}} et {{max}}"
+  },
+  {
+   "id": "Common:Exabyte",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The English unit was kept, while all other units are French (Ko, Mo, Go, To, Po).",
+   "was": "EB",
+   "s": "Eo"
+  },
+  {
+   "id": "Common:FileActionRequired",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French guillemets need non-breaking spaces inside.",
+   "was": "La destination contient déjà un fichier nommé «<1>{{fileName}}</1>».",
+   "s": "La destination contient déjà un fichier nommé « <1>{{fileName}}</1> »."
+  },
+  {
+   "id": "Common:FileCopiedTo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French guillemets need non-breaking spaces inside.",
+   "was": "Fichiers copiés dans «{{folderTitle}}»",
+   "s": "Fichiers copiés dans « {{folderTitle}} »"
+  },
+  {
+   "id": "Common:FileCurrentlyEditedBy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is called a document here, and \"édité par\" reads as \"published by\"; the interface uses \"modifier\".",
+   "was": "Le document est actuellement édité par :",
+   "s": "Le fichier est en cours de modification par :"
+  },
+  {
+   "id": "Common:FileMovedTo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French guillemets need non-breaking spaces inside.",
+   "was": "Fichier déplacé vers «{{folderTitle}}»",
+   "s": "Fichier déplacé vers « {{folderTitle}} »"
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a calendar date, so the article \"le\" is required before it.",
+   "was": "Le fichier sera supprimé définitivement {{date}}",
+   "s": "Le fichier sera supprimé définitivement le {{date}}"
+  },
+  {
+   "id": "Common:FolderActionRequired",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French guillemets need non-breaking spaces inside.",
+   "was": "La destination contient déjà un dossier nommé «<1>{{folderName}}</1>».",
+   "s": "La destination contient déjà un dossier nommé « <1>{{folderName}}</1> »."
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "style",
+   "sev": "minor",
+   "d": "Word-for-word calque that is not French; the label gives the number of days being billed.",
+   "was": "pour les jours : {{count}}",
+   "s": "nombre de jours : {{count}}"
+  },
+  {
+   "id": "Common:ForcePathStyle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The option name is in the third person (\"forces\") instead of the infinitive.",
+   "was": "Force le style de chemin",
+   "s": "Forcer le style de chemin"
+  },
+  {
+   "id": "Common:FormCompletelyFilled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling history entries say \"rempli\", the settled term for filling out a form.",
+   "was": "Formulaire entièrement complété.",
+   "s": "Formulaire entièrement rempli."
+  },
+  {
+   "id": "Common:FormSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The parallel description says \"copies remplies\", the settled term for filling out a form.",
+   "was": "Créez, modifiez ou téléversez des formulaires PDF. Invitez des membres et des invités à les remplir, examinez les copies complétées et analysez les réponses dans une feuille de calcul.",
+   "s": "Créez, modifiez ou téléversez des formulaires PDF. Invitez des membres et des invités à les remplir, examinez les copies remplies et analysez les réponses dans une feuille de calcul."
+  },
+  {
+   "id": "Common:FromTo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A range of dates takes \"du ... au ...\" in French, as in the sibling labels \"Du\" and \"Au\".",
+   "was": "De <1>{{fromDate}}</1> à <2>{{toDate}}</2>",
+   "s": "Du <1>{{fromDate}}</1> au <2>{{toDate}}</2>"
+  },
+  {
+   "id": "Common:GetAccessToAIModels",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings name the models \"modèles IA\", not \"modèles d'IA\".",
+   "was": "Accédez à un large éventail de modèles d'IA, à la recherche sur le Web et aux outils de base de connaissances grâce aux intégrations OpenRouter et Exa.",
+   "s": "Accédez à un large éventail de modèles IA, à la recherche sur le Web et aux outils de base de connaissances grâce aux intégrations OpenRouter et Exa."
+  },
+  {
+   "id": "Common:GoBack",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Retourner\" alone means to turn over or send back; the button returns to the previous screen.",
+   "was": "Retourner",
+   "s": "Retour"
+  },
+  {
+   "id": "Common:GracePeriodActivatedDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After the negation the enumeration needs \"de\", not \"des\".",
+   "was": "Pendant la période de grâce, les administrateurs ne peuvent pas ajouter de nouveaux utilisateurs ni créer de nouvelles salles, des salles chiffrées ou des agents IA. Après la date d’échéance de la période de grâce, l'espace de travail deviendra indisponible jusqu’à ce que le paiement soit effectué.",
+   "s": "Pendant la période de grâce, les administrateurs ne peuvent pas ajouter de nouveaux utilisateurs ni créer de nouvelles salles, de salles chiffrées ou d'agents IA. Après la date d’échéance de la période de grâce, l'espace de travail deviendra indisponible jusqu’à ce que le paiement soit effectué."
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"de espace de travail\" lacks the article and elision, and \"identique à\" does not agree with anything.",
+   "was": "Vous pouvez désactiver l'en-tête dans la version mobile pour limiter l'accès aux sections de espace de travail (identique à la désactivation du menu de gauche dans la version de bureau).",
+   "s": "Vous pouvez désactiver l'en-tête dans la version mobile pour limiter l'accès aux sections de l'espace de travail (tout comme la désactivation du menu de gauche dans la version de bureau)."
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the name must follow \"Agent\", as in the sibling entries; the guillemets also lack inner spaces.",
+   "was": "Agent créé <1>«{{roomTitle}}»</1>",
+   "s": "Agent <1>« {{roomTitle}} »</1> créé"
+  },
+  {
+   "id": "Common:HistoryFormSpaceCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French guillemets need non-breaking spaces inside.",
+   "was": "Espace <1>«{{roomTitle}}»</1> créé",
+   "s": "Espace <1>« {{roomTitle}} »</1> créé"
+  },
+  {
+   "id": "Common:HistoryKnowledgeBaseCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French guillemets need non-breaking spaces inside.",
+   "was": "Base de connaissances <1>«{{roomTitle}}»</1> copiée",
+   "s": "Base de connaissances <1>« {{roomTitle}} »</1> copiée"
+  },
+  {
+   "id": "Common:HistoryKnowledgeBaseCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French guillemets need non-breaking spaces inside.",
+   "was": "Base de connaissances <1>«{{roomTitle}}»</1> créée",
+   "s": "Base de connaissances <1>« {{roomTitle}} »</1> créée"
+  },
+  {
+   "id": "Common:HistoryRoomCopied",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: \"Salle\" must precede the name, as in the sibling entry for a created room.",
+   "was": "<1>« {{roomTitle}} »</1> salle copiée",
+   "s": "Salle <1>« {{roomTitle}} »</1> copiée"
+  },
+  {
+   "id": "Common:HistoryRoomCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French guillemets need non-breaking spaces inside.",
+   "was": "Salle <1>«{{roomTitle}}»</1> créée",
+   "s": "Salle <1>« {{roomTitle}} »</1> créée"
+  },
+  {
+   "id": "Common:HistorySkillSetCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French guillemets need non-breaking spaces inside.",
+   "was": "Ensemble de compétences <1>«{{roomTitle}}»</1> copié",
+   "s": "Ensemble de compétences <1>« {{roomTitle}} »</1> copié"
+  },
+  {
+   "id": "Common:HistorySkillSetCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French guillemets need non-breaking spaces inside.",
+   "was": "Ensemble de compétences <1>«{{roomTitle}}»</1> créé",
+   "s": "Ensemble de compétences <1>« {{roomTitle}} »</1> créé"
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The entry is about one user, but the verb is plural without a subject, and \"leur part\" means their share.",
+   "was": "Ont soumis leur part. Le formulaire a été envoyé au prochain destinataire.",
+   "s": "A soumis sa partie. Le formulaire a été envoyé au destinataire suivant."
+  },
+  {
+   "id": "Common:IncorrectEmail",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"email\" is spelled \"e-mail\" everywhere else.",
+   "was": "Adresse email non valide",
+   "s": "Adresse e-mail non valide"
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product calls it \"espace de travail\", not \"portail\".",
+   "was": "Crédits insuffisants. Rechargez {{amount}} aujourd'hui pour éviter le blocage du portail après le {{date}}.",
+   "s": "Crédits insuffisants. Rechargez {{amount}} aujourd'hui pour éviter le blocage de votre espace de travail après le {{date}}."
+  }
+ ]
+}

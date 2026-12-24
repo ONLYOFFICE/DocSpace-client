@@ -1,0 +1,920 @@
+{
+ "lang": "en",
+ "unit": "u05",
+ "at": "2026-12-24T13:08:43.740Z",
+ "hashes": "0401f73802f8d9d57fc553d50c26733ec715f13b0904332a62160ac0761be20988fd948231c56ead9a73ca52c37c5aad5907096b362f80e4db0ce9669d99f1d748c795f10729caf152baec16013538fb9a46590b68121486e260fc6958417b6c89383c6422aaedc0cc696a4229f4dc85ea2b2901981fb52769d96d359cabbcfe9f0ea3af690ab2ec068304b5485911ca0f809c8fea81af736b6badf1d7eec9e9dfca11ed324c53297fb0284755cfa62452a99e5a6e4e9cc83c0a186ab5aa7f9ab12db83fd162668c27e3653535896fe00690f0585bf2b0f1e3eac26a69bc09e85f96516103a65a8c3989a0e7b71d92a7b68c360dbb0e5e212445f18e8898db5e9a09a0e3bd393bc952e8def7c2bd1152b76fd31342628dae7443f74eee4f7fbc8a18d9b93b13bffdcc743531e1535226ebe970ebc37daa946ac765efec588d9b102a37ef37e96d1375ccfb9008467ad7233185cc45e08577d57d33e582a6848f9a3806f17f8f367d5f6636b357cf0b3f44bac98fae2bdb6531c66f6d21ab7baeb49c4c0c4e05e4f4351d1e916b794a654318ac1429cf2b6e14f0416f9fe7baa869d5db71bb78c85e2184a1f38e5904beceb55c2d4799f3940823e58070d9b226265cbefe0ba466392e522779cdd2b61876495fe655a5882dcb989908c776ca7a7e43686048f5083fa1d8c7c7f7f8a6b714611f9e247e733bdecc01fc26c96b75448a01590d60cb66db529b41f2e663e46fd7f35fc8306863b60431ca2a5d63bf7b9354a820c3b0722af903866c2e18b4fed173d63dc26a5602e4852cab5c426acaa6f57cfdb732615c4f23877053e9e764649ab22900b6a682c634b0f3eb7ceb7fe62122f26a238563ede6efce799d99b4d909354d5a92af43941ce9f91e3c95da17b9bc9f92e44360f0f5a079088f566d0064a27a7425d9da7363ed5124f9b7b4398cd4ec38cf97b0dfd1f61f17466cb34134b0ae44fa667b545fc32f5100dd1aa2b5c8e001242579b0d2d7e9c738e2017aaaf14accf35eb319f2b704780499f30109ebf1c4e230359deb99a6c19a572ab85fd4d3693b5c517a0c31654a09940d03536a752d09cc5ed0eea2f161d8c1cb2d3ba9f6b85d4c8c9872932c62c898fb107050b3f9fb50c5b5f7ca9ea284ae39baf3986bd940399af4c440b914e8d6862ff295514f626aa752d35c79457c1d120b242562fecb80c6dea368deb77a0e330b7627c36057460ff34953f1a9906ac78da60617df0f336a6768e761b9e8b0f79b361d598406f75a15a088637660bfa734c2cc07ea1eaef74ae4f6eb7f684e7f79d5c0690d774583d1bf2289622d6bbb1271e23fe3e9e8ba62450fad391c54aa41dbcdd5182390ca9908283194291c9bbbe33236a01e014605b459e988242c1ea3e49afae11f8c3ef32557c1c19c14dea31b615379f87402537fedf0b37243b79b5e193d99ff9524b4db63afcf581d1821b844bbbab8144d7d4bbcb68cc5abe58c3dfb7b3c7504f8eee623c0a8c6b60e23d0451f30cdeb66221623f3a9e1f25bc5f83e1e35911ad791af0493fdf271194369ba2e946a36f43ece5bf78b82091fb7b998ad33a86ba05bb532708ff4b97b91da4494356e0439f854c74341202d774c966508174388618867250d3f0184d57b61f4639ed9e9108a42d984936d5ef71773043c99adb60cef18ce22ad88eb7a7018ed5d5a4860f3ffae30ef71d717252156830ca9bb4f3abc2ce5728f2b2021ee508f062feb6645ecaa3cca97ef4a59f4a9d40193cefd74757a7f9e8aa97a886332e7761a2ecd5b57536f9414427cb86460180a400d2201934d9c840b6f6fa26797db2d32a08aedf405e5e653a6886efbbb9fefdad6c8a4256ec68544454ec1f9658947a6078845e3b3a14dc38aa732eb801b0291f315f9abfb2fb1eb6b6f2ab18d1bb7e1e2a0d463fe8e47bed1c7892a25c2dd40c2cee62f76672049ce69219b1ecce88d389cd01da6ca647db04b26d52f3ab33dd40fd61247bd26410aff680f895662a17f99dab08cf92f46a49785c0bb0f24b4768dd4a4e4e6ee657b38649059ef2202fdaf1b2806ea081d96fd044af3915d0cdcee9110d727a3c3b5b98e6bf6c651a01fdb0d928875966afbad341e337183eaf8f03e6d895ac1274fde8bf0c7a119acd87c3077d0a890e10e781612eb7da42785925e20655ec3f857407b32bfdda78ac39a5930ffc966b2deb262e0d1d7c5653632136fb039c1636d14a9c9fd9cbfe7aaf708a9df4ff8522462120e761801cc0baa2c32959efc1923556aba7e21534121d46eaf5523630226b3e1144e0ec1b15f15dfacc11e6876bf705f4754fa72e50754a8be8de4517eaa6a48ddc38fb3801210aa57039258b200bcb5688641b8f8c0bdd94e4a5a3dca3444182739451ea4e3d49338882c0f70162f0e25e41b21f840a1fd38f3e50b9db795737696dac3d3e63876ff7e6196de3dcfff75cb7ccbb850145ba05a0b31a120c43dad36ce014f54b873ca48957ad1e62458012d1b4a438bece0a15c9dfc1f6ebf6015001017a1cf84c4b1f0c68d36de7cbccb8c1625f2a9068e476b866a4681f5e7489fcdd05300da4a6f358ad50dd0c8b0861cb6b49a",
+ "findings": [
+  {
+   "id": "DocsConnect:TrialBannerDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The key has no plural forms, so on the last day it reads 'in 1 days'; use a wording that works with any number.",
+   "was": "Your trial ends in {{count}} days — subscribe to keep uninterrupted access.",
+   "s": "Days left in your trial: {{count}} — subscribe to keep uninterrupted access."
+  },
+  {
+   "id": "DocsConnect:TrialDaysRemaining",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The key has no plural forms, so it reads '1 days remaining'; use a wording that works with any number.",
+   "was": "~ {{count}} days remaining",
+   "s": "Days remaining: ~{{count}}"
+  },
+  {
+   "id": "Editor:DocumentConverted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The passive auxiliary is missing ('The document converted') and 'to allow its editing' is not idiomatic.",
+   "was": "The document converted to {{title}} to allow its editing",
+   "s": "The document has been converted to {{title}} to allow editing"
+  },
+  {
+   "id": "Editor:SelectFilesType",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'files type' is not correct English; the compound noun is 'file type'.",
+   "was": "Select files type: {{fileType}}",
+   "s": "Select file type: {{fileType}}"
+  },
+  {
+   "id": "EmptyView:EmptyRootFormsTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order 'yet here'; the sibling empty screens say 'here yet'.",
+   "was": "No form spaces yet here",
+   "s": "No form spaces here yet"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Rooms', not 'Room'.",
+   "was": "You can create a template from a room in the Room section",
+   "s": "You can create a template from a room in the Rooms section"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'upload' lacks its object.",
+   "was": "Drop PDF forms here or upload from the workspace or a device.",
+   "s": "Drop PDF forms here or upload them from the workspace or a device."
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultUserDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'will be appeared' is ungrammatical; 'appear' has no passive.",
+   "was": "The forms uploaded by the administrators will be appeared here.",
+   "s": "The forms uploaded by the administrators will appear here."
+  },
+  {
+   "id": "EmptyView:SectionsUploadDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "One uploads files, not 'file types'.",
+   "was": "Upload any file types from {{sectionNameFirst}} or {{sectionNameSecond}}",
+   "s": "Upload files of any type from {{sectionNameFirst}} or {{sectionNameSecond}}"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: access is enabled 'for' users.",
+   "was": "Enable external link access to other users.",
+   "s": "Enable external link access for other users."
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "One uploads files, not 'file types'.",
+   "was": "Upload any file types from your personal device",
+   "s": "Upload files of any type from your personal device"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the sibling titles use sentence case.",
+   "was": "Add Users or Groups",
+   "s": "Add users or groups"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Follows 'The file lifetime is set to 5 days in this room.' as its own sentence; 'After files will be deleted' is ungrammatical without 'that'.",
+   "was": "After files will be deleted permanently.",
+   "s": "After that, files will be deleted permanently."
+  },
+  {
+   "id": "Files:ErrorChangeIndex",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article and the unidiomatic 'caused on the server side'.",
+   "was": "Error when changing index. The problem may be caused on the server side. Reload the page or check your Internet connection settings.",
+   "s": "Error changing the index. The problem may be on the server side. Reload the page or check your Internet connection settings."
+  },
+  {
+   "id": "Files:ExportRoomIndexAlreadyInProgressError",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'to start the new one' is wrong: no other export is known yet, and the user waits before starting one.",
+   "was": "Room index export is already in progress. Please wait until the current export is completed to start the new one.",
+   "s": "Room index export is already in progress. Please wait until the current export is completed before starting a new one."
+  },
+  {
+   "id": "Files:FileRenamed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A completed action needs the present perfect, not 'is renamed'.",
+   "was": "The document '{{oldTitle}}' is renamed to '{{newTitle}}'",
+   "s": "The document '{{oldTitle}}' has been renamed to '{{newTitle}}'"
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Follows 'The file lifetime is set to 5 days in this room.' as its own sentence; 'After files will be moved' is ungrammatical without 'that'.",
+   "was": "After files will be moved to {{sectionName}}.",
+   "s": "After that, files will be moved to {{sectionName}}."
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A completed action needs the present perfect, not 'is renamed'.",
+   "was": "The folder '{{folderTitle}}' is renamed to '{{newFoldedTitle}}'",
+   "s": "The folder '{{folderTitle}}' has been renamed to '{{newFoldedTitle}}'"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is called 'workspace' in the interface, not 'portal'.",
+   "was": "Preparing files for a knowledge base is paid, like other AI features on the portal.",
+   "s": "Preparing files for a knowledge base is paid, like other AI features in the workspace."
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'is' instead of 'as' makes the progress label meaningless.",
+   "was": "Marking is read",
+   "s": "Marking as read"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "style",
+   "sev": "minor",
+   "d": "'spaces' also names form spaces, so gaps in numbering are unclear, and 'in order with offset' is not natural English.",
+   "was": "The Reorder action will remove spaces in the indexes. The files will be re-indexed in order with offset to fill in missing indexes.",
+   "s": "The Reorder action will remove gaps in the indexes. The files will be re-indexed in order, shifting to fill in the missing indexes."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionFormRoom",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'regenerated' is written without a hyphen.",
+   "was": "Links to all forms in the space will be re-generated. Previous links to space forms and embedded forms will become unavailable.",
+   "s": "Links to all forms in the space will be regenerated. Previous links to space forms and embedded forms will become unavailable."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionPublicRoom",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'regenerated' is written without a hyphen.",
+   "was": "Links to all files in the room will be re-generated. Previous links to room files and embedded documents will become unavailable.",
+   "s": "Links to all files in the room will be regenerated. Previous links to room files and embedded documents will become unavailable."
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The sentence has no subject, so the date reads as the thing that is moved.",
+   "was": "{{date}} will be moved to {{sectionName}}",
+   "s": "Will be moved to {{sectionName}} on {{date}}"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The key has no plural forms, so it reads '1 tables will be created'; use a wording that works with any number.",
+   "was": "{{count}} tables will be created after the first form submission",
+   "s": "Tables to be created after the first form submission: {{count}}"
+  },
+  {
+   "id": "Files:SyncWithDatabaseSuccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The auxiliary 'be' is missing in 'will synchronized'.",
+   "was": "All forms will synchronized with the external database in the background",
+   "s": "All forms will be synchronized with the external database in the background"
+  },
+  {
+   "id": "Files:TemplateName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while siblings such as 'Template owner' and 'Table name' use sentence case.",
+   "was": "Template Name",
+   "s": "Template name"
+  },
+  {
+   "id": "Files:WarningCopyToFormRoomServal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space type is spelled 'Form filling space' on its welcome screen; its capitalization varies between strings.",
+   "was": "Copying several files to the Form Filling space is not supported. Copy one {{ organizationName }} PDF form at a time.",
+   "s": "Copying several files to the Form filling space is not supported. Copy one {{ organizationName }} PDF form at a time."
+  },
+  {
+   "id": "Files:WarningMoveToFormRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong article: no particular PDF form is meant, and 'try to move' should be 'try moving'.",
+   "was": "The file cannot be moved to this space. Please try to move the {{ organizationName }} PDF form.",
+   "s": "The file cannot be moved to this space. Please try moving {{ organizationName }} PDF forms instead."
+  },
+  {
+   "id": "Files:WarningMoveToFormRoomServal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space type is spelled 'Form filling space' on its welcome screen; its capitalization varies between strings.",
+   "was": "Moving several files to the Form Filling space is not supported. Move one {{ organizationName }} PDF form at a time.",
+   "s": "Moving several files to the Form filling space is not supported. Move one {{ organizationName }} PDF form at a time."
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The sentence has no subject, so the date reads as the thing that is deleted.",
+   "was": "{{date}} will be deleted permanently",
+   "s": "Will be deleted permanently on {{date}}"
+  },
+  {
+   "id": "FilesSettings:OpenSameTab",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article: 'in the same tab'.",
+   "was": "Open editors in same tab",
+   "s": "Open editors in the same tab"
+  },
+  {
+   "id": "FillPDFDialog:FillOutTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same dialog says 'Fill in' in its title, description and button, but 'Fill out' here.",
+   "was": "Fill out the form yourself",
+   "s": "Fill in the form yourself"
+  },
+  {
+   "id": "GroupingRooms:EmptyGroupRoomsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Broken parallelism after 'Try': 'adding ... or remove'.",
+   "was": "There are no rooms here. Try adding a room or remove this group.",
+   "s": "There are no rooms here. Try adding a room or removing this group."
+  },
+  {
+   "id": "GroupingRooms:EmptyGroupSpacesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Broken parallelism after 'Try': 'adding ... or remove'.",
+   "was": "There are no spaces here. Try adding a space or remove this group.",
+   "s": "There are no spaces here. Try adding a space or removing this group."
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before 'group'.",
+   "was": "You are about to delete group of rooms. Are you sure you want to proceed?",
+   "s": "You are about to delete a group of rooms. Are you sure you want to proceed?"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before 'group'; the section is also named 'All rooms' in the interface, not 'All Rooms'.",
+   "was": "The rooms included in group will be displayed in the <strong>All Rooms</strong> section.",
+   "s": "The rooms included in the group will be displayed in the <strong>All rooms</strong> section."
+  },
+  {
+   "id": "GroupingRooms:RemoveSpaceGroupConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before 'group'.",
+   "was": "You are about to delete group of spaces. Are you sure you want to proceed?",
+   "s": "You are about to delete a group of spaces. Are you sure you want to proceed?"
+  },
+  {
+   "id": "GroupingRooms:RemoveSpaceGroupInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before 'group'.",
+   "was": "The spaces included in group will be displayed in the <strong>All spaces</strong> section.",
+   "s": "The spaces included in the group will be displayed in the <strong>All spaces</strong> section."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelectedItems",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive is missing in 'the selected items text'.",
+   "was": "Copy the selected items text",
+   "s": "Copy the text of the selected items"
+  },
+  {
+   "id": "InfoPanel:GroupsEmptyScreenText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun modifier must be singular, as in the sibling 'See knowledge base details here'.",
+   "was": "See groups details here",
+   "s": "See group details here"
+  },
+  {
+   "id": "InfoPanel:GuestsEmptyScreenText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun modifier must be singular, as in the sibling 'See knowledge base details here'.",
+   "was": "See guests details here",
+   "s": "See guest details here"
+  },
+  {
+   "id": "InfoPanel:HistoryThirdParty",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'storage' is uncountable, and 'History display is not available' is stilted.",
+   "was": "History display is not available for public rooms with connected third-party storages",
+   "s": "History is not available for public rooms with connected third-party storage"
+  },
+  {
+   "id": "InfoPanel:MembersEmptyScreenText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun modifier must be singular, as in the sibling 'See knowledge base details here'.",
+   "was": "See members details here",
+   "s": "See member details here"
+  },
+  {
+   "id": "InfoPanel:RoomsEmptyScreenTent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun modifier must be singular, as in the sibling 'See knowledge base details here'.",
+   "was": "See rooms details here",
+   "s": "See room details here"
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same list is called 'allow list' in Common:EmbeddingBarAllowList; also backticks are used as quotes and 'download sources' and 'with which it will work' are unclear.",
+   "was": "This setting is a security mechanism that can be used to protect against content injection attacks. The CSP describes secure resource download sources. Downloading from resources not included in the `white list` is blocked. Specify the domains (together with the protocol) with which it will work.",
+   "s": "This setting is a security mechanism that can be used to protect against content injection attacks. The CSP describes the sources from which resources can be loaded securely. Loading from resources not included in the \"allow list\" is blocked. Specify the domains (together with the protocol) that should be allowed."
+  },
+  {
+   "id": "JavascriptSdk:CSPInfoBarDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'to ensure the correct setup work' is ungrammatical.",
+   "was": "Please enable the HTTPS protocol for your workspace to ensure the correct setup work.",
+   "s": "Please enable the HTTPS protocol for your workspace to ensure that the setup works correctly."
+  },
+  {
+   "id": "JavascriptSdk:EventLog",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the sibling headings on the page use sentence case.",
+   "was": "Event Log",
+   "s": "Event log"
+  },
+  {
+   "id": "JavascriptSdk:FeedbackAndSupportLink",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Spaces around the ampersand are missing; elsewhere the link is 'Feedback & Support'.",
+   "was": "Feedback&Support",
+   "s": "Feedback & Support"
+  },
+  {
+   "id": "JavascriptSdk:FileFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the sibling labels use sentence case.",
+   "was": "File Filter",
+   "s": "File filter"
+  },
+  {
+   "id": "JavascriptSdk:FileSelectorDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'from the list of the available ones' is wordy and has a wrong article.",
+   "was": "Embed a file selector to allow users to access any file from the list of the available ones.",
+   "s": "Embed a file selector to allow users to access any file from the list of available files."
+  },
+  {
+   "id": "JavascriptSdk:HtmlCodeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'the workspace or its part' is not idiomatic English.",
+   "was": "Embed the workspace or its part using the <script> tag. Copy the HTML code below and insert it into your HTML file.",
+   "s": "Embed the workspace or a part of it using the <script> tag. Copy the HTML code below and insert it into your HTML file."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Items count on one page' is not idiomatic English.",
+   "was": "Items count on one page",
+   "s": "Number of items per page"
+  },
+  {
+   "id": "JavascriptSdk:ItemsCountDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'which page to start displaying' lacks the preposition 'from', and the final period is missing.",
+   "was": "You can specify the number of files / folders displayed on one page, as well as specify which page to start displaying",
+   "s": "You can specify the number of files / folders displayed on one page, as well as which page to start displaying from."
+  },
+  {
+   "id": "JavascriptSdk:JavaScriptCodeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The first sentence is a fragment, unlike the HTML sibling 'Embed the workspace...', and 'its part' is not idiomatic.",
+   "was": "Embedding the workspace or its part using JavaScript. Copy the JavaScript code below.",
+   "s": "Embed the workspace or a part of it using JavaScript. Copy the JavaScript code below."
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Two settings need a plural verb and pronoun: 'are set', 'configure them'.",
+   "was": "A {{parameter1}} and {{parameter2}} is set for this link. To configure it,",
+   "s": "A {{parameter1}} and {{parameter2}} are set for this link. To configure them,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Three settings need a plural verb and pronoun: 'are set', 'configure them'.",
+   "was": "A {{parameter1}}, {{parameter2}}, and {{parameter3}} is set for this link. To configure it,",
+   "s": "A {{parameter1}}, {{parameter2}}, and {{parameter3}} are set for this link. To configure them,"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before the singular noun.",
+   "was": "File larger than this size won't be uploaded.",
+   "s": "A file larger than this size won't be uploaded."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizePerFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "Redundant 'file size per file'.",
+   "was": "Maximum file size per file",
+   "s": "Maximum size per file"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before the singular noun.",
+   "was": "Folder larger than this size won't be uploaded.",
+   "s": "A folder larger than this size won't be uploaded."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizePerFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "Redundant 'folder size per folder'.",
+   "was": "Maximum folder size per folder",
+   "s": "Maximum size per folder"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeConfigStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing articles.",
+   "was": "Create config object with required parameters:",
+   "s": "Create a config object with the required parameters:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'for place SDK frame' is ungrammatical and articles are missing.",
+   "was": "Create HTML element with id from config and insert it inside document body for place SDK frame:",
+   "s": "Create an HTML element with the id from the config and insert it inside the document body to place the SDK frame:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeDescription",
+   "type": "source_error",
+   "sev": "major",
+   "d": "A placeholder is shown to users as the description of the NPM tab instead of real text.",
+   "was": "NPM package description",
+   "s": "Install the SDK as an npm package to use it in your project."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeInitStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before 'SDK'.",
+   "was": "Initialize SDK:",
+   "s": "Initialize the SDK:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeInstallStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before 'package'.",
+   "was": "Install package from npm and save it to the package.json file with --save:",
+   "s": "Install the package from npm and save it to the package.json file with --save:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeUsageStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing articles.",
+   "was": "Use SDK init method to create SDK frame:",
+   "s": "Use the SDK init method to create an SDK frame:"
+  },
+  {
+   "id": "JavascriptSdk:RoomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the sibling labels use sentence case.",
+   "was": "Room Filter",
+   "s": "Room filter"
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the sibling labels use sentence case.",
+   "was": "Room or Folder",
+   "s": "Room or folder"
+  },
+  {
+   "id": "JavascriptSdk:RoomSelectorDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'from the list of the available ones' is wordy and has a wrong article; there is also a stray trailing space.",
+   "was": "Embed a room selector to allow users to access any room from the list of the available ones. ",
+   "s": "Embed a room selector to allow users to access any room from the list of available rooms."
+  },
+  {
+   "id": "JavascriptSdk:SDKDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'the whole workspace or its part' is not idiomatic, 'it' disagrees with 'parameters', and the article before 'SDK' is missing.",
+   "was": "Embed SDK allows you to embed the whole workspace or its part into your web interface. Select ready-to-use modes with the pre-defined parameters or a custom one to configure it manually. To learn more about SDK, refer to the ",
+   "s": "Embed SDK allows you to embed the whole workspace or a part of it into your web interface. Select a ready-to-use mode with predefined parameters or the custom one to configure them manually. To learn more about the SDK, refer to the "
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is broken English and hard to understand.",
+   "was": "For connect as package version always latest",
+   "s": "When connecting as a package, the latest version is always used"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Stray capital in 'Button'; the sibling is 'Cancel button text'.",
+   "was": "Select Button text",
+   "s": "Select button text"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Select to the workspace' is ungrammatical; the sample button opens a selector of items from the workspace.",
+   "was": "Select to the workspace",
+   "s": "Select from the workspace"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumns",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Stray capital in 'Columns'; the sibling labels use sentence case.",
+   "was": "Setting up Columns",
+   "s": "Setting up columns"
+  },
+  {
+   "id": "JavascriptSdk:SourceType",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A verb is used as a noun modifier; the label must be 'Connection type'.",
+   "was": "Connect type",
+   "s": "Connection type"
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reversed word order: the label names the Plugins tab of the editor.",
+   "was": "Tab Plugins",
+   "s": "Plugins tab"
+  },
+  {
+   "id": "Ldap:LdapAddCertificateToStoreConfirmation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before 'certificate store'.",
+   "was": "Do you want to add this certificate to certificate store and continue with user import?",
+   "s": "Do you want to add this certificate to the certificate store and continue with user import?"
+  },
+  {
+   "id": "Ldap:LdapAdvancedSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the sibling section heading 'Attribute mapping' uses sentence case.",
+   "was": "Advanced Settings",
+   "s": "Advanced settings"
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before 'LDAP server' and a wrong one before 'read rights'.",
+   "was": "Enable this option if the current user does not have rights to read from LDAP server, and enter the credentials of another user with the read rights.",
+   "s": "Enable this option if the current user does not have rights to read from the LDAP server, and enter the credentials of another user with read rights."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "source_error",
+   "sev": "major",
+   "d": "Contradicts the feature: syncing brings user data from the LDAP server, it does not pull in 'all your workspace data' when settings change.",
+   "was": "Syncing pulls in all your workspace data and keeps it updated whenever settings change — run it anytime you have new user data to bring in.",
+   "s": "Syncing pulls in user data from your LDAP server and keeps it updated in the workspace — run it anytime you have new user data to bring in."
+  },
+  {
+   "id": "Ldap:LdapConnectionType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case for a group heading, while headings such as 'Attribute mapping' use sentence case.",
+   "was": "Connection Type",
+   "s": "Connection type"
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: a distinguished name 'of' a directory.",
+   "was": "Enter the distinguished name to the directory containing groups you want to add.",
+   "s": "Enter the distinguished name of the directory containing the groups you want to add."
+  },
+  {
+   "id": "Ldap:LdapGroupFilterTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order in 'search LDAP filter' and a missing article.",
+   "was": "Use search LDAP filter to select groups that will be imported. Please note that only users from these groups will be added.",
+   "s": "Use the LDAP search filter to select the groups that will be imported. Please note that only users from these groups will be added."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before 'LDAP server'.",
+   "was": "Enable this option if you want to add groups from LDAP server to the workspace Accounts. Please note that only users who belong to these groups will be added.",
+   "s": "Enable this option if you want to add groups from the LDAP server to the workspace Accounts. Please note that only users who belong to these groups will be added."
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Please specify Login user who has' lacks an article and does not make clear that a login is expected.",
+   "was": "Please specify Login user who has LDAP server read access rights.",
+   "s": "Please specify the login of a user who has read access rights to the LDAP server."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "source_error",
+   "sev": "major",
+   "d": "This subtitle of the LDAP settings item is copied from the branding section and does not describe LDAP at all.",
+   "was": "Use this option to provide on-brand experience to your users. These settings will be effective for all of your workspaces.",
+   "s": "Connect your LDAP server to import users and groups and let users sign in with their LDAP credentials."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "source_error",
+   "sev": "major",
+   "d": "This subtitle of the 'Sync LDAP data' item is copied from the company info section and does not describe synchronization.",
+   "was": "Specify your company information, add links to external resources, and email addresses displayed within the online office interface.",
+   "s": "Sync users and groups with your LDAP server manually or set up automatic synchronization."
+  },
+  {
+   "id": "Ldap:LdapPasswordTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before 'LDAP server'.",
+   "was": "Enter the password for the user with the access rights to read data from LDAP server.",
+   "s": "Enter the password for the user with the access rights to read data from the LDAP server."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The field means the surname; 'Second name' can be read as a middle name, and the rest of the interface says 'Last name'.",
+   "was": "Second name",
+   "s": "Last name"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetterTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing comma after the introductory clause and missing articles.",
+   "was": "If checked all new users will receive welcome letter. Available only when Mail Attribute is mapped to LDAP.",
+   "s": "If checked, all new users will receive a welcome letter. Available only when the Mail Attribute is mapped to LDAP."
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUnrecognizedError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Stray capital in 'Error'; the sibling certificate errors use sentence case.",
+   "was": "Unrecognized Error",
+   "s": "Unrecognized error"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedCa",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An organization takes 'that', not 'who', and the article is missing.",
+   "was": "Certificate Authority who issued the certificate is not trusted",
+   "s": "The Certificate Authority that issued the certificate is not trusted"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedRoot",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An organization takes 'that', not 'who', and the article is missing.",
+   "was": "Root Certificate Authority who issued the certificate is not trusted",
+   "s": "The Root Certificate Authority that issued the certificate is not trusted"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: a distinguished name 'of' a directory.",
+   "was": "Enter the distinguished name to the directory containing users you want to add.",
+   "s": "Enter the distinguished name of the directory containing the users you want to add."
+  },
+  {
+   "id": "Ldap:LdapUserFilterTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order in 'search LDAP filter'.",
+   "was": "Use the search LDAP filter to select the users who must be imported.",
+   "s": "Use the LDAP search filter to select the users to be imported."
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article in 'for user', and 'can be later changed' has unnatural word order.",
+   "was": "To set a storage quota for user, add an attribute in the LDAP directory (for example, UsersQuotaLimit) and enter an integer value for this attribute. It will display the quota value in bytes. Here, specify the attribute name only. This attribute will be applied only during the first setup and can be later changed manually in the {{contactsName}} section.",
+   "s": "To set a storage quota for a user, add an attribute in the LDAP directory (for example, UsersQuotaLimit) and enter an integer value for this attribute. It will display the quota value in bytes. Here, specify the attribute name only. This attribute will be applied only during the first setup and can later be changed manually in the {{contactsName}} section."
+  },
+  {
+   "id": "Ldap:LdapUsersType",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Users type' is not correct English; the compound noun is 'User type'.",
+   "was": "Users type",
+   "s": "User type"
+  },
+  {
+   "id": "Login:MessageSendPasswordRecoveryInstructionsOnEmail",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "No comma after 'Please' in an English request.",
+   "was": "Please, enter the email address you used for registration. The password recovery instructions will be sent to it.",
+   "s": "Please enter the email address you used for registration. The password recovery instructions will be sent to it."
+  },
+  {
+   "id": "Login:UserIsAlreadyRegistered",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Comma splice between two independent clauses.",
+   "was": "User <1>{{email}}</1> is already registered in this workspace, enter your password or go back to continue with another email.",
+   "s": "User <1>{{email}}</1> is already registered in this workspace. Enter your password or go back to continue with another email."
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other warning bars call it 'tariff plan', only this one and the rooms bar say 'pricing plan'.",
+   "was": "You can delete the unnecessary agents, skill sets or knowledge bases or <1>click here</1> to find a more suitable pricing plan for the workspace.",
+   "s": "You can delete the unnecessary agents, skill sets or knowledge bases or <1>click here</1> to find a more suitable tariff plan for the workspace."
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaHeader",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "A limit is exceeded, not a number; the combined storage headers correctly say 'The limit ... is about to be exceeded'.",
+   "was": "The number of agents, skill sets and knowledge bases is about to be exceeded: {{currentValue}} / {{maxValue}}",
+   "s": "The limit for the number of agents, skill sets and knowledge bases is about to be exceeded: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The auxiliary is missing: 'quota exceeded' with the possessive 'Your' reads as a broken sentence.",
+   "was": "Your personal storage quota exceeded",
+   "s": "Your personal storage quota has been exceeded"
+  },
+  {
+   "id": "MainBar:RequestActivation",
+   "type": "source_error",
+   "sev": "major",
+   "d": "The same link is shown on the workspace deactivation and deletion pages to resend that email, where 'Request activation' says the opposite.",
+   "was": "Request activation once again",
+   "s": "Request the email once again"
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other warning bars call it 'tariff plan', only this one and the agents bar say 'pricing plan'.",
+   "was": "You can archive the unnecessary rooms or <1>click here</1> to find a more suitable pricing plan for the workspace.",
+   "s": "You can archive the unnecessary rooms or <1>click here</1> to find a more suitable tariff plan for the workspace."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "A limit is exceeded, not a number; the combined storage headers correctly say 'The limit ... is about to be exceeded'.",
+   "was": "The number of rooms is about to be exceeded: {{currentValue}} / {{maxValue}}",
+   "s": "The limit for the number of rooms is about to be exceeded: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageQuotaHeader",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "A limit is exceeded, not an amount; 'Storage space amount' is also unidiomatic.",
+   "was": "Storage space amount is about to be exceeded: {{currentValue}} / {{maxValue}}",
+   "s": "The storage space limit is about to be exceeded: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "A limit is exceeded, not a number; the combined storage headers correctly say 'The limit ... is about to be exceeded'.",
+   "was": "The number of admins is about to be exceeded: {{currentValue}} / {{maxValue}}",
+   "s": "The limit for the number of admins is about to be exceeded: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Management:ChangeDomainDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'may cause some systems' failure' is unidiomatic, and the proper name 'Jabber' is not capitalized.",
+   "was": "Changing the domain name may cause some systems' failure. After changing the domain name you will need to reconfigure the following settings: mail, account, jabber parameters.",
+   "s": "Changing the domain name may cause some systems to fail. After changing the domain name, you will need to reconfigure the following settings: mail, account, Jabber parameters."
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The second sentence lacks its final period.",
+   "was": "You have successfully connected your domain to your IP address. To edit the workspace address settings, you need to set the future workspace name",
+   "s": "You have successfully connected your domain to your IP address. To edit the workspace address settings, you need to set the future workspace name."
+  },
+  {
+   "id": "Management:DeleteSetupPortalText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'sent to the owner to the email address' repeats the preposition awkwardly.",
+   "was": "You are going to permanently delete the <1>{{domain}}</1> workspace with all the data and accounts. A request to delete <1>{{domain}}</1> will be sent to the owner to the email address <1>{{email}}</1>.",
+   "s": "You are going to permanently delete the <1>{{domain}}</1> workspace with all the data and accounts. A request to delete <1>{{domain}}</1> will be sent to the owner's email address <1>{{email}}</1>."
+  },
+  {
+   "id": "Management:DomainNotFound",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'check in DNS settings' lacks an object and an article, and the clauses are joined by a comma.",
+   "was": "Domain not found, please check in DNS settings",
+   "s": "Domain not found. Please check the DNS settings"
+  },
+  {
+   "id": "Management:SettingsDisabled",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "The sentence reads as if the workspace had to be 'applied to all your workspaces'; the settings are what is applied.",
+   "was": "These settings will be available once the second workspace is created and applied to all your workspaces.",
+   "s": "These settings will be available once a second workspace is created and will apply to all your workspaces."
+  },
+  {
+   "id": "Management:Subheader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: 'accessible to'.",
+   "was": "Use this section to create several workspaces and make them accessible for your users",
+   "s": "Use this section to create several workspaces and make them accessible to your users"
+  }
+ ]
+}

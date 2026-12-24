@@ -1,0 +1,1440 @@
+{
+ "lang": "ro",
+ "unit": "u06",
+ "at": "2026-12-24T13:58:07.215Z",
+ "hashes": "f727698a1e9a50cfe61b579756e158796f75ec588bbafdb9fcd2672886e17626240df2170207c240649d47f54bbc8ab8640c8e70f4857784465ec6d8f22894bd65e1a9bd669eef9caecbdc1b6495cf4bb39e4547d39b7dfb02da3d805fda70284369d46b37e4bbcadac4834659cf22df86ffac4b41e629b1a4392450bdb956082592f046b949e1b0c6e0ecfd160696716f62bc2c2ddd42ae9696c2ce54602967b59e29c7dc9f874aac3c16fb92aa8b3e6ad4677ade01aa5258944bf98ce0d578fa05f8bcdf78af5f320f96f45b37f33ad56f41c6eeb94c56c77718e931f926056e75162a73193ad1319d2576d42b347bd50127d479b737e708f565e346a74209c954e4c964048fad9610a54b9f14eeb4930d2a079df1b6fd4bb2e5edc4011f5f49c650cfb70e9729552c73bdd33aa6dd76da12ec562fd2de9ab1a4352ed75b0e3e63115c6759ee2e026c5473e7b301fdf4d6d05247cc00466068e61a77d490f24f74f30a7df882b8f7f691926298664ff239aab21d538d6c43dc61227f6646d0944922c1c14bddb70e7b6009fbd59db67d0004a74a2dd048fa6a23cfd035f59d8b2624bc98099ca20aa1ac58265c9cc113f1cb7427a386f460aec3b9fd65d9520388dba8e7d2028e61fd769b9f4b90c533bf5c287ca040460faaa20c1f1351686419d4b5fd66a9d920625eefc9de5aa7e1a75e5a7f27e1e3cdea957d9756ba3ffae215d82acfe1c11451eb1722393fced41298f3b8f7cb7538f422ee8052fc32cc7555fc45205144a33eb93eb087c9337c23b8a1fc9a91505690475c3ca683f7873fb0d86e27dad3bd2691de87db385da7b2fe6185f2e6f05def3412f22412adfcd3d8f8d9ae4f1eabb3011aeb536633ff37ec9bf9d5269ee0d2ea026f4664db73d8c31867abc7ec77680f0d59b87272b8189ab756bac3ce34e870ef42377b64212195987e51a91fd585027a34fb339cd6646445174f0d2b7600e9e9852b939881fa5b1de8611a090fd1e9210d2d9f27da0f420129793210e3981ae8b795c02a97a231b29b359aa3e2e10b9152b81a62639bcdc21eec0a41422917114af47d94830fccdf7b2f1a0243abcb911734cd01e1199e32497a57e319c373bd9306e45e7566ab29982a9c39e1129238997fc50b26b6d805c025ab46e7b1ec34e77b5fcd18ca7d58e1be0b2166e64c8824d8b56c22978a4b818d729fa295a5e49a16a20c62e0757b457ed54e8b780322d2a3396f15ce7ff65ff7d971290168bf7b8d45a1f461b8d46a561b71c8896091ffa83a39e83e687268132496f54b8145e9646beb857fbbe657240acfbb5aa0b8cf5cf072430f000311e89125f4a8422e64953dc8bd7113792a33c31ad76d298fccdf024250e4583c6e0f1905be2f4208eafc2427abc429a7ef5a1f643758551502b38ae271816154544234414f81c197e88457feace047afd7054f8b1961522bf11a9d9052e4cfe97fd3dbbaa56c3d9c27a8e95b36cb4f2f564d2418ccee34ef93f7cbf300f5781f4bc7687416f36b831f741bcc376b309e9dc0506512953101abc02e761a9521889d2fabc92d9be163a0f829d6fa1506e0a924762817213378c55ede4c64c11f31190483117b32c16396fcf65033495dc478eb649ade98735d3bf621e557b8da52e6f1ac817253d449a1a29337b1b92a6f16e9f76a94a314a3f8096796d0f3e0a86d835b0d1b69ec0ec12fb5c6e27a9b6109624109e05d2993dff5ab86769a9f77f53295746a3bbf47c6f65fa0956c9e776a868a79dbd007a8ed4ff0384425f3b14ae827ad1785a4feaef7fdec4875618ccc27665ed1e79d9fa79b2dc5ddf7cdc58b9c092621dd0a5b7a5ebe3a09854c2b844fbdb9ae13a8df63cc36c43f4443b3d6f5bc0c73cffcca37f214ba8b2a94244a559de690b7c5e9d395e51a3bc1e18a4ff6e623734c17055ccff69c75c21c9c7599189cc6c84229c55143ab6eec5d9a14cd92a63ce19ce363e03073090a906d64776d7fd1eebcbe4e7c9e2a92b1d6392ac171e8189253db338b0ab72aa5cc77504e92594cafc94608f7c6335fe89068f5951aa907c58e304223a6546495cbd1a34893ce8c00627f02685475477c1b374cb3cc1ec494244aa85ad73ba77edb959e2d880a5dd93557b6dd3ad1f601f1e7ca42ac97b5e0a091d29fd48703432106dfdaf476e0340cbfff6a9be0900c88f09433eaa9e7b9089c65135e44d4192851c26df38ebb93cf16685bc7dbe99904521f0c2e8b73306280e1547f5daec0108e297843f4c473805620906dadb942ba56e5267407c5fcc2893ca6bd8d79c0eb6a8ec926010618e1eee716551fd3d5912bf178a2da16471cd664da3f1b184770e11cf4246d91f5ee21e0799a62e6e79e329d078eee3a767d4bcc0ec22f7eacf5ad9d34f1e74dde7e8864d59c4f4e5e5a23ad4a40773d3b6f3aaf67595d6dd546b0e001d8d0a71fef53efcb5e17a324345437c894a292733791cf17a03bc508cbbe123c7d572a9dcb3ef528568507ae2ca11ac696e4368de4af42a3669a8cf3fe09172a93b95be06f820d7e5c02fa1de469",
+ "findings": [
+  {
+   "id": "Notifications:SuccessConnected",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A notification channel is 'canal', not 'mod' (manner), and 'ca modul' wrongly takes the article.",
+   "was": "{{serviceName}} a fost conectat cu succes ca modul de notificare. Veți primi acum actualizări în acest mod.",
+   "s": "{{serviceName}} a fost conectat cu succes ca un canal de notificare. Veți primi de acum actualizări acolo."
+  },
+  {
+   "id": "Notifications:SuccessDisconnected",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A notification channel is 'canal', not 'mod' (manner), and 'ca modul' wrongly takes the article.",
+   "was": "{{serviceName}} a fost deconectat cu succes ca modul de notificare. Notificările nu vor mai fi trimise în acest mod.",
+   "s": "{{serviceName}} a fost deconectat cu succes ca un canal de notificare. Notificările nu vor mai fi trimise acolo."
+  },
+  {
+   "id": "OAuth:ApplicationsDeletedSuccessfully",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject needs the definite article.",
+   "was": "Aplicații au fost șterse cu succes",
+   "s": "Aplicațiile au fost șterse cu succes"
+  },
+  {
+   "id": "OAuth:ApplicationsDisabledSuccessfully",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject needs the definite article.",
+   "was": "Aplicații au fost dezactivate cu succes",
+   "s": "Aplicațiile au fost dezactivate cu succes"
+  },
+  {
+   "id": "OAuth:ApplicationsEnabledSuccessfully",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject needs the definite article.",
+   "was": "Aplicații au fost activate cu succes",
+   "s": "Aplicațiile au fost activate cu succes"
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label names the authorization link; the translation says 'authorizing a link'.",
+   "was": "Autorizare link",
+   "s": "Link de autorizare"
+  },
+  {
+   "id": "OAuth:ClientCopy",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'ID client' lacks the article and the preposition as the subject of the sentence.",
+   "was": "ID client a fost copiat cu succes în clipboard",
+   "s": "ID-ul de client a fost copiat cu succes în clipboard"
+  },
+  {
+   "id": "OAuth:ClientHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong articles ('despre aplicația', 'metodă de autentificare' in a list of definite nouns), 'enterprise' is lost, and the redirect URI became a URL.",
+   "was": "Datele de autentificare pentru folosirea OAuth 2.0 ca metodă de autentificare.<br/> <strong>Mențiune:</strong> Orice administrator care cunoaște ID-ul de client al aplicației va putea extrage informații despre aplicația, inclusiv denumirea aplicației, metodă de autentificare, domeniile de aplicare și URL-ul de redirecționare.",
+   "s": "Datele de autentificare pentru folosirea OAuth 2.0 ca metodă de autentificare.<br/> <strong>Mențiune:</strong> Orice administrator al întreprinderii care cunoaște ID-ul de client al aplicației va putea obține informații despre aplicație, inclusiv numele aplicației, metoda de autentificare, domeniile de aplicare și URI-ul de redirecționare."
+  },
+  {
+   "id": "OAuth:ClientSecretResetSuccessfully",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'resetară' is a typo for 'resetată', and the message needs the past tense.",
+   "was": "Cheia secretă a clientului este resetară cu succes",
+   "s": "Cheia secretă a clientului a fost resetată cu succes"
+  },
+  {
+   "id": "OAuth:CodeVerifier",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The PKCE code verifier is a value, not the action of verifying a code.",
+   "was": "Verificare cod",
+   "s": "Verificator de cod"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'spațiul documente' is ungrammatical and is not the name of the workspace; 'consimţământ' uses a cedilla letter.",
+   "was": "Dacă ștergeți această aplicație, toate consimțământele și autorizațiile active vor fi revocate. Dacă utilizatorul încearcă să acceseze pagina de consimţământ pentru această aplicație, va apărea o eroare în spațiul documente, iar utilizatorul va fi redirecționat către URL-ul de redirecționare specificat.",
+   "s": "Dacă ștergeți această aplicație, toate consimțămintele și autorizațiile active vor fi revocate. Dacă un utilizator încearcă să deschidă pagina de consimțământ pentru această aplicație, va apărea o eroare în spațiul de lucru, iar utilizatorul va fi redirecționat către URL-ul de redirecționare specificat."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Switches from several applications to one, and 'spațiul documente' is ungrammatical and is not the name of the workspace.",
+   "was": "Dacă ștergeți aceste aplicații, toate consimțământele și autorizațiile active vor fi revocate. Dacă utilizatorul încearcă să acceseze pagina de consimţământ pentru această aplicație, va apărea o eroare în spațiul documente, iar utilizatorul va fi redirecționat către URL-ul de redirecționare specificat.",
+   "s": "Dacă ștergeți aceste aplicații, toate consimțămintele și autorizațiile active vor fi revocate. Dacă un utilizator încearcă să deschidă pagina de consimțământ pentru oricare dintre aceste aplicații, va apărea o eroare în spațiul de lucru, iar utilizatorul va fi redirecționat către URL-ul de redirecționare specificat."
+  },
+  {
+   "id": "OAuth:DisableApplicationNote",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Toți utilizatori' lacks the definite article.",
+   "was": "<strong>Mențiune:</strong> Toți utilizatori vor fi obligați să completeze din nou pagina de consimțământ",
+   "s": "<strong>Mențiune:</strong> Toți utilizatorii vor fi obligați să completeze din nou pagina de consimțământ"
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The second sentence speaks of one application although several are disabled.",
+   "was": "Dacă dezactivați aceste aplicații, toate consimțământele și autorizațiile active vor fi revocate. Puteți activa aplicația dezactivată mai târziu, dacă este cazul.",
+   "s": "Dacă dezactivați aceste aplicații, toate consimțămintele și autorizațiile active vor fi revocate. Puteți activa aplicațiile dezactivate mai târziu, dacă este cazul."
+  },
+  {
+   "id": "OAuth:GenerateTokenScope",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'aplicații din domeniu de aplicare' is ungrammatical and does not say that the app has scopes that the token shares.",
+   "was": "Pentru aplicații din domeniu de aplicare, token-ul va fi din același domeniu ca și aplicația.",
+   "s": "Pentru aplicațiile cu domenii de aplicare definite, token-ul va avea aceleași domenii de aplicare ca aplicația."
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period.",
+   "was": "Acest token poate fi folosit pentru accesarea contului dvs (<1>{{supportEmail}}</1>) prin apeluri API. Nu-l împărtășiți nimănui. Asigurați-vă că copiați acest token acum, deoarece nu-l veți mai putea găsi mai târziu.",
+   "s": "Acest token poate fi folosit pentru accesarea contului dvs. (<1>{{supportEmail}}</1>) prin apeluri API. Nu-l împărtășiți nimănui. Asigurați-vă că copiați acest token acum, deoarece nu îl veți mai putea vedea ulterior."
+  },
+  {
+   "id": "OAuth:NewApp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A page title for creating an application must be indefinite; the definite form means 'the new application'.",
+   "was": "Aplicația nouă",
+   "s": "Aplicație nouă"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'din lista, le activa și dezactiva' is ungrammatical, and 'cum ar fi ..., etc.' is redundant.",
+   "was": "Folosiți autentificarea OAuth 2.0 pentru a accesa API-ul {{organizationName}} {{productName}} și pentru a efectua alte acțiuni, cum ar fi accesarea fișierelor, etc. Aici puteți înregistra o nouă aplicație, gestiona aplicațiile existente din lista, le activa și dezactiva.",
+   "s": "Folosiți OAuth 2.0 pentru a autoriza accesul la API-ul {{organizationName}} {{productName}} și pentru a efectua acțiuni precum accesarea fișierelor. Înregistrați aici aplicații noi și gestionați-le, activați-le sau dezactivați-le din listă."
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURLHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'modul de colectare ... datele personale' has broken case government, and 'dvs' lacks its period.",
+   "was": "Furnizați un link către adresa URL a politicii dvs de confidențialitate care trebuie să fie compatibilă cu legea și normele aplicabile și care clarifică modul de colectare, utilizare, partajare, păstrare și prelucrare în alt mod datele personale.",
+   "s": "Furnizați un link către politica dvs. de confidențialitate. Aceasta trebuie să respecte legile și reglementările aplicabile și să explice clar modul în care colectați, utilizați, partajați, păstrați și prelucrați în orice alt mod datele personale."
+  },
+  {
+   "id": "OAuth:RedirectsURLSHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'către aplicația cu informații sensibile' reads as 'to the application that has sensitive information', and the article is wrong.",
+   "was": "Odată ce utilizatorul autorizează cu succes o aplicație, serverul de autorizare va redirecționa utilizatorul înapoi către aplicația cu informații sensibile.",
+   "s": "După ce un utilizator autorizează cu succes o aplicație, serverul de autorizare îl va redirecționa înapoi către aplicație, împreună cu informații sensibile."
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'toți utilizatori' lacks the definite article.",
+   "was": "Dacă resetați cheia secretă, toate consimțământele și autorizațiile active vor fi revocate. Pentru a aplica următorul consimțământ, trebuie să utilizați o nouă cheie secretă a clientului. Rețineți că toți utilizatori vor fi obligați să completeze din nou pagina de consimțământ.",
+   "s": "Dacă resetați cheia secretă a clientului, toate consimțămintele și autorizațiile active vor fi revocate. Pentru a aplica următorul consimțământ, trebuie să utilizați o nouă cheie secretă a clientului. Rețineți că toți utilizatorii vor fi obligați să completeze din nou pagina de consimțământ."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'utilizarea datelor ... de serviciul {{name}}' is ungrammatical, and 'dvs' lacks its period.",
+   "was": "Odată ce ați revocat consimțământul pentru utilizarea datelor de autentificare {{organizationName}} {{productName}} de serviciul {{name}}, {{organizationName}} {{productName}} va opri automat autentificarea pentru {{name}}. Contul dvs {{name}} nu va fi șters.",
+   "s": "Odată ce revocați consimțământul pentru utilizarea datelor de autentificare {{organizationName}} {{productName}} în serviciul {{name}}, {{organizationName}} {{productName}} va înceta automat să vă conecteze la {{name}}. Contul dvs. din {{name}} nu va fi șters."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'de serviciul,' is a cut-off singular where the English speaks of several services, and 'dvs' lacks its period.",
+   "was": "Odată ce ați revocat consimțământul pentru utilizarea datelor de autentificare {{organizationName}} {{productName}} de serviciul, {{organizationName}} {{productName}} va opri automat autentificarea. Conturile dvs nu vor fi șterse.",
+   "s": "Odată ce revocați consimțământul pentru utilizarea datelor de autentificare {{organizationName}} {{productName}} în servicii, {{organizationName}} {{productName}} va înceta automat să vă conecteze la acestea. Conturile dvs. nu vor fi șterse."
+  },
+  {
+   "id": "OAuth:RevokeDialogDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Soluții' and 'API' lack the definite article, and the final period is missing.",
+   "was": "Soluții de integrare care folosesc acest token nu vor mai putea accesa API. Această acțiune nu poate fi anulată",
+   "s": "Integrările care folosesc acest token nu vor mai putea accesa API-ul. Această acțiune nu poate fi anulată."
+  },
+  {
+   "id": "OAuth:RevokeDialogEnterToken",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'a confirma revocare' lacks the definite article.",
+   "was": "Introduceți token-ul pentru a confirma revocare:",
+   "s": "Introduceți token-ul pentru a confirma revocarea:"
+  },
+  {
+   "id": "OAuth:ScopesHelp",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Domenii de aplicare' needs the definite article.",
+   "was": "Domenii de aplicare sunt utilizate pentru a limita accesul aplicației dvs. la toate datele asociate utilizatorilor și pentru a vă permite să definiți exact modul de acces de care aveți nevoie.",
+   "s": "Domeniile de aplicare sunt utilizate pentru a limita accesul aplicației dvs. la toate datele asociate utilizatorilor și vă permit să specificați exact tipul de acces de care aveți nevoie."
+  },
+  {
+   "id": "OAuth:SecretCopy",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The participle must be feminine to agree with 'cheia'.",
+   "was": "Cheia secretă a clientului a fost copiat cu succes în clipboard",
+   "s": "Cheia secretă a clientului a fost copiată cu succes în clipboard"
+  },
+  {
+   "id": "OAuth:TermsOfServiceURL",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Terms of providing the URL' instead of 'URL of the Terms of Service'.",
+   "was": "Condiții de furnizare a adresei URL",
+   "s": "Adresa URL a condițiilor de furnizare a serviciului"
+  },
+  {
+   "id": "OAuth:TermsOfServiceURLHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Termenii și condiții' mixes definite and indefinite forms, and the obligation to comply is lost.",
+   "was": "Termenii și condiții pentru utilizarea aplicației.",
+   "s": "Termenii și condițiile pe care utilizatorii trebuie să le respecte atunci când folosesc această aplicație."
+  },
+  {
+   "id": "OAuth:TokenRevokedSuccessfully",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Tocken-ul' is a typo.",
+   "was": "Tocken-ul a fost revocat cu succes",
+   "s": "Token-ul a fost revocat cu succes"
+  },
+  {
+   "id": "PDFFormDialog:PDFFormSuccessfullyCreatedDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period.",
+   "was": "Formularul dvs PDF este gata să fie completat. Copiați link-ul public pentru a începe procesul de completare a formularului sau invitați alți utilizatori în acest spațiu.",
+   "s": "Formularul dvs. PDF este gata să fie completat. Copiați linkul public pentru a începe procesul de completare a formularului sau invitați alți utilizatori în acest spațiu."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form Filler is the role 'completator de formulare', and 'va ascunde formularul de la' is a calque.",
+   "was": "Editarea va întrerupe trimiterile și va ascunde formularul de la cei care completează formularul.",
+   "s": "Editarea va întrerupe trimiterile și va ascunde formularul pentru completatorii de formulare."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description2",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The pronoun '-l' does not agree with 'trimiterile', which is what gets resumed.",
+   "was": "Puteți să-l reluați mai târziu pentru a continua colectarea răspunsurilor.",
+   "s": "Le puteți relua mai târziu pentru a continua colectarea răspunsurilor."
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pune pauză pe trimiteri' is a colloquial informal calque that clashes with the formal dialog text.",
+   "was": "Pune pauză pe trimiteri pentru a edita?",
+   "s": "Întrerupeți trimiterile pentru a edita?"
+  },
+  {
+   "id": "Payments:NumberOfUsersAccordingToTariff",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Shows the number of admins out of the maximum, not only the limit, and 'dvs' lacks its period.",
+   "was": "Limita de administratori permisă conform planului dvs tarifar: {{currentValue}}/{{maxValue}}",
+   "s": "Numărul de administratori conform planului dvs. tarifar: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "People:MessageEmailActivationInstuctionsSentOnEmail",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'adresei e-mail' lacks the preposition 'de'.",
+   "was": "Instrucțiunile de activare a adresei e-mail au fost trimise la <1>{{email}}</1>.",
+   "s": "Instrucțiunile de activare a adresei de e-mail au fost trimise la <1>{{email}}</1>."
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'implicit' (default) is used for 'implicat' (involved), and 'demonstrează o implicire activă' is unnatural.",
+   "was": "Sunteţi pe cale să eliminați utilizatorul din sală. Vă rugăm să notați că acest utilizator demonstrează o implicire activă în completarea formularului. Dacă continuați, completarea tuturor formularelor în care acest utilizator este implicit se va opri la etapa actuală.",
+   "s": "Sunteți pe cale să eliminați un utilizator din sală. Vă rugăm să rețineți că acest utilizator participă activ la completarea formularelor. Dacă continuați, toate formularele în care este implicat vor fi oprite la etapa sa."
+  },
+  {
+   "id": "People:UserStatus",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A field label needs the form without the article.",
+   "was": "Statutul",
+   "s": "Statut"
+  },
+  {
+   "id": "PeopleTranslations:GuestsRemoved",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Invitat (Invitații) sunt eliminate' has a wrong gender, article and tense.",
+   "was": "Invitat (Invitații) sunt eliminate cu succes",
+   "s": "Invitatul (invitații) a(u) fost eliminat (eliminați) cu succes"
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'repertoar' (repertoire) is not an LDAP directory, and 'schimbați nume' lacks the article.",
+   "was": "Contul acestui utilizator este încărcat din LDAP. Dacă doriți să schimbați nume de utilizator și adresa de e-mail sau să dezactivați utilizatorul, accesați repertoarul LDAP.",
+   "s": "Contul acestui utilizator este încărcat din LDAP. Dacă doriți să schimbați numele de utilizator și adresa de e-mail sau să dezactivați utilizatorul, accesați directorul LDAP."
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'repertoar' (repertoire) is not an LDAP directory.",
+   "was": "Acest grup este încărcat din LDAP. Dacă doriți să redenumiți grupul, să adăugați sau să eliminați utilizatori, accesați repertoarul LDAP.",
+   "s": "Acest grup este încărcat din LDAP. Dacă doriți să redenumiți grupul, să adăugați sau să eliminați utilizatori, accesați directorul LDAP."
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Says the guest leaves all rooms they were invited to by anyone, while only the rooms 'you' invited them to are meant.",
+   "was": "Invitatul <strong>{{userName}}</strong> va fi eliminat din toate sălile la care a fost invitat. Această acţiune nu poate fi anulată.",
+   "s": "Invitatul <strong>{{userName}}</strong> va fi eliminat din toate sălile în care l-ați invitat. Această acțiune nu poate fi anulată."
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestsDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Says the guests leave all rooms they were invited to by anyone, while only the rooms 'you' invited them to are meant.",
+   "was": "Invitații selectați vor fi eliminați din toate sălile la care au fost invitați. Această acţiune nu poate fi anulată.",
+   "s": "Invitații selectați vor fi eliminați din toate sălile în care i-ați invitat. Această acțiune nu poate fi anulată."
+  },
+  {
+   "id": "PeopleTranslations:SSOAccountTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'schimbați nume de utilizator' lacks the definite article.",
+   "was": "Contul acestui utilizator este încărcat prin SSO. Dacă doriți să schimbați nume de utilizator și adresa de e-mail, accesați serverul SSO.",
+   "s": "Contul acestui utilizator este încărcat prin SSO. Dacă doriți să schimbați numele de utilizator și adresa de e-mail, accesați serverul SSO."
+  },
+  {
+   "id": "PeopleTranslations:SuccessChangeGuestStatus",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Statutul de invitat' means the status of being a guest, not the guest's status.",
+   "was": "Statutul de invitat a fost modificat cu succes",
+   "s": "Statutul invitatului a fost modificat cu succes"
+  },
+  {
+   "id": "PeopleTranslations:SuccessCopyContantLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same word is spelled 'Link-ul' and 'Linkul' in one message.",
+   "was": "Link-ul de contact a fost copiat cu succes. Linkul este <strong>valabil 7 zile.</strong>",
+   "s": "Linkul de contact a fost copiat cu succes. Linkul este <strong>valabil 7 zile.</strong>"
+  },
+  {
+   "id": "PeopleTranslations:SuccessSentMultipleInvitatios",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Invitaţiile au fost trimise cu succes",
+   "s": "Invitațiile au fost trimise cu succes"
+  },
+  {
+   "id": "PortalUnavailable:AccessingProblemContact",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Dacă întâmpinați probleme de accesare a acestui spațiu de lucru, vă rugăm să contactaţi administratorul.",
+   "s": "Dacă întâmpinați probleme de accesare a acestui spațiu de lucru, vă rugăm să contactați administratorul."
+  },
+  {
+   "id": "Profile:DescriptionForSecurity",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Schimbaţi-vă parola pentru mai multă siguranţă.",
+   "s": "Schimbați-vă parola pentru mai multă siguranță."
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The imperative 'Comutați' tells the user to switch themes, while the application does it; also a cedilla letter.",
+   "was": "Comutați automat între tema luminoasă şi întunecată în funcție de tema actuală a editorului pentru desktop.",
+   "s": "Comută automat între tema luminoasă și cea întunecată în funcție de tema actuală a editorului pentru desktop."
+  },
+  {
+   "id": "Profile:LogoutDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The note must be introduced with a colon, not a period; also a cedilla letter.",
+   "was": "Menţiune. Toate sesiunile active vor fi încheiate, cu excepția celei curente. Sesiunea curentă va rămâne activă.",
+   "s": "Mențiune: Toate sesiunile active vor fi încheiate, cu excepția celei curente. Sesiunea curentă va rămâne activă."
+  },
+  {
+   "id": "Profile:LogoutFrom",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Doriţi să vă deconectați de la {{platform}} {{browser}}?",
+   "s": "Doriți să vă deconectați de la {{platform}} {{browser}}?"
+  },
+  {
+   "id": "Profile:NotificationsChannels",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Channels are 'canale'; 'moduri' means manners or modes.",
+   "was": "Moduri de notificare",
+   "s": "Canale de notificare"
+  },
+  {
+   "id": "Profile:SendAgain",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Trimiteţi din nou",
+   "s": "Trimiteți din nou"
+  },
+  {
+   "id": "Profile:TelegramAccountDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Connect button is labelled 'Conectează', not 'Conectare'.",
+   "was": "Pentru a primi notificările contului dvs. în Telegram, urmați linkul de mai jos sau faceți clic pe Conectare.",
+   "s": "Pentru a primi notificări din contul dvs. în Telegram, urmați linkul de mai jos sau faceți clic pe Conectează."
+  },
+  {
+   "id": "Profile:TwoFactorDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'de către administratorul' must not take the article.",
+   "was": "Autentificarea cu doi factori prin aplicația de autentificare a fost activată pentru toți utilizatorii de către administratorul.",
+   "s": "Autentificarea cu doi factori prin aplicația de autentificare a fost activată pentru toți utilizatorii de către administrator."
+  },
+  {
+   "id": "ResetApplicationDialog:SuccessResetApplication",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Setările aplicaţiei de autentificare au fost resetate cu succes.",
+   "s": "Setările aplicației de autentificare au fost resetate cu succes."
+  },
+  {
+   "id": "SMTPSettings:AuthViaNTLM",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "NTLM is an authentication method; 'Autorizare' means authorization.",
+   "was": "Autorizare prin NTLM",
+   "s": "Autentificare prin NTLM"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes the login name; 'Autentificare' names the process of authentication.",
+   "was": "Autentificare host",
+   "s": "Nume de conectare la host"
+  },
+  {
+   "id": "SMTPSettings:HostPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring fields call the same thing 'Host', not 'gazdă'.",
+   "was": "Parolă gazdă",
+   "s": "Parolă host"
+  },
+  {
+   "id": "SMTPSettings:SenderEmailAddress",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Adresa e-mail expeditor' lacks the preposition and the genitive.",
+   "was": "Adresa e-mail expeditor",
+   "s": "Adresa de e-mail a expeditorului"
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialog",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'selecționați' is used for 'selectați', the form used everywhere else.",
+   "was": "Invitația va fi trimisă din nou utilizatorilor selecționați cu statutul 'În așteptare'.",
+   "s": "Invitația va fi trimisă din nou utilizatorilor selectați cu statutul 'În așteptare'."
+  },
+  {
+   "id": "Settings:AboutDataImport",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Import de date' needs the definite article.",
+   "was": "Import de date include mai multe etape: încărcarea datelor, analizarea, configurarea importului și importul. Fișierul dvs. de rezervă va fi stocat pe serverele {{organizationName}} {{productName}} timp de 24 de ore, iar apoi va fi șters automat.",
+   "s": "Importul de date include mai multe etape: încărcarea datelor, analizarea, configurarea importului și importul. Fișierul dvs. de rezervă va fi stocat pe serverele {{organizationName}} {{productName}} timp de 24 de ore, iar apoi va fi șters automat."
+  },
+  {
+   "id": "Settings:AccountAlreadyExists",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Contul deja existent' is a noun phrase without a verb, not the statement that the account exists.",
+   "was": "Contul deja existent",
+   "s": "Contul există deja"
+  },
+  {
+   "id": "Settings:AccountsUsersWithoutEmails",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{users}} de utilizatori' is wrong for numbers below 20, there is a stray space in the tag, and 'to their accounts' is lost.",
+   "was": "Au fost găsite <1>{{users}} de utilizatori </1> fără adrese de e-mail. Puteți adăuga datele necesare la etapa următoare.",
+   "s": "Au fost găsiți utilizatori fără adrese de e-mail: <1>{{users}}</1>. Puteți adăuga datele necesare în conturile lor la etapa următoare."
+  },
+  {
+   "id": "Settings:AccountsWithoutEmails",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{users}} de utilizatori' is wrong for numbers below 20, and 'acestă' is a typo.",
+   "was": "Au fost găsite <1>{{users}} de utilizatori </1> fără adrese de e-mail. Puteți adăuga adrese de e-mail sau continuați fără acestă acțiune.",
+   "s": "Au fost găsiți utilizatori fără adrese de e-mail: <1>{{users}}</1>. Puteți completa adresele lor de e-mail sau puteți continua fără această acțiune."
+  },
+  {
+   "id": "Settings:AddAllowedIP",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Adăugaţi o adresă IP permisă",
+   "s": "Adăugați o adresă IP permisă"
+  },
+  {
+   "id": "Settings:AddEmailsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The pronoun 'le' must be masculine 'îi' for 'utilizatori'.",
+   "was": "Verificați lista de utilizatori neimportați pentru a le importa în {{organizationName}} {{productName}}.",
+   "s": "Verificați lista de utilizatori neimportați pentru a-i importa în {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'editorele' is not a word, 'toate' is misplaced, and AI agents are 'agenții IA' everywhere else.",
+   "was": "Activați sau dezactivați agenții și instrumentele IA în toate editorele {{productName}} și {{organizationName}}. Când sunt dezactivați, secțiunea {{aiSettings}} este ascunsă, agenții de inteligență artificială devin indisponibili pentru toți utilizatorii și serviciile {{organizationName}} {{aiServices}} cu plată nu mai sunt accesibile. Istoricul interacțiunilor dvs. este păstrat în siguranță și restaurat complet dacă reactivați {{aiServices}}.",
+   "s": "Activați sau dezactivați agenții și instrumentele IA în {{productName}} și în editoarele {{organizationName}}. Când sunt dezactivate, secțiunea {{aiSettings}} este ascunsă, agenții IA devin indisponibili pentru toți utilizatorii, iar serviciile cu plată {{organizationName}} {{aiServices}} nu mai pot fi accesate. Istoricul interacțiunilor dvs. este păstrat în siguranță și restaurat complet dacă reactivați {{aiServices}}."
+  },
+  {
+   "id": "Settings:ApiKeyLifetime",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Durată' needs the definite article.",
+   "was": "<1>Durată de viață este stabilită.</1> Cheia secretă va fi dezactivată după: {{days}} zile",
+   "s": "<1>Durata de viață este stabilită.</1> Cheia secretă va fi dezactivată după: {{days}} zile"
+  },
+  {
+   "id": "Settings:ApiKeysShareDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'cheile dvs API' has a wrong word order and lacks the period, and 'codul pe partea client' is a calque.",
+   "was": "Nu împărtășiți cheile dvs API nimănui și nu expuneți cheile în browser sau în codul pe partea client.",
+   "s": "Păstrați-vă cheile API private — nu le împărtășiți nimănui și nu le expuneți în browser sau în alt cod executat pe partea clientului."
+  },
+  {
+   "id": "Settings:AuditTrailNav",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lanț de audit' (audit chain) is not a term for a log of user actions.",
+   "was": "Lanţ de audit",
+   "s": "Jurnal de audit"
+  },
+  {
+   "id": "Settings:BackupFileUploading",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Fișier' needs the definite article.",
+   "was": "Fișier de rezervă este în curs de încărcare pe server. Vă rugăm așteptați.",
+   "s": "Fișierul de rezervă este în curs de încărcare pe server. Vă rugăm să așteptați."
+  },
+  {
+   "id": "Settings:CreateNewSecretKeyDialogDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The English speaks of one key, 'dvs' lacks its period and is misplaced, and 'expuneți la public' is unnatural.",
+   "was": "Nu împărtășiți cheile dvs API nimănui și nu le expuneți la public!",
+   "s": "Nu împărtășiți nimănui cheia dvs. API și nu o faceți publică!"
+  },
+  {
+   "id": "Settings:CustomTitlesSettingsNavDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Setările ... este' breaks the agreement, and 'in câmpul' lacks the diacritic.",
+   "was": "Setările paginii de întâmpinare este modul de a schimba titlul implicit al spațiului de lucru care va fi afișat pe Pagina de Întâmpinare a spațiului de lucru. Același titlu va fi afișat in câmpul De la din notificările prin e-mail ale spațiului dvs. de lucru.",
+   "s": "Setările paginii de întâmpinare vă permit să schimbați titlul implicit al spațiului de lucru care va fi afișat pe pagina de întâmpinare a acestuia. Același nume este folosit și în câmpul De la din notificările prin e-mail ale spațiului dvs. de lucru."
+  },
+  {
+   "id": "Settings:DNSSettingsHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Introduceți nume de domeniu' lacks the definite article.",
+   "was": "Introduceți nume de domeniu în acest mod:",
+   "s": "Introduceți numele de domeniu în acest mod:"
+  },
+  {
+   "id": "Settings:DNSSettingsMobile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Trimiteţi solicitarea către echipa noastră de asistenţă, care este gata să vă ajute cu setarea.",
+   "s": "Trimiteți solicitarea către echipa noastră de asistență, iar specialiștii noștri vă vor ajuta cu setările."
+  },
+  {
+   "id": "Settings:DeletePortalInfo",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters, and 'dvs' lacks its period.",
+   "was": "Înainte să ştergeţi spaţiul de lucru, asiguraţi-vă că opţiunea de facturare automată este dezactivată. Puteţi verifica starea facturării automate în <1>portalul dvs de client Stripe</1>.",
+   "s": "Înainte să ștergeți spațiul de lucru, asigurați-vă că facturarea automată este dezactivată. Puteți verifica starea facturării automate în <1>portalul dvs. de client Stripe</1>."
+  },
+  {
+   "id": "Settings:DeleteThemeForever",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Doriţi să ştergeţi tema pentru totdeauna?",
+   "s": "Doriți să ștergeți tema pentru totdeauna?"
+  },
+  {
+   "id": "Settings:DeleteThemeNotice",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Tema va fi ştearsă definitiv. Această acţiune nu poate fi anulată.",
+   "s": "Tema va fi ștearsă definitiv. Această acțiune nu poate fi anulată."
+  },
+  {
+   "id": "Settings:DisableAiServicesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'IA-ului' is a form nobody writes: the abbreviation is feminine and is not declined this way.",
+   "was": "Prin dezactivarea IA-ului {{organizationName}}, vor intra în vigoare următoarele modificări:",
+   "s": "Dacă dezactivați IA {{organizationName}}, vor intra în vigoare următoarele modificări:"
+  },
+  {
+   "id": "Settings:DisableAiServicesServicesDisabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The inserted name has no article ('Agenți și instrumente IA'), so the sentence has an ungrammatical subject.",
+   "was": "{{aiServices}} plătite vor fi dezactivate.",
+   "s": "Serviciile cu plată {{aiServices}} vor fi dezactivate."
+  },
+  {
+   "id": "Settings:DocumentServiceConnectOwnPlatform",
+   "type": "missing_content",
+   "sev": "critical",
+   "d": "The first half of the sentence is missing: it starts with 'platformă,'.",
+   "was": "platformă, utilizați <1>Docs Connect</1>.",
+   "s": "Pentru a conecta Docs la propria dvs. platformă, utilizați <1>Docs Connect</1>."
+  },
+  {
+   "id": "Settings:DocumentServiceLocationHeaderHelp",
+   "type": "extra_content",
+   "sev": "critical",
+   "d": "Ends with a cut-off half of the next sentence, which belongs to another key.",
+   "was": "Verificați setările serviciului Docs, utilizat implicit în spațiul dvs. de lucru din cloud pentru editarea și conversia fișierelor în formatul OfficeOpen XML. Pentru a conecta Docs la propria dvs.",
+   "s": "Verificați setările serviciului Docs, utilizat implicit în spațiul dvs. de lucru din cloud pentru editarea și conversia fișierelor în formatul Office Open XML."
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'de la spațiului de lucru' has a wrong case, and the service is named 'Serviciul de Documente'.",
+   "was": "Adresa Serviciului Documente pentru solicitări interne de la spațiului de lucru",
+   "s": "Adresa Serviciului de Documente pentru solicitări interne de la spațiul de lucru"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlPortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'de la Serviciu Documente' lacks the article and the preposition; the service is named 'Serviciul de Documente'.",
+   "was": "Adresa spațiului de lucru pentru solicitări interne de la Serviciu Documente",
+   "s": "Adresa spațiului de lucru pentru solicitări interne de la Serviciul de Documente"
+  },
+  {
+   "id": "Settings:DocumentServiceShow",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired link says 'Ascunde', so this one must be 'Afișează'; also a cedilla letter.",
+   "was": "Afişare",
+   "s": "Afișează"
+  },
+  {
+   "id": "Settings:DuplicateNoun",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The column header is the noun 'a duplicate'; 'Duplicare' is the action of duplicating.",
+   "was": "Duplicare",
+   "s": "Duplicat"
+  },
+  {
+   "id": "Settings:EmbedSDKDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Embed is 'a încorpora' in the interface, and 'your' web interface is lost.",
+   "was": "Integrați întregul spațiu de lucru sau o parte din acesta în interfața web.",
+   "s": "Încorporați întregul spațiu de lucru sau o parte din acesta în interfața dvs. web."
+  },
+  {
+   "id": "Settings:EnterNumber",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Introdu' while the neighbouring fields use the formal 'Introduceți'.",
+   "was": "Introdu numărul",
+   "s": "Introduceți numărul"
+  },
+  {
+   "id": "Settings:IPSecurityWarningHelper",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters, and 'dvs' lacks its period.",
+   "was": "În primul rând, trebuie să specificaţi adresa dvs IP actuală sau intervalul de adrese IP din care face parte adresa dvs IP actuală, altfel accesul la spaţiul dvs de lucru va fi blocat imediat după ce salvaţi setările. Proprietarul spaţiului de lucru va avea acces la spaţiul de lucru de la orice adresă IP.",
+   "s": "În primul rând, trebuie să specificați adresa dvs. IP actuală sau intervalul de adrese IP din care face parte aceasta. În caz contrar, accesul la spațiul dvs. de lucru va fi blocat imediat după ce salvați setările. Proprietarul va avea acces la spațiul de lucru de la orice adresă IP."
+  },
+  {
+   "id": "Settings:ImportCompleteDescriptionGoogle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Import date' lacks the article and the preposition.",
+   "was": "Import date din Google Workspace în {{organizationName}} {{productName}} este finalizat!",
+   "s": "Importul de date din Google Workspace în {{organizationName}} {{productName}} este finalizat!"
+  },
+  {
+   "id": "Settings:ImportCompleteDescriptionNextcloud",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Import date' lacks the article and the preposition.",
+   "was": "Import date din Nextcloud în {{organizationName}} {{productName}} este finalizat!",
+   "s": "Importul de date din Nextcloud în {{organizationName}} {{productName}} este finalizat!"
+  },
+  {
+   "id": "Settings:ImportCompleteDescriptionWorkspace",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Import date' lacks the article and the preposition.",
+   "was": "Import date din {{organizationName}} Workspace în {{organizationName}} {{productName}} este finalizat!",
+   "s": "Importul de date din {{organizationName}} Workspace în {{organizationName}} {{productName}} este finalizat!"
+  },
+  {
+   "id": "Settings:ImportProcessingDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The period between the two sentences is missing.",
+   "was": "Migrare de date în desfășurare Vă rugăm așteptați.",
+   "s": "Migrarea datelor este în desfășurare. Vă rugăm să așteptați."
+  },
+  {
+   "id": "Settings:ImportedUsers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The participle must be masculine to agree with 'utilizatori'.",
+   "was": "{{selectedUsers}}/{{importedUsers}} utilizatori au fost importate cu succes.",
+   "s": "{{selectedUsers}}/{{importedUsers}} utilizatori au fost importați cu succes."
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Limita impusă de licență administratori' has no link between the words.",
+   "was": "Limita impusă de licență administratori:",
+   "s": "Limita de administratori conform licenței:"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Duplicated 'spațiu spațiul', missing preposition, wrong gender ('le', 'înregistrate') and 'de contorul din nou'.",
+   "was": "Contorul limitei de licență este format din: conturile deja existente în spațiu spațiul de lucru și utilizatorii noi pe care doriți să le importați. Dacă importați utilizatorii care au deja un cont spațiul de lucru, aceștia nu vor fi înregistrate de contorul din nou. Numărul maxim de {{maxLimit}} utilizatori este permis conform licenței dvs {{organizationName}} {{productName}}.",
+   "s": "Contorul limitei de licență este format din: conturile deja existente în spațiul de lucru și utilizatorii noi pe care doriți să îi importați. Dacă importați utilizatori care au deja un cont în spațiul de lucru, aceștia nu vor fi numărați din nou. Licența dvs. {{organizationName}} {{productName}} vă permite să aveți maximum {{maxLimit}} utilizatori."
+  },
+  {
+   "id": "Settings:LimitThemesTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Puteţi crea doar 3 teme particularizate. Pentru a crea o temă nouă, trebuie să ştergeţi una dintre temele anterioare.",
+   "s": "Puteți crea doar 3 teme particularizate. Pentru a crea o temă nouă, trebuie să ștergeți una dintre temele anterioare."
+  },
+  {
+   "id": "Settings:LoginLatestText",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Pe această pagină sunt afişate doar cele mai recente activităţi. Datele sunt stocate pe o perioadă specificată în câmpul de mai jos (180 de zile maxim).",
+   "s": "Pe această pagină sunt afișate doar cele mai recente activități. Datele sunt stocate pe perioada specificată în câmpul de mai jos (maximum 180 de zile)."
+  },
+  {
+   "id": "Settings:NoUsersInBackup",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Nu s-au găsit utilizatori. Încercaţi din nou sau încărcați alte fișiere de rezervă.",
+   "s": "Nu s-au găsit utilizatori. Încercați din nou sau încărcați alte fișiere de rezervă."
+  },
+  {
+   "id": "Settings:PortalDeletionEmailSended",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'adresa email' lacks the preposition 'de'; also cedilla letters.",
+   "was": "Linkul de confirmare a operaţiei a fost trimis către {{ownerEmail}} (adresa email a proprietarului spaţiului de lucru).",
+   "s": "Linkul de confirmare a operației a fost trimis către {{ownerEmail}} (adresa de e-mail a proprietarului)."
+  },
+  {
+   "id": "Settings:RolesAreSet",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Roluri' needs the definite article.",
+   "was": "Roluri sunt deja stabilite pentru utilizatorii selectați.",
+   "s": "Rolurile sunt deja stabilite pentru utilizatorii selectați."
+  },
+  {
+   "id": "Settings:SMTPSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Save button is labelled 'Salvează', not 'Salvare', and the quoted button names are not set apart.",
+   "was": "Configurați SMTP pentru a trimite notificări din propriul cont de e-mail în loc de serverul implicit al {{organizationName}}. Completați câmpurile de mai jos și faceți clic pe Salvare. Puteți folosi Trimite un e-mail de testare pentru a verifica dacă totul funcționează corect.",
+   "s": "Configurați SMTP pentru a trimite notificări din propriul cont de e-mail în loc de serverul implicit al {{organizationName}}. Completați câmpurile de mai jos și faceți clic pe „Salvează”. Puteți folosi „Trimite un e-mail de testare” pentru a verifica dacă totul funcționează corect."
+  },
+  {
+   "id": "Settings:SelectUserTypesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Room admin is 'administrator de sală'.",
+   "was": "Selectați rolurile în spațiul de lucru pentru utilizatorii importați: <1>Superadministrator</1>, <1>Administrator al sălii</1> sau <1>Utilizator</1>. În mod implicit, rolul Utilizator este selectat pentru fiecare utilizator. Puteți gestiona rolurile după import.",
+   "s": "Selectați rolurile în spațiul de lucru pentru utilizatorii importați: <1>Superadministrator</1>, <1>Administrator de sală</1> sau <1>Utilizator</1>. În mod implicit, rolul Utilizator este selectat pentru fiecare utilizator. Puteți gestiona rolurile după import."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Several errors: 'din lista', 'a le importa', 'după importul', the typo 'exstenți' and 'evidențiate' for a masculine noun.",
+   "was": "Bifați utilizatorii din lista pentru a le importa în {{organizationName}} {{productName}}. Utilizatorii vor fi importați din Google Workspace cu adresa de e-mail indicată în loc de Numele/Prenumele. Puteți modifica numele utilizatorilor după importul. Utilizatorii deja exstenți în {{organizationName}} {{productName}} sunt evidențiate cu verde și nu sunt bifați în mod implicit.",
+   "s": "Bifați utilizatorii din listă pentru a-i importa în {{organizationName}} {{productName}}. Utilizatorii din Google Workspace vor fi importați fără Prenume/Nume, folosindu-se în schimb numele din adresa lor de e-mail. Numele utilizatorilor pot fi modificate după import. Utilizatorii deja existenți în {{organizationName}} {{productName}} sunt evidențiați cu verde și nu sunt bifați în mod implicit."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The pronoun 'le' must be masculine 'îi' for 'utilizatorii'.",
+   "was": "Bifați utilizatorii din listă pentru a le importa în {{organizationName}} {{productName}}. Utilizatorii deja existenți în {{organizationName}} {{productName}} sunt evidențiați cu verde și nu sunt bifați în mod implicit.",
+   "s": "Bifați utilizatorii din listă pentru a-i importa în {{organizationName}} {{productName}}. Utilizatorii deja existenți în {{organizationName}} {{productName}} sunt evidențiați cu verde și nu sunt bifați în mod implicit."
+  },
+  {
+   "id": "Settings:SelectUsersWithEmail",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'cu adresa de e-mail' needs the indefinite form, and a step title takes no period.",
+   "was": "Selectați utilizatorii cu adresa de e-mail.",
+   "s": "Selectați utilizatorii cu adresă de e-mail"
+  },
+  {
+   "id": "Settings:SelectedUsersCounter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'de utilizatori' is wrong for numbers below 20, and a bare 'Selectați:' reads as the command 'Select:'.",
+   "was": "Selectați: {{selectedUsers}}/{{totalUsers}} de utilizatori",
+   "s": "Utilizatori selectați: {{selectedUsers}}/{{totalUsers}}"
+  },
+  {
+   "id": "Settings:SessionLifetimeMobileDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "A cedilla letter in 'spaţiul' instead of the Romanian comma-below letter.",
+   "was": "Durata de expirare a sesiunii permite stabilirea perioadei de timp (exprimată în minute) înainte ca utilizatorii spațiului de lucru să fie nevoiți să introducă din nou datele de autentificare pentru a accesa spaţiul de lucru.",
+   "s": "Durata de expirare a sesiunii permite stabilirea perioadei de timp (exprimată în minute) înainte ca utilizatorii spațiului de lucru să fie nevoiți să introducă din nou datele de autentificare pentru a accesa spațiul de lucru."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'împotriva ghicirii sau atacuri cu forță brută' breaks the genitive, and 'o măsură de a determina' is unidiomatic.",
+   "was": "Setarea nivelului de complexitate a parolei este o măsură de a determina eficacitatea parolei împotriva ghicirii sau atacuri cu forță brută.",
+   "s": "Setările nivelului de complexitate a parolei sunt o modalitate de a determina eficacitatea unei parole împotriva ghicirii și a atacurilor prin forță brută."
+  },
+  {
+   "id": "Settings:StorageQuotaWarningDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Cotă' needs the definite article, and 'data' import is lost.",
+   "was": "Cotă de stocare este activată pentru acest spațiu de lucru: {{quotaLimits}}. Restricții pot apărea în timpul importului.",
+   "s": "Cota de stocare este activată pentru acest spațiu de lucru: {{quotaLimits}}. Pot apărea restricții în timpul importului de date."
+  },
+  {
+   "id": "Settings:SuccessfullySaveGreetingSettingsMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'main page', while the setting is called 'Pagina de întâmpinare'.",
+   "was": "Setările paginii principale au fost salvate cu succes",
+   "s": "Setările paginii de întâmpinare au fost salvate cu succes"
+  },
+  {
+   "id": "Settings:SuccessfullySavePortalNameMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Spaţiul de lucru a fost redenumit cu succes",
+   "s": "Spațiul de lucru a fost redenumit cu succes"
+  },
+  {
+   "id": "Settings:TotalStorage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Spaţiu de stocare în total: {{size}}",
+   "s": "Spațiu de stocare în total: {{size}}"
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Autentificare' needs the definite article.",
+   "was": "Autentificare cu doi factori este o metodă de autentificare mai securizată pentru utilizatorii spațiului de lucru. După introducerea datelor de autentificare, utilizatorul va trebui să introducă codul primit prin SMS pe numărul de telefon mobil indicat la prima conectare la spațiul de lucru sau codul dintr-o aplicație de autentificare.",
+   "s": "Autentificarea cu doi factori este o metodă mai sigură de acces la spațiul de lucru pentru utilizatori. După introducerea datelor de autentificare, utilizatorul va trebui să introducă codul primit prin SMS pe numărul de telefon mobil indicat la prima conectare la spațiul de lucru sau codul dintr-o aplicație de autentificare."
+  },
+  {
+   "id": "Settings:TypesAndPrivileges",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Room admin is 'administrator de sală'.",
+   "was": "<1>Tipurile de cont administrator și privilegiile aferente</1> <br> <br> <2>Superadministrator</2> <br> Configurarea spațiului de lucru, crearea și administrarea sălilor, posibilitatea de a invita și gestiona utilizatori în spațiul de lucru și în sălile virtuale, posibilitatea de a gestiona drepturile de acces. <br> <br> <3>Administrator al sălii</3> <br> Administrarea și arhivarea sălilor, invitarea și gestionarea utilizatorilor. Unei săli pot fi atribuiți mai mulți administratori. <br> <br> <4>Utilizator</4> <br> Utilizatorii pot crea și edita fișiere în sală, dar nu pot crea săli, gestiona utilizatori sau accesa setările.",
+   "s": "<1>Tipurile de cont administrator și privilegiile aferente</1> <br> <br> <2>Superadministrator</2> <br> Configurarea spațiului de lucru, crearea și administrarea sălilor, posibilitatea de a invita și gestiona utilizatori în spațiul de lucru și în sălile virtuale, posibilitatea de a gestiona drepturile de acces. <br> <br> <3>Administrator de sală</3> <br> Administrarea și arhivarea sălilor, invitarea și gestionarea utilizatorilor. Unei săli îi pot fi atribuiți mai mulți administratori. <br> <br> <4>Utilizator</4> <br> Utilizatorii pot crea și edita fișiere în sală, dar nu pot crea săli, gestiona utilizatori sau accesa setările."
+  },
+  {
+   "id": "Settings:UploadBackupData",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "'mai jos' (below) is not in the English and points to a choice that is not there.",
+   "was": "Încărcați un fișier de rezervă din serviciul ales mai jos pentru a începe migrarea.",
+   "s": "Încărcați un fișier de rezervă din serviciul ales pentru a începe migrarea."
+  },
+  {
+   "id": "Settings:UserQuotaDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Cotă' needs the definite article.",
+   "was": "Cotă de stocare pentru utilizator a fost dezactivată cu succes.",
+   "s": "Cota de stocare pentru utilizator a fost dezactivată cu succes."
+  },
+  {
+   "id": "Settings:UserQuotaEnabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Cotă' needs the definite article.",
+   "was": "Cotă de stocare pentru utilizator a fost activată cu succes.",
+   "s": "Cota de stocare pentru utilizator a fost activată cu succes."
+  },
+  {
+   "id": "Settings:UsersAreRegistered",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'la care roluri sunt atribuite' is ungrammatical, and 'already' and 'more users' are lost.",
+   "was": "Ați selectat utilizatorii care sunt înregistrați în spațiul dvs. de lucru și la care roluri sunt atribuite. Treceți la etapa următoare sau reveniți la selectarea utilizatorilor.",
+   "s": "Ați selectat utilizatori înregistrați în spațiul dvs. de lucru, ale căror roluri sunt deja stabilite. Treceți la etapa următoare sau reveniți pentru a selecta mai mulți utilizatori."
+  },
+  {
+   "id": "Settings:WebhooksDescription",
+   "type": "style",
+   "sev": "major",
+   "d": "'în partea oricărei aplicații sau site-ului' is a calque with a broken genitive.",
+   "was": "Executați acțiuni personalizate în partea oricărei aplicații sau site-ului pe care îl utilizați, pe baza diverselor evenimente din {{organizationName}} {{productName}}.",
+   "s": "Executați acțiuni personalizate în orice aplicație sau site web pe care îl utilizați, pe baza diverselor evenimente din {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Settings:WithoutEmailHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'adrese e-mail' lacks the preposition 'de'.",
+   "was": "Nu aveți utilizatori fără adrese e-mail. Treceți la etapa următoare.",
+   "s": "Nu aveți utilizatori fără adrese de e-mail. Treceți la etapa următoare."
+  },
+  {
+   "id": "SingleSignOn:AdvancedSettingsTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Ascundere pagina' and 'spre serviciu SSO' have wrong case and article; also a cedilla letter.",
+   "was": "Ascundere pagina de autentificare implicită şi redirecționare automată spre serviciu SSO.",
+   "s": "Ascunde pagina de autentificare implicită și redirecționează automat către serviciul SSO."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters, and the section is now called 'Contacte'.",
+   "was": "Corespondenţa atributelor SSO cu intrările din secţiunea Conturi.",
+   "s": "Corespondența atributelor SSO cu intrările din secțiunea Contacte."
+  },
+  {
+   "id": "SingleSignOn:CustomEntryTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'cu sistem de autentificare unică' lacks the article; also a cedilla letter.",
+   "was": "Eticheta butonului pentru conectarea la spaţiul de lucru cu sistem de autentificare unică (SSO)",
+   "s": "Eticheta butonului pentru conectarea la spațiul de lucru cu serviciul de autentificare unică (SSO)"
+  },
+  {
+   "id": "SingleSignOn:GenerateCertificate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A self-signed certificate is 'autosemnat'; 'cu semnătură automată' means signed automatically.",
+   "was": "Generează un nou certificat cu semnătură automată",
+   "s": "Generează un nou certificat autosemnat"
+  },
+  {
+   "id": "SingleSignOn:HideAuthPage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Ascundere pagina' needs the genitive or a verb.",
+   "was": "Ascundere pagina de autentificare",
+   "s": "Ascunde pagina de autentificare"
+  },
+  {
+   "id": "SingleSignOn:PlaceholderCert",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Lipiţi sau tastaţi textul",
+   "s": "Lipiți sau tastați textul"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Adresa URL a serviciului consumator pentru aserţiune al furnizorului de servicii (acceptă metodele de legătură POST şi Redirect)",
+   "s": "Adresa URL a serviciului consumator pentru aserțiuni al furnizorului de servicii (acceptă metodele de legătură POST și Redirect)"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Adresa URL a furnizorului de servicii spre care sunt îndreptate şi unde sunt procesate aserţiunile de la furnizorul de identitate",
+   "s": "Adresa URL a furnizorului de servicii la care acesta primește și procesează aserțiunile de la furnizorul de identitate"
+  },
+  {
+   "id": "SingleSignOn:SPEntityIdTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Adresa URL a fişierului XML al furnizorului de servicii care poate fi descărcat şi utilizat de către furnizorul de identitate pentru a identifica fără echivoc furnizorul de servicii",
+   "s": "Adresa URL a fișierului XML al furnizorului de servicii care poate fi descărcat și utilizat de către furnizorul de identitate pentru a identifica fără echivoc furnizorul de servicii"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'binding de redirecționare' leaves an English word and differs from the sibling field, which says 'metodele de legătură POST și Redirect'.",
+   "was": "Adresa URL a deconectării unice a furnizorului de servicii (acceptă POST și binding de redirecționare):",
+   "s": "Adresa URL de deconectare unică a furnizorului de servicii (acceptă metodele de legătură POST și Redirect):"
+  },
+  {
+   "id": "SingleSignOn:ShowAdditionalParameters",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Afişare setări avansate",
+   "s": "Afișare setări avansate"
+  },
+  {
+   "id": "SingleSignOn:SigningAndEncryption",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Semnare şi criptare",
+   "s": "Semnare și criptare"
+  },
+  {
+   "id": "SingleSignOn:SpMetadataDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'metadatele ale furnizorului' has a superfluous possessive article, and 'dvs' lacks its period.",
+   "was": "Accesați metadatele ale furnizorului de servicii pentru a adăuga {{organizationName}} {{productName}} ca un furnizor de servicii de încredere în contul dvs al furnizorului de identitate (IdP).",
+   "s": "Accesați metadatele furnizorului de servicii pentru a adăuga {{organizationName}} {{productName}} ca furnizor de servicii de încredere în contul dvs. de la furnizorul de identitate (IdP)."
+  },
+  {
+   "id": "SingleSignOn:SsoIntro",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Activați autentificarea prin terți folosind SAML, oferind astfel utilizatorilor un mod mai rapid, mai uşor şi mai sigur de accesare a spaţiului de lucru.",
+   "s": "Activați autentificarea prin terți folosind SAML, oferind astfel utilizatorilor un mod mai rapid, mai ușor și mai sigur de accesare a spațiului de lucru."
+  },
+  {
+   "id": "SingleSignOn:UploadXMLPlaceholder",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter instead of the Romanian comma-below letter.",
+   "was": "Adresa URL la fişierul de metadate XML al furnizorului de identitate",
+   "s": "Adresa URL la fișierul de metadate XML al furnizorului de identitate"
+  },
+  {
+   "id": "SingleSignOn:idpAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'verify the signature with the authentication response' instead of verifying the signature of the responses.",
+   "was": "Verificarea semnăturii cu răspunsul de autentificare",
+   "s": "Verificarea semnăturii răspunsurilor de autentificare"
+  },
+  {
+   "id": "SingleSignOn:idpCertificatesTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Certificatele publice ale furnizorului de identitate care sunt utilizate fie pentru verificarea, fie pentru decriptarea (sau ambele) solicitărilor şi răspunsurilor de la furnizorul de identitate.",
+   "s": "Certificatele publice ale furnizorului de identitate care sunt utilizate fie pentru verificarea, fie pentru decriptarea (sau ambele) solicitărilor și răspunsurilor de la furnizorul de identitate."
+  },
+  {
+   "id": "SingleSignOn:idpSigningAlgorithm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'a semnături' is not a genitive form.",
+   "was": "Algoritm implicit de verificare a semnături",
+   "s": "Algoritm implicit de verificare a semnăturii"
+  },
+  {
+   "id": "SingleSignOn:spCertificatesTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters instead of the Romanian comma-below letters.",
+   "was": "Certificatele furnizorului de servicii utilizate pentru a semna şi a cripta solicitările şi răspunsurile din partea furnizorului de servicii",
+   "s": "Certificatele furnizorului de servicii utilizate pentru a semna și a cripta solicitările și răspunsurile din partea furnizorului de servicii"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ReviewAccountDetails",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period.",
+   "was": "Vă rugăm să acordați câteva momente pentru a revizui detaliile contului dvs:",
+   "s": "Vă rugăm să acordați câteva momente pentru a verifica detaliile contului dvs.:"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:YourProfileDetails",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period.",
+   "was": "Detaliile profilului dvs",
+   "s": "Detaliile profilului dvs."
+  },
+  {
+   "id": "TenantList:MorePortals",
+   "type": "style",
+   "sev": "minor",
+   "d": "Starting with the abbreviation 'Dvs' without its period is unnatural; the pronoun is not needed.",
+   "was": "Dvs aveți mai multe conturi. Vă rugăm să alegeți unul dintre cele existente",
+   "s": "Aveți mai multe conturi. Vă rugăm să alegeți unul dintre ele"
+  },
+  {
+   "id": "Translations:FolderTitleSharePoint",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Directoriu' is not the Romanian word; the sibling names say 'Director'.",
+   "was": "Directoriu SharePoint",
+   "s": "Director SharePoint"
+  },
+  {
+   "id": "Translations:FolderTitleYandex",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Directoriu' is not the Romanian word; the sibling names say 'Director'.",
+   "was": "Directoriu Yandex",
+   "s": "Director Yandex"
+  },
+  {
+   "id": "Translations:SearchByHeadOfGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Head of group is 'Șef de grup' and group is 'grup' elsewhere, not 'grupă'.",
+   "was": "Căutare după Șef de grupă",
+   "s": "Căutare după Șef de grup"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling is 'pluginurilor', without a hyphen.",
+   "was": "Extinderea funcționalității cu ajutorul kit-ului de dezvoltare a plugin-urilor",
+   "s": "Extindeți funcționalitatea cu ajutorul kitului de dezvoltare a pluginurilor"
+  },
+  {
+   "id": "WebPlugins:PluginSDK",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling is 'pluginurilor', without a hyphen.",
+   "was": "Kit de dezvoltare a plugin-urilor",
+   "s": "Kit de dezvoltare a pluginurilor"
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'plugin-urilor' is spelled with a hyphen while the same text writes 'pluginuri'.",
+   "was": "Folosiți Plugin SDK pentru a adăuga funcționalități noi, a conecta servicii terțe sau a îmbunătăți experiența existentă. Răsfoiți mai jos exemplele de pluginuri, al căror cod sursă este disponibil pe {{github}}. Accesați <1>Kit de dezvoltare a plugin-urilor</1> din Instrumente pentru dezvoltatori pentru a le activa pentru spațiul dumneavoastră de lucru.",
+   "s": "Folosiți Plugin SDK pentru a adăuga funcționalități noi, a conecta servicii terțe sau a îmbunătăți experiența existentă. Răsfoiți mai jos exemplele de pluginuri, al căror cod sursă este disponibil pe {{github}}. Accesați <1>Kit de dezvoltare a pluginurilor</1> din Instrumente pentru dezvoltatori pentru a le activa pentru spațiul dumneavoastră de lucru."
+  },
+  {
+   "id": "Webhooks:Before",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label stands before a time field, so the preposition 'de' is needed.",
+   "was": "Înainte",
+   "s": "Înainte de"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The value is the moment of delivery; 'Timp de livrare' means how long the delivery takes.",
+   "was": "Timp de livrare",
+   "s": "Ora livrării"
+  },
+  {
+   "id": "Webhooks:EnterSecretKey",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Introdu' while the other fields use the formal 'Introduceți'.",
+   "was": "Introdu cheia secretă",
+   "s": "Introduceți cheia secretă"
+  },
+  {
+   "id": "Webhooks:EnterWebhookName",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Introdu' while the other fields use the formal 'Introduceți'.",
+   "was": "Introdu numele webhook-ului",
+   "s": "Introduceți numele webhook-ului"
+  },
+  {
+   "id": "Webhooks:EventID",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'ID-ul eveniment' lacks the genitive.",
+   "was": "ID-ul eveniment",
+   "s": "ID-ul evenimentului"
+  },
+  {
+   "id": "Webhooks:FailedToConnect",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'sarcină' reads as 'task', while payload is 'payload' in the same section; 'conectare' lacks the article.",
+   "was": "Nu s-a reușit livrarea acestei sarcini: conectare la gazdă a eșuat",
+   "s": "Nu am putut livra acest payload: conectarea la gazdă a eșuat"
+  },
+  {
+   "id": "Webhooks:IndividualEvents",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'personal events' instead of separately selected events.",
+   "was": "Evenimente personale",
+   "s": "Evenimente individuale"
+  },
+  {
+   "id": "Webhooks:NoResultsMatched",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Filtru' needs the definite article.",
+   "was": "Filtru nu a produs rezultate. Încercați un alt filtru sau ștergeți filtrul pentru a vedea toate elementele.",
+   "s": "Niciun rezultat nu corespunde acestui filtru. Încercați un alt filtru sau ștergeți filtrul pentru a vedea toate elementele."
+  },
+  {
+   "id": "Webhooks:PayloadUrl",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'sarcinii' reads as 'of the task', while payload is 'payload' in the same section.",
+   "was": "Adresa URL a sarcinii",
+   "s": "Adresa URL a payload-ului"
+  },
+  {
+   "id": "Webhooks:SSLHint",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'certificate' needs the article, and 'livrării de sarcină' reads as delivery of a task (or childbirth).",
+   "was": "În mod implicit, certificate SSL sunt verificate în timpul livrării de sarcină.",
+   "s": "În mod implicit, certificatele SSL sunt verificate la livrarea payload-urilor."
+  },
+  {
+   "id": "Webhooks:SecretKeyHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'URL-ul de sarcină' does not mean payload URL.",
+   "was": "Setarea unei chei secrete pentru webhook vă permite să verificați solicitările trimise către URL-ul de sarcină.",
+   "s": "Setarea unei chei secrete pentru webhook vă permite să verificați solicitările trimise către adresa URL a payload-ului."
+  },
+  {
+   "id": "Webhooks:SecretKeyWarning",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'vă puteți reseta' says that the user can reset themselves, not the key.",
+   "was": "Nu puteți recupera cheia secretă odată ce a fost salvată. Dacă ați pierdut sau ați uitat această cheie secretă, vă puteți reseta, dar trebuie actualizate toate elementele care au fost integrate utilizând acest secret.",
+   "s": "Nu puteți recupera cheia secretă odată ce a fost salvată. Dacă ați pierdut sau ați uitat această cheie secretă, o puteți reseta, dar toate integrările care o utilizează vor trebui actualizate."
+  },
+  {
+   "id": "Webhooks:SelectDeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button picks the hour of delivery; 'Timp de livrare' means how long the delivery takes.",
+   "was": "Selectare Timp de livrare",
+   "s": "Selectați ora livrării"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The call to read the guide to learn more is lost.",
+   "was": "Ghid Webhooks",
+   "s": "Citiți ghidul Webhooks pentru a afla mai multe."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older English text with the calque 'pe partea oricărei aplicații' and the odd 'a le audita performanța'.",
+   "was": "Utilizați webhook-uri pentru a efectua acțiuni personalizate pe partea oricărei aplicații sau site web pe care o utilizați, pe baza diverselor evenimente din {{organizationName}} {{productName}}.\nAici puteți crea și gestiona toate webhook-urile, să le configurați și să parcurgeți istoricul fiecărui webhook pentru a le audita performanța.",
+   "s": "Utilizați webhook-uri pentru a declanșa acțiuni personalizate în alte aplicații sau site-uri web ori de câte ori au loc anumite evenimente în {{organizationName}} {{productName}}.\nCreați și gestionați aici webhook-urile, configurați-le după cum este necesar și consultați istoricul pentru a urmări cum funcționează fiecare."
+  },
+  {
+   "id": "Wizard:Desc",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says data for registering in the workspace instead of the registration data of the workspace.",
+   "was": "Configurați datele de înregistrare în spațiul de lucru.",
+   "s": "Configurați datele de înregistrare ale spațiului de lucru."
+  },
+  {
+   "id": "Wizard:ErrorEmail",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Adresa e-mail invalidă' lacks the preposition 'de' and mixes the definite form with a short error label.",
+   "was": "Adresa e-mail invalidă",
+   "s": "Adresă de e-mail invalidă"
+  },
+  {
+   "id": "Wizard:License",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Together with the link it reads 'Acceptați termenii de Acord de licență', which is ungrammatical.",
+   "was": "Acceptați termenii de ",
+   "s": "Acceptați termenii "
+  },
+  {
+   "id": "Wizard:LicenseLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The link continues 'Acceptați termenii', so it needs the genitive.",
+   "was": "Acord de licență",
+   "s": "acordului de licență"
+  },
+  {
+   "id": "Wizard:PlaceholderLicense",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period.",
+   "was": "Fișierul de licență dvs",
+   "s": "Fișierul dvs. de licență"
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A colon that the English does not have.",
+   "was": "Fus orar:",
+   "s": "Fus orar"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The definite forms make a fragment 'the address invalid or the link expired', and 'adresa e-mail' lacks 'de'.",
+   "was": "Adresa e-mail invalidă sau link-ul expirat",
+   "s": "Adresă de e-mail invalidă sau link expirat"
+  },
+  {
+   "id": "login/Errors:ErrorInvalidActivationLink",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite form without a verb is ungrammatical in a short error text.",
+   "was": "Link-ul de activare invalid",
+   "s": "Link de activare invalid"
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'al dvs' is a superfluous possessive article and lacks the period.",
+   "was": "Planul tarifar al dvs nu include această opțiune",
+   "s": "Planul dvs. tarifar nu include această opțiune"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "The period between the two sentences is missing, 'dvs' lacks its period, and cedilla letters are used.",
+   "was": "Imposibil de găsit contul asociat de la terți Mai întâi, trebuie să conectați contul dvs din reţelele sociale pe pagina de editare profil.",
+   "s": "Imposibil de găsit contul asociat de la terți. Mai întâi, trebuie să conectați contul dvs. din rețelele sociale pe pagina de editare a profilului."
+  },
+  {
+   "id": "login/Errors:OAuthClientEmpty",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'găsit ID client' lacks the article and the preposition.",
+   "was": "Imposibil de găsit ID client",
+   "s": "Imposibil de găsit ID-ul de client"
+  },
+  {
+   "id": "login/Errors:SsoAttributesNotFound",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'atributele ... nu s-a găsit' breaks the plural agreement.",
+   "was": "Autentificare nereușită (atributele aserțiunii nu s-a găsit)",
+   "s": "Autentificare nereușită (atributele aserțiunii nu au fost găsite)"
+  },
+  {
+   "id": "login/Errors:SsoSettingsEmptyToken",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'găsit token de autentificare' lacks the definite article.",
+   "was": "Imposibil de găsit token de autentificare",
+   "s": "Imposibil de găsit token-ul de autentificare"
+  }
+ ]
+}

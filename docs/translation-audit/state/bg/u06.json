@@ -1,0 +1,944 @@
+{
+ "lang": "bg",
+ "unit": "u06",
+ "at": "2026-12-24T15:25:57.287Z",
+ "hashes": "91564033fbf08361a3f33e010cb311fdb3c87726017fd7d28a7de7755d81a373bb1086157c60a93cfc0a04df0e92b893503854445304bbc4f08fa45c180cbaea6bbefccb86f6b5cc236cd26d6530efaddb6cfd3b33da29bdaf7cced568f521dc2d572b619e4f3b677a99890c253e518a642ae7460f07e05f19d308db5ce97ddc6410a0501b4b777e59b0ebaa9a298323097988f75b1a5bad1bd392c47177138bacc65b85c65f16ab76cda2d492aa42889e124762d101f0c458941fdec102b8f632693d7829c8372edb48a1e5c006a23a3834779dc8d0f6553b9d85d6b45cfae40884bd2e569c6a6972e9318fc5e40e70d45204d0c2691efd49c6f822ac64ba0ab38d8e09b54ca73f74522a5246f794a34fc2457ed1e8ae09d7e7f034a60a50a12e5cf94da3b8b7739db4602f82286d7919aae91fa82742567af2afd6c981c41e67a9b8d195a98f4c6323ac9e818589d07f01300aa7beaa7c560778ac2375efc6290c89d14881bed36a8347f6ed2309d7cc690324562613b49c5153940e4969896c7b75e06dc1f2cc619cc9143ccc2a89c5d758902cc742e3e7cd8f86386a0ab1205f6362f067ec1a99cdbc2cb23202f7c6ed15c84a0b4767acaf1a4794b03417ff5cb6133188bd96e40e670a1cce582c0e3478f78657125567efbf27fb2966cd8992297e0f24218fc220f8d06515bbeea0d7ea3a8f91ed55a81c0ba7b3ef4cb8403daab188765f8c920416d2680702afdebe519cfd9e824517734a6f4734ac682640235af880e6f8cbc8b11aae87c933fd473b00068cf39d29ce10cfbcc5910af5ab06231e2a5c20c8267e6539e6e1d6aa48c68f37a15dbd88806cc9ccb04d1ced215da1b2f90d78caf9fb67d84a73b2a145faea427cc4f67f18d36d7146bac4031375c248da292ee626c88be1e48a194a4f1a9c61d529a8609626047c31b6c121215d7410be2768180dd33f76719b9fc64c76847a1a36dbc1cecc8e5f510126a8b8e622a031b141e9f2fecfca32b5aa538b9091cc8899cfc5f8d9d6534b36523b316a9074a0aa7a9de8c5484512aa957c172528c63065284f16de8de5b8fd23d085ab535f9899281ce2e0df40bdb523d0ccf34209bc59dd50068ae2b60c224107f89832abd40edc6f38039a35b490b934391fe3ba45f3eaf951a035a53c20efd8b1a6d7a76b7278d7561ca0f00d8af6fd709df15af5f0bbac0fda9c665123097fc82a42fa052be25d8a7a71191cdc600937ae660f5843465111f6a9013a43f4aed727e5146eb780d905ea0c128512f63c0d6eb9c8bb199496f6d15896cac65db5edfed986c591f17b2cd6c31f2962d448a5b69ee0d1e9886a3f3fdc653061b87777b4020ee3ec72847c9e1f394900fb1fd707e541ca8ac53d99df8f0e7715cda0c8a7506d7cf3fcd8d9f36ca70db77ba3f6dad24249af67e689b98c95a885dc52673b5f7ef955c0533bca9b6c62805b676ea9789c6d65a9faeb97356e8291ea814461f6bcb0ef77b3083336ee6077c9e14c2d60266f245190c843c20b48f6af9e389e32b119defb7f9862a206bd86685746c52567c9c3afd3052817bdf4b0133f66746e57881d1a66a3e8f2262eb6f115d054a698831ddc3e2e89565dbfe8c9b4a731ae0a7d047e09c950711a64093ac266c2236f4f71939db3fa2b4393a58430312bd1a6d73ea5f69811e6ee02e1a95ee22159705ae698252cbf5cf5da56569838e703299c7253396e605dc1363f6e669d28a3b2e67854abfdc0599de6555e5e98c9bfd20dc6d40424139eefb3ccb0446efd0c23665c493fac01ec465cfbb86dceb80b4b35f4c365ce83c43f7a24a57ceaa362658c49d244417ae1b8365e00b60551cb38c93f419f72160f3a1ff0c75be9b293d025c7013fda12bf30ff59da7124b071c6e2c800bb6d730f14e957a0a5718a291e3db327711de298cd4dd2aaff32ee5c597cfc5e4eb7dc1472ce1ce242d24faf39d3239a5ea62edc5edf17bf11430b1d93226ff128e9ca0f4f8e739d16e55c826e2c6a2b77668787ac51396268310808a01bef4849ff5f11a5d15abd618c0ece88f8c108efca08e1148c5eaa6530593d420c811f3f1b7cd423c508111e3c9cacb08693793ba5018f9b0661a56fd65a1cae4d9abe699d53a328fc6a691c83f6efee736d82344cac8d92fb78d62813e0fddd6632ce1a507e65508557c3cc9f68cf5467f1d4fc6fcd0c9a5328f7539b68a990bfd4ddf3af29ce2bb5842c35bb0db4b25913b00cd838e0c71a8612f3a9ffd92af1e9473a47dadf52e9940fd0372693ce7ccb3c8ab5e9332b9ce219b36f300db60cf18842f41a2951e5b0c1b0d573536c7b14f8df435948dd50e9b2dff72148c23bd0b4a11e53d68c8dbd997c6bf342e9040ca3a0c94369047b2f40e9a162c043fcf6efc7942a5631b89276463641d6ac301c195270b952794352d9492cd00023bfafb0df1d8ae4363bda4feadce01a358859e2f6d4b719ff2e466c7b388b5a0dd1794b7979507ee114d19384f45eb61042ea6e52c69221f0c57056e32828fcbe7af4ebe3084024d732f39ad91dc4e6",
+ "findings": [
+  {
+   "id": "Notifications:AdminSetupRequired",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as 'an administrative setting is needed' instead of 'an administrator has to set this up'.",
+   "was": "Необходима е административна настройка",
+   "s": "Необходима е настройка от администратор"
+  },
+  {
+   "id": "Notifications:DailyFeed",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Фийд' is a transliteration nobody uses for a daily digest, and the brand names are wedged between adjective and noun.",
+   "was": "Ежедневен {{organizationName}} {{productName}} фийд",
+   "s": "Ежедневен обзор от {{organizationName}} {{productName}}"
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is the authorization link, but 'удостоверяване' means authentication; authorization is 'оторизация' in the same section.",
+   "was": "Линк за удостоверяване",
+   "s": "Линк за оторизация"
+  },
+  {
+   "id": "OAuth:AuthorizedApps",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Удостоверени' means authenticated or certified, not apps that were granted access.",
+   "was": "Удостоверени приложения",
+   "s": "Оторизирани приложения"
+  },
+  {
+   "id": "OAuth:ClientHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Всеки корпоративни администратор' combines a singular pronoun with a plural adjective.",
+   "was": "Идентификационни данни за използване на OAuth 2.0 като ваш тип удостоверяване.<br/> <strong>Забележка:</strong> Всеки корпоративни администратор, който знае клиентския идентификатор на приложението, ще може да извлече информация за него, включително име, тип удостоверяване, обхват на приложението и URI за пренасочване.",
+   "s": "Идентификационни данни за използване на OAuth 2.0 като ваш тип удостоверяване.<br/> <strong>Забележка:</strong> Всеки корпоративен администратор, който знае клиентския идентификатор на приложението, ще може да извлече информация за него, включително име, тип удостоверяване, обхвати на приложението и URI за пренасочване."
+  },
+  {
+   "id": "OAuth:ClientSecretResetSuccessfully",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'successful secret client reset' instead of 'the client secret was reset'.",
+   "was": "Успешно тайно клиентско нулиране",
+   "s": "Клиентската тайна е нулирана успешно"
+  },
+  {
+   "id": "OAuth:CodeVerifier",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label names the PKCE code verifier value, but the translation says 'checking of a code'.",
+   "was": "Проверка на код",
+   "s": "Верификатор на код"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Пространството на документа' means 'the space of the document'; the workspace is meant, and 'оторизация' should be plural.",
+   "was": "Ако изтриете това приложение, всички активни съгласия и оторизация ще бъдат отменени. Ако потребител се опита да отвори екрана за съгласие за това приложение, ще възникне грешка в пространството на документа и потребителят ще бъде пренасочен към посочения URL адрес за пренасочване.",
+   "s": "Ако изтриете това приложение, всички активни съгласия и оторизации ще бъдат отменени. Ако потребител се опита да отвори екрана за съгласие за това приложение, ще възникне грешка в работното пространство и потребителят ще бъде пренасочен към посочения URL адрес за пренасочване."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Пространството на документа' is wrong for the workspace, and the text switches from 'these applications' to 'this application'.",
+   "was": "Ако изтриете тези приложения, всички активни съгласия и оторизация ще бъдат отменени. Ако потребител се опита да отвори екрана за съгласие за това приложение, ще възникне грешка в пространството на документа и потребителят ще бъде пренасочен към посочения URL адрес за пренасочване.",
+   "s": "Ако изтриете тези приложения, всички активни съгласия и оторизации ще бъдат отменени. Ако потребител се опита да отвори екрана за съгласие за някое от тези приложения, ще възникне грешка в работното пространство и потребителят ще бъде пренасочен към посочения URL адрес за пренасочване."
+  },
+  {
+   "id": "OAuth:DeveloperTokenCopied",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Token is called 'означението' (designation) here, while the whole section says 'токен'.",
+   "was": "Означението на програмиста е успешно копирано в клипборда",
+   "s": "Токенът за разработчици е успешно копиран в клипборда"
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text is about several applications, but the last sentence speaks of one disabled application.",
+   "was": "Ако деактивирате тези приложения, всички активни съгласия и оторизация ще бъдат отменени. Ако е необходимо, можете да активирате деактивираното приложение по-късно.",
+   "s": "Ако деактивирате тези приложения, всички активни съгласия и оторизации ще бъдат отменени. Ако е необходимо, можете да активирате деактивираните приложения по-късно."
+  },
+  {
+   "id": "OAuth:EditApp",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'прилоожение'.",
+   "was": "Редактирай прилоожение",
+   "s": "Редактирай приложение"
+  },
+  {
+   "id": "OAuth:EnterToken",
+   "type": "style",
+   "sev": "minor",
+   "d": "The placeholder uses the informal imperative, while the field prompt in the same dialog says 'Въведете'.",
+   "was": "Въведи токен",
+   "s": "Въведете токен"
+  },
+  {
+   "id": "OAuth:GenerateTokenDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Без разрешение' says the calls are made without permission instead of without authorization, 'токен за програмен достъп' is not a developer token, and API calls are 'извиквания' in the neighbouring text.",
+   "was": "Чрез генериране на токен за програмен достъп ще можете да правите API повиквания за вашия профил без разрешение. За да получите токени за достъп за други потребители, приложете стандартния OAuth поток.",
+   "s": "Чрез генериране на токен за достъп за разработчици ще можете да правите API извиквания за вашия профил без оторизация. За да получите токени за достъп за други потребители, приложете стандартния OAuth поток."
+  },
+  {
+   "id": "OAuth:NoAuthorizedApps",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Удостоверени' means authenticated or certified, not apps that were granted access.",
+   "was": "Няма удостоверени приложения",
+   "s": "Няма оторизирани приложения"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Garbled translation of the older text: 'for access to the API for authorization and additional actions'.",
+   "was": "Използвайте OAuth 2.0 за достъп до API на {{organizationName}} {{productName}} за оторизация и допълнителни действия като достъп до файлове и други. Тук можете да регистрирате ново приложение, да управлявате своите създадени приложения в списъка и да ги активирате и деактивирате.",
+   "s": "Използвайте OAuth 2.0, за да оторизирате достъпа до API на {{organizationName}} {{productName}} и да извършвате действия като достъп до файлове. Регистрирайте нови приложения тук и ги управлявайте, активирайте или деактивирайте от списъка."
+  },
+  {
+   "id": "OAuth:OAuthHeaderBlock",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation URL is written in lowercase, unlike everywhere else.",
+   "was": "OAuth url адреси",
+   "s": "OAuth URL адреси"
+  },
+  {
+   "id": "OAuth:Read",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is the column header of the 'read' permission, not a command to read something.",
+   "was": "Прочети",
+   "s": "Четене"
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label says 'it redirects URL addresses' instead of 'redirect URLs'.",
+   "was": "Пренасочва URL адреси",
+   "s": "URL адреси за пренасочване"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Ще спре записването' says that recording stops; the text is about no longer logging in to the services.",
+   "was": "След като отмените съгласието за използване на данните за удостоверяване на {{organizationName}} {{productName}} в услугите, {{organizationName}} {{productName}} автоматично ще спре записването. Вашите профили няма да бъдат изтрити.",
+   "s": "След като отмените съгласието за използване на данните за удостоверяване на {{organizationName}} {{productName}} в услугите, {{organizationName}} {{productName}} автоматично ще спре да влиза в тях. Вашите профили няма да бъдат изтрити."
+  },
+  {
+   "id": "OAuth:RevokeDialogHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item and title uses the polite form without an article, while the sibling actions say 'Отмени' and 'Отмени съгласието'.",
+   "was": "Отменете токен",
+   "s": "Отмени токена"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is the column header of the 'write' permission, not a command to write something.",
+   "was": "Напиши",
+   "s": "Запис"
+  },
+  {
+   "id": "PDFFormDialog:PDFFormIsReadyToast",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The subject names a specific form and needs the definite article.",
+   "was": "PDF формуляр <1>{{filename}}</1> е готов за попълване.",
+   "s": "PDF формулярът <1>{{filename}}</1> е готов за попълване."
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "style",
+   "sev": "major",
+   "d": "'Паузирате ли приема на отговори за редактиране?' is broken Bulgarian: it asks whether the user is pausing the receipt of answers meant for editing.",
+   "was": "Паузирате ли приема на отговори за редактиране?",
+   "s": "Да се постави ли подаването на пауза, за да редактирате?"
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The masculine/neuter pronoun 'го' refers to the feminine noun 'група'.",
+   "was": "Тази група се зарежда от LDAP. Ако трябва да го преименувате, да добавите или премахнете потребители, вижте LDAP директорията.",
+   "s": "Тази група се зарежда от LDAP. Ако трябва да я преименувате, да добавите или премахнете потребители, вижте LDAP директорията."
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product stays in English here, but the description under this option and the download links call it 'настолни редактори'.",
+   "was": "Синхронизирай с настройките на Desktop Editor",
+   "s": "Синхронизирай с настройките на настолните редактори"
+  },
+  {
+   "id": "Profile:SuccessLogout",
+   "type": "style",
+   "sev": "minor",
+   "d": "A connection cannot be 'отписана' (signed off a list); it is terminated.",
+   "was": "Активната връзка беше отписана: {{platform}}, {{browser}}",
+   "s": "Активната връзка беше прекратена: {{platform}}, {{browser}}"
+  },
+  {
+   "id": "Profile:TelegramAccount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The brand name is transliterated here, while all neighbouring strings write 'Telegram'.",
+   "was": "Телеграм акаунт",
+   "s": "Telegram акаунт"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Да се откажете от този акаунт' means giving up the account rather than disconnecting it, and the notifications arrive in Telegram, not from it.",
+   "was": "Вашият акаунт @{{username}} е свързан за известия от Telegram. Можете да се откажете от този акаунт. В този случай няма да получавате известия.",
+   "s": "Вашият акаунт @{{username}} е свързан за известия в Telegram. Можете да прекратите връзката с този акаунт. В този случай няма да получавате известия."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Приложението за удостоверител' means 'the application for an authenticator'; elsewhere it is 'приложение за удостоверяване'.",
+   "was": "Конфигурацията на приложението за удостоверител ще бъде нулирана.",
+   "s": "Конфигурацията на приложението за удостоверяване ще бъде нулирана."
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes the login name for the host, but 'Вход за хост' means an entrance for a host.",
+   "was": "Вход за хост",
+   "s": "Потребителско име за хоста"
+  },
+  {
+   "id": "Settings:AboutDataImport",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Резервен файл' means a spare file; the backup file is 'архивен файл' on the same page.",
+   "was": "Импортирането на данни включва няколко стъпки: качване на данни, анализиране, конфигурация за импортиране и импортиране. Вашият резервен файл ще се съхранява в сървърите на {{organizationName}} {{productName}} за 24 часа, след което ще бъде автоматично изтрит.",
+   "s": "Импортирането на данни включва няколко стъпки: качване на данни, анализиране, конфигуриране на импортирането и импортиране. Вашият архивен файл ще се съхранява на сървърите на {{organizationName}} {{productName}} за 24 часа, след което ще бъде автоматично изтрит."
+  },
+  {
+   "id": "Settings:AccessControlMobileDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'external' is lost, although the setting concerns only external sharing links.",
+   "was": "Управлявайте линковете за споделяне и типа на линка по подразбиране.",
+   "s": "Управлявайте линковете за външно споделяне и типа на линка по подразбиране."
+  },
+  {
+   "id": "Settings:AccessRightsChangeOwnerConfirmText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The set phrase is 'по имейл', without the article.",
+   "was": "Промените ще бъдат приложени след потвърждението по имейла.",
+   "s": "Промените ще бъдат приложени след потвърждение по имейл."
+  },
+  {
+   "id": "Settings:AddEmailsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Невъведените потребители' means users not typed in; the text is about users who were not imported.",
+   "was": "Проверете списъка с невъведените потребители за импортиране в {{organizationName}} {{productName}}.",
+   "s": "Проверете списъка с неимпортираните потребители, които да импортирате в {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as 'in the editors of DocSpace and ONLYOFFICE', while the switch covers the whole product as well as the editors.",
+   "was": "Включете или изключете ИИ агентите и инструментите в редакторите на {{productName}} и {{organizationName}}. При деактивиране секцията {{aiSettings}} е скрита, ИИ агентите стават недостъпни за всички потребители и платените {{organizationName}} {{aiServices}} вече не могат да бъдат достъпвани. Историята на взаимодействията ви се пази в безопасност и се възстановява напълно, ако включите {{aiServices}} отново.",
+   "s": "Включете или изключете ИИ агентите и инструментите в {{productName}} и в редакторите на {{organizationName}}. При деактивиране секцията {{aiSettings}} е скрита, ИИ агентите стават недостъпни за всички потребители и платените {{organizationName}} {{aiServices}} вече не могат да бъдат достъпвани. Историята на взаимодействията ви се пази в безопасност и се възстановява напълно, ако включите {{aiServices}} отново."
+  },
+  {
+   "id": "Settings:ApiKeyLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Продължителност на живот' is said of living beings; a key has a validity period.",
+   "was": "<1>Продължителността на живот е зададена.</1> Тайният ключ ще бъде деактивиран след: {{days}} дни",
+   "s": "<1>Срокът на валидност е зададен.</1> Тайният ключ ще бъде деактивиран след: {{days}} дни"
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dangling participle makes the links themselves forbid link creation, and the option name runs into the sentence without quotes.",
+   "was": "Забранявайки създаването на линкове в {{myDocuments}}, новите линкове ще се създават само с тип Само потребители на работното пространство.",
+   "s": "Ако забраните създаването на линкове в {{myDocuments}}, новите линкове ще се създават само с тип „Само потребители на работното пространство“."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dangling participle makes the links themselves forbid link creation, and the option name runs into the sentence without quotes.",
+   "was": "Забранявайки създаването на линкове в {{rooms}}, новите линкове ще се създават само с тип Само потребители на работното пространство.",
+   "s": "Ако забраните създаването на линкове в {{rooms}}, новите линкове ще се създават само с тип „Само потребители на работното пространство“."
+  },
+  {
+   "id": "Settings:BlankSpreadsheet",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Праздна' is a Russian-influenced misspelling of 'празна'.",
+   "was": "Праздна електронна таблица",
+   "s": "Празна електронна таблица"
+  },
+  {
+   "id": "Settings:BySms",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Съобщение' can be any message; the option is specifically SMS, as the description of the same setting says.",
+   "was": "Чрез съобщение",
+   "s": "Чрез SMS"
+  },
+  {
+   "id": "Settings:CheckUnsupportedFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The hint on the same page tells the user to click 'Проверка на неподдържаните файлове', but the link is worded differently.",
+   "was": "Проверете неподдържаните файлове",
+   "s": "Проверка на неподдържаните файлове"
+  },
+  {
+   "id": "Settings:ColorDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Links are 'линкове' in the settings; 'връзки' reads as connections here.",
+   "was": "Изберете цвят за елементите на интерфейса на работното ви пространство: бутоните, връзките и другите акценти ще го използват навсякъде.",
+   "s": "Изберете цвят за елементите на интерфейса на работното ви пространство: бутоните, линковете и другите акценти ще го използват навсякъде."
+  },
+  {
+   "id": "Settings:DefaultTemplateRestored",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'by default the template has been restored' instead of 'the default template has been restored'.",
+   "was": "По подразбиране шаблонът е възстановен.",
+   "s": "Шаблонът по подразбиране е възстановен."
+  },
+  {
+   "id": "Settings:DocumentService",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field labels on this page call it 'услуга за документи', but the page title says 'служба'.",
+   "was": "Служба за документи",
+   "s": "Услуга за документи"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'internal' is lost, which is the whole point of this address field.",
+   "was": "Адрес на услугата за документи за заявки от работното пространство",
+   "s": "Адрес на услугата за документи за вътрешни заявки от работното пространство"
+  },
+  {
+   "id": "Settings:EnterNumber",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Номер' is an identifying number; the field takes a numeric value, 'число', and the other placeholders use the polite form.",
+   "was": "Въведи номер",
+   "s": "Въведете число"
+  },
+  {
+   "id": "Settings:EnterTime",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative among placeholders that say 'Въведете'.",
+   "was": "Въведи време",
+   "s": "Въведете време"
+  },
+  {
+   "id": "Settings:IPSecurityMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition 'на' is missing after 'ограничаване'.",
+   "was": "IP сигурността се използва за ограничаване влизането в работното пространство от всички IP адреси, освен определени адреси.",
+   "s": "IP сигурността се използва за ограничаване на влизането в работното пространство от всички IP адреси, освен определени адреси."
+  },
+  {
+   "id": "Settings:KeyLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Живот на ключа' is a literal calque; the label means the validity period.",
+   "was": "Живот на ключа",
+   "s": "Срок на валидност на ключа"
+  },
+  {
+   "id": "Settings:KeyLifetimeDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Животът започва от създаването на ключа' (life begins when the key is created) is an unintentionally comic calque.",
+   "was": "Задайте продължителност на живота за автоматично деактивиране на тайния ключ след определен период. Животът започва от създаването на ключа.",
+   "s": "Задайте срок на валидност за автоматично деактивиране на тайния ключ след определен период, считано от създаването му"
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The words are strung together without any connection, copying the broken English order.",
+   "was": "Ограничение на лиценза Администратори:",
+   "s": "Лицензен лимит за администратори:"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входирам' means to register incoming documents, not to import, and nouns for people take the plural 'потребители' after a number.",
+   "was": "Броячът за ограничение на лиценза се състои от: вече съществуващи профили в работното пространство и нови потребители, които искате да входирате. Ако входирате потребители, които вече имат профил в работното пространство, те няма да бъдат преброени отново в брояча. Вашият лиценз за {{organizationName}} {{productName}} ви позволява да имате максимум {{maxLimit}} потребителя.",
+   "s": "Броячът за ограничение на лиценза се състои от: вече съществуващи профили в работното пространство и нови потребители, които искате да импортирате. Ако импортирате потребители, които вече имат профил в работното пространство, те няма да бъдат преброени отново в брояча. Вашият лиценз за {{organizationName}} {{productName}} ви позволява да имате максимум {{maxLimit}} потребители."
+  },
+  {
+   "id": "Settings:Lifetime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field sets the session duration, but the label says 'Life (min.)'.",
+   "was": "Живот (мин.)",
+   "s": "Продължителност (мин.)"
+  },
+  {
+   "id": "Settings:LinksKeepWorking",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The neighbouring options on this page call the links 'линкове', not 'връзки'.",
+   "was": "Създадените преди това публични връзки продължават да работят, докато не бъдат премахнати.",
+   "s": "Създадените преди това публични линкове продължават да работят, докато не бъдат премахнати."
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Осигурете си работното пространство' means 'get yourself the workspace'; the banner is about protecting it.",
+   "was": "Осигурете си работното пространство",
+   "s": "Защитете работното си пространство"
+  },
+  {
+   "id": "Settings:LoginHistoryTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A history of many logins needs the plural with an article; 'История на вход' is ungrammatical.",
+   "was": "История на вход",
+   "s": "История на влизанията"
+  },
+  {
+   "id": "Settings:Migration",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The process is called 'миграция' in the texts of this section.",
+   "was": "Пренасяне",
+   "s": "Миграция"
+  },
+  {
+   "id": "Settings:OAuthDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Авторизация' is a Russian form; the interface uses the Bulgarian 'оторизация'.",
+   "was": "Използвайте {{organizationName}} {{productName}} API за авторизация и действия като достъп до файлове и други.",
+   "s": "Използвайте {{organizationName}} {{productName}} API за оторизация и действия като достъп до файлове и други."
+  },
+  {
+   "id": "Settings:PortalRenamingNote",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Вашият стар адрес на пространство' is ungrammatical and drops 'работно' from the settled name of the workspace.",
+   "was": "<strong>Забележка:</strong> Вашият стар адрес на пространство ще стане недостъпен за нови потребители, след като щракнете върху бутона Запазване.",
+   "s": "<strong>Забележка:</strong> След като кликнете върху Запази, старият ви адрес ще спре да работи за нови потребители."
+  },
+  {
+   "id": "Settings:PreviewTooltipDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The participle needs the article ('с приложения избран цвят'), and the sentence reads clumsily without it.",
+   "was": "Визуализирайте интерфейса с приложен избран цвят",
+   "s": "Прегледайте интерфейса с приложения избран цвят"
+  },
+  {
+   "id": "Settings:PrivateRoomLinks",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The other settings on this page call the links 'линкове', not 'връзки'.",
+   "was": "Външни връзки на криптирани стаи",
+   "s": "Външни линкове на криптирани стаи"
+  },
+  {
+   "id": "Settings:PrivateRoomLinksDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The other settings on this page call the links 'линкове', not 'връзки'.",
+   "was": "Разрешава на собствениците и мениджърите на стаи да създават външни връзки към криптирани стаи и към техните файлове и папки. Когато тази настройка е изключена, съществуващите връзки не работят, докато не се включи отново.",
+   "s": "Разрешава на собствениците и мениджърите на стаи да създават външни линкове към криптирани стаи и към техните файлове и папки. Когато тази настройка е изключена, съществуващите линкове не работят, докато не се включи отново."
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "style",
+   "sev": "major",
+   "d": "'Откатите' is Russian jargon, 'бланката' is not what the page calls a template, and 'възстановите до' is a calque.",
+   "was": "Уверени ли сте, че искате да възстановите текущото състояние на бланката до неговото изходно състояние?\nНяма да можете да откатите това действие.",
+   "s": "Сигурни ли сте, че искате да върнете шаблона към състоянието му по подразбиране?\nНяма да можете да отмените това действие."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check users' means tick them in the list, but the translation tells the admin to verify them.",
+   "was": "Проверете потребителите от списъка, за да ги импортирате в {{organizationName}} {{productName}}. Потребителите от Google Workspace ще бъдат импортирани без име/фамилия и вместо това ще се използва имейлът им. Имената на потребителите могат да се променят след импортирането. Вече съществуващите потребители в {{organizationName}} {{productName}} са маркирани със зелен цвят и не са избрани по подразбиране.",
+   "s": "Отметнете потребителите от списъка, които да импортирате в {{organizationName}} {{productName}}. Потребителите от Google Workspace ще бъдат импортирани без име/фамилия и вместо това ще се използва името от имейла им. Имената на потребителите могат да се променят след импортирането. Вече съществуващите потребители в {{organizationName}} {{productName}} са маркирани със зелен цвят и не са отметнати по подразбиране."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check users' means tick them in the list, but the translation tells the admin to verify them.",
+   "was": "Проверете потребителите от списъка, за да импортирате в {{organizationName}} {{productName}}. Вече съществуващите потребители в {{organizationName}} {{productName}} са маркирани със зелен цвят и не са избрани по подразбиране.",
+   "s": "Отметнете потребителите от списъка, които да импортирате в {{organizationName}} {{productName}}. Вече съществуващите потребители в {{organizationName}} {{productName}} са маркирани със зелен цвят и не са отметнати по подразбиране."
+  },
+  {
+   "id": "Settings:SessionLifetimeSettingDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Да бъдат автоматично излезли' is an impossible passive of an intransitive verb.",
+   "was": "Задайте колко дълго потребителите остават влезли, преди да бъдат автоматично излезли от системата. Запазването ще доведе до излизане на всички потребители.",
+   "s": "Задайте колко дълго потребителите да остават в системата, преди да бъдат автоматично отписани. Запазването на настройката ще отпише всички потребители."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition 'на' is missing after 'определяне'.",
+   "was": "Настройките за Сила на Паролата са начин за определяне ефективността на паролата за устояване на отгатване и атаки с груба сила.",
+   "s": "Настройките за Сила на Паролата са начин за определяне на ефективността на паролата при устояване на отгатване и атаки с груба сила."
+  },
+  {
+   "id": "Settings:SuccessfullySaveGreetingSettingsMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is called 'Начална страница' in its title and descriptions, but 'Приветстващата Страница' here.",
+   "was": "Настройките за Приветстващата Страница бяха запазени успешно",
+   "s": "Настройките на началната страница бяха запазени успешно"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Мейл' and 'само-регистрация' are misspelled ('имейл', 'саморегистрация'), and the setting takes email domains, not mail servers.",
+   "was": "Настройките за Доверен Мейл Домейн са начин за указване на сървърите за електронна поща, използвани за само-регистрация на потребителя.",
+   "s": "Настройките за доверени имейл домейни са начин за указване на имейл домейните, разрешени за саморегистрация на потребителите."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The section is called 'Контакти' in the interface, there is no 'Акаунти', and single sign-on is 'единично вписване'.",
+   "was": "Съответствието на атрибутите за единично входно удостоверяване (Single Sign-On) с записите в раздела „Акаунти“.",
+   "s": "Съответствието на атрибутите за единично вписване (Single Sign-On) с записите в раздела „Контакти“."
+  },
+  {
+   "id": "SingleSignOn:GenerateCertificate",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Compounds with 'само-' are written as one word: 'самоподписан'.",
+   "was": "Генериране на нов само-подписан сертификат",
+   "s": "Генериране на нов самоподписан сертификат"
+  },
+  {
+   "id": "SingleSignOn:IdpEntityId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The identity provider is 'доставчик на идентичност' in the tooltips of this page and 'на самоличност' here.",
+   "was": "Идентификатор на субекта на доставчика на самоличност",
+   "s": "Идентификатор на субекта на доставчика на идентичност"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrl",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label says 'изход' and 'самоличност', while its tooltip says 'отписване' and the page uses 'идентичност'.",
+   "was": "URL адрес на крайна точка за единичен изход на доставчика на самоличност",
+   "s": "URL адрес на крайна точка за единично отписване на доставчика на идентичност"
+  },
+  {
+   "id": "SingleSignOn:MetadataLoadError",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The word 'е' is typed with the Latin letter 'e'.",
+   "was": "Файлът с метаданните не e прехвърлен",
+   "s": "Файлът с метаданните не е прехвърлен"
+  },
+  {
+   "id": "SingleSignOn:ProviderURLTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An ID is 'идентификатор', not the process 'идентификация', and the label of this field names the entity 'субект', not 'обект'.",
+   "was": "Идентификация на обекта на доставчика на самоличност (URL адрес на издателя)",
+   "s": "Идентификатор на субекта на доставчика на идентичност (URL адрес на издателя)"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "style",
+   "sev": "major",
+   "d": "'Консуматорски URL на твърденията' and 'байдинг' are unreadable calques; the page itself uses 'асерции' and 'обвързване'.",
+   "was": "Консуматорски URL на твърденията на доставчика на услуги (поддържа POST и Redirect байдинг)",
+   "s": "URL адрес на доставчика на услуги за приемане на асерции (поддържа POST и Redirect обвързване)"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The identity provider is 'доставчик на идентичност' in the other tooltips of this page.",
+   "was": "URL адресът на доставчика на услуги, на който се получават и обработват асерциите от доставчика на самоличност",
+   "s": "URL адресът на доставчика на услуги, на който се получават и обработват асерциите от доставчика на идентичност"
+  },
+  {
+   "id": "SingleSignOn:SPEntityId",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is 'линк' in the interface; 'връзка' reads as a connection here.",
+   "was": "Идентификатор на субекта на доставчика на услуги (връзка към XML метаданни)",
+   "s": "Идентификатор на субекта на доставчика на услуги (линк към XML метаданни)"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Redirect is the name of a SAML binding, but the text says that POST and redirecting are supported and loses the word 'binding'.",
+   "was": "URL за единично отписване на доставчика на услуги (поддръжка на POST и пренасочване):",
+   "s": "URL за единично отписване на доставчика на услуги (поддържа POST и Redirect обвързване):"
+  },
+  {
+   "id": "SingleSignOn:ServiceProviderSettings",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The brand name stands before the noun as in English; Bulgarian puts it after the noun it modifies.",
+   "was": "{{organizationName}} настройки на доставчика на услуги",
+   "s": "Настройки на доставчика на услуги {{organizationName}}"
+  },
+  {
+   "id": "SingleSignOn:SpMetadata",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The brand name stands before the noun as in English; Bulgarian puts it after the noun it modifies.",
+   "was": "{{organizationName}} метаданни на доставчика на услуги",
+   "s": "Метаданни на доставчика на услуги {{organizationName}}"
+  },
+  {
+   "id": "SingleSignOn:SpMetadataDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The identity provider is 'доставчик на идентичност' in the tooltips of this page and 'на самоличност' here.",
+   "was": "Достъп до метаданните на доставчика на услуги, за да добавите {{organizationName}} {{productName}} като доверен доставчик на услуги във вашия акаунт на доставчика на самоличност.",
+   "s": "Достъп до метаданните на доставчика на услуги, за да добавите {{organizationName}} {{productName}} като доверен доставчик на услуги във вашия акаунт на доставчика на идентичност."
+  },
+  {
+   "id": "SingleSignOn:idpAuthRequest",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Authentication is 'удостоверяване' in the interface, not 'автентикация'.",
+   "was": "Проверка на подписа на отговорите за автентикация",
+   "s": "Проверка на подписа на отговорите за удостоверяване"
+  },
+  {
+   "id": "SingleSignOn:idpCertificates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The identity provider is 'доставчик на идентичност' in the tooltips of this page and 'на самоличност' here.",
+   "was": "Публични сертификати на доставчика на самоличност",
+   "s": "Публични сертификати на доставчика на идентичност"
+  },
+  {
+   "id": "SingleSignOn:idpCertificatesTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One sentence calls the same provider both 'доставчика на самоличност' and 'доставчика на идентичност'.",
+   "was": "Публичните сертификати на доставчика на самоличност, използвани за проверка или декриптиране (или и двете) на заявките и отговорите от доставчика на идентичност.",
+   "s": "Публичните сертификати на доставчика на идентичност, използвани за проверка или декриптиране (или и двете) на заявките и отговорите от доставчика на идентичност."
+  },
+  {
+   "id": "SingleSignOn:idpSignExitRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The two sibling checkboxes say 'Проверка на подписа', this one 'Потвърждение', which reads as confirming the signature.",
+   "was": "Потвърждение на подписа за заявки за отписване",
+   "s": "Проверка на подписа на заявките за отписване"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'requests for signing the authentication' instead of 'sign the authentication requests'.",
+   "was": "Заявки за подписване на удостоверяване",
+   "s": "Подписване на заявките за удостоверяване"
+  },
+  {
+   "id": "SingleSignOn:spSignExitRequest",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The checkbox signs logout requests, but the label only says 'SSO logout requests' and loses the signing.",
+   "was": "Заявки за изход чрез SSO",
+   "s": "Подписване на заявките за изход"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Време за доставка' is how long a delivery takes; the label shows when it happened.",
+   "was": "Време за доставка",
+   "s": "Време на доставка"
+  },
+  {
+   "id": "Webhooks:EnableSSL",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "SSL verification is a check of the certificate, but 'удостоверяване' means authentication in this interface.",
+   "was": "Активирай SSL удостоверяване",
+   "s": "Активирай SSL проверката"
+  },
+  {
+   "id": "Webhooks:EnterSecretKey",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative in a placeholder, while most placeholders in the settings say 'Въведете'.",
+   "was": "Въведи таен ключ",
+   "s": "Въведете таен ключ"
+  },
+  {
+   "id": "Webhooks:EnterTargetId",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative in a placeholder, while most placeholders in the settings say 'Въведете'.",
+   "was": "Въведи целеви ID",
+   "s": "Въведете целеви ID"
+  },
+  {
+   "id": "Webhooks:EnterUrl",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative in a placeholder, while most placeholders in the settings say 'Въведете'.",
+   "was": "Въведи URL адрес",
+   "s": "Въведете URL адрес"
+  },
+  {
+   "id": "Webhooks:EnterWebhookName",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative in a placeholder, while most placeholders in the settings say 'Въведете'.",
+   "was": "Въведи име на уеб куката",
+   "s": "Въведете име на уеб куката"
+  },
+  {
+   "id": "Webhooks:EventID",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The column shows the event's ID, but 'идентификация' is the process of identifying.",
+   "was": "Идентификация на събитие",
+   "s": "ID на събитието"
+  },
+  {
+   "id": "Webhooks:FailedToConnect",
+   "type": "style",
+   "sev": "major",
+   "d": "'Пейлоуд' is a raw transliteration; the same section calls the payload 'данни'.",
+   "was": "Не можахме да доставим този пейлоуд: не успяхме да се свържем с хоста",
+   "s": "Не можахме да доставим тези данни: неуспешно свързване с хоста"
+  },
+  {
+   "id": "Webhooks:FileDownloaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other events in this list are full sentences such as 'Файлът е качен'.",
+   "was": "Файл изтеглен",
+   "s": "Файлът е изтеглен"
+  },
+  {
+   "id": "Webhooks:PayloadUrl",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payload is 'данни' in the neighbouring strings, but 'полезното съдържание' (useful content) here.",
+   "was": "URL адрес на полезното съдържание",
+   "s": "URL адрес за данните"
+  },
+  {
+   "id": "Webhooks:RequestBodyCopied",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The body of an HTTP request is 'тяло', not 'текст'.",
+   "was": "Текстът на POST заявката е успешно копиран в клипборда",
+   "s": "Тялото на POST заявката е успешно копирано в клипборда"
+  },
+  {
+   "id": "Webhooks:RequestHeaderCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An HTTP header is 'заглавка', as in the document service settings; 'заглавие' is a title.",
+   "was": "Заглавието на POST заявката е успешно копирано в клипборда",
+   "s": "Заглавката на POST заявката е успешно копирана в клипборда"
+  },
+  {
+   "id": "Webhooks:RequestPostBody",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The body of an HTTP request is 'тяло', not 'текст'.",
+   "was": "Текст на POST заявка",
+   "s": "Тяло на POST заявка"
+  },
+  {
+   "id": "Webhooks:RequestPostHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An HTTP header is 'заглавка', as in the document service settings; 'заглавие' is a title.",
+   "was": "Заглавие на POST заявка",
+   "s": "Заглавка на POST заявка"
+  },
+  {
+   "id": "Webhooks:ResponseBodyCopied",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The body of an HTTP response is 'тяло', not 'текст'.",
+   "was": "Текстът на POST отговора е успешно копиран в клипборда",
+   "s": "Тялото на POST отговора е успешно копирано в клипборда"
+  },
+  {
+   "id": "Webhooks:ResponseHeaderCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An HTTP header is 'заглавка', as in the document service settings; 'заглавие' is a title.",
+   "was": "Заглавието на POST отговора е успешно копирано в клипборда",
+   "s": "Заглавката на POST отговора е успешно копирана в клипборда"
+  },
+  {
+   "id": "Webhooks:ResponsePostBody",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The body of an HTTP response is 'тяло', not 'текст'.",
+   "was": "Текст на POST отговор",
+   "s": "Тяло на POST отговор"
+  },
+  {
+   "id": "Webhooks:ResponsePostHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An HTTP header is 'заглавка', as in the document service settings; 'заглавие' is a title.",
+   "was": "Заглавие на POST отговор",
+   "s": "Заглавка на POST отговор"
+  },
+  {
+   "id": "Webhooks:SSLHint",
+   "type": "style",
+   "sev": "major",
+   "d": "'Полезни товари' is a literal calque of 'payloads' that suggests cargo; the section uses 'данни'.",
+   "was": "По подразбиране проверяваме SSL сертификатите, когато доставяме полезни товари.",
+   "s": "По подразбиране проверяваме SSL сертификатите при доставяне на данните."
+  },
+  {
+   "id": "Webhooks:SSLVerification",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "SSL verification is a check of the certificate, but 'удостоверяване' means authentication in this interface.",
+   "was": "SSL удостоверяване",
+   "s": "SSL проверка"
+  },
+  {
+   "id": "Webhooks:SecretKeyHint",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Тайна уеб кука' means a secret webhook, while the text is about a webhook's secret key, and 'полезния товар' is a cargo calque of 'payload'.",
+   "was": "Задаването на тайна уеб кука Ви позволява да проверявате заявките, изпратени до URL адреса на полезния товар.",
+   "s": "Задаването на таен ключ за уеб куката ви позволява да проверявате заявките, изпратени до URL адреса за данните."
+  },
+  {
+   "id": "Webhooks:UnselectAll",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Reads as 'Remove all selected', so the user may think that the selected items will be deleted.",
+   "was": "Премахни всички избрани",
+   "s": "Отмени избора на всички"
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A trailing colon that the English label does not have.",
+   "was": "Часова зона:",
+   "s": "Часова зона"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is 'линк' in the interface; 'изтекла връзка' reads as an expired connection.",
+   "was": "Невалиден имейл или изтекла връзка",
+   "s": "Невалиден имейл или изтекъл линк"
+  },
+  {
+   "id": "login/Errors:ErrorExpiredActivationLink",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is 'линк' in the interface; 'Връзката е изтекла' reads as an expired connection.",
+   "was": "Връзката е изтекла",
+   "s": "Линкът е изтекъл"
+  },
+  {
+   "id": "login/Errors:ErrorInvalidActivationLink",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is 'линк' in the interface, not 'връзка'.",
+   "was": "Невалидна връзка за активиране",
+   "s": "Невалиден линк за активиране"
+  },
+  {
+   "id": "login/Errors:LoginWithBruteForce",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Разрешението' means a permission; the message says that logging in is temporarily blocked.",
+   "was": "Разрешението е временно блокирано.",
+   "s": "Оторизацията е временно блокирана"
+  },
+  {
+   "id": "login/Errors:OAuthClientEmpty",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Клиентската идентификация' is the process of identifying a client; the client ID is 'клиентски ID' in the OAuth section.",
+   "was": "Клиентската идентификация не е открита",
+   "s": "Клиентският ID не е открит"
+  }
+ ]
+}

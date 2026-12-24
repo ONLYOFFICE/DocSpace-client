@@ -1,0 +1,312 @@
+{
+ "lang": "ko-KR",
+ "unit": "u01",
+ "at": "2026-12-24T14:49:24.362Z",
+ "hashes": "2fc8675fd77967a4bb162815999cfebc232dd5dc55f31a4b52a3e671a06fdd56ad1a1611eaad89533cd57255184600ff0f498061c9606d0fd1cb2fdecae5fd0b5c53bd3c25b5c1c6c4dcf61629a55e39d15a6f0c0aacc4d7091feb0a61c378bbda9bd405d72ef33c82f677278a412a39d92beba0508921c787ee4fb8a51198e239d0ee44b65ea27f6f49103d3d4085390e2f4f78e5c661ba6ce11f5457204e6847a39c614884e21371c6cf9a613260df59aebf23b8addece0aacef7704c76c30141730a658660ceb8fa39620a608c2b0f19c889b65f1e8eb236d52374884e2138c3809da71c6cf9a19d034001794b31e456b2852a312bf72cccdcf8bd30f2d4c421ad50072985ed9411442031c64f9558e9777014f7ccea82e30585f992afdd699579f1ae50b94060e2fdd5bb123f07f47a3211aafad5c1df82ad9bcb6405340ebd24d6ef19ceb6f4293640764832e885c6d1922b9828ba4554ff2bcfb9c50faa431c5a239d3640a0d9d6950386b284748a8a5cf1517663f25a9b21b8d88504e52aa88dc3461143dbca21cd2b8936decc07afc6ac3f13b3e270a5c4c733686279e8c2fbc96b5dda577ad8df948df8a191589fd6a2c128601dc170cad68b20423146437af8becc82ab67649fba64eeaca909605a44993bdc02e3046bbefb1df549957436d9f6eaae09a80bee9b123acc4ec5db0a183124114a5e73572f1fb2a89ee507a196f387dbcec9992f0e20c68bcb005716939cd81256791e7a72821d1076bb9a6264f5db8becc1a3160f8a92a11b6b6bb160f8f94e9b224e7bdc2f55c54648ef04086456bfd547bd12b028ceaa5741e594250b4adc4133d5120f36cb791a4c4a0f9eebe353640f3e13ce40a6ae2dfc5dd4a5329c66ac56f5758223a39fa3e6510878f422e53ae13155faad57c2e9ab7bad803e2a8dcd32880dcd006a68008534d21e9955457bc4d17539061d09b7e88d2add0a8cacb8ca89ce88519063d583c3f99ae7ba81fe7c436184cfea9bfc0dcb06e6a23de3cd245c1ef08d003c790fe6ef6e380dc3db31b52192ffb5225a484e15ce15d1340f85cef196dc37ee7b402abb10dca651e22688a81cb3d44cf58a80252fce4e906b080df5ad5693f7c4a0bff76e0e7ea74ab8894bc383a6af0149ae0fa80e25628dd27c9a8f535182c49d0de84254f88de885538fb069883a25dcef39066c3c7ea6823f0cdc355130f6c76841fee7322ec06adfcc52422ef0be2aa4202f67b055b11fb5eaf0f50ac4fb6d16487514af7027baf915c127ca6531225df182b6f9eef5ae1ff74a84c3f56a0cb88fad69532f8f0c7e086bfe8df85f8dc761f7bf19d91db845553d19c2b2de0277bebcb4bc2093db0417b40e41a065808e6f768ffe772c21a1fc1154d53c6a03a3391a49618edc9707cb25de7e2be873f52eb60eb92ce68e7332013010427ef5a67cb2a052f4d8577801ad077a3c760f25891f5871b8d6ce15ecdf859298176b65f4f910e417f097467edfb5f26cf4cced24baffa9d15784a6a8c0b6403de8ec3cb034990ddc2891816d74346b26f3ff9b059d802e728a7f2821d8c8ecd28ecfdf74d8836bd9bb0a442fda678f070693d107de5cce99b5283da228ec50b5115fd747da2fce07a63d5efeb258b3fa138edf500e46fbdd112fbe44e0821d2a29ccf5f949f765213548e772a91294a74461ca73e66ab9ef5f3e735c8f45130c6bc4c82644a2b1eccb946c0f0f8909846e9e68d374f8b0cc406db8411b7401417e2005b1b30c10cf57004885ab1b638f4e72c888407ff24080145c16803cb149bf7422891f4bb6927b18f4208e61f52a81ba5f12d97357161591e96a4ffe03af5320dd374ef72392c5d2693cd48e9f1b0e9b245395078a4276d1d57b78dcb6cb452c35e9878e5371fcacee379814f381c1d8f577d87e31514fa889dabb09053be86e3d1a1cca07356b2f547dc49ea5071c3b6f3b5e6fc489dc77b5ac0b613aa3e8485640061fd6d9d5dddab8c3c9ef521fabd646ed3019b79889e7bfa760e8d4291296ead50cfda2884b8128c6884a3b32f426cdfb5caf45899c2",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "현재 폴더 안의 폴더 이름을 변경하고, 적용하기 전에 제안하는 변경 내용을 보여 주세요. 이 정보가 제공되지 않았다면 새 이름을 저에게 물어보세요.",
+   "s": "현재 폴더의 이름을 변경하고, 적용하기 전에 제안하는 변경 내용을 보여 주세요. 이 정보가 제공되지 않았다면 새 이름을 저에게 물어보세요."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveShowRoomArchivePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'각 방에 짧은 설명과 함께' has the wrong particle; it must be '각 방의'.",
+   "was": "아카이브된 방을 유형이나 아카이브 날짜별로 묶어 각 방에 짧은 설명과 함께 보여 주세요. 이 정보가 제공되지 않았다면 목록을 좁히기 위한 소유자, 유형, 기간을 저에게 물어보세요.",
+   "s": "아카이브된 방을 유형이나 아카이브 날짜별로 묶어 각 방의 짧은 설명과 함께 보여 주세요. 이 정보가 제공되지 않았다면 목록을 좁히기 위한 소유자, 유형, 기간을 저에게 물어보세요."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeWhatSSharedWithMePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'각 항목에 짧은 설명과 함께' has the wrong particle; it must be '각 항목의'.",
+   "was": "나와 공유된 파일과 폴더를 소유자나 공유 출처별로 묶어 각 항목에 짧은 설명과 함께 보여 주세요. 이 정보가 제공되지 않았다면 목록을 좁히기 위한 소유자, 기간, 파일 형식을 저에게 물어보세요.",
+   "s": "나와 공유된 파일과 폴더를 소유자나 공유 출처별로 묶어 각 항목의 짧은 설명과 함께 보여 주세요. 이 정보가 제공되지 않았다면 목록을 좁히기 위한 소유자, 기간, 파일 형식을 저에게 물어보세요."
+  },
+  {
+   "id": "ChangeEmailDialog:EmailActivationDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The full sentence in the dialog body lacks its final period, unlike the English and sibling dialogs.",
+   "was": "활성화 방법이 입력하신 이메일로 전송됩니다",
+   "s": "활성화 방법이 입력하신 이메일로 전송됩니다."
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Filling permission is called '채우기' in the access list, but '작성' here, which can also be read as creating or writing.",
+   "was": "이 파일 링크는 이미 편집 권한으로 존재합니다. 액세스 권한을 작성 권한으로 변경하시겠습니까?",
+   "s": "이 파일 링크는 이미 편집 권한으로 존재합니다. 액세스 권한을 채우기 권한으로 변경하시겠습니까?"
+  },
+  {
+   "id": "ChangePasswordDialog:MessageSendPasswordChangeInstructionsOnEmail",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The dialog asks to confirm sending, but the translation says the instructions have already been sent, so the user may close it without sending.",
+   "was": "비밀번호 변경 방법이 <1>{{email}}</1>으로 전송되었습니다",
+   "s": "비밀번호 변경 방법을 <1>{{email}}</1> 이메일 주소로 전송합니다"
+  },
+  {
+   "id": "ChangePhoneDialog:ChangePhoneInstructionSent",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'전화번호' is one word, and the final period is missing.",
+   "was": "전화 번호 변경 방법이 전송되었습니다",
+   "s": "전화번호 변경 방법이 전송되었습니다."
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneEraseDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'전화번호' is one word; the rest of the interface says '휴대폰 번호'.",
+   "was": "사용자 모바일 전화 번호 변경 방법이 사용자의 이메일 주소로 전송됩니다.",
+   "s": "사용자의 휴대폰 번호 변경 방법이 사용자의 이메일 주소로 전송됩니다."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Loses that the agents run the tasks and own the knowledge base, reading as if the user runs them; also '지식 베이스' must be '지식 기반'.",
+   "was": "에이전트와 채팅하고, 지식 베이스에 액세스하고, 앱 전반에서 작업을 실행할 수 있도록 AI를 활성화하세요. AI 사용량은 지갑 잔액에서 청구됩니다.",
+   "s": "AI를 활성화하여 에이전트와 채팅하고, 에이전트의 지식 기반에 액세스하고, 에이전트가 앱 전반에서 작업을 실행하도록 하세요. AI 사용량은 지갑 잔액에서 청구됩니다."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Loses that the agents run the tasks and own the knowledge base; also '지식 베이스' must be '지식 기반' and '슈퍼관리자' must be '슈퍼 관리자'.",
+   "was": "에이전트와 채팅하고, 지식 베이스에 액세스하고, 앱 전반에서 작업을 실행할 수 있도록 AI를 활성화하려면 슈퍼관리자에게 문의하세요.",
+   "s": "AI를 활성화하여 에이전트와 채팅하고, 에이전트의 지식 기반에 액세스하고, 에이전트가 앱 전반에서 작업을 실행하도록 하려면 슈퍼 관리자에게 문의하세요."
+  },
+  {
+   "id": "Common:AIFeaturesActivateDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The first letter of 'AI' is lost: 'I 에이전트'.",
+   "was": "<1>I 에이전트 및 도구가 활성화되지 않았습니다.</1> 활성화하여 자체 지식 기반을 갖춘 에이전트를 만들고, 팀과 공유하고, 여러 앱에서 작업을 실행하도록 하세요.",
+   "s": "<1>AI 에이전트 및 도구가 활성화되지 않았습니다.</1> 활성화하여 자체 지식 기반을 갖춘 에이전트를 만들고, 팀과 공유하고, 여러 앱에서 작업을 실행하도록 하세요."
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses '포털' where the interface calls it '워크스페이스'.",
+   "was": "포털 지갑 잔액이 부족합니다. 지불자에게 연락하여 충전해 주십시오",
+   "s": "워크스페이스 지갑 잔액이 부족합니다. 지불자에게 연락하여 충전해 주십시오"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button opens the agent settings, and the interface calls the entity '에이전트', not '프로젝트'.",
+   "was": "프로젝트 편집",
+   "s": "에이전트 편집"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Sends the user to '프로젝트 설정', which does not exist; the interface calls the entity '에이전트'.",
+   "was": "이 프로젝트의 모델을 더 이상 사용할 수 없습니다. 채팅을 계속하려면 프로젝트 설정에서 다른 모델을 선택하세요.",
+   "s": "이 에이전트의 모델을 더 이상 사용할 수 없습니다. 채팅을 계속하려면 에이전트 설정에서 다른 모델을 선택하세요."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Names a non-existent role '프로젝트 관리자'; the role is '에이전트 관리자'.",
+   "was": "이 프로젝트의 모델을 더 이상 사용할 수 없습니다. 프로젝트 관리자에게 다른 모델을 선택하도록 요청하세요.",
+   "s": "이 에이전트의 모델을 더 이상 사용할 수 없습니다. 에이전트 관리자에게 다른 모델을 선택하도록 요청하세요."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the old name 'AI 프로젝트' for what the interface calls '에이전트'.",
+   "was": "이 AI 프로젝트는 더 이상 사용할 수 없습니다",
+   "s": "이 에이전트는 더 이상 사용할 수 없습니다"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the old names '프로젝트', '지침 방' and '지식 방' instead of agent, skill sets and knowledge bases.",
+   "was": "멤버의 채팅을 위해 모델, 지침 방, 지식 방을 하나로 묶는 프로젝트입니다.",
+   "s": "멤버의 채팅을 위해 모델, 스킬 세트, 지식 기반을 하나로 묶는 에이전트입니다."
+  },
+  {
+   "id": "Common:AIServices",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The rest of the interface writes 'AI', only this label spells out '인공지능'.",
+   "was": "인공지능 서비스",
+   "s": "AI 서비스"
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject particle is missing after '서비스', and 'successfully' is dropped unlike in the sibling toasts.",
+   "was": "AI 도구 서비스 활성화되었습니다.",
+   "s": "AI 도구 서비스가 성공적으로 활성화되었습니다."
+  },
+  {
+   "id": "Common:AccessLevel",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Access' is '액세스' in this interface, and the label means the level, not '접근 권한'.",
+   "was": "접근 권한",
+   "s": "액세스 수준"
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'관리자' reads as a workspace administrator, while the text means the vendor's account manager; '연락주세요' also needs a space.",
+   "was": "개인 갱신 조건을 확인하려면 전담 관리자에게 문의하거나 <1>{{email}}</1>로 연락주세요",
+   "s": "개인 갱신 조건을 확인하려면 전담 매니저에게 문의하거나 <1>{{email}}</1>로 연락해 주세요"
+  },
+  {
+   "id": "Common:ActivateTariffDescrConnections",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The license is '엔터프라이즈' or 'Developer', both ending in a vowel, so the particle must be '를', as in the sibling string.",
+   "was": "{{organizationName}} {{productName}} {{license}}을 사용 중입니다.",
+   "s": "{{organizationName}} {{productName}} {{license}}를 사용 중입니다."
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The lifetime limit period is called '전체 기간' in the limit settings, not '평생'.",
+   "was": "평생 지출 한도입니다.",
+   "s": "전체 기간 지출 한도입니다."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The lifetime limit period is called '전체 기간' in the limit settings, not '평생'.",
+   "was": "사용자당 평생 한도: {{amount}}. 사용자별 지출은 <1>연락처</1>에서 확인할 수 있습니다.",
+   "s": "사용자당 전체 기간 한도: {{amount}}. 사용자별 지출은 <1>연락처</1>에서 확인할 수 있습니다."
+  },
+  {
+   "id": "Common:AdministratorDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "A room is '방', not '룸', and '가상 룸' is an outdated name that suggests another kind of room.",
+   "was": "워크스페이스 구성, 룸 생성 및 관리, 워크스페이스 및 가상 룸에서 사용자를 초대하고 관리하는 기능, 액세스 권한 관리 기능.",
+   "s": "워크스페이스 구성, 방 생성 및 관리, 워크스페이스 및 방에서 사용자를 초대하고 관리하는 기능, 액세스 권한 관리 기능."
+  },
+  {
+   "id": "Common:AdminsAddedAmount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A number directly before the noun without a counter is not natural Korean; the plan strings use '관리자 N명'.",
+   "was": "+{{admins}} 관리자",
+   "s": "관리자 +{{admins}}명"
+  },
+  {
+   "id": "Common:AgentRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object particle '을(를)' clashes with the passive '이름이 변경되었습니다'; the sibling strings use '…의 이름이 …(으)로'.",
+   "was": "에이전트 <1>«{{oldRoomTitle}}»</1>을(를) <2>«{{roomTitle}}»</2>로 이름이 변경되었습니다.",
+   "s": "<1>«{{oldRoomTitle}}»</1> 에이전트의 이름이 <2>«{{roomTitle}}»</2>(으)로 변경되었습니다"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is now called 'AI 채팅', the message still uses the old name 'AI 방'.",
+   "was": "AI가 꺼졌습니다. 슈퍼 관리자가 다시 켤 때까지 AI 방을 사용할 수 없습니다.",
+   "s": "AI가 꺼졌습니다. 슈퍼 관리자가 다시 켤 때까지 AI 채팅을 사용할 수 없습니다."
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'판결로 평가하도록 합니다' is a calque with a court word and a broken collocation.",
+   "was": "질문을 제출하고 여러 AI 전문가로부터 독립적인 답변을 받은 후, 중재자가 이를 하나의 논리적인 판결로 평가하도록 합니다.",
+   "s": "질문을 하고 여러 AI 전문가의 독립적인 답변을 받은 다음, 중재자가 이를 검토하여 근거 있는 하나의 결론을 내리도록 하세요."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The domain name is appended after the string, so '해당 도메인에 … 생성합니다' leaves it hanging; '도메인' also reads as a web domain.",
+   "was": "해당 도메인에 {{count}}명의 전문가 에이전트와 중재자 1명을 생성합니다",
+   "s": "전문가 에이전트 {{count}}명과 중재자 1명을 생성합니다. 분야:"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The domain name is appended after the string, so '해당 도메인에 … 생성합니다' leaves it hanging; '도메인' also reads as a web domain.",
+   "was": "해당 도메인에 {{count}}명의 전문가 에이전트와 중재자 1명을 생성합니다",
+   "s": "전문가 에이전트 {{count}}명과 중재자 1명을 생성합니다. 분야:"
+  },
+  {
+   "id": "Common:Archives",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The filter shows archive files (zip etc.), but '아카이브' is the name of the section with archived rooms.",
+   "was": "아카이브",
+   "s": "압축 파일"
+  },
+  {
+   "id": "Common:ArchivingData",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown while files are compressed for download, but '아카이브 중' says they are being moved to the Archive.",
+   "was": "데이터 아카이브 중",
+   "s": "데이터 압축 중"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is broken: 'if you have a question or explain what you need'; the verb 'ask' is lost.",
+   "was": "궁금한 점이 있거나 필요한 것을 설명해주세요.",
+   "s": "궁금한 점을 질문하거나 필요한 사항을 설명해 주세요"
+  },
+  {
+   "id": "Common:Assign",
+   "type": "style",
+   "sev": "major",
+   "d": "The button uses the dictionary form '지정하다'; buttons take the noun form.",
+   "was": "지정하다",
+   "s": "지정"
+  },
+  {
+   "id": "Common:AssignToRecipient",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is '수신자' in the sibling strings, not '수신인'.",
+   "was": "수신인에게 할당",
+   "s": "수신자에게 할당"
+  },
+  {
+   "id": "Common:AutoSavePeriod",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The setting defines how often backups are saved, while '기간' means a duration.",
+   "was": "자동 저장 기간",
+   "s": "자동 저장 주기"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plan is '요금제', not '플랜', and the portal is called '워크스페이스' in the interface.",
+   "was": "결제 대기 중입니다. 지갑에 자금이 입금되면 포털이 차단되지 않도록 {{date}} 전에 플랜 요금을 결제하세요.",
+   "s": "결제 대기 중입니다. 지갑에 자금이 입금되면 워크스페이스가 차단되지 않도록 {{date}} 전에 요금제를 결제하세요."
+  }
+ ]
+}

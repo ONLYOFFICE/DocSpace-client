@@ -1,0 +1,928 @@
+{
+ "lang": "lv",
+ "unit": "u03",
+ "at": "2026-12-24T15:55:30.078Z",
+ "hashes": "e0993851218436f920325d7f5d339c8e7858450279f22361652487a9c9fed878f3b866ea8afa4f5cc89dd63cf5cc3d97ac264d123f82464fea8d60ac5bfac584f77863d6f80363431bc0388b2808ae841abe312c33b97e969c0c4107b5c3c2b32981154fa4546006ab06ceb6847dc450559d1315b767ea6c15e10b555281e95fb9a40ebe23059bd2880f4146229610ce875905655f8e438b0cf996db99ac328a93a3f22fa11db88b00efb4155d26655094038c8ffed87dc17e21b29492feff4f56cde7afa1d3b53ec023709588a1fa848561579221761c9f2ddf2467c806e7f572b94e987f674cc2d5341f190a577a8f0c2f88b12c5596a13083c18ca0b3337a8d5e7915fbb6bdc399e102665ea8033bb7d0f2eefea5012b190f5fef94f78390d4ae9dc30d85c7d28ba89ed08d7aebbdf2525ad81602e53ac80f3c2a059c5f8b70e90db6d4f547a72a2ca0b85b8e9d458946fc855c64d5ed2906433c67f742a5f277725dacb576221db15f513c58710153bd3f92b04ee832b7d236d16a7db41d3f5e0f3b9c903e00f32354325ee257b38c9135a9c502b09c11a70db3c4e312fc7e0086ec28b794f6d868d9023f87ad44ed09e087eaf5b947b8f8bbc0123366808a007cb07e79dac8fcbf52a202bf965a794d07f2cc73f2ef0d2ef833cef12b928f7add5688ebacc87a7e2b92984b7dad7060d9bce8cab98d4da119d0d3792267304dc6d0880454e33c54a00dfb83f63b7cd6d6440ba89aa189d838d625be25fe9b2f4bafc8c8a6044caa2cd3f0bf732a697dbfeb2c565596adedbc7308e0cb22fd2bc440354449025260b58c47eae12887b3214057999570c96f6b801a3c5dec5ff7c11f9fee2292dea2c5c1f63d6109406146ae4dfd7073ed5ff68ddc6a1cea5c0032de09f142bc4d99f9b9a61dd644cc5af46168de73e019348b7822384d05d01a74379ad0f5dafb33de114cea03d02c6d7d9c980f62059f68d495f3d7d53b17ef680190ed9743b4b9e99d49ac2aca0ac11ce95de1ce53587bd5a11e668bcdadee4ccbdc413e482c1724ff5628f946a64938e8ed7839ab7027065d33b8dc6a7d2690b4fa51a4d241867f2d39f57da2c155bd3c36321c56a7496dcc199b441ad17e6813d8f53825aa837b06a244fa2427a2bf64d8de8c242856968d0504df0491abcb996841836ee516c305c06757e8cfc563eac17d610cd826dd5bccfb22a03b9f7e8314ed741e1fa17782f0e523709d7ae1596ae93ace83d4543a3293e6180ccf1ba1cb0510fe245c34eca6f2603f83807e4de900905fb1a12ce53cd654d3021b414e1cce2566d9006d47569e05562f234ae41658f2d17b3959ea052c95c747ab7df21791a68ce17812c6b224361a2b602159c38014c4326583ebe213740f17ca6bc224f81f47790251ada3634db6a6b5dd92120e12f5261f3dc2ff0fb1ba598b1d0b8a8c7846be60d7ed1a6bca85e99a57c49ea4942ff4da3644a478051af2bcb320209db7f09805c021129a3b315886ae86d5c2e8fcc3337fa6e34f0289203d7fa502d0cdc31974b45962d8fedfffe2319db892d6feee3e4ad503187b97accadf821779e986898cb763ab1a0c064c844dbf458bec65aea6d8152c21f43f6e4ffe6fe887236ee7a66bfd93bee6298ec766c4c663dc82bfa977ffe95c7be60e57269b2e238971f4343dafc98cbcdcc7472ff8dba6e559e1aedd679218411be1d86bb9b5dd054a2fc3e26fdd40daf9c55bf7c496c042da3d8e13a2430fbfe94e439441cf535fbdbe60949fcbd66f5fcef706f856af407ba8c4e67de2b9d76fc6f2cc2085390ca6d12fb7f4c5be3744a89dcfcfbb7c79ff73c7a883366da55c1bf553f303167a4fd481a048c53a9a70ba6c7e83e10736a9afcfe8b79e868b60748e6518a2afdcc4963a1d6ae20ba03530f81df52dcafe2204673f13672f41b679ae532d7bbea442d79c6318650d64b464118fcc296d6cc175e1fa2ba2e1dca078e6f9c5b56cce8944593e74d8d40b9ff53fd99023623ff6b76845bbe7d73f9bcf13511655775209d186759890f47282a9e61695efffd43193682d7b695fd59a217880f77d3b2f86c3e0086f2617e403fb4bdae43a7d754c6ca1b2029b8ecba910078537fbb6808538eb2617c8efb8fff1cc10d52ccea3b542097e3b3b7c5d9b6434fd2109d68437ba2de1a88aabf83b26b095c7392ded89feb7d1fc3ec0a3a271d857f5bd37ef1d8c194cdec1ad9cb71425be5d03be371058219ee391272a6392c9c0a73ccff4cb7d8adae458d1712720f52480a910fbeea144b13feb6464919dd3ddf2f39dbfc1171c7f478cdfcfb3ef4bf461206d6130e5db624d76c59a130704bcf021af5d88a17db7ca408e5853e3c67966925acc5acd70d510cbd40e521e9f5c64b1eaea4f84607edf56676c9c70c58905c5dfaccd12c316fdec09f9b8b4100db3e045c235e80e3208c4f826203c9d4070ce801571ab6bfad9f28edf64a3ac99f5d0c2c536effcd67321d04b89a433a565ae570c11b7a141a99101593afcfc303ad96c6a5db5b51f9738d817745b0d97e2604ac6e09ee356429b76f4f485d8f8a7a1c20b41c1c12225ffd704a1f2f8472dbad69737762adfc34b31735e9403ddbf478bf3132bd41f84b1e988ed9b8dbe2e00883d85b5521fa11aa2ca20ee002cdbb881b43b91e01c4b3ad16c12a98173633aaaf3f5a177e567e05968ae39c89e6dd33e0ca0b2961c85daa5",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomManuallyInfoMembers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Pievienot' needs the dative ('telpai'); the locative says the members are already in the room.",
+   "was": "Pievienojiet esošos dalībniekus telpā.",
+   "s": "Pievienojiet esošos dalībniekus telpai."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pašapstiprināšana' means self-confirmation and does not say that people join the agent through the link; 'kā viesis' also does not agree.",
+   "was": "Izveidot universālu saiti pašapstiprināšanai aģentā kā viesis.",
+   "s": "Izveidojiet universālu saiti, ar kuru cilvēki var pievienoties aģentam kā viesi."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Paši varētu autorizēties aģentā' is a calque that does not say that members join the agent through the link.",
+   "was": "Izveidojiet universālu saiti dalībniekiem, lai paši varētu autorizēties aģentā.",
+   "s": "Izveidojiet universālu saiti, ar kuru dalībnieki var pievienoties aģentam."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pašapstiprināšana' means self-confirmation and does not say that people join the space through the link.",
+   "was": "Izveidot universālu saiti pašapstiprināšanai telpā kā viesim.",
+   "s": "Izveidojiet universālu saiti, ar kuru cilvēki var pievienoties telpai kā viesi."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pašapstiprināšana' means self-confirmation and does not say that people join the room through the link.",
+   "was": "Izveidot universālu saiti pašapstiprināšanai telpā kā viesim.",
+   "s": "Izveidojiet universālu saiti, ar kuru cilvēki var pievienoties telpai kā viesi."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pašapstiprināšana' means self-confirmation instead of joining the room, and 'Izveido' is the informal form.",
+   "was": "Izveido universālu saiti dalībniekiem pašapstiprināšanai telpā.",
+   "s": "Izveidojiet universālu saiti, ar kuru dalībnieki var pievienoties telpai."
+  },
+  {
+   "id": "Common:IpAlreadyAdded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Adrese' is feminine, so the pronoun must be 'Šī'.",
+   "was": "Šis IP adrese jau ir pievienota",
+   "s": "Šī IP adrese jau ir pievienota"
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label starts with a lowercase letter, unlike its sibling 'Pirmo reizi redzēta'.",
+   "was": "pēdējo reizi redzēta: {{date}}",
+   "s": "Pēdējo reizi redzēta: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedVerifyOutOfBand",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Pirms' cannot govern an infinitive ('pirms tam uzticēties'); a finite verb is needed.",
+   "was": "Ja rodas šaubas, verificējiet jauno nospiedumu ar lietotāju caur citu uzticamu kanālu (klātienē, pa tālruni, parakstītā e-pastā), pirms tam uzticēties.",
+   "s": "Ja rodas šaubas, pirms uzticaties jaunajam nospiedumam, pārbaudiet to kopā ar lietotāju, izmantojot citu uzticamu kanālu (klātienē, pa tālruni, ar parakstītu e-pastu)."
+  },
+  {
+   "id": "Common:KeyChangedWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'share' is 'kopīgot', not 'koplietot'.",
+   "was": "Nekoplietojiet šifrētos failus ar šo lietotāju, kamēr neesat verificējis izmaiņas caur citu kanālu.",
+   "s": "Nekopīgojiet šifrētos failus ar šo lietotāju, kamēr neesat verificējis izmaiņas, izmantojot citu kanālu."
+  },
+  {
+   "id": "Common:KeyChangedWhyIntro",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Likumīga' means lawful; here the key change is justified, not legal.",
+   "was": "Atslēgas maiņa var būt likumīga vai tā var būt uzbrukums. Biežākie iemesli:",
+   "s": "Atslēgas maiņa var būt pamatota, bet tā var būt arī uzbrukums. Biežākie iemesli:"
+  },
+  {
+   "id": "Common:KnowledgeEnabledSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The counterpart of 'atspējota' is 'iespējota', the settled word for 'enabled'.",
+   "was": "Zināšanu bāze veiksmīgi aktivizēta",
+   "s": "Zināšanu bāze veiksmīgi iespējota"
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Balstītu meklēšanu jūsu datiem' has wrong government: it must be 'uz jautājumiem balstītu meklēšanu jūsu datos'; the first verb must also be an imperative like the rest of the text.",
+   "was": "Iespējot zināšanu bāzi MI aģentiem. Sistēma indeksēs jūsu dokumentus, izmantojot {{modelName}} modeli, lai atbalstītu jautājumiem balstītu meklēšanu jūsu datiem. Šī funkcija ir paredzēta, lai atrastu atbilstošu informāciju, bet neizveido kopsavilkumus un neveic globālu analīzi.",
+   "s": "Iespējojiet zināšanu bāzi MI aģentiem. Sistēma indeksēs jūsu dokumentus, izmantojot {{modelName}} modeli, lai atbalstītu uz jautājumiem balstītu meklēšanu jūsu datos. Šī funkcija ir paredzēta, lai atrastu atbilstošu informāciju, bet neveido kopsavilkumus un neveic globālu analīzi."
+  },
+  {
+   "id": "Common:LatePayment",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Plural 'delays of payments' instead of the status of one overdue payment.",
+   "was": "Maksājumu kavējumi",
+   "s": "Nokavēts maksājums"
+  },
+  {
+   "id": "Common:LeaveAgentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Pārskaitīt' is used for money, not ownership, 'jūs atstājiet' is a wrong verb form, and 'Kā ... īpašnieks, jums' does not agree.",
+   "was": "Kā pašreizējais īpašnieks, jums ir jāpārskaita īpašuma tiesības uz citu lietotāju, pirms jūs atstājiet šo aģentu.",
+   "s": "Jums kā pašreizējam īpašniekam pirms šī aģenta pamešanas ir jānodod īpašumtiesības citam lietotājam."
+  },
+  {
+   "id": "Common:LeaveTheAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling menu items (room, space, knowledge base, skill set) use 'Pamest'.",
+   "was": "Atstāt aģentu",
+   "s": "Pamest aģentu"
+  },
+  {
+   "id": "Common:LeftAndAppointNewOwner",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Telpi' is not a word form; the accusative is 'telpu'.",
+   "was": "Jūs atstājāt telpi un iecēlāt jaunu īpašnieku",
+   "s": "Jūs pametāt telpu un iecēlāt jaunu īpašnieku"
+  },
+  {
+   "id": "Common:LibraryStep3Title",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Kolektēt' is a calque nobody uses for collecting responses.",
+   "was": "Kolektēt un analizēt",
+   "s": "Apkopot un analizēt"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Low opening quotes are closed with straight ones, and the button name omits 'this' (the button is 'Use this template').",
+   "was": "Noklikšķiniet uz „Izmantot veidni\", lai pievienotu kopiju sadaļai „Manas veidlapas\". No turienes varat rediģēt veidlapas laukus, iestatīt aizpildīšanas plūsmu un kopīgot to ar saņēmējiem. Pēc aizpildīšanas rezultāti tiek apkopoti automātiski.",
+   "s": "Noklikšķiniet uz „Izmantot šo veidni”, lai pievienotu kopiju sadaļai „Manas veidlapas”. No turienes varat rediģēt veidlapas laukus, iestatīt aizpildīšanas plūsmu un kopīgot to ar saņēmējiem. Pēc aizpildīšanas rezultāti tiek apkopoti automātiski."
+  },
+  {
+   "id": "Common:LicenseExpired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Ir beidzusi' is transitive (has finished something); an expired license needs the reflexive form.",
+   "was": "Licence ir beidzusi",
+   "s": "Licences derīguma termiņš ir beidzies"
+  },
+  {
+   "id": "Common:LicenseExpiresOn",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Licence beigs' is transitive (the license will finish something) instead of 'will expire'.",
+   "was": "Licence beigs {{date}}",
+   "s": "Licences derīguma termiņš beigsies {{date}}"
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Atlaides periods' means a discount period; the grace period is 'pagarinājuma periods'.",
+   "was": "Atlaides periods ir aktīvs <1>no {{fromDate}} līdz {{byDate}}</1> (atlikušās dienas: <2>{{delayDaysCount}}</2>). Šajā laikā administratori nevar izveidot jaunas telpas vai pievienot jaunus lietotājus. Kad atlaides periods beidzas, darbvieta kļūst nepieejama, līdz tiek aktivizēta jauna licence.",
+   "s": "Pagarinājuma periods ir aktīvs <1>no {{fromDate}} līdz {{byDate}}</1> (atlikušās dienas: <2>{{delayDaysCount}}</2>). Šajā laikā administratori nevar izveidot jaunas telpas vai pievienot jaunus lietotājus. Kad pagarinājuma periods beigsies, darbvieta kļūs nepieejama, līdz tiks aktivizēta jauna licence."
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Expirējusi' and 'Grācias periods' are not Latvian, and 'sāka' is transitive instead of 'sākās'.",
+   "was": "Licence ir expirējusi. Grācias periods sāka <1>{{date}}</1>",
+   "s": "Licences derīguma termiņš ir beidzies. Pagarinājuma periods sākās <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkBlockedByAdminWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Bloķēta no administratora' is a calque; Latvian needs an active construction.",
+   "was": "Šī saite ir bloķēta no administratora un nedarbosies ārējiem lietotājiem",
+   "s": "Administrators ir bloķējis šo saiti, un tā nedarbosies ārējiem lietotājiem"
+  },
+  {
+   "id": "Common:LinkCopiedToClipboard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A completed copy is 'nokopēta', as in the identical message LinkCopySuccess.",
+   "was": "Saite ir kopēta starpliktuvē",
+   "s": "Saite ir nokopēta starpliktuvē"
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the nominative 'neierobežots', so the text reads 'derīga neierobežots ilgu laiku'.",
+   "was": "Šī saite ir derīga <1>{{date}}</1> ilgu laiku",
+   "s": "Šīs saites derīguma laiks: <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkLifetimeExpired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Cauri' does not take the accusative; 'cauri šo saiti' is ungrammatical.",
+   "was": "Piekļuve cauri šo saiti vairs nav pieejama, jo tās darbības laiks ir beidzies.",
+   "s": "Piekļuve, izmantojot šo saiti, vairs nav pieejama, jo tās darbības laiks ir beidzies."
+  },
+  {
+   "id": "Common:LinkSettingsExpiredToastDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lai atbildētu jaunu lietotāju reģistrācijai' means 'to answer the registration' and is ungrammatical; the source says to enable registration.",
+   "was": "Paplašiniet derīguma periodu iestatījumos vai izveidojiet jaunu saiti, lai atbildētu jaunu lietotāju reģistrācijai.",
+   "s": "Pagariniet derīguma termiņu iestatījumos vai izveidojiet jaunu saiti, lai atļautu jaunu lietotāju reģistrāciju."
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToastDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pamaņojiet' is not a word and 'ielādētu' means 'to load' instead of 'to enable'.",
+   "was": "Pamaņojiet ierobežojumu iestatījumos vai izveidojiet jaunu saiti, lai ielādētu jaunu lietotāju reģistrācijas.",
+   "s": "Pielāgojiet ierobežojumu iestatījumos vai izveidojiet jaunu saiti, lai atļautu jaunu lietotāju reģistrāciju."
+  },
+  {
+   "id": "Common:LinkSuccessfullyCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A completed copy is 'nokopēta', as in the sibling messages.",
+   "was": "Saite ir veiksmīgi kopēta starpliktuvē",
+   "s": "Saite ir veiksmīgi nokopēta starpliktuvē"
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the contacts of a list' instead of 'list of contacts'.",
+   "was": "Saraksta kontaktpersonas",
+   "s": "Kontaktpersonu saraksts"
+  },
+  {
+   "id": "Common:Load",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button has the present tense 'is loading' instead of the command 'Load'.",
+   "was": "Ielādē",
+   "s": "Ielādēt"
+  },
+  {
+   "id": "Common:LockedBy",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Bloķēts lietotāja X' is not a valid passive with an agent in Latvian.",
+   "was": "Šis fails ir bloķēts lietotāja {{userName}}",
+   "s": "Šo failu ir bloķējis lietotājs {{userName}}"
+  },
+  {
+   "id": "Common:LogoForViewer",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Priekš' is a colloquial calque in this use.",
+   "was": "Logotips priekš {{diagramViewer}}",
+   "s": "{{diagramViewer}} logotips"
+  },
+  {
+   "id": "Common:ManyEmails",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Parsēts' is jargon and stands in an unnatural position after the noun.",
+   "was": "Pārāk daudz e-pasta adrešu parsēts",
+   "s": "Atpazīts pārāk daudz e-pasta adrešu"
+  },
+  {
+   "id": "Common:MarkAsFavorite",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Favorites are 'izlase' everywhere else, including the toast and the opposite menu item 'Noņemt no izlases'.",
+   "was": "Atzīmēt kā iecienītāko",
+   "s": "Pievienot izlasei"
+  },
+  {
+   "id": "Common:MaxNumber",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Maksimais' is a typo, and 'skaitlis' is a number as a figure, not a count.",
+   "was": "Maksimais skaitlis <1>(līdz {{usersCount}} lietotājiem)</1>",
+   "s": "Maks. skaits <1>(līdz {{usersCount}} lietotājiem)</1>"
+  },
+  {
+   "id": "Common:MaximumNumberOfExternalLinksCreated",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as a label 'the maximum number of created links' instead of saying that the maximum has been reached.",
+   "was": "Maksimālais izveidoto ārējo saišu skaits",
+   "s": "Izveidots maksimālais ārējo saišu skaits"
+  },
+  {
+   "id": "Common:Media",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Mediji' means mass media; audio and video files are 'multivide', as in 'Multivides skatītājs'.",
+   "was": "Mediji",
+   "s": "Multivide"
+  },
+  {
+   "id": "Common:MigrateBannerSubtitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Kad apstiprināt' leaves the verb in the infinitive.",
+   "was": "Lūk, kas notiek, kad apstiprināt",
+   "s": "Lūk, kas notiks, kad apstiprināsiet"
+  },
+  {
+   "id": "Common:MinCurrency",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Vis mazāk par' is broken and reads as 'less than'; the message states the minimum.",
+   "was": "vis mazāk par {{currency}}",
+   "s": "min. {{currency}}"
+  },
+  {
+   "id": "Common:MobileStartFillingPdfNotAvailableInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'a supported way of acting is not available' and tells the user to switch to 'workspace mode' instead of desktop mode.",
+   "was": "Atbalstīts rīcības veids nav pieejams. Lūdzu, pārslēdzieties uz darbvietas režīmu, lai aizpildītu PDF veidlapas.",
+   "s": "Neatbalstīta darbība. Lai aizpildītu PDF veidlapas, lūdzu, pārslēdzieties uz darbvirsmas režīmu."
+  },
+  {
+   "id": "Common:NewMonthlyPrice",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Masculine 'Jauns' and the locative 'cenā' do not agree with the feminine noun 'cena'.",
+   "was": "Jauns mēneša cenā",
+   "s": "Jaunā mēneša cena"
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Jūras' means 'of the sea' instead of 'Jūsu', and 'no datu' means 'from data'.",
+   "was": "Jūras nākamais mēneša rēķins būs {{currency}} no datu {{date}}",
+   "s": "Jūsu nākamais mēneša rēķins būs {{currency}}, sākot no {{date}}"
+  },
+  {
+   "id": "Common:NoAIAgentsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Izveido' is the informal form, while the interface addresses the user formally.",
+   "was": "Izskatās, ka nav aģentu, kas gatavi turpināt šo sarunu. Izveido jaunu aģentu, lai turpinātu sarunu tieši tur, kur tā beidzās.",
+   "s": "Izskatās, ka nav aģentu, kas gatavi turpināt šo sarunu. Izveidojiet jaunu aģentu, lai turpinātu sarunu tieši tur, kur tā beidzās."
+  },
+  {
+   "id": "Common:NoMCPServersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Savienotu serverus šim MI aģentam' has wrong government; the sibling heading uses 'pievienoti'.",
+   "was": "Dodieties uz Iestatījumi >> MI iestatījumi >> {{mcpServers}}, lai savienotu serverus šim MI aģentam.",
+   "s": "Dodieties uz Iestatījumi >> MI iestatījumi >> {{mcpServers}}, lai pievienotu serverus šim MI aģentam."
+  },
+  {
+   "id": "Common:NoModelsFound",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Genitive plural 'Modeļu' does not agree with 'nav atrasts'.",
+   "was": "Modeļu nav atrasts",
+   "s": "Nav atrasts neviens modelis"
+  },
+  {
+   "id": "Common:NoTransactionsFilter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Šim filtru' has the wrong case, 'atbilstošu ... kas atbilst' is a tautology, and the filter is 'noņemts', not 'izņemts'.",
+   "was": "Nav atbilstošu darījumu, kas atbilst šim filtru. Izmēģiniet citu vai izņemiet filtru, lai apskatītu visus darījumus.",
+   "s": "Šim filtram neatbilst neviens darījums. Izmēģiniet citu vai noņemiet filtru, lai skatītu visus darījumus."
+  },
+  {
+   "id": "Common:NotFoundGroups",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Nevienas grupas' is genitive and does not agree with 'nav atrasta'.",
+   "was": "Nav atrasta nevienas grupas",
+   "s": "Nav atrasta neviena grupa"
+  },
+  {
+   "id": "Common:NotFoundGuestsDescriptionAgent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Uzaicināsiet viņus aģentam' has wrong government of 'uzaicināt'.",
+   "was": "Jauni viesi tiks pievienoti šeit, kad jūs uzaicināsiet viņus aģentam.",
+   "s": "Jauni viesi tiks pievienoti šeit, kad uzaicināsiet viņus pievienoties aģentam."
+  },
+  {
+   "id": "Common:NotFoundGuestsFilter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Atrasti nevienu viesi' mixes number and case.",
+   "was": "Nav atrasti nevienu viesi",
+   "s": "Nav atrasts neviens viesis"
+  },
+  {
+   "id": "Common:NotFoundLanguage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing after the last full sentence.",
+   "was": "Vai nevarat atrast savu valodu? Sazinieties ar mums, rakstot e-pastu uz <1>{{supportEmail}}</1>, lai piedalītos tulkošanas programmā un saņemtu atlīdzību",
+   "s": "Vai nevarat atrast savu valodu? Sazinieties ar mums, rakstot e-pastu uz <1>{{supportEmail}}</1>, lai piedalītos tulkošanas programmā un saņemtu atlīdzību."
+  },
+  {
+   "id": "Common:OAuthProfilesWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other permission descriptions use the infinitive; this one commands the user.",
+   "was": "Skatiet un pārvaldiet pamatinformāciju par savu profilu",
+   "s": "Skatīt un pārvaldīt pamatinformāciju par savu profilu"
+  },
+  {
+   "id": "Common:OpenFileMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The relative clause lost its connector: 'Dokumentu fails jūs atverat tiks konvertēts'.",
+   "was": "Dokumentu fails jūs atverat tiks konvertēts Office Open XML formātā ātrākai apskatei un rediģēšanai.",
+   "s": "Dokumenta fails, ko atverat, tiks konvertēts Office Open XML formātā ātrākai apskatei un rediģēšanai."
+  },
+  {
+   "id": "Common:OrderSummary",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Pasnieguma' is not the word for an order; it must be 'Pasūtījuma'.",
+   "was": "Pasnieguma kopsavilkums",
+   "s": "Pasūtījuma kopsavilkums"
+  },
+  {
+   "id": "Common:Overview",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Apraksts' means 'Description'; an overview page is 'Pārskats', as in 'Norēķinu pārskats'.",
+   "was": "Apraksts",
+   "s": "Pārskats"
+  },
+  {
+   "id": "Common:OverwriteDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Aizstāses ar esošo' is not a valid verb form and reverses the meaning: the new file would be replaced by the existing one.",
+   "was": "Jaunais fails aizstāses ar esošo kā jauna versija.",
+   "s": "Jaunais fails aizstās esošo kā jauna versija."
+  },
+  {
+   "id": "Common:PageOfTotalPage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An ordinal number needs a period in Latvian ('5. lapa').",
+   "was": "{{page}} lapa no {{totalPage}}",
+   "s": "{{page}}. lapa no {{totalPage}}"
+  },
+  {
+   "id": "Common:Paid",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The badge marks paid features and paid users as opposed to 'Bezmaksas'; 'Samaksāts' says that a payment was made.",
+   "was": "Samaksāts",
+   "s": "Maksas"
+  },
+  {
+   "id": "Common:PartialPaymentDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Apjoms' is a volume, while the charge is a sum ('summa'); 'Jūsu' is capitalized mid-sentence.",
+   "was": "Turpmāk pilnais apjoms tiks norakstīts reizi par norēķinu ciklu Jūsu regulārajā norēķinu datumā.",
+   "s": "Turpmāk pilna summa tiks iekasēta reizi norēķinu ciklā jūsu regulārajā norēķinu datumā."
+  },
+  {
+   "id": "Common:PassphraseTooShort",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The passphrase is 'ieejas frāze' everywhere else.",
+   "was": "Paroles frāzei jābūt vismaz {{length}} rakstzīmes garai",
+   "s": "Ieejas frāzei jābūt vismaz {{length}} rakstzīmes garai"
+  },
+  {
+   "id": "Common:PasswordProtectedFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Masculine 'aizsargāts' does not agree with 'Mape', and 'ar parolēm' is plural for one password.",
+   "was": "Mape <1>{{folderName}}</1> ir ar parolēm aizsargāts. Lūdzu, ievadiet paroli.",
+   "s": "Mape <1>{{folderName}}</1> ir aizsargāta ar paroli. Lūdzu, ievadiet paroli."
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Aiz paroles aizsargātā' (protected behind a password) is not Latvian; it must be 'ar paroli aizsargātā'.",
+   "was": "Fails <1>{{fileName}}</1> atrodas aiz paroles aizsargātā mapē. Lūdzu, ievadiet mapes paroli.",
+   "s": "Fails <1>{{fileName}}</1> atrodas ar paroli aizsargātā mapē. Lūdzu, ievadiet mapes paroli."
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Aiz paroles aizsargātā' is not Latvian, and 'paroles' asks for several passwords instead of one.",
+   "was": "Fails <1>{{fileName}}</1> atrodas aiz paroles aizsargātā telpā. Lūdzu, ievadiet paroles telpai.",
+   "s": "Fails <1>{{fileName}}</1> atrodas ar paroli aizsargātā telpā. Lūdzu, ievadiet telpas paroli."
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Aiz paroles aizsargātā' is not Latvian, and 'paroles' asks for several passwords instead of one.",
+   "was": "Mape <1>{{folderName}}</1> atrodas aiz paroles aizsargātā telpā. Lūdzu, ievadiet paroles telpai.",
+   "s": "Mape <1>{{folderName}}</1> atrodas ar paroli aizsargātā telpā. Lūdzu, ievadiet telpas paroli."
+  },
+  {
+   "id": "Common:PaymentMethodDesc",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Papildinājumi' are add-ons in this interface; wallet top-ups are 'papildināšana'.",
+   "was": "Apmaksā plānu un maka papildinājumus.",
+   "s": "Tiek izmantots plāna un maka papildināšanas apmaksai."
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'X no krātuves' means 'X out of the storage', so the plan limit is stated wrongly and the sentence is a calque.",
+   "was": "Jaunā tarifa ierobežojums ir <1>{{storageValue}}</1> no krātuves, un pašreizējā izmantotā krātuve ir <1>{{currentStorageValue}}</1>.",
+   "s": "Jaunā plāna krātuves ierobežojums ir <1>{{storageValue}}</1>, un pašlaik jūs izmantojat <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Administratoru (-iem) lietotāju (-iem)' is an unreadable pile of case endings, and 'pazemināt darba grupu' is a calque.",
+   "was": "Jūs vēlaties pazemināt darba grupu līdz <1>{{usersCount}}</1> administratoru (-iem) lietotāju (-iem), un pašreizējais šādu lietotāju skaits darbvietā ir <1>{{currentUsersCount}}</1>.",
+   "s": "Jūs vēlaties samazināt administratoru skaitu līdz <1>{{usersCount}}</1>, bet pašreizējais administratoru skaits darbvietā ir <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:PlusMore",
+   "type": "style",
+   "sev": "minor",
+   "d": "'+5 vairāk' is a calque; Latvian says 'vēl 5', as in 'un vēl {{count}}'.",
+   "was": "+{{count}} vairāk",
+   "s": "Vēl {{count}}"
+  },
+  {
+   "id": "Common:Preparing",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The converb 'Gatavojot' (while preparing) cannot stand alone as a status.",
+   "was": "Gatavojot",
+   "s": "Sagatavošana"
+  },
+  {
+   "id": "Common:PreparingForAI",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The converb 'Gatavojoties MI' (while getting oneself ready) cannot stand alone as a title.",
+   "was": "Gatavojoties MI",
+   "s": "Sagatavošana darbam ar MI"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Jūsu darbvietas' is plural or genitive and does not agree with 'nodrošina'; there is one workspace.",
+   "was": "Šifrēšana pilnībā darbojas jūsu pārlūkprogrammā, tāpēc failus var lasīt tikai jūsu uzaicinātie cilvēki. Jūs paļaujaties uz kodu, ko nodrošina jūsu darbvietas — bloķējiet savu sesiju, kad to neizmantojat.",
+   "s": "Šifrēšana pilnībā darbojas jūsu pārlūkprogrammā, tāpēc failus var lasīt tikai jūsu uzaicinātie cilvēki. Jūs paļaujaties uz kodu, ko nodrošina jūsu darbvieta — bloķējiet savu sesiju, kad to neizmantojat."
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "End-to-end encryption is 'pilnā (end-to-end) šifrēšana' in the other strings; 'pilnīga' only says 'complete'.",
+   "was": "Pilnīga šifrēšana klienta pusē",
+   "s": "Pilnā (end-to-end) šifrēšana klienta pusē"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyBenefitHPKE",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'share' is 'kopīgot', not 'koplietot'.",
+   "was": "Sadarbojieties, nekoplietojot savu ieejas frāzi.",
+   "s": "Sadarbojieties, nekopīgojot savu ieejas frāzi."
+  },
+  {
+   "id": "Common:PrivateRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'No gala līdz galam' is a literal calque; the other strings say 'pilnā (end-to-end) šifrēšana'.",
+   "was": "Faili šajā telpā ir šifrēti no gala līdz galam",
+   "s": "Failiem šajā telpā ir pilnā (end-to-end) šifrēšana"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyUploadDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Masculine 'sava personīgā' does not agree with the feminine 'ierīces'.",
+   "was": "Augšupielādējiet jebkura veida failus no sava personīgā ierīces",
+   "s": "Augšupielādējiet jebkura veida failus no savas personīgās ierīces"
+  },
+  {
+   "id": "Common:PrivateRoomsSectionNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Pilnīgi šifrēti' only says 'completely encrypted'; the other strings say 'pilnā (end-to-end) šifrēšana'.",
+   "was": "Faili šeit ir pilnīgi šifrēti: tos var lasīt tikai telpas dalībnieki.",
+   "s": "Failiem šeit ir pilnā (end-to-end) šifrēšana: tos var lasīt tikai telpas dalībnieki."
+  },
+  {
+   "id": "Common:ProvideBrandedExperience",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The converb 'Sniedzot' does not form a sentence, 'markētas pieredzi' does not agree, and 'galu lietotājiem' is not the word for end users.",
+   "was": "Sniedzot markētas pieredzi saviem galu lietotājiem",
+   "s": "Nodrošiniet saviem galalietotājiem pieredzi ar jūsu zīmolu"
+  },
+  {
+   "id": "Common:Provider",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Pārskatītājs' means 'Reviewer' and is the name of a user role; the field selects a service provider.",
+   "was": "Pārskatītājs",
+   "s": "Pakalpojumu sniedzējs"
+  },
+  {
+   "id": "Common:PublicRoomCreationDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for sharing is 'kopīgošana', not 'koplietošana'.",
+   "was": "Publiskās telpas nevar izveidot, jo ārējā koplietošana ir atspējota.",
+   "s": "Publiskās telpas nevar izveidot, jo ārējā kopīgošana ir atspējota."
+  },
+  {
+   "id": "Common:PublicRoomLabel",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label describes a room (feminine 'telpa'), like 'Šifrēta' and 'Publiskā telpa'.",
+   "was": "Publisks",
+   "s": "Publiska"
+  },
+  {
+   "id": "Common:Quantity",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Kvantitāte' is an abstract philosophical term; a table column with a number of items is 'Daudzums'.",
+   "was": "Kvantitāte",
+   "s": "Daudzums"
+  },
+  {
+   "id": "Common:RecipientBasedFilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The form recipient is 'saņēmējs' in the other strings, not 'adresāts'.",
+   "was": "Aizpildīšana, balstoties uz adresāta lomu",
+   "s": "Aizpildīšana, balstoties uz saņēmēja lomu"
+  },
+  {
+   "id": "Common:RecipientBasedFillingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The form recipient is 'saņēmējs' in the other strings, not 'adresāts'.",
+   "was": "Aizpildiet oriģinālo veidlapu kopā ar citiem adresātiem virtuālajā datu telpā (VDR).",
+   "s": "Aizpildiet oriģinālo veidlapu kopā ar citiem saņēmējiem virtuālajā datu telpā (VDR)."
+  },
+  {
+   "id": "Common:RecommendedTopUpAmount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Papildinājums' is an add-on in this interface and 'apjoms' is a volume; this is the sum of a wallet top-up.",
+   "was": "Ieteiktais papildinājuma apjoms: {{amount}}",
+   "s": "Ieteicamā papildināšanas summa: {{amount}}"
+  },
+  {
+   "id": "Common:RegularUpdates",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Apjauninājumi' is not a word; updates are 'atjauninājumi'.",
+   "was": "Regulāri apjauninājumi",
+   "s": "Regulāri atjauninājumi"
+  },
+  {
+   "id": "Common:RemainingBalanceAfterPurchase",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Paliktais' is not a valid participle, and 'pirkumiem' is plural for one purchase.",
+   "was": "Paliktais saldo pēc pirkumiem: {{currency}}",
+   "s": "Atlikums pēc pirkuma: {{currency}}"
+  },
+  {
+   "id": "Common:RemainingPeriod",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Paliktā' is not a valid participle and does not agree with the masculine 'periods'.",
+   "was": "Paliktā periods",
+   "s": "Atlikušais periods"
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Aplauztā atslēga' means a broken-off key instead of a wrapped one, and 'viņu/viņi' is plural for one user.",
+   "was": "Noņemt šo lietotāju no šifrētās telpas? Viņu aplauztā atslēga tiks noņemta no katra esoša faila, tāpēc viņi vairs nevarēs lejupielādēt jaunas kopijas. Tomēr viss, ko viņi jau atšifrēja savā ierīcē, var joprojām būt viņiem pieejams.",
+   "s": "Vai noņemt šo lietotāju no šifrētās telpas? Viņa šifrētā atslēga tiks noņemta no katra esošā faila, tāpēc viņš vairs nevarēs lejupielādēt jaunas kopijas. Tomēr viss, ko viņš jau ir atšifrējis savā ierīcē, joprojām var būt viņam pieejams."
+  },
+  {
+   "id": "Common:RenewTheLicense",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Licenziju' is not a word; the accusative of 'licence' is 'licenci'.",
+   "was": "Atjaunot licenziju",
+   "s": "Atjaunot licenci"
+  },
+  {
+   "id": "Common:ResetEncryptionKeysWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'share' is 'kopīgot', not 'koplietot'.",
+   "was": "Tas noņem katru šifrēšanas atslēgu, kas reģistrēta jūsu kontā. Jūs zaudēsiet piekļuvi visiem esošajiem šifrētajiem failiem. Telpu īpašnieki var atkārtoti koplietot failus ar jūsu jauno atslēgu, bet visu, kas netiek atkārtoti koplietots, nevar atgūt. Šī darbība ietekmē katru ierīci, kurā esat pieteicies, nevis tikai šo.",
+   "s": "Tas noņem katru šifrēšanas atslēgu, kas reģistrēta jūsu kontā. Jūs zaudēsiet piekļuvi visiem esošajiem šifrētajiem failiem. Telpu īpašnieki var atkārtoti kopīgot failus ar jūsu jauno atslēgu, bet visu, kas netiek atkārtoti kopīgots, nevar atgūt. Šī darbība ietekmē katru ierīci, kurā esat pieteicies, nevis tikai šo."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAcknowledge",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Pārscrits' is a garbled word for 'pārrakstīti', the key word of this warning.",
+   "was": "Es atzīstu, ka visi pašreiz esošie dati tiks pārscrits.",
+   "s": "Es apzinos, ka visi pašreizējie dati tiks pārrakstīti."
+  },
+  {
+   "id": "Common:RestrictionDownloadCopyRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Tiek ievadīts' means the setting is typed in; it is enforced at the room level.",
+   "was": "Jūs nevarat atspējot ierobežojumu datu lejupielādei un kopēšanai, jo šis iestatījums tiek ievadīts telpas līmenī visiem failiem.",
+   "s": "Jūs nevarat atspējot datu lejupielādes un kopēšanas ierobežojumu, jo šis iestatījums ir noteikts telpas līmenī visiem failiem."
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The In Process folder is glossed 'Notiek apstrāde' here and 'Notiekošs' in the description of the form filler role.",
+   "was": "Lietotāji var augšupielādēt veidlapas telpā un pilnībā piekļūt mapēm Complete (Pabeigts) un In Process (Notiek apstrāde).",
+   "s": "Lietotāji var augšupielādēt veidlapas telpā un pilnībā piekļūt mapēm Complete (Pabeigts) un In Process (Notiekošs)."
+  },
+  {
+   "id": "Common:RoleReviewer",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'(-a)' gives a wrong feminine form (it would be '-ja'), and no other role name shows a gender ending.",
+   "was": "Pārskatītājs (-a)",
+   "s": "Pārskatītājs"
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The folders are named 'Complete (Pabeigts)' and 'In Process (Notiekošs)' in the sibling role description, here 'Pabeigts' and 'Procesā'.",
+   "was": "Telpu administratori var izveidot un pārvaldīt telpas, uzaicināt jaunus lietotājus un piešķirt telpas administratora vai zemāka līmeņa lomas. Telpu administratori var augšupielādēt veidlapas telpā, un viņiem ir pilnīga piekļuve mapēm Pabeigts un Procesā.",
+   "s": "Telpu administratori var izveidot un pārvaldīt telpas, uzaicināt jaunus lietotājus un piešķirt telpas administratora vai zemāka līmeņa lomas. Telpu administratori var augšupielādēt veidlapas telpā, un viņiem ir pilnīga piekļuve mapēm Complete (Pabeigts) un In Process (Notiekošs)."
+  },
+  {
+   "id": "Common:RoomChangeOwner",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Īpašnieks telpā' (an owner in the room) is a calque; the term is 'telpas īpašnieks'.",
+   "was": "Īpašnieks telpā mainīts.",
+   "s": "Telpas īpašnieks ir mainīts."
+  },
+  {
+   "id": "Common:RoomDeleteSharedLink",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'shared' is 'kopīgots', not 'koplietojams'.",
+   "was": "Iepriekšējā saite vairs nebūs pieejama. Tiks izveidota jauna koplietojama saite.",
+   "s": "Iepriekšējā saite vairs nebūs pieejama. Tiks izveidota jauna kopīgota saite."
+  },
+  {
+   "id": "Common:RoomFilesLifetime",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The value stands before the verb and the sentence breaks off at 'iestatīts uz'.",
+   "was": "Šajā telpā faila kalpošanas laiks {{days}} {{period}} ir iestatīts uz",
+   "s": "Šajā telpā iestatītais failu kalpošanas laiks: {{days}} {{period}}"
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name stays in the nominative, so 'sadaļā' is needed before it.",
+   "was": "Telpas indeksa eksports saglabāts {{sectionName}}",
+   "s": "Telpas indeksa eksports saglabāts sadaļā {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Plural 'about rooms', while the button opens information about the current room.",
+   "was": "Informācija par telpām",
+   "s": "Informācija par telpu"
+  },
+  {
+   "id": "Common:RoomLifeTimeDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is named 'Faila kalpošanas laiks' everywhere else.",
+   "was": "Faila darbmūžs telpā ir atspējots",
+   "s": "Faila kalpošanas laiks telpā ir atspējots"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This is an entry in the room history, not a command to the user.",
+   "was": "Iestatiet <1>{{data}}</1> kalpošanas laiku visiem telpā esošajiem failiem",
+   "s": "Visiem telpā esošajiem failiem iestatīts kalpošanas laiks: <1>{{data}}</1>"
+  },
+  {
+   "id": "Common:RoomLinkSuccessfullyCreatedAndCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A completed copy is 'nokopēta', as in the sibling messages.",
+   "was": "Saite ir veiksmīgi izveidota un kopēta starpliktuvē",
+   "s": "Saite ir veiksmīgi izveidota un nokopēta starpliktuvē"
+  },
+  {
+   "id": "Common:RoomMembersAvailableViaSharedLink",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'shared' is 'kopīgots', not 'koplietots'.",
+   "was": "Telpa ir pieejama, izmantojot koplietoto saiti",
+   "s": "Telpa ir pieejama, izmantojot kopīgoto saiti"
+  },
+  {
+   "id": "Common:RoomRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The auxiliary 'ir' stands before the old name, so the sentence reads 'The room is X renamed to Y'.",
+   "was": "Telpa ir <1>«{{oldRoomTitle}}»</1> pārdēvēta par <2>«{{roomTitle}}»</2>",
+   "s": "Telpa <1>«{{oldRoomTitle}}»</1> pārdēvēta par <2>«{{roomTitle}}»</2>"
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionCustomRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Telpu failiem' speaks of several rooms, while only this room's links are deleted.",
+   "was": "Saites uz visiem telpā esošajiem failiem tiks izdzēstas. Iepriekšējās saites uz telpu failiem un iegultiem dokumentiem nebūs pieejamas.",
+   "s": "Saites uz visiem telpā esošajiem failiem tiks izdzēstas. Iepriekšējās saites uz telpas failiem un iegultajiem dokumentiem vairs nebūs pieejamas."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionFormRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Telpu veidlapām' speaks of several spaces, while only this space's links are affected.",
+   "was": "Saites uz visām telpā esošajām veidlapām tiks atkārtoti ģenerētas. Iepriekšējās saites uz telpu veidlapām un iegultām veidlapām nebūs pieejamas.",
+   "s": "Saites uz visām telpā esošajām veidlapām tiks ģenerētas no jauna. Iepriekšējās saites uz telpas veidlapām un iegultajām veidlapām vairs nebūs pieejamas."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionPublicRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Feminine 'visām' does not agree with the masculine 'failiem', and 'telpu' speaks of several rooms.",
+   "was": "Saites uz visām telpā esošajiem failiem tiks atkārtoti ģenerētas. Iepriekšējās saites uz telpu failiem un iegultiem dokumentiem nebūs pieejamas.",
+   "s": "Saites uz visiem telpā esošajiem failiem tiks ģenerētas no jauna. Iepriekšējās saites uz telpas failiem un iegultajiem dokumentiem vairs nebūs pieejamas."
+  },
+  {
+   "id": "Common:RoomSpaceQuotaExceeded",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, unlike the identical knowledge base message.",
+   "was": "Pārsniegta telpas vietas kvota ({{size}})",
+   "s": "Pārsniegta telpas vietas kvota ({{size}})."
+  },
+  {
+   "id": "Common:RoomUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Atbloķēta' means unlocked; the room was unpinned.",
+   "was": "Telpa ir atbloķēta",
+   "s": "Telpa ir atsprausta"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'role' is lost, so the history entry only says 'has been assigned' in the wrong gender.",
+   "was": "ir piešķirts",
+   "s": "ir piešķirta loma"
+  },
+  {
+   "id": "Common:RoomsModuleDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is the section name 'Faili' in the nominative, so 'savā Faili' is ungrammatical.",
+   "was": "Saglabājiet dublējumu jaunā telpā, kas izveidota tieši šim nolūkam, kādā no esošajām telpām vai savā {{roomName}}.",
+   "s": "Saglabājiet dublējumu jaunā telpā, kas izveidota tieši šim nolūkam, kādā no esošajām telpām vai savā sadaļā {{roomName}}."
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Masculine 'dažus ... piesprausti' does not agree with the feminine 'telpas'.",
+   "was": "Augšpusē nevar piespraust vairāk par 10 telpām. Atspraudiet dažus, kas pašlaik ir piesprausti.",
+   "s": "Augšpusē nevar piespraust vairāk par 10 telpām. Atspraudiet dažas no pašlaik piespraustajām."
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Resolving the mismatch is presented as the way to keep the current plan, while keeping it is the alternative.",
+   "was": "Novērsiet konfliktējošā parametra neatbilstību, lai turpinātu vai paturētu aktīvo cenu plānu.",
+   "s": "Lai turpinātu, novērsiet konfliktējošā parametra neatbilstību vai paturiet pašreizējo cenu plānu."
+  }
+ ]
+}

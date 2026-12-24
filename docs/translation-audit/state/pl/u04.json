@@ -1,0 +1,800 @@
+{
+ "lang": "pl",
+ "unit": "u04",
+ "at": "2026-12-24T14:31:00.871Z",
+ "hashes": "06a8d4a8b3aa0018b47fd92d7546dc4b7c260e1bfda4be84187d49d68fe6fefe5fb21399b32826ab5a64d5532858f81ceb064f6b3648a1a7105a905013c141efb4576c7d83e8c27705a787f8b3d6374dffa82a6aba6b83e995fe124f5fd2d3ae8c5ccf2df76d29198659103dce1118ded59aa0ceb7a0b687a66808623ebe2487969909ad86f1e5bbe110ba2ca67d7ded13758b745974dfefae348ba3e6107cbbdeeb8be3624ad64b36b732bdbdeddf2860cd786b69ef1b5139b78853b8248f2e1d313c181fd352d0bcf48375dc1ec795c392eb7700bea8fab6db81039600164bba1035983fa7646c18b4c1bbc7e93f457dbd3a58b8d9622b580113c15cd206f069118b74f44f22dc8b745d643d296784685fc4450feede29fafd29cc8b75e62777b3014dbe183ad8bd593da04ddaa4f4bda78ab89f45baaa5d10001bb38baada0a7496b1346b483884f1bf01b853912ced288d1cde3e61560dea77e4df71305466241247cb05525c3c0c9a68afca3c955cd3933132eec903ebad4cddd8ab26ddafc23b6725f85f896d51af683241cc17bcb886176a6423a07f8de95e5465e95ec20f0d6421833f247e0ffaea8fa0d1ed2251f31f3aecca3839851981f1f67e41144c4ac4c5f5fa30f9adb22958c6470266ff61ac73497b319782cd0ee9f2d5328d5b870bdbd708ba5ca8ad672a665cfbcbd95e4b6aa29b046cfb66e07a7905ced8bb4b5ee427879bd92d0feea59e7da545dbc6926c9a358f918a1934f9ab5e4b665d514eef7a1ae481727ffa32aa087de7680e8959eb67a9f3e784fc3d3b535aed9e19b4827b697182372c859494d13c2409a8a9d6e1234406bac3c377b12d1261bcdbf6ec55934ac9831ac433f05818e47c2ef9396589c4d89af225022ee83c263ee69a54a51efa0ad969d57c2a7672f2b99c032ce5f7de21ed6dda3125e5b60679c2c9ed21ee24d45e59e6354a40b55d0b85f8cff34e6bc93d6be51a75ed11df0db8f1faa6eecc8019a413fd9af3c35f858764ccfd08004b6e040725a5e4e1a963223fb377c904288eedeb9d44df2b76f38159eafe8ebd6a05f90248e4cf366eff04ffbd05b591a9920702ed2a50377800443af956513d2043d6af32ed6c5af3e2335f347ea896c804822c5de5fae50653345ca37e5792cbaf1449e365731159b4877e430e46625a5f048ff9bb1cca9b6bf0bb2f24ead57bda3578a3deb1742ac5418fc392df28af37d4684789d559a50aa7ada28a63d8b82f0af91efbb0ee566dedf32c880e7c8cbf256e280bb460aa3a16e8ee29309c4d9fa5cc34e2f25738e88cbaab7e84ff863f7f01ec8e9a384b0b551ada95177c2302628821a3660b0ed441c714572e25c35dac1cd779a3078009cfadf8f3225fa2730c0dffaf50e04592b5fb058c01be7f1bd3ca3a632f6408ec33218ee91db795cca37a3ae7f510203f415a7f0adb38d0fcba17c560df6c09eb96ec4b2e862eca7390e854c2bf8d8c99c1bd61ddd4177e9c3d74a2b41b6bd6e4aeab13b98460dd5c8f97c4ccb52c04b0a79ffba2b6141a290d9a24179c0e202d071722c70670f46fdc6bb1ffe4cde8ab124c72789d3a6d8e7cd50d97f3e17ac2ecb7f1b5b0b15d8718ef56669921fe4392a951d1de510063fe3d252de6dcf85a48fd44f41f38512b79156e61cd5c1d7d568957631e4154dff8ec6b38bd0d1908cbde2dfac038a57c18a6f00316c3998ac89b80a787d91ef946d013fc773b1b535a58c5cdd42e7df19700044d0e93889f16fb876aa7571bc7ee5625ee96f990db1851eaa47cc2b6bdf5260221edfc03988643ec7dfb6fcff35fa264e4bbb8cac27d688137d7d9c77744fa19837604140f3260970eaf9eb790cd6713e249845306194e274031f6da526d6baba82b4aff88e7777f07cb3f571880012fa20363d4300b6876820a0056615cdd79ee83aac19459a254da8811c5606401c91f2cd2cf63a9eb4c0ca97925007c12407f0c086f99d3e9c85db53cc333a8a82b2622d5cc5c1dff438dd3f685359ea7f5920098c80c4e678dd8eb873e09e6211d180d9a02f01d748f3b011f9a68a58ab342b252917a3f74fee4c29ccd01040bc9493b7fcef48ac0345863d46bac090dfd662435fabdff0c98f3f2fd44e584662fb7f2d8af08698a3bfa304d443669ebdfffc660e3540bc69e7589a96ea158ae2f57aa3ea91b247cf68a1a4a9b5e35b285864ca7fd39fa0e748f9ff3d3069d0a6330bafe204cf9912eddd0ca508393248a5e598281e0456b480aa5b05ddb6f46eda82e469c5d9a4cab72a708846f37285e6b0afc2611a7eac4d5683cf5e9e3fd2147ba20a90d8487781ec631626b869ab7c914bad51798c571f37691c85e061b0b8a9f070beff5104c0f7432edd3642017f0bb7aa9304f991df32b378c2085f429d4c923024c62fc1f03a0ec70c2ad236bbe0af977f2aef9512ebe5a16e1f01dcbd9bb4c25233022da1ec7e682f69f02cca61ac0574e5f59984a3427e1e8b834f5edcfa3458bd5c399c922e8fb2b2e81cfb086d21d374854a4ea4bcc20541df741404810ddd351b61e68bf1bdebfcb9f229ac6bd1140af6380f7cac24b3d51643d772e26f8ddd8d3809e91b2eacccdf8db8fb2bbea30b75803ad18de08ad60090397b240f1ac6c7f20630d3af35b",
+ "findings": [
+  {
+   "id": "Common:SearchFilterAndSort",
+   "type": "style",
+   "sev": "minor",
+   "d": "Copies English title case and uses imperatives for a checkbox that names a block of the interface.",
+   "was": "Szukaj, Filtruj i Sortuj",
+   "s": "Wyszukiwanie, filtrowanie i sortowanie"
+  },
+  {
+   "id": "Common:SectionMoveConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'Przenieść do Kosz?'; a carrier noun is needed.",
+   "was": "Przenieść do {{sectionName}}?",
+   "s": "Przenieść do sekcji {{sectionName}}?"
+  },
+  {
+   "id": "Common:SectionMoveNotification",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'przeniesiony do Kosz'; a carrier noun is needed.",
+   "was": "Plik zostanie przeniesiony do {{sectionName}} {{date}}",
+   "s": "Plik zostanie przeniesiony do sekcji {{sectionName}} {{date}}"
+  },
+  {
+   "id": "Common:SectionRequired",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dana sekcja' means 'the given section'; 'this section' is 'ta sekcja'.",
+   "was": "Dana sekcja jest wymagana",
+   "s": "Ta sekcja jest wymagana"
+  },
+  {
+   "id": "Common:SelectAnOptionOrCreateOne",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Utwórz ją' refers back to the option being selected; a new one is meant.",
+   "was": "Wybierz opcję lub utwórz ją",
+   "s": "Wybierz opcję lub utwórz nową"
+  },
+  {
+   "id": "Common:SendRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The request to the sales team is 'prośba' in the title and the field of the same dialog, not the formal 'wniosek'.",
+   "was": "Wyślij wniosek",
+   "s": "Wyślij prośbę"
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is called 'przestrzeń robocza' everywhere else, not 'portal'.",
+   "was": "Ustaw limity wydatków dla całego portalu i dla poszczególnych użytkowników. <1>Jeden limit obejmuje zarówno Agentów i narzędzia AI, jak i Wyszukiwanie AI.</1>",
+   "s": "Ustaw limity wydatków dla całej przestrzeni roboczej i dla poszczególnych użytkowników. <1>Jeden limit obejmuje zarówno Agentów i narzędzia AI, jak i Wyszukiwanie AI.</1>"
+  },
+  {
+   "id": "Common:ShareForUsers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Udostępnić' takes the dative, not 'dla' with the genitive.",
+   "was": "Udostępnij dla użytkowników",
+   "s": "Udostępnij użytkownikom"
+  },
+  {
+   "id": "Common:SharePermissionsEntityAccessScope",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The inserted values make a broken sentence such as 'Tylko użytkownicy przestrzeni roboczej będzie mógł/mogła podgląd zawartość z ten folder'; a structure that needs no inflection is required.",
+   "was": "<1>{{accessType}}</1> będzie mógł/mogła <3>{{accessRights}}</3> {{shareContents}} z {{shareParent}}.",
+   "s": "<1>{{accessType}}</1> — dostęp: <3>{{accessRights}}</3> ({{shareContents}}: {{shareParent}})."
+  },
+  {
+   "id": "Common:ShareWithPortalUsers",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Dzielenie się' is a calque; sharing is 'udostępnianie' everywhere else.",
+   "was": "Dzielenie się z użytkownikami przestrzeni roboczej",
+   "s": "Udostępnianie użytkownikom przestrzeni roboczej"
+  },
+  {
+   "id": "Common:SpendingInMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The month name is inserted in the nominative ('Wydatki w styczeń'); sibling strings use 'w miesiącu {{month}}'.",
+   "was": "Wydatki w {{month}}",
+   "s": "Wydatki w miesiącu {{month}}"
+  },
+  {
+   "id": "Common:StartFillingBarDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong government: a role is assigned 'członkowi', not 'do członka', and fields are 'w formularzu', not 'na formularzu'.",
+   "was": "Wybierz, kto wypełni pola dla każdej roli odbiorcy na tym formularzu. Wybierz rolę odbiorcy i przypisz ją do członka obszaru.",
+   "s": "Wybierz, kto wypełni pola dla każdej roli odbiorcy w tym formularzu. Wybierz rolę odbiorcy i przypisz ją członkowi obszaru."
+  },
+  {
+   "id": "Common:StopFillingBody",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The status the file receives is labelled 'Zatrzymano' and the action is 'Zatrzymaj wypełnianie', but the text says 'Przerwany' and 'przerwać'.",
+   "was": "Czy na pewno chcesz przerwać wypełnianie? Po anulowaniu nie będzie można wznowić wypełniania tego formularza. Wypełnianie formularza zostanie przerwane na etapie, na którym się obecnie znajduje. Plik zostanie oznaczony jako „Przerwany”.",
+   "s": "Czy na pewno chcesz zatrzymać wypełnianie? Po anulowaniu nie będzie można wznowić wypełniania tego formularza. Wypełnianie formularza zostanie zatrzymane na etapie, na którym się obecnie znajduje. Plik zostanie oznaczony jako „Zatrzymano”."
+  },
+  {
+   "id": "Common:StorageRestrictions",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A singular verb is used with several subjects, and the comma after 'działania' is wrong.",
+   "was": "Bez podjęcia działania, przesyłanie, tworzenie i edycja plików i folderów będzie ograniczone do momentu zwolnienia miejsca.",
+   "s": "Bez podjęcia działania przesyłanie, tworzenie i edytowanie plików i folderów będą ograniczone do momentu zwolnienia miejsca."
+  },
+  {
+   "id": "Common:StorageUsed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Zużyto miejsca:' is an unnatural verb phrase with a dangling genitive instead of a label.",
+   "was": "<1>Zużyto miejsca:</1> {{amount}}",
+   "s": "<1>Wykorzystana pamięć:</1> {{amount}}"
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Okresu płatnego rozliczenia' is garbled for 'paid billing period', and 'pełny dostęp {{amount}}' lacks a preposition.",
+   "was": "Zachowasz pełny dostęp {{amount}} do końca okresu płatnego rozliczenia. Jeśli Twoje zużycie pamięci przekroczy nowy limit na początku kolejnego okresu, zostaniesz obciążony za rzeczywiste zużycie, zaokrąglone do najbliższej jednostki {{storageUnit}}.",
+   "s": "Zachowasz dostęp do pełnych {{amount}} do końca opłaconego okresu rozliczeniowego. Jeśli Twoje zużycie pamięci przekroczy nowy limit na początku kolejnego okresu, zostaniesz obciążony za rzeczywiste zużycie, zaokrąglone do najbliższej jednostki {{storageUnit}}."
+  },
+  {
+   "id": "Common:SystemThemeDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Przełączaj się' says that the user switches himself, while the theme is switched automatically.",
+   "was": "Automatycznie przełączaj się między jasnym i ciemnym motywem na podstawie ustawień systemowych.",
+   "s": "Automatycznie przełączaj motyw na jasny lub ciemny na podstawie ustawień systemowych."
+  },
+  {
+   "id": "Common:ThisRequiredField",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dane pole' means 'the given field' and can be read as 'data'; 'this field' is 'to pole'.",
+   "was": "Dane pole jest wymagane",
+   "s": "To pole jest wymagane"
+  },
+  {
+   "id": "Common:TitleShowActions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb 'Show' is lost, while the paired folder tooltip says 'Pokaż działania na folderach'.",
+   "was": "Działania na plikach",
+   "s": "Pokaż działania na plikach"
+  },
+  {
+   "id": "Common:ToUseAddProvider",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The inserted nominative gives 'co najmniej jednego Dostawca AI', and 'połączyłeś' addresses only men.",
+   "was": "Aby użyć {{value}}, upewnij się, że najpierw połączyłeś co najmniej jednego {{aiProvider}}.",
+   "s": "Aby użyć funkcji „{{value}}”, najpierw podłącz co najmniej jedną usługę typu „{{aiProvider}}”."
+  },
+  {
+   "id": "Common:TopUpCreditsAmountDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Credits are countable, so 'liczba' is needed instead of 'ilość', as in the other strings.",
+   "was": "Wprowadź ilość kredytów, którą chcesz dodać.",
+   "s": "Wprowadź liczbę kredytów, którą chcesz dodać."
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Za pomocą Usług' does not say that Services is a section, and the comma after 'płatności' is wrong.",
+   "was": "Aby ponownie aktywować subskrypcję, doładuj swój portfel za pomocą Usług. Po dokonaniu płatności, dodatkowe miejsce na dane stanie się ponownie dostępne.",
+   "s": "Aby ponownie aktywować subskrypcję, doładuj swój portfel w sekcji Usługi. Po dokonaniu płatności dodatkowa przestrzeń dyskowa stanie się ponownie dostępna."
+  },
+  {
+   "id": "Common:TotalPricePerMonth",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After a slash the noun is needed ('/miesiąc'), as in the yearly price '/rok'.",
+   "was": "<2>{{price}}</2><3>/miesięcznie</3>",
+   "s": "<2>{{price}}</2><3>/miesiąc</3>"
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Submission' is 'zgłoszenie' in the neighbouring tour steps; 'według złożenia' is unclear.",
+   "was": "Każdy folder zawiera wszystkie złożone kopie określonego formularza, zorganizowane według złożenia.",
+   "s": "Każdy folder zawiera wszystkie przesłane kopie określonego formularza, uporządkowane według zgłoszeń."
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The transitive verb 'złożyły' has no object, so the sentence breaks off.",
+   "was": "Każdy folder odpowiada konkretnemu formularzowi i zawiera pliki robocze od osób, które rozpoczęły wypełnianie, ale jeszcze nie złożyły.",
+   "s": "Każdy folder odpowiada konkretnemu formularzowi i zawiera pliki robocze osób, które rozpoczęły wypełnianie, ale jeszcze nie przesłały formularza."
+  },
+  {
+   "id": "Common:TrashAutoDeleteWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'Elementy w Kosz'; a carrier noun is needed.",
+   "was": "Elementy w {{sectionName}} są automatycznie usuwane po 30 dniach.",
+   "s": "Elementy w sekcji {{sectionName}} są automatycznie usuwane po 30 dniach."
+  },
+  {
+   "id": "Common:TrashFunctionalityDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The names are inserted in the nominative, giving 'w Kosz', 'z Kosz' and 'z Pokoje'; carrier nouns are needed.",
+   "was": "Wszystkie elementy usunięte z {{appName}} są przenoszone tutaj. Możesz przywrócić elementy usunięte przez pomyłkę lub usunąć je trwale. Elementy w {{sectionName}} są automatycznie usuwane po 30 dniach. Pamiętaj, że elementów usuniętych z {{sectionName}} nie można przywrócić.",
+   "s": "Wszystkie elementy usunięte z aplikacji {{appName}} są przenoszone tutaj. Możesz przywrócić elementy usunięte przez pomyłkę lub usunąć je trwale. Elementy w sekcji {{sectionName}} są automatycznie usuwane po 30 dniach. Pamiętaj, że elementów usuniętych z sekcji {{sectionName}} nie można przywrócić."
+  },
+  {
+   "id": "Common:TrashMoveConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'do Kosz'; a carrier noun is needed.",
+   "was": "Wyświetlaj powiadomienie przy przenoszeniu elementów do {{sectionName}}",
+   "s": "Wyświetlaj powiadomienie przy przenoszeniu elementów do sekcji {{sectionName}}"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the length of the trial, while the label shows how many days remain.",
+   "was": "Okres próbny {{count}} dni",
+   "s": "Okres próbny, pozostało dni: {{count}}"
+  },
+  {
+   "id": "Common:TryAgainInAddon",
+   "type": "style",
+   "sev": "minor",
+   "d": "'W dodatku' reads as the adverb 'moreover' and does not say where to retry.",
+   "was": "Spróbuj ponownie w dodatku",
+   "s": "Spróbuj ponownie na stronie dodatku"
+  },
+  {
+   "id": "Common:TryBusiness",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is called 'Business' in Common:BusinessPlan, and plan names stay in English.",
+   "was": "Wypróbuj plan Biznes",
+   "s": "Wypróbuj plan Business"
+  },
+  {
+   "id": "Common:UnlockAIDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Łączyć narzędzia' means combining tools with each other; connecting them is 'podłączać'.",
+   "was": "Włącz agentów i narzędzia AI, aby rozmawiać z AI, uruchamiać agentów i łączyć zewnętrzne narzędzia — we wszystkich edytorach i aplikacjach. Obsługiwane przez OpenRouter.",
+   "s": "Włącz agentów i narzędzia AI, aby rozmawiać z AI, uruchamiać agentów i podłączać zewnętrzne narzędzia — we wszystkich edytorach i aplikacjach. Obsługiwane przez OpenRouter."
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysNotice",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'{{count}} kluczy' is wrong for 1 to 4 keys, and the singular case is the most common one.",
+   "was": "Dla Twojego konta przechowywanych jest jeszcze {{count}} kluczy szyfrowania, które nie są używane. Plików udostępnionych tylko tym kluczom nie można otworzyć.",
+   "s": "Dla Twojego konta przechowywane są także nieużywane klucze szyfrowania (liczba: {{count}}). Plików udostępnionych tylko tym kluczom nie można otworzyć."
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysPartialFailure",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'{{count}} nieużywanych kluczy' is wrong when one key is left.",
+   "was": "Nie udało się usunąć {{count}} nieużywanych kluczy. Spróbuj ponownie później.",
+   "s": "Nie udało się usunąć nieużywanych kluczy (liczba: {{count}}). Spróbuj ponownie później."
+  },
+  {
+   "id": "Common:UpcomingPaymentsAutoChargeNote",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Payments are taken from credits ('pobierane'), not 'naliczane z kredytów'.",
+   "was": "Wszystkie zaplanowane płatności są automatycznie naliczane z Twoich kredytów.",
+   "s": "Wszystkie zaplanowane płatności są automatycznie pobierane z Twoich kredytów."
+  },
+  {
+   "id": "Common:UpgradeAutomationApiTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'Automation API' in all Docs Connect strings, but is translated here.",
+   "was": "API automatyzacji",
+   "s": "Automation API"
+  },
+  {
+   "id": "Common:UpgradeDockerInstructions",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Docker' must be declined after 'dla'.",
+   "was": "Instrukcje dla Docker",
+   "s": "Instrukcje dla Dockera"
+  },
+  {
+   "id": "Common:UpgradeLinuxInstructions",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Linux' is left undeclined after 'dla'.",
+   "was": "Instrukcje dla Linux",
+   "s": "Instrukcje dla systemu Linux"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationPurchase",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma after the introductory phrase is an English habit and is wrong in Polish.",
+   "was": "W razie pytań dotyczących zakupu, skontaktuj się z nami pod adresem <1>{{email}}</1>",
+   "s": "W razie pytań dotyczących zakupu skontaktuj się z nami pod adresem <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemLicenseHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The standalone heading is in the accusative, while the other headings of the list are in the nominative.",
+   "was": "Dożywotnią licencję.",
+   "s": "Dożywotnia licencja."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemScalabilityDescr",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Edytuj' cannot share the object 'nad dokumentami' with 'współpracuj'.",
+   "was": "Wygodnie edytuj i współpracuj nad dokumentami niezależnie od wielkości Twojego zespołu.",
+   "s": "Wygodnie edytuj dokumenty i współpracuj nad nimi niezależnie od wielkości Twojego zespołu."
+  },
+  {
+   "id": "Common:UploadFilesPortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section names are inserted in the nominative, giving 'z Pliki, Pokoje, Formularze'; a carrier noun is needed.",
+   "was": "Dodaj pliki z {{files}}, {{rooms}}, {{forms}} lub innych agentów AI",
+   "s": "Dodaj pliki z sekcji {{files}}, {{rooms}}, {{forms}} lub od innych agentów AI"
+  },
+  {
+   "id": "Common:UploadPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other upload buttons say 'Wgraj'.",
+   "was": "Prześlij formularz PDF",
+   "s": "Wgraj formularz PDF"
+  },
+  {
+   "id": "Common:Uploader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Wgrywający' is a person who uploads, while this is the name of an embeddable upload component.",
+   "was": "Wgrywający",
+   "s": "Moduł przesyłania plików"
+  },
+  {
+   "id": "Common:ViewTiles",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Tytuły' means 'titles'; the option switches to the tile view.",
+   "was": "Tytuły",
+   "s": "Kafelki"
+  },
+  {
+   "id": "Common:VirtualDataRoomDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Ograniczaj pobierania' has the wrong case and number.",
+   "was": "VDR zapewnia zaawansowane zabezpieczenia i przejrzystość plików. Dodawaj znaki wodne, automatycznie indeksuj i śledź całą zawartość, a także ograniczaj pobierania i kopiowanie.",
+   "s": "VDR zapewnia zaawansowane zabezpieczenia i przejrzystość plików. Dodawaj znaki wodne, automatycznie indeksuj i śledź całą zawartość, a także ograniczaj pobieranie i kopiowanie."
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is 'menedżer agentów' in the interface, there is no 'administrator agenta', and the sibling dialogs avoid the masculine 'będziesz mógł'.",
+   "was": "Czy naprawdę chcesz opuścić tego agenta? Będziesz mógł do niego ponownie dołączyć za pośrednictwem nowego zaproszenia od administratora agenta.",
+   "s": "Czy na pewno chcesz opuścić tego agenta? Będziesz w stanie ponownie do niego dołączyć po otrzymaniu nowego zaproszenia od menedżera agentów."
+  },
+  {
+   "id": "Common:WelcomeFeature4",
+   "type": "style",
+   "sev": "minor",
+   "d": "The formal 'Państwa' is mixed with the informal imperative 'Eksportuj'.",
+   "was": "Eksportuj wyniki bezpośrednio do Państwa systemów",
+   "s": "Eksportuj wyniki bezpośrednio do swoich systemów"
+  },
+  {
+   "id": "Common:WelcomeStartTour",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The tour is called 'oprowadzanie' everywhere else; 'Rozpocznij przewodnik' is unidiomatic.",
+   "was": "Rozpocznij przewodnik",
+   "s": "Rozpocznij oprowadzanie"
+  },
+  {
+   "id": "Common:WelcomeToAIForms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The locative is required after 'w'; 'w Formularze' is ungrammatical.",
+   "was": "Witamy w Formularze AI",
+   "s": "Witamy w Formularzach AI"
+  },
+  {
+   "id": "Common:WhiteLabelTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Wyświetlane dla wyświetlaczy' is a clumsy repetition; the sizes are given for Retina displays.",
+   "was": "Rozmiary są wyświetlane dla wyświetlaczy Retina. W przypadku wyświetlaczy o standardowych rozdzielczościach szerokość i wysokość logo zostaną dostosowane po wgraniu.",
+   "s": "Podane rozmiary dotyczą wyświetlaczy Retina. W przypadku wyświetlaczy o standardowej rozdzielczości szerokość i wysokość logo zostaną odpowiednio dostosowane po wgraniu."
+  },
+  {
+   "id": "Common:WouldYouLikeToEnableAutoTopUps",
+   "type": "style",
+   "sev": "minor",
+   "d": "The doubled 'chciałbyś/chciałabyś' is clumsy, and the balance is 'saldo' in the other wallet strings.",
+   "was": "Czy chciałbyś/chciałabyś włączyć automatyczne doładowania, aby Twój stan konta nigdy się nie wyczerpał?",
+   "s": "Czy chcesz włączyć automatyczne doładowania, aby Twoje saldo nigdy się nie wyczerpało?"
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that no payment was added, while the text is shown when there is no payment method.",
+   "was": "Nie dodano jeszcze żadnej płatności.",
+   "s": "Nie dodano jeszcze żadnej metody płatności."
+  },
+  {
+   "id": "Common:orContinueWith",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Kontynuuj z' is a calque; the sign-in service is a means, so 'za pomocą' is needed.",
+   "was": "lub kontynuuj z",
+   "s": "lub kontynuuj za pomocą"
+  },
+  {
+   "id": "CompletedForm:FormVDRFinalizedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Zatwierdzony' means 'approved'; the heading of the same page says 'sfinalizowany'.",
+   "was": "Formularz został w całości wypełniony przez wszystkich odbiorców i jest teraz zatwierdzony. Dostępny jest w trybie tylko do odczytu.",
+   "s": "Formularz został w całości wypełniony przez wszystkich odbiorców i jest teraz sfinalizowany. Jest dostępny w trybie tylko do odczytu."
+  },
+  {
+   "id": "Confirm:ConnectAppDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Secret key' is 'sekretny klucz' in the settled terms, not 'klucz tajny'.",
+   "was": "Zeskanuj podany kod QR za pomocą aplikacji uwierzytelniającej. Alternatywnie, ręcznie wprowadź podany klucz tajny do aplikacji: <1>{{ secretKey }}</1>.",
+   "s": "Zeskanuj podany kod QR za pomocą aplikacji uwierzytelniającej. Alternatywnie ręcznie wprowadź podany sekretny klucz do aplikacji: <1>{{ secretKey }}</1>."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Warns that the account will be deleted, while the action only disables it.",
+   "was": "Uwaga! Zamierzasz usunąć swoje konto.",
+   "s": "Uwaga! Zamierzasz dezaktywować swoje konto."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Quotes a button 'Usuń moje konto' that does not exist; the button says 'Dezaktywuj moje konto'.",
+   "was": "Klikając przycisk \"Usuń moje konto\", wyrażasz zgodę na zasady naszej <1>Polityki prywatności.</1>",
+   "s": "Klikając przycisk \"Dezaktywuj moje konto\", wyrażasz zgodę na zasady naszej <1>Polityki prywatności.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says that the account was deleted, while it was only disabled.",
+   "was": "Twoje konto zostało pomyślnie usunięte.",
+   "s": "Twoje konto zostało dezaktywowane"
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The link text 'site' is left in English, and the message speaks of the account although the workspace was deactivated.",
+   "was": "Twoje konto zostało dezaktywowane. Za 10 sekund nastąpi przekierowanie na <1>site</1>.",
+   "s": "Twoja przestrzeń robocza została dezaktywowana. Za 10 sekund nastąpi przekierowanie na <1>stronę internetową</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: the workspace was reactivated, not the user's account.",
+   "was": "Twoje konto zostało reaktywowane. Za 10 sekund nastąpi przekierowanie do <1>przestrzeni roboczej</1>.",
+   "s": "Twoja przestrzeń robocza została reaktywowana. Za 10 sekund nastąpi przekierowanie do <1>przestrzeni roboczej</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The link text 'site' is left in English, and the message speaks of the account although the workspace was deleted.",
+   "was": "Twoje konto zostało usunięte. Za 10 sekund nastąpi przekierowanie na <1>site</1>.",
+   "s": "Twoja przestrzeń robocza została usunięta. Za 10 sekund nastąpi przekierowanie na <1>stronę internetową</1>."
+  },
+  {
+   "id": "Consent:AllowButton",
+   "type": "style",
+   "sev": "minor",
+   "d": "A one-time consent button needs the perfective 'Zezwól', matching 'Odmów' next to it.",
+   "was": "Zezwalaj",
+   "s": "Zezwól"
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "A link to the website follows, but 'to' is lost, giving 'Aby kontynuować, example.com'.",
+   "was": "Aby kontynuować,",
+   "s": "Aby przejść do"
+  },
+  {
+   "id": "ConvertDialog:ConversionMessage",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "Adds faster viewing, which the English does not promise.",
+   "was": "Wszystkie wgrane przez Ciebie dokumenty zostaną przekonwertowane do formatu Office Open XML (docx, xlsx lub pptx), aby umożliwić szybszy podgląd oraz edycję.",
+   "s": "Wszystkie wgrane przez Ciebie dokumenty zostaną przekonwertowane do formatu Office Open XML (docx, xlsx lub pptx), aby umożliwić szybszą edycję."
+  },
+  {
+   "id": "ConvertDialog:InfoCreateFileIn",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order ('Nowy ... plik'), and the future tense is used for a file that has already been created.",
+   "was": "Nowy '{{fileTitle}}' plik zostanie utworzony w '{{folderTitle}}'",
+   "s": "Nowy plik '{{fileTitle}}' został utworzony w folderze '{{folderTitle}}'"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still names the old 'oform' format instead of a PDF form.",
+   "was": "Podaj hasło, aby zapisać jako oform",
+   "s": "Podaj hasło, aby zapisać jako formularz PDF"
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Numer seryjny' is a product serial number; the position in the list is 'numer porządkowy', and 'folder' is not 'katalog' in the interface.",
+   "was": "Włącz automatyczne indeksowanie, aby indeksować pliki i katalogi według numeru seryjnego. Sortowanie według numeru zostanie ustawione jako domyślne dla wszystkich użytkowników.",
+   "s": "Włącz automatyczne indeksowanie, aby indeksować pliki i foldery według numeru porządkowego. Sortowanie według numeru zostanie ustawione jako domyślne dla wszystkich użytkowników."
+  },
+  {
+   "id": "CreateEditRoomDialog:RestrictCopyAndDownloadDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dane ustawienie' means 'the given setting' and can be read as 'data'; 'this setting' is 'to ustawienie'.",
+   "was": "Włącz dane ustawienie, aby uniemożliwić użytkownikom o roli \"{{role}}\" pobieranie i kopiowanie zawartości.",
+   "s": "Włącz to ustawienie, aby uniemożliwić użytkownikom o roli \"{{role}}\" pobieranie i kopiowanie zawartości."
+  },
+  {
+   "id": "CreateEditRoomDialog:RoomEditing",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The dialog edits one room, but the title says 'rooms'.",
+   "was": "Edycja pokoi",
+   "s": "Edycja pokoju"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Integracja' in the settings menu, not 'Integracje'.",
+   "was": "Najpierw należy połączyć odpowiednią usługę w sekcji „Integracje”. W przeciwnym razie połączenie nie będzie możliwe.",
+   "s": "Najpierw należy podłączyć odpowiednią usługę w sekcji „Integracja”. W przeciwnym razie połączenie nie będzie możliwe."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageRoomAdminNoStorageAlert",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Third-party storage is 'pamięć' in the rest of the dialog, not 'magazyn'.",
+   "was": "Aby podłączyć magazyn zewnętrzny, musisz dodać odpowiednią usługę w sekcji Integracja w ustawieniach przestrzeni roboczej. Skontaktuj się z właścicielem lub superadministratorem, aby włączyć integrację.",
+   "s": "Aby podłączyć pamięć podmiotu trzeciego, musisz dodać odpowiednią usługę w sekcji Integracja w ustawieniach przestrzeni roboczej. Skontaktuj się z właścicielem lub superadministratorem, aby włączyć integrację."
+  },
+  {
+   "id": "DataReassignmentDialog:AllDataTransferred",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as a noun phrase 'all the transferred data' instead of the status 'all data has been transferred'.",
+   "was": "Wszystkie przekazane dane",
+   "s": "Wszystkie dane zostały przekazane"
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesAndFoldersForever",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'you will mark for deletion', while the items are deleted permanently at once.",
+   "was": "Oznaczysz do usunięcia <strong>pliki ({{filesCount}})</strong> i <strong>foldery ({{foldersCount}})</strong>.",
+   "s": "Zamierzasz usunąć <strong>pliki ({{filesCount}})</strong> i <strong>foldery ({{foldersCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesForever",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'you will mark for deletion' instead of 'you are about to delete', and 'plików' has the wrong case.",
+   "was": "Oznaczysz do usunięcia <strong>plików ({{filesCount}})</strong>.",
+   "s": "Zamierzasz usunąć <strong>pliki ({{filesCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteFoldersForever",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'you will mark for deletion', while the folders are deleted permanently at once.",
+   "was": "Oznaczysz do usunięcia <strong>foldery ({{foldersCount}})</strong>.",
+   "s": "Zamierzasz usunąć <strong>foldery ({{foldersCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteItemForeverConfirm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'you will mark for deletion', while the item is deleted permanently at once.",
+   "was": "Oznaczysz do usunięcia <strong>{{name}}</strong>.",
+   "s": "Zamierzasz usunąć <strong>{{name}}</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The object is a room template ('szablon pokoju'), not 'a room of a template'.",
+   "was": "Czy na pewno chcesz usunąć pokój szablonu <1>«{{templateName}}»</1>? Szablonu nie można będzie przywrócić.",
+   "s": "Czy na pewno chcesz usunąć szablon pokoju <1>«{{templateName}}»</1>? Szablonu nie można będzie przywrócić."
+  },
+  {
+   "id": "DeleteDialog:FilePermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'usunięty z Kosz'; a carrier noun is needed.",
+   "was": "Plik zostanie trwale usunięty z {{trashSection}}.",
+   "s": "Plik zostanie trwale usunięty z sekcji {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FilesPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'usunięte z Kosz'; a carrier noun is needed.",
+   "was": "Pliki zostaną trwale usunięte z {{trashSection}}.",
+   "s": "Pliki zostaną trwale usunięte z sekcji {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FolderPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'usunięty z Kosz'; a carrier noun is needed.",
+   "was": "Folder zostanie trwale usunięty z {{trashSection}}.",
+   "s": "Folder zostanie trwale usunięty z sekcji {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FoldersPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'usunięte z Kosz'; a carrier noun is needed.",
+   "was": "Foldery zostaną trwale usunięte z {{trashSection}}.",
+   "s": "Foldery zostaną trwale usunięte z sekcji {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:ItemsPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'usunięte z Kosz'; a carrier noun is needed.",
+   "was": "Te elementy zostaną trwale usunięte z {{trashSection}}.",
+   "s": "Te elementy zostaną trwale usunięte z sekcji {{trashSection}}."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Przez tego kontaktu' has the wrong case, and the last sentence speaks of a 'redirection place' instead of the user who receives the data.",
+   "was": "{{warningMessageMyDocuments}} Wszystkie udostępnione pliki, a także pokoje utworzone przez tego kontaktu zostaną automatycznie ponownie przydzielone administratorowi wykonującemu usunięcie: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Ręcznie ponownie przydziel dane, aby wybrać innego użytkownika jako miejsce przekierowania.",
+   "s": "{{warningMessageMyDocuments}} Wszystkie udostępnione pliki, a także pokoje utworzone przez ten kontakt zostaną automatycznie przypisane administratorowi wykonującemu usunięcie: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Aby wybrać innego użytkownika, przypisz dane ręcznie."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The inserted 'gość' or 'goście' gives 'Użytkownik goście zostanie usunięty' and 'przez użytkownika gość'.",
+   "was": "Użytkownik {{userCaption}} zostanie usunięty ze wszystkich pokoi, do których został zaproszony. Dokumenty utworzone przez użytkownika {{userCaption}} w pokojach zostaną automatycznie przypisane właścicielom pokoi.",
+   "s": "Ze wszystkich pokoi objętych zaproszeniem usunięci zostaną: {{userCaption}}. Dokumenty utworzone w tych pokojach (autorzy: {{userCaption}}) zostaną automatycznie przypisane właścicielom pokoi."
+  },
+  {
+   "id": "DocsConnect:AnonymousSupport",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as 'service given anonymously', while the setting lets anonymous users open documents.",
+   "was": "Obsługa anonimowa",
+   "s": "Obsługa użytkowników anonimowych"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows an older English text: it mentions own API keys, and loses the editing engine, the own infrastructure and scaling the service.",
+   "was": "Osadź edytory {{productName}} — dokumenty, arkusze kalkulacyjne, prezentacje, formularze i pliki PDF — we własnej platformie. Uruchamiaj instancje w chmurze przy użyciu własnych kluczy API i pozwól użytkownikom edytować wspólnie w czasie rzeczywistym w ramach elastycznej subskrypcji.",
+   "s": "Osadź {{productName}} — silnik edycji online dokumentów, arkuszy kalkulacyjnych, prezentacji, formularzy i plików PDF — we własnej infrastrukturze. Twórz instancje w chmurze, włącz użytkownikom współedycję w czasie rzeczywistym i skaluj usługę dzięki elastycznej subskrypcji."
+  },
+  {
+   "id": "DocsConnect:CopySecretKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Secret key' is 'sekretny klucz' in the settled terms, not 'klucz tajny'.",
+   "was": "Skopiuj klucz tajny",
+   "s": "Skopiuj sekretny klucz"
+  },
+  {
+   "id": "DocsConnect:EditorPreviewFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Secret key' is 'sekretny klucz' in the settled terms, not 'klucz tajny'.",
+   "was": "Nie udało się załadować podglądu edytora. Sprawdź adres instancji i klucz tajny.",
+   "s": "Nie udało się załadować podglądu edytora. Sprawdź adres instancji i sekretny klucz."
+  },
+  {
+   "id": "DocsConnect:FileSizeLimitsTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The explanation after the dash does not agree with the sentence, and a hyphen stands for a dash.",
+   "was": "Wartość jest ograniczona do {{limit}} bajtów ({{size}}) - maksymalny rozmiar pliku dozwolony przy przetwarzaniu dokumentów.",
+   "s": "Wartość jest ograniczona do {{limit}} bajtów ({{size}}) — to maksymalny rozmiar pliku dozwolony przy przetwarzaniu dokumentów."
+  },
+  {
+   "id": "DocsConnect:GetStartedDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Edytory współpracujące' means that the editors cooperate; collaborative editing is meant.",
+   "was": "Osadź hostowane w chmurze edytory dokumentów, arkuszy kalkulacyjnych, prezentacji i plików PDF — współpracujące i zgodne z MS Office, z własnymi kluczami. Bez konieczności instalowania serwera.",
+   "s": "Osadź hostowane w chmurze edytory dokumentów, arkuszy kalkulacyjnych, prezentacji i plików PDF — z funkcją współpracy, zgodne z MS Office i z własnymi kluczami. Bez konieczności instalowania serwera."
+  },
+  {
+   "id": "DocsConnect:LiveViewer",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Widzowie na żywo' suggests the audience of a broadcast; a person who views documents is 'przeglądający'.",
+   "was": "Widzowie na żywo",
+   "s": "Przeglądający na żywo"
+  },
+  {
+   "id": "DocsConnect:LiveViewerSubtitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Widz' is a spectator, the settled word is 'przeglądający', and the word 'document' is lost.",
+   "was": "Widzowie z dostępem tylko do odczytu",
+   "s": "Przeglądający dokumenty z dostępem tylko do odczytu"
+  },
+  {
+   "id": "DocsConnect:PlanUsersTooltip",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Widz' is a spectator; the settled word for a viewer is 'przeglądający'.",
+   "was": "Obejmuje {{count}} unikalnych edytorów i {{count}} unikalnych widzów miesięcznie. Użytkownik zajmuje miejsce przy pierwszym otwarciu dokumentu i zachowuje je do końca okresu rozliczeniowego.",
+   "s": "Obejmuje {{count}} unikalnych edytorów i {{count}} unikalnych przeglądających miesięcznie. Użytkownik zajmuje miejsce przy pierwszym otwarciu dokumentu i zachowuje je do końca okresu rozliczeniowego."
+  },
+  {
+   "id": "DocsConnect:PromoDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Niezależne od magazynu' reads as independent of a warehouse; storage is 'pamięć' in the interface.",
+   "was": "Dodaj do swojego ekosystemu w pełni funkcjonalny silnik edycji dokumentów. Utwórz instancję, aby podłączyć niezależne od magazynu edytory dokumentów, arkuszy kalkulacyjnych, prezentacji i plików PDF — korzystając z <1>ponad 50 gotowych konektorów</1> dla platform, których już używasz, lub połącz się z własną platformą przez API. Jedną instancję możesz podłączyć do wielu platform.",
+   "s": "Dodaj do swojego ekosystemu w pełni funkcjonalny silnik edycji dokumentów. Utwórz instancję, aby podłączyć niezależne od pamięci masowej edytory dokumentów, arkuszy kalkulacyjnych, prezentacji i plików PDF — korzystając z <1>ponad 50 gotowych konektorów</1> dla platform, których już używasz, lub połącz się z własną platformą przez API. Jedną instancję możesz podłączyć do wielu platform."
+  },
+  {
+   "id": "DocsConnect:Remaining",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pozostali' means 'the other users', while the number shows how many places are still available.",
+   "was": "Pozostali",
+   "s": "Pozostało"
+  },
+  {
+   "id": "DocsConnect:ReportGenerationHint",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'zapisany w Pliki', and the second sentence has no clear subject.",
+   "was": "Wygenerowanie raportu może chwilę potrwać. Po jego przygotowaniu zostanie zapisany w {{sectionName}}.",
+   "s": "Wygenerowanie raportu może chwilę potrwać. Gotowy raport zostanie zapisany w sekcji {{sectionName}}."
+  },
+  {
+   "id": "DocsConnect:SecretKeyLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Secret key' is 'sekretny klucz' in the settled terms, not 'klucz tajny'.",
+   "was": "Klucz tajny",
+   "s": "Sekretny klucz"
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Omits that Dev Pack is included and says 'a month' instead of 30 days.",
+   "was": "Dostępny jest bezpłatny miesięczny okres próbny. Karta kredytowa nie jest wymagana.",
+   "s": "Dostępny jest 30-dniowy bezpłatny okres próbny, obejmujący Dev Pack. Karta kredytowa nie jest wymagana."
+  }
+ ]
+}

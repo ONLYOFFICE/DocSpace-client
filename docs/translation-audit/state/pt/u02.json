@@ -1,0 +1,648 @@
+{
+ "lang": "pt",
+ "unit": "u02",
+ "at": "2026-12-24T14:42:10.187Z",
+ "hashes": "262febd5a2aa76b1fa9c9d26a736947511875607da92d4dbf6dd1a434e141833edf86785ef3724ce071462cdff1cf5a03583dbf478423bb3360e37c1f1a36bcb3d22c1e4da5e883049dc28aaefe4f391510dc02d5bf8de4e14cf3c07493993270e7d6f20984a8cc3b131734ecd9578d8ad1ee10bf9bc2878cdf3e739ec2b8de09187adf55c61aec6aff07e30ea2e2698d412a25ddcd73ebb99c45c4fea3a7cce16cec19811bab45b33caae92c4412cfee5ee11c4b33adadea0222a704dbd8eac438015b5079768a6f9d55755c56ff2651f67d5d5aeb4f2cfe1e34812cd303edafca81e3c99a0747b9d0d3ee562dbd65788caa22dcea4eb702d74e93c9bd314898515d94ef69288c30e7e4b7581a5cde0f1b44839483964afff15e487d27143965517302f924877390be3d523d3673a1e6bbb4ed85823bad17be81fcd6946fafebfdec29539a0ce81297bd047a56e63d74e33c6e99c67a90c3c36113557f9622fc1e21ecba6a2c367a7dec26eeef01bfea5262e703cf0e3205d5fba41a6734fe41fa46c0c641dcf4f524b09fd4b434ac9d2af51e367cce6c8f140aecc4e6d430261bd694d63a485003c6a75b0e40404fa65b7eb97a6e36e6b9429f728be55081a3bfbe7b2dbbdb8b198f505160920a3b98306a29ef079ebd5943213339ab5bcc8b4a6ac4f454a078de105c360b561edb0ecb193aa9eef0c2410aa67fcffd154486a0bcecd5058d86901c52e12684bf05d49c843d33b1dec90c56c91fa06b271798725cbca0f4520afbf48395fa08f8ee30f3443aee9e5e12587a6d2c315ef11d87e1b6965003c39b09ac04cdbe125c793fb9b8bf72b4f75c3f51b781a644ae95ff026ea0b52b796718bbedd922e40af7d93cfee2d1136b215ceb5735c73dd6609d985b4d51edde2ec3728ce4f7c03ffd8ce1714e4f796de4d64ae28b20dddc2c7a06d01c43b42f3f1c1c8bb5dfc270f395121b2a85c31cdb602588662cf1fcf6cc7c9a5b6a42a66be6884ce018e9f76473d041b76586d3e702cd67234668220985a003d7c7f20e9680bd5465269058817b9099690cda997d2acb6f6b43cb0e249e8aa0d457e4219cb4f591abfa492724c5e5d85a9d2be10129516a156d8b2e56b4e0fe62915ba3cc144247ec400ccbe13b48f7c277da3bdb768b85ae93945bf7a685bd17cc3751e79e9d8a88c653337974ec4d8bdd28fe509e46c357689fcda60ef1786e6dc8584dc9776c742a5ea81100ceeff1ed2af33797866e904ac3e9bd77e267b8afacfd9eba2f7fa4f3146cf7a1a2bd2cece90dd84b355db754cb9e12ce913c43530cbb6d24129f1598036b4c58322fcf221442b125f0394dbb2c302ed3c3ec272dac375d9dd19991839dad26d342f534c37ee2b1615b13488720b16cbf1fcdd890fc0a0ae9136d5a22e39d0977398173741fd55b50a0ae02477877655dceed50ebf2829e87350d407925d3ee5ecc25bea9cafb0723dbe07ca628ccd154b09dca0e663a86158158e21cad90fe5499faa3b8221335170b31e7815037072253fe986140c87c22ba30cb7e8888d1af329ab367acc190c136268b23cef5da7ae813afb9576df930d68dca14c709a7725414237d303bcaacd0e120259264ff7bdb15ae004247a3a3d0736db573b71d30da02f33083cb2b706f30116da321c108cb0a86008bc692132138e4f9e495219aa7cfd4cbae33e4d328ba79e41b39df607a044a998ee5b9e3da9a8951253cdb947cc37fedb1145f8a5baa3ab559c02dd8a02f2a1adea16635a7ca58968e201f5eec5a7478113b9bf4d80641a02bb14567c7f0f8be291897f50243e3d1ef10984fa71a917d734a04512c0df38dbc7225e13d0cecf3b243cf073c19d0aa121b6f2607985183fbed4feb4c311abef173c656325fccc91c33e13402ff28200e4b51af1ad1565f5eb265bcd9fb0e5048754b37018754f500150218240ed13ebcf3f588cd2d10e68f10fae02d19a1e88cf693e543849cccdf8f4344580c27cc6c742a488d537f3bf1a3cb71337807ae21182b99e17968507c104789aaf522f85390dc138a2c77ae1a1c041ed549ff0e7aa724c674a789b87a68eee63acd5f7d894ebe19f8fdd450058164d2557cbcd1b0a323e070b2b46b2276a3acda3f01263590dc8da60491030f054fafc7a3442a026e11cc3b872146a7c052f8228a7bf8a139a1eaffe56884adf772394926c5a16c6760d9350aa9ce69155911bcc03ebb2abacdd58348f6257720abeb52eee3be9f900dea2288d3b2cb9aa710ea34f0fcaaa27391f1ea38e48009a4cdc43eaf18cb7008a509a62148953d733bd7bdab2630975383ba627cb6321c59d566f4355e26c435574ff4355290499863f4fdb028d5ede914d7f68b83469d165b59f961045f7bb30e421446fd835df8e967eec5dec9618c714b81301b2174fdb1d06d31ee5953dd2e88a190b9104b2140165d4ef525140e72e0c3d3441af2a9f6e63a0825ef5da69cb5597d58ab620a89c65f9cd449a77e6c7a3888924d62a68f850b93daf6f0ef74a84c1d5d0fe460b1505ab5620dbe110f111baf87a124889badbb4b4c4064feb1d8862865e9d3879a434ecba84e19e86008eb7f79638c095d2988c89676989326892e3f79044ca6bab23b8c645facd8f76bf7b7d023ccf4836470d6e7ac112e5ce0d5367ca5ff4ba09ddd9381a96849fb790faca8aef75d8c2efa0b0bcd32c9ecc0bc6c82cb030b4e800f401599b0324c296bcf5e16de85a13b6e0c231490cc1606300227c851b6a99ea99cd5c17b527340599063dd1637f22ac35dd82cd",
+ "findings": [
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Literal rendering of broken English: 'your conclusion is registered, keep the follow-up' does not tell the user that their part was recorded and that they can follow the form.",
+   "was": "A sua conclusão é registada, mantenha o acompanhamento do formulário.",
+   "s": "A sua parte foi registada. Acompanhe o progresso do formulário."
+  },
+  {
+   "id": "Common:BadgeMyDraftTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "European Portuguese needs the article before the possessive, as in the sibling labels 'Os meus agentes' and 'O meu perfil'.",
+   "was": "Meu rascunho",
+   "s": "O meu rascunho"
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition is missing in 'interface espaço de trabalho', and Brazilian 'você pode' is used instead of the European form of address.",
+   "was": "Observação: você pode ativar idiomas RTL para a interface espaço de trabalho no modo beta. O suporte RTL para os editores estará disponível em breve.",
+   "s": "Nota: pode ativar idiomas RTL para a interface do espaço de trabalho no modo beta. O suporte RTL para os editores estará disponível em breve."
+  },
+  {
+   "id": "Common:BookTraining",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Menu item label is an imperative addressed to the user, while action labels in the interface use the infinitive.",
+   "was": "Agende uma formação",
+   "s": "Agendar uma formação"
+  },
+  {
+   "id": "Common:BrandingSubtitleMobile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'afectarão' is the pre-reform spelling; the interface uses the current orthography ('afetarão').",
+   "was": "Carregue o seu logótipo ou gere-o a partir de texto para proporcionar uma experiência de marca aos seus utilizadores. Estas definições afectarão todos os seus espaços de trabalho.",
+   "s": "Carregue o seu logótipo ou gere-o a partir de texto para proporcionar uma experiência de marca aos seus utilizadores. Estas definições afetarão todos os seus espaços de trabalho."
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Traga o crédito de volta para' means 'bring the credit back to (somewhere)'; the field sets the balance up to which the wallet is topped up.",
+   "was": "Traga o crédito de volta para",
+   "s": "Repor o crédito até"
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown when the service is disabled but says it is already enabled, and the page name 'Services' is left in English although the page is called 'Serviços'.",
+   "was": "Serviço de IA integrado, ativado na página <1>Services</1>",
+   "s": "Serviço de IA integrado (pode ser ativado na página <1>Serviços</1>)"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'de' and 'que' are missing: 'com mais {{peopleNumber}} administradores' means 'with N additional admins' instead of 'with more than N admins'.",
+   "was": "Os planos de preços com mais {{peopleNumber}} administradores só estão disponíveis sob pedido.",
+   "s": "Os planos de preços com mais de {{peopleNumber}} administradores só estão disponíveis sob pedido."
+  },
+  {
+   "id": "Common:ChangeButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Trocar' (swap) differs from 'Alterar', used for every other 'Change' action, including the titles of the dialogs this button confirms.",
+   "was": "Trocar",
+   "s": "Alterar"
+  },
+  {
+   "id": "Common:ChangeShedule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Change' was translated as a verb, giving the meaningless 'to change scheduled'; it is a status label meaning that a change is scheduled.",
+   "was": "Alterar agendado",
+   "s": "Alteração programada"
+  },
+  {
+   "id": "Common:ChangeUserPermissions",
+   "type": "style",
+   "sev": "minor",
+   "d": "A full-sentence hint telling the user what to do is in the infinitive; it needs the polite imperative.",
+   "was": "Alterar as permissões de utilizador para as pessoas convidadas ou <1>atualizar o seu plano tarifário</1>.",
+   "s": "Altere as permissões de utilizador das pessoas convidadas ou <1>atualize o seu plano tarifário</1>."
+  },
+  {
+   "id": "Common:ChangeUserPermissionsOnly",
+   "type": "style",
+   "sev": "minor",
+   "d": "A full-sentence hint telling the user what to do is in the infinitive; it needs the polite imperative.",
+   "was": "Alterar as permissões de utilizador para as pessoas convidadas.",
+   "s": "Altere as permissões de utilizador das pessoas convidadas."
+  },
+  {
+   "id": "Common:ChargeAmount",
+   "type": "style",
+   "sev": "major",
+   "d": "'método de pagamento cadastrado' is Brazilian; 'cadastrado' is not used in this sense in European Portuguese.",
+   "was": "Um valor de <1>{{price}}</1> será cobrado do seu método de pagamento cadastrado.",
+   "s": "Será cobrado um valor de <1>{{price}}</1> no seu método de pagamento guardado."
+  },
+  {
+   "id": "Common:ChooseAnother",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label is an imperative addressed to the user, while buttons in the interface use the infinitive.",
+   "was": "Escolha outro",
+   "s": "Escolher outro"
+  },
+  {
+   "id": "Common:ChooseFromList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label is an imperative addressed to the user, while buttons in the interface use the infinitive.",
+   "was": "Escolha a partir da lista",
+   "s": "Escolher da lista"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to select a language ('idioma') instead of a country.",
+   "was": "Selecione um idioma para visualizar os modelos de formulário disponíveis.",
+   "s": "Selecione um país para ver os modelos de formulário disponíveis"
+  },
+  {
+   "id": "Common:CollectResultsInXlsx",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Toggle label uses Brazilian 'colete' in the imperative; toggles and actions use the infinitive, and the settled verb is 'recolher'.",
+   "was": "Colete os resultados em XLSX",
+   "s": "Recolher os resultados em XLSX"
+  },
+  {
+   "id": "Common:ConfirmationText",
+   "type": "style",
+   "sev": "minor",
+   "d": "'proceder' without a complement is a calque of 'proceed', and 'de' is missing after 'Tem a certeza'; the other dialogs say 'Tem a certeza de que quer continuar?'.",
+   "was": "Todos os dados que introduziu serão perdidos. Tem a certeza que quer proceder?",
+   "s": "Todos os dados que introduziu serão perdidos. Tem a certeza de que quer continuar?"
+  },
+  {
+   "id": "Common:ConnectDatabase",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition is missing in 'banco dados', and the term is Brazilian; the settled term is 'base de dados'.",
+   "was": "Conectar um banco dados",
+   "s": "Conectar uma base de dados"
+  },
+  {
+   "id": "Common:ConnectingAccount",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian gerund; European Portuguese uses 'a' + infinitive, as the other progress labels do.",
+   "was": "Conectando conta",
+   "s": "A conectar conta"
+  },
+  {
+   "id": "Common:ConnectionFailed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before the subject of the sentence.",
+   "was": "Conexão falhou",
+   "s": "A conexão falhou"
+  },
+  {
+   "id": "Common:ConnectionUrl",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The acronym URL is written 'Url', unlike everywhere else.",
+   "was": "Url de ligação",
+   "s": "URL de ligação"
+  },
+  {
+   "id": "Common:ContentRestricted",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses Brazilian 'arquivos' and 'download' instead of 'ficheiros' and 'transferência', and articles are missing in the enumeration.",
+   "was": "A cópia de conteúdo, download de arquivos e impressão são restritos.",
+   "s": "A cópia de conteúdo, a transferência de ficheiros e a impressão estão restringidas."
+  },
+  {
+   "id": "Common:CopyOperation",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian gerund; European Portuguese uses 'a' + infinitive, as the other progress labels do.",
+   "was": "Copiando",
+   "s": "A copiar"
+  },
+  {
+   "id": "Common:CopyingTemplate",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian gerund; European Portuguese uses 'a' + infinitive, as the other progress labels do.",
+   "was": "Copiando...",
+   "s": "A copiar..."
+  },
+  {
+   "id": "Common:CreateVirtualDataRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label is an imperative, while all sibling 'Create ...' buttons use the infinitive 'Criar'.",
+   "was": "Crie uma sala de dados virtual",
+   "s": "Criar sala de dados virtual"
+  },
+  {
+   "id": "Common:CustomFilterDescriptionSpreadsheet",
+   "type": "style",
+   "sev": "minor",
+   "d": "The Brazilian gerund 'Visualizando' differs from the sibling access descriptions, which use the noun 'Visualização'.",
+   "was": "Visualizando com filtros aplicados. Todas as outras opções de edição estão disponíveis.",
+   "s": "Visualização com filtros aplicados. Todas as outras opções de edição estão disponíveis."
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Invite your team', while the English now says the module is ready for the whole team and the description says no invites are needed.",
+   "was": "Convidar a sua equipa",
+   "s": "Pronto para toda a equipa"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Only says 'Keep this window open'; the warning that cancelling means starting over is missing.",
+   "was": "Mantenha esta janela aberta",
+   "s": "Não feche esta janela até a configuração estar concluída — se cancelar, terá de começar de novo."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Create blank form' instead of the progress step 'Adding your first form'.",
+   "was": "Criar formulário em branco",
+   "s": "A adicionar o seu primeiro formulário"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Create a room', while the progress step is now 'Setting things up'.",
+   "was": "Criar uma sala",
+   "s": "A preparar tudo"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Invite everyone' as a command instead of the progress step 'Inviting your team'.",
+   "was": "Convidar todos",
+   "s": "A convidar a sua equipa"
+  },
+  {
+   "id": "Common:DecryptionPortalTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'descriptografia' is Brazilian; the interface uses 'desencriptar/encriptação', and the sentence has no verb.",
+   "was": "O processo de descriptografia em andamento",
+   "s": "O processo de desencriptação está em curso"
+  },
+  {
+   "id": "Common:DefaultAISetupDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period of the sentence is missing.",
+   "was": "Defina o modelo predefinido utilizado no chat de IA e nos agentes",
+   "s": "Defina o modelo predefinido utilizado no chat de IA e nos agentes."
+  },
+  {
+   "id": "Common:DeleteFormSpaceWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The checkbox label has a redundant 'Eu' and a final period, unlike the same sentence for agents.",
+   "was": "Eu compreendo as consequências e quero eliminar o espaço.",
+   "s": "Compreendo as consequências e quero eliminar o espaço"
+  },
+  {
+   "id": "Common:DeleteVersionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The pronouns refer to 'uma versão' (feminine), so 'vê-lo ou restaurá-lo' has the wrong gender.",
+   "was": "Está prestes a eliminar uma versão de ficheiro. Deixará de ser possível vê-lo ou restaurá-lo. Tem a certeza de que quer continuar?",
+   "s": "Está prestes a eliminar uma versão de ficheiro. Deixará de ser possível vê-la ou restaurá-la. Tem a certeza de que quer continuar?"
+  },
+  {
+   "id": "Common:DeveloperLicense",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The edition name is translated with the Brazilian word 'Desenvolvedor', while the parallel edition 'Enterprise', shown next to it in the same sentence, stays in English.",
+   "was": "Desenvolvedor",
+   "s": "Developer"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An extra colon is added to the label; the English and the sibling labels have none.",
+   "was": "Domínio:",
+   "s": "Domínio"
+  },
+  {
+   "id": "Common:DownloadAndOpenReport",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Brazilian 'baixe' instead of 'transferir', and the button label is an imperative instead of the infinitive.",
+   "was": "Baixe e abra o relatório",
+   "s": "Transferir e abrir o relatório"
+  },
+  {
+   "id": "Common:DueToday",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Prazo hoje' means 'deadline today'; this heads the amount to be paid today.",
+   "was": "Prazo hoje",
+   "s": "A pagar hoje"
+  },
+  {
+   "id": "Common:EditUserInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian gerund; European Portuguese uses 'a' + infinitive.",
+   "was": "<1>Já editando:</1> {{editingCount}}",
+   "s": "<1>Já a editar:</1> {{editingCount}}"
+  },
+  {
+   "id": "Common:EditingBy",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Está sendo editado' is Brazilian; European Portuguese says 'está a ser editado'.",
+   "was": "Está sendo editado por: {{users}}",
+   "s": "Está a ser editado por: {{users}}"
+  },
+  {
+   "id": "Common:EmailErrorMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Endereço' is capitalized in the middle of the sentence, and 'email' differs from the settled spelling 'e-mail'.",
+   "was": "O Endereço de email não é válido. Pode editar o email ao clicar duas vezes sobre ele.",
+   "s": "O endereço de e-mail não é válido. Pode editar o e-mail ao clicar duas vezes sobre ele."
+  },
+  {
+   "id": "Common:Embed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Embutir' differs from 'incorporar/incorporação', used for embedding everywhere else, including the settings this button opens.",
+   "was": "Embutir",
+   "s": "Incorporar"
+  },
+  {
+   "id": "Common:EmptyMyForms",
+   "type": "style",
+   "sev": "major",
+   "d": "Brazilian 'Você' as subject; the European Portuguese interface addresses the user without the pronoun.",
+   "was": "Você ainda não tem formulários. Crie ou carregue um formulário para começar.",
+   "s": "Ainda não tem formulários. Crie ou carregue um formulário para começar."
+  },
+  {
+   "id": "Common:EnableNotifications",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Permitir' (allow) does not match its counterpart 'Desativar notificações' or the settled 'ativar' for 'enable'.",
+   "was": "Permitir notificações",
+   "s": "Ativar notificações"
+  },
+  {
+   "id": "Common:EncryptionKeysReload",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Encriptação' is wrongly capitalized in the middle of the sentence.",
+   "was": "As chaves de Encriptação têm de ser reinseridas",
+   "s": "As chaves de encriptação têm de ser reintroduzidas"
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'plano de tarifário' is ungrammatical; the term is 'plano tarifário'.",
+   "was": "Não foi possível atualizar o plano de tarifário. Tente de novo mais tarde ou contacte o departamento de vendas.",
+   "s": "Não foi possível atualizar o plano tarifário. Tente novamente mais tarde ou contacte o departamento de vendas."
+  },
+  {
+   "id": "Common:ErrorReportDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'no formulário livre' turns 'in free form' into a non-existent 'free form' document; the user is asked to describe the problem in their own words.",
+   "was": "Abra o relatório abaixo para ver que dados estão incluídos. Os relatórios de erros não contêm quaisquer dados pessoais dos utilizadores. Para ajudar a nossa equipa a compreender melhor o problema, descreva-o no formulário livre utilizando o campo de comentários.",
+   "s": "Abra o relatório abaixo para ver que dados estão incluídos. Os relatórios de erros não contêm quaisquer dados pessoais dos utilizadores. Para ajudar a nossa equipa a compreender melhor o problema, descreva-o por palavras suas no campo de comentários."
+  },
+  {
+   "id": "Common:EveryMinute",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Todo minuto' without the article is Brazilian; the sibling says 'A cada hora'.",
+   "was": "Todo minuto",
+   "s": "A cada minuto"
+  },
+  {
+   "id": "Common:EveryMonth",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Todo mês' without the article is Brazilian; European Portuguese says 'Todos os meses'.",
+   "was": "Todo mês",
+   "s": "Todos os meses"
+  },
+  {
+   "id": "Common:EveryWeek",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Toda semana' without the article is Brazilian; European Portuguese says 'Todas as semanas'.",
+   "was": "Toda semana",
+   "s": "Todas as semanas"
+  },
+  {
+   "id": "Common:EveryYear",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Todo ano' without the article is Brazilian; European Portuguese says 'Todos os anos'.",
+   "was": "Todo ano",
+   "s": "Todos os anos"
+  },
+  {
+   "id": "Common:FeeAppliesToEachBackup",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Por favor, note:' is a word-for-word calque of 'Please note:'.",
+   "was": "Por favor, note: uma taxa é aplicada a cada backup.",
+   "s": "Nota: é aplicada uma taxa a cada backup."
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition before the date is missing.",
+   "was": "O ficheiro será eliminado permanentemente {{date}}",
+   "s": "O ficheiro será eliminado permanentemente a {{date}}"
+  },
+  {
+   "id": "Common:FilesSizeExceedsLimit",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Brazilian 'arquivos', and 'estão muito grandes' uses the wrong verb for size; the singular string says 'é'.",
+   "was": "Os arquivos estão muito grandes. O tamanho máximo é {{maxSize}}.",
+   "s": "Os ficheiros são muito grandes. O tamanho máximo é {{maxSize}}."
+  },
+  {
+   "id": "Common:FirstAddPaymentMethod",
+   "type": "style",
+   "sev": "major",
+   "d": "Brazilian 'você precisa adicionar'; European Portuguese drops the pronoun and requires 'precisar de'.",
+   "was": "Primeiro, você precisa adicionar um método de pagamento.",
+   "s": "Primeiro, precisa de adicionar um método de pagamento"
+  },
+  {
+   "id": "Common:FolderLinkExpired",
+   "type": "style",
+   "sev": "major",
+   "d": "Brazilian 'você está tentando abrir' instead of the European 'está a tentar abrir'.",
+   "was": "O link da pasta que você está tentando abrir não existe ou expirou.",
+   "s": "O link da pasta que está a tentar abrir não existe ou expirou."
+  },
+  {
+   "id": "Common:FoldersAndFilesWillBeCopied",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Brazilian 'arquivos', and 'copiados no destino' has the wrong preposition: items are copied to the destination.",
+   "was": "Pastas e arquivos serão copiados no destino",
+   "s": "As pastas e os ficheiros serão copiados para o destino"
+  },
+  {
+   "id": "Common:FoldersSizeExceedsLimit",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'estão muito grandes' uses the wrong verb for size; the singular string says 'é'.",
+   "was": "As pastas estão muito grandes. O tamanho máximo é {{maxSize}}.",
+   "s": "As pastas são muito grandes. O tamanho máximo é {{maxSize}}."
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The string is left in English.",
+   "was": "for days: {{count}}",
+   "s": "por dias: {{count}}"
+  },
+  {
+   "id": "Common:FormStoppedNotify",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'O formulário parou' says the form stopped by itself; the history entry means that someone stopped it.",
+   "was": "O formulário parou.",
+   "s": "Formulário interrompido."
+  },
+  {
+   "id": "Common:GeneralLinkRevokedAndCreatedSuccessfully",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says that the new link was revoked and created, which is contradictory; the English only reports that a new link was created.",
+   "was": "Novo link geral revogado e criado com sucesso",
+   "s": "Novo link geral criado com sucesso"
+  },
+  {
+   "id": "Common:GoBack",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label is an imperative addressed to the user, while buttons in the interface use the infinitive.",
+   "was": "Volte",
+   "s": "Voltar"
+  },
+  {
+   "id": "Common:GoToMyRooms",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Names a section 'As Minhas Salas' that is not in the interface; the English says 'Go to rooms' and the section is called 'Salas'.",
+   "was": "Ir para As Minhas Salas",
+   "s": "Ir para as salas"
+  },
+  {
+   "id": "Common:GoToStripe",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label is an imperative, while the sibling 'Go to ...' buttons use 'Ir para'.",
+   "was": "Vá para o Stripe",
+   "s": "Ir para o Stripe"
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'período de tolerância' in the sibling billing notices but 'período de carência' here.",
+   "was": "O período de carência está ativo <1>de {{fromDate}} a {{byDate}}</1> (dias restantes: {{delayDaysCount}}).",
+   "s": "O período de tolerância está ativo <1>de {{fromDate}} a {{byDate}}</1> (dias restantes: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GroupsNotFoundDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ajuste seus parâmetros' lacks the article required before the possessive in European Portuguese.",
+   "was": "Nenhum grupo corresponde à sua pesquisa. Ajuste seus parâmetros de pesquisa ou limpe o campo de pesquisa para ver a lista completa de grupos.",
+   "s": "Nenhum grupo corresponde à sua pesquisa. Ajuste os seus parâmetros de pesquisa ou limpe o campo de pesquisa para ver a lista completa de grupos."
+  },
+  {
+   "id": "Common:HasFullAccess",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Ele' calls every user 'he', although the tooltip is shown for any owner or admin.",
+   "was": "Ele tem acesso total à sala",
+   "s": "Tem acesso total à sala"
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must come before the name, as in the knowledge base and skill set entries.",
+   "was": "<1>«{{roomTitle}}»</1> agente criado",
+   "s": "Agente <1>«{{roomTitle}}»</1> criado"
+  },
+  {
+   "id": "Common:HistoryFormSpaceCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must come before the name, as in the knowledge base and skill set entries.",
+   "was": "<1>«{{roomTitle}}»</1> espaço criado",
+   "s": "Espaço <1>«{{roomTitle}}»</1> criado"
+  },
+  {
+   "id": "Common:HistoryRoomCopied",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must come before the name, as in the knowledge base and skill set entries.",
+   "was": "<1>«{{roomTitle}}»</1> sala copiada",
+   "s": "Sala <1>«{{roomTitle}}»</1> copiada"
+  },
+  {
+   "id": "Common:HistoryRoomCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must come before the name, as in the knowledge base and skill set entries.",
+   "was": "<1>«{{roomTitle}}»</1> sala criada",
+   "s": "Sala <1>«{{roomTitle}}»</1> criada"
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular 'their' was read as a plural: the entry describes one user, so the verb must be singular.",
+   "was": "Enviaram a sua parte. O formulário foi enviado para o próximo destinatário.",
+   "s": "Enviou a sua parte. O formulário foi enviado para o próximo destinatário."
+  },
+  {
+   "id": "Common:Homepage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The accent is missing in 'Página'.",
+   "was": "Pagina inicial",
+   "s": "Página inicial"
+  },
+  {
+   "id": "Common:InstanceId",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Digite seu ID' is Brazilian: the interface uses 'Introduza', and the possessive needs an article.",
+   "was": "Digite seu ID de instância",
+   "s": "Introduza o ID da sua instância"
+  },
+  {
+   "id": "Common:InsufficientFundsWithTopUp",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'recargue' is a misspelling of 'recarregue', and the possessives lack the article required in European Portuguese.",
+   "was": "Sua carteira tem fundos insuficientes. Por favor, <1>recargue sua carteira</1> e tente efetuar a compra novamente.",
+   "s": "A sua carteira tem fundos insuficientes. Por favor, <1>recarregue a sua carteira</1> e tente efetuar a compra novamente."
+  },
+  {
+   "id": "Common:InvitationToAgent",
+   "type": "style",
+   "sev": "major",
+   "d": "Brazilian 'convida você a participar do' instead of the European 'convida-o(a) a participar no'.",
+   "was": "<1>{{displayName}}</1> convida você a participar do agente de IA <1>{{agentName}}</1>.",
+   "s": "<1>{{displayName}}</1> convida-o(a) a participar no agente de IA <1>{{agentName}}</1>."
+  },
+  {
+   "id": "Common:InvitationToPortal",
+   "type": "style",
+   "sev": "major",
+   "d": "Brazilian 'convida você para participar do', and 'colaboração segura de documentos' is a calque of 'document collaboration'.",
+   "was": "<1>{{displayName}}</1> convida você para participar do espaço de trabalho <1>{{spaceAddress}}</1> para colaboração segura de documentos.",
+   "s": "<1>{{displayName}}</1> convida-o(a) a participar no espaço de trabalho <1>{{spaceAddress}}</1> para colaborar em documentos de forma segura."
+  },
+  {
+   "id": "Common:InvitationToRoom",
+   "type": "style",
+   "sev": "major",
+   "d": "Brazilian 'convida você para participar da', and 'colaboração segura de documentos' is a calque of 'document collaboration'.",
+   "was": "<1>{{displayName}}</1> convida você para participar da sala <1>{{roomName}}</1> para colaboração segura de documentos.",
+   "s": "<1>{{displayName}}</1> convida-o(a) a participar na sala <1>{{roomName}}</1> para colaborar em documentos de forma segura."
+  }
+ ]
+}

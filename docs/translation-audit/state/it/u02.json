@@ -1,0 +1,648 @@
+{
+ "lang": "it",
+ "unit": "u02",
+ "at": "2026-12-24T13:42:21.479Z",
+ "hashes": "fdd5ecbaba98c649205e46bcf4f1f366d5394ed2cbc8dc2d683ac589d44b0925739c1666164e1fe0d27df9104bc8e0d98289bb81786186d33ef928f63e5f1699fac0d5ef667772baab3aa9e99977e72dce60d67d244ccdd7a442bb602840dfb00e7dbdd172a13eb1753c2740e69479f79b9814d1a3477d66d0322c50402a675a734289265c612f2075cc5afb07657e0cf02be13f2133acab2da1c68f919ea6c81e294637135f87ad2a2666a53a1154d4dbb211c4ac337db10d1773b8c7b21ca1c1f04406b8902228239afe68b9bb55b76dbf11e715212908c294cdf08c7f1f9e3bf9a57d0d28f97fd350203119495780663225d081c95f50c854c68a6b18b94a13d82e10440cf9677d09dd6551e1ab76e4598e578e570608b32bcb03c216962f4bfd6ce9e40dbde8e35ea1a5ba23cc252b5ad4d2726411ad0d0a789d4ea259278fce6ebca33508cf0d6e564846694b0d40bda38d3882106b8375714a18adbbe9b93dac91d76f31163d1bf28e2911339da923497424ebc7af30a2decfb19dcf5cba2dcb45ffca1749c1904a157fee0fe6c4a19641693d9592033b71a9a159a07349778b79b54c023bff66c284a65ccf1eec40bd7abed8c1075f28c34ef6c9ced7a683a0d206593730932451ceb8dacaf5f3e28fc474ec16777920aa00679b978ba927aa99ac43ae5b909ba5fc0a94b859f9f954cb83974bd375e553d4c768969558a9e69470cf7c30164d866fdca4304ecdcb13e23f09d5382fb6c26163198f1f6b21a89e836e4f19f93db7bb178b68e659a7afb86e3eb3a61fc6705651869360f1fada680ae1ad1b84ed48b2b3a67082e8a4a9d930d1c9de7f12781ab223b94b0fe5a2ceb7dca95be2d2243c98b9f31e99106ba6f5b151cd4c5bee0d7c8bbdfd76835b729c10eba14596090e797b855e72dadba314a465d4e056fbb2aca412c294bc72012dc6975cba001625d0c3a08922d165e5587d8fd74f1e08de33e87b159047fed5d96957eab2ca8168bbf2c8734badeaba602d820072edabfdbc00fa18b43d33361ceb974028c7915f69ae20206457412382701b6fd2fc249d7c9388c41361b8280486c900c6121215f46af94f8b9ca6d9c3352844bd2de949b72a8ae98146469420dba86a6c8066e06fcdbd9bcfe4f6e2eb3ad9e63e9db93854b7bf7a8f63fd2df945891c6211debe13de860cd52e075e5e63637d7bdc2de389fcaf34e5388de9844a34ea592866b212d75ae119cc06c39d89afd62f439e0eb8685c43d9233fef48414c442ecb57fda06fde8b201e3d2aabf1298dce53cb50bdc10826bffe49853ac0892ec7e88364e0b383e2a150634712ebd927c552ba7601099fd885cc468a39e7111fcea9dcb6cf78c8d2e8ff24daf472ec1ce933d63d755c6fed1242656d816aff32e97875f94ba5a34d83117244c87598473f8be0241b39287ddceeae7265fde800c3ffcc713557975fccb38902b772a7afffdfc92b1cd94f23142e71ffb3b4ebe05c1f94478475599bb32c76f399f9f33ef6a45914af5fd1f9794bf8c9373fff3ecff37d6deb4bbee3d5297b702581810ff90a4e22ec8dc1337a3885ea1f942d3c1cce7e08c7a0f56bc698a4d4bebc2d07bcb63b9981683b13830266ff2ae3ae44be7c8786b41c2ebbbb1fd6b5b74bfedd1942a1e25c61e222fe91470451891fb2de246b6e3476ed6650f4174e2890bf3f15c2b5cd0857ce01de0e0d01240047b7a8927206c083e3e5d87fcb05fee6ea5b8d8725d9f43c46cd65d2f2e5b654864785161fecb9093b29c97e996cadfac525f0def503703dc36786449ec9b5c35d16a4a8a8f89d150887d5d3f6436a837317e166c363e2dd181f00597343e7b761bb7d8226804d9766e2498c2568c8df40c36527b3614cac8b6e5e0fde0d01a9f41ad197f282d8986a2f7b0c1d3220fac0ce6fbb68480bbdd4715342e02bb4344555b63ea23826ac4ab2cd367733d8d42a0673b550e688cf655a3fe37046cdf87bf99cc42499c6c73639320ffc9a83ebaf1872dbf213811d09901d3ef2bdaf2ed7316b59a6f6139ff5d61e70e61ff2fc1026832944dc3f5e249068652f8093fb992c99bfcf8427d2328df379ed30f6fe24551dc41644d81f4bf82cbc715ced2c30d33c4f3b265b1056dd36f559d82a24d535d2cae82895ac54ab8e7fa7f6e52992d640b45e7af2e1be1fb70c5688e23f32a86f62a40fda180d133f03aa7ee0bd0d42d86f0fe765af0b45de2693fc1cedaf16798ed0e6de74a99033d0ebc9e302c6510b7a4c1f7dfe855e289681f7624d9bcd1db100acc885fa37970e0b5afa5ba0cd57f881804c33615daff66f768dc84415492beb9683dceb969824eb9672903a90ff27b48c89af57abc26f06fe960d15c01ae6375d6d8eca125c5b88a59e6ba69344e1cc312dcbc841f945e384099d6b2dd0a052f49c971deda4869fe5882ab2141670cb77be44b1cfb80ac06e78bb3873a8742d149388940b96463be9a3f3199cb424736c1410c41c8f143cc65cbcf04edb7de05d2837e620eb2d80826c07aaa1e1119046bbd549d546af53e7c1b5e52910116018b320c050d4139db45daa1169e01d15cdbc6019652267171e850daa5cd298cbdccb7b2f4e19c530433067bc5d54b00c248b4d3c90d09160980cd49c8d76a5981728b96dbfaf2fab84851c747e2bdaf38e1d35c7aedd4f53f07672932e7896f85f6706c3dc6a40878c87c67fde9b419b15e7dbf0201b99d8c4104b820bb47439ce147a9bb112cda68b203018affc4350055fd8fa398202410913b192d8fc5d616dfb0c",
+ "findings": [
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Word-for-word calque of broken English: 'il tuo completamento è stato registrato' does not say that the user's part of the form was recorded.",
+   "was": "Il tuo completamento è stato registrato, tieni traccia del modulo.",
+   "s": "La tua parte è stata registrata. Segui l'avanzamento del modulo."
+  },
+  {
+   "id": "Common:BadgeYourTurnTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Richiede il tuo completamento' is a calque that reads as if the user had to be completed; filling out is 'compilazione' everywhere else.",
+   "was": "Questo modulo richiede il tuo completamento",
+   "s": "Questo modulo attende la tua compilazione"
+  },
+  {
+   "id": "Common:BarMaintenanceDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'nel funzionamento di servizio' lacks the article, and 'a breve termine' / 'possono apparire' are calques.",
+   "was": "Ci scusiamo per gli eventuali problemi tecnici a breve termine nel funzionamento di servizio, che possono apparire il {{targetDate}} durante l'aggiornamento di {{organizationName}} {{productName}}.",
+   "s": "Ci scusiamo per gli eventuali problemi tecnici temporanei nel funzionamento del servizio che potrebbero verificarsi il {{targetDate}} durante l'aggiornamento di {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Common:BarMaintenanceDisclaimer",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Assicurati che' requires the subjunctive: 'siano state', not 'sono state'.",
+   "was": "Per favore, assicurati che tutte le modifiche sono state salvate con successo durante la giornata.",
+   "s": "Assicurati che tutte le modifiche siano state salvate con successo durante la giornata."
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'l'interfaccia spazio di lavoro' lacks the preposition 'dello', and 'Ti preghiamo di notare' is a calque.",
+   "was": "Ti preghiamo di notare: puoi abilitare le lingue RTL per l'interfaccia spazio di lavoro in modalità beta. Il supporto RTL per gli editor sarà presto disponibile.",
+   "s": "Nota: puoi abilitare le lingue RTL per l'interfaccia dello spazio di lavoro in modalità beta. Il supporto RTL per gli editor sarà presto disponibile."
+  },
+  {
+   "id": "Common:BrandingSectionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'interfaccia di spazio di lavoro' needs the articulated preposition 'dello'.",
+   "was": "Specifica le informazioni sulla tua azienda, aggiungi link a risorse esterne e indirizzi email visualizzati nell’interfaccia di spazio di lavoro.",
+   "s": "Specifica le informazioni sulla tua azienda, aggiungi link a risorse esterne e indirizzi email visualizzati nell’interfaccia dello spazio di lavoro."
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'con più {{peopleNumber}} amministratori' is broken: 'di' (more than) is missing.",
+   "was": "I piani tariffari con più {{peopleNumber}} amministratori sono disponibili solo su richiesta.",
+   "s": "I piani tariffari con più di {{peopleNumber}} amministratori sono disponibili solo su richiesta."
+  },
+  {
+   "id": "Common:CannotRemoveMemberWhileUploads",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitives (Attendere, riprovare) while the interface addresses the user as 'tu', and 'batch' is left as jargon.",
+   "was": "Impossibile rimuovere il membro mentre i caricamenti sono in corso ({{count}}). Attendere il termine del batch, quindi riprovare.",
+   "s": "Impossibile rimuovere il membro mentre i caricamenti sono in corso ({{count}}). Attendi il completamento dei caricamenti, quindi riprova."
+  },
+  {
+   "id": "Common:ChangePassphraseHint",
+   "type": "style",
+   "sev": "major",
+   "d": "Formal 'Lei' forms (Inserisca, ne crei) in an interface that uses 'tu', and 'ri-cifrata' is an awkward coinage.",
+   "was": "Inserisca la passphrase corrente e ne crei una nuova. La chiave di cifratura verrà ri-cifrata con la nuova passphrase.",
+   "s": "Inserisci la passphrase corrente e creane una nuova. La tua chiave di cifratura verrà cifrata nuovamente con la nuova passphrase."
+  },
+  {
+   "id": "Common:ChatMessageNotAllowedInFormRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The space type is called 'spazio di compilazione moduli', not 'Spazio di compilazione di moduli'.",
+   "was": "Il messaggio della chat non può essere salvato nello Spazio di compilazione di moduli poiché questo tipo di spazio può contenere solo moduli PDF.",
+   "s": "Il messaggio della chat non può essere salvato nello spazio di compilazione moduli poiché questo tipo di spazio può contenere solo moduli PDF."
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to select a language, while the source asks to select a country.",
+   "was": "Seleziona una lingua per visualizzare i modelli di moduli disponibili.",
+   "s": "Seleziona un paese per sfogliare i modelli di moduli disponibili"
+  },
+  {
+   "id": "Common:Complete",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a status of a filled form, but 'Completa' reads as a command or a feminine adjective; 'modulo' and 'stato' are masculine.",
+   "was": "Completa",
+   "s": "Completato"
+  },
+  {
+   "id": "Common:CopyItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine 'copiata' does not agree with the copied file; the sibling MoveItem uses the masculine 'spostato'.",
+   "was": "<2>{{title}}</2> copiata con successo in <1>{{folderName}}</1>",
+   "s": "<2>{{title}}</2> copiato con successo in <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:CreateFileCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label in the infinitive, while the other actions of the interface use the imperative ('Crea').",
+   "was": "Creare copia del file",
+   "s": "Crea copia del file"
+  },
+  {
+   "id": "Common:CreateFormFillingRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The space type is called 'spazio di compilazione moduli', not 'Spazio di compilazione dei moduli'.",
+   "was": "Crea uno Spazio di compilazione dei moduli",
+   "s": "Crea spazio di compilazione moduli"
+  },
+  {
+   "id": "Common:CreateMasterFormFromFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label in the infinitive, while the other actions of the interface use the imperative ('Crea').",
+   "was": "Creare modulo PDF da file",
+   "s": "Crea modulo PDF da file"
+  },
+  {
+   "id": "Common:CustomizeCover",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'cover' is left in English; the interface says 'copertina' (Copertina agente).",
+   "was": "Personalizza cover",
+   "s": "Personalizza copertina"
+  },
+  {
+   "id": "Common:DashboardInstallBulletCreateRoom",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive in a feature title, while the sibling texts of the same dialog address the user with the imperative.",
+   "was": "Raccogliere le risposte in un unico posto",
+   "s": "Raccogli le risposte in un unico posto"
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Invite your team', while the source now says the module is ready for the whole team and no invites are needed.",
+   "was": "Invitare il tuo team",
+   "s": "Pronto per tutto il team"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Only says 'Keep this window open'; the time limit and the warning that canceling means starting over are lost.",
+   "was": "Tieni aperta questa finestra",
+   "s": "Non chiudere questa finestra fino al termine della configurazione: se annulli, dovrai ricominciare da capo."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Create a blank form', while the progress step now reads 'Adding your first form'.",
+   "was": "Creare un modulo vuoto",
+   "s": "Aggiunta del tuo primo modulo"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Create a room', while the progress step now reads 'Setting things up'.",
+   "was": "Creare una stanza",
+   "s": "Configurazione in corso"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Invite everyone' in the infinitive, while the progress step now reads 'Inviting your team'.",
+   "was": "Invitare tutti",
+   "s": "Invito del tuo team in corso"
+  },
+  {
+   "id": "Common:DefaultAISetupDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period of the sentence is missing.",
+   "was": "Imposta il modello predefinito utilizzato nella chat IA e negli agenti",
+   "s": "Imposta il modello predefinito utilizzato nella chat IA e negli agenti."
+  },
+  {
+   "id": "Common:DefaultFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Inserisci' does not convey drag and drop, which is 'Trascina' in all other strings, and the final period is missing.",
+   "was": "Inserisci i file qui o creane di nuovi",
+   "s": "Trascina i file qui o creane di nuovi."
+  },
+  {
+   "id": "Common:DeleteForeverNote",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong preposition: 'gli elementi dalla sezione' must be 'della sezione'.",
+   "was": "Tutti gli elementi dalla sezione {{sectionName}} verranno eliminati definitivamente. Non potrai ripristinarli.",
+   "s": "Tutti gli elementi della sezione {{sectionName}} verranno eliminati definitivamente. Non potrai ripristinarli."
+  },
+  {
+   "id": "Common:DeleteItemForever",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'È sicuro?' reads as 'Is it safe?' or as formal 'Lei', while the interface asks 'Sei sicuro?'.",
+   "was": "Questo elemento verrà eliminato permanentemente. È sicuro?",
+   "s": "Questo elemento verrà eliminato definitivamente. Sei sicuro?"
+  },
+  {
+   "id": "Common:DeleteItemsForever",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'È sicuro?' reads as 'Is it safe?' or as formal 'Lei', while the interface asks 'Sei sicuro?'.",
+   "was": "Questi {{itemCount}} elementi verranno eliminati permanentemente. È sicuro?",
+   "s": "Questi {{itemCount}} elementi verranno eliminati definitivamente. Sei sicuro?"
+  },
+  {
+   "id": "Common:DeleteKeyWarning",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitives (Assicurarsi, Continuare?) in an interface that addresses the user as 'tu'.",
+   "was": "Avviso: l'eliminazione di questa chiave di cifratura renderà inaccessibili i file cifrati con essa. Assicurarsi di disporre di un backup prima di procedere. Continuare?",
+   "s": "Avviso: l'eliminazione di questa chiave di cifratura renderà inaccessibili i file cifrati con essa. Assicurati di disporre di un backup prima di procedere. Sei sicuro di voler continuare?"
+  },
+  {
+   "id": "Common:Disabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine form does not fit the places where the label is shown (users, apps, access options), and the settled verb is 'disabilitare'.",
+   "was": "Disattivata",
+   "s": "Disabilitato"
+  },
+  {
+   "id": "Common:DisconnectCloudTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Dialog title in the infinitive, while the other dialog titles and actions use the imperative ('Scollega').",
+   "was": "Scollegare il cloud",
+   "s": "Scollega il cloud"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra colon that the source does not have; one label is followed by '(example.com)', giving 'Dominio: (example.com)'.",
+   "was": "Dominio:",
+   "s": "Dominio"
+  },
+  {
+   "id": "Common:DownloadAndOpenReport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The downloaded report is 'report' in the other strings (Scarica il report), not 'rapporto'.",
+   "was": "Scarica e apri il rapporto",
+   "s": "Scarica e apri il report"
+  },
+  {
+   "id": "Common:DueTodayProrationTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "'la quantità selezionata di amministratori' is a calque; people are counted with 'numero'.",
+   "was": "Oggi paghi solo per la quantità selezionata di amministratori per i giorni rimanenti fino alla tua data di fatturazione. In seguito, l'importo completo verrà addebitato una volta per ciclo di fatturazione nella tua data di fatturazione regolare.",
+   "s": "Oggi paghi solo per il numero di amministratori selezionato per i giorni rimanenti fino alla tua data di fatturazione. In seguito, l'importo completo verrà addebitato una volta per ciclo di fatturazione nella tua normale data di fatturazione."
+  },
+  {
+   "id": "Common:DuplicateItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine 'duplicata' does not agree with the duplicated file, and there is an extra final period.",
+   "was": "<2>{{title}}</2> duplicata con successo.",
+   "s": "<2>{{title}}</2> duplicato con successo"
+  },
+  {
+   "id": "Common:EmailErrorMessageUserNotFound",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, and the ending differs from the sibling EmailErrorMessage.",
+   "was": "Utente non trovato. Puoi modificare l’email facendoci doppio clic sopra",
+   "s": "Utente non trovato. Puoi modificare l’email facendo doppio clic su di essa."
+  },
+  {
+   "id": "Common:EmptyDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'invitati allo spazio di lavoro o stanze separate' lacks the preposition before 'stanze', and 'separate' is a calque of 'individual rooms'.",
+   "was": "Qui apparirà l’elenco degli utenti precedentemente invitati allo spazio di lavoro o stanze separate. Potrai invitare questi utenti a collaborare in qualsiasi momento.",
+   "s": "Qui apparirà l’elenco degli utenti precedentemente invitati allo spazio di lavoro o a singole stanze. Potrai invitare questi utenti a collaborare in qualsiasi momento."
+  },
+  {
+   "id": "Common:EmptyFilterRoomsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The feminine 'un'altra' tells the user to try another room instead of another filter, and 'ripristina il filtro' means restoring it, not removing it.",
+   "was": "Nessuna stanza corrisponde a questo filtro. Prova con un'altra o ripristina il filtro per visualizzare tutte le stanze.",
+   "s": "Nessuna stanza corrisponde a questo filtro. Prova un altro filtro o rimuovilo per visualizzare tutte le stanze."
+  },
+  {
+   "id": "Common:EnableAutomaticBackup",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Infinitive without an article, while the interface uses the imperative 'Abilita' for 'Enable'.",
+   "was": "Attivare backup automatico.",
+   "s": "Abilita il backup automatico."
+  },
+  {
+   "id": "Common:Enabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine form does not fit the places where the label is shown (apps, access options), and the settled verb is 'abilitare'.",
+   "was": "Attivata",
+   "s": "Abilitato"
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerKeyMismatch",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitives (Verificare, riprovare) in an interface that addresses the user as 'tu'.",
+   "was": "Impossibile trasferire la proprietà a {{user}}: la sua chiave di cifratura è cambiata e non è stata ritenuta affidabile. Verificare nuovamente la chiave e riprovare.",
+   "s": "Impossibile trasferire la proprietà a {{user}}: la sua chiave di cifratura è cambiata e non è stata ritenuta affidabile. Verifica nuovamente la chiave e riprova."
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerNoKeys",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitives, and 'Chiedere di generare' does not say who has to be asked.",
+   "was": "Impossibile trasferire la proprietà a {{user}}: non ha ancora configurato le chiavi di cifratura. Chiedere di generare le chiavi nel proprio profilo, quindi riprovare.",
+   "s": "Impossibile trasferire la proprietà a {{user}}: non ha ancora configurato le chiavi di cifratura. Chiedi a questo utente di generare le chiavi nel proprio profilo, quindi riprova."
+  },
+  {
+   "id": "Common:EncryptedInviteFailed",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitive 'Riprovare' in an interface that addresses the user as 'tu'.",
+   "was": "Impossibile invitare {{users}}. Riprovare.",
+   "s": "Impossibile invitare {{users}}. Riprova."
+  },
+  {
+   "id": "Common:EncryptedInviteNoKey",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitives, and 'Chiedere di creare' does not say who has to be asked.",
+   "was": "Non invitati: {{users}}. Non hanno ancora configurato le chiavi di cifratura. Chiedere di creare una chiave nel proprio profilo, quindi invitarli di nuovo.",
+   "s": "Non invitati: {{users}}. Non hanno ancora configurato le chiavi di cifratura. Chiedi loro di creare una chiave nel proprio profilo, quindi invitali di nuovo."
+  },
+  {
+   "id": "Common:EncryptedReencryptFailed",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitive 'Riprovare' in an interface that addresses the user as 'tu'.",
+   "was": "Impossibile condividere i file cifrati esistenti con i nuovi membri. Riprovare dal pannello Membri.",
+   "s": "Impossibile condividere i file cifrati esistenti con i nuovi membri. Riprova dal pannello Membri."
+  },
+  {
+   "id": "Common:EncryptedReencryptPartialFailure",
+   "type": "style",
+   "sev": "minor",
+   "d": "'file cifrato/i' is clumsy and avoidable, and 'Riprovare' breaks the 'tu' register.",
+   "was": "Non è stato possibile rendere disponibili ai nuovi membri {{count}} file cifrato/i. Riprovare più tardi.",
+   "s": "Non è stato possibile rendere disponibili ai nuovi membri alcuni file cifrati ({{count}}). Riprova più tardi."
+  },
+  {
+   "id": "Common:EncryptedSkippedKeyMismatch",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitives (Verificare, riprovare) in an interface that addresses the user as 'tu'.",
+   "was": "Ignorati {{users}}: la loro chiave di cifratura è cambiata e non è stata ritenuta affidabile. Verificare la nuova chiave con loro e riprovare.",
+   "s": "Ignorati {{users}}: la loro chiave di cifratura è cambiata e non è stata ritenuta affidabile. Verifica la nuova chiave con loro e riprova."
+  },
+  {
+   "id": "Common:EncryptedSkippedNoKeys",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitives, and 'Chiedere di creare' does not say who has to be asked.",
+   "was": "I file cifrati non sono stati resi disponibili a {{users}}: non hanno ancora configurato una chiave di cifratura. Chiedere di creare una chiave nel proprio profilo e riprovare.",
+   "s": "I file cifrati non sono stati resi disponibili a {{users}}: non hanno ancora configurato una chiave di cifratura. Chiedi loro di creare una chiave nel proprio profilo e riprova."
+  },
+  {
+   "id": "Common:EncryptedTransferBannerTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The banner title says 'File cifrati' while the text of the same banner says 'file crittografati'.",
+   "was": "File cifrati",
+   "s": "File crittografati"
+  },
+  {
+   "id": "Common:EncryptedUploadShareFailed",
+   "type": "style",
+   "sev": "minor",
+   "d": "Impersonal infinitive 'Riprovare' in an interface that addresses the user as 'tu'.",
+   "was": "Non condiviso con gli altri membri della stanza: {{names}}. Riprovare dal pannello Membri.",
+   "s": "Non condiviso con gli altri membri della stanza: {{names}}. Riprova dal pannello Membri."
+  },
+  {
+   "id": "Common:EncryptionDeviceSetupHint",
+   "type": "style",
+   "sev": "major",
+   "d": "Formal 'Non ha' and informal 'Configura' are mixed in one message; 'Non ha' also reads as third person.",
+   "was": "Non ha ancora una chiave di cifratura. <0>Configura la cifratura</0> per accedere ai file cifrati.",
+   "s": "Non hai ancora una chiave di cifratura. <0>Configura la cifratura</0> per accedere ai file cifrati."
+  },
+  {
+   "id": "Common:EncryptionFilePreparing",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The articles are missing in 'Preparazione di file per crittografia'.",
+   "was": "Preparazione di file per crittografia",
+   "s": "Preparazione del file per la crittografia"
+  },
+  {
+   "id": "Common:EncryptionKeysNotConfigured",
+   "type": "style",
+   "sev": "major",
+   "d": "Formal 'Lei' forms (Non ha, La configuri) in an interface that uses 'tu', as the sibling EncryptionKeyMissingHeader does.",
+   "was": "Non ha ancora una chiave di cifratura. La configuri nel profilo per lavorare con i file cifrati.",
+   "s": "Non hai ancora una chiave di cifratura. Configurala nel tuo profilo per lavorare con i file cifrati."
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "style",
+   "sev": "major",
+   "d": "'Sigillatura della cifratura' is a literal calque of internal jargon that no Italian user will understand.",
+   "was": "Sigillatura della cifratura non riuscita per il file caricato. Potrebbe non essere apribile; rimuovilo e ricaricalo.",
+   "s": "Impossibile completare la cifratura del file caricato. Il file potrebbe non aprirsi: rimuovilo e caricalo di nuovo."
+  },
+  {
+   "id": "Common:EnterCurrentPassphrase",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'Inserisca' while all other input placeholders use 'Inserisci'.",
+   "was": "Inserisca la passphrase corrente",
+   "s": "Inserisci la passphrase corrente"
+  },
+  {
+   "id": "Common:EnterDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Edit application' instead of 'Enter description' in the placeholder of a description field.",
+   "was": "Modifica applicazione",
+   "s": "Inserisci una descrizione"
+  },
+  {
+   "id": "Common:EnterNewPassphrase",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'Inserisca' while all other input placeholders use 'Inserisci'.",
+   "was": "Inserisca la nuova passphrase",
+   "s": "Inserisci la nuova passphrase"
+  },
+  {
+   "id": "Common:EnterPassphrase",
+   "type": "style",
+   "sev": "minor",
+   "d": "Formal 'Inserisca' while all other prompts use 'Inserisci'.",
+   "was": "Inserisca la passphrase",
+   "s": "Inserisci la passphrase"
+  },
+  {
+   "id": "Common:EnterPassword",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Password' is capitalized in the middle of the phrase without a reason.",
+   "was": "Inserisci la Password",
+   "s": "Inserisci la password"
+  },
+  {
+   "id": "Common:ErrorReportDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'in the free form' (in your own words) became 'nel modulo' (in the form), and the report is called both 'rapporto' and 'segnalazioni'.",
+   "was": "Apri il rapporto qui sotto per vedere quali dati sono inclusi. Le segnalazioni di errore non contengono dati personali degli utenti. Per aiutare il nostro team a comprendere meglio il problema, descrivilo nel modulo utilizzando il campo dei commenti.",
+   "s": "Apri il rapporto qui sotto per vedere quali dati sono inclusi. I rapporti di errore non contengono dati personali degli utenti. Per aiutare il nostro team a comprendere meglio il problema, descrivilo con parole tue nel campo dei commenti."
+  },
+  {
+   "id": "Common:FileExtension",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "As a property label of a given file it needs the articulated preposition 'del'.",
+   "was": "Estensione di file",
+   "s": "Estensione del file"
+  },
+  {
+   "id": "Common:FileName",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Nome di file' is unidiomatic as a field label; Italian says 'Nome del file'.",
+   "was": "Nome di file",
+   "s": "Nome del file"
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article 'il' is missing before the date.",
+   "was": "Il file verrà eliminato definitivamente {{date}}",
+   "s": "Il file verrà eliminato definitivamente il {{date}}"
+  },
+  {
+   "id": "Common:FilesTrashMoveCompletedCount",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says that folders were moved, while the message is about files.",
+   "was": "Cartelle spostate in {{sectionName}} ({{count}}).",
+   "s": "File spostati in {{sectionName}} ({{count}})."
+  },
+  {
+   "id": "Common:FirstName",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Nome di battesimo' is not used as a form label in Italian software; next to 'Cognome' the label is 'Nome', as in IncorrectFirstName.",
+   "was": "Nome di battesimo",
+   "s": "Nome"
+  },
+  {
+   "id": "Common:FullAccessDescriptionOther",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'rinominazione' is unusual; the sibling FullAccessDescriptionDocument says 'rinomina'.",
+   "was": "Condivisione e rinominazione.",
+   "s": "Condivisione e rinomina."
+  },
+  {
+   "id": "Common:FullAccessDescriptionPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'rinominazione' is unusual; the sibling FullAccessDescriptionDocument says 'rinomina'.",
+   "was": "Condivisione, modifica, compilazione, commento e rinominazione.",
+   "s": "Condivisione, modifica, compilazione, commento e rinomina."
+  },
+  {
+   "id": "Common:FullAccessDescriptionSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'rinominazione' is unusual; the sibling FullAccessDescriptionDocument says 'rinomina'.",
+   "was": "Condivisione, modifica, commento e rinominazione.",
+   "s": "Condivisione, modifica, commento e rinomina."
+  },
+  {
+   "id": "Common:GeneralLinkRevokedAndCreatedSuccessfully",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A full sentence with 'è stato creato' needs the article before 'Nuovo link generale'.",
+   "was": "Nuovo link generale è stato creato con successo",
+   "s": "Il nuovo link generale è stato creato con successo"
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'alle sezioni spazio di lavoro' lacks the preposition 'dello'.",
+   "was": "Puoi disabilitare l'intestazione nella versione mobile per limitare l'accesso alle sezioni spazio di lavoro (proprio come disabilitare il menu a sinistra nella versione desktop).",
+   "s": "Puoi disabilitare l'intestazione nella versione mobile per limitare l'accesso alle sezioni dello spazio di lavoro (proprio come disabilitare il menu a sinistra nella versione desktop)."
+  },
+  {
+   "id": "Common:HistoryFormSpaceCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must precede the name, as in 'Agente «...» creato'.",
+   "was": "<1>«{{roomTitle}}»</1> spazio creato",
+   "s": "Spazio <1>«{{roomTitle}}»</1> creato"
+  },
+  {
+   "id": "Common:HistoryRoomCopied",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must precede the name, as in 'Base di conoscenza «...» copiata'.",
+   "was": "<1>«{{roomTitle}}»</1> stanza copiata",
+   "s": "Stanza <1>«{{roomTitle}}»</1> copiata"
+  },
+  {
+   "id": "Common:HistoryRoomCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must precede the name, as in 'Base di conoscenza «...» creata'.",
+   "was": "<1>«{{roomTitle}}»</1> stanza creata",
+   "s": "Stanza <1>«{{roomTitle}}»</1> creata"
+  },
+  {
+   "id": "Common:IncorrectDomain",
+   "type": "style",
+   "sev": "minor",
+   "d": "'incorretto' is a calque; the sibling messages say 'non valido' or 'errato'.",
+   "was": "Dominio incorretto",
+   "s": "Dominio non valido"
+  },
+  {
+   "id": "Common:IncorrectEmail",
+   "type": "style",
+   "sev": "minor",
+   "d": "'incorretto' is a calque; the sibling messages say 'non valido' (Indirizzo email non valido).",
+   "was": "Indirizzo email incorretto",
+   "s": "Indirizzo email non valido"
+  },
+  {
+   "id": "Common:IncorrectLocalPart",
+   "type": "style",
+   "sev": "minor",
+   "d": "'incorretta' is a calque; the sibling messages say 'non valido' or 'errato'.",
+   "was": "La parte locale è incorretta",
+   "s": "Parte locale non valida"
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is called 'spazio di lavoro' everywhere, not 'portale'.",
+   "was": "Crediti insufficienti. Ricarica {{amount}} oggi per evitare il blocco del portale dopo il {{date}}.",
+   "s": "Crediti insufficienti. Ricarica {{amount}} oggi per evitare il blocco dello spazio di lavoro dopo il {{date}}."
+  },
+  {
+   "id": "Common:IntegrationConfigureOwnStep",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'co-creazione' means joint creation; co-authoring is collaborative editing of a document.",
+   "was": "Configura l'URL del Document Server, l'URL del file, l'URL di callback e una configurazione firmata con JWT per abilitare la modifica e la co-creazione sicure.",
+   "s": "Configura l'URL del Document Server, l'URL del file, l'URL di callback e una configurazione firmata con JWT per abilitare in modo sicuro la modifica e la collaborazione sui documenti."
+  },
+  {
+   "id": "Common:IntegrationInstallStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "'mercato delle applicazioni' is a literal calque; Italian software says 'store', as ConnectorInstallStep does.",
+   "was": "Installa l'app {{organizationName}} per {{serviceName}} dal mercato delle applicazioni integrato.",
+   "s": "Installa l'app {{organizationName}} per {{serviceName}} dallo store di applicazioni integrato."
+  },
+  {
+   "id": "Common:IntegrationServiceHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'file di office' differs from the interface term 'file per ufficio', and 'Crea, modifica e collabora sui file' forces one object on verbs with different government.",
+   "was": "Crea, modifica e collabora sui file di office direttamente nel tuo {{serviceName}}",
+   "s": "Crea e modifica file per ufficio, anche in collaborazione, direttamente nel tuo {{serviceName}}"
+  }
+ ]
+}

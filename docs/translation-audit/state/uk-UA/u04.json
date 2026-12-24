@@ -1,0 +1,512 @@
+{
+ "lang": "uk-UA",
+ "unit": "u04",
+ "at": "2026-12-24T14:21:40.117Z",
+ "hashes": "260cf1b1c4a4fb0da5b4dd3973949f751e501712eb405abd080a67e14be6b0691e4cc49ca2058d5e5a03cda3da70b69d0de46d586e6446a415f1a88a4e076f923c1aee6a62c0a3d295b2aacdcb1381f5351250f05c09070e646bbd740af13c61a3805eda823d951e84ead06215a3aa79ea3bf4397c408cd43a3e3bf552d0138443e56d55dabe5fcd59ebe0f409c97cdd4244c4a23e46f9a3b0d1ddae483d693c677df011244d15bc80c153999c8860a5ede285df35708e5bf160484c1703fb4c70d40362d70ea216713c9410abf46473a4c6030f54b7dde92d8906b3c9d45232fc5a5949c092771b1f0ef222bdc094d7d7d2560a72096de2909fec64e5171fe228cc23539292e98d2353fd4ceccda5bcea003521d73d04de9c45b83a1645bf4a73ba6c49d70aa8f1cbf5e4dfae6d55591f16ed79428d9757a3ed8e2e594ef55094addbc36fd8483828d1bbebf94d95c2cd1d2cebba6b161d2a8a5b1b23a9d3169732ec31d249162d7d52997153b8dc678088470721dfa550e84f114acb8f1030c37043bf475ce59f0886176c0ee67c56b5820bc5b5a26670fb7cda5426c4da5477faaf0299cdc00cf38b46ec291df0fa6d07492ea39dfb31fe33c2975b78dec0954a671debe0b1cb9ba6f702c453dfc267e2ca0f9757c90c4b185fe1d09df722bdea65e4700654f02de5ac7392eb0d4d021446af6ea7053f1c842e6eca433534ec91787e8f20a4a6082380cb6949d0cfefecc692172d3f0eab0f76e3d478b7d89d438d70eb0a91ddae964a7c25dad8eab3a100fda1d25d2bfa71350c5b126f359f410dfdc3e38d6ffbe0958ba8c1b865461f91a60e201385e88cefe34d5a0aa799a3c8ee4a2b162674b4a0f1147ea9de01c4704faf76159725ea025b71bf0ebe83a9dfcdf3dfadacb6e6fc1a72b43b6e2ef57640469f40e33b2c205473b936b17c7011b8a07dab673b35f0caf223756c08766e5d8e02433aed1c6be54261d600bf8a3a4b8739a06d24c94f9fc7b7dee9dc694ad9e7787eb41521bec1c62254a456dfb5a3e3a9d702b962a291c1377bb9cd23a962dda9ae014cacb1c65fd8fa138fbd482a7a51dadf6b7f3b9bbb754097c613e517c67305e58445099cdbf70a4833b4a76146aea89693251a798bea1f36542891bca43257926b43d92ed2b16ad6fc02658b751f20e5e09264d14ecc86dd24e2dde2eb70597bcc110c8f8305c22b92ee7d10d3dc6c6d7f2a8ed15b4b0ee5946ad01d27ea882105f08314443a0feaa4988fa43b5e024c2f921c78dad72d9530760231f9d181e4bd96a6c1ea6eb0202ba94efc44a801f9c99de84e1d5cf1bc4ff7f9887809d1b15b0677e175f64c29faedc9245724a4e519de23f4652b29ddf7a6c796a3b7c1032b102b35c82900130794ab02daa102eac748767512e03bf1bbb7988c40eb3bacfdd614a425bf5b7b90074bca701202a34a0a35e30d37455702c87ad86ef12649863fafcdaa1d94627331f79068f4b5e2242d21b84bd0b6603405b5f956bc1b23a8b3cd0c195851accc181e72623748065681cbb84b60c0a6c16db1531c07bd82b99122c1ef6bb437c19a8a9d4680f61562e9778e0879535a37a73a5f414a66f655eb74c306dda06e093a6dacb27d9b4b637419de905daec500d4edeb7d7cab2d001ed3791309cdb61eb114854755591ee0e27f2541317dac640b06beb6c5ef62a2826fb470b32a61c1e9d41cd64d0f6e74799dbe4d2b17ffaf5c631ec5b618395bbec0ba2921167d38726daacee2caef85937947e7a87a5cc7928e890c8b6726660b8ff40172fe1c360063d069d21f878e0255eae12c3314f39e88a5dc626a86a10dbfb58d1e58fdce6e23e398b34f12ab8f1347fae711e7ef27ac1ae0ae2b621f011912c782f418fadf179b58488a29996b7e19b5c56163c163e6ff7dc3ba6344459c4d40cfdd9a82e6ed12fdacfeadc041dcf48eafe521ea2f5c38bc02a6aa8c26d8500da3835e863f81a16394cbd159c63729b18d20dd8b56670b8c54ac254e562e91bc5e0692a817b77bf615f8ed042eb6ae602ecbb820d12863f0dc22cf33a130fae58e70e2eb1e6cdea58a54078c4ef172a93cc15e863a7845c39eddb02a328b353038153868dd7487331645cf18983a00c439783dc8402190e8e8d397c23977ba311d8eb244b05928768b8333bcdd6c653b713df07906199cbd6a7333969842c8a994c2c0a84678e423e4665d35d0bfb02cfc68e1c53ca15dedd778036cbf71ebaecca4bd7777861d061f15112f6fa51ee0b7f2ebce74a63ff40dfdafceebfa13f0d41ef459885e70756ca493711f1d1edc03721015e883e8d8cd72ccf5370fa838f0aff50b7c155b43b0015a77df379f0b8a763d8142213d4c0fcce0d9694ce4406ce66767fe4c5b937139c4d15188bbee7ae21b4492400db75cec65b77252a448ce3c7296e76065a963079c8586e4fbd272e3398d9aa771b105c7e682f61df66c64f28c5501d57cfc418fca555c25ee3a5da6a7458be13a8e55bc25b0d5fd3d900bb13c7602aaeb7a3bfa93b2ff73d6aa8a87848228dbb3a6a1c6ef23ccebe1d1de3b73d894c7754c5af39e91d86a86299cdb7bf95f82f46072b6084924c98859415d662c7ab59cfeb687f862a2cf6d7cbeb82ad30ac3fd524fe9251031",
+ "findings": [
+  {
+   "id": "Common:SectionMoveConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"Go to\" instead of \"Move to\", so the dialog asks about navigation rather than moving items; the inserted section name is also nominative and does not fit after \"до\".",
+   "was": "Перейти до {{sectionName}}?",
+   "s": "Перемістити до розділу «{{sectionName}}»?"
+  },
+  {
+   "id": "Common:SectionMoveNotification",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative (\"до Кошик\"), so a declinable noun is needed before it.",
+   "was": "Файл буде переміщено до {{sectionName}} {{date}}",
+   "s": "Файл буде переміщено до розділу «{{sectionName}}» {{date}}"
+  },
+  {
+   "id": "Common:SelectorEmptyScreenHeaderKnowledge",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The heading ends with a full stop, unlike the English and the sibling heading.",
+   "was": "Тут ще немає файлів.",
+   "s": "Тут ще немає файлів"
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is called \"робочий простір\" everywhere in the interface, not \"портал\".",
+   "was": "Встановіть ліміти витрат для всього порталу та для кожного користувача. <1>Один ліміт поширюється як на Агенти та інструменти AI, так і на AI-пошук.</1>",
+   "s": "Встановіть ліміти витрат для всього робочого простору та для кожного користувача. <1>Один ліміт поширюється як на Агенти та інструменти AI, так і на AI-пошук.</1>"
+  },
+  {
+   "id": "Common:ServiceUrl",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation URL must be written in capitals.",
+   "was": "Url-адреса служби",
+   "s": "URL-адреса служби"
+  },
+  {
+   "id": "Common:ShareContents",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The contents of a folder or room are \"вміст\"; \"зміст\" means meaning or a table of contents.",
+   "was": "зміст",
+   "s": "вміст"
+  },
+  {
+   "id": "Common:ShareForm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word is the object of the sentence \"зможе заповнити ... кімнати\" and must be accusative.",
+   "was": "форма",
+   "s": "форму"
+  },
+  {
+   "id": "Common:ShareTheFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word is inserted after \"вміст\" (contents of the folder) and must be genitive.",
+   "was": "папка",
+   "s": "папки"
+  },
+  {
+   "id": "Common:ShareTheRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word is inserted after \"вміст\" (contents of the room) and must be genitive.",
+   "was": "кімната",
+   "s": "кімнати"
+  },
+  {
+   "id": "Common:SignUpWithWechat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling sign-up buttons use the infinitive \"Зареєструватися за допомогою\".",
+   "was": "Зареєструйтеся з WeChat",
+   "s": "Зареєструватися за допомогою WeChat"
+  },
+  {
+   "id": "Common:SortBy",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Сортування по\" is a Russian calque; Ukrainian sorts \"за\" something.",
+   "was": "Сортування по",
+   "s": "Сортувати за"
+  },
+  {
+   "id": "Common:StorageRestrictions",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Без дій завантаження, створення...\" is a calque that reads as \"without the actions of uploading\".",
+   "was": "Без дій завантаження, створення та редагування файлів і папок буде обмежено до тих пір, поки ви не звільните місце.",
+   "s": "Якщо не вжити заходів, завантаження, створення та редагування файлів і папок буде обмежено, доки ви не звільните місце."
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"повний доступ {{amount}}\" lacks any link between the words, and the billing period is \"розрахунковий період\" elsewhere.",
+   "was": "Ви збережете повний доступ {{amount}} до кінця вашого періоду оплати. Якщо ваш обсяг сховища перевищить новий ліміт на початку наступного періоду, вам буде нараховано оплату за фактичне використання, округлене до найближчого {{storageUnit}}.",
+   "s": "Ви збережете повний доступ до {{amount}} до кінця вашого оплаченого розрахункового періоду. Якщо ваш обсяг сховища перевищить новий ліміт на початку наступного періоду, вам буде нараховано оплату за фактичне використання, округлене до найближчого {{storageUnit}}."
+  },
+  {
+   "id": "Common:SwitchToThumbnails",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"подання ескізів\" is a calque that reads as \"submission of sketches\" and differs from the sibling tooltip, which says \"вигляд\".",
+   "was": "Переключитися на подання ескізів",
+   "s": "Переключитися на вигляд ескізів"
+  },
+  {
+   "id": "Common:SystemThemeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The reflexive third-person verb has no subject; the text describes what the option does.",
+   "was": "Автоматично перемикається між світлою та темною темами відповідно до налаштувань вашої системи.",
+   "s": "Автоматично перемикати світлу й темну теми відповідно до налаштувань вашої системи."
+  },
+  {
+   "id": "Common:TariffAdminAdjustmentWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"призначених вам адміністраторів\" means admins assigned to you, not the admins you have assigned; the billing period is also \"розрахунковий період\" elsewhere.",
+   "was": "Ваш поточний ліміт у {{admins}} адміністраторів зберігається до кінця вашого платіжного періоду. Якщо ви перевищите новий ліміт, плата стягуватиметься на основі призначених вам адміністраторів.",
+   "s": "Ваш поточний ліміт у {{admins}} адміністраторів зберігається до кінця вашого розрахункового періоду. Якщо ви перевищите новий ліміт, плата стягуватиметься на основі кількості призначених вами адміністраторів."
+  },
+  {
+   "id": "Common:TemporaryStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is labelled \"Резервне копіювання\", not \"Резервна копія\".",
+   "was": "Ваша резервна копія зберігається в розділі «Резервна копія», і у вас буде 24 години на її завантаження після створення.",
+   "s": "Ваша резервна копія зберігається в розділі «Резервне копіювання», і у вас буде 24 години на її завантаження після створення."
+  },
+  {
+   "id": "Common:TokensProcessedInMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The month is inserted in the nominative, which does not fit after \"у\"; \"за\" works, as in the sibling SpendingInMonth.",
+   "was": "Токенів оброблено у {{month}}",
+   "s": "Токенів оброблено за {{month}}"
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upgrading a plan is \"підвищити\"; \"Оновити\" means update or renew, and its capital letter is wrong in Ukrainian.",
+   "was": "Поповнити та Оновити",
+   "s": "Поповнити та підвищити"
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The section is labelled \"Послуги\", storage is \"сховище\", and the comma after \"оплати\" is wrong.",
+   "was": "Щоб повторно активувати вашу підписку, будь ласка, поповніть свій гаманець через Сервіси. Після завершення оплати, ваш додатковий обсяг пам’яті знову стане доступним.",
+   "s": "Щоб повторно активувати вашу підписку, будь ласка, поповніть свій гаманець у розділі «Послуги». Після завершення оплати ваше додаткове сховище знову стане доступним."
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"подавача\" is an unnatural word for the person who submitted the form, and the button is labelled \"Чат AI\".",
+   "was": "Кожен завершений файл має назву з номером, ім'ям подавача та датою подання. Використовуйте кнопку AI-чат, щоб поставити запитання або отримати резюме щодо поданих матеріалів.",
+   "s": "Назва кожного заповненого файлу містить номер, ім'я відправника та дату надсилання. Використовуйте кнопку «Чат AI», щоб поставити запитання або отримати стислий виклад надісланих форм."
+  },
+  {
+   "id": "Common:TrashAutoDeleteWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative (\"в Кошик\"), which reads as \"into the trash\".",
+   "was": "Елементи в {{sectionName}} автоматично видаляються через 30 днів.",
+   "s": "Елементи в розділі «{{sectionName}}» автоматично видаляються через 30 днів."
+  },
+  {
+   "id": "Common:TrashFunctionalityDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving \"в Кошик\" and \"з Кошик\".",
+   "was": "Усі видалені елементи з {{appName}} переміщуються сюди. Ви можете відновити елементи, видалені помилково, або видалити їх остаточно. Елементи в {{sectionName}} автоматично видаляються через 30 днів. Зверніть увагу, що елементи, видалені з {{sectionName}}, відновити не можна.",
+   "s": "Усі видалені елементи з {{appName}} переміщуються сюди. Ви можете відновити елементи, видалені помилково, або видалити їх остаточно. Елементи в розділі «{{sectionName}}» автоматично видаляються через 30 днів. Зверніть увагу, що елементи, видалені з розділу «{{sectionName}}», відновити не можна."
+  },
+  {
+   "id": "Common:TrashMoveConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving \"до Кошик\".",
+   "was": "Показувати сповіщення при переміщенні елементів до {{sectionName}}",
+   "s": "Показувати сповіщення при переміщенні елементів до розділу «{{sectionName}}»"
+  },
+  {
+   "id": "Common:TryAgain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A button label needs the infinitive, as in the sibling buttons \"Повторити спробу в ...\".",
+   "was": "Спробуйте ще раз",
+   "s": "Спробувати ще раз"
+  },
+  {
+   "id": "Common:Upgrade",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upgrading a plan is \"підвищити\"; \"Оновити\" is the same label as the Update button and hides that the plan gets higher.",
+   "was": "Оновити",
+   "s": "Підвищити"
+  },
+  {
+   "id": "Common:UpgradeNow",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Upgrading a plan is \"підвищити\"; \"Оновити\" means update or renew.",
+   "was": "Оновити зараз",
+   "s": "Підвищити зараз"
+  },
+  {
+   "id": "Common:UpgradeSubscription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upgrading is \"підвищити\"; \"Оновити підписку\" reads as renewing or updating the subscription.",
+   "was": "Оновити підписку",
+   "s": "Підвищити підписку"
+  },
+  {
+   "id": "Common:UseTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a button, so it needs the infinitive like the other buttons, not an instruction.",
+   "was": "Використовуйте цей шаблон",
+   "s": "Використати цей шаблон"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"інвітації\" is not the Ukrainian word for an invitation used in the interface (\"запрошення\"), and the role is called \"менеджер агента\".",
+   "was": "Ви справді хочете покинути цього агента? Ви зможете знову приєднатися до нього за допомогою нової інвітації від адміністратора агента.",
+   "s": "Ви дійсно хочете залишити цього агента? Ви зможете знову приєднатися до нього, отримавши нове запрошення від менеджера агента."
+  },
+  {
+   "id": "Common:WebSearchAndCrawlingPoweredByExa",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "By the current orthography compounds with \"веб\" are written as one word, as in \"вебхук\" elsewhere.",
+   "was": "Веб-пошук і веб-краулінг працюють на базі Exa",
+   "s": "Вебпошук і вебкраулінг працюють на базі Exa"
+  },
+  {
+   "id": "Common:WebSearchEngineDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"пошукову систему в вебі\" is clumsy and not idiomatic for a web search engine.",
+   "was": "Використовуйте пошукову систему в вебі, щоб доповнити чати AI актуальною інформацією з інтернету",
+   "s": "Використовуйте вебпошукову систему, щоб доповнити чати AI актуальною інформацією з інтернету"
+  },
+  {
+   "id": "Common:WebSearchPoweredByNote",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "By the current orthography \"вебпошук\" is written as one word.",
+   "was": "Веб-пошук і краулінг працюють на базі Exa — не потрібен обліковий запис Exa чи додаткове налаштування. Оплата стягується з вашого Гаманця.",
+   "s": "Вебпошук і краулінг працюють на базі Exa — не потрібен обліковий запис Exa чи додаткове налаштування. Оплата стягується з вашого Гаманця."
+  },
+  {
+   "id": "Common:Website",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "By the current orthography and in other strings the word is written \"вебсайт\".",
+   "was": "Веб-сайт",
+   "s": "Вебсайт"
+  },
+  {
+   "id": "Common:WelcomeFeature1",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The card uses the infinitive while sibling cards address the user with the imperative.",
+   "was": "Створити PDF-форми з шаблонів або з нуля",
+   "s": "Створюйте PDF-форми з шаблонів або з нуля"
+  },
+  {
+   "id": "Common:WelcomeFeature1Title",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The title names the feature in general, but the translation speaks of creating one smart form.",
+   "was": "Створення розумної форми",
+   "s": "Розумне створення форм"
+  },
+  {
+   "id": "Common:WelcomeFeature3",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The card uses the infinitive while sibling cards address the user with the imperative.",
+   "was": "Автоматично аналізувати та обробляти відповіді",
+   "s": "Автоматично аналізуйте та обробляйте відповіді"
+  },
+  {
+   "id": "Common:WelcomeToAIForms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"до\" requires the genitive, but \"Форми AI\" is nominative plural.",
+   "was": "Ласкаво просимо до Форми AI",
+   "s": "Ласкаво просимо до Форм AI"
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text is shown when no payment method was added, but it says that no payment was added.",
+   "was": "Ви не додали жодного платежу",
+   "s": "Ви не додали жодного способу оплати"
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"вас будете\" is a broken verb form, and the message is about the deactivated workspace, not the user's account.",
+   "was": "Ваш обліковий запис успішно деактивовано. Через 10 секунд вас будете переспрямовано на <1>сайт</1>.",
+   "s": "Ваш робочий простір успішно деактивовано. Через 10 секунд вас буде переспрямовано на <1>сайт</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "source_error",
+   "sev": "major",
+   "d": "The message is shown after the workspace was reactivated but, like the English, speaks of the user's account.",
+   "was": "Ваш обліковий запис успішно активовано повторно. Через 10 секунд вас буде переспрямовано на <1>робочий простір</1>.",
+   "s": "Ваш робочий простір успішно активовано повторно. Через 10 секунд вас буде переспрямовано на <1>робочий простір</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "source_error",
+   "sev": "major",
+   "d": "The message is shown after the whole workspace was deleted but, like the English, says that the user's account was deleted.",
+   "was": "Ваш обліковий запис успішно видалено. Через 10 секунд вас буде переспрямовано на <1>сайт</1>.",
+   "s": "Ваш робочий простір успішно видалено. Через 10 секунд вас буде переспрямовано на <1>сайт</1>."
+  },
+  {
+   "id": "Confirm:SetAppButton",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"програма\" is another name for it in the same flow.",
+   "was": "Підключити програму",
+   "s": "Підключити застосунок"
+  },
+  {
+   "id": "Confirm:EnterAppCodeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"програма\" is another name for it in the same flow.",
+   "was": "Введіть 6-значний код, створений у вашій програмі. Якщо у вас немає доступу до телефону, використовуйте резервні коди.",
+   "s": "Введіть 6-значний код, створений у вашому застосунку. Якщо у вас немає доступу до телефону, використовуйте резервні коди."
+  },
+  {
+   "id": "Confirm:EnterAppCodeTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"програма\" is another name for it in the same flow.",
+   "was": "Введіть код із програми автентифікації",
+   "s": "Введіть код із застосунку автентифікації"
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The app name follows this text, so \"Продовжити <app>\" reads as \"continue the app\" and loses \"to\".",
+   "was": "Продовжити",
+   "s": "Щоб перейти до"
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"серійний номер\" is a product serial number; the files are indexed by ordinal number, and \"задано за замовчуванням\" repeats \"за\".",
+   "was": "Увімкніть автоматичне індексування, щоб індексувати файли та папки за серійним номером. Сортування за номером буде задано за замовчуванням для всіх користувачів.",
+   "s": "Увімкніть автоматичне індексування, щоб індексувати файли та папки за порядковим номером. Сортування за номером буде встановлено за замовчуванням для всіх користувачів."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The service has to be connected, not switched on, and \"Перед цим\" refers to nothing.",
+   "was": "Перед цим необхідно ввімкнути відповідну службу в розділі «Інтеграція». В іншому випадку з’єднання буде неможливим.",
+   "s": "Спочатку необхідно підключити відповідну службу в розділі «Інтеграція». В іншому випадку з’єднання буде неможливим."
+  },
+  {
+   "id": "DeepLink:DownloadApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a button next to \"Відкрити в застосунку\", so it needs the infinitive and the term \"застосунок\".",
+   "was": "Завантажте додаток",
+   "s": "Завантажити застосунок"
+  },
+  {
+   "id": "DeleteDialog:FilePermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving \"з Кошик\".",
+   "was": "Файл буде остаточно видалено з {{trashSection}}.",
+   "s": "Файл буде остаточно видалено з розділу «{{trashSection}}»."
+  },
+  {
+   "id": "DeleteDialog:FilesPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving \"з Кошик\".",
+   "was": "Файли буде остаточно видалено з {{trashSection}}.",
+   "s": "Файли буде остаточно видалено з розділу «{{trashSection}}»."
+  },
+  {
+   "id": "DeleteDialog:FolderPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving \"з Кошик\".",
+   "was": "Папку буде остаточно видалено з {{trashSection}}.",
+   "s": "Папку буде остаточно видалено з розділу «{{trashSection}}»."
+  },
+  {
+   "id": "DeleteDialog:FoldersPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving \"з Кошик\".",
+   "was": "Папки будуть остаточно видалені з {{trashSection}}.",
+   "s": "Папки буде остаточно видалено з розділу «{{trashSection}}»."
+  },
+  {
+   "id": "DeleteDialog:ItemsPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving \"з Кошик\".",
+   "was": "Ці елементи будуть остаточно видалені з {{trashSection}}.",
+   "s": "Ці елементи буде остаточно видалено з розділу «{{trashSection}}»."
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescriptionPlural",
+   "type": "missing_content",
+   "sev": "critical",
+   "d": "\"from the list\" is lost, so the user is told that the items themselves will be deleted; the noun form is also wrong for numbers such as 2.",
+   "was": "Ви збираєтесь видалити <1>{{count}} елементів</1>. Ви впевнені, що хочете продовжити?",
+   "s": "Ви збираєтесь видалити <1>елементи ({{count}})</1> зі списку. Ви впевнені, що хочете продовжити?"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The caption is inserted in the nominative (\"гість буде видалено\", \"створені гість\"), and \"до яких було запрошено\" has no object.",
+   "was": "{{userCaption}} буде видалено з усіх кімнат, до яких було запрошено. Документи, створені {{userCaption}} в кімнатах, буде автоматично перепризначено власникам кімнат.",
+   "s": "З усіх кімнат, до яких було надіслано запрошення, буде видалено: {{userCaption}}. Документи в кімнатах, автором яких є {{userCaption}}, буде автоматично перепризначено власникам кімнат."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteUserMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The caption is inserted in the nominative (\"Гість\", \"Користувач\"), which cannot be combined with the impersonal \"буде видалено\".",
+   "was": "{{userCaption}} <1>{{user}}</1> буде видалено. Цю дію неможливо скасувати.",
+   "s": "{{userCaption}} <1>{{user}}</1> буде видалений. Цю дію неможливо скасувати."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, not deleted, and the dialog title says \"Деактивувати обліковий запис\".",
+   "was": "Надіслати інструкції з видалення профілю на адресу електронної пошти",
+   "s": "Надіслати інструкції з деактивації облікового запису на адресу електронної пошти"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The text follows an older English: it mentions API keys that are not there and loses the editing engine, the infrastructure and scaling.",
+   "was": "Вбудуйте редактори {{productName}} — документи, таблиці, презентації, форми та PDF — у власну платформу. Розгортайте хмарні екземпляри з вашими ключами API та дозвольте користувачам спільно редагувати в реальному часі за гнучкою підпискою.",
+   "s": "Вбудуйте {{productName}} — онлайн-рушій для редагування документів, таблиць, презентацій, форм і PDF — у власну інфраструктуру. Створюйте хмарні екземпляри, увімкніть спільне редагування в реальному часі для своїх користувачів і масштабуйте сервіс завдяки гнучкій підписці."
+  },
+  {
+   "id": "DocsConnect:FileSizeLimitsTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A hyphen is used instead of a dash.",
+   "was": "Значення обмежено до {{limit}} байт ({{size}}) - це максимальний розмір файлу, дозволений для обробки документів.",
+   "s": "Значення обмежено до {{limit}} байт ({{size}}) — це максимальний розмір файлу, дозволений для обробки документів."
+  },
+  {
+   "id": "DocsConnect:LiveViewerSubtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The block counts people who view documents, but the translation says \"viewing of read-only documents\".",
+   "was": "Перегляд документів лише для читання",
+   "s": "Переглядачі документів із доступом лише для читання"
+  },
+  {
+   "id": "DocsConnect:TopUpHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Amounts are rounded up to the next dollar, not to the nearest one, so the user may be charged more than the text promises.",
+   "was": "Ваш гаманець буде поповнено на <1>{{amount}}</1>, і вибрана підписка буде придбана автоматично. Суми поповнення округлюються до найближчого цілого долара.",
+   "s": "Ваш гаманець буде поповнено на <1>{{amount}}</1>, і вибрана підписка буде придбана автоматично. Суми поповнення округлюються вгору до цілого долара."
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says \"one-month\" instead of 30 days and loses that Dev Pack is included.",
+   "was": "Доступна безкоштовна одномісячна пробна версія. Банківська картка не потрібна.",
+   "s": "Доступна безкоштовна 30-денна пробна версія з Dev Pack. Банківська картка не потрібна."
+  }
+ ]
+}

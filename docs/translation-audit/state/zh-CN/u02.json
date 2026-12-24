@@ -1,0 +1,600 @@
+{
+ "lang": "zh-CN",
+ "unit": "u02",
+ "at": "2026-12-24T13:45:09.687Z",
+ "hashes": "848878ca560aeae43e315127fc86d184b740830aa03df315d030bc64ca2e26f091ee2fc3d3101962ededdb1870a85f76e4f4170b5a15be4d4ff925493f42942c39d634c31781175e9cdc805b392c7358adfb521601eefcc1bb62bcaa60d84eb20e7dd793ed1d1a8a9c826983462240b4383c2c07746aa1e9a046ad5b3bd33b722472881df7d262cc948fa6766885afe2d4bfbd5739f4b446e7c906618976d09db1a46e9bb7517b6520c4b702e1e499de4fc94e1be9c22f35f5d09b4f76bb6c04a7c5db05d4d036b198bbd987d9c0e5154d2b56dde56d03a0508440c0d7f2534a0c1e9c1b0c0df578bbd0b9152a3dcd2b71202784c7a43fee59a2d6563315601025e2b153d481bf30f9aad129aedf84710aa45dca5dcaa2f8508d044f34f1db707b4444a742d699d59925f6699f926ffa57b79a6b5da09557b9dbcc699ccc5e375b249abcede87e1f118d0f175b02b40012879b661af6fd8d4c8f826259bdafb498d8bdbb2320fed54bd5f413d3e1d57c2b1666d5e5f357ec2e846cfef5a230222048ec89e0fc8b46e9108220f43fdc78f35ec4bb2901037a9e52caf5bc2e0f41aa91901dbc0f74bcc5a6272b91f393b6715d3b5dacccd342deb43bb85f28f57d6d2d7b9e7951d953a5b16ed5c11731d6d5799ac00139a1c14a474a4705cf6943845dc7f88bb2937ef367e753b43aef655a752619bde9f96faeac2226957c4c0d0740e88043e0ace40c369d71dd543884aeac866a50d262bf4c1e4db9a9204878ed1a99638ffe5420f9c008011a7faf5f8ceba17bf963e8a6f7934391367b26d1b252bee9c27c53d9be54db8de8a66b0e913ad29b6884e470beaba50cfe5983b655568a1f8ddbcec970a95d670871dcd464daa495654ccc57c6bdb07be7e05366a922524f8940f6903bb4d04794655a1e123ad1957e502167123d38bf7c3374ec74d83fe628706b94c5eab2ec8f80860288c17bde1b3e17b5ed878b15bdf431a95260338577103a7b06dfcc7caebc5c4a4405e616fbecc12a3e0d2036f81133e93a17fa12297e18c92811c1c782b56978760dee27adedee88f5bd4efcee2ab44ff17ab4b5189ed695dac82ec58f5a3c1193546fbd8618775fb6ed9248c57b02a4408c90071cc3e1f1de5712b51870d051366664f5c27f03236302cf9e740b686852951889c54de29d7ae216c296f591a0343373a76915f3c2baf0c0c7095c0977286bf043dfc981f27cb7530e14c8c461cddb905775ebb21db5c6e1e56f136f9ebdc15e6cac3db5126aaf0ffc53ea769e2b41017152de82fb55c208014078924ff847d757ce7c4762866164be09ca0ea18afa92b733e57278b0a69b6cdda0e08e0c1f27c4ef7c62fd9835e972b8879682db01608bfd3eb5550fee23773e518c1c2e911887aa24679023db33f5f83493e2b112c9209cfedd19b09061e06d2120fe059c4a68d4a94d8f56d6db4a52a70041c136e5b2203d73a7f3cc107c6d1eb0912c965442f36de8996e8c1bb7c85921ed24fe1b9abd6d90fb5b797dcdbe926ffa5fd533c6a01788e06fc34c6ee297cea7cfc12b8d597f971a4ff4af70be9e7895a93ac6c78b195183a0b7618d329615d43648ec593889611884667e3e136685568085767aa6b7d064f0e8fa6d99b214b351ec12bceaa4f632eefcf29db7f25ef27c9d63f4f03e48a0df1216bcff2ab2854a3045f8e6f5d381bc70911efa25df53ec7d494231e3d884bc4f37d8351ad93df4938b696218257a285d2115a5fad9963557748768977bfc195d894589ebf6c76bba54829e7ca2b885549cf0d8d2cbaa00d9d8e2f909995bccd4ad185de8b5446fdeaa1db3b5c011ac26396a10bf9f645337be074e4cb792cb8d130dac12aa328297f99011616c33899fac2cf5ead4862f915ec108addbdc58abc211a0707ae442d55015e5ddfbdd3ea9a8f457d68cdb5b9b9ff5c5676bd40e1ab9341cd1b25843900502d75b7d6fc5f7569288cf8b0f76ca225c8bef07b0b27387f1bb3f1227285c21771392b826f63b7fbfc239b920e431b35acbaa077589ab7560ace5ee51e53d4c4c44348231c016b32ef2ef4379b04e61b29c74bfc8d1714e56d6bd427437849306479e759f7dc3f573cbe765e13689514fd94462e8e0327a69bcfac9582e7e04ccc6ab89965ca81ee807dddf32608793db9a38dd1a85441399890f4481b89e473b5683b2de87c8bbcbec146100a4cd4a06f6e9f2d7580d16f8dc588a278a06605452735d731d10f11364f9f41c0962a73eadb2273b5271ebb15b750ffd81291b22ca7d784d5c90c4eadef9097635deba5e51b5f4eb6e76b5a0b51703b9db0641f9b1df781b10e06042cbb86042d3086042b41c3e9a86007af8c76450f3ccd327ee21ad497977b43c52cdc609222fe06054c19323a75ee60fd43e6ef730375d8840d553f125bafc71d00024655b5338a278b455b2141b6db71ebbc29165c4dd6de3b5fff176370dac0ea5849b9d71ba80196968043e9bc332dd647c57041046e380c545240e076c14f74cbeec664f91b480d4bbf104b0314880dcb4a8f5f5f812c0c545e22366fad13f50bde748ac0bd014ee5681723f946e4bc0b21bc418be88aec8cea174b97e8b71031f3ecfd8ce852343abec33c6a91463b7b848bab628812239e4d2cbd093915d7c358d3e36f332b7dadfe876450d5c26e89695b6d36c95bec2f55a9cfe29349e1e94caccd053982d842b440606d45fa0ae6ebf3d07eec995ade4da8d57c713e2945707d48d49d76dc51e961c2abd2e8386f450e595cfe936822dff89727b21d06895",
+ "findings": [
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The page name is left in English although the page is called '服务', and the text reads as if the service were already enabled.",
+   "was": "内置 AI 服务，在 <1>Services</1> 页面启用",
+   "s": "内置 AI 服务，可在 <1>服务</1> 页面启用"
+  },
+  {
+   "id": "Common:CanceledOperation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'取消' reads as the action Cancel instead of the status Canceled; the sibling ErrorOperation also uses a full-width colon.",
+   "was": "{{operationName}}: 取消",
+   "s": "{{operationName}}：已取消"
+  },
+  {
+   "id": "Common:CancellationScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'更改计划' reads as 'change the plan', while the text says that a change has been scheduled; sibling strings use '已安排更改'.",
+   "was": "更改计划：订阅取消，{{fromSize}} → {{toSize}}",
+   "s": "已安排更改：订阅取消，{{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:ChatMessageNotAllowedInFormRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The space accepts only PDF forms, but the translation says any PDF file; chat is also '对话' in the settled terms.",
+   "was": "无法将聊天消息保存到表单填写空间，因为此空间类型仅支持 PDF 格式文件。",
+   "s": "无法将对话消息保存到表单填写空间，因为此空间类型只能包含 PDF 表单。"
+  },
+  {
+   "id": "Common:ChooseFormatText",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The point that a format is chosen for each file separately is lost.",
+   "was": "选择要下载的文件格式",
+   "s": "为每个要下载的文件选择格式"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The user has to select a country, but the translation says to select a language.",
+   "was": "选择一种语言以浏览可用的表单模板",
+   "s": "选择一个国家以浏览可用的表单模板"
+  },
+  {
+   "id": "Common:Clean",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The link empties the password field, which is '清除'; '清理' means tidying up.",
+   "was": "清理",
+   "s": "清除"
+  },
+  {
+   "id": "Common:CollectResultsInXlsxDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form responses are called '回复', not '结果'.",
+   "was": "表单结果会自动收集到电子表格中。电子表格将创建在存储已填写表单副本的同一文件夹中。每个表单都会生成一个独立的 XLSX 文件。每一行代表一个已填写的表单，而列则对应表单字段。",
+   "s": "表单回复会自动保存到电子表格中。电子表格将创建在存储已填写表单副本的同一文件夹中。每个表单都会生成一个独立的 XLSX 文件。每一行代表一个已填写的表单，而列则对应表单字段。"
+  },
+  {
+   "id": "Common:Commentator",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same role is called '评论者' in RoleCommentator; '评论员' is a media pundit.",
+   "was": "评论员",
+   "s": "评论者"
+  },
+  {
+   "id": "Common:Common",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'常见' means 'frequently seen'; the label names the shared Common section, whose files are called '公共文件'.",
+   "was": "常见",
+   "s": "公共"
+  },
+  {
+   "id": "Common:ConnectMCPServersCardDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The noun chat is '对话' in the settled terms, not '聊天'.",
+   "was": "接入您团队所用应用的 MCP 服务器。AI 智能体可在单个聊天中读取数据并在您的整个工具链中执行操作。",
+   "s": "接入您团队所用应用的 MCP 服务器。AI 智能体可在单个对话中读取数据并在您的整个工具链中执行操作。"
+  },
+  {
+   "id": "Common:Connected",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The status Connected is translated as the action 'Connect', the same as the Connect button.",
+   "was": "连接",
+   "s": "已连接"
+  },
+  {
+   "id": "Common:ContinueWith",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The title introduces a list of login methods, but '继续使用' means 'keep using'.",
+   "was": "继续使用",
+   "s": "使用以下方式继续"
+  },
+  {
+   "id": "Common:CopyItems",
+   "type": "style",
+   "sev": "minor",
+   "d": "'元素' is a calque for files and folders; the interface calls them '项目'.",
+   "was": "<2>{{qty}}个元素</2>已成功复制到<1>{{folderName}}</1>",
+   "s": "<2>{{qty}} 个项目</2>已成功复制到<1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:CreateDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'两种不同文件' says two kinds of files, not two separate files; the folder variant is correct.",
+   "was": "文件夹中将有两种不同文件。",
+   "s": "文件夹中将有两个不同的文件。"
+  },
+  {
+   "id": "Common:CustomFilterDescriptionSpreadsheet",
+   "type": "style",
+   "sev": "minor",
+   "d": "'使用应用的筛选条件' is ambiguous, as '应用' also means 'app'.",
+   "was": "使用应用的筛选条件进行查看，其他所有编辑选项均可用。",
+   "s": "在已应用筛选条件的情况下查看。其他所有编辑选项均可用。"
+  },
+  {
+   "id": "Common:Customized",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The badge shows that a template was modified, but '自定义' reads as 'Custom' or the action 'Customize'.",
+   "was": "自定义",
+   "s": "已自定义"
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The text still says 'Invite your team', while the English is now 'Ready for the whole team' and the description says that no invites are needed.",
+   "was": "邀请您的团队",
+   "s": "整个团队即可使用"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The condition 'until setup is finished' and the warning that canceling means starting over are lost.",
+   "was": "请保持此窗口打开",
+   "s": "在设置完成之前，请不要关闭此窗口 — 如果取消，您将需要重新开始。"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The step still says 'Create a blank form' instead of 'Adding your first form'.",
+   "was": "创建空白表单",
+   "s": "正在添加您的第一个表单"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The step still says 'Create a room' instead of 'Setting things up'.",
+   "was": "创建房间",
+   "s": "正在进行设置"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The step still says 'Invite everyone' instead of 'Inviting your team'.",
+   "was": "邀请所有人",
+   "s": "正在邀请您的团队"
+  },
+  {
+   "id": "Common:DayOfTheMonth",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'月中' means the middle of the month, so the placeholder reads as 'mid-month date'.",
+   "was": "月中日期",
+   "s": "每月的某一天"
+  },
+  {
+   "id": "Common:DeleteItemsForever",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'这些' cannot be combined with a numeral, and the passive marker used in the singular variant is missing.",
+   "was": "这些 {{itemCount}} 项将永久删除。您确定吗？",
+   "s": "这 {{itemCount}} 个项目将被永久删除。您确定吗？"
+  },
+  {
+   "id": "Common:DocumentAgentModelHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The comparison is illogical: 'a model cheaper than the chat' instead of 'cheaper than the chat's model'; chat is also '对话'.",
+   "was": "文档智能体的每个任务所运行的模型。长任务成本更高，因此可以选择比聊天更便宜的模型。",
+   "s": "文档智能体的每个任务所运行的模型。长任务成本更高，因此可以选择比对话所用模型更便宜的模型。"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An internet domain such as example.com is '域名' in the related settings, not '域'.",
+   "was": "域",
+   "s": "域名"
+  },
+  {
+   "id": "Common:DomainIpAddress",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The relation is reversed: it says that using a domain as an IP address is not supported.",
+   "was": "不支持使用域作为IP地址",
+   "s": "不支持使用 IP 地址作为域名"
+  },
+  {
+   "id": "Common:DontAskAgain",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'File' is lost after 'creating', so it is unclear what is being created.",
+   "was": "创建时不再询问文件名",
+   "s": "创建文件时不再询问文件名"
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'计划更改' reads as 'plan change', while the text says that a change has been scheduled; sibling strings use '已安排更改'.",
+   "was": "计划更改：存储调整，{{fromSize}} → {{toSize}}",
+   "s": "已安排更改：存储调整，{{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:DueToday",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The heading introduces the sum to be paid today, but '今日到期' says that something expires today.",
+   "was": "今日到期",
+   "s": "今日应付"
+  },
+  {
+   "id": "Common:EditAccessInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'我们规定了' says that the vendor imposed the number of users, while the text only introduces the figures shown below.",
+   "was": "我们规定了多少用户可以访问并编辑文档",
+   "s": "您可以在此查看有多少用户可以编辑文档。"
+  },
+  {
+   "id": "Common:EditSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared link is '共享链接' elsewhere, for example in Copy shared link.",
+   "was": "编辑分享链接",
+   "s": "编辑共享链接"
+  },
+  {
+   "id": "Common:EditUserCount",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "There is a stray space inside '工作区用户'.",
+   "was": "{{count}}个工作区 用户",
+   "s": "{{count}} 个工作区用户"
+  },
+  {
+   "id": "Common:EditUserDefinition",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The spacing around the equals sign is uneven.",
+   "was": "1 个用户= 1 个打开并修改过文档的用户。",
+   "s": "1 个用户 = 1 个打开并修改过文档的用户。"
+  },
+  {
+   "id": "Common:EditUserInfo",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'已编辑' reads as 'edited' and loses that the figure counts users who are already editing.",
+   "was": "<1>已编辑：</1> {{editingCount}}",
+   "s": "<1>已在编辑的用户：</1> {{editingCount}}"
+  },
+  {
+   "id": "Common:EmailErrorMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'邮件' is an email message; the user has to double-click the email address, as the sibling string says.",
+   "was": "邮件地址无效。您可双击邮件以进行编辑。",
+   "s": "电子邮件地址无效。您可以通过双击电子邮件地址进行编辑。"
+  },
+  {
+   "id": "Common:EmptyAIAgentsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Chat is '对话' in the settled terms, not '聊天'.",
+   "was": "通过添加知识库、选择理想模型和连接 {{mcpServer}}，为您的团队设置个性化助手。邀请您的同事协作，充分利用智能体的聊天功能。",
+   "s": "通过添加知识库、选择理想模型和连接 {{mcpServer}}，为您的团队设置个性化助手。邀请您的同事协作，充分利用智能体的对话功能。"
+  },
+  {
+   "id": "Common:EmptyAIAgentsNotActiveYetTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The abbreviation AI is split by a space: 'A I智能体'.",
+   "was": "A I智能体和工具尚未激活",
+   "s": "AI 智能体和工具尚未激活"
+  },
+  {
+   "id": "Common:EmptyResultsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Starting a chat is '开始对话' in the settled terms, and the word order '无论您何时' is clumsy.",
+   "was": "在 {{aiChat}} 中生成的文件将自动显示于此处。无论您何时生成内容、开始聊天或发送带有输出的消息，结果都将保存在此部分。",
+   "s": "在 {{aiChat}} 中生成的文件将自动显示于此处。开始对话、生成内容或发送带有输出的消息后，结果都会保存到此部分。"
+  },
+  {
+   "id": "Common:EmptyScreenFolder",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'未找到' suggests a failed search, while the folder simply has no documents yet; the sibling headers say '此处暂无'.",
+   "was": "未找到任何文档",
+   "s": "此处暂无文档"
+  },
+  {
+   "id": "Common:EnableAiRoomsTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The dialog enables the section called 'AI 对话', but the title asks about an 'AI workspace' that does not exist in the interface.",
+   "was": "启用 AI 工作区？",
+   "s": "启用 AI 对话？"
+  },
+  {
+   "id": "Common:EnableThirdPartyIntegration",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "There are stray spaces around '工作区'.",
+   "was": "请联系所有者或超级管理员在 工作区 设置的“集成”部分中启用相应服务。",
+   "s": "请联系所有者或超级管理员在工作区设置的“集成”部分中启用相应服务。"
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplaced",
+   "type": "style",
+   "sev": "minor",
+   "d": "'为…密钥加密' is a word-for-word calque of 'encrypted for a key' and reads as if the key was encrypted.",
+   "was": "此文件是为您已不再拥有的加密密钥加密的。您当前的密钥无法打开它。",
+   "s": "此文件是使用您已不再拥有的加密密钥加密的。您当前的密钥无法打开它。"
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplacedHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "'为…密钥加密' is a word-for-word calque of 'encrypted for a key' and reads as if the key was encrypted.",
+   "was": "它是为您已不再拥有的加密密钥加密的。您当前的密钥无法打开它。",
+   "s": "它是使用您已不再拥有的加密密钥加密的。您当前的密钥无法打开它。"
+  },
+  {
+   "id": "Common:EncryptingFile",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The progress message is identical to the label 'Encrypted file', so it does not say that encryption is running.",
+   "was": "加密文件",
+   "s": "正在加密文件"
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A half-width semicolon is used in Chinese text, and the second sentence has no subject.",
+   "was": "已上传文件的加密封装失败。可能无法打开;请删除后重新上传。",
+   "s": "已上传文件的加密封装失败。该文件可能无法打开；请删除后重新上传。"
+  },
+  {
+   "id": "Common:ErrorBlockedText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A blocked workspace is '封锁' in the billing warnings; '锁定' is used for locked files.",
+   "was": "此工作区已锁定",
+   "s": "此工作区已被封锁"
+  },
+  {
+   "id": "Common:EveryDayOfTheMonth",
+   "type": "style",
+   "sev": "minor",
+   "d": "'月份的每一天' is a calque nobody would write.",
+   "was": "月份的每一天",
+   "s": "每月的每一天"
+  },
+  {
+   "id": "Common:EveryDayOfTheWeek",
+   "type": "style",
+   "sev": "minor",
+   "d": "'星期的每一天' is a calque nobody would write.",
+   "was": "星期的每一天",
+   "s": "一周中的每一天"
+  },
+  {
+   "id": "Common:FileActionRequired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The character '为' is missing after '名', which breaks the sentence; guillemets are also not Chinese quotation marks.",
+   "was": "目标位置中已存在名«<1>{{fileName}}</1>»的文件。",
+   "s": "目标位置中已存在名为“<1>{{fileName}}</1>”的文件。"
+  },
+  {
+   "id": "Common:FileCopiedTo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "文件已复制到 «{{folderTitle}}»",
+   "s": "文件已复制到“{{folderTitle}}”"
+  },
+  {
+   "id": "Common:FileCurrentlyEditedBy",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence breaks off: '正在由' has no verb, so the word 'edited' is lost.",
+   "was": "文件当前正在由：",
+   "s": "当前正在编辑此文件的用户："
+  },
+  {
+   "id": "Common:FileMovedTo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "文件已移动到 «{{folderTitle}}»",
+   "s": "文件已移动到“{{folderTitle}}”"
+  },
+  {
+   "id": "Common:FileSizeExceedsLimit",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'尺寸' means physical dimensions; a file size is '大小'.",
+   "was": "文件过大。最大尺寸为{{maxSize}}。",
+   "s": "文件过大。最大大小为 {{maxSize}}。"
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date hangs at the end of the sentence without a preposition.",
+   "was": "该文件将被永久删除 {{date}}",
+   "s": "该文件将于 {{date}} 被永久删除"
+  },
+  {
+   "id": "Common:FilesSizeExceedsLimit",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'尺寸' means physical dimensions; a file size is '大小'.",
+   "was": "文件过大。最大尺寸为{{maxSize}}。",
+   "s": "文件过大。最大大小为 {{maxSize}}。"
+  },
+  {
+   "id": "Common:FilesSuccessfullyUploadedToFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "'元素' is a calque for files and folders; the interface calls them '项目'.",
+   "was": "<2>{{qty}} 个元素</2> 已成功上传至 <1>{{folderName}}</1>",
+   "s": "<2>{{qty}} 个项目</2> 已成功上传至 <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:FolderActionRequired",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "目标位置中已存在名为«<1>{{folderName}}</1>»的文件夹。",
+   "s": "目标位置中已存在名为“<1>{{folderName}}</1>”的文件夹。"
+  },
+  {
+   "id": "Common:ForgetDeviceButton",
+   "type": "style",
+   "sev": "minor",
+   "d": "'在此设备上忘记' is a calque without an object; the button makes the workspace forget this device.",
+   "was": "在此设备上忘记",
+   "s": "忘记此设备"
+  },
+  {
+   "id": "Common:FreeBackupsPerMonthWithPrice",
+   "type": "style",
+   "sev": "minor",
+   "d": "'额外备份每 1 次备份' repeats the word and has no separator before the price.",
+   "was": "免费备份：本月 {{value}}/{{maxValue}}。额外备份每 1 次备份 {{currency}}。<1>详情</1>。",
+   "s": "免费备份：本月 {{value}}/{{maxValue}}。额外备份：每次 {{currency}}。<1>详情</1>。"
+  },
+  {
+   "id": "Common:FromDevice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item starts an upload from the device; '来自' describes an origin, while sibling actions use '从'.",
+   "was": "来自设备",
+   "s": "从设备"
+  },
+  {
+   "id": "Common:FromPortal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item starts an upload from the workspace; '来自' describes an origin, while sibling actions use '从'.",
+   "was": "来自工作区",
+   "s": "从工作区"
+  },
+  {
+   "id": "Common:GracePeriodActivatedInfo",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'将于…间生效' says that the grace period will start in the future, while it is already in effect.",
+   "was": "宽限期将于 <1>{{fromDate}} 至 {{byDate}}</1> 间生效（剩余天数：{{delayDaysCount}}）。",
+   "s": "宽限期有效期为 <1>{{fromDate}} 至 {{byDate}}</1>（剩余天数：{{delayDaysCount}}）。"
+  },
+  {
+   "id": "Common:GroupMaxAvailableRoleWarning",
+   "type": "style",
+   "sev": "minor",
+   "d": "'最大角色' is a calque; a role is '最高', and the first sentence is hard to understand.",
+   "was": "可以将群组添加到房间，最大角色为{{roleName}}。但是，成功添加群组后，您可以更改群组中各个用户的角色。",
+   "s": "将群组添加到房间时，可分配的最高角色为{{roleName}}。但是，成功添加群组后，您可以更改群组中各个用户的角色。"
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The tooltip titled '页眉' calls the same element '标题', which means a title.",
+   "was": "您可以在移动版本中禁用标题以限制对工作区部分的访问（就像在桌面版本中禁用左侧菜单一样）。",
+   "s": "您可以在移动版本中禁用页眉以限制对工作区各部分的访问（就像在桌面版本中禁用左侧菜单一样）。"
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "<1>«{{roomTitle}}»</1> 智能体已创建",
+   "s": "<1>“{{roomTitle}}”</1>智能体已创建"
+  },
+  {
+   "id": "Common:HistoryFormSpaceCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "<1>«{{roomTitle}}»</1>空间已创建",
+   "s": "<1>“{{roomTitle}}”</1>空间已创建"
+  },
+  {
+   "id": "Common:HistoryKnowledgeBaseCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "知识库<1>«{{roomTitle}}»</1>已复制",
+   "s": "知识库<1>“{{roomTitle}}”</1>已复制"
+  },
+  {
+   "id": "Common:HistoryKnowledgeBaseCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "知识库<1>«{{roomTitle}}»</1>已创建",
+   "s": "知识库<1>“{{roomTitle}}”</1>已创建"
+  },
+  {
+   "id": "Common:HistoryRoomCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "<1>«{{roomTitle}}»</1>房间已复制",
+   "s": "<1>“{{roomTitle}}”</1>房间已复制"
+  },
+  {
+   "id": "Common:HistoryRoomCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "<1>«{{roomTitle}}»</1>房间已创建",
+   "s": "<1>“{{roomTitle}}”</1>房间已创建"
+  },
+  {
+   "id": "Common:HistorySkillSetCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "技能集<1>«{{roomTitle}}»</1>已复制",
+   "s": "技能集<1>“{{roomTitle}}”</1>已复制"
+  },
+  {
+   "id": "Common:HistorySkillSetCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not Chinese quotation marks.",
+   "was": "技能集<1>«{{roomTitle}}»</1>已创建",
+   "s": "技能集<1>“{{roomTitle}}”</1>已创建"
+  },
+  {
+   "id": "Common:IncorrectDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An internet domain is '域名', as in the sibling error DomainAlreadyAdded, not '域'.",
+   "was": "域不正确",
+   "s": "域名不正确"
+  }
+ ]
+}

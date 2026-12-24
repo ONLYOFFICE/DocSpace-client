@@ -1,0 +1,664 @@
+{
+ "lang": "uk-UA",
+ "unit": "u05",
+ "at": "2026-12-24T14:21:33.772Z",
+ "hashes": "c1b7c9ab5fed085482cbeccbb187c079d1494d8d3c4e4ab2747dff8d5aa4e209451da859500d1f87dc09d1bea097219c6bb85efd15f6385375184e8ae29c11bdee3ad2cc34dbfdee2af4d5032eb48beea58ee8e0d6e4d9a8e8cf2e34da50aabeda27461de318af9f02c921ccd9a8afd30353d66d64c09025d2f7ffce19a5944085a28d8d55ab7b568b3df132fc6dba5e163a3a6e8ccad5b55593fe7404989c54249b06b65c21bc7f73d8db890426437be6f7db82b2b61a5ce9b229d6053389230cfaf7da8b4d483e0329db026ec2aaac1b34dec90a070de46657badef4ab3021e9758a5789c31ef84b02a96210b1b836c52480881d5cbda1ba04c4e7ac1ff7c593b1d53a05c0121b4babc35c011237e9b4647b359edf68068c4ed3dda234d50503bf8b160b71537020561baa364c926b397b5cf6ed77e16186fcb9a79d11b13c8bb448ad883cac1e09f21c44b766192ed62c54a7c68b49ee2fbe48551154db8d49ed2d9582e32ebeb24335cae113baf9278a636d87753317fb519512e7fa1be6a559054ddc7140b0bbe0857b4edee8e513a328b89a134b5fc302282f3fb3a01dd17aba5ec08021bd9f998cc82c94b364a169dfa882a5218c9ef1708a5bcf261618158dfe0761ea36e2faf47df4509ee957600413547960100b91349c0d9be37762e90105b89a37554a2f109016fac8e9b59cf61afb8c3eee236dfb6ff9def71b311149371f50d7b3873598febd07bf1695e770c37a9f316a46c1e5923d5b87e6ddcabf997d4182466610971dc4754cdcd2f192e76a700db6e6ad891926e59f701a2ddefcf8d73fa3e4a78b3f53e4636c2901ac60e8b6fd58cabc46cd4f59ae60721ed441b7d95d60890e748f1b11e5b8ced21c5d5d641a2a915fc0c751df7a99d09c15525089f2306ad0c06a33abe432491d43b58bbcf9eafd1d890e1f9da2efadcf4cbb6bda197eaf713719e3b6bb0f2a6346cd06646443aae7ae98db6356b762772034fa3f3f1dabe99d29c84003963ee93de3d1ff607ef362d14b82a951027a375a79e9deaad6c6083873b3ffc277b18d826ee7d490e76e65a2e31b05fcef6c0993fc10366a8015e8ace54902e2b1d02c30e3e6cf70d424284b6b575259bcf1b254b46130ded76d90d1fd23be8a66341090cbe2ec8c1eba087682d04b79c56287bd23432e133ce3f898e793e3e2004f95649d9b706d6a17116e631b30ffe762921bbecdaec90daa7417cbd340a4a8a6037edceea83eade1c3b17d8332d0adc07ef003181d2470cdc0dda83bee0720fd33af6a6a86ed51e59868daf5feed13e5637941b8d85b09b509162983f88b6afc8a8793f2eac60704f4ae403dd27878f46b9d6151b539b0de79c6fc44b395cc892f7e433a5d8f8ef289f1ae366de99d6c5d40b5e0aea5ce94ebe3ac3bec4440bf8a9e3846f23835d099c266712600e16928ce808ba261d9799c2a3723ecef54ec8f99114d2296fedba035f2df9e049427dddf4a521a0541b34e809c745cf87fc9bb3fcaacd5fa5b44efa64db12b19c4c07367a730c0e8a035094fb1b53039cc022691d7dfa5e1fc6181185d27201c4b9d1db08f66af593875d0a6e08c9085aa408be9ae8191c05e46bd847e0d4fc16dd405971dfee9e2474b3f5f1fd0e707f518adb746bfa88d96fadc79eca0398b33ecf4eab254cad9e0e9bc0e0ae29ac36dbf25d0e257c8c294534a2ad078cfa1a0b7d761a589596558ba0109a06e8adc8ca17302587381490dfeb9553145a621f52416f66623055f8e90c9ed6df8156ab9fd013f84dae2f68a1c2890a8271d34b41f98262d03f92ff713bce12d83ebbb0086cd19a5582f6d57745dbf0ba5a9517c3e6ad884edffd6c891956ec6465a86b4762bca873fc0cc35e3e68744323d86c1773ac0ab3d54bae0b959417b10b66871415c21166e743b09161176e1a2cd0007cecb2553e5cc0bf0772c1b242049f44387ffa2114ec70402e9f009c791d36182435b5743d1bc9c49c9fa7e5eb988cab3e82d6922ff33a0667911a4ab371d493b83a927ba2f5a11a7685cec870c2838c721638e5be15e1ff2737dbb44df8dff42b5a5acef0a3411edfe5759ab1be5eb6e26147ed181d1845ada91ddddc72fb8dea0eec325ad3d2f0bdc7eb5418e407fdcbffe76a7479f3f79cf8639c52310f4935ebe71eed377ba1ec5b037d37c79bda1fd301cc4ad32f94cca7557c2f1a694ebf512589a12a617338d7cd266ba36b1aa44af5b53f080b5202c66d11399d0cd875390b48c7213a1565de7386141b74f0ed70db7284496695b5b5e6f780433de17a19b0a8223f0b274ffb6767a4f18b72311a6f80c3c35c63bd2479213e91f32c8ba21e658313b209dc13089b0383c7792aba604834fa642e080d0b44fcd64f4ad4c54b022792f452610ca668c038219dcae48464c32c5373ca793c2c177e80a5fff2f96dad77bb972a69c4cac777b7026262f034efbc850c58db9bf726eef8d5c932c57842516d1d1da1a24db30faa97c56608d1fc607ae2e24fe9e2ed7e3a536c7675b7ff11492a0ff3a9c37d1c452ffa2b1c54ecaf4065730f97f327c160b791975091d11dfee594fe74ff3e3abe194ba862ba42620",
+ "findings": [
+  {
+   "id": "Editor:FileLocation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'Go to documents' although the button opens the folder that contains the file.",
+   "was": "Перейти до документів",
+   "s": "Відкрити розташування файлу"
+  },
+  {
+   "id": "Editor:ImageFileType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Colloquial 'картинки' while the rest of the interface says 'зображення'.",
+   "was": "картинки",
+   "s": "зображення"
+  },
+  {
+   "id": "EmptyView:EmptyGroupAddedUserOptionDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'назначити' is a Russianism, the Ukrainian verb is 'призначити'; 'головного' is also unclear for the head of a group.",
+   "was": "Додати учасників групи та назначити головного",
+   "s": "Додати учасників групи та призначити керівника"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The section is named 'Кімнати' in the interface, not 'Кімната'.",
+   "was": "Ви можете створити шаблон із кімнати в розділі «Кімната»",
+   "s": "Ви можете створити шаблон із кімнати в розділі «Кімнати»"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Upload' is 'завантажити', not 'передати' (to hand over).",
+   "was": "Перетягніть PDF-форми сюди або передайте з робочого простору чи пристрою.",
+   "s": "Перетягніть PDF-форми сюди або завантажте їх із робочого простору чи пристрою."
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Uploaded' is rendered as 'передані' (handed over) instead of the settled 'завантажені'.",
+   "was": "Тут з'являться форми, передані адміністраторами.",
+   "s": "Тут з'являться форми, завантажені адміністраторами."
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseUploadDeviceDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Upload' is 'завантажити', not 'передати'.",
+   "was": "Передайте файли зі свого пристрою",
+   "s": "Завантажте файли зі свого пристрою"
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseUploadStorageDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Upload' is 'завантажити', not 'передати'.",
+   "was": "Передайте файли зі своїх документів або кімнат",
+   "s": "Завантажте файли зі своїх документів або кімнат"
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesNeedVectorizationAdmin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'provider' is 'постачальник', not 'провайдер'.",
+   "was": "Базу знань можна створити, коли запрацює векторизація: налаштуйте провайдера вбудовування в налаштуваннях AI.",
+   "s": "Базу знань можна створити, коли запрацює векторизація: налаштуйте постачальника вбудовування в налаштуваннях AI."
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesNeedVectorizationUser",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'provider' is 'постачальник', not 'провайдер'.",
+   "was": "Базу знань можна створити, коли запрацює векторизація. Зверніться до суперадміністратора, щоб налаштувати провайдера вбудовування.",
+   "s": "Базу знань можна створити, коли запрацює векторизація. Зверніться до суперадміністратора, щоб налаштувати постачальника вбудовування."
+  },
+  {
+   "id": "EmptyView:MigrationDataDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The product name is reversed: it must read '{{organizationName}} Workspace', like 'Google Workspace'.",
+   "was": "Перенесіть ваші дані до {{productName}} з Workspace {{organizationName}}, Google Workspace або Nextcloud.",
+   "s": "Перенесіть ваші дані до {{productName}} з {{organizationName}} Workspace, Google Workspace або Nextcloud."
+  },
+  {
+   "id": "EmptyView:SectionsUploadDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Upload' is 'завантажити', not 'передати'.",
+   "was": "Передайте файли будь-якого типу з {{sectionNameFirst}} або {{sectionNameSecond}}",
+   "s": "Завантажте файли будь-якого типу з {{sectionNameFirst}} або {{sectionNameSecond}}"
+  },
+  {
+   "id": "EmptyView:SkillSetUploadStorageDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Upload' is 'завантажити', not 'передати'.",
+   "was": "Передайте файли Markdown (.md) зі своїх документів або кімнат",
+   "s": "Завантажте файли Markdown (.md) зі своїх документів або кімнат"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Upload' is 'завантажити', not 'передати'.",
+   "was": "Передайте файли будь-якого типу зі свого особистого пристрою",
+   "s": "Завантажте файли будь-якого типу зі свого особистого пристрою"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Передати з пристрою' reads as 'hand over from the device'; upload actions elsewhere are 'Завантажити'.",
+   "was": "Передати з пристрою",
+   "s": "Завантажити з пристрою"
+  },
+  {
+   "id": "EmptyView:UploadDevicePDFFormOptionDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Upload' is 'завантажити', not 'передати'.",
+   "was": "Передайте готову PDF-форму до простору зі свого пристрою.",
+   "s": "Завантажте готову PDF-форму до простору зі свого пристрою."
+  },
+  {
+   "id": "EmptyView:UploadFromPortalTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Передати зі сховища' reads as 'hand over from storage'; upload actions elsewhere are 'Завантажити'.",
+   "was": "Передати зі сховища",
+   "s": "Завантажити зі сховища"
+  },
+  {
+   "id": "EmptyView:UploadPDFFormOptionDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Upload' is 'завантажити', not 'передати'.",
+   "was": "Виберіть готову PDF-форму, доступну в робочому просторі, і передайте її до простору.",
+   "s": "Виберіть готову PDF-форму, доступну в робочому просторі, і завантажте її до простору."
+  },
+  {
+   "id": "Files:AccessToTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The genitive is 'шаблону' in every other string.",
+   "was": "Доступ до шаблона",
+   "s": "Доступ до шаблону"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Після файли буде видалено' is ungrammatical; it follows the sentence about the file lifetime and needs 'Після цього'.",
+   "was": "Після файли буде видалено назавжди.",
+   "s": "Після цього файли буде видалено назавжди."
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An unfinished subordinate clause ('After the files are moved to ...') instead of 'After that, files will be moved'; the inserted section name also needs a case-neutral frame.",
+   "was": "Після того, як файли будуть переміщені до {{sectionName}}.",
+   "s": "Після цього файли буде переміщено до розділу «{{sectionName}}»."
+  },
+  {
+   "id": "Files:FormRoomCreationLimit",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The predicate 'недоступне' is written as one word; 'форм PDF' should be 'PDF-форм' as elsewhere.",
+   "was": "Створення на основі кількох файлів і папок не доступне для цього типу простору. Щоб створити такий простір, перейдіть до розділу {{sectionName}} або скористайтеся однією з форм PDF.",
+   "s": "Створення на основі кількох файлів і папок недоступне для цього типу простору. Щоб створити такий простір, перейдіть до розділу {{sectionName}} або скористайтеся однією з PDF-форм."
+  },
+  {
+   "id": "Files:LifetimeDialogDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive of 'параметр' is 'параметра', and 'enable' is 'увімкнення', not 'вмикання'.",
+   "was": "Зворотний відлік періоду існування починається в день створення файлу. Період існування деяких файлів у цій кімнаті перевищив встановлений, і вони будуть видалені після вмикання цього параметру.",
+   "s": "Зворотний відлік періоду існування починається в день створення файлу. Період існування деяких файлів у цій кімнаті перевищує запропонований, і їх буде видалено після увімкнення цього параметра."
+  },
+  {
+   "id": "Files:MarkAsRevision",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Identical to 'Mark as version', although the tooltip names the opposite toggle; 'revision' is 'редакція' in the interface.",
+   "was": "Позначити як версію",
+   "s": "Позначити як редакцію"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'The mark is read'; the progress label means 'Marking as read'.",
+   "was": "Позначка прочитана",
+   "s": "Позначення як прочитаного"
+  },
+  {
+   "id": "Files:MoveToPublicRoomTitle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Go to the public room' while the dialog moves files there.",
+   "was": "Перейти до публічної кімнати",
+   "s": "Перемістити до публічної кімнати"
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name is inserted in the nominative after 'до'; it needs the frame 'до розділу', and the settled verb is 'перемістити'.",
+   "was": "{{date}} буде перенесено до {{sectionName}}",
+   "s": "{{date}} буде переміщено до розділу «{{sectionName}}»"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{count}} таблиць' does not agree with 1-4, and 'таблиць будуть створені' has a wrong predicate; use a number-neutral wording.",
+   "was": "{{count}} таблиць будуть створені після першого надсилання форми",
+   "s": "Буде створено таблиць після першого надсилання форми: {{count}}"
+  },
+  {
+   "id": "Files:TemplateName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Things have a 'назва', not 'ім'я'; the template name placeholder already says 'назву шаблону'.",
+   "was": "Ім'я шаблону",
+   "s": "Назва шаблону"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "{{element}} is a count, so 'Копіювати елементи 5' is broken.",
+   "was": "Копіювати елементи {{element}}",
+   "s": "Копіювати елементів: {{element}}"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "{{element}} is a count, so 'Перемістити елементи 5' is broken.",
+   "was": "Перемістити елементи {{element}}",
+   "s": "Перемістити елементів: {{element}}"
+  },
+  {
+   "id": "Files:UploadingProgress",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Uploading' is 'Завантаження', as the upload action is named, not 'Передавання'.",
+   "was": "Передавання: {{progress}}%",
+   "s": "Завантаження: {{progress}}%"
+  },
+  {
+   "id": "FilesTour:TourCreateAnything",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Folder' is 'папка' in the interface, not 'тека'.",
+   "was": "Виберіть «Новий», щоб створювати документи, таблиці, презентації, PDF-форми або теки просто в браузері — без додаткових програм.",
+   "s": "Виберіть «Новий», щоб створювати документи, таблиці, презентації, PDF-форми або папки просто в браузері — без додаткових програм."
+  },
+  {
+   "id": "FilesTour:TourPlacesShared",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Folder' is 'папка' in the interface, not 'тека'.",
+   "was": "{{sectionName}} — файли й теки, до яких вам надали доступ.",
+   "s": "{{sectionName}} — файли й папки, до яких вам надали доступ."
+  },
+  {
+   "id": "FilesTour:TourShare",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Folder' is 'папка' in the interface, not 'тека'.",
+   "was": "Наведіть курсор на файл або теку, щоб побачити швидкі дії. За допомогою «Надати спільний доступ» виберіть, хто може відкрити елемент і що йому дозволено робити, або створіть зовнішнє посилання, якщо зовнішній доступ дозволено.",
+   "s": "Наведіть курсор на файл або папку, щоб побачити швидкі дії. За допомогою «Надати спільний доступ» виберіть, хто може відкрити елемент і що йому дозволено робити, або створіть зовнішнє посилання, якщо зовнішній доступ дозволено."
+  },
+  {
+   "id": "FilesTour:TourSharedEmpty",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Folder' is 'папка' in the interface, not 'тека'.",
+   "was": "Вам поки що нічого не надали. Файли та теки з’являться тут, щойно хтось надасть вам до них доступ.",
+   "s": "Вам поки що нічого не надали. Файли та папки з’являться тут, щойно хтось надасть вам до них доступ."
+  },
+  {
+   "id": "FilesTour:TourSharedList",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Folder' is 'папка' in the interface, not 'тека'.",
+   "was": "Файли й теки, до яких вам надають доступ, з’являються в розділі {{sectionName}}. Відкрийте файл, щоб працювати з ним у браузері, — оригінал залишається на своєму місці, тож усі працюють з одним і тим самим спільним файлом.",
+   "s": "Файли й папки, до яких вам надають доступ, з’являються в розділі {{sectionName}}. Відкрийте файл, щоб працювати з ним у браузері, — оригінал залишається на своєму місці, тож усі працюють з одним і тим самим спільним файлом."
+  },
+  {
+   "id": "FillPDFDialog:FillOutTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "The bracketed gender ending 'самому(ій)' is clumsy; a neutral adverb avoids it.",
+   "was": "Заповнити форму самому(ій)",
+   "s": "Заповнити форму самостійно"
+  },
+  {
+   "id": "FormsTour:FormsFillYourself",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Folder' is 'папка', not 'тека', and the menu item is called 'Заповнити', not 'Заповнити форму'.",
+   "was": "Заповнюєте форму самі? Після запуску форми виберіть «Заповнити форму» або відкрийте її, щоб заповнити свою копію. Чернетка залишається в теці {{inProgress}}, доки ви її не надішлете.",
+   "s": "Заповнюєте форму самі? Після запуску форми виберіть «Заповнити» або відкрийте її, щоб заповнити свою копію. Чернетка залишається в папці {{inProgress}}, доки ви її не надішлете."
+  },
+  {
+   "id": "FormsTour:FormsInProgress",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Folder' is 'папка' in the interface, not 'тека'.",
+   "was": "Поки людина заповнює форму, робоча копія зберігається в теці {{inProgress}}. Відповіддю вона вважається лише після надсилання. Люди, запрошені з роллю {{formFiller}}, бачать лише свої відповіді.",
+   "s": "Поки людина заповнює форму, робоча копія зберігається в папці {{inProgress}}. Відповіддю вона вважається лише після надсилання. Люди, запрошені з роллю {{formFiller}}, бачать лише свої відповіді."
+  },
+  {
+   "id": "FormsTour:FormsShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted menu item is called 'Заповнити' in the interface, not 'Заповнити форму'.",
+   "was": "Виберіть «Почати заповнення» в меню форми, щоб запустити її. Потім поділіться посиланням на неї або запросіть людей до простору з роллю {{formFiller}}. Вони зможуть вибрати «Заповнити форму» або відкрити форму, щоб заповнити свою копію.",
+   "s": "Виберіть «Почати заповнення» в меню форми, щоб запустити її. Потім поділіться посиланням на неї або запросіть людей до простору з роллю {{formFiller}}. Вони зможуть вибрати «Заповнити» або відкрити форму, щоб заповнити свою копію."
+  },
+  {
+   "id": "FormsTour:FormsTemplates",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Folder' is 'папка' in the interface, not 'тека'.",
+   "was": "Знову збираєте ті самі форми? Збережіть простір як шаблон, щоб повторно використовувати його форми, теки та налаштування. Створіть із нього наступний простір, а потім перевірте, хто має доступ, перш ніж збирати відповіді.",
+   "s": "Знову збираєте ті самі форми? Збережіть простір як шаблон, щоб повторно використовувати його форми, папки та налаштування. Створіть із нього наступний простір, а потім перевірте, хто має доступ, перш ніж збирати відповіді."
+  },
+  {
+   "id": "GroupingRooms:ChangesApplied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Внесені зміни' is a noun phrase ('the changes made'), not a confirmation that the changes were applied.",
+   "was": "Внесені зміни",
+   "s": "Зміни застосовано"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroupsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The second sentence is broken: it loses 're-enable' and declines section names without quotes.",
+   "was": "Групи будуть збережені, але приховані. Увімкнути в Профілі, керуванні файлами.",
+   "s": "Групи буде збережено, але приховано. Увімкнути їх знову можна в розділі «Профіль» → «Керування файлами»."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelectedItems",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'copy the selected text elements' instead of 'copy the text of the selected items'.",
+   "was": "Скопіювати вибрані елементи тексту",
+   "s": "Скопіювати текст вибраних елементів"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateForm",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Create an empty one from a template'; the hotkey creates a blank form template, and the word 'form' is missing.",
+   "was": "Створити пустий із шаблону",
+   "s": "Створити порожній шаблон форми"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUploadingObjects",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Uploading' is 'завантаження'; the item under this heading already says 'Завантажити файл'.",
+   "was": "Передавання елементів",
+   "s": "Завантаження елементів"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnected",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for 'AI provider' is 'постачальник AI', not 'провайдер'.",
+   "was": "Підключіть провайдера AI в налаштуваннях робочого простору, щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити корисну інформацію.",
+   "s": "Підключіть постачальника AI в налаштуваннях робочого простору, щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити корисну інформацію."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'постачальник AI', and the jargon 'інсайти' differs from 'корисну інформацію' in the sibling string.",
+   "was": "Попросіть <1>суперадміністратора</1> підключити та увімкнути провайдера AI в налаштуваннях робочого простору, щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити інсайти.",
+   "s": "Попросіть <1>суперадміністратора</1> підключити та увімкнути постачальника AI в налаштуваннях робочого простору, щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити корисну інформацію."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English; it is called 'Заповнені' in the other strings.",
+   "was": "Відповіді на форми автоматично зберігаються в папці Complete у вигляді електронної таблиці.",
+   "s": "Відповіді на форми автоматично зберігаються в папці «Заповнені» у вигляді електронної таблиці."
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabaseAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling string quotes the section name and says 'корисну інформацію' instead of the jargon 'інсайти'.",
+   "was": "Попросіть <1>суперадміністратора</1> підключити базу даних у розділі Інтеграції, щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити інсайти.",
+   "s": "Попросіть <1>суперадміністратора</1> підключити базу даних у розділі «Інтеграції», щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити корисну інформацію."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English; it is called 'Заповнені' in the other strings.",
+   "was": "Перейти до папки Complete",
+   "s": "Перейти до папки «Заповнені»"
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Cancel the button's text' instead of naming the text of the Cancel button.",
+   "was": "Скасувати текст кнопки",
+   "s": "Текст кнопки скасування"
+  },
+  {
+   "id": "JavascriptSdk:CustomizingDisplay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Настроювання' is used nowhere else for customization; the interface says 'Налаштування'.",
+   "was": "Настроювання показу",
+   "s": "Налаштування показу"
+  },
+  {
+   "id": "JavascriptSdk:DestinationFolderId",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'ID of the folder's purpose' instead of the ID of the destination folder.",
+   "was": "ID призначення папки",
+   "s": "Ідентифікатор папки призначення"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The parameter is inserted in the nominative ('пароль'), so 'захищено пароль' is ungrammatical; use a case-neutral frame.",
+   "was": "Це посилання захищено {{parameter}}. Щоб налаштувати посилання,",
+   "s": "Для цього посилання встановлено захист: {{parameter}}. Щоб налаштувати посилання,"
+  },
+  {
+   "id": "JavascriptSdk:Rotate",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A label above a list of angles needs a noun, not the infinitive 'to rotate'.",
+   "was": "Обертати",
+   "s": "Обертання"
+  },
+  {
+   "id": "JavascriptSdk:Scale",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A label above a list of percentages needs the noun 'scale', not the verb 'to scale'.",
+   "was": "Масштабувати",
+   "s": "Масштаб"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'select for the workspace'; the sample button selects items from the workspace.",
+   "was": "Вибрати для робочого простору",
+   "s": "Вибрати з робочого простору"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumns",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Table columns are 'стовпці' everywhere else, including the description of this setting.",
+   "was": "Налаштування колонок",
+   "s": "Налаштування стовпців"
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'plugins of tabs' while the checkbox controls the Plugins tab of the editor.",
+   "was": "Плагіни вкладок",
+   "s": "Вкладка «Плагіни»"
+  },
+  {
+   "id": "JavascriptSdk:TotalSizeMustBeGreater",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'більшим або дорівнювати ліміту' joins an adjective and a verb that govern different cases.",
+   "was": "Загальний розмір завантаження має бути більшим або дорівнювати ліміту розміру на файл.",
+   "s": "Загальний розмір завантаження має бути не меншим за ліміт розміру одного файлу."
+  },
+  {
+   "id": "JavascriptSdk:VoidReturn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Пустота' means emptiness or vacuum; the log label means that the event returned no value.",
+   "was": "Пустота",
+   "s": "Без значення"
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted field is labelled 'Атрибут логіну' on this page, not 'Атрибут входу'.",
+   "was": "Зауважте: електронна адреса користувача береться з параметра «Атрибут пошти». Якщо його не вказано, вона формується як «Атрибут входу + @ + Домен LDAP». Якщо жоден із варіантів не дає дійсної адреси електронної пошти, користувач не отримуватиме сповіщень.",
+   "s": "Зауважте: електронна адреса користувача береться з параметра «Атрибут пошти». Якщо його не вказано, вона формується як «Атрибут логіну + @ + Домен LDAP». Якщо жоден із варіантів не дає дійсної адреси електронної пошти, користувач не отримуватиме сповіщень."
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttribute",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A group has a 'назва' in the interface, not 'ім'я'.",
+   "was": "Атрибут імені групи",
+   "s": "Атрибут назви групи"
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttributeTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A group has a 'назва' in the interface, not 'ім'я'.",
+   "was": "Вкажіть атрибут об'єкта, який відповідає імені групи.",
+   "s": "Вкажіть атрибут об'єкта, який відповідає назві групи."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The email addresses mentioned in the English text are missing.",
+   "was": "Укажіть інформацію про свою компанію, додайте посилання на зовнішні ресурси, які будуть показані в онлайн-інтерфейсі офісу.",
+   "s": "Укажіть інформацію про свою компанію, додайте посилання на зовнішні ресурси та адреси електронної пошти, які будуть показані в онлайн-інтерфейсі офісу."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Друге ім’я' means a middle name, but the field maps the surname.",
+   "was": "Друге ім’я",
+   "s": "Прізвище"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The comma before the relative clause is missing and 'що' is used for people instead of 'яких'.",
+   "was": "Введіть унікальне ім'я каталогу, який містить користувачів що ви хочете додати.",
+   "s": "Введіть унікальне ім'я каталогу, що містить користувачів, яких ви хочете додати."
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'лиши' (means 'leave') instead of 'лише'; also 'storage quota' is 'квота сховища', not 'квота пам'яті'.",
+   "was": "Щоб установити квоту пам'яті для користувача, додайте атрибут в каталозі LDAP (наприклад, UsersQuotaLimit) та введіть ціле значення для цього атрибута. Буде показано значення квоти в байтах. Тут вкажіть лиши ім'я атрибута. Цей атрибут буде застосовано лише під час першого налаштування та може бути пізніше змінено вручну в розділі «{{contactsName}}».",
+   "s": "Щоб установити квоту сховища для користувача, додайте атрибут у каталозі LDAP (наприклад, UsersQuotaLimit) та введіть ціле значення для цього атрибута. Буде показано значення квоти в байтах. Тут вкажіть лише ім'я атрибута. Цей атрибут буде застосовано лише під час першого налаштування, і пізніше його можна змінити вручну в розділі «{{contactsName}}»."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'на робочого простору' has a wrong case after the preposition.",
+   "was": "Через 10 секунд ви будете перенаправлені на <1>робочого простору</1>",
+   "s": "Через 10 секунд вас буде перенаправлено до <1>робочого простору</1>"
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "style",
+   "sev": "minor",
+   "d": "'складає 20 хвилин' is a calque, the correct verb is 'становить'.",
+   "was": "Термін дії сеансу за замовчуванням складає 20 хвилин. Оберіть цей параметр, щоб задати для нього значення 1 рік. Щоб задати власне значення, перейдіть до налаштувань.",
+   "s": "Термін дії сеансу за замовчуванням становить 20 хвилин. Виберіть цей параметр, щоб задати для нього значення 1 рік. Щоб задати власне значення, перейдіть до налаштувань."
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeader",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Storage quota' is 'квота сховища'; 'пам'яті' suggests RAM.",
+   "was": "Перевищено вашу персональну квоту пам'яті",
+   "s": "Перевищено вашу персональну квоту сховища"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeaderForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Storage quota' is 'квота сховища'; 'пам'яті' suggests RAM.",
+   "was": "Перевищено квоту пам'яті на користувача",
+   "s": "Перевищено квоту сховища на користувача"
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'вивантажити' means to unload; 'upload' is 'завантажувати', as in the sibling string.",
+   "was": "Щоб вивантажити та створити нові файли й папки, звільніть місце на диску або керуйте квотою користувача в <1>Параметрах керування сховищем</1>.",
+   "s": "Щоб завантажувати та створювати нові файли й папки, звільніть місце на диску або керуйте квотою користувача в <1>Параметрах керування сховищем</1>."
+  },
+  {
+   "id": "MainBar:RequestActivation",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Запитати активацію' is a calque: 'запитати' means to ask a question.",
+   "was": "Запитати активацію ще раз",
+   "s": "Надіслати запит на активацію ще раз"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The heading loses 'number of admins', has an extra full stop and is worded differently from the sibling headers.",
+   "was": "Обмеження сховища та обмеження для адміністраторів скоро буде перевищено.",
+   "s": "Скоро буде досягнуто обмеження обсягу сховища й кількості адміністраторів"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra full stop at the end of a header; the sibling headers have none.",
+   "was": "Кількість адміністраторів скоро буде перевищено: {{currentValue}}/{{maxValue}}.",
+   "s": "Кількість адміністраторів скоро буде перевищено: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Management:ConfigurationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A workspace has a 'назва' in the rest of the interface, not 'ім’я'.",
+   "was": "Щоб змінити параметри адреси, потрібно під’єднати свій домен до поточної IP-адреси. Для цього переконайтеся, що у вас є доступ до параметрів домену. Після під’єднання домену створіть ім’я робочого простору. Ви можете змінити створене ім’я пізніше у параметрах робочого простору.",
+   "s": "Щоб змінити параметри адреси, потрібно під’єднати свій домен до поточної IP-адреси. Для цього переконайтеся, що у вас є доступ до параметрів домену. Після під’єднання домену створіть назву робочого простору. Ви можете змінити створену назву пізніше у параметрах робочого простору."
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken duplicate 'майбутнього простору робочого простору'; the workspace name is also 'назва' elsewhere.",
+   "was": "Ви успішно під’єднали домен до IP-адреси. Для редагування параметрів адреси простору необхідно задати ім’я майбутнього простору робочого простору.",
+   "s": "Ви успішно під’єднали домен до IP-адреси. Для редагування параметрів адреси робочого простору необхідно задати назву майбутнього робочого простору."
+  },
+  {
+   "id": "Management:EnterSpaceName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace name is 'назва робочого простору' in the rest of the interface.",
+   "was": "Введіть ім’я робочого простору",
+   "s": "Введіть назву робочого простору"
+  },
+  {
+   "id": "Management:PortalName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace name is 'назва робочого простору' in the rest of the interface.",
+   "was": "Ім’я робочого простору",
+   "s": "Назва робочого простору"
+  }
+ ]
+}

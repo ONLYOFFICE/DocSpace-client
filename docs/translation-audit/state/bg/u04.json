@@ -1,0 +1,800 @@
+{
+ "lang": "bg",
+ "unit": "u04",
+ "at": "2026-12-24T15:26:04.038Z",
+ "hashes": "ce641d1439f327194ac9b519cd4e7ef8f2055783f3953b5640dca41e9e3512cd2f79b9584e14f6b909795fa009c06134111e034e7457ac71c447526a70f5047fb7b7db3838cb2e878d8b968008119f98838fa6274c5ef8cdd69fdafd36b0109f3caa6d3d8af89c10b01e8bb44ca7118c910b12e8381976a95d81babd3e8ba0a8b3f6db941a349151a566f8b338ccab4dfef95fd8b95346a696de799722f6bcd228a8c25a1a14252c0760f2929c76ef51a29fd45a3e3ae62a78617cf4ca0c3094a8d64a10f98617dd3897765a0a29b7709ec185329d8f480e2d898d800a30523290a704ec6a0e922951ddf5909fabb643d445f1a860f20a9019a70a1aa054550b4f6bdcc34387891762298af340d0385ba1494df272fa4c5ec953f2ce16d4c46ef2c202368462768bcbf5301180b5e18f8064c4cb3af0a99dbde45b72473bee6cb957572e7e3548388204c9a4f94dd314d5982418a68cdcf198ea08ca60fe96a1e9b6fdc7d3284e8237d7050e784dfe4c0aebf855fdeaaafd336d10914cadbffc7b442dbbb9074b0748b43d4925b24383975fe8a39fb4a23aedcb13781093137870e51c5438ebd21b460b51e7d8269efeee37da4a48683ed8c1cc9eac44beb54f38f3c75f9a1322f7d221545bfae338e7056faee23ad0fcfc85032c19d480265e8a8696efbbce04152de5ca3f02275cfb4af70d755ed2a791b047476a4206f8aa353e40fa3f8f78d1e1bcdcee8166fba30441c692c19cb6af8fc4cd49d7ce79caaa21ab9e24e846d0a3efd14d4cf693ba4d7233b768ade6519e82d7d18f60e787945995891f5bede01402d57e48f9da2f05452cfe5c2eedaa95c254b9f9b7ab9efe93eaa0b2c5ce5c39317ecaad5422896bc0747b313110568a59d633c8d41448e12484ba1dcbadacb6e60e22bbdd8f3dc65d06b60864c438d539773993c063597dd0e4e98655637067224f15fbb3756c6feebdaba6e095280db06be54ae9475ea67dd9523bc4410197502a9ecb9d91124cbc80802838cf64cf15aa51c622084608b4f710d8d9be257d6537e2f2d4aa67d5a41a1730a26b6e03738a2c3ce6910eafd1a39850684be043038c4e5d57ef2b08c4df0afcb3d655835fcc64ff6de30992411476ae8ba89606a011cf7bab0bad08cef49103a2579297b9254a542118a8b28aaf7de211d92663a464824a0813db3b6c7647f235294b2db3d9ac89ac494dca96215b00fe25941fdc0fec430df6eb84fb6b26443b57d0c95c0acb9593e101a255f2290423ba3f378ae15896babdaaa77887bbada0e320a2de6f9ea590128832ea967cc991a303895d976b54b050ff76940b697809d1b1b79940aba834cdb9257aab03d5706774d54f8030b7cd936e97e54dfc9fe43493dd4c97fb66ed8e72ec1ce6317342293042ae301b07963c62ea26b8a57e9660d239aa78da86995ef53cca577e6c6568601a8d350af8c886e710b337510e990fa155f6f8c15cc73fd8abe52e9b831fee74e3e93bcc0eb58d807b4532e5c6c77d8dd5ce84f81b0a6e70991273b6f8aacbc35173ef9f8cc22c841e5db0af6dc88052b991005f062d310ad5888eb20a8021afa2ef96ff4b9361661917f77be1ac3d2e2f7893ff2371d2c4ca93203f88adaee266837e97e962032314e17b08a21f3e8404b8a8b34a28f761f0bf934dd5afb2a1f9bb1b7b0079e82006b82a3b878f2d218281bfc9baae0d43f8297458e9e20e608c78256bfe2f00d104d3abf97332bbdb2e8b817ba5d5f5e1233655f1ddb6a2ab0c57c2b3d1741726e7fa96a5b74db5ac1ef76f2bece85944369456cc6147e3e3052dc2f8e0d56eac6b5a397dd57c7d533b6356aeef728a70c5e4f602f12b5c6661847c3f6f1b5cad973246fc541db84f9febff1ce25e3034277a30fcadb017cde547ec843b3967ce87803d7d6be94dbddf413bf2da0a55f5932b951faa10c24ce36cb5277f15574e2ab953ac30e63dd20775c7fc53429c10367730ab71949a455ee95c9f26a8eb1d16ec139be5b67023ab72dd7296fce0802edbb3d9dcac24f3b17720e668e7ef9fd42b77d9cdc8dc68c53018fc3bcb56d4eefb2ecbcff500c42ee04c48c7d0ec4a9998b080ef65c66babad4c9242a1b01db7cdcf969976a6ec340228ae92c275831a281835a64a6f6fdcf4b3dfd39bfb4f80a7be19182c5f6e9d11175de0c13488850e51f50a980a567e4535087ed5710025adc98d740ba67ed6c4d63e245f4274b82aa0741c63bec792a2ade6b001323e9f399db43890d097759b7537c9b6214037b02b9dd9c10fcda82c910ee88a4152d39e32e0756c72e4e1ea9ba73927ca6826ade6cebf6dd9aa7f65e8106e71863f156f3e69ef992bec6061533e0b8aed6a1ad9d7464c0f36aedd59d5477ff18ffdbd39c390937116ad37d6f9e4d979cd9ca268b672b8e5c0908b91add0a52b0d56fb3a9b1d92d61ef4ff5584b3ab5157930ab95e6b8296c7e682f6466980e1d4763a4bfca70258e4863fe9106378438b341186e36c15b2e007ce934f20fa4e1058aac47e585de9a46b58a7b2756fd8b908612a60f444e272c3cd80da809e7f4399f10ee1b7ed2a9a6f35bcd41d3a9ebf25f342391c3951742c322e0f0aa729722bd0e2dddf2814118c62a23d99b79273841c291ad870c6ca9fd8bf",
+ "findings": [
+  {
+   "id": "Common:SearchFilterAndSort",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox label naming a block of controls is written as three informal commands with English-style capitals; nouns are needed.",
+   "was": "Търси, Филтрирай и Сортирай",
+   "s": "Търсене, филтриране и сортиране"
+  },
+  {
+   "id": "Common:SetToDefault",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'set by default' with no object; the action resets the quota or limit to its default value.",
+   "was": "Задайте по подразбиране",
+   "s": "Задай стойността по подразбиране"
+  },
+  {
+   "id": "Common:ShareForUsers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: in Bulgarian one shares with users ('с'), not 'за' users.",
+   "was": "Споделяне за потребители",
+   "s": "Споделяне с потребители"
+  },
+  {
+   "id": "Common:ShowVersionHistory",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Says 'history of the version' in the singular; the feature is called 'История на версиите'.",
+   "was": "Покажи история на версията",
+   "s": "Покажи историята на версиите"
+  },
+  {
+   "id": "Common:SizeImageLarge",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma after the parenthetical 'моля' is missing.",
+   "was": "Размерът на изображението е твърде голям, моля изберете друго изображение.",
+   "s": "Размерът на изображението е твърде голям, моля, изберете друго изображение."
+  },
+  {
+   "id": "Common:SpendRatePerGB",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The unit is 'GB' everywhere else in the interface, not 'ГБ'.",
+   "was": "{{price}}/ГБ",
+   "s": "{{price}}/GB"
+  },
+  {
+   "id": "Common:StopFilling",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun needs the definite article: the filling in progress is being stopped.",
+   "was": "Спри попълване",
+   "s": "Спри попълването"
+  },
+  {
+   "id": "Common:StopFillingBody",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted status is 'Спрян', but the status label shown on the file is 'Спряно'.",
+   "was": "Сигурни ли сте, че искате да спрете попълването? След отмената няма да бъде възможно да продължите попълването на този формуляр. Попълването на формуляра ще бъде спряно на текущия етап. Файлът ще бъде маркиран като „Спрян“.",
+   "s": "Сигурни ли сте, че искате да спрете попълването? След отмената няма да бъде възможно да продължите попълването на този формуляр. Попълването на формуляра ще бъде спряно на текущия етап. Файлът ще бъде маркиран като „Спряно“."
+  },
+  {
+   "id": "Common:StopFillingTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An imperative without an article is turned into a question, which is not a valid Bulgarian question.",
+   "was": "Спри попълване?",
+   "s": "Спиране на попълването?"
+  },
+  {
+   "id": "Common:StorageRestrictions",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Без действие' is a word-for-word calque of 'Without action'.",
+   "was": "Без действие, качването, създаването и редактирането на файлове и папки ще бъдат ограничени, докато не освободите място.",
+   "s": "Ако не предприемете действие, качването, създаването и редактирането на файлове и папки ще бъдат ограничени, докато не освободите място."
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Действителната използвана сума' is a sum of money, while the user is charged for the actual storage usage.",
+   "was": "Ще запазите пълния си достъп до {{amount}} до края на платения си период на фактуриране. Ако вашето хранилище надхвърли новия лимит в началото на следващия период, ще бъдете таксувани за действителната използвана сума, закръглена до най-близкия {{storageUnit}}.",
+   "s": "Ще запазите пълния си достъп до {{amount}} до края на платения си период на фактуриране. Ако вашето хранилище надхвърли новия лимит в началото на следващия период, ще бъдете таксувани за действително използвания обем, закръглен до най-близкия {{storageUnit}}."
+  },
+  {
+   "id": "Common:SubmitToGallery",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Изпрати до Галерия' has the wrong preposition and no article; other strings say 'галерията'.",
+   "was": "Изпрати до Галерия",
+   "s": "Изпрати в галерията"
+  },
+  {
+   "id": "Common:TariffAdminAdjustmentScheduled",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Настройка' means a setting; the number of admins is adjusted, and the parallel user string says 'Корекция'.",
+   "was": "Планирана промяна: Настройка на администратори, {{fromCount}} → {{toCount}}",
+   "s": "Планирана промяна: Корекция на администратори, {{fromCount}} → {{toCount}}"
+  },
+  {
+   "id": "Common:ThirdPartyResourceDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Backup is 'резервно копие' in the interface, not 'архивно копие', which is confused with the archive.",
+   "was": "Архивното копие може да бъде запазено в профил на трета страна: Dropbox, Box, OneDrive или Google Drive. Просто свържете профила си, след което изберете или създайте папка там, за да съхранявате архивното си копие.",
+   "s": "Запазете резервното копие в акаунт на трета страна: Dropbox, Box, OneDrive или Google Drive. Просто първо свържете акаунта, след което изберете или създайте папка в него, където да се съхранява резервното копие."
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Следния' means 'the following (listed below)'; the next whole dollar is 'следващия'.",
+   "was": "Портфейлът ви ще бъде зареден с <1>{{currency}}</1> и избраното хранилище ще бъде закупено автоматично. Сумите за зареждане се закръглят до следния цял долар.",
+   "s": "Портфейлът ви ще бъде зареден с <1>{{currency}}</1> и избраното хранилище ще бъде закупено автоматично. Сумите за зареждане се закръглят до следващия цял долар."
+  },
+  {
+   "id": "Common:TopUpBeforeNextPayment",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Попълнете {{amount}}' reads as filling in an amount; the wallet is what is topped up with that amount.",
+   "was": "Попълнете {{amount}} преди {{date}}, за да покриете следващото си плащане.",
+   "s": "Попълнете портфейла с {{amount}} преди {{date}}, за да покриете следващото си плащане."
+  },
+  {
+   "id": "Common:TopUpCoverOverdueDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'начин на плащане' in the interface, not 'метод за плащане', and 'сигурно' is misplaced.",
+   "was": "Добавете кредити, за да покриете просроченото плащане. На следващата стъпка ще прикрепите метод за плащане сигурно чрез Stripe.",
+   "s": "Добавете кредити, за да покриете просроченото плащане. На следващата стъпка ще добавите начин на плащане по сигурен начин чрез Stripe."
+  },
+  {
+   "id": "Common:TopUpCoverOverdueHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'начин на плащане' in the interface, not 'метод за плащане'.",
+   "was": "Минималната сума, необходима за покриване на просроченото плащане, е <1>{{price}}</1>. Въведената сума ще бъде удържана, след като прикрепите своя метод за плащане.",
+   "s": "Минималната сума, необходима за покриване на просроченото плащане, е <1>{{price}}</1>. Въведената сума ще бъде удържана, след като добавите своя начин на плащане."
+  },
+  {
+   "id": "Common:TopUpCreditsAmountDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Сумата кредити' is ungrammatical: the two nouns are joined without a preposition.",
+   "was": "Въведете сумата кредити, които искате да добавите.",
+   "s": "Въведете броя на кредитите, които искате да добавите."
+  },
+  {
+   "id": "Common:TopUpCreditsChargeHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'начин на плащане' in the interface, not 'метод за плащане'.",
+   "was": "Въведената сума ще бъде начислена, след като добавите метода си за плащане",
+   "s": "Въведената сума ще бъде удържана, след като добавите начина си на плащане"
+  },
+  {
+   "id": "Common:TopUpCreditsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Ще трябва сигурно да добавите' reads as 'you will surely have to add', and payment method is 'начин на плащане' in the interface.",
+   "was": "Въведете сумата, която искате да добавите към баланса си с кредити. На следващата стъпка ще трябва сигурно да добавите метод за плащане чрез Stripe.",
+   "s": "Въведете сумата, която искате да добавите към баланса си с кредити. На следващата стъпка ще трябва да добавите начин на плащане чрез защитената система на Stripe."
+  },
+  {
+   "id": "Common:TopUpDeclined",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'начин на плащане' in the interface, including the sibling message, not 'метод на плащане'.",
+   "was": "Плащането беше отхвърлено и портфейлът не беше зареден. Проверете метода на плащане и опитайте отново.",
+   "s": "Плащането беше отхвърлено и портфейлът не беше зареден. Проверете начина на плащане и опитайте отново."
+  },
+  {
+   "id": "Common:TopUpTakeSomeTimeToComplete",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Презареждане' is used for reloading a page; a top-up is 'попълване', and 'време за завършване' is a calque.",
+   "was": "Презареждането може да отнеме известно време за завършване.",
+   "s": "Попълването може да отнеме известно време"
+  },
+  {
+   "id": "Common:TotalDueToday",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Общо към днес' means 'total as of today'; the label shows the amount to be paid today.",
+   "was": "Общо към днес",
+   "s": "Общо за плащане днес"
+  },
+  {
+   "id": "Common:TotalPricePerYear",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The adverb 'годишно' after the slash does not match the parallel '/месец'.",
+   "was": "<2>{{price}}</2><3>/годишно</3>",
+   "s": "<2>{{price}}</2><3>/година</3>"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Submissions are paraphrased as 'подадения материал'; elsewhere they are 'подавания'.",
+   "was": "Името на всеки завършен файл включва номер, име на подателя и дата на подаване. Използвайте бутона ИИ Чат, за да задавате въпроси или да получавате резюмета относно подадения материал.",
+   "s": "Името на всеки завършен файл включва номер, име на подателя и дата на подаване. Използвайте бутона ИИ Чат, за да задавате въпроси или да получавате резюмета относно подаванията."
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as the length of the trial, while the label shows how many days are left.",
+   "was": "{{count}} пробни дни",
+   "s": "Оставащи пробни дни: {{count}}"
+  },
+  {
+   "id": "Common:TryBusiness",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is named 'Business' in the Bulgarian interface; 'Опитайте Бизнес' reads as 'try business'.",
+   "was": "Опитайте Бизнес",
+   "s": "Опитайте Business"
+  },
+  {
+   "id": "Common:UnarchivedRoomAction",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Изкарана' is colloquial and does not suit an interface message.",
+   "was": "Стаята '{{name}}' е изкарана от архива.",
+   "s": "Стаята '{{name}}' е извадена от архива."
+  },
+  {
+   "id": "Common:UnarchivedRoomsAction",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Изкарани' is colloquial and does not suit an interface message.",
+   "was": "Стаите са изкарани от архива.",
+   "s": "Стаите са извадени от архива."
+  },
+  {
+   "id": "Common:UnknownError",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Непозната' means unfamiliar; the established wording for an unknown error is 'неизвестна грешка'.",
+   "was": "Непозната грешка",
+   "s": "Неизвестна грешка"
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Имейла на Stripe' is the email of the Stripe company, and the sentence makes the reader rather than the owner choose the payer.",
+   "was": "Не успяхме да намерим контакт, съответстващ на имейла на Stripe. Препоръчваме да се свържете със собственика на работното пространство, за да изберете нов платец.",
+   "s": "Не успяхме да намерим контакт, съответстващ на имейла в Stripe. Препоръчваме да се свържете със собственика на работното пространство, за да избере нов платец."
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Имейла на Stripe' is the email of the Stripe company, and the sentence makes the reader rather than the owner assign the payer.",
+   "was": "Не успяхме да намерим контакт, съответстващ на имейла на Stripe. Фактурирането и добавките ще продължат да работят, но препоръчваме да се свържете със собственика на работното пространство, за да назначите нов платец.",
+   "s": "Не успяхме да намерим контакт, съответстващ на имейла в Stripe. Фактурирането и добавките ще продължат да работят, но препоръчваме да се свържете със собственика на работното пространство, за да назначи нов платец."
+  },
+  {
+   "id": "Common:UnsavedChangesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog title says 'Незапазени промени', but the text says 'несъхранени' and calls the user's changes 'актуализации'.",
+   "was": "Имате несъхранени промени. Ако напуснете сега, вашите актуализации ще бъдат загубени. Сигурни ли сте, че искате да напуснете?",
+   "s": "Имате незапазени промени. Ако напуснете сега, промените ви ще бъдат загубени. Сигурни ли сте, че искате да напуснете?"
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysPartialFailure",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'{{count}} неизползван(и) ключ(а) не можаха' mixes incompatible endings and never agrees with the number.",
+   "was": "{{count}} неизползван(и) ключ(а) не можаха да бъдат изтрити. Опитайте отново по-късно.",
+   "s": "Неизползвани ключове, които не можаха да бъдат изтрити: {{count}}. Опитайте отново по-късно."
+  },
+  {
+   "id": "Common:UpcomingPaymentsAutoChargeNote",
+   "type": "style",
+   "sev": "minor",
+   "d": "In Bulgarian payments are not 'charged' ('таксуват се'); they are deducted from the credits.",
+   "was": "Всички планирани плащания се таксуват автоматично от вашите кредити.",
+   "s": "Всички планирани плащания се удържат автоматично от вашите кредити."
+  },
+  {
+   "id": "Common:UpgradeBothSolutionsInclude",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Групиране' means grouping; server clustering is 'клъстеризация'.",
+   "was": "И двете решения включват ИИ инструменти, мобилно редактиране, мащабируемост и групиране, както и техническа поддръжка.",
+   "s": "И двете решения включват ИИ инструменти, мобилно редактиране, мащабируемост и клъстеризация, както и техническа поддръжка."
+  },
+  {
+   "id": "Common:UpgradeChooseDeployment",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Изберете вашето внедряване' is a calque; the user chooses a way to deploy.",
+   "was": "Изберете вашето внедряване:",
+   "s": "Изберете начин на внедряване:"
+  },
+  {
+   "id": "Common:UpgradeFullFeatureSetDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Групиране' means grouping; server clustering is 'клъстеризация'.",
+   "was": "Включва ИИ инструменти, мобилно редактиране, мащабируемост и групиране, както и техническа поддръжка.",
+   "s": "Включва ИИ инструменти, мобилно редактиране, мащабируемост и клъстеризация, както и техническа поддръжка."
+  },
+  {
+   "id": "Common:UpgradeScalabilityTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Групиране' means grouping; server clustering is 'клъстеризация'.",
+   "was": "Мащабируемост и групиране",
+   "s": "Мащабируемост и клъстеризация"
+  },
+  {
+   "id": "Common:UpgradeToProBannerHeader",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Готов за предприятие офис пакет' is a word-for-word calque of 'enterprise-ready office suite'.",
+   "was": "Получете безплатен достъп до готов за предприятие офис пакет за 30 дни",
+   "s": "Получете безплатен достъп за 30 дни до офис пакет, подходящ за корпоративна употреба"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationAboutShort",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Редакция' lacks an article and suggests an editorial office or wording; a product edition is 'издание'.",
+   "was": "Научете повече за {{license}} редакция на <1>официалния уебсайт</1>",
+   "s": "Научете повече за изданието {{license}} на <1>официалния уебсайт</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemLicenseDescr",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'subscription for functionality, and security updates' instead of updates of both functionality and security.",
+   "was": "+ 1-годишен абонамент за функционалност и актуализации на сигурността.",
+   "s": "+ 1-годишен абонамент за актуализации на функционалността и сигурността."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemScalabilityHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Групиране' means grouping; server clustering is 'клъстеризация'.",
+   "was": "Мащабируемост и групиране.",
+   "s": "Мащабируемост и клъстеризация."
+  },
+  {
+   "id": "Common:Uploader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Качващ' is a bare participle ('one who uploads'); the component is called 'инструмент за качване' in its description.",
+   "was": "Качващ",
+   "s": "Инструмент за качване"
+  },
+  {
+   "id": "Common:UsersJoined",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Потребители присъединиха:' is broken: the verb lacks its reflexive particle.",
+   "was": "Потребители присъединиха:",
+   "s": "Присъединили се потребители:"
+  },
+  {
+   "id": "Common:ViewExaPricing",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ценообразуване' is the process of setting prices; the same link elsewhere says 'Вижте цените'.",
+   "was": "Вижте ценообразуването на Exa",
+   "s": "Вижте цените на Exa"
+  },
+  {
+   "id": "Common:ViewTiles",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Клетки' means cells or cages; the tile view is called 'плочки' in the tour.",
+   "was": "Клетки",
+   "s": "Плочки"
+  },
+  {
+   "id": "Common:VirtualDataRoomDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The second sentence switches from imperatives to a list of verbal nouns without a verb.",
+   "was": "Използвайте VDR за разширена сигурност и прозрачност на файловете. Задаване на водни знаци, автоматично индексиране и проследяване на цялото съдържание, ограничаване на изтеглянето и копирането.",
+   "s": "Използвайте VDR за разширена сигурност и прозрачност на файловете. Задавайте водни знаци, автоматично индексирайте и проследявайте цялото съдържание, ограничавайте изтеглянето и копирането."
+  },
+  {
+   "id": "Common:WalletDelayedPaymentMethodBanner",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Можете да попълните отново' has no object and reads as filling something in again; 'still' is lost as well.",
+   "was": "SEPA преводът е изпратен. Постъпването на средствата може да отнеме няколко работни дни. Балансът на портфейла ви ще се актуализира автоматично след постъпването им. Можете да попълните отново, включително с карта.",
+   "s": "SEPA преводът е изпратен. Постъпването на средствата може да отнеме няколко работни дни. Балансът на портфейла ви ще се актуализира автоматично след постъпването им. Все още можете да попълните портфейла отново, включително с карта."
+  },
+  {
+   "id": "Common:WalletTopUpDelayedCallout",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Можете да попълните отново' has no object and reads as filling something in again.",
+   "was": "Балансът на портфейла ви се актуализира автоматично след постъпването на средствата. Можете да попълните отново, включително с карта.",
+   "s": "Балансът на портфейла ви се актуализира автоматично след постъпването на средствата. Можете да попълните портфейла отново, включително с карта."
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "There is no 'agent administrator' role; the role is 'мениджър на агенти', as in the sibling warning.",
+   "was": "Наистина ли искате да напуснете този агент? Ще можете да се присъедините отново чрез нова покана от администратор на агент.",
+   "s": "Наистина ли искате да напуснете този агент? Ще можете да се присъедините отново чрез нова покана от мениджър на агенти."
+  },
+  {
+   "id": "Common:WantToContinue",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the user informally, while every other confirmation says 'Сигурни ли сте'.",
+   "was": "Сигурен ли си, че искаш да продължиш?",
+   "s": "Сигурни ли сте, че искате да продължите?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Shared links are called 'споделени линкове' in the interface, not 'външни'.",
+   "was": "Всички външни линкове в тази стая ще станат активни и съдържанието ѝ ще бъде достъпно за всеки с линк. Искате ли да възстановите стаята?",
+   "s": "Всички споделени линкове в тази стая ще станат активни и съдържанието ѝ ще бъде достъпно за всеки с линк. Искате ли да възстановите стаята?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Във възстановени стаи' needs the definite article, and shared links are 'споделени линкове' in the interface.",
+   "was": "Всички външни линкове във възстановени стаи ще станат активни и тяхното съдържание ще бъде достъпно за всички с линкове към стаите. Искате ли да възстановите стаите?",
+   "s": "Всички споделени линкове във възстановените стаи ще станат активни и съдържанието им ще бъде достъпно за всички с линкове към стаите. Искате ли да възстановите стаите?"
+  },
+  {
+   "id": "Common:WarningCopyToFormRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The brand name is put before the noun as in English, and the definite form suggests one particular form.",
+   "was": "Файлът не може да бъде копиран в това пространство. Моля, опитайте да копирате {{organizationName}} PDF формуляра.",
+   "s": "Файлът не може да бъде копиран в това пространство. Моля, опитайте да копирате PDF формуляр на {{organizationName}}."
+  },
+  {
+   "id": "Common:WebSearchKeyHiddenDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'За целите на сигурността' is a calque, and the key is called 'API ключ' in the interface.",
+   "was": "Ключът за API се показва само веднъж при запазване и след това се скрива за целите на сигурността.",
+   "s": "API ключът се показва само веднъж при запазване и след това се скрива от съображения за сигурност."
+  },
+  {
+   "id": "Common:WelcomeFeature3",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The third person has no subject, while the other feature cards address the user in the imperative.",
+   "was": "Автоматично анализира и обработва отговорите",
+   "s": "Автоматично анализирайте и обработвайте отговорите"
+  },
+  {
+   "id": "Common:WouldYouLikeToEnableAutoTopUps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'Автоматични попълвания', not 'презареждания' (reloads).",
+   "was": "Искате ли да активирате автоматични презареждания, за да не ви свърши балансът?",
+   "s": "Искате ли да активирате автоматични попълвания, за да не ви свърши балансът?"
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of added payments, while the text is shown when no payment method has been added.",
+   "was": "Нямате добавени плащания.",
+   "s": "Нямате добавен начин на плащане"
+  },
+  {
+   "id": "CompletedForm:DescriptionForAnonymous",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma after the subordinate clause is missing, and a number is 'присвоен' rather than 'назначен'.",
+   "was": "Изпратихте попълнения PDF формуляр, на който беше назначен уникален номер. За да проверите статуса се свържете със собственика на формуляра.",
+   "s": "Изпратихте попълнения PDF формуляр и му беше присвоен уникален номер. За да проверите статуса, моля, свържете се със собственика на формуляра."
+  },
+  {
+   "id": "CompletedForm:FormSectionCompleted",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the Forms section is completed' instead of a section of the form.",
+   "was": "Разделът за формуляри е завършен",
+   "s": "Разделът от формуляра е попълнен"
+  },
+  {
+   "id": "CompletedForm:FormVDRNextRecepientDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is 'линк' in the interface, including the neighbouring labels, not 'връзка'.",
+   "was": "Вече е изпратено известие до потребителя, назначен за първи получател, което го подканва да попълни формуляра. Можете да преминете към стаята или да споделите връзката за попълване с участниците.",
+   "s": "Вече е изпратено известие до потребителя, назначен за първи получател, което го подканва да попълни формуляра. Можете да преминете към стаята или да споделите линка за попълване с участниците."
+  },
+  {
+   "id": "CompletedForm:FormVDRSectionCompletedDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Определеният отсек' means a certain compartment; the text is about the part of the form assigned to the user.",
+   "was": "Определеният отсек от PDF формуляра е попълнен успешно. Състоянието на попълване на формуляра може да се следи в стаята и през панела Статус на попълване. Имейл известие ще бъде изпратено, след като формулярът бъде попълнен изцяло.",
+   "s": "Възложената ви част от PDF формуляра е попълнена успешно. Състоянието на попълване на формуляра може да се следи в стаята и през панела Статус на попълване. Ще бъде изпратено известие по имейл, след като формулярът бъде попълнен изцяло."
+  },
+  {
+   "id": "Confirm:ConfirmOwnerPortalTitle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Да смените собственика на {{newOwner}}' reads as changing the owner of that person instead of making that person the owner.",
+   "was": "Моля, потвърдете, че искате да смените собственика на {{newOwner}}.",
+   "s": "Моля, потвърдете, че искате новият собственик да бъде {{newOwner}}."
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the user's account was deactivated, while the message is shown after the workspace was deactivated.",
+   "was": "Вашият акаунт е деактивиран успешно. След 10 секунди ще бъдете пренасочени към <1>сайта</1>.",
+   "s": "Вашето работно пространство е деактивирано успешно. След 10 секунди ще бъдете пренасочени към <1>сайта</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the user's account was reactivated, while it is the workspace; 're-активиран' is also misspelled.",
+   "was": "Вашият акаунт е успешно ре-активиран. След 10 секунди ще бъдете пренасочени към <1>работното пространство</1>.",
+   "s": "Вашето работно пространство е активирано отново успешно. След 10 секунди ще бъдете пренасочени към <1>работното пространство</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the user's account was removed, while the message is shown after the whole workspace was deleted.",
+   "was": "Вашият акаунт е премахнат успешно. След 10 секунди ще бъдете пренасочени към <1>сайта</1>.",
+   "s": "Вашето работно пространство е изтрито успешно. След 10 секунди ще бъдете пренасочени към <1>сайта</1>."
+  },
+  {
+   "id": "Confirm:UserAlreadyInvited",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is 'линк' in the interface, not 'връзка'.",
+   "was": "Вече сте поканени. Моля, завършете регистрацията, като използвате връзката от имейла.",
+   "s": "Вече сте поканени. Моля, завършете регистрацията, като използвате линка от имейла."
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Да продължите да' expects a verb, but a link to the website follows.",
+   "was": "Да продължите да",
+   "s": "За да продължите към"
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Сериен номер' is the serial number of a device or certificate; the position in a sequence is 'пореден номер'.",
+   "was": "Активирайте автоматично индексиране, за да индексирате файлове и папки по сериен номер. Сортирането по номер ще бъде зададено по подразбиране за всички потребители.",
+   "s": "Активирайте автоматично индексиране, за да индексирате файлове и папки по пореден номер. Сортирането по номер ще бъде зададено по подразбиране за всички потребители."
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The question is written as an imperative ('Продължете ...?') and 'свързвате' has no object.",
+   "was": "Продължете без да свързвате с хранилището?\nИзбрали сте опция за съхранение на трета страна, която все още не е свързана. Ако продължите без свързване на услугата, тази опция няма да бъде добавена.",
+   "s": "Искате ли да продължите, без да свържете хранилището?\nИзбрали сте хранилище на трета страна, което все още не е свързано. Ако продължите без свързване на услугата, тази опция няма да бъде добавена."
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaAgent",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'квота' in the interface and in the same setting for rooms, not 'лимит'.",
+   "was": "Деактивиране на лимита за този агент",
+   "s": "Деактивиране на квотата за този агент"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaKnowledgeBase",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'квота' in the interface and in the same setting for rooms, not 'лимит'.",
+   "was": "Деактивиране на лимита за тази база знания",
+   "s": "Деактивиране на квотата за тази база знания"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaSkillSet",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'квота' in the interface and in the same setting for rooms, not 'лимит'.",
+   "was": "Деактивиране на лимита за този набор от умения",
+   "s": "Деактивиране на квотата за този набор от умения"
+  },
+  {
+   "id": "CreateEditRoomDialog:NoDatabaseConnectionsRoomAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The connections are called 'връзки' in the line above; 'свързванията' names the act of connecting.",
+   "was": "Свързванията с база данни се конфигурират от администратор. След като бъде настроена база данни, ще можете да активирате експорта тук.",
+   "s": "Връзките към база данни се конфигурират от администратор. След като бъде настроена база данни, ще можете да активирате експорта тук."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The first sentence is a fragment, and 'на стая' reads as storing a room instead of a quota per room.",
+   "was": "Зададена квота за съхранение на стая. Можете да промените тази стойност или да изключите ограничението за съхранение.",
+   "s": "Квотата за съхранение е зададена за всяка стая. Можете да промените тази стойност или да изключите лимита за съхранение."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionFormSpace",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The first sentence is a fragment, and 'на пространство' reads as storing a space instead of a quota per space.",
+   "was": "Зададена квота за съхранение на пространство. Можете да промените тази стойност или да изключите ограничението за съхранение.",
+   "s": "Квотата за съхранение е зададена за всяко пространство. Можете да промените тази стойност или да изключите лимита за съхранение."
+  },
+  {
+   "id": "CreateEditRoomDialog:UserName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Потребителско име' is a login name; the watermark shows the name of the user.",
+   "was": "Потребителско име",
+   "s": "Име на потребителя"
+  },
+  {
+   "id": "DataReassignmentDialog:DescriptionDataReassignment",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'От контакт' needs the definite article, because one particular contact is meant.",
+   "was": "Ще прехвърлим споделените файлове и стаи, създадени от контакт.",
+   "s": "Ще прехвърлим споделените файлове и стаи, създадени от контакта."
+  },
+  {
+   "id": "DataReassignmentDialog:ReassigningDataToAnother",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Известно време' means 'some time', while the text warns that it may take a considerable time.",
+   "was": "Процесът по преназначаване на данни от потребител <0>{{fromUser}}</0> към потребител <1>{{toUser}}</1> започна. Молим да имате предвид, че може да отнеме известно време.",
+   "s": "Процесът по преназначаване на данни от потребител <0>{{fromUser}}</0> към потребител <1>{{toUser}}</1> започна. Моля, имайте предвид, че може да отнеме доста време."
+  },
+  {
+   "id": "DataReassignmentDialog:ReassigningDataToItself",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Известно време' means 'some time', while the text warns that it may take a considerable time.",
+   "was": "Процесът по преназначаване на данни от потребител <0>{{fromUser}}</0> към потребител <1>{{toUser}}</1> <2>{{you}}</2> започна. Молим да имате предвид, че може да отнеме известно време.",
+   "s": "Процесът по преназначаване на данни от потребител <0>{{fromUser}}</0> към потребител <1>{{toUser}}</1> <2>{{you}}</2> започна. Моля, имайте предвид, че може да отнеме доста време."
+  },
+  {
+   "id": "DataReassignmentDialog:RoomsOnlyReassignment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Създадени по контакт' does not mean 'created by the contact'; the preposition is wrong.",
+   "was": "Ще прехвърлим стаите, създадени по контакт.",
+   "s": "Ще прехвърлим стаите, създадени от контакта."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Шаблонна стая' means a stereotyped room; the object is 'шаблон за стая', as in the plural string.",
+   "was": "Наистина ли искате да изтриете шаблонна стая <1>«{{templateName}}»</1>? Шаблонът не може да бъде възстановен.",
+   "s": "Наистина ли искате да изтриете шаблона за стая <1>«{{templateName}}»</1>? Шаблонът не може да бъде възстановен."
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescriptionPlural",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the items will be deleted, while they are only removed from the list; 'елемента(а)' is also a broken form.",
+   "was": "Ще изтриете <1>{{count}} елемента(а)</1>. Сигурни ли сте, че искате да продължите?",
+   "s": "Ще премахнете <1>елементи ({{count}})</1> от списъка. Сигурни ли сте, че искате да продължите?"
+  },
+  {
+   "id": "DeleteProfileEverDialog:CannotReassignFiles",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Nouns for people take the ordinary plural after 'няколко', not the count form 'потребителя'.",
+   "was": "Ако изтриете няколко потребителя наведнъж, не можете да преназначите техните файлове на други потребители.",
+   "s": "Ако изтриете няколко потребители наведнъж, не можете да преназначите техните файлове на други потребители."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reassigning is 'преназначаване' in this dialog, not 'преразпределяне', and the named admin needs the definite article.",
+   "was": "{{warningMessageMyDocuments}} Всички споделени файлове, както и стаите, създадени от този контакт, ще бъдат автоматично преразпределени на администратор, извършващ изтриването: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Преразпределете данните ръчно, за да изберете друг потребител за преразпределение.",
+   "s": "{{warningMessageMyDocuments}} Всички споделени файлове, както и стаите, създадени от този контакт, ще бъдат автоматично преназначени на администратора, който извършва изтриването: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Преназначете данните ръчно, за да изберете друг потребител."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is 'гост' or 'гости' in lower case, so the sentence starts with a small letter and gives 'гост ще бъдат изтрити' or 'този гости'.",
+   "was": "{{userCaption}} ще бъдат изтрити от всички стаи, в които са били поканени. Документите, създадени от този {{userCaption}} в стаите, ще бъдат автоматично преназначени на собствениците на стаите.",
+   "s": "Ще изтриете {{userCaption}} от всички стаи, за които има покана. Документите в стаите, създадени от {{userCaption}}, ще бъдат автоматично преназначени на собствениците на стаите."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the account will be deleted, while it is only disabled; 'Бидейки собственика на този работното пространство' is also ungrammatical.",
+   "was": "Бидейки собственика на този работното пространство, трябва да прехвърлите правото на собственост преди да можете да изтриете акаунта си. Моля, изберете нов собственик, за да продължите.",
+   "s": "Като собственик на това работно пространство трябва да прехвърлите собствеността на друг потребител, преди да можете да деактивирате профила си. Моля, изберете нов собственик, за да продължите."
+  },
+  {
+   "id": "DocsConnect:AnonymousSupport",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as anonymous customer support; the setting allows anonymous users to access documents.",
+   "was": "Анонимна поддръжка",
+   "s": "Анонимен достъп"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows an older English text: it speaks of API keys and the user's platform and omits the infrastructure and scaling the service.",
+   "was": "Вградете редакторите на {{productName}} — документи, таблици, презентации, формуляри и PDF файлове — в собствената си платформа. Създавайте облачни инстанции с вашите API ключове и позволете на потребителите да редактират съвместно в реално време с гъвкав абонамент.",
+   "s": "Вградете {{productName}} — онлайн механизъм за редактиране на документи, таблици, презентации, формуляри и PDF файлове — в собствената си инфраструктура. Създавайте облачни инстанции, активирайте съвместно редактиране в реално време за потребителите си и мащабирайте услугата с гъвкав абонамент."
+  },
+  {
+   "id": "DocsConnect:JwtHeader",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Заглавие' is a title; the header of a token or request is 'заглавка'.",
+   "was": "JWT заглавие",
+   "s": "JWT заглавка"
+  },
+  {
+   "id": "DocsConnect:LiveViewer",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Живо преглеждане' is a word-for-word calque; the natural phrase is 'на живо'.",
+   "was": "Живо преглеждане",
+   "s": "Преглед на живо"
+  },
+  {
+   "id": "DocsConnect:LiveViewerSubtitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Viewers are 'зрители' in the interface, not 'читатели', and 'читатели само за преглед' is illogical.",
+   "was": "Читатели на документи само за преглед",
+   "s": "Зрители на документи с достъп само за преглед"
+  },
+  {
+   "id": "DocsConnect:PlanUsersTooltip",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Viewers are 'зрители' in the interface, not 'читатели'.",
+   "was": "Включва {{count}} уникални редактори и {{count}} уникални читатели на месец. Потребителят заема място при първото отваряне на документ и го запазва до края на периода.",
+   "s": "Включва {{count}} уникални редактори и {{count}} уникални зрители на месец. Потребителят заема място при първото отваряне на документ и го запазва до края на периода."
+  },
+  {
+   "id": "DocsConnect:RealtimeCollaborationDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Преглед' is viewing; the review feature is 'рецензиране', as in the role 'рецензент'.",
+   "was": "Редактирайте съвместно с коментари, споменавания, преглед, история на версиите и вграден чат.",
+   "s": "Редактирайте съвместно с коментари, споменавания, рецензиране, история на версиите и вграден чат."
+  },
+  {
+   "id": "DocsConnect:Released",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The masculine 'Издаден' does not agree with 'Компилация', and the row shows the release date.",
+   "was": "Издаден",
+   "s": "Дата на издаване"
+  },
+  {
+   "id": "DocsConnect:TopUpHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Следния' means 'the following (listed below)'; the next whole dollar is 'следващия'.",
+   "was": "Портфейлът ви ще бъде зареден с <1>{{amount}}</1> и избраният абонамент ще бъде закупен автоматично. Сумите за зареждане се закръглят до следния цял долар.",
+   "s": "Портфейлът ви ще бъде зареден с <1>{{amount}}</1> и избраният абонамент ще бъде закупен автоматично. Сумите за зареждане се закръглят до следващия цял долар."
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Does not say that Dev Pack is included, and turns the 30-day trial into a one-month one.",
+   "was": "Наличен е безплатен едномесечен пробен период. Не се изисква кредитна карта.",
+   "s": "Наличен е безплатен 30-дневен пробен период с включен Dev Pack. Не се изисква кредитна карта."
+  }
+ ]
+}

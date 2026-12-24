@@ -1,0 +1,2029 @@
+{
+ "lang": "pl",
+ "unit": "terms",
+ "at": "2026-12-24T14:27:03.793Z",
+ "terms": {
+  "room": "pokój",
+  "folder": "folder",
+  "file": "plik",
+  "form": "formularz",
+  "form space": "obszar formularzy",
+  "form filling space": "obszar do wypełniania formularzy",
+  "template": "szablon",
+  "workspace": "przestrzeń robocza",
+  "space": "obszar",
+  "member": "członek",
+  "guest": "gość",
+  "user": "użytkownik",
+  "contact": "kontakt",
+  "group": "grupa",
+  "owner": "właściciel",
+  "Full admin": "superadministrator",
+  "room admin": "administrator pokoju",
+  "room manager": "menedżer pokoju",
+  "agent manager": "menedżer agentów",
+  "editor": "edytor",
+  "viewer (role)": "przeglądający",
+  "viewer (component)": "przeglądarka",
+  "reviewer": "recenzujący",
+  "commenter": "komentujący",
+  "form filler": "wypełniający formularze",
+  "content creator": "twórca treści",
+  "payer": "płatnik",
+  "quota": "limit",
+  "storage": "pamięć",
+  "storage quota": "limit pamięci",
+  "backup": "kopia zapasowa",
+  "restore": "przywrócić",
+  "plugin": "wtyczka",
+  "add-on": "dodatek",
+  "subscription": "subskrypcja",
+  "tariff plan": "plan taryfowy",
+  "upgrade (plan)": "uaktualnić",
+  "payment": "płatność",
+  "wallet": "portfel",
+  "top up": "doładować",
+  "credit": "kredyt",
+  "invoice": "faktura",
+  "billing": "rozliczenia",
+  "link": "link",
+  "share": "udostępnić",
+  "access rights": "prawa dostępu",
+  "invite": "zaprosić",
+  "archive": "archiwum",
+  "trash": "kosz",
+  "tag": "tag",
+  "webhook": "webhook",
+  "API key": "klucz API",
+  "secret key": "sekretny klucz",
+  "third-party service": "usługa podmiotu trzeciego",
+  "domain": "domena",
+  "two-factor authentication": "weryfikacja dwuetapowa",
+  "password": "hasło",
+  "passphrase": "hasło dostępu",
+  "recovery phrase": "fraza odzyskiwania",
+  "encryption": "szyfrowanie",
+  "watermark": "znak wodny",
+  "vectorization": "wektoryzacja",
+  "knowledge base": "baza wiedzy",
+  "skill": "umiejętność",
+  "skill set": "zestaw umiejętności",
+  "MCP server": "serwer MCP",
+  "AI agent": "agent AI",
+  "AI agents & tools": "Agenci i narzędzia AI",
+  "AI provider": "dostawca AI",
+  "chat": "czat",
+  "Developer Tools": "Narzędzia programistyczne",
+  "submission": "zgłoszenie",
+  "fill out": "wypełnić",
+  "notification": "powiadomienie",
+  "session": "sesja",
+  "theme": "motyw",
+  "upload (button)": "wgrać",
+  "upload (text)": "przesłać",
+  "download": "pobrać",
+  "delete / remove": "usunąć",
+  "disable (user, account)": "dezaktywować",
+  "enable (user, account)": "aktywować",
+  "disable (setting)": "wyłączyć",
+  "enable (setting)": "włączyć"
+ },
+ "findings": [
+  {
+   "id": "Common:ChangesToTag",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Zmiany w tym tagu wpłyną na wszystkie pomieszczenia, w których jest używany.",
+   "s": "Zmiany w tym tagu wpłyną na wszystkie pokoje, w których jest używany."
+  },
+  {
+   "id": "Common:DeleteNamedTagConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Usunięcie tagu <1>{{tagName}}</1> usunie go ze wszystkich pomieszczeń, w których jest używany.",
+   "s": "Usunięcie tagu <1>{{tagName}}</1> usunie go ze wszystkich pokoi, w których jest używany."
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Usunięcie tego tagu usunie go ze wszystkich pomieszczeń, w których jest używany.",
+   "s": "Usunięcie tego tagu usunie go ze wszystkich pokoi, w których jest używany."
+  },
+  {
+   "id": "Common:LicenseExpiredRestriction",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Nie można dodawać nowych użytkowników ani tworzyć nowych pomieszczeń. Licencja wygasła.",
+   "s": "Nie można dodawać nowych użytkowników ani tworzyć nowych pokoi. Licencja wygasła."
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFile",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój', not 'pomieszczenie', and 'Proszę wprowadź' is ungrammatical.",
+   "was": "Plik <1>{{fileName}}</1> znajduje się w chronionym hasłem pomieszczeniu. Proszę wprowadź hasło do pomieszczenia.",
+   "s": "Plik <1>{{fileName}}</1> znajduje się w pokoju chronionym hasłem. Wprowadź hasło do pokoju."
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFolder",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój', not 'pomieszczenie', and 'Proszę wprowadź' is ungrammatical.",
+   "was": "Folder <1>{{folderName}}</1> znajduje się w chronionym hasłem pomieszczeniu. Proszę wprowadź hasło do pomieszczenia.",
+   "s": "Folder <1>{{folderName}}</1> znajduje się w pokoju chronionym hasłem. Wprowadź hasło do pokoju."
+  },
+  {
+   "id": "Common:RoomInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is translated as 'sala' (hall) instead of the settled 'pokój'.",
+   "was": "Informacje o sali",
+   "s": "Informacje o pokoju"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' became 'przestrzeń' (the word for workspace) and 'quota' is 'limit', not 'przydział'.",
+   "was": "Limit przydziału dla przestrzeni jest bliski osiągnięcia.",
+   "s": "Limit pokoju jest bliski osiągnięcia."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój', and 'limit kwotowy' means a money limit rather than a storage quota.",
+   "was": "Limit kwotowy dla pomieszczenia został osiągnięty.",
+   "s": "Limit pokoju został osiągnięty."
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Limit pamięci pomieszczenia przekroczony (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Przekroczono limit pamięci pokoju (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój', and the English word order leaves the name detached from the noun.",
+   "was": "<bold>{{roomName}}</bold> tagi pomieszczenia",
+   "s": "Tagi pokoju <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocumentsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Zabezpiecz wszystkie dokumenty w tym pomieszczeniu znakami wodnymi.\nJeśli dokument już zawiera znak wodny, nie zostanie on zastąpiony.\nPo włączeniu tego ustawienia dokumenty można pobierać tylko w formacie PDF, aby zapewnić, że znak wodny pozostanie nienaruszony.",
+   "s": "Zabezpiecz wszystkie dokumenty w tym pokoju znakami wodnymi.\nJeśli dokument już zawiera znak wodny, nie zostanie on zastąpiony.\nPo włączeniu tego ustawienia dokumenty można pobierać tylko w formacie PDF, aby zapewnić, że znak wodny pozostanie nienaruszony."
+  },
+  {
+   "id": "Files:FileDownloadingIsRestricted",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Pobieranie plików jest ograniczone w tym pomieszczeniu.",
+   "s": "Pobieranie plików jest ograniczone w tym pokoju."
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroups",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój'; 'Room groups' is already 'Grupy pokoi'.",
+   "was": "Wyłączanie grup pomieszczeń",
+   "s": "Wyłączanie grup pokoi"
+  },
+  {
+   "id": "GroupingRooms:EditRoomGroups",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój'; 'Room groups' is already 'Grupy pokoi'.",
+   "was": "Edytuj grupy pomieszczeń",
+   "s": "Edytuj grupy pokoi"
+  },
+  {
+   "id": "GroupingRooms:RoomGrouping",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Grupowanie pomieszczeń",
+   "s": "Grupowanie pokoi"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Grupowanie pomieszczeń jest wyłączone",
+   "s": "Grupowanie pokoi jest wyłączone"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Grupowanie pomieszczeń jest włączone",
+   "s": "Grupowanie pokoi jest włączone"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Możesz grupować pomieszczenia w foldery i łatwo przełączać się między nimi.",
+   "s": "Możesz grupować pokoje w foldery i łatwo przełączać się między nimi."
+  },
+  {
+   "id": "GroupingRooms:RoomsAddedToGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój' everywhere else, not 'pomieszczenie'.",
+   "was": "Wybrane pomieszczenia dodano do <1>{{groupName}}</1>.",
+   "s": "Wybrane pokoje dodano do <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomsRemovedFromGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Room' is 'pokój'; the singular version of this message already says 'pokój'.",
+   "was": "Wybrane pomieszczenia zostały usunięte z <1>{{groupName}}</1>.",
+   "s": "Wybrane pokoje zostały usunięte z <1>{{groupName}}</1>."
+  },
+  {
+   "id": "Common:AIModelsDisabledAgentAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+   "was": "Wszystkie modele AI w tym obszarze roboczym są wyłączone. Włącz model tego agenta w ustawieniach AI, aby kontynuować.",
+   "s": "Wszystkie modele AI w tej przestrzeni roboczej są wyłączone. Włącz model tego agenta w ustawieniach AI, aby kontynuować."
+  },
+  {
+   "id": "Common:AIModelsDisabledChatAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+   "was": "Wszystkie modele AI w tym obszarze roboczym są wyłączone. Włącz co najmniej jeden model w ustawieniach AI, aby kontynuować.",
+   "s": "Wszystkie modele AI w tej przestrzeni roboczej są wyłączone. Włącz co najmniej jeden model w ustawieniach AI, aby kontynuować."
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+   "was": "Wszystkie modele AI w tym obszarze roboczym są wyłączone. Skontaktuj się z superadministratorem, aby je włączyć.",
+   "s": "Wszystkie modele AI w tej przestrzeni roboczej są wyłączone. Skontaktuj się z superadministratorem, aby je włączyć."
+  },
+  {
+   "id": "Common:AiTemplateModelNotSaved",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+   "was": "Nie udało się ustawić modelu z szablonu, dlatego {{name}} używa domyślnego modelu obszaru roboczego. Możesz wybrać inny model w ustawieniach agenta.",
+   "s": "Nie udało się ustawić modelu z szablonu, dlatego {{name}} używa domyślnego modelu przestrzeni roboczej. Możesz wybrać inny model w ustawieniach agenta."
+  },
+  {
+   "id": "Common:ArbiterNoModels",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+   "was": "Dla tego obszaru roboczego nie skonfigurowano żadnego modelu AI.",
+   "s": "Dla tej przestrzeni roboczej nie skonfigurowano żadnego modelu AI."
+  },
+  {
+   "id": "Common:ArbiterNonAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Full admin' must be 'superadministrator', not 'workspace administrator', which is a different role.",
+   "was": "Arbiter AI jest dostępny tylko dla administratorów. Poproś administratora obszaru roboczego o jego skonfigurowanie.",
+   "s": "Arbiter AI jest dostępny tylko dla administratorów. Poproś superadministratora o jego skonfigurowanie."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+   "was": "Przygotowanie obszaru roboczego dla Twoich formularzy",
+   "s": "Przygotowanie przestrzeni roboczej dla Twoich formularzy"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+   "was": "Aby tworzyć i używać agentów AI, połącz swój portfel i włącz usługę agentów i narzędzi AI w ustawieniach obszaru roboczego. Po zakończeniu będziesz mógł pracować z agentami AI i współpracować ze swoim zespołem.",
+   "s": "Aby tworzyć i używać agentów AI, połącz swój portfel i włącz usługę agentów i narzędzi AI w ustawieniach przestrzeni roboczej. Po zakończeniu będziesz mógł pracować z agentami AI i współpracować ze swoim zespołem."
+  },
+  {
+   "id": "Common:EnableAiRoomsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspaces' is 'przestrzenie robocze', as in the title of the same dialog.",
+   "was": "Konfigurowalne obszary robocze do organizowania plików i współpracy z zespołami lub klientami. Ustaw dostosowane prawa dostępu i środowiska dla każdego projektu.",
+   "s": "Konfigurowalne przestrzenie robocze do organizowania plików i współpracy z zespołami lub klientami. Ustaw dostosowane prawa dostępu i środowiska dla każdego projektu."
+  },
+  {
+   "id": "Common:RolePortalAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+   "was": "Zarządza obszarem roboczym: tworzy i archiwizuje pokoje, zaprasza użytkowników, konfiguruje agentów AI, przypisuje niższe role. Pełny dostęp do sekcji {{sectionName}}.",
+   "s": "Zarządza przestrzenią roboczą: tworzy i archiwizuje pokoje, zaprasza użytkowników, konfiguruje agentów AI, przypisuje niższe role. Pełny dostęp do sekcji {{sectionName}}."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The form space is 'obszar formularzy', not 'przestrzeń formularzy'.",
+   "was": "Zarządzaj planem subskrypcji i szczegółami płatności dla tej przestrzeni formularzy.",
+   "s": "Zarządzaj planem subskrypcji i szczegółami płatności dla tego obszaru formularzy."
+  },
+  {
+   "id": "Common:FormFilingRoomTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space type is called 'obszar do wypełniania formularzy' in the other strings, including the create button.",
+   "was": "Obszar wypełniania formularzy",
+   "s": "Obszar do wypełniania formularzy"
+  },
+  {
+   "id": "EmptyView:FormRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space type is called 'obszar do wypełniania formularzy' in the other strings.",
+   "was": "Witaj w obszarze wypełniania formularzy",
+   "s": "Witaj w obszarze do wypełniania formularzy"
+  },
+  {
+   "id": "Common:CopyAndKeepBothFolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Skopiuj i zachowaj oba katalogi",
+   "s": "Skopiuj i zachowaj oba foldery"
+  },
+  {
+   "id": "Common:CopyFolderItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pomyślnie skopiowano katalog <2>{{title}}</2> do katalogu <1>{{folderName}}</1>",
+   "s": "Pomyślnie skopiowano folder <2>{{title}}</2> do folderu <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:CopyItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pomyślnie skopiowano <2>{{title}}</2> do katalogu <1>{{folderName}}</1>",
+   "s": "Pomyślnie skopiowano <2>{{title}}</2> do folderu <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:CopyItems",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pomyślnie skopiowano <2>{{qty}} element(-y/-ów)</2> do katalogu <1>{{folderName}}</1>",
+   "s": "Pomyślnie skopiowano <2>{{qty}} element(-y/-ów)</2> do folderu <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:CreateFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "W lokalizacji docelowej znajdziesz dwa różne katalogi",
+   "s": "W lokalizacji docelowej znajdziesz dwa różne foldery"
+  },
+  {
+   "id": "Common:DownloadOperationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Gdy pliki będą gotowe, znajdziesz je w katalogu Pobrane swojej przeglądarki i będziesz w stanie zamknąć tę kartę.",
+   "s": "Gdy pliki będą gotowe, znajdziesz je w folderze Pobrane swojej przeglądarki i będziesz w stanie zamknąć tę kartę."
+  },
+  {
+   "id": "Common:DuplicateFolderItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pomyślnie zduplikowano katalog <2>{{title}}</2>",
+   "s": "Pomyślnie zduplikowano folder <2>{{title}}</2>"
+  },
+  {
+   "id": "Common:EmptyFilterFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Brak plików i katalogów pasujących do danego filtra. Wypróbuj inny lub usuń filtr, aby zobaczyć wszystkie pliki.",
+   "s": "Brak plików i folderów pasujących do danego filtra. Wypróbuj inny lub usuń filtr, aby zobaczyć wszystkie pliki."
+  },
+  {
+   "id": "Common:EmptyFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Ten katalog jest pusty",
+   "s": "Ten folder jest pusty"
+  },
+  {
+   "id": "Common:FilesAndFoldersAlreadyContains",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Lokalizacja docelowa zawiera już pliki i katalogi o tej samej nazwie.",
+   "s": "Lokalizacja docelowa zawiera już pliki i foldery o tej samej nazwie."
+  },
+  {
+   "id": "Common:FilesAndFolderWillNotBeCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pliki i katalogi nie zostaną skopiowane",
+   "s": "Pliki i foldery nie zostaną skopiowane"
+  },
+  {
+   "id": "Common:FilesWillAppearHere",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Tutaj pojawią się pliki i katalogi dodane do pokoju.",
+   "s": "Tutaj pojawią się pliki i foldery dodane do pokoju."
+  },
+  {
+   "id": "Common:FolderActionRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Lokalizacja docelowa zawiera już katalog o nazwie «<1>{{folderName}}</1>».",
+   "s": "Lokalizacja docelowa zawiera już folder o nazwie «<1>{{folderName}}</1>»."
+  },
+  {
+   "id": "Common:FoldersAlreadyContains",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Lokalizacja docelowa zawiera już katalogi o tej samej nazwie.",
+   "s": "Lokalizacja docelowa zawiera już foldery o tej samej nazwie."
+  },
+  {
+   "id": "Common:FoldersAndFilesWillBeCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pliki i katalogi zostaną skopiowane do lokalizacji docelowej",
+   "s": "Pliki i foldery zostaną skopiowane do lokalizacji docelowej"
+  },
+  {
+   "id": "Common:FromTemplateRoomInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Utwórz pokój na podstawie szablonu. Wszystkie ustawienia, użytkownicy, katalogi i pliki zostaną wzięte z wybranego szablonu pokoju.",
+   "s": "Utwórz pokój na podstawie szablonu. Wszystkie ustawienia, użytkownicy, foldery i pliki zostaną wzięte z wybranego szablonu pokoju."
+  },
+  {
+   "id": "Common:MergeFolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Scal katalogi",
+   "s": "Scal foldery"
+  },
+  {
+   "id": "Common:MergeFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Dwa katalogi zostaną połączone w jeden z całą zawartością",
+   "s": "Dwa foldery zostaną połączone w jeden z całą zawartością"
+  },
+  {
+   "id": "Common:MoveFolderItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pomyślnie przeniesiono katalog <2>{{title}}</2> do katalogu <1>{{folderName}}</1>",
+   "s": "Pomyślnie przeniesiono folder <2>{{title}}</2> do folderu <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:MoveItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pomyślnie przeniesiono <2>{{title}}</2> do katalogu <1>{{folderName}}</1>",
+   "s": "Pomyślnie przeniesiono <2>{{title}}</2> do folderu <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:MoveItems",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pomyślnie przeniesiono <2>{{qty}} element(-y/-ów)</2> do katalogu <1>{{folderName}}</1>",
+   "s": "Pomyślnie przeniesiono <2>{{qty}} element(-y/-ów)</2> do folderu <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:MultiplyOverwrite",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Kilka katalogów zostanie połączonych w jeden, a pliki zostaną nadpisane aktualizacją wersji",
+   "s": "Kilka folderów zostanie połączonych w jeden, a pliki zostaną nadpisane aktualizacją wersji"
+  },
+  {
+   "id": "Common:OAuthFilesName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pliki i katalogi",
+   "s": "Pliki i foldery"
+  },
+  {
+   "id": "Common:OAuthFilesReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Zobacz wszystkie pliki i katalogi",
+   "s": "Zobacz wszystkie pliki i foldery"
+  },
+  {
+   "id": "Common:OAuthFilesWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Wyświetl wszystkie pliki i katalogi oraz zarządzaj nimi",
+   "s": "Wyświetl wszystkie pliki i foldery oraz zarządzaj nimi"
+  },
+  {
+   "id": "Common:PreventDownloadFilesAndFolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Włącz to ustawienie, aby uniemożliwić pobieranie plików i katalogów z tego pokoju udostępnionych za pośrednictwem linku",
+   "s": "Włącz to ustawienie, aby uniemożliwić pobieranie plików i folderów z tego pokoju udostępnionych za pośrednictwem linku"
+  },
+  {
+   "id": "Common:PrivateRoomFolderEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Rozpocznij pracę w katalogu, tworząc pliki lub katalogi",
+   "s": "Rozpocznij pracę w folderze, tworząc pliki lub foldery"
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Osoby wypełniające formularze mogą wypełniać formularze i wyświetlać tylko wypełnione/rozpoczęte formularze w katalogach Gotowe oraz W toku.",
+   "s": "Osoby wypełniające formularze mogą wypełniać formularze i wyświetlać tylko wypełnione/rozpoczęte formularze w folderach Gotowe oraz W toku."
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Użytkownicy mogą przesyłać formularze do obszaru i mają pełen dostęp do katalogów Gotowe oraz W toku.",
+   "s": "Użytkownicy mogą przesyłać formularze do obszaru i mają pełen dostęp do folderów Gotowe oraz W toku."
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Administratorzy pokoi mogą tworzyć pokoje i zarządzać nimi, zapraszać nowych użytkowników oraz przypisywać im rolę administratora pokoju lub niższą. Administratorzy pokoi mogą przesyłać formularze do obszaru i mają pełen dostęp do katalogów Gotowe oraz W toku.",
+   "s": "Administratorzy pokoi mogą tworzyć pokoje i zarządzać nimi, zapraszać nowych użytkowników oraz przypisywać im rolę administratora pokoju lub niższą. Administratorzy pokoi mogą przesyłać formularze do obszaru i mają pełen dostęp do folderów Gotowe oraz W toku."
+  },
+  {
+   "id": "Common:SelectorEmptyScreenHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Brak plików i katalogów w tym miejscu",
+   "s": "Brak plików i folderów w tym miejscu"
+  },
+  {
+   "id": "Common:SkipFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Żaden katalog nie zostanie skopiowany",
+   "s": "Żaden folder nie zostanie skopiowany"
+  },
+  {
+   "id": "Common:ThirdPartyStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Użyj usług podmiotów trzecich jako pamięci dla tego pokoju. Możesz utworzyć nowy katalog lub wybrać istniejący w podłączonej pamięci.",
+   "s": "Użyj usług podmiotów trzecich jako pamięci dla tego pokoju. Możesz utworzyć nowy folder lub wybrać istniejący w podłączonej pamięci."
+  },
+  {
+   "id": "Common:UserEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Tutaj pojawią się pliki i katalogi przesłane przez administratorów.",
+   "s": "Tutaj pojawią się pliki i foldery przesłane przez administratorów."
+  },
+  {
+   "id": "Common:WithSubfolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, so subfolders are 'podfoldery', not 'podkatalogi'.",
+   "was": "Z podkatalogami",
+   "s": "Z podfolderami"
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Wszystkie pliki i katalogi w sekcji {{sectionName}} tego kontaktu zostaną <1>trwale usunięte za 30 dni</1>.",
+   "s": "Wszystkie pliki i foldery w sekcji {{sectionName}} tego kontaktu zostaną <1>trwale usunięte za 30 dni</1>."
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Włącz automatyczne indeksowanie, aby indeksować pliki i katalogi według numeru seryjnego. Sortowanie według numeru zostanie ustawione jako domyślne dla wszystkich użytkowników.",
+   "s": "Włącz automatyczne indeksowanie, aby indeksować pliki i foldery według numeru seryjnego. Sortowanie według numeru zostanie ustawione jako domyślne dla wszystkich użytkowników."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalogi systemowe przechowują kopie formularzy na różnych etapach ukończenia. Wypełniane formularze są przechowywane w katalogu W toku, a wypełnione w katalogu Gotowe.",
+   "s": "Foldery systemowe przechowują kopie formularzy na różnych etapach ukończenia. Wypełniane formularze są przechowywane w folderze W toku, a wypełnione w folderze Gotowe."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalogi systemowe",
+   "s": "Foldery systemowe"
+  },
+  {
+   "id": "CreateEditRoomDialog:RootFolderLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalog główny",
+   "s": "Folder główny"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pliki są przechowywane w pamięci zewnętrznej {{thirdpartyTitle}}, w katalogu \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "Pliki są przechowywane w pamięci zewnętrznej {{thirdpartyTitle}}, w folderze \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeletePersonalDataApplicable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "*Dotyczy wybranych użytkowników, którzy mają takie pliki i katalogi.",
+   "s": "*Dotyczy wybranych użytkowników, którzy mają takie pliki i foldery."
+  },
+  {
+   "id": "EmptyView:CreateNewFileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface; the same sentence in Common already uses 'foldery'.",
+   "was": "Rozpocznij pracę w pokoju, tworząc pliki lub katalogi",
+   "s": "Rozpocznij pracę w pokoju, tworząc pliki lub foldery"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultUserTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Brak formularzy w tym katalogu",
+   "s": "Brak formularzy w tym folderze"
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Utwórz nowy katalog w pamięci",
+   "s": "Utwórz nowy folder w pamięci"
+  },
+  {
+   "id": "Files:EmptyFormSubFolderHeaderText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Brak plików w tym katalogu",
+   "s": "Brak plików w tym folderze"
+  },
+  {
+   "id": "Files:FolderSuccessfullyCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Utworzono katalog <1>{{folderTitle}}</1>",
+   "s": "Utworzono folder <1>{{folderTitle}}</1>"
+  },
+  {
+   "id": "Files:NewInFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Nowe w katalogu",
+   "s": "Nowe w folderze"
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The English word 'for' is left inside the tag, and 'folder' is translated as 'katalog'.",
+   "was": "Twoje pliki osobiste oraz katalogi w sekcji {{sectionName}} zostaną <1>usunięte</1>, ponieważ Goście nie mają dostępu do tej sekcji. Pliki pozostaną dostępne do przeglądania i pobierania przez <1>for 30 dni</1>.",
+   "s": "Twoje pliki osobiste oraz foldery w sekcji {{sectionName}} zostaną <1>usunięte</1>, ponieważ Goście nie mają dostępu do tej sekcji. Pliki pozostaną dostępne do przeglądania i pobierania <1>przez 30 dni</1>."
+  },
+  {
+   "id": "Files:ShareFolderAction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Udostępnij katalog",
+   "s": "Udostępnij folder"
+  },
+  {
+   "id": "Files:ShareFolderRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Zostanie utworzony nowy pokój, a cała zawartość wybranego katalogu zostanie do niego skopiowana. Następnie możesz zaprosić innych użytkowników do współpracy nad plikami w pokoju.",
+   "s": "Zostanie utworzony nowy pokój, a cała zawartość wybranego folderu zostanie do niego skopiowana. Następnie możesz zaprosić innych użytkowników do współpracy nad plikami w pokoju."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysGoToParentFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Przejdź do katalogu poziom wyżej",
+   "s": "Przejdź do folderu nadrzędnego"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectAll",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Zaznacz wszystkie widoczne katalogi oraz pliki",
+   "s": "Zaznacz wszystkie widoczne foldery oraz pliki"
+  },
+  {
+   "id": "InfoPanel:FeedLocationLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalog «{{folderTitle}}»",
+   "s": "Folder «{{folderTitle}}»"
+  },
+  {
+   "id": "InfoPanel:FeedLocationLabelFrom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "z katalogu «{{folderTitle}}»",
+   "s": "z folderu «{{folderTitle}}»"
+  },
+  {
+   "id": "JavascriptSdk:ActionButtonDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Możesz wyłączyć przyciski Działanie i + w bieżącym nagłówku sekcji, aby ograniczyć tworzenie plików, katalogów i pokoi.",
+   "s": "Możesz wyłączyć przyciski Działanie i + w bieżącym nagłówku sekcji, aby ograniczyć tworzenie plików, folderów i pokoi."
+  },
+  {
+   "id": "JavascriptSdk:FilesSearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Wyszukiwanie plików w otwartym katalogu/pokoju.",
+   "s": "Wyszukiwanie plików w otwartym folderze/pokoju."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCountDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Możesz wybrać liczbę plików/katalogów wyświetlanych na stronie oraz zdecydować, od której strony rozpocząć wyświetlanie",
+   "s": "Możesz wybrać liczbę plików/folderów wyświetlanych na stronie oraz zdecydować, od której strony rozpocząć wyświetlanie"
+  },
+  {
+   "id": "JavascriptSdk:ManagerTitleDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Możesz wyłączyć tytuł bieżącej sekcji/pokoju/katalogu.",
+   "s": "Możesz wyłączyć tytuł bieżącej sekcji/pokoju/folderu."
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Pokój lub Katalog",
+   "s": "Pokój lub folder"
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Możesz wybrać sekcję, pokój lub katalog, który będzie się wyświetlać",
+   "s": "Możesz wybrać sekcję, pokój lub folder, który będzie się wyświetlać"
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Aby móc przesyłać i tworzyć nowe pliki oraz katalogi, zwolnij miejsce na dysku lub zmień limit pamięci na użytkownika w <1>ustawieniach zarządzania pamięcią.</1>",
+   "s": "Aby móc przesyłać i tworzyć nowe pliki oraz foldery, zwolnij miejsce na dysku lub zmień limit pamięci na użytkownika w <1>ustawieniach zarządzania pamięcią.</1>"
+  },
+  {
+   "id": "Webhooks:FolderCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalog został skopiowany",
+   "s": "Folder został skopiowany"
+  },
+  {
+   "id": "Webhooks:FolderCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalog został utworzony",
+   "s": "Folder został utworzony"
+  },
+  {
+   "id": "Webhooks:FolderDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalog został usunięty",
+   "s": "Folder został usunięty"
+  },
+  {
+   "id": "Webhooks:FolderMoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalog został przeniesiony",
+   "s": "Folder został przeniesiony"
+  },
+  {
+   "id": "Webhooks:FolderRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalog został przywrócony",
+   "s": "Folder został przywrócony"
+  },
+  {
+   "id": "Webhooks:FolderTrashed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalog został przeniesiony do kosza",
+   "s": "Folder został przeniesiony do kosza"
+  },
+  {
+   "id": "Webhooks:FolderUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Folder' is 'folder' in the interface, not 'katalog'.",
+   "was": "Katalog został zaktualizowany",
+   "s": "Folder został zaktualizowany"
+  },
+  {
+   "id": "CompletedForm:DescriptionForRegisteredUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Two verbs are left side by side ('zostanie będzie'), and 'folder' is translated as 'katalog'.",
+   "was": "Wypełniony formularz PDF zostanie będzie dostępny w katalogu Gotowe.",
+   "s": "Wypełniony formularz PDF będzie dostępny w folderze Gotowe."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Complete folder is called 'Gotowe' in the other strings but stays in English here.",
+   "was": "Odpowiedzi z formularzy są automatycznie zapisywane w folderze Complete w formie arkusza kalkulacyjnego.",
+   "s": "Odpowiedzi z formularzy są automatycznie zapisywane w folderze Gotowe w formie arkusza kalkulacyjnego."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Complete folder is called 'Gotowe' in the other strings but stays in English here.",
+   "was": "Przejdź do folderu Complete",
+   "s": "Przejdź do folderu Gotowe"
+  },
+  {
+   "id": "Common:TagsPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Tag' is 'tag' everywhere else, including the label of this field, not 'znacznik'.",
+   "was": "Dodaj znacznik",
+   "s": "Dodaj tag"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Tag' is 'tag' everywhere else, not 'znacznik'.",
+   "was": "Utwórz znacznik",
+   "s": "Utwórz tag"
+  },
+  {
+   "id": "Common:PortalQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Quota' is rendered as 'kwota' (a sum of money); the settled term is 'limit'.",
+   "was": "Limit kwoty przestrzeni roboczej jest bliski osiągnięcia.",
+   "s": "Limit przestrzeni roboczej jest bliski osiągnięcia."
+  },
+  {
+   "id": "Common:PortalQuotaReached",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Quota' is 'limit' in the interface; 'limit przydziału' appears only in these warnings.",
+   "was": "Limit przydziału przestrzeni roboczej został osiągnięty.",
+   "s": "Limit przestrzeni roboczej został osiągnięty."
+  },
+  {
+   "id": "Common:UserQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Quota' is 'limit' in the interface; the paired 'reached' message already says 'Limit użytkownika'.",
+   "was": "Limit przydziału użytkownika jest bliski osiągnięcia.",
+   "s": "Limit użytkownika jest bliski osiągnięcia."
+  },
+  {
+   "id": "Settings:UserQuotaDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kwota' means a sum of money; the user quota is 'limit użytkownika'.",
+   "was": "Kwota użytkowników została pomyślnie wyłączona.",
+   "s": "Limit użytkownika został wyłączony."
+  },
+  {
+   "id": "Settings:UserQuotaEnabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kwota' means a sum of money; the user quota is 'limit użytkownika'.",
+   "was": "Kwota użytkownika została pomyślnie włączona.",
+   "s": "Limit użytkownika został włączony."
+  },
+  {
+   "id": "Ldap:LdapQuota",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Limit użytkowników' reads as a limit on the number of users, while the field is a storage quota of one user.",
+   "was": "Limit użytkowników",
+   "s": "Limit użytkownika"
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Limit użytkowników' reads as a limit on the number of users, while a per-user storage quota is meant.",
+   "was": "Aby móc korzystać z tego atrybutu, włącz limit użytkowników w sekcji <0>Ustawienia zarządzania pamięcią</0>",
+   "s": "Aby móc korzystać z tego atrybutu, włącz limit użytkownika w sekcji <0>Ustawienia zarządzania pamięcią</0>"
+  },
+  {
+   "id": "Settings:UserDefaultQuotaDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Storage quota' is 'limit pamięci', not 'limit przechowywania'.",
+   "was": "Ustaw limit przechowywania dla użytkowników tej przestrzeni roboczej. Limit użytkownika wpływa na pojemność folderu {{sectionName}} każdego użytkownika.",
+   "s": "Ustaw limit pamięci dla użytkowników — określa on, ile miejsca może zająć folder {{sectionName}} każdego użytkownika."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Storage quota' is 'limit pamięci'; 'Przydział limitu przestrzeni dyskowej' doubles the noun.",
+   "was": "Przydział limitu przestrzeni dyskowej ustalany dla każdego agenta. Możesz zmienić tę wartość lub wyłączyć limit przestrzeni dyskowej.",
+   "s": "Limit pamięci ustalany dla każdego agenta. Możesz zmienić tę wartość lub wyłączyć limit pamięci."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionKnowledgeBase",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Storage quota' is 'limit pamięci'; 'Przydział limitu przestrzeni dyskowej' doubles the noun.",
+   "was": "Przydział limitu przestrzeni dyskowej ustalany dla każdej bazy wiedzy. Możesz zmienić tę wartość lub wyłączyć limit przestrzeni dyskowej.",
+   "s": "Limit pamięci ustalany dla każdej bazy wiedzy. Możesz zmienić tę wartość lub wyłączyć limit pamięci."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionSkillSet",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Storage quota' is 'limit pamięci'; 'Przydział limitu przestrzeni dyskowej' doubles the noun.",
+   "was": "Przydział limitu przestrzeni dyskowej ustalany dla każdego zestawu umiejętności. Możesz zmienić tę wartość lub wyłączyć limit przestrzeni dyskowej.",
+   "s": "Limit pamięci ustalany dla każdego zestawu umiejętności. Możesz zmienić tę wartość lub wyłączyć limit pamięci."
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Storage quota' is 'limit pamięci', as in the admin version of this banner.",
+   "was": "Aby przesyłać i tworzyć nowe pliki i foldery, zwolnij miejsce na dysku lub skontaktuj się z superadministratorem, aby zwiększyć limit przestrzeni dyskowej.",
+   "s": "Aby przesyłać i tworzyć nowe pliki i foldery, zwolnij miejsce na dysku lub skontaktuj się z superadministratorem, aby zwiększyć limit pamięci."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrContactToUpgradeQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Storage quota' is 'limit pamięci' in the other banners.",
+   "was": "Usuń niepotrzebne pliki lub skontaktuj się z superadministratorem, aby zwiększyć limit przestrzeni dyskowej.",
+   "s": "Usuń niepotrzebne pliki lub skontaktuj się z superadministratorem, aby zwiększyć limit pamięci."
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of 'users with more permissions' and a slash list instead of the storage limit and the number of admins.",
+   "was": "Limity pamięci/użytkowników z większą liczbą uprawnień zostaną wkrótce przekroczone.",
+   "s": "Limit pamięci oraz liczby administratorów zostanie wkrótce przekroczony"
+  },
+  {
+   "id": "MainBar:StorageAndUserTariffLimitHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The accusative 'liczbę' says the number was reached; it must be the genitive 'liczby' governed by 'limit'.",
+   "was": "Osiągnięto limit pamięci i liczbę administratorów",
+   "s": "Osiągnięto limit pamięci i liczby administratorów"
+  },
+  {
+   "id": "Common:StorageTariffDeactivated",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Subscription' is 'subskrypcja' everywhere else, not 'abonament'.",
+   "was": "Twój abonament dodatkowej przestrzeni dyskowej został dezaktywowany z powodu braku płatności.",
+   "s": "Twoja subskrypcja dodatkowej przestrzeni dyskowej została dezaktywowana z powodu braku płatności."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Viewer role is 'Przeglądający', and Result storage is 'magazyn wyników' in the Content creator description; 'wyjścia' is a calque of 'outputs'.",
+   "was": "Osoby oglądające mogą przeglądać tylko pliki w przestrzeni dyskowej wyników z wyjściami wygenerowanymi przez innych.\nNie mają dostępu do czatu ani bazy wiedzy.",
+   "s": "Przeglądający mogą wyświetlać tylko pliki w magazynie wyników, wygenerowane przez innych.\nNie mają dostępu do czatu ani bazy wiedzy."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Result storage' is left in English, while the Content creator description says 'magazyn wyników'.",
+   "was": "Menedżerowie agentów mogą zarządzać przypisanym agentem AI, zapraszać nowych użytkowników i przypisywać role niższych poziomów.\nMogą korzystać z czatu, przesyłać pliki wiedzy, pracować z Result storage oraz zarządzać ustawieniami czatu.",
+   "s": "Menedżerowie agentów mogą zarządzać przypisanym agentem AI, zapraszać nowych użytkowników i przypisywać role niższych poziomów.\nMogą korzystać z czatu, przesyłać pliki wiedzy, pracować z magazynem wyników oraz zarządzać ustawieniami czatu."
+  },
+  {
+   "id": "Common:Viewer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same access role is 'Przeglądający' in Common:RoleViewer; 'Widz' means a spectator.",
+   "was": "Widz",
+   "s": "Przeglądający"
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means 'managing forms', while the header names the people: form managers.",
+   "was": "Zarządzanie formularzami",
+   "s": "Menedżerowie formularzy"
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Payer' is left in English with a Polish ending; the role is 'płatnik' everywhere else.",
+   "was": "Nie udało nam się znaleźć kontaktu pasującego do adresu e-mail Stripe. Zalecamy skontaktowanie się z właścicielem przestrzeni roboczej, aby wybrać nowego Payera.",
+   "s": "Nie udało nam się znaleźć kontaktu pasującego do adresu e-mail Stripe. Zalecamy skontaktowanie się z właścicielem przestrzeni roboczej, aby wybrać nowego płatnika."
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Payer' is left in English with a Polish ending; the role is 'płatnik' everywhere else.",
+   "was": "Nie udało nam się znaleźć kontaktu pasującego do adresu e-mail Stripe. Rozliczenia i dodatki będą działać dalej, ale zalecamy skontaktowanie się z właścicielem przestrzeni roboczej, aby przypisać nowego Payera.",
+   "s": "Nie udało nam się znaleźć kontaktu pasującego do adresu e-mail Stripe. Rozliczenia i dodatki będą działać dalej, ale zalecamy skontaktowanie się z właścicielem przestrzeni roboczej, aby przypisać nowego płatnika."
+  },
+  {
+   "id": "Common:Activate",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button uses an infinitive, while buttons in the interface use the imperative.",
+   "was": "Aktywować",
+   "s": "Aktywuj"
+  },
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Uses an infinitive where the parallel banner 'Aktywuj agentów i narzędzia AI, aby rozpocząć' has the imperative.",
+   "was": "Aktywować wyszukiwanie AI, aby rozpocząć",
+   "s": "Aktywuj wyszukiwanie AI, aby rozpocząć"
+  },
+  {
+   "id": "Common:BlockFile",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The menu item uses an infinitive, while other actions use the imperative.",
+   "was": "Zablokować",
+   "s": "Zablokuj"
+  },
+  {
+   "id": "Common:Duplicate",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The menu item uses an infinitive, while other actions use the imperative.",
+   "was": "Duplikować",
+   "s": "Duplikuj"
+  },
+  {
+   "id": "Common:Invite",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button uses an infinitive, while all other invite actions say 'Zaproś'.",
+   "was": "Zaprosić",
+   "s": "Zaproś"
+  },
+  {
+   "id": "Settings:Submit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button uses an infinitive, while other buttons use the imperative.",
+   "was": "Przesłać",
+   "s": "Prześlij"
+  },
+  {
+   "id": "Common:RenewTheLicense",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses an infinitive, while the parallel 'Renew subscription' uses the imperative 'Odnów'.",
+   "was": "Odnowić licencję",
+   "s": "Odnów licencję"
+  },
+  {
+   "id": "Common:EditRoom",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'a room to be edited' instead of the action; the siblings are 'Edytuj bazę wiedzy' and so on.",
+   "was": "Pokój do edytowania",
+   "s": "Edytuj pokój"
+  },
+  {
+   "id": "GroupingRooms:RemoveFromGroup",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The menu action is a noun ('removal from the group') instead of the imperative.",
+   "was": "Usunięcie z grupy",
+   "s": "Usuń z grupy"
+  },
+  {
+   "id": "Common:AddUsersOrGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button uses the imperfective 'Dodawaj' (keep adding), while other buttons say 'Dodaj'.",
+   "was": "Dodawaj użytkowników lub grupy",
+   "s": "Dodaj użytkowników lub grupy"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'Create a form', while the action saves the document as a PDF form.",
+   "was": "Utwórz formularz",
+   "s": "Zapisz jako formularz PDF"
+  },
+  {
+   "id": "Common:TopUpWallet",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Top up' is 'doładuj' on every other button; 'Dopłóż na portfel' is misspelled and unidiomatic.",
+   "was": "Dopłóż na portfel",
+   "s": "Doładuj portfel"
+  },
+  {
+   "id": "Common:TopUpTakeSomeTimeToComplete",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Top-up' is 'doładowanie' everywhere else, not 'uzupełnienie'.",
+   "was": "Uzupełnienie może zająć trochę czasu.",
+   "s": "Doładowanie może zająć trochę czasu"
+  },
+  {
+   "id": "Common:AddonActivationFailedHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Topped up' is 'doładowany' everywhere else, not 'zasilony'.",
+   "was": "Twoja karta została zapisana, a portfel pomyślnie zasilony. Spróbuj ponownie aktywować wybrany dodatek.",
+   "s": "Twoja karta została zapisana, a portfel pomyślnie doładowany. Spróbuj ponownie aktywować wybrany dodatek."
+  },
+  {
+   "id": "Common:StoragePaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Topping up' is 'doładowywać' everywhere else, not 'zasilać'.",
+   "was": "Zasilamy Twój portfel i aktywujemy przestrzeń dyskową. Zwykle zajmuje to tylko kilka sekund.",
+   "s": "Doładowujemy Twój portfel i aktywujemy przestrzeń dyskową. Zwykle zajmuje to tylko kilka sekund."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackStepDone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Topped up' is 'doładowany' everywhere else, not 'zasilony'.",
+   "was": "Portfel zasilony kwotą {{price}}",
+   "s": "Portfel doładowany kwotą {{price}}"
+  },
+  {
+   "id": "Common:AutoTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Auto doładowanie' is not a correct Polish compound; the other strings say 'Automatyczne doładowanie'.",
+   "was": "Auto doładowanie",
+   "s": "Automatyczne doładowanie"
+  },
+  {
+   "id": "Common:PromoCreditsFootnote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Auto doładowanie' is not a correct Polish compound; the other strings say 'Automatyczne doładowanie'.",
+   "was": "Kredyty promocyjne są wykorzystywane w pierwszej kolejności i nie podlegają zwrotowi. Auto doładowanie uwzględnia tylko zakupione kredyty.",
+   "s": "Kredyty promocyjne są wykorzystywane w pierwszej kolejności i nie podlegają zwrotowi. Automatyczne doładowanie uwzględnia tylko zakupione kredyty."
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Zdolność kredytowa' means creditworthiness for a loan, while the field sets the balance to top up to.",
+   "was": "Przywróć zdolność kredytową do",
+   "s": "Przywróć saldo kredytów do"
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means 'a schedule of updates'; the dialog is about upgrading the subscription plan.",
+   "was": "Plan aktualizacji",
+   "s": "Uaktualnienie planu"
+  },
+  {
+   "id": "Common:GoToTariffPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tariff plan' is 'plan taryfowy', not 'plan taryfy'.",
+   "was": "Przejdź do planu taryfy",
+   "s": "Przejdź do planu taryfowego"
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Twój plan wycena' puts two nominatives side by side and is not a phrase in Polish.",
+   "was": "Twój plan wycena nie obsługuje tej opcji",
+   "s": "Twój plan cenowy nie obsługuje tej opcji"
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upgrade' a plan is 'uaktualnij' on the other buttons, for example 'Zapłać i uaktualnij'.",
+   "was": "Doładuj i Ulepsz",
+   "s": "Doładuj i uaktualnij"
+  },
+  {
+   "id": "Common:ContactToUpgradeTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upgrade' a plan is 'uaktualnić' elsewhere, not 'ulepszyć'.",
+   "was": "Skontaktuj się z superadministratorem, aby ulepszyć plan taryfowy.",
+   "s": "Skontaktuj się z superadministratorem, aby uaktualnić plan taryfowy."
+  },
+  {
+   "id": "MainBar:ArchivedRoomsOrContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upgrade' a plan is 'uaktualnić' elsewhere, not 'ulepszyć'.",
+   "was": "Możesz zarchiwizować niepotrzebne pokoje lub skontaktować się z superadministratorem, aby ulepszyć plan taryfowy.",
+   "s": "Możesz zarchiwizować niepotrzebne pokoje lub skontaktować się z superadministratorem, aby uaktualnić plan taryfowy."
+  },
+  {
+   "id": "MainBar:DeleteAIChatItemsOrContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upgrade' a plan is 'uaktualnić' elsewhere, not 'ulepszyć'.",
+   "was": "Możesz usunąć niepotrzebnych agentów, zestawy umiejętności lub bazy wiedzy albo skontaktować się z superadministratorem, aby ulepszyć plan taryfowy.",
+   "s": "Możesz usunąć niepotrzebnych agentów, zestawy umiejętności lub bazy wiedzy albo skontaktować się z superadministratorem, aby uaktualnić plan taryfowy."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrContactToUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upgrade' a plan is 'uaktualnić' elsewhere, not 'ulepszyć'.",
+   "was": "Usuń niepotrzebne pliki lub skontaktuj się z superadministratorem, aby ulepszyć plan taryfowy.",
+   "s": "Usuń niepotrzebne pliki lub skontaktuj się z superadministratorem, aby uaktualnić plan taryfowy."
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upgrade' a plan is 'uaktualnić' elsewhere, not 'ulepszyć'.",
+   "was": "Po osiągnięciu limitu wszyscy użytkownicy będą dodawani wyłącznie z uprawnieniami Użytkownika. Aby móc dodawać kolejnych administratorów, skontaktuj się z superadministratorem w celu ulepszenia planu taryfowego.",
+   "s": "Po osiągnięciu limitu wszyscy użytkownicy będą dodawani wyłącznie z uprawnieniami Użytkownika. Aby móc dodawać kolejnych administratorów, skontaktuj się z superadministratorem w celu uaktualnienia planu taryfowego."
+  },
+  {
+   "id": "MainBar:UserTariffReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upgrade' a plan is 'uaktualnić' elsewhere, not 'ulepszyć'.",
+   "was": "Wszyscy użytkownicy będą dodawani wyłącznie z uprawnieniami Użytkownika. Aby móc dodawać kolejnych administratorów, skontaktuj się z superadministratorem w celu ulepszenia planu taryfowego.",
+   "s": "Wszyscy użytkownicy będą dodawani wyłącznie z uprawnieniami Użytkownika. Aby móc dodawać kolejnych administratorów, skontaktuj się z superadministratorem w celu uaktualnienia planu taryfowego."
+  },
+  {
+   "id": "Common:Restore",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' is 'Przywróć' in 'Restore all', 'Restore to' and the confirmation text of this dialog.",
+   "was": "Odzyskaj",
+   "s": "Przywróć"
+  },
+  {
+   "id": "Common:RestoreHere",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' is 'Przywróć' in the rest of the restore flow, not 'Odzyskaj'.",
+   "was": "Odzyskaj tutaj",
+   "s": "Przywróć tutaj"
+  },
+  {
+   "id": "Common:QuickActionsHiddenDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' is 'przywrócić' in the rest of the interface, not 'odzyskać'.",
+   "was": "Możesz je odzyskać w swoim profilu. <0>Cofnij</0>",
+   "s": "Możesz je przywrócić w swoim profilu. <0>Cofnij</0>"
+  },
+  {
+   "id": "Common:PortalRestoring",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The process is 'przywracanie' in the description on the same page, not 'odzyskiwanie'.",
+   "was": "Odzyskiwanie przestrzeni roboczej",
+   "s": "Przywracanie przestrzeni roboczej"
+  },
+  {
+   "id": "Common:PreparationPortalTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The title says 'odtwarzanie' (playback) while the description below it says 'przywracanie'.",
+   "was": "Odtwarzanie przestrzeni roboczej jest w toku",
+   "s": "Przywracanie przestrzeni roboczej jest w toku"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItems",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' from Trash is 'przywrócić' in the interface, not 'odzyskać'.",
+   "was": "Odzyskaj wybrane elementy",
+   "s": "Przywróć wybrane elementy"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' from Trash is 'przywrócić' in the interface, not 'odzyskać'.",
+   "was": "Odzyskaj wybrane elementy w koszu i pokaż, co zostanie odzyskane, przed wykonaniem operacji. Jeśli te informacje nie zostały podane, zapytaj mnie, które dokładnie elementy odzyskać i gdzie, jeśli ma to zastosowanie.",
+   "s": "Przywróć wybrane elementy z kosza i pokaż, co zostanie przywrócone, przed wykonaniem operacji. Jeśli te informacje nie zostały podane, zapytaj mnie, które dokładnie elementy przywrócić i gdzie, jeśli ma to zastosowanie."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItems",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' from Trash is 'przywrócić' in the interface, not 'odzyskać'.",
+   "was": "Odzyskaj wybrane elementy",
+   "s": "Przywróć wybrane elementy"
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' from Trash is 'przywrócić' in the interface, not 'odzyskać'.",
+   "was": "Odzyskaj wybrane elementy w koszu formularzy i pokaż, co zostanie odzyskane, przed wykonaniem operacji. Jeśli te informacje nie zostały podane, zapytaj mnie, które dokładnie elementy odzyskać i gdzie, jeśli ma to zastosowanie.",
+   "s": "Przywróć wybrane elementy z kosza formularzy i pokaż, co zostanie przywrócone, przed wykonaniem operacji. Jeśli te informacje nie zostały podane, zapytaj mnie, które dokładnie elementy przywrócić i gdzie, jeśli ma to zastosowanie."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveRestoreARoomFromTheArchive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' a room is 'przywrócić' in the interface, not 'odzyskać'.",
+   "was": "Odzyskaj pokój z archiwum",
+   "s": "Przywróć pokój z archiwum"
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveRestoreARoomFromTheArchivePrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' a room is 'przywrócić' in the interface, not 'odzyskać'.",
+   "was": "Odzyskaj wybrany pokój z archiwum po pokazaniu jego nazwy i bieżących ustawień dostępu. Jeśli te informacje nie zostały podane, zapytaj mnie, które dokładnie elementy odzyskać i gdzie, jeśli ma to zastosowanie.",
+   "s": "Przywróć wybrany pokój z archiwum po pokazaniu jego nazwy i bieżących ustawień dostępu. Jeśli te informacje nie zostały podane, zapytaj mnie, które dokładnie elementy przywrócić i gdzie, jeśli ma to zastosowanie."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' a room is 'przywrócić' in the interface, not 'odzyskać'.",
+   "was": "Odzyskaj pokój",
+   "s": "Przywróć pokój"
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Restore' a room is 'przywrócić' in the interface, not 'odzyskać'.",
+   "was": "Odzyskaj pokój w koszu pokoi i pokaż, co zostanie odzyskane, przed wykonaniem operacji. Jeśli te informacje nie zostały podane, zapytaj mnie, które dokładnie elementy odzyskać i gdzie, jeśli ma to zastosowanie.",
+   "s": "Przywróć pokój z kosza pokoi i pokaż, co zostanie przywrócone, przed wykonaniem operacji. Jeśli te informacje nie zostały podane, zapytaj mnie, które dokładnie elementy przywrócić i gdzie, jeśli ma to zastosowanie."
+  },
+  {
+   "id": "Common:CancelUploadingProcess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Uploading' is 'przesyłanie', as in the same question in Settings; 'wysyłanie' means sending.",
+   "was": "Czy chcesz anulować wysyłanie?",
+   "s": "Czy chcesz anulować przesyłanie?"
+  },
+  {
+   "id": "Common:Uploading",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Uploading' is 'przesyłanie' in the upload panel; 'wysyłanie' means sending.",
+   "was": "Wysyłanie",
+   "s": "Przesyłanie"
+  },
+  {
+   "id": "Files:UploadingProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Uploading' is 'przesyłanie' in the upload panel; 'wysyłanie' means sending.",
+   "was": "Wysyłanie: {{progress}}%",
+   "s": "Przesyłanie: {{progress}}%"
+  },
+  {
+   "id": "Common:EncryptionUploadNotKept",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upload' is 'przesłać' in the interface; 'wyślij' means send.",
+   "was": "Plik nie został zapisany: nie udało się dokończyć jego szyfrowania. Wyślij go ponownie.",
+   "s": "Plik nie został zapisany: nie udało się dokończyć jego szyfrowania. Prześlij go ponownie."
+  },
+  {
+   "id": "Common:EmptyMyForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upload' is 'przesłać' in running text; 'załadować' means load.",
+   "was": "Nie masz jeszcze żadnych formularzy. Utwórz lub załaduj formularz, aby zacząć.",
+   "s": "Nie masz jeszcze żadnych formularzy. Utwórz lub prześlij formularz, aby zacząć."
+  },
+  {
+   "id": "Common:ItemsSuccessfullyUploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Uploaded' is 'przesłano' in the upload panel; 'załadowane' means loaded.",
+   "was": "Załadowane elementy: {{count}}",
+   "s": "Przesłane elementy: {{count}}"
+  },
+  {
+   "id": "Common:TourMyForms",
+   "type": "style",
+   "sev": "major",
+   "d": "Addresses the user as a man with 'Pańska', while the interface uses 'Ty', and says 'Załaduj' for 'upload'.",
+   "was": "Jest to Pańska główna przestrzeń robocza. Wszystkie Pańskie formularze PDF są przechowywane tutaj. Załaduj nowe formularze lub utwórz je od podstaw.",
+   "s": "To jest Twoja główna przestrzeń robocza. Przechowywane są tutaj wszystkie Twoje formularze PDF. Prześlij nowe formularze lub utwórz je od podstaw."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upload' is 'przesyłać' in this section; 'załączyć' means attach.",
+   "was": "Użytkownicy mogą załączyć wiele plików w jednej akcji.",
+   "s": "Użytkownicy mogą przesłać wiele plików w jednej akcji."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upload' is 'przesyłać' in this section; 'załadować' means load.",
+   "was": "Użytkownicy mogą załadować wiele folderów w jednej akcji.",
+   "s": "Użytkownicy mogą przesłać wiele folderów w jednej akcji."
+  },
+  {
+   "id": "JavascriptSdk:SelectDestinationFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Uploaded' is 'przesłany' in this section, and 'w którym zostanie przechowywana' is ungrammatical.",
+   "was": "Wybierz folder, w którym zostanie przechowywana załadowana zawartość.",
+   "s": "Wybierz folder, w którym będzie przechowywana przesłana zawartość."
+  },
+  {
+   "id": "JavascriptSdk:SingleFileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upload' is 'przesyłać' in this section; 'załączyć' means attach.",
+   "was": "Można załączyć tylko jeden plik naraz.",
+   "s": "Można przesłać tylko jeden plik naraz."
+  },
+  {
+   "id": "JavascriptSdk:SingleFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Upload' is 'przesyłać' in this section; 'załadować' means load.",
+   "was": "Można załadować tylko jeden folder naraz.",
+   "s": "Można przesłać tylko jeden folder naraz."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+   "was": "W razie potrzeby możesz później usunąć lub włączyć wyłączonych użytkowników. Pamiętaj, że nie możesz wyłączyć użytkowników takich jak właściciel i Ty.",
+   "s": "W razie potrzeby możesz później usunąć lub aktywować dezaktywowanych użytkowników. Pamiętaj, że nie możesz dezaktywować właściciela ani siebie."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuest",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+   "was": "Wyłącz gościa",
+   "s": "Dezaktywuj gościa"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+   "was": "Jeśli wyłączysz tego gościa, nie będzie w stanie zalogować się w przestrzeni roboczej.",
+   "s": "Jeśli dezaktywujesz tego gościa, nie będzie w stanie zalogować się w przestrzeni roboczej."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuests",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural 'guests' is translated in the singular, and the button says 'Dezaktywuj', not 'Wyłącz'.",
+   "was": "Wyłącz gościa",
+   "s": "Dezaktywuj gości"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+   "was": "Jeśli wyłączysz tych gości, nie będą w stanie zalogować się w przestrzeni roboczej.",
+   "s": "Jeśli dezaktywujesz tych gości, nie będą w stanie zalogować się w przestrzeni roboczej."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsGeneralDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+   "was": "W razie potrzeby możesz później usunąć lub włączyć wyłączonych gości.",
+   "s": "W razie potrzeby możesz później usunąć lub aktywować dezaktywowanych gości."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUser",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+   "was": "Wyłącz użytkownika",
+   "s": "Dezaktywuj użytkownika"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+   "was": "Jeśli wyłączysz tego użytkownika, nie będzie mógł zalogować się w przestrzeni roboczej. Jego dokumenty i dane pozostaną nienaruszone.",
+   "s": "Jeśli dezaktywujesz tego użytkownika, nie będzie mógł zalogować się w przestrzeni roboczej. Jego dokumenty i dane pozostaną nienaruszone."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsers",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+   "was": "Wyłącz użytkowników",
+   "s": "Dezaktywuj użytkowników"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Dezaktywuj'; one does not 'switch off' people in Polish.",
+   "was": "Jeśli wyłączysz tych użytkowników, nie będą mogli zalogować się w przestrzeni roboczej. Ich dokumenty i dane pozostaną nienaruszone.",
+   "s": "Jeśli dezaktywujesz tych użytkowników, nie będą mogli zalogować się w przestrzeni roboczej. Ich dokumenty i dane pozostaną nienaruszone."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuest",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Aktywuj'; one does not 'switch on' people in Polish.",
+   "was": "Włącz gościa",
+   "s": "Aktywuj gościa"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Aktywuj'; one does not 'switch on' people in Polish.",
+   "was": "Jeśli włączysz tego gościa, będzie w stanie ponownie zalogować się w przestrzeni roboczej.",
+   "s": "Jeśli aktywujesz tego gościa, będzie w stanie ponownie zalogować się w przestrzeni roboczej."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuests",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Aktywuj'; one does not 'switch on' people in Polish.",
+   "was": "Włącz gości",
+   "s": "Aktywuj gości"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Aktywuj'; one does not 'switch on' people in Polish.",
+   "was": "Jeśli włączysz tych gości, będą w stanie ponownie zalogować się w przestrzeni roboczej.",
+   "s": "Jeśli aktywujesz tych gości, będą w stanie ponownie zalogować się w przestrzeni roboczej."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUser",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Aktywuj'; one does not 'switch on' people in Polish.",
+   "was": "Włącz użytkownika",
+   "s": "Aktywuj użytkownika"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Aktywuj'; one does not 'switch on' people in Polish.",
+   "was": "Jeśli włączysz tego użytkownika, będzie mógł ponownie zalogować się w przestrzeni roboczej i odzyska dostęp do swoich dokumentów oraz danych.",
+   "s": "Jeśli aktywujesz tego użytkownika, będzie mógł ponownie zalogować się w przestrzeni roboczej i odzyska dostęp do swoich dokumentów oraz danych."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsers",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Aktywuj'; one does not 'switch on' people in Polish.",
+   "was": "Włącz użytkowników",
+   "s": "Aktywuj użytkowników"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button that opens this dialog says 'Aktywuj'; one does not 'switch on' people in Polish.",
+   "was": "Jeśli włączysz tych użytkowników, będą mogli ponownie zalogować się w przestrzeni roboczej i odzyskają dostęp do swoich dokumentów oraz danych.",
+   "s": "Jeśli aktywujesz tych użytkowników, będą mogli ponownie zalogować się w przestrzeni roboczej i odzyskają dostęp do swoich dokumentów oraz danych."
+  },
+  {
+   "id": "DeleteProfileEverDialog:ActionCannotBeUndoneGuests",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A disabled person is 'dezaktywowany' or 'nieaktywny' in the interface, not 'wyłączony'.",
+   "was": "Wybrani wyłączeni goście zostaną usunięci z przestrzeni roboczej. Nie można cofnąć tej czynności.",
+   "s": "Wybrani dezaktywowani goście zostaną usunięci z przestrzeni roboczej. Nie można cofnąć tej czynności."
+  },
+  {
+   "id": "DeleteProfileEverDialog:ActionCannotBeUndoneUsers",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A disabled person is 'dezaktywowany' or 'nieaktywny' in the interface, not 'wyłączony'.",
+   "was": "Wybrani wyłączeni użytkownicy zostaną usunięci z przestrzeni roboczej. Nie będziesz w stanie cofnąć tego działania.",
+   "s": "Wybrani dezaktywowani użytkownicy zostaną usunięci z przestrzeni roboczej. Nie będziesz w stanie cofnąć tego działania."
+  },
+  {
+   "id": "Common:UsersCannotBeAdded",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A disabled contact is 'dezaktywowany' or 'nieaktywny' in the interface, not 'wyłączony'.",
+   "was": "Wyłączone kontakty nie mogą być dodane do pokoju",
+   "s": "Dezaktywowanych kontaktów nie można dodać do pokoju"
+  },
+  {
+   "id": "Common:PrivateRoomOwnerCannotBeDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Disabling an account is 'dezaktywować konto' in the interface, not 'wyłączyć'.",
+   "was": "Nie wyłączono: nie można wyłączyć konta, które jest właścicielem zaszyfrowanego pokoju. Najpierw zmień właściciela każdego z jego zaszyfrowanych pokoi.",
+   "s": "Nie dezaktywowano: nie można dezaktywować konta, które jest właścicielem zaszyfrowanego pokoju. Najpierw zmień właściciela każdego z jego zaszyfrowanych pokoi."
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The button on this page says 'Dezaktywuj moje konto', but the result says 'wyłączone'.",
+   "was": "Twoje konto {{organizationName}} {{productName}} zostało pomyślnie wyłączone. Właściciel lub superadministrator może trwale usunąć Twoje wyłączone konto.",
+   "s": "Twoje konto {{organizationName}} {{productName}} zostało pomyślnie dezaktywowane. Właściciel lub superadministrator może trwale usunąć Twoje dezaktywowane konto."
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Konto osób trzecich' means an account of other people, and the word 'first' is lost.",
+   "was": "Nie można znaleźć powiązanego konta osób trzecich. Musisz połączyć swoje konto społecznościowe na stronie edycji profilu.",
+   "s": "Nie można znaleźć powiązanego konta zewnętrznego. Najpierw musisz połączyć swoje konto społecznościowe na stronie edycji profilu."
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A disabled user has the status 'Nieaktywny' in the interface; a person cannot be 'wyłączony'.",
+   "was": "Ten użytkownik jest wyłączony",
+   "s": "Ten użytkownik jest nieaktywny"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the account will be deleted, while it is disabled, and 'tego przestrzeni' has the wrong gender.",
+   "was": "Jako właściciel tego przestrzeni roboczej musisz przenieść własność na innego użytkownika, zanim będziesz w stanie usunąć swoje konto. Wybierz nowego właściciela, aby kontynuować.",
+   "s": "Jako właściciel tej przestrzeni roboczej musisz przenieść własność na innego użytkownika, zanim będziesz w stanie dezaktywować swoje konto. Wybierz nowego właściciela, aby kontynuować."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of deleting the profile, while the dialog 'Dezaktywuj konto' disables the account.",
+   "was": "Wyślij informacje dotyczące usuwania profilu na adres e-mail",
+   "s": "Wyślij instrukcje dotyczące dezaktywacji konta na adres e-mail"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Assigned the User type' became 'assigned a user type', so the new type is not named.",
+   "was": "Gość <strong>{{userName}}</strong> zostanie przeniesiony do sekcji {{membersSection}} i zostanie mu przypisany Rodzaj użytkownika. Użytkownicy mają własną sekcję {{documentsSection}}, mogą tworzyć i edytować pliki, ale nie mogą tworzyć pokoi.",
+   "s": "Gość <strong>{{userName}}</strong> zostanie przeniesiony do sekcji {{membersSection}} i zostanie mu przypisany rodzaj Użytkownik. Użytkownicy mają własną sekcję {{documentsSection}}, mogą tworzyć i edytować pliki, ale nie mogą tworzyć pokoi."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Assigned the User type' became 'assigned a user type', so the new type is not named.",
+   "was": "Wybrani goście zostaną przeniesieni do sekcji {{membersSection}} i zostanie im przypisany Rodzaj użytkownika. Użytkownicy mają własną sekcję {{documentsSection}}, mogą tworzyć i edytować pliki, ale nie mogą tworzyć pokoi.",
+   "s": "Wybrani goście zostaną przeniesieni do sekcji {{membersSection}} i zostanie im przypisany rodzaj Użytkownik. Użytkownicy mają własną sekcję {{documentsSection}}, mogą tworzyć i edytować pliki, ale nie mogą tworzyć pokoi."
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting this banner leads to is called 'Weryfikacja dwuetapowa'.",
+   "was": "Włącz uwierzytelnianie dwuskładnikowe, aby zabezpieczyć swoją przestrzeń roboczą",
+   "s": "Włącz weryfikację dwuetapową, aby zabezpieczyć swoją przestrzeń roboczą"
+  },
+  {
+   "id": "Confirm:TfaTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'weryfikacja dwuetapowa' in the settings and the profile.",
+   "was": "Uwierzytelnianie dwuskładnikowe włączone dla bezpiecznego dostępu",
+   "s": "Weryfikacja dwuetapowa włączona dla bezpiecznego dostępu"
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The feature is 'weryfikacja dwuetapowa' elsewhere, and the text loses that it is enabled ('makes it possible to share a protection').",
+   "was": "Uwierzytelnianie dwuskładnikowe umożliwia udostępnienie dodatkowego zabezpieczenia. Wpisz numer telefonu komórkowego, aby kontynuować pracę w przestrzeni roboczej. Numer telefonu komórkowego należy wprowadzić przy użyciu międzynarodowego formatu z kodem kraju.",
+   "s": "Weryfikacja dwuetapowa jest włączona, aby zapewnić dodatkowe zabezpieczenie. Wpisz numer telefonu komórkowego, aby kontynuować pracę w przestrzeni roboczej. Numer telefonu komórkowego należy wprowadzić w formacie międzynarodowym z kodem kraju."
+  },
+  {
+   "id": "Settings:SecretKeyDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The key is 'sekretny klucz' in the rest of this section, not 'tajny klucz'.",
+   "was": "Tajny klucz został pomyślnie usunięty",
+   "s": "Sekretny klucz został pomyślnie usunięty"
+  },
+  {
+   "id": "Settings:SecretKeyEdited",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The key is 'sekretny klucz' in the rest of this section, not 'tajny klucz'.",
+   "was": "Tajny klucz został pomyślnie edytowany",
+   "s": "Sekretny klucz został pomyślnie edytowany"
+  },
+  {
+   "id": "Common:PassphraseTooShort",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Passphrase' is 'hasło dostępu'; plain 'hasło' is the account password, a different secret.",
+   "was": "Hasło musi zawierać co najmniej {{length}} znaków",
+   "s": "Hasło dostępu musi zawierać co najmniej {{length}} znaków"
+  },
+  {
+   "id": "Common:MCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order; the other strings say 'serwery MCP'.",
+   "was": "MCP serwery",
+   "s": "Serwery MCP"
+  },
+  {
+   "id": "Common:MCPSettingTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order; the other strings say 'serwery MCP'.",
+   "was": "MCP serwery",
+   "s": "Serwery MCP"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button is labelled 'Czat AI' in Polish, but the text tells the user to look for 'AI Chat'.",
+   "was": "Każdy ukończony plik jest nazwany numerem, nazwiskiem osoby zgłaszającej i datą zgłoszenia. Użyj przycisku AI Chat, aby zadać pytania lub uzyskać podsumowania dotyczące zgłoszeń.",
+   "s": "Każdy ukończony plik jest nazwany numerem, nazwiskiem osoby zgłaszającej i datą zgłoszenia. Użyj przycisku Czat AI, aby zadać pytania lub uzyskać podsumowania dotyczące zgłoszeń."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Narzędzia programistyczne', also in the description right below.",
+   "was": "Widoczność narzędzi dla programistów",
+   "s": "Widoczność narzędzi programistycznych"
+  },
+  {
+   "id": "Common:BuildWithProductDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Developer tools' is 'narzędzia programistyczne' everywhere else.",
+   "was": "Rozszerz swoje rozwiązanie za pomocą narzędzi dla programistów, interfejsów API i wtyczek.",
+   "s": "Rozszerz swoje rozwiązanie za pomocą narzędzi programistycznych, interfejsów API i wtyczek."
+  },
+  {
+   "id": "Common:ThirdPartyStorage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'storing by third parties' instead of naming the storage; the description calls it 'pamięć'.",
+   "was": "Przechowywanie przez strony trzecie",
+   "s": "Pamięć podmiotu trzeciego"
+  },
+  {
+   "id": "Common:ThirdPartyResource",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Third-party' is 'podmiot trzeci' in the name of the section; 'strona trzecia' is a legal calque.",
+   "was": "Zasób strony trzeciej",
+   "s": "Zasób podmiotu trzeciego"
+  },
+  {
+   "id": "Common:SuccessDeleteThirdParty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The connected service is 'usługa podmiotu trzeciego' in the paired success message.",
+   "was": "Usługa strony trzeciej – {{service}} została usunięta",
+   "s": "Usługa podmiotu trzeciego – {{service}} została usunięta"
+  },
+  {
+   "id": "Settings:AuthorizationKeysInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Usługi podmiotów trzecich', not 'usługi stron trzecich'.",
+   "was": "Włącz usługi stron trzecich dla swojej przestrzeni roboczej.",
+   "s": "Włącz usługi podmiotów trzecich dla swojej przestrzeni roboczej."
+  },
+  {
+   "id": "Settings:ThirdPartyAuthorization",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Third-party' is 'podmiotów trzecich' in the name of the section, not 'stron trzecich'.",
+   "was": "Autoryzacja stron trzecich",
+   "s": "Autoryzacja podmiotów trzecich"
+  },
+  {
+   "id": "CreateEditRoomDialog:ConfigureDatabaseConnection",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The path names sections that do not exist: they are called 'Integracja' and 'Usługi podmiotów trzecich'.",
+   "was": "Skonfiguruj połączenie z bazą danych w Integracje → Usługi firm trzecich",
+   "s": "Skonfiguruj połączenie z bazą danych w Integracja → Usługi podmiotów trzecich"
+  },
+  {
+   "id": "Common:FileRenamedNotify",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the file was changed, not renamed.",
+   "was": "Plik został zmieniony.",
+   "s": "Nazwa pliku została zmieniona."
+  },
+  {
+   "id": "Common:FolderRenamedNotify",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Rename' is 'zmienić nazwę' everywhere else; 'przemianowany' is not used in interfaces.",
+   "was": "Folder został przemianowany.",
+   "s": "Nazwa folderu została zmieniona."
+  },
+  {
+   "id": "Common:SuccessEmptyAction",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'Secja' instead of 'Sekcja'.",
+   "was": "Secja {{sectionName}} została opróżniona",
+   "s": "Sekcja {{sectionName}} została opróżniona"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Formular' is misspelled and the participle does not agree with the noun.",
+   "was": "Formular zatrzymane",
+   "s": "Formularz został zatrzymany"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "Words are cut off ('utwor', 'pierws'), and the noun form fits only some counts.",
+   "was": "{{count}} tabel zostanie utwor po przesłaniu pierws formularza",
+   "s": "Tabele do utworzenia po przesłaniu pierwszego formularza: {{count}}"
+  },
+  {
+   "id": "InfoPanel:FormRoomResultsFolderNote",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The verb 'pojawi' and the word 'results' are missing, so the sentence is broken.",
+   "was": "Folder się po pierwszym przesłaniu formularza.",
+   "s": "Folder z wynikami pojawi się po pierwszym przesłaniu formularza."
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'you will mark for removal', while the item is removed from the list at once.",
+   "was": "Oznaczysz do usunięcia z listy <1>{{title}}</1>. Czy chcesz kontynuować?",
+   "s": "Zamierzasz usunąć <1>{{title}}</1> z listy. Czy na pewno chcesz kontynuować?"
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescriptionPlural",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'you will mark for deletion' and omits 'from the list', so it sounds as if the items were deleted.",
+   "was": "Oznaczysz do usunięcia <1>pozycję/pozycje ({{count}})</1>. Czy chcesz kontynuować?",
+   "s": "Zamierzasz usunąć <1>elementy ({{count}})</1> z listy. Czy na pewno chcesz kontynuować?"
+  },
+  {
+   "id": "Common:SelectorEmptyScreenHeaderKnowledge",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order; the same phrase is translated correctly in EmptyView.",
+   "was": "Brak plików tutaj jeszcze",
+   "s": "Nie ma tu jeszcze plików"
+  },
+  {
+   "id": "Common:EmptyCompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Completed forms' is 'wypełnione formularze', not 'uzupełnione'.",
+   "was": "Nie ma jeszcze żadnych uzupełnionych formularzy.",
+   "s": "Nie ma jeszcze żadnych wypełnionych formularzy."
+  },
+  {
+   "id": "Common:OpenSavedDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A browser tab is 'karta' in the other strings; 'zakładka' means a bookmark in browsers.",
+   "was": "Otwórz zapisany dokument w nowej zakładce",
+   "s": "Otwórz zapisany dokument w nowej karcie"
+  },
+  {
+   "id": "InviteDialog:InviteMembersSearchPlaceholder",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The object 'members' is lost.",
+   "was": "Zaproś przez e-mail",
+   "s": "Zaproś członków przez e-mail"
+  }
+ ]
+}

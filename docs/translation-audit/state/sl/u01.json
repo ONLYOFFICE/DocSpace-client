@@ -1,0 +1,632 @@
+{
+ "lang": "sl",
+ "unit": "u01",
+ "at": "2026-12-24T15:36:40.592Z",
+ "hashes": "089595aaaf77d8f376c2903164afbc94ff31f9054b90178340dfb3641ee4c2c7eaf79620b0b5e4d0c8c66ac4881a14ca0cb701a9e23dec1848fa804173a7706025fee51a8bc767280552d9d561c317b0ebbe3bfcc7e1818beb9b07a4dc1705a0b6c9cb37ebe977772ad78e371f83b6d73d2c79c8e2f69e382eb7fdca18b80eefece44c0c072528aad039b1a9cf15763e1bd08092fd8daa61b9f5982d284caa546715d3302b63c402e99fe150b5fcf27c130238c0d2727662c7e102a33e8530c7ab532c2dfd15ac24829d2b38ede0b33932b74dbe3b8ad5718c03d2142b63c402f2ddc456e99fe150eb2a5497b360f7fcb84cfbc64de4290d168c449f0ef475c16609f179ee2f3f7514e5203de5231fe281ec003b5fbf63380b91329db92b063f399264ed39240fe91bd01b1dae35d8b66715b4f77b93e7a2fccc987744a080e604ab3175f0a74102296b5941a83497c98fece76937f4b7cdaceebebe4085c2e8fd1665a867a016da69ea7ab663f1439bbfdafbdafc6b63132864c5fd04d34556a1b2f2a719e53b360b52c7bc9de40d61bcce5b66a6a44d6e8c75d1c172242d2c95e89fc774b8d0ac35f8a6c35d2fb359ceed3683636de1b9df2c12378f01a32afdbc7408b73c23339e9a9a528e1964d3fbc8c9aecef6d4890b919e50fcffdf363992f8a87a8e3ba281d005d4ae353106229b5e1072acb62c20fa4523ce7e5d1fe45af6d5b318c3dfd698a1971cce2f7e4e08d63780c9732b6e4f3b0ced08d51f934314c910ece9537cc46a9863fa30a5d6cd7cc91842a63168ac531891e0fa9f0466215bab1905c470df0f866efc6d752b67d8ad3d0dbae03535bb5d319996be56e620bea71d2e9923cb3d14d1508212d9fa6beef39c89fef42c988ffe2bc422dda61e7397a20c232f6a4489e4c42313a0d4324f2c68c3d27ef880dc7412a8a170f4045786fd741268d9a780fb0a000940be647bf478fe86e198df4c483997bdf08e9d6a1ca7e5569eae7e5e87de1256da479e2247a87000866371229390b9069ca5bfd88206ba912eff4f01c24d9e5a834fee947e92c8907bcc842c9e4093ced512cff81881c5396b323a744e36f384e181f2889177f2001f010f097120fa252df0ff671c87a0485db4b0e5a3fd36170482f1aac7ff0ecbba976a7d5afadff36a64d42eb2eba5ff7e2b8f370824812b0257b92f2fa853c35448f42f119311292ad07e003b88ae7e759c498ad4169ee9eb306ffe4d0c2310ef485eafdd5e3d536ddabc94bc940c32141eb3983b8ec293a89b7d71193d2e88f2e5667f2d4031a77a5928c99eb752929bf858597a22aab1cb245fa9c0d0575cdf7450645ac222bc678f5758e956cff4a5d4c0bab2106bd95b476dfbac239c3ca504d168d332f15b0af8dbcd8bcf79c6b6112b260eb830a3c945dae6a6abc4d40d38b284364f6abb941c93b6b2808ef21e6fd77dc6eccf5e650d20abd6bd990a90d9219d7c18614d25e8748fa36ccb7b8afbd9f45a5d130073fd8ca9acd8ed521659e6b90a3f48fe3add4cce3e547f789b3e60e15b3867d7b2ba4425ec7df99d23163f8c8574999f0c3422a3835aa3b50a99b6df028d758dc88dc4fee6c48badf0894c1ac606970214de6af67c89c4168260daf12f8b492e393f720a35cd8bb9bf2fd938da923a3176176c0ccfbcb81ed84fa023c5c5aa23980ead2d5bbedd20400a8a6dd9af65481121dec55e215d272836943755b01db5985572f184cfb974808d0eef002f90b9f40b3783b965780714f5896bd7b99dece4dce576d1623bfa5e2da12498bbdd626f376540a81b4915d2960b5c57305f8b7269db18d78f17437854a04d1591fcb214f3feeffde034db1b7c12047585bb39239985ab407f1cdc2e9c20485f52579018654f2da7439ae34b5623ea814ff84cb0c17be24b5aa1cc5b17e2b4a81545f550c85450effd0291724fb24375d71bd2d1d6833c36c5a6fd7e06ac61fba73d5a0e875a9bf7fff3ba8391031cc39dedc629202dc83f087bdd7e2e9b54678ccdbc2f22b3a42b394aeca6f574b89a16cb031a14360f90aa6a59f41f",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderFindEmptyFoldersPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong clitic order: 'ki jih naj izključiš' must be 'ki naj jih izključiš'.",
+   "was": "Poišči prazne mape v trenutni mapi in prikaži, kje se nahajajo, ne da bi jih izbrisal. Če ti podatki niso navedeni, me vprašaj o globini map in mestih, ki jih naj izključiš.",
+   "s": "Poišči prazne mape v trenutni mapi in prikaži, kje se nahajajo, ne da bi jih izbrisal. Če ti podatki niso navedeni, me vprašaj o globini map in mestih, ki naj jih izključiš."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Naj natančno obnoviš' says 'restore precisely' instead of asking for the exact items.",
+   "was": "Obnovi izbrane elemente v košu in pred izvedbo dejanja prikaži, kaj bo obnovljeno. Če ti podatki niso navedeni, me vprašaj, katere elemente naj natančno obnoviš in kam, če je to smiselno.",
+   "s": "Obnovi izbrane elemente iz koša in pred izvedbo dejanja prikaži, kaj bo obnovljeno. Če ti podatki niso navedeni, me vprašaj, katere elemente točno naj obnoviš in kam, če je to smiselno."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Naj natančno obnoviš' says 'restore precisely' instead of asking for the exact items.",
+   "was": "Obnovi izbrane elemente v košu obrazcev in pred izvedbo dejanja prikaži, kaj bo obnovljeno. Če ti podatki niso navedeni, me vprašaj, katere elemente naj natančno obnoviš in kam, če je to smiselno.",
+   "s": "Obnovi izbrane elemente iz koša obrazcev in pred izvedbo dejanja prikaži, kaj bo obnovljeno. Če ti podatki niso navedeni, me vprašaj, katere elemente točno naj obnoviš in kam, če je to smiselno."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveRestoreARoomFromTheArchivePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Naj natančno obnoviš' says 'restore precisely' instead of asking for the exact items.",
+   "was": "Izbrano sobo obnovi iz arhiva, ko prikažeš njeno ime in trenutne nastavitve dostopa. Če ti podatki niso navedeni, me vprašaj, katere elemente naj natančno obnoviš in kam, če je to smiselno.",
+   "s": "Izbrano sobo obnovi iz arhiva, ko prikažeš njeno ime in trenutne nastavitve dostopa. Če ti podatki niso navedeni, me vprašaj, katere elemente točno naj obnoviš in kam, če je to smiselno."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Naj natančno obnoviš' says 'restore precisely' instead of asking for the exact items.",
+   "was": "Obnovi sobo v košu sob in pred izvedbo dejanja prikaži, kaj bo obnovljeno. Če ti podatki niso navedeni, me vprašaj, katere elemente naj natančno obnoviš in kam, če je to smiselno.",
+   "s": "Obnovi sobo iz koša sob in pred izvedbo dejanja prikaži, kaj bo obnovljeno. Če ti podatki niso navedeni, me vprašaj, katere elemente točno naj obnoviš in kam, če je to smiselno."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake and tells the user that only one code, the last one, is valid, while the whole latest set is valid.",
+   "was": "Vsako kodo lahko uporabite le enkrat. Nove kode lahko dobite kadar koli. Veljavna je le nazadnje ustvarjena koda.",
+   "s": "Vsako kodo lahko uporabite le enkrat. Nove kode lahko dobite kadar koli. Veljavne so le nazadnje ustvarjene kode."
+  },
+  {
+   "id": "BackupCodesDialog:PrintButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Print is 'Natisni' elsewhere; the imperfective 'Tiskaj' is not used on buttons.",
+   "was": "Tiskaj",
+   "s": "Natisni"
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button requests new codes (feminine plural), so 'novo' does not agree.",
+   "was": "Zahtevaj novo",
+   "s": "Zahtevaj nove"
+  },
+  {
+   "id": "ChangeEmailDialog:EmailActivationDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The interface term is 'e-poštni naslov', not 'e-mail naslov'.",
+   "was": "Navodila za aktivacijo bodo poslana na vneseni e-mail naslov.",
+   "s": "Navodila za aktivacijo bodo poslana na navedeni e-poštni naslov."
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneEraseDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The interface term is 'e-poštni naslov', not 'e-mail naslov'.",
+   "was": "Navodila, kako spremeniti številko mobilnega telefona uporabnika, bodo poslana na e-mail naslov uporabnika.",
+   "s": "Navodila, kako spremeniti številko mobilnega telefona uporabnika, bodo poslana na e-poštni naslov uporabnika."
+  },
+  {
+   "id": "ChangePortalOwner:AppointAdmin",
+   "type": "grammar",
+   "sev": "major",
+   "d": "List item after 'Lastnik delovnega prostora lahko:' needs a finite verb, not a noun.",
+   "was": "Imenovanje skrbnikov",
+   "s": "imenuje skrbnike"
+  },
+  {
+   "id": "ChangePortalOwner:BackupPortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "List item after 'Lastnik delovnega prostora lahko:' needs a third-person verb, not an imperative.",
+   "was": "Varnostno kopirajte podatke delovnega prostora",
+   "s": "varnostno kopira podatke"
+  },
+  {
+   "id": "ChangePortalOwner:ChangeOwner",
+   "type": "grammar",
+   "sev": "major",
+   "d": "List item after 'Lastnik delovnega prostora lahko:' needs a third-person verb, not an imperative.",
+   "was": "Spremeni lastnika",
+   "s": "spremeni lastnika"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "grammar",
+   "sev": "major",
+   "d": "List item after 'Lastnik delovnega prostora lahko:' needs a third-person verb, not an order to the reader.",
+   "was": "Naredite enako kot skrbniki",
+   "s": "počne enako kot skrbniki"
+  },
+  {
+   "id": "ChangePortalOwner:ManagePortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "List item after 'Lastnik delovnega prostora lahko:' needs a third-person verb, not an imperative.",
+   "was": "Upravljajte konfiguracijo delovnega prostora",
+   "s": "upravlja konfiguracijo delovnega prostora"
+  },
+  {
+   "id": "ChangePortalOwner:ManageUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "List item after 'Lastnik delovnega prostora lahko:' needs a third-person verb, not an imperative.",
+   "was": "Upravljajte uporabniške račune",
+   "s": "upravlja uporabniške račune"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "grammar",
+   "sev": "major",
+   "d": "List item after 'Lastnik delovnega prostora lahko:' needs a third-person verb, and access rights are 'pravice dostopa'.",
+   "was": "Nastavi pravice za dostop",
+   "s": "nastavi pravice dostopa"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Razdelek za {{documentsSection}}' puts the section name after a preposition in the wrong case; the name must directly follow 'razdelek'.",
+   "was": "Gost <strong>{{userName}}</strong> bo premaknjen v razdelek {{membersSection}} in dodeljen mu bo tip uporabnika. Uporabniki imajo svoj razdelek za {{documentsSection}}, lahko ustvarjajo in urejajo datoteke, ne morejo pa ustvarjati sob.",
+   "s": "Gost <strong>{{userName}}</strong> bo premaknjen v razdelek {{membersSection}} in dodeljen mu bo tip Uporabnik. Uporabniki imajo svoj razdelek {{documentsSection}}, lahko ustvarjajo in urejajo datoteke, ne morejo pa ustvarjati sob."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Razdelek za {{documentsSection}}' puts the section name after a preposition in the wrong case; the name must directly follow 'razdelek'.",
+   "was": "Izbrani gostje bodo premaknjeni v razdelek {{membersSection}} in dodeljen jim bo tip uporabnika. Uporabniki imajo svoj razdelek za {{documentsSection}}, lahko ustvarjajo in urejajo datoteke, ne morejo pa ustvarjati sob.",
+   "s": "Izbrani gostje bodo premaknjeni v razdelek {{membersSection}} in dodeljen jim bo tip Uporabnik. Uporabniki imajo svoj razdelek {{documentsSection}}, lahko ustvarjajo in urejajo datoteke, ne morejo pa ustvarjati sob."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case: position 'below their level' takes the instrumental 'pod svojo ravnjo'.",
+   "was": "Gost <strong>{{userName}}</strong> bo premaknjen v razdelek {{membersSection}} in dodeljen mu bo tip <strong>'{{ secondType }}'</strong>. Superskrbniki lahko dostopajo do nastavitev, upravljajo in arhivirajo sobe, vabijo nove uporabnike in dodeljujejo vloge pod svojo raven. Superskrbniki imajo dostop do razdelka {{documentsSection}}.",
+   "s": "Gost <strong>{{userName}}</strong> bo premaknjen v razdelek {{membersSection}} in dodeljen mu bo tip <strong>'{{ secondType }}'</strong>. Superskrbniki lahko dostopajo do nastavitev, upravljajo in arhivirajo sobe, vabijo nove uporabnike in dodeljujejo vloge pod svojo ravnjo. Superskrbniki imajo dostop do razdelka {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case: position 'below their level' takes the instrumental 'pod svojo ravnjo'.",
+   "was": "Izbrani gostje bodo premaknjeni v razdelek {{membersSection}} in dodeljen jim bo tip <strong>'{{ secondType }}'</strong>. Superskrbniki lahko dostopajo do nastavitev, upravljajo in arhivirajo sobe, vabijo nove uporabnike in dodeljujejo vloge pod svojo raven. Superskrbniki imajo dostop do razdelka {{documentsSection}}.",
+   "s": "Izbrani gostje bodo premaknjeni v razdelek {{membersSection}} in dodeljen jim bo tip <strong>'{{ secondType }}'</strong>. Superskrbniki lahko dostopajo do nastavitev, upravljajo in arhivirajo sobe, vabijo nove uporabnike in dodeljujejo vloge pod svojo ravnjo. Superskrbniki imajo dostop do razdelka {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same dialog calls the contact 'kontakt' in its title and in the neighbouring text, here 'stik'.",
+   "was": "Vse datoteke in mape v razdelku {{sectionName}} tega stika bodo <1>trajno izbrisane v 30 dneh</1>.",
+   "s": "Vse datoteke in mape v razdelku {{sectionName}} tega kontakta bodo <1>trajno izbrisane v 30 dneh</1>."
+  },
+  {
+   "id": "ChangeUserTypeDialog:SuccessChangeUserType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "User type is 'tip uporabnika' in all other strings, not 'vrsta'.",
+   "was": "Vrsta uporabnika je bila uspešno spremenjena",
+   "s": "Tip uporabnika je bil uspešno spremenjen"
+  },
+  {
+   "id": "Common:AIAgent",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'AI agent', as in 'AI agenti'.",
+   "was": "Agent AI",
+   "s": "AI agent"
+  },
+  {
+   "id": "Common:AIFeaturesActivateDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The chain 'za ustvarjanje agentov ..., jih delite' starts a clause with a clitic and mixes a noun phrase with imperatives.",
+   "was": "<1>AI agenti in orodja niso aktivni.</1> Aktivirajte jih za ustvarjanje agentov z lastno zbirko znanja, jih delite s svojo ekipo in jim omogočite izvajanje nalog v vaših aplikacijah.",
+   "s": "<1>AI agenti in orodja niso aktivni.</1> Aktivirajte jih, da boste lahko ustvarjali agente z lastno zbirko znanja, jih delili s svojo ekipo in jim prepustili izvajanje nalog v vaših aplikacijah."
+  },
+  {
+   "id": "Common:AIModelOutputPrice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Izstopni' means exit, not data output, and tokens are 'žetoni' in the other AI settings texts.",
+   "was": "{{outputPrice}}/M izstopnih tokenov",
+   "s": "{{outputPrice}}/M izhodnih žetonov"
+  },
+  {
+   "id": "Common:AIModelPrice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Vstopni/izstopni' mean entry and exit, not data input and output, and tokens are 'žetoni' in the other AI settings texts.",
+   "was": "{{inputPrice}}/M vstopnih tokenov | {{outputPrice}}/M izstopnih tokenov",
+   "s": "{{inputPrice}}/M vhodnih žetonov | {{outputPrice}}/M izhodnih žetonov"
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The workspace is 'delovni prostor' in the interface, not 'portal'.",
+   "was": "V denarnici portala ni dovolj sredstev. Obrnite se na svojega plačnika, da jo napolni",
+   "s": "V denarnici delovnega prostora ni dovolj sredstev. Obrnite se na svojega plačnika, da jo napolni"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Copies the old name 'project' for what the interface calls an agent.",
+   "was": "Uredi projekt",
+   "s": "Uredi agenta"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Sends the user to 'project settings', which do not exist; the interface calls it an agent.",
+   "was": "Model tega projekta ni več na voljo. Za nadaljevanje klepeta v nastavitvah projekta izberite drug model.",
+   "s": "Model tega agenta ni več na voljo. Za nadaljevanje klepeta v nastavitvah agenta izberite drug model."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Names a 'project manager' role that does not exist; the role is 'upravljalec agenta'.",
+   "was": "Model tega projekta ni več na voljo. Prosite upravljalca projekta, naj izbere drug model.",
+   "s": "Model tega agenta ni več na voljo. Prosite upravljalca agenta, naj izbere drug model."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Copies the old name 'AI project' for what the interface calls an agent.",
+   "was": "Ta projekt AI ni več na voljo",
+   "s": "Ta agent ni več na voljo"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the old names for the agent, skill sets and knowledge bases.",
+   "was": "Projekt, ki za klepete svojih članov povezuje model, sobe z navodili in sobe znanja.",
+   "s": "Agent, ki za klepete svojih članov združuje model, nabore veščin in zbirke znanja."
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Chat is 'klepet' and presentation 'predstavitev' in the interface, not 'klepetalnik' (chatbot) and 'prezentacija'.",
+   "was": "Vsestranski klepetalnik, ki ga poganja izbrani jezikovni model. Uporabite ga za reševanje vsakodnevnih nalog in sodelovanje pri besedilnih dokumentih, preglednicah in prezentacijah. Vse datoteke, dodane v sobo, se samodejno uporabijo kot kontekst med vašimi pogovori s klepetalnikom.",
+   "s": "Vsestranski klepet, ki ga poganja izbrani besedilni model. Uporabite ga za reševanje vsakodnevnih nalog in sodelovanje pri besedilnih dokumentih, preglednicah in predstavitvah. Vse datoteke, dodane v sobo, se samodejno uporabijo kot kontekst med vašimi pogovori v klepetu."
+  },
+  {
+   "id": "Common:AIServiceToppedUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enabled is 'omogočena' in the sibling messages, not 'vključena', and the auxiliary verb is missing.",
+   "was": "AI storitev {{organizationName}} uspešno vključena.",
+   "s": "Storitev {{organizationName}} AI je bila uspešno omogočena."
+  },
+  {
+   "id": "Common:About",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'O nas' means 'About us'; the page is about the program.",
+   "was": "O nas",
+   "s": "O programu"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The toast reads as the noun phrase 'changed access rights' instead of reporting that they were changed.",
+   "was": "Spremenjene pravice dostopa",
+   "s": "Pravice dostopa so spremenjene"
+  },
+  {
+   "id": "Common:ActionCannotBeUndone",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The negated verb needs the genitive 'tega dejanja', and 'Prosimo, opozorilo' is not a Slovenian phrase.",
+   "was": "<1>Prosimo, opozorilo:</1> to dejanje ni mogoče razveljaviti.",
+   "s": "<1>Upoštevajte:</1> tega dejanja ni mogoče razveljaviti."
+  },
+  {
+   "id": "Common:ActionRequired",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Aktivnost' means activity; the user has to take action.",
+   "was": "Potrebna je aktivnost",
+   "s": "Potrebno je ukrepanje"
+  },
+  {
+   "id": "Common:Actions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Action is 'dejanje' everywhere else, not 'akcija' (also a sale).",
+   "was": "Akcije",
+   "s": "Dejanja"
+  },
+  {
+   "id": "Common:ActivatePurchaseBuyLicense",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order 'kliknite spodnji na gumb'.",
+   "was": "Za nakup licence kliknite spodnji na gumb.",
+   "s": "Za nakup licence kliknite spodnji gumb."
+  },
+  {
+   "id": "Common:ActivatePurchaseRenewLicense",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Nadaljno' is misspelled (nadaljnji).",
+   "was": "Če želite nadaljno podporo in prejemanje posodobitev, kupite obnovitev.",
+   "s": "Če želite še naprej prejemati podporo in posodobitve, kupite podaljšanje."
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Skrbnik' is the administrator role in the interface; the dedicated manager is the vendor's contact person. 'Personal' terms are lost too.",
+   "was": "Za vaše pogoje podaljšanja se obrnite na svojega skrbnika ali nam pišite na <1>{{email}}</1>",
+   "s": "Za svoje osebne pogoje podaljšanja se obrnite na svojega osebnega svetovalca ali nam pišite na <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Nadaljut?' and 'modelje' are broken words.",
+   "was": "Dodajanje kreditov bo samodejno omogočilo {{organizationName}} AI in modelje naredilo dostopne vsem uporabnikom. Nadaljut?",
+   "s": "Dodajanje kreditov bo samodejno omogočilo {{organizationName}} AI in vsem uporabnikom dalo na voljo modele. Želite nadaljevati?"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Izberi, če želiš' uses the wrong conjunction for 'whether' and informal address, while the neighbouring text uses the formal one.",
+   "was": "Izberi, če želiš prikazati povezave do dodatnih virov v meniju delovnega prostora.",
+   "s": "Izberite, ali želite v meniju delovnega prostora prikazati povezave do dodatnih virov."
+  },
+  {
+   "id": "Common:AgentInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Two nouns put side by side as in English; Slovenian needs a prepositional phrase.",
+   "was": "Agent informacije",
+   "s": "Informacije o agentu"
+  },
+  {
+   "id": "Common:AiContentEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Addresses the user informally, while the interface uses the formal form.",
+   "was": "Tukaj bodo prikazane datoteke, ki jih ustvari agent, in datoteke, ki jih pripneš v tem klepetu.",
+   "s": "Tukaj bodo prikazane datoteke, ki jih ustvari agent, in datoteke, ki jih pripnete v tem klepetu."
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'AI klepet' now; 'Sobe AI' is its old name.",
+   "was": "AI je izklopljen. Sobe AI ne bodo na voljo, dokler ga superskrbnik znova ne vklopi.",
+   "s": "AI je izklopljen. AI klepet ne bo na voljo, dokler ga superskrbnik znova ne vklopi."
+  },
+  {
+   "id": "Common:AiTemplateInstructionsNotSaved",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Masculine 'je bil nameščen' does not agree when the installed item is a knowledge base or has a feminine name; the sibling string avoids this.",
+   "was": "{{name}} je bil nameščen brez navodil predloge, ker jih ni bilo mogoče shraniti.",
+   "s": "Nameščeno brez navodil predloge, ker jih ni bilo mogoče shraniti: {{name}}."
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The setting value 'true' is translated as the noun 'truth'; the sibling tip keeps true.",
+   "was": "Če je vrednost resnica, bodo zahteve vedno uporabljale naslavljanje v slogu poti.",
+   "s": "Če je vrednost true, bodo zahteve vedno uporabljale naslavljanje v slogu poti."
+  },
+  {
+   "id": "Common:AmazonRegionTip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The bucket is 'košarica Amazon S3' in the neighbouring tip, and 'Amazon košara' copies the English word order.",
+   "was": "Vnesite regijo AWS, kjer se nahaja vaša Amazon košara.",
+   "s": "Vnesite regijo AWS, v kateri je vaša košarica Amazon."
+  },
+  {
+   "id": "Common:AmazonSSETip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "An S3 object is 'objekt'; 'predmet' is a physical thing.",
+   "was": "Algoritem za šifriranje na strani strežnika, uporabljen pri shranjevanju tega predmeta v S3.",
+   "s": "Algoritem za šifriranje na strani strežnika, uporabljen pri shranjevanju tega objekta v S3."
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun 'jo' is missing after 'spremenite'.",
+   "was": "To je neobvezna lastnost; spremenite le, če želite poskusiti z drugo končno točko storitve.",
+   "s": "To je neobvezna lastnost; spremenite jo le, če želite poskusiti z drugo končno točko storitve."
+  },
+  {
+   "id": "Common:AnalyzeModeSuggestionsHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Addresses the user informally, while the interface uses the formal form; it also states that no files are attached instead of that they cannot be.",
+   "was": "Vprašaj o odgovorih v datoteki {{fileName}}. V tem klepetu ni pripetih drugih datotek.",
+   "s": "Vprašajte o odgovorih v datoteki {{fileName}}. V ta klepet ni mogoče pripeti drugih datotek."
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'In 5 več' is a word-for-word calque; Slovenian says 'in še 5', as the upload panel does.",
+   "was": "in <1>{{count}} več</1>",
+   "s": "in <1>še {{count}}</1>"
+  },
+  {
+   "id": "Common:Anonymous",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Shown in place of a user name, but the adverb 'anonimno' means 'anonymously'.",
+   "was": "Anonimno",
+   "s": "Anonimni uporabnik"
+  },
+  {
+   "id": "Common:ArbiterIntroDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovenian nominative is 'arbiter' (genitive 'arbitra'); 'arbitr' is not a word.",
+   "was": "Več AI strokovnjakov vzporedno odgovori na vaše vprašanje; arbitr sintetizira njihove odgovore v en tehtani odgovor.",
+   "s": "Več AI strokovnjakov vzporedno odgovori na vaše vprašanje; arbiter združi njihove odgovore v en tehtani odgovor."
+  },
+  {
+   "id": "Common:ArbiterLabel",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovenian nominative is 'arbiter'; 'arbitr' is not a word.",
+   "was": "ARBITR:",
+   "s": "ARBITER:"
+  },
+  {
+   "id": "Common:ArbiterNonAdminDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovenian nominative is 'arbiter'; 'arbitr' is not a word.",
+   "was": "AI Arbitr je na voljo samo za skrbnike. Prosite superskrbnika, da ga nastavi.",
+   "s": "AI arbiter je na voljo samo skrbnikom. Prosite superskrbnika, da ga nastavi."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Domena' is an internet domain in this interface; here the field of expertise follows.",
+   "was": "Ustvaril bom {{count}} strokovnega agenta in 1 arbitra za domeno",
+   "s": "Ustvaril bom {{count}} strokovnega agenta in 1 arbitra za področje"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Domena' is an internet domain in this interface; here the field of expertise follows. The genitive plural is also wrong for 2 to 4 agents, for which this string is used too.",
+   "was": "Ustvaril bom {{count}} strokovnih agentov in 1 arbitra za domeno",
+   "s": "Ustvaril bom strokovne agente ({{count}}) in 1 arbitra za področje"
+  },
+  {
+   "id": "Common:ArbiterReadyTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovenian nominative is 'arbiter'; 'arbitr' is not a word.",
+   "was": "AI Arbitr je pripravljen",
+   "s": "AI arbiter je pripravljen"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Te dejanje' is ungrammatical; the negated verb needs the genitive 'tega dejanja'.",
+   "was": "To bo izbrisalo vašega {{count}} strokovnega agenta in arbitra, nato pa začelo nov pogovor o nastavitvi. Sam čarovnik za nastavitev bo ohranjen. Te dejanje ni mogoče razveljaviti.",
+   "s": "S tem boste izbrisali svojega {{count}} strokovnega agenta in arbitra, nato pa se bo začel nov pogovor o nastavitvi. Sam čarovnik za nastavitev bo ohranjen. Tega dejanja ni mogoče razveljaviti."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'To dejanje ni mogoče' needs the genitive 'tega dejanja', and 'vaše 5 strokovne agente' does not agree for 5 or more.",
+   "was": "To bo izbrisalo vaše {{count}} strokovne agente in arbitra, nato pa začelo nov pogovor o nastavitvi. Sam čarovnik za nastavitev bo ohranjen. To dejanje ni mogoče razveljaviti.",
+   "s": "S tem boste izbrisali svoje strokovne agente ({{count}}) in arbitra, nato pa se bo začel nov pogovor o nastavitvi. Sam čarovnik za nastavitev bo ohranjen. Tega dejanja ni mogoče razveljaviti."
+  },
+  {
+   "id": "Common:ArbiterRunning",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Zaganjanje' means starting up; the status says that the arbiter is already running.",
+   "was": "Zaganjanje...",
+   "s": "Izvajanje..."
+  },
+  {
+   "id": "Common:ArbiterSectionTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovenian nominative is 'arbiter'; 'arbitr' is not a word.",
+   "was": "Arbitr",
+   "s": "Arbiter"
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The action label is left in English.",
+   "was": "Ask AI",
+   "s": "Vprašaj AI"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Vprašajte vprašanje' is a calque; a question is 'zastavite'. The final period is not in the source.",
+   "was": "Vprašajte poljubno vprašanje ali opišite, kaj potrebujete.",
+   "s": "Zastavite poljubno vprašanje ali opišite, kaj potrebujete"
+  },
+  {
+   "id": "Common:AssignToRecipient",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Nameniti' means to intend for or devote to, and an infinitive is not used for titles of actions; the sibling strings use 'dodeliti'.",
+   "was": "Nameniti prejemniku",
+   "s": "Dodeli prejemniku"
+  },
+  {
+   "id": "Common:AttachFilesAnalyzingBusy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Addresses the user informally, while the interface uses the formal form.",
+   "was": "Počakaj, da se trenutni odgovor zaključi, preden analiziraš drug obrazec.",
+   "s": "Počakajte, da se trenutni odgovor zaključi, preden analizirate drug obrazec."
+  },
+  {
+   "id": "Common:AttachFilesAnalyzingForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Addresses the user informally, while the interface uses the formal form.",
+   "was": "Analiza odgovorov je vklopljena: ta klepet deluje samo z datoteko {{fileName}}. Za pripenjanje drugih datotek začni nov klepet.",
+   "s": "Analiza odgovorov je vklopljena: ta klepet deluje samo z datoteko {{fileName}}. Za pripenjanje drugih datotek začnite nov klepet."
+  },
+  {
+   "id": "Common:AttachFilesAnalyzingFormUnnamed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Addresses the user informally, while the interface uses the formal form.",
+   "was": "Analiza odgovorov je vklopljena: ta klepet deluje samo z enim obrazcem. Za pripenjanje drugih datotek začni nov klepet.",
+   "s": "Analiza odgovorov je vklopljena: ta klepet deluje samo z enim obrazcem. Za pripenjanje drugih datotek začnite nov klepet."
+  },
+  {
+   "id": "Common:AttachFilesLimitOne",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Addresses the user informally, while the sibling message about the file limit uses the formal form.",
+   "was": "Ta klepet deluje z eno datoteko naenkrat. Odstrani pripeto datoteko, da dodaš drugo.",
+   "s": "Ta klepet deluje z eno datoteko naenkrat. Odstranite pripeto datoteko, da dodate drugo."
+  },
+  {
+   "id": "Common:Attention",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pozornost' is the mental faculty; the warning heading is 'Pozor'.",
+   "was": "Pozornost",
+   "s": "Pozor"
+  },
+  {
+   "id": "Common:AutoTopUpBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is 'samodejna polnitev' elsewhere, and the tenses do not match.",
+   "was": "<1>Samodejno dopolnjevanje.</1> Ko krediti padejo pod {{min}}, se bo vaša denarnica samodejno napolnila do {{max}}.",
+   "s": "<1>Samodejna polnitev.</1> Ko krediti padejo pod {{min}}, se vaša denarnica samodejno napolni do {{max}}."
+  },
+  {
+   "id": "Common:AvailableBackups",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Masculine 'dostopni varnostni' does not agree with the feminine 'kopije'.",
+   "was": "Dostopni varnostni kopije",
+   "s": "Razpoložljive varnostne kopije"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Neuter singular 'Dostopno' does not agree with the plural 'MCP strežniki' in the variable.",
+   "was": "Dostopno {{mcpServers}}",
+   "s": "Razpoložljivi {{mcpServers}}"
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Item is 'element' in the interface, and one deletes 's seznama', not 'iz seznama'.",
+   "was": "Če izbrišete kateri koli predmet iz seznama, bodo izbrisane tudi ustrezne datoteke. Tega dejanja ni mogoče razveljaviti. Če želite izbrisati vse datoteke, uporabite povezavo:",
+   "s": "Če s seznama izbrišete kateri koli element, bodo izbrisane tudi ustrezne datoteke. Tega dejanja ni mogoče razveljaviti. Če želite izbrisati vse datoteke, uporabite povezavo:"
+  }
+ ]
+}

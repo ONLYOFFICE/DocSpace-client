@@ -1,0 +1,856 @@
+{
+ "lang": "sr-Latn-RS",
+ "unit": "u03",
+ "at": "2026-12-24T14:25:07.760Z",
+ "hashes": "250bb6b9faa64852eab0877a238452b23c9c900023008cb55afb6e10153c00d16601ce572bd9911079d9c8c259be05c6f9c2a553d8971239e0166e5bf2a25514913c41158940e88e073ba5487e60b919580f9f0b98fa4ea206a25570844fbd556a885ee3df62bc8b6d6788b1826bbf7ecb42d71b80f204cd1875cf1405e3e95fc79d2fcf0bce36dfb6dc73cee04fbc1e9b0be1a2efdf4a3803fd0c4231adf736da89ba009694a9f03ecea3b449b7a49252b7fc460f46e04fa30752e617aa62cbfa378060e7b6a3564176fb5ababe7e0facfa8fa07c77f56e1e657a83bdf5d8d197f3983bbcc48edb0bbce791122d78301a4ef0ea02feb764ff56b7f0c0cc63107354a6d93c99c7ac4bb6961ac1c9573e5ab8c5a855117f2737d33a4cf8a9839014867ab189d4f2e78466ff1edc528a2cd46d56ef4d77f35f7b8d7d2f7456299f5132c389634c8630433ffc53b5f416063ef2aa6ba09fb82143d3e2bf2e58ec5ed99a469f5ba0ed7025abe56b582798716e427aea41775ec9e84e3fe172b5c64029abd73ca9ce05232edfffe5227e718401fad5cb754f397bb8a630d78270c7282229a7483a2023ddfcec0c2c7e4295430367fac05c8282af157653309c2bc8b4b4d6f38d176812f52c020da0f02a37a6b5e95a8dcc73f2ef0d2ef1eea79c1e106253c8a344e56606bee31e104f055ed5287b7b50551ebdcd1d32cb89d596a0505045296110ba3ef8b7246f33f04fffe21fa7019730bf78fd730769bfb5fcd35d7c954bafd589e5d84caa6747c96e54a13f4c398d564e685aeaf3c2c77ee6737d4959dff9f1a9eb0491233a989bab33e709832140b0d6369aa08730676d5525dbbb960cb5df442a604c8bc1a57de458eaadb7893006422490509fc28fc50155bad6fdfb9cb89e4df9192147cedf3a98b9437e76ab31d4d06b8dad4c600440c5b5fd033a1b8acfa950ba6cda433dc7380f48e64a67742d434954961979cb5631d1f43120e8886bb882c5c734c62ecb60af22aeeb39bd96414c64e62e42cd89e56202dd74a4f108017903062db589780b15daad513ff69814a51d48725e0046c547ea2ebd51fa519b373bb3146bc00bc5630cb7ef5802f5a048d202f1194897553caaa9ec36b2e4583e3109e8ad28339cc3d65a0572c4cc7e5b88129667fd070b84133de05df6bdcb609cbc7969c0679c91d6959361899d39b6952d38d42cdc22a0d7c2691965a9cc4dbf35db7d48b0183efd3c3a2de505cd0c7c4c737b053362780fd8c435afa29d2731e561741034a2a5c6a81aad1cf6a373ca580d781f4244db44dbebbbdd45a5ca45bb01a68b60f82edc1e78faac970c782dec3c38082f29c4ac242af8ac70a163378c4f98a74691b2069fd62cf7117f67a33e7886d474eb2768427830c50bce1aa829667ba423b372628b9decf7443f4f6e4b8b18d11d45ada97875e4aa4d88563e4f47ff9a4050da20e80cafc316a51f3208d508fd93b2592810a32140d045354fa399775938fa0ff4cb54b74c63e66f85ec64d20e4fdebdaad7fbdd15374db06a3260eba213b66b185c2e3306c1d6fe8ff1f5b4dea9bf8fc5da7dcab488a13ec1c66bae515c476d6d776659458b65c9a32d3345875d94aaf23ce081f0ccd7ed6dbffcf26f112218e5de282ce139e9849c99c751bd7c5f16907063f4ff0b6f8c0f705dffad72c337ae1192dfd6ff10944043e34ead2ee5b0a85339e88f604732f25b96bd7b62493c5eadb80c57b91e67014ad2fc73794474f649701e0997db405fb6dcf03cd1e27f103628fa5eee198ac52bd9fcb16ded7f6b6e7670fa534bce384191b56b60b66b497027a3bddd0b470cd9aec7278d3cc9c22373412560b7f8aa26434301f6525bba6c6919e107f984932a93a6b3de564ab735579cb61a2348728084cf049af756664806be1bb2b54e91a1c98524fcd0b1a64a8a777bbea31c8f194589a15ed2c82963f29b2f26610f5bfa815049be2c72404dde60bd5b905e662250150070df064b6be75f8834491cb8263ae2781b0e0ae52328355747ea7126713a9746502e829b09503dc2f8c5510bd7bf0dfbc5adafda3165ecf9ede2ea3a41e8c5b45d5b9c48221471b81f1fea6292f4a85258f71120aa16be08c9ea0670e2b45debfaddaab20263aae962c7ec029472ceff99333189c107a67402934d2d718e5156a70b0d692ee915603c98ca2d3eba5589b0219f6b18e40ae3ec5d38f56df0cc31048fe43d937f59562c228b097e129c16a96098f3be68323b7b86fb1d5edae454dafd00724527b0c70e9f79cb9bcbd5fad75950717e556b595012b5f2911ad5de7b9e6547527ad8ed801e08c07e0d0f848108ee130e89ee763a9401670abd2de629de6a4fcf129ec81d3f59661eb774242190f156c8c93c72840570638eddf3f316edc4378267b47d174854eddeb659933b1495e43f1741bf4d7249e0b993c0118455572e74c074e188747e3e1176ab0a325a161b01f7f1a6b25f38c5c3f9e3f882aa493fc3df4408454c7a761e9590dbf47ff0ff1002c3d6a92cd7223a1a32e154514f5e85d9736b3d59fdf7fdbdb01dd39bec81ec3c3d5ba6525daa73f48d9f3de67d1c9042b729d073b0a844a02f1e436d5dfb250d9a83bcb10b9d834f9df0fd4bcf4d5dd5287c56600c26d9bf353eb8226491659f31216a40a9178a40ae7745271ceb9cd6604b033d0ffd671e30a0a0a8e230a605eece0e34dd8078242b61c7",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomSearchPlaceholder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After 'po' the noun email must be declined like 'imenu'.",
+   "was": "Pretraži i pozovi po imenu ili email",
+   "s": "Pretraži i pozovi po imenu ili email-u"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Samoautorizacija u agentu kao gost' is an ungrammatical calque that does not say the link lets people join as guests; link is also 'link', not 'veza'.",
+   "was": "Napravite univerzalnu vezu za samoautorizaciju u agentu kao gost.",
+   "s": "Napravite univerzalni link preko kog ljudi mogu da se pridruže agentu kao gosti."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Vezu za članove za samoovlašćenje u agentu' is a calque with a doubled 'za' that hides the meaning (members join via the link); link is also 'link', not 'veza'.",
+   "was": "Napravite univerzalnu vezu za članove za samoovlašćenje u agentu.",
+   "s": "Napravite univerzalni link preko kog članovi mogu da se pridruže agentu."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Samostalna autorizacija u prostoru kao gost' is an ungrammatical calque that does not say the link lets people join as guests.",
+   "was": "Kreirajte univerzalni link za samostalnu autorizaciju u prostoru kao gost.",
+   "s": "Kreirajte univerzalni link preko kog ljudi mogu da se pridruže prostoru kao gosti."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Samostalna autorizacija u sobi kao gost' is an ungrammatical calque that does not say the link lets people join as guests.",
+   "was": "Kreirajte univerzalni link za samostalnu autorizaciju u sobi kao gost.",
+   "s": "Kreirajte univerzalni link preko kog ljudi mogu da se pridruže sobi kao gosti."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Link za članove za samostalnu autorizaciju u sobi' is a calque with a doubled 'za' that hides the meaning (members join via the link).",
+   "was": "Kreirajte univerzalni link za članove za samostalnu autorizaciju u sobi.",
+   "s": "Kreirajte univerzalni link preko kog članovi mogu da se pridruže sobi."
+  },
+  {
+   "id": "Common:ItemsSelected",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Unnatural word order for a label followed by a colon and a number.",
+   "was": "Stavke izabrane",
+   "s": "Izabrane stavke"
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The line starts with a lowercase letter, unlike the sibling 'Prvo viđen'.",
+   "was": "poslednji put viđen: {{date}}",
+   "s": "Poslednji put viđen: {{date}}"
+  },
+  {
+   "id": "Common:KnowledgeRoomCreationNeedsVectorizationAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is 'provajder' in the rest of the interface, not 'pružalac'.",
+   "was": "Soba znanja može da se kreira kada vektorizacija bude radila: konfigurišite pružaoca ugrađivanja u AI podešavanjima.",
+   "s": "Soba znanja može da se kreira kada vektorizacija bude radila: konfigurišite provajdera ugrađivanja u AI podešavanjima."
+  },
+  {
+   "id": "Common:KnowledgeRoomCreationNeedsVectorizationUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is 'provajder' in the rest of the interface, not 'pružalac'.",
+   "was": "Soba znanja može da se kreira kada vektorizacija bude radila. Obratite se superadministratoru da konfiguriše pružaoca ugrađivanja.",
+   "s": "Soba znanja može da se kreira kada vektorizacija bude radila. Obratite se superadministratoru da konfiguriše provajdera ugrađivanja."
+  },
+  {
+   "id": "Common:KnowledgeRoomVectorizationOffAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is 'provajder' in the rest of the interface, not 'pružalac'.",
+   "was": "Vektorizacija ne radi: datoteke se ne mogu dodati u ovu sobu i ona se ne može koristiti kao baza znanja dok se u AI podešavanjima ne konfiguriše pružalac ugrađivanja.",
+   "s": "Vektorizacija ne radi: datoteke se ne mogu dodati u ovu sobu i ona se ne može koristiti kao baza znanja dok se u AI podešavanjima ne konfiguriše provajder ugrađivanja."
+  },
+  {
+   "id": "Common:KnowledgeRoomVectorizationOffUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is 'provajder' in the rest of the interface, not 'pružalac'.",
+   "was": "Vektorizacija ne radi: datoteke se ne mogu dodati u ovu sobu i ona se ne može koristiti kao baza znanja. Obratite se superadministratoru da konfiguriše pružaoca ugrađivanja.",
+   "s": "Vektorizacija ne radi: datoteke se ne mogu dodati u ovu sobu i ona se ne može koristiti kao baza znanja. Obratite se superadministratoru da konfiguriše provajdera ugrađivanja."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is 'provajder' in the rest of the interface, not 'pružalac'.",
+   "was": "Baza znanja je trenutno onemogućena. Da biste aktivirali semantičku pretragu i obradu dokumenata za vaše AI agente, molimo vas da konfigurišete pružaoca ugrađivanja u podešavanjima radnog prostora.",
+   "s": "Baza znanja je trenutno onemogućena. Da biste aktivirali semantičku pretragu i obradu dokumenata za vaše AI agente, molimo vas da konfigurišete provajdera ugrađivanja u podešavanjima radnog prostora."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is 'provajder' in the rest of the interface, not 'pružalac'.",
+   "was": "Baza znanja je trenutno onemogućena. Da biste aktivirali semantičku pretragu i obradu dokumenata za AI agente, obratite se superadministratoru da konfiguriše pružaoca ugrađivanja.",
+   "s": "Baza znanja je trenutno onemogućena. Da biste aktivirali semantičku pretragu i obradu dokumenata za AI agente, obratite se superadministratoru da konfiguriše provajdera ugrađivanja."
+  },
+  {
+   "id": "Common:LastYearWithHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Adverbial genitive 'prošle godine' in a period list whose sibling is the nominative 'Prošli mesec'.",
+   "was": "Prošle godine <1>({{year}})</1>",
+   "s": "Prošla godina <1>({{year}})</1>"
+  },
+  {
+   "id": "Common:LeaveTheAgent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Ostavite agenta' means leave the agent behind or alone; the action of exiting is 'Napusti', as in the sibling menu items.",
+   "was": "Ostavite agenta",
+   "s": "Napusti agenta"
+  },
+  {
+   "id": "Common:LibraryStatsSubtitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pokrenutim AI-om' is a calque of 'AI-powered' that reads as 'launched by AI'.",
+   "was": "Profesionalni šabloni sa prikupljanjem podataka pokrenutim AI-om",
+   "s": "Profesionalni šabloni sa prikupljanjem podataka zasnovanim na AI"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A language name in the nominative cannot follow 'na' directly ('na Srpski'); 'na jeziku' is needed as in LibraryStatsTemplates, and template is 'šablon'.",
+   "was": "Pregledajte {{count}} predložaka dostupnih na {{language}}",
+   "s": "Pregledajte {{count}} šablona dostupnih na jeziku {{language}}"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button name does not match the real button 'Koristite ovaj šablon', and the closing quotation marks are straight.",
+   "was": "Kliknite na „Koristi šablon\" da biste dodali kopiju u „Moji obrasci\". Odatle možete uređivati polja obrasca, postaviti tok popunjavanja i podeliti ga sa primaocima. Kada se popuni, rezultati se automatski prikupljaju.",
+   "s": "Kliknite na „Koristite ovaj šablon” da biste dodali kopiju u „Moji obrasci”. Odatle možete uređivati polja obrasca, postaviti tok popunjavanja i podeliti ga sa primaocima. Kada se popuni, rezultati se automatski prikupljaju."
+  },
+  {
+   "id": "Common:LicenseExpiredRestriction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Licenca' is feminine, so the participle must be 'istekla'; two forbidden actions are joined with 'ni'.",
+   "was": "Nije moguće dodati nove korisnike i kreirati nove sobe. Licenca je istekao.",
+   "s": "Nije moguće dodati nove korisnike ni kreirati nove sobe. Licenca je istekla."
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Period gracioznosti' means a period of gracefulness; the interface uses 'grejs period'.",
+   "was": "Licenca je istekla. Period gracioznosti je počeo <1>{{date}}</1>",
+   "s": "Licenca je istekla. Grejs period je počeo <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkCopiedToClipboard",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "English 'clipboard' is left in; elsewhere it is 'privremena memorija'.",
+   "was": "Link je kopiran u clipboard",
+   "s": "Link je kopiran u privremenu memoriju"
+  },
+  {
+   "id": "Common:LinkCopySuccess",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: one copies 'u memoriju', not 'na memoriju'.",
+   "was": "Link je kopiran na privremenu memoriju",
+   "s": "Link je kopiran u privremenu memoriju"
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable already contains the preposition ('za 5 dana'), so the text reads 'isteći će za za 5 dana'; file is also 'datoteka'.",
+   "was": "Fajl podeljen putem linka isteći će za <1>{{date}}</1>",
+   "s": "Datoteka podeljena putem linka isteći će <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is 'neograničeno', so the sentence reads 'validan neograničeno vremena', which is ungrammatical.",
+   "was": "Ovaj link je validan <1>{{date}}</1> vremena",
+   "s": "Ovaj link važi <1>{{date}}</1> vreme"
+  },
+  {
+   "id": "Common:LinkNoExpiration",
+   "type": "missing_tag",
+   "sev": "minor",
+   "d": "The emphasis covers only 'datum isteka' (expiration date) and leaves out the negation, so the highlighted part says the opposite.",
+   "was": "Link nema <1>datum isteka</1>",
+   "s": "Link <1>nema datum isteka</1>"
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToast",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Dostignjen' is not a word; the participle is 'dostignut'.",
+   "was": "Registracija putem linka više nije dostupna jer je dostignjen limit.",
+   "s": "Registracija putem linka više nije dostupna jer je dostignut limit."
+  },
+  {
+   "id": "Common:LinkSuccessfullyCopied",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: one copies 'u memoriju', not 'na memoriju'.",
+   "was": "Link uspešno kopiran na privremenu memoriju",
+   "s": "Link uspešno kopiran u privremenu memoriju"
+  },
+  {
+   "id": "Common:LowCreditsBalance",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Vaši krediti se troše' says the credits are being spent, not that they are running low.",
+   "was": "Vaši krediti se troše. Dodajte više kredita da biste izbegli prekide u radu AI agenata i alata.",
+   "s": "Ponestaje vam kredita. Dodajte još kredita da biste izbegli prekide u radu AI agenata i alata."
+  },
+  {
+   "id": "Common:ManageInStripe",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The name is not declined after 'u', unlike 'putem Stripe-a' elsewhere.",
+   "was": "Upravljaj u Stripe",
+   "s": "Upravljaj u Stripe-u"
+  },
+  {
+   "id": "Common:MaxLengthExceeded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After 64 the noun takes the form 'znaka', not 'znakova'.",
+   "was": "Maksimalna dužina korisničkog imena ili drugog lokalnog dela je 64 znakova.",
+   "s": "Maksimalna dužina korisničkog imena ili drugog lokalnog dela je 64 znaka."
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Naplate tarife se prebacuju' is an unnatural plural and Stripe is not declined after 'sa'.",
+   "was": "Naplate tarife se prebacuju sa Stripe na vaš novčanik.",
+   "s": "Naplata tarife prelazi sa Stripe-a na vaš novčanik."
+  },
+  {
+   "id": "Common:MigratePerMonth",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English abbreviation '/mo' is left in; the same dialog uses '/mes.' and '/god.'.",
+   "was": "{{price}} /mo",
+   "s": "{{price}} /mes."
+  },
+  {
+   "id": "Common:MigrateStep1Title",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Stripe is not declined after 'putem', unlike 'putem Stripe-a' elsewhere.",
+   "was": "Naplata putem Stripe se zaustavlja danas",
+   "s": "Naplata putem Stripe-a se zaustavlja danas"
+  },
+  {
+   "id": "Common:MultiplyOverwrite",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Prepisane ažuriranjem verzije' is an unclear calque and two sentences are joined by a comma only; the sibling option says 'novom verzijom'.",
+   "was": "Nekoliko foldera će biti spojeno u jedan, datoteke će biti prepisane ažuriranjem verzije",
+   "s": "Nekoliko foldera će biti spojeno u jedan, a datoteke će biti prepisane novom verzijom"
+  },
+  {
+   "id": "Common:NewFilesDefaultPlace",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('čuvaju u Datoteke'); it needs the carrier noun 'odeljku' as in other strings.",
+   "was": "Novi dokumenti se podrazumevano čuvaju u {{sectionName}}",
+   "s": "Novi dokumenti se podrazumevano čuvaju u odeljku {{sectionName}}"
+  },
+  {
+   "id": "Common:NewVersionAvailable",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The verb is missing and 'web-sajt' is written 'veb-sajt' in Serbian.",
+   "was": "Nova verzija web-sajta dostupna",
+   "s": "Dostupna je nova verzija veb-sajta"
+  },
+  {
+   "id": "Common:NoActiveSubscription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Nije aktivna pretplata' says that a subscription is not active, instead of that there is no active subscription.",
+   "was": "Nije aktivna pretplata",
+   "s": "Nema aktivne pretplate"
+  },
+  {
+   "id": "Common:NoBackupsUsedInMonth",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The month name is inserted in the nominative, so 'u decembar' has the wrong case; 'za' fits the inserted form.",
+   "was": "Nije korišćena nijedna rezervna kopija u {{month}}",
+   "s": "Nema korišćenih rezervnih kopija za {{month}}"
+  },
+  {
+   "id": "Common:NoItemsHereYet",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order; 'još' cannot stand at the end.",
+   "was": "Nema stavki ovde još",
+   "s": "Ovde još nema stavki"
+  },
+  {
+   "id": "Common:NotFoundGuestsDescriptionAgent",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pozovete kod agenta' reads as inviting someone to an agent's place.",
+   "was": "Novi gosti će biti dodati ovde kada ih pozovete kod agenta.",
+   "s": "Novi gosti će biti dodati ovde kada ih pozovete da se pridruže agentu."
+  },
+  {
+   "id": "Common:NotFoundUsers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The negated verb is missing: 'Nijedan korisnik pronađen' is ungrammatical.",
+   "was": "Nijedan korisnik pronađen",
+   "s": "Nema pronađenih korisnika"
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'tvoj' in an interface that addresses the user formally.",
+   "was": "Nije uključeno u tvoj trenutni plan",
+   "s": "Nije uključeno u vaš trenutni plan"
+  },
+  {
+   "id": "Common:OpenAISettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Settings are 'podešavanja' everywhere else, not 'postavke'.",
+   "was": "Otvori AI postavke",
+   "s": "Otvori AI podešavanja"
+  },
+  {
+   "id": "Common:PasswordLink",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address in a sentence, while the interface uses the formal one.",
+   "was": "Dodaj lozinku da zaštitiš svoj link.",
+   "s": "Dodajte lozinku da biste zaštitili svoj link."
+  },
+  {
+   "id": "Common:PasswordProtectedFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Molimo unesi' mixes polite and informal address; file is also 'datoteka'.",
+   "was": "Fajl <1>{{fileName}}</1> je zaštićen lozinkom. Molimo unesi lozinku",
+   "s": "Datoteka <1>{{fileName}}</1> je zaštićena lozinkom. Molimo unesite lozinku"
+  },
+  {
+   "id": "Common:PasswordProtectedFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Molimo unesi' mixes polite and informal address.",
+   "was": "Folder <1>{{folderName}}</1> je zaštićen lozinkom. Molimo unesi lozinku",
+   "s": "Folder <1>{{folderName}}</1> je zaštićen lozinkom. Molimo unesite lozinku"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Molimo unesi' mixes polite and informal address; file is also 'datoteka'.",
+   "was": "Fajl <1>{{fileName}}</1> se nalazi u folderu zaštićenom lozinkom. Molimo unesi lozinku za folder",
+   "s": "Datoteka <1>{{fileName}}</1> se nalazi u folderu zaštićenom lozinkom. Molimo unesite lozinku za folder"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Molimo unesi' mixes polite and informal address.",
+   "was": "Folder <1>{{folderName}}</1> se nalazi u folderu zaštićenom lozinkom. Molimo unesi lozinku za folder",
+   "s": "Folder <1>{{folderName}}</1> se nalazi u folderu zaštićenom lozinkom. Molimo unesite lozinku za folder"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Molimo unesi' mixes polite and informal address; file is also 'datoteka'.",
+   "was": "Fajl <1>{{fileName}}</1> se nalazi u sobi zaštićenoj lozinkom. Molimo unesi lozinku za sobu",
+   "s": "Datoteka <1>{{fileName}}</1> se nalazi u sobi zaštićenoj lozinkom. Molimo unesite lozinku za sobu"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Molimo unesi' mixes polite and informal address.",
+   "was": "Folder <1>{{folderName}}</1> se nalazi u sobi zaštićenoj lozinkom. Molimo unesi lozinku za sobu",
+   "s": "Folder <1>{{folderName}}</1> se nalazi u sobi zaštićenoj lozinkom. Molimo unesite lozinku za sobu"
+  },
+  {
+   "id": "Common:PayerHandOverHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'email' elsewhere, not 'e-pošta', and Stripe is not declined after 'u'.",
+   "was": "Da biste predali upravljanje naplatom, promenite e-poštu klijenta u Stripe na e-poštu drugog superadministratora. Novčanik, kartica i plan ostaju nepromenjeni.",
+   "s": "Da biste predali upravljanje naplatom, promenite email adresu klijenta u Stripe-u na email adresu drugog superadministratora. Novčanik, kartica i plan ostaju nepromenjeni."
+  },
+  {
+   "id": "Common:PaymentMethodDetailsStripe",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Stripe is not declined after 'kod', unlike 'putem Stripe-a' elsewhere.",
+   "was": "Podaci o plaćanju se bezbedno čuvaju kod Stripe",
+   "s": "Podaci o plaćanju se bezbedno čuvaju kod Stripe-a"
+  },
+  {
+   "id": "Common:PerBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is 'rezervna kopija' in the whole interface, not 'bekap'.",
+   "was": "{{currency}} po 1 bekapu",
+   "s": "{{currency}} za 1 rezervnu kopiju"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Nova ograničenja tarife su X prostora' speaks of new limitations instead of the limit of the new plan, and the sentence is ungrammatical.",
+   "was": "Nova ograničenja tarife su <1>{{storageValue}}</1> prostora za skladištenje, a vaš trenutno korišćeni prostor za skladištenje je <1>{{currentStorageValue}}</1>.",
+   "s": "Ograničenje novog plana je <1>{{storageValue}}</1> prostora za skladištenje, a trenutno koristite <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PortalNameEmpty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same field is 'naziv naloga' in PortalNameIncorrect; 'ime' is used for people.",
+   "was": "Ime naloga je prazno",
+   "s": "Naziv naloga je prazan"
+  },
+  {
+   "id": "Common:PortalNameLength",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same field is 'naziv naloga' in PortalNameIncorrect, and characters are 'znakova' in the other length rules.",
+   "was": "Ime naloga mora imati između {{minLength}} i {{maxLength}} karaktera",
+   "s": "Naziv naloga mora imati između {{minLength}} i {{maxLength}} znakova"
+  },
+  {
+   "id": "Common:PortalQuotaLimitWarning",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Je blizu dosezanja' is a calque nobody would write.",
+   "was": "Limit kvote radnog prostora je blizu dosezanja.",
+   "s": "Limit kvote radnog prostora će uskoro biti dostignut."
+  },
+  {
+   "id": "Common:PortalRestriction",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The purpose clause 'nije uključena u listu ... da biste pristupili' does not attach to its sentence, and sign in is 'prijaviti se', not 'ulogovati se'.",
+   "was": "Vaša IP adresa nije uključena u listu dozvoljenih IP adresa da biste pristupili ovom radnom prostoru. Ako je VPN omogućen, isključite ga i osvežite stranicu, ili koristite drugu IP adresu da se ulogujete.",
+   "s": "Vaša IP adresa nije na listi IP adresa kojima je dozvoljen pristup ovom radnom prostoru. Ako je VPN omogućen, isključite ga i osvežite stranicu ili koristite drugu IP adresu da biste se prijavili."
+  },
+  {
+   "id": "Common:PreventDownloadFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal, masculine-only address ('da bi onemogućio') in a formal interface; file is also 'datoteka'.",
+   "was": "Omogući ovo podešavanje da bi onemogućio preuzimanje ovog fajla deljenog putem linka.",
+   "s": "Omogućite ovo podešavanje da biste onemogućili preuzimanje ove datoteke deljene putem linka."
+  },
+  {
+   "id": "Common:PreventDownloadFilesAndFolders",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address in a formal interface.",
+   "was": "Omogući ovo podešavanje da onemogućiš preuzimanje datoteka i foldera iz ove sobe deljenih putem linka",
+   "s": "Omogućite ovo podešavanje da biste onemogućili preuzimanje datoteka i foldera iz ove sobe deljenih putem linka"
+  },
+  {
+   "id": "Common:PreventDownloadFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal, masculine-only address ('da bi onemogućio') in a formal interface; file is also 'datoteka'.",
+   "was": "Omogući ovo podešavanje da bi onemogućio preuzimanje fajlova i foldera iz ovog foldera deljenog putem linka.",
+   "s": "Omogućite ovo podešavanje da biste onemogućili preuzimanje datoteka i foldera iz ovog foldera deljenog putem linka."
+  },
+  {
+   "id": "Common:PrivateLinkAddressUnavailable",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address in a formal interface; room manager is 'menadžer sobe'.",
+   "was": "Adresa linka ne može da se otvori tvojim trenutnim ključem za šifrovanje. Zamoli drugog upravnika sobe da kopira link ili napravi novi.",
+   "s": "Adresa linka ne može da se otvori vašim trenutnim ključem za šifrovanje. Zamolite drugog menadžera sobe da kopira link ili napravite novi."
+  },
+  {
+   "id": "Common:PrivateLinkFileNotReady",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address in a formal interface.",
+   "was": "Ova datoteka još nije dostupna preko linka. Pokušaj ponovo kasnije.",
+   "s": "Ova datoteka još nije dostupna preko linka. Pokušajte ponovo kasnije."
+  },
+  {
+   "id": "Common:PrivateLinkIncompleteHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address, while the neighbouring hints of the same page are formal.",
+   "was": "Kopiraj celu adresu, uključujući deo posle znaka #, i otvori je ponovo.",
+   "s": "Kopirajte celu adresu, uključujući deo posle znaka #, i otvorite je ponovo."
+  },
+  {
+   "id": "Common:PrivateLinkNotReady",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address in a formal interface.",
+   "was": "Link još nije spreman: njegove datoteke se još pripremaju. Pokušaj ponovo kasnije.",
+   "s": "Link još nije spreman: njegove datoteke se još pripremaju. Pokušajte ponovo kasnije."
+  },
+  {
+   "id": "Common:PrivateLinkNotSaved",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address in a formal interface.",
+   "was": "Link nije mogao da bude napravljen. Pokušaj ponovo.",
+   "s": "Link nije mogao da bude napravljen. Pokušajte ponovo."
+  },
+  {
+   "id": "Common:PrivateLinkPasswordFixed",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal, masculine-only address ('da bi koristio') in a formal interface.",
+   "was": "Lozinka linka se postavlja pri njegovom pravljenju i ne može da se prikaže niti promeni. Da bi koristio drugu lozinku, napravi novi link.",
+   "s": "Lozinka linka se postavlja pri njegovom pravljenju i ne može da se prikaže niti promeni. Da biste koristili drugu lozinku, napravite novi link."
+  },
+  {
+   "id": "Common:PrivateLinkSignInHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address in a formal interface.",
+   "was": "Prijavi se, a zatim ponovo otvori link.",
+   "s": "Prijavite se, a zatim ponovo otvorite link."
+  },
+  {
+   "id": "Common:PrivateLinkWrongPasswordOrAddress",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address in a formal interface.",
+   "was": "Lozinka je pogrešna ili je link kopiran nepotpuno. Proveri lozinku i celu adresu, uključujući deo posle znaka #.",
+   "s": "Lozinka je pogrešna ili je link kopiran nepotpuno. Proverite lozinku i celu adresu, uključujući deo posle znaka #."
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case in 'vaš radnog prostora'; files are also 'datoteke'.",
+   "was": "Šifrovanje se u potpunosti izvršava u vašem pregledaču, pa fajlove mogu da čitaju samo osobe koje pozovete. Oslanjate se na kod koji isporučuje vaš radnog prostora — zaključajte sesiju kada je ne koristite.",
+   "s": "Šifrovanje se u potpunosti izvršava u vašem pregledaču, pa datoteke mogu da čitaju samo osobe koje pozovete. Oslanjate se na kod koji isporučuje vaš radni prostor — zaključajte sesiju kada je ne koristite."
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "End-to-end is 'od kraja do kraja' in most strings about encrypted rooms.",
+   "was": "Šifrovanje s kraja na kraj na strani klijenta",
+   "s": "Šifrovanje od kraja do kraja na strani klijenta"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "End-to-end is 'od kraja do kraja' in most strings about encrypted rooms, and files are 'datoteke'.",
+   "was": "Fajlovi u ovoj sobi su šifrovani s kraja na kraj",
+   "s": "Datoteke u ovoj sobi su šifrovane od kraja do kraja"
+  },
+  {
+   "id": "Common:PrivateRoomsSectionNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "End-to-end is 'od kraja do kraja' in most strings about encrypted rooms.",
+   "was": "Datoteke su ovde šifrovane s kraja na kraj: mogu ih čitati samo članovi sobe.",
+   "s": "Datoteke su ovde šifrovane od kraja do kraja: mogu ih čitati samo članovi sobe."
+  },
+  {
+   "id": "Common:ProviderLoginError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authorization is 'autorizacija' elsewhere, and 'greška u ovlašćenju' reads as a mistake in a power of attorney.",
+   "was": "Greška u ovlašćenju",
+   "s": "Greška pri autorizaciji"
+  },
+  {
+   "id": "Common:ProviderNotConnected",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Povezan' takes 'sa' and the instrumental, not 'na'.",
+   "was": "Provajder nije povezan na vaš nalog",
+   "s": "Provajder nije povezan sa vašim nalogom"
+  },
+  {
+   "id": "Common:PublicRoomInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reviewing as an access right is 'recenziranje' elsewhere; 'revizija' means an audit.",
+   "was": "Delite dokumente radi pregledanja, uređivanja, komentarisanja ili revizije bez registracije. Takođe možete ugraditi ovu sobu u bilo koji veb interfejs.",
+   "s": "Delite dokumente radi pregledanja, uređivanja, komentarisanja ili recenziranja bez registracije. Takođe možete ugraditi ovu sobu u bilo koji veb interfejs."
+  },
+  {
+   "id": "Common:PublicRoomLabel",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label is a type of room (feminine), like the sibling value 'Šifrovana'.",
+   "was": "Javno",
+   "s": "Javna"
+  },
+  {
+   "id": "Common:QuotaPaidUserLimitError",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The singular 'limit plaćenog korisnika' speaks of the limit of one paid user instead of the number of paid users.",
+   "was": "Limit plaćenog korisnika je dostignut.",
+   "s": "Limit plaćenih korisnika je dostignut."
+  },
+  {
+   "id": "Common:ReadyToFillOut",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The masculine plural 'Spremni' does not agree with the single form the message is about.",
+   "was": "Spremni za popunjavanje",
+   "s": "Spremno za popunjavanje"
+  },
+  {
+   "id": "Common:RecoverDescribeYourProblemPlaceholder",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal address, while other input placeholders are formal ('Unesite ...').",
+   "was": "Opiši svoj problem",
+   "s": "Opišite svoj problem"
+  },
+  {
+   "id": "Common:RecoveryPhraseHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "24 takes 'ove 24 reči', not the genitive 'ovih'; passphrase is also 'pristupna fraza', not 'lozinka'.",
+   "was": "Ako zaboravite lozinku, ovih 24 reči su jedini način da se vratite do svojih šifrovanih datoteka. Zapišite ih redom ili ih preuzmite i čuvajte na sigurnom mestu van mreže.",
+   "s": "Ako zaboravite pristupnu frazu, ove 24 reči su jedini način da se vratite do svojih šifrovanih datoteka. Zapišite ih redom ili ih preuzmite i čuvajte na sigurnom mestu van mreže."
+  },
+  {
+   "id": "Common:RecoveryPhraseRequired",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "24 takes 'sve 24 reči', not the genitive 'svih'.",
+   "was": "Unesite svih 24 reči fraze za oporavak.",
+   "s": "Unesite sve 24 reči fraze za oporavak."
+  },
+  {
+   "id": "Common:ReducedAdmins",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Smanjeni administratori' says the administrators themselves became smaller; the row shows by how many their number is reduced.",
+   "was": "Smanjeni administratori",
+   "s": "Smanjenje broja administratora"
+  },
+  {
+   "id": "Common:RegistrationEmail",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Adresa email-a' is unnatural; the interface says 'email adresa'.",
+   "was": "Vaša adresa email-a za registraciju",
+   "s": "Vaša email adresa za registraciju"
+  },
+  {
+   "id": "Common:RegularUpdates",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Ažuriranja' is neuter plural, so the adjective must be 'Redovna'.",
+   "was": "Redovni ažuriranja",
+   "s": "Redovna ažuriranja"
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural pronouns and verbs ('njihov', 'mogu') do not agree with the single user, and file is 'datoteka'.",
+   "was": "Ukloniti ovog korisnika iz šifrovane sobe? Njihov omotani ključ biće uklonjen iz svakog postojećeg fajla, tako da više ne mogu preuzimati nove kopije. Međutim, sve što su već dešifrovali na svom uređaju može im i dalje biti dostupno.",
+   "s": "Ukloniti ovog korisnika iz šifrovane sobe? Njegov omotani ključ biće uklonjen iz svake postojeće datoteke, tako da više neće moći da preuzima nove kopije. Međutim, sve što je već dešifrovao na svom uređaju može mu i dalje biti dostupno."
+  },
+  {
+   "id": "Common:RepeatInvitation",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ponovi pozivnicu' is a calque; the button sends the invitation again.",
+   "was": "Ponovi pozivnicu",
+   "s": "Ponovo pošalji pozivnicu"
+  },
+  {
+   "id": "Common:ReportSaveLocation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('sačuvan u Datoteke'); it needs the carrier noun 'odeljku'.",
+   "was": "Izveštaj će biti sačuvan u {{sectionName}}",
+   "s": "Izveštaj će biti sačuvan u odeljku {{sectionName}}"
+  },
+  {
+   "id": "Common:RequestsProcessedInMonth",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The month name is inserted in the nominative, so 'u decembar' has the wrong case; 'za' fits the inserted form.",
+   "was": "Obrađeno zahteva u {{month}}",
+   "s": "Obrađeno zahteva za {{month}}"
+  },
+  {
+   "id": "Common:ResetAndStartFilling",
+   "type": "style",
+   "sev": "minor",
+   "d": "A long noun phrase on a button, while Reset is 'Resetuj' and other buttons are imperative.",
+   "was": "Ponovno postavljanje i početak popunjavanja",
+   "s": "Resetuj i započni popunjavanje"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAcknowledge",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Nadpisani' is misspelled and not used for overwriting data; the interface says 'prepisati'.",
+   "was": "Potvrđujem da će svi trenutni podaci biti nadpisani.",
+   "s": "Potvrđujem da će svi trenutni podaci biti prepisani."
+  },
+  {
+   "id": "Common:RestoreBackupDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Rezervne kopije datoteke' means a backup of a file instead of a backup file, and the sentence uses the informal address.",
+   "was": "Povrati svoj radni prostor iz prethodno sačuvane rezervne kopije datoteke.",
+   "s": "Vratite svoj radni prostor iz prethodno sačuvane datoteke rezervne kopije."
+  },
+  {
+   "id": "Common:RestoreTo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: the target is a folder or room, so 'u' as in the sibling 'Premesti u'.",
+   "was": "Povrati na",
+   "s": "Povrati u"
+  },
+  {
+   "id": "Common:RestrictionDownloadCopyRoom",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Ne možeš' in a formal interface; files are also 'datoteke'.",
+   "was": "Ne možeš onemogućiti ograničenje na preuzimanje i kopiranje podataka jer je ovo podešavanje nametnuto na nivou sobe za sve fajlove.",
+   "s": "Ne možete onemogućiti ograničenje na preuzimanje i kopiranje podataka jer je ovo podešavanje nametnuto na nivou sobe za sve datoteke."
+  },
+  {
+   "id": "Common:Review",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pregled' means viewing or preview, so the Review access right looks like read-only access; the interface uses 'recenziranje' for it.",
+   "was": "Pregled",
+   "s": "Recenziranje"
+  },
+  {
+   "id": "Common:Reviewing",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pregledanje' is the word for viewing, so the review access level looks like read-only access.",
+   "was": "pregledanje",
+   "s": "recenziranje"
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('iz Arhiva'), and a room is 'vraćena', not 'oporavljena' (recovered from illness).",
+   "was": "Soba oporavljena iz {{sectionName}}",
+   "s": "Soba vraćena iz odeljka {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('sačuvan u Datoteke'); it needs the carrier noun 'odeljku'.",
+   "was": "Izvoz indeksa sobe je sačuvan u {{sectionName}}",
+   "s": "Izvoz indeksa sobe je sačuvan u odeljku {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry reads as a command ('Postavi') instead of saying what was done; files are also 'datoteke'.",
+   "was": "Postavi vreme trajanja od <1>{{data}}</1> za sve fajlove u sobi",
+   "s": "Vreme trajanja od <1>{{data}}</1> postavljeno je za sve datoteke u sobi"
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the room name cannot stand before 'tagovi sobe'.",
+   "was": "<bold>{{roomName}}</bold> tagovi sobe",
+   "s": "Tagovi sobe <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:RoomToArchiveMove",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('premeštena u Arhiva'); it needs the carrier noun 'odeljak'.",
+   "was": "Soba premeštena u {{sectionName}}",
+   "s": "Soba premeštena u odeljak {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The plural 'Sobe otkačene' is used for a single unpinned room.",
+   "was": "Sobe otkačene",
+   "s": "Soba otkačena"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text follows the user's name in the nominative, and '<name> dodeljena je uloga' does not connect to it.",
+   "was": "dodeljena je uloga",
+   "s": "sada ima ulogu"
+  },
+  {
+   "id": "Common:RoomWatermarkSet",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Opposite meaning: the message says the watermark was disabled when it was enabled.",
+   "was": "Vodeni žig za fajlove u sobi je onemogućen",
+   "s": "Vodeni žig za datoteke u sobi je omogućen"
+  },
+  {
+   "id": "Common:RoomsModuleDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the section name 'Datoteke', so 'u vašoj Datoteke' is ungrammatical; it needs the carrier noun 'odeljku'.",
+   "was": "Sačuvajte rezervnu kopiju u novoj sobi kreiranoj samo za nju, u postojećoj sobi ili u vašoj {{roomName}}.",
+   "s": "Sačuvajte rezervnu kopiju u novoj sobi kreiranoj samo za nju, u postojećoj sobi ili u svom odeljku {{roomName}}."
+  }
+ ]
+}

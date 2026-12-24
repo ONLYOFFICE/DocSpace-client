@@ -1,0 +1,3689 @@
+{
+ "lang": "fi",
+ "verdicts": {
+  "AiSuggestions:FilesFavoritesCompareFavoriteFilesPrompt": {
+   "sig": "7e1cdede",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesFolderRenameFolderPrompt": {
+   "sig": "07cc2ba6",
+   "v": "ok"
+  },
+  "AiSuggestions:FilesMultipleCompareSelectedFilesPrompt": {
+   "sig": "12066495",
+   "v": "ok"
+  },
+  "AiSuggestions:FormSpaceResultsCompareGroupsOrPeriodsPrompt": {
+   "sig": "c4038d8e",
+   "v": "ok"
+  },
+  "AiSuggestions:FormsFavoritesCompareFavoriteSpacesPrompt": {
+   "sig": "98eef11e",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsShowRoomsWithExternalAccessPrompt": {
+   "sig": "0222f844",
+   "v": "ok"
+  },
+  "BackupCodesDialog:BackupCodesSecondDescription": {
+   "sig": "10f66486",
+   "v": "ok"
+  },
+  "BackupCodesDialog:CodesCounter": {
+   "sig": "df403df6",
+   "v": "ok"
+  },
+  "BackupCodesDialog:RequestNewButton": {
+   "sig": "6af8f86f",
+   "v": "ok"
+  },
+  "ChangePhoneDialog:ChangePhoneInstructionSent": {
+   "sig": "41d1c5f7",
+   "v": "ok"
+  },
+  "ChangePortalOwner:AppointAdmin": {
+   "sig": "b6c32676",
+   "v": "ok"
+  },
+  "ChangePortalOwner:SetAccessRights": {
+   "sig": "f5bf9171",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:DisableGuests": {
+   "sig": "67535937",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:DisableUserDescription": {
+   "sig": "086d85ee",
+   "v": "ok"
+  },
+  "ChangeUserStatusDialog:EnableUserDescription": {
+   "sig": "c0b06603",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeContactType": {
+   "sig": "4ead18a2",
+   "v": "ok",
+   "s": "Muuta yhteystiedon tyyppiä"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeMessage": {
+   "sig": "8a6b8590",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti": {
+   "sig": "299db346",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin": {
+   "sig": "dfcc2429",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti": {
+   "sig": "02a32f98",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToManager": {
+   "sig": "8496c3ef",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti": {
+   "sig": "263d7c15",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeUserTypeMessage": {
+   "sig": "9c1f7bc8",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:DataReassignmentInfo": {
+   "sig": "5af31cb4",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion": {
+   "sig": "5aabe5d9",
+   "v": "ok",
+   "s": "Kaikki tämän yhteystiedon luomat jaetut tiedostot <1>siirretään automaattisesti sinulle 30 päivän kuluttua</1>. Jos haluat siirtää huoneet/jaetut tiedostot toiselle henkilölle, klikkaa alla olevaa linkkiä."
+  },
+  "ChangeUserTypeDialog:PersonalDataDeletion": {
+   "sig": "790cb362",
+   "v": "ok",
+   "s": "Kaikki tämän yhteystiedon tiedostot ja kansiot {{sectionName}}-osiossa <1>poistetaan lopullisesti 30 päivän kuluttua</1>."
+  },
+  "ChangeUserTypeDialog:SuccessChangeUserType": {
+   "sig": "5a0588e0",
+   "v": "ok"
+  },
+  "Common:AIAgentAccessRedirectNote": {
+   "sig": "7f22403e",
+   "v": "ok"
+  },
+  "Common:AIAgentName": {
+   "sig": "0a55311d",
+   "v": "ok"
+  },
+  "Common:AIApiKeysDescription": {
+   "sig": "8c177451",
+   "v": "ok"
+  },
+  "Common:AIApiKeysDescriptionNoPercent": {
+   "sig": "47d4d369",
+   "v": "ok"
+  },
+  "Common:AIChatBenefitKnowledgeBases": {
+   "sig": "4ae387e0",
+   "v": "ok"
+  },
+  "Common:AIDisabledInfoBlockActivateWalletDescription": {
+   "sig": "ada2aebd",
+   "v": "ok",
+   "s": "Aktivoi AI keskustellaksesi agenttiesi kanssa, käyttääksesi niiden tietämyskantaa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi. AI:n käyttö veloitetaan lompakkosi saldosta."
+  },
+  "Common:AIDisabledInfoBlockContactAdminDescription": {
+   "sig": "83801411",
+   "v": "ok",
+   "s": "Ota yhteyttä pääjärjestelmänvalvojaan aktivoidaksesi AI:n ja keskustellaksesi agenttiesi kanssa, käyttääksesi niiden tietämyskantaa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi."
+  },
+  "Common:AIFeaturesActivateDescription": {
+   "sig": "e49fae44",
+   "v": "ok"
+  },
+  "Common:AIModelPrice": {
+   "sig": "aa8ea71b",
+   "v": "ok"
+  },
+  "Common:AIProjectEdit": {
+   "sig": "9aed7898",
+   "v": "ok"
+  },
+  "Common:AIProjectKnowledgeRooms": {
+   "sig": "12c341df",
+   "v": "ok"
+  },
+  "Common:AIProjectModelUnavailableManager": {
+   "sig": "52e62174",
+   "v": "ok"
+  },
+  "Common:AIProjectModelUnavailableMember": {
+   "sig": "3d8c5374",
+   "v": "ok"
+  },
+  "Common:AIProjectNotAvailable": {
+   "sig": "f6deb7c5",
+   "v": "ok"
+  },
+  "Common:AIProjectReadOnly": {
+   "sig": "6f69ec13",
+   "v": "ok"
+  },
+  "Common:AIProjectRoomDescription": {
+   "sig": "a2f64c83",
+   "v": "ok"
+  },
+  "Common:AIRoomDescription": {
+   "sig": "f51019b1",
+   "v": "ok"
+  },
+  "Common:AccessLevel": {
+   "sig": "b9315b84",
+   "v": "ok"
+  },
+  "Common:ActivateRenewSubscriptionHeader": {
+   "sig": "eb83208f",
+   "v": "ok"
+  },
+  "Common:ActivateRenewalDescr": {
+   "sig": "5014b239",
+   "v": "ok"
+  },
+  "Common:ActivateSwithToProHeader": {
+   "sig": "1e4d2ee6",
+   "v": "ok"
+  },
+  "Common:ActivateToProBannerHeaderTrial": {
+   "sig": "056fdbb3",
+   "v": "ok"
+  },
+  "Common:ActivateUploadDescr": {
+   "sig": "fcfcbe96",
+   "v": "ok"
+  },
+  "Common:ActivatingPlan": {
+   "sig": "0af1145a",
+   "v": "ok"
+  },
+  "Common:AddCreditsToEnableAI": {
+   "sig": "25ac775e",
+   "v": "ok"
+  },
+  "Common:AddedRoomTags": {
+   "sig": "6e4cae70",
+   "v": "ok"
+  },
+  "Common:AdditionalBackup": {
+   "sig": "cc8bb75f",
+   "v": "ok"
+  },
+  "Common:AdditionalBackups": {
+   "sig": "5804c7d9",
+   "v": "ok"
+  },
+  "Common:AdditionalBackupsDisabled": {
+   "sig": "b306f52c",
+   "v": "ok"
+  },
+  "Common:AdditionalBackupsNotAvailable": {
+   "sig": "1cdc6560",
+   "v": "ok"
+  },
+  "Common:AdditionalBackupsTitle": {
+   "sig": "f67a3872",
+   "v": "ok"
+  },
+  "Common:AdditionalDiskStorage": {
+   "sig": "b4c192d4",
+   "v": "ok"
+  },
+  "Common:AdditionalResourcesDescription": {
+   "sig": "28f91ec3",
+   "v": "ok"
+  },
+  "Common:AdditionalResourcesSubtitle": {
+   "sig": "cc261960",
+   "v": "ok"
+  },
+  "Common:AdditionalStorage": {
+   "sig": "1d2bf45e",
+   "v": "ok"
+  },
+  "Common:AdditionalStorageInfo": {
+   "sig": "3395a5d2",
+   "v": "ok"
+  },
+  "Common:AddonLimitLifetime": {
+   "sig": "af20e139",
+   "v": "ok"
+  },
+  "Common:AddonPerUserLimitLifetime": {
+   "sig": "f7883584",
+   "v": "ok"
+  },
+  "Common:AgentManager": {
+   "sig": "fc7ad13d",
+   "v": "ok"
+  },
+  "Common:AgentRenamed": {
+   "sig": "59326d1a",
+   "v": "ok"
+  },
+  "Common:AiChatAIOffDescription": {
+   "sig": "2943797c",
+   "v": "ok"
+  },
+  "Common:AiChatAIOffStandaloneAdminDescription": {
+   "sig": "128f4e2f",
+   "v": "ok"
+  },
+  "Common:AiChatAIOffUserDescription": {
+   "sig": "39271abf",
+   "v": "ok"
+  },
+  "Common:AllTypesAvailableForEditing": {
+   "sig": "4bd86006",
+   "v": "ok"
+  },
+  "Common:AmazonBucketTip": {
+   "sig": "9bdd2810",
+   "v": "ok"
+  },
+  "Common:AmazonCSE": {
+   "sig": "87f72772",
+   "v": "ok"
+  },
+  "Common:AmazonForcePathStyleTip": {
+   "sig": "2d172f6f",
+   "v": "ok"
+  },
+  "Common:AmazonServiceTip": {
+   "sig": "e934b047",
+   "v": "ok"
+  },
+  "Common:AmoutWithStorageUnit": {
+   "sig": "38883606",
+   "v": "ok"
+  },
+  "Common:ArbiterNonAdminDescription": {
+   "sig": "6671bce7",
+   "v": "ok"
+  },
+  "Common:ArbiterPreviewIntro_one": {
+   "sig": "4ff35d7c",
+   "v": "ok"
+  },
+  "Common:ArbiterPreviewIntro_other": {
+   "sig": "fe214e48",
+   "v": "ok"
+  },
+  "Common:ArbiterResetMessage_other": {
+   "sig": "d85fdaa5",
+   "v": "ok"
+  },
+  "Common:ArchiveEmptyScreen": {
+   "sig": "95d18302",
+   "v": "ok"
+  },
+  "Common:AskAnyQuestion": {
+   "sig": "6e87e24f",
+   "v": "ok"
+  },
+  "Common:Authentication": {
+   "sig": "da37d0d6",
+   "v": "ok"
+  },
+  "Common:AvailableCredits": {
+   "sig": "eac3861e",
+   "v": "ok"
+  },
+  "Common:AvailableLimit": {
+   "sig": "0bd1f47d",
+   "v": "ok"
+  },
+  "Common:AvailableMCPServers": {
+   "sig": "ece003cc",
+   "v": "ok"
+  },
+  "Common:BackupCreatedSuccess": {
+   "sig": "ef7a5a73",
+   "v": "ok"
+  },
+  "Common:BackupNotAllowedInFormRoom": {
+   "sig": "e6bfa831",
+   "v": "ok"
+  },
+  "Common:BackupsAvailable": {
+   "sig": "c8f85396",
+   "v": "ok"
+  },
+  "Common:BackupsNotAvailable": {
+   "sig": "3f2b90d9",
+   "v": "ok"
+  },
+  "Common:BadgeAlertDescription": {
+   "sig": "4acda3d6",
+   "v": "ok"
+  },
+  "Common:BadgeInProgressTitle": {
+   "sig": "8b502a00",
+   "v": "ok"
+  },
+  "Common:BadgeYourTurnTitle": {
+   "sig": "1b145977",
+   "v": "ok"
+  },
+  "Common:BarMaintenanceDescription": {
+   "sig": "530c0367",
+   "v": "ok"
+  },
+  "Common:BetaBadgeTitle": {
+   "sig": "ec211c70",
+   "v": "ok"
+  },
+  "Common:BillingAICardDesc": {
+   "sig": "70daf395",
+   "v": "ok"
+  },
+  "Common:BrandNameForbidden": {
+   "sig": "48cdce1a",
+   "v": "ok"
+  },
+  "Common:BrandNameLength": {
+   "sig": "26f3c0ad",
+   "v": "ok"
+  },
+  "Common:BrandNameSubtitleMobile": {
+   "sig": "bd8b905f",
+   "v": "ok"
+  },
+  "Common:BrandingSectionDescription": {
+   "sig": "76cd6f50",
+   "v": "ok"
+  },
+  "Common:BringCreditBackUpTo": {
+   "sig": "71ae5d9c",
+   "v": "ok"
+  },
+  "Common:BuildWithProductDescription": {
+   "sig": "29f5f650",
+   "v": "ok"
+  },
+  "Common:BuiltInAIServiceDisabled": {
+   "sig": "a71eb68f",
+   "v": "ok"
+  },
+  "Common:BusinessExpired": {
+   "sig": "8b13e974",
+   "v": "ok"
+  },
+  "Common:BusinessRenewalPricingInfo": {
+   "sig": "7bdcdde9",
+   "v": "ok"
+  },
+  "Common:BusinessRequestDescription": {
+   "sig": "5eccb3fe",
+   "v": "ok"
+  },
+  "Common:BusinessSuggestion": {
+   "sig": "e2726e07",
+   "v": "ok"
+  },
+  "Common:BusinessTitle": {
+   "sig": "c3eb6816",
+   "v": "ok"
+  },
+  "Common:BusinessUpdated": {
+   "sig": "db91de83",
+   "v": "ok"
+  },
+  "Common:BuyStorage": {
+   "sig": "8097c49c",
+   "v": "ok"
+  },
+  "Common:CancellationScheduled": {
+   "sig": "006f6bf6",
+   "v": "ok"
+  },
+  "Common:CannotChangePlan": {
+   "sig": "6976d692",
+   "v": "ok"
+  },
+  "Common:ChangePricingPlan": {
+   "sig": "5c3511d2",
+   "v": "ok"
+  },
+  "Common:ChangeShedule": {
+   "sig": "57aed919",
+   "v": "ok"
+  },
+  "Common:ChangeTheRoomOwner": {
+   "sig": "f05d692a",
+   "v": "ok"
+  },
+  "Common:ChangeUserPermissions": {
+   "sig": "0ea51461",
+   "v": "ok"
+  },
+  "Common:ChangeUserPermissionsOnly": {
+   "sig": "4b3497b0",
+   "v": "ok"
+  },
+  "Common:ChatMessageNotAllowedInFormRoom": {
+   "sig": "2135d2a8",
+   "v": "ok"
+  },
+  "Common:ChooseAIAgentDescription": {
+   "sig": "ee1c8d6d",
+   "v": "ok"
+  },
+  "Common:ChooseExpirationDate": {
+   "sig": "cd8fe64d",
+   "v": "ok"
+  },
+  "Common:ChooseNewPlan": {
+   "sig": "d1d48c6e",
+   "v": "ok"
+  },
+  "Common:ChooseYourCountryDescription": {
+   "sig": "4eee0bb2",
+   "v": "ok"
+  },
+  "Common:Clean": {
+   "sig": "0069b18b",
+   "v": "ok"
+  },
+  "Common:CloseMenu": {
+   "sig": "a1c6897a",
+   "v": "ok"
+  },
+  "Common:CodeSuccessfullyCopied": {
+   "sig": "e07309ec",
+   "v": "ok"
+  },
+  "Common:CollectResultsInXlsxDescription": {
+   "sig": "bc56f01d",
+   "v": "ok"
+  },
+  "Common:Comment": {
+   "sig": "8ffe81e5",
+   "v": "ok"
+  },
+  "Common:CompanyInfoSettingsDescription": {
+   "sig": "7b2610b1",
+   "v": "ok"
+  },
+  "Common:Contact": {
+   "sig": "63edd3b0",
+   "v": "ok",
+   "s": "Yhteystieto",
+   "d": "The column shows one contact behind a transaction, but the plural 'Yhteystiedot' means contact details or the Contacts section."
+  },
+  "Common:ContactToUpgradeTariff": {
+   "sig": "86d0a49c",
+   "v": "ok"
+  },
+  "Common:ContactUs": {
+   "sig": "cc1f9d9a",
+   "v": "ok"
+  },
+  "Common:ConversionXmlMessage": {
+   "sig": "e6f76a0e",
+   "v": "ok"
+  },
+  "Common:ConvertToZip": {
+   "sig": "60212712",
+   "v": "ok"
+  },
+  "Common:CopyFolderItem": {
+   "sig": "8d9819d0",
+   "v": "ok"
+  },
+  "Common:CopyItem": {
+   "sig": "c890099d",
+   "v": "ok"
+  },
+  "Common:CopyItems": {
+   "sig": "d487ba20",
+   "v": "ok"
+  },
+  "Common:CreateFolderDescription": {
+   "sig": "c6e5247c",
+   "v": "ok"
+  },
+  "Common:CreateTagOption": {
+   "sig": "54305c08",
+   "v": "ok"
+  },
+  "Common:Credit": {
+   "sig": "301802a3",
+   "v": "ok"
+  },
+  "Common:CustomFilterDescriptionSpreadsheet": {
+   "sig": "47b4b1a8",
+   "v": "ok"
+  },
+  "Common:CustomFormat": {
+   "sig": "97e869ac",
+   "v": "ok"
+  },
+  "Common:CustomRoomDescription": {
+   "sig": "2556b377",
+   "v": "ok"
+  },
+  "Common:CustomizeYourPlan": {
+   "sig": "f8e14c83",
+   "v": "ok"
+  },
+  "Common:DashboardInstallBulletInvite": {
+   "sig": "01e3a53b",
+   "v": "ok"
+  },
+  "Common:DashboardInstallKeepOpen": {
+   "sig": "fb743c06",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepCreateBlankForm": {
+   "sig": "914e6e6e",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepCreateRoom": {
+   "sig": "a623d004",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepInviteEveryone": {
+   "sig": "04bfecc8",
+   "v": "ok"
+  },
+  "Common:DatabaseType": {
+   "sig": "f6cd2ffc",
+   "v": "ok"
+  },
+  "Common:DayOfTheWeek": {
+   "sig": "3add1521",
+   "v": "ok"
+  },
+  "Common:Debit": {
+   "sig": "898b9e1d",
+   "v": "ok"
+  },
+  "Common:DeleteForeverNote": {
+   "sig": "995208dd",
+   "v": "ok"
+  },
+  "Common:DeleteFormSpaceWarning": {
+   "sig": "7ca6d024",
+   "v": "ok"
+  },
+  "Common:DeleteKeyNoAffectedRooms": {
+   "sig": "33869f21",
+   "v": "ok"
+  },
+  "Common:DeleteRoomWarning": {
+   "sig": "32363c21",
+   "v": "ok"
+  },
+  "Common:DeleteTagConfirmation": {
+   "sig": "fdd80a94",
+   "v": "ok"
+  },
+  "Common:DeleteVersionDescription": {
+   "sig": "716bbf99",
+   "v": "ok"
+  },
+  "Common:DeletedRoomTags": {
+   "sig": "9c5c55a7",
+   "v": "ok"
+  },
+  "Common:DisableBackupConfirm": {
+   "sig": "5508c3f3",
+   "v": "ok"
+  },
+  "Common:DisableStorageQuota": {
+   "sig": "00fdce62",
+   "v": "ok"
+  },
+  "Common:Disconnect": {
+   "sig": "b64e35f6",
+   "v": "ok"
+  },
+  "Common:DocumentAgentTaskLogCustomFolder": {
+   "sig": "44f7c0f4",
+   "v": "ok"
+  },
+  "Common:Domain": {
+   "sig": "858816b1",
+   "v": "ok"
+  },
+  "Common:DowngradeScheduled": {
+   "sig": "0c5cc9be",
+   "v": "ok",
+   "s": "Muutos ajoitettu: Tallennustilan muutos, {{fromSize}} → {{toSize}}",
+   "d": "The same status is 'Muutos ajoitettu' in the sibling strings, and 'säätö' means tuning a device rather than changing the purchased amount."
+  },
+  "Common:DownloadAs": {
+   "sig": "837dcf80",
+   "v": "ok"
+  },
+  "Common:DownloadOperationDescription": {
+   "sig": "b7a8ba5a",
+   "v": "ok"
+  },
+  "Common:DueToday": {
+   "sig": "977276d6",
+   "v": "ok"
+  },
+  "Common:Duplicate": {
+   "sig": "351e3f26",
+   "v": "ok"
+  },
+  "Common:EditIndex": {
+   "sig": "bfd54fef",
+   "v": "ok"
+  },
+  "Common:EditPlan": {
+   "sig": "63c9424b",
+   "v": "ok"
+  },
+  "Common:EditTag": {
+   "sig": "e10d175f",
+   "v": "ok"
+  },
+  "Common:EffectiveDate": {
+   "sig": "35baa8d6",
+   "v": "ok"
+  },
+  "Common:EmailErrorMessage": {
+   "sig": "fc8b4009",
+   "v": "ok"
+  },
+  "Common:EmailErrorMessageUserNotFound": {
+   "sig": "b932b9e0",
+   "v": "ok"
+  },
+  "Common:EmbeddingBarAllowList": {
+   "sig": "2156fe9f",
+   "v": "ok"
+  },
+  "Common:EmbeddingBarDescription": {
+   "sig": "1099945a",
+   "v": "ok"
+  },
+  "Common:EmptyAIAgentsAIDisabledDescription": {
+   "sig": "77d04495",
+   "v": "ok"
+  },
+  "Common:EmptyAIAgentsAIDisabledStandaloneAdminDescription": {
+   "sig": "8556c064",
+   "v": "ok"
+  },
+  "Common:EmptyAIAgentsDescription": {
+   "sig": "e4aada51",
+   "v": "ok"
+  },
+  "Common:EmptyAIAgentsNotActiveYetDescription": {
+   "sig": "39962266",
+   "v": "ok"
+  },
+  "Common:EmptyAIChatNotAvailableYetAdminDescription": {
+   "sig": "baeed6bf",
+   "v": "ok"
+  },
+  "Common:EmptyAIDisabledContactAdminDesc": {
+   "sig": "ddcbbf32",
+   "v": "ok"
+  },
+  "Common:EmptyDescription": {
+   "sig": "ad583fc0",
+   "v": "ok"
+  },
+  "Common:EmptyEmail": {
+   "sig": "6a79f8bf",
+   "v": "ok"
+  },
+  "Common:EmptyFilterKnowledgeBasesDescription": {
+   "sig": "dba98b86",
+   "v": "ok"
+  },
+  "Common:EmptyResultsDescription": {
+   "sig": "7574128a",
+   "v": "ok"
+  },
+  "Common:EmptyRootRoomHeader": {
+   "sig": "e06b2847",
+   "v": "ok"
+  },
+  "Common:EmptyShareTitle": {
+   "sig": "cea8887a",
+   "v": "ok"
+  },
+  "Common:EnableAIFeaturesDescription": {
+   "sig": "87f45f69",
+   "v": "ok"
+  },
+  "Common:EncryptedChangeOwnerKeyMismatch": {
+   "sig": "aa361d38",
+   "v": "ok"
+  },
+  "Common:EncryptedChangeOwnerNoKeys": {
+   "sig": "1a9a6f3a",
+   "v": "ok"
+  },
+  "Common:EncryptedRoomsNoKeyDescription": {
+   "sig": "7681d85f",
+   "v": "ok"
+  },
+  "Common:EnterAmount": {
+   "sig": "6dfe1be6",
+   "v": "ok"
+  },
+  "Common:EnterAnIntegerAmountBetween": {
+   "sig": "058d8d1b",
+   "v": "ok"
+  },
+  "Common:ErrorNotification": {
+   "sig": "be411319",
+   "v": "ok"
+  },
+  "Common:EveryDayOfTheWeek": {
+   "sig": "6f3d202b",
+   "v": "ok"
+  },
+  "Common:FeeAppliesToEachBackup": {
+   "sig": "0c0cd497",
+   "v": "ok"
+  },
+  "Common:FeedbackAndSupport": {
+   "sig": "2182e3af",
+   "v": "ok"
+  },
+  "Common:FileAvailableViaParentFolderLinkDescription": {
+   "sig": "7a4a7a9f",
+   "v": "ok"
+  },
+  "Common:FileAvailableViaParentFolderLinkTitle": {
+   "sig": "4636d1b3",
+   "v": "ok"
+  },
+  "Common:FileCopiedTo": {
+   "sig": "d01ce7e3",
+   "v": "ok"
+  },
+  "Common:FileExtension": {
+   "sig": "53de9595",
+   "v": "ok"
+  },
+  "Common:FileLinkExpired": {
+   "sig": "938727b3",
+   "v": "ok",
+   "s": "Tiedostolinkkiä, jota yrität avata, ei ole olemassa tai se on vanhentunut."
+  },
+  "Common:FileRenamedNotify": {
+   "sig": "7b30b609",
+   "v": "ok"
+  },
+  "Common:FilesTrashMoveCompleted": {
+   "sig": "b580d01b",
+   "v": "ok"
+  },
+  "Common:FilesTrashMoveCompletedCount": {
+   "sig": "f1c1eddc",
+   "v": "ok"
+  },
+  "Common:FillingFormRooms": {
+   "sig": "c57ed384",
+   "v": "ok"
+  },
+  "Common:FillingOnly": {
+   "sig": "5d3b37e2",
+   "v": "ok"
+  },
+  "Common:FolderAvailableViaParentFolderLinkTitle": {
+   "sig": "7437f5c2",
+   "v": "ok"
+  },
+  "Common:FolderIndexReordered": {
+   "sig": "0ee591f2",
+   "v": "ok"
+  },
+  "Common:FolderLinkExpired": {
+   "sig": "37e9b886",
+   "v": "ok",
+   "s": "Kansiolinkkiä, jota yrität avata, ei ole olemassa tai se on vanhentunut."
+  },
+  "Common:FoldersAlreadyContains": {
+   "sig": "6a363ec7",
+   "v": "ok"
+  },
+  "Common:FoldersTrashMoveCompleted": {
+   "sig": "34a4002b",
+   "v": "ok"
+  },
+  "Common:FoldersTrashMoveCompletedCount": {
+   "sig": "dc5849b3",
+   "v": "ok"
+  },
+  "Common:ForcePathStyle": {
+   "sig": "23cb8cf6",
+   "v": "ok"
+  },
+  "Common:FormEditor": {
+   "sig": "77737ff2",
+   "v": "ok"
+  },
+  "Common:FormManagers": {
+   "sig": "ddf30c4c",
+   "v": "ok"
+  },
+  "Common:FormStartedToFill": {
+   "sig": "e6c115d9",
+   "v": "ok"
+  },
+  "Common:FormTemplates": {
+   "sig": "e4195640",
+   "v": "ok"
+  },
+  "Common:FreePlanDescription": {
+   "sig": "066819dd",
+   "v": "ok"
+  },
+  "Common:FromTemplate": {
+   "sig": "a53b6882",
+   "v": "ok"
+  },
+  "Common:FromTo": {
+   "sig": "7e6a0d67",
+   "v": "ok"
+  },
+  "Common:FullAccess": {
+   "sig": "943b43b0",
+   "v": "ok"
+  },
+  "Common:FullAccessDescription": {
+   "sig": "84c419fa",
+   "v": "ok"
+  },
+  "Common:FullAccessDescriptionDocument": {
+   "sig": "d4cfa9d6",
+   "v": "ok"
+  },
+  "Common:FullAccessDescriptionOther": {
+   "sig": "51fb7b6b",
+   "v": "ok"
+  },
+  "Common:FullAccessDescriptionPDFForm": {
+   "sig": "7bd3c193",
+   "v": "ok"
+  },
+  "Common:FullAccessDescriptionSpreadsheet": {
+   "sig": "70eb25a1",
+   "v": "ok"
+  },
+  "Common:GetAccessToAIModels": {
+   "sig": "25b70400",
+   "v": "ok"
+  },
+  "Common:GhostStateDetected": {
+   "sig": "3ed9fdc3",
+   "v": "ok"
+  },
+  "Common:GoToMyRooms": {
+   "sig": "dbbd8582",
+   "v": "ok"
+  },
+  "Common:GoToRoom": {
+   "sig": "741f04f4",
+   "v": "ok"
+  },
+  "Common:GoToSettings": {
+   "sig": "caac90e3",
+   "v": "ok"
+  },
+  "Common:GoToTariffPlan": {
+   "sig": "5e549d09",
+   "v": "ok"
+  },
+  "Common:GracePeriodActivatedDescription": {
+   "sig": "a3bc0593",
+   "v": "ok"
+  },
+  "Common:GracePeriodActivatedInfo": {
+   "sig": "2b74188d",
+   "v": "ok"
+  },
+  "Common:GracePeriodActive": {
+   "sig": "c6f4a16d",
+   "v": "ok"
+  },
+  "Common:GroupMaxAvailableRoleWarning": {
+   "sig": "91269240",
+   "v": "ok"
+  },
+  "Common:HistorySubmittedPartDescription": {
+   "sig": "60b2c379",
+   "v": "ok"
+  },
+  "Common:IndexChanged": {
+   "sig": "30e7d294",
+   "v": "ok"
+  },
+  "Common:InstanceId": {
+   "sig": "eff73293",
+   "v": "ok"
+  },
+  "Common:InsufficientCreditsTopUpToday": {
+   "sig": "2131e660",
+   "v": "ok"
+  },
+  "Common:IntegrationConfigureOwnStep": {
+   "sig": "7ef835ef",
+   "v": "ok"
+  },
+  "Common:InviteToRoomAddPlaceholder": {
+   "sig": "f5323319",
+   "v": "ok"
+  },
+  "Common:InviteToRoomManuallyInfoGuest": {
+   "sig": "e992e8ca",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionAgentGuest": {
+   "sig": "5dd5550e",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionAgentMembers": {
+   "sig": "dd61a87b",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionFormSpaceGuest": {
+   "sig": "c8353fec",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionRoomGuest": {
+   "sig": "2a238276",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionRoomMembers": {
+   "sig": "32618e1e",
+   "v": "ok"
+  },
+  "Common:KeyChangedDescription": {
+   "sig": "520afa35",
+   "v": "ok"
+  },
+  "Common:KeyChangedFirstSeen": {
+   "sig": "68965d02",
+   "v": "ok"
+  },
+  "Common:KeyChangedLastSeen": {
+   "sig": "547dbc0a",
+   "v": "ok"
+  },
+  "Common:KeyChangedVerifyOutOfBand": {
+   "sig": "82d0e313",
+   "v": "ok"
+  },
+  "Common:KeySetupNotStored": {
+   "sig": "15acc525",
+   "v": "ok"
+  },
+  "Common:KnowledgeBaseDescription": {
+   "sig": "95ef136e",
+   "v": "ok"
+  },
+  "Common:KnowledgeBaseOwnerSelectorInfo": {
+   "sig": "2adf845c",
+   "v": "ok"
+  },
+  "Common:KnowledgeDisabledSuccess": {
+   "sig": "83106553",
+   "v": "ok"
+  },
+  "Common:KnowledgeEnabledSuccess": {
+   "sig": "88dd5853",
+   "v": "ok"
+  },
+  "Common:KnowledgeKeyDescription": {
+   "sig": "55fcd765",
+   "v": "ok"
+  },
+  "Common:KnowledgeRoomDescription": {
+   "sig": "a7d3507c",
+   "v": "ok"
+  },
+  "Common:KnowledgeRoomVectorizationOffAdmin": {
+   "sig": "b08f2183",
+   "v": "ok"
+  },
+  "Common:KnowledgeRoomVectorizationOffUser": {
+   "sig": "bfc3fc59",
+   "v": "ok"
+  },
+  "Common:KnowledgeSettingsDescription": {
+   "sig": "897ff41b",
+   "v": "ok"
+  },
+  "Common:KnowledgeUnavailable": {
+   "sig": "bacbf242",
+   "v": "ok"
+  },
+  "Common:KnowledgeUnavailableDescription": {
+   "sig": "c04bc520",
+   "v": "ok"
+  },
+  "Common:KnowledgeUnavailableDescriptionUser": {
+   "sig": "65296412",
+   "v": "ok"
+  },
+  "Common:LastActivityDate": {
+   "sig": "fd0babf9",
+   "v": "ok"
+  },
+  "Common:LeaveTheAgent": {
+   "sig": "38196845",
+   "v": "ok"
+  },
+  "Common:LibraryHeroDescription": {
+   "sig": "8243394f",
+   "v": "ok"
+  },
+  "Common:LibraryStatsTitle": {
+   "sig": "3977b483",
+   "v": "ok"
+  },
+  "Common:LibraryStep1Desc": {
+   "sig": "386da9fd",
+   "v": "ok"
+  },
+  "Common:LibraryStep3Desc": {
+   "sig": "4d4abb3e",
+   "v": "ok"
+  },
+  "Common:LibraryTemplateFormat": {
+   "sig": "507c518e",
+   "v": "ok"
+  },
+  "Common:LibraryTemplateHowToText": {
+   "sig": "350d5097",
+   "v": "ok"
+  },
+  "Common:LicenseExpiresOn": {
+   "sig": "26402099",
+   "v": "ok"
+  },
+  "Common:LicenseHasExpiredGracePeriodStartedOn": {
+   "sig": "fc3ac9b9",
+   "v": "ok"
+  },
+  "Common:LightTheme": {
+   "sig": "c6e36232",
+   "v": "ok"
+  },
+  "Common:LinkDoesNotExist": {
+   "sig": "871b9913",
+   "v": "ok"
+  },
+  "Common:LinkHasExpired": {
+   "sig": "0946e3a5",
+   "v": "ok"
+  },
+  "Common:LinkIsValid": {
+   "sig": "091c078e",
+   "v": "ok"
+  },
+  "Common:LinkNewCardDesc": {
+   "sig": "f0452269",
+   "v": "ok"
+  },
+  "Common:LinkSettingsExpiredToastDescription": {
+   "sig": "6d5a6300",
+   "v": "ok"
+  },
+  "Common:LinkSettingsJoinedUsers": {
+   "sig": "c6f61df7",
+   "v": "ok"
+  },
+  "Common:LinkSettingsUsersLimitToastDescription": {
+   "sig": "6d479423",
+   "v": "ok"
+  },
+  "Common:LinkValidUntil": {
+   "sig": "b0928283",
+   "v": "ok"
+  },
+  "Common:ListAccounts": {
+   "sig": "641d7696",
+   "v": "ok"
+  },
+  "Common:ListContacts": {
+   "sig": "12698e92",
+   "v": "ok"
+  },
+  "Common:LiveChatOff": {
+   "sig": "a96d90c9",
+   "v": "ok"
+  },
+  "Common:LoadingProcessing": {
+   "sig": "2d029a42",
+   "v": "ok"
+  },
+  "Common:LockedBy": {
+   "sig": "93cd455e",
+   "v": "ok"
+  },
+  "Common:Login": {
+   "sig": "2ca0abdd",
+   "v": "ok"
+  },
+  "Common:LogoDocsEditor": {
+   "sig": "369412a6",
+   "v": "ok"
+  },
+  "Common:LogoLightSmall": {
+   "sig": "c1c4b48a",
+   "v": "ok"
+  },
+  "Common:MCPServer": {
+   "sig": "1aac92bc",
+   "v": "ok"
+  },
+  "Common:MCPServers": {
+   "sig": "1cacda26",
+   "v": "ok"
+  },
+  "Common:MCPSettingTitle": {
+   "sig": "1cacda26",
+   "v": "ok"
+  },
+  "Common:ManageStorageQuota": {
+   "sig": "71b0b6ca",
+   "v": "ok"
+  },
+  "Common:ManagerSearchBlockDescription": {
+   "sig": "c74ac65c",
+   "v": "ok"
+  },
+  "Common:MaxNumber": {
+   "sig": "fccea628",
+   "v": "ok"
+  },
+  "Common:MediaError": {
+   "sig": "e3be8c7a",
+   "v": "ok"
+  },
+  "Common:MigrateBannerTitle": {
+   "sig": "cea51897",
+   "v": "ok"
+  },
+  "Common:MigrateCurrentTariff": {
+   "sig": "aea5c7fd",
+   "v": "ok"
+  },
+  "Common:MigrateNewPlanTitle": {
+   "sig": "6128815f",
+   "v": "ok"
+  },
+  "Common:MigratePerMonth": {
+   "sig": "c65c0a29",
+   "v": "ok"
+  },
+  "Common:MigrateWalletCurrencyNote": {
+   "sig": "9b3e255b",
+   "v": "ok"
+  },
+  "Common:MinCurrency": {
+   "sig": "f3da8aa9",
+   "v": "ok"
+  },
+  "Common:MobileAndroid": {
+   "sig": "56f58152",
+   "v": "ok"
+  },
+  "Common:MobileEditPdfNotAvailableInfo": {
+   "sig": "c64b5ced",
+   "v": "ok"
+  },
+  "Common:MobileIos": {
+   "sig": "c025a510",
+   "v": "ok"
+  },
+  "Common:MobileStartFillingPdfNotAvailableInfo": {
+   "sig": "9866d82d",
+   "v": "ok"
+  },
+  "Common:MoveItems": {
+   "sig": "4f57bcf8",
+   "v": "ok",
+   "s": "<2>{{qty}} elementtiä</2> siirretty onnistuneesti kohteeseen <1>{{folderName}}</1>"
+  },
+  "Common:MoveOrCopy": {
+   "sig": "a01d76f7",
+   "v": "ok"
+  },
+  "Common:NeedTopUpWallet": {
+   "sig": "16738129",
+   "v": "ok"
+  },
+  "Common:NewTotalStorage": {
+   "sig": "47ed9562",
+   "v": "ok"
+  },
+  "Common:NoFindingsFound": {
+   "sig": "38d191b4",
+   "v": "ok"
+  },
+  "Common:NoMCPServers": {
+   "sig": "4d80c6d7",
+   "v": "ok"
+  },
+  "Common:NoPaymentMethodDesc": {
+   "sig": "37cb0c36",
+   "v": "ok"
+  },
+  "Common:NoSpendingActivity": {
+   "sig": "acefc16d",
+   "v": "ok"
+  },
+  "Common:NoTags": {
+   "sig": "dd45e743",
+   "v": "ok"
+  },
+  "Common:NoWalletTransactionDescription": {
+   "sig": "0ef5db1f",
+   "v": "ok"
+  },
+  "Common:NotFoundFilterGuestsDescription": {
+   "sig": "a6ccbaf0",
+   "v": "ok"
+  },
+  "Common:NotFoundUsersDescription": {
+   "sig": "1c8be70a",
+   "v": "ok"
+  },
+  "Common:NotIncludedInYourCurrentPlan": {
+   "sig": "159f4e34",
+   "v": "ok"
+  },
+  "Common:OAuthAccountsWriteDescription": {
+   "sig": "713f4540",
+   "v": "ok"
+  },
+  "Common:OAuthFilesName": {
+   "sig": "3351cbad",
+   "v": "ok"
+  },
+  "Common:OAuthOpenidName": {
+   "sig": "df115201",
+   "v": "ok"
+  },
+  "Common:OpenFileMessage": {
+   "sig": "1e2df9f7",
+   "v": "ok"
+  },
+  "Common:OutputCurrency": {
+   "sig": "a74e9a7f",
+   "v": "ok"
+  },
+  "Common:OverwriteSameNameDescription": {
+   "sig": "93b219a4",
+   "v": "ok"
+  },
+  "Common:Paid": {
+   "sig": "10d78415",
+   "v": "ok"
+  },
+  "Common:PaidPlanDescription": {
+   "sig": "9f7d197b",
+   "v": "ok"
+  },
+  "Common:PartialPaymentDescription": {
+   "sig": "46f6e49b",
+   "v": "ok"
+  },
+  "Common:PartialPaymentNoDate": {
+   "sig": "eb297eb5",
+   "v": "ok"
+  },
+  "Common:PassphraseTooShort": {
+   "sig": "3cd671a0",
+   "v": "ok"
+  },
+  "Common:PasswordLimitDigits": {
+   "sig": "1fbde8f5",
+   "v": "ok"
+  },
+  "Common:PasswordLink": {
+   "sig": "03c37c32",
+   "v": "ok"
+  },
+  "Common:PayAsYouGoFromWallet": {
+   "sig": "c52031d3",
+   "v": "ok"
+  },
+  "Common:PayerHandOverHint": {
+   "sig": "477b0f39",
+   "v": "ok"
+  },
+  "Common:PayerResponsibleForBilling": {
+   "sig": "5a8eb513",
+   "v": "ok"
+  },
+  "Common:PaymentDelayActive": {
+   "sig": "82a3e60f",
+   "v": "ok"
+  },
+  "Common:PaymentMethodDesc": {
+   "sig": "da7b40c2",
+   "v": "ok"
+  },
+  "Common:PeopleSelectorInfo": {
+   "sig": "e40a65b8",
+   "v": "ok"
+  },
+  "Common:PerUserYear": {
+   "sig": "8aabbce5",
+   "v": "ok"
+  },
+  "Common:PlanActivated": {
+   "sig": "fb1812a8",
+   "v": "ok"
+  },
+  "Common:PlanPaymentOverdue": {
+   "sig": "0e39b454",
+   "v": "ok"
+  },
+  "Common:PlanStorageLimit": {
+   "sig": "5a782efa",
+   "v": "ok"
+  },
+  "Common:PlanUpgrade": {
+   "sig": "4eb4645b",
+   "v": "ok"
+  },
+  "Common:PlanUsersLimit": {
+   "sig": "5aa1126f",
+   "v": "ok"
+  },
+  "Common:PluginDisabled": {
+   "sig": "2bd87db1",
+   "v": "ok"
+  },
+  "Common:PluginEnabled": {
+   "sig": "e6cb5a98",
+   "v": "ok"
+  },
+  "Common:Plugins": {
+   "sig": "313a2f3e",
+   "v": "ok"
+  },
+  "Common:PortalQuotaLimitWarning": {
+   "sig": "927c4937",
+   "v": "ok",
+   "s": "Työtilan kiintiö on lähes täynnä."
+  },
+  "Common:PortalQuotaReached": {
+   "sig": "a155a3d3",
+   "v": "ok"
+  },
+  "Common:PreparingForAI": {
+   "sig": "55ac29be",
+   "v": "ok"
+  },
+  "Common:PreparingForAIInfo": {
+   "sig": "3d7cc69c",
+   "v": "ok"
+  },
+  "Common:PreviousPlan": {
+   "sig": "7b6ae6a0",
+   "v": "ok"
+  },
+  "Common:PrivateRoomDisclosureBody": {
+   "sig": "346d667c",
+   "v": "ok"
+  },
+  "Common:PrivateRoomsBackupWarningTitle": {
+   "sig": "a97fa6ea",
+   "v": "ok"
+  },
+  "Common:PromoCodeNeedsCardDescription": {
+   "sig": "89f29482",
+   "v": "ok"
+  },
+  "Common:PublicAuthorizeToast": {
+   "sig": "e939573e",
+   "v": "ok"
+  },
+  "Common:PunycodeLocalPart": {
+   "sig": "276c5230",
+   "v": "ok"
+  },
+  "Common:QuotaExceededTooltip": {
+   "sig": "5c47e326",
+   "v": "ok"
+  },
+  "Common:QuotaPaidUserLimitError": {
+   "sig": "15c7633d",
+   "v": "ok"
+  },
+  "Common:ReachedOutPayerForPayment": {
+   "sig": "0b1f2094",
+   "v": "ok"
+  },
+  "Common:ReactivateLink": {
+   "sig": "30e59fe2",
+   "v": "ok"
+  },
+  "Common:RecipientFields": {
+   "sig": "716e96b4",
+   "v": "ok"
+  },
+  "Common:RecommendedTopUpAmount": {
+   "sig": "0563ed6e",
+   "v": "ok"
+  },
+  "Common:ReloadPage": {
+   "sig": "8257dfed",
+   "v": "ok"
+  },
+  "Common:RemoveTag": {
+   "sig": "94684c6b",
+   "v": "ok"
+  },
+  "Common:RemoveUserFromEncryptedRoomWarning": {
+   "sig": "dedfe3a9",
+   "v": "ok"
+  },
+  "Common:RenewSubscription": {
+   "sig": "c16cad5a",
+   "v": "ok"
+  },
+  "Common:ResetEncryptionKeysWarning": {
+   "sig": "d6716f9c",
+   "v": "ok"
+  },
+  "Common:ResetKnowledgeDescription": {
+   "sig": "19b2e7f7",
+   "v": "ok"
+  },
+  "Common:Restore": {
+   "sig": "fbdfa00e",
+   "v": "ok"
+  },
+  "Common:RestoreBackupConfirmAccessText": {
+   "sig": "90552f39",
+   "v": "ok"
+  },
+  "Common:RestoreBackupConfirmBoldText": {
+   "sig": "91fecffd",
+   "v": "ok"
+  },
+  "Common:Review": {
+   "sig": "b7a99f72",
+   "v": "ok"
+  },
+  "Common:ReviewDescriptionDocument": {
+   "sig": "ad80ce5a",
+   "v": "ok"
+  },
+  "Common:RoleAIAgentContentCreatorDescription": {
+   "sig": "307da4ee",
+   "v": "ok"
+  },
+  "Common:RoleAIAgentManagerDescription": {
+   "sig": "7d01dbac",
+   "v": "ok"
+  },
+  "Common:RoleAIAgentViewerDescription": {
+   "sig": "f91dd4bf",
+   "v": "ok"
+  },
+  "Common:RoleFormFillerFormRoomDescription": {
+   "sig": "91a9ee1a",
+   "v": "ok"
+  },
+  "Common:RoleReviewer": {
+   "sig": "6d899bc4",
+   "v": "ok"
+  },
+  "Common:RoleReviewerDescription": {
+   "sig": "37ab603a",
+   "v": "ok"
+  },
+  "Common:RoleRoomAdminFormRoomDescription": {
+   "sig": "f3038ca7",
+   "v": "ok"
+  },
+  "Common:RoleRoomManagerDescription": {
+   "sig": "51a89d5a",
+   "v": "ok"
+  },
+  "Common:RoomCreateNewLink": {
+   "sig": "d4f7b48a",
+   "v": "ok"
+  },
+  "Common:RoomFilesLifetime": {
+   "sig": "9c5fe45d",
+   "v": "ok"
+  },
+  "Common:RoomFromArchiveRestore": {
+   "sig": "dabf7aa8",
+   "v": "ok"
+  },
+  "Common:RoomGroupRemove": {
+   "sig": "9786f054",
+   "v": "ok"
+  },
+  "Common:RoomLifeTimeDisabled": {
+   "sig": "a3e37b13",
+   "v": "ok"
+  },
+  "Common:RoomLifeTimeSet": {
+   "sig": "c89d6bb8",
+   "v": "ok"
+  },
+  "Common:RoomLinkExpired": {
+   "sig": "38e5bc91",
+   "v": "ok"
+  },
+  "Common:RoomMembersRemoveUser": {
+   "sig": "46ad61c2",
+   "v": "ok"
+  },
+  "Common:RoomPublicBarDescription": {
+   "sig": "b318b9a9",
+   "v": "ok"
+  },
+  "Common:RoomQuotaLimitWarning": {
+   "sig": "3b420679",
+   "v": "ok",
+   "s": "Huoneen kiintiö on lähes täynnä."
+  },
+  "Common:RoomQuotaReached": {
+   "sig": "274edfc7",
+   "v": "ok"
+  },
+  "Common:RoomRevokeSharedLinkDescriptionCustomRoom": {
+   "sig": "df8d60a2",
+   "v": "ok"
+  },
+  "Common:RoomRevokeSharedLinkDescriptionPublicRoom": {
+   "sig": "aaafec28",
+   "v": "ok"
+  },
+  "Common:RoomShareLinkPassword": {
+   "sig": "24a5b6eb",
+   "v": "ok"
+  },
+  "Common:RoomSpaceQuotaExceeded": {
+   "sig": "d39cd9d7",
+   "v": "ok"
+  },
+  "Common:RoomStorageLimitExceeded": {
+   "sig": "92bfb493",
+   "v": "ok"
+  },
+  "Common:RoomTags": {
+   "sig": "1d7d5b5f",
+   "v": "ok"
+  },
+  "Common:RoomToArchiveMove": {
+   "sig": "ded3c30e",
+   "v": "ok"
+  },
+  "Common:RoomUpdateAccess": {
+   "sig": "3d75cf6b",
+   "v": "ok"
+  },
+  "Common:RoomsModule": {
+   "sig": "319b30db",
+   "v": "ok"
+  },
+  "Common:RoomsUnpinned": {
+   "sig": "d1e9db32",
+   "v": "ok"
+  },
+  "Common:SaveOrChange": {
+   "sig": "e7e728f2",
+   "v": "ok"
+  },
+  "Common:SearchBlock": {
+   "sig": "a999aa59",
+   "v": "ok"
+  },
+  "Common:SectionMoveConfirmation": {
+   "sig": "9fc9b0d0",
+   "v": "ok"
+  },
+  "Common:SectionMoveNotification": {
+   "sig": "e821ead8",
+   "v": "ok"
+  },
+  "Common:SelectContact": {
+   "sig": "1a31edca",
+   "v": "ok"
+  },
+  "Common:SelectExtensionFiles": {
+   "sig": "bec95f7c",
+   "v": "ok"
+  },
+  "Common:SelectorVDREmptyScreenDescription": {
+   "sig": "d298fa3c",
+   "v": "ok"
+  },
+  "Common:ServiceManagementUnavailable": {
+   "sig": "4d947211",
+   "v": "ok"
+  },
+  "Common:SharePermissionsEntityAccessScope": {
+   "sig": "57cb97a0",
+   "v": "ok"
+  },
+  "Common:ShareWithPortalUsersDescription": {
+   "sig": "089c4f3c",
+   "v": "ok"
+  },
+  "Common:ShowFeedbackAndSupport": {
+   "sig": "19c04647",
+   "v": "ok",
+   "s": "Näytä Palaute ja tuki -linkki",
+   "d": "'Tukilinkki' merges half of the link name with the word 'link'; the link is named 'Palaute ja tuki'."
+  },
+  "Common:ShowHelpCenter": {
+   "sig": "e1579992",
+   "v": "ok"
+  },
+  "Common:SignInWithZoom": {
+   "sig": "ebd20a01",
+   "v": "ok"
+  },
+  "Common:SkillSetOwnerSelectorInfo": {
+   "sig": "20eb7f30",
+   "v": "ok"
+  },
+  "Common:SkillSetRenamed": {
+   "sig": "8dfa7183",
+   "v": "ok"
+  },
+  "Common:SkillSetSpaceQuotaExceeded": {
+   "sig": "e6d4d452",
+   "v": "rejected",
+   "why": "The current 'tilakiintiö' is correct and identical to the sibling messages for agents and knowledge bases; changing only this one would create an inconsistency."
+  },
+  "Common:SoftwareLicense": {
+   "sig": "d1af9d68",
+   "v": "ok"
+  },
+  "Common:SpendingInMonth": {
+   "sig": "5b7a25a4",
+   "v": "ok"
+  },
+  "Common:SpreadsheetUpdated": {
+   "sig": "e49e5a65",
+   "v": "ok"
+  },
+  "Common:StartFillingBarHeader": {
+   "sig": "371c7c9d",
+   "v": "ok"
+  },
+  "Common:StartupSuggestion": {
+   "sig": "61fc002c",
+   "v": "ok"
+  },
+  "Common:StartupTitle": {
+   "sig": "99419eff",
+   "v": "ok"
+  },
+  "Common:StopFillingTitle": {
+   "sig": "1cbe9275",
+   "v": "ok"
+  },
+  "Common:StorageAdjustment": {
+   "sig": "0fe79688",
+   "v": "ok"
+  },
+  "Common:StorageAndQuota": {
+   "sig": "20b2ae31",
+   "v": "ok"
+  },
+  "Common:StorageQuota": {
+   "sig": "93dc5aa3",
+   "v": "ok"
+  },
+  "Common:StorageQuotaDisabled": {
+   "sig": "95538a15",
+   "v": "ok"
+  },
+  "Common:StorageQuotaReset": {
+   "sig": "cd0c2e40",
+   "v": "ok"
+  },
+  "Common:StorageQuotaSet": {
+   "sig": "ab05d3d0",
+   "v": "ok"
+  },
+  "Common:StorageTariffDeactivated": {
+   "sig": "892ff8a0",
+   "v": "ok"
+  },
+  "Common:StorageUponRequest": {
+   "sig": "952e35e6",
+   "v": "ok"
+  },
+  "Common:StorageWarning": {
+   "sig": "4b42120f",
+   "v": "ok"
+  },
+  "Common:SubscriptionAutoRenewed": {
+   "sig": "fb80093d",
+   "v": "ok"
+  },
+  "Common:SubscriptionAutoRenewedWithUpdate": {
+   "sig": "dffa9991",
+   "v": "ok"
+  },
+  "Common:SubscriptionCancellation": {
+   "sig": "6804b73b",
+   "v": "ok"
+  },
+  "Common:SubscriptionExpiredTitle": {
+   "sig": "06b30e51",
+   "v": "ok"
+  },
+  "Common:SubscriptionWillBeAutomaticallyRenewed": {
+   "sig": "deec0634",
+   "v": "ok"
+  },
+  "Common:SuggestFeature": {
+   "sig": "d02a86c5",
+   "v": "ok"
+  },
+  "Common:TableSettingsTitle": {
+   "sig": "194333ef",
+   "v": "ok"
+  },
+  "Common:TariffAdminAdjustmentScheduled": {
+   "sig": "5372efeb",
+   "v": "ok"
+  },
+  "Common:TariffPlan": {
+   "sig": "181faf5e",
+   "v": "ok"
+  },
+  "Common:TariffPlanAutoRenewedWithUpdate": {
+   "sig": "a0eee751",
+   "v": "ok"
+  },
+  "Common:TemporaryStorage": {
+   "sig": "e0b9d81b",
+   "v": "ok"
+  },
+  "Common:ThirdPartyDisconnectPrompt": {
+   "sig": "74dfb570",
+   "v": "ok"
+  },
+  "Common:ThirdPartyStorage": {
+   "sig": "02378fa9",
+   "v": "ok"
+  },
+  "Common:ToUseAddProvider": {
+   "sig": "95d10313",
+   "v": "ok"
+  },
+  "Common:TokensProcessedInMonth": {
+   "sig": "67c33f00",
+   "v": "ok"
+  },
+  "Common:TopUp": {
+   "sig": "a0272b62",
+   "v": "ok"
+  },
+  "Common:TopUpAndPay": {
+   "sig": "28cb8d87",
+   "v": "ok"
+  },
+  "Common:TopUpAndRenew": {
+   "sig": "4b0cdddf",
+   "v": "ok"
+  },
+  "Common:TopUpAndUpgrade": {
+   "sig": "91096cdb",
+   "v": "ok"
+  },
+  "Common:TopUpCredits": {
+   "sig": "4b052823",
+   "v": "ok"
+  },
+  "Common:TopUpCreditsAmountDescription": {
+   "sig": "080790ab",
+   "v": "ok"
+  },
+  "Common:TopUpTakeSomeTimeToComplete": {
+   "sig": "61c8a17c",
+   "v": "ok"
+  },
+  "Common:TopUpToReactivateStorage": {
+   "sig": "5ebdcb12",
+   "v": "ok"
+  },
+  "Common:ToppedUpWallet": {
+   "sig": "9f29ef9f",
+   "v": "ok"
+  },
+  "Common:TotalDueToday": {
+   "sig": "c72bf2d7",
+   "v": "ok"
+  },
+  "Common:TourAccess": {
+   "sig": "b93e876f",
+   "v": "ok"
+  },
+  "Common:TourBilling": {
+   "sig": "8e8d43db",
+   "v": "ok"
+  },
+  "Common:TourCompletedFolder": {
+   "sig": "a734fbed",
+   "v": "ok"
+  },
+  "Common:TourLibrary": {
+   "sig": "bcfd4c32",
+   "v": "ok"
+  },
+  "Common:UnarchivedRoomAction": {
+   "sig": "cbf75c56",
+   "v": "ok"
+  },
+  "Common:UnarchivedRoomsAction": {
+   "sig": "c29a97e2",
+   "v": "ok"
+  },
+  "Common:UnknownPayerForOwner": {
+   "sig": "c55f9058",
+   "v": "ok"
+  },
+  "Common:UnknownPayerOwnerUnpaid": {
+   "sig": "f6e06076",
+   "v": "ok"
+  },
+  "Common:UnlockAIDescription": {
+   "sig": "7c7d0e8d",
+   "v": "ok"
+  },
+  "Common:UntilDate": {
+   "sig": "a646555f",
+   "v": "ok"
+  },
+  "Common:UpcomingPaymentsAutoChargeNote": {
+   "sig": "8f9eb464",
+   "v": "ok"
+  },
+  "Common:UpgradeAndAddAddons": {
+   "sig": "080df5c3",
+   "v": "ok"
+  },
+  "Common:UpgradeGetTechAssistance": {
+   "sig": "dd25a235",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerHeader": {
+   "sig": "44ca5bdb",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerInformationPurchase": {
+   "sig": "67b72de7",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerItemMobileHeader": {
+   "sig": "10954533",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerItemScalabilityDescr": {
+   "sig": "d042ee0f",
+   "v": "ok"
+  },
+  "Common:UploadFolder": {
+   "sig": "8a5f2bbe",
+   "v": "ok"
+  },
+  "Common:UsedBy": {
+   "sig": "8e84f8dc",
+   "v": "ok"
+  },
+  "Common:UsedByAgents": {
+   "sig": "86b8d35a",
+   "v": "ok"
+  },
+  "Common:UserAgentMaxAvailableRoleWarning": {
+   "sig": "978cf5fc",
+   "v": "ok"
+  },
+  "Common:UserEmptyDescription": {
+   "sig": "047f63e4",
+   "v": "ok"
+  },
+  "Common:UserLimitDescription": {
+   "sig": "9f2cd029",
+   "v": "ok"
+  },
+  "Common:UserMaxAvailableRoleWarning": {
+   "sig": "b0cf8b21",
+   "v": "ok"
+  },
+  "Common:UserQuotaLimitWarning": {
+   "sig": "6cb77870",
+   "v": "ok",
+   "s": "Käyttäjän kiintiö on lähes täynnä."
+  },
+  "Common:UserQuotaReached": {
+   "sig": "16eb0dbd",
+   "v": "ok"
+  },
+  "Common:UsersCannotBeAdded": {
+   "sig": "b22f7436",
+   "v": "ok"
+  },
+  "Common:UsersJoined": {
+   "sig": "d2aa096b",
+   "v": "ok"
+  },
+  "Common:ValidUntil": {
+   "sig": "ed92d076",
+   "v": "ok"
+  },
+  "Common:View": {
+   "sig": "33dff9c1",
+   "v": "ok"
+  },
+  "Common:ViewOnly": {
+   "sig": "d440864b",
+   "v": "ok"
+  },
+  "Common:ViewTiles": {
+   "sig": "aa171184",
+   "v": "ok"
+  },
+  "Common:WalletSectionDescriptionAddons": {
+   "sig": "f20850e7",
+   "v": "ok"
+  },
+  "Common:WalletTopUpCallbackProcessingTitle": {
+   "sig": "cc118341",
+   "v": "ok"
+  },
+  "Common:WalletTopUpRequired": {
+   "sig": "ebf1c690",
+   "v": "ok"
+  },
+  "Common:WalletToppedUp": {
+   "sig": "48059c05",
+   "v": "ok"
+  },
+  "Common:WantLeaveAgent": {
+   "sig": "0f3cc010",
+   "v": "ok"
+  },
+  "Common:WantToCancelStoragePlan": {
+   "sig": "6544c646",
+   "v": "ok"
+  },
+  "Common:WantToRestoreTheRoom": {
+   "sig": "3b128c6c",
+   "v": "ok"
+  },
+  "Common:WantToRestoreTheRooms": {
+   "sig": "b3d46c27",
+   "v": "ok"
+  },
+  "Common:WebSearchAI": {
+   "sig": "23247ba2",
+   "v": "ok"
+  },
+  "Common:WhenBalanceDropsTo": {
+   "sig": "a27d84ca",
+   "v": "ok"
+  },
+  "Common:WhiteLabelTooltip": {
+   "sig": "ffd71b05",
+   "v": "ok"
+  },
+  "Common:WithSubfolders": {
+   "sig": "03a72da5",
+   "v": "ok"
+  },
+  "Common:WouldYouLikeToEnableAutoTopUps": {
+   "sig": "6347bd6b",
+   "v": "ok"
+  },
+  "Common:YouHaveNotAddedAnyPayment": {
+   "sig": "6d697397",
+   "v": "ok"
+  },
+  "Common:YourCurrentPlan": {
+   "sig": "9e71c9f1",
+   "v": "ok"
+  },
+  "CompletedForm:DescriptionForAnonymous": {
+   "sig": "ba1f5111",
+   "v": "ok"
+  },
+  "CompletedForm:FormVDRNextRecepientDescription": {
+   "sig": "4445866d",
+   "v": "ok"
+  },
+  "CompletedForm:LinkToViewOnlyForm": {
+   "sig": "9a678cc5",
+   "v": "ok"
+  },
+  "Confirm:ConnectAppDescription": {
+   "sig": "980b7480",
+   "v": "ok"
+  },
+  "Confirm:DeleteProfileConfirmation": {
+   "sig": "90c4e73e",
+   "v": "ok"
+  },
+  "Confirm:DeleteProfileConfirmationInfo": {
+   "sig": "89ff9144",
+   "v": "ok"
+  },
+  "Confirm:DeleteProfileSuccessMessage": {
+   "sig": "c05e95ba",
+   "v": "ok"
+  },
+  "Confirm:EmailAndPasswordCopiedToClipboard": {
+   "sig": "5db6b7c3",
+   "v": "ok"
+  },
+  "Confirm:EnterAppCodeTitle": {
+   "sig": "1f04c777",
+   "v": "ok"
+  },
+  "Confirm:PhoneSubtitle": {
+   "sig": "3df67785",
+   "v": "ok"
+  },
+  "Confirm:Reactivate": {
+   "sig": "0847f73d",
+   "v": "ok"
+  },
+  "Confirm:SignUp": {
+   "sig": "622d0adb",
+   "v": "ok"
+  },
+  "Confirm:SuccessDeactivate": {
+   "sig": "76392949",
+   "v": "ok"
+  },
+  "Confirm:SuccessReactivate": {
+   "sig": "0e37a387",
+   "v": "ok"
+  },
+  "Confirm:SuccessRemoved": {
+   "sig": "0da3f145",
+   "v": "ok"
+  },
+  "Confirm:SuccessUnblock": {
+   "sig": "6a185db2",
+   "v": "ok"
+  },
+  "Confirm:TfaTitle": {
+   "sig": "466c5cb1",
+   "v": "ok"
+  },
+  "Confirm:VerifyConnectionDescription": {
+   "sig": "c743897a",
+   "v": "ok"
+  },
+  "Consent:ConsentDescription": {
+   "sig": "0e2ad1f8",
+   "v": "ok"
+  },
+  "Consent:ConsentSubHeader": {
+   "sig": "c2f88969",
+   "v": "ok"
+  },
+  "Consent:ToContinue": {
+   "sig": "294a2c45",
+   "v": "ok"
+  },
+  "ConvertDialog:FileUploadTitle": {
+   "sig": "f1eace47",
+   "v": "ok"
+  },
+  "ConvertPasswordDialog:ConversionPasswordMasterFormCaption": {
+   "sig": "4f92af97",
+   "v": "ok"
+  },
+  "ConvertPasswordDialog:CreationError": {
+   "sig": "c3bf932f",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:AutomaticIndexingDescription": {
+   "sig": "922baccc",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:CreateRoomConfirmation": {
+   "sig": "11f4b468",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:Diagonal": {
+   "sig": "e7f3cc7b",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:DisableRoomQuotaAgent": {
+   "sig": "dea7f4ef",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:NeedMoreIntegrationsDescription": {
+   "sig": "20617889",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:NoDatabaseConnectionsRoomAdmin": {
+   "sig": "63f87514",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:PublicRoomBarDescription": {
+   "sig": "b318b9a9",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:StorageDescription": {
+   "sig": "32203d43",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:StorageDescriptionAgent": {
+   "sig": "5bd06194",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:StorageDescriptionFormSpace": {
+   "sig": "5c6ff791",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:ThirdPartyStorageComboBoxPlaceholder": {
+   "sig": "5782bdf7",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert": {
+   "sig": "598e510b",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription": {
+   "sig": "6ac22804",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:UserName": {
+   "sig": "1f74ba20",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:ViewerInfo": {
+   "sig": "24187904",
+   "v": "ok"
+  },
+  "DashboardTour:DashboardDevTools": {
+   "sig": "12f99fd0",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:DescriptionDataReassignment": {
+   "sig": "e5b17784",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:NewDataOwner": {
+   "sig": "3bfbe44d",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:ReassigningDataToItself": {
+   "sig": "85505973",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:RoomsOnlyReassignment": {
+   "sig": "1d36516d",
+   "v": "ok"
+  },
+  "DeepLink:DeepLinkOnlyAppText": {
+   "sig": "2e7f3798",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteItemsSharedNote": {
+   "sig": "0f176362",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteTemplateWarning": {
+   "sig": "f51ffb31",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteTemplates": {
+   "sig": "893cf2a2",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:DeleteReassignDescriptionUser": {
+   "sig": "c6a4a503",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest": {
+   "sig": "e8b32a6c",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:DeleteUserMessage": {
+   "sig": "aa267871",
+   "v": "ok"
+  },
+  "DeleteSelfProfileDialog:DeleteOwnerRestrictionText": {
+   "sig": "f199e233",
+   "v": "ok"
+  },
+  "DeleteSelfProfileDialog:DeleteProfileInfo": {
+   "sig": "2077cd04",
+   "v": "ok"
+  },
+  "DocsConnect:CardDescription": {
+   "sig": "754dff82",
+   "v": "ok"
+  },
+  "DocsConnect:ChipPlugins": {
+   "sig": "d2b2253b",
+   "v": "ok"
+  },
+  "DocsConnect:DocsConnectionDescription": {
+   "sig": "c8b3c867",
+   "v": "ok"
+  },
+  "DocsConnect:PlanPurchased": {
+   "sig": "94c10180",
+   "v": "ok"
+  },
+  "DocsConnect:SubscriptionCanceledTitle": {
+   "sig": "f993782d",
+   "v": "ok"
+  },
+  "DocsConnect:TariffPlanAutoCanceled": {
+   "sig": "22f939fa",
+   "v": "ok"
+  },
+  "DocsConnect:TopUpAndBuy": {
+   "sig": "96dcf9f5",
+   "v": "ok"
+  },
+  "DocsConnect:TopUpHint": {
+   "sig": "8a10a117",
+   "v": "ok"
+  },
+  "DocsConnect:TrialAvailable": {
+   "sig": "f13419d4",
+   "v": "ok"
+  },
+  "DocsConnect:UnusedSubscriptionCredit": {
+   "sig": "ce056d43",
+   "v": "ok"
+  },
+  "Editor:DocumentConverted": {
+   "sig": "7117d3d8",
+   "v": "ok",
+   "s": "Asiakirja on muunnettu tiedostoksi {{title}}, jotta sitä voidaan muokata",
+   "d": "The name of the converted file has no case ending or head noun, so the sentence is ungrammatical."
+  },
+  "Editor:FileLocation": {
+   "sig": "de0524e4",
+   "v": "ok"
+  },
+  "Editor:SelectFilesType": {
+   "sig": "487eaf56",
+   "v": "ok"
+  },
+  "EmptyView:AgentsCreateDescription": {
+   "sig": "d64c5973",
+   "v": "ok"
+  },
+  "EmptyView:AgentsEmptyDescription": {
+   "sig": "e8878303",
+   "v": "ok"
+  },
+  "EmptyView:CollaborationRoomEmptyTitle": {
+   "sig": "be37fedb",
+   "v": "ok"
+  },
+  "EmptyView:CreateDocumentDescription": {
+   "sig": "81b44b90",
+   "v": "ok"
+  },
+  "EmptyView:CreateFormDescription": {
+   "sig": "627dbea7",
+   "v": "ok"
+  },
+  "EmptyView:CustomRoomEmptyTitle": {
+   "sig": "7d3c6f18",
+   "v": "ok"
+  },
+  "EmptyView:EmptyTemplatesDescription": {
+   "sig": "67c5f4a4",
+   "v": "ok"
+  },
+  "EmptyView:FormFolderDefaultUserDescription": {
+   "sig": "c53478f0",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBaseEmptyUserDescription": {
+   "sig": "c25f19c1",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBaseInviteDescription": {
+   "sig": "20d1d9e0",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBasesEmptyDescription": {
+   "sig": "c7224efd",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBasesEmptyTitle": {
+   "sig": "adea11a2",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBasesEmptyUserDescription": {
+   "sig": "1f50ee92",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBasesEmptyUserTitle": {
+   "sig": "5bf7c0d9",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBasesNeedVectorizationAdmin": {
+   "sig": "4bb54132",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBasesNeedVectorizationUser": {
+   "sig": "ace9c026",
+   "v": "ok"
+  },
+  "EmptyView:MigrationDataTitle": {
+   "sig": "ee40c099",
+   "v": "ok"
+  },
+  "EmptyView:PublicRoomEmptyTitle": {
+   "sig": "c465cf95",
+   "v": "ok"
+  },
+  "EmptyView:SharePublicRoomOptionDescription": {
+   "sig": "2561c9da",
+   "v": "ok"
+  },
+  "EmptyView:TemplateAccessDescription": {
+   "sig": "fd97ea52",
+   "v": "ok"
+  },
+  "EmptyView:VirtualDataRoomEmptyTitle": {
+   "sig": "21ac5d04",
+   "v": "ok"
+  },
+  "Files:AddAdminByNameOrEmail": {
+   "sig": "c810d8d0",
+   "v": "ok"
+  },
+  "Files:AddUsersOrGroupsDescription": {
+   "sig": "03a4232d",
+   "v": "ok"
+  },
+  "Files:AddUsersOrGroupsTitle": {
+   "sig": "a0c1a81e",
+   "v": "ok"
+  },
+  "Files:AfterFilesWillBeDeletedPermanently": {
+   "sig": "1ebdb799",
+   "v": "ok"
+  },
+  "Files:AllLinksAreDisabled": {
+   "sig": "f79c7463",
+   "v": "ok"
+  },
+  "Files:Converting": {
+   "sig": "6a9a1fd1",
+   "v": "ok"
+  },
+  "Files:CreateNewFolderInStorage": {
+   "sig": "b8dcc877",
+   "v": "ok"
+  },
+  "Files:CreateNewLink": {
+   "sig": "d4f7b48a",
+   "v": "ok"
+  },
+  "Files:EmptyFormFolderDoneDescriptionText": {
+   "sig": "46a05c56",
+   "v": "ok"
+  },
+  "Files:EmptyFormSubFolderProgressDescriptionText": {
+   "sig": "3d71bf9d",
+   "v": "ok"
+  },
+  "Files:ErrorChangeIndex": {
+   "sig": "f5eaff50",
+   "v": "ok"
+  },
+  "Files:ErrorCopyItems": {
+   "sig": "b18f81ad",
+   "v": "ok",
+   "s": "Virhe kopioitaessa <2>{{qty}} elementtiä</2> kohteeseen <1>{{folderName}}</1>"
+  },
+  "Files:ErrorDuplicateItem": {
+   "sig": "d722253c",
+   "v": "ok"
+  },
+  "Files:ErrorMoveItems": {
+   "sig": "3a38e684",
+   "v": "ok",
+   "s": "Virhe siirrettäessä <2>{{qty}} elementtiä</2> kohteeseen <1>{{folderName}}</1>"
+  },
+  "Files:ExitWithoutSavingDescription": {
+   "sig": "c22817b7",
+   "v": "ok"
+  },
+  "Files:ExportRoomIndexAlreadyInProgressError": {
+   "sig": "200a4b85",
+   "v": "ok"
+  },
+  "Files:ExportingIndex": {
+   "sig": "33af92c4",
+   "v": "ok"
+  },
+  "Files:FilesMovedToTrashNotice": {
+   "sig": "de90a6b3",
+   "v": "ok"
+  },
+  "Files:FormRoomCreationLimit": {
+   "sig": "7716f7ab",
+   "v": "ok"
+  },
+  "Files:KnowledgeBaseCreatedFilesSkipped": {
+   "sig": "501ae70d",
+   "v": "ok"
+  },
+  "Files:KnowledgeBaseFromRoomCreated": {
+   "sig": "84a3aff7",
+   "v": "ok"
+  },
+  "Files:LastActivity": {
+   "sig": "d76e796d",
+   "v": "ok"
+  },
+  "Files:LeaveRoomFormFillingWarning": {
+   "sig": "92eed292",
+   "v": "ok"
+  },
+  "Files:MarkAsRevision": {
+   "sig": "a78bff0f",
+   "v": "ok"
+  },
+  "Files:MarkingRead": {
+   "sig": "a4c0e690",
+   "v": "ok"
+  },
+  "Files:MoveToPublicRoomTitle": {
+   "sig": "ac55cb7d",
+   "v": "ok"
+  },
+  "Files:NoExternalLinks": {
+   "sig": "cc927314",
+   "v": "ok"
+  },
+  "Files:PersonalContentRemovalNotice": {
+   "sig": "1a7cf95b",
+   "v": "ok"
+  },
+  "Files:RecentlyOpenedTooltip": {
+   "sig": "680dff58",
+   "v": "ok"
+  },
+  "Files:RemovedFromRecent": {
+   "sig": "2a075406",
+   "v": "ok"
+  },
+  "Files:ReorderIndex": {
+   "sig": "a5eb736d",
+   "v": "ok"
+  },
+  "Files:RevokeSharedLinkDescriptionCustomRoom": {
+   "sig": "2eff3225",
+   "v": "ok"
+  },
+  "Files:RevokeSharedLinkDescriptionPublicRoom": {
+   "sig": "d396cc93",
+   "v": "ok"
+  },
+  "Files:ScheduledTrashMove": {
+   "sig": "dcf77457",
+   "v": "ok"
+  },
+  "Files:ShareFolderRoomDescription": {
+   "sig": "9f2ea346",
+   "v": "ok"
+  },
+  "Files:SyncWithDatabase": {
+   "sig": "9e608e46",
+   "v": "ok"
+  },
+  "Files:SyncWithDatabasePending": {
+   "sig": "bc04d457",
+   "v": "ok"
+  },
+  "Files:SyncWithDatabaseStatus": {
+   "sig": "7c3ea9d5",
+   "v": "ok"
+  },
+  "Files:TooltipElementsCopyMessage": {
+   "sig": "23c9cbab",
+   "v": "ok",
+   "s": "Kopioi {{element}} elementtiä",
+   "d": "A noun after a number must be in the partitive singular."
+  },
+  "Files:TooltipElementsMoveMessage": {
+   "sig": "94ef7d6e",
+   "v": "ok",
+   "s": "Siirrä {{element}} elementtiä",
+   "d": "A noun after a number must be in the partitive singular."
+  },
+  "Files:YourUserTypeHasChanged": {
+   "sig": "411e2f43",
+   "v": "ok"
+  },
+  "FilesTour:TourBringFiles": {
+   "sig": "193ee879",
+   "v": "ok"
+  },
+  "FormGallery:ErrorViewHeader": {
+   "sig": "0ce5be8b",
+   "v": "ok"
+  },
+  "FormGallery:OnlyPdfFormTemplates": {
+   "sig": "5df19c22",
+   "v": "ok"
+  },
+  "GroupingRooms:ChangesApplied": {
+   "sig": "12e35d37",
+   "v": "ok"
+  },
+  "GroupingRooms:DisablingRoomGroups": {
+   "sig": "1c52ff2d",
+   "v": "ok"
+  },
+  "GroupingRooms:RemoveGroupConfirmation": {
+   "sig": "a3ec0b96",
+   "v": "ok"
+  },
+  "GroupingRooms:RemoveGroupInfo": {
+   "sig": "999994bd",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomAddedToGroup": {
+   "sig": "4104076e",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomRemovedFromGroup": {
+   "sig": "6e80507b",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomsAddedToGroup": {
+   "sig": "e809addf",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomsRemovedFromGroup": {
+   "sig": "2046ff99",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysCopySelectedItems": {
+   "sig": "cdb9b602",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysDisablesSelectionArea": {
+   "sig": "a47c464e",
+   "v": "ok"
+  },
+  "InfoPanel:AndMoreLabel": {
+   "sig": "3c029269",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomCollectionConnectedDescriptionRoom": {
+   "sig": "c506be24",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomGoToCompleteFolder": {
+   "sig": "29f791ec",
+   "v": "ok"
+  },
+  "InfoPanel:HistoryThirdParty": {
+   "sig": "d366cb85",
+   "v": "ok"
+  },
+  "InfoPanel:Resolution": {
+   "sig": "9c668c88",
+   "v": "ok"
+  },
+  "InfoPanel:StorageType": {
+   "sig": "193eb874",
+   "v": "ok"
+  },
+  "InviteDialog:InviteMembersSearchPlaceholder": {
+   "sig": "7b9e4f3b",
+   "v": "ok"
+  },
+  "InviteDialog:InviteViaLinkDescriptionAccounts": {
+   "sig": "144a74f8",
+   "v": "ok",
+   "s": "Luo universaali linkki, jonka kautta käyttäjät voivat liittyä työtilaan itse"
+  },
+  "JavascriptSdk:ActionButtonDescription": {
+   "sig": "15351fbb",
+   "v": "ok"
+  },
+  "JavascriptSdk:AllowedFileTypes": {
+   "sig": "ea1306c8",
+   "v": "ok"
+  },
+  "JavascriptSdk:AvailableFileTypes": {
+   "sig": "a7362ea8",
+   "v": "ok"
+  },
+  "JavascriptSdk:CSPHelp": {
+   "sig": "f7e80a32",
+   "v": "ok"
+  },
+  "JavascriptSdk:CancelButtonText": {
+   "sig": "68b2b5f7",
+   "v": "ok"
+  },
+  "JavascriptSdk:CreateSampleFileSelector": {
+   "sig": "c4288550",
+   "v": "ok"
+  },
+  "JavascriptSdk:CreateSamplePublicRoom": {
+   "sig": "c8d53468",
+   "v": "ok"
+  },
+  "JavascriptSdk:CreateSampleRoomSelector": {
+   "sig": "c5430867",
+   "v": "ok"
+  },
+  "JavascriptSdk:CreateSampleUploader": {
+   "sig": "650b03ef",
+   "v": "ok"
+  },
+  "JavascriptSdk:DestinationFolderId": {
+   "sig": "3c1b8dd7",
+   "v": "ok"
+  },
+  "JavascriptSdk:EnterPage": {
+   "sig": "92716685",
+   "v": "ok"
+  },
+  "JavascriptSdk:FeedbackAndSupportLink": {
+   "sig": "bad0a2e9",
+   "v": "ok",
+   "s": "Palaute ja tuki",
+   "d": "The ampersand without spaces copies English; Finnish writes 'ja', as in the corrected menu item."
+  },
+  "JavascriptSdk:HelperText": {
+   "sig": "0e7557bb",
+   "v": "ok"
+  },
+  "JavascriptSdk:HtmlCodeDescription": {
+   "sig": "39310cbc",
+   "v": "ok"
+  },
+  "JavascriptSdk:LimitByTime": {
+   "sig": "34ae9037",
+   "v": "ok"
+  },
+  "JavascriptSdk:LinkSetDescription": {
+   "sig": "61e13326",
+   "v": "ok"
+  },
+  "JavascriptSdk:LinkSetDescription2": {
+   "sig": "78a56139",
+   "v": "ok"
+  },
+  "JavascriptSdk:LinkSetDescription3": {
+   "sig": "5b23696f",
+   "v": "ok"
+  },
+  "JavascriptSdk:MaximumFileSizeDescription": {
+   "sig": "ad8a2b5c",
+   "v": "ok"
+  },
+  "JavascriptSdk:MaximumFolderSize": {
+   "sig": "08cc73f6",
+   "v": "ok"
+  },
+  "JavascriptSdk:MaximumFolderSizeDescription": {
+   "sig": "2371a276",
+   "v": "ok"
+  },
+  "JavascriptSdk:MaximumTotalUploadSize": {
+   "sig": "14d4a478",
+   "v": "ok"
+  },
+  "JavascriptSdk:MenuDescription": {
+   "sig": "441578c4",
+   "v": "ok"
+  },
+  "JavascriptSdk:NPMCodeInstallStep": {
+   "sig": "404584e8",
+   "v": "ok"
+  },
+  "JavascriptSdk:PublicRoomPresetInfo": {
+   "sig": "def3e204",
+   "v": "ok"
+  },
+  "JavascriptSdk:RightPanelCollapsed": {
+   "sig": "c334ec37",
+   "v": "ok"
+  },
+  "JavascriptSdk:SDKDescription": {
+   "sig": "734cf766",
+   "v": "ok"
+  },
+  "JavascriptSdk:Scale": {
+   "sig": "38a410a7",
+   "v": "ok"
+  },
+  "JavascriptSdk:SdkPackageVersionInfo": {
+   "sig": "a2d8b6ba",
+   "v": "ok"
+  },
+  "JavascriptSdk:SelectButtonText": {
+   "sig": "b8a3d0f7",
+   "v": "ok"
+  },
+  "JavascriptSdk:SelectToPortal": {
+   "sig": "9f6e48ff",
+   "v": "ok"
+  },
+  "JavascriptSdk:SetItUp": {
+   "sig": "4c19aa2f",
+   "v": "ok"
+  },
+  "JavascriptSdk:SettingUpColumnsDescription": {
+   "sig": "636975c9",
+   "v": "ok"
+  },
+  "JavascriptSdk:SingleFileDescription": {
+   "sig": "02bf818d",
+   "v": "ok"
+  },
+  "JavascriptSdk:SingleFolderDescription": {
+   "sig": "6f20b5b1",
+   "v": "ok"
+  },
+  "JavascriptSdk:Subtitle": {
+   "sig": "f5977a26",
+   "v": "ok"
+  },
+  "JavascriptSdk:SubtitleDescription": {
+   "sig": "dbaee0a5",
+   "v": "ok"
+  },
+  "JavascriptSdk:TabPlugins": {
+   "sig": "3ee8772c",
+   "v": "ok"
+  },
+  "JavascriptSdk:TotalSizeMustBeGreater": {
+   "sig": "0c350ebe",
+   "v": "ok"
+  },
+  "JavascriptSdk:UploadFoldersDescription": {
+   "sig": "a8f1afb3",
+   "v": "ok"
+  },
+  "JavascriptSdk:UploadMode": {
+   "sig": "ce566651",
+   "v": "ok"
+  },
+  "JavascriptSdk:ViewerDescription": {
+   "sig": "392d7aca",
+   "v": "ok"
+  },
+  "Ldap:LdapAddCertificateToStoreConfirmation": {
+   "sig": "2216f8b9",
+   "v": "ok"
+  },
+  "Ldap:LdapAttributeMapping": {
+   "sig": "754f8aae",
+   "v": "ok"
+  },
+  "Ldap:LdapAuthenticationTooltip": {
+   "sig": "01708673",
+   "v": "ok"
+  },
+  "Ldap:LdapAutoSyncToggleDescription": {
+   "sig": "45139014",
+   "v": "ok"
+  },
+  "Ldap:LdapConnectionTypeStartTlsTooltip": {
+   "sig": "0fd37e3a",
+   "v": "ok"
+  },
+  "Ldap:LdapConnectionTypeUnencrypted": {
+   "sig": "44d481ca",
+   "v": "ok"
+  },
+  "Ldap:LdapGroupDN": {
+   "sig": "255a925b",
+   "v": "ok"
+  },
+  "Ldap:LdapGroupDNTooltip": {
+   "sig": "b73be821",
+   "v": "ok"
+  },
+  "Ldap:LdapGroupNameAttributeTooltip": {
+   "sig": "0652961c",
+   "v": "ok"
+  },
+  "Ldap:LdapGroupUserAttributeTooltip": {
+   "sig": "8300826e",
+   "v": "ok"
+  },
+  "Ldap:LdapIntegrationDescription": {
+   "sig": "18abeaf7",
+   "v": "ok"
+  },
+  "Ldap:LdapMobileSettingsDescription": {
+   "sig": "029cf0cd",
+   "v": "ok"
+  },
+  "Ldap:LdapMobileSyncDescription": {
+   "sig": "6548e501",
+   "v": "ok"
+  },
+  "Ldap:LdapQuotaInfo": {
+   "sig": "915cbfe0",
+   "v": "ok"
+  },
+  "Ldap:LdapSecondName": {
+   "sig": "e1237e1c",
+   "v": "ok"
+  },
+  "Ldap:LdapSendWelcomeLetterTooltip": {
+   "sig": "f5497896",
+   "v": "ok"
+  },
+  "Ldap:LdapSettingsUniqueHash": {
+   "sig": "ad4922e3",
+   "v": "ok"
+  },
+  "Ldap:LdapSettingsValidFrom": {
+   "sig": "258cbbe0",
+   "v": "ok"
+  },
+  "Ldap:LdapSettingsValidUntil": {
+   "sig": "df101885",
+   "v": "ok"
+  },
+  "Ldap:LdapSyncCronTitle": {
+   "sig": "2d6cbd96",
+   "v": "ok"
+  },
+  "Ldap:LdapUserDN": {
+   "sig": "5040a57d",
+   "v": "ok"
+  },
+  "Ldap:LdapUserDNTooltip": {
+   "sig": "518787ab",
+   "v": "ok"
+  },
+  "Ldap:LdapUserQuotaTooltip": {
+   "sig": "d67e1550",
+   "v": "ok"
+  },
+  "Ldap:LdapUsersType": {
+   "sig": "bddd22b7",
+   "v": "ok"
+  },
+  "Login:ConfirmEmailChangeText": {
+   "sig": "50ee20b2",
+   "v": "ok"
+  },
+  "Login:ErrorInvalidText": {
+   "sig": "3b8ae001",
+   "v": "ok"
+  },
+  "MainBar:ArchivedRoomsOrContact": {
+   "sig": "46c9dc26",
+   "v": "ok"
+  },
+  "MainBar:DeleteAIChatItemsOrContact": {
+   "sig": "9dd7baaa",
+   "v": "ok"
+  },
+  "MainBar:PersonalQuotaHeader": {
+   "sig": "45727309",
+   "v": "ok"
+  },
+  "MainBar:PersonalQuotaHeaderForAdmins": {
+   "sig": "73267089",
+   "v": "ok"
+  },
+  "MainBar:PersonalUserQuotaAdminsDescription": {
+   "sig": "43222ca2",
+   "v": "ok"
+  },
+  "MainBar:PersonalUserQuotaDescription": {
+   "sig": "bdac2235",
+   "v": "ok"
+  },
+  "MainBar:RemoveFilesOrContactToUpgrade": {
+   "sig": "fdc5d3b5",
+   "v": "ok"
+  },
+  "MainBar:RemoveFilesOrContactToUpgradeQuota": {
+   "sig": "334f21a9",
+   "v": "ok"
+  },
+  "MainBar:RoomQuotaHeader": {
+   "sig": "4e2b24c9",
+   "v": "ok"
+  },
+  "MainBar:StorageAndRoomHeader": {
+   "sig": "2fee930f",
+   "v": "ok"
+  },
+  "MainBar:StorageAndRoomLimitHeader": {
+   "sig": "cf3a8bae",
+   "v": "ok"
+  },
+  "MainBar:StorageAndUserHeader": {
+   "sig": "4dcf52fc",
+   "v": "ok"
+  },
+  "MainBar:StorageAndUserTariffLimitHeader": {
+   "sig": "98d023f2",
+   "v": "ok"
+  },
+  "MainBar:StorageLimitHeader": {
+   "sig": "3750a467",
+   "v": "ok"
+  },
+  "MainBar:TenantCustomQuotaDescription": {
+   "sig": "d12ab784",
+   "v": "ok"
+  },
+  "MainBar:UserTariffAlmostReached": {
+   "sig": "1236d1e8",
+   "v": "ok"
+  },
+  "MainBar:UserTariffAlmostReachedForAdmins": {
+   "sig": "cab78dd8",
+   "v": "ok"
+  },
+  "MainBar:UserTariffLimitHeader": {
+   "sig": "8b9776b8",
+   "v": "ok"
+  },
+  "MainBar:UserTariffReached": {
+   "sig": "86810d57",
+   "v": "ok"
+  },
+  "MainBar:UserTariffReachedForAdmins": {
+   "sig": "89426fcb",
+   "v": "ok"
+  },
+  "MainBar:WalletLowBalanceDescription": {
+   "sig": "5b4938e6",
+   "v": "ok"
+  },
+  "MainBar:WalletLowBalanceHeader": {
+   "sig": "243cb2f2",
+   "v": "ok"
+  },
+  "Management:EncryptDataDescription": {
+   "sig": "5a1cf94b",
+   "v": "ok"
+  },
+  "Management:EncryptDataWarningDescription": {
+   "sig": "ef5794ad",
+   "v": "ok"
+  },
+  "Management:PortalStats": {
+   "sig": "b20230fd",
+   "v": "ok"
+  },
+  "Management:SettingsDisabled": {
+   "sig": "9cd151b9",
+   "v": "ok"
+  },
+  "Notifications:AdminSetupRequired": {
+   "sig": "e5fc8e21",
+   "v": "ok"
+  },
+  "Notifications:SuccessDisconnected": {
+   "sig": "91130188",
+   "v": "ok"
+  },
+  "OAuth:AllowPKCE": {
+   "sig": "6a6c068d",
+   "v": "ok"
+  },
+  "OAuth:AllowPKCEHelpButton": {
+   "sig": "1c197232",
+   "v": "ok"
+  },
+  "OAuth:AllowedOriginsHelpButton": {
+   "sig": "db9cc44c",
+   "v": "ok"
+  },
+  "OAuth:AuthorizeLink": {
+   "sig": "196c71fc",
+   "v": "ok"
+  },
+  "OAuth:ClientHelpButton": {
+   "sig": "c832842d",
+   "v": "ok",
+   "s": "Kirjautumistiedot OAuth 2.0:n käyttämiseen todennustyyppinäsi.<br/> <strong>Huomio:</strong> Kaikki yrityksen järjestelmänvalvojat, jotka tietävät sovelluksen client ID:n, voivat hakea tietoja sovelluksesta, mukaan lukien sovelluksen nimi, todennustyyppi, sovelluksen laajuudet ja uudelleenohjauksen URI."
+  },
+  "OAuth:DeleteApplicationDescription": {
+   "sig": "b8491e34",
+   "v": "ok"
+  },
+  "OAuth:DeleteApplicationsDescription": {
+   "sig": "b9d87c72",
+   "v": "ok"
+  },
+  "OAuth:DisableApplicationsDescription": {
+   "sig": "09fcac77",
+   "v": "ok"
+  },
+  "OAuth:ErrorName": {
+   "sig": "b8462813",
+   "v": "ok"
+  },
+  "OAuth:ErrorWrongURL": {
+   "sig": "d02bb0a9",
+   "v": "ok"
+  },
+  "OAuth:GenerateTokenNote": {
+   "sig": "fdac0c09",
+   "v": "ok"
+  },
+  "OAuth:GenerateTokenScope": {
+   "sig": "aa3b7334",
+   "v": "ok"
+  },
+  "OAuth:GenerateTokenWarning": {
+   "sig": "e7b6c022",
+   "v": "ok"
+  },
+  "OAuth:NoOAuthAppHeader": {
+   "sig": "61f95cd3",
+   "v": "ok"
+  },
+  "OAuth:OAuthAppDescription": {
+   "sig": "c02755a8",
+   "v": "ok"
+  },
+  "OAuth:OAuthHeaderBlock": {
+   "sig": "a4f21fed",
+   "v": "ok"
+  },
+  "OAuth:PrivacyPolicyURL": {
+   "sig": "dac45390",
+   "v": "ok"
+  },
+  "OAuth:PrivacyPolicyURLHelpButton": {
+   "sig": "3d7b99b4",
+   "v": "ok"
+  },
+  "OAuth:Read": {
+   "sig": "8e552664",
+   "v": "ok"
+  },
+  "OAuth:RedirectsURLS": {
+   "sig": "515b55eb",
+   "v": "ok"
+  },
+  "OAuth:RedirectsURLSHelpButton": {
+   "sig": "1f7060fa",
+   "v": "ok"
+  },
+  "OAuth:ResetDescription": {
+   "sig": "fa78db0e",
+   "v": "ok"
+  },
+  "OAuth:RevokeConsentDescription": {
+   "sig": "521b0ab9",
+   "v": "ok"
+  },
+  "OAuth:RevokeConsentDescriptionGroup": {
+   "sig": "ad3d8f99",
+   "v": "ok"
+  },
+  "OAuth:TermsOfServiceURL": {
+   "sig": "fb6d1aa5",
+   "v": "ok"
+  },
+  "OAuth:Write": {
+   "sig": "f5f20906",
+   "v": "ok"
+  },
+  "Payments:CannotCreatePaidUsers": {
+   "sig": "ea342983",
+   "v": "ok"
+  },
+  "Payments:NewUsersWillExceedMembersLimit": {
+   "sig": "10d540d2",
+   "v": "ok"
+  },
+  "Payments:NumberOfUsersAccordingToTariff": {
+   "sig": "d79019ef",
+   "v": "ok"
+  },
+  "Payments:UsersQuotaAlmostExhausted": {
+   "sig": "949d5d92",
+   "v": "ok"
+  },
+  "People:RemoveUser": {
+   "sig": "46ad61c2",
+   "v": "ok"
+  },
+  "PeopleTranslations:DisableUserButton": {
+   "sig": "7cff1def",
+   "v": "ok"
+  },
+  "PeopleTranslations:EnableUserButton": {
+   "sig": "5e6c5df3",
+   "v": "ok"
+  },
+  "PeopleTranslations:GuestsRemoved": {
+   "sig": "109b500e",
+   "v": "ok"
+  },
+  "PeopleTranslations:LDAPAccountTooltip": {
+   "sig": "d914db9f",
+   "v": "ok"
+  },
+  "PeopleTranslations:SuccessDeleteGroups": {
+   "sig": "3ee9f998",
+   "v": "ok"
+  },
+  "PortalUnavailable:AccessingProblemContact": {
+   "sig": "79536007",
+   "v": "ok"
+  },
+  "Profile:LogoutFrom": {
+   "sig": "d1b7da2b",
+   "v": "ok"
+  },
+  "Profile:SuccessLogout": {
+   "sig": "09fdb7ea",
+   "v": "ok"
+  },
+  "Profile:TelegramAccountDisconnect": {
+   "sig": "f846a0c6",
+   "v": "ok"
+  },
+  "ResetApplicationDialog:ResetApplicationDescription": {
+   "sig": "b3eb19ea",
+   "v": "ok"
+  },
+  "ResetApplicationDialog:SuccessResetApplication": {
+   "sig": "d6715885",
+   "v": "ok"
+  },
+  "SMTPSettings:HostLogin": {
+   "sig": "00e67f9f",
+   "v": "ok"
+  },
+  "SMTPSettings:HostPassword": {
+   "sig": "772eaeb5",
+   "v": "ok"
+  },
+  "Settings:APIKeyDeactivated": {
+   "sig": "4e98b937",
+   "v": "ok"
+  },
+  "Settings:APIKeyExpired": {
+   "sig": "476fe07b",
+   "v": "ok"
+  },
+  "Settings:AddEmailsDescription": {
+   "sig": "bc968a94",
+   "v": "ok"
+  },
+  "Settings:AdminsMessageMobileDescription": {
+   "sig": "de3e7000",
+   "v": "ok"
+  },
+  "Settings:ApiKeyLifetime": {
+   "sig": "0adafb02",
+   "v": "ok"
+  },
+  "Settings:ApiKeysCardDescription": {
+   "sig": "f1d1fa94",
+   "v": "ok"
+  },
+  "Settings:ApiKeysDescription": {
+   "sig": "3e47f052",
+   "v": "ok"
+  },
+  "Settings:ApiKeysShareDescription": {
+   "sig": "975b44d1",
+   "v": "ok"
+  },
+  "Settings:AppliesToDocumentsDescription": {
+   "sig": "82f3a5da",
+   "v": "ok"
+  },
+  "Settings:AppliesToRoomsDescription": {
+   "sig": "78f71077",
+   "v": "ok"
+  },
+  "Settings:ByApp": {
+   "sig": "579e331b",
+   "v": "ok"
+  },
+  "Settings:CreateNewSecretKeyDialogDescription": {
+   "sig": "15efb144",
+   "v": "ok"
+  },
+  "Settings:DefaultTemplateApplied": {
+   "sig": "02143864",
+   "v": "ok"
+  },
+  "Settings:DeleteSecretKeyDescription": {
+   "sig": "7f304c3a",
+   "v": "ok"
+  },
+  "Settings:DeleteThemeForever": {
+   "sig": "c106dd27",
+   "v": "ok"
+  },
+  "Settings:DeveloperToolsAccess": {
+   "sig": "ff628d5a",
+   "v": "ok"
+  },
+  "Settings:DeveloperToolsAccessDescription": {
+   "sig": "ac48bbe0",
+   "v": "ok"
+  },
+  "Settings:DeveloperToolsAccessMobileDescription": {
+   "sig": "4cc97123",
+   "v": "ok"
+  },
+  "Settings:DisableAiServicesDescription": {
+   "sig": "447ceaf8",
+   "v": "ok"
+  },
+  "Settings:DisableEmailDescription": {
+   "sig": "1cdda338",
+   "v": "ok"
+  },
+  "Settings:DocsConnectPromoDescription": {
+   "sig": "5df8909d",
+   "v": "ok"
+  },
+  "Settings:DocumentServiceDisableCertificat": {
+   "sig": "b789cb7e",
+   "v": "ok"
+  },
+  "Settings:DocumentServiceLocationHeaderHelp": {
+   "sig": "0c1cb24c",
+   "v": "ok"
+  },
+  "Settings:DocumentServiceLocationUrlInternal": {
+   "sig": "69147c93",
+   "v": "ok"
+  },
+  "Settings:EditColorScheme": {
+   "sig": "1f9e622a",
+   "v": "ok"
+  },
+  "Settings:EditSecretKey": {
+   "sig": "5a894c39",
+   "v": "ok"
+  },
+  "Settings:IPSecurityWarningHelper": {
+   "sig": "6122adca",
+   "v": "ok"
+  },
+  "Settings:Import": {
+   "sig": "61e7763d",
+   "v": "ok"
+  },
+  "Settings:ImportCompleteDescriptionGoogle": {
+   "sig": "d4c4cc3f",
+   "v": "ok"
+  },
+  "Settings:ImportCompleteDescriptionNextcloud": {
+   "sig": "5d772dd4",
+   "v": "ok"
+  },
+  "Settings:ImportCompleteDescriptionWorkspace": {
+   "sig": "37e72429",
+   "v": "ok"
+  },
+  "Settings:ImportFilesDescription": {
+   "sig": "3e1df8ed",
+   "v": "ok"
+  },
+  "Settings:ImportSectionDisabled": {
+   "sig": "1760d1e3",
+   "v": "ok"
+  },
+  "Settings:ImportedUsers": {
+   "sig": "61154788",
+   "v": "ok"
+  },
+  "Settings:IntegrationRequest": {
+   "sig": "c8411a54",
+   "v": "ok"
+  },
+  "Settings:LicenseLimitCounter": {
+   "sig": "0ba69f95",
+   "v": "ok"
+  },
+  "Settings:LicenseLimitDescription": {
+   "sig": "cf66ddf1",
+   "v": "ok"
+  },
+  "Settings:LoginLatestText": {
+   "sig": "f7b8af42",
+   "v": "ok"
+  },
+  "Settings:PortalDeactivationHelper": {
+   "sig": "f24bf15a",
+   "v": "ok"
+  },
+  "Settings:PortalRenamingDescriptionText": {
+   "sig": "ec90b2a4",
+   "v": "ok"
+  },
+  "Settings:ResetTemplateDescription": {
+   "sig": "142157f6",
+   "v": "ok"
+  },
+  "Settings:RestAPIDescription": {
+   "sig": "8aadbb39",
+   "v": "ok"
+  },
+  "Settings:RestoreToDefault": {
+   "sig": "4f2d9b1c",
+   "v": "ok"
+  },
+  "Settings:RoomsQuotaLimit": {
+   "sig": "2d1468de",
+   "v": "ok"
+  },
+  "Settings:SecretKeyCreated": {
+   "sig": "5cbf9d5d",
+   "v": "ok"
+  },
+  "Settings:SecretKeyEdited": {
+   "sig": "e3906578",
+   "v": "ok"
+  },
+  "Settings:SelectUsersDescriptionGoogle": {
+   "sig": "ec1b96ee",
+   "v": "ok"
+  },
+  "Settings:SelectUsersDescriptionNextcloud": {
+   "sig": "ee95df4d",
+   "v": "ok"
+  },
+  "Settings:SelectUsersDescriptionWorkspace": {
+   "sig": "b0b9575d",
+   "v": "ok"
+  },
+  "Settings:SetDefaultRoomQuota": {
+   "sig": "94562108",
+   "v": "ok"
+  },
+  "Settings:SettingPasswordStrengthMobileDescription": {
+   "sig": "288762e1",
+   "v": "ok"
+  },
+  "Settings:SharedFilesAndFoldersDescription": {
+   "sig": "8931248d",
+   "v": "ok"
+  },
+  "Settings:StatisticDescription": {
+   "sig": "314fb61e",
+   "v": "ok"
+  },
+  "Settings:StorageManagement": {
+   "sig": "e0e933b1",
+   "v": "ok"
+  },
+  "Settings:StoragePeriod": {
+   "sig": "7972eff1",
+   "v": "ok"
+  },
+  "Settings:StorageQuotaWarningDescription": {
+   "sig": "cf1c08af",
+   "v": "ok"
+  },
+  "Settings:Top5Users": {
+   "sig": "9eb9b727",
+   "v": "ok"
+  },
+  "Settings:Top5rooms": {
+   "sig": "db841309",
+   "v": "ok"
+  },
+  "Settings:TrustedMailMobileDescription": {
+   "sig": "3171f86a",
+   "v": "ok"
+  },
+  "Settings:TrustedMailSettingDescription": {
+   "sig": "959762d1",
+   "v": "ok"
+  },
+  "Settings:TwoFactorAuthMobileDescription": {
+   "sig": "588f0c23",
+   "v": "ok"
+  },
+  "Settings:TypesAndPrivileges": {
+   "sig": "61762ba0",
+   "v": "ok"
+  },
+  "Settings:UnsupportedFilesDescription": {
+   "sig": "5f3c4c2e",
+   "v": "ok"
+  },
+  "Settings:UsersQuotaLimit": {
+   "sig": "b981c95b",
+   "v": "ok"
+  },
+  "Settings:WantToContinueQuota": {
+   "sig": "46a1871a",
+   "v": "ok"
+  },
+  "Settings:WebhooksDescription": {
+   "sig": "efb1d21b",
+   "v": "ok"
+  },
+  "SingleSignOn:AttributeMatching": {
+   "sig": "d28988dc",
+   "v": "ok"
+  },
+  "SingleSignOn:AttributeMatchingTooltip": {
+   "sig": "679e5608",
+   "v": "ok"
+  },
+  "SingleSignOn:CustomEntryTooltip": {
+   "sig": "6110144f",
+   "v": "ok"
+  },
+  "SingleSignOn:DownloadMetadataXML": {
+   "sig": "6c3aeed5",
+   "v": "ok"
+  },
+  "SingleSignOn:GenerateCertificate": {
+   "sig": "0eca61c4",
+   "v": "ok"
+  },
+  "SingleSignOn:LogoutEndpointUrl": {
+   "sig": "bfe9ce31",
+   "v": "ok"
+  },
+  "SingleSignOn:LogoutEndpointUrlTooltip": {
+   "sig": "55da0b8a",
+   "v": "ok"
+  },
+  "SingleSignOn:NameIDFormat": {
+   "sig": "eda70662",
+   "v": "ok"
+  },
+  "SingleSignOn:SPAssertionConsumerURLTooltip": {
+   "sig": "dce1579b",
+   "v": "ok"
+  },
+  "SingleSignOn:SPEntityId": {
+   "sig": "1556bd61",
+   "v": "ok"
+  },
+  "SingleSignOn:SPSingleLogoutURL": {
+   "sig": "02963ae5",
+   "v": "ok"
+  },
+  "SingleSignOn:SPSingleLogoutURLTooltip": {
+   "sig": "a2426932",
+   "v": "ok"
+  },
+  "SingleSignOn:SignOnEndpointUrl": {
+   "sig": "115d10d9",
+   "v": "ok"
+  },
+  "SingleSignOn:idpSigningAlgorithm": {
+   "sig": "392b4d54",
+   "v": "ok"
+  },
+  "SingleSignOn:spSignExitRequest": {
+   "sig": "cf907af3",
+   "v": "ok"
+  },
+  "SingleSignOn:spSignResponseRequest": {
+   "sig": "4b018999",
+   "v": "ok"
+  },
+  "SocialAuthWelcomeDialog:ReviewAccountDetails": {
+   "sig": "75acfe4e",
+   "v": "ok"
+  },
+  "Translations:FolderTitleBoxNet": {
+   "sig": "167076f4",
+   "v": "ok"
+  },
+  "Translations:SearchByOwner": {
+   "sig": "bb09876a",
+   "v": "ok"
+  },
+  "UploadPanel:NotEnoughStorageDescription": {
+   "sig": "a22acd52",
+   "v": "ok"
+  },
+  "UploadPanel:UploadingAndConversion": {
+   "sig": "477cebcc",
+   "v": "ok"
+  },
+  "WebPlugins:ExpandFunctionality": {
+   "sig": "e53b291c",
+   "v": "ok"
+  },
+  "WebPlugins:GoToRepo": {
+   "sig": "7feb3a0b",
+   "v": "ok"
+  },
+  "WebPlugins:PluginDeletedSuccessfully": {
+   "sig": "d4367bde",
+   "v": "ok"
+  },
+  "WebPlugins:PluginIsNotCompatible": {
+   "sig": "33f28406",
+   "v": "ok",
+   "s": "Liitännäisen SDK-versio ei täsmää {{organizationName}} {{productName}} -version kanssa. Päivitä yhteensopivaan versioon."
+  },
+  "WebPlugins:PluginLoadedSuccessfully": {
+   "sig": "1883fbd9",
+   "v": "ok"
+  },
+  "WebPlugins:PluginNoDefaultExport": {
+   "sig": "b6b1ae84",
+   "v": "ok"
+  },
+  "WebPlugins:PluginNotRegistered": {
+   "sig": "02651e84",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDK": {
+   "sig": "9740dc8f",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDKDescription": {
+   "sig": "1b4dd306",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDKInstruction": {
+   "sig": "c7aa8cd7",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSamples": {
+   "sig": "c99e852c",
+   "v": "ok"
+  },
+  "Webhooks:DeleteWebhookForeverQuestion": {
+   "sig": "36072eab",
+   "v": "ok"
+  },
+  "Webhooks:EnableSSL": {
+   "sig": "c2e08090",
+   "v": "ok"
+  },
+  "Webhooks:EnterTargetId": {
+   "sig": "7ffef72c",
+   "v": "ok"
+  },
+  "Webhooks:EventID": {
+   "sig": "2ad0a93d",
+   "v": "ok"
+  },
+  "Webhooks:FailedToConnect": {
+   "sig": "9cf69fdb",
+   "v": "ok"
+  },
+  "Webhooks:FormStopped": {
+   "sig": "2ae56466",
+   "v": "ok"
+  },
+  "Webhooks:ResponseHeaderCopied": {
+   "sig": "bee4991a",
+   "v": "ok"
+  },
+  "Webhooks:SecretKeyHint": {
+   "sig": "f1e3bce4",
+   "v": "ok"
+  },
+  "Wizard:ErrorEmail": {
+   "sig": "c5e64f7a",
+   "v": "ok"
+  },
+  "Wizard:License": {
+   "sig": "3d9881f2",
+   "v": "ok"
+  },
+  "login/Errors:ErrorNotAllowedOption": {
+   "sig": "7cd8eabb",
+   "v": "ok"
+  },
+  "login/Errors:ErrorUserNotFound": {
+   "sig": "23b3bfdb",
+   "v": "ok"
+  },
+  "login/Errors:LoginWithAccountNotFound": {
+   "sig": "5dd72e4f",
+   "v": "ok"
+  },
+  "login/Errors:SsoSettingsUserTerminated": {
+   "sig": "a652d7fc",
+   "v": "ok"
+  }
+ },
+ "at": "2026-12-24T15:54:35.307Z"
+}

@@ -1,0 +1,4125 @@
+{
+ "lang": "si",
+ "unit": "terms",
+ "at": "2026-12-24T16:06:33.047Z",
+ "terms": {
+  "room": "කාමරය",
+  "folder": "ෆෝල්ඩරය (not බහාලුම)",
+  "file": "ගොනුව (not ෆයිල්)",
+  "form": "පෝරමය (not ආකෘතිය / ආකෘතිපත්‍රය)",
+  "template": "සැකිල්ල, plural සැකිලි (not ආකෘතිය, අච්චුව)",
+  "model (AI)": "ආකෘතිය",
+  "workspace": "වැඩ අවකාශය (also for portal)",
+  "space (form space)": "අවකාශය / පෝරම අවකාශය",
+  "member": "සාමාජිකයා",
+  "guest": "අමුත්තා, plural අමුත්තන් (not ආගන්තුකයා)",
+  "user": "පරිශීලකයා (not පරිශ්‍රීලකයා)",
+  "group": "කණ්ඩායම (not සමූහය, ප්‍රජාව)",
+  "owner": "හිමිකරු",
+  "manager": "කළමනාකරු",
+  "administrator": "පරිපාලක",
+  "Full admin": "සුපිරි පරිපාලක",
+  "room admin": "කාමර පරිපාලක",
+  "editor": "සංස්කාරකය",
+  "viewer": "නරඹන්නා",
+  "reviewer": "සමාලෝචක",
+  "form filler": "පෝරම පිරවන්නා",
+  "content creator": "අන්තර්ගත නිර්මාණකරු",
+  "quota": "කෝටාව",
+  "storage": "ගබඩාව (not ආචයනය)",
+  "backup": "උපස්ථය (not බැකප්)",
+  "restore": "පුනර්ස්ථාපනය කරන්න",
+  "recovery phrase": "ප්‍රතිසාධන වාක්‍යය",
+  "plugin": "ප්ලගිනය",
+  "add-on": "ඇඩෝනය",
+  "subscription": "දායකත්වය",
+  "plan": "සැලසුම",
+  "payment": "ගෙවීම",
+  "payer": "ගෙවන්නා",
+  "billing": "බිල්පත්කරණය",
+  "wallet": "පසුම්බිය",
+  "top up": "පුරවන්න, noun පිරවීම",
+  "credits": "ක්‍රෙඩිට්",
+  "credit / debit (transaction)": "බැර / හර",
+  "invoice": "ඉන්වොයිසිය",
+  "link": "සබැඳිය",
+  "share": "බෙදාගන්න",
+  "access rights": "ප්‍රවේශ අයිතිවාසිකම්",
+  "invite": "ආරාධනා කරන්න",
+  "archive": "සංරක්ෂිතය, verb සංරක්ෂණය කරන්න",
+  "trash": "කුණු කූඩය",
+  "tag": "ටැගය",
+  "logo": "ලාංඡනය",
+  "API key": "API යතුර",
+  "third-party": "තෙවන පාර්ශ්ව",
+  "domain": "වසම",
+  "sign in": "පිවිසෙන්න",
+  "log out": "නික්මෙන්න",
+  "password": "මුරපදය",
+  "encryption": "සංකේතාංකනය",
+  "encryption key": "සංකේතාංකන යතුර",
+  "encrypted room": "සංකේතිත කාමරය",
+  "watermark": "ජල සලකුණ",
+  "vectorization": "දෛශිකකරණය",
+  "knowledge base": "දැනුම් පදනම",
+  "skill": "කුසලතාව",
+  "AI agent": "AI නියෝජිතයා",
+  "AI agents & tools": "AI නියෝජිතයන් සහ මෙවලම්",
+  "AI Arbiter": "AI බේරුම්කරු",
+  "AI provider": "AI සපයන්නා",
+  "MCP server": "MCP සේවාදායකය",
+  "chat": "කතාබහ",
+  "submission": "ඉදිරිපත් කිරීම",
+  "version": "අනුවාදය",
+  "notification": "දැනුම්දීම",
+  "session": "සැසිය",
+  "device": "උපාංගය",
+  "enable / disable": "සක්‍රිය කරන්න / අක්‍රිය කරන්න (not සබල / අබල)",
+  "delete / remove": "මකන්න / ඉවත් කරන්න",
+  "upload / download": "උඩුගත කරන්න / බාගන්න",
+  "settings": "සැකසුම්",
+  "privacy policy": "රහස්‍යතා ප්‍රතිපත්තිය"
+ },
+ "findings": [
+  {
+   "id": "Common:Debit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Debit is translated with the same word as Credit, so the two transaction filters are identical and Debit is wrong.",
+   "was": "ණය",
+   "s": "හර"
+  },
+  {
+   "id": "Common:Credit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "As a transaction type opposed to Debit the accounting term is needed; the current word means a loan or debt and is also used for Debit.",
+   "was": "ණය",
+   "s": "බැර"
+  },
+  {
+   "id": "Common:Archive",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The Archive section is named with a word derived from 'download'; the archive term is needed.",
+   "was": "බාගන්නා",
+   "s": "සංරක්ෂිතය"
+  },
+  {
+   "id": "Common:GoToSection",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The string is in Slovenian instead of Sinhala.",
+   "was": "Pojdi v {{sectionName}}",
+   "s": "{{sectionName}} වෙත යන්න"
+  },
+  {
+   "id": "PeopleTranslations:MembersCount",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The word for members is in Slovenian instead of Sinhala.",
+   "was": "člani: {{count}}",
+   "s": "සාමාජිකයින්: {{count}}"
+  },
+  {
+   "id": "Files:ShareFolderAction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Share room' although the action shares a folder.",
+   "was": "කාමරය බෙදාගන්න",
+   "s": "ෆෝල්ඩරය බෙදාගන්න"
+  },
+  {
+   "id": "Common:AmazonCSE",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Client-side encryption is translated as server-side, identical to Server-Side Encryption.",
+   "was": "සේවාදායක පාර්ශවීය සංකේතනය",
+   "s": "සේවාලාභී පාර්ශවීය සංකේතාංකනය"
+  },
+  {
+   "id": "Common:AmazonSSE",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word for encryption than the settled one.",
+   "was": "සේවාදායක පාර්ශවීය සංකේතනය",
+   "s": "සේවාදායක පාර්ශවීය සංකේතාංකනය"
+  },
+  {
+   "id": "Common:ServerSideEncryptionMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word for encryption than the settled one.",
+   "was": "සේවාදායක පාර්ශවීය සංකේතන ක්‍රමය",
+   "s": "සේවාදායක පාර්ශවීය සංකේතාංකන ක්‍රමය"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureTitle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says server-side encryption, the opposite of client-side.",
+   "was": "සේවාදායක පැත්තේ අන්ත සිට අන්ත දක්වා සංකේතනය",
+   "s": "සේවාලාභී පාර්ශවයේ අන්ත-සිට-අන්ත සංකේතාංකනය"
+  },
+  {
+   "id": "JavascriptSdk:UploadLimits",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'low limits'; the word for upload is lost.",
+   "was": "අඩු සීමාවන්",
+   "s": "උඩුගත කිරීමේ සීමා"
+  },
+  {
+   "id": "JavascriptSdk:UploadMode",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word for upload is misspelled so that it reads as 'down'.",
+   "was": "අඩුගත කිරීමේ මාදිලිය",
+   "s": "උඩුගත කිරීමේ මාදිලිය"
+  },
+  {
+   "id": "Common:Uploading",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'raising' instead of the settled word for upload.",
+   "was": "ඉහල් කිරීම",
+   "s": "උඩුගත වෙමින්"
+  },
+  {
+   "id": "Files:UploadingProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'raising' instead of the settled word for upload.",
+   "was": "ඉහල නංවනවා: {{progress}}%",
+   "s": "උඩුගත වෙමින්: {{progress}}%"
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The text means roughly 'plug strip' and does not name the Plugins tab.",
+   "was": "පේනු පටිත්ත",
+   "s": "ප්ලගින පටිත්ත"
+  },
+  {
+   "id": "Files:AccessSettingsTitle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The first words are meaningless and do not say 'access'.",
+   "was": "පහතපත් කරවු සැකසුම්",
+   "s": "ප්‍රවේශ සැකසුම්"
+  },
+  {
+   "id": "Files:RoomTemplate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'part template' instead of room template.",
+   "was": "කොටස සැකිල්ල",
+   "s": "කාමර සැකිල්ල"
+  },
+  {
+   "id": "Files:SaveAsTemplateToast",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Room template' is left in English.",
+   "was": "Room template <1>«{{title}}»</1> සුරක්ෂිත කෙරිණි",
+   "s": "කාමර සැකිල්ල <1>«{{title}}»</1> සුරකින ලදී"
+  },
+  {
+   "id": "Files:AccessToTemplate",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Template is translated as 'chart'.",
+   "was": "ප්‍රස්තාරයට ප්‍රවේශය",
+   "s": "සැකිල්ලට ප්‍රවේශය"
+  },
+  {
+   "id": "Files:CreateTemplate",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Template is translated as 'course'.",
+   "was": "පාඨමාලාව නිර්මාණය කරන්න",
+   "s": "සැකිල්ලක් සාදන්න"
+  },
+  {
+   "id": "Files:DeleteTemplateAction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Template is translated as 'chart', so the action names a wrong object.",
+   "was": "ප්‍රස්තාරය මකන්න",
+   "s": "සැකිල්ල මකන්න"
+  },
+  {
+   "id": "Files:SaveAsTemplate",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Template is translated with a wrong, unintelligible word.",
+   "was": "ප්‍රාකාරය ලෙස සුරකින්න",
+   "s": "සැකිල්ලක් ලෙස සුරකින්න"
+  },
+  {
+   "id": "Files:TemplateOwner",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Template is translated with a meaningless word.",
+   "was": "ප්‍රාඛ්‍ය හිමිකරු",
+   "s": "සැකිල්ලේ හිමිකරු"
+  },
+  {
+   "id": "Files:TemplateRoomCreated",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Template is translated as 'danger'.",
+   "was": "අන්තරායය <1>«{{title}}»</1> මත පදනම් වූ කාමරය සාදා ඇත.",
+   "s": "<1>«{{title}}»</1> සැකිල්ල මත පදනම් වූ කාමරය සාදන ලදී."
+  },
+  {
+   "id": "Files:OpenCreatedTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "සාදා ඇති අච්චුව විවෘත කරන්න",
+   "s": "සාදන ලද සැකිල්ල විවෘත කරන්න"
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplate",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Transliterates 'template' instead of using the settled term, and uses another word for restore.",
+   "was": "ඔබ ඇත්තටම ටෙම්ප්ලේට් කාමරය <1>«{{templateName}}»</1> මකන්නට කැමතිද? ටෙම්ප්ලේට් ප්‍රතිෂ්ඨාපනය කළ නොහැකි වනු ඇත.",
+   "s": "ඔබට ඇත්තටම සැකිලි කාමරය <1>«{{templateName}}»</1> මැකීමට අවශ්‍යද? සැකිල්ල පුනර්ස්ථාපනය කළ නොහැක."
+  },
+  {
+   "id": "Common:Templates",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Templates section uses the word that means 'model' (or form) and not the settled term for template.",
+   "was": "ආකෘතීන්",
+   "s": "සැකිලි"
+  },
+  {
+   "id": "Common:FormSpaceTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "අවකාශ අච්චුව",
+   "s": "අවකාශ සැකිල්ල"
+  },
+  {
+   "id": "Common:FormTemplates",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Both form and template use words other than the settled terms.",
+   "was": "ආකෘතිපත්‍ර අච්චු",
+   "s": "පෝරම සැකිලි"
+  },
+  {
+   "id": "Common:FromTemplateRoomInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "අච්චුවක් මත පදනම්ව කාමරයක් සාදන්න. සියලුම සැකසුම්, පරිශීලකයින්, ෆෝල්ඩර සහ ගොනු තෝරාගත් කාමර අච්චුවෙන් ගනු ලැබේ.",
+   "s": "සැකිල්ලක් මත පදනම්ව කාමරයක් සාදන්න. සියලුම සැකසුම්, පරිශීලකයින්, ෆෝල්ඩර සහ ගොනු තෝරාගත් කාමර සැකිල්ලෙන් ගනු ලැබේ."
+  },
+  {
+   "id": "Common:LibraryStatsTemplates",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The word 'template' is left in English.",
+   "was": "{{language}} භාෂාවෙහි {{count}} template තිබේ.",
+   "s": "{{language}} භාෂාවෙන් සැකිලි {{count}} ක් තිබේ"
+  },
+  {
+   "id": "Common:AiTemplateInstallTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "මෙම අච්චුව ස්ථාපනය කරන්නද?",
+   "s": "මෙම සැකිල්ල ස්ථාපනය කරන්නද?"
+  },
+  {
+   "id": "Common:AiTemplateInstallAgentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "<1>\"{{name}}\"</1> අච්චුව එහි කුසලතා කට්ටල සහ දැනුම් පදනම් සමඟ නව නියෝජිතයෙකු සාදයි.",
+   "s": "<1>\"{{name}}\"</1> සැකිල්ල එහි කුසලතා කට්ටල සහ දැනුම් පදනම් සමඟ නව නියෝජිතයෙකු සාදයි."
+  },
+  {
+   "id": "Common:AiTemplateInstallKnowledgeBaseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "<1>\"{{name}}\"</1> අච්චුව එහි ගොනු සමඟ නව දැනුම් පදනමක් සාදයි.",
+   "s": "<1>\"{{name}}\"</1> සැකිල්ල එහි ගොනු සමඟ නව දැනුම් පදනමක් සාදයි."
+  },
+  {
+   "id": "Common:AiTemplateInstallSkillSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "<1>\"{{name}}\"</1> අච්චුව එහි කුසලතා සමඟ නව කුසලතා කට්ටලයක් සාදයි.",
+   "s": "<1>\"{{name}}\"</1> සැකිල්ල එහි කුසලතා සමඟ නව කුසලතා කට්ටලයක් සාදයි."
+  },
+  {
+   "id": "Common:AiTemplateInstructionsNotSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "අච්චුවේ උපදෙස් සුරැකිය නොහැකි වූ බැවින් {{name}} ඒවා නොමැතිව ස්ථාපනය කරන ලදී.",
+   "s": "සැකිල්ලේ උපදෙස් සුරැකිය නොහැකි වූ බැවින් {{name}} ඒවා නොමැතිව ස්ථාපනය කරන ලදී."
+  },
+  {
+   "id": "Common:AiTemplateModelNotSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "අච්චුවේ ආකෘතිය සැකසිය නොහැකි වූ බැවින් {{name}} වැඩ අවකාශයේ පෙරනිමි ආකෘතිය භාවිත කරයි. නියෝජිතයාගේ සැකසීම්වලින් වෙනත් ආකෘතියක් තෝරා ගත හැක.",
+   "s": "සැකිල්ලේ ආකෘතිය සැකසිය නොහැකි වූ බැවින් {{name}} වැඩ අවකාශයේ පෙරනිමි ආකෘතිය භාවිත කරයි. නියෝජිතයාගේ සැකසුම්වලින් වෙනත් ආකෘතියක් තෝරා ගත හැක."
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordFormCaption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "අච්චුව සුරැකීමට මුරපදයක් යොදන්න",
+   "s": "සැකිල්ල සුරැකීමට මුරපදයක් යොදන්න"
+  },
+  {
+   "id": "EmptyView:EmptyFormTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'mould' instead of the settled term for template.",
+   "was": "ඔබට පෝරම අවකාශ කොටසෙහි පෝරම අවකාශයකින් අච්චුවක් නිර්මාණය කළ හැකිය.",
+   "s": "ඔබට පෝරම අවකාශ කොටසෙහි පෝරම අවකාශයකින් සැකිල්ලක් සෑදිය හැකිය"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The section name is left in English and template uses another word than the settled term.",
+   "was": "ඔබ Room කොටසෙහි කාමරයකින් අච්චුවක් නිර්මාණය කළ හැකිය.",
+   "s": "ඔබට කාමර කොටසෙහි කාමරයකින් සැකිල්ලක් සෑදිය හැකිය"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Both form and template use words other than the settled terms.",
+   "was": "හිස් ආකෘතිපත්‍ර අච්චුවක් සාදන්න",
+   "s": "හිස් පෝරම සැකිල්ලක් සාදන්න"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFormFromFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Both form and template use words other than the settled terms.",
+   "was": "ගොනුවකින් ආකෘතිපත්‍ර අච්චුවක් සාදන්න",
+   "s": "ගොනුවකින් පෝරම සැකිල්ලක් සාදන්න"
+  },
+  {
+   "id": "InfoPanel:GalleryEmptyScreenText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Both form and template use words other than the settled terms.",
+   "was": "ආකෘතිපත්‍ර අච්චුවේ විස්තර මෙතැන බලන්න",
+   "s": "පෝරම සැකිල්ලේ විස්තර මෙතැන බලන්න"
+  },
+  {
+   "id": "AiSuggestions:FormsStartFromAFormTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "පෝරම ආකෘතියකින් ආරම්භ කරන්න",
+   "s": "පෝරම සැකිල්ලකින් ආරම්භ කරන්න"
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesAdaptTheTemplateToTheTask",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "ආකෘතිය කාර්යයට ගැළපෙන ලෙස වෙනස් කරන්න",
+   "s": "සැකිල්ල කාර්යයට ගැළපෙන ලෙස වෙනස් කරන්න"
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesCreateASpaceFromATemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "ආකෘතියකින් පෝරම අවකාශයක් සාදන්න",
+   "s": "සැකිල්ලකින් පෝරම අවකාශයක් සාදන්න"
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesRecommendAFormTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "පෝරම ආකෘතියක් නිර්දේශ කරන්න",
+   "s": "පෝරම සැකිල්ලක් නිර්දේශ කරන්න"
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "ආකෘතියක් ලෙස සුරකින්න",
+   "s": "සැකිල්ලක් ලෙස සුරකින්න"
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesShowTemplateFields",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "ආකෘතියේ ක්ෂේත්‍ර පෙන්වන්න",
+   "s": "සැකිල්ලේ ක්ෂේත්‍ර පෙන්වන්න"
+  },
+  {
+   "id": "AiSuggestions:OverviewFindATemplateFromTheLibrary",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "පුස්තකාලයෙන් ආකෘතියක් සොයන්න",
+   "s": "පුස්තකාලයෙන් සැකිල්ලක් සොයන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesCreateARoomFromATemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "ආකෘතියකින් කාමරයක් සාදන්න",
+   "s": "සැකිල්ලකින් කාමරයක් සාදන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesExplainThisTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "මෙම ආකෘතිය පැහැදිලි කරන්න",
+   "s": "මෙම සැකිල්ල පැහැදිලි කරන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesRecommendARoomTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "කාමර ආකෘතියක් නිර්දේශ කරන්න",
+   "s": "කාමර සැකිල්ලක් නිර්දේශ කරන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "ආකෘතියක් ලෙස සුරකින්න",
+   "s": "සැකිල්ලක් ලෙස සුරකින්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "ආකෘතිය යාවත්කාලීන කරන්න",
+   "s": "සැකිල්ල යාවත්කාලීන කරන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateCreateARoomFromThisTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "මෙම ආකෘතියෙන් කාමරයක් සාදන්න",
+   "s": "මෙම සැකිල්ලෙන් කාමරයක් සාදන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateExplainTemplateStructure",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "ආකෘතියේ ව්‍යුහය පැහැදිලි කරන්න",
+   "s": "සැකිල්ලේ ව්‍යුහය පැහැදිලි කරන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateImproveTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "ආකෘතිය වැඩිදියුණු කරන්න",
+   "s": "සැකිල්ල වැඩිදියුණු කරන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateShowTemplateRoles",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model and form instead of the settled term.",
+   "was": "ආකෘතියේ භූමිකා පෙන්වන්න",
+   "s": "සැකිල්ලේ භූමිකා පෙන්වන්න"
+  },
+  {
+   "id": "Common:AgentProfileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI model is called by another word than everywhere else.",
+   "was": "මෙම නියෝජිතයාගේ සංවාද සඳහා භාවිතා කිරීමට අවශ්‍ය AI මාදිලිය තෝරන්න.",
+   "s": "මෙම නියෝජිතයා කතාබහවලදී භාවිත කරන AI ආකෘතිය තෝරන්න."
+  },
+  {
+   "id": "Common:Forms",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The section label uses another word than the settled term for form (Common:Form).",
+   "was": "ආකෘතිපත්‍ර",
+   "s": "පෝරම"
+  },
+  {
+   "id": "Common:PDFForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "PDF ආකෘතිපත්‍ර",
+   "s": "PDF පෝරම"
+  },
+  {
+   "id": "Common:NewPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "නව PDF ආකෘතිය",
+   "s": "නව PDF පෝරමය"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "PDF ආකෘතිය ලෙස සුරකින්න",
+   "s": "PDF පෝරමයක් ලෙස සුරකින්න"
+  },
+  {
+   "id": "PDFFormDialog:PDFform",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "PDF ආකෘතිය",
+   "s": "PDF පෝරමය"
+  },
+  {
+   "id": "PDFFormDialog:PDFFormIsReadyToast",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "PDF ආකෘතිය <1>{{filename}}</1> දැන් පිරවීම සඳහා සූදානම්ය.",
+   "s": "PDF පෝරමය <1>{{filename}}</1> පිරවීමට සූදානම්."
+  },
+  {
+   "id": "Translations:NewForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "PDF ආකෘතිපත්‍රය",
+   "s": "PDF පෝරමය"
+  },
+  {
+   "id": "EmptyView:CreateForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "නව PDF ආකෘතියක් සාදන්න",
+   "s": "නව PDF පෝරමයක් සාදන්න"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses other words than the settled terms for form and device.",
+   "was": "PDF ආකෘති මෙහි දමන්න හෝ වැඩ අවකාශයෙන් හෝ ඔබේ උපකරණයෙන් උඩුගත කරන්න.",
+   "s": "PDF පෝරම මෙහි දමන්න, නැතහොත් වැඩ අවකාශයෙන් හෝ උපාංගයකින් උඩුගත කරන්න."
+  },
+  {
+   "id": "Common:CompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "සම්පූර්ණ කරන ලද ආකෘති පත්‍ර",
+   "s": "සම්පූර්ණ කරන ලද පෝරම"
+  },
+  {
+   "id": "Common:FilledOutForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "පිරවුණු ආකෘතිය.",
+   "s": "පිරවූ පෝරමය."
+  },
+  {
+   "id": "Common:FormCompletelyFilled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "පූර්ණ වශයෙන් පිරවුණු ආකෘතිය.",
+   "s": "සම්පූර්ණයෙන් පිරවූ පෝරමය."
+  },
+  {
+   "id": "Common:FillingFormRooms",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The space type for form filling reads as 'forms that fill', with another word for form.",
+   "was": "පුරවන ආකෘතිපත්‍ර",
+   "s": "පෝරම පිරවීම"
+  },
+  {
+   "id": "Common:RoleFormFiller",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role name uses another word for form than the texts that refer to this role.",
+   "was": "ආකෘතිපත්‍ර පිරවන්නා",
+   "s": "පෝරම පිරවන්නා"
+  },
+  {
+   "id": "Common:RoleFormFillerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "පවතින ගොනුවල මෙහෙයුම්: බැලීම්, ආකෘතිපත්‍ර පිරවීම්, සමාලෝචන, අදහස් දැක්වීම්.",
+   "s": "පවතින ගොනුවල මෙහෙයුම්: බැලීම්, පෝරම පිරවීම්, සමාලෝචන, අදහස් දැක්වීම්."
+  },
+  {
+   "id": "Common:RoleEditorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "පවතින ගොනුවල මෙහෙයුම්: බැලීම්, සංස්කරණ, ආකෘතිපත්‍ර පිරවීම්, සමාලෝචන, අදහස් දැක්වීම්.",
+   "s": "පවතින ගොනුවල මෙහෙයුම්: බැලීම්, සංස්කරණ, පෝරම පිරවීම්, සමාලෝචන, අදහස් දැක්වීම්."
+  },
+  {
+   "id": "Common:BadgeAlertDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "මෙම ආකෘතිපත්‍රයේ භූමිකා කිහිපයක් දක්වා ඇත. මෙම වර්ගයේ කාමරයක භූමිකා කිහිපයක් සහිත ආකෘතිපත්‍ර පිරවීමට නොහැකිය",
+   "s": "මෙම පෝරමයේ භූමිකා කිහිපයක් දක්වා ඇත. මෙම වර්ගයේ කාමරයක භූමිකා කිහිපයක් සහිත පෝරම පිරවිය නොහැක"
+  },
+  {
+   "id": "FillPDFDialog:FillOutTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "ඔබම ආකෘතිය පිරවන්න.",
+   "s": "ඔබම පෝරමය පුරවන්න"
+  },
+  {
+   "id": "Files:EmptyFormFolderDoneDescriptionText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "මෙම කොටසෙහි සම්පූර්ණ කළ සියලුම ආකෘතිපත්‍ර පෙන්වනු ඇත.",
+   "s": "මෙම කොටසෙහි සම්පූර්ණ කළ සියලුම පෝරම පෙන්වනු ඇත."
+  },
+  {
+   "id": "Files:EmptyFormFolderDoneHeaderText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "සම්පූර්ණ කළ ආකෘතිපත්‍ර නැත",
+   "s": "තවම සම්පූර්ණ කළ පෝරම නැත"
+  },
+  {
+   "id": "Files:EmptyFormFolderProgressDescriptionText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "මෙම කොටසෙහි පුරවමින් පවතින ආකෘතිපත්‍ර පෙන්වනු ඇත.",
+   "s": "මෙම කොටසෙහි පුරවමින් පවතින පෝරම පෙන්වනු ඇත."
+  },
+  {
+   "id": "Files:EmptyFormSubFolderDoneDescriptionText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form and a misspelled word for users.",
+   "was": "වෙනත් පරිශ්‍රීලකයින් දැනටමත් පුරවන ලද ආකෘතිපත්‍ර මෙහි ඔබට හමු වනු ඇත.",
+   "s": "වෙනත් පරිශීලකයින් සම්පූර්ණයෙන් පිරවූ පෝරම මෙහි ඔබට හමු වනු ඇත."
+  },
+  {
+   "id": "Files:EmptyFormSubFolderProgressDescriptionText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form and a misspelled word for users.",
+   "was": "මෙහි ඔබට පුරවමින් පවතින ආකෘතිපත්‍ර හමු වනු ඇත. එනම්, පරිශ්‍රීලකයින් පිරවීමට පටන් ගෙන තවමත් සම්පූර්ණ නොකළ ආකෘතිපත්‍ර.",
+   "s": "මෙහි ඔබට පුරවමින් පවතින පෝරම හමු වනු ඇත, එනම් පරිශීලකයින් පිරවීමට පටන් ගෙන තවමත් සම්පූර්ණ නොකළ පෝරම."
+  },
+  {
+   "id": "FormsTour:FormsOverview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section name uses another word for form than the rest of the same text.",
+   "was": "ආකෘතිපත්‍ර යනු ඔබ පෝරම සකස් කරන, පිරවීම සඳහා ඒවා බෙදාගන්නා සහ සම්පූර්ණ කළ පිටපත් එකතු කරන තැනයි. සෑම පෝරම අවකාශයක්ම පෝරම සහ ඒවායේ ප්‍රතිචාර එකට තබා ගනී.",
+   "s": "පෝරම යනු ඔබ පෝරම සකස් කරන, පිරවීම සඳහා ඒවා බෙදාගන්නා සහ සම්පූර්ණ කළ පිටපත් එකතු කරන තැනයි. සෑම පෝරම අවකාශයක්ම පෝරම සහ ඒවායේ ප්‍රතිචාර එකට තබා ගනී."
+  },
+  {
+   "id": "DashboardTour:WelcomeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for form.",
+   "was": "ලේඛන සාදන්න, කාමරවල එකට වැඩ කරන්න, ආකෘතිපත්‍ර සමඟ දත්ත එකතු කරන්න, සහ එදිනෙදා කාර්යයන් AI වෙත භාර දෙන්න — සියල්ල එකම තැනකින්. කෙටි සංචාරයකට සූදානම්ද?",
+   "s": "ලේඛන සාදන්න, කාමරවල එකට වැඩ කරන්න, පෝරම සමඟ දත්ත එකතු කරන්න, සහ එදිනෙදා කාර්යයන් AI වෙත භාර දෙන්න — සියල්ල එකම තැනකින්. කෙටි සංචාරයකට සූදානම්ද?"
+  },
+  {
+   "id": "Common:FolderInfo",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The word 'Folder' is left in English.",
+   "was": "Folder තොරතුරු",
+   "s": "ෆෝල්ඩරයේ තොරතුරු"
+  },
+  {
+   "id": "Common:NewFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "නව බහාලුමක්",
+   "s": "නව ෆෝල්ඩරයක්"
+  },
+  {
+   "id": "Common:CreateDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "බහාලුමෙහි වෙනස් ගොනු දෙකක් වනු ඇත.",
+   "s": "ෆෝල්ඩරයෙහි වෙනස් ගොනු දෙකක් වනු ඇත."
+  },
+  {
+   "id": "Common:EmptyFilterDescriptionText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "මෙම පෙරහනට ගැළපෙන ගොනු හෝ බහාලුම් නැත. වෙනත් පෙරහනක් දමන්න හෝ සියළුම ගොනු බැලීමට පෙරහන ඉවතලන්න.",
+   "s": "මෙම පෙරහනට ගැළපෙන ගොනු හෝ ෆෝල්ඩර නැත. වෙනත් පෙරහනක් යොදන්න හෝ සියලුම ගොනු බැලීමට පෙරහන ඉවත් කරන්න."
+  },
+  {
+   "id": "Common:FilesWillAppearHere",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "කාමරයට එකතු කරන ලද ගොනු සහ බහාලුම් මෙහි දිස් වනු ඇත.",
+   "s": "කාමරයට එකතු කරන ලද ගොනු සහ ෆෝල්ඩර මෙහි දිස් වනු ඇත."
+  },
+  {
+   "id": "Common:PreventDownloadFilesAndFolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses other words than the settled terms for folder, enable and disable.",
+   "was": "සබැඳියකින් බෙදා ගත් මෙම කාමරයේ ගොනු සහ බහාලුම් බාගැනීම අබල කිරීමට මෙම සැකසුම සබල කරන්න",
+   "s": "සබැඳියකින් බෙදා ගත් මෙම කාමරයේ ගොනු සහ ෆෝල්ඩර බාගැනීම අක්‍රිය කිරීමට මෙම සැකසුම සක්‍රිය කරන්න"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyCreateFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "ගොනු හෝ බහාලුම් සාදා කාමරයේ වැඩ ආරම්භ කරන්න",
+   "s": "ගොනු හෝ ෆෝල්ඩර සාදා කාමරයේ වැඩ ආරම්භ කරන්න"
+  },
+  {
+   "id": "EmptyView:CreateNewFileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses a transliteration instead of the settled term for file.",
+   "was": "කාමරයේ වැඩ ආරම්භ කිරීමට, ෆයිල් හෝ ෆෝල්ඩර් සාදන්න.",
+   "s": "ගොනු හෝ ෆෝල්ඩර සාදා කාමරයේ වැඩ ආරම්භ කරන්න"
+  },
+  {
+   "id": "Common:SelectorEmptyScreenHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "මෙතැන ගොනු හෝ බහාලුම් නැත",
+   "s": "මෙහි තවම ගොනු සහ ෆෝල්ඩර නැත"
+  },
+  {
+   "id": "Common:SkipDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "කිසිදු ගොනුවක් පිටපත් නොකෙරේ. මුල් ගොනුව ගමනාන්ත බහාලුමේ රඳවා තැබෙනු ඇත.",
+   "s": "කිසිදු ගොනුවක් පිටපත් නොකෙරේ. මුල් ගොනුව ගමනාන්ත ෆෝල්ඩරයේ රඳවා තැබෙනු ඇත."
+  },
+  {
+   "id": "Common:TitleShowFolderActions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "බහාලුමේ ක්‍රියාමාර්ග පෙන්වන්න",
+   "s": "ෆෝල්ඩරයේ ක්‍රියාමාර්ග පෙන්වන්න"
+  },
+  {
+   "id": "ConvertDialog:ConvertedFileDestination",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "ගොනුවේ පිටපත <strong>{{folderTitle}}</strong> බහාලුමේ තබනු ඇත.",
+   "s": "ගොනුවේ පිටපත <strong>{{folderTitle}}</strong> ෆෝල්ඩරයේ සාදනු ඇත."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "පද්ධති බහාලුම්",
+   "s": "පද්ධති ෆෝල්ඩර"
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses other words than the settled terms for folder and form.",
+   "was": "සම්පූර්ණ කරන විවිධ අදියර වල දී ආකෘතිපත්‍ර පිටපත් පද්ධති බහාලුම් වල ගබඩා වේ. පුරවමින් පවතින ආකෘතිපත්‍ර ප්‍රගති බහාලුමේ ගබඩා වන අතර සම්පුර්ණ කරන ලද ආකෘතිපත්‍ර සම්පූර්ණ බහාලුමේ ගබඩා වේ.",
+   "s": "සම්පූර්ණ කිරීමේ විවිධ අදියරවල පෝරම පිටපත් පද්ධති ෆෝල්ඩරවල ගබඩා වේ. පුරවමින් පවතින පෝරම ප්‍රගති ෆෝල්ඩරයේ ගබඩා වන අතර සම්පූර්ණ කරන ලද පෝරම සම්පූර්ණ ෆෝල්ඩරයේ ගබඩා වේ."
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses other words than the settled terms for folder and storage.",
+   "was": "ආචයනයේ නව බහාලුමක් සාදන්න",
+   "s": "ගබඩාවේ නව ෆෝල්ඩරයක් සාදන්න"
+  },
+  {
+   "id": "Files:EmptyFormSubFolderHeaderText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "මෙම බහාලුමේ ගොනු නැත",
+   "s": "මෙම ෆෝල්ඩරයේ තවම ගොනු නැත"
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "'{{folderTitle}}' බහාලුම '{{newFoldedTitle}}' ලෙස නම් කර ඇත",
+   "s": "'{{folderTitle}}' ෆෝල්ඩරය '{{newFoldedTitle}}' ලෙස නම් කර ඇත"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "බහාලුමක් සාදන්න",
+   "s": "ෆෝල්ඩරයක් සාදන්න"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysGoToParentFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "බහාලුම් එක් මට්ටමක් ආපසු යන්න",
+   "s": "එක් මට්ටමක් ඉහළ ෆෝල්ඩරයට යන්න"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectAll",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "පෙනෙන සියළුම බහාලුම් හා ගොනු තෝරන්න",
+   "s": "පෙනෙන සියලුම ෆෝල්ඩර සහ ගොනු තෝරන්න"
+  },
+  {
+   "id": "InfoPanel:FeedLocationLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "«{{folderTitle}}» බහාලුම",
+   "s": "«{{folderTitle}}» ෆෝල්ඩරය"
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "කාමරය හෝ බහාලුම",
+   "s": "කාමරය හෝ ෆෝල්ඩරය"
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "ඔබට පෙන්වීමට වුවමනා කොටස, කාමරය හෝ බහාලුම තේරීමට හැකිය",
+   "s": "ඔබට පෙන්වීමට අවශ්‍ය කොටස, කාමරය හෝ ෆෝල්ඩරය තේරිය හැකිය"
+  },
+  {
+   "id": "JavascriptSdk:FilesSearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses another word than the settled term for folder.",
+   "was": "විවෘත කරන ලද බහාලුමේ/කාමරයේ ගොනු සෙවීම.",
+   "s": "විවෘත කරන ලද ෆෝල්ඩරයේ/කාමරයේ ගොනු සෙවීම."
+  },
+  {
+   "id": "JavascriptSdk:ManagerTitleDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses other words than the settled terms for folder and disable.",
+   "was": "ඔබට වත්මන් කොටසේ/කාමරයේ/බහාලුමේ සිරැසිය අබල කිරීමට හැකිය.",
+   "s": "ඔබට වත්මන් කොටසේ/කාමරයේ/ෆෝල්ඩරයේ සිරැසිය අක්‍රිය කළ හැකිය."
+  },
+  {
+   "id": "Common:SelectFileType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses a transliteration instead of the settled term for file.",
+   "was": "ෆයිල් වර්ගයක් තෝරා ගන්න:",
+   "s": "කරුණාකර ගොනු වර්ගයක් තෝරන්න:"
+  },
+  {
+   "id": "Common:UserEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses a transliteration instead of the settled term for file.",
+   "was": "පරිපාලකවරු විසින් උඩුගත කරන ලද ෆයිල් සහ ෆෝල්ඩර් මෙහි දිස්වනු ඇත.",
+   "s": "පරිපාලකයින් විසින් උඩුගත කරන ලද ගොනු සහ ෆෝල්ඩර මෙහි දිස්වනු ඇත."
+  },
+  {
+   "id": "CreateEditRoomDialog:FilesOlderThan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says just 'old files' and loses 'older than'; file is also transliterated.",
+   "was": "පරණ ෆයිල්:",
+   "s": "මෙයට වඩා පැරණි ගොනු:"
+  },
+  {
+   "id": "Common:RoomWatermarkSet",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Room is translated as 'lands', and file and watermark are transliterated.",
+   "was": "ගොඩබිම්වල ඇති ෆයිල් සඳහා වෝටර්මාක් සක්‍රීය කරන ලදි.",
+   "s": "කාමරයේ ගොනු සඳහා ජල සලකුණ සක්‍රිය කරන ලදී"
+  },
+  {
+   "id": "Common:RoomWatermarkDisabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Room is translated as 'lands', and file and watermark are transliterated.",
+   "was": "ගොඩබිම්වල ඇති ෆයිල් සඳහා වෝටර්මාක් අක්‍රීය කරන ලදි.",
+   "s": "කාමරයේ ගොනු සඳහා ජල සලකුණ අක්‍රිය කරන ලදී"
+  },
+  {
+   "id": "JavascriptSdk:AddWatermarks",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Watermark is named differently from the rest of the interface.",
+   "was": "ලේඛන වලට දිය සලකුණු යොදන්න",
+   "s": "ලේඛනවලට ජල සලකුණු එක් කරන්න"
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomWatermarksConfirmation",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Watermark is transliterated, a word is misspelled and the closing question is wrong.",
+   "was": "ඔබ මෙම කාමරයේ ලේඛනවලට අදාහ්‍ය කිරීමට වෝටර්මාක් සකසා නැහැ. කාමරය සංස්කරණ සැකසුම්වලදී ඔබට සෑම විටම වෝටර්මාක් එක එක් කළ හැකිය. වෝටර්මාක් නොමැතිව ඉදිරියට යාමටද හැකියද?",
+   "s": "මෙම කාමරයේ ලේඛනවලට යෙදීමට ඔබ ජල සලකුණක් සකසා නැත. කාමරය සංස්කරණය කිරීමේ සැකසුම් තුළ ඔබට ඕනෑම විටක ජල සලකුණක් එක් කළ හැකිය. ජල සලකුණක් නොමැතිව ඉදිරියට යන්නද?"
+  },
+  {
+   "id": "Files:LifetimeDialogDescriptionHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Files are called 'letters' instead of the settled term.",
+   "was": "ඉකුත් කාල සීමාව ඉක්මවා ගිය පැරණි ලිපි ඉවත් කරනු ලැබේ.",
+   "s": "ආයු කාලය ඉක්මවූ පැරණි ගොනු මකා දමනු ලැබේ"
+  },
+  {
+   "id": "Webhooks:FileMoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "File is translated as 'transcript/duplicate' instead of file.",
+   "was": "ප්‍රතිලේඛනය ගෙනයන ලදී",
+   "s": "ගොනුව ගෙන යන ලදී"
+  },
+  {
+   "id": "Common:RoomFilesLifetime",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for file is misspelled.",
+   "was": "මෙම කාමරයේ ගොණුවේ කාලය {{days}} {{period}} දක්වා සකසා ඇත.",
+   "s": "මෙම කාමරයේ ගොනු ආයු කාලය {{days}} {{period}} ලෙස සකසා ඇත"
+  },
+  {
+   "id": "Common:RoomLifeTimeDisabled",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is transliterated and the text is unidiomatic.",
+   "was": "රූම් තුළ ගොනු වල කාලය ක්‍රියාත්මක නැත.",
+   "s": "කාමරය තුළ ගොනු ආයු කාලය අක්‍රිය කර ඇත"
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The word 'Room' is left in English.",
+   "was": "Room කෝටා සීමාවට ළඟා වී ඇත.",
+   "s": "කාමර කෝටා සීමාවට ළඟා වී ඇත."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeaderLimit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Rooms are translated with an unrelated word.",
+   "was": "කෙටිහන් ගණන සඳහා සීමාව ඉක්මවා ඇත: {{currentValue}} / {{maxValue}}",
+   "s": "කාමර සංඛ්‍යාවේ සීමාවට ළඟා වී ඇත: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Common:UsersCannotBeAdded",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says contacts cannot be added to a 'process' instead of a room, and disabled is 'cancelled'.",
+   "was": "අවලංගු සම්බන්ධතා ක්‍රියාවලියට එක් කිරීමට නොහැකිය.",
+   "s": "අක්‍රිය කළ සම්බන්ධතා කාමරයකට එක් කළ නොහැක"
+  },
+  {
+   "id": "EmptyView:CollaborationRoomEmptyTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Room is translated with a wrong word.",
+   "was": "ආදරයෙන් පිළිගන්නවා, සහයෝගිතා පරියේෂයට!",
+   "s": "සහයෝගිත්‍ව කාමරයට සාදරයෙන් පිළිගනිමු"
+  },
+  {
+   "id": "Common:AIModelsDisabledAgentAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Workspace is named differently from the rest of the interface.",
+   "was": "මෙම වැඩකරන අවකාශයේ සියලු AI ආකෘති අක්‍රිය කර ඇත. ඉදිරියට යාමට AI සැකසුම්වල මෙම නියෝජිතයාගේ ආකෘතිය සක්‍රිය කරන්න.",
+   "s": "මෙම වැඩ අවකාශයේ සියලු AI ආකෘති අක්‍රිය කර ඇත. ඉදිරියට යාමට AI සැකසුම්වල මෙම නියෝජිතයාගේ ආකෘතිය සක්‍රිය කරන්න."
+  },
+  {
+   "id": "Common:AIModelsDisabledChatAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Workspace is named differently from the rest of the interface.",
+   "was": "මෙම වැඩකරන අවකාශයේ සියලු AI ආකෘති අක්‍රිය කර ඇත. ඉදිරියට යාමට AI සැකසුම්වල අවම වශයෙන් එක් ආකෘතියක් සක්‍රිය කරන්න.",
+   "s": "මෙම වැඩ අවකාශයේ සියලු AI ආකෘති අක්‍රිය කර ඇත. ඉදිරියට යාමට AI සැකසුම්වල අවම වශයෙන් එක් ආකෘතියක් සක්‍රිය කරන්න."
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Workspace is named differently from the rest of the interface.",
+   "was": "මෙම වැඩකරන අවකාශයේ සියලු AI ආකෘති අක්‍රිය කර ඇත. ඒවා සක්‍රිය කිරීමට ඔබේ සුපිරි පරිපාලක සම්බන්ධ කර ගන්න.",
+   "s": "මෙම වැඩ අවකාශයේ සියලු AI ආකෘති අක්‍රිය කර ඇත. ඒවා සක්‍රිය කිරීමට ඔබේ සුපිරි පරිපාලක සම්බන්ධ කර ගන්න."
+  },
+  {
+   "id": "Common:ArbiterNoModels",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Workspace is translated as 'office'.",
+   "was": "මෙම කාර්යාලය සඳහා AI ආකෘතියක් වින්‍යාස කර නොමැත.",
+   "s": "මෙම වැඩ අවකාශය සඳහා AI ආකෘතියක් වින්‍යාස කර නොමැත."
+  },
+  {
+   "id": "Common:EnableAiRoomsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Workspace is named differently from the rest of the interface.",
+   "was": "AI වැඩබිම සක්‍රිය කරන්නද?",
+   "s": "AI වැඩ අවකාශය සක්‍රිය කරන්නද?"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Workspace is named differently from the rest of the interface.",
+   "was": "ඔබේ පෝරම සඳහා වැඩ ස්ථානය සූදානම් කිරීම",
+   "s": "ඔබේ පෝරම සඳහා වැඩ අවකාශය සූදානම් කරමින්"
+  },
+  {
+   "id": "Common:RolePortalAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Workspace and archiving are named differently from the rest of the interface.",
+   "was": "කාර්ය අවකාශය කළමනාකරණය කරයි: කාමර සාදා ලේඛනගත කරයි, පරිශීලකයන් ආරාධනා කරයි, AI නියෝජිතයන් වින්‍යාස කරයි, පහත් භූමිකා පවරයි. {{sectionName}} වෙත සම්පූර්ණ ප්‍රවේශය.",
+   "s": "වැඩ අවකාශය කළමනාකරණය කරයි: කාමර සාදා සංරක්ෂණය කරයි, පරිශීලකයන්ට ආරාධනා කරයි, AI නියෝජිතයන් වින්‍යාස කරයි, පහත් භූමිකා පවරයි. {{sectionName}} වෙත සම්පූර්ණ ප්‍රවේශය."
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Portal is translated as 'gateway' instead of the settled term for the workspace.",
+   "was": "ද්වාරයේ පසුම්බියේ ප්‍රමාණවත් මුදල් නැත. එය පිරවීම සඳහා ඔබේ ගෙවන්නා අමතන්න",
+   "s": "වැඩ අවකාශයේ පසුම්බියේ ප්‍රමාණවත් මුදල් නැත. එය පිරවීම සඳහා ඔබේ ගෙවන්නා අමතන්න"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Portal is transliterated instead of using the settled term for the workspace.",
+   "was": "ගෙවීම බලාපොරොත්තුවෙන්. අරමුදල් ඔබගේ පසුම්බියට ලැබුණු පසු, පෝටලය අවහිර වීම වළක්වා ගැනීමට {{date}} ට පෙර සැලැස්ම සඳහා ගෙවන්න.",
+   "s": "ගෙවීම බලාපොරොත්තුවෙන්. අරමුදල් ඔබගේ පසුම්බියට ලැබුණු පසු, වැඩ අවකාශය අවහිර වීම වළක්වා ගැනීමට {{date}} ට පෙර සැලසුම සඳහා ගෙවන්න."
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Portal is transliterated instead of using the settled term for the workspace.",
+   "was": "ක්‍රෙඩිට් ප්‍රමාණවත් නොවේ. {{date}} න් පසු පෝටලය අවහිර වීම වළක්වා ගැනීමට අද {{amount}} පුරවන්න.",
+   "s": "ක්‍රෙඩිට් ප්‍රමාණවත් නොවේ. {{date}} න් පසු වැඩ අවකාශය අවහිර වීම වළක්වා ගැනීමට අද {{amount}} පුරවන්න."
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Portal is transliterated instead of using the settled term for the workspace.",
+   "was": "පෝටලයේ සුරකින ලද කාඩ්පතක් ඇති විට ප්‍රවර්ධන කේතයක් භාවිත කළ හැක. කිසිවක් අය නොකෙරේ: කාඩ්පත ඔබේ ගිණුමට සුරකිනු පමණි.",
+   "s": "වැඩ අවකාශයේ සුරකින ලද කාඩ්පතක් ඇති විට ප්‍රවර්ධන කේතයක් භාවිත කළ හැක. කිසිවක් අය නොකෙරේ: කාඩ්පත ඔබේ ගිණුමට සුරැකීම පමණක් සිදු වේ."
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Portal is translated as 'gateway' instead of the settled term for the workspace.",
+   "was": "සම්පූර්ණ ද්වාරය සඳහා සහ එක් එක් පරිශීලකයා සඳහා වියදම් සීමා සකසන්න. <1>එක් සීමාවක් AI නියෝජිතයන් සහ මෙවලම් සහ AI සෙවීම යන දෙකටම අදාළ වේ.</1>",
+   "s": "සම්පූර්ණ වැඩ අවකාශය සඳහා සහ එක් එක් පරිශීලකයා සඳහා වියදම් සීමා සකසන්න. <1>එක් සීමාවක් AI නියෝජිතයන් සහ මෙවලම් සහ AI සෙවීම යන දෙකටම අදාළ වේ.</1>"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Portal is translated as 'gateway' instead of the settled term for the workspace.",
+   "was": "දැනුම් පදනමක් සඳහා ගොනු සකස් කිරීම, ද්වාරයේ අනෙකුත් AI විශේෂාංග මෙන් ගාස්තු සහිතය.",
+   "s": "දැනුම් පදනමක් සඳහා ගොනු සකස් කිරීම, වැඩ අවකාශයේ අනෙකුත් AI විශේෂාංග මෙන් ගාස්තු සහිතය."
+  },
+  {
+   "id": "Common:RoomUsers",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for users is spelled differently from the settled form.",
+   "was": "පරිශ්‍රීලකයින්",
+   "s": "පරිශීලකයින්"
+  },
+  {
+   "id": "InfoPanel:Users",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for users is spelled differently from the settled form.",
+   "was": "පරිශ්‍රීලකයින්",
+   "s": "පරිශීලකයින්"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteUser",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The verb for delete is garbled and the word for user is misspelled.",
+   "was": "පරිශ්‍රීලකයා මක්නන",
+   "s": "පරිශීලකයා මකන්න"
+  },
+  {
+   "id": "ChangePortalOwner:ChangeUser",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "A noun is used where a button needs a verb, and the word for user is misspelled.",
+   "was": "පරිශ්‍රීලක සංශෝධනය",
+   "s": "පරිශීලකයා වෙනස් කරන්න"
+  },
+  {
+   "id": "ChangePortalOwner:ManageUser",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for user is spelled differently from the settled form.",
+   "was": "පරිශ්‍රීලක ගිණුම් කළමනාකරණය",
+   "s": "පරිශීලක ගිණුම් කළමනාකරණය"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUser",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The object 'user' is lost, unlike 'Disable guest', and disable uses another word.",
+   "was": "අබල කරන්න",
+   "s": "පරිශීලකයා අක්‍රිය කරන්න"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUser",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The object 'user' is lost, unlike 'Enable guest', and enable uses another word.",
+   "was": "සබල කරන්න",
+   "s": "පරිශීලකයා සක්‍රිය කරන්න"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable uses another word than the settled term and users is misspelled.",
+   "was": "පරිශ්‍රීලකයින් අබල කරන්න",
+   "s": "පරිශීලකයින් අක්‍රිය කරන්න"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable uses another word than the settled term and users is misspelled.",
+   "was": "පරිශ්‍රීලකයින් සබල කරන්න",
+   "s": "පරිශීලකයින් සක්‍රිය කරන්න"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeletingUsers",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for users is spelled differently from the settled form.",
+   "was": "පරිශ්‍රීලකයින් මැකෙමින්",
+   "s": "පරිශීලකයින් මැකෙමින්"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteGroupUsersSuccessMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for users is spelled differently from the settled form.",
+   "was": "පරිශ්‍රීලකයින් සාර්ථකව මැකිණි.",
+   "s": "පරිශීලකයින් සාර්ථකව මකන ලදී."
+  },
+  {
+   "id": "DeleteProfileEverDialog:SuccessfullyDeleteUserInfoMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for user is spelled differently from the settled form.",
+   "was": "පරිශ්‍රීලකයා සාර්ථකව මකන ලදි",
+   "s": "පරිශීලකයා සාර්ථකව මකන ලදී"
+  },
+  {
+   "id": "DataReassignmentDialog:UserToWhomTheDataWillBeTransferred",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Reads as 'the one who receives data from the user' instead of the user to whom the data is transferred.",
+   "was": "පරිශ්‍රීලකයාගෙන් දත්ත ලබන්නා",
+   "s": "දත්ත මාරු කරනු ලබන පරිශීලකයා"
+  },
+  {
+   "id": "login/Errors:ErrorUserNotFound",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for user is spelled differently from the settled form.",
+   "was": "පරිශ්‍රීලකයා හමු නොවිණි",
+   "s": "පරිශීලකයා හමු නොවිණි"
+  },
+  {
+   "id": "login/Errors:InvalidUsernameOrPassword",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for user is spelled differently from the settled form.",
+   "was": "පරිශ්‍රීලක නාමය හෝ මුරපදය වැරදිය",
+   "s": "පරිශීලක නාමය හෝ මුරපදය වැරදිය"
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled uses another word than the settled term and user is misspelled.",
+   "was": "මෙම පරිශ්‍රීලකයා අබලයි",
+   "s": "මෙම පරිශීලකයා අක්‍රිය කර ඇත"
+  },
+  {
+   "id": "Common:UsersJoined",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Users are named differently from the rest of the interface.",
+   "was": "භාවිතාකරුවන් එකතු විය:",
+   "s": "එක් වූ පරිශීලකයින්:"
+  },
+  {
+   "id": "JavascriptSdk:MultipleFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Users are named differently from the rest of the interface.",
+   "was": "භාවිතාකරුවන්ට එක් ක්‍රියාවකදී ගොනු කිහිපයක් උඩුගත කළ හැකිය.",
+   "s": "පරිශීලකයින්ට එක් ක්‍රියාවකදී ගොනු කිහිපයක් උඩුගත කළ හැකිය."
+  },
+  {
+   "id": "JavascriptSdk:AllowedFileTypes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Users are named differently from the rest of the interface.",
+   "was": "භාවිතා කරන්නන්ට උඩුගත කිරීමට ඉඩ ඇති ගොනු වර්ග තෝරන්න.",
+   "s": "පරිශීලකයින්ට උඩුගත කිරීමට ඉඩ ඇති ගොනු වර්ග තෝරන්න."
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word for user is replaced by a non-existent word.",
+   "was": "මෙම විකල්පය සක්‍රීය කරන්න, වත්මන් පරිශාර්තකයාට LDAP සේවාදායකයෙන් කියවීමට අයිතියක් නොමැති නම්, සහ කියවීමේ අයිතිය ඇති වෙනත් පරිශාර්තකයාගේ සහතික ප්‍රදානය කරන්න.",
+   "s": "වත්මන් පරිශීලකයාට LDAP සේවාදායකයෙන් කියවීමට අයිතියක් නොමැති නම් මෙම විකල්පය සක්‍රිය කර, කියවීමේ අයිතිය ඇති වෙනත් පරිශීලකයෙකුගේ අක්තපත්‍ර ඇතුළත් කරන්න."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the rest of the interface.",
+   "was": "ආගන්තුකයෙකු මකන්න",
+   "s": "අමුත්තා මකන්න"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteGuests",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Guest is named differently and delete is translated as remove, which is a different action here.",
+   "was": "ආගන්තුකයින් ඉවත් කරන්න",
+   "s": "අමුත්තන් මකන්න"
+  },
+  {
+   "id": "DeleteProfileEverDialog:SuccessfullyDeleteGuestInfoMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the rest of the interface.",
+   "was": "ආගන්තුකයෙකු සාර්ථකව මකා දමා ඇත",
+   "s": "අමුත්තා සාර්ථකව මකා දමන ලදී"
+  },
+  {
+   "id": "PeopleTranslations:GuestsRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the rest of the interface and split into genders.",
+   "was": "ආගන්තුකයින්/ආගන්තුකියාවන් සාර්ථකව ඉවත් කර ඇත",
+   "s": "අමුත්තන් සාර්ථකව ඉවත් කරන ලදී"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the rest of the interface.",
+   "was": "ආගන්තුකයෙකු ඉවත් කරන්න",
+   "s": "අමුත්තා ඉවත් කරන්න"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the rest of the interface.",
+   "was": "ආගන්තුකයින් ඉවත් කරන්න",
+   "s": "අමුත්තන් ඉවත් කරන්න"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guests are called 'invitees' instead of the settled term.",
+   "was": "තෝරාගත් ආරාධිතයින් ඔබ ආරාධිත කළ සියලු කාමරවලිනුත් ඉවත් කරනු ලැබේ. මෙම ක්‍රියාව අහෝසි කළ නොහැකි වනු ඇත.",
+   "s": "තෝරාගත් අමුත්තන් ඔබ ඔවුන්ට ආරාධනා කළ සියලු කාමරවලින් ඉවත් කරනු ලැබේ. මෙම ක්‍රියාව අහෝසි කළ නොහැක."
+  },
+  {
+   "id": "PeopleTranslations:SuccessChangeGuestStatus",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the rest of the interface.",
+   "was": "ආගන්තුක තත්වය සාර්ථකව වෙනස් කරන ලදි.",
+   "s": "අමුත්තාගේ තත්ත්වය සාර්ථකව වෙනස් කරන ලදී"
+  },
+  {
+   "id": "ChangeUserTypeDialog:SuccessChangeGuestType",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Adds 'entire' and names the guest differently from the rest of the interface.",
+   "was": "මුළු මහත් ආගන්තුක වර්ගය සාර්ථකව වෙනස් කරන ලදි.",
+   "s": "අමුත්තාගේ වර්ගය සාර්ථකව වෙනස් කරන ලදී"
+  },
+  {
+   "id": "Common:NotFoundGuestsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the rest of the interface.",
+   "was": "ඔබ ඔබේ කාමරවලට ආරාධනා කරන ආගන්තුකයින් මෙහි දිස් වනු ඇත.",
+   "s": "ඔබ ඔබේ කාමරවලට ආරාධනා කරන අමුත්තන් මෙහි දිස් වනු ඇත."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the rest of the interface.",
+   "was": "ආගන්තුකයෙකු ලෙස නියෝජිතයා තුළ ස්වයං-අවසරය සඳහා විශ්වීය සබැඳියක් සාදන්න.",
+   "s": "අමුත්තෙකු ලෙස නියෝජිතයා තුළ ස්වයං-අවසරය සඳහා විශ්වීය සබැඳියක් සාදන්න."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the rest of the interface.",
+   "was": "අවකාශයට ආගන්තුකයා ලෙස තමන් විසින්ම අවසර ලබා ගැනීම සඳහා විශ්වීය සබැඳියක් සාදන්න.",
+   "s": "අමුත්තෙකු ලෙස අවකාශය තුළ ස්වයං-අවසරය සඳහා විශ්වීය සබැඳියක් සාදන්න."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The beginning is meaningless and guest is named differently from the rest of the interface.",
+   "was": "මානයන්ගේ තනි අවසරයකට විශ්වීය සබැඳියක්, කාමරයකට ආගන්තුකයා ලෙස සාදා ගන්න.",
+   "s": "අමුත්තෙකු ලෙස කාමරය තුළ ස්වයං-අවසරය සඳහා විශ්වීය සබැඳියක් සාදන්න."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the title of the same dialog.",
+   "was": "ඔබ මෙම ආගන්තුකයා අක්‍රිය කළහොත්, ඔවුන්ට වැඩ අවකාශය වෙත පුරනය වීමට නොහැකි වනු ඇත.",
+   "s": "ඔබ මෙම අමුත්තා අක්‍රිය කළහොත්, ඔවුන්ට වැඩ අවකාශයට පිවිසීමට නොහැකි වනු ඇත."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the title of the same dialog.",
+   "was": "ඔබ මෙම ආගන්තුකයා සක්‍රීය කළහොත්, ඔවුන්ට නැවත වැඩ අවකාශය වෙත පිවිසිය හැකි වනු ඇත.",
+   "s": "ඔබ මෙම අමුත්තා සක්‍රිය කළහොත්, ඔවුන්ට නැවත වැඩ අවකාශයට පිවිසිය හැකි වනු ඇත."
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Deleted' and 'Guests' are replaced by wrong, meaningless words.",
+   "was": "ඔබගේ පුද්ගලික ගොනු සහ {{sectionName}} කොටසේ ඇති ෆෝල්ඩර් අමුණුවන්ට නොහැකි නිසා <1>වෙඩි කරනු ලැබේ</1>. ගොනු දර්ශනය කිරීම සහ බාගත කිරීම සඳහා <1>30 දිනක්</1> දක්වා ලබා ගත හැකිය.",
+   "s": "අමුත්තන්ට මෙම කොටසට ප්‍රවේශය නොමැති බැවින් {{sectionName}} කොටසේ ඇති ඔබගේ පුද්ගලික ගොනු සහ ෆෝල්ඩර <1>මකා දමනු ලැබේ</1>. ගොනු බැලීමට සහ බාගැනීමට <1>දින 30ක්</1> ලබා ගත හැකිය."
+  },
+  {
+   "id": "Files:PersonalFolderErasureWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Guest type is called 'invited' instead of the settled term.",
+   "was": "ඔබේ පරිශීලක වර්ගය ආරාධිත ලෙස වෙනස් කර ඇත. පුද්ගලික ගොනු 30 දිනකින් මකා දැමෙනු ඇත.",
+   "s": "ඔබේ පරිශීලක වර්ගය අමුත්තා ලෙස වෙනස් කර ඇත. පුද්ගලික ගොනු දින 30කින් මකා දමනු ඇත."
+  },
+  {
+   "id": "Settings:InvitationSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is named differently from the rest of the interface.",
+   "was": "ඔබේ වැඩ අවකාශයට නව සාමාජිකයින් සහ ආගන්තුකයින් ආරාධනා කරන ආකාරය පාලනය කරන්න.",
+   "s": "ඔබේ වැඩ අවකාශයට නව සාමාජිකයින්ට සහ අමුත්තන්ට ආරාධනා කළ හැකි ආකාරය පාලනය කරන්න."
+  },
+  {
+   "id": "DeleteDialog:DeleteGroupTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Group is translated as 'community' and delete as remove.",
+   "was": "ප්‍රජාව ඉවත් කරන්න",
+   "s": "කණ්ඩායම මකන්න"
+  },
+  {
+   "id": "DeleteDialog:DeleteAllGroupsTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Groups is translated as singular 'community' and delete as remove.",
+   "was": "ප්‍රජාව ඉවත් කරන්න",
+   "s": "කණ්ඩායම් මකන්න"
+  },
+  {
+   "id": "DeleteDialog:DeleteAllGroupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Groups and delete are named differently from the single-group dialog.",
+   "was": "තෝරාගත් සමූහ ඉවත් කරනු ලැබේ. එම සමූහවල සිටින පරිශීලකයින් වැඩ අවකාශයෙන් ඉවත් කරනු නොලැබේ. ඔබට ඉදිරියට යාමට අවශ්‍යද?",
+   "s": "තෝරාගත් කණ්ඩායම් මකා දමනු ලැබේ. කණ්ඩායම්වල සිටින පරිශීලකයින් වැඩ අවකාශයෙන් ඉවත් කරනු නොලැබේ. ඔබට ඉදිරියට යාමට අවශ්‍යද?"
+  },
+  {
+   "id": "EmptyView:EmptyGroupAddedUserOptionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Group members' is translated with a meaningless word based on 'community'.",
+   "was": "ප්‍රජාභවයන් එක්කරන්න සහ ප්‍රධානියා පත් කරන්න",
+   "s": "කණ්ඩායමේ සාමාජිකයින් එක් කර ප්‍රධානියා පත් කරන්න"
+  },
+  {
+   "id": "Common:Group",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "සමූහය",
+   "s": "කණ්ඩායම"
+  },
+  {
+   "id": "Common:Groups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "සමූහ",
+   "s": "කණ්ඩායම්"
+  },
+  {
+   "id": "Common:CreateGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "සමූහයක් එක් කරන්න",
+   "s": "කණ්ඩායමක් එක් කරන්න"
+  },
+  {
+   "id": "Common:GroupsNotFoundDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "ඔබගේ සෙවුමට ගැළපෙන සමූහ නැත. සෙවුම් පද වෙනස් කරන්න හෝ සමූහ සියල්ල දැකීමට ක්ෂේත්‍රය හිස් කරන්න.",
+   "s": "ඔබගේ සෙවුමට ගැළපෙන කණ්ඩායම් නැත. සෙවුම් පරාමිති වෙනස් කරන්න හෝ සම්පූර්ණ කණ්ඩායම් ලැයිස්තුව බැලීමට සෙවුම් ක්ෂේත්‍රය හිස් කරන්න."
+  },
+  {
+   "id": "Common:HeadOfGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "සමූහයේ ප්‍රධානියා",
+   "s": "කණ්ඩායමේ ප්‍රධානියා"
+  },
+  {
+   "id": "Common:NotFoundGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "සමූහ හමු නොවිණි",
+   "s": "කණ්ඩායම් හමු නොවිණි"
+  },
+  {
+   "id": "Common:SearchByGroupMembers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "සමූහයේ සාමාජිකයින් අනුව සොයන්න",
+   "s": "කණ්ඩායමේ සාමාජිකයින් අනුව සොයන්න"
+  },
+  {
+   "id": "EmptyView:EmptyGroupDeleteOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "ඔබට මේ සමූහය තවදුරටත් අවශ්‍ය නොවනවා නම්",
+   "s": "ඔබට මෙම කණ්ඩායම තවදුරටත් අවශ්‍ය නොවන්නේ නම්"
+  },
+  {
+   "id": "PeopleTranslations:EditGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface, and the action is a noun.",
+   "was": "සමූහය සංස්කරණය",
+   "s": "කණ්ඩායම සංස්කරණය කරන්න"
+  },
+  {
+   "id": "PeopleTranslations:SuccessDeleteGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "සමූහය සාර්ථකව මැකිණි",
+   "s": "කණ්ඩායම සාර්ථකව මකන ලදී"
+  },
+  {
+   "id": "PeopleTranslations:SuccessDeleteGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "සමූහ සාර්ථකව මැකිණි",
+   "s": "කණ්ඩායම් සාර්ථකව මකන ලදී"
+  },
+  {
+   "id": "PeopleTranslations:WithoutGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "සමූහයක් නැතිව",
+   "s": "කණ්ඩායමක් නැතිව"
+  },
+  {
+   "id": "Translations:SearchByHeadOfGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named with another word than most of the interface.",
+   "was": "සමූහ ප්‍රධානීන් අනුව සොයන්න",
+   "s": "කණ්ඩායමේ ප්‍රධානියා අනුව සොයන්න"
+  },
+  {
+   "id": "Webhooks:GroupDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named differently from the neighbouring 'Group created' event.",
+   "was": "සමූහය මකා දමා ඇත",
+   "s": "කණ්ඩායම මකා දමන ලදී"
+  },
+  {
+   "id": "Webhooks:GroupUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group is named differently from the neighbouring 'Group created' event.",
+   "was": "සමූහය යාවත්කාලීන කරන ලදී",
+   "s": "කණ්ඩායම යාවත්කාලීන කරන ලදී"
+  },
+  {
+   "id": "RoomsTour:RoomsGroupsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room groups are named with another word than in the room group dialogs.",
+   "was": "ඔබේ කාමර සමූහගත කරන්න",
+   "s": "ඔබේ කාමර කණ්ඩායම් කරන්න"
+  },
+  {
+   "id": "RoomsTour:RoomsGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room groups are named with another word than in the room group dialogs.",
+   "was": "ඉක්මනින් සොයා ගැනීමට අදාළ කාමර සමූහගත කරන්න. සමූහයක් සෑදීමට කාමර තෝරන්න, ඉන්පසු ලැයිස්තුවට ඉහළින් සමූහ අතර මාරු වන්න.",
+   "s": "ඉක්මනින් සොයා ගැනීමට අදාළ කාමර කණ්ඩායම් කරන්න. කණ්ඩායමක් සෑදීමට කාමර තෝරන්න, ඉන්පසු ලැයිස්තුවට ඉහළින් කණ්ඩායම් අතර මාරු වන්න."
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Group is named with another word and the question contains a garbled word.",
+   "was": "ඔබ කාමර සමූහයක් මකා දැමීමට අදහස් කරයි. ඔබට ඉදචනය කිරීමට විශ්වාසද?",
+   "s": "ඔබ කාමර කණ්ඩායමක් මකා දැමීමට සූදානම්. ඔබට ඉදිරියට යාමට අවශ්‍ය බව විශ්වාසද?"
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttribute",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The word order is broken and group is named differently from the rest of the interface.",
+   "was": "නම කාණ්ඩයේ ගුණාංගය",
+   "s": "කණ්ඩායම් නාම ගුණාංගය"
+  },
+  {
+   "id": "Common:RoomManager",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Manager is misspelled.",
+   "was": "කාමර කළමණාකරු",
+   "s": "කාමර කළමනාකරු"
+  },
+  {
+   "id": "Common:RoleRoomManagerDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Manager is misspelled and the wrong case makes the sentence ungrammatical.",
+   "was": "කාමර කළමණාකරුවන් විසින් පැවරූ කාමර කළමනාකරණය කළ හැකි අතර, නව පරිශීලකයින් ආරාධනය කර ඔවුන්ගේ පහළ මට්ටමේ භූමිකා පැවරීමට හැකිය.",
+   "s": "කාමර කළමනාකරුවන්ට පවරා ඇති කාමර කළමනාකරණය කිරීමට, නව පරිශීලකයින්ට ආරාධනා කිරීමට සහ ඔවුන්ගේ මට්ටමට පහළ භූමිකා පැවරීමට හැකිය."
+  },
+  {
+   "id": "Common:UserMaxAvailableRoleWarning",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Manager is misspelled.",
+   "was": "අමුත්තන් සහ පරිශීලකයන් කාමර කළමණාකරුවන් ලෙස පැවරිය නොහැක. සඳහන් කළ භූමිකාවට සුදුසු වන්නේ කාමර සහ සුපිරි පරිපාලකයින් පමණි.",
+   "s": "අමුත්තන් සහ පරිශීලකයන් කාමර කළමනාකරුවන් ලෙස පත් කළ නොහැක. සඳහන් කළ භූමිකාවට සුදුසු වන්නේ කාමර සහ සුපිරි පරිපාලකයින් පමණි."
+  },
+  {
+   "id": "Common:PrivateLinkAddressUnavailable",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Manager is misspelled.",
+   "was": "ඔබගේ වත්මන් සංකේතාංකන යතුරෙන් සබැඳියේ ලිපිනය විවෘත කළ නොහැක. සබැඳිය පිටපත් කරන ලෙස වෙනත් කාමර කළමණාකරුවෙකුගෙන් ඉල්ලන්න, නැතහොත් නව එකක් සාදන්න.",
+   "s": "ඔබගේ වත්මන් සංකේතාංකන යතුරෙන් සබැඳියේ ලිපිනය විවෘත කළ නොහැක. සබැඳිය පිටපත් කරන ලෙස වෙනත් කාමර කළමනාකරුවෙකුගෙන් ඉල්ලන්න, නැතහොත් නව එකක් සාදන්න."
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'forms', 'Form Admins' and 'Form Managers' are left in English.",
+   "was": "මෙම forms කාමරයට ප්‍රවේශ විය හැකි අයව කළමනාකරණය කරන්න. අවසර පාලනය කිරීම සඳහා Form Admins සහ Form Managers එකතු කරන්න.",
+   "s": "මෙම පෝරම කාමරයට ප්‍රවේශ විය හැකි අයව කළමනාකරණය කරන්න. අවසර පාලනය කිරීමට පෝරම පරිපාලකයින් සහ පෝරම කළමනාකරුවන් එක් කරන්න."
+  },
+  {
+   "id": "Common:PrivateRoomsKeptWithAccount",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is translated literally instead of with the settled term.",
+   "was": "දත්ත නැවත පවරන ලදී, නමුත් සමහර සංකේතිත කාමර මෙම ගිණුම සමඟම පැවතුණි: ඒවා භාර ගත හැකි කිසිවෙකුට සංකේතාංකන යතුරක් නැත. එවැනි කාමරයක සාමාජිකයෙකු වන සම්පූර්ණ පරිපාලකයෙකුට එහි හිමිකරු වෙනස් කළ හැක.",
+   "s": "දත්ත නැවත පවරන ලදී, නමුත් සමහර සංකේතිත කාමර මෙම ගිණුම සමඟම පැවතුණි: ඒවා භාර ගත හැකි කිසිවෙකුට සංකේතාංකන යතුරක් නැත. එවැනි කාමරයක සාමාජිකයෙකු වන සුපිරි පරිපාලකයෙකුට එහි හිමිකරු වෙනස් කළ හැක."
+  },
+  {
+   "id": "Common:RoleViewer",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Viewer role is named differently from Common:Viewer and the role descriptions.",
+   "was": "දකින්නා",
+   "s": "නරඹන්නා"
+  },
+  {
+   "id": "Common:AIProjectInviteSourcesAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Viewer role is named differently from the rest of the interface.",
+   "was": "මෙම නියෝජිතයාට ආරාධනා කරන සෑම කෙනෙකුටම එහි සියලුම කුසලතා කට්ටල සහ දැනුම් පදනම් තුළ දකින්නා භූමිකාව ලැබේ.",
+   "s": "මෙම නියෝජිතයාට ආරාධනා කරන සෑම කෙනෙකුටම එහි සියලුම කුසලතා කට්ටල සහ දැනුම් පදනම් තුළ නරඹන්නා භූමිකාව ලැබේ."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The form is said to be hidden from 'form fillings' instead of from Form Fillers.",
+   "was": "සංස්කරණය කිරීම මඟින් ඉදිරිපත් කිරීම් විරාම කරන අතර පෝරමය පෝරම පිරවුම් වලින් සඟවයි.",
+   "s": "සංස්කරණය කිරීමෙන් ඉදිරිපත් කිරීම් විරාම වන අතර පෝරමය පෝරම පිරවන්නන්ගෙන් සඟවනු ලැබේ."
+  },
+  {
+   "id": "Common:RoleContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Content creators are called 'publishers', which does not match the role name.",
+   "was": "ප්‍රකාශකයින් කාමරයේ ඇති ගොනු නිර්මාණය කර සංස්කරණය කළ හැකි නමුත් පරිශීලකයින් කළමනාකරණය කිරීමට හෝ සැකසුම් වලට පිවිසිය නොහැකි ය.",
+   "s": "අන්තර්ගත නිර්මාණකරුවන්ට කාමරයේ ගොනු සෑදීමට සහ සංස්කරණය කිරීමට හැකි නමුත් පරිශීලකයින් කළමනාකරණය කිරීමට හෝ සැකසුම් වෙත ප්‍රවේශ වීමට නොහැක."
+  },
+  {
+   "id": "Common:Editor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spelled differently from every other use of the word for editor.",
+   "was": "සංස්කරකය",
+   "s": "සංස්කාරකය"
+  },
+  {
+   "id": "Common:FixInSkillEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is spelled differently from the rest of the interface.",
+   "was": "කුසලතා සංස්කරකයේ නිවැරදි කරන්න",
+   "s": "කුසලතා සංස්කාරකයේ නිවැරදි කරන්න"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is spelled differently from the rest of the interface.",
+   "was": "සංස්කරකයක් කාවද්දීම අත්හදා බලන්න",
+   "s": "සංස්කාරකයක් කාවැද්දීම අත්හදා බලන්න"
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is spelled differently from the rest of the interface and the word for sync is misspelled.",
+   "was": "වැඩතල සංස්කරකයේ සැකසුම් සමමුහූර්ත කරන්න",
+   "s": "වැඩතල සංස්කාරකයේ සැකසුම් සමඟ සමමුහුර්ත කරන්න"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'of the edits' instead of 'of the editors'.",
+   "was": "සංස්කරණවල ශීර්ෂයට ලාංඡනය",
+   "s": "සංස්කාරකවල ශීර්ෂය සඳහා ලාංඡනය"
+  },
+  {
+   "id": "Common:YourLogo",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for logo is misspelled.",
+   "was": "ඔබේ ලාංචනය",
+   "s": "ඔබේ ලාංඡනය"
+  },
+  {
+   "id": "Common:ChangeQuota",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word for quota is misspelled.",
+   "was": "කොටාව සංශෝධනය කරන්න",
+   "s": "කෝටාව වෙනස් කරන්න"
+  },
+  {
+   "id": "Common:DisableQuota",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Quota is translated as 'part'.",
+   "was": "කොටස අබල කරන්න",
+   "s": "කෝටාව අක්‍රිය කරන්න"
+  },
+  {
+   "id": "Common:CustomQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is called 'limit' instead of the settled term.",
+   "was": "අභිරුචි කළ සීමාව",
+   "s": "අභිරුචි කෝටාව"
+  },
+  {
+   "id": "Settings:Quotas",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is called 'limit' instead of the settled term.",
+   "was": "සීමාවන්",
+   "s": "කෝටා"
+  },
+  {
+   "id": "Settings:QuotaPerRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is called 'allocation', unlike 'Quota per user'.",
+   "was": "කාමරයකට වෙන්කිරීම",
+   "s": "කාමරයකට කෝටාව"
+  },
+  {
+   "id": "Settings:DefineQuotaPerRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Quota is translated as 'part'.",
+   "was": "කාමරයකට කොටසක් නියම කරන්න",
+   "s": "කාමරයකට කෝටාවක් නියම කරන්න"
+  },
+  {
+   "id": "Settings:RoomQuotaDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the 'amount of rooms' was disabled instead of the room quota.",
+   "was": "කාමර ප්‍රමාණය සාර්ථකව අක්‍රිය කරන ලදී.",
+   "s": "කාමර කෝටාව සාර්ථකව අක්‍රිය කරන ලදී."
+  },
+  {
+   "id": "Common:RoomsQuotaAlmostExhausted",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the number of rooms is already exceeded instead of the quota being almost exhausted.",
+   "was": "කෙරෙහි කාමර ප්‍රමාණය ඉක්මවා ගොස් ඇත.",
+   "s": "කාමර කෝටාව අවසන් වීමට ආසන්නයි."
+  },
+  {
+   "id": "Common:RoomSpaceQuotaExceeded",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Room and quota are lost.",
+   "was": "අවකාශ ප්‍රමාණය ඉක්මවා ගියේය ({{size}}).",
+   "s": "කාමරයේ ඉඩ කෝටාව ඉක්මවා ඇත ({{size}})."
+  },
+  {
+   "id": "Payments:UsersQuotaAlmostExhausted",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Calls the paid users 'cancelled' and loses the word quota.",
+   "was": "අවලංගු ගෙවුම් පරිශීලකයින්ගේ ප්‍රමාණය ඉක්මවා යාමට ආසන්නය.",
+   "s": "ගෙවන පරිශීලකයින්ගේ කෝටාව අවසන් වීමට ආසන්නයි."
+  },
+  {
+   "id": "Common:DisableStorageQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is called 'limit', and storage and disable use other words than the settled terms.",
+   "was": "ආචයන සීමාව අබල කරන්න",
+   "s": "ගබඩා කෝටාව අක්‍රිය කරන්න"
+  },
+  {
+   "id": "Common:ManageStorageQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is called 'limit' and storage uses another word than the settled term.",
+   "was": "ආචයන සීමාව කළමනාකරණය කරන්න",
+   "s": "ගබඩා කෝටාව කළමනාකරණය කරන්න"
+  },
+  {
+   "id": "Common:StorageQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is called 'limit' and storage uses another word than the settled term.",
+   "was": "ආචයන සීමාව",
+   "s": "ගබඩා කෝටාව"
+  },
+  {
+   "id": "Common:StorageAndQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is called 'limit' and storage uses another word than the settled term.",
+   "was": "ආචයනය / සීමාව",
+   "s": "ගබඩාව / කෝටාව"
+  },
+  {
+   "id": "Common:StorageQuotaDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is called 'limit', and storage and disable use other words than the settled terms.",
+   "was": "ආචයන සීමාව අබල කෙරිණි.",
+   "s": "ගබඩා කෝටාව අක්‍රිය කරන ලදී."
+  },
+  {
+   "id": "Common:StorageQuotaReset",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota and storage use other words than the settled terms.",
+   "was": "ආචයන සලාකය පෙරනිමියට සැකසිණි.",
+   "s": "ගබඩා කෝටාව සාර්ථකව පෙරනිමියට සකසන ලදී."
+  },
+  {
+   "id": "Common:StorageQuotaSet",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota and storage use other words than the settled terms.",
+   "was": "ආචයන සලාකය සැකසිණි.",
+   "s": "ගබඩා කෝටාව සාර්ථකව සකසන ලදී."
+  },
+  {
+   "id": "Common:SetDiskSpaceQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota and storage use other words than the settled terms.",
+   "was": "මෙම වැඩ අවකාශය සඳහා උපරිම තැටියේ ඉඩ ප්‍රමාණය නිර්වචනය කිරීමට ආචයන සලාකය සකසන්න.",
+   "s": "මෙම වැඩ අවකාශය සඳහා උපරිම තැටි ඉඩ නියම කිරීමට ගබඩා කෝටාව සකසන්න."
+  },
+  {
+   "id": "Common:SetQuotaStorageLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage uses another word than the settled term.",
+   "was": "ආචයන සීමාව නිර්වචනය කිරීමට කෝටාව සකසන්න.",
+   "s": "ගබඩා සීමාව නියම කිරීමට කෝටාව සකසන්න."
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota and disable use other words than the settled terms.",
+   "was": "මෙම කාමරයට සලාකය අබල කරන්න",
+   "s": "මෙම කාමරය සඳහා කෝටාව අක්‍රිය කරන්න"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaFormSpace",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota and disable use other words than the settled terms.",
+   "was": "මෙම අවකාශයට සලාකය අබල කරන්න",
+   "s": "මෙම අවකාශය සඳහා කෝටාව අක්‍රිය කරන්න"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota and storage use other words than the settled terms.",
+   "was": "කාමරයකට ලැබෙන ආචයන සලාකය. ඔබට මෙම අගය සංශෝධනයට හෝ ආචයන සීමාව අක්‍රිය කිරීමට හැකිය.",
+   "s": "එක් කාමරයකට සකසා ඇති ගබඩා කෝටාව. ඔබට මෙම අගය වෙනස් කිරීමට හෝ ගබඩා සීමාව අක්‍රිය කිරීමට හැකිය."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionFormSpace",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota and storage use other words than the settled terms.",
+   "was": "අවකාශයකට ලැබෙන ආචයන සලාකය. ඔබට මෙම අගය සංශෝධනයට හෝ ආචයන සීමාව අක්‍රිය කිරීමට හැකිය.",
+   "s": "එක් අවකාශයකට සකසා ඇති ගබඩා කෝටාව. ඔබට මෙම අගය වෙනස් කිරීමට හෝ ගබඩා සීමාව අක්‍රිය කිරීමට හැකිය."
+  },
+  {
+   "id": "MainBar:TenantCustomQuotaDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota and storage use other words than the settled terms.",
+   "was": "ඔබට <1>ආචයන කළමනාකරණ සැකසුම්</1> මගින් අනවශ්‍ය ගොනු ඉවත් කිරීමට හෝ සලාකය වෙනස් කිරීමට හැකිය.",
+   "s": "ඔබට <1>ගබඩා කළමනාකරණ සැකසුම්</1> තුළ අනවශ්‍ය ගොනු ඉවත් කිරීමට හෝ කෝටාව වෙනස් කිරීමට හැකිය."
+  },
+  {
+   "id": "Settings:SetDefaultRoomQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota and storage use other words than the settled terms.",
+   "was": "මෙම වැඩ අවකාශයේ කාමර සඳහා පෙරනිමි ආචයන සලාකය සකසන්න. පසුව කාමර පරිපාලකයාට එක් එක් කාමරය සඳහා වෙනම සකස් කිරීමට හැකිය.",
+   "s": "මෙම වැඩ අවකාශයේ කාමර සඳහා පෙරනිමි ගබඩා කෝටාවක් සකසන්න. කාමර පරිපාලකයින්ට පසුව එය එක් එක් කාමරය සඳහා වෙනම සකස් කළ හැකිය."
+  },
+  {
+   "id": "Settings:SetDefaultAIChatQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota, storage and chat use other words than the settled terms.",
+   "was": "AI-චැට් හි නියෝජිතයන්, කුසලතා කට්ටල සහ දැනුම් පදනම් සඳහා පෙරනිමි ආචයන සලාකය සකසන්න. පසුව එය ඒ එක් එක් සඳහා වෙනම සකස් කළ හැකිය.",
+   "s": "AI කතාබහ තුළ නියෝජිතයන්, කුසලතා කට්ටල සහ දැනුම් පදනම් සඳහා පෙරනිමි ගබඩා කෝටාවක් සකසන්න. පසුව එය ඒ එක් එක් සඳහා වෙනම සකස් කළ හැකිය."
+  },
+  {
+   "id": "Common:Storage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයනය",
+   "s": "ගබඩාව"
+  },
+  {
+   "id": "Common:ReconnectStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයනය යළි සබඳින්න",
+   "s": "ගබඩාව නැවත සම්බන්ධ කරන්න"
+  },
+  {
+   "id": "Common:TemporaryStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "තාවකාලික ආචයනය",
+   "s": "තාවකාලික ගබඩාව"
+  },
+  {
+   "id": "Common:TariffActivationDetails",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "පරිපාලකයින්: {{admins}} | ආචයනය: {{storage}}",
+   "s": "පරිපාලකයින්: {{admins}} | ගබඩාව: {{storage}}"
+  },
+  {
+   "id": "Common:TariffSuccessDetails",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයනය: {{storage}} | මසකට {{price}}",
+   "s": "ගබඩාව: {{storage}} | මසකට {{price}}"
+  },
+  {
+   "id": "Common:TariffSuccessDetailsYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයනය: {{storage}} | වසරකට {{price}}",
+   "s": "ගබඩාව: {{storage}} | වසරකට {{price}}"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageComboBoxPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයනය තෝරන්න",
+   "s": "ගබඩාව තෝරන්න"
+  },
+  {
+   "id": "InfoPanel:StorageType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයන වර්ගය",
+   "s": "ගබඩා වර්ගය"
+  },
+  {
+   "id": "MainBar:StorageQuotaHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයනයේ ඉඩ ඉක්මවීමට ආසන්නයි: {{currentValue}} / {{maxValue}}",
+   "s": "ගබඩා ඉඩ ප්‍රමාණය ඉක්මවීමට ආසන්නයි: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Settings:StorageManagement",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයන කළමනාකරණය",
+   "s": "ගබඩා කළමනාකරණය"
+  },
+  {
+   "id": "Settings:StoragePeriod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයන කාලසීමාව",
+   "s": "ගබඩා කාලසීමාව"
+  },
+  {
+   "id": "Settings:Top5rooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයන භාවිතය වැඩිම කාමර 5:",
+   "s": "ගබඩා භාවිතය වැඩිම කාමර 5:"
+  },
+  {
+   "id": "Settings:Top5Users",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "ආචයන භාවිතය වැඩිම පරිශීලකයින් 5:",
+   "s": "ගබඩා භාවිතය වැඩිම පරිශීලකයින් 5:"
+  },
+  {
+   "id": "Settings:TotalStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage uses another word than most of the interface.",
+   "was": "මුළු ආචයනය: {{size}}",
+   "s": "මුළු ගබඩාව: {{size}}"
+  },
+  {
+   "id": "Management:EncryptStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage and encryption use other words than the settled terms.",
+   "was": "ආචයනය සංකේතනය කරන්න",
+   "s": "ගබඩාව සංකේතාංකනය කරන්න"
+  },
+  {
+   "id": "Management:StorageEncrypted",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The words for storage and encrypted are garbled.",
+   "was": "ගබඩුව සංංකෝෂණය කර ඇත",
+   "s": "ගබඩාව සංකේතාංකනය කර ඇත"
+  },
+  {
+   "id": "Common:Backup",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Transliterated, while Backups, Backup list and most strings use the settled Sinhala term.",
+   "was": "බැකප්",
+   "s": "උපස්ථය"
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is transliterated instead of using the settled term, and a word form is broken.",
+   "was": "ඔබේ දත්ත ආරක්ෂා කිරීමට බැකප් ගොනු සාදන්න. බැකප් අතින් හෝ ස්වයංක්‍රීයව සාදනය කළ හැකිය.",
+   "s": "ඔබේ දත්ත ආරක්ෂා කිරීමට උපස්ථ ගොනු සාදන්න. උපස්ථ අතින් හෝ ස්වයංක්‍රීයව සෑදිය හැකිය."
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup file is called 'copy file' and form uses another word than the settled term.",
+   "was": "පිටපත් ගොනුව පෝරම් පිරීමේ අවකාශයට සුරක්ෂිත කළ නොහැකි අතර, මෙම අවකාශ වර්ගයට PDF ආකෘති පත්‍ර පමණක් අඩංගු විය හැකිය.",
+   "s": "මෙම අවකාශ වර්ගයට PDF පෝරම පමණක් අඩංගු විය හැකි බැවින් උපස්ථ ගොනුව පෝරම පිරවීමේ අවකාශයට සුරැකිය නොහැක."
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is transliterated instead of using the settled term.",
+   "was": "අතිරේක බැකප්: 1 බැකප් එකකට {{currency}}. <1>විස්තර</1>.",
+   "s": "අතිරේක උපස්ථ: උපස්ථ 1කට {{currency}}. <1>විස්තර</1>."
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is transliterated instead of using the settled term.",
+   "was": "අතිරේක බැකප්: 1 බැකප් එකකට {{currency}}. බැකප් විශේෂාංග <1>පුරවා සක්‍රිය කරන්න</1>",
+   "s": "අතිරේක උපස්ථ: උපස්ථ 1කට {{currency}}. උපස්ථ විශේෂාංග <1>පුරවා සක්‍රිය කරන්න</1>"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is transliterated instead of using the settled term.",
+   "was": "ඔබේ පසුම්බිය පුරවමින් සහ අතිරේක බැකප් සක්‍රිය කරමින්. මෙයට සාමාන්‍යයෙන් තත්පර කිහිපයක් ගතවේ.",
+   "s": "ඔබේ පසුම්බිය පුරවමින් සහ අතිරේක උපස්ථ සක්‍රිය කරමින්. මෙයට සාමාන්‍යයෙන් තත්පර කිහිපයක් ගතවේ."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackStepActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is transliterated instead of using the settled term.",
+   "was": "අතිරේක බැකප් සක්‍රිය කරමින්",
+   "s": "අතිරේක උපස්ථ සක්‍රිය කරමින්"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is transliterated instead of using the settled term.",
+   "was": "අතිරේක බැකප් සක්‍රිය කර ඇත",
+   "s": "අතිරේක උපස්ථ සක්‍රිය කර ඇත"
+  },
+  {
+   "id": "Common:BackupsAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is transliterated instead of using the settled term.",
+   "was": "බැකප් ලබා ගත හැක — බැකප් එකකට {{currency}}",
+   "s": "උපස්ථ ලබා ගත හැක — උපස්ථයකට {{currency}}"
+  },
+  {
+   "id": "Common:DisableBackupConfirmWithoutQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is transliterated instead of using the settled term.",
+   "was": "බැකප් සේවාව අක්‍රීය කිරීමෙන් සුපිරි පරිපාලකයින්ට බැකප් සෑදීමට නොහැකි වේ. ස්වයංක්‍රීය බැකප් සක්‍රීය කර ඇත්නම්, එය අක්‍රීය කරනු ලැබේ. ඔබට ඉදිරියට යාමට අවශ්‍ය බව විශ්වාසද?",
+   "s": "උපස්ථ සේවාව අක්‍රිය කිරීමෙන් සුපිරි පරිපාලකයින්ට උපස්ථ සෑදීමට නොහැකි වේ. ස්වයංක්‍රීය උපස්ථය සක්‍රිය කර ඇත්නම්, එය අක්‍රිය කරනු ලැබේ. ඔබට ඉදිරියට යාමට අවශ්‍ය බව විශ්වාසද?"
+  },
+  {
+   "id": "Common:EnableBackupConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is transliterated instead of using the settled term.",
+   "was": "බැකප් සේවාව සක්‍රීය කිරීමෙන් පසුම්බියේ ශේෂය ප්‍රමාණවත් තරම් කාලයක් සියලුම සුපිරි පරිපාලකයින්ට ඕනෑම වේලාවක බැකප් සෑදීමට හැකි වේ. ඔබට ඉදිරියට යාමට අවශ්‍ය බව විශ්වාසද?",
+   "s": "උපස්ථ සේවාව සක්‍රිය කිරීමෙන් පසුම්බියේ ශේෂය ප්‍රමාණවත් තාක් සියලුම සුපිරි පරිපාලකයින්ට ඕනෑම වේලාවක උපස්ථ සෑදීමට හැකි වේ. ඔබට ඉදිරියට යාමට අවශ්‍ය බව විශ්වාසද?"
+  },
+  {
+   "id": "Common:FreeBackupsPerMonthWithPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup is transliterated instead of using the settled term.",
+   "was": "නොමිලේ බැකප්: වත්මන් මාසය සඳහා {{value}}/{{maxValue}}. අතිරේක බැකප්: 1 බැකප් එකකට {{currency}}. <1>විස්තර</1>.",
+   "s": "නොමිලේ උපස්ථ: වත්මන් මාසය සඳහා {{value}}/{{maxValue}}. අතිරේක උපස්ථ: උපස්ථ 1කට {{currency}}. <1>විස්තර</1>."
+  },
+  {
+   "id": "Common:TemporaryStorageDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Backup' is left in English twice, including the section name.",
+   "was": "Backup ගොනුව 'Backup' කොටසේ ගබඩා කර ඇති අතර, එය නිර්මාණය කර පැය 24ක් ඇතුළත ඔබට බාගත කරගත හැක.",
+   "s": "ඔබේ උපස්ථය \"උපස්ථය\" කොටසේ ගබඩා කර ඇති අතර, එය සෑදීමෙන් පසු බාගැනීමට ඔබට පැය 24ක් ඇත."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Uses 'replace' for restore and transliterates backup.",
+   "was": "බැකප් ප්‍රතිස්ථාපනය කරන්න",
+   "s": "උපස්ථය පුනර්ස්ථාපනය කරන්න"
+  },
+  {
+   "id": "Common:RestoreBackupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named with another word than the settled one.",
+   "was": "කලින් සුරකින ලද උපස්ථ ගොනුවකින් ඔබගේ වැඩ අවකාශය ප්‍රත්‍යර්පණය කරන්න.",
+   "s": "කලින් සුරකින ලද උපස්ථ ගොනුවකින් ඔබගේ වැඩ අවකාශය පුනර්ස්ථාපනය කරන්න."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmBoldText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named with another word than the settled one.",
+   "was": "ඔබ උපස්ථ ගොනුවකින් වැඩ අවකාශය යළි ස්ථාපනය කිරීමට යනවා.",
+   "s": "ඔබ උපස්ථ ගොනුවකින් වැඩ අවකාශය පුනර්ස්ථාපනය කිරීමට සූදානම්."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Uses 'replace' for restoring the backup.",
+   "was": "ඔබගේ ගිණුම උපස්ථ ගොනුවෙහි ඇතුළත් නොවේ නම්, ඔබට ප්‍රවේශය අහිමි වනු ඇත. කරුණාකර ඔබ නිවැරදි උපස්ථ ගොනුව ප්‍රතිස්ථාපනය කරන බවට වග බලා ගන්න, මන්ද මෙම ක්‍රියාව ආපසු හරවා ගත නොහැකි බැවිනි.",
+   "s": "ඔබගේ ගිණුම උපස්ථ ගොනුවෙහි ඇතුළත් නොවේ නම්, ඔබට ප්‍රවේශය අහිමි වනු ඇත. මෙම ක්‍රියාව ආපසු හැරවිය නොහැකි බැවින්, ඔබ නිවැරදි උපස්ථ ගොනුව පුනර්ස්ථාපනය කරන බවට වග බලා ගන්න."
+  },
+  {
+   "id": "Common:Restore",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun is used where the action label needs a verb.",
+   "was": "පුනර්ස්ථාපනය",
+   "s": "පුනර්ස්ථාපනය කරන්න"
+  },
+  {
+   "id": "Common:RestoreAll",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from Restore, and the menu action is a noun.",
+   "was": "සියල්ල ප්‍රත්‍යර්පණය",
+   "s": "සියල්ල පුනර්ස්ථාපනය කරන්න"
+  },
+  {
+   "id": "Common:RestoreHere",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "මෙතැනට යථා තත්ත්වයට පත් කරන්න",
+   "s": "මෙතැනට පුනර්ස්ථාපනය කරන්න"
+  },
+  {
+   "id": "Common:RestoreTo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'get back to this' and does not match the term for restore.",
+   "was": "මෙයට නැවත ලබාගන්න",
+   "s": "මෙයට පුනර්ස්ථාපනය කරන්න"
+  },
+  {
+   "id": "Common:RestoreAllRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "ඔබට සියළුම කාමර ප්‍රත්‍යර්පණයට වුවමනාද?",
+   "s": "ඔබට සියලුම කාමර පුනර්ස්ථාපනය කිරීමට අවශ්‍ය බව විශ්වාසද?"
+  },
+  {
+   "id": "Common:RestoreRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "ඔබට කාමරයක් ප්‍රත්‍යර්පණයට වුවමනාද?",
+   "s": "ඔබට කාමරයක් පුනර්ස්ථාපනය කිරීමට අවශ්‍ය බව විශ්වාසද?"
+  },
+  {
+   "id": "Common:RestoreRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "ඔබට කාමර ප්‍රත්‍යර්පණයට වුවමනාද?",
+   "s": "ඔබට කාමර පුනර්ස්ථාපනය කිරීමට අවශ්‍ය බව විශ්වාසද?"
+  },
+  {
+   "id": "Common:PortalRestoring",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "වැඩ අවකාශය ප්‍රත්‍යර්පණය",
+   "s": "වැඩ අවකාශය පුනර්ස්ථාපනය කිරීම"
+  },
+  {
+   "id": "Common:PreparationPortalTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "වැඩ අවකාශය යථා තත්ත්වයට පත් වෙමින් පවතී",
+   "s": "වැඩ අවකාශය පුනර්ස්ථාපනය වෙමින් පවතී"
+  },
+  {
+   "id": "Common:PreparationPortalDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "ප්‍රත්‍යර්පණ ක්‍රියාවලිය නිමා වූ විට, ඔබව ස්වයංක්‍රීයව ඔබගේ වැඩ අවකාශය වෙත හරවා යවනු ඇත.",
+   "s": "පුනර්ස්ථාපන ක්‍රියාවලිය අවසන් වූ පසු, ඔබව ස්වයංක්‍රීයව වැඩ අවකාශය වෙත හරවා යවනු ඇත."
+  },
+  {
+   "id": "Common:SendNotificationAboutRestoring",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "දත්ත ප්‍රත්‍යර්පණය ආරම්භ වූ විට පරිශීලකයින් දැනුවත් කරන්න",
+   "s": "දත්ත පුනර්ස්ථාපනය ආරම්භ වන විට පරිශීලකයින්ට දැනුම් දෙන්න"
+  },
+  {
+   "id": "Settings:RestoreToDefault",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word for default is misspelled and restore is named differently.",
+   "was": "පෙරනිදි වලට නැවත හරවන්න",
+   "s": "පෙරනිමියට පුනර්ස්ථාපනය කරන්න"
+  },
+  {
+   "id": "Payments:CannotRestoreRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "කාමරය ප්‍රතිෂ්ඨාපනය කළ නොහැකි",
+   "s": "කාමරය පුනර්ස්ථාපනය කළ නොහැක"
+  },
+  {
+   "id": "Webhooks:FileRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "ගොනුව ප්‍රතිෂ්ඨාපනය කෙරිණි",
+   "s": "ගොනුව පුනර්ස්ථාපනය කරන ලදී"
+  },
+  {
+   "id": "Webhooks:FolderRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "ෆෝල්ඩරය ප්‍රතිෂ්ඨාපනය කරන ලදී.",
+   "s": "ෆෝල්ඩරය පුනර්ස්ථාපනය කරන ලදී"
+  },
+  {
+   "id": "Webhooks:RoomRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is named differently from the rest of the interface.",
+   "was": "කාමරය ප්‍රතිෂ්ඨිත කරන ලදී",
+   "s": "කාමරය පුනර්ස්ථාපනය කරන ලදී"
+  },
+  {
+   "id": "DocsConnect:OptionalAddOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Add-on is transliterated differently from the rest of the interface.",
+   "was": "විකල්ප ඇඩ්-ඔන් එකක්",
+   "s": "විකල්ප ඇඩෝනය"
+  },
+  {
+   "id": "Common:EditSubscription",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "Adds 'annual', which the English does not say.",
+   "was": "වාර්ෂික දායකත්වය සංස්කරණය කරන්න",
+   "s": "දායකත්වය සංස්කරණය කරන්න"
+  },
+  {
+   "id": "Common:CancelSubscription",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "Adds 'annual', which the English does not say.",
+   "was": "වාර්ෂික දායකත්වය අවලංගු කරන්න",
+   "s": "දායකත්වය අවලංගු කරන්න"
+  },
+  {
+   "id": "Common:SubscriptionAutoRenewed",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Subscription is transliterated and renewal is translated as 'resurrection'.",
+   "was": "සබස්ක්‍රිප්ෂන් {{finalDate}} දිනදී යාවත්කාලීන මිල සහ විශේෂතා සමඟ ස්වයංක්‍රියව පුනරුත්ථානය කරනු ලැබේ.",
+   "s": "දායකත්වය {{finalDate}} දින යාවත්කාලීන මිල ගණන් සහ පිරිවිතර සමඟ ස්වයංක්‍රීයව අලුත් කරනු ලැබේ."
+  },
+  {
+   "id": "Common:SubscriptionAutoCancellation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Subscription is transliterated instead of using the settled term.",
+   "was": "සබස්ක්‍රිප්ෂන් {{finalDate}} දිනවලදී ස්වයංක්‍රියව අවලංගු කරනු ලැබේ.",
+   "s": "දායකත්වය {{finalDate}} දින ස්වයංක්‍රීයව අවලංගු කරනු ලැබේ"
+  },
+  {
+   "id": "Common:ActivateRenewSubscriptionHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Subscription is called 'agreement' instead of the settled term.",
+   "was": "{{license}} සඳහා ගිවිසුම අලුතින් කර ගන්න.",
+   "s": "{{license}} සඳහා දායකත්වය අලුත් කරන්න"
+  },
+  {
+   "id": "Common:WantToCancelStoragePlan",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Subscription is called 'membership' and the question is ungrammatical.",
+   "was": "ඔබේ අමතර ගබඩාවේ සාමාජිකත්වය අවලංගු කිරීමට ඔබ විශ්වාසද?",
+   "s": "ඔබට ඔබේ අමතර ගබඩා දායකත්වය අවලංගු කිරීමට අවශ්‍ය බව විශ්වාසද?"
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Plan is translated as 'programme' instead of the tariff plan.",
+   "was": "වැඩසටහන් වැඩිදියුණු කිරීම",
+   "s": "සැලසුම උත්ශ්‍රේණි කිරීම"
+  },
+  {
+   "id": "Common:YourCurrentPlan",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Plan is called 'agreement' instead of the settled term.",
+   "was": "<1>ඔබේ දැනට පවතින ගිවිසුම:</1> {{amount}} <2>({{price}}/මාසයක)</2>",
+   "s": "<1>ඔබේ වත්මන් සැලසුම:</1> {{amount}} <2>({{price}}/මාසයකට)</2>"
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is called 'charging method' instead of the settled term.",
+   "was": "අය ක්‍රමය යාවත්කාල කිරීමට අසමත් විය. නැවත උත්සාහ කරන්න හෝ අලෙවි ක්‍රියාංශය අමතන්න.",
+   "s": "ගාස්තු සැලසුම යාවත්කාලීන කිරීමට අසමත් විය. පසුව නැවත උත්සාහ කරන්න හෝ අලෙවි අංශය අමතන්න."
+  },
+  {
+   "id": "Common:EditPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan uses another word than Upgrade plan and Tariff plan.",
+   "was": "සැලැස්ම සංස්කරණය කරන්න",
+   "s": "සැලසුම සංස්කරණය කරන්න"
+  },
+  {
+   "id": "Common:CurrentPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan uses another word than Upgrade plan and Tariff plan.",
+   "was": "වත්මන් සැලැස්ම",
+   "s": "වත්මන් සැලසුම"
+  },
+  {
+   "id": "Common:PreviousPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan uses another word than Upgrade plan and Tariff plan.",
+   "was": "<1>පෙර සැලැස්ම:</1> {{amount}} <2>({{price}}/මසකට)</2>",
+   "s": "<1>පෙර සැලසුම:</1> {{amount}} <2>({{price}}/මාසයකට)</2>"
+  },
+  {
+   "id": "Common:GoToTariffPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is transliterated and differs from Common:TariffPlan.",
+   "was": "ටැරිෆ් සැලැස්මට යන්න",
+   "s": "ගාස්තු සැලසුම වෙත යන්න"
+  },
+  {
+   "id": "Common:CustomizeYourPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan uses another word than Upgrade plan and Tariff plan.",
+   "was": "ඔබේ {{plan}} සැලැස්ම අභිරුචිකරණය කරන්න",
+   "s": "ඔබේ {{plan}} සැලසුම අභිරුචිකරණය කරන්න"
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan uses another word than Upgrade plan and Tariff plan.",
+   "was": "ඔබගේ වත්මන් සැලැස්මට ඇතුළත් නොවේ",
+   "s": "ඔබගේ වත්මන් සැලසුමට ඇතුළත් නොවේ"
+  },
+  {
+   "id": "Common:NumberOfRoomsAccordingToTariff",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word for tariff is garbled and plan uses another word than the settled term.",
+   "was": "ඔබේ ගාමි සැලැස්මට අනුව කාමර සංඛ්‍යාව: {{currentValue}}/{{maxValue}}",
+   "s": "ඔබේ ගාස්තු සැලසුමට අනුව කාමර සංඛ්‍යාව: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "missing_tag",
+   "sev": "major",
+   "d": "The link tag wraps the whole sentence instead of 'Click here', and the word for tariff is garbled.",
+   "was": "<1>ඔබේ ගාමි සැලැස්ම වැඩිදියුණු කිරීමට මෙතැන ක්ලික් කරන්න.</1>",
+   "s": "ඔබේ ගාස්තු සැලසුම උත්ශ්‍රේණි කිරීමට <1>මෙතැන ක්ලික් කරන්න</1>."
+  },
+  {
+   "id": "Common:Billing",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Billing is translated the same as the Payments title, so two different things share one word.",
+   "was": "ගෙවීම්",
+   "s": "බිල්පත්කරණය"
+  },
+  {
+   "id": "Common:BackToBilling",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Billing is called 'payments' instead of the settled term.",
+   "was": "ගෙවීම් වෙත ආපසු",
+   "s": "බිල්පත්කරණය වෙත ආපසු"
+  },
+  {
+   "id": "Common:BillingOverview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing is called 'bills' instead of the settled term.",
+   "was": "බිල්පත් සමාලෝචනය",
+   "s": "බිල්පත්කරණ දළ විශ්ලේෂණය"
+  },
+  {
+   "id": "Common:OpenPortalBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing is named differently from the rest of the interface.",
+   "was": "වැඩ අවකාශයේ බිල් කිරීම් වෙත යන්න",
+   "s": "වැඩ අවකාශයේ බිල්පත්කරණය වෙත යන්න"
+  },
+  {
+   "id": "Common:RemainingDays",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Billing cycle is translated as 'writing cycle'.",
+   "was": "ලිඛන චක්‍රයේ ඉතිරි දින: {{count}}",
+   "s": "බිල්පත් චක්‍රයේ ඉතිරි දින: {{count}}"
+  },
+  {
+   "id": "Common:NoWalletTransactionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Wallet is called 'bill book' instead of the settled term.",
+   "was": "ඔබ බිල්පොතුව භාවිතා කිරීම ආරම්භ කළ පසු, ගෙවුම් ඉතිහාසය මෙහි දිස්වේ.",
+   "s": "ඔබ පසුම්බිය භාවිතා කිරීම ආරම්භ කළ පසු, ගෙවීම් ඉතිහාසය මෙහි දිස්වේ."
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Wallet is translated with a garbled word and top-up as 'charging'.",
+   "was": "ඔබේ මුදල් සෙල්ලිපිට <1>{{currency}}</1> ආරෝපණය වන අතර තෝරාගත් ගබඩාව ස්වයංක්‍රීයව මිලදී ගනු ලැබේ. ආරෝපණ මිල ඊළඟ සම්පූර්ණ ඩොලරය දක්වා ඉහළ ගොස් ගනු ලැබේ.",
+   "s": "ඔබේ පසුම්බිය <1>{{currency}}</1> කින් පුරවනු ලබන අතර තෝරාගත් ගබඩාව ස්වයංක්‍රීයව මිලදී ගනු ලැබේ. පිරවීමේ මුදල් ඊළඟ සම්පූර්ණ ඩොලරයට වටයනු ලැබේ."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackErrorHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Wallet is translated with a garbled word instead of the settled term.",
+   "was": "ඔබේ කාඩ්පත සාර්ථකව සුරකින ලදී. ඔබේ මුදල් සෙල්ලිපිය නැවත ආරෝපණය කිරීමට උත්සාහ කරන්න.",
+   "s": "ඔබේ කාඩ්පත සාර්ථකව සුරකින ලදී. කරුණාකර ඔබේ පසුම්බිය පිරවීමට නැවත උත්සාහ කරන්න."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackProcessingTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Wallet is translated with a garbled word and credits as 'loan marks'.",
+   "was": "ඔබේ මුදල් සෙල්ලිපියට ණය ලකුණු එක් කිරීම",
+   "s": "ඔබේ පසුම්බියට ක්‍රෙඩිට් එක් කරමින්"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Wallet is translated with a garbled word instead of the settled term.",
+   "was": "ඔබේ මුදල් සෙල්ලිපියට {{price}} එක් කිරීම",
+   "s": "ඔබේ පසුම්බියට {{price}} එක් කරමින්"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackSuccessHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Wallet is translated with a garbled word instead of the settled term.",
+   "was": "ඔබේ මුදල් සෙල්ලිපියට එක් කර ඇති අතර භාවිතයට සූදානම්",
+   "s": "ඔබේ පසුම්බියට එක් කර ඇති අතර භාවිතයට සූදානම්"
+  },
+  {
+   "id": "Common:WalletTopUpSuccessTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Wallet is translated with a garbled word instead of the settled term.",
+   "was": "මුදල් සෙල්ලිපිය ආරෝපණය කරන ලදී",
+   "s": "පසුම්බිය පුරවන ලදී"
+  },
+  {
+   "id": "Common:WalletTopUpErrorRetry",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Wallet' is left in English.",
+   "was": "Wallet හි නැවත උත්සාහ කරන්න",
+   "s": "පසුම්බියේ නැවත උත්සාහ කරන්න"
+  },
+  {
+   "id": "Common:WhenBalanceDropsTo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Balance is translated with a wrong word and wallet is transliterated.",
+   "was": "එම ඍජුව {{min}} දක්වා අඩු වූ විට, වෝලට් {{max}} දක්වා ස්වයංක්‍රියව පුරවනු ලැබේ.",
+   "s": "ශේෂය {{min}} දක්වා අඩු වූ විට, පසුම්බිය ස්වයංක්‍රීයව {{max}} දක්වා පුරවනු ලැබේ."
+  },
+  {
+   "id": "Common:AutoTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Transliterates the English instead of using the settled term for top-up.",
+   "was": "ඔටෝමැටික් ටොප්-අප්",
+   "s": "ස්වයංක්‍රීය පිරවීම"
+  },
+  {
+   "id": "Common:TopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says 'add funds' while all related buttons use the settled verb for top up.",
+   "was": "අරමුදල් එකතු කරන්න",
+   "s": "පුරවන්න"
+  },
+  {
+   "id": "Common:TopUpCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is named differently from the related buttons.",
+   "was": "ක්‍රෙඩිට් එකතු කරන්න",
+   "s": "ක්‍රෙඩිට් පුරවන්න"
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Top up is translated literally as 'put up', unlike the related buttons.",
+   "was": "ඉහළ දාන්න සහ උසස් කරන්න",
+   "s": "පුරවා උත්ශ්‍රේණි කරන්න"
+  },
+  {
+   "id": "Common:TopUpTakeSomeTimeToComplete",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top-up is transliterated instead of using the settled term.",
+   "was": "ටොප්-අප් සම්පූර්ණ වීමට යම් කාලයක් ගතවනු ඇත.",
+   "s": "පිරවීම සම්පූර්ණ වීමට යම් කාලයක් ගත විය හැක"
+  },
+  {
+   "id": "Common:AIProviderOutOfCredits",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the provider's debts have run out; credits and provider do not use the settled terms.",
+   "was": "AI සැපයුම්කරුගේ ණය අවසන් වී ඇත",
+   "s": "AI සපයන්නාගේ ක්‍රෙඩිට් අවසන් වී ඇත"
+  },
+  {
+   "id": "Common:AIProviderOutOfCreditsTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is named differently from the settled term.",
+   "was": "සැපයුම්කරු වෙත ඔබේ ගිණුම පුරවා ඉල්ලීම නැවත උත්සාහ කරන්න",
+   "s": "සපයන්නා වෙත ඔබේ ගිණුම පුරවා ඉල්ලීම නැවත උත්සාහ කරන්න"
+  },
+  {
+   "id": "Common:CacheLifetimeDependsOnProvider",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is named differently from the settled term.",
+   "was": "හැඹිලියේ ආයු කාලය සැපයුම්කරු මත රඳා පවතී",
+   "s": "හැඹිලියේ ආයු කාලය සපයන්නා මත රඳා පවතී"
+  },
+  {
+   "id": "Common:KnowledgeKeyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is named differently from the settled term.",
+   "was": "ඔබගේ දැනුම් පදනම් සැපයුම්කරුගෙන් ලබාගත් API යතුර ඇතුළත් කරන්න",
+   "s": "ඔබගේ දැනුම් පදනම් සපයන්නාගෙන් ලබාගත් API යතුර ඇතුළත් කරන්න"
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Credit is translated as 'debt', so the label asks to bring debt up.",
+   "was": "ණය ආපසු ඉහළට ගෙන එන්න",
+   "s": "ක්‍රෙඩිට් නැවත මෙතෙක් පුරවන්න"
+  },
+  {
+   "id": "Common:MigrateWalletCurrencyNote",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Wallet credits are translated as 'debts'.",
+   "was": "පසුම්බියේ ණය {{currency}} වලින් ගබඩා කර භාවිත කෙරේ",
+   "s": "පසුම්බියේ ක්‍රෙඩිට් {{currency}} වලින් ගබඩා කර භාවිත කෙරේ"
+  },
+  {
+   "id": "DocsConnect:UnusedSubscriptionCredit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Credit is translated as 'debt'.",
+   "was": "නොයෙදූ දායකත්ව ණය",
+   "s": "නොයෙදූ දායකත්ව ක්‍රෙඩිට්"
+  },
+  {
+   "id": "Common:Link",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is transliterated while nearly all strings use the settled term.",
+   "was": "ලිංකිය",
+   "s": "සබැඳිය"
+  },
+  {
+   "id": "Common:CopyLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is transliterated while nearly all strings use the settled term.",
+   "was": "ලින්ක් එක පිටපත් කරන්න",
+   "s": "සබැඳිය පිටපත් කරන්න"
+  },
+  {
+   "id": "Common:RoomExternalLinkCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is transliterated while nearly all strings use the settled term.",
+   "was": "ලිංකිය සාදා ගන්නා ලදි.",
+   "s": "සබැඳිය සාදන ලදී."
+  },
+  {
+   "id": "InfoPanel:FeedLinkWasDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Link is transliterated and deleted is translated as removed.",
+   "was": "ලිංකිය ඉවත් කර ඇත",
+   "s": "සබැඳිය මකන ලදී"
+  },
+  {
+   "id": "Files:RecentlyOpenedTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Recently' is translated with a wrong word and link is transliterated.",
+   "was": "නවතීව ලින්ක් ඔස්සේ විවෘත කරන ලදී",
+   "s": "සබැඳිය හරහා මෑතකදී විවෘත කරන ලදී"
+  },
+  {
+   "id": "Common:RoomDeleteSharedCustomPublic",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Link is translated as 'connection'.",
+   "was": "මෙම සම්බන්ධතාවය ස්ථිරවම මකා දමනු ලැබේ. ඔබට මෙම ක්‍රියාව අහෝසි කිරීමට නොහැකි වනු ඇත.",
+   "s": "සබැඳිය ස්ථිරවම මකා දමනු ලැබේ. ඔබට මෙම ක්‍රියාව අහෝසි කිරීමට නොහැකි වනු ඇත."
+  },
+  {
+   "id": "Files:DeleteSharedCustomPublic",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Link is translated as 'connection'.",
+   "was": "මෙම සම්බන්ධතාවය ස්ථිරවම මකා දමනු ලැබේ. ඔබට මෙම ක්‍රියාව අහෝසි කිරීමට නොහැකි වනු ඇත.",
+   "s": "සබැඳිය ස්ථිරවම මකා දමනු ලැබේ. ඔබට මෙම ක්‍රියාව අහෝසි කිරීමට නොහැකි වනු ඇත."
+  },
+  {
+   "id": "Common:RoomExternalLinkRevoked",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Link is translated as 'connection' and 'previous' with a wrong word.",
+   "was": "පෙරමුණ සම්බන්ධතාව <1>«{{linkTitle}}»</1> අවලංගු කරන ලදි <br/> නව සම්බන්ධතාව <1>«{{linkTitle}}»</1> සාදා ගන්නා ලදි",
+   "s": "පෙර සබැඳිය <1>«{{linkTitle}}»</1> අවලංගු කරන ලදී <br/> නව සබැඳිය <1>«{{linkTitle}}»</1> සාදන ලදී"
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionCustomRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Link is translated as 'connection' and a word is broken by a space.",
+   "was": "කාමරයේ ඇති සියලු ගොනු සඳහා වූ සම්බන්ධතා මකා දමනු ලැබේ. කාමරයේ ගොනු සහ අන්තර්ගත ලේඛන සඳහා පෙර තිබූ සම්බන්ධතා අ වලංගු වනු ඇත.",
+   "s": "කාමරයේ සියලුම ගොනු සඳහා වූ සබැඳි මකා දමනු ලැබේ. කාමරයේ ගොනු සහ කාවැද්දූ ලේඛන සඳහා වූ පෙර සබැඳි භාවිත කළ නොහැකි වනු ඇත."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Link is translated as 'connection' and a word is broken by a space.",
+   "was": "කාමරයේ ඇති සියලු ගොනු සඳහා වූ සම්බන්ධතා මකා දමනු ලැබේ. කාමරයේ ගොනු සහ අන්තර්ගත ලේඛන සඳහා පෙර තිබූ සම්බන්ධතා අ වලංගු වනු ඇත.",
+   "s": "කාමරයේ සියලුම ගොනු සඳහා වූ සබැඳි මකා දමනු ලැබේ. කාමරයේ ගොනු සහ කාවැද්දූ ලේඛන සඳහා වූ පෙර සබැඳි භාවිත කළ නොහැකි වනු ඇත."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionPublicRoom",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The broken last clause reads as if old links will not become invalid, and link is translated as 'connection'.",
+   "was": "කාමරයේ ඇති සියලු ගොනු සඳහා වූ සම්බන්ධතා නැවත ජනනය කරනු ලැබේ. කාමරයේ ගොනු සහ අන්තර්ගත ලේඛන සඳහා පෙර තිබූ සම්බන්ධතා අ වලංගු නොවනු ඇත.",
+   "s": "කාමරයේ සියලුම ගොනු සඳහා වූ සබැඳි නැවත ජනනය කරනු ලැබේ. කාමරයේ ගොනු සහ කාවැද්දූ ලේඛන සඳහා වූ පෙර සබැඳි භාවිත කළ නොහැකි වනු ඇත."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionPublicRoom",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The broken last clause reads as if old links will not become invalid, and link is translated as 'connection'.",
+   "was": "කාමරයේ ඇති සියලු ගොනු සඳහා වූ සම්බන්ධතා නැවත ජනනය කරනු ලැබේ. කාමරයේ ගොනු සහ අන්තර්ගත ලේඛන සඳහා පෙර තිබූ සම්බන්ධතා අ වලංගු නොවනු ඇත.",
+   "s": "කාමරයේ සියලුම ගොනු සඳහා වූ සබැඳි නැවත ජනනය කරනු ලැබේ. කාමරයේ ගොනු සහ කාවැද්දූ ලේඛන සඳහා වූ පෙර සබැඳි භාවිත කළ නොහැකි වනු ඇත."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionFormRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Link is translated as 'connection' and form uses another word than the settled term.",
+   "was": "අවකාශයේ ඇති සියලුම ආකෘති සඳහා වූ සම්බන්ධතා නැවත ජනනය කරනු ලැබේ. අවකාශයේ ආකෘති සහ අන්තර්ගත ආකෘති සඳහා වූ පෙර සම්බන්ධතා වලංගු නොවනු ඇත.",
+   "s": "අවකාශයේ සියලුම පෝරම සඳහා වූ සබැඳි නැවත ජනනය කරනු ලැබේ. අවකාශයේ පෝරම සහ කාවැද්දූ පෝරම සඳහා වූ පෙර සබැඳි භාවිත කළ නොහැකි වනු ඇත."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionFormRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Link is translated as 'connection' and form uses another word than the settled term.",
+   "was": "අවකාශයේ ඇති සියලුම ආකෘති සඳහා වූ සම්බන්ධතා නැවත ජනනය කරනු ලැබේ. අවකාශයේ ආකෘති සහ අන්තර්ගත ආකෘති සඳහා වූ පෙර සම්බන්ධතා වලංගු නොවනු ඇත.",
+   "s": "අවකාශයේ සියලුම පෝරම සඳහා වූ සබැඳි නැවත ජනනය කරනු ලැබේ. අවකාශයේ පෝරම සහ කාවැද්දූ පෝරම සඳහා වූ පෙර සබැඳි භාවිත කළ නොහැකි වනු ඇත."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Link is translated as 'connection'.",
+   "was": "මෙම පරිශීලකයා විසින් සාදා ගන්නා ලද කාමරයන් ඔබට ස්වයංක්‍රියව පවරනු ලැබේ. කාමරයන් වෙනත් පුද්ගලයෙකුට නැවත පවරන්නට, පහත ඇති සම්බන්ධතාවය ක්ලික් කරන්න.",
+   "s": "මෙම පරිශීලකයා විසින් සාදන ලද කාමර ඔබට ස්වයංක්‍රීයව පවරනු ලැබේ. කාමර වෙනත් පුද්ගලයෙකුට පැවරීමට, පහත අදාළ සබැඳිය ක්ලික් කරන්න."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The word for files contains Latin letters and link is garbled.",
+   "was": "මෙම සම්බන්ධතා පුද්ගලයා විසින් සාදන ලද සියලුම පොදු ගොrün, <1>30 දිනක් තුළ ස්වයංක්‍රියව ඔබට පවරනු ලැබේ</1>. කාමර/පොදු ගොrün වෙනත් පුද්ගලයෙකුට නැවත පවරන්න, පහත ඇති සංවරණ ලිංකනය ක්ලික් කරන්න.",
+   "s": "මෙම සම්බන්ධතාව විසින් සාදන ලද සියලුම බෙදාගත් ගොනු <1>දින 30කින් ස්වයංක්‍රීයව ඔබට පවරනු ලැබේ</1>. කාමර/බෙදාගත් ගොනු වෙනත් පුද්ගලයෙකුට පැවරීමට, පහත අදාළ සබැඳිය ක්ලික් කරන්න."
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "External link is translated as 'external connections'.",
+   "was": "බාහිර සම්බන්ධතා වෙත අනෙකුත් පරිශීලකයින්ට ප්‍රවේශය සක්‍රීය කරන්න.",
+   "s": "අනෙකුත් පරිශීලකයින්ට බාහිර සබැඳිය හරහා ප්‍රවේශය සක්‍රිය කරන්න."
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is translated as 'connection'.",
+   "was": "අනුමත සම්බන්ධතාවය",
+   "s": "අවසර දීමේ සබැඳිය"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights are named differently from Common:AccessRights.",
+   "was": "ප්‍රවේශ හිමිකම් වෙනස් විය",
+   "s": "ප්‍රවේශ අයිතිවාසිකම් වෙනස් කරන ලදී"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights are named differently from Common:AccessRights.",
+   "was": "ප්‍රවේශ අයිතීන් සකසන්න",
+   "s": "ප්‍රවේශ අයිතිවාසිකම් සකසන්න"
+  },
+  {
+   "id": "PeopleTranslations:PendingInviteTitle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'cancelled invitation' instead of pending.",
+   "was": "අවලංගු ආරාධනය",
+   "s": "පොරොත්තු ආරාධනය"
+  },
+  {
+   "id": "Common:Invite",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun is used where the button needs a verb.",
+   "was": "ආරාධනය",
+   "s": "ආරාධනා කරන්න"
+  },
+  {
+   "id": "Common:InviteViaLink",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun is used where the action needs a verb.",
+   "was": "සබැඳියකින් ආරාධනය",
+   "s": "සබැඳියක් හරහා ආරාධනා කරන්න"
+  },
+  {
+   "id": "People:LblInviteAgain",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun is used where the action needs a verb.",
+   "was": "නැවතත් ආරාධනය",
+   "s": "නැවත ආරාධනා කරන්න"
+  },
+  {
+   "id": "Common:Archives",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The file type filter says 'archive buildings/libraries' and differs from the settled term for archive.",
+   "was": "ලේඛනාගාර",
+   "s": "සංරක්ෂිත"
+  },
+  {
+   "id": "Files:ArchiveAction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says 'empty the preservation' and names the section differently from 'Move to Archive'.",
+   "was": "සංරක්‍ෂණය හිස් කරන්න",
+   "s": "සංරක්ෂිතය හිස් කරන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveShowRoomArchive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archive is named differently from the rooms interface.",
+   "was": "කාමර ලේඛනාගාරය පෙන්වන්න",
+   "s": "කාමර සංරක්ෂිතය පෙන්වන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveFindARoomInTheArchive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archive is named differently from the rooms interface.",
+   "was": "ලේඛනාගාරයේ කාමරයක් සොයන්න",
+   "s": "සංරක්ෂිතයේ කාමරයක් සොයන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveRestoreARoomFromTheArchive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archive is named differently from the rooms interface.",
+   "was": "ලේඛනාගාරයෙන් කාමරයක් පුනර්ස්ථාපනය කරන්න",
+   "s": "සංරක්ෂිතයෙන් කාමරයක් පුනර්ස්ථාපනය කරන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archived is named differently from the rooms interface.",
+   "was": "ලේඛනාගත කාමරයක් මකන්න",
+   "s": "සංරක්ෂිත කාමරයක් මකන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archiving is named differently from the rooms interface.",
+   "was": "තෝරාගත් කාමර ලේඛනාගත කරන්න",
+   "s": "තෝරාගත් කාමර සංරක්ෂණය කරන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archiving is named differently from the rooms interface.",
+   "was": "අක්‍රිය කාමර ලේඛනාගත කරන්න",
+   "s": "අක්‍රිය කාමර සංරක්ෂණය කරන්න"
+  },
+  {
+   "id": "AiSuggestions:RoomsSuggestRoomsToArchive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archiving is named differently from the rooms interface.",
+   "was": "ලේඛනාගත කිරීමට කාමර යෝජනා කරන්න",
+   "s": "සංරක්ෂණය කිරීමට කාමර යෝජනා කරන්න"
+  },
+  {
+   "id": "Common:MoveToTrashItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is named differently from the Trash section.",
+   "was": "මෙම අයිතමය කසළ බඳුනට ගෙන යනු ඇත.",
+   "s": "මෙම අයිතමය කුණු කූඩයට ගෙන යනු ඇත."
+  },
+  {
+   "id": "Common:MoveToTrashItems",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is named differently from the Trash section.",
+   "was": "මෙම {{itemCount}} අයිතම කසළට ගෙන යනු ඇත.",
+   "s": "මෙම අයිතම {{itemCount}} කුණු කූඩයට ගෙන යනු ඇත."
+  },
+  {
+   "id": "Common:TagsPlaceholder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tag is translated as 'identifier' instead of the settled term.",
+   "was": "අනන්‍යනයක් යොදන්න",
+   "s": "ටැගයක් එක් කරන්න"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tag is translated as 'identifier' instead of the settled term.",
+   "was": "අනන්‍යනය සාදන්න",
+   "s": "ටැගය සාදන්න"
+  },
+  {
+   "id": "Common:DeleteTag",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun is used where the action needs a verb.",
+   "was": "ටැගය මකාදැමීම",
+   "s": "ටැගය මකන්න"
+  },
+  {
+   "id": "Common:EditTag",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun is used where the action needs a verb.",
+   "was": "ටැග් සංස්කරණය",
+   "s": "ටැගය සංස්කරණය කරන්න"
+  },
+  {
+   "id": "Management:EnterDomainName",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The words for domain name are garbled into 'smoke page'.",
+   "was": "දුම් පත ඇතුළත් කරන්න",
+   "s": "වසම් නාමය ඇතුළත් කරන්න"
+  },
+  {
+   "id": "Management:DomainSettings",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Domain is translated as 'region'.",
+   "was": "ප්‍රදේශය සැකසුම්",
+   "s": "වසම් සැකසුම්"
+  },
+  {
+   "id": "Management:DomainName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is transliterated instead of using the settled term.",
+   "was": "ඩොමේන් නාමය",
+   "s": "වසම් නාමය"
+  },
+  {
+   "id": "Management:DomainNotFound",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is transliterated instead of using the settled term.",
+   "was": "ඩොමේන් සොයාගත නොහැකි, DNS සැකසුම් තුළ පරීක්ෂා කරන්න",
+   "s": "වසම හමු නොවීය, කරුණාකර DNS සැකසුම් පරීක්ෂා කරන්න"
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is transliterated instead of using the settled term.",
+   "was": "ඔබේ ඩොමේනය ඔබේ IP ලිපිනයට සාර්ථකව සම්බන්ධ කර ඇත. වැඩ අවකාශයේ ලිපින සැකසුම් සංස්කරණය කිරීමට, ඔබ අනාගත වැඩ අවකාශයේ නාමය සැකසිය යුතුය",
+   "s": "ඔබේ වසම ඔබේ IP ලිපිනයට සාර්ථකව සම්බන්ධ කර ඇත. වැඩ අවකාශයේ ලිපින සැකසුම් සංස්කරණය කිරීමට, ඔබ අනාගත වැඩ අවකාශයේ නාමය සැකසිය යුතුය"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is transliterated instead of using the settled term.",
+   "was": "ඩොමේන්",
+   "s": "වසම"
+  },
+  {
+   "id": "SMTPSettings:EnterDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is transliterated instead of using the settled term.",
+   "was": "ඩොමේන් එක ඇතුළත් කරන්න",
+   "s": "වසම ඇතුළත් කරන්න"
+  },
+  {
+   "id": "JavascriptSdk:CSPHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is transliterated instead of using the settled term.",
+   "was": "මෙම වැඩ අවකාශය සඳහා අවසර ලත් ඩොමේන එක් කරන්න.",
+   "s": "මෙම වැඩ අවකාශය සඳහා අවසර ලත් වසම් එක් කරන්න"
+  },
+  {
+   "id": "JavascriptSdk:CSPUrlHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is transliterated instead of using the settled term.",
+   "was": "කරුණාකර URL මාර්ග හෝ අමතර අක්ෂර භාවිත නොකර, ඩොමේන් නාමය පමණක් ලබා දෙන්න.",
+   "s": "කරුණාකර URL මාර්ග හෝ අමතර අක්ෂර භාවිත නොකර, වසම් නාමය පමණක් ලබා දෙන්න."
+  },
+  {
+   "id": "Common:SignInWithWechat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sign in is named differently from the other sign-in buttons.",
+   "was": "WeChat සමඟින් පුරනය වන්න",
+   "s": "WeChat සමඟ පිවිසෙන්න"
+  },
+  {
+   "id": "Common:SignInWithNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sign in is named differently from the other sign-in buttons.",
+   "was": "Nextcloud සමඟ ඇතුළු වන්න",
+   "s": "Nextcloud සමඟ පිවිසෙන්න"
+  },
+  {
+   "id": "OAuth:SignIn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'reach with' instead of sign in.",
+   "was": "{{organizationName}} {{productName}} සමඟ ලගා වන්න",
+   "s": "{{organizationName}} {{productName}} සමඟ පිවිසෙන්න"
+  },
+  {
+   "id": "TenantList:BackToSignIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sign in is named differently from the Sign in button.",
+   "was": "පුරනය වීමට ආපසු",
+   "s": "පිවිසීමට ආපසු"
+  },
+  {
+   "id": "Login:SignInLDAP",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The verb means 'fill' instead of 'sign in'.",
+   "was": "පුරන්න: {{ldap_domain}}",
+   "s": "මෙයට පිවිසෙන්න: {{ldap_domain}}"
+  },
+  {
+   "id": "Common:PrivateLinkSignInHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sign in is named differently from the Sign in button.",
+   "was": "පුරනය වී, ඉන්පසු සබැඳිය නැවත විවෘත කරන්න.",
+   "s": "පිවිස, ඉන්පසු සබැඳිය නැවත විවෘත කරන්න."
+  },
+  {
+   "id": "Common:PasswordEntered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is named differently from the rest of the interface.",
+   "was": "රහස්යාංකය ඇතුළත් කරන ලදි",
+   "s": "මුරපදය ඇතුළත් කරන ලදී"
+  },
+  {
+   "id": "Common:PasswordRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is named differently from the rest of the interface.",
+   "was": "රහස්යාංකය අවශ්‍යයි",
+   "s": "මුරපදය අවශ්‍යයි"
+  },
+  {
+   "id": "Common:RoomShareLinkPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is named differently from the rest of the interface.",
+   "was": "රහස් පදය භාවිතයෙන් පිවිසීම සක්‍රීය කර ඇත.",
+   "s": "මුරපදයෙන් ප්‍රවේශය සක්‍රිය කර ඇත."
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:GeneratedPassword",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word for password is garbled.",
+   "was": "උත්පාදිත මුරාවැකිය",
+   "s": "ජනනය කළ මුරපදය"
+  },
+  {
+   "id": "OAuth:PrivacyPolicy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Privacy policy is named differently from the rest of the interface.",
+   "was": "ගෝප්‍යතා ප්‍රතිපත්තිය",
+   "s": "රහස්‍යතා ප්‍රතිපත්තිය"
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURL",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Privacy is translated as 'certainty'.",
+   "was": "නිශ්චිතතා ප්‍රතිපත්ති URL",
+   "s": "රහස්‍යතා ප්‍රතිපත්ති URL"
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Quotes the button as 'Delete my account' although the button says 'Disable my account'.",
+   "was": "\"මාගේ ගිණුම මකන්න\" එබීමෙන් ඔබ අපගේ <1>රහස්‍යතා ප්‍රතිපත්තියට</1> එකඟ වේ.",
+   "s": "\"මාගේ ගිණුම අක්‍රිය කරන්න\" එබීමෙන් ඔබ අපගේ <1>රහස්‍යතා ප්‍රතිපත්තියට</1> එකඟ වේ."
+  },
+  {
+   "id": "Ldap:LdapAdvancedSettings",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'study settings' instead of advanced settings.",
+   "was": "අධ්‍යයන සැකසුම්",
+   "s": "වැඩිදුර සැකසුම්"
+  },
+  {
+   "id": "SMTPSettings:Host",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Host is transliterated, unlike 'Host password' on the same form.",
+   "was": "සර්වර් හෝස්ට්",
+   "s": "සත්කාරකය"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Host is called 'server', unlike 'Host password' on the same form.",
+   "was": "සර්වර් පිවිසුම",
+   "s": "සත්කාරක පිවිසුම"
+  },
+  {
+   "id": "Common:DatabasePort",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Uses the word for a sea harbour; the other network port fields use the technical term.",
+   "was": "වරාය",
+   "s": "පෝට්"
+  },
+  {
+   "id": "SingleSignOn:Encryption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is named differently from the rest of the interface.",
+   "was": "සංකේතනය",
+   "s": "සංකේතාංකනය"
+  },
+  {
+   "id": "SingleSignOn:SigningAndEncryption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is named differently from the rest of the interface.",
+   "was": "අත්සන් තැබීම හා සංකේතනය",
+   "s": "අත්සන් තැබීම සහ සංකේතාංකනය"
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplaced",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "මෙම ගොනුව සංකේතනය කර ඇත්තේ ඔබ සතුව තවදුරටත් නොමැති සංකේතන යතුරක් සඳහා ය. ඔබේ වත්මන් යතුරට එය විවෘත කළ නොහැක.",
+   "s": "මෙම ගොනුව සංකේතාංකනය කර ඇත්තේ ඔබ සතුව තවදුරටත් නොමැති සංකේතාංකන යතුරක් සඳහා ය. ඔබේ වත්මන් යතුරට එය විවෘත කළ නොහැක."
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplacedHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "එය සංකේතනය කර ඇත්තේ ඔබ සතුව තවදුරටත් නොමැති සංකේතන යතුරක් සඳහා ය. ඔබේ වත්මන් යතුරට එය විවෘත කළ නොහැක.",
+   "s": "එය සංකේතාංකනය කර ඇත්තේ ඔබ සතුව තවදුරටත් නොමැති සංකේතාංකන යතුරක් සඳහා ය. ඔබේ වත්මන් යතුරට එය විවෘත කළ නොහැක."
+  },
+  {
+   "id": "Common:EncryptedFileUnlockToOpen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "මෙම ගොනුව විවෘත කිරීමට ඔබේ සංකේතන යතුර අගුළු හරින්න.",
+   "s": "මෙම ගොනුව විවෘත කිරීමට ඔබේ සංකේතාංකන යතුර අගුළු හරින්න."
+  },
+  {
+   "id": "Common:EncryptionKeysReload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "සංකේතන යතුරු නැවත ඇතුළත් කළ යුතුය",
+   "s": "සංකේතාංකන යතුරු නැවත ඇතුළත් කළ යුතුය"
+  },
+  {
+   "id": "Common:EncryptionKeysRequiredForPrivateRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "සංකේතිත කාමරයක් සෑදීමට පෙර පැතිකඩ තුළ ඔබේ සංකේතන යතුරු සකසන්න.",
+   "s": "සංකේතිත කාමරයක් සෑදීමට පෙර පැතිකඩ තුළ ඔබේ සංකේතාංකන යතුරු සකසන්න."
+  },
+  {
+   "id": "Common:EncryptionKeysRequiredForUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "සංකේතිත කාමරයකට ගොනු උඩුගත කිරීමට පෙර පැතිකඩ තුළ ඔබේ සංකේතන යතුරු සකසන්න.",
+   "s": "සංකේතිත කාමරයකට ගොනු උඩුගත කිරීමට පෙර පැතිකඩ තුළ ඔබේ සංකේතාංකන යතුරු සකසන්න."
+  },
+  {
+   "id": "Common:EncryptionLockedCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "ඔබේ සංකේතන යතුර අගුළු දමා ඇති බැවින් කිසිවක් පිටපත් කිරීම හෝ ගෙන යාම සිදු නොවිණි. එය අගුළු හැර නැවත උත්සාහ කරන්න.",
+   "s": "ඔබේ සංකේතාංකන යතුර අගුළු දමා ඇති බැවින් කිසිවක් පිටපත් කිරීම හෝ ගෙන යාම සිදු නොවිණි. එය අගුළු හැර නැවත උත්සාහ කරන්න."
+  },
+  {
+   "id": "Common:EncryptionLockedUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "ඔබේ සංකේතන යතුර අගුළු දමා ඇති බැවින් ගොනුව උඩුගත නොකෙරිණි. එය අගුළු හැර නැවත උත්සාහ කරන්න.",
+   "s": "ඔබේ සංකේතාංකන යතුර අගුළු දමා ඇති බැවින් ගොනුව උඩුගත නොකෙරිණි. එය අගුළු හැර නැවත උත්සාහ කරන්න."
+  },
+  {
+   "id": "Common:EncryptionUploadCancelled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "උඩුගත කිරීම අවලංගු කරන ලදී: සංකේතන යතුර අගුළු හරින ලද්දේ නැත. ගොනුව යවන ලද්දේ නැත.",
+   "s": "උඩුගත කිරීම අවලංගු කරන ලදී: සංකේතාංකන යතුර අගුළු හරින ලද්දේ නැත. ගොනුව යවන ලද්දේ නැත."
+  },
+  {
+   "id": "Common:NoEncryptionKeyMarkHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "මෙම පුද්ගලයා තවම සංකේතන යතුරක් සකසා නැත. ඔවුන් යතුරක් සාදන තුරු ආරාධනා කළ නොහැක.",
+   "s": "මෙම පුද්ගලයා තවම සංකේතාංකන යතුරක් සකසා නැත. ඔවුන් යතුරක් සාදන තුරු ආරාධනා කළ නොහැක."
+  },
+  {
+   "id": "Common:PrivateRoomReplacedKeyBarText_one",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "මෙහි ඇති ගොනු {{count}}ක් සංකේතනය කර ඇත්තේ ඔබ සතුව තවදුරටත් නොමැති සංකේතන යතුරක් සඳහා ය. ඔබේ වත්මන් යතුරට එය විවෘත කළ නොහැක.",
+   "s": "මෙහි ඇති ගොනු {{count}}ක් සංකේතාංකනය කර ඇත්තේ ඔබ සතුව තවදුරටත් නොමැති සංකේතාංකන යතුරක් සඳහා ය. ඔබේ වත්මන් යතුරට එය විවෘත කළ නොහැක."
+  },
+  {
+   "id": "Common:PrivateRoomReplacedKeyBarText_other",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "මෙහි ඇති ගොනු {{count}}ක් සංකේතනය කර ඇත්තේ ඔබ සතුව තවදුරටත් නොමැති සංකේතන යතුරක් සඳහා ය. ඔබේ වත්මන් යතුරට ඒවා විවෘත කළ නොහැක.",
+   "s": "මෙහි ඇති ගොනු {{count}}ක් සංකේතාංකනය කර ඇත්තේ ඔබ සතුව තවදුරටත් නොමැති සංකේතාංකන යතුරක් සඳහා ය. ඔබේ වත්මන් යතුරට ඒවා විවෘත කළ නොහැක."
+  },
+  {
+   "id": "Common:RecoveryKitHowText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key and device are named differently from the rest of the interface.",
+   "was": "ඕනෑම උපකරණයක සංකේතන යතුරු සැකසුම් විවෘත කර, “{{action}}” තෝරා, මෙම වචන {{wordCount}} පිළිවෙළින් ඇතුළත් කරන්න.",
+   "s": "ඕනෑම උපාංගයක සංකේතාංකන යතුරු සැකසුම් විවෘත කර, “{{action}}” තෝරා, මෙම වචන {{wordCount}} පිළිවෙළින් ඇතුළත් කරන්න."
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "භාවිත නොකළ සංකේතන යතුරු මකා දමන ලදී",
+   "s": "භාවිත නොකළ සංකේතාංකන යතුරු මකා දමන ලදී"
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption key is named differently from the encryption settings.",
+   "was": "ඔබේ ගිණුම සඳහා භාවිත නොකරන තවත් සංකේතන යතුරු {{count}} ක් ගබඩා කර ඇත. ඒවා සමඟ පමණක් බෙදාගත් ගොනු විවෘත කළ නොහැක.",
+   "s": "ඔබේ ගිණුම සඳහා භාවිත නොකරන තවත් සංකේතාංකන යතුරු {{count}} ක් ගබඩා කර ඇත. ඒවා සමඟ පමණක් බෙදාගත් ගොනු විවෘත කළ නොහැක."
+  },
+  {
+   "id": "Common:ArbiterTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer', unlike the dashboard card for the same feature.",
+   "was": "AI නිලධාරිය",
+   "s": "AI බේරුම්කරු"
+  },
+  {
+   "id": "Common:ArbiterSectionTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "නිලධාරී",
+   "s": "බේරුම්කරු"
+  },
+  {
+   "id": "Common:ArbiterLabel",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "නිලධාරී:",
+   "s": "බේරුම්කරු:"
+  },
+  {
+   "id": "Common:ArbiterComposingArbiter",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "නිලධාරියා සකස් කරමින්...",
+   "s": "බේරුම්කරු සකස් කරමින්..."
+  },
+  {
+   "id": "Common:ArbiterIntroDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer' and 'weighted' is garbled.",
+   "was": "AI විශේෂඥයන් කිහිප දෙනෙකු ඔබේ ප්‍රශ්නයට සමාන්තරව පිළිතුරු දෙයි; නිලධාරියා ඔවුන්ගේ පිළිතුරු බර-ය කළ තනි පිළිතුරකට සංශ්ලේෂණය කරයි.",
+   "s": "AI විශේෂඥයන් කිහිප දෙනෙකු ඔබේ ප්‍රශ්නයට සමාන්තරව පිළිතුරු දෙයි; බේරුම්කරු ඔවුන්ගේ පිළිතුරු බරිත තනි පිළිතුරකට සංශ්ලේෂණය කරයි."
+  },
+  {
+   "id": "Common:ArbiterNonAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is called 'office administrator' and arbiter 'officer' instead of the settled terms.",
+   "was": "AI නිලධාරිය පරිපාලකයන් සඳහා පමණක් ලබා ගත හැකිය. එය සකස් කිරීමට කාර්යාල ප්‍රශාසකවරයකු ඉල්ලා සිටින්න.",
+   "s": "AI බේරුම්කරු පරිපාලකයන් සඳහා පමණක් ලබා ගත හැකිය. එය සකසන ලෙස සුපිරි පරිපාලකගෙන් ඉල්ලන්න."
+  },
+  {
+   "id": "Common:ArbiterOpenAiArbiter",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "AI නිලධාරී විවෘත කරන්න",
+   "s": "AI බේරුම්කරු විවෘත කරන්න"
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "ප්‍රශ්නයක් යොමු කරන්න, AI විශේෂඥයන් කිහිප දෙනෙකුගෙන් ස්වාධීන පිළිතුරු ලබා ගන්න, සහ නිලධාරිය ඒවා තනි හේතු සහිත තීරණයකට කිරා බලයි.",
+   "s": "ප්‍රශ්නයක් අසන්න, AI විශේෂඥයන් කිහිප දෙනෙකුගෙන් ස්වාධීන පිළිතුරු ලබා ගන්න, සහ ඒවා කිරා බලා හේතු සහිත තනි තීරණයක් දීමට බේරුම්කරුට ඉඩ දෙන්න."
+  },
+  {
+   "id": "Common:ArbiterPanelReady",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "ඔබේ AI නිලධාරී පුවරුව සූදානම්.",
+   "s": "ඔබේ AI බේරුම්කරු පුවරුව සූදානම්."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "මම ක්ෂේත්‍රය සඳහා {{count}} විශේෂඥ නියෝජිතයකු සහ නිලධාරි 1 ක් සාදන්නෙමි",
+   "s": "මම ක්ෂේත්‍රය සඳහා විශේෂඥ නියෝජිතයන් {{count}} ක් සහ බේරුම්කරුවන් 1 ක් සාදන්නෙමි"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "මම ක්ෂේත්‍රය සඳහා {{count}} විශේෂඥ නියෝජිතයන් සහ නිලධාරි 1 ක් සාදන්නෙමි",
+   "s": "මම ක්ෂේත්‍රය සඳහා විශේෂඥ නියෝජිතයන් {{count}} ක් සහ බේරුම්කරුවන් 1 ක් සාදන්නෙමි"
+  },
+  {
+   "id": "Common:ArbiterReadyTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "AI නිලධාරිය සූදානම්",
+   "s": "AI බේරුම්කරු සූදානම්"
+  },
+  {
+   "id": "Common:ArbiterResetConfigurationTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "AI නිලධාරී වින්‍යාසය යළි පිහිටුවන්න",
+   "s": "AI බේරුම්කරු වින්‍යාසය යළි පිහිටුවන්න"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "මෙය ඔබේ {{count}} විශේෂඥ නියෝජිතයා සහ නිලධාරිය මකා, නව සැකසුම් සංවාදයක් ආරම්භ කරයි. සැකසුම් මාර්ගෝපදේශකය ආරක්ෂා කෙරේ. මෙය අවලංගු කළ නොහැක.",
+   "s": "මෙය ඔබේ විශේෂඥ නියෝජිතයන් {{count}} ක් සහ බේරුම්කරු මකා, නව සැකසුම් සංවාදයක් ආරම්භ කරයි. සැකසුම් මාර්ගෝපදේශකය ආරක්ෂා කෙරේ. මෙය අහෝසි කළ නොහැක."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "මෙය ඔබේ {{count}} විශේෂඥ නියෝජිතයන් සහ නිලධාරිය මකා, නව සැකසුම් සංවාදයක් ආරම්භ කරයි. සැකසුම් මාර්ගෝපදේශකය ආරක්ෂා කෙරේ. මෙය අවලංගු කළ නොහැක.",
+   "s": "මෙය ඔබේ විශේෂඥ නියෝජිතයන් {{count}} ක් සහ බේරුම්කරු මකා, නව සැකසුම් සංවාදයක් ආරම්භ කරයි. සැකසුම් මාර්ගෝපදේශකය ආරක්ෂා කෙරේ. මෙය අහෝසි කළ නොහැක."
+  },
+  {
+   "id": "Common:ArbiterSetupTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Arbiter is translated as 'officer'.",
+   "was": "AI නිලධාරිය සකස් කරන්න",
+   "s": "AI බේරුම්කරු සකසන්න"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallBulletAIDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Arbiter' is left in English.",
+   "was": "Arbiter බහුතර ඡන්ද වලින් නොව, තර්ක ගුණාත්මකභාවය අනුව සෑම විශේෂඥ පිළිතුරක්ම කිරා මැන, විශ්වාසනීය එකම නිගමනයක් ලබා දෙයි.",
+   "s": "බේරුම්කරු බහුතර ඡන්දයෙන් නොව, තර්කනයේ ගුණාත්මකභාවය අනුව සෑම විශේෂඥ පිළිතුරක්ම කිරා මැන, විශ්වාසනීය එකම නිගමනයක් ලබා දෙයි."
+  },
+  {
+   "id": "Common:DashboardArbiterInstallConfirmIntro",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'arbiter' is left in English.",
+   "was": "AI විශේෂඥයන් කිහිප දෙනෙකුට එකම ප්‍රශ්නය අසා, ඔවුන්ගේ පිළිතුරු කිරා බැලීමට arbiter ට ඉඩ දෙන්න — ඉන්පසු හොඳින් තර්ක කළ එකම තීරණයක් ලබා ගන්න. අපි ටික වේලාවකින් සෑම දෙයක්ම සකස් කරන්නෙමු.",
+   "s": "AI විශේෂඥයන් කිහිප දෙනෙකුගෙන් එකම ප්‍රශ්නය අසා, ඔවුන්ගේ පිළිතුරු කිරා බැලීමට බේරුම්කරුට ඉඩ දෙන්න — ඉන්පසු හොඳින් තර්ක කළ එකම තීරණයක් ලබා ගන්න. අපි මොහොතකින් සියල්ල සකස් කරන්නෙමු."
+  },
+  {
+   "id": "Common:AIChat",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "AI Chat is transliterated, unlike the AI Chat button and the settled word for chat.",
+   "was": "AI-චැට්",
+   "s": "AI කතාබහ"
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is called 'dialogue' instead of the settled term.",
+   "was": "AI සංවාද",
+   "s": "AI කතාබහ"
+  },
+  {
+   "id": "Common:AllChats",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is transliterated instead of using the settled term.",
+   "was": "සියලු චැට්",
+   "s": "සියලු කතාබහ"
+  },
+  {
+   "id": "Common:DefaultAISetupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is transliterated instead of using the settled term.",
+   "was": "AI-චැට් සහ AI නියෝජිතයන් තුළ පෙරනිමි ලෙස භාවිත කරන ආකෘතිය සකසන්න.",
+   "s": "AI කතාබහ සහ නියෝජිතයන් තුළ භාවිත කරන පෙරනිමි ආකෘතිය සකසන්න."
+  },
+  {
+   "id": "Common:LiveChatOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Live chat is named differently from Common:LiveChat.",
+   "was": "සජීව සංවාදය සාර්ථකව විසන්ධි කරන ලදී",
+   "s": "සජීව කතාබහ සාර්ථකව විසන්ධි කරන ලදී"
+  },
+  {
+   "id": "Common:LiveChatOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Live chat is named differently from Common:LiveChat.",
+   "was": "සජීවී සංවාදය සාර්ථකව සම්බන්ධ විය",
+   "s": "සජීව කතාබහ සාර්ථකව සම්බන්ධ කරන ලදී"
+  },
+  {
+   "id": "Common:OAuthAiReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is called 'dialogue' instead of the settled term.",
+   "was": "AI සංවාද සහ සැකසුම් බලන්න",
+   "s": "AI කතාබහ සහ සැකසුම් බලන්න"
+  },
+  {
+   "id": "Common:OAuthAiWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is called 'dialogue' instead of the settled term.",
+   "was": "AI සමඟ කතාබහ කරන්න, AI සංවාද සහ සැකසුම් බලන්න සහ කළමනාකරණය කරන්න",
+   "s": "AI සමඟ කතාබහ කරන්න, AI කතාබහ සහ සැකසුම් බලන්න සහ කළමනාකරණය කරන්න"
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Agent and chat are transliterated and 'Result storage' is left in English.",
+   "was": "ඒජන්ට් කළමනාකරුවන්ට පවරා ඇති AI නියෝජිතයා කළමනාකරණය කිරීමට, නව පරිශීලකයින්ට ආරාධනා කිරීමට සහ ඔවුන්ගේ මට්ටමට පහළ භූමිකාවන් පවරා දීමට හැකිය.\nඔවුන්ට චැට් භාවිතා කිරීමට, දැනුම් ගොනු උඩුගත කිරීමට, Result storage සමඟ වැඩ කිරීමට සහ චැට් සැකසීම් කළමනාකරණය කිරීමට හැකිය.",
+   "s": "නියෝජිත කළමනාකරුවන්ට පවරා ඇති AI නියෝජිතයා කළමනාකරණය කිරීමට, නව පරිශීලකයින්ට ආරාධනා කිරීමට සහ ඔවුන්ගේ මට්ටමට පහළ භූමිකා පැවරීමට හැකිය.\nඔවුන්ට කතාබහ භාවිතා කිරීමට, දැනුම් ගොනු උඩුගත කිරීමට, ප්‍රතිඵල ගබඩාව සමඟ වැඩ කිරීමට සහ කතාබහ සැකසුම් කළමනාකරණය කිරීමට හැකිය."
+  },
+  {
+   "id": "Settings:AIChatQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is transliterated instead of using the settled term.",
+   "was": "AI-චැට් කෝටාව සාර්ථකව අක්‍රිය කරන ලදී.",
+   "s": "AI කතාබහ කෝටාව සාර්ථකව අක්‍රිය කරන ලදී."
+  },
+  {
+   "id": "Settings:AIChatQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is transliterated instead of using the settled term.",
+   "was": "AI-චැට් කෝටාව සාර්ථකව ක්‍රියාත්මක කර ඇත.",
+   "s": "AI කතාබහ කෝටාව සාර්ථකව සක්‍රිය කරන ලදී."
+  },
+  {
+   "id": "Settings:DefineQuotaPerAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is transliterated instead of using the settled term.",
+   "was": "AI-චැට් සඳහා කෝටාවක් නියම කරන්න",
+   "s": "AI කතාබහ සඳහා කෝටාවක් නියම කරන්න"
+  },
+  {
+   "id": "Settings:QuotaPerAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is transliterated instead of using the settled term.",
+   "was": "AI-චැට් සඳහා කෝටාව",
+   "s": "AI කතාබහ සඳහා කෝටාව"
+  },
+  {
+   "id": "Settings:QuotasDescriptionWithAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat is transliterated instead of using the settled term.",
+   "was": "පරිශීලකයින්, කාමර සහ AI-චැට් සඳහා ගබඩා සීමාවන් සකසන්න.",
+   "s": "පරිශීලකයින්, කාමර සහ AI කතාබහ සඳහා ගබඩා සීමා සකසන්න."
+  },
+  {
+   "id": "Profile:ActiveSessions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Session is named differently from the rest of the page.",
+   "was": "සක්‍රිය වාර",
+   "s": "සක්‍රිය සැසි"
+  },
+  {
+   "id": "Settings:SessionLifetime",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for session is misspelled.",
+   "was": "සැසයෙහි ආයුකාලය",
+   "s": "සැසියේ ආයු කාලය"
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check this option' is translated as 'look at this option' and session is named differently.",
+   "was": "පෙරනිමි වාරයේ ආයුකාලය විනාඩි 20 කි. එය වසරකට සැකසීමට මෙම විකල්පය බලන්න. සැකසුම් වෙත ගොස් ඔබ කැමති අගයක් සැකසීමට ද හැකිය.",
+   "s": "පෙරනිමි සැසියේ ආයු කාලය විනාඩි 20 කි. එය වසර 1ක් ලෙස සැකසීමට මෙම විකල්පය සලකුණු කරන්න. ඔබේම අගයක් සැකසීමට, සැකසුම් වෙත යන්න."
+  },
+  {
+   "id": "Common:DeleteVersion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Version is translated as 'volume'.",
+   "was": "වෙළුම මකන්න",
+   "s": "අනුවාදය මකන්න"
+  },
+  {
+   "id": "Files:DeletingVersion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Version is translated as 'volume' and the progress label reads as completed.",
+   "was": "වෙළුම මකවන ලද්දකි",
+   "s": "අනුවාදය මකමින්"
+  },
+  {
+   "id": "Common:FileVersionRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Version is named differently from the rest of the interface.",
+   "was": "ගොනු අනුවර්තනය මකා දමා ඇත: V.{{version}}.",
+   "s": "ගොනු අනුවාදය මකා දමන ලදී: V.{{version}}."
+  },
+  {
+   "id": "Common:ShowVersionHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Version history is called 'editing history', unlike Files:VersionHistory.",
+   "was": "සංස්කරණ ඉතිහාසය පෙන්වන්න",
+   "s": "අනුවාද ඉතිහාසය පෙන්වන්න"
+  },
+  {
+   "id": "Common:ActivateToProBannerHeaderTrial",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Version is named differently from the rest of the interface.",
+   "was": "පූර්ණ {{license}} අනුවර්තනය මිලදී ගෙන පහත දේ ලබා ගන්න:",
+   "s": "මේවා ලබා ගැනීමට සම්පූර්ණ {{license}} අනුවාදය මිලදී ගන්න:"
+  },
+  {
+   "id": "Webhooks:WebhookEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is transliterated while the rest of the page keeps the Latin term.",
+   "was": "වෙබ්හුක් සක්‍රිය කරන ලදි",
+   "s": "Webhook සක්‍රිය කරන ලදී"
+  },
+  {
+   "id": "Webhooks:WebhookDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is transliterated while the rest of the page keeps the Latin term.",
+   "was": "වෙබ්හුක් අක්‍රිය කරන ලදි",
+   "s": "Webhook අක්‍රිය කරන ලදී"
+  },
+  {
+   "id": "Webhooks:EventToTriggerThisWebhook",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order is broken and webhook is transliterated.",
+   "was": "වේබ්හුක් මෙය ක්‍රියාත්මක කිරීමට සිදුවන සිදුවීම",
+   "s": "මෙම Webhook ක්‍රියාත්මක කරන සිදුවීම"
+  },
+  {
+   "id": "Webhooks:RoomDeleted",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Deleted is translated as removed.",
+   "was": "කාමරය ඉවත් කරනු ලැබුව.",
+   "s": "කාමරය මකන ලදී"
+  },
+  {
+   "id": "Common:Enable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable uses another word than most strings and does not pair with Disable.",
+   "was": "සබල කරන්න",
+   "s": "සක්‍රිය කරන්න"
+  },
+  {
+   "id": "Common:Enabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enabled uses another word than most of the interface.",
+   "was": "සබලයි",
+   "s": "සක්‍රියයි"
+  },
+  {
+   "id": "Common:Disabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled uses another word than most of the interface.",
+   "was": "අබලයි",
+   "s": "අක්‍රියයි"
+  },
+  {
+   "id": "PeopleTranslations:DisabledEmployeeStatus",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled uses another word than most of the interface.",
+   "was": "අබලයි",
+   "s": "අක්‍රියයි"
+  },
+  {
+   "id": "PeopleTranslations:DisableUserButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable uses another word than most of the interface.",
+   "was": "අබල කරන්න",
+   "s": "අක්‍රිය කරන්න"
+  },
+  {
+   "id": "PeopleTranslations:EnableUserButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable uses another word than most of the interface.",
+   "was": "සබල කරන්න",
+   "s": "සක්‍රිය කරන්න"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable does not pair with 'Enable guest' in the same dialog.",
+   "was": "අමුත්තා අබල කරන්න",
+   "s": "අමුත්තා අක්‍රිය කරන්න"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable does not pair with 'Enable guests' in the same dialog.",
+   "was": "අමුත්තන් අබල කරන්න",
+   "s": "අමුත්තන් අක්‍රිය කරන්න"
+  },
+  {
+   "id": "Common:EnableNotifications",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable uses another word than most of the interface.",
+   "was": "දැනුම්දීම් සබල කරන්න",
+   "s": "දැනුම්දීම් සක්‍රිය කරන්න"
+  },
+  {
+   "id": "Common:DisableNotifications",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable uses another word than most of the interface.",
+   "was": "දැනුම්දීම් අබල කරන්න",
+   "s": "දැනුම්දීම් අක්‍රිය කරන්න"
+  },
+  {
+   "id": "Common:RoomNotificationsEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enabled uses another word than most of the interface.",
+   "was": "කාමරයේ දැනුම්දීම් සබලයි",
+   "s": "කාමරයේ දැනුම්දීම් සක්‍රිය කර ඇත"
+  },
+  {
+   "id": "Common:RoomNotificationsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled uses another word than most of the interface.",
+   "was": "කාමරයේ දැනුම්දීම් අබලයි",
+   "s": "කාමරයේ දැනුම්දීම් අක්‍රිය කර ඇත"
+  },
+  {
+   "id": "Common:EnableAutomaticBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable uses another word than most of the interface.",
+   "was": "ස්වයංක්‍රීය උපස්ථය සබල කරන්න",
+   "s": "ස්වයංක්‍රීය උපස්ථය සක්‍රිය කරන්න."
+  },
+  {
+   "id": "Common:CustomFilterEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enabled uses another word than most of the interface.",
+   "was": "තෝරාගත් ගොනුව සඳහා අභිරුචි පෙරහන සබලයි",
+   "s": "තෝරාගත් ගොනුව සඳහා අභිරුචි පෙරහන සක්‍රිය කර ඇත"
+  },
+  {
+   "id": "Common:CustomFilterDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled uses another word than most of the interface.",
+   "was": "තෝරාගත් ගොනුව සඳහා අභිරුචි පෙරහන අබලයි",
+   "s": "තෝරාගත් ගොනුව සඳහා අභිරුචි පෙරහන අක්‍රිය කර ඇත"
+  },
+  {
+   "id": "Common:CustomFilterEnable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Custom filter is named differently from Common:CustomFilter.",
+   "was": "අභිමත පෙරහන සක්‍රිය කරන්න",
+   "s": "අභිරුචි පෙරහන සක්‍රිය කරන්න"
+  },
+  {
+   "id": "Common:CustomFilterEnableDiscription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Custom filter is called 'challenged filter' and several words are garbled.",
+   "was": "මෙ වගුව සඳහා අභියෝගිත පෙරහන (Custom) සක්‍රිය කර ඇත ගොුව විෘත පරිශීලකයින්ට වගුවේ දත්ත ප්‍රදර්ශනය පුද්ගලීකරණය කිරීමට හැකි වනු ඇත.",
+   "s": "මෙම වගුව සඳහා අභිරුචි පෙරහන සක්‍රිය කර ඇත. ගොනුව විවෘත කළ පරිශීලකයින්ට වගුවේ දත්ත දර්ශනය පුද්ගලීකරණය කළ හැකි වනු ඇත."
+  },
+  {
+   "id": "Files:AllLinksAreDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled uses another word than most of the interface.",
+   "was": "සියලුම සබැඳි අබලයි",
+   "s": "සියලුම සබැඳි අක්‍රියයි"
+  },
+  {
+   "id": "DocsConnect:EnableWopi",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable uses another word than most of the interface.",
+   "was": "WOPI ප්‍රොටෝකෝලය සබල කරන්න",
+   "s": "WOPI ප්‍රොටෝකෝලය සක්‍රිය කරන්න"
+  },
+  {
+   "id": "SingleSignOn:TurnOnSSO",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable uses another word than most of the interface.",
+   "was": "තනි පිවිසුම් සත්‍යාපනය සබල කරන්න",
+   "s": "තනි පිවිසුම් සත්‍යාපනය සක්‍රිය කරන්න"
+  },
+  {
+   "id": "WebPlugins:EnablePluginTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable does not pair with 'Disable plugin?'.",
+   "was": "ප්ලගිනය සබල කරන්නද?",
+   "s": "ප්ලගිනය සක්‍රිය කරන්නද?"
+  },
+  {
+   "id": "Webhooks:EnableSSL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable uses another word than most of the interface.",
+   "was": "SSL සත්‍යාපනය සබල කරන්න",
+   "s": "SSL සත්‍යාපනය සක්‍රිය කරන්න"
+  },
+  {
+   "id": "Webhooks:DisableSSL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable uses another word than most of the interface.",
+   "was": "අබල කරන්න (නිර්දේශ නොකරයි)",
+   "s": "අක්‍රිය කරන්න (නිර්දේශ නොකරයි)"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled uses another word than most of the interface.",
+   "was": "තනි පිවිසුම අබලයි",
+   "s": "තනි පිවිසුම අක්‍රියයි"
+  },
+  {
+   "id": "OAuth:DisableApplication",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Application is translated as an application form instead of an app.",
+   "was": "අයදුම්පත අක්‍රිය කරන්න",
+   "s": "යෙදුම අක්‍රිය කරන්න"
+  },
+  {
+   "id": "OAuth:DisableApplications",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Applications is translated as application forms instead of apps.",
+   "was": "අයදුම්පත් අක්‍රිය කරන්න",
+   "s": "යෙදුම් අක්‍රිය කරන්න"
+  },
+  {
+   "id": "Common:CancelButton",
+   "type": "style",
+   "sev": "minor",
+   "d": "The bare adjective means 'invalid'; the button needs a verb.",
+   "was": "අවලංගු",
+   "s": "අවලංගු කරන්න"
+  },
+  {
+   "id": "Common:EditButton",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun is used where the button needs a verb.",
+   "was": "සංස්කරණය",
+   "s": "සංස්කරණය කරන්න"
+  },
+  {
+   "id": "Common:EditLink",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun is used where the action needs a verb.",
+   "was": "සබැඳිය සංස්කරණය",
+   "s": "සබැඳිය සංස්කරණය කරන්න"
+  },
+  {
+   "id": "Common:RoomAddNewLink",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The verb 'add' is lost on a button.",
+   "was": "නව සබැඳියක්",
+   "s": "නව සබැඳියක් එක් කරන්න"
+  },
+  {
+   "id": "Files:AddNewLink",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The verb 'add' is lost on a button.",
+   "was": "නව සබැඳියක්",
+   "s": "නව සබැඳියක් එක් කරන්න"
+  },
+  {
+   "id": "Common:CopySharedLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The action reads as the noun 'a copy of the shared link'.",
+   "was": "බෙදාගත් සබැඳියේ පිටපතක්",
+   "s": "බෙදාගත් සබැඳිය පිටපත් කරන්න"
+  },
+  {
+   "id": "Common:RoomCopyLinkPassword",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The action reads as the noun 'a copy of the link password'.",
+   "was": "සබැඳියේ මුරපදයේ පිටපතක්",
+   "s": "සබැඳියේ මුරපදය පිටපත් කරන්න"
+  },
+  {
+   "id": "Files:CopyLinkPassword",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The action reads as the noun 'a copy of the link password'.",
+   "was": "සබැඳියේ මුරපදයේ පිටපතක්",
+   "s": "සබැඳියේ මුරපදය පිටපත් කරන්න"
+  },
+  {
+   "id": "Common:Duplicate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The action is translated as the noun 'a duplicate'.",
+   "was": "අනුපිටපතක්",
+   "s": "අනුපිටපත් කරන්න"
+  },
+  {
+   "id": "Common:Skip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The participle is incomplete; the button needs a verb as in Common:SkipTitle.",
+   "was": "මඟ හැර",
+   "s": "මඟහරින්න"
+  },
+  {
+   "id": "Common:Update",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun is used where the button needs a verb.",
+   "was": "යාවත්කාලීන කිරීම",
+   "s": "යාවත්කාලීන කරන්න"
+  },
+  {
+   "id": "Webhooks:Generate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A noun is used where the button needs a verb, and generate is named differently.",
+   "was": "උත්පාදනය",
+   "s": "ජනනය කරන්න"
+  },
+  {
+   "id": "Consent:DenyButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button uses a statement form instead of the imperative used for other buttons.",
+   "was": "ප්‍රතික්ෂේප කරනවා",
+   "s": "ප්‍රතික්ෂේප කරන්න"
+  },
+  {
+   "id": "ConvertDialog:FileUploadTitle",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The title loses the word file and reads as a command.",
+   "was": "උඩුගත කරන්න",
+   "s": "ගොනු උඩුගත කිරීම"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMove",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word for items is misspelled.",
+   "was": "අථක අතර මාරුවීම",
+   "s": "අයිතම අතර මාරු වන්න"
+  },
+  {
+   "id": "Common:ForgetDeviceButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is named differently from the upload and room screens.",
+   "was": "මෙම උපකරණයේ අමතක කරන්න",
+   "s": "මෙම උපාංගයේ අමතක කරන්න"
+  },
+  {
+   "id": "Common:RememberDeviceLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is named differently from the upload and room screens.",
+   "was": "මෙම උපකරණයේ නැවත නොඅසන්න",
+   "s": "මෙම උපාංගයේ නැවත නොඅසන්න"
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseUploadDeviceDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is named differently from the 'Upload from device' title.",
+   "was": "ඔබේ උපකරණයෙන් ගොනු උඩුගත කරන්න",
+   "s": "ඔබේ උපාංගයෙන් ගොනු උඩුගත කරන්න"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is named differently from the 'Upload from device' title.",
+   "was": "ඔබේ පුද්ගලික උපකරණයෙන් ඕනෑම වර්ගයේ ගොනු උඩුගත කරන්න.",
+   "s": "ඔබේ පුද්ගලික උපාංගයෙන් ඕනෑම වර්ගයක ගොනු උඩුගත කරන්න"
+  }
+ ]
+}

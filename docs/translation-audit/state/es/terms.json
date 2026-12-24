@@ -1,0 +1,1435 @@
+{
+ "lang": "es",
+ "unit": "terms",
+ "at": "2026-12-24T13:27:22.585Z",
+ "terms": {
+  "room": "sala",
+  "form space": "espacio de formularios",
+  "form filling space": "espacio para rellenar formularios",
+  "folder": "carpeta",
+  "file": "archivo",
+  "form": "formulario",
+  "template": "plantilla",
+  "workspace": "espacio de trabajo",
+  "member": "miembro",
+  "guest": "invitado",
+  "user": "usuario",
+  "group": "grupo",
+  "owner": "propietario",
+  "Full admin": "superadministrador",
+  "room admin": "administrador de sala",
+  "room manager": "gestor de sala",
+  "agent manager": "gestor de agentes",
+  "viewer (role, person)": "espectador",
+  "viewer (component)": "visor",
+  "form filler": "rellenador de formularios",
+  "content creator": "creador de contenido",
+  "payer": "pagador",
+  "quota": "cuota",
+  "storage": "almacenamiento",
+  "backup": "copia de seguridad",
+  "restore": "restaurar",
+  "plugin": "plugin",
+  "add-on": "complemento",
+  "subscription": "suscripción",
+  "tariff plan / pricing plan": "plan tarifario",
+  "upgrade (plan)": "actualizar",
+  "wallet": "monedero",
+  "top up": "recargar",
+  "credit": "crédito",
+  "invoice": "factura",
+  "billing": "facturación",
+  "link": "enlace",
+  "share": "compartir",
+  "access rights": "derechos de acceso",
+  "archive": "archivo / archivar",
+  "Trash": "Papelera de reciclaje",
+  "tag": "etiqueta",
+  "logo": "logotipo",
+  "API key": "clave de la API",
+  "third-party": "de terceros",
+  "email": "correo electrónico",
+  "sign in / log in": "iniciar sesión",
+  "log out / sign out": "cerrar sesión",
+  "encryption": "cifrado",
+  "passphrase": "frase de contraseña",
+  "watermark": "marca de agua",
+  "knowledge base": "base de conocimientos",
+  "skill set": "conjunto de habilidades",
+  "AI agent": "agente de IA",
+  "AI agents & tools": "Agentes y herramientas de IA",
+  "AI search": "búsqueda con IA",
+  "AI chat": "chat con IA",
+  "submission": "envío",
+  "fill out": "rellenar",
+  "upload": "cargar",
+  "download": "descargar",
+  "delete": "eliminar",
+  "add": "añadir",
+  "enable": "activar",
+  "disable": "desactivar",
+  "settings": "configuración"
+ },
+ "findings": [
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated as 'espacio', which is the word for form spaces; the term is 'sala'.",
+   "was": "El límite de cuota del espacio está a punto de alcanzarse.",
+   "s": "El límite de cuota de la sala está a punto de alcanzarse."
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms is translated as 'habitaciones' (hotel rooms) instead of 'salas', and the section name All Rooms is left in English.",
+   "was": "Las habitaciones incluidas en el grupo se mostrarán en la sección <strong>All Rooms</strong>.",
+   "s": "Las salas incluidas en el grupo se mostrarán en la sección <strong>Todas las salas</strong>."
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Rooms is translated as 'espacios', so the text duplicates the separate string about spaces.",
+   "was": "Puede agrupar espacios en carpetas y cambiar fácilmente entre ellos.",
+   "s": "Puede agrupar salas en carpetas y cambiar fácilmente entre ellas."
+  },
+  {
+   "id": "Common:RoleRoomManagerDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The Room manager role is called 'administradores de sala', which is the different Room admin role; the role label is 'Gestor de sala'.",
+   "was": "Los administradores de sala pueden gestionar las salas asignadas, invitar a nuevos usuarios y asignar roles inferiores a su nivel.",
+   "s": "Los gestores de sala pueden gestionar las salas asignadas, invitar a nuevos usuarios y asignar roles inferiores a su nivel."
+  },
+  {
+   "id": "Settings:ProjectsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Manager is 'gerente' here (a company executive) while the interface uses 'gestor'.",
+   "was": "Cada proyecto se importa como una sala, que contendrá todos los documentos y usuarios de este proyecto. El gerente del proyecto se convertirá en el propietario de la sala.",
+   "s": "Cada proyecto se importa como una sala, que contendrá todos los documentos y usuarios de este proyecto. El gestor del proyecto se convertirá en el propietario de la sala."
+  },
+  {
+   "id": "Common:EmbeddingBarDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is garbled as 'administrador de superadministrador'.",
+   "was": "La incrustación solo funcionará para las URL especificadas por el administrador de superadministrador en la configuración del SDK de JavaScript.",
+   "s": "La incrustación solo funcionará para las URL especificadas por el superadministrador en la configuración del SDK de JavaScript."
+  },
+  {
+   "id": "CreateEditRoomDialog:ViewerInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is information about the person viewing the document, but 'visor' is the viewer program.",
+   "was": "Información del visor",
+   "s": "Información del espectador"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Guest is misspelled as 'envitado'.",
+   "was": "El envitado <strong>{{userName}}</strong> se moverá a la sección {{membersSection}} y se le asignará el tipo <strong>'{{ secondType }}'</strong>. Los administradores de sala pueden crear y gestionar las salas asignadas, invitar a nuevos usuarios y asignar roles de administrador de sala y roles inferiores. Los administradores de sala tienen acceso a la sección {{documentsSection}}.",
+   "s": "El invitado <strong>{{userName}}</strong> se moverá a la sección {{membersSection}} y se le asignará el tipo <strong>'{{ secondType }}'</strong>. Los administradores de sala pueden crear y gestionar las salas asignadas, invitar a nuevos usuarios y asignar roles de administrador de sala y roles inferiores. Los administradores de sala tienen acceso a la sección {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'estes usuarios' is not Spanish; it must be 'estos usuarios'.",
+   "was": "Si desactiva a estes usuarios, no podrán iniciar sesión en el espacio de trabajo, mientras que sus documentos y datos permanecerán intactos.",
+   "s": "Si desactiva a estos usuarios, no podrán iniciar sesión en el espacio de trabajo, mientras que sus documentos y datos permanecerán intactos."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'estes usuarios' is not Spanish; it must be 'estos usuarios'.",
+   "was": "Si activa a estes usuarios, podrán volver a iniciar sesión en el espacio de trabajo y acceder a sus documentos y datos.",
+   "s": "Si activa a estos usuarios, podrán volver a iniciar sesión en el espacio de trabajo y acceder a sus documentos y datos."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the account will be deleted, but it is only disabled.",
+   "was": "¡Atención! Usted va a eliminar su cuenta.",
+   "s": "¡Atención! Está a punto de desactivar su cuenta."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Quotes the button as 'Eliminar mi cuenta', but the button reads 'Desactivar mi cuenta' and the account is disabled, not deleted.",
+   "was": "Al hacer clic en \"Eliminar mi cuenta\", usted acepta <1>nuestra política de privacidad.</1>",
+   "s": "Al hacer clic en \"Desactivar mi cuenta\", usted acepta <1>nuestra política de privacidad.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the account was deleted, but it was only disabled.",
+   "was": "Su cuenta ha sido eliminada con éxito.",
+   "s": "Su cuenta está desactivada"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button and title of this flow use 'desactivar', this text uses 'deshabilitar'.",
+   "was": "Su cuenta de {{organizationName}} {{productName}} se ha deshabilitado correctamente. El propietario o el superadministrador pueden eliminar de forma permanente su cuenta deshabilitada.",
+   "s": "Su cuenta de {{organizationName}} {{productName}} se ha desactivado correctamente. El propietario o el superadministrador pueden eliminar de forma permanente su cuenta desactivada."
+  },
+  {
+   "id": "PeopleTranslations:DisabledEmployeeStatus",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The user status Disabled is translated with the verb 'Deshabilitar' (to disable) instead of a participle.",
+   "was": "Deshabilitar",
+   "s": "Desactivado"
+  },
+  {
+   "id": "PeopleTranslations:DisableUserButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button says 'Deshabilitar' in a dialog titled 'Desactivar usuarios'.",
+   "was": "Deshabilitar",
+   "s": "Desactivar"
+  },
+  {
+   "id": "PeopleTranslations:EnableUserButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button says 'Habilitar' in a dialog titled 'Activar usuario'.",
+   "was": "Habilitar",
+   "s": "Activar"
+  },
+  {
+   "id": "Common:Enable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired button Disable is 'Desactivar' and the dialogs with this button say 'Activar'.",
+   "was": "Habilitar",
+   "s": "Activar"
+  },
+  {
+   "id": "Common:Enabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled pair in the interface is 'activar / desactivar', not 'habilitar'.",
+   "was": "Habilitado",
+   "s": "Activado"
+  },
+  {
+   "id": "Common:Disabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Disable button is 'Desactivar', so the state must be 'Desactivado'.",
+   "was": "Deshabilitado",
+   "s": "Desactivado"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quotes the Disabled option, which must use the settled word 'Desactivado'.",
+   "was": "Elija si todos los usuarios (excepto los invitados) pueden ver la sección Herramientas de desarrollo, o restrínjala solo al propietario y los superadministradores seleccionando Deshabilitado.",
+   "s": "Elija si todos los usuarios (excepto los invitados) pueden ver la sección Herramientas de desarrollo, o restrínjala solo al propietario y los superadministradores seleccionando Desactivado."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes 'desactivados' and 'deshabilitar' for the same action in one text.",
+   "was": "Más tarde puede eliminar o activar a los usuarios desactivados si es necesario. Tenga en cuenta que no puede deshabilitar a usuarios como el Propietario y usted mismo.",
+   "s": "Más tarde puede eliminar o activar a los usuarios desactivados si es necesario. Tenga en cuenta que no puede desactivar a usuarios como el propietario y usted mismo."
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling a user is 'desactivar' in the user dialogs, 'deshabilitar' here.",
+   "was": "Esta cuenta de usuario se carga desde LDAP. Si necesita cambiar el nombre de usuario y la dirección de correo electrónico, o deshabilitar un usuario, consulte el directorio LDAP.",
+   "s": "Esta cuenta de usuario se carga desde LDAP. Si necesita cambiar el nombre de usuario y la dirección de correo electrónico, o desactivar un usuario, consulte el directorio LDAP."
+  },
+  {
+   "id": "Common:UsersCannotBeAdded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'deshabilitados' and 'agregar' where the interface says 'desactivados' and 'añadir'.",
+   "was": "Los contactos deshabilitados no se pueden agregar a una sala.",
+   "s": "Los contactos desactivados no se pueden añadir a una sala."
+  },
+  {
+   "id": "Common:PluginEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin dialogs use 'desactivar' for disable, so the opposite must be 'activado'.",
+   "was": "Plugin habilitado",
+   "s": "Plugin activado"
+  },
+  {
+   "id": "Common:PluginDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog that leads to this message says 'Desactivar el plugin'.",
+   "was": "Plugin deshabilitado",
+   "s": "Plugin desactivado"
+  },
+  {
+   "id": "WebPlugins:EnablePluginTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired dialog says '¿Desactivar el plugin?', so this one must say 'Activar'.",
+   "was": "¿Habilitar el plugin?",
+   "s": "¿Activar el plugin?"
+  },
+  {
+   "id": "WebPlugins:EnableUserPluginDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired disable text uses 'se desactivará', this one 'se habilitará'.",
+   "was": "El plugin {{pluginName}} se habilitará para {{userName}}.",
+   "s": "El plugin {{pluginName}} se activará para {{userName}}."
+  },
+  {
+   "id": "WebPlugins:EnableWorkspacePluginDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired disable text uses 'se desactivará', this one 'se habilitará'.",
+   "was": "El plugin {{pluginName}} se habilitará para todos los usuarios del espacio de trabajo.",
+   "s": "El plugin {{pluginName}} se activará para todos los usuarios del espacio de trabajo."
+  },
+  {
+   "id": "Common:CustomFilterEnable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the rest of the interface.",
+   "was": "Habilitar Filtro personalizado",
+   "s": "Activar Filtro personalizado"
+  },
+  {
+   "id": "Common:CustomFilterDisable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'desactivar' in the rest of the interface.",
+   "was": "Deshabilitar Filtro personalizado",
+   "s": "Desactivar Filtro personalizado"
+  },
+  {
+   "id": "Common:CustomFilterEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the rest of the interface.",
+   "was": "El Filtro personalizado para el archivo seleccionado se ha habilitado",
+   "s": "El Filtro personalizado para el archivo seleccionado se ha activado"
+  },
+  {
+   "id": "Common:CustomFilterDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'desactivar' in the rest of the interface.",
+   "was": "El Filtro personalizado para el archivo seleccionado se ha deshabilitado",
+   "s": "El Filtro personalizado para el archivo seleccionado se ha desactivado"
+  },
+  {
+   "id": "Common:FileCustomFilterEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the rest of the interface.",
+   "was": "Filtro personalizado habilitado.",
+   "s": "Filtro personalizado activado."
+  },
+  {
+   "id": "Common:FileCustomFilterDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'desactivar' in the rest of the interface.",
+   "was": "Filtro personalizado deshabilitado.",
+   "s": "Filtro personalizado desactivado."
+  },
+  {
+   "id": "Common:EnableNotifications",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The result message says the notifications are 'activadas', the command says 'Habilitar'.",
+   "was": "Habilitar notificaciones",
+   "s": "Activar notificaciones"
+  },
+  {
+   "id": "Common:DisableNotifications",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The result message says the notifications are 'desactivadas', the command says 'Deshabilitar'.",
+   "was": "Deshabilitar notificaciones",
+   "s": "Desactivar notificaciones"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same option for rooms and spaces says 'Desactivar cuota'.",
+   "was": "Deshabilitar cuota para este agente",
+   "s": "Desactivar cuota para este agente"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same option for rooms and spaces says 'Desactivar cuota'.",
+   "was": "Deshabilitar cuota para esta base de conocimientos",
+   "s": "Desactivar cuota para esta base de conocimientos"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same option for rooms and spaces says 'Desactivar cuota'.",
+   "was": "Deshabilitar cuota para este conjunto de habilidades",
+   "s": "Desactivar cuota para este conjunto de habilidades"
+  },
+  {
+   "id": "Common:StorageQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The command is 'Desactivar cuota de almacenamiento', the result says 'deshabilitada'.",
+   "was": "Cuota de almacenamiento deshabilitada.",
+   "s": "Cuota de almacenamiento desactivada."
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the rest of the interface.",
+   "was": "Agrupación de salas habilitada",
+   "s": "Agrupación de salas activada"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'desactivar' in the rest of the interface.",
+   "was": "Agrupación de salas deshabilitada",
+   "s": "Agrupación de salas desactivada"
+  },
+  {
+   "id": "GroupingRooms:SpaceGroupingEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the rest of the interface.",
+   "was": "Agrupación de espacios habilitada",
+   "s": "Agrupación de espacios activada"
+  },
+  {
+   "id": "GroupingRooms:SpaceGroupingDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'desactivar' in the rest of the interface.",
+   "was": "Agrupación de espacios deshabilitada",
+   "s": "Agrupación de espacios desactivada"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'desactivar' in the rest of the interface.",
+   "was": "Deshabilitar grupos de salas",
+   "s": "Desactivar grupos de salas"
+  },
+  {
+   "id": "GroupingRooms:DisablingSpaceGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'desactivar' in the rest of the interface.",
+   "was": "Deshabilitar grupos de espacios",
+   "s": "Desactivar grupos de espacios"
+  },
+  {
+   "id": "Common:ServiceIsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'desactivar' in the rest of the interface.",
+   "was": "Servicio deshabilitado",
+   "s": "Servicio desactivado"
+  },
+  {
+   "id": "Settings:DisableAiServices",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The confirmation of this action says 'reactivar', and disable is 'desactivar' elsewhere.",
+   "was": "Deshabilitar {{aiServices}}",
+   "s": "Desactivar {{aiServices}}"
+  },
+  {
+   "id": "Common:AISearchEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The title of the same message says 'Búsqueda con IA activada', the body says 'habilitado'.",
+   "was": "El servicio de búsqueda con IA se ha habilitado correctamente.",
+   "s": "El servicio de búsqueda con IA se ha activado correctamente."
+  },
+  {
+   "id": "Common:AddonActivationFailedHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the section and most strings say 'monedero'.",
+   "was": "Su tarjeta se ha guardado y su cartera se ha recargado correctamente. Vuelva a intentar activar el complemento seleccionado.",
+   "s": "Su tarjeta se ha guardado y su monedero se ha recargado correctamente. Vuelva a intentar activar el complemento seleccionado."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'cartera' and 'base de conocimiento' instead of the settled 'monedero' and 'base de conocimientos'.",
+   "was": "Active la IA para chatear con sus agentes, acceder a su base de conocimiento y permitirles ejecutar tareas en sus aplicaciones. El uso de IA se factura desde el saldo de su cartera.",
+   "s": "Active la IA para chatear con sus agentes, acceder a su base de conocimientos y permitirles ejecutar tareas en sus aplicaciones. El uso de IA se factura desde el saldo de su monedero."
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Copias de seguridad no disponibles — recargar cartera",
+   "s": "Copias de seguridad no disponibles — recargar monedero"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Para crear y usar agentes de IA, conecte su cartera y active el servicio de agentes y herramientas de IA en la configuración del espacio de trabajo. Una vez hecho esto, podrá trabajar con agentes de IA y colaborar con su equipo.",
+   "s": "Para crear y usar agentes de IA, conecte su monedero y active el servicio de agentes y herramientas de IA en la configuración del espacio de trabajo. Una vez hecho esto, podrá trabajar con agentes de IA y colaborar con su equipo."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Conecte su cartera y active los agentes y herramientas de IA",
+   "s": "Conecte su monedero y active los agentes y herramientas de IA"
+  },
+  {
+   "id": "Common:EnableBackupConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'cartera' for wallet and 'habilitar' for enable instead of the settled 'monedero' and 'activar'.",
+   "was": "Al habilitar el servicio de copia de seguridad, todos los superadministradores podrán crear copias de seguridad en cualquier momento, siempre que el saldo de la cartera sea suficiente. ¿Seguro que quiere continuar?",
+   "s": "Al activar el servicio de copia de seguridad, todos los superadministradores podrán crear copias de seguridad en cualquier momento, siempre que el saldo del monedero sea suficiente. ¿Seguro que quiere continuar?"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Su cartera tiene fondos insuficientes. Por favor, recargue su cartera.",
+   "s": "Su monedero tiene fondos insuficientes. Por favor, recargue su monedero."
+  },
+  {
+   "id": "Common:StoragePaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Estamos recargando su cartera y activando el almacenamiento. Esto suele tardar unos pocos segundos.",
+   "s": "Estamos recargando su monedero y activando el almacenamiento. Esto suele tardar unos pocos segundos."
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Su cartera será recargada en <1>{{currency}}</1> y el almacenamiento seleccionado se comprará automáticamente. Los montos de recarga se redondean al próximo dólar completo.",
+   "s": "Su monedero será recargado en <1>{{currency}}</1> y el almacenamiento seleccionado se comprará automáticamente. Los montos de recarga se redondean al próximo dólar completo."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackErrorHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Su tarjeta se guardó correctamente. Por favor, intente recargar su cartera de nuevo.",
+   "s": "Su tarjeta se guardó correctamente. Por favor, intente recargar su monedero de nuevo."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackProcessingTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Añadiendo créditos a su cartera",
+   "s": "Añadiendo créditos a su monedero"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Añadiendo {{price}} a su cartera",
+   "s": "Añadiendo {{price}} a su monedero"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackStepDone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Cartera recargada con {{price}}",
+   "s": "Monedero recargado con {{price}}"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackSuccessHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Añadido a su cartera y listo para usar",
+   "s": "Añadido a su monedero y listo para usar"
+  },
+  {
+   "id": "Common:WalletTopUpErrorRetry",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Names the Wallet section 'Cartera', but the section is called 'Monedero'.",
+   "was": "Reintentar en Cartera",
+   "s": "Reintentar en Monedero"
+  },
+  {
+   "id": "Common:WalletTopUpSuccessTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is 'cartera' here while the rest of the interface says 'monedero'.",
+   "was": "Cartera recargada",
+   "s": "Monedero recargado"
+  },
+  {
+   "id": "Common:WhenBalanceDropsTo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Topped up is 'se cargará' (charged or loaded) instead of the settled 'recargar'.",
+   "was": "Cuando el saldo descienda a {{min}}, el monedero se cargará automáticamente hasta {{max}}.",
+   "s": "Cuando el saldo descienda a {{min}}, el monedero se recargará automáticamente hasta {{max}}."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 'base de conocimiento' here, the settled term is 'base de conocimientos'.",
+   "was": "Póngase en contacto con el superadministrador para activar la IA y chatear con sus agentes, acceder a su base de conocimiento y permitirles ejecutar tareas en sus aplicaciones.",
+   "s": "Póngase en contacto con el superadministrador para activar la IA y chatear con sus agentes, acceder a su base de conocimientos y permitirles ejecutar tareas en sus aplicaciones."
+  },
+  {
+   "id": "Common:AIFeaturesActivateDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Actívelas' does not agree with 'los agentes y herramientas ... activos', and knowledge base deviates from 'base de conocimientos'.",
+   "was": "<1>Los agentes y herramientas de IA no están activos.</1> Actívelas para crear agentes con su propia base de conocimiento, compartirlos con su equipo y permitirles ejecutar tareas en todas sus aplicaciones.",
+   "s": "<1>Los agentes y herramientas de IA no están activos.</1> Actívelos para crear agentes con su propia base de conocimientos, compartirlos con su equipo y permitirles ejecutar tareas en todas sus aplicaciones."
+  },
+  {
+   "id": "Common:EmptyAIAgentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 'base de conocimiento' here, the settled term is 'base de conocimientos'.",
+   "was": "Configure un asistente personalizado para su equipo añadiendo una base de conocimiento, seleccionando el modelo ideal y conectando un {{mcpServer}}. Invite a sus colegas a colaborar y aproveche al máximo las capacidades de chat del agente.",
+   "s": "Configure un asistente personalizado para su equipo añadiendo una base de conocimientos, seleccionando el modelo ideal y conectando un {{mcpServer}}. Invite a sus colegas a colaborar y aproveche al máximo las capacidades de chat del agente."
+  },
+  {
+   "id": "Common:EmptyAIAgentsNotActiveYetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 'base de conocimiento' here, the settled term is 'base de conocimientos'.",
+   "was": "Active los agentes y herramientas de IA para crear agentes con su propia base de conocimiento, compartirlos con su equipo y permitirles ejecutar tareas en sus aplicaciones.",
+   "s": "Active los agentes y herramientas de IA para crear agentes con su propia base de conocimientos, compartirlos con su equipo y permitirles ejecutar tareas en sus aplicaciones."
+  },
+  {
+   "id": "Common:EmptyAIDisabledContactAdminDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 'base de conocimiento' here, the settled term is 'base de conocimientos'.",
+   "was": "Póngase en contacto con el superadministrador para activar los agentes y herramientas de IA y crear agentes con su propia base de conocimiento, compartirlos con su equipo y permitirles ejecutar tareas en sus aplicaciones.",
+   "s": "Póngase en contacto con el superadministrador para activar los agentes y herramientas de IA y crear agentes con su propia base de conocimientos, compartirlos con su equipo y permitirles ejecutar tareas en sus aplicaciones."
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base deviates from 'base de conocimientos', and the instruction is an infinitive while the text addresses the user formally.",
+   "was": "Habilitar una base de conocimiento para los agentes de IA. El sistema indexará sus documentos utilizando el modelo {{modelName}} para soportar la búsqueda basada en preguntas a través de sus datos. Esta función se centra en encontrar información relevante, pero no genera resúmenes ni realiza análisis global.",
+   "s": "Active una base de conocimientos para los agentes de IA. El sistema indexará sus documentos utilizando el modelo {{modelName}} para permitir la búsqueda basada en preguntas en sus datos. Esta función se centra en encontrar información relevante, pero no genera resúmenes ni realiza análisis global."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'base de conocimiento' and 'deshabilitada' instead of the settled 'base de conocimientos' and 'desactivada'.",
+   "was": "La base de conocimiento está actualmente deshabilitada. Para activar la búsqueda semántica y el procesamiento de documentos para sus agentes de IA, por favor, configure el proveedor de embeddings en la configuración del espacio de trabajo.",
+   "s": "La base de conocimientos está actualmente desactivada. Para activar la búsqueda semántica y el procesamiento de documentos para sus agentes de IA, por favor, configure el proveedor de embeddings en la configuración del espacio de trabajo."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'base de conocimiento' and 'deshabilitada' instead of the settled 'base de conocimientos' and 'desactivada'.",
+   "was": "La base de conocimiento está actualmente deshabilitada. Para activar la búsqueda semántica y el procesamiento de documentos para los agentes de IA, póngase en contacto con el superadministrador para que configure el proveedor de embeddings.",
+   "s": "La base de conocimientos está actualmente desactivada. Para activar la búsqueda semántica y el procesamiento de documentos para los agentes de IA, póngase en contacto con el superadministrador para que configure el proveedor de embeddings."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 'base de conocimiento' here, the settled term is 'base de conocimientos'.",
+   "was": "Los creadores de contenido pueden usar el chat y trabajar con archivos en el almacenamiento de resultados.\nPueden subir archivos a la base de conocimiento pero no pueden administrar usuarios ni acceder a la configuración del agente.",
+   "s": "Los creadores de contenido pueden usar el chat y trabajar con archivos en el almacenamiento de resultados.\nPueden cargar archivos a la base de conocimientos, pero no pueden gestionar usuarios ni acceder a la configuración del agente."
+  },
+  {
+   "id": "Common:ChangePricingPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is called 'plan de precios' here and 'Plan tarifario' in the billing section.",
+   "was": "Cambiar el plan de precios",
+   "s": "Cambiar el plan tarifario"
+  },
+  {
+   "id": "Common:ChooseNewPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is called 'plan de precios' here and 'Plan tarifario' in the billing section.",
+   "was": "¿Desea elegir un nuevo plan de precios?",
+   "s": "¿Desea elegir un nuevo plan tarifario?"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is called 'plan de precios' here and 'Plan tarifario' in the billing section.",
+   "was": "Por favor, elimine la falta de coincidencia en el parámetro para proceder o mantener su plan de precios activo.",
+   "s": "Por favor, elimine la falta de coincidencia en el parámetro en conflicto para continuar o mantenga su plan tarifario activo."
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is called 'plan de precios' here and 'Plan tarifario' in the billing section.",
+   "was": "Su plan de precios no admite esta opción",
+   "s": "Su plan tarifario no admite esta opción"
+  },
+  {
+   "id": "Common:ChangeUserPermissions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "Cambie los permisos de usuario para las personas invitadas o <1>actualice su plan de tarifas</1>.",
+   "s": "Cambie los permisos de usuario para las personas invitadas o <1>actualice su plan tarifario</1>."
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "Error al actualizar el plan de tarifas. Inténtelo de nuevo más tarde o póngase en contacto con el departamento de ventas.",
+   "s": "Error al actualizar el plan tarifario. Inténtelo de nuevo más tarde o póngase en contacto con el departamento de ventas."
+  },
+  {
+   "id": "Common:NumberOfAIChatItemsAccordingToTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "Número de agentes, conjuntos de habilidades y bases de conocimientos según su plan de tarifas: {{currentValue}}/{{maxValue}}",
+   "s": "Número de agentes, conjuntos de habilidades y bases de conocimientos según su plan tarifario: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Common:NumberOfRoomsAccordingToTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "Número de salas según su plan de tarifas: {{currentValue}}/{{maxValue}}",
+   "s": "Número de salas según su plan tarifario: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Payments:NumberOfUsersAccordingToTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "Número de administradores según su plan de tarifas: {{currentValue}}/{{maxValue}}",
+   "s": "Número de administradores según su plan tarifario: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "Puede eliminar los agentes, conjuntos de habilidades o bases de conocimientos innecesarios o <1>hacer clic aquí</1> para encontrar un plan de tarifas más adecuado para el espacio de trabajo.",
+   "s": "Puede eliminar los agentes, conjuntos de habilidades o bases de conocimientos innecesarios o <1>hacer clic aquí</1> para encontrar un plan tarifario más adecuado para el espacio de trabajo."
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "Puede archivar las salas innecesarias o <1>hacer clic aquí</1> para encontrar un plan de tarifas más adecuado para el espacio de trabajo.",
+   "s": "Puede archivar las salas innecesarias o <1>hacer clic aquí</1> para encontrar un plan tarifario más adecuado para el espacio de trabajo."
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "<1>Haga clic aquí</1> para actualizar su plan de tarifas.",
+   "s": "<1>Haga clic aquí</1> para actualizar su plan tarifario."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "Elimine los archivos innecesarios o <1>haga clic aquí</1> para actualizar su plan de tarifas.",
+   "s": "Elimine los archivos innecesarios o <1>haga clic aquí</1> para actualizar su plan tarifario."
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "Una vez alcanzado el límite, todos los usuarios se añadirán solo con permisos de usuario. Para poder añadir más administradores, <1>haga clic aquí</1> para actualizar su plan de tarifas.",
+   "s": "Una vez alcanzado el límite, todos los usuarios se añadirán solo con permisos de usuario. Para poder añadir más administradores, <1>haga clic aquí</1> para actualizar su plan tarifario."
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tariff plan is 'plan de tarifas' here and 'Plan tarifario' in the billing section.",
+   "was": "Todos los usuarios se añadirán solo con permisos de usuario. Para poder añadir más administradores, <1>haga clic aquí</1> para actualizar su plan de tarifas.",
+   "s": "Todos los usuarios se añadirán solo con permisos de usuario. Para poder añadir más administradores, <1>haga clic aquí</1> para actualizar su plan tarifario."
+  },
+  {
+   "id": "Common:ContactToUpgradeTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrade is 'mejorar' here while the plan buttons say 'Actualizar plan'.",
+   "was": "Póngase en contacto con el superadministrador para mejorar el plan tarifario.",
+   "s": "Póngase en contacto con el superadministrador para actualizar el plan tarifario."
+  },
+  {
+   "id": "Common:PayAndUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrade is 'mejorar' here while the other plan buttons say 'Actualizar'.",
+   "was": "Pagar {{amount}} y mejorar",
+   "s": "Pagar {{amount}} y actualizar"
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrade is 'Mejorar' here while the other plan buttons say 'Actualizar'.",
+   "was": "Recargar y Mejorar",
+   "s": "Recargar y actualizar"
+  },
+  {
+   "id": "MainBar:ArchivedRoomsOrContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrade is 'mejorar' here while the plan buttons say 'Actualizar plan'.",
+   "was": "Puede archivar las salas que no necesite o ponerse en contacto con el superadministrador para mejorar el plan tarifario.",
+   "s": "Puede archivar las salas que no necesite o ponerse en contacto con el superadministrador para actualizar el plan tarifario."
+  },
+  {
+   "id": "MainBar:DeleteAIChatItemsOrContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrade is 'mejorar' here while the plan buttons say 'Actualizar plan'.",
+   "was": "Puede eliminar los agentes, conjuntos de habilidades o bases de conocimientos que no necesite o ponerse en contacto con el superadministrador para mejorar el plan tarifario.",
+   "s": "Puede eliminar los agentes, conjuntos de habilidades o bases de conocimientos que no necesite o ponerse en contacto con el superadministrador para actualizar el plan tarifario."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrContactToUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrade is 'mejorar' here while the plan buttons say 'Actualizar plan'.",
+   "was": "Elimine los archivos que no necesite o póngase en contacto con el superadministrador para mejorar el plan tarifario.",
+   "s": "Elimine los archivos que no necesite o póngase en contacto con el superadministrador para actualizar el plan tarifario."
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrade is 'mejorar' here while the plan buttons say 'Actualizar plan'.",
+   "was": "Una vez alcanzado el límite, todos los usuarios se añadirán solo con permisos de Usuario. Para poder añadir más administradores, póngase en contacto con el superadministrador para mejorar el plan tarifario.",
+   "s": "Una vez alcanzado el límite, todos los usuarios se añadirán solo con permisos de Usuario. Para poder añadir más administradores, póngase en contacto con el superadministrador para actualizar el plan tarifario."
+  },
+  {
+   "id": "MainBar:UserTariffReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrade is 'mejorar' here while the plan buttons say 'Actualizar plan'.",
+   "was": "Todos los usuarios se añadirán solo con permisos de Usuario. Para poder añadir más administradores, póngase en contacto con el superadministrador para mejorar el plan tarifario.",
+   "s": "Todos los usuarios se añadirán solo con permisos de Usuario. Para poder añadir más administradores, póngase en contacto con el superadministrador para actualizar el plan tarifario."
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Submissions is 'Presentaciones', which in this product means slide presentations; the term is 'envíos'.",
+   "was": "Presentaciones completadas",
+   "s": "Envíos completados"
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Submissions is 'presentaciones', which in this product means slide presentations; the term is 'envíos'.",
+   "was": "Usuarios que pueden ver y gestionar las presentaciones de formularios.",
+   "s": "Usuarios que pueden ver y gestionar los envíos de formularios."
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'las envíos' has the wrong gender.",
+   "was": "¿Pausar las envíos para editar?",
+   "s": "¿Pausar los envíos para editar?"
+  },
+  {
+   "id": "Common:SelectorInfoBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form filling space is 'espacio de llenado de formularios' here and 'espacio para rellenar formularios' in most strings.",
+   "was": "Comparta su formulario y recopile respuestas a través de un espacio de llenado de formularios. Seleccione un espacio existente o cree uno nuevo.",
+   "s": "Comparta su formulario y recopile respuestas a través de un espacio para rellenar formularios. Seleccione un espacio existente o cree uno nuevo."
+  },
+  {
+   "id": "Common:FormFilingRoomTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space type is titled 'Espacio de relleno de formularios' ('relleno' is stuffing) while most strings say 'espacio para rellenar formularios'.",
+   "was": "Espacio de relleno de formularios",
+   "s": "Espacio para rellenar formularios"
+  },
+  {
+   "id": "EmptyView:FormRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space type is 'Espacio de relleno de formularios' here while most strings say 'espacio para rellenar formularios'.",
+   "was": "Bienvenido/a al Espacio de relleno de formularios",
+   "s": "Bienvenido/a al Espacio para rellenar formularios"
+  },
+  {
+   "id": "Common:FillOutTheForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Fill out is 'Completar' here and 'rellenar' in the rest of the interface, where 'completado' is used for the finished state.",
+   "was": "Completar el formulario",
+   "s": "Rellenar el formulario"
+  },
+  {
+   "id": "Webhooks:FormFilledOut",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filled out is 'completado' here and 'rellenado' in the rest of the interface.",
+   "was": "Formulario completado",
+   "s": "Formulario rellenado"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup file is 'archivo de respaldo' here and 'archivo de copia de seguridad' elsewhere.",
+   "was": "El archivo de respaldo no se puede guardar en el espacio para rellenar formularios, ya que este tipo de espacio solo puede contener formularios en formato PDF.",
+   "s": "El archivo de copia de seguridad no se puede guardar en el espacio para rellenar formularios, ya que este tipo de espacio solo puede contener formularios en formato PDF."
+  },
+  {
+   "id": "Confirm:EnterAppCodeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup codes are 'códigos de reserva' here, but the profile page where the user gets them calls them 'códigos de copia de seguridad'.",
+   "was": "Introduzca el código de 6 dígitos generado desde su aplicación. Si no tiene acceso a su teléfono, utilice los códigos de reserva.",
+   "s": "Introduzca el código de 6 dígitos generado desde su aplicación. Si no tiene acceso a su teléfono, utilice los códigos de copia de seguridad."
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Movimiendo' is a misspelling of 'Moviendo', and the section is named 'Papelera de reciclaje'.",
+   "was": "Movimiendo a la papelera",
+   "s": "Moviendo a la papelera de reciclaje"
+  },
+  {
+   "id": "Files:SyncWithDatabaseError",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'base de' is lost, which leaves the ungrammatical 'con la datos'.",
+   "was": "Error al sincronizar con la datos",
+   "s": "Error al sincronizar con la base de datos"
+  },
+  {
+   "id": "DataReassignmentDialog:DeleteProfileIsFinished",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The only string where delete is 'Borrar' instead of 'Eliminar'.",
+   "was": "Borrar el perfil cuando finalice la reasignación",
+   "s": "Eliminar el perfil cuando finalice la reasignación"
+  },
+  {
+   "id": "Files:VersionHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is 'historial de versiones' elsewhere; the article and the capital letter are wrong here.",
+   "was": "Historial de las Versiones",
+   "s": "Historial de versiones"
+  },
+  {
+   "id": "JavascriptSdk:FilePreview",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "File is translated as 'documento' instead of 'archivo'.",
+   "was": "Vista previa del documento",
+   "s": "Vista previa del archivo"
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugins is 'Extensiones' only here; the interface calls them 'plugins'.",
+   "was": "Pestaña Extensiones",
+   "s": "Pestaña Plugins"
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The noun phrase for the text of the Cancel button is translated as a command to cancel the button text.",
+   "was": "Cancelar el texto de botones",
+   "s": "Texto del botón Cancelar"
+  },
+  {
+   "id": "Common:DatabaseHost",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Anfitrión' is a person who hosts guests, not a database server host.",
+   "was": "Anfitrión",
+   "s": "Host"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The English word 'Login' is left in the field label.",
+   "was": "Login de host",
+   "s": "Nombre de usuario del host"
+  },
+  {
+   "id": "Common:LogoutButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sign out is 'Salir' (also used for leaving a room), while the profile says 'Cerrar sesión'.",
+   "was": "Salir",
+   "s": "Cerrar sesión"
+  },
+  {
+   "id": "Profile:LogoutActiveConnection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Log out is 'Salir' here and 'Cerrar sesión' in the neighbouring strings.",
+   "was": "Salir de la conexión activa",
+   "s": "Cerrar sesión en la conexión activa"
+  },
+  {
+   "id": "Settings:LoginHistoryTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Login is 'conexiones' here and 'inicio de sesión' in the rest of the interface.",
+   "was": "Historial de conexiones",
+   "s": "Historial de inicios de sesión"
+  },
+  {
+   "id": "Login:RecoverTextBody",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Log in is 'conectarse' here and 'iniciar sesión' in the rest of the interface.",
+   "was": "Si no puede conectarse con su cuenta actual o quiere registrarse como nuevo usuario, póngase en contacto con el superadministrador.",
+   "s": "Si no puede iniciar sesión con su cuenta actual o quiere registrarse como nuevo usuario, póngase en contacto con el superadministrador."
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights is 'permisos de acceso' here and 'derechos de acceso' in the rest of the interface.",
+   "was": "Establecer permisos de acceso",
+   "s": "Establecer derechos de acceso"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights is 'permisos de acceso' here and 'derechos de acceso' in the rest of the interface.",
+   "was": "El enlace para este archivo ya existe con el permiso Editar. ¿Cambiar los permisos de acceso a Rellenar?",
+   "s": "El enlace para este archivo ya existe con el permiso Editar. ¿Cambiar los derechos de acceso a Rellenar?"
+  },
+  {
+   "id": "Settings:ApiKeysCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "API keys is 'claves API' here and 'claves de la API' on the page it leads to.",
+   "was": "Crear y gestionar todas las claves API para su {{organizationName}} {{productName}}.",
+   "s": "Cree y gestione todas las claves de la API para su {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "DocsConnect:ServiceToggleDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "API keys is 'claves de API' here and 'claves de la API' in the rest of the interface.",
+   "was": "Integre los editores de {{productName}} en su aplicación con instancias alojadas en la nube y sus propias claves de API.",
+   "s": "Integre los editores de {{productName}} en su aplicación con instancias alojadas en la nube y sus propias claves de la API."
+  },
+  {
+   "id": "DocsConnect:SubscriptionCanceledDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "API keys is 'claves de API' here and 'claves de la API' in the rest of the interface.",
+   "was": "Renueve su suscripción para restaurar el acceso a su instancia, sus claves de API y su configuración de integración.",
+   "s": "Renueve su suscripción para restaurar el acceso a su instancia, sus claves de la API y su configuración de integración."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateCredentialsStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "API key is 'clave de API' here and 'clave de la API' in the rest of the interface.",
+   "was": "Cree credenciales con la dirección de su espacio de trabajo y una clave de API para autorizar la conexión.",
+   "s": "Cree credenciales con la dirección de su espacio de trabajo y una clave de la API para autorizar la conexión."
+  },
+  {
+   "id": "Settings:AISettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is titled 'Ajustes de IA', but the messages that send users to it call it 'configuración de IA'.",
+   "was": "Ajustes de IA",
+   "s": "Configuración de IA"
+  },
+  {
+   "id": "Common:NoMCPServersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The path must name the AI settings section the way the rest of the interface does, 'Configuración de IA'.",
+   "was": "Vaya a Configuración >> Ajustes de IA >> {{mcpServers}} para conectar servidores para este agente de IA.",
+   "s": "Vaya a Configuración >> Configuración de IA >> {{mcpServers}} para conectar servidores para este agente de IA."
+  },
+  {
+   "id": "Metadata:AINoModelChoose",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI settings is 'ajustes de IA' here and 'configuración de IA' in the other messages.",
+   "was": "Elija un modelo para los metadatos en los ajustes de IA.",
+   "s": "Elija un modelo para los metadatos en la configuración de IA."
+  },
+  {
+   "id": "Settings:SMTPSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring section titles use 'Configuración' (Configuración de LDAP), this one 'Ajustes'.",
+   "was": "Ajustes de SMTP",
+   "s": "Configuración de SMTP"
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same English label is 'Chat con IA' in the navigation and in the settings.",
+   "was": "Chat de IA",
+   "s": "Chat con IA"
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is labelled 'Chat con IA', so the plural label must follow it.",
+   "was": "Chats de IA",
+   "s": "Chats con IA"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Names the button 'Chat IA', a third variant of 'Chat con IA', and has 'o obtener' instead of 'u obtener'.",
+   "was": "Cada archivo completado tiene un nombre que incluye un número, el nombre del remitente y la fecha de envío. Utilice el botón de Chat IA para hacer preguntas o obtener resúmenes sobre los envíos.",
+   "s": "Cada archivo completado tiene un nombre que incluye un número, el nombre del remitente y la fecha de envío. Utilice el botón Chat con IA para hacer preguntas u obtener resúmenes sobre los envíos."
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Search is 'búsqueda de IA' here and 'búsqueda con IA' everywhere else.",
+   "was": "La búsqueda de IA requiere agentes y herramientas de IA.",
+   "s": "La búsqueda con IA requiere agentes y herramientas de IA."
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'IA Árbitro' keeps the English word order; the application title elsewhere is 'Árbitro de IA'.",
+   "was": "IA Árbitro",
+   "s": "Árbitro de IA"
+  },
+  {
+   "id": "Common:Uploader",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Subidor' is not a usable Spanish word; the descriptions of this tool call it 'cargador'.",
+   "was": "Subidor",
+   "s": "Cargador"
+  },
+  {
+   "id": "Common:UploadPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'Subir' here while the upload commands use 'Cargar'.",
+   "was": "Subir formulario PDF",
+   "s": "Cargar formulario PDF"
+  },
+  {
+   "id": "Common:UploadPicture",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'Subir' here while the upload commands use 'Cargar'.",
+   "was": "Subir imagen",
+   "s": "Cargar imagen"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyUploadTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'Subir' here while the upload commands use 'Cargar'.",
+   "was": "Subir desde su dispositivo",
+   "s": "Cargar desde su dispositivo"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'Suba' here while the upload commands use 'Cargar'.",
+   "was": "Suba cualquier tipo de archivo desde su dispositivo personal",
+   "s": "Cargue cualquier tipo de archivo desde su dispositivo personal"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'Subir' here while the upload commands use 'Cargar'.",
+   "was": "Subir desde el dispositivo",
+   "s": "Cargar desde el dispositivo"
+  },
+  {
+   "id": "EmptyView:UploadFromPortalTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'Subir' here while the upload commands use 'Cargar'.",
+   "was": "Subir desde el almacenamiento",
+   "s": "Cargar desde el almacenamiento"
+  },
+  {
+   "id": "EmptyView:SectionsUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'Suba' here while the upload commands use 'Cargar'.",
+   "was": "Suba cualquier tipo de archivo desde {{sectionNameFirst}} o {{sectionNameSecond}}",
+   "s": "Cargue cualquier tipo de archivo desde {{sectionNameFirst}} o {{sectionNameSecond}}"
+  },
+  {
+   "id": "Common:ErrorUploadingFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the upload panel says 'Error en la carga'.",
+   "was": "Error al subir archivos: {{count}}",
+   "s": "Error al cargar archivos: {{count}}"
+  },
+  {
+   "id": "Webhooks:FileUploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subido' here while the upload commands use 'Cargar'.",
+   "was": "Archivo subido",
+   "s": "Archivo cargado"
+  },
+  {
+   "id": "Common:ArbiterAddExpert",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Add is 'Agregar' here and 'Añadir' in about two hundred other strings.",
+   "was": "+ Agregar experto",
+   "s": "+ Añadir experto"
+  },
+  {
+   "id": "Common:MarkedAsFavorite",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Added is 'Agregado' here and 'Añadido' in the rest of the interface.",
+   "was": "Agregado a los favoritos",
+   "s": "Añadido a favoritos"
+  },
+  {
+   "id": "Common:WhiteLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is 'Logo' here and 'logotipo' in most strings of the same page.",
+   "was": "Logo",
+   "s": "Logotipo"
+  },
+  {
+   "id": "Common:ChangeLogoButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is 'logo' here and 'logotipo' in most strings of the same page.",
+   "was": "Cambiar logo",
+   "s": "Cambiar logotipo"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is 'Logo' here and 'Logotipo' in the neighbouring labels, and the single header became plural.",
+   "was": "Logo para los encabezados de los editores",
+   "s": "Logotipo para el encabezado de los editores"
+  },
+  {
+   "id": "Common:LogoLightSmall",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is 'Logo' here and 'Logotipo' in the neighbouring labels.",
+   "was": "Logo para el encabezado del espacio de trabajo",
+   "s": "Logotipo para el encabezado del espacio de trabajo"
+  },
+  {
+   "id": "Common:Email",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'Email' here and 'correo electrónico' in most of the interface.",
+   "was": "Email",
+   "s": "Correo electrónico"
+  },
+  {
+   "id": "Login:RegistrationEmailWatermark",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'Email' here and 'correo electrónico' in most of the interface.",
+   "was": "Email",
+   "s": "Correo electrónico"
+  },
+  {
+   "id": "Common:IncorrectEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'email' here and 'correo electrónico' in most of the interface.",
+   "was": "Dirección de email incorrecta",
+   "s": "Dirección de correo electrónico incorrecta"
+  },
+  {
+   "id": "Common:RegistrationEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'email' here and 'correo electrónico' in most of the interface.",
+   "was": "Su email de registro",
+   "s": "Su correo electrónico de registro"
+  },
+  {
+   "id": "Common:SameEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'email' here and 'correo electrónico' in most of the interface.",
+   "was": "No se puede utilizar el mismo email",
+   "s": "No se puede utilizar el mismo correo electrónico"
+  },
+  {
+   "id": "PeopleTranslations:EmailChangeButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The command says 'Cambiar email' and opens a dialog titled 'Cambiar correo electrónico'.",
+   "was": "Cambiar email",
+   "s": "Cambiar correo electrónico"
+  },
+  {
+   "id": "People:MessageEmailActivationInstuctionsSentOnEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'email' here and 'correo electrónico' in most of the interface.",
+   "was": "Las instrucciones de activación se han enviado a la dirección de email <1>{{email}}</1>.",
+   "s": "Las instrucciones de activación se han enviado a la dirección de correo electrónico <1>{{email}}</1>."
+  },
+  {
+   "id": "SMTPSettings:SenderEmailAddress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'email' here and 'correo electrónico' in most of the interface.",
+   "was": "Dirección de email de remitente",
+   "s": "Dirección de correo electrónico del remitente"
+  },
+  {
+   "id": "Settings:AccessRightsChangeOwnerConfirmText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'e-mail' here and 'correo electrónico' in most of the interface.",
+   "was": "Los cambios se aplicarán después de la confirmación por e-mail.",
+   "s": "Los cambios se aplicarán después de la confirmación por correo electrónico."
+  },
+  {
+   "id": "Settings:AccountsWithoutEmails",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'emails' and 'correos electrónicos' for the same thing in one text.",
+   "was": "Hemos encontrado <1>{{users}} usuarios</1> sin emails. Puede rellenar sus correos electrónicos o continuar sin esta acción.",
+   "s": "Hemos encontrado <1>{{users}} usuarios</1> sin correo electrónico. Puede rellenar sus correos electrónicos o continuar sin esta acción."
+  },
+  {
+   "id": "Confirm:EmailAndPasswordCopiedToClipboard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'Email' here and 'correo electrónico' in most of the interface.",
+   "was": "Email y contraseña se han copiado al portapapeles",
+   "s": "El correo electrónico y la contraseña se han copiado al portapapeles"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'E-mail' here and 'correo electrónico' in most of the interface.",
+   "was": "E-mail inválido o enlace expirado",
+   "s": "Correo electrónico no válido o enlace caducado"
+  },
+  {
+   "id": "Login:MessageEmailConfirmed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'email' here and 'correo electrónico' in most of the interface.",
+   "was": "Su email se ha activado correctamente.",
+   "s": "Su correo electrónico se ha activado correctamente."
+  },
+  {
+   "id": "Login:MessageSendPasswordRecoveryInstructionsOnEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'email' here and 'correo electrónico' in most of the interface.",
+   "was": "Por favor, introduzca el email que ha utilizado para registrarse. Se le enviarán las instrucciones para recuperar la contraseña.",
+   "s": "Por favor, introduzca el correo electrónico que ha utilizado para registrarse. Se le enviarán las instrucciones para recuperar la contraseña."
+  },
+  {
+   "id": "Login:RecoverContactEmailPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'E-mail' here and 'correo electrónico' in most of the interface.",
+   "was": "E-mail de contacto",
+   "s": "Correo electrónico de contacto"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'email' here and 'correo electrónico' in most of the interface.",
+   "was": "Para registrarse, introduzca su email y haga clic en Enviar solicitud. Se le enviará un enlace de activación.",
+   "s": "Para registrarse, introduzca su correo electrónico y haga clic en Enviar solicitud. Se le enviará un enlace de activación."
+  },
+  {
+   "id": "Login:RegisterTextBodyBeforeDomainsList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'email' here and 'correo electrónico' in most of the interface.",
+   "was": "El registro está disponible para los usuarios con una cuenta de email en",
+   "s": "El registro está disponible para los usuarios con una cuenta de correo electrónico en"
+  }
+ ]
+}

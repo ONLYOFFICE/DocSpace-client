@@ -1,0 +1,1312 @@
+{
+ "lang": "ro",
+ "unit": "u04",
+ "at": "2026-12-24T13:58:12.627Z",
+ "hashes": "7f1f1cd32e08cd503cf6c62f0c28fec89410777517056710fd3dd9d81aa36325fbb30e1d500cc036a27509a036e5316bd644384f699e23b84dcf73b8c875c8a16c75f8ce42ae626d0b85ce8b23761b88bd5934af01d6da7426297e6564500a4410f88772de4957d95d51527ab4109221d9bcd581a94899699da799899db414bfe852f8d515bc8c0bcd7fba77dde38cc920bbeed6595bb9f3332f80c8f642933e57e35cd18410998571ec98cda32fc1daa0b9d2eea76ba614d0fb59297cdcff315da1a93a0050d2f85e73169b1f99a100f837f46b696e56e53ebacacdcb8150dc2dc9290ff175d91a21e48792ce4032da2edcdd01279ab8ec1a820a0a2e824dc48b7da7d5039d9fe575494376fac14aa5b2ae8f71f851bca6e8887c0220ff03215afa489d43fd3ad8bd596fef447c3a8d67791c8e22ab97353ef92935fe850767b3261339afe34838c9d54cb8f939cb847c00e4825bf3e065b2a6031af40767d2c703c63ea05ae6373fbb183ea51390ad9f7bd7b39909f305fb6950f5256ec631f51867e0caa916f197ad516145b37aadd836e30b19d15b4ac2c6b8dfcf7841508588ce423888d78f0ca71114cfe1c81f04e95d594589b37330ec6d079d8f35ed88d5971d352fb9ace04789f5ba6b8c91e65b0dc08c3c6755da8fed1c1daefc387b79373ba45a5725789474bc619f5cfb41f91707e8d76bccb65656e2b97772e5a0de4cc590b2e8a006b14cc8d4a6aa56bb26c692c2f4a6adbc0a99ad7ffd8a80a38d198024b5be8e1483064a6423528ddcc77502575a4cb6c80ea78d934b57080b28d6aafd1c3881c66fd6bc845c2e3e0023bf236b505c22c2d4ca0175a04130376d4ef01bba5b702d2f3409cd256ef0f9f6664b94be177ea7fab8959f1c807d23ed809fa79e13df0ad9e4aea910bc5675df8e8237079e2f12f093168e16a233d658bf3b3487b1807a089d58ff61322996a291268ab9dc6cc4286be58e8859f35c50ebe9988fa58a89a18e67fec3312e9cf7fc7ce996554e0f1fe4106767fa27b35f5c8ea0d1f405339b3732275011b2948b572f927203f7d82d20995584a726e7d5ed61faf4d8a6771b2ebd39f851c4725f4b1ef724533c1735b2042db33d6834674663d126a89699f6e71a082b9acec4589522860a5792b5933ed6a5b6920ff285206e94dedbb410ac7991f1b694f7adffa9a3bc6383c52b1858beba6e5572f1f0fc967d72489964304425c52299efd9e3c9bbb8fd6bafdfb6b2e48e94628dde5e6eae98ba3ded084bc3469de9df2ff754bd7bd6babb90467c80b83059b9c9ee9c909a5fe8c79cf5a38557e1d5cb1c37bcdfa772d4b3505892c023d7ce2dad8ea9161321a151632285587246d345f1f2a8d8d6ec966ded9534f593ec696c1d09358f4de82aa3b4b0fa3dfe25317f9976899dd4a295328be7faa8b064de91428cd220a049d488411548d41dc8d745d018ab205baa687c1b5420af219485c3f054f3d06ac45ed9decc02920c8425d7a0baee669d8493e07a538d159c7e5e0777edf51cb00fe555feca87fe4016aabff6202d9a8d1006ec88f8f548bfe1a31d96540547f1df5d24e1ef3f034cca43b32d7dd5d43b763ad1fbde0a8aecb12d8f163ad675ad3bc3d42114f0071b0c9eaa5d09ea849b721cbabe25c6ad1bf1bffc4a1feff1b260d413291fe0e54060437a30e044ecbb54c927f632f880e8d5827bc95f4cf55c2879ea4388b836f889e33f5e25ed9e2c2b67be03cc8baa4d247c99868d62260064423738ff1c56cd7db54f4edba0d37a824b165a728d6aba2eeddf6a264993b1a21697f38ab9c6c257ea38c391d856102c80375a0ea856c5af5b98b16b1f62605da3d03933d7721393da9f532c3ddc3a3ba1d2dd68bb07254225022335e63afb4a4240d0a8847ba7ceb9be72261dd88864cf6287384a15c80cfde0df040c901a84ca03e19f5d44742d667a49e743431e4847048e34fd8b07a0767bc761c7150dd7c6471da97c6ea68eea6bfb465ac5bab5b3c5a73b165f99c979c05b8dcde535d9448251bbbd1d9def403dcb8b6e5d1261c5a2702fea71cc4a0e237ddd5410865a7d9249e49e303e3ece019260a22c058f381c4f90155c2b00aa11a069e9881a718e55b0d999eed6bddd3be6c7248b8c7db9897433fd43b946732098f40885223da7f331d27bb41ea68af9c44e7c2f46c5238dc99d100ed57b951053136f7b43ccd4cb74348e4cf561d0679653fdf15705c7626300085729e0b3d065c682552c41c8fea52f3c93d99e0918d13c8263f4b90e878b86a7a726fac801efa1f76fc632291fef6d6a3ae955f2a6be11ea29eb29b6bfd5578c18bb139979daf2c22ab31075d1d3817c9a7c0b8ad500422b6bbe4c0fe5bc2304fd9e1ca627933d6b9930d6d6e60f8ff1a2358d05b873d909ea6e3ea4075829874cc5b7dd4868c1a0420ccf6fbc53e976b8519b31bb4cce09efc4c582c7e682f6bee80792bb4ce37444d760cd6007839186ecf2147b48458bdea766a3f39bf65b6e6a30dad4e8cea1560f0a210d1f3e9b364751b32838721f62eeeebd4e75c93710771f340a40556f8bf20465356a95bd752bf2f91dff9e32b1051cc5ac5b650d95f8f990fc8ca7aba9b463fd92213101af324daa08455abe8a6caa9ce9e82d79",
+ "findings": [
+  {
+   "id": "Common:SelectDOCXFormat",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The countable noun after 'Selectați' needs an article.",
+   "was": "Selectați fișier .DOCX",
+   "s": "Selectați un fișier .DOCX"
+  },
+  {
+   "id": "Common:SelectFileType",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun needs the definite article: 'tipul de fișier'.",
+   "was": "Selectați tip de fișier:",
+   "s": "Selectați tipul de fișier:"
+  },
+  {
+   "id": "Common:SelectRoom",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Wrong form 'sala' after a verbal noun; it must be 'sală', as in the other 'Selectare ...' labels.",
+   "was": "Selectare sala",
+   "s": "Selectare sală"
+  },
+  {
+   "id": "Common:SelectorEmptyScreenHeader",
+   "type": "style",
+   "sev": "minor",
+   "d": "The word order 'deocamdată aici' at the end is a calque of the English and does not read as Romanian.",
+   "was": "Niciun fișier sau folder deocamdată aici",
+   "s": "Deocamdată nu există fișiere sau foldere aici"
+  },
+  {
+   "id": "Common:SelectorEmptyScreenHeaderKnowledge",
+   "type": "style",
+   "sev": "minor",
+   "d": "The word order 'deocamdată aici' at the end is a calque of the English and does not read as Romanian.",
+   "was": "Niciun fișier deocamdată aici",
+   "s": "Deocamdată nu există fișiere aici"
+  },
+  {
+   "id": "Common:SelectorInfoBarOfVDRDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'via a Virtual Data Room' became 'in the Virtual Data Room', 'Atribuiți rol' lacks the plural, and 'dvs' lacks its period.",
+   "was": "Partajați formularul dvs în Sala virtuală de date. Atribuiți rol de destinatar participanților la sală pentru ca aceștia să poată completa formularul în conformitate cu rolul lor. Selectați o sală existentă sau creați o sală nouă.",
+   "s": "Partajați formularul dvs. printr-o Sală virtuală de date. Atribuiți roluri de destinatar participanților la sală pentru ca aceștia să poată completa formularul în conformitate cu rolul lor. Selectați o sală existentă sau creați una nouă."
+  },
+  {
+   "id": "Common:SendInvitation",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Trimitere invitaţie",
+   "s": "Trimitere invitație"
+  },
+  {
+   "id": "Common:ShareDocumentDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "A full sentence is rendered with bare verbal nouns without articles, which reads as broken Romanian.",
+   "was": "Oferire acces la acest document și definire niveluri de permisiuni.",
+   "s": "Oferiți acces la document și definiți nivelurile de permisiuni."
+  },
+  {
+   "id": "Common:ShareFolderDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "A full sentence is rendered with bare verbal nouns without articles, which reads as broken Romanian.",
+   "was": "Oferire acces la acest folder și definire niveluri de permisiuni.",
+   "s": "Oferiți acces la folder și definiți nivelurile de permisiuni."
+  },
+  {
+   "id": "Common:SharePermissionsEntityAccessScope",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The rights are inserted as nouns ('editare', 'vizualizare'), so 'va putea să editare conținutul' is ungrammatical; a neutral structure is needed.",
+   "was": "<1>{{accessType}}</1> va putea să <3>{{accessRights}}</3> {{shareContents}} din {{shareParent}}.",
+   "s": "<1>{{accessType}}</1>: <3>{{accessRights}}</3> – {{shareContents}} din {{shareParent}}."
+  },
+  {
+   "id": "Common:ShareTheFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The value is inserted after 'din', where the articled 'folderul' gives the ungrammatical 'din folderul'.",
+   "was": "folderul",
+   "s": "acest folder"
+  },
+  {
+   "id": "Common:ShareTheRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The value is inserted after 'din', where the articled 'sala' gives the ungrammatical 'din sala'.",
+   "was": "sala",
+   "s": "această sală"
+  },
+  {
+   "id": "Common:Show",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ş' is used instead of the correct comma-below 'ș'.",
+   "was": "Afişare",
+   "s": "Afișare"
+  },
+  {
+   "id": "Common:ShowArticleMenu",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Missing diacritic: 'Afisează' must be 'Afișează'.",
+   "was": "Afisează meniul",
+   "s": "Afișează meniul"
+  },
+  {
+   "id": "Common:ShowFeedbackAndSupport",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters 'ş', 'ţ' are used instead of the correct 'ș', 'ț'.",
+   "was": "Afişează linkul de feedback şi asistenţă",
+   "s": "Afișează linkul de feedback și asistență"
+  },
+  {
+   "id": "Common:ShowHelpCenter",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ş' is used instead of the correct comma-below 'ș'.",
+   "was": "Afişează linkul către Centrul de ajutor",
+   "s": "Afișează linkul către Centrul de ajutor"
+  },
+  {
+   "id": "Common:ShowMore",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The button reveals more items, so the singular 'Mai mult' (a greater amount) is the wrong form.",
+   "was": "Mai mult",
+   "s": "Afișează mai multe"
+  },
+  {
+   "id": "Common:SignUpWithApple",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Most sibling sign-up buttons shown side by side say 'Înregistrare prin', this one says 'cu'.",
+   "was": "Înregistrare cu Apple",
+   "s": "Înregistrare prin Apple"
+  },
+  {
+   "id": "Common:SignUpWithMicrosoft",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Most sibling sign-up buttons shown side by side say 'Înregistrare prin', this one says 'cu'.",
+   "was": "Înregistrare cu Microsoft",
+   "s": "Înregistrare prin Microsoft"
+  },
+  {
+   "id": "Common:SignUpWithNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal imperative 'Înregistrează-te cu', while all sibling buttons use 'Înregistrare prin'.",
+   "was": "Înregistrează-te cu Nextcloud",
+   "s": "Înregistrare prin Nextcloud"
+  },
+  {
+   "id": "Common:SingleUploadWarning",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'At a time' is lost, so the text says that only one file can ever be uploaded.",
+   "was": "Se poate încărca un singur fișier sau un singur folder. Vă rugăm să selectați un singur element.",
+   "s": "Se poate încărca un singur fișier sau folder la un moment dat. Vă rugăm să selectați un singur element."
+  },
+  {
+   "id": "Common:SizeImageLarge",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Dimensiunea imaginii este prea mare, selectaţi o altă imagine.",
+   "s": "Dimensiunea imaginii este prea mare, selectați o altă imagine."
+  },
+  {
+   "id": "Common:SkillSetOwnerSelectorInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'superadministrator', and the role is called 'administrator de sală'.",
+   "was": "Doar un administrator al sălii sau superadministrator poate deveni proprietarul setului de abilități",
+   "s": "Doar un administrator de sală sau un superadministrator poate deveni proprietarul setului de abilități"
+  },
+  {
+   "id": "Common:SkipFolderDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Nici-un' is a misspelling of 'Niciun'.",
+   "was": "Nici-un folder nu va fi copiat",
+   "s": "Niciun folder nu va fi copiat"
+  },
+  {
+   "id": "Common:Start",
+   "type": "style",
+   "sev": "minor",
+   "d": "The button is written in all capitals, unlike the English and every other button.",
+   "was": "START",
+   "s": "Start"
+  },
+  {
+   "id": "Common:StartedFillingItOut",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'s-a început' is ungrammatical here; the verb is not reflexive.",
+   "was": "Completarea s-a început.",
+   "s": "Completarea a început."
+  },
+  {
+   "id": "Common:StopFillingBody",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The status is shown in the interface as 'Oprit', not 'Încetat'; also the cedilla 'ţ' and the calque 'imposibil de reluat completarea'.",
+   "was": "Sigur doriţi să încetați completarea? Va fi imposibil de reluat completarea acestui formular după anulare. Completarea formularului se va opri la stadiul în care se află în acest moment. Fișierul va fi marcat cu „Încetat”.",
+   "s": "Sigur doriți să încetați completarea? După anulare, completarea acestui formular nu va mai putea fi reluată. Completarea formularului se va opri la stadiul în care se află în acest moment. Fișierul va fi marcat ca „Oprit”."
+  },
+  {
+   "id": "Common:StorageQuotaDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject needs the definite article: 'Cota', not 'Cotă'.",
+   "was": "Cotă de stocare a fost dezactivată.",
+   "s": "Cota de stocare a fost dezactivată."
+  },
+  {
+   "id": "Common:StorageRestrictions",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'editarea a fișierelor' is ungrammatical, the verb does not agree with the plural subject, and cedilla letters are used.",
+   "was": "Dacă nu întreprindeţi nicio acţiune, încărcarea, crearea și editarea a fișierelor și folderelor va fi limitată până când va fi eliberat spațiu de stocare.",
+   "s": "Dacă nu întreprindeți nicio acțiune, încărcarea, crearea și editarea fișierelor și folderelor vor fi restricționate până când eliberați spațiu de stocare."
+  },
+  {
+   "id": "Common:StorageTariffDeactivated",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Abonamentul cu spațiul de stocare' is not idiomatic and 'your' is lost.",
+   "was": "Abonamentul cu spațiul de stocare suplimentar este dezactivat din cauza neplății.",
+   "s": "Abonamentul dvs. pentru spațiu de stocare suplimentar a fost dezactivat din cauza neplății"
+  },
+  {
+   "id": "Common:StorageUsed",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "<1>Spaţiul de stocare utilizat:</1> {{amount}}",
+   "s": "<1>Spațiul de stocare utilizat:</1> {{amount}}"
+  },
+  {
+   "id": "Common:SubscriptionAutoRenewed",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters are used instead of the correct 'ș', 'ț'.",
+   "was": "Abonamentul va fi reînnoit automat pe {{finalDate}} cu preţuri şi specificaţii actualizate.",
+   "s": "Abonamentul va fi reînnoit automat pe {{finalDate}} cu prețuri și specificații actualizate."
+  },
+  {
+   "id": "Common:SubscriptionExpired",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period, and 'updates' must be plural.",
+   "was": "Abonamentul dvs pentru asistență și actualizare a expirat",
+   "s": "Abonamentul dvs. pentru asistență și actualizări a expirat"
+  },
+  {
+   "id": "Common:SubscriptionIsExpiring",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period.",
+   "was": "Abonamentul dvs expiră pe {{date}}",
+   "s": "Abonamentul dvs. expiră pe {{date}}"
+  },
+  {
+   "id": "Common:SuccessEmptyAction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the section name must follow the noun 'secțiunii'.",
+   "was": "Conținutul {{sectionName}} secțiunii a fost șters",
+   "s": "Conținutul secțiunii {{sectionName}} a fost șters"
+  },
+  {
+   "id": "Common:SuccessfullySentMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Mesajul a fost trimis cu succes. Veţi fi contactat de Departamentul Vânzări.",
+   "s": "Mesajul a fost trimis cu succes. Veți fi contactat de Departamentul Vânzări."
+  },
+  {
+   "id": "Common:TableSettingsTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The noun needs the definite article: 'coloanele afișate'.",
+   "was": "Gestionează coloane afișate",
+   "s": "Gestionează coloanele afișate"
+  },
+  {
+   "id": "Common:TemporaryStorageDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Secția' means a department, a UI section is 'secțiunea'; '24 ore' lacks 'de', the clauses are comma-spliced, and the section name does not match its label.",
+   "was": "Copia de rezervă este stocată în secția 'Copiere de rezervă', o puteți descărca în termen de 24 ore de la creare.",
+   "s": "Copia de rezervă este stocată în secțiunea „Copie de rezervă” și o puteți descărca în termen de 24 de ore de la creare."
+  },
+  {
+   "id": "Common:ThirdPartyDisconnectPrompt",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters are used instead of 'ț', and 'dvs.' lacks its period.",
+   "was": "Sigur doriţi să eliminaţi {{service}}? Acest lucru nu va afecta în niciun fel contul dvs {{account}}.",
+   "s": "Sigur doriți să eliminați {{service}}? Acest lucru nu va afecta în niciun fel contul dvs. {{account}}."
+  },
+  {
+   "id": "Common:ThirdPartyStorageDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Puteți crea ... sau selectați' is not parallel, and cedilla letters are used.",
+   "was": "Utilizaţi servicii terțe de stocare a datelor pentru această sală. Puteți crea un folder nou sau selectați unul existent din spaţiul de stocare conectat.",
+   "s": "Utilizați servicii terțe de stocare a datelor pentru această sală. Puteți crea un folder nou sau selecta unul existent din spațiul de stocare conectat."
+  },
+  {
+   "id": "Common:TopUpBeforeNextPayment",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Alimentați {{amount}}' makes the sum the object being topped up; the wallet is topped up with the sum.",
+   "was": "Alimentați {{amount}} înainte de {{date}} pentru a acoperi următoarea plată.",
+   "s": "Alimentați portofelul cu {{amount}} înainte de {{date}} pentru a acoperi următoarea plată."
+  },
+  {
+   "id": "Common:TopUpTakeSomeTimeToComplete",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Might take' is translated as a certainty ('va dura').",
+   "was": "Alimentarea contului va dura ceva timp",
+   "s": "Alimentarea poate dura ceva timp"
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Reactivate' is rendered as 'a reîncepe', 'dvs' is repeated without its period, and a comma is missing.",
+   "was": "Pentru a reîncepe abonamentul dvs, alimentați Portofelul dvs din secțiunea Servicii. După finalizarea plății spațiul de stocare suplimentar va deveni disponibil din nou.",
+   "s": "Pentru a vă reactiva abonamentul, alimentați portofelul din secțiunea Servicii. După finalizarea plății, spațiul de stocare suplimentar va deveni disponibil din nou."
+  },
+  {
+   "id": "Common:ToppedUpWallet",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period.",
+   "was": "Portofelul dvs a fost alimentat cu succes.",
+   "s": "Portofelul dvs. a fost alimentat cu succes."
+  },
+  {
+   "id": "Common:TourCollectData",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperatives, while all other steps of the same tour address the user formally.",
+   "was": "Configurează colectarea automată a datelor din formularele completate. Exportează rezultatele în XLSX sau conectează o bază de date MySQL.",
+   "s": "Configurați colectarea automată a datelor din formularele completate. Exportați rezultatele în XLSX sau conectați o bază de date MySQL."
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The English word 'draft' is left in; the form tours call these copies 'ciorne'.",
+   "was": "Fiecare folder corespunde unui formular specific și conține fișiere draft de la persoane care au început să completeze, dar nu au trimis încă.",
+   "s": "Fiecare folder corespunde unui formular specific și conține ciornele persoanelor care au început să completeze, dar nu au trimis încă formularul."
+  },
+  {
+   "id": "Common:TourLibrary",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'pre-gata' is not a Romanian word.",
+   "was": "Explorați șabloanele de formulare pre-gata. Alegeți un șablon pentru a crea rapid un formular nou, fără a începe de la zero.",
+   "s": "Explorați șabloanele de formulare gata de utilizare. Alegeți un șablon pentru a crea rapid un formular nou, fără a începe de la zero."
+  },
+  {
+   "id": "Common:TourMyForms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order in 'formularele PDF dumneavoastră', and 'your' is lost in the first sentence.",
+   "was": "Acesta este spațiul de lucru principal. Toate formularele PDF dumneavoastră sunt stocate aici. Încărcați formulare noi sau creați-le de la zero.",
+   "s": "Acesta este spațiul dvs. de lucru principal. Toate formularele dvs. PDF sunt stocate aici. Încărcați formulare noi sau creați-le de la zero."
+  },
+  {
+   "id": "Common:TourPlusButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'a crea noi' lacks the pronoun and is ungrammatical.",
+   "was": "Folosiți acest buton pentru a încărca formulare PDF existente sau pentru a crea noi de la zero.",
+   "s": "Folosiți acest buton pentru a încărca formulare PDF existente sau pentru a crea altele noi de la zero."
+  },
+  {
+   "id": "Common:TrashMoveConfirmation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'notificare'.",
+   "was": "Afișează notificare la mutarea elementelor în {{sectionName}}",
+   "s": "Afișează o notificare la mutarea elementelor în {{sectionName}}"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The label shows the days remaining, but the text is a broken phrase that does not say so.",
+   "was": "Versiunea de încercare {{count}} zile",
+   "s": "Versiune de încercare, zile rămase: {{count}}"
+  },
+  {
+   "id": "Common:TryAgain",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Încercaţi din nou",
+   "s": "Încercați din nou"
+  },
+  {
+   "id": "Common:UnexpectedError",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters are used instead of the correct 'ș', 'ț'.",
+   "was": "A intervenit o eroare neaşteptată. Încercaţi din nou mai târziu sau contactaţi serviciul de asistenţă.",
+   "s": "A intervenit o eroare neașteptată. Încercați din nou mai târziu sau contactați serviciul de asistență."
+  },
+  {
+   "id": "Common:UnlockAIDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Alimentat de' is a calque of 'powered by' and has no noun to agree with.",
+   "was": "Activați agenții și instrumentele IA pentru a discuta cu IA, a rula agenți și a conecta instrumente externe — în toate editorele și aplicațiile. Alimentat de OpenRouter.",
+   "s": "Activați agenții și instrumentele IA pentru a discuta cu IA, a rula agenți și a conecta instrumente externe — în toate editoarele și aplicațiile. Funcționează cu OpenRouter."
+  },
+  {
+   "id": "Common:UnsavedChangesDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used, and 'a părăsi' needs an object.",
+   "was": "Unele modificări nu au fost salvate. Dacă părăsiți acum, modificările dvs. se vor pierde. Sigur doriţi să părăsiți?",
+   "s": "Unele modificări nu au fost salvate. Dacă părăsiți pagina acum, modificările dvs. se vor pierde. Sigur doriți să părăsiți pagina?"
+  },
+  {
+   "id": "Common:UpgradeAndAddAddons",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'Trecți' for 'Treceți'; a plan is also called 'plan', not 'abonament'.",
+   "was": "Trecți la abonamentul {{planName}} și adăugați suplimente.",
+   "s": "Treceți la planul {{planName}} și adăugați suplimente."
+  },
+  {
+   "id": "Common:UpgradeApiIntegrationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Editorii' means people who edit; the software editors are 'editoarele', as elsewhere.",
+   "was": "Integrați editorii direct în propriul produs sau flux de lucru.",
+   "s": "Integrați editoarele direct în propriul produs sau flux de lucru."
+  },
+  {
+   "id": "Common:UpgradeDeveloperDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Editorii' means people who edit; the software editors are 'editoarele', as elsewhere.",
+   "was": "Pentru companiile care doresc să personalizeze și să integreze editorii în propriul produs",
+   "s": "Pentru companiile care doresc să personalizeze și să integreze editoarele în propriul produs"
+  },
+  {
+   "id": "Common:UpgradeEditorsUnavailableNote",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Editorii' means people who edit; the software editors are 'editoarele', as elsewhere.",
+   "was": "Rețineți că editorii nu vor fi disponibili în timpul upgrade-ului.",
+   "s": "Rețineți că editoarele nu vor fi disponibile în timpul upgrade-ului."
+  },
+  {
+   "id": "Common:UpgradeEnterpriseDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Editori' means people who edit; the software editors are 'editoare', as elsewhere.",
+   "was": "Pentru companiile care doresc să integreze editori în platforma pe care o utilizează",
+   "s": "Pentru companiile care doresc să integreze editoare în platforma pe care o utilizează"
+  },
+  {
+   "id": "Common:UpgradeToProBannerHeader",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Missing diacritic: 'intreprinderilor' must be 'întreprinderilor'.",
+   "was": "Obțineți 30 de zile de acces gratuit la o suită de birou destinată intreprinderilor",
+   "s": "Obțineți 30 de zile de acces gratuit la o suită de birou destinată întreprinderilor"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationAboutShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Official website' is 'site-ul oficial' in the sibling string; 'pagina' is a single page.",
+   "was": "Aflați mai multe despre Ediția {{license}} pe <1>pagina oficială</1>",
+   "s": "Aflați mai multe despre Ediția {{license}} pe <1>site-ul oficial</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationSupport",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite article is wrong and the preposition before the address is missing; the sibling string has 'asistență tehnică la'.",
+   "was": "Solicitați asistența tehnică <1>{{helpUrl}}</1>",
+   "s": "Solicitați asistență tehnică la <1>{{helpUrl}}</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemLicenseHeader",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Licența pe durata vieții' is a literal calque with a wrong article, and the period used by the sibling headers is missing.",
+   "was": "Licența pe durata vieții",
+   "s": "Licență pe viață."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemMobileHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, while the sibling header 'Scalabilitate și clustering.' has it.",
+   "was": "Editare pe mobil",
+   "s": "Editare pe mobil."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemSupportDescr",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite article in 'asistența profesională' is wrong here.",
+   "was": "Obțineți rapid asistența profesională pentru orice problemă cu care vă confruntați.",
+   "s": "Obțineți rapid asistență profesională pentru orice problemă cu care vă confruntați."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemSupportHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The header wrongly takes the definite article, unlike its siblings, and lacks the final period.",
+   "was": "Asistența tehnică",
+   "s": "Asistență tehnică."
+  },
+  {
+   "id": "Common:UpgradeWhiteLabelingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Editorii' means people who edit; the software editors are 'editoarele', as elsewhere.",
+   "was": "Personalizați editorii cu propria marcă pentru a se potrivi cu produsul dvs.",
+   "s": "Personalizați editoarele cu propria marcă pentru a se potrivi cu produsul dvs."
+  },
+  {
+   "id": "Common:UploadLicenseFile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters are used instead of the correct 'ș', 'ț'.",
+   "was": "Încărcare fişier licenţă",
+   "s": "Încărcare fișier licență"
+  },
+  {
+   "id": "Common:UseCustomFilter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'folosire un filtru' is ungrammatical; the verbal noun needs a genitive.",
+   "was": "folosire un filtru particularizat",
+   "s": "utilizarea unui filtru particularizat"
+  },
+  {
+   "id": "Common:UserAgreement",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Agreez' means 'I like/accept of a person', not 'I confirm'.",
+   "was": "Agreez și doresc să continui",
+   "s": "Confirm și doresc să continui"
+  },
+  {
+   "id": "Common:UserEmptyDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ş' is used instead of the correct comma-below 'ș'.",
+   "was": "Fişierele şi folderele încărcate de administratori vor apărea aici.",
+   "s": "Fișierele și folderele încărcate de administratori vor apărea aici."
+  },
+  {
+   "id": "Common:UserFileUpdated",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ş' is used instead of the correct comma-below 'ș'.",
+   "was": "Fişier actualizat.",
+   "s": "Fișier actualizat."
+  },
+  {
+   "id": "Common:UsersAlreadyAdded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Gender disagreement: 'Anumite ... adăugate' is feminine, 'utilizatori' is masculine.",
+   "was": "Anumite utilizatori sunt deja adăugate.",
+   "s": "Unii utilizatori au fost deja adăugați"
+  },
+  {
+   "id": "Common:ViewTiles",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Cadre' means frames; the tiled view is 'Dale' in Romanian software.",
+   "was": "Cadre",
+   "s": "Dale"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackErrorHint",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Topping up is 'alimentare', not 'reîncărcare', and 'să reîncercați reîncărcarea' is clumsy.",
+   "was": "Cardul dvs. a fost salvat cu succes. Vă rugăm să reîncercați reîncărcarea portofelului.",
+   "s": "Cardul dvs. a fost salvat cu succes. Vă rugăm să încercați din nou să alimentați portofelul."
+  },
+  {
+   "id": "Common:WalletToppedUp",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Contul de Portofel' is a term nobody uses; every other message says 'Portofelul a fost alimentat'.",
+   "was": "Contul de Portofel a fost alimentat cu succes",
+   "s": "Portofelul a fost alimentat cu succes"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The second sentence is left in English.",
+   "was": "Doriți să părăsiți acest agent? You will be able to join it again via new invitation by an agent admin.",
+   "s": "Doriți să părăsiți acest agent? Veți putea să vă alăturați din nou prin intermediul unei noi invitații de la un manager de agent."
+  },
+  {
+   "id": "Common:WantToCancelStoragePlan",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used, and 'abonamentul cu spațiul de stocare' is not idiomatic.",
+   "was": "Sigur doriţi să anulați abonamentul cu spațiul de stocare suplimentar?",
+   "s": "Sigur doriți să anulați abonamentul pentru spațiu de stocare suplimentar?"
+  },
+  {
+   "id": "Common:WantToContinue",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Sigur doriţi să continuați?",
+   "s": "Sigur doriți să continuați?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'conținutul vor fi' breaks agreement and 'tuturor pe link-ul' is ungrammatical.",
+   "was": "Toate link-urile externe din această sală vor deveni active și tot conținutul vor fi disponibil tuturor pe link-ul. Doriți să restaurați această sală?",
+   "s": "Toate linkurile partajate din această sală vor deveni active, iar conținutul ei va fi disponibil oricui are linkul. Doriți să restaurați sala?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'link-urile către sălile' needs the unarticled noun, and the links are in the rooms, not to them.",
+   "was": "Toate link-urile partajate către sălile restaurate vor deveni active, iar conținutul lor va fi disponibil pentru toți utilizatorii care au link-urile către sălile. Doriți să restaurați sălile?",
+   "s": "Toate linkurile partajate din sălile restaurate vor deveni active, iar conținutul acestora va fi disponibil tuturor celor care au linkurile către săli. Doriți să restaurați sălile?"
+  },
+  {
+   "id": "Common:Website",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Pagină web' is a single web page; the field is for a website.",
+   "was": "Pagină web",
+   "s": "Site web"
+  },
+  {
+   "id": "Common:WelcomeFeature1Title",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The phrase says 'creation smart form' without agreement or preposition, in English title case.",
+   "was": "Creare Formular Inteligent",
+   "s": "Creare inteligentă de formulare"
+  },
+  {
+   "id": "Common:WelcomeFeature3",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The three sibling feature cards use the formal imperative, this one a noun phrase.",
+   "was": "Analiza și procesarea automată a răspunsurilor",
+   "s": "Analizați și procesați automat răspunsurile"
+  },
+  {
+   "id": "Common:WelcomeStartTour",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative next to the formal button 'Începeți să folosiți' in the same dialog.",
+   "was": "Fă un tur",
+   "s": "Faceți un tur"
+  },
+  {
+   "id": "Common:WelcomeToAIForms",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The space between 'la' and 'Formulare' is missing.",
+   "was": "Bun venit laFormulare IA",
+   "s": "Bun venit la Formulare IA"
+  },
+  {
+   "id": "Common:WhiteLabelLogoSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The light theme is called 'Tema luminoasă' in the theme settings, not 'deschisă'.",
+   "was": "Încărcați logo-ul cu fundal transparent (PNG, SVG sau JPG) pentru temele deschisă și întunecată sau introduceți textul dvs. mai jos și îl vom genera automat pentru dvs.",
+   "s": "Încărcați logo-ul cu fundal transparent (PNG, SVG sau JPG) pentru temele luminoasă și întunecată sau introduceți textul dvs. mai jos și îl vom genera automat pentru dvs."
+  },
+  {
+   "id": "Common:WouldYouLikeToEnableAutoTopUps",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period, and 'alimentări' needs the definite article.",
+   "was": "Doriți să activați alimentări automate astfel încât soldul dvs să nu se epuizeze niciodată?",
+   "s": "Doriți să activați alimentările automate, astfel încât soldul dvs. să nu se epuizeze niciodată?"
+  },
+  {
+   "id": "Common:You",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'Dvs.' lacks its period.",
+   "was": "Dvs",
+   "s": "Dvs."
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text is shown when no payment method was added, but it speaks about a payment.",
+   "was": "Nu ați adăugat nicio plată",
+   "s": "Nu ați adăugat nicio metodă de plată"
+  },
+  {
+   "id": "Common:YouHaveUnsavedChanges",
+   "type": "style",
+   "sev": "minor",
+   "d": "A clumsy calque ending in 'dvs' without its period.",
+   "was": "Nu ați salvat modificările efectuate de dvs",
+   "s": "Aveți modificări nesalvate"
+  },
+  {
+   "id": "Common:YourLogo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period, unlike the sibling 'Numele dvs.'.",
+   "was": "Logo-ul dvs",
+   "s": "Logo-ul dvs."
+  },
+  {
+   "id": "Common:YourPrice",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Preţul dvs.",
+   "s": "Prețul dvs."
+  },
+  {
+   "id": "CompletedForm:CheckReadyForms",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun needs the definite article: 'formularele completate'.",
+   "was": "Verificați formulare completate",
+   "s": "Verificați formularele completate"
+  },
+  {
+   "id": "CompletedForm:CompletedFormDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The message says 'Fill it out once more' instead of 'Your form has been completed and saved'.",
+   "was": "Completaţi-l încă o dată",
+   "s": "Formularul dvs. a fost completat și salvat"
+  },
+  {
+   "id": "CompletedForm:DescriptionForAnonymous",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Statutului' means legal status or charter, the form has a 'stare'; a cedilla letter is also used.",
+   "was": "Formularului PDF pe care l-ați trimis i s-a atribuit un număr unic. Pentru verificarea statutului, contactaţi proprietarul formularului.",
+   "s": "Formularului PDF pe care l-ați trimis i s-a atribuit un număr unic. Pentru a verifica starea acestuia, contactați proprietarul formularului."
+  },
+  {
+   "id": "CompletedForm:FillItOutAgain",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Completaţi-l încă o dată",
+   "s": "Completați-l încă o dată"
+  },
+  {
+   "id": "CompletedForm:FormSectionCompleted",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The auxiliary verb is missing after the articled subject.",
+   "was": "Secțiunea formularului completată",
+   "s": "Secțiunea formularului a fost completată"
+  },
+  {
+   "id": "CompletedForm:FormVDRFinalizedDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'disponibil numai cu vizualizare' is not correct Romanian.",
+   "was": "Formularul a fost completat integral de toți destinatarii și acum este finalizat. Este disponibil numai cu vizualizare.",
+   "s": "Formularul a fost completat integral de toți destinatarii și acum este finalizat. Este disponibil doar pentru vizualizare."
+  },
+  {
+   "id": "CompletedForm:FormVDRNextRecepientDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After 'ca' the ordinal must be 'prim destinatar', not 'primul destinatar'.",
+   "was": "O notificare a fost deja trimisă utilizatorului desemnat ca primul destinatar cu o solicitare de completare a formularului. Puteți accesa această sală sau partaja link-ul de completare cu participanții.",
+   "s": "O notificare a fost deja trimisă utilizatorului desemnat ca prim destinatar, cu solicitarea de a completa formularul. Puteți accesa sala sau partaja linkul de completare cu participanții."
+  },
+  {
+   "id": "CompletedForm:FormVDRSectionCompletedDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'prin panou Stare' lacks the article, 'and' between the room and the panel is lost, and 'odată formularul completat' is broken.",
+   "was": "Fragmentul atribuit din formularul PDF a fost completat cu succes. Monitorizarea stării de completare a formularului poate fi realizată din sală prin panou Stare de completare. O notificare prin e-mail va fi trimisă odată formularul completat în întregime.",
+   "s": "Partea atribuită din formularul PDF a fost completată cu succes. Starea de completare a formularului poate fi monitorizată în sală și prin panoul Stare de completare. O notificare prin e-mail va fi trimisă după ce formularul este completat în întregime."
+  },
+  {
+   "id": "CompletedForm:FormVDRYouFirstRecepientDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After 'în calitate de' the ordinal must be 'prim destinatar', not 'primul destinatar'.",
+   "was": "Sunteți invitat să completați formularul în calitate de primul destinatar. O notificare a fost transmisă prin e-mail. Puteți începe completarea acum sau copiați link-ul de completare și reveniți mai târziu.",
+   "s": "Sunteți desemnat să completați formularul în calitate de prim destinatar. O notificare a fost trimisă la adresa dvs. de e-mail. Puteți începe completarea acum sau copia linkul de completare și reveni mai târziu."
+  },
+  {
+   "id": "CompletedForm:LinkToViewOnlyForm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'formular numai cu vizualizare' is not correct Romanian.",
+   "was": "Link-ul către formular numai cu vizualizare:",
+   "s": "Linkul către formularul doar pentru vizualizare:"
+  },
+  {
+   "id": "Confirm:AccountWillBeCreated",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Missing diacritic in 'inregistrarea', and the word 'activă' is invented.",
+   "was": "Un cont {{organizationName}} {{productName}} va fi creat pentru adresa <1>{{email}}</1>. Finalizați inregistrarea activă:",
+   "s": "Contul dvs. {{organizationName}} {{productName}} va fi creat pentru <1>{{email}}</1>. Vă rugăm să finalizați înregistrarea:"
+  },
+  {
+   "id": "Confirm:ConnectAppDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says to enter the key 'from your app' instead of 'into your app'; also 'In' without its diacritic and 'dvs' without its period.",
+   "was": "Scanați codul QR cu ajutorul aplicației de autentificare. In mod alternativ, puteți introduce manual cheia secretă din aplicația dvs: <1>{{ secretKey }}</1>.",
+   "s": "Scanați codul QR cu ajutorul aplicației de autentificare. În mod alternativ, introduceți manual cheia secretă furnizată în aplicația dvs.: <1>{{ secretKey }}</1>."
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessageInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "'să luați la cunoștință' and 'suprimarea contului' are bureaucratic calques, and 'our' is lost.",
+   "was": "Vă invităm să luați la cunoștință <1>Politica de confidențialitate</1> ca să aflați mai multe despre suprimarea contului și datelor asociate contului.",
+   "s": "Consultați <1>Politica noastră de confidențialitate</1> pentru a afla mai multe despre ștergerea contului și a datelor asociate."
+  },
+  {
+   "id": "Confirm:EnterAppCodeDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'gererat' for 'generat', and 'dvs' lacks its period.",
+   "was": "Introduceți un cod de verificare din șase cifre gererat cu aplicația dvs. Dacă nu aveți acces la telefonul dvs, folosiți un cod de rezervă.",
+   "s": "Introduceți codul din 6 cifre generat de aplicația dvs. Dacă nu aveți acces la telefon, folosiți codurile de rezervă."
+  },
+  {
+   "id": "Confirm:EnterPhone",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun needs the definite article: 'numărul de telefon mobil'.",
+   "was": "Introduceți număr de telefon mobil",
+   "s": "Introduceți numărul de telefon mobil"
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period, and 'mobil' is lost.",
+   "was": "Autentificarea cu doi factori este activată ca o măsură suplimentară de securitate. Introduceți numărul dvs de telefon pentru a continua lucrul în cadrul spațiului de lucru. Numărul de telefon mobil trebuie introdus în format internațional cu prefixul de țară.",
+   "s": "Autentificarea cu doi factori este activată ca măsură suplimentară de securitate. Introduceți numărul dvs. de telefon mobil pentru a continua lucrul în spațiul de lucru. Numărul de telefon mobil trebuie introdus în format internațional, cu prefixul de țară."
+  },
+  {
+   "id": "Confirm:PortalContinueTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Confirmaţi că doriţi să reactivaţi spaţiul dvs. de lucru.",
+   "s": "Confirmați că doriți să reactivați spațiul dvs. de lucru."
+  },
+  {
+   "id": "Confirm:PortalDeactivateTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Confirmaţi că doriţi să dezactivați spaţiul dvs. de lucru.",
+   "s": "Confirmați că doriți să dezactivați spațiul dvs. de lucru."
+  },
+  {
+   "id": "Confirm:PortalRemoveTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters are used instead of the correct 'ș', 'ț'.",
+   "was": "Confirmaţi că doriţi să ştergeţi spaţiul dvs. de lucru.",
+   "s": "Confirmați că doriți să ștergeți spațiul dvs. de lucru."
+  },
+  {
+   "id": "Confirm:SignUp",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The registration button says 'Sign in' ('Conectare').",
+   "was": "Conectare",
+   "s": "Înregistrare"
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the workspace was deactivated, but says that the user's account was; cedilla letters are also used.",
+   "was": "Contul dvs a fost dezactivat cu succes. Veţi fi redirecţionat în 10 secunde către <1>site-ul</1>.",
+   "s": "Spațiul dvs. de lucru a fost dezactivat cu succes. Veți fi redirecționat în 10 secunde către <1>site</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the workspace was reactivated, but says that the user's account was.",
+   "was": "Contul dvs a fost reactivat cu succes. Veți fi redirecționat către <1>spațiul de lucru</1> după 10 secunde.",
+   "s": "Spațiul dvs. de lucru a fost reactivat cu succes. Veți fi redirecționat către <1>spațiul de lucru</1> după 10 secunde."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the whole workspace was deleted, but says that the user's account was removed; cedilla letters are also used.",
+   "was": "Contul dvs a fost eliminat cu succes. Veţi fi redirecţionat în 10 secunde către <1>site-ul</1>.",
+   "s": "Spațiul dvs. de lucru a fost șters cu succes. Veți fi redirecționat în 10 secunde către <1>site</1>."
+  },
+  {
+   "id": "Confirm:TermsAndConditions",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Diacritics are missing in both link texts ('si conditiile', 'confidentialitate'), and 'acceptați că sunteți de acord' is redundant.",
+   "was": "Dacă continuați, acceptați că sunteți de acord cu <1>Termenii si conditiile de utilizare</1> și <2>Politica de confidentialitate</2> a companiei.",
+   "s": "Continuând, înțelegeți și acceptați <1>Termenii și condițiile</1> și <2>Declarația de confidențialitate</2> ale companiei noastre."
+  },
+  {
+   "id": "Confirm:TfaSubTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'aceste pașii simpli' has the wrong gender of the demonstrative and a superfluous article.",
+   "was": "Urmați aceste pașii simpli pentru a continua să lucrați în acest spațiu de lucru:",
+   "s": "Urmați acești pași simpli pentru a continua să lucrați în acest spațiu de lucru:"
+  },
+  {
+   "id": "Confirm:VerifyConnectionDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period.",
+   "was": "Introduceți codul din 6 cifre generat de aplicația dvs de autentificare în câmpul de mai jos pentru a finaliza configurarea.",
+   "s": "Introduceți codul din 6 cifre generat de aplicația dvs. de autentificare în câmpul de mai jos pentru a finaliza configurarea."
+  },
+  {
+   "id": "Consent:AllowButton",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The button says 'It is allowed' instead of the action 'Allow'.",
+   "was": "Se permite",
+   "s": "Permite"
+  },
+  {
+   "id": "Consent:ConsentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'setările {{organizationName}} {{productName}} contului' has broken word order, 'termenii și condiții' does not agree, and a stray space sits inside the link.",
+   "was": "Datele partajate cu <strong>{{displayName}}</strong> vor fi reglementate de <strong>{{nameApp}}</strong> <6> politica de confidențialitate</6> și <6>termenii și condiții de utilizare</6>. Puteți revoca oricând consimțământul dvs în setările {{organizationName}} {{productName}} contului dumneavoastră.",
+   "s": "Datele partajate cu <strong>{{displayName}}</strong> vor fi reglementate de <6>politica de confidențialitate</6> și <6>termenii și condițiile de utilizare</6> ale <strong>{{nameApp}}</strong>. Puteți revoca oricând acest consimțământ în setările contului dvs. {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Consent:ConsentSubHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "'dvs.' lacks its period, a stray space stands before the colon, and 'să aibă accesul' has a wrong article.",
+   "was": "<1>{{nameApp}}</1> ar dori să aibă accesul la datele următoare din <strong>contul dvs {{organizationName}} {{productName}} </strong>:",
+   "s": "<1>{{nameApp}}</1> ar dori să aibă acces la următoarele date din <strong>contul dvs. {{organizationName}} {{productName}}</strong>:"
+  },
+  {
+   "id": "Consent:NotYou",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Este altcineva?' asks 'Is it someone else?' and does not tell the user the link is for switching a wrong account.",
+   "was": "Este altcineva?",
+   "s": "Nu sunteți dvs.?"
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The phrase before the site link means 'To continue to', not the informal command 'Proceed to'.",
+   "was": "Procedează la",
+   "s": "Pentru a continua către"
+  },
+  {
+   "id": "ConvertDialog:FileUploadTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ş' is used instead of the correct comma-below 'ș'.",
+   "was": "Încărcare fişier",
+   "s": "Încărcare fișier"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordFormCaption",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'șablonule' for 'șablonul'.",
+   "was": "Introduceți o parolă pentru a salva șablonule",
+   "s": "Introduceți o parolă pentru a salva șablonul"
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'toți utilizatori' and 'ca valoarea implicită' have wrong articles, and 'număr de serie' is a device serial number, not an ordinal.",
+   "was": "Activați indexarea automată pentru a indexa fișiere și foldere pe baza numărului de serie. Sortarea după număr va fi stabilită ca valoarea implicită pentru toți utilizatori.",
+   "s": "Activați indexarea automată pentru a indexa fișierele și folderele după numărul de ordine. Sortarea după număr va fi stabilită ca implicită pentru toți utilizatorii."
+  },
+  {
+   "id": "CreateEditRoomDialog:ChooseRoomType",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Alegeţi tipul de sală",
+   "s": "Alegeți tipul de sală"
+  },
+  {
+   "id": "CreateEditRoomDialog:ChooseSetType",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Alegeţi tipul de spațiu",
+   "s": "Alegeți tipul de spațiu"
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Articles are missing in 'a conecta serviciu' and 'selectat serviciu', and a cedilla letter is used.",
+   "was": "Continuați fără a conecta serviciu de stocare?\nAţi selectat serviciu terț de stocare care nu este încă conectat. Dacă continuați fără a vă conecta la serviciul, această opțiune nu va fi adăugată.",
+   "s": "Continuați fără a conecta serviciul de stocare?\nAți selectat un serviciu terț de stocare care nu este încă conectat. Dacă continuați fără a conecta serviciul, această opțiune nu va fi adăugată."
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetimeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'din sala' is ungrammatical and 'this' is lost.",
+   "was": "Stabiliți durata de viață a fișierului pentru a șterge automat fișierele din sala după o anumită perioadă. Durata de viață începe la data încărcării/creării fișierului.",
+   "s": "Stabiliți durata de viață a fișierului pentru a șterge automat fișierele din această sală după o anumită perioadă. Durata de viață începe la data încărcării/creării fișierului."
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrations",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Missing diacritic: 'integrari' must be 'integrări'.",
+   "was": "Doriți mai multe integrari?",
+   "s": "Aveți nevoie de mai multe integrări?"
+  },
+  {
+   "id": "CreateEditRoomDialog:RestrictCopyAndDownload",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Download' is translated as 'upload' ('încărcare'), so the setting promises the wrong restriction.",
+   "was": "Restricție copiere și încărcare",
+   "s": "Restricționare copiere și descărcare"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageComboBoxPlaceholder",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used, and the thing selected is a storage space, not the act of storing.",
+   "was": "Selectaţi stocarea",
+   "s": "Selectați spațiul de stocare"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It tells the user to sign in with 'this storage account' instead of connecting the corresponding service; cedilla letters are also used.",
+   "was": "Mai întâi, trebuie să vă conectați cu acest cont de stocare în secţiunea Integrare. Altfel, nu se va stabili o conexiune.",
+   "s": "Mai întâi, trebuie să conectați serviciul corespunzător în secțiunea „Integrare”. În caz contrar, conexiunea nu va fi posibilă."
+  },
+  {
+   "id": "CreateEditRoomDialog:UserName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Nume de utilizator' is a login; the watermark shows the person's name, as in the siblings 'Adresa ... a utilizatorului'.",
+   "was": "Nume de utilizator",
+   "s": "Numele utilizatorului"
+  },
+  {
+   "id": "DataReassignmentDialog:MoreAboutDataTransfer",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun with a modifier needs the definite article after 'despre'.",
+   "was": "Mai multe despre transfer de date",
+   "s": "Mai multe despre transferul de date"
+  },
+  {
+   "id": "DataReassignmentDialog:ReassigningDataToItself",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the second user name is missing, so the words run together.",
+   "was": "Procesul de reatribuire de date de la utilizatorul <0>{{fromUser}}</0> la utilizatorul<1>{{toUser}}</1> <2>{{you}}</2> a demarat. Vă rugăm să rețineți că acest proces poate dura o perioadă considerabilă de timp.",
+   "s": "Procesul de reatribuire de date de la utilizatorul <0>{{fromUser}}</0> la utilizatorul <1>{{toUser}}</1> <2>{{you}}</2> a demarat. Vă rugăm să rețineți că acest proces poate dura o perioadă considerabilă de timp."
+  },
+  {
+   "id": "DataReassignmentDialog:StartTransferAgain",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Again' became the adjective 'nou', which reads as 'start transfer of new data' and does not agree.",
+   "was": "Pornire transfer de date nou",
+   "s": "Repornire transfer"
+  },
+  {
+   "id": "DataReassignmentDialog:UserToWhomTheDataWillBeTransferred",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The passive is broken: 'îi vor transfera datele' lacks 'fi transferate'.",
+   "was": "Utilizatorul căruia îi vor transfera datele",
+   "s": "Utilizatorul căruia îi vor fi transferate datele"
+  },
+  {
+   "id": "DeepLink:DownloadApp",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used instead of the correct comma-below 'ț'.",
+   "was": "Descărcare aplicaţie",
+   "s": "Descărcare aplicație"
+  },
+  {
+   "id": "DeepLink:OpenInApp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'din aplicația' means 'from the app' and is ungrammatical; the document opens in the app.",
+   "was": "Deschide din aplicația",
+   "s": "Deschide în aplicație"
+  },
+  {
+   "id": "DeepLink:StayInBrowser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'în browser-ul' has a wrong definite article.",
+   "was": "Rămâi în browser-ul",
+   "s": "Rămâi în browser"
+  },
+  {
+   "id": "DeleteDialog:DeleteAllGroupDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used in 'doriţi'.",
+   "was": "Grupurile selectate vor fi șterse. Utilizatorii care fac parte din grupuri nu vor fi eliminați din spațiul de lucru. Sigur doriţi să continuați?",
+   "s": "Grupurile selectate vor fi șterse. Utilizatorii care fac parte din grupuri nu vor fi eliminați din spațiul de lucru. Sigur doriți să continuați?"
+  },
+  {
+   "id": "DeleteDialog:DeleteAllGroupsTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The dialog deletes several groups, but the title is singular.",
+   "was": "Ștergere grup",
+   "s": "Ștergere grupuri"
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesForever",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The count stands before the noun with a stray space inside the tag, while the sibling dialogs say 'fișierele (N)'.",
+   "was": "Sunteți pe cale să ștergeți <strong>({{filesCount}}) fișiere </strong>.",
+   "s": "Sunteți pe cale să ștergeți <strong>fișierele ({{filesCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteFoldersForever",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The count in parentheses stands before the noun, while the sibling dialogs say 'folderele (N)'.",
+   "was": "Sunteți pe cale să ștergeți <strong>({{foldersCount}}) foldere</strong>.",
+   "s": "Sunteți pe cale să ștergeți <strong>folderele ({{foldersCount}})</strong>."
+  },
+  {
+   "id": "DeleteDialog:DeleteGroupDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla 'ţ' is used in 'doriţi'.",
+   "was": "Grupul {{groupName}} va fi șters. Utilizatorii care fac parte din acest grup nu vor fi eliminați din spațiul de lucru. Sigur doriţi să continuați?",
+   "s": "Grupul {{groupName}} va fi șters. Utilizatorii care fac parte din acest grup nu vor fi eliminați din spațiul de lucru. Sigur doriți să continuați?"
+  },
+  {
+   "id": "DeleteDialog:DeleteItemsSharedNote",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The pronoun must be 'acestea', not the adjective 'aceste'.",
+   "was": "Rețineți că, dacă le-ați partajat cu altcineva, aceste vor deveni indisponibile.",
+   "s": "Rețineți că, dacă le-ați partajat cu altcineva, acestea vor deveni indisponibile."
+  },
+  {
+   "id": "DeleteDialog:MoveFilesToTrash",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name needs the article after 'în' in a sentence, and items are restored from there ('de unde').",
+   "was": "<1>Fișierele ({{filesCount}})</1> vor fi mutate în Coș de gunoi, unde le puteți restaura timp de 30 de zile. După aceea, vor fi șterse definitiv.",
+   "s": "<1>Fișierele ({{filesCount}})</1> vor fi mutate în Coșul de gunoi, de unde le puteți restaura timp de 30 de zile. După aceea, vor fi șterse definitiv."
+  },
+  {
+   "id": "DeleteDialog:MoveItemToTrash",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name needs the article after 'în' in a sentence, and items are restored from there ('de unde').",
+   "was": "Elementul <1>{{name}}</1> va fi mutat în Coș de gunoi, unde îl puteți restaura timp de 30 de zile. După aceea, va fi șters definitiv.",
+   "s": "Elementul <1>{{name}}</1> va fi mutat în Coșul de gunoi, de unde îl puteți restaura timp de 30 de zile. După aceea, va fi șters definitiv."
+  },
+  {
+   "id": "DeleteProfileEverDialog:CannotReassignFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reassigning is 'a reatribui' in the other strings of this dialog, not 'a reafecta'.",
+   "was": "Dacă ștergeți mai mulți utilizatori deodată, nu puteți reafecta fișierele lor altor utilizatori.",
+   "s": "Dacă ștergeți mai mulți utilizatori deodată, nu puteți reatribui fișierele lor altor utilizatori."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteGroupGuestsSuccessMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Gender disagreement: 'Invitații' is masculine, 'șterse' is feminine.",
+   "was": "Invitații au fost șterse cu succes.",
+   "s": "Invitații au fost șterși cu succes."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteGroupUsersSuccessMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Gender disagreement: 'Utilizatorii' is masculine, 'șterse' is feminine.",
+   "was": "Utilizatorii au fost șterse cu succes.",
+   "s": "Utilizatorii au fost șterși cu succes."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeletePersonalDataApplicable",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma before the restrictive 'care' makes the note say that all selected users have such files.",
+   "was": "*Se referă la toți utilizatorii selectați, care au astfel de fișiere și foldere.",
+   "s": "*Se aplică utilizatorilor selectați care au astfel de fișiere și foldere."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The caption is inserted as lowercase 'invitat' or plural 'invitați', which breaks 'va fi eliminat' and 'acest utilizator invitați'; 'în sălile' is also ungrammatical.",
+   "was": "{{userCaption}} va fi eliminat din toate sălile la care a fost invitat. Documentele create de acest utilizator {{userCaption}} în sălile vor fi reatribuite automat proprietarilor acestor săli.",
+   "s": "Contul selectat ({{userCaption}}) va fi eliminat din toate sălile la care a fost invitat. Documentele create în săli de acest cont ({{userCaption}}) vor fi reatribuite automat proprietarilor sălilor."
+  },
+  {
+   "id": "DeleteProfileEverDialog:ToBeAbleToReassignData",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'reafectaa'; the verb used elsewhere in this dialog is 'a reatribui'.",
+   "was": "Pentru a putea reafectaa datele, ștergeți utilizatorii unul câte unul.",
+   "s": "Pentru a putea reatribui datele, ștergeți utilizatorii unul câte unul."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It speaks about deleting the profile, while the dialog only disables the account.",
+   "was": "Trimiteți instrucțiunile pentru ștergerea profilului la adresa e-mail",
+   "s": "Trimiteți instrucțiunile pentru dezactivarea contului la adresa de e-mail"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The text follows an older English: it adds 'your API keys' and loses the online editing engine and scaling the service.",
+   "was": "Încorporați editoarele {{productName}} — documente, foi de calcul, prezentări, formulare și PDF-uri — în propria platformă. Creați instanțe în cloud cu cheile dvs. API și permiteți utilizatorilor să co-editeze în timp real cu un abonament flexibil.",
+   "s": "Încorporați {{productName}} — un motor de editare online pentru documente, foi de calcul, prezentări, formulare și PDF-uri — în propria infrastructură. Creați instanțe în cloud, activați coeditarea în timp real pentru utilizatorii dvs. și scalați serviciul cu un abonament flexibil."
+  },
+  {
+   "id": "DocsConnect:PromoDevPackNote",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object 'API de automatizare' needs the definite article, like 'opțiunile' next to it.",
+   "was": "Obținerea pachetului Dev Pack deblochează <1>API de automatizare</1> și <2>opțiunile de branding</2>.",
+   "s": "Obținerea pachetului Dev Pack deblochează <1>API-ul de automatizare</1> și <2>opțiunile de branding</2>."
+  },
+  {
+   "id": "DocsConnect:ReducedUsers",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Utilizatori reduși' describes the users themselves as diminished; the row shows how many users are removed.",
+   "was": "Utilizatori reduși",
+   "s": "Utilizatori eliminați"
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'With Dev Pack included' is lost and '30-day' became 'one month'.",
+   "was": "Este disponibilă o versiune de încercare gratuită de o lună. Nu este necesar cardul de credit.",
+   "s": "Este disponibilă o versiune de încercare gratuită de 30 de zile, cu Dev Pack inclus. Nu este necesar un card de credit."
+  }
+ ]
+}

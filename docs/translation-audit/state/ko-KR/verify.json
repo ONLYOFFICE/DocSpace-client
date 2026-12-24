@@ -1,0 +1,3134 @@
+{
+ "lang": "ko-KR",
+ "verdicts": {
+  "AiSuggestions:FilesFolderRenameFolderPrompt": {
+   "sig": "c86413b5",
+   "v": "ok"
+  },
+  "AiSuggestions:PublicRoomFindOutdatedContentPrompt": {
+   "sig": "ba0b9cd6",
+   "v": "ok"
+  },
+  "AiSuggestions:RoomsArchiveShowRoomArchivePrompt": {
+   "sig": "b45f699d",
+   "v": "ok"
+  },
+  "AiSuggestions:SharedWithMeWhatSSharedWithMePrompt": {
+   "sig": "976d0f72",
+   "v": "ok"
+  },
+  "ChangeEmailDialog:EmailActivationDescription": {
+   "sig": "6761cfac",
+   "v": "ok"
+  },
+  "ChangeLinkTypeDialog:ChangeLinkTypeDescription": {
+   "sig": "9d491b12",
+   "v": "rejected",
+   "why": "Filling out a form is 작성 in almost all strings (양식 작성, 양식 작성자), and the permission label Common:Filling itself is being corrected to 작성, so the current 작성 권한 is right."
+  },
+  "ChangePasswordDialog:MessageSendPasswordChangeInstructionsOnEmail": {
+   "sig": "c0474f22",
+   "v": "ok"
+  },
+  "ChangePhoneDialog:ChangePhoneInstructionSent": {
+   "sig": "06cbf20e",
+   "v": "ok"
+  },
+  "ChangePhoneDialog:MobilePhoneEraseDescription": {
+   "sig": "fea968aa",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeMessage": {
+   "sig": "37b06f6a",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti": {
+   "sig": "e624ac95",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin": {
+   "sig": "6fd1b9bf",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti": {
+   "sig": "d3c49a05",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToManager": {
+   "sig": "6f65dadb",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti": {
+   "sig": "1bdb29e8",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:DataReassignmentInfo": {
+   "sig": "3860e9a7",
+   "v": "ok"
+  },
+  "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion": {
+   "sig": "268f3395",
+   "v": "ok"
+  },
+  "Common:AIAgentsCardDescription": {
+   "sig": "2580c4b2",
+   "v": "ok"
+  },
+  "Common:AIChat": {
+   "sig": "103ef464",
+   "v": "ok"
+  },
+  "Common:AIDisabledInfoBlockActivateWalletDescription": {
+   "sig": "78c72477",
+   "v": "ok",
+   "s": "AI를 활성화하여 에이전트와 채팅하고, 에이전트의 지식 기반에 액세스하고, 에이전트가 앱 전반에서 작업을 실행하도록 하세요. AI 사용량은 지갑 잔액에서 청구됩니다."
+  },
+  "Common:AIDisabledInfoBlockContactAdminDescription": {
+   "sig": "1492032e",
+   "v": "ok",
+   "s": "AI를 활성화하여 에이전트와 채팅하고, 에이전트의 지식 기반에 액세스하고, 에이전트가 앱 전반에서 작업을 실행하도록 하려면 슈퍼 관리자에게 문의하세요."
+  },
+  "Common:AIFeatureFormInsights": {
+   "sig": "b6933ef7",
+   "v": "ok"
+  },
+  "Common:AIFeaturesActivateDescription": {
+   "sig": "f1c3fadf",
+   "v": "ok"
+  },
+  "Common:AIModelsDisabledAgentAdminDescription": {
+   "sig": "ec7922c1",
+   "v": "ok"
+  },
+  "Common:AIModelsDisabledChatAdminDescription": {
+   "sig": "8e497010",
+   "v": "ok"
+  },
+  "Common:AIModelsDisabledUserDescription": {
+   "sig": "144eadfa",
+   "v": "ok"
+  },
+  "Common:AIPausedWalletEmptyContactPayer": {
+   "sig": "6e44da55",
+   "v": "ok"
+  },
+  "Common:AIProjectEdit": {
+   "sig": "e8ed51b0",
+   "v": "ok"
+  },
+  "Common:AIProjectModelUnavailableManager": {
+   "sig": "5868dc18",
+   "v": "ok"
+  },
+  "Common:AIProjectModelUnavailableMember": {
+   "sig": "3fdd35ee",
+   "v": "ok"
+  },
+  "Common:AIProjectNotAvailable": {
+   "sig": "891175cf",
+   "v": "ok"
+  },
+  "Common:AIProjectRoomDescription": {
+   "sig": "1e04ca1a",
+   "v": "ok"
+  },
+  "Common:AISearchEnabledDescription": {
+   "sig": "80d6829c",
+   "v": "ok"
+  },
+  "Common:AIServices": {
+   "sig": "9863f611",
+   "v": "ok"
+  },
+  "Common:AIToolsEnabled": {
+   "sig": "952e6ca7",
+   "v": "ok"
+  },
+  "Common:AccessLevel": {
+   "sig": "ecd376e9",
+   "v": "ok"
+  },
+  "Common:AccessRights": {
+   "sig": "8a4baeed",
+   "v": "ok"
+  },
+  "Common:AccessRightsChanged": {
+   "sig": "c5c891b2",
+   "v": "ok"
+  },
+  "Common:ActivateRenewDescr": {
+   "sig": "22061842",
+   "v": "ok"
+  },
+  "Common:ActivateTariffDescrConnections": {
+   "sig": "6a7b6502",
+   "v": "ok"
+  },
+  "Common:AddToRoom": {
+   "sig": "ac2a0d01",
+   "v": "ok"
+  },
+  "Common:AddUserToRoom": {
+   "sig": "d845a4b2",
+   "v": "ok"
+  },
+  "Common:AddonLimitLifetime": {
+   "sig": "cea28b6d",
+   "v": "ok"
+  },
+  "Common:AddonPerUserLimitLifetime": {
+   "sig": "fbb1a589",
+   "v": "ok"
+  },
+  "Common:AdministratorDescription": {
+   "sig": "f605eff6",
+   "v": "ok",
+   "s": "워크스페이스 구성, 방 생성 및 관리, 워크스페이스 및 방에서 사용자를 초대하고 관리하는 기능, 액세스 권한 관리 기능."
+  },
+  "Common:AdminsAddedAmount": {
+   "sig": "d2e3e999",
+   "v": "ok"
+  },
+  "Common:AgentRenamed": {
+   "sig": "1e6cf62a",
+   "v": "ok"
+  },
+  "Common:AiRoomsTurnedOff": {
+   "sig": "429dd89a",
+   "v": "ok"
+  },
+  "Common:ArbiterPageDescription": {
+   "sig": "e02137b7",
+   "v": "ok"
+  },
+  "Common:ArbiterPreviewIntro_one": {
+   "sig": "3209e188",
+   "v": "ok"
+  },
+  "Common:ArbiterPreviewIntro_other": {
+   "sig": "3209e188",
+   "v": "ok"
+  },
+  "Common:Archives": {
+   "sig": "98501673",
+   "v": "ok"
+  },
+  "Common:ArchivingData": {
+   "sig": "4a6bae1f",
+   "v": "ok"
+  },
+  "Common:AskAnyQuestion": {
+   "sig": "cc05c233",
+   "v": "ok"
+  },
+  "Common:Assign": {
+   "sig": "5b5c0c30",
+   "v": "ok"
+  },
+  "Common:AssignToRecipient": {
+   "sig": "0640c5da",
+   "v": "ok"
+  },
+  "Common:AutoSavePeriod": {
+   "sig": "e8edfe7c",
+   "v": "ok"
+  },
+  "Common:AwaitingPaymentPayBeforeBlocking": {
+   "sig": "432d15a0",
+   "v": "ok",
+   "s": "결제 대기 중입니다. 지갑에 자금이 입금되면 워크스페이스가 차단되지 않도록 {{date}} 전에 요금제를 결제하세요."
+  },
+  "Common:BadgeAlertDescription": {
+   "sig": "fee103ef",
+   "v": "ok"
+  },
+  "Common:BadgeCompletedTitle": {
+   "sig": "c8620393",
+   "v": "ok"
+  },
+  "Common:BadgeInProgressTitle": {
+   "sig": "a1af46ff",
+   "v": "ok"
+  },
+  "Common:BarMaintenanceDisclaimer": {
+   "sig": "20b00ff5",
+   "v": "ok"
+  },
+  "Common:BetaBadgeDescription": {
+   "sig": "d3c6ad00",
+   "v": "ok"
+  },
+  "Common:BillingOverview": {
+   "sig": "d4239f57",
+   "v": "ok"
+  },
+  "Common:BillingPaymentMethodCardDesc": {
+   "sig": "0551846f",
+   "v": "ok"
+  },
+  "Common:BillingPortalNotice": {
+   "sig": "01ee1fb5",
+   "v": "ok"
+  },
+  "Common:BlockFile": {
+   "sig": "1fe44c60",
+   "v": "ok"
+  },
+  "Common:BrandNameSubtitleMobile": {
+   "sig": "9db923e0",
+   "v": "ok"
+  },
+  "Common:BringCreditBackUpTo": {
+   "sig": "1346aeda",
+   "v": "ok",
+   "s": "다음 금액까지 크레딧 충전"
+  },
+  "Common:BuildWithProduct": {
+   "sig": "c41d6971",
+   "v": "ok"
+  },
+  "Common:BuiltInAIServiceDisabled": {
+   "sig": "51a55be2",
+   "v": "ok"
+  },
+  "Common:BusinessExpired": {
+   "sig": "5174ed94",
+   "v": "ok"
+  },
+  "Common:CacheLifetimeDependsOnProvider": {
+   "sig": "4a18cccc",
+   "v": "ok"
+  },
+  "Common:CancelChange": {
+   "sig": "896ca313",
+   "v": "ok"
+  },
+  "Common:CannotChangePlan": {
+   "sig": "23145ee9",
+   "v": "ok"
+  },
+  "Common:CannotCreateNewRoom": {
+   "sig": "9c998e82",
+   "v": "ok"
+  },
+  "Common:ChangeShedule": {
+   "sig": "34700584",
+   "v": "ok"
+  },
+  "Common:ChangesToTag": {
+   "sig": "504f3d16",
+   "v": "ok",
+   "s": "이 태그의 변경 사항은 태그가 사용되는 모든 방에 영향을 미칩니다."
+  },
+  "Common:ChooseYourCountryDescription": {
+   "sig": "9bab232a",
+   "v": "ok"
+  },
+  "Common:ClearAll": {
+   "sig": "847c7dbc",
+   "v": "ok"
+  },
+  "Common:ClearFilter": {
+   "sig": "1d2c4d86",
+   "v": "ok"
+  },
+  "Common:Code": {
+   "sig": "02badae0",
+   "v": "ok"
+  },
+  "Common:Comment": {
+   "sig": "74c14f3a",
+   "v": "ok"
+  },
+  "Common:Commentator": {
+   "sig": "b5fd523f",
+   "v": "ok"
+  },
+  "Common:Commenting": {
+   "sig": "a330e703",
+   "v": "ok"
+  },
+  "Common:Comments": {
+   "sig": "9e4c272a",
+   "v": "ok"
+  },
+  "Common:Commercial": {
+   "sig": "c5c3d68d",
+   "v": "ok"
+  },
+  "Common:CompletedForms": {
+   "sig": "c2b4378d",
+   "v": "ok"
+  },
+  "Common:ConnectionUrl": {
+   "sig": "c8b96579",
+   "v": "ok"
+  },
+  "Common:Contact": {
+   "sig": "0a278d7f",
+   "v": "ok"
+  },
+  "Common:ContactAdminToActivateAI": {
+   "sig": "b7371c69",
+   "v": "ok"
+  },
+  "Common:ConvertToZip": {
+   "sig": "6da4d6b4",
+   "v": "ok"
+  },
+  "Common:Credit": {
+   "sig": "efd7e860",
+   "v": "ok"
+  },
+  "Common:CustomQuota": {
+   "sig": "33ce6b54",
+   "v": "ok"
+  },
+  "Common:CustomizeYourPlan": {
+   "sig": "cb5d5261",
+   "v": "ok"
+  },
+  "Common:DashboardInstallBulletInvite": {
+   "sig": "4e2aca75",
+   "v": "ok"
+  },
+  "Common:DashboardInstallKeepOpen": {
+   "sig": "ab652a70",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepCreateBlankForm": {
+   "sig": "3ecced08",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepCreateRoom": {
+   "sig": "97a639b4",
+   "v": "ok"
+  },
+  "Common:DashboardInstallStepInviteEveryone": {
+   "sig": "9444763b",
+   "v": "ok"
+  },
+  "Common:DayOfTheMonth": {
+   "sig": "6dbe3d2d",
+   "v": "ok"
+  },
+  "Common:Debit": {
+   "sig": "c16e5c12",
+   "v": "ok"
+  },
+  "Common:DeleteKeyNoAffectedRooms": {
+   "sig": "c53f8bf5",
+   "v": "ok"
+  },
+  "Common:DeleteKeyWarning": {
+   "sig": "fcc76783",
+   "v": "ok"
+  },
+  "Common:DeleteNamedTagConfirmation": {
+   "sig": "c4d2550d",
+   "v": "ok",
+   "s": "<1>{{tagName}}</1> 태그를 삭제하면 태그가 사용된 모든 방에서 제거됩니다."
+  },
+  "Common:DeleteTagConfirmation": {
+   "sig": "575fc870",
+   "v": "ok",
+   "s": "이 태그를 삭제하면 태그가 사용된 모든 방에서 제거됩니다."
+  },
+  "Common:Diagram": {
+   "sig": "83c5b726",
+   "v": "ok"
+  },
+  "Common:Diagrams": {
+   "sig": "71f74015",
+   "v": "ok"
+  },
+  "Common:Disabled": {
+   "sig": "b33c2981",
+   "v": "ok"
+  },
+  "Common:DiscoverAppsDescription": {
+   "sig": "8594a089",
+   "v": "ok"
+  },
+  "Common:Domain": {
+   "sig": "79f8b736",
+   "v": "ok"
+  },
+  "Common:DomainIpAddress": {
+   "sig": "c052f4c0",
+   "v": "ok"
+  },
+  "Common:DontShowAgain": {
+   "sig": "77d2b891",
+   "v": "ok"
+  },
+  "Common:DownloadAndOpenReport": {
+   "sig": "516de263",
+   "v": "ok"
+  },
+  "Common:DropzoneFilesSecondary": {
+   "sig": "8c327b1e",
+   "v": "ok"
+  },
+  "Common:DueToday": {
+   "sig": "39fa5e2c",
+   "v": "ok"
+  },
+  "Common:Duplicate": {
+   "sig": "c50bc9e3",
+   "v": "ok"
+  },
+  "Common:EditComment": {
+   "sig": "d27cf935",
+   "v": "ok"
+  },
+  "Common:EditUserCount": {
+   "sig": "222c99b8",
+   "v": "ok"
+  },
+  "Common:EditUserLimit": {
+   "sig": "9927dd15",
+   "v": "ok"
+  },
+  "Common:EditingDescriptionPDFForm": {
+   "sig": "0f6ba269",
+   "v": "ok"
+  },
+  "Common:Editor": {
+   "sig": "f604816b",
+   "v": "ok"
+  },
+  "Common:EditorDescription": {
+   "sig": "dd4e9580",
+   "v": "ok"
+  },
+  "Common:EmptyAIAgentsAIDisabledDescription": {
+   "sig": "a301b068",
+   "v": "ok"
+  },
+  "Common:EmptyAIAgentsAIDisabledSaasAdminDescription": {
+   "sig": "6eaf33ad",
+   "v": "ok"
+  },
+  "Common:EmptyAIAgentsDescription": {
+   "sig": "9ba74424",
+   "v": "ok"
+  },
+  "Common:EmptyAIAgentsNotActiveYetDescription": {
+   "sig": "6cf5fd99",
+   "v": "ok"
+  },
+  "Common:EmptyAIDisabledContactAdminDesc": {
+   "sig": "717bb8af",
+   "v": "ok"
+  },
+  "Common:EmptyFieldError": {
+   "sig": "a8fc4212",
+   "v": "ok"
+  },
+  "Common:EmptyFilterDescriptionText": {
+   "sig": "a305b6d5",
+   "v": "ok"
+  },
+  "Common:EmptyFilterRoomsDescription": {
+   "sig": "7f1e7b2c",
+   "v": "ok"
+  },
+  "Common:EmptyTemplatesRoomsDescription": {
+   "sig": "48759895",
+   "v": "ok"
+  },
+  "Common:EnableAutomaticBackup": {
+   "sig": "88bfb8f8",
+   "v": "ok"
+  },
+  "Common:Enabled": {
+   "sig": "b5b33d13",
+   "v": "ok"
+  },
+  "Common:EncryptedDownloadPartial": {
+   "sig": "a14b7d31",
+   "v": "ok"
+  },
+  "Common:EncryptionKeyExported": {
+   "sig": "52f93a05",
+   "v": "ok"
+  },
+  "Common:EncryptionKeyImported": {
+   "sig": "d2eb1d18",
+   "v": "ok"
+  },
+  "Common:EncryptionUnsupportedKeyVersion": {
+   "sig": "57c43f66",
+   "v": "ok"
+  },
+  "Common:EnterAnIntegerAmountBetween": {
+   "sig": "eb8c2bc2",
+   "v": "ok"
+  },
+  "Common:EveryDayOfTheWeek": {
+   "sig": "3e78c035",
+   "v": "ok"
+  },
+  "Common:ExternalLinksDisabledForGuests": {
+   "sig": "969dc498",
+   "v": "ok"
+  },
+  "Common:FileActionRequired": {
+   "sig": "bb0ea2a5",
+   "v": "ok"
+  },
+  "Common:FileExportDestination": {
+   "sig": "a9a0a8fc",
+   "v": "ok"
+  },
+  "Common:FileMovedTo": {
+   "sig": "04057d21",
+   "v": "ok"
+  },
+  "Common:FileWillBeDeletedPermanently": {
+   "sig": "8b9999f5",
+   "v": "ok"
+  },
+  "Common:FilesAlreadyContains": {
+   "sig": "a48bdaa7",
+   "v": "ok"
+  },
+  "Common:FilesAndFoldersAlreadyContains": {
+   "sig": "d98e9ac4",
+   "v": "ok"
+  },
+  "Common:FillFormButton": {
+   "sig": "6858d1a7",
+   "v": "ok"
+  },
+  "Common:Filling": {
+   "sig": "720ff25e",
+   "v": "ok"
+  },
+  "Common:FillingDescriptionPDFForm": {
+   "sig": "efaba600",
+   "v": "ok"
+  },
+  "Common:FillingOnly": {
+   "sig": "3994d0ea",
+   "v": "ok"
+  },
+  "Common:FolderActionRequired": {
+   "sig": "1b9aa7d4",
+   "v": "ok"
+  },
+  "Common:FoldersAlreadyContains": {
+   "sig": "a5245297",
+   "v": "ok"
+  },
+  "Common:FoldersTrashMoveCompletedCount": {
+   "sig": "3228edda",
+   "v": "ok"
+  },
+  "Common:ForDays": {
+   "sig": "b63ddb1f",
+   "v": "ok"
+  },
+  "Common:FormAdmins": {
+   "sig": "542d65e9",
+   "v": "ok",
+   "s": "양식 관리자"
+  },
+  "Common:FormManagers": {
+   "sig": "a1b999f6",
+   "v": "ok",
+   "s": "양식 담당자"
+  },
+  "Common:FormManagersDescription": {
+   "sig": "9be9c222",
+   "v": "ok"
+  },
+  "Common:FromDevice": {
+   "sig": "34b645ce",
+   "v": "ok"
+  },
+  "Common:FromTemplateRoomInfo": {
+   "sig": "04943857",
+   "v": "ok",
+   "s": "템플릿을 기반으로 방을 생성하세요. 모든 설정, 사용자, 폴더 및 파일을 선택한 방 템플릿에서 가져옵니다."
+  },
+  "Common:FullAccessDescriptionPDFForm": {
+   "sig": "bdc0ed00",
+   "v": "ok"
+  },
+  "Common:GetAccessToAIModels": {
+   "sig": "4b2c14cd",
+   "v": "ok"
+  },
+  "Common:GoToStripe": {
+   "sig": "43e8e274",
+   "v": "ok"
+  },
+  "Common:GoToTariffPlan": {
+   "sig": "f8c50f8f",
+   "v": "ok"
+  },
+  "Common:GracePeriodAwaitingPaymentNotice": {
+   "sig": "1b93a6e7",
+   "v": "ok"
+  },
+  "Common:GroupMaxAvailableRoleWarning": {
+   "sig": "5ed8a3f9",
+   "v": "ok",
+   "s": "그룹을 방에 추가할 때 부여할 수 있는 가장 높은 역할은 {{roleName}}입니다. 그러나 그룹이 추가된 후에는 그룹에 포함된 개별 사용자의 역할을 변경할 수 있습니다."
+  },
+  "Common:GroupsNotFoundDescription": {
+   "sig": "2465f2d9",
+   "v": "ok"
+  },
+  "Common:GuestAgentMaxAvailableRoleWarning": {
+   "sig": "19ff5aa7",
+   "v": "ok"
+  },
+  "Common:GuestCantCreateOrUploadDescription": {
+   "sig": "82345e35",
+   "v": "ok"
+  },
+  "Common:GuestInvitation": {
+   "sig": "30434bf8",
+   "v": "ok",
+   "s": "<1>{{displayName}}</1>님이 게스트의 연락처를 공유하려고 합니다."
+  },
+  "Common:Header": {
+   "sig": "88ec558f",
+   "v": "ok"
+  },
+  "Common:HideMessage": {
+   "sig": "048c350f",
+   "v": "ok"
+  },
+  "Common:HistoryRoomCopied": {
+   "sig": "3752eb26",
+   "v": "ok"
+  },
+  "Common:HistorySubmittedPartDescription": {
+   "sig": "86444ae0",
+   "v": "ok"
+  },
+  "Common:IncorrectFirstName": {
+   "sig": "d54ba63e",
+   "v": "ok"
+  },
+  "Common:IndividualRights": {
+   "sig": "8caefff3",
+   "v": "ok"
+  },
+  "Common:IndividualRightsShare": {
+   "sig": "c1c64de5",
+   "v": "ok"
+  },
+  "Common:InstructionsDescriptionAgent": {
+   "sig": "0ed30a5e",
+   "v": "ok"
+  },
+  "Common:InsufficientCreditsTopUpToday": {
+   "sig": "c748545d",
+   "v": "ok",
+   "s": "크레딧이 부족합니다. {{date}} 이후 워크스페이스가 차단되지 않도록 오늘 {{amount}}을(를) 충전하세요.",
+   "d": "The particle 을 is wrong after amounts read with a final vowel, such as dollars, and the portal is called 워크스페이스 in the interface."
+  },
+  "Common:InviteViaLinkDescriptionAgentGuest": {
+   "sig": "ee7554ab",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionAgentMembers": {
+   "sig": "1ee590a7",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionFormSpaceGuest": {
+   "sig": "fcc4764e",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionRoomGuest": {
+   "sig": "c5b7db32",
+   "v": "ok"
+  },
+  "Common:InviteViaLinkDescriptionRoomMembers": {
+   "sig": "cfa8059d",
+   "v": "ok"
+  },
+  "Common:KeyChangedDescription": {
+   "sig": "1a7bde78",
+   "v": "ok"
+  },
+  "Common:KeyChangedReasonAttack": {
+   "sig": "eaa0255c",
+   "v": "ok"
+  },
+  "Common:KeysNoKeyInviteNote": {
+   "sig": "2cda6d3d",
+   "v": "ok"
+  },
+  "Common:KnowledgeBaseDescription": {
+   "sig": "353b6f79",
+   "v": "ok"
+  },
+  "Common:KnowledgeBaseOwnerSelectorInfo": {
+   "sig": "65e34781",
+   "v": "ok"
+  },
+  "Common:KnowledgeDisabledSuccess": {
+   "sig": "648b86a2",
+   "v": "ok"
+  },
+  "Common:KnowledgeEnabledSuccess": {
+   "sig": "e7d6fbe5",
+   "v": "ok"
+  },
+  "Common:KnowledgeKeyDescription": {
+   "sig": "fa3f8f7c",
+   "v": "ok"
+  },
+  "Common:LastOpened": {
+   "sig": "d4908858",
+   "v": "ok"
+  },
+  "Common:LearnHowItIsCounted": {
+   "sig": "1b5fcde6",
+   "v": "ok"
+  },
+  "Common:LearnMore": {
+   "sig": "d4f6f156",
+   "v": "ok"
+  },
+  "Common:LeaveAgentDescription": {
+   "sig": "12e8160e",
+   "v": "ok",
+   "s": "현재 소유자로서, 이 에이전트에서 나가기 전에 다른 사용자에게 소유권을 이전해야 합니다."
+  },
+  "Common:LeaveRoomDescription": {
+   "sig": "497730f7",
+   "v": "ok"
+  },
+  "Common:LibraryHeroDescription": {
+   "sig": "2d5437fc",
+   "v": "ok"
+  },
+  "Common:LibraryHeroTitle": {
+   "sig": "8119cc70",
+   "v": "ok"
+  },
+  "Common:LibraryStatsTemplates": {
+   "sig": "066a96e4",
+   "v": "ok"
+  },
+  "Common:LibraryStep1Desc": {
+   "sig": "cc02d1a6",
+   "v": "ok"
+  },
+  "Common:LibraryTemplateFormat": {
+   "sig": "34dd48df",
+   "v": "ok"
+  },
+  "Common:LibraryTemplateHowToText": {
+   "sig": "2c78b75b",
+   "v": "ok",
+   "s": "\"이 템플릿 사용\"을 클릭하여 \"내 양식\"에 사본을 추가하세요. 거기서 양식 필드를 편집하고, 작성 흐름을 설정하고, 수신자와 공유할 수 있습니다. 작성이 완료되면 결과가 자동으로 수집됩니다.",
+   "d": "The opening quotation mark is missing, and the quoted name must match the button label, corrected to '이 템플릿 사용'."
+  },
+  "Common:LibraryTemplateLastRevision": {
+   "sig": "b5b2e1bd",
+   "v": "ok"
+  },
+  "Common:LimitTimeBlockPublicRoomDescription": {
+   "sig": "483ef200",
+   "v": "ok"
+  },
+  "Common:LinkAccessFile": {
+   "sig": "641c0585",
+   "v": "ok",
+   "s": "<1>{{accessType}}</1>: <3>{{accessRights}}</3> 권한."
+  },
+  "Common:LinkExpireAfter": {
+   "sig": "936e493b",
+   "v": "ok"
+  },
+  "Common:LinkHasExpired": {
+   "sig": "35dc378e",
+   "v": "ok"
+  },
+  "Common:LinkIsValid": {
+   "sig": "401a58d6",
+   "v": "ok"
+  },
+  "Common:ManageGroupRooms": {
+   "sig": "2c3c0c39",
+   "v": "ok"
+  },
+  "Common:ManagerTypesDescription": {
+   "sig": "d4a97860",
+   "v": "ok"
+  },
+  "Common:MarkAsFavorite": {
+   "sig": "071fd639",
+   "v": "ok"
+  },
+  "Common:MarkedAsFavorite": {
+   "sig": "15e31281",
+   "v": "ok"
+  },
+  "Common:MaxNumber": {
+   "sig": "517ea213",
+   "v": "ok"
+  },
+  "Common:MaximumNumberOfExternalLinksCreated": {
+   "sig": "05758860",
+   "v": "ok"
+  },
+  "Common:Member": {
+   "sig": "e3d8e22d",
+   "v": "ok"
+  },
+  "Common:MessageExported": {
+   "sig": "0a739eb5",
+   "v": "ok"
+  },
+  "Common:MigrateAgree": {
+   "sig": "6ae62610",
+   "v": "ok"
+  },
+  "Common:MobileEditPdfNotAvailableInfo": {
+   "sig": "3d7269ba",
+   "v": "ok"
+  },
+  "Common:MoveToPublicRoom": {
+   "sig": "53f1e5cc",
+   "v": "ok"
+  },
+  "Common:MoveToTrashItems": {
+   "sig": "abd01772",
+   "v": "ok"
+  },
+  "Common:NewAgent": {
+   "sig": "801752ac",
+   "v": "ok"
+  },
+  "Common:NewPDFForm": {
+   "sig": "db0682db",
+   "v": "ok"
+  },
+  "Common:NewRoom": {
+   "sig": "72f42b02",
+   "v": "ok"
+  },
+  "Common:NewRoomWillExceedLimit": {
+   "sig": "99ed5fed",
+   "v": "ok"
+  },
+  "Common:NextMonthBillDate": {
+   "sig": "0dc70b46",
+   "v": "ok"
+  },
+  "Common:NoRoomsFound": {
+   "sig": "5f55fcbb",
+   "v": "ok"
+  },
+  "Common:NotAvailableUnderLicense": {
+   "sig": "4b793c1f",
+   "v": "ok"
+  },
+  "Common:NotFoundGuestsDescription": {
+   "sig": "7472aa10",
+   "v": "ok"
+  },
+  "Common:NotFoundLanguage": {
+   "sig": "19560f03",
+   "v": "ok"
+  },
+  "Common:NotFoundTitle": {
+   "sig": "c22517f4",
+   "v": "ok"
+  },
+  "Common:NotFoundUsersDescription": {
+   "sig": "af20cb83",
+   "v": "ok"
+  },
+  "Common:NotIncludedInYourCurrentPlan": {
+   "sig": "9637d729",
+   "v": "ok"
+  },
+  "Common:NotSupportedFormat": {
+   "sig": "f2ac0c24",
+   "v": "ok"
+  },
+  "Common:NumberOfRoomsAccordingToTariff": {
+   "sig": "d5ad4fc8",
+   "v": "ok"
+  },
+  "Common:OAuthRoomsName": {
+   "sig": "4c4781ab",
+   "v": "ok"
+  },
+  "Common:OAuthRoomsReadDescription": {
+   "sig": "6a57d8fb",
+   "v": "ok"
+  },
+  "Common:OAuthRoomsWriteDescription": {
+   "sig": "0b5b85d8",
+   "v": "ok"
+  },
+  "Common:OnlyPayerCanManageSection": {
+   "sig": "dc02d6cb",
+   "v": "ok"
+  },
+  "Common:OpenFileMessage": {
+   "sig": "8b95d82c",
+   "v": "ok"
+  },
+  "Common:OpenPortalBilling": {
+   "sig": "382b1ac9",
+   "v": "ok"
+  },
+  "Common:OpenSavedDocument": {
+   "sig": "32bd546a",
+   "v": "ok"
+  },
+  "Common:PartialPaymentNoDate": {
+   "sig": "90fd54f8",
+   "v": "ok"
+  },
+  "Common:PartialPaymentWithDate": {
+   "sig": "d33ca8e4",
+   "v": "ok"
+  },
+  "Common:PassphraseTooShort": {
+   "sig": "b7c65beb",
+   "v": "ok"
+  },
+  "Common:PasswordProtectedFile": {
+   "sig": "9a9f7795",
+   "v": "ok",
+   "s": "<1>{{fileName}}</1> 파일은 비밀번호로 보호되어 있습니다. 비밀번호를 입력해주세요."
+  },
+  "Common:PasswordProtectedFolder": {
+   "sig": "6a7a5ff6",
+   "v": "ok",
+   "s": "<1>{{folderName}}</1> 폴더는 비밀번호로 보호되어 있습니다. 비밀번호를 입력해주세요."
+  },
+  "Common:PasswordProtectedFolderFile": {
+   "sig": "2fb320fe",
+   "v": "ok",
+   "s": "<1>{{fileName}}</1> 파일은 비밀번호로 보호된 폴더에 있습니다. 폴더의 비밀번호를 입력해주세요."
+  },
+  "Common:PasswordProtectedFolderFolder": {
+   "sig": "e16d094f",
+   "v": "ok",
+   "s": "<1>{{folderName}}</1> 폴더는 비밀번호로 보호된 폴더에 있습니다. 상위 폴더의 비밀번호를 입력해주세요."
+  },
+  "Common:PasswordProtectedRoomFile": {
+   "sig": "6881171d",
+   "v": "ok",
+   "s": "<1>{{fileName}}</1> 파일은 비밀번호로 보호된 방에 있습니다. 방의 비밀번호를 입력해주세요."
+  },
+  "Common:PasswordProtectedRoomFolder": {
+   "sig": "8826b467",
+   "v": "ok",
+   "s": "<1>{{folderName}}</1> 폴더는 비밀번호로 보호된 방에 있습니다. 방의 비밀번호를 입력해주세요."
+  },
+  "Common:PaymentMethod": {
+   "sig": "afb3b6d9",
+   "v": "ok"
+  },
+  "Common:PaymentMethodUnlinkedEmailBanner": {
+   "sig": "42e5a4d3",
+   "v": "ok"
+  },
+  "Common:PeopleSelectorInfo": {
+   "sig": "91dcc62d",
+   "v": "ok"
+  },
+  "Common:PerBackup": {
+   "sig": "d80289fa",
+   "v": "ok"
+  },
+  "Common:PerStorage": {
+   "sig": "318ee701",
+   "v": "ok"
+  },
+  "Common:PerStorageWitnMinValue": {
+   "sig": "8e710c92",
+   "v": "ok"
+  },
+  "Common:PerUserMonth": {
+   "sig": "09156d6e",
+   "v": "ok"
+  },
+  "Common:Phone": {
+   "sig": "5d990ad2",
+   "v": "ok"
+  },
+  "Common:PlanCancellationBillingPeriodNote": {
+   "sig": "680576c9",
+   "v": "ok"
+  },
+  "Common:PlanLimits": {
+   "sig": "89c00a35",
+   "v": "ok"
+  },
+  "Common:PlanPaymentOverdue": {
+   "sig": "c3565a40",
+   "v": "ok"
+  },
+  "Common:PlanUpgrade": {
+   "sig": "100a9533",
+   "v": "ok"
+  },
+  "Common:PreparationForAIFailed": {
+   "sig": "015ecfa3",
+   "v": "ok"
+  },
+  "Common:PreparingForAI": {
+   "sig": "9ba51d93",
+   "v": "ok"
+  },
+  "Common:PreviousPlan": {
+   "sig": "caf7e85f",
+   "v": "ok"
+  },
+  "Common:PrivateLinkAddressUnavailable": {
+   "sig": "a769e490",
+   "v": "ok"
+  },
+  "Common:PrivateOwnerEncryptionHint": {
+   "sig": "311b82c8",
+   "v": "ok"
+  },
+  "Common:PrivateRoomDisclosureBody": {
+   "sig": "9a4db075",
+   "v": "ok"
+  },
+  "Common:PrivateRoomEmptyCreateFolderDescription": {
+   "sig": "707f0b9e",
+   "v": "ok"
+  },
+  "Common:PrivateRoomEmptyTitle": {
+   "sig": "66c3a973",
+   "v": "ok"
+  },
+  "Common:PrivateRoomsSectionNote": {
+   "sig": "309baa11",
+   "v": "ok"
+  },
+  "Common:PromoCodeNeedsCardDescription": {
+   "sig": "30c61b2e",
+   "v": "ok"
+  },
+  "Common:PublicAuthorizeToast": {
+   "sig": "32540394",
+   "v": "ok"
+  },
+  "Common:PublicRoom": {
+   "sig": "13a11579",
+   "v": "ok"
+  },
+  "Common:PublicRoomCreationDisabled": {
+   "sig": "66e7f8df",
+   "v": "ok"
+  },
+  "Common:PublicRoomInfo": {
+   "sig": "905dda82",
+   "v": "ok"
+  },
+  "Common:PublicRoomLabel": {
+   "sig": "ba96e0c1",
+   "v": "ok"
+  },
+  "Common:QuotaExceededTooltip": {
+   "sig": "1dd38c4d",
+   "v": "ok"
+  },
+  "Common:RecipientBasedFilling": {
+   "sig": "e87c853f",
+   "v": "ok"
+  },
+  "Common:RemoveFromFavorites": {
+   "sig": "c755ac40",
+   "v": "ok"
+  },
+  "Common:RemoveSubscriptionConfirm": {
+   "sig": "d816c079",
+   "v": "ok"
+  },
+  "Common:RemoveUserFromEncryptedRoomWarning": {
+   "sig": "f2525425",
+   "v": "ok"
+  },
+  "Common:RemovedFromFavorites": {
+   "sig": "9b838c72",
+   "v": "ok"
+  },
+  "Common:RepeatInvitation": {
+   "sig": "ef5ab907",
+   "v": "ok"
+  },
+  "Common:ReportSaveLocation": {
+   "sig": "a7fd7398",
+   "v": "ok"
+  },
+  "Common:Reset": {
+   "sig": "e9e94633",
+   "v": "ok"
+  },
+  "Common:ResetKnowledgeDescription": {
+   "sig": "803a4cac",
+   "v": "ok"
+  },
+  "Common:RestoreAll": {
+   "sig": "0a48158e",
+   "v": "ok"
+  },
+  "Common:RestrictionDownloadCopyRoom": {
+   "sig": "2645979e",
+   "v": "ok"
+  },
+  "Common:Review": {
+   "sig": "a7ec6bc9",
+   "v": "ok"
+  },
+  "Common:Reviewing": {
+   "sig": "575d1312",
+   "v": "ok"
+  },
+  "Common:RoleAIAgentContentCreatorDescription": {
+   "sig": "9a506d45",
+   "v": "ok",
+   "s": "콘텐츠 작성자는 채팅을 사용하고 채팅 결과물에서 파일을 작업할 수 있습니다.\n지식 기반에 파일을 업로드할 수 있지만 사용자를 관리하거나 에이전트 설정에 액세스할 수는 없습니다."
+  },
+  "Common:RoleAIAgentManagerDescription": {
+   "sig": "103a0347",
+   "v": "ok"
+  },
+  "Common:RoleAIAgentViewerDescription": {
+   "sig": "c2232f85",
+   "v": "ok",
+   "s": "뷰어는 채팅 결과물에서 다른 사람이 생성한 파일만 볼 수 있습니다.\n채팅이나 지식 기반에는 액세스할 수 없습니다."
+  },
+  "Common:RoleCommentator": {
+   "sig": "19f0b166",
+   "v": "ok"
+  },
+  "Common:RoleCommentatorDescription": {
+   "sig": "b9e693dd",
+   "v": "ok"
+  },
+  "Common:RoleContentCreatorDescription": {
+   "sig": "0208e6e2",
+   "v": "ok"
+  },
+  "Common:RoleEditorDescription": {
+   "sig": "d2798d6a",
+   "v": "ok",
+   "s": "기존 파일 작업: 보기, 편집, 양식 작성, 검토, 댓글 달기.",
+   "d": "Commenting is '댓글 달기' and form filling is '양식 작성' in the rest of the interface."
+  },
+  "Common:RoleFormFiller": {
+   "sig": "a27ae0c4",
+   "v": "ok"
+  },
+  "Common:RoleFormFillerDescription": {
+   "sig": "cd69476b",
+   "v": "ok",
+   "s": "기존 파일 작업: 보기, 양식 작성, 검토, 댓글 달기.",
+   "d": "Commenting is '댓글 달기' and form filling is '양식 작성' in the rest of the interface."
+  },
+  "Common:RolePortalAdminDescription": {
+   "sig": "8b9eba9a",
+   "v": "ok"
+  },
+  "Common:RoleReviewerDescription": {
+   "sig": "dd51c04b",
+   "v": "ok"
+  },
+  "Common:RoleRoomAdminFormRoomDescription": {
+   "sig": "2699241d",
+   "v": "ok"
+  },
+  "Common:RoleRoomManagerDescription": {
+   "sig": "bf28b717",
+   "v": "ok"
+  },
+  "Common:RoomCover": {
+   "sig": "6743d27f",
+   "v": "ok"
+  },
+  "Common:RoomFilesLifetime": {
+   "sig": "732c66b9",
+   "v": "ok",
+   "s": "이 방의 파일 수명은 {{days}}{{period}}(으)로 설정되어 있습니다"
+  },
+  "Common:RoomGroups": {
+   "sig": "4fc21165",
+   "v": "ok"
+  },
+  "Common:RoomIndexExportLocation": {
+   "sig": "7f2ad9e3",
+   "v": "ok"
+  },
+  "Common:RoomIndexingDisabled": {
+   "sig": "eb42faba",
+   "v": "ok"
+  },
+  "Common:RoomIndexingEnabled": {
+   "sig": "dbb34cbd",
+   "v": "ok"
+  },
+  "Common:RoomInfo": {
+   "sig": "7addb58e",
+   "v": "ok"
+  },
+  "Common:RoomLifeTimeDisabled": {
+   "sig": "c9188927",
+   "v": "ok"
+  },
+  "Common:RoomLifeTimeSet": {
+   "sig": "cf26e999",
+   "v": "ok",
+   "s": "방에 있는 모든 파일의 수명이 <1>{{data}}</1>(으)로 설정되었습니다"
+  },
+  "Common:RoomLinkExpired": {
+   "sig": "a0da7093",
+   "v": "ok"
+  },
+  "Common:RoomManager": {
+   "sig": "657ab64a",
+   "v": "ok"
+  },
+  "Common:RoomName": {
+   "sig": "ba384677",
+   "v": "ok"
+  },
+  "Common:RoomNotAvailable": {
+   "sig": "cc524c5f",
+   "v": "ok"
+  },
+  "Common:RoomPublicBarDescription": {
+   "sig": "a7e9721c",
+   "v": "ok"
+  },
+  "Common:RoomQuotaLimitWarning": {
+   "sig": "8f43ca59",
+   "v": "ok"
+  },
+  "Common:RoomQuotaReached": {
+   "sig": "3e98aa32",
+   "v": "ok"
+  },
+  "Common:RoomRemoveUserConfirmationText": {
+   "sig": "7c970e17",
+   "v": "ok"
+  },
+  "Common:RoomRevokeSharedLinkDescriptionCustomRoom": {
+   "sig": "98402ea6",
+   "v": "ok"
+  },
+  "Common:RoomRevokeSharedLinkDescriptionPublicRoom": {
+   "sig": "264367f4",
+   "v": "ok"
+  },
+  "Common:RoomStorageLimitExceeded": {
+   "sig": "15688d5a",
+   "v": "ok"
+  },
+  "Common:RoomTags": {
+   "sig": "85c2dc2d",
+   "v": "ok"
+  },
+  "Common:RoomWatermarkDisabled": {
+   "sig": "c8bf67ec",
+   "v": "ok"
+  },
+  "Common:RoomWatermarkSet": {
+   "sig": "832681b8",
+   "v": "ok"
+  },
+  "Common:RoomsModule": {
+   "sig": "13a34de0",
+   "v": "ok"
+  },
+  "Common:RoomsPinLimitMessage": {
+   "sig": "6309c0da",
+   "v": "ok",
+   "s": "방은 상단에 최대 10개까지만 고정할 수 있습니다. 현재 고정된 방 중 일부의 고정을 해제하세요."
+  },
+  "Common:RoomsQuotaAlmostExhausted": {
+   "sig": "fada55a5",
+   "v": "ok"
+  },
+  "Common:RoomsUnpinned": {
+   "sig": "59da8446",
+   "v": "ok"
+  },
+  "Common:SalesDepartmentRequest": {
+   "sig": "39cb1f26",
+   "v": "ok"
+  },
+  "Common:SaveOrChange": {
+   "sig": "52c919b2",
+   "v": "ok"
+  },
+  "Common:SectionMoveNotification": {
+   "sig": "4ea3c720",
+   "v": "ok"
+  },
+  "Common:SelectFolder": {
+   "sig": "af5f9dc7",
+   "v": "ok"
+  },
+  "Common:SelectorInfoBarTitle": {
+   "sig": "78c84f91",
+   "v": "ok"
+  },
+  "Common:SelectorVDREmptyScreenDescription": {
+   "sig": "90758adf",
+   "v": "ok"
+  },
+  "Common:ServiceLimitsNoPaymentMethod": {
+   "sig": "78e9c2ca",
+   "v": "ok"
+  },
+  "Common:ShareInTheRoom": {
+   "sig": "4aba92f7",
+   "v": "ok"
+  },
+  "Common:SharePermissionsEntityAccessScope": {
+   "sig": "503983f9",
+   "v": "ok",
+   "s": "<1>{{accessType}}</1>: {{shareParent}}의 {{shareContents}}에 대한 <3>{{accessRights}}</3> 권한.",
+   "d": "Fixed particles 은 and 을 are wrong for the inserted words ('누구나은', '콘텐츠을'), and an access right such as '읽기 전용' cannot be followed by '할 수 있습니다'."
+  },
+  "Common:Shared": {
+   "sig": "879d7b82",
+   "v": "ok"
+  },
+  "Common:SharedBy": {
+   "sig": "bea21136",
+   "v": "ok"
+  },
+  "Common:ShowAboutWindow": {
+   "sig": "579512a1",
+   "v": "ok"
+  },
+  "Common:SignUpWithNextcloud": {
+   "sig": "3ae20a85",
+   "v": "ok"
+  },
+  "Common:SignUpWithWechat": {
+   "sig": "110bda44",
+   "v": "ok"
+  },
+  "Common:SkillSetOwnerSelectorInfo": {
+   "sig": "646f8dd4",
+   "v": "ok"
+  },
+  "Common:SoftwareLicense": {
+   "sig": "0c40ab0c",
+   "v": "ok"
+  },
+  "Common:StartFillingBarDescription": {
+   "sig": "325212a0",
+   "v": "ok"
+  },
+  "Common:StorageUponRequest": {
+   "sig": "52ad2901",
+   "v": "ok"
+  },
+  "Common:StorageWarning": {
+   "sig": "63b99782",
+   "v": "ok"
+  },
+  "Common:SuccessDeleteThirdParty": {
+   "sig": "56f81ea2",
+   "v": "ok"
+  },
+  "Common:SuccessfulConnectionOfAThirdParty": {
+   "sig": "6e858641",
+   "v": "ok"
+  },
+  "Common:SwitchPlan": {
+   "sig": "9f3a6485",
+   "v": "ok"
+  },
+  "Common:TemporaryStorage": {
+   "sig": "526a0525",
+   "v": "ok"
+  },
+  "Common:ThirdPartyStorage": {
+   "sig": "a6f836aa",
+   "v": "ok"
+  },
+  "Common:ThirdPartyStorageDescription": {
+   "sig": "874df152",
+   "v": "ok"
+  },
+  "Common:TitleShowActions": {
+   "sig": "9456da30",
+   "v": "ok"
+  },
+  "Common:ToUseAddProvider": {
+   "sig": "b4197397",
+   "v": "ok"
+  },
+  "Common:TopUpAndUpgrade": {
+   "sig": "ff0627ae",
+   "v": "ok"
+  },
+  "Common:TopUpAndUpgradeHint": {
+   "sig": "95714621",
+   "v": "ok"
+  },
+  "Common:TopUpBeforeNextPayment": {
+   "sig": "b23b7111",
+   "v": "ok"
+  },
+  "Common:TopUpDeclined": {
+   "sig": "2a03da37",
+   "v": "ok"
+  },
+  "Common:TopUpToReactivateStorage": {
+   "sig": "7da52b28",
+   "v": "ok"
+  },
+  "Common:TourAccess": {
+   "sig": "bef6575b",
+   "v": "ok",
+   "s": "이 양식 공간에 액세스할 수 있는 사용자를 관리합니다. 권한을 제어하려면 양식 관리자 및 양식 담당자를 추가하세요."
+  },
+  "Common:TourBilling": {
+   "sig": "6c371c69",
+   "v": "ok"
+  },
+  "Common:TourCompletedFolder": {
+   "sig": "0b4bcbb9",
+   "v": "ok"
+  },
+  "Common:TrashMoveConfirmation": {
+   "sig": "b06e1dc7",
+   "v": "ok"
+  },
+  "Common:TrialDaysLeft": {
+   "sig": "b6dc40a4",
+   "v": "ok"
+  },
+  "Common:TryAgain": {
+   "sig": "781d8602",
+   "v": "ok"
+  },
+  "Common:TryBusiness": {
+   "sig": "0a9bd01b",
+   "v": "ok"
+  },
+  "Common:UnknownPayerAdminUnpaid": {
+   "sig": "62847a1d",
+   "v": "ok"
+  },
+  "Common:UnknownPayerForAdmin": {
+   "sig": "1f334764",
+   "v": "ok"
+  },
+  "Common:UpgradeToProBannerHeader": {
+   "sig": "18d550c8",
+   "v": "ok"
+  },
+  "Common:UploadFromDevice": {
+   "sig": "e9f9d3ba",
+   "v": "ok"
+  },
+  "Common:Usage": {
+   "sig": "65d600f3",
+   "v": "ok"
+  },
+  "Common:UseCustomFilter": {
+   "sig": "eee0f6f2",
+   "v": "ok"
+  },
+  "Common:UseTemplate": {
+   "sig": "0e494eee",
+   "v": "ok"
+  },
+  "Common:UserAgentMaxAvailableRoleWarning": {
+   "sig": "4cd4c5f7",
+   "v": "ok"
+  },
+  "Common:UserMaxAvailableRoleWarning": {
+   "sig": "602b705a",
+   "v": "ok"
+  },
+  "Common:ViewTiles": {
+   "sig": "92878a1f",
+   "v": "ok"
+  },
+  "Common:WantLeaveAgent": {
+   "sig": "d23db877",
+   "v": "ok"
+  },
+  "Common:WantToContinue": {
+   "sig": "ca4a19b0",
+   "v": "ok"
+  },
+  "Common:WhoHasAccess": {
+   "sig": "238518dc",
+   "v": "ok"
+  },
+  "Common:WorkInProgress": {
+   "sig": "de2099a9",
+   "v": "ok"
+  },
+  "Common:You": {
+   "sig": "d5bc823e",
+   "v": "ok"
+  },
+  "Common:YourName": {
+   "sig": "eacfeae0",
+   "v": "ok"
+  },
+  "CompletedForm:CheckReadyForms": {
+   "sig": "c479030a",
+   "v": "ok"
+  },
+  "CompletedForm:DescriptionForAnonymous": {
+   "sig": "c925aa34",
+   "v": "ok"
+  },
+  "CompletedForm:FormVDRConfirmationOfStartTitle": {
+   "sig": "8a97dd7b",
+   "v": "ok",
+   "s": "방에서 양식을 작성할 준비가 되었습니다"
+  },
+  "CompletedForm:FormVDRFinalizedDescription": {
+   "sig": "8663ff93",
+   "v": "ok"
+  },
+  "CompletedForm:FormVDRSectionCompletedDescription": {
+   "sig": "106dfde7",
+   "v": "ok"
+  },
+  "CompletedForm:FormVDRYouFirstRecepientDescription": {
+   "sig": "f50c202a",
+   "v": "ok"
+  },
+  "CompletedForm:LinkToViewOnlyForm": {
+   "sig": "0b7bb52e",
+   "v": "ok"
+  },
+  "Confirm:ConnectAppDescription": {
+   "sig": "c4292645",
+   "v": "ok"
+  },
+  "Confirm:DeleteProfileConfirmation": {
+   "sig": "fc15d12c",
+   "v": "ok"
+  },
+  "Confirm:DeleteProfileConfirmationInfo": {
+   "sig": "cca37317",
+   "v": "ok",
+   "s": "\"내 계정 비활성화\"를 클릭하면 당사의 <1>개인정보 처리방침</1>에 동의하는 것으로 간주됩니다."
+  },
+  "Confirm:DeleteProfileSuccessMessage": {
+   "sig": "16b75637",
+   "v": "ok"
+  },
+  "Confirm:EnterPhone": {
+   "sig": "36215539",
+   "v": "ok"
+  },
+  "Confirm:GetSuitableApp": {
+   "sig": "414943eb",
+   "v": "ok"
+  },
+  "Confirm:SuccessDeactivate": {
+   "sig": "e79732f1",
+   "v": "ok"
+  },
+  "Confirm:SuccessReactivate": {
+   "sig": "a99de3a1",
+   "v": "ok"
+  },
+  "Confirm:SuccessRemoved": {
+   "sig": "ddcd4092",
+   "v": "ok"
+  },
+  "Confirm:TermsAndConditions": {
+   "sig": "9152b8cf",
+   "v": "ok",
+   "s": "계속하면 당사의 <1>이용 약관</1> 및 <2>개인정보 처리방침</2>을 이해하고 이에 동의하는 것으로 간주됩니다."
+  },
+  "Confirm:TfaTitle": {
+   "sig": "8cd0c703",
+   "v": "ok"
+  },
+  "ConvertDialog:ConvertedFileDestination": {
+   "sig": "369e75dd",
+   "v": "ok"
+  },
+  "ConvertPasswordDialog:ConversionPasswordMasterFormCaption": {
+   "sig": "6c926058",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:CreateRoomConfirmation": {
+   "sig": "9ff035a0",
+   "v": "ok",
+   "s": "스토리지를 연결하지 않고 계속하시겠습니까?\n아직 연결되지 않은 타사 스토리지 옵션을 선택했습니다. 서비스를 연결하지 않고 진행하면 이 옵션은 추가되지 않습니다."
+  },
+  "CreateEditRoomDialog:CreateRoomWatermarksConfirmation": {
+   "sig": "0194219e",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:FileLifetimeDescription": {
+   "sig": "c75d0244",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:PublicRoomBarDescription": {
+   "sig": "a7b35c4f",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:RoomEditing": {
+   "sig": "6662e32c",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:StorageDescriptionAgent": {
+   "sig": "6feddc9b",
+   "v": "ok",
+   "s": "에이전트당 스토리지 할당량이 설정되었습니다. 이 값을 변경하거나 스토리지 제한을 비활성화할 수 있습니다."
+  },
+  "CreateEditRoomDialog:StorageDescriptionKnowledgeBase": {
+   "sig": "91410922",
+   "v": "ok",
+   "s": "지식 기반당 스토리지 할당량이 설정되었습니다. 이 값을 변경하거나 스토리지 제한을 비활성화할 수 있습니다."
+  },
+  "CreateEditRoomDialog:StorageDescriptionSkillSet": {
+   "sig": "1a445a8e",
+   "v": "ok",
+   "s": "스킬 세트당 스토리지 할당량이 설정되었습니다. 이 값을 변경하거나 스토리지 제한을 비활성화할 수 있습니다."
+  },
+  "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert": {
+   "sig": "80ab7367",
+   "v": "ok"
+  },
+  "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription": {
+   "sig": "dfc8c65c",
+   "v": "ok",
+   "s": "파일은 타사 {{thirdpartyTitle}} 스토리지의 \"{{thirdpartyFolderName}}\" 폴더에 저장됩니다.\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  "CreateEditRoomDialog:ThirdPartyStorageRoomAdminNoStorageAlert": {
+   "sig": "4891b565",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:AbortTransfer": {
+   "sig": "688a5704",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:AllDataTransferred": {
+   "sig": "06186932",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:Interrupted": {
+   "sig": "41c06eac",
+   "v": "ok",
+   "s": "중단되었습니다. 일부 데이터를 이전하지 못했습니다"
+  },
+  "DataReassignmentDialog:MoreAboutDataTransfer": {
+   "sig": "3ab8d70d",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:ReassigningDataToItself": {
+   "sig": "921585d0",
+   "v": "ok"
+  },
+  "DataReassignmentDialog:RoomsOnlyReassignment": {
+   "sig": "d891d5b6",
+   "v": "ok",
+   "s": "연락처가 생성한 방이 이전될 예정입니다."
+  },
+  "DataReassignmentDialog:StartTransferAgain": {
+   "sig": "21bee369",
+   "v": "ok"
+  },
+  "DeepLink:RememberChoice": {
+   "sig": "a5f98e50",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteFilesForever": {
+   "sig": "1ebbf32c",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteItemsSharedNote": {
+   "sig": "b78d2e18",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteTemplate": {
+   "sig": "e08ae8fb",
+   "v": "ok"
+  },
+  "DeleteDialog:DeleteTemplates": {
+   "sig": "439533cc",
+   "v": "ok"
+  },
+  "DeleteDialog:removeFromListDescription": {
+   "sig": "c1baa07b",
+   "v": "ok"
+  },
+  "DeleteDialog:removeFromListDescriptionPlural": {
+   "sig": "924315e3",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest": {
+   "sig": "2b9638f2",
+   "v": "ok"
+  },
+  "DeleteProfileEverDialog:PersonalDataDeletionInfo": {
+   "sig": "c953adb9",
+   "v": "ok"
+  },
+  "DeleteSelfProfileDialog:DeleteOwnerRestrictionText": {
+   "sig": "8a682d51",
+   "v": "ok"
+  },
+  "DeleteSelfProfileDialog:DeleteProfileInfo": {
+   "sig": "654e13e0",
+   "v": "ok"
+  },
+  "DocsConnect:CardDescription": {
+   "sig": "1ed82ec2",
+   "v": "ok"
+  },
+  "DocsConnect:ChipAutomationApi": {
+   "sig": "8a3bb680",
+   "v": "ok"
+  },
+  "DocsConnect:CopySecretKey": {
+   "sig": "ab29c0f0",
+   "v": "ok"
+  },
+  "DocsConnect:EditorPreviewFailed": {
+   "sig": "195aa0f1",
+   "v": "ok"
+  },
+  "DocsConnect:OfDays": {
+   "sig": "4e0e1aec",
+   "v": "ok"
+  },
+  "DocsConnect:Plus": {
+   "sig": "bbffb05b",
+   "v": "ok"
+  },
+  "DocsConnect:ResetAccessRulesTitle": {
+   "sig": "e5a02ecf",
+   "v": "ok"
+  },
+  "DocsConnect:SecretKeyLabel": {
+   "sig": "80221d53",
+   "v": "ok"
+  },
+  "DocsConnect:TopUpHint": {
+   "sig": "9f4265e1",
+   "v": "ok"
+  },
+  "DocsConnect:TrialAvailable": {
+   "sig": "7601779e",
+   "v": "ok"
+  },
+  "EmptyView:CollaborationRoomEmptyTitle": {
+   "sig": "5de3c00d",
+   "v": "ok"
+  },
+  "EmptyView:CollaboratorEmptyTitle": {
+   "sig": "9215722c",
+   "v": "ok"
+  },
+  "EmptyView:CreateNewFileDescription": {
+   "sig": "ee270a0a",
+   "v": "ok"
+  },
+  "EmptyView:CreateRoomDescriotionOption": {
+   "sig": "dbeecd27",
+   "v": "ok"
+  },
+  "EmptyView:CreateRoomTitleOption": {
+   "sig": "395df08e",
+   "v": "ok"
+  },
+  "EmptyView:CustomRoomEmptyTitle": {
+   "sig": "794fab6e",
+   "v": "ok"
+  },
+  "EmptyView:EmptyGroupAddedUserOptionDescription": {
+   "sig": "dc50359f",
+   "v": "ok"
+  },
+  "EmptyView:EmptyGroupsCreateGroupOptionDescription": {
+   "sig": "5715ac8b",
+   "v": "ok"
+  },
+  "EmptyView:EmptyRootRoomUserDescription": {
+   "sig": "9f8a46c8",
+   "v": "ok"
+  },
+  "EmptyView:EmptyRootRoomUserTitle": {
+   "sig": "2a002446",
+   "v": "ok"
+  },
+  "EmptyView:EmptyTemplatesDescription": {
+   "sig": "cd816013",
+   "v": "ok"
+  },
+  "EmptyView:FormFolderDefaultDescription": {
+   "sig": "f2f19a03",
+   "v": "ok"
+  },
+  "EmptyView:InviteRootRoomDescription": {
+   "sig": "84b15b25",
+   "v": "ok"
+  },
+  "EmptyView:InviteUsersOptionDescription": {
+   "sig": "a71d2b51",
+   "v": "ok"
+  },
+  "EmptyView:KnowledgeBaseUploadDeviceDescription": {
+   "sig": "ca494477",
+   "v": "ok"
+  },
+  "EmptyView:ManageAccess": {
+   "sig": "8f2dbf96",
+   "v": "ok"
+  },
+  "EmptyView:MigrationDataDescription": {
+   "sig": "8d6485d1",
+   "v": "ok"
+  },
+  "EmptyView:PublicRoomEmptyTitle": {
+   "sig": "f3211a9b",
+   "v": "ok"
+  },
+  "EmptyView:SharePublicRoomOptionTitle": {
+   "sig": "43cb31bf",
+   "v": "ok"
+  },
+  "EmptyView:UploadDeviceOptionDescription": {
+   "sig": "e5e0258a",
+   "v": "ok"
+  },
+  "EmptyView:UploadDeviceOptionTitle": {
+   "sig": "3e531585",
+   "v": "ok"
+  },
+  "EmptyView:UploadFromPortalTitle": {
+   "sig": "e5690a00",
+   "v": "ok"
+  },
+  "Files:AddUsersOrGroupsDescription": {
+   "sig": "c26db023",
+   "v": "ok"
+  },
+  "Files:AddUsersOrGroupsInfo": {
+   "sig": "fc601737",
+   "v": "ok"
+  },
+  "Files:AddUsersOrGroupsInfoGroups": {
+   "sig": "c05fbd85",
+   "v": "ok"
+  },
+  "Files:AfterFilesWillBeDeletedPermanently": {
+   "sig": "0b0c31a9",
+   "v": "ok"
+  },
+  "Files:ExitWithoutSavingDescription": {
+   "sig": "9e5a06ac",
+   "v": "ok"
+  },
+  "Files:ExportRoomIndex": {
+   "sig": "bf404c8c",
+   "v": "ok"
+  },
+  "Files:ExportRoomIndexAlreadyInProgressError": {
+   "sig": "f7198f76",
+   "v": "ok"
+  },
+  "Files:ExportingIndex": {
+   "sig": "341b8fb3",
+   "v": "ok"
+  },
+  "Files:FileRenamed": {
+   "sig": "2c3a6bc8",
+   "v": "ok"
+  },
+  "Files:FilesMovedToTrashNotice": {
+   "sig": "a7f40a8b",
+   "v": "ok"
+  },
+  "Files:FolderRenamed": {
+   "sig": "6081bb1d",
+   "v": "ok"
+  },
+  "Files:KnowledgeBaseFromRoomPaidNotice": {
+   "sig": "25c09e7a",
+   "v": "ok"
+  },
+  "Files:KnowledgeBaseFromRoomWillBeCopied": {
+   "sig": "edd09a2c",
+   "v": "ok"
+  },
+  "Files:KnowledgeBaseFromRoomWillNotBeCopied": {
+   "sig": "d99c8475",
+   "v": "ok"
+  },
+  "Files:LifetimeDialogDescription": {
+   "sig": "5755e993",
+   "v": "ok"
+  },
+  "Files:MarkingRead": {
+   "sig": "b631acb3",
+   "v": "ok"
+  },
+  "Files:MeAndMembers": {
+   "sig": "89aa79d3",
+   "v": "ok"
+  },
+  "Files:MeAndMembersAndGroups": {
+   "sig": "53f400e0",
+   "v": "ok"
+  },
+  "Files:MoveToPublicRoomTitle": {
+   "sig": "b34c20b0",
+   "v": "ok"
+  },
+  "Files:MovingToTrash": {
+   "sig": "3323379c",
+   "v": "ok"
+  },
+  "Files:NewInRoom": {
+   "sig": "e3fcbf80",
+   "v": "ok"
+  },
+  "Files:NewInRooms": {
+   "sig": "e3fcbf80",
+   "v": "ok"
+  },
+  "Files:OpenedViaLink": {
+   "sig": "610f9795",
+   "v": "ok"
+  },
+  "Files:Reorder": {
+   "sig": "918237e7",
+   "v": "ok"
+  },
+  "Files:ReorderIndex": {
+   "sig": "c451ce09",
+   "v": "ok"
+  },
+  "Files:RevokeSharedLinkDescriptionCustomRoom": {
+   "sig": "98402ea6",
+   "v": "ok"
+  },
+  "Files:RevokeSharedLinkDescriptionPublicRoom": {
+   "sig": "264367f4",
+   "v": "ok"
+  },
+  "Files:RoomEmptyContainerDescription": {
+   "sig": "c78e1667",
+   "v": "ok"
+  },
+  "Files:RoomTagsTooltip": {
+   "sig": "9ef6f67d",
+   "v": "ok"
+  },
+  "Files:RoomTemplate": {
+   "sig": "36b45cea",
+   "v": "ok"
+  },
+  "Files:RoomTemplateDescription": {
+   "sig": "51cd2b02",
+   "v": "ok"
+  },
+  "Files:SaveAsTemplateToast": {
+   "sig": "7c5b40db",
+   "v": "ok"
+  },
+  "Files:ScheduledTrashMove": {
+   "sig": "132580e0",
+   "v": "ok"
+  },
+  "Files:ShareFolderRoomDescription": {
+   "sig": "578b004d",
+   "v": "ok"
+  },
+  "Files:SyncWithDatabaseError": {
+   "sig": "e78faeed",
+   "v": "ok"
+  },
+  "Files:SyncWithDatabaseStatus": {
+   "sig": "0b9bd499",
+   "v": "ok"
+  },
+  "Files:TemplateAvailableDescription": {
+   "sig": "cdd1b3b7",
+   "v": "ok"
+  },
+  "Files:TemplateRemoved": {
+   "sig": "1657a265",
+   "v": "ok"
+  },
+  "Files:TemplateRoomCreated": {
+   "sig": "0122107b",
+   "v": "ok"
+  },
+  "Files:TooltipElementsCopyMessage": {
+   "sig": "d7a050f3",
+   "v": "ok"
+  },
+  "Files:TooltipElementsMoveMessage": {
+   "sig": "d1e1d582",
+   "v": "ok"
+  },
+  "Files:WillBeDeletedPermanently": {
+   "sig": "1e5db5f8",
+   "v": "ok"
+  },
+  "Files:YourUserTypeHasChanged": {
+   "sig": "57aec3fb",
+   "v": "ok"
+  },
+  "FilesTour:TourSharedEmpty": {
+   "sig": "3a89cc3a",
+   "v": "ok"
+  },
+  "FillPDFDialog:FillOutButtonLabel": {
+   "sig": "de0a126e",
+   "v": "ok"
+  },
+  "FillPDFDialog:FillPDFDialogTitle": {
+   "sig": "5ed3110e",
+   "v": "ok"
+  },
+  "FormGallery:ErrorViewHeader": {
+   "sig": "d1761b25",
+   "v": "ok"
+  },
+  "FormsTour:FormsFillYourself": {
+   "sig": "4c336ef2",
+   "v": "ok",
+   "s": "양식을 직접 작성하시나요? 양식이 시작되면 ‘작성’을 선택하거나 양식을 열어 내 사본을 작성하세요. 초안은 제출할 때까지 {{inProgress}}에 보관됩니다.",
+   "d": "The quoted '양식을 작성해주세요' does not match the menu item Fill (Common:FillFormButton), whose label is corrected to '작성'."
+  },
+  "FormsTour:FormsShare": {
+   "sig": "e0ec3643",
+   "v": "ok",
+   "s": "양식 메뉴에서 ‘작성 시작’을 선택해 양식을 시작하세요. 그런 다음 링크를 공유하거나 사람들을 {{formFiller}}(으)로 공간에 초대하세요. 초대된 사람은 ‘작성’을 선택하거나 양식을 열어 자신의 사본을 작성할 수 있습니다.",
+   "d": "The quoted '양식을 작성해주세요' does not match the menu item Fill (Common:FillFormButton), whose label is corrected to '작성'."
+  },
+  "FormsTour:FormsTemplates": {
+   "sig": "37d7fee1",
+   "v": "ok"
+  },
+  "GroupingRooms:DisablingRoomGroups": {
+   "sig": "5ffeafbe",
+   "v": "ok"
+  },
+  "GroupingRooms:EditRoomGroups": {
+   "sig": "79bd86a3",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomGrouping": {
+   "sig": "8ccdb055",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomGroupingDisabled": {
+   "sig": "56b6f70a",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomGroupingEnabled": {
+   "sig": "6d399be3",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomGroupingSettingDescription": {
+   "sig": "954107fd",
+   "v": "ok",
+   "s": "방을 폴더로 그룹화하고 쉽게 전환할 수 있습니다."
+  },
+  "GroupingRooms:RoomsAddedToGroup": {
+   "sig": "6c154226",
+   "v": "ok"
+  },
+  "GroupingRooms:RoomsRemovedFromGroup": {
+   "sig": "5e289b3e",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysClearAll": {
+   "sig": "97bfa063",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysCreatePresentation": {
+   "sig": "ba7c6be2",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysCreateSpreadsheet": {
+   "sig": "38eba404",
+   "v": "ok"
+  },
+  "HotkeysPanel:HotkeysGoToParentFolder": {
+   "sig": "8e253eed",
+   "v": "ok"
+  },
+  "InfoPanel:AndMoreLabel": {
+   "sig": "9e219258",
+   "v": "ok",
+   "s": "<1>+{{count}}</1> 더 보기"
+  },
+  "InfoPanel:FeedLocationRoomLabel": {
+   "sig": "7802b4e1",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAINotConnectedDescription": {
+   "sig": "f87c5721",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAIProviderNotConnected": {
+   "sig": "9dfa609a",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin": {
+   "sig": "50d11b03",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAIReadyDescriptionFolder": {
+   "sig": "e4f44602",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAIReadyDescriptionRoom": {
+   "sig": "fb46dcb2",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomAIUnlockTitle": {
+   "sig": "e762f2e9",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomCollectionConnectedDescriptionRoom": {
+   "sig": "fced9d1b",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomConnectDatabase": {
+   "sig": "31ef2e03",
+   "v": "ok"
+  },
+  "InfoPanel:FormRoomGoToCompleteFolder": {
+   "sig": "08cbdd15",
+   "v": "ok"
+  },
+  "InfoPanel:GroupsEmptyScreenText": {
+   "sig": "94c22740",
+   "v": "ok"
+  },
+  "InfoPanel:HistoryThirdParty": {
+   "sig": "9d05d9a4",
+   "v": "ok"
+  },
+  "InfoPanel:Resolution": {
+   "sig": "ee786f88",
+   "v": "ok"
+  },
+  "JavascriptSdk:AllTypes": {
+   "sig": "e096e381",
+   "v": "ok"
+  },
+  "JavascriptSdk:CSPHelp": {
+   "sig": "239f8871",
+   "v": "ok"
+  },
+  "JavascriptSdk:CSPUrlHelp": {
+   "sig": "a44bca0f",
+   "v": "ok"
+  },
+  "JavascriptSdk:CancelButtonText": {
+   "sig": "43622b68",
+   "v": "ok"
+  },
+  "JavascriptSdk:ConnectorAutomateBuildStep": {
+   "sig": "5766917b",
+   "v": "ok"
+  },
+  "JavascriptSdk:ConnectorAutomateSubtitle": {
+   "sig": "bf99bb66",
+   "v": "ok"
+  },
+  "JavascriptSdk:ConnectorEmbedSubtitle": {
+   "sig": "d2f086f1",
+   "v": "ok"
+  },
+  "JavascriptSdk:ConnectorsDescription": {
+   "sig": "660f360a",
+   "v": "ok"
+  },
+  "JavascriptSdk:CreateSamplePublicRoom": {
+   "sig": "d93be29c",
+   "v": "ok"
+  },
+  "JavascriptSdk:FileTypeDisplay": {
+   "sig": "17d149a1",
+   "v": "ok"
+  },
+  "JavascriptSdk:InitializeSDK": {
+   "sig": "f478b962",
+   "v": "ok"
+  },
+  "JavascriptSdk:ItemsCountDescription": {
+   "sig": "28ca80a7",
+   "v": "ok"
+  },
+  "JavascriptSdk:LinkSetDescription": {
+   "sig": "0f7cb0b5",
+   "v": "ok"
+  },
+  "JavascriptSdk:LinkSetDescription2": {
+   "sig": "64700b90",
+   "v": "ok"
+  },
+  "JavascriptSdk:LinkSetDescription3": {
+   "sig": "aea66c76",
+   "v": "ok"
+  },
+  "JavascriptSdk:MobileOnly": {
+   "sig": "2d02624c",
+   "v": "ok"
+  },
+  "JavascriptSdk:NPMCodeConfigStep": {
+   "sig": "5b5246b3",
+   "v": "ok"
+  },
+  "JavascriptSdk:PublicRoomPresetInfo": {
+   "sig": "0f395f3b",
+   "v": "ok"
+  },
+  "JavascriptSdk:RightPanelCollapsed": {
+   "sig": "bb6dc785",
+   "v": "ok"
+  },
+  "JavascriptSdk:RoomFilter": {
+   "sig": "ba815cdb",
+   "v": "ok"
+  },
+  "JavascriptSdk:RoomTypeDisplay": {
+   "sig": "bd4bc349",
+   "v": "ok"
+  },
+  "JavascriptSdk:Scale": {
+   "sig": "d30f9e79",
+   "v": "ok"
+  },
+  "JavascriptSdk:SelectButtonText": {
+   "sig": "680830f0",
+   "v": "ok"
+  },
+  "JavascriptSdk:SelectToPortal": {
+   "sig": "aaba2b95",
+   "v": "ok"
+  },
+  "JavascriptSdk:SelectTypes": {
+   "sig": "b350fd21",
+   "v": "ok"
+  },
+  "JavascriptSdk:SubtitleDescription": {
+   "sig": "a8766e45",
+   "v": "ok"
+  },
+  "JavascriptSdk:TabPlugins": {
+   "sig": "45343661",
+   "v": "ok"
+  },
+  "JavascriptSdk:UploaderDescription": {
+   "sig": "51fb6a8f",
+   "v": "ok"
+  },
+  "JavascriptSdk:UploaderPresetInfo": {
+   "sig": "b7126e0b",
+   "v": "ok"
+  },
+  "JavascriptSdk:VoidReturn": {
+   "sig": "aaafe85d",
+   "v": "ok"
+  },
+  "Ldap:LdapAddCertificateToStoreConfirmation": {
+   "sig": "7a4e7114",
+   "v": "ok"
+  },
+  "Ldap:LdapAutoSyncToggleDescription": {
+   "sig": "177216c1",
+   "v": "ok"
+  },
+  "Ldap:LdapDisclaimer": {
+   "sig": "448902d0",
+   "v": "ok"
+  },
+  "Ldap:LdapGroupDNTooltip": {
+   "sig": "7fad6e1e",
+   "v": "ok"
+  },
+  "Ldap:LdapGroupFilterTooltip": {
+   "sig": "9a45fd79",
+   "v": "ok"
+  },
+  "Ldap:LdapGroupMembershipTooltip": {
+   "sig": "134dd2ec",
+   "v": "ok"
+  },
+  "Ldap:LdapIntegrationDescription": {
+   "sig": "471af6f3",
+   "v": "ok",
+   "s": "LDAP를 통해 사용자와 그룹을 가져오고, 사용자가 LDAP 자격 증명으로 로그인할 수 있도록 합니다. 사용자는 이 설정을 저장하는 즉시 가져오며, 이후에 추가된 사용자는 처음 로그인할 때 가져옵니다. LDAP 로그인만 허용하려면 {{sectionName}}을(를) 통한 신규 멤버 초대를 비활성화하세요: <1>{{link}}</1>"
+  },
+  "Ldap:LdapLoginTooltip": {
+   "sig": "2d3144be",
+   "v": "ok"
+  },
+  "Ldap:LdapMobileSettingsDescription": {
+   "sig": "8e86a3c6",
+   "v": "ok"
+  },
+  "Ldap:LdapMobileSyncDescription": {
+   "sig": "482932e8",
+   "v": "ok"
+  },
+  "Ldap:LdapSecondName": {
+   "sig": "4309bd8d",
+   "v": "ok"
+  },
+  "Ldap:LdapSettingsSerialNumber": {
+   "sig": "64eefd75",
+   "v": "ok"
+  },
+  "Ldap:LdapToggleDescription": {
+   "sig": "df09ba5c",
+   "v": "ok"
+  },
+  "Ldap:LdapUserFilterTooltip": {
+   "sig": "94f4532c",
+   "v": "ok"
+  },
+  "Login:ErrorInvalidText": {
+   "sig": "8f320837",
+   "v": "ok"
+  },
+  "Login:MessageSendPasswordRecoveryInstructionsOnEmail": {
+   "sig": "30e56eb9",
+   "v": "ok"
+  },
+  "Login:PasswordRecoveryTitle": {
+   "sig": "2d40d602",
+   "v": "ok"
+  },
+  "Login:RegisterTextBodyAfterDomainsList": {
+   "sig": "42d62c44",
+   "v": "ok"
+  },
+  "Login:RegisterTextBodyBeforeDomainsList": {
+   "sig": "38c5b21a",
+   "v": "ok"
+  },
+  "Login:RememberHelper": {
+   "sig": "3d2c83d5",
+   "v": "ok"
+  },
+  "Login:SignInLdapHelper": {
+   "sig": "ae0c3984",
+   "v": "ok"
+  },
+  "MainBar:ArchivedRoomsOrContact": {
+   "sig": "30e10dac",
+   "v": "ok"
+  },
+  "MainBar:ConfirmEmailHeader": {
+   "sig": "173aea85",
+   "v": "ok"
+  },
+  "MainBar:PersonalUserQuotaDescription": {
+   "sig": "41d1b84a",
+   "v": "ok"
+  },
+  "MainBar:RemoveFilesOrContactToUpgradeQuota": {
+   "sig": "db61141e",
+   "v": "ok"
+  },
+  "MainBar:RequestActivation": {
+   "sig": "b0e8206d",
+   "v": "ok"
+  },
+  "MainBar:RoomQuotaDescription": {
+   "sig": "646d23fe",
+   "v": "ok"
+  },
+  "MainBar:RoomQuotaHeader": {
+   "sig": "6bee93e5",
+   "v": "ok"
+  },
+  "MainBar:RoomQuotaHeaderLimit": {
+   "sig": "4236b175",
+   "v": "ok"
+  },
+  "MainBar:StorageAndRoomHeader": {
+   "sig": "80c4b418",
+   "v": "ok"
+  },
+  "MainBar:StorageAndRoomLimitHeader": {
+   "sig": "dabdcb50",
+   "v": "ok"
+  },
+  "MainBar:StorageQuotaHeader": {
+   "sig": "a963326a",
+   "v": "ok"
+  },
+  "MainBar:UserQuotaHeader": {
+   "sig": "6d9868f7",
+   "v": "ok"
+  },
+  "MainBar:WalletLowBalanceHeader": {
+   "sig": "a077d890",
+   "v": "ok"
+  },
+  "Management:ConfigurationDescription": {
+   "sig": "d9e3e118",
+   "v": "ok"
+  },
+  "Management:CreateSpaceDescription": {
+   "sig": "68d62f42",
+   "v": "ok"
+  },
+  "Management:EncryptDataWarningDescription": {
+   "sig": "8f671f59",
+   "v": "ok"
+  },
+  "Metadata:AIBusy": {
+   "sig": "829500a4",
+   "v": "ok"
+  },
+  "Notifications:Badges": {
+   "sig": "05091421",
+   "v": "ok"
+  },
+  "Notifications:IsNotValid": {
+   "sig": "9bbabfca",
+   "v": "ok"
+  },
+  "OAuth:AccessGranted": {
+   "sig": "8b94caf3",
+   "v": "ok"
+  },
+  "OAuth:ClientSecretResetSuccessfully": {
+   "sig": "c99ddd40",
+   "v": "ok"
+  },
+  "OAuth:DeleteApplicationDescription": {
+   "sig": "98b4dfe5",
+   "v": "ok"
+  },
+  "OAuth:DeleteApplicationsDescription": {
+   "sig": "439b6dce",
+   "v": "ok"
+  },
+  "OAuth:GenerateTokenWarning": {
+   "sig": "d9c9be4b",
+   "v": "ok"
+  },
+  "OAuth:PrivacyPolicy": {
+   "sig": "0aac08f0",
+   "v": "ok"
+  },
+  "OAuth:PrivacyPolicyURL": {
+   "sig": "883988b8",
+   "v": "ok"
+  },
+  "OAuth:PrivacyPolicyURLHelpButton": {
+   "sig": "d738f2ef",
+   "v": "ok"
+  },
+  "OAuth:RedirectsURLS": {
+   "sig": "37aa0be6",
+   "v": "ok"
+  },
+  "OAuth:ResetDescription": {
+   "sig": "67d2f7c2",
+   "v": "ok"
+  },
+  "OAuth:ResetHeader": {
+   "sig": "253541c4",
+   "v": "ok"
+  },
+  "OAuth:RevokeConsentDescription": {
+   "sig": "7ed1a560",
+   "v": "ok"
+  },
+  "OAuth:ScopesHelp": {
+   "sig": "fc79736d",
+   "v": "ok"
+  },
+  "OAuth:SupportAndLegalInfo": {
+   "sig": "f2ece860",
+   "v": "ok"
+  },
+  "PauseSubmissionsDialog:Description1": {
+   "sig": "4cc1eb9a",
+   "v": "ok"
+  },
+  "PauseSubmissionsDialog:PauseSubmissionsTitle": {
+   "sig": "d4d6b17f",
+   "v": "ok"
+  },
+  "Payments:CannotRestoreRoom": {
+   "sig": "6bd9cee7",
+   "v": "ok"
+  },
+  "Payments:NewUsersWillExceedMembersLimit": {
+   "sig": "6cc17ca7",
+   "v": "ok"
+  },
+  "Payments:NotPossibleRoomRestoring": {
+   "sig": "8633cf4b",
+   "v": "ok"
+  },
+  "People:RemoveUserConfirmationText": {
+   "sig": "7c970e17",
+   "v": "ok"
+  },
+  "PeopleTranslations:DisabledEmployeeStatus": {
+   "sig": "b27c48de",
+   "v": "ok"
+  },
+  "PeopleTranslations:LDAPGroupTooltip": {
+   "sig": "95c1a674",
+   "v": "ok"
+  },
+  "PeopleTranslations:MembersCount": {
+   "sig": "45eba369",
+   "v": "ok"
+  },
+  "PeopleTranslations:RemoveGuestDescription": {
+   "sig": "1c3f3cdd",
+   "v": "ok"
+  },
+  "PeopleTranslations:WithoutGroup": {
+   "sig": "344ccda8",
+   "v": "ok"
+  },
+  "Profile:AutoDeleteTitle": {
+   "sig": "6b8c256e",
+   "v": "ok"
+  },
+  "Profile:DesktopTheme": {
+   "sig": "deb7b1e9",
+   "v": "ok"
+  },
+  "Profile:DesktopThemeDescription": {
+   "sig": "0f9ed426",
+   "v": "ok"
+  },
+  "Profile:TerminateAllSessions": {
+   "sig": "af21b0e5",
+   "v": "ok"
+  },
+  "ResetApplicationDialog:ResetApplicationDescription": {
+   "sig": "4c5c0196",
+   "v": "ok"
+  },
+  "ResetApplicationDialog:ResetApplicationTitle": {
+   "sig": "d17b7fae",
+   "v": "ok"
+  },
+  "RoomsTour:RoomsMembers": {
+   "sig": "11524fff",
+   "v": "ok"
+  },
+  "RoomsTour:RoomsTemplates": {
+   "sig": "0dff0db0",
+   "v": "ok"
+  },
+  "SMTPSettings:SenderEmailAddress": {
+   "sig": "14b221df",
+   "v": "ok"
+  },
+  "SendInviteDialog:SendInviteAgainDialog": {
+   "sig": "43d35ed6",
+   "v": "ok"
+  },
+  "SendInviteDialog:SendInviteAgainDialogMessage": {
+   "sig": "54d013d6",
+   "v": "ok"
+  },
+  "Settings:AIChatQuotaDisabled": {
+   "sig": "07ea07c7",
+   "v": "ok"
+  },
+  "Settings:AIChatQuotaEnabled": {
+   "sig": "a3ff1cf5",
+   "v": "ok"
+  },
+  "Settings:AboutDataImport": {
+   "sig": "50cdf580",
+   "v": "ok"
+  },
+  "Settings:AddTrustedDomain": {
+   "sig": "199b939b",
+   "v": "ok"
+  },
+  "Settings:AppliesToRooms": {
+   "sig": "fda48f09",
+   "v": "ok"
+  },
+  "Settings:AppliesToRoomsWarning": {
+   "sig": "84219a37",
+   "v": "ok"
+  },
+  "Settings:AppsDescription": {
+   "sig": "761554bd",
+   "v": "ok"
+  },
+  "Settings:CheckUnsupportedFiles": {
+   "sig": "bb43c956",
+   "v": "ok"
+  },
+  "Settings:CommonFilesDescription": {
+   "sig": "a9f611b8",
+   "v": "ok"
+  },
+  "Settings:CustomDomainName": {
+   "sig": "c1da5b1a",
+   "v": "ok"
+  },
+  "Settings:CustomDomains": {
+   "sig": "6db29757",
+   "v": "ok"
+  },
+  "Settings:CustomTitlesWelcome": {
+   "sig": "fd34715d",
+   "v": "ok"
+  },
+  "Settings:CustomizationDescription": {
+   "sig": "b9ce5f35",
+   "v": "ok"
+  },
+  "Settings:DNSSettingsMobile": {
+   "sig": "683511df",
+   "v": "ok"
+  },
+  "Settings:DataImportDescription": {
+   "sig": "3b175fea",
+   "v": "ok"
+  },
+  "Settings:DefineQuotaPerAIChat": {
+   "sig": "be2b353c",
+   "v": "ok"
+  },
+  "Settings:DeveloperToolsDescription": {
+   "sig": "12e1dec9",
+   "v": "ok"
+  },
+  "Settings:DeveloperToolsDescriptionStandalone": {
+   "sig": "d238cf66",
+   "v": "ok"
+  },
+  "Settings:DocumentServiceDisableCertificat": {
+   "sig": "33f391ba",
+   "v": "ok"
+  },
+  "Settings:DuplicateNoun": {
+   "sig": "c1ec1221",
+   "v": "ok"
+  },
+  "Settings:GroupsSectionDescription": {
+   "sig": "9461d79d",
+   "v": "ok"
+  },
+  "Settings:IPSecuritySettingDescription": {
+   "sig": "901982dc",
+   "v": "ok"
+  },
+  "Settings:ImportFilesDescription": {
+   "sig": "e9de9976",
+   "v": "ok"
+  },
+  "Settings:ImportSectionDescription": {
+   "sig": "0742ccd9",
+   "v": "ok"
+  },
+  "Settings:ImportSectionDisabled": {
+   "sig": "39bb74dd",
+   "v": "ok"
+  },
+  "Settings:InvitationSettingsDescription": {
+   "sig": "2309ae96",
+   "v": "ok"
+  },
+  "Settings:InvitationSettingsMobile": {
+   "sig": "058ba93f",
+   "v": "ok"
+  },
+  "Settings:InviteViaContacts": {
+   "sig": "0ab6cec8",
+   "v": "ok"
+  },
+  "Settings:LicenseLimitCounter": {
+   "sig": "02484690",
+   "v": "ok"
+  },
+  "Settings:LicenseLimitDescription": {
+   "sig": "0929f9e6",
+   "v": "ok"
+  },
+  "Settings:Lifetime": {
+   "sig": "c975a63c",
+   "v": "ok"
+  },
+  "Settings:LoginHistoryCampaignHeader": {
+   "sig": "368ab9a6",
+   "v": "ok"
+  },
+  "Settings:LoginHistoryCampaignTitle": {
+   "sig": "51270d36",
+   "v": "ok"
+  },
+  "Settings:OAuthDescription": {
+   "sig": "4536ef89",
+   "v": "ok"
+  },
+  "Settings:PortalRenamingNote": {
+   "sig": "b4a1e537",
+   "v": "ok"
+  },
+  "Settings:ProjectsDescription": {
+   "sig": "372e8590",
+   "v": "ok"
+  },
+  "Settings:QuotaPerAIChat": {
+   "sig": "7d52709d",
+   "v": "ok"
+  },
+  "Settings:QuotasDescriptionWithAIChat": {
+   "sig": "88c9255a",
+   "v": "ok"
+  },
+  "Settings:ResetTemplateDescription": {
+   "sig": "433cdb49",
+   "v": "ok"
+  },
+  "Settings:RestAPIDescription": {
+   "sig": "8eda522d",
+   "v": "ok"
+  },
+  "Settings:RoomQuotaDisabled": {
+   "sig": "182447ac",
+   "v": "ok"
+  },
+  "Settings:RoomQuotaEnabled": {
+   "sig": "0397ac3d",
+   "v": "ok"
+  },
+  "Settings:RoomsQuotaLimit": {
+   "sig": "c62b70cf",
+   "v": "ok"
+  },
+  "Settings:SecretKeyDeleted": {
+   "sig": "0166f310",
+   "v": "ok"
+  },
+  "Settings:SecretKeyEdited": {
+   "sig": "855683c5",
+   "v": "ok"
+  },
+  "Settings:SelectUserTypes": {
+   "sig": "c10dca35",
+   "v": "ok"
+  },
+  "Settings:SelectUserTypesDescription": {
+   "sig": "85db8cdf",
+   "v": "ok"
+  },
+  "Settings:SelectUsersDescriptionGoogle": {
+   "sig": "cedb6663",
+   "v": "ok"
+  },
+  "Settings:SelectUsersDescriptionNextcloud": {
+   "sig": "fa08d5c7",
+   "v": "ok"
+  },
+  "Settings:SelectUsersDescriptionWorkspace": {
+   "sig": "a3a64304",
+   "v": "ok"
+  },
+  "Settings:SetDefaultAIChatQuota": {
+   "sig": "c3f6dcb3",
+   "v": "ok"
+  },
+  "Settings:SettingPasswordDescription": {
+   "sig": "37952860",
+   "v": "ok"
+  },
+  "Settings:SettingPasswordStrengthMobileDescription": {
+   "sig": "69008f9b",
+   "v": "ok"
+  },
+  "Settings:SharedFilesAndFoldersDescription": {
+   "sig": "0148f6a1",
+   "v": "ok"
+  },
+  "Settings:ThirdPartyAuthorization": {
+   "sig": "42ff92cf",
+   "v": "ok"
+  },
+  "Settings:ThirdPartyBodyDescription": {
+   "sig": "785ed5b2",
+   "v": "ok"
+  },
+  "Settings:TwoFactorAuthMobileDescription": {
+   "sig": "01f6fc18",
+   "v": "ok"
+  },
+  "Settings:TypesAndPrivileges": {
+   "sig": "e4d9c0fa",
+   "v": "ok",
+   "s": "<1>관리자 계정 유형 및 권한</1> <br> <br> <2>슈퍼 관리자</2> <br> 워크스페이스 구성, 방 생성 및 관리, 워크스페이스 및 방에서 사용자를 초대하고 관리하는 기능, 액세스 권한 관리 기능. <br> <br> <3>방 관리자</3> <br> 방 관리 및 아카이브, 사용자 초대 및 관리. 하나의 방에 여러 관리자를 지정할 수 있습니다. <br> <br> <4>사용자</4> <br> 사용자는 방에서 파일을 만들고 편집할 수 있지만 방을 만들거나 사용자를 관리하거나 설정에 액세스할 수는 없습니다."
+  },
+  "Settings:UseDigits": {
+   "sig": "1a160d64",
+   "v": "ok"
+  },
+  "Settings:UseUpperCase": {
+   "sig": "0f120b3d",
+   "v": "ok"
+  },
+  "Settings:UserDefaultQuotaDescription": {
+   "sig": "2ce73368",
+   "v": "ok"
+  },
+  "Settings:UsersSectionDescription": {
+   "sig": "84be8c18",
+   "v": "ok"
+  },
+  "Settings:WantToContinueQuota": {
+   "sig": "5c05d01c",
+   "v": "ok"
+  },
+  "Settings:WebhooksDescription": {
+   "sig": "076298cc",
+   "v": "ok"
+  },
+  "SingleSignOn:AttributeMatchingTooltip": {
+   "sig": "aa88cf7a",
+   "v": "ok"
+  },
+  "SingleSignOn:CustomEntryButton": {
+   "sig": "2b5b9865",
+   "v": "ok"
+  },
+  "SingleSignOn:OpenCertificate": {
+   "sig": "b6d1b7c0",
+   "v": "ok"
+  },
+  "SingleSignOn:ProviderURLTooltip": {
+   "sig": "3c54a3cc",
+   "v": "ok"
+  },
+  "SingleSignOn:SPAssertionConsumerURLTooltip": {
+   "sig": "8be0d972",
+   "v": "ok"
+  },
+  "SingleSignOn:SPEntityId": {
+   "sig": "7fe08a96",
+   "v": "ok"
+  },
+  "SingleSignOn:SPSingleLogoutURLTooltip": {
+   "sig": "5997b8e4",
+   "v": "ok"
+  },
+  "SingleSignOn:SignOnEndpointUrlTooltip": {
+   "sig": "40496e95",
+   "v": "ok"
+  },
+  "SingleSignOn:SsoIntro": {
+   "sig": "1e7de2dd",
+   "v": "ok"
+  },
+  "SingleSignOn:StandardDecryptionAlgorithm": {
+   "sig": "50aa627a",
+   "v": "ok"
+  },
+  "SingleSignOn:UsedFor": {
+   "sig": "e2842c6a",
+   "v": "ok"
+  },
+  "SingleSignOn:idpCertificates": {
+   "sig": "8c6d9b2a",
+   "v": "ok"
+  },
+  "SingleSignOn:idpCertificatesTooltip": {
+   "sig": "f1c0b6e1",
+   "v": "ok"
+  },
+  "SingleSignOn:spDecryptStatements": {
+   "sig": "c1995fa9",
+   "v": "ok"
+  },
+  "TenantList:MorePortals": {
+   "sig": "a592cf18",
+   "v": "ok"
+  },
+  "Translations:SubNewForm": {
+   "sig": "42f6a6b8",
+   "v": "ok"
+  },
+  "Translations:ThirdPartyInfo": {
+   "sig": "7b440f9c",
+   "v": "ok"
+  },
+  "Translations:ThirdPartyTitle": {
+   "sig": "6d7481e7",
+   "v": "ok"
+  },
+  "UploadPanel:NotEnoughStorageDescription": {
+   "sig": "4d684afc",
+   "v": "ok"
+  },
+  "UploadPanel:QuotaExceededDuringUpload": {
+   "sig": "a78399d2",
+   "v": "ok"
+  },
+  "UploadPanel:UploadingAndConversion": {
+   "sig": "6a8b2608",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDKAdminDescription": {
+   "sig": "9cdba298",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDKDescription": {
+   "sig": "f195ec39",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDKListDescription": {
+   "sig": "5bec7b40",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDKNoUploadDescription": {
+   "sig": "0fb760b1",
+   "v": "ok"
+  },
+  "WebPlugins:PluginSDKUserDescription": {
+   "sig": "3568f82a",
+   "v": "ok"
+  },
+  "Webhooks:Before": {
+   "sig": "49c37016",
+   "v": "ok"
+  },
+  "Webhooks:DeliveryDate": {
+   "sig": "f6e59b24",
+   "v": "ok"
+  },
+  "Webhooks:DeliveryTime": {
+   "sig": "cd9f7ef6",
+   "v": "ok"
+  },
+  "Webhooks:EnableSSL": {
+   "sig": "7acce69f",
+   "v": "ok"
+  },
+  "Webhooks:FailedToConnect": {
+   "sig": "05b13f3f",
+   "v": "ok"
+  },
+  "Webhooks:FormSubmit": {
+   "sig": "5b799726",
+   "v": "ok"
+  },
+  "Webhooks:From": {
+   "sig": "a2623c74",
+   "v": "ok"
+  },
+  "Webhooks:NoResultsMatched": {
+   "sig": "de8b3b94",
+   "v": "ok"
+  },
+  "Webhooks:RoomArchived": {
+   "sig": "e28dcc77",
+   "v": "ok"
+  },
+  "Webhooks:RoomCopied": {
+   "sig": "a9e8646b",
+   "v": "ok"
+  },
+  "Webhooks:RoomDeleted": {
+   "sig": "bc4f91fc",
+   "v": "ok"
+  },
+  "Webhooks:RoomRestored": {
+   "sig": "82a24394",
+   "v": "ok"
+  },
+  "Webhooks:RoomUpdated": {
+   "sig": "059ea002",
+   "v": "ok"
+  },
+  "Webhooks:SSLVerification": {
+   "sig": "41060c98",
+   "v": "ok"
+  },
+  "Webhooks:SecretKeyWarning": {
+   "sig": "9ee7334f",
+   "v": "ok"
+  },
+  "Webhooks:SendEverything": {
+   "sig": "56a06bbb",
+   "v": "ok"
+  },
+  "Webhooks:WebhookEditedSuccessfully": {
+   "sig": "e47d2e02",
+   "v": "ok"
+  },
+  "Webhooks:WebhooksGuide": {
+   "sig": "b04e0d6a",
+   "v": "ok"
+  },
+  "Webhooks:WebhooksInfo": {
+   "sig": "3183402b",
+   "v": "ok"
+  },
+  "Wizard:ErrorLicenseBody": {
+   "sig": "14853b98",
+   "v": "ok"
+  },
+  "Wizard:ErrorUploadLicenseFile": {
+   "sig": "7d2db88b",
+   "v": "ok"
+  },
+  "Wizard:LicenseLink": {
+   "sig": "039d22d3",
+   "v": "ok"
+  },
+  "Wizard:PlaceholderLicense": {
+   "sig": "a19bfc3b",
+   "v": "ok"
+  },
+  "login/Errors:ErrorConfirmURLError": {
+   "sig": "3f6d5012",
+   "v": "ok"
+  },
+  "login/Errors:ErrorNotAllowedOption": {
+   "sig": "78c153d2",
+   "v": "ok"
+  },
+  "login/Errors:LoginWithAccountNotFound": {
+   "sig": "ad828831",
+   "v": "ok"
+  },
+  "login/Errors:SsoError": {
+   "sig": "e4d531d3",
+   "v": "ok"
+  },
+  "login/Errors:SsoSettingsDisabled": {
+   "sig": "919bd243",
+   "v": "ok"
+  }
+ },
+ "at": "2026-12-24T14:54:12.632Z"
+}

@@ -1,0 +1,1938 @@
+{
+ "lang": "bg",
+ "unit": "terms",
+ "at": "2026-12-24T14:59:17.750Z",
+ "terms": {
+  "room": "стая",
+  "folder": "папка",
+  "file": "файл",
+  "form": "формуляр",
+  "form space": "пространство за формуляри",
+  "template": "шаблон",
+  "workspace": "работно пространство",
+  "member": "член",
+  "guest": "гост",
+  "user": "потребител",
+  "group": "група",
+  "owner": "собственик",
+  "room manager": "мениджър на стая",
+  "full admin": "суперадминистратор",
+  "administrator": "администратор",
+  "editor (role)": "редактор",
+  "viewer (role)": "зрител",
+  "viewer (component)": "визуализатор",
+  "reviewer": "рецензент",
+  "commenter": "коментатор",
+  "form filler": "попълващ формуляри",
+  "content creator": "създател на съдържание",
+  "payer": "платец",
+  "quota": "квота",
+  "storage": "хранилище",
+  "storage quota": "квота за съхранение",
+  "backup": "резервно копие",
+  "backup file": "архивен файл",
+  "restore": "възстановяване",
+  "plugin": "плъгин",
+  "add-on": "добавка",
+  "subscription": "абонамент",
+  "plan": "план",
+  "upgrade": "надстройване",
+  "payment method": "начин на плащане",
+  "wallet": "портфейл",
+  "top up": "попълване",
+  "credit": "кредит",
+  "invoice": "фактура",
+  "billing (section)": "Плащания",
+  "billing cycle": "цикъл на фактуриране",
+  "link": "линк",
+  "access rights": "права за достъп",
+  "archive": "архив",
+  "trash": "кошче",
+  "tag": "етикет",
+  "logo": "лого",
+  "webhook": "уеб кука",
+  "API key": "API ключ",
+  "third-party": "на трета страна",
+  "domain": "домейн",
+  "two-factor authentication": "двуфакторно удостоверяване",
+  "single sign-on": "единично вписване",
+  "password": "парола",
+  "encryption": "криптиране",
+  "watermark": "воден знак",
+  "vectorization": "векторизация",
+  "knowledge base": "база знания",
+  "skill": "умение",
+  "skill set": "набор от умения",
+  "AI": "ИИ",
+  "AI agent": "ИИ агент",
+  "AI agents & tools": "ИИ агенти и инструменти",
+  "AI provider": "доставчик на ИИ",
+  "chat": "чат",
+  "submission": "подаване",
+  "notification": "известие",
+  "session": "сесия",
+  "device": "устройство",
+  "theme": "тема",
+  "public room": "публична стая",
+  "import": "импортиране",
+  "report": "отчет"
+ },
+ "findings": [
+  {
+   "id": "Common:RoomCreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The action 'Create new link' is translated as 'Copy password'.",
+   "was": "Копирай парола",
+   "s": "Създай нов линк"
+  },
+  {
+   "id": "Files:CreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The action 'Create new link' is translated as 'Copy password'.",
+   "was": "Копирай парола",
+   "s": "Създай нов линк"
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The text about two-factor authentication and the phone number is replaced by an unrelated text about the payment manager.",
+   "was": "Този потребител има достъп до подробности за плащането и е единственият потребител, който може да коригира квотата и да извършва плащания. Собственикът на работното пространство, както и самият управител на плащанията, могат да преназначат ролята на управител на плащанията с помощта на портала за клиенти на Stripe.",
+   "s": "Двуфакторното удостоверяване е активирано за допълнителна сигурност. Въведете номера на мобилния си телефон, за да продължите работа в работното пространство. Номерът трябва да бъде въведен в международен формат с код на държавата."
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says that restoring is unavailable, while the English is about backups.",
+   "was": "Възстановяването е недостъпно — попълнете портфейла",
+   "s": "Резервните копия са недостъпни — попълнете портфейла"
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the account will be deleted, while it is only disabled; the button says 'Деактивирай'.",
+   "was": "Внимание! На път сте да изтриете профила си.",
+   "s": "Внимание! На път сте да деактивирате профила си."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Quotes a button 'Delete my profile', but the button is 'Деактивирай моя профил' and the action is disabling.",
+   "was": "Като натиснете \"Изтрий профила ми\", се съгласявате с нашата <1>Политика за поверителност.</1>",
+   "s": "Като натиснете \"Деактивирай моя профил\", се съгласявате с нашата <1>Политика за поверителност.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the account was deleted, while it was only disabled.",
+   "was": "Профилът Ви беше изтрит успешно.",
+   "s": "Профилът Ви е деактивиран"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'deleting the profile' in the dialog that disables the account.",
+   "was": "Изпратете инструкциите за изтриване на профила на имейл адреса",
+   "s": "Изпратете инструкциите за деактивиране на профила на имейл адреса"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The option that saves the backup to a room reads as 'Archiving of rooms', which is a different function.",
+   "was": "Архивиране на стаи",
+   "s": "Стая за резервни копия"
+  },
+  {
+   "id": "Common:AIProvider",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Поставчик' is not a Bulgarian word; the term elsewhere is 'доставчик'.",
+   "was": "Поставчик на ИИ",
+   "s": "Доставчик на ИИ"
+  },
+  {
+   "id": "Common:CurrentSubscription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Текукция' is a broken word; it should be 'Текущ'.",
+   "was": "Текукция абонамент",
+   "s": "Текущ абонамент"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Сумма' is Russian spelling, and an amount of storage is a quantity rather than a sum of money.",
+   "was": "Сумма ({{storageUnit}})",
+   "s": "Количество ({{storageUnit}})"
+  },
+  {
+   "id": "Common:NoActiveSubscription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Подписка' is used only here; the term for subscription is 'абонамент'.",
+   "was": "Няма активна подписка",
+   "s": "Няма активен абонамент"
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Планов ъпгрейд' means a scheduled upgrade, not an upgrade of the plan.",
+   "was": "Планов ъпгрейд",
+   "s": "Надстройване на плана"
+  },
+  {
+   "id": "Common:UpgradePlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is translated as 'абонамент' (subscription) and upgrade differs from the usual 'надстройване'.",
+   "was": "Надграждане на абонамента",
+   "s": "Надстройване на плана"
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrading a plan is 'надстройвам' in the rest of the interface, not 'надграждам'.",
+   "was": "Надвишена е квотата за съхранение. Освободете място или надградете плана си и опитайте отново.",
+   "s": "Надвишена е квотата за съхранение. Освободете място или надстройте плана си и опитайте отново."
+  },
+  {
+   "id": "UploadPanel:NotEnoughStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrading a plan is 'надстройвам' in the rest of the interface, not 'надграждам'.",
+   "was": "Освободете място или надградете плана си и опитайте отново.",
+   "s": "Освободете място или надстройте плана си и опитайте отново."
+  },
+  {
+   "id": "Common:MoveHere",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The reflexive form tells the user to move themselves here; the button moves the selected files.",
+   "was": "Премести се тук",
+   "s": "Премести тук"
+  },
+  {
+   "id": "Files:MoveToPublicRoomTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Преминете към' means 'go to'; the dialog is about moving items to the room.",
+   "was": "Преминете към Публична стая",
+   "s": "Преместване в Публична стая"
+  },
+  {
+   "id": "Files:ErrorCopyItem",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copying is translated as 'processing'.",
+   "was": "Грешка при обработка на <2>{{title}}</2> в <1>{{folderName}}</1>",
+   "s": "Грешка при копиране на <2>{{title}}</2> в <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorCopyItems",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copying is translated as 'processing'.",
+   "was": "Грешка при обработка на <2>{{qty}} елемента</2> в <1>{{folderName}}</1>",
+   "s": "Грешка при копиране на <2>{{qty}} елемента</2> в <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ShareFolderAction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The dialog title for the action reads as the noun 'Folder for sharing'.",
+   "was": "Папка за споделяне",
+   "s": "Сподели папка"
+  },
+  {
+   "id": "Common:PasswordAccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'access to a password' instead of access protected by a password.",
+   "was": "Достъп до парола",
+   "s": "Достъп с парола"
+  },
+  {
+   "id": "Common:AnyFiles",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Някои файлове' means 'some files', while all file types are accepted.",
+   "was": "Някои файлове",
+   "s": "Всякакви файлове"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is an extra colon that the English label does not have.",
+   "was": "Домейн:",
+   "s": "Домейн"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuests",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural 'guests' is translated in the singular.",
+   "was": "Деактивирай гост",
+   "s": "Деактивирай гости"
+  },
+  {
+   "id": "Common:RoleFormFiller",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Пълнител' is a refill or cartridge; other strings name this role 'попълващ формуляри'.",
+   "was": "Пълнител на формуляри",
+   "s": "Попълващ формуляри"
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is paraphrased as 'those who fill out forms' instead of being named 'Попълващите формуляри'.",
+   "was": "Тези, които попълват формуляри, могат да попълват формуляри и да преглеждат само техните завършени/започнати формуляри в папките Завършени и В ход.",
+   "s": "Попълващите формуляри могат да попълват формуляри и да преглеждат само своите завършени/започнати формуляри в папките Завършени и В ход."
+  },
+  {
+   "id": "Common:RoomManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Manager' is 'мениджър' in the role description and in 'Agent manager', but 'управител' in this role label.",
+   "was": "Управител на стая",
+   "s": "Мениджър на стая"
+  },
+  {
+   "id": "Common:UserMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Room manager role is called 'Управител' here and 'Мениджър' in its own description.",
+   "was": "Гостите и потребителите не могат да бъдат назначавани като Управители на стаи. Само администраторите на стаи и суперадминистраторите са подходящи за посочената роля.",
+   "s": "Гостите и потребителите не могат да бъдат назначавани като Мениджъри на стаи. Само администраторите на стаи и суперадминистраторите са подходящи за посочената роля."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Result storage' is left in English, and the Agent manager role is called 'Управител' instead of 'Мениджър'.",
+   "was": "Управителите на агентите могат да управляват назначения ИИ агент, да поканят нови потребители и да присвояват роли под нивото им.\nТе могат да използват чата, да качват файлове с знания, да работят с Result storage и да управляват настройките на чата.",
+   "s": "Мениджърите на агенти могат да управляват назначения ИИ агент, да канят нови потребители и да присвояват роли под своето ниво.\nТе могат да използват чата, да качват файлове със знания, да работят с хранилището за резултати и да управляват настройките на чата."
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Управляватели' is not a word used for this role, and forms are 'формуляри'.",
+   "was": "Управляватели на форми",
+   "s": "Мениджъри на формуляри"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admins are called 'пълноправните администратори' instead of the settled 'суперадминистраторите'.",
+   "was": "Изберете дали всички потребители (с изключение на гостите) да виждат секцията с инструменти за разработчици, или да ограничите достъпа до нея само до собственика и пълноправните администратори, като изберете „Деактивиран“.",
+   "s": "Изберете дали всички потребители (с изключение на гостите) да виждат секцията с инструменти за разработчици, или да ограничите достъпа до нея само до собственика и суперадминистраторите, като изберете „Деактивиран“."
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleViewer",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The embedded viewer component is called 'зрител' (a spectator); the media viewer is 'визуализатор'.",
+   "was": "Опитайте вграждане на зрител",
+   "s": "Опитайте вграждане на визуализатор"
+  },
+  {
+   "id": "JavascriptSdk:ViewerDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The embedded viewer component is called 'зрител' (a spectator); the media viewer is 'визуализатор'.",
+   "was": "Вградете зрител, за да позволите на потребителите да отварят файл за преглед от съответната стая.",
+   "s": "Вградете визуализатор, за да позволите на потребителите да отварят файл за преглед от съответната стая."
+  },
+  {
+   "id": "Common:Embed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Вмъкни' means insert; embedding is 'вграждане' everywhere else.",
+   "was": "Вмъкни",
+   "s": "Вгради"
+  },
+  {
+   "id": "Common:InsufficientCreditsContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payer is 'плащащия' here, but the role is named 'платец'.",
+   "was": "Няма достатъчно кредити за избрания обем хранилище. Свържете се с плащащия (<1>{{payerContact}}</1>), за да зареди портфейла, или изберете по-малък обем.",
+   "s": "Няма достатъчно кредити за избрания обем хранилище. Свържете се с платеца (<1>{{payerContact}}</1>), за да зареди портфейла, или изберете по-малък обем."
+  },
+  {
+   "id": "DocsConnect:InsufficientCreditsForSubscription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payer is 'плащащия' here, but the role is named 'платец'.",
+   "was": "Няма достатъчно кредити за избрания абонамент за {{service}}. Свържете се с плащащия (<1>{{payerContact}}</1>), за да зареди портфейла, или изберете по-малко потребители.",
+   "s": "Няма достатъчно кредити за избрания абонамент за {{service}}. Свържете се с платеца (<1>{{payerContact}}</1>), за да зареди портфейла, или изберете по-малко потребители."
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payer is 'плащащия' here, but the role is named 'платец'.",
+   "was": "В портфейла на портала няма достатъчно средства. Свържете се с плащащия, за да го зареди",
+   "s": "В портфейла на портала няма достатъчно средства. Свържете се с платеца, за да го зареди"
+  },
+  {
+   "id": "Common:InsufficientFundsContactPayerShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payer is 'плащащия' here, but the role is named 'платец'.",
+   "was": "Свържете се с плащащия, за да зареди портфейла",
+   "s": "Свържете се с платеца, за да зареди портфейла"
+  },
+  {
+   "id": "Common:InsufficientFundsWithContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payer is 'плащащия' here, but the role is named 'платец'.",
+   "was": "Портфейлът ви няма достатъчно средства. Моля, свържете се с плащащия (<1>{{email}}</1>), за да го зареди и опитайте отново покупката.",
+   "s": "Портфейлът ви няма достатъчно средства. Моля, свържете се с платеца (<1>{{email}}</1>), за да го зареди и опитайте отново покупката."
+  },
+  {
+   "id": "Common:BillingPaymentMethodCardDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payer is 'плащащ' here, but the role is named 'платец'.",
+   "was": "Свързани данни на карта и плащащ",
+   "s": "Данни за свързаната карта и платеца"
+  },
+  {
+   "id": "Common:AddPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label of this block is 'Начин на плащане', but the button next to it says 'метод на плащане'.",
+   "was": "Добавяне на метод на плащане",
+   "s": "Добавяне на начин на плащане"
+  },
+  {
+   "id": "Common:FirstAddPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The block is labelled 'Начин на плащане', but this string says 'метод на плащане'.",
+   "was": "Първо трябва да добавите метод на плащане.",
+   "s": "Първо трябва да добавите начин на плащане"
+  },
+  {
+   "id": "Common:LinkPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The block is labelled 'Начин на плащане', but this string says 'метод на плащане'.",
+   "was": "Свържете метод на плащане",
+   "s": "Свържете начин на плащане"
+  },
+  {
+   "id": "Common:NoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The block is labelled 'Начин на плащане', but this string says 'метод за плащане'.",
+   "was": "Няма свързан метод за плащане",
+   "s": "Няма свързан начин на плащане"
+  },
+  {
+   "id": "Common:PaymentMethodLinked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The block is labelled 'Начин на плащане', but this string says 'метод на плащане'.",
+   "was": "Методът на плащане е свързан",
+   "s": "Начинът на плащане е свързан"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The block is labelled 'Начин на плащане', but this string says 'метод на плащане'.",
+   "was": "Методът на плащане е премахнат",
+   "s": "Начинът на плащане е премахнат"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The block is labelled 'Начин на плащане', but this banner says 'метод на плащане'.",
+   "was": "<1>Методът на плащане е премахнат.</1> За да добавите такъв, моля, последвайте тази връзка. <2>Добавяне на метод на плащане</2>",
+   "s": "<1>Начинът на плащане е премахнат.</1> За да добавите такъв, моля, последвайте този линк. <2>Добавяне на начин на плащане</2>"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The block is labelled 'Начин на плащане', but this banner says 'метод на плащане'.",
+   "was": "<1>Методът на плащане е премахнат.</1> За да добавите такъв, моля, свържете се с платеца <2>{{email}}</2>",
+   "s": "<1>Начинът на плащане е премахнат.</1> За да добавите такъв, моля, свържете се с платеца <2>{{email}}</2>"
+  },
+  {
+   "id": "Common:PromoCodeNeedsCard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The block is labelled 'Начин на плащане', but this string says 'метод на плащане'.",
+   "was": "Първо свържете метод на плащане.",
+   "s": "Първо свържете начин на плащане."
+  },
+  {
+   "id": "Common:AddonActivationFailedHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Захранен' (fed, powered) is a third word for topping up the wallet; the usual one is 'попълнен'.",
+   "was": "Картата ви беше запазена и портфейлът ви беше успешно захранен. Моля, опитайте да активирате избраната добавка отново.",
+   "s": "Картата ви беше запазена и портфейлът ви беше успешно попълнен. Моля, опитайте да активирате избраната добавка отново."
+  },
+  {
+   "id": "Common:StoragePaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Захранваме' (feed, power) is a third word for topping up the wallet; the parallel message uses 'Попълваме'.",
+   "was": "Захранваме портфейла ви и активираме хранилището. Обикновено отнема само няколко секунди.",
+   "s": "Попълваме портфейла ви и активираме хранилището. Обикновено отнема само няколко секунди."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackStepDone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Захранен' (fed, powered) is a third word for topping up the wallet; the usual one is 'попълнен'.",
+   "was": "Портфейлът е захранен с {{price}}",
+   "s": "Портфейлът е попълнен с {{price}}"
+  },
+  {
+   "id": "Common:PartialPaymentDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Билов цикъл' is a calque nobody uses; the billing cycle is 'цикъл на фактуриране'.",
+   "was": "Оттук нататък, пълната сума ще бъде таксувана веднъж на всеки билов цикъл на редовната ви дата за фактуриране.",
+   "s": "Оттук нататък пълната сума ще бъде таксувана веднъж на всеки цикъл на фактуриране на редовната ви дата за фактуриране."
+  },
+  {
+   "id": "Common:OpenPortalBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Billing section is called 'Плащания', and the current wording is an unnatural calque.",
+   "was": "Отидете на фактуриране на работното пространство",
+   "s": "Към плащанията на работното пространство"
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The path names the section 'Плащане', but the section is called 'Плащания'.",
+   "was": "Подробна история на транзакциите, статистика за използването и управление на услугата са достъпни в Плащане > Добавки > ИИ агенти и инструменти.",
+   "s": "Подробна история на транзакциите, статистика за използването и управление на услугата са достъпни в Плащания > Добавки > ИИ агенти и инструменти."
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The path names the section 'Плащане', but the section is called 'Плащания'.",
+   "was": "Подробна история на транзакциите, статистика за използването и управление на услугата са достъпни в Плащане > Добавки > ИИ търсене.",
+   "s": "Подробна история на транзакциите, статистика за използването и управление на услугата са достъпни в Плащания > Добавки > ИИ търсене."
+  },
+  {
+   "id": "Common:Storage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Съхранение' is the act of storing; the storage space that is sold and measured is 'хранилище' in the neighbouring strings.",
+   "was": "Съхранение",
+   "s": "Хранилище"
+  },
+  {
+   "id": "Common:BuyStorage",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Купете съхранение' says 'buy storing'; the purchased resource is 'хранилище' in other strings.",
+   "was": "Купете съхранение",
+   "s": "Купете хранилище"
+  },
+  {
+   "id": "Common:AdditionalDiskStorage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Диско' is a typo that reads as 'disco', and the product is called 'дисково хранилище' in the success message.",
+   "was": "Допълнително диско съхранение",
+   "s": "Допълнително дисково хранилище"
+  },
+  {
+   "id": "Common:AdditionalStorageInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The purchased resource is 'допълнително хранилище' in the activation messages, not 'съхранение'.",
+   "was": "Допълнително съхранение",
+   "s": "Допълнително хранилище"
+  },
+  {
+   "id": "Common:ReducedStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The purchased resource is 'хранилище', not the act of storing.",
+   "was": "Намалено съхранение",
+   "s": "Намалено хранилище"
+  },
+  {
+   "id": "Common:NewTotalStorage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Нови' is plural and does not agree with the singular noun, and the resource is 'хранилище'.",
+   "was": "Нови общо съхранение ({{storageUnit}})",
+   "s": "Ново общо хранилище ({{storageUnit}})"
+  },
+  {
+   "id": "Common:StorageAdjustment",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The item is a change of the purchased storage amount, not a setting of the storing process.",
+   "was": "Настройка на съхранението",
+   "s": "Промяна на хранилището"
+  },
+  {
+   "id": "Common:AdjustStorageToExactAmount",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The purchased resource is 'хранилище', and 'съхранението на обем' reads unnaturally.",
+   "was": "Настройте съхранението на точния необходим ви обем",
+   "s": "Настройте хранилището до точния обем, който ви е необходим"
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Промяна на графика' means the schedule was changed; the English says that a change is scheduled.",
+   "was": "Промяна на графика: Настройка на съхранение, {{fromSize}} → {{toSize}}",
+   "s": "Планирана промяна: Промяна на хранилището, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:StorageAndQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The storage space is 'хранилище', not the act of storing.",
+   "was": "Съхранение / Квота",
+   "s": "Хранилище / Квота"
+  },
+  {
+   "id": "Common:TariffActivationDetails",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The purchased storage is 'хранилище', not the act of storing.",
+   "was": "Администратори: {{admins}} | Съхранение: {{storage}}",
+   "s": "Администратори: {{admins}} | Хранилище: {{storage}}"
+  },
+  {
+   "id": "Common:TariffSuccessDetails",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The purchased storage is 'хранилище', not the act of storing.",
+   "was": "Съхранение: {{storage}} | {{price}} на месец",
+   "s": "Хранилище: {{storage}} | {{price}} на месец"
+  },
+  {
+   "id": "Common:TariffSuccessDetailsYear",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The purchased storage is 'хранилище', not the act of storing.",
+   "was": "Съхранение: {{storage}} | {{price}} на година",
+   "s": "Хранилище: {{storage}} | {{price}} на година"
+  },
+  {
+   "id": "Common:TemporaryStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The option names a place where the backup is kept, so it should be 'хранилище'.",
+   "was": "Временно съхранение",
+   "s": "Временно хранилище"
+  },
+  {
+   "id": "Common:ThirdPartyStorage",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads as 'storing by a third party'; the storage is called 'хранилище на трета страна' elsewhere.",
+   "was": "Съхранение от трета страна",
+   "s": "Хранилище на трета страна"
+  },
+  {
+   "id": "InfoPanel:StorageType",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The label names the kind of storage place, which is 'хранилище', and the preposition is missing.",
+   "was": "Тип съхранение",
+   "s": "Тип на хранилището"
+  },
+  {
+   "id": "Settings:StorageManagement",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Links to this page call it 'Настройки за управление на хранилището', but its title says 'съхранението'.",
+   "was": "Управление на съхранението",
+   "s": "Управление на хранилището"
+  },
+  {
+   "id": "Common:ClearBackupList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backups are called 'архиви', which is the name of the Archive section; the term is 'резервни копия'.",
+   "was": "Изтриване на всички архиви",
+   "s": "Изтриване на всички резервни копия"
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Резервни файлове' means spare files; a backup file is 'архивен файл'.",
+   "was": "Създайте резервни файлове, за да защитите данните си. Резервните копия могат да се създават ръчно или автоматично.",
+   "s": "Създайте архивни файлове, за да защитите данните си. Резервните копия могат да се създават ръчно или автоматично."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmBoldText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Резервен файл' means a spare file; a backup file is 'архивен файл'.",
+   "was": "Предстои да възстановите работното пространство от резервен файл.",
+   "s": "Предстои да възстановите работното пространство от архивен файл."
+  },
+  {
+   "id": "Settings:UnsupportedFilesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Резервните файлове' means spare files; the same page calls them 'архивни файлове'.",
+   "was": "Някои от резервните файлове не се поддържат. Кликнете върху „Проверка на неподдържаните файлове“, за да изтеглите списъка с неподдържаните елементи",
+   "s": "Някои от архивните файлове не се поддържат. Кликнете върху „Проверка на неподдържаните файлове“, за да изтеглите списъка с неподдържаните елементи"
+  },
+  {
+   "id": "Settings:DataImport",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входиране' means registering incoming documents in an office; data import is 'импортиране'.",
+   "was": "Входиране на данни",
+   "s": "Импортиране на данни"
+  },
+  {
+   "id": "Settings:DataImportComplete",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входиране' means registering incoming documents; data import is 'импортиране'.",
+   "was": "Входирането на данни е завършено",
+   "s": "Импортирането на данни е завършено"
+  },
+  {
+   "id": "Settings:DataImportProcessing",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Внос' is the import of goods; data import is 'импортиране'.",
+   "was": "Обработване на вноса на данни",
+   "s": "Обработване на импортирането на данни"
+  },
+  {
+   "id": "Settings:ImportCompleteDescriptionGoogle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входиране' means registering incoming documents; data import is 'импортиране'.",
+   "was": "Входирането на данни от Google Workspace към {{organizationName}} {{productName}} приключи!",
+   "s": "Импортирането на данни от Google Workspace към {{organizationName}} {{productName}} приключи!"
+  },
+  {
+   "id": "Settings:ImportCompleteDescriptionNextcloud",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входиране' means registering incoming documents; data import is 'импортиране'.",
+   "was": "Входирането на данни от Nextcloud към {{organizationName}} {{productName}} приключи!",
+   "s": "Импортирането на данни от Nextcloud към {{organizationName}} {{productName}} приключи!"
+  },
+  {
+   "id": "Settings:ImportCompleteDescriptionWorkspace",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входиране' means registering incoming documents; data import is 'импортиране'.",
+   "was": "Входирането на данни от {{organizationName}} Workspace към {{organizationName}} {{productName}} е завършено!",
+   "s": "Импортирането на данни от {{organizationName}} Workspace към {{organizationName}} {{productName}} е завършено!"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входирам' means to register incoming documents; importing users is 'импортирам'.",
+   "was": "Броячът за ограничение на лиценза се състои от: вече съществуващи профили в работното пространство и нови потребители, които искате да входирате. Ако входирате потребители, които вече имат профил в работното пространство, те няма да бъдат преброени отново в брояча. Вашият лиценз за {{organizationName}} {{productName}} ви позволява да имате максимум {{maxLimit}} потребителя.",
+   "s": "Броячът за ограничение на лиценза се състои от: вече съществуващи профили в работното пространство и нови потребители, които искате да импортирате. Ако импортирате потребители, които вече имат профил в работното пространство, те няма да бъдат преброени отново в брояча. Вашият лиценз за {{organizationName}} {{productName}} ви позволява да имате максимум {{maxLimit}} потребителя."
+  },
+  {
+   "id": "Settings:ProjectsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входира' means registers incoming documents; importing is 'импортира'.",
+   "was": "Всеки проект се входира като стая, която ще съдържа всички документи и потребители на този проект. Ръководителят на проекта ще стане собственик на стаята",
+   "s": "Всеки проект се импортира като стая, която ще съдържа всички документи и потребители на този проект. Ръководителят на проекта ще стане собственик на стаята"
+  },
+  {
+   "id": "Settings:SelectFileDescriptionGoogle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входиране' means registering incoming documents; data import is 'импортиране'.",
+   "was": "Изберете архивните файлове на Google Workspace, за да започнете входирането на данни. Могат да бъдат избрани множество файлове. След като качването и анализът на данните приключат, следващата стъпка ще бъде автоматично стартирана.",
+   "s": "Изберете архивните файлове на Google Workspace, за да започнете импортирането на данни. Могат да бъдат избрани множество файлове. След като качването и анализът на данните приключат, следващата стъпка ще бъде автоматично стартирана."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionNextcloud",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входиране' is the wrong word for import, and the backup file is described as a file for archiving in Nextcloud.",
+   "was": "Изберете файла за архивиране в Nextcloud, за да започнете входирането на данни. Може да бъде избран само един файл. След като качването и анализът на данните приключат, следващата стъпка ще бъде автоматично стартирана.",
+   "s": "Изберете архивния файл на Nextcloud, за да започнете импортирането на данни. Може да бъде избран само един файл. След като качването и анализът на данните приключат, следващата стъпка ще бъде автоматично стартирана."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionWorkspace",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входиране' means registering incoming documents; data import is 'импортиране'.",
+   "was": "Изберете архивния файл на {{organizationName}} Workspace, за да започнете входирането на данни. След като качването и анализът на данните приключат, следващата стъпка ще бъде автоматично стартирана.",
+   "s": "Изберете архивния файл на {{organizationName}} Workspace, за да започнете импортирането на данни. След като качването и анализът на данните приключат, следващата стъпка ще бъде автоматично стартирана."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check users' means tick them, not verify them, and 'входирате' is the wrong word for import.",
+   "was": "Проверете потребителите от списъка, за да входирате в {{organizationName}} {{productName}}. Могат да бъдат избрани само потребители с имейли. Вече съществуващите потребители в {{organizationName}} {{productName}} са маркирани със зелен цвят и не са проверени по подразбиране.",
+   "s": "Отметнете потребителите от списъка, които да импортирате в {{organizationName}} {{productName}}. Могат да бъдат избрани само потребители с имейли. Вече съществуващите потребители в {{organizationName}} {{productName}} са маркирани със зелен цвят и не са отметнати по подразбиране."
+  },
+  {
+   "id": "Settings:WantToCancelDataImport",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Входиране' means registering incoming documents; data import is 'импортиране'.",
+   "was": "Искате ли да отмените входирането на данни?",
+   "s": "Искате ли да отмените импортирането на данни?"
+  },
+  {
+   "id": "Common:PluginDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'плъгин' everywhere except in this message.",
+   "was": "Приставка деактивирана",
+   "s": "Плъгинът е деактивиран"
+  },
+  {
+   "id": "Common:PluginEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is 'плъгин' everywhere except in this message.",
+   "was": "Приставка активирана",
+   "s": "Плъгинът е активиран"
+  },
+  {
+   "id": "Common:CreateTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Етикетка' is a third word for tag next to 'етикет' and 'таг'.",
+   "was": "Създай етикетка",
+   "s": "Създай етикет"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'етикет' in the interface, not 'таг'.",
+   "was": "Създаване на таг",
+   "s": "Създаване на етикет"
+  },
+  {
+   "id": "Common:TagsPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'етикет' in the interface, not 'таг'.",
+   "was": "Добавяне на таг",
+   "s": "Добавяне на етикет"
+  },
+  {
+   "id": "Common:AddedRoomTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'етикет' in the interface, not 'таг'.",
+   "was": "Добавени тагове.",
+   "s": "Етикетите са добавени."
+  },
+  {
+   "id": "Common:DeletedRoomTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'етикет' in the interface, not 'таг'.",
+   "was": "Премахнати тагове.",
+   "s": "Етикетите са премахнати."
+  },
+  {
+   "id": "Common:NoTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'етикет' in the interface, not 'таг'.",
+   "was": "Няма тагове",
+   "s": "Няма етикети"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'етикет' in the interface, not 'таг'.",
+   "was": "<1>{{tag}}</1> тагът е премахнат.",
+   "s": "Етикетът <1>{{tag}}</1> е премахнат."
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Етикет' is masculine, but the sentence treats it as feminine.",
+   "was": "Изтриването на тази етикета ще я премахне от всички стаи, където е използвана.",
+   "s": "Изтриването на този етикет ще го премахне от всички стаи, в които се използва."
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrationsDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'webhooks' is left in English with a stray comma after it, and forms are called 'форми'.",
+   "was": "Използвайте webhooks, за изпращане на данни към собствената ви система или свързвайте форми към хиляди услуги чрез Zapier.",
+   "s": "Използвайте уеб куки, за да изпращате данни към собствената си система, или свързвайте формуляри с хиляди услуги чрез Zapier."
+  },
+  {
+   "id": "DashboardTour:DashboardDevTools",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Уеб куки', but this text says 'уебхукове'.",
+   "was": "Това е вашият център за разработчици: API-та, SDK-та, плъгини, уебхукове и др. Отворете която и да е карта, за да научите повече или да започнете.",
+   "s": "Това е вашият център за разработчици: API-та, SDK-та, плъгини, уеб куки и др. Отворете която и да е карта, за да научите повече или да започнете."
+  },
+  {
+   "id": "Webhooks:DeleteWebhookForeverQuestion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 'уеб кука' in the section title and actions, but 'уебхук' here.",
+   "was": "Изтрий уебхука завинаги?",
+   "s": "Изтриване на уеб куката завинаги?"
+  },
+  {
+   "id": "Webhooks:EventToTriggerThisWebhook",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 'уеб кука' in the section title and actions, but 'уебхук' here.",
+   "was": "Събитие, което да задейства този уебхук",
+   "s": "Събитие, което да задейства тази уеб кука"
+  },
+  {
+   "id": "Webhooks:WebhookDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 'уеб кука' in the section title and actions, but 'уебхук' here.",
+   "was": "Уебхукът е деактивиран",
+   "s": "Уеб куката е деактивирана"
+  },
+  {
+   "id": "Webhooks:WebhookEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 'уеб кука' in the section title and actions, but 'уебхук' here.",
+   "was": "Уебхук активиран",
+   "s": "Уеб куката е активирана"
+  },
+  {
+   "id": "Webhooks:WebhookRedilivered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 'уеб кука' in the section title and actions, but 'уебхук' here.",
+   "was": "Уебхукът е доставен отново",
+   "s": "Уеб куката е доставена отново"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 'уеб кука' in the section, and the invitation to read the guide to learn more is lost.",
+   "was": "Ръководство за уебхукове",
+   "s": "Прочетете ръководството за уеб куки, за да научите повече."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 'уеб кука' in the section, and the first sentence is a clumsy calque that is hard to read.",
+   "was": "Използвайте уебхукове, за да извършвате персонализирани действия отстрани на всяко приложение или сайт, които използвате въз основа на различни събития в {{organizationName}} {{productName}}.\nТук можете да създавате и управлявате всичките си уебхукове, да ги конфигурирате и да преглеждате хронологията на всеки уебхук, за да проверите ефективността му.",
+   "s": "Използвайте уеб куки, за да задействате персонализирани действия в други приложения или сайтове, когато настъпят определени събития в {{organizationName}} {{productName}}.\nТук можете да създавате и управлявате уеб куките си, да ги конфигурирате според нуждите си и да преглеждате хронологията, за да следите как работи всяка от тях."
+  },
+  {
+   "id": "Webhooks:WebhookWasDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 'уеб кука' in the section title and actions, but 'уебхук' here.",
+   "was": "Този уебхук е изтрит",
+   "s": "Тази уеб кука е изтрита"
+  },
+  {
+   "id": "Notifications:FileActivityNotify",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Notifications are 'известия' in the same section, not 'уведомявания'.",
+   "was": "Уведомявания за активност на файлове",
+   "s": "Известия за активност на файлове"
+  },
+  {
+   "id": "CompletedForm:FormVDRYouFirstRecepientDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The notification is called 'уведомителна информация' instead of 'известие'.",
+   "was": "Вие сте назначени да попълните формуляра като първи получател. Изпратена е уведомителна информация на вашия имейл. Можете да започнете да го попълвате сега или да копирате връзката за попълване и да се върнете по-късно.",
+   "s": "Вие сте назначени да попълните формуляра като първи получател. Изпратено е известие на вашия имейл. Можете да започнете да го попълвате сега или да копирате линка за попълване и да се върнете по-късно."
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Двуфакторно удостоверяване', not 'автентификация'.",
+   "was": "Активиране на двуфакторна автентификация за защита на работното пространство",
+   "s": "Активирайте двуфакторно удостоверяване за защита на работното пространство"
+  },
+  {
+   "id": "Confirm:TfaTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Двуфакторно удостоверяване', not 'автентификация'.",
+   "was": "Двуфакторна автентификация активирана за сигурен достъп",
+   "s": "Двуфакторното удостоверяване е активирано за сигурен достъп"
+  },
+  {
+   "id": "Common:Authentication",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is 'удостоверяване' everywhere else.",
+   "was": "Автентикация",
+   "s": "Удостоверяване"
+  },
+  {
+   "id": "login/Errors:SsoAuthFailed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Authentication is called 'идентификация'; the parallel error says 'удостоверяване'.",
+   "was": "Неуспешна идентификация",
+   "s": "Неуспешно удостоверяване"
+  },
+  {
+   "id": "login/Errors:SsoSettingsEmptyToken",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Токът' means electric current; the word is 'токенът'.",
+   "was": "Токът за удостоверяване не можа да бъде намерен",
+   "s": "Токенът за удостоверяване не можа да бъде намерен"
+  },
+  {
+   "id": "login/Errors:SsoSettingsCantCreateUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Token is 'токен' in the rest of the interface, not 'маркер'.",
+   "was": "Потребителят не можа да се създаде с този маркер за удостоверяване",
+   "s": "Потребителят не можа да се създаде с този токен за удостоверяване"
+  },
+  {
+   "id": "login/Errors:SsoSettingsNotValidToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Token is 'токен' in the rest of the interface, not 'маркер'.",
+   "was": "Невалиден маркер за удостоверяване",
+   "s": "Невалиден токен за удостоверяване"
+  },
+  {
+   "id": "Common:ProviderSsoSetting",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings section is called 'Единично вписване', but here it is 'влизане'.",
+   "was": "Единично влизане",
+   "s": "Единично вписване"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrl",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label uses 'влизане' and 'самоличност', while its own tooltip says 'вписване' and 'идентичност'.",
+   "was": "URL адрес на крайна точка за единично влизане на доставчика на самоличност",
+   "s": "URL адрес на крайна точка за единично вписване на доставчика на идентичност"
+  },
+  {
+   "id": "SingleSignOn:TurnOnSSO",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Единично вписване', but its switch says 'влизане'.",
+   "was": "Активиране на удостоверяване с единично влизане",
+   "s": "Активиране на удостоверяване с единично вписване"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'Единично вписване' in the settings, not 'влизане'.",
+   "was": "Единичното влизане е деактивирано",
+   "s": "Единичното вписване е деактивирано"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is called 'единично входно удостоверяване' instead of 'единично вписване'.",
+   "was": "Съответствието на атрибутите за единично входно удостоверяване (Single Sign-On) с записите в раздела „Акаунти“.",
+   "s": "Съответствието на атрибутите за единично вписване (Single Sign-On) с записите в раздела „Акаунти“."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatching",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Мапинг' is jargon, and the same heading in LDAP is worded differently; 'съпоставяне' suits both.",
+   "was": "Мапинг на атрибути",
+   "s": "Съпоставяне на атрибути"
+  },
+  {
+   "id": "Ldap:LdapAttributeMapping",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Картографиране' is making geographic maps; matching attributes is 'съпоставяне'.",
+   "was": "Картографиране на атрибути",
+   "s": "Съпоставяне на атрибути"
+  },
+  {
+   "id": "Common:DownloadReportBtnText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The downloadable report is 'отчет' in the related messages, not 'доклад'.",
+   "was": "Изтегляне на доклад",
+   "s": "Изтегляне на отчет"
+  },
+  {
+   "id": "Editor:ImageFileType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Снимки' means photos; the image file type is 'изображения' elsewhere.",
+   "was": "снимки",
+   "s": "изображения"
+  },
+  {
+   "id": "Common:UseCustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Custom filter feature is called 'Персонализиран филтър', not 'потребителски филтър'.",
+   "was": "използвайте потребителски филтър",
+   "s": "използвайте персонализиран филтър"
+  },
+  {
+   "id": "Common:LimitTimeBlockPublicRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Public room type is 'Публична стая', not 'Обществена стая'.",
+   "was": "В Обществена стая главният линк е валиден за неограничен период от време. Можете да създадете допълнителни линкове с времеви лимит.",
+   "s": "В Публична стая главният линк е валиден за неограничен период от време. Можете да създадете допълнителни линкове с времеви лимит."
+  },
+  {
+   "id": "Common:SaveToPublicRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Public room type is 'Публична стая', not 'Обществена стая'.",
+   "was": "Запази в Обществена стая",
+   "s": "Запази в Публична стая"
+  },
+  {
+   "id": "EmptyView:PublicRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Public room type is 'Публична стая', not 'Обществена стая'.",
+   "was": "Добре дошли в Обществената стая",
+   "s": "Добре дошли в Публичната стая"
+  },
+  {
+   "id": "InfoPanel:HistoryThirdParty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Public room type is 'Публична стая', not 'обществена стая'.",
+   "was": "Показването на историята не е налично за обществени стаи със свързани хранилища на трети страни",
+   "s": "Показването на историята не е налично за публични стаи със свързани хранилища на трети страни"
+  },
+  {
+   "id": "Common:SuccessDeleteThirdParty",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Трето лице' is a third person in law; third-party services are 'на трета страна' elsewhere.",
+   "was": "{{service}} от трето лице е изтрит/а",
+   "s": "Услугата на трета страна {{service}} е изтрита"
+  },
+  {
+   "id": "Translations:ThirdPartyInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Reads as 'the information from a third person'; third-party is 'на трета страна' elsewhere.",
+   "was": "Смени информацията от трето лице",
+   "s": "Смени информацията за услугата на трета страна"
+  },
+  {
+   "id": "CreateEditRoomDialog:ConfigureDatabaseConnection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The path names the section 'Външни услуги', but its title is 'Услуги на трети страни'.",
+   "was": "Конфигурирайте връзката с базата данни в Интеграция → Външни услуги",
+   "s": "Конфигурирайте връзката с базата данни в Интеграция → Услуги на трети страни"
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is called 'каталог' instead of 'папка', and form is 'форма' instead of 'формуляр'.",
+   "was": "Всеки каталог съдържа всички подадени копия на конкретна форма, организирани по подаване.",
+   "s": "Всяка папка съдържа всички подадени копия на конкретен формуляр, организирани по подаване."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFolders",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Многова слойки' is meaningless text; the option means several folders.",
+   "was": "Многова слойки",
+   "s": "Няколко папки"
+  },
+  {
+   "id": "JavascriptSdk:SingleFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'папка' in the interface, not 'каталог'.",
+   "was": "Един каталог",
+   "s": "Една папка"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is 'папка' in the interface, not 'фолдър'.",
+   "was": "Фолдърът, който е по-голям от този размер, няма да бъде качен.",
+   "s": "Папка, по-голяма от този размер, няма да бъде качена."
+  },
+  {
+   "id": "Common:EmptyShareTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Артикули' are goods for sale; files and folders are 'елементи' elsewhere.",
+   "was": "Още няма споделени артикули.",
+   "s": "Още няма споделени елементи"
+  },
+  {
+   "id": "DeleteDialog:ItemsPermanentlyDeleted",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Артикули' are goods for sale; files and folders are 'елементи' elsewhere.",
+   "was": "Тези артикули ще бъдат трайно премахнати от {{trashSection}}.",
+   "s": "Тези елементи ще бъдат трайно премахнати от {{trashSection}}."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Артикули' are goods for sale; listed items are 'елементи' elsewhere.",
+   "was": "Брой артикули в една страница",
+   "s": "Брой елементи на една страница"
+  },
+  {
+   "id": "Common:DeleteItemsForever",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Предмета' are physical objects; files and folders are 'елементи' elsewhere.",
+   "was": "Тези {{itemCount}} предмета ще бъдат окончателно изтрити. Сигурни ли сте?",
+   "s": "Тези {{itemCount}} елемента ще бъдат окончателно изтрити. Сигурни ли сте?"
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English, while other strings call it 'Завършени'.",
+   "was": "Отидете в папка Complete",
+   "s": "Отидете в папка Завършени"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English, while other strings call it 'Завършени'.",
+   "was": "Отговорите на формуляра се записват автоматично в папката Complete под формата на електронна таблица.",
+   "s": "Отговорите на формуляра се записват автоматично в папката Завършени под формата на електронна таблица."
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Заявки' are requests or orders; form submissions are 'подавания' elsewhere.",
+   "was": "Попълнени заявки",
+   "s": "Завършени подавания"
+  },
+  {
+   "id": "Common:WelcomeFeature2",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Подаденията' is not a word; submissions are 'подаванията'.",
+   "was": "Наблюдавайте напредъка и подаденията незабавно",
+   "s": "Наблюдавайте напредъка и подаванията незабавно"
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "AI is 'ИИ' in the interface, and a chat is turned into a chatbot; the singular label is 'ИИ Чат'.",
+   "was": "Чатботове с изкуствен интелект",
+   "s": "ИИ чатове"
+  },
+  {
+   "id": "Common:AIInstructions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'ИИ' in the interface; the current text reads as instructions for artificial intelligence in general.",
+   "was": "Инструкции за изкуствен интелект",
+   "s": "ИИ инструкции"
+  },
+  {
+   "id": "Common:AIServices",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is abbreviated as 'ИИ' in the other labels.",
+   "was": "Услуги на изкуствен интелект",
+   "s": "ИИ услуги"
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tools are called 'ИИ инструменти' in the other labels.",
+   "was": "Успешно активирана услуга за инструменти с изкуствен интелект.",
+   "s": "Услугата ИИ инструменти е активирана успешно."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The service name is 'ИИ агенти и инструменти'; here the Latin 'AI' is used.",
+   "was": "Свържете портфейла си и активирайте AI агентите и инструментите",
+   "s": "Свържете портфейла си и активирайте ИИ агентите и инструментите"
+  },
+  {
+   "id": "Common:EnableAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chats are called chatbots with artificial intelligence instead of 'ИИ чатовете'.",
+   "was": "Използвайте машина за ИИ търсене, за да обогатите чатботовете с изкуствен интелект с информация в реално време от интернет",
+   "s": "Използвайте машина за ИИ търсене, за да обогатите ИИ чатовете с информация в реално време от интернет"
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is spelled out twice, while the rest of the interface uses 'ИИ'.",
+   "was": "Анализираме и обработваме този файл, за да може да бъде използван от изкуствен интелект като част от базата знания. След като подготовката приключи, файлът ще бъде достъпен за търсене, резюмета и други функции, задвижвани от изкуствен интелект.",
+   "s": "Анализираме и обработваме този файл, за да може да бъде използван от ИИ като част от базата знания. След като подготовката приключи, файлът ще бъде достъпен за търсене, резюмета и други функции, задвижвани от ИИ."
+  },
+  {
+   "id": "Common:DownloadDecryptedCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, so decrypted should be 'декриптирано'.",
+   "was": "Дешифровано копие",
+   "s": "Декриптирано копие"
+  },
+  {
+   "id": "Common:DownloadEncryptedCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Шифровано копие",
+   "s": "Криптирано копие"
+  },
+  {
+   "id": "Common:DownloadWithoutDecryption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Изтегляне на шифровано копие",
+   "s": "Изтегляне на криптирано копие"
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplaced",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The key is called 'Ключ за криптиране' in the settings, not 'за шифроване'.",
+   "was": "Този файл е шифрован за ключ за шифроване, който вече нямате. Текущият ви ключ не може да го отвори.",
+   "s": "Този файл е криптиран за ключ за криптиране, който вече нямате. Текущият ви ключ не може да го отвори."
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplacedHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The key is called 'Ключ за криптиране' in the settings, not 'за шифроване'.",
+   "was": "Той е шифрован за ключ за шифроване, който вече нямате. Текущият ви ключ не може да го отвори.",
+   "s": "Той е криптиран за ключ за криптиране, който вече нямате. Текущият ви ключ не може да го отвори."
+  },
+  {
+   "id": "Common:EncryptedFileUnlockToOpen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The key is called 'Ключ за криптиране' in the settings, not 'за шифроване'.",
+   "was": "Отключете ключа си за шифроване, за да отворите този файл.",
+   "s": "Отключете ключа си за криптиране, за да отворите този файл."
+  },
+  {
+   "id": "Common:EncryptedOperationFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Операцията с шифрования файл не бе успешна. Опитайте отново.",
+   "s": "Операцията с криптирания файл не бе успешна. Опитайте отново."
+  },
+  {
+   "id": "Common:EncryptionDecryptAllFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same message in Files says 'декриптиране'.",
+   "was": "Неуспешно дешифриране на всички избрани файлове",
+   "s": "Неуспешно декриптиране на всички избрани файлове"
+  },
+  {
+   "id": "Common:EncryptionDecryptPartialFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same message in Files says 'декриптиране'.",
+   "was": "Неуспешно дешифриране: {{fileNames}}",
+   "s": "Неуспешно декриптиране: {{fileNames}}"
+  },
+  {
+   "id": "Common:EncryptionDownloadFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Шифрованият файл не можа да бъде изтеглен.",
+   "s": "Криптираният файл не можа да бъде изтеглен."
+  },
+  {
+   "id": "Common:EncryptionLockedCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The key is called 'Ключ за криптиране' in the settings, not 'за шифроване'.",
+   "was": "Нищо не беше копирано или преместено, защото ключът ви за шифроване е заключен. Отключете го и опитайте отново.",
+   "s": "Нищо не беше копирано или преместено, защото ключът ви за криптиране е заключен. Отключете го и опитайте отново."
+  },
+  {
+   "id": "Common:EncryptionLockedUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The key is called 'Ключ за криптиране' in the settings, not 'за шифроване'.",
+   "was": "Файлът не беше качен, защото ключът ви за шифроване е заключен. Отключете го и опитайте отново.",
+   "s": "Файлът не беше качен, защото ключът ви за криптиране е заключен. Отключете го и опитайте отново."
+  },
+  {
+   "id": "Common:EncryptionUnlockRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The related status says 'Криптирането е заключено', but this one uses 'шифроването'.",
+   "was": "Изисква се отключване на шифроването",
+   "s": "Изисква се отключване на криптирането"
+  },
+  {
+   "id": "Common:NoEncryptionKeyMarkHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The key is called 'Ключ за криптиране' in the settings, not 'за шифроване'.",
+   "was": "Този човек все още не е настроил ключ за шифроване. Не може да бъде поканен, докато не създаде такъв.",
+   "s": "Този човек все още не е настроил ключ за криптиране. Не може да бъде поканен, докато не създаде такъв."
+  },
+  {
+   "id": "Common:PrivateLinkAddressUnavailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'ключ за шифроване' and 'управител' instead of the settled 'ключ за криптиране' and 'мениджър'.",
+   "was": "Адресът на връзката не може да бъде отворен с текущия ви ключ за шифроване. Помолете друг управител на стая да копира връзката или създайте нова.",
+   "s": "Адресът на връзката не може да бъде отворен с текущия ви ключ за криптиране. Помолете друг мениджър на стая да копира връзката или създайте нова."
+  },
+  {
+   "id": "Common:PrivateLinkDecryptFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 'декриптиране' in the other messages.",
+   "was": "Файлът не можа да бъде дешифриран.",
+   "s": "Файлът не можа да бъде декриптиран."
+  },
+  {
+   "id": "Common:PrivateOwnerEncryptionHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Само потребители, които вече са членове на тази стая и са настроили шифроване, могат да станат собственик.",
+   "s": "Само потребители, които вече са членове на тази стая и са настроили криптиране, могат да станат собственик."
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Вашият работното пространство' has wrong gender and a double article, and encryption is 'шифроване' instead of 'криптиране'.",
+   "was": "Шифроването се извършва изцяло във вашия браузър, така че файловете могат да се четат само от хората, които поканите. Вие се доверявате на кода, който предоставя вашият работното пространство — заключвайте сесията си, когато не я използвате.",
+   "s": "Криптирането се извършва изцяло във вашия браузър, така че файловете могат да се четат само от хората, които поканите. Вие се доверявате на кода, който предоставя вашето работно пространство — заключвайте сесията си, когато не я използвате."
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Шифроване от край до край от страна на клиента",
+   "s": "Криптиране от край до край от страна на клиента"
+  },
+  {
+   "id": "Common:PrivateRoomEditorNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Шифрованите файлове не могат да се отварят в този редактор.",
+   "s": "Криптираните файлове не могат да се отварят в този редактор."
+  },
+  {
+   "id": "Common:PrivateRoomMixedDownloadNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Не можете да изтегляте шифровани и нешифровани файлове едновременно.",
+   "s": "Не можете да изтегляте криптирани и некриптирани файлове едновременно."
+  },
+  {
+   "id": "Common:PrivateRoomRenameNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Преименуването на шифровани файлове все още не се поддържа.",
+   "s": "Преименуването на криптирани файлове все още не се поддържа."
+  },
+  {
+   "id": "Common:PrivateRoomReplacedKeyBarText_one",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The key is called 'Ключ за криптиране' in the settings, not 'за шифроване'.",
+   "was": "{{count}} файл тук е шифрован за ключ за шифроване, който вече нямате. Текущият ви ключ не може да го отвори.",
+   "s": "{{count}} файл тук е криптиран за ключ за криптиране, който вече нямате. Текущият ви ключ не може да го отвори."
+  },
+  {
+   "id": "Common:PrivateRoomReplacedKeyBarText_other",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The key is called 'Ключ за криптиране' in the settings, not 'за шифроване'.",
+   "was": "{{count}} файла тук са шифровани за ключ за шифроване, който вече нямате. Текущият ви ключ не може да ги отвори.",
+   "s": "{{count}} файла тук са криптирани за ключ за криптиране, който вече нямате. Текущият ви ключ не може да ги отвори."
+  },
+  {
+   "id": "Common:PrivateRoomsSectionNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Файловете тук са шифровани от край до край: само членовете на стаята могат да ги четат.",
+   "s": "Файловете тук са криптирани от край до край: само членовете на стаята могат да ги четат."
+  },
+  {
+   "id": "Common:RecoveryKitHowText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings section is called 'Ключове за криптиране', not 'за шифроване'.",
+   "was": "На което и да е устройство отворете настройките на ключовете за шифроване, изберете „{{action}}“ и въведете тези {{wordCount}} думи по ред.",
+   "s": "На което и да е устройство отворете настройките на ключовете за криптиране, изберете „{{action}}“ и въведете тези {{wordCount}} думи по ред."
+  },
+  {
+   "id": "Common:RecoveryKitStorageText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Отпечатайте този документ и го съхранявайте на сигурно място или го запазете в шифрован трезор. Не го оставяйте в папката „Изтегляния“ или в нешифровано облачно хранилище.",
+   "s": "Отпечатайте този документ и го съхранявайте на сигурно място или го запазете в криптиран трезор. Не го оставяйте в папката „Изтегляния“ или в некриптирано облачно хранилище."
+  },
+  {
+   "id": "Common:RecoveryKitSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Пазете този документ на сигурно място. Всеки, който разполага с тази информация, може да получи достъп до вашите шифровани файлове.",
+   "s": "Пазете този документ на сигурно място. Всеки, който разполага с тази информация, може да получи достъп до вашите криптирани файлове."
+  },
+  {
+   "id": "Common:RecoveryKitWhatText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Тази фраза от {{wordCount}} думи е единственият начин да възстановите достъпа до шифрованите си файлове, ако забравите паролната си фраза. {{organizationName}} {{productName}} не може да я възстанови вместо вас.",
+   "s": "Тази фраза от {{wordCount}} думи е единственият начин да възстановите достъпа до криптираните си файлове, ако забравите паролната си фраза. {{organizationName}} {{productName}} не може да я възстанови вместо вас."
+  },
+  {
+   "id": "Common:ReEncryptingFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encryption is 'криптиране' in the interface, not 'шифроване'.",
+   "was": "Повторно шифроване на файлове",
+   "s": "Повторно криптиране на файлове"
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The keys are called 'Ключове за криптиране' in the settings, not 'за шифроване'.",
+   "was": "Неизползваните ключове за шифроване са изтрити",
+   "s": "Неизползваните ключове за криптиране са изтрити"
+  },
+  {
+   "id": "Common:UnusedEncryptionKeysNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The keys are called 'Ключове за криптиране' in the settings, not 'за шифроване'.",
+   "was": "За акаунта ви се съхраняват още {{count}} ключ(а) за шифроване, които не се използват. Файловете, споделени само с тях, не могат да бъдат отворени.",
+   "s": "За акаунта ви се съхраняват още {{count}} ключ(а) за криптиране, които не се използват. Файловете, споделени само с тях, не могат да бъдат отворени."
+  },
+  {
+   "id": "Files:ClientSearchDecryptingNames",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 'декриптиране' in the other messages of this section.",
+   "was": "Дешифриране на имената на файловете… {{decrypted}}/{{total}}",
+   "s": "Декриптиране на имената на файловете… {{decrypted}}/{{total}}"
+  },
+  {
+   "id": "Common:ExternalLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Other strings about external links say 'външен линк'; this label uses 'връзка'.",
+   "was": "Външна връзка",
+   "s": "Външен линк"
+  },
+  {
+   "id": "Common:LinkCopySuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is 'Копиране на линка', but its confirmation says 'връзката'.",
+   "was": "Връзката беше копирана в клипборда",
+   "s": "Линкът беше копиран в клипборда"
+  },
+  {
+   "id": "Common:ReactivateLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring link actions say 'линк', but this one says 'връзка'.",
+   "was": "Реактивиране на връзката",
+   "s": "Реактивиране на линка"
+  },
+  {
+   "id": "Common:LinkExpireAfter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The link settings say 'линк', but this line says 'връзка'.",
+   "was": "Връзката ще изтече <1>{{date}}</1>",
+   "s": "Линкът ще изтече на <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkSettingsExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other invitation link messages say 'линк', but this one says 'връзка'.",
+   "was": "Регистрацията чрез тази връзка вече не е налична, тъй като срокът ѝ е изтекъл.",
+   "s": "Регистрацията чрез този линк вече не е налична, тъй като срокът му е изтекъл."
+  },
+  {
+   "id": "Common:LinkSettingsJoinedUsers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Се свързаха' means they connected or made contact; users joined via the link, which is 'линк' in this panel.",
+   "was": "Потребителите се свързаха чрез тази връзка",
+   "s": "Потребители, присъединили се чрез този линк"
+  },
+  {
+   "id": "Common:LinkLifetimeExpired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Срокът му' does not agree with the feminine 'връзка', and 'достъпът не е достъпен' repeats itself.",
+   "was": "Достъпът чрез тази връзка вече не е достъпен, тъй като срокът му е изтекъл.",
+   "s": "Достъпът чрез този линк вече не е възможен, тъй като срокът му е изтекъл."
+  },
+  {
+   "id": "Common:RoomDeleteSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The link actions say 'линк', but this confirmation says 'връзка'.",
+   "was": "Предишната връзка ще стане недостъпна. Ще бъде създадена нова споделена връзка.",
+   "s": "Предишният линк ще стане недостъпен. Ще бъде създаден нов споделен линк."
+  },
+  {
+   "id": "Files:DeleteSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The link actions say 'линк', but this confirmation says 'връзка'.",
+   "was": "Предишната връзка ще стане недостъпна. Ще бъде създадена нова споделена връзка.",
+   "s": "Предишният линк ще стане недостъпен. Ще бъде създаден нов споделен линк."
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The noun phrase lacks a preposition, and link is 'линк' in the link settings.",
+   "was": "Промени тип връзка",
+   "s": "Промени типа на линка"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'access to external links' instead of access through an external link.",
+   "was": "Активирайте достъп до външни връзки за други потребители.",
+   "s": "Активирайте достъп чрез външен линк за други потребители."
+  },
+  {
+   "id": "Common:Form",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Form is 'формуляр' in the plural label and most strings; 'форма' means shape.",
+   "was": "Форма",
+   "s": "Формуляр"
+  },
+  {
+   "id": "Common:ShareForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "формата",
+   "s": "формуляра"
+  },
+  {
+   "id": "Common:FormAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Администратори на формите",
+   "s": "Администратори на формуляри"
+  },
+  {
+   "id": "Common:FormAdminsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Потребители, които имат пълен достъп за управление на тази форма и нейните настройки.",
+   "s": "Потребители, които имат пълен достъп за управление на този формуляр и неговите настройки."
+  },
+  {
+   "id": "Common:FormEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Редактор на форми",
+   "s": "Редактор на формуляри"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Формата беше успешно изпратена към {{roomName}}. Присвоете роли на получатели на избраните потребители, за да позволите попълване на формата. Искате ли да продължите сега или да се върнете по-късно?",
+   "s": "Формулярът беше успешно изпратен към {{roomName}}. Присвоете роли на получатели на избраните потребители, за да позволите попълване на формуляра. Искате ли да продължите сега или да се върнете по-късно?"
+  },
+  {
+   "id": "Common:EmptyCompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Няма завършени форми.",
+   "s": "Все още няма завършени формуляри."
+  },
+  {
+   "id": "Common:EmptyInProgressForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Няма форми в процес в момента.",
+   "s": "В момента няма формуляри в процес на попълване."
+  },
+  {
+   "id": "Common:EmptyMyForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, and the imperfective 'качвайте' does not match 'създайте'.",
+   "was": "Нямате форми. Създайте или качвайте форма, за да започнете.",
+   "s": "Все още нямате формуляри. Създайте или качете формуляр, за да започнете."
+  },
+  {
+   "id": "Common:EmptyMyFormsNoAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Няма налични форми.",
+   "s": "Все още няма налични формуляри."
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Изпратиха своята част. Формата е изпратена до следващия получател.",
+   "s": "Изпратиха своята част. Формулярът е изпратен до следващия получател."
+  },
+  {
+   "id": "Common:LibraryStep3Desc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Получете резултати от попълнени форми и използвайте ИИ агенти за обработка на данните",
+   "s": "Получете резултати от попълнени формуляри и използвайте ИИ агенти за обработка на данните"
+  },
+  {
+   "id": "Common:RecipientsFromTheForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Получатели от формата",
+   "s": "Получатели от формуляра"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Управлявайте кой може да има достъп до тази стая за форми. Добавете Администратори на форми и Мениджъри на форми, за да контролирате разрешенията.",
+   "s": "Управлявайте кой може да има достъп до тази стая за формуляри. Добавете Администратори на формуляри и Мениджъри на формуляри, за да контролирате разрешенията."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Управлявайте абонаментния си план и платежните данни за тази стая за форми.",
+   "s": "Управлявайте абонаментния си план и платежните данни за тази стая за формуляри."
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Всяка папка съответства на конкретна форма и съдържа чернови файлове от хора, които са започнали да попълват, но все още не са подали.",
+   "s": "Всяка папка съответства на конкретен формуляр и съдържа чернови файлове от хора, които са започнали да попълват, но все още не са подали."
+  },
+  {
+   "id": "Common:TourLibrary",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One sentence says 'формуляри' and the next one 'форма' for the same thing.",
+   "was": "Разгледайте готови шаблони за формуляри. Изберете шаблон, за да създадете бързо нова форма, без да започвате от нулата.",
+   "s": "Разгледайте готови шаблони за формуляри. Изберете шаблон, за да създадете бързо нов формуляр, без да започвате от нулата."
+  },
+  {
+   "id": "Common:TourMyForms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Всички вашите' is ungrammatical, and form is 'формуляр' in the interface.",
+   "was": "Това е основното ви работно пространство. Всички вашите PDF форми са запазени тук. Качвайте нови форми или създавайте от нулата.",
+   "s": "Това е основното ви работно пространство. Всичките ви PDF формуляри се съхраняват тук. Качвайте нови формуляри или ги създавайте от нулата."
+  },
+  {
+   "id": "Common:TourPlusButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Използвайте този бутон, за да качите съществуващи PDF форми или да създадете нови от нулата.",
+   "s": "Използвайте този бутон, за да качите съществуващи PDF формуляри или да създадете нови от нулата."
+  },
+  {
+   "id": "Common:TourPlusButtonTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Добави форми",
+   "s": "Добави формуляри"
+  },
+  {
+   "id": "Common:WelcomeFeature1",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Създайте PDF форми от шаблони или от нулата",
+   "s": "Създайте PDF формуляри от шаблони или от нулата"
+  },
+  {
+   "id": "Common:WelcomeFeature1Title",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'creation of intelligent forms' instead of smart creation, and form is 'формуляр' in the interface.",
+   "was": "Създаване на интелигентни форми",
+   "s": "Интелигентно създаване на формуляри"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "{{count}} таблици ще бъдат създадени след първото изпращане на формата",
+   "s": "{{count}} таблици ще бъдат създадени след първото изпращане на формуляра"
+  },
+  {
+   "id": "Files:SyncWithDatabaseSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Всички форми ще бъдат синхронизирани с външната база данни на заден план",
+   "s": "Всички формуляри ще бъдат синхронизирани с външната база данни на заден план"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Поискайте от ИИ да изследва отговорите от тази форма, да генерира прозрения и да визуализира данните.",
+   "s": "Поискайте от ИИ да изследва отговорите от този формуляр, да генерира прозрения и да визуализира данните."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Анализирайте данните с \"Ask AI\", създавайте диаграми и откривайте прозрения. Изберете форма и кликнете върху \"Ask AI\", за да започнете.",
+   "s": "Анализирайте данните с \"Ask AI\", създавайте диаграми и откривайте прозрения. Изберете формуляр и кликнете върху \"Ask AI\", за да започнете."
+  },
+  {
+   "id": "InfoPanel:FormRoomResultsFolderNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Папката с резултати ще се появи след първото изпращане на формата.",
+   "s": "Папката с резултати ще се появи след първото изпращане на формуляра."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One sentence says both 'формуляри' and 'формата' for the same thing.",
+   "was": "Редактирането ще спре подаването на формуляри и ще скрие формата от попълващите.",
+   "s": "Редактирането ще спре подаването на формуляри и ще скрие формуляра от попълващите."
+  },
+  {
+   "id": "Settings:BlankForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Празна PDF форма на {{organizationName}}",
+   "s": "Празен PDF формуляр на {{organizationName}}"
+  },
+  {
+   "id": "Webhooks:FormFilledOut",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Попълнена форма",
+   "s": "Попълнен формуляр"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form is 'формуляр' in the interface, not 'форма'.",
+   "was": "Формата е спряна",
+   "s": "Формулярът е спрян"
+  }
+ ]
+}

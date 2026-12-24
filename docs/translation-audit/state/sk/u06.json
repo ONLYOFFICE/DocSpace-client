@@ -1,0 +1,696 @@
+{
+ "lang": "sk",
+ "unit": "u06",
+ "at": "2026-12-24T15:33:02.736Z",
+ "hashes": "3c940d56f42640c0f29e176262291acc754872daa2e931375bfdd74148cbfdd4f2f963f46b048af9b795e4575819bc3423c667abdee15e02d387c5eb970ae006f774565c98740d6b6cbb5ee2db15ab5f029abf7b239bcf543cf784499ecba980b419f0cdfcbe6aa780a395eb2fd09fb3bfe1321d52e06db7420e213cb7440f407bff55fa8f44e97a93dd21ae8fcfe4ce33ef97c921ffb95c4911a6d17f4ba102caa04b624529e86b44a8688892aa0d6809a8e9e9df1e2c5e589489c1a81f9771867af39458c7d5997c9e44634d07958ff2061c840e22d0440072e5bf45ef1618a0868f536f50800a273a237368b98653a5f05d73e065abc21b5c65e34a7f33e2a34f035613fb418df4d95a0552cd7e64dba072cc5d5cfcd6420d66ea681f1476d3a8694353379d742fc04959952765979f2a3b1556341d5a56935eec4dbad2b898f11c7d376a89bffdb7187a6d2d763ae145246fb25bea395092cfb5fe75cf156a7e4c5ec659bd6c3b332b12c6a8da9427a9611abae3ba87a9b0d16c5d86affde26e7c5597f27470146a967b50c932b8adae738936c516c7850ecd69f1ef774dd7c8acc00b441b3882032f79d278f82ebe9d46f4995e3deacc4ad7d875699623cb9d8ab438e429b722ddb01cbe5083ec72f2545f748f3adda9a58e5049720acb505f4e73a44ba9d92cb5b640c9def182c66966ae30bfd05ae1bbda4370a01eca925b6e467c496a5d3f358b64172b089b7ba8e0fe7c9ab751b657e5dd65e63e6d035e05d09e03d473fd7ff3cfd3b7c933222bce26b0280a70c4d9fffc63504985a1c26b16cf774f260842d5b6b53e5882735b09012bad837b7a4336140f045bb3952270a1f68718bae9950f5189888997bfb31330c7c5711fb590d87922e9533336d9ca6d9d67af9926f7ac073927bc82bd2811d8964d45b23979089d7e63acd5212149c02a3ef9a27e540be587c20ce115a47852ad90cc56f8b2770c5f6d363395a9554a6c326264d633659300f4968443aaafd0d0b12082eab7237085960360976e380df182c87da62e99a8be3cc0f9972b1b28037f46e7a4ff4c026961bc7dfcfb5b003fb18a72f7cbbf888eb7aeb6ccd356bcd954b91fff59b4b9518b9e34f40c9ca6baccd97279f899b179870e69daf9d1986af0cbdc5d0e94a442a3c13280a5429c0d7546b97aecd240222a005e5fbcec168cd9c132d08e69df5959651898df22313f73d33d1724618856fa08c291dfa9af785cbb5d140d210bea7030fbcc82009eaf83a1614d49dbda259b4d07280d04488bdd2df66ffe21d3d7325dbfe8c5295dc16c4ede7c9d23b95ed085f1da5ba7985bdde178783ffd41db15c54fd8919ceccd99e4b41d8792f55461a145819a2b7e60052bbf5e5129e164a987cf8a0977118e520ad91c961fe0aff91656b61cc0f1e57ae579b7b9b98c9b178e49a0656346910e2682cd1d490dfa645c90f1757a66ecaa41a36147dbf2244f44d393bf7df672f20665c9852a1a9b714660fe136008c3207c61aa774bcc51002a5ab130300a21f5f749112dd86745ad25e4d256cbd335460c5eb33863cc9fc684a661445f9e9fe13be6e5f4bdbdbbf5b985ea58437dcd0eb0b4aaa5ba8b8bd9d0ecbd3a93805f37665e4ecba97f4530b6b426227e4435e0f5f46be88ef60f5d94c6825e5a4adcae7c83352778f6c328d9f8203203909eab5a70dbcd830a021794167f64381a2c4b3eb8dd2cb59a7815a639fd6d807fccd0295d3ded946b55b55d5c4b199ce405a06643e4b2328bbb698604366d77cb226ffe28cbb40c5e602622ff460f58412202e96d651be8feaf14f4f56a64c7d0f311a01c79f379bf62a3d5d233c6583d907b494430a06762f83bcabb4fbc300cb2626f043eab28e95b8bf30ee4f7f49faf08954ee1cec99615e07328ecdae8016f5e9b49cf5e1c9a6207538291d2d737013e3c2f44d60f8481dff7cba1d153c916df55e134072e7425385ebb268c498f76c5e20cec43f08c6066bb8162c89f54cfb0f6b1ed7467f8b418fc3a108a2473e96788b23df0fe320f6e7624bd80f6ca5b789a993b0966358b96fbdfdb15af91d207cff9130c84371cff07ca6581b0da1b3c2ffb16d1cabf0019a7eea4ee42a57269c5f04338830c56e9800a307258612350f8baa3269fc33aa05d3aa194401486b97aee9a092c3da33217170e9bd9239f895a4cdb6e7d62c24978aeed380d646466ebe6300ee63e68ec45793e12b9f989502c5c14a84ba34f4dc40181635f694f9e29582552cc20a94ed636807d79382500710d3081378ae343342f0b1af72b484591ffe7b778d993d76e861a7b58dbba4b4c5224abdf2062907dd1041ef981882f4e761174bb06f3da59c2e51156bce4b1305639c0d1a489579007c27beca045dc58616f601c7b2734df2463f2c58a4710d8fd212611782d88c3e9dfe6dfe4aaee2648d2ddbffc20ab4aba8795678dfb8793db941b89637e58d971e6bfc0a96849df1f7712ab7888ef6f87b847dff53b19fd6ee341c4cbb72020e25a7fddfc6c7be6f1348655100e513ca84da7996d",
+ "findings": [
+  {
+   "id": "Notifications:ActionsWithFilesDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Menovky' are name tags; notification badges are 'odznaky'.",
+   "was": "Menovky zvýrazňujú aktivitu súborov, ako sú nahrávania, úpravy a zdieľania, v aplikáciách {{files}}, {{rooms}}, {{forms}} a AI agenti.",
+   "s": "Odznaky zvýrazňujú aktivitu súborov, ako sú nahrávania, úpravy a zdieľania, v aplikáciách {{files}}, {{rooms}}, {{forms}} a AI agenti."
+  },
+  {
+   "id": "Notifications:Badges",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Menovky' means name tags; the setting is about notification badges.",
+   "was": "Menovky",
+   "s": "Odznaky"
+  },
+  {
+   "id": "Notifications:NotConfigured",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Configured', the opposite of the status.",
+   "was": "Nakonfigurované",
+   "s": "Nenakonfigurované"
+  },
+  {
+   "id": "Notifications:RoomUpdateNotify",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The inserted section names stay in the nominative after 'v', so a noun that carries the case is needed.",
+   "was": "Aktivita v {{files}}, {{rooms}}, {{forms}} a AI agentoch",
+   "s": "Aktivita v sekciách {{files}}, {{rooms}}, {{forms}} a AI agenti"
+  },
+  {
+   "id": "Notifications:RoomsActivityDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The inserted section names stay in the nominative after 'v', so a noun that carries the case is needed.",
+   "was": "Získajte okamžité e-mailové upozornenia na nové zdieľané súbory a priečinky a na aktivitu v {{files}}, {{rooms}}, {{forms}} a AI agentoch.",
+   "s": "Získajte okamžité e-mailové upozornenia na nové zdieľané súbory a priečinky a na aktivitu v sekciách {{files}}, {{rooms}}, {{forms}} a AI agenti."
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the command 'authorize the link', while it labels a field with the authorization link.",
+   "was": "Autorizovať odkaz",
+   "s": "Autorizačný odkaz"
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The last sentence speaks of one application, while several are disabled.",
+   "was": "Ak tieto aplikácie deaktivujete, všetky aktívne súhlasy a autorizácie budú zrušené. V prípade potreby môžete deaktivovanú aplikáciu neskôr znovu aktivovať.",
+   "s": "Ak tieto aplikácie deaktivujete, všetky aktívne súhlasy a autorizácie budú zrušené. V prípade potreby môžete deaktivované aplikácie neskôr znovu aktivovať."
+  },
+  {
+   "id": "OAuth:GenerateTokenNote",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon after 'Poznámka' is missing.",
+   "was": "<strong>Poznámka</strong> Ak vygenerujete nový token, predchádzajúci už nebude platný.",
+   "s": "<strong>Poznámka:</strong> Ak vygenerujete nový token, predchádzajúci už nebude platný."
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older wording and the first sentence is garbled ('for access to the API for authorization and other actions').",
+   "was": "Použite OAuth 2.0 na prístup k {{organizationName}} {{productName}} API na autorizáciu a ďalšie úkony, ako je prístup k súborom atď. Tu môžete zaregistrovať novú aplikáciu, spravovať svoje vytvorené aplikácie v zozname, deaktivovať alebo aktivovať ich.",
+   "s": "Použite OAuth 2.0 na autorizáciu prístupu k API {{organizationName}} {{productName}} a na vykonávanie akcií, ako je prístup k súborom. Tu môžete registrovať nové aplikácie a v zozname ich spravovať, aktivovať alebo deaktivovať."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The brand name is placed before 'autorizačných údajov' in English word order, and the object of signing in is missing.",
+   "was": "Po odvolaní súhlasu na používanie {{organizationName}} {{productName}} autorizačných údajov v službe {{name}}, {{organizationName}} {{productName}} sa automaticky prestane prihlasovať do služby {{name}}. Váš účet v {{name}} nebude vymazaný.",
+   "s": "Po odvolaní súhlasu na používanie autorizačných údajov {{organizationName}} {{productName}} v službe {{name}} vás {{organizationName}} {{productName}} prestane automaticky prihlasovať do služby {{name}}. Váš účet v {{name}} nebude vymazaný."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'In the services' is lost, 'accounts' became one account, and the brand name stands in English word order.",
+   "was": "Po odvolaní súhlasu na používanie {{organizationName}} {{productName}} autorizačných údajov, {{organizationName}} {{productName}} sa automaticky prestane prihlasovať. Váš účet nebude vymazaný.",
+   "s": "Po odvolaní súhlasu na používanie autorizačných údajov {{organizationName}} {{productName}} v službách vás {{organizationName}} {{productName}} prestane do nich automaticky prihlasovať. Vaše účty nebudú vymazané."
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Napísať' means to compose a text; this is the write permission next to 'Čítať'.",
+   "was": "Napísať",
+   "s": "Zapisovať"
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'odosielanie na úpravu' reads as 'sending for editing'.",
+   "was": "Pozastaviť odosielanie na úpravu?",
+   "s": "Pozastaviť odosielanie kvôli úpravám?"
+  },
+  {
+   "id": "Payments:NotPossibleRoomRestoring",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'vrátiť' (return) is used for restoring, while the dialog title and the rest of the interface say 'obnoviť'.",
+   "was": "Nie je možné vrátiť túto miestnosť, pretože je dosiahnutý limit počtu miestností vo vašom aktuálnom tarifnom pláne.",
+   "s": "Nie je možné obnoviť túto miestnosť, pretože je dosiahnutý limit počtu miestností vo vašom aktuálnom tarifnom pláne."
+  },
+  {
+   "id": "People:MessageEmailActivationInstuctionsSentOnEmail",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order 'na <address> e-mail' is copied from English.",
+   "was": "Pokyny na aktiváciu e-mailu boli odoslané na <1>{{email}}</1> e-mail.",
+   "s": "Pokyny na aktiváciu e-mailu boli odoslané na e-mailovú adresu <1>{{email}}</1>."
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'v tomto kroku' (at this step) loses that the forms stop at the removed user's step.",
+   "was": "Práve sa chystáte odstrániť používateľa z miestnosti. Upozorňujeme, že tento používateľ sa aktívne zúčastňuje na vypĺňaní formulára. V prípade, že budete pokračovať, všetky formuláre, na ktorých sa podieľa, budú v tomto kroku zastavené.",
+   "s": "Práve sa chystáte odstrániť používateľa z miestnosti. Upozorňujeme, že tento používateľ sa aktívne zúčastňuje na vypĺňaní formulára. Ak budete pokračovať, všetky formuláre, na ktorých sa podieľa, sa zastavia v jeho kroku."
+  },
+  {
+   "id": "PeopleTranslations:GuestsRemoved",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Hosť(i)' is not a valid plural of 'hosť' (hostia).",
+   "was": "Hosť(i) úspešne odstránený(í)",
+   "s": "Odstránenie hosťa (hostí) prebehlo úspešne"
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "An LDAP directory is 'adresár', not a file folder; a user is 'deaktivovaný', not switched off; 'nahrané' and 'konto' differ from the parallel LDAP hint.",
+   "was": "Toto používateľské konto je nahrané z LDAP. Ak potrebujete zmeniť meno používateľa a e-mailovú adresu alebo používateľa vypnúť, pozrite sa do priečinka LDAP.",
+   "s": "Tento používateľský účet je načítaný z LDAP. Ak potrebujete zmeniť meno používateľa a e-mailovú adresu alebo používateľa deaktivovať, urobte to v adresári LDAP."
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "An LDAP directory is 'adresár', not a file folder, and one cannot 'obrátiť sa na priečinok'.",
+   "was": "Táto skupina je nahraná z LDAP. Ak ju potrebujete premenovať, pridať alebo odstrániť používateľov, obráťte sa na priečinok LDAP.",
+   "s": "Táto skupina je načítaná z LDAP. Ak ju potrebujete premenovať alebo pridať či odstrániť používateľov, urobte to v adresári LDAP."
+  },
+  {
+   "id": "PeopleTranslations:SuccessChangeGuestStatus",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Status is 'Stav' in the parallel user message and in the rest of the interface.",
+   "was": "Status hosťa bol úspešne zmenený",
+   "s": "Stav hosťa bol úspešne zmenený"
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Desktop Editors is translated and in the singular, while it is kept elsewhere.",
+   "was": "Synchronizácia s nastaveniami Editora pre počítač",
+   "s": "Synchronizácia s nastaveniami Desktop Editors"
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Desktop Editors became 'editors on the computer', while it is kept elsewhere.",
+   "was": "Automatické prepínanie medzi svetlými a tmavými témami v závislosti od aktuálnej témy editorov na počítači.",
+   "s": "Automatické prepínanie medzi svetlou a tmavou témou v závislosti od aktuálnej témy Desktop Editors."
+  },
+  {
+   "id": "Profile:TelegramAccountDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'postupujte podľa odkazu' means to follow instructions; the user has to open the link.",
+   "was": "Ak chcete dostávať upozornenia o svojom účte v Telegrame, postupujte podľa odkazu nižšie alebo kliknite na tlačidlo Pripojiť.",
+   "s": "Ak chcete dostávať upozornenia o svojom účte v Telegrame, prejdite na odkaz nižšie alebo kliknite na tlačidlo Pripojiť."
+  },
+  {
+   "id": "Profile:TerminateAllSessions",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun is used for a clickable action, unlike other action labels.",
+   "was": "Ukončenie všetkých relácií okrem aktuálnej",
+   "s": "Ukončiť všetky relácie okrem aktuálnej"
+  },
+  {
+   "id": "SMTPSettings:Host",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "In Slovak 'Host' looks like a misspelled 'hosť' (guest); the password field beside it says 'hostiteľ'.",
+   "was": "Host",
+   "s": "Hostiteľ"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes only the login name, not credentials, and 'hosta' differs from 'Heslo hostiteľa'.",
+   "was": "Prihlasovacie údaje hosta",
+   "s": "Prihlasovacie meno hostiteľa"
+  },
+  {
+   "id": "Settings:AboutDataImport",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'odosielanie údajov' is sending; uploading is 'nahrávanie' elsewhere.",
+   "was": "Import údajov zahŕňa niekoľko krokov: odosielanie údajov, parsovanie, konfiguráciu importu a import. Váš záložný súbor bude uložený na serveroch {{organizationName}} {{productName}} počas 24 hodín a potom sa automaticky vymaže.",
+   "s": "Import údajov zahŕňa niekoľko krokov: nahrávanie údajov, analýzu, konfiguráciu importu a import. Váš záložný súbor bude uložený na serveroch {{organizationName}} {{productName}} počas 24 hodín a potom sa automaticky vymaže."
+  },
+  {
+   "id": "Settings:AdminsMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as a message from the administrator or as administration of an administrator; it is a message to the administrator, as the description says.",
+   "was": "Správa administrátora",
+   "s": "Správa pre administrátora"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of 'editors of {{productName}}', while the setting covers the product and the editors, and the last sentence has the wrong tense.",
+   "was": "Zapnite alebo vypnite AI agentov a nástroje vo všetkých editoroch {{productName}} a {{organizationName}}. Po deaktivácii sa sekcia {{aiSettings}} skryje, AI agenti prestanú byť dostupní pre všetkých používateľov a platené {{organizationName}} {{aiServices}} už nebudú dostupné. História vašich interakcií je bezpečne uložená a úplne obnovená, ak znova zapnete {{aiServices}}.",
+   "s": "Zapnite alebo vypnite AI agentov a nástroje v {{productName}} a v editoroch {{organizationName}}. Po deaktivácii sa sekcia {{aiSettings}} skryje, AI agenti prestanú byť dostupní pre všetkých používateľov a platené {{organizationName}} {{aiServices}} už nebudú dostupné. História vašich interakcií zostane bezpečne uložená a úplne sa obnoví, ak {{aiServices}} znova zapnete."
+  },
+  {
+   "id": "Settings:ApiKeysCardDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The feminine 'vašu' does not agree with the product name, and the term is 'kľúče API'.",
+   "was": "Vytvárajte a spravujte všetky API kľúče pre vašu {{organizationName}} {{productName}}.",
+   "s": "Vytvárajte a spravujte všetky kľúče API pre váš {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Settings:BackupFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup file is 'záložný súbor' in all other strings.",
+   "was": "Zálohovací súbor",
+   "s": "Záložný súbor"
+  },
+  {
+   "id": "Settings:BlockingTime",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The unit symbol for seconds is written without a period.",
+   "was": "Čas blokovania (s.)",
+   "s": "Čas blokovania (s)"
+  },
+  {
+   "id": "Settings:BruteForceProtection",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'brutálnej sile' is a literal calque; the descriptions correctly say 'útok hrubou silou'.",
+   "was": "Ochrana proti brutálnej sile",
+   "s": "Ochrana proti útokom hrubou silou"
+  },
+  {
+   "id": "Settings:CheckPeriod",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Čas overovania' reads as how long verification takes; it is the interval in which attempts are counted, and 's' takes no period.",
+   "was": "Čas overovania (s.)",
+   "s": "Obdobie kontroly (s)"
+  },
+  {
+   "id": "Settings:ConfirmEmailSended",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a person's name, and an email is not sent 'na' a person.",
+   "was": "Potvrdzujúci e-mail bol odoslaný na {{ownerName}}",
+   "s": "Potvrdzujúci e-mail bol odoslaný používateľovi {{ownerName}}"
+  },
+  {
+   "id": "Settings:DataImportAdminLimitExceeded",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'zvyšte' is misspelled, and 'obmedzenie administrátorov' means restriction of administrators instead of their limit.",
+   "was": "Prekročené obmedzenie administrátorov. Aby ste mohli pokračovať, upravte počet administrátorov alebo zvyšte obmedzenie administrátorov.",
+   "s": "Limit počtu administrátorov bol prekročený. Ak chcete pokračovať, upravte počet administrátorov alebo zvýšte limit administrátorov."
+  },
+  {
+   "id": "Settings:DisableAiServicesAgentsDisabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "'interakčná história' is a calque; the related setting says 'história interakcií'.",
+   "was": "AI agenti budú skrytí pre všetkých používateľov (interakčná história zostane zachovaná).",
+   "s": "AI agenti budú skrytí pre všetkých používateľov (história interakcií zostane zachovaná)."
+  },
+  {
+   "id": "Settings:DisableAiServicesConfirm",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'Moholate' and 'reaktívizovať' are not Slovak words, so the sentence is unreadable.",
+   "was": "Moholate {{aiServices}} kedykoľvek reaktívizovať. Ste si istí, že chcete pokračovať?",
+   "s": "{{aiServices}} môžete kedykoľvek znova zapnúť. Ste si istí, že chcete pokračovať?"
+  },
+  {
+   "id": "Settings:DisableAiServicesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The singular 'vstúpi' does not agree with 'zmeny', and 'AI pre {{organizationName}}' distorts the name.",
+   "was": "Po vypnutí AI pre {{organizationName}} vstúpi v platnosť nasledovné zmeny:",
+   "s": "Po vypnutí {{organizationName}} AI vstúpia do platnosti tieto zmeny:"
+  },
+  {
+   "id": "Settings:DocsConnectPromoTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "A word-for-word calque that does not read as a Slovak question.",
+   "was": "Žiadny Document Server na inštaláciu?",
+   "s": "Nemáte Document Server, ktorý by ste nainštalovali?"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlApi",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'editovacej služby Dokumentu' is a broken calque with a stray capital.",
+   "was": "Adresa editovacej služby Dokumentu",
+   "s": "Adresa služby na úpravu dokumentov"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'internal' is lost, and the service is called 'Dokumentová služba' in the section title.",
+   "was": "Adresa Služby dokumentu pre požiadavky z pracovného priestoru",
+   "s": "Adresa dokumentovej služby pre interné požiadavky z pracovného priestoru"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlPortal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is called 'Dokumentová služba' in the section title.",
+   "was": "Adresa pracovného priestoru pre interné požiadavky zo Služby dokumentu",
+   "s": "Adresa pracovného priestoru pre interné požiadavky z dokumentovej služby"
+  },
+  {
+   "id": "Settings:EmbedSDKDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Zintegrovajte' is not a valid verb form, and the possessive should be 'svojho'.",
+   "was": "Zintegrovajte celý pracovný priestor alebo jeho časť do vášho webového rozhrania.",
+   "s": "Vložte celý pracovný priestor alebo jeho časť do svojho webového rozhrania."
+  },
+  {
+   "id": "Settings:GoogleDriveFiles",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The service name is not declined and stands in English order; elsewhere it is 'Disk Google'.",
+   "was": "Súbory Google Disk",
+   "s": "Súbory Disku Google"
+  },
+  {
+   "id": "Settings:IPSecurity",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "A stray capital in the middle of the phrase; the description says 'IP bezpečnosť'.",
+   "was": "IP Bezpečnosť",
+   "s": "IP bezpečnosť"
+  },
+  {
+   "id": "Settings:ImportSectionDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Na import' needs the genitive, but the inserted section name is in the nominative.",
+   "was": "Na import {{importSectionName}} najprv povoľte možnosť \"<1>{{sectionName}}</1>\".",
+   "s": "Ak chcete importovať {{importSectionName}}, najprv povoľte možnosť \"<1>{{sectionName}}</1>\"."
+  },
+  {
+   "id": "Settings:ImportedUsers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The numbers are placed after the noun as if they were names of users.",
+   "was": "Používatelia {{selectedUsers}}/{{importedUsers}} boli úspešne importovaní.",
+   "s": "Úspešne importovaní používatelia: {{selectedUsers}}/{{importedUsers}}."
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'nové používatelia' has wrong agreement, and the first sentence does not connect with its list.",
+   "was": "Obmedzenie licencie sa počíta takto: už existujúce účty v pracovnom priestore a nové používatelia, ktorých chcete importovať. Ak importujete používateľov, ktorí už majú účet v pracovnom priestore, nebudú sa započítavať. Vaša licencia {{organizationName}} {{productName}} vám umožňuje mať maximálne {{maxLimit}} používateľov.",
+   "s": "Do limitu licencie sa započítavajú už existujúce účty v pracovnom priestore a noví používatelia, ktorých chcete importovať. Ak importujete používateľov, ktorí už majú účet v pracovnom priestore, znova sa nezapočítajú. Vaša licencia {{organizationName}} {{productName}} vám umožňuje mať maximálne {{maxLimit}} používateľov."
+  },
+  {
+   "id": "Settings:Lifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field sets the session lifetime, which the section title calls 'Doba trvania relácie'.",
+   "was": "Životnosť (min)",
+   "s": "Doba trvania (min)"
+  },
+  {
+   "id": "Settings:PluginDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'užívateľské skúsenosti' is a calque of 'user experience' and the interface uses 'používateľ'.",
+   "was": "Rozšírte funkčnosť svojho pracovného priestoru, pripojte služby tretích strán alebo vylepšite existujúce užívateľské skúsenosti.",
+   "s": "Rozšírte funkčnosť svojho pracovného priestoru, pripojte služby tretích strán alebo vylepšite existujúce používateľské prostredie."
+  },
+  {
+   "id": "Settings:RestAPIDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'produktívnu platformu' means a platform that is productive, not a productivity platform.",
+   "was": "Vytvorte si vlastnú produktívnu platformu na základe {{organizationName}} {{productName}} a spolupracujte na dokumentoch s tímami, klientmi a partnermi.",
+   "s": "Vytvorte si vlastnú platformu na podporu produktivity na základe {{organizationName}} {{productName}} a spolupracujte na dokumentoch s tímami, klientmi a partnermi."
+  },
+  {
+   "id": "Settings:SMTPSettings",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order, a stray capital and the singular; the sibling is 'Nastavenia LDAP'.",
+   "was": "SMTP Nastavenie",
+   "s": "Nastavenia SMTP"
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'pôvodne' means originally; 'by default' is 'predvolene'.",
+   "was": "Označte v zozname používateľov, ktorých chcete importovať do {{organizationName}} {{productName}}. Používatelia z Google Workspace budú importovaní bez údajov Meno / Priezvisko a namiesto nich sa použije ich e-mail. Mená používateľov je možné po importe údajov zmeniť. Používatelia, ktorí už existujú v {{organizationName}} {{productName}}, sú zvýraznení zelenou farbou a pôvodne nie sú označení.",
+   "s": "Označte v zozname používateľov, ktorých chcete importovať do {{organizationName}} {{productName}}. Používatelia z Google Workspace budú importovaní bez údajov Meno / Priezvisko a namiesto nich sa použije názov ich e-mailu. Mená používateľov je možné po importe údajov zmeniť. Používatelia, ktorí už existujú v {{organizationName}} {{productName}}, sú zvýraznení zelenou farbou a predvolene nie sú označení."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'používateľov, ktoré' has wrong gender, a comma is missing after the clause, and 'pôvodne' means originally instead of by default.",
+   "was": "Označte v zozname používateľov, ktorých chcete importovať do {{organizationName}} {{productName}}. Vybrať môžete len používateľov, ktoré majú zadaný e-mail. Používatelia, ktorí už existujú v {{organizationName}} {{productName}} sú zvýraznení zelenou farbou a pôvodne nie sú označení.",
+   "s": "Označte v zozname používateľov, ktorých chcete importovať do {{organizationName}} {{productName}}. Vybrať môžete len používateľov, ktorí majú zadaný e-mail. Používatelia, ktorí už existujú v {{organizationName}} {{productName}}, sú zvýraznení zelenou farbou a predvolene nie sú označení."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'pôvodne' means originally; 'by default' is 'predvolene'.",
+   "was": "Označte v zozname používateľov, ktorých chcete importovať do {{organizationName}} {{productName}}. Používatelia, ktorí už existujú v {{organizationName}} {{productName}}, sú zvýraznení zelenou farbou a pôvodne nie sú označení.",
+   "s": "Označte v zozname používateľov, ktorých chcete importovať do {{organizationName}} {{productName}}. Používatelia, ktorí už existujú v {{organizationName}} {{productName}}, sú zvýraznení zelenou farbou a predvolene nie sú označení."
+  },
+  {
+   "id": "Settings:SessionLifetimeMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is titled 'Doba trvania relácie', not 'Čas trvania relácie', and 'za ktorý' should be 'po ktorom'.",
+   "was": "Čas trvania relácie umožňuje nastaviť čas (v minútach), za ktorý budú musieť používatelia pracovného priestoru znovu zadať prihlasovacie údaje, aby získali prístup do pracovného priestoru.",
+   "s": "Doba trvania relácie umožňuje nastaviť čas (v minútach), po ktorom budú musieť používatelia pracovného priestoru znovu zadať prihlasovacie údaje, aby získali prístup do pracovného priestoru."
+  },
+  {
+   "id": "Settings:SetDefaultAIChatQuota",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The masculine 'každý z nich' does not agree with the listed items, and a hyphen stands for a dash.",
+   "was": "Nastavte predvolenú kvótu úložiska pre agentov, sady zručností a znalostné bázy v AI Chate - neskôr ju možno upraviť pre každý z nich.",
+   "s": "Nastavte predvolenú kvótu úložiska pre agentov, sady zručností a znalostné bázy v AI Chate — neskôr ju možno upraviť pre každú položku zvlášť."
+  },
+  {
+   "id": "Settings:SettingPasswordDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'hesla' and 'odolne' have wrong diacritics.",
+   "was": "Nastavte silu hesla, aby používatelia boli nútení zadávať bezpečnejšie hesla odolne voči útokom.",
+   "s": "Nastavte požiadavky na heslo, aby boli účty bezpečné a heslá odolnejšie voči prelomeniu."
+  },
+  {
+   "id": "Settings:StartEmbedding",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Začať vloženie' combines the verb with a perfective noun, which is not said in Slovak.",
+   "was": "Začať vloženie",
+   "s": "Začať vkladanie"
+  },
+  {
+   "id": "Settings:Submit",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The button sends an integration request to the team; 'Potvrdiť' means confirm.",
+   "was": "Potvrdiť",
+   "s": "Odoslať"
+  },
+  {
+   "id": "Settings:ThirdPartyBottomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Podporný tím' is a calque with a stray capital; elsewhere it is 'tím podpory'.",
+   "was": "Potrebujete pomoc? Kontaktujte náš <2>Podporný tím.</2>",
+   "s": "Potrebujete pomoc? Kontaktujte náš <2>tím podpory.</2>"
+  },
+  {
+   "id": "Settings:UsersSectionDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says the section cannot be cancelled, while it cannot be unselected.",
+   "was": "Sekcia \"Používatelia\" obsahuje používateľov, ktorých ste vybrali v predchádzajúcom kroku. V predvolenom nastavení je vždy povolená a nie je možné ju zrušiť.",
+   "s": "Sekcia \"Používatelia\" obsahuje používateľov, ktorých ste vybrali v predchádzajúcom kroku. V predvolenom nastavení je vždy povolená a jej výber nie je možné zrušiť."
+  },
+  {
+   "id": "Settings:WebhooksDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'na bočnom panelu' invents a sidebar, and 'panelu akéhokoľvek aplikácie' has wrong case and gender.",
+   "was": "Vykonávajte vlastné akcie na bočnom panelu akéhokoľvek aplikácie alebo webovej stránky, na základe rôznych udalostí v {{organizationName}} {{productName}}.",
+   "s": "Vykonávajte vlastné akcie v ktorejkoľvek aplikácii alebo na webovej stránke, ktorú používate, na základe rôznych udalostí v {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "SingleSignOn:Binding",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Spojenie' reads as a connection; the SAML binding is 'väzba'.",
+   "was": "Spojenie:",
+   "s": "Väzba:"
+  },
+  {
+   "id": "SingleSignOn:HideAuthPage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The page is for authentication (sign-in), not authorization.",
+   "was": "Skryť autorizačnú stránku",
+   "s": "Skryť overovaciu stránku"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "SAML assertions are 'tvrdenia' in the other SSO strings, and the binding is 'väzba', not a connection.",
+   "was": "URL spotrebiteľa vyhlásenia poskytovateľa služieb (podpora spojenia POST a presmerovania)",
+   "s": "URL spotrebiteľa tvrdení poskytovateľa služieb (podporuje väzby POST a Redirect)"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "SAML assertions are 'tvrdenia' in the decryption option and the error text, not 'vyhlásenia'.",
+   "was": "Adresa URL poskytovateľa služieb, kde prijíma a spracúva vyhlásenia od poskytovateľa identity",
+   "s": "Adresa URL poskytovateľa služieb, kde prijíma a spracúva tvrdenia od poskytovateľa identity"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The SAML binding is 'väzba'; 'spojenia POST a presmerovania' reads as a connection.",
+   "was": "URL jednotného odhlásenia poskytovateľa služieb (podpora spojenia POST a presmerovania):",
+   "s": "URL jednotného odhlásenia poskytovateľa služieb (podporuje väzby POST a Redirect):"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'requests for authorization of a signature' instead of the option to sign authentication requests.",
+   "was": "Žiadosti o autorizáciu podpisu",
+   "s": "Podpisovať žiadosti o overenie"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ContinueToProduct",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label is in the polite imperative, while buttons use the infinitive.",
+   "was": "Pokračujte do pracovného priestoru",
+   "s": "Pokračovať do pracovného priestoru"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ReviewAccountDetails",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'venujte chvíľu na preverenie' has wrong government; the verb takes the dative.",
+   "was": "Prosím, venujte chvíľu na preverenie údajov vášho účtu:",
+   "s": "Prosím, venujte chvíľu kontrole údajov svojho účtu:"
+  },
+  {
+   "id": "Translations:TrashItemsDeleteSuccess",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The inserted section name is in the nominative, which gives 'z Kôš'.",
+   "was": "Vybraté položky boli úspešne odstránené z {{sectionName}}.",
+   "s": "Vybraté položky boli úspešne odstránené zo sekcie {{sectionName}}"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'pluginu SDK' means a plugin called SDK; the product name is Plugin SDK.",
+   "was": "Rozšírte funkčnosť pomocou pluginu SDK",
+   "s": "Rozšírte funkčnosť pomocou Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:GoToRepo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'úložisko' means storage everywhere in the interface; the button opens the code repository.",
+   "was": "Prejsť na úložisko",
+   "s": "Prejsť do repozitára"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Doba dodania' is the delivery period of goods; the field shows the moment the webhook was delivered.",
+   "was": "Doba dodania",
+   "s": "Čas doručenia"
+  },
+  {
+   "id": "Webhooks:EventTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'podujatie' is a public event such as a concert; a webhook event is 'udalosť'.",
+   "was": "Čas podujatia",
+   "s": "Čas udalosti"
+  },
+  {
+   "id": "Webhooks:FailedToConnect",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'k hostu' is an unnatural form; a host is 'hostiteľ' elsewhere.",
+   "was": "Tento dátový obsah sa nám nepodarilo doručiť: nepodarilo sa pripojiť k hostu",
+   "s": "Tento dátový obsah sa nám nepodarilo doručiť: nepodarilo sa pripojiť k hostiteľovi"
+  },
+  {
+   "id": "Webhooks:FolderDownloaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word order differs from all other events in the list ('Súbor stiahnutý').",
+   "was": "Stiahnutý priečinok",
+   "s": "Priečinok stiahnutý"
+  },
+  {
+   "id": "Webhooks:FormFilledOut",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word order differs from the other events in the list ('Formulár zastavený') and names a form, not an event.",
+   "was": "Vyplnený formulár",
+   "s": "Formulár vyplnený"
+  },
+  {
+   "id": "Webhooks:SecretKeyHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "'tajomstvo webhooku' is a calque; the field is called 'Tajný kľúč'.",
+   "was": "Nastavenie tajomstva webhooku umožňuje overiť požiadavky odoslané na adresu URL dátového obsahu.",
+   "s": "Nastavenie tajného kľúča webhooku umožňuje overiť požiadavky odoslané na adresu URL dátového obsahu."
+  },
+  {
+   "id": "Webhooks:SecretKeyWarning",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma before 'kde' is missing, and 'vyžiadať' (request) is not retrieving the key.",
+   "was": "Po uložení tajného kľúča ho už nemôžete vyžiadať. Ak ste tento tajný kľúč stratili alebo zabudli, môžete ho obnoviť, ale všetky integrácie kde sa tento tajný kľúč používa, bude potrebné aktualizovať.",
+   "s": "Po uložení tajného kľúča ho už nebude možné znova zobraziť. Ak ste tento tajný kľúč stratili alebo zabudli, môžete ho obnoviť, ale všetky integrácie, kde sa tento tajný kľúč používa, bude potrebné aktualizovať."
+  },
+  {
+   "id": "Webhooks:SendEverything",
+   "type": "style",
+   "sev": "minor",
+   "d": "A radio option is written as a request to the user with a final period.",
+   "was": "Pošlite všetko.",
+   "s": "Odosielať všetko"
+  },
+  {
+   "id": "Wizard:ErrorInstanceId",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'instance' is left in the text.",
+   "was": "Nesprávne instance ID",
+   "s": "Neplatné ID inštancie"
+  },
+  {
+   "id": "Wizard:LicenseLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The link continues 'Prijať podmienky', so it must be in the genitive.",
+   "was": "Licenčná dohoda",
+   "s": "licenčnej dohody"
+  },
+  {
+   "id": "login/Errors:RecaptchaInvalid",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The product name is cut off to 'Recapt'.",
+   "was": "Nesprávna Recapt",
+   "s": "Neplatná reCAPTCHA"
+  }
+ ]
+}

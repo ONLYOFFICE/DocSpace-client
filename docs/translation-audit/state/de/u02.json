@@ -1,0 +1,768 @@
+{
+ "lang": "de",
+ "unit": "u02",
+ "at": "2026-12-24T13:33:00.951Z",
+ "hashes": "a48debd501772fa486586feaa08aee3c7e3cae2bc728916f1b9524e27b350ce54a5ee0ec7d0ae5fb5c5219d9e3097bae06a13b97b94bf91458da8f3384551538921ced791ac25fadcc00e5009977a2adb7f18e36886967ac0f999f1787b94ef50e7d39a2f038c38ffe7f9782806bf37b6967edaaf4ea703f5727afa08cdd064bae44f9be5c610be079f7e706f3faf5488defb1fd5ecd1eb532a1da06c1b7cb402101c2835b5213b82b19ca3e40bba68ead776355d3959ea45505986e1ce63dd34fcc11a4ebe99b114f0e8524243f9cda24bdce73775c13c3ecda90b5a9e0846d0edf498bdb7d81c852cb91c4758f01dfcb9b986c7fc102e830bb8915d816282c22d6d81c751b285527b6614569ea58599c5319f419f4ec559400d5e45b33491fd064572b181ee4162669a2c6a830cfb67307000c5d566171ad6b63f0267a1670e8f0cd21c35da326adbb9d8382a8e7c2c59d54b62b7d0fbbb8be283b629c5cf5af12cb9344778cb25c1b0a12a093b8e81dd30101fa89accc401a1e90b8aa5d35a97f9e477e52ecdb1ab05133d6ed82223679196235af1741a1e9d2b59b715b6e87c4d779b533ad6dc8a5ba099a9f698c200325984ef5c4daf86923783cd0194777d8e14c104edc5095151b30970f9c83cc41d7a6ef0fe0d3b649b649fc5d3f7d588b3b7eb1aef21909467f66d6ed85d961b43734a8d91a0a061bc1561cda7663d895fcd7800ef9dd69ec3ddaf4d99d98061b12e98c0d1840b97c77c6ab7c045b8cc2b05ebab37594d4f636b82f9dbdb913cc1a09cd3895850e1843a4a40296ba096166bda126e900c9ff95f19585ad8ee323a9d9f2e2c9de9ef510ce041877802c9d09a24d56b770a65531e1ddd2b69466f7e7c8441ae252adb3fe0e65ec1ee3ccd793bcb582a701a495964643f574215619bb19835f6e7489b79a639ed66ec68318f2728d4c7c73082df7ea1a4474c8f8ecf0a746f7ddc29cf88678c82703c6b200e7d73afd75061c293d610f9a25758439e2f691ee19d6080143f3aa262b287554bf20d281650599fd7f896118bae7effa2c0911dd63f843b2fd0bc7ce8b59d54ad7cb97748314991a8f813d86cfeec63f1a29748851c767963b00133bc658f0a6900748bd77f9d6f0823810063afb138767abab837aa56599926b47dcb05fa37fff86d7f004239800b7efa4440a643c17ffe4c355f85f8d1a7fa6c7c0369f0d6c751e809d16548155912050d4080ebec56aed4eebf952405aa66535e987e07852900594a7472459f185b09ed07f70c9ce847d705c22896567efdfa69c59e2fbb08f0cd4160c018d26e9aadeef535cc3007d6854391a0b5328c630cafa6f0ff5a3eb6831d9215fcc02af5dd68e1f33c74cf54a211ac9f2f7befb9d788f27b96f9a9c32e868e037d3b33478e526a7b3b59c90e6fb0a4777275ee024cd254214b4b24365888f35e0ae60777c8d53954b1197767631edbbd5d24af16a7ba25668c4e2a277fe6ab31f9f34533b89faad4c9e4adf0850255c4e7485e124ae0c6e330a64d7372f4f2686efcf25abe158f159030d69bb67a0781f281bf279837ca37ba8bd85e23aba4e1a4f39cc8190c8effbc5cb48fa2caed1b11db0326f538b843ed1cc73a86a733244c2bbf26d1c31dc303f3c633cbf9c035eff2ea28e5dd25940484bf9245d83aa406308036e0ba02b9b9fcf3f4a11f49fafe4e934f9d67d225ef13a54919741a66d8ef3347a4e022a448a90ecc6ad49f672a560151f196685b0f3b6be643acdf4b78a7f2957d801fdda80704677c5c4652cca59d78a379f19d9b71b04b93dede1714d9533ba3a6e8fa03504d0260a8b17b47c3552b0841e991df9baa3ea707414109f612febda0a698bd64d92f39af65ccb879ab49caca61961740ea57146bed7304b04f2824f05b0074defe4d6672a1d27a95af8dd9f9ba91699d1c443f0bb8d9bb7d91b2e23421e3dbd5939f5980009f70f8e461588cf379fa5d11d88dc8e21e9020e88eec32b0a15c1413a351b11bf5478d98d0f9ed3556672f24fc36c130f539b0d4a625e685a59e78f370bf9db8e47a5cedc1dbfd95714fc76dc57ce73fee99423b9818dd2c548b15387ed439e1e709acd3124a132e9a9f6615dc6f764bef684441b36133904e13acd86c416690b704cdcb0339280ceb5c131d05420364e3a0e45ba8a2eb322193964a220c45e9d436a5b66f988a32cd706f564b3c4c31bc048e88da82a2c26505d6ab42df526acc81083e7b2b8e6e07a5d3dee21c87d229a51b10303bf5c8038a64522fc26241997f9b7fce652d72d12e6550dd633131cdb82887404af3ef257b39aa0675608970621c3b9fe3f5eb9feea9eb9fe9de6ef729267d2dc7336c9a4d5176599f9a155b0a2a8e1b63d8bdc012a9b03fc111618312b9e5454effdff5b0057bfaa1ea62a66eba257ebc092b33a92fc76b07b04b21434ce92b6160f7b376a8272e1027776c0895f1fd02cf86331de8685a21fd8920a1442f9a7fc723d3045de4ae73e31027d4ce836e0432158dc5e9782dfc39c0bc70d83df6e5d2e81dc0dc039aaa1006781a8c5ce775c12738a0f5028104c579d1bbf75f9bc8b46b56c827bee12360caf077bc58a1fa911aede4b664fb9f97852b186789134662d7007473fd78cd85dcffa051ed402b40f9d1060e7f9d3c70be035954a2c905e638b1c1ef5fb2c4bef0bc21853018549ae3fa51c000cca26f45c34d86300b42d7795c68229f5c39ccebeb8db79f7d199119b3444384f579e2bf20c82137e85c5be141aef62c004f2de4ba2fcf0d003d7cf",
+ "findings": [
+  {
+   "id": "Common:BadgeCompletedTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The badge marks a finished form, but the German says it is being filled out right now.",
+   "was": "Das Formular wird von allen Mitgliedern vollständig ausgefüllt",
+   "s": "Das Formular wurde von allen Mitgliedern vollständig ausgefüllt"
+  },
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as if the act of filling out were being recorded, instead of saying that the user's part has been saved and the form's progress can be followed.",
+   "was": "Das Ausfüllen des Formulars wird aufgezeichnet. Behalten Sie den Überblick über das Formular.",
+   "s": "Ihr Teil wurde gespeichert. Verfolgen Sie den Fortschritt des Formulars."
+  },
+  {
+   "id": "Common:BarMaintenanceDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Unannehmlichkeiten beim Funktionieren des Dienstes ... erscheinen können' is a calque, and 'technical issues' is lost.",
+   "was": "Bitte entschuldigen Sie alle möglichen kurzfristigen Unannehmlichkeiten beim Funktionieren des Dienstes, die am {{targetDate}} während des Updates von {{organizationName}} {{productName}} erscheinen können.",
+   "s": "Wir entschuldigen uns für mögliche kurzfristige technische Probleme, die am {{targetDate}} während des Updates von {{organizationName}} {{productName}} auftreten können."
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown when the service is disabled but says it is enabled; the page is named 'Dienste', the service 'Integrierter KI-Dienst', and '<1>Services</1> Seite' has wrong word order.",
+   "was": "Eingebauter KI-Dienst, aktiviert auf der <1>Services</1> Seite",
+   "s": "Integrierter KI-Dienst (kann auf der Seite <1>Dienste</1> aktiviert werden)"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'als' is missing after 'mehr', so the sentence is broken.",
+   "was": "Die Preispläne mit mehr {{peopleNumber}} Admins sind nur auf Anfrage erhältlich.",
+   "s": "Die Preispläne mit mehr als {{peopleNumber}} Admins sind nur auf Anfrage erhältlich."
+  },
+  {
+   "id": "Common:ByErasure",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The column header reads as the action 'delete'; it needs the noun naming the erasure.",
+   "was": "Löschen",
+   "s": "Löschung"
+  },
+  {
+   "id": "Common:ByLastModified",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Modified' is 'geändert' everywhere else in the interface, not 'verändert'.",
+   "was": "Verändert",
+   "s": "Geändert"
+  },
+  {
+   "id": "Common:Bytes",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "German nouns are capitalised.",
+   "was": "bytes",
+   "s": "Bytes"
+  },
+  {
+   "id": "Common:CancellationScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'changed schedule' instead of 'scheduled change'; the sibling string says 'Geplante Änderung'.",
+   "was": "Geänderter Zeitplan: Abonnement-Kündigung, {{fromSize}} → {{toSize}}",
+   "s": "Geplante Änderung: Kündigung des Abonnements, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:ChangeRoomOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word is spelled 'Raumbesitzer' in the dialog this item opens and elsewhere.",
+   "was": "Raum-Besitzer ändern",
+   "s": "Raumbesitzer ändern"
+  },
+  {
+   "id": "Common:ChangeUserPermissions",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'aktualisieren' means to update or refresh; upgrading the plan is 'upgraden' on the interface buttons.",
+   "was": "Ändern Sie die Benutzerberechtigungen für die eingeladenen Personen oder <1>aktualisieren Sie Ihren Tarifplan</1>.",
+   "s": "Ändern Sie die Benutzerberechtigungen für die eingeladenen Personen oder <1>upgraden Sie Ihren Tarifplan</1>."
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Tag' (label) is neuter; 'er' makes it the masculine 'Tag' (day), unlike the sibling strings.",
+   "was": "Änderungen an diesem Tag wirken sich auf alle Räume aus, in denen er verwendet wird.",
+   "s": "Änderungen an diesem Tag wirken sich auf alle Räume aus, in denen es verwendet wird."
+  },
+  {
+   "id": "Common:ChargeAmount",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'belasten' does not take the amount as its subject; the construction is ungrammatical.",
+   "was": "Ein Betrag von <1>{{price}}</1> wird Ihrer gespeicherten Zahlungsmethode belastet.",
+   "s": "Ihre gespeicherte Zahlungsmethode wird mit einem Betrag von <1>{{price}}</1> belastet."
+  },
+  {
+   "id": "Common:ChatMessageNotAllowedInFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space type is named 'Space zum Formularausfüllen' in the interface.",
+   "was": "Die Chat-Nachricht kann nicht im Formularausfüll-Space gespeichert werden, da dieser Space-Typ nur PDF-Formulare enthalten kann.",
+   "s": "Die Chat-Nachricht kann nicht im Space zum Formularausfüllen gespeichert werden, da dieser Space-Typ nur PDF-Formulare enthalten kann."
+  },
+  {
+   "id": "Common:ChooseExpirationDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Verfallsdatum' is used for food and medicine; the link's expiration date is 'Ablaufdatum' in the other strings.",
+   "was": "Begrenzen Sie den Verfügbarkeitszeitraum für diesen Link, indem Sie ein Verfallsdatum festlegen.",
+   "s": "Begrenzen Sie den Verfügbarkeitszeitraum für diesen Link, indem Sie ein Ablaufdatum festlegen."
+  },
+  {
+   "id": "Common:ChooseFormatText",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Loses that a format is chosen for each file separately.",
+   "was": "Wählen Sie ein Format für das Herunterladen von Dateien aus",
+   "s": "Wählen Sie das Format für jede herunterzuladende Datei aus"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Asks the user to select a language instead of a country.",
+   "was": "Wählen Sie eine Sprache, um verfügbare Formularvorlagen anzuzeigen",
+   "s": "Wählen Sie ein Land aus, um verfügbare Formularvorlagen anzuzeigen"
+  },
+  {
+   "id": "Common:Common",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An inflected adjective without a noun; a standalone section name must be 'Allgemein'.",
+   "was": "Allgemeine",
+   "s": "Allgemein"
+  },
+  {
+   "id": "Common:CopyAndKeepAll",
+   "type": "style",
+   "sev": "minor",
+   "d": "'aufbewahren' means to store something away; keeping both versions is 'behalten'.",
+   "was": "Kopieren und alles aufbewahren",
+   "s": "Kopieren und alles behalten"
+  },
+  {
+   "id": "Common:CopyAndKeepBothFolders",
+   "type": "style",
+   "sev": "minor",
+   "d": "'aufbewahren' means to store something away; keeping both folders is 'behalten'.",
+   "was": "Kopieren und beide Ordner aufbewahren",
+   "s": "Kopieren und beide Ordner behalten"
+  },
+  {
+   "id": "Common:CopySharedLink",
+   "type": "style",
+   "sev": "minor",
+   "d": "The button has an article, unlike all similar buttons ('Link kopieren', 'Öffentlichen Link kopieren').",
+   "was": "Den freigegebenen Link kopieren",
+   "s": "Freigegebenen Link kopieren"
+  },
+  {
+   "id": "Common:CreateAIAgent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Agent' is a weak noun and needs the accusative 'Agenten', as in 'Agenten erstellen'.",
+   "was": "KI-Agent erstellen",
+   "s": "KI-Agenten erstellen"
+  },
+  {
+   "id": "Common:Credit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A transaction type (money added), but 'Guthaben' means the balance; the entry is a 'Gutschrift'.",
+   "was": "Guthaben",
+   "s": "Gutschrift"
+  },
+  {
+   "id": "Common:Customized",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The badge says that the default template was modified; 'Benutzerdefiniert' is the word for 'custom'.",
+   "was": "Benutzerdefiniert",
+   "s": "Angepasst"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallBulletAIDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Mehrheitsvoting' is a half-English compound; the German word is 'Mehrheitsentscheid'.",
+   "was": "Der Arbiter gewichtet jede Expertenantwort nach Begründungsqualität — nicht per Mehrheitsvoting — und liefert ein einziges verlässliches Fazit.",
+   "s": "Der Arbiter gewichtet jede Expertenantwort nach Begründungsqualität — nicht per Mehrheitsentscheid — und liefert ein einziges verlässliches Fazit."
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Tells the user to invite the team, while English says it is ready for the whole team and the text below says no invitations are needed.",
+   "was": "Ihr Team einladen",
+   "s": "Bereit für das ganze Team"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Loses that the window must stay open until setup is finished and that canceling means starting over.",
+   "was": "Dieses Fenster geöffnet lassen",
+   "s": "Bitte schließen Sie dieses Fenster nicht, bis die Einrichtung abgeschlossen ist — wenn Sie abbrechen, müssen Sie von vorn beginnen."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'create a blank form' as a command, while English is a progress step 'Adding your first form'.",
+   "was": "Ein leeres Formular erstellen",
+   "s": "Ihr erstes Formular wird hinzugefügt"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'create a room', while English is a progress step 'Setting things up'.",
+   "was": "Einen Raum erstellen",
+   "s": "Einrichtung läuft"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'invite everyone' as a command, while English is a progress step 'Inviting your team'.",
+   "was": "Alle einladen",
+   "s": "Ihr Team wird eingeladen"
+  },
+  {
+   "id": "Common:Debit",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Lastschrift' is a bank direct debit; a deduction from the wallet is a 'Belastung', the counterpart of 'Gutschrift'.",
+   "was": "Lastschrift",
+   "s": "Belastung"
+  },
+  {
+   "id": "Common:DeleteForeverButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button starts with a lowercase letter, and the same action is 'dauerhaft löschen' elsewhere.",
+   "was": "permanent löschen",
+   "s": "Dauerhaft löschen"
+  },
+  {
+   "id": "Common:DeleteForeverTitle",
+   "type": "style",
+   "sev": "major",
+   "d": "The dialog title starts with a lowercase letter, reads as a fragment and replaces 'forever' with a remark in parentheses.",
+   "was": "löschen? (dies kann nicht rückgängig gemacht werden)",
+   "s": "Dauerhaft löschen?"
+  },
+  {
+   "id": "Common:DeleteItemForever",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plural version of the same message and the rest of the interface say 'Element', not 'Eintrag'.",
+   "was": "Dieser Eintrag wird dauerhaft gelöscht. Sind Sie sicher?",
+   "s": "Dieses Element wird dauerhaft gelöscht. Sind Sie sicher?"
+  },
+  {
+   "id": "Common:DeleteKeyWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Backup' is 'Backup' in the interface, and 'before deleting' became 'before you continue', which repeats the next sentence.",
+   "was": "Warnung: Das Löschen dieses Verschlüsselungsschlüssels macht Dateien, die mit diesem Schlüssel verschlüsselt wurden, unzugänglich. Stellen Sie sicher, dass Sie über eine Sicherungskopie verfügen, bevor Sie fortfahren. Möchten Sie wirklich fortfahren?",
+   "s": "Warnung: Das Löschen dieses Verschlüsselungsschlüssels macht Dateien, die mit diesem Schlüssel verschlüsselt wurden, unzugänglich. Stellen Sie vor dem Löschen sicher, dass Sie über ein Backup verfügen. Möchten Sie wirklich fortfahren?"
+  },
+  {
+   "id": "Common:Disconnect",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label written as a full polite sentence; buttons use the infinitive ('Cloud-Verbindung trennen').",
+   "was": "Trennen Sie die Verbindung",
+   "s": "Verbindung trennen"
+  },
+  {
+   "id": "Common:DownloadOperationDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Sobald fertig' is a calque of 'Once ready'; the clause needs a subject and a verb.",
+   "was": "Sobald fertig, können Sie die Dateien im Download-Ordner Ihres Browsers finden und diese Registerkarte schließen.",
+   "s": "Sobald der Vorgang abgeschlossen ist, finden Sie die Dateien im Download-Ordner Ihres Browsers und können diese Registerkarte schließen."
+  },
+  {
+   "id": "Common:EditAgent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Agent' is a weak noun and needs the accusative 'Agenten', as in 'Agenten löschen'.",
+   "was": "Agent bearbeiten",
+   "s": "Agenten bearbeiten"
+  },
+  {
+   "id": "Common:EditLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Edit' is 'bearbeiten' in the sibling dialog titles, while 'ändern' is used for 'change'.",
+   "was": "Link ändern",
+   "s": "Link bearbeiten"
+  },
+  {
+   "id": "Common:EditingBy",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The sentence has no subject and sounds broken.",
+   "was": "Aktuell wird bearbeitet von: {{users}}",
+   "s": "Wird derzeit bearbeitet von: {{users}}"
+  },
+  {
+   "id": "Common:EffectiveDate",
+   "type": "style",
+   "sev": "major",
+   "d": "'Wirksames Datum' is a calque meaning 'a date that works'; the label names the date from which the change applies.",
+   "was": "Wirksames Datum",
+   "s": "Wirksam ab"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledStandaloneAdminTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'temporarily unavailable' instead of 'not available yet', unlike the sibling titles.",
+   "was": "{{aiProvider}} ist momentan nicht verfügbar",
+   "s": "{{aiProvider}} ist noch nicht verfügbar"
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerKeyMismatch",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The capitalised 'Ihr Verschlüsselungsschlüssel' reads as 'your key', while the other user's key has changed.",
+   "was": "Eigentumsübertragung an {{user}} nicht möglich: Ihr Verschlüsselungsschlüssel hat sich geändert und wurde nicht als vertrauenswürdig eingestuft. Überprüfen Sie den Schlüssel erneut und versuchen Sie es noch einmal.",
+   "s": "Eigentumsübertragung an {{user}} nicht möglich: Der Verschlüsselungsschlüssel dieses Benutzers hat sich geändert und wurde nicht als vertrauenswürdig eingestuft. Überprüfen Sie den Schlüssel erneut und versuchen Sie es noch einmal."
+  },
+  {
+   "id": "Common:EncryptedInviteNoKey",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Sie haben noch keine ...' at the start of a sentence reads as 'you have no keys yet', while the invited users have none.",
+   "was": "Nicht eingeladen: {{users}}. Sie haben noch keine Verschlüsselungsschlüssel eingerichtet. Bitten Sie sie, in ihrem Profil einen Schlüssel zu erstellen, und laden Sie sie dann erneut ein.",
+   "s": "Nicht eingeladen: {{users}}. Diese Benutzer haben noch keine Verschlüsselungsschlüssel eingerichtet. Bitten Sie sie, in ihrem Profil einen Schlüssel zu erstellen, und laden Sie sie dann erneut ein."
+  },
+  {
+   "id": "Common:EncryptedRoomsNoKeyStart",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Das dauert zwei Schritte' is a calque; 'dauern' takes a period of time.",
+   "was": "Erstellen Sie zunächst Ihren Verschlüsselungsschlüssel. Das dauert zwei Schritte.",
+   "s": "Erstellen Sie zunächst Ihren Verschlüsselungsschlüssel. Dafür sind nur zwei Schritte nötig."
+  },
+  {
+   "id": "Common:EncryptedSkippedKeyMismatch",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The capitalised 'Ihr Verschlüsselungsschlüssel' reads as 'your key', while the other users' key has changed.",
+   "was": "{{users}} übersprungen: Ihr Verschlüsselungsschlüssel hat sich geändert und wurde nicht als vertrauenswürdig eingestuft. Überprüfen Sie den neuen Schlüssel mit ihnen und versuchen Sie es erneut.",
+   "s": "{{users}} übersprungen: Deren Verschlüsselungsschlüssel hat sich geändert und wurde nicht als vertrauenswürdig eingestuft. Überprüfen Sie den neuen Schlüssel mit ihnen und versuchen Sie es erneut."
+  },
+  {
+   "id": "Common:EncryptedSkippedNoKeys",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The capitalised 'Sie haben noch keinen ...' reads as 'you have no key yet', while the other users have none.",
+   "was": "Verschlüsselte Dateien wurden {{users}} nicht zugänglich gemacht: Sie haben noch keinen Verschlüsselungsschlüssel eingerichtet. Bitten Sie sie, einen Schlüssel in ihrem Profil zu erstellen, und versuchen Sie es erneut.",
+   "s": "Verschlüsselte Dateien wurden {{users}} nicht zugänglich gemacht: Diese Benutzer haben noch keinen Verschlüsselungsschlüssel eingerichtet. Bitten Sie sie, einen Schlüssel in ihrem Profil zu erstellen, und versuchen Sie es erneut."
+  },
+  {
+   "id": "Common:EncryptionDeviceSetupHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The infinitive 'Verschlüsselung einrichten' cannot carry the 'um ... zuzugreifen' clause in a full sentence.",
+   "was": "Sie haben noch keinen Verschlüsselungsschlüssel. <0>Verschlüsselung einrichten</0>, um auf verschlüsselte Dateien zuzugreifen.",
+   "s": "Sie haben noch keinen Verschlüsselungsschlüssel. <0>Richten Sie die Verschlüsselung ein</0>, um auf verschlüsselte Dateien zuzugreifen."
+  },
+  {
+   "id": "Common:EncryptionFilePreparing",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing after 'auf'.",
+   "was": "Die Datei wird auf Verschlüsselung vorbereitet",
+   "s": "Die Datei wird auf die Verschlüsselung vorbereitet"
+  },
+  {
+   "id": "Common:EncryptionUploadNotKept",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The capitalised 'Ihre Verschlüsselung' reads as 'your encryption' instead of the file's encryption.",
+   "was": "Die Datei wurde nicht gespeichert: Ihre Verschlüsselung konnte nicht abgeschlossen werden. Laden Sie sie erneut hoch.",
+   "s": "Die Datei wurde nicht gespeichert: Die Verschlüsselung der Datei konnte nicht abgeschlossen werden. Laden Sie sie erneut hoch."
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Verschlüsselungsversiegelung' is a literal copy of internal jargon that no user understands.",
+   "was": "Die Verschlüsselungsversiegelung der hochgeladenen Datei ist fehlgeschlagen. Sie kann möglicherweise nicht geöffnet werden. Bitte entfernen Sie sie und laden Sie sie erneut hoch.",
+   "s": "Die Verschlüsselung der hochgeladenen Datei konnte nicht abgeschlossen werden. Die Datei lässt sich möglicherweise nicht öffnen. Bitte entfernen Sie sie und laden Sie sie erneut hoch."
+  },
+  {
+   "id": "Common:EnterEmail",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, and the other placeholders use the infinitive ('Namen eingeben').",
+   "was": "Geben Sie E-Mail ein",
+   "s": "E-Mail-Adresse eingeben"
+  },
+  {
+   "id": "Common:ErrorInternalServer",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object 'es' is missing and the word order is wrong.",
+   "was": "Interner Serverfehler. Versuchen Sie nochmals später.",
+   "s": "Interner Serverfehler. Versuchen Sie es später erneut."
+  },
+  {
+   "id": "Common:ErrorReportDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'in the free form' (in your own words) is translated as 'in the free form' in the sense of a document to fill out.",
+   "was": "Öffnen Sie den unten stehenden Bericht, um zu sehen, welche Daten enthalten sind. Die Fehlerberichte enthalten keine persönlichen Benutzerdaten. Um unserem Team zu helfen, das Problem besser zu verstehen, beschreiben Sie es im freien Formular im Kommentarfeld.",
+   "s": "Öffnen Sie den unten stehenden Bericht, um zu sehen, welche Daten enthalten sind. Die Fehlerberichte enthalten keine persönlichen Benutzerdaten. Um unserem Team zu helfen, das Problem besser zu verstehen, beschreiben Sie es im Kommentarfeld in eigenen Worten."
+  },
+  {
+   "id": "Common:EveryDay",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Nominative instead of the accusative of time used by the sibling options ('Jeden Monat').",
+   "was": "Jeder Tag",
+   "s": "Jeden Tag"
+  },
+  {
+   "id": "Common:EveryDayOfTheMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Nominative instead of the accusative of time used by the sibling option ('Jeden Tag der Woche').",
+   "was": "Jeder Tag des Monats",
+   "s": "Jeden Tag des Monats"
+  },
+  {
+   "id": "Common:FileActionRequired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'Zielbereich' is missing.",
+   "was": "Zielbereich enthält bereits eine Datei mit dem Namen «<1>{{fileName}}</1>».",
+   "s": "Der Zielbereich enthält bereits eine Datei mit dem Namen «<1>{{fileName}}</1>»."
+  },
+  {
+   "id": "Common:FileCurrentlyEditedBy",
+   "type": "missing_content",
+   "sev": "critical",
+   "d": "The verb 'bearbeitet' is missing, so the header does not say what is being done to the file.",
+   "was": "Die Datei wird derzeit von:",
+   "s": "Die Datei wird derzeit bearbeitet von:"
+  },
+  {
+   "id": "Common:FileExportDestination",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun 'Datei' must stand before the file name.",
+   "was": "<1>{{fileName}}</1> Datei exportiert nach {{sectionName}}",
+   "s": "Datei <1>{{fileName}}</1> exportiert nach {{sectionName}}"
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date hangs at the end of the sentence without the preposition 'am'.",
+   "was": "Die Datei wird dauerhaft gelöscht {{date}}",
+   "s": "Die Datei wird am {{date}} dauerhaft gelöscht"
+  },
+  {
+   "id": "Common:FilesAlreadyContains",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'Zielbereich' is missing.",
+   "was": "Zielbereich enthält bereits Dateien mit demselben Namen.",
+   "s": "Der Zielbereich enthält bereits Dateien mit demselben Namen."
+  },
+  {
+   "id": "Common:FilesAndFoldersAlreadyContains",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'Zielbereich' is missing.",
+   "was": "Zielbereich enthält bereits Dateien und Ordner mit demselben Namen.",
+   "s": "Der Zielbereich enthält bereits Dateien und Ordner mit demselben Namen."
+  },
+  {
+   "id": "Common:FilesEmptyScreenText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Unnatural word order with 'hier' at the end, and it speaks of one particular file and folder.",
+   "was": "Finden Sie Details zur Datei und zum Ordner hier",
+   "s": "Hier finden Sie Details zu Dateien und Ordnern"
+  },
+  {
+   "id": "Common:FilesTrashMoveCompleted",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is 'Papierkorb', and 'nach Papierkorb' is ungrammatical.",
+   "was": "Dateien nach {{sectionName}} verschoben.",
+   "s": "Dateien in den Bereich {{sectionName}} verschoben."
+  },
+  {
+   "id": "Common:FilesTrashMoveCompletedCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is 'Papierkorb', and 'nach Papierkorb' is ungrammatical.",
+   "was": "Dateien nach {{sectionName}} verschoben ({{count}}).",
+   "s": "Dateien in den Bereich {{sectionName}} verschoben ({{count}})."
+  },
+  {
+   "id": "Common:FilledOutForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry describes an action (the user filled out the form), but the German is a noun phrase 'a filled-out form'.",
+   "was": "Ausgefülltes Formular.",
+   "s": "Formular ausgefüllt."
+  },
+  {
+   "id": "Common:FillingStatus",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Füllstatus' refers to the fill level of a container; filling out a form is 'ausfüllen'.",
+   "was": "Füllstatus",
+   "s": "Ausfüllstatus"
+  },
+  {
+   "id": "Common:FolderActionRequired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'Zielbereich' is missing.",
+   "was": "Zielbereich enthält bereits einen Ordner mit dem Namen «<1>{{folderName}}</1>».",
+   "s": "Der Zielbereich enthält bereits einen Ordner mit dem Namen «<1>{{folderName}}</1>»."
+  },
+  {
+   "id": "Common:FoldersAlreadyContains",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'Zielbereich' is missing.",
+   "was": "Zielbereich enthält bereits Ordner mit demselben Namen.",
+   "s": "Der Zielbereich enthält bereits Ordner mit demselben Namen."
+  },
+  {
+   "id": "Common:FoldersAndFilesWillBeCopied",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article after 'in' is missing.",
+   "was": "Ordner und Dateien werden in Zielbereich kopiert.",
+   "s": "Ordner und Dateien werden in den Zielbereich kopiert."
+  },
+  {
+   "id": "Common:FoldersTrashMoveCompleted",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is 'Papierkorb', and 'nach Papierkorb' is ungrammatical.",
+   "was": "Ordner nach {{sectionName}} verschoben.",
+   "s": "Ordner in den Bereich {{sectionName}} verschoben."
+  },
+  {
+   "id": "Common:FoldersTrashMoveCompletedCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is 'Papierkorb', and 'nach Papierkorb' is ungrammatical.",
+   "was": "Ordner nach {{sectionName}} verschoben ({{count}}).",
+   "s": "Ordner in den Bereich {{sectionName}} verschoben ({{count}})."
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "style",
+   "sev": "minor",
+   "d": "'für Tage: 5' is a word-for-word calque that is hard to understand next to a price.",
+   "was": "für Tage: {{count}}",
+   "s": "Anzahl der Tage: {{count}}"
+  },
+  {
+   "id": "Common:ForcePathStyle",
+   "type": "style",
+   "sev": "minor",
+   "d": "An informal imperative ('Erzwinge') in an interface that uses the infinitive for options.",
+   "was": "Erzwinge Pfad-Stil",
+   "s": "Pfadstil erzwingen"
+  },
+  {
+   "id": "Common:FormCompletelyFilled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry describes an action (the user filled out the whole form), but the German is a noun phrase.",
+   "was": "Vollständig ausgefülltes Formular.",
+   "s": "Formular vollständig ausgefüllt."
+  },
+  {
+   "id": "Common:FormStartedToFill",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says something 'began to fill up' like a container, instead of a user having started to fill out the form.",
+   "was": "Begann sich zu füllen.",
+   "s": "Mit dem Ausfüllen des Formulars begonnen."
+  },
+  {
+   "id": "Common:FromTo",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The preposition 'bis' is capitalised in the middle of the phrase.",
+   "was": "Von <1>{{fromDate}}</1> Bis <2>{{toDate}}</2>",
+   "s": "Von <1>{{fromDate}}</1> bis <2>{{toDate}}</2>"
+  },
+  {
+   "id": "Common:FullAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Sharing' is 'Freigeben' in the sibling access descriptions.",
+   "was": "Funktionen für Dateien und Ordner: Teilen, Erstellen, Hochladen, Bearbeiten, Überprüfen, Verschieben und Löschen.",
+   "s": "Funktionen für Dateien und Ordner: Freigeben, Erstellen, Hochladen, Bearbeiten, Überprüfen, Verschieben und Löschen."
+  },
+  {
+   "id": "Common:GoToMyRooms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Zu' needs the dative plural with an article.",
+   "was": "Zu Räume",
+   "s": "Zu den Räumen"
+  },
+  {
+   "id": "Common:GoToStripe",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The company name Stripe takes no article in German.",
+   "was": "Zum Stripe gehen",
+   "s": "Zu Stripe gehen"
+  },
+  {
+   "id": "Common:GracePeriodActivatedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'Übergangsfrist' in most billing strings, not 'Nachfrist'.",
+   "was": "Während der Nachfrist können Administratoren keine neuen Benutzer hinzufügen und keine neuen Räume, verschlüsselten Räume oder KI-Agenten erstellen. Nach dem Fälligkeitsdatum der Nachfrist wird der Arbeitsbereich nicht mehr verfügbar sein, bis die Zahlung erfolgt ist.",
+   "s": "Während der Übergangsfrist können Administratoren keine neuen Benutzer hinzufügen und keine neuen Räume, verschlüsselten Räume oder KI-Agenten erstellen. Nach dem Ende der Übergangsfrist wird der Arbeitsbereich nicht mehr verfügbar sein, bis die Zahlung erfolgt ist."
+  },
+  {
+   "id": "Common:GracePeriodActivatedInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'the paid period' instead of the grace period after a missed payment, which is the opposite.",
+   "was": "Die bezahlte Frist gilt <1>vom {{fromDate}} bis {{byDate}}</1> (Tage übrig: {{delayDaysCount}}).",
+   "s": "Die Übergangsfrist gilt <1>vom {{fromDate}} bis {{byDate}}</1> (verbleibende Tage: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'Übergangsfrist' in most billing strings, not 'Schonfrist', and the date needs 'vom'.",
+   "was": "Die Schonfrist ist aktiv <1>von {{fromDate}} bis {{byDate}}</1> (verbleibende Tage: {{delayDaysCount}}).",
+   "s": "Die Übergangsfrist ist aktiv <1>vom {{fromDate}} bis {{byDate}}</1> (verbleibende Tage: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GuestCantCreateOrUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is named 'Raum-Admin' in the interface, not 'Raum-Administrator'.",
+   "was": "Ein Raum- oder Super-Administrator kann diese Berechtigung erteilen.",
+   "s": "Ein Raum-Admin oder Super-Administrator kann diese Berechtigung erteilen."
+  },
+  {
+   "id": "Common:HasFullAccess",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Calls every owner or admin 'he', and access is 'Zugriff auf den Raum' in the interface.",
+   "was": "Er hat vollen Zugang zu dem Raum",
+   "s": "Dieser Benutzer hat vollen Zugriff auf den Raum"
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must stand before the name, as in 'Skill-Set «...» erstellt'.",
+   "was": "<1>«{{roomTitle}}»</1> Agent erstellt",
+   "s": "Agent <1>«{{roomTitle}}»</1> erstellt"
+  },
+  {
+   "id": "Common:HistoryFormSpaceCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must stand before the name, as in 'Skill-Set «...» erstellt'.",
+   "was": "<1>«{{roomTitle}}»</1> Space erstellt",
+   "s": "Space <1>«{{roomTitle}}»</1> erstellt"
+  },
+  {
+   "id": "Common:HistoryRoomCopied",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must stand before the name, as in 'Skill-Set «...» kopiert'.",
+   "was": "<1>«{{roomTitle}}»</1> Raum kopiert",
+   "s": "Raum <1>«{{roomTitle}}»</1> kopiert"
+  },
+  {
+   "id": "Common:HistoryRoomCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must stand before the name, as in 'Skill-Set «...» erstellt'.",
+   "was": "<1>«{{roomTitle}}»</1> Raum erstellt",
+   "s": "Raum <1>«{{roomTitle}}»</1> erstellt"
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Ihren Teil' reads as 'your part', while the entry is about another user's part.",
+   "was": "Ihren Teil eingereicht. Das Formular wurde an den nächsten Empfänger gesendet.",
+   "s": "Eigenen Teil eingereicht. Das Formular wurde an den nächsten Empfänger gesendet."
+  },
+  {
+   "id": "Common:InProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The forms section and folder with this name are called 'In Bearbeitung' in the other strings.",
+   "was": "Laufend",
+   "s": "In Bearbeitung"
+  },
+  {
+   "id": "Common:InstructionsDescriptionAgentExample",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word 'selbstbewussten' is cut off to 'selbstbewus'.",
+   "was": "Beispiel: „Sie sind ein KI-PR-Assistent, der beim Schreiben und Bearbeiten von Pressemitteilungen hilft. Behalten Sie einen professionellen, selbstbewus und medienfreundlichen Ton bei. Heben Sie Kernbotschaften klar hervor, vermeiden Sie Fachjargon und halten Sie den Text prägnant und ansprechend.“",
+   "s": "Beispiel: „Sie sind ein KI-PR-Assistent, der beim Schreiben und Bearbeiten von Pressemitteilungen hilft. Behalten Sie einen professionellen, selbstbewussten und medienfreundlichen Ton bei. Heben Sie Kernbotschaften klar hervor, vermeiden Sie Fachjargon und halten Sie den Text prägnant und ansprechend.“"
+  },
+  {
+   "id": "Common:IntegrationConfigureN8NStep",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound of the product name and 'Zugangsdaten' needs a hyphen, as in '{{organizationName}}-Einstellungen'.",
+   "was": "Konfigurieren Sie die Integration. Erstellen Sie in n8n {{organizationName}} {{productName}} Zugangsdaten mit der Document-Server-URL und dem JWT-Secret, um sich mit dem {{organizationName}} Document Server zu verbinden und ihn in Workflows zu nutzen.",
+   "s": "Konfigurieren Sie die Integration. Erstellen Sie in n8n {{organizationName}} {{productName}}-Zugangsdaten mit der Document-Server-URL und dem JWT-Secret, um sich mit dem {{organizationName}} Document Server zu verbinden und ihn in Workflows zu nutzen."
+  },
+  {
+   "id": "Common:IntegrationServiceHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verbs do not share an object ('Erstellen, bearbeiten und gemeinsam an Office-Dateien ... arbeiten'), so the sentence is broken.",
+   "was": "Erstellen, bearbeiten und gemeinsam an Office-Dateien direkt in Ihrem {{serviceName}} arbeiten",
+   "s": "Office-Dateien direkt in Ihrem {{serviceName}} erstellen, bearbeiten und gemeinsam verfassen"
+  },
+  {
+   "id": "Common:InvitationMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Meldung' is a system notice; the custom text sent with an invitation is a 'Nachricht'.",
+   "was": "Einladungsmeldung",
+   "s": "Einladungsnachricht"
+  }
+ ]
+}

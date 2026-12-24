@@ -1,0 +1,536 @@
+{
+ "lang": "ru",
+ "unit": "u05",
+ "at": "2026-12-24T13:18:40.826Z",
+ "hashes": "1e2700eb90c1b8927ef43d957d630f1245ac356cc116a2987d1e648f02e6e209354efb071b6daeda0614cacad413f125c2f3ebb77f147cc953083aa717cb0cef11d270a32dafcd675f157b7f5cfdc4383e3204df8490356b60132b845fab0b85ed3d578a35f1c808adf1798a5e61d2e52700f5e5de97169fe7a38a88287bf0ca8bcd51223e6456ddc52c5f87590b823bc0cd222b9d1d354eaf1dd47cffc9a9b3f9dd2879247eb66e2cc33966f70850ddc0aded3f8e1a88cdfa4533e122362e553b0a239a23b5523e4cdd0caa04ce5dfe5024871cb820356836f3320f8ab294d9a2ec4eb581c56527891867e6883e28c3d063ce3da69865516beb87d2c816df61f03c3b1823a63de81f6e6c5d806945ba005ba22aa078260a81ab573f28c34f648e0d7adfe437c4647ceb3855cd18aa6b779da6cf540823c5c423263d1bdecf022ee5d18d79a46e904a5fac04f8d7fae59138368a8dc36514c53f08499887fb76ae8a8f5daa9dd668346c29b829dd6313b1f7c50c03d31e4e3cd76fdbf2a412b6ad1938abc72bfed9e3294f7ebcc8d84e13fa34bf48f5c1cc1753062a0022ea960c9b50442c3de12d4c2195485b734965e79b00a8045c5a1312ec41d7b028cdd277e82c4740b92d9bd11b9ea453ccf7eb159cbdfab37cb8e1b13b0741a4f8dd1a413870a62b5b548b519f2eda1af5e1c6b134b4d2b1b9dcd3b9d00f0d3325f108dec45c9c1e68939a8735a62db9b1dd1c75dca46a19ed50c682f0bcf5cf11ff8f604a0d3300ccd6e26e97f242133e365d16e3c702156cbf23f2793ee9d13473b9c55cea9027d65fc193fd744e13bb0e495191b5167701a09954cc55464b805938bbab80d721b08bb9e810e678cbb89211fbcb8bcb760e6d15465d0094e5a278bfa7ddcaa2adeac6f4b77ce4777c26c879b746c97a8431b534adc6e8107615093fa9d4ec4996850cb64be58ddea35b2de055d65546e495b8f718ae15a138ddb7a6d16cbb0b34c33121702d653574a23d430c00af871cc96d527dc968005e39b836afb17aaa56049d3d9157c8325207e0e1d36c7d3c83e3d81c13e4d3253f5a1ed2398f0573e281ef9e2c60f6ed567d404008cedb11a6845863063acec4653a7d7d2975cdd8b3d2860e061b3609e2eb3b2b95c051f2dea26d7571555c0d54befbac2685553f177703bfa116f457f7492993482fd4092fe01a50f6a885af353ef87d706e0b0fb1454ccf419edef6173115be0154fa7a1023fd1d79365572e8c9af018720f4ce181d8ebe19edc495c34fb5fbc2ce51feb8d3aa1191f097c6a8ed1ce42f8ede55a632663722db47083c27604643f5550d4af5f5c0934bbf7353b35c7b11441ca298478c0f1c8c9520b139f9e9dd9e3868c6bbee18f0b7601678a4ed823aae92ea8e2c81ac293d199a3158e4e85acc838351df3835fc688f06848549a8b3dab45fa6accc0a799c2a378fbee624f61cf117bc09b6191cdd080a2b72e528d651702f468f75a79ccbfb67a3106da218ba4ec626335666217a941f9c1355a96d8d0be86c51727dc4da9cd3ed07e5aa3f24d53ef75bbe8b9ec8ec6cbcd1223a8b8960a4c967395c52795c2218ef5c644ab0d5f6eb9b1623457832e63f301e5df47c0ccc23e36b09f3b40f896d3152be69c1607b29856febb6129031fdc5417a31496d5421dc28d74ad3e1b1944af35e40ae06eb42503c67fba9c28a42a4219db157d5efda2260a705a1fdcb425b03502e34b4f747ed048cf3299ac44f29e61ed17dd9c7c20c7d039aea3549d2a66ab9bf0a3f8426040490e7edf1a5308bba0ce4f21c62c78442d5a0bca53c5851720cbd1a6d7abdcb46e719e6b128c56a65a20b8801ebbc43d6c822456ec6f26d0cafc37137b68dce9da0584309e92361d29c3ad322b35774c876e8de16fb2594571e1a799120d46d8d53896eac7af71e465d7e6137195bd2b0a4772cffe92049529e097c3a5216b26642d55c504241d6f612ba16b847823aca6f01710c955e44297072a6a80f4b9d4d4a57c29b3f80ce0dc22f76cb75ff4adee9b9ac207d27f22c5d6a0764632ab416b6d23e874052a35e796f7d444be41481edaf4463f035c56ba8ebd84997241c8fdba9aaba8327a0f439d1d07e52b02f0293fb8a94b70dc777bce58d43410a83669734741430b3b6458bc8be7e6d8f0e500b52e3e4cda22465722b10d61d895b493cd6e063be051e871c8493b079b65fd9d404a270d64c46d5f50ed6d0b0154b7076ad5421ca2cd980448802604692c9586f8561e1119f4b75e41d0a78e04d98dadd0552ea449a381ca4de02d49230813fdc2daf69d4ac408abcb42f6e69fe790a47938898934fab32c83916a92fef548c75903eea0fc4f9a7ca8f418297365142e05c222c0ef61f0044f2f5e3d5889ca495a0ef1fa698d91c441f03550ae0c28834ef2ef07b335c6ff2528e96da85e48131200d935ca08f7e1ee4004b66988be8bba1dc9a9033e35e23fe7fdbff27f49be11639a2af6c564e4c49978d1ff552ae2e24fe9e2ee2317bd7e01cb8fd460060fcff35f96966a6bb33ced5c4fe5e703ec9e289454252c6314ea5079b8712e51ae54fe7708756b8697becfc4b92fae4",
+ "findings": [
+  {
+   "id": "DocsConnect:UserAdjustmentLabel",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The label is about the change in the number of users in the plan, but the text says that the users themselves are corrected.",
+   "was": "Корректировка пользователей",
+   "s": "Изменение числа пользователей"
+  },
+  {
+   "id": "DocsConnect:ViewerUsage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as 'using the readers'; the metric counts the viewers used against the allowed limit.",
+   "was": "Использование читателей",
+   "s": "Количество читателей"
+  },
+  {
+   "id": "Editor:FileLocation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Open' is an imperative verb here, but it is translated as an adjective: 'Location of the opened file' instead of an action.",
+   "was": "Расположение открытого файла",
+   "s": "Открыть расположение файла"
+  },
+  {
+   "id": "Editor:MailMergeFileType",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The mail merge dialog asks for one XLSX file, but the text asks to choose several files.",
+   "was": "Выбрать файлы в формате XLSX",
+   "s": "Выбрать файл в формате XLSX"
+  },
+  {
+   "id": "EmptyView:CreateFormSpaceDescriptionOption",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Запустите рабочее пространство' reads as launching the workspace itself; the meaning is to start working in it.",
+   "was": "Запустите рабочее пространство, создав пространство форм",
+   "s": "Начните работу в рабочем пространстве, создав пространство форм"
+  },
+  {
+   "id": "EmptyView:CreateRoomDescriotionOption",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Запустите рабочее пространство' reads as launching the workspace itself; the meaning is to start working in it.",
+   "was": "Запустите рабочее пространство, создав комнату",
+   "s": "Начните работу в рабочем пространстве, создав комнату"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The section name has no quotation marks, unlike the sibling string about the «Пространства форм» section.",
+   "was": "Вы можете создать шаблон из комнаты в разделе Комнаты",
+   "s": "Вы можете создать шаблон из комнаты в разделе «Комнаты»"
+  },
+  {
+   "id": "EmptyView:InviteRootRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A description uses the infinitive, while the sibling descriptions on the empty screens address the user in the imperative (Отправьте, Добавьте).",
+   "was": "Отправить приглашение, чтобы добавить новых участников в рабочее пространство",
+   "s": "Отправьте приглашение, чтобы добавить новых участников в рабочее пространство"
+  },
+  {
+   "id": "EmptyView:TemplateAccessDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Проконтролируйте, кто может' is a calque that asks to check something once; the option manages who may use the template.",
+   "was": "Проконтролируйте, кто может использовать этот шаблон",
+   "s": "Управляйте тем, кто может использовать этот шаблон"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The roles are capitalised in the middle of the sentence, unlike the sibling string and the rest of the interface.",
+   "was": "Здесь показаны только <1>Суперадминистраторы</1> и <1>Администраторы комнат</1>",
+   "s": "Здесь показаны только <1>суперадминистраторы</1> и <1>администраторы комнат</1>"
+  },
+  {
+   "id": "Files:EmptyFormSubFolderProgressDescriptionText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There must be no comma after the conjunction 'то есть'.",
+   "was": "Здесь будут отображаться незавершенные формы, то есть, формы, которые пользователи начали заполнять, но еще не закончили.",
+   "s": "Здесь будут отображаться незавершенные формы, то есть формы, которые пользователи начали заполнять, но еще не закончили."
+  },
+  {
+   "id": "Files:ExportRoomIndexAlreadyInProgressError",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The index belongs to one room, but 'комнат' is plural; the menu item is «Экспортировать индекс комнаты».",
+   "was": "Экспорт индекса комнат уже выполняется. Пожалуйста, подождите, пока текущий экспорт будет завершен, чтобы начать новый.",
+   "s": "Экспорт индекса комнаты уже выполняется. Пожалуйста, подождите, пока текущий экспорт будет завершен, чтобы начать новый."
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A progress label of a running operation is worded as a command, while its siblings are nouns (Дублирование, Удаление навсегда).",
+   "was": "Отметить как прочитанное",
+   "s": "Пометка как прочитанного"
+  },
+  {
+   "id": "Files:MeAndGroups",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The bracketed count is put before the noun, which gives the broken 'Я и (3) групп'.",
+   "was": "Я и ({{ groupsCount }}) групп",
+   "s": "Я и группы ({{ groupsCount }})"
+  },
+  {
+   "id": "Files:MeAndMembers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The bracketed count is put before the noun, which gives the broken 'Я и (3) участников'.",
+   "was": "Я и ({{ membersCount }}) участников",
+   "s": "Я и участники ({{ membersCount }})"
+  },
+  {
+   "id": "Files:MeAndMembersAndGroups",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The bracketed counts are put before the nouns, which gives the broken 'Я, (3) участников и (2) групп'.",
+   "was": "Я, ({{ membersCount }}) участников и ({{ groupsCount }}) групп",
+   "s": "Я, участники ({{ membersCount }}) и группы ({{ groupsCount }})"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Пробелы' reads as space characters in the indexes; the action removes gaps in the numbering.",
+   "was": "Действие «Изменить порядок» удалит пробелы в индексах. Файлы будут переиндексированы по порядку со смещением для заполнения недостающих индексов.",
+   "s": "Действие «Изменить порядок» удалит пропуски в индексах. Файлы будут переиндексированы по порядку со сдвигом для заполнения недостающих индексов."
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative after 'в' («в Корзина») and the date reads as the thing being moved.",
+   "was": "{{date}} будет перемещено в {{sectionName}}",
+   "s": "Будет перемещено в раздел «{{sectionName}}»: {{date}}"
+  },
+  {
+   "id": "Files:SyncWithDatabase",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The word is corrupted ('Схзация') and the preposition 'с' is lost, so the dialog title is unreadable.",
+   "was": "Схзация базой данных",
+   "s": "Синхронизация с базой данных"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The number does not agree with the noun and the verb ('1 таблиц будут созданы', '5 таблиц будут созданы'); a wording independent of the number is needed.",
+   "was": "{{count}} таблиц будут созданы после первой отправки формы",
+   "s": "Таблиц, которые будут созданы после первой отправки формы: {{count}}"
+  },
+  {
+   "id": "Files:SyncWithDatabaseStatus",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The word is corrupted: 'Синхзировано'.",
+   "was": "Синхзировано: {{success}} из {{total}}",
+   "s": "Синхронизировано: {{success}} из {{total}}"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The noun does not agree with 2, 3 and 4 ('Скопировать 2 элементов'); a wording independent of the number is needed.",
+   "was": "Скопировать {{element}} элементов",
+   "s": "Скопировать элементы: {{element}}"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The noun does not agree with 2, 3 and 4 ('Переместить 2 элементов'); a wording independent of the number is needed.",
+   "was": "Переместить {{element}} элементов",
+   "s": "Переместить элементы: {{element}}"
+  },
+  {
+   "id": "FilesTour:TourSharedEmpty",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Вам пока ничего не открыли' is unclear colloquial wording for sharing files.",
+   "was": "Вам пока ничего не открыли. Файлы и папки появятся здесь, как только кто-нибудь даст вам к ним доступ.",
+   "s": "Вам пока ни к чему не предоставили доступ. Файлы и папки появятся здесь, как только кто-нибудь даст вам к ним доступ."
+  },
+  {
+   "id": "FormsTour:FormsComplete",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The folder name is inserted without the word 'папку' («попадает в Завершено»), unlike the sibling tour steps that say 'в папке {{inProgress}}'.",
+   "was": "Отправленная копия попадает в {{complete}} и остаётся там — по одной на человека. Включите сбор результатов, и каждый ответ станет ещё и строкой в таблице: по столбцу на поле, готовой к сортировке или построению диаграмм.",
+   "s": "Отправленная копия попадает в папку {{complete}} и остаётся там — по одной на человека. Включите сбор результатов, и каждый ответ станет ещё и строкой в таблице: по столбцу на поле, готовой к сортировке или построению диаграмм."
+  },
+  {
+   "id": "GroupingRooms:RoomAddedToGroup",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Two invisible zero-width characters stand before 'в'.",
+   "was": "Выбранная комната добавлена ​​в <1>{{groupName}}</1>.",
+   "s": "Выбранная комната добавлена в <1>{{groupName}}</1>."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysChangeView",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Табличный формат' suggests the table view, while the interface calls the grid view «Плитки»; 'списковый формат' is also unnatural.",
+   "was": "Переключение между табличным и списковым форматами",
+   "s": "Переключение между плитками и списком"
+  },
+  {
+   "id": "InfoPanel:LifetimeEnds",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The field shows the date when the lifetime ends, but the label says only 'Lifetime'.",
+   "was": "Срок действия",
+   "s": "Срок действия истекает"
+  },
+  {
+   "id": "InviteDialog:InviteViaLinkDescriptionAccounts",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The description uses the infinitive, while the sibling description in the same panel uses the imperative (Пригласите).",
+   "was": "Создать универсальную ссылку для самостоятельной авторизации в рабочем пространстве",
+   "s": "Создайте универсальную ссылку для самостоятельной авторизации в рабочем пространстве"
+  },
+  {
+   "id": "JavascriptSdk:APILink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The link is shown only as the end of the sentence «...обратитесь к», so the nominative gives 'обратитесь к Библиотека API'.",
+   "was": "Библиотека API",
+   "s": "библиотеке API"
+  },
+  {
+   "id": "JavascriptSdk:AllTypesSupportedByEditor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The option label 'All types supported by the editors' became the statement that all types are supported.",
+   "was": "Все типы поддерживаются редакторами {{organizationName}}.",
+   "s": "Все типы, поддерживаемые редакторами {{organizationName}}"
+  },
+  {
+   "id": "JavascriptSdk:EditorPresetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The description uses the infinitive, while the sibling cards (viewer, media viewer, uploader) use the imperative 'Встройте'.",
+   "was": "Встроить редактор, чтобы пользователи могли редактировать файл из соответствующей комнаты.",
+   "s": "Встройте редактор, чтобы пользователи могли редактировать файл из соответствующей комнаты."
+  },
+  {
+   "id": "JavascriptSdk:FileSelectorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The description uses the infinitive, while the sibling cards (viewer, media viewer, uploader) use the imperative 'Встройте'.",
+   "was": "Встроить селектор файлов, чтобы пользователи могли получить доступ к любому файлу из списка доступных.",
+   "s": "Встройте селектор файлов, чтобы пользователи могли получить доступ к любому файлу из списка доступных."
+  },
+  {
+   "id": "JavascriptSdk:FrameId",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Кадр' is a frame of a video; the embedded HTML frame is called 'фрейм' in the sibling strings.",
+   "was": "Идентификатор кадра",
+   "s": "Идентификатор фрейма"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is inserted in the nominative ('пароль', 'ограничение по времени'), which gives 'при помощи пароль'.",
+   "was": "Эта ссылка защищена при помощи {{parameter}}. Чтобы настроить ссылку,",
+   "s": "Для этой ссылки задано: {{parameter}}. Чтобы настроить ссылку,"
+  },
+  {
+   "id": "JavascriptSdk:ManagerTitleDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final full stop is missing, unlike in the English and the sibling tooltips.",
+   "was": "Вы можете отключить заголовок текущего раздела/комнаты/папки",
+   "s": "Вы можете отключить заголовок текущего раздела/комнаты/папки."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFilesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Загрузить в одно действие' is ungrammatical; 'in one action' is 'за одно действие'.",
+   "was": "Пользователи могут загрузить несколько файлов в одно действие.",
+   "s": "Пользователи могут загрузить несколько файлов за одно действие."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFoldersDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Загрузить в одно действие' is ungrammatical; 'in one action' is 'за одно действие'.",
+   "was": "Пользователи могут загрузить несколько папок в одно действие.",
+   "s": "Пользователи могут загрузить несколько папок за одно действие."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeInstallStep",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The command-line flag --save is translated as '--сохранить', which does not work when typed.",
+   "was": "Установите пакет из \"NPM\" и сохраните его в файле package.json с помощью --сохранить:",
+   "s": "Установите пакет из npm и сохраните его в файле package.json с помощью --save:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeUsageStep",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The init method initializes the SDK, as the sibling step says; 'метод запуска' names something else.",
+   "was": "Используйте метод запуска SDK для создания фрейма SDK:",
+   "s": "Используйте метод инициализации SDK для создания фрейма SDK:"
+  },
+  {
+   "id": "JavascriptSdk:PortalDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The description uses the infinitive, while the sibling cards (viewer, media viewer, uploader) use the imperative 'Встройте'.",
+   "was": "Встроить все рабочее пространство, чтобы пользователи могли взаимодействовать со всеми комнатами, файлами и настройками.",
+   "s": "Встройте все рабочее пространство, чтобы пользователи могли взаимодействовать со всеми комнатами, файлами и настройками."
+  },
+  {
+   "id": "JavascriptSdk:RoomSelectorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The description uses the infinitive, while the sibling cards (viewer, media viewer, uploader) use the imperative 'Встройте'.",
+   "was": "Встроить селектор комнат, чтобы пользователи могли получить доступ к любой комнате из списка.",
+   "s": "Встройте селектор комнат, чтобы пользователи могли получить доступ к любой комнате из списка доступных."
+  },
+  {
+   "id": "JavascriptSdk:RoomTypeDisplay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A setting name is worded as a command 'Display the room type', while the twin setting is «Отображение типа файла».",
+   "was": "Отобразить тип комнаты",
+   "s": "Отображение типа комнаты"
+  },
+  {
+   "id": "JavascriptSdk:SearchTerm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field label is a noun, but it is translated as the command 'Search for a term' with the wrong sense of 'term'.",
+   "was": "Искать термин",
+   "s": "Поисковый запрос"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field sets the text of the Select button, but the translation asks to choose a button text; the sibling is «Текст кнопки отмены».",
+   "was": "Выберите текст кнопки",
+   "s": "Текст кнопки выбора"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sample button text opens a selector of items from the workspace; 'Выберите для рабочего пространства' copies the English mistake and makes no sense.",
+   "was": "Выберите для рабочего пространства",
+   "s": "Выбрать из рабочего пространства"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumnsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Управлять' cannot govern the accusative 'столбцы', and 'в виде списка' reads as describing the file information instead of the list view.",
+   "was": "Вы можете отключить для пользователей возможность управлять и настраивать столбцы с информацией о файле в виде списка.",
+   "s": "Вы можете отключить для пользователей возможность управлять столбцами с информацией о файле и настраивать их при просмотре в виде списка."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: synchronization brings user data from the LDAP server, not all the workspace data on every settings change.",
+   "was": "Синхронизация загружает все данные вашего рабочего пространства и обновляет их при каждом изменении настроек — запускайте её всякий раз, когда нужно подтянуть новые данные о пользователях.",
+   "s": "Синхронизация загружает данные пользователей с сервера LDAP и поддерживает их в актуальном состоянии в рабочем пространстве — запускайте её всякий раз, когда нужно подтянуть новые данные о пользователях."
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeUnencrypted",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Общение' is conversation between people; this is a type of connection to the server.",
+   "was": "Незашифрованное общение",
+   "s": "Незашифрованное соединение"
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is named 'Атрибут логина' on the page, not 'Атрибут входа', and 'LDAP Домен' has English word order and capitalisation.",
+   "was": "Обратите внимание: адрес электронной почты пользователя берётся из параметра «Атрибут почты». Если он отсутствует, адрес формируется по схеме «Атрибут входа + @ + LDAP Домен». Если ни один из вариантов не даёт действительный адрес, пользователь не будет получать уведомления.",
+   "s": "Обратите внимание: адрес электронной почты пользователя берётся из параметра «Атрибут почты». Если он отсутствует, адрес формируется по схеме «Атрибут логина + @ + домен LDAP». Если ни один из вариантов не даёт действительный адрес, пользователь не будет получать уведомления."
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Distinguished name (DN) is called 'уникальное имя' here and 'отличительное имя' in the same field for users.",
+   "was": "Введите уникальное имя (DN) каталога, содержащего группы, которые вы хотите добавить.",
+   "s": "Введите отличительное имя (DN) каталога, содержащего группы, которые вы хотите добавить."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Добавить группы в учетные записи' is meaningless: the section meant is now called «Контакты».",
+   "was": "Включите эту опцию, если вы хотите добавить группы с сервера LDAP в учетные записи рабочего пространства. Обратите внимание, что будут добавлены только пользователи, принадлежащие к этим группам.",
+   "s": "Включите эту опцию, если вы хотите добавить группы с сервера LDAP в раздел «Контакты» рабочего пространства. Обратите внимание, что будут добавлены только пользователи, принадлежащие к этим группам."
+  },
+  {
+   "id": "Ldap:LdapLoginAttribute",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The noun must be in the genitive, as in 'Атрибут группы' and 'Атрибут пользователя'.",
+   "was": "Атрибут логин",
+   "s": "Атрибут логина"
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: the subtitle of the LDAP settings item describes branding and misleads the user.",
+   "was": "Используйте эту опцию, чтобы продемонстрировать пользователям ваш бренд. Эти настройки будут действовать для всех ваших рабочих пространств.",
+   "s": "Подключите сервер LDAP, чтобы импортировать пользователей и группы и разрешить пользователям входить со своими учетными данными LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: the subtitle of the LDAP synchronization item describes company information and misleads the user.",
+   "was": "Укажите информацию о своей компании, добавьте ссылки на внешние ресурсы и адреса электронной почты, отображаемые в интерфейсе онлайн-офиса.",
+   "s": "Синхронизируйте пользователей и группы с сервером LDAP вручную или настройте автоматическую синхронизацию."
+  },
+  {
+   "id": "Ldap:LdapQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Пользовательская' reads as 'custom'; the rest of the interface says 'квота пользователя'.",
+   "was": "Пользовательская квота",
+   "s": "Квота пользователя"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertIssuerChaining",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The issuer is 'издатель' in the same dialog, and the chain consists of several issuers.",
+   "was": "Не предоставлена цепочка эмитента сертификата",
+   "s": "Не предоставлена цепочка издателей сертификата"
+  },
+  {
+   "id": "Ldap:LdapSettingsValidFrom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The start of a validity period takes the preposition 'с', not 'от'.",
+   "was": "Действителен от",
+   "s": "Действителен с"
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case after 'на': 'перенаправлены на рабочего пространства'.",
+   "was": "Через 10 секунд вы будете перенаправлены на <1>рабочего пространства</1>",
+   "s": "Через 10 секунд вы будете перенаправлены в <1>рабочее пространство</1>"
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaHeader",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A limit is exceeded, not a number; the sibling headers say 'Лимит ... скоро будет превышен'.",
+   "was": "Количество агентов, наборов навыков и баз знаний скоро будет превышено: {{currentValue}} / {{maxValue}}",
+   "s": "Лимит количества агентов, наборов навыков и баз знаний скоро будет превышен: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:RequestActivation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the English mistake: the link also resends the deactivation and deletion emails, where a request for activation says the opposite.",
+   "was": "Запросить активацию еще раз",
+   "s": "Запросить письмо еще раз"
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A limit is exceeded, not a number; the sibling headers say 'Лимит ... скоро будет превышен'.",
+   "was": "Количество комнат скоро будет превышено: {{currentValue}} / {{maxValue}}",
+   "s": "Лимит количества комнат скоро будет превышен: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A limit is exceeded, not a number, and there is an extra full stop that the sibling headers do not have.",
+   "was": "Количество администраторов скоро будет превышено: {{currentValue}} / {{maxValue}}.",
+   "s": "Лимит количества администраторов скоро будет превышен: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Запущенные обработки резервных копий' is an unnatural phrase for running backups.",
+   "was": "Шифрование хранилища может занять некоторое время. Во время процесса рабочие пространства будут недоступны. Убедитесь, что в вашем хранилище достаточно места и что создана резервная копия данных. Не забудьте отключить автоматическое резервное копирование и остановить все запущенные обработки резервных копий. В противном случае это будет сделано автоматически.",
+   "s": "Шифрование хранилища может занять некоторое время. Во время процесса рабочие пространства будут недоступны. Убедитесь, что в вашем хранилище достаточно места и что создана резервная копия данных. Не забудьте отключить автоматическое резервное копирование и остановить все запущенные процессы резервного копирования. В противном случае это будет сделано автоматически."
+  },
+  {
+   "id": "Management:MoreDetails",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "On the storage encryption page this is about stopping the server's system services, but the text says the provision of services to customers is terminated.",
+   "was": "Для получения более подробной информации о прекращении предоставления услуг перейдите по ссылке <1>{{link}}</1>.",
+   "s": "Подробнее о том, как остановить службы: <1>{{link}}</1>."
+  },
+  {
+   "id": "Management:PortalStats",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive 'Используемого пространства' has nothing to depend on; it was copied from the counted items before it.",
+   "was": "Комнат: {{roomCount}} | Пользователей: {{userCount}} | Используемого пространства для хранения: {{storageSpace}}",
+   "s": "Комнат: {{roomCount}} | Пользователей: {{userCount}} | Использовано места в хранилище: {{storageSpace}}"
+  }
+ ]
+}

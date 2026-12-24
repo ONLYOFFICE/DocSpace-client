@@ -1,0 +1,848 @@
+{
+ "lang": "fi",
+ "unit": "u03",
+ "at": "2026-12-24T15:48:38.552Z",
+ "hashes": "8da5898168a88bb3f4093e4eccbde0585f7138ab14c119ae217eb64293e89bcbd2927fb88d2362277533ee8a09ad6e7ceeff2146ce49c2d6f2907178bb775ca248e169c1f22d2f86e340202a3b03ba36aa6cb200d3a08fc502a365304eae02c3dc6752c655ec0a6a11f8df8c7487ad20961220ed9cfda804177aca9eaac6e95f58dfa7af34c430a30fc78e75a0a63703279ac2acb27a39e660cdc142fde0b9499575d8246b8ae2d510c7fccc8555677382da5ad3b29b00e1374b2fe3c653b3513ac3c19a46a919bd540b1d0cdd4b863223c0b0cb7dd38f3b04174fd1dcc93d93f921429e66617ad4ae2e432915e39281ecc8d76e0b8cf694eb36a366f46609b4e4113450b7963959a4e0c2467535d874c853a4d718ece94396ca32bbdfb01c2dbf5c718baf69cb0f5ef1bdf79465b067b076cd4f35e37414a1ca2ef82750ede0b0408ce4b0de21639caa933368c2b65fdd1416bdd2ccba957b2f303fef2ae4b86c68111a2b5609b0697d815fd73a5130a4ab90f68fd3bbd75f2b3b0bed66e9f3aa33dfa41cc3071162465c349ca7ddadddade35e2fa267a7934bf021869649274e7f284a6ac8ff10a9a1bb9855e8592fab315ff81d4d8a6e30d8874edffd8debd2aa7cb0389986c581cc8761ce56d9fb2d8edc9dcc7370d770d714547bc7f5e4a300eff0b3f693c0881df5e471f2f8c8680caadcde4b4b0f77e347d3b95938fd35ee49515ac4d34bff9208ab00f916e90d44e680dd88b53089d857332500d96cfbed37c3aaf79e544caad00145e40ae1bb72ab4b6433bfeff59e1e5e0476c8437bbc79085a28d013f1ccea4046a533e7fd55f242bf0092460fc94f0b6d55229fe00dcda5dad37c1900fd390f0d266489c2966378dcc1a1de64d9aaeb58e03e98ff11e5c86eba34f13e85587d24bd81f07001a7d9b4c8f5b772d93fbd3fa1c65377753cc1f0c8e95d5e35313c31d93e8a4d58ba8eecdcb89e2ea15c50633594c510f1ea0f2dd76c3a44fb40324a111fb108a670bb40c9b3b92f886d2481b04e8f2dc0c1d63963782b79ea58a75a4d0bf8cc3f254da732a4fb8e02ffc2165a3b7c79032c4dfe7e3ceb41edfc0b36706e620a68a429acf439729cb23791222ba2bda094388c0c9eef2f8298a99b48d5d00d0138a9579a69aa4d2e28e40ec53406a2228734ea7c49f5b19363e7e827f65588ec329361138cbba205b87f21c8d51b907f3229459d630b538cc1a33f1788183e3ba3b334136e2c6de28f403d2d3760fd2c81616204d86d320043587512a8bd4ba7350815ef5dbfceca5803067c94395739577d36f6d600f61f5a61e2475d82ac39f78b9d91d04f13654eade11c9f2cc4f2aacf65ec74b8786fc0f5ca7b31f54af354cbd5543f86cd9bcfec093aa493c017dcfc8740e2f28cd8acff9b670bfee60eff2f44fe9661df59df41a7211677dd6185fd272bbc3db3cbee2630880747aebdd08fd99df8364bbc8f76fce9d7f87c3486e0650e85b3ca9e640938e25789558170e6d929af8bc8744ac32f894718119de88e0248f9b479f7baeadab8a480e3f377eff784c6d6fecc1f441bfa0407e2ad7ebdde9998b642efed841f997cb8cb6b9e0a2e458b108a9b46af8665736df19e7f232de8b326b8d02e7c59a56a1f1f92b3a21e2365ef3762df59b6dcc0022179601b9069b33944dac45fc0a0a7aef02a496123fb132dab4b5dcad9084da533c8592b3271361f2f12344fa9b8549170f0cb1d94dd6bc302fed8df73d6535a99686218e06e6e1b9c7bd6b6c923396fab0dd02162e9f39614ed65e71dc28d243f5661102756f4041ea9c5c3905621530ea863230a581d7bf138a12773196aa705c60ffe8328e51af41a818ed46394269ecf312945c9766fd173865f7fa085ce5649896304c05bee32149ae9460bdce1eedac5db841d1217f65518d6a7cd35e9594c85dc5357bd2ae1f7451ebff189113ea028022b71e684c847875b182188890f282e0ca69870548c8e02210180b265b77e91c763f0b2d0d03a342f889b75123a6087934bbc624996157d9ad9ae0a3248684d55a6958da50691d589ec669de9c4d8ee9fdfb65b5f8226a3d38f17e3e59899bdb716f84c7a2ccc73a3badc451e6a41d6276ade5e79598f0517e3dce6d2d08170ecaf6c2f48ba98cf61ea165043b8a1661c34c7a9ec427cf16fe9ae57055ffec394b54a5d69b06fd3807fcf47b65853a85a0c24ac549c4e9b98b45db6f4b0b8a645193b9703927af42b68c22c2fd0fa3929d4a0faf6b89d24dae4af8fdb522f5b091492a89a847ca3e67f86a2cf96d643f12f36e23bdde9cef33959281d75cca94a5a02395c90ad969970fbdea89fa84e608b88fb66d3d1f983fd88b5da48e3bd9a46deb3723762505a2eb98e67d026e5df069b81755c340175c113fa8839c5e051d8ba7874731d64a3f7c19aa80f50c8d90899a5ce05e4f16289ed72099db452ec2485b00f27e72bdd89b7027436720d772b5822a2d8fd8e8f05b3d5bf5a8ee4336f8774086d1871f5df20eb69ece2dee0eed59fdb6caf687adeff86e48ce95477d39c93b140443d37e24e6be64e913c6b947f1630358595d8d5d6c2f4b3b1ebf972450c29551c91d296d637c8984ffb546bef3c96beadff9bebe928e8ad68e69e61952986a1f15d8cc14d128b1656bdf802537c0a006af8ed98ebf91fcf6ec8daa54169018c3e2c31c146d6101e46aff0ba647ca5c4a561cd8d684b",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomAddPlaceholder",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An input placeholder must not end with a period; the English has none.",
+   "was": "Lisää ihmisiä nimellä tai sähköpostiosoitteella.",
+   "s": "Lisää ihmisiä nimellä tai sähköpostiosoitteella"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Itsevaltuutukselle agentissa' is an unintelligible calque that does not say the link lets people join as guests.",
+   "was": "Luo universaali linkki itsevaltuutukselle agentissa vieraana.",
+   "s": "Luo universaali linkki, jonka kautta voi liittyä agenttiin vieraana."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Itsevahvistus' (self-confirmation) is a meaningless calque; the link lets members join the agent.",
+   "was": "Luo universaali linkki jäsenille itsevahvistusta varten agentissa.",
+   "s": "Luo universaali linkki, jonka kautta jäsenet voivat liittyä agenttiin."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Itsevahvistus' (self-confirmation) is a meaningless calque; the link lets people join the space as guests.",
+   "was": "Luo universaali linkki itsevahvistukseen tilassa vieraana.",
+   "s": "Luo universaali linkki, jonka kautta voi liittyä tilaan vieraana."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Itsevahvistus' (self-confirmation) is a meaningless calque; the link lets people join the room as guests.",
+   "was": "Luo universaali linkki itsevahvistukseen huoneessa vieraana.",
+   "s": "Luo universaali linkki, jonka kautta voi liittyä huoneeseen vieraana."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Itsevahvistus' (self-confirmation) is a meaningless calque; the link lets members join the room.",
+   "was": "Luo universaali linkki jäsenille itsevahvistusta varten huoneessa.",
+   "s": "Luo universaali linkki, jonka kautta jäsenet voivat liittyä huoneeseen."
+  },
+  {
+   "id": "Common:KeyChangedDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "One user is referred to with the plural 'he luovat', and the genitive ending glued to the name breaks for most names.",
+   "was": "{{user}}n salausavain on muuttunut siitä, kun viimeksi näit sen. Tämä voi tapahtua, kun he luovat uuden avaimen (esim. menetettyään pääsyn vanhaan) — mutta se voi myös viitata henkilöllisyyden väärinkäyttöön.",
+   "s": "Käyttäjän {{user}} salausavain on muuttunut siitä, kun viimeksi näit sen. Näin voi tapahtua, kun käyttäjä luo uuden avaimen (esim. menetettyään pääsyn vanhaan) — mutta se voi myös viitata henkilöllisyyden väärinkäyttöön."
+  },
+  {
+   "id": "Common:KeyChangedFirstSeen",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ensimmäinen näkeminen' is a calque nobody would write and does not match the 'viimeksi nähty' line.",
+   "was": "Ensimmäinen näkeminen: {{date}}",
+   "s": "Nähty ensimmäisen kerran: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label starts with a lowercase letter unlike the line next to it.",
+   "was": "viimeksi nähty: {{date}}",
+   "s": "Viimeksi nähty: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedVerifyOutOfBand",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Vahvista käyttäjältä' has the wrong verb for checking with someone, and the listed channels are in mismatched forms.",
+   "was": "Epäselvässä tilanteessa vahvista uusi sormenjälki käyttäjältä toisen luotetun kanavan kautta (kasvokkain, puhelin, allekirjoitettu sähköposti) ennen luottamista.",
+   "s": "Epäselvässä tilanteessa varmista uusi sormenjälki käyttäjältä toisen luotetun kanavan kautta (kasvokkain, puhelimitse, allekirjoitetulla sähköpostilla), ennen kuin luotat siihen."
+  },
+  {
+   "id": "Common:KeySetupNotStored",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Administrators are 'järjestelmänvalvojat' outside billing seat counts, not 'ylläpitäjä'.",
+   "was": "Salauslausettasi tai palautuslausettasi ei tallenneta palvelimelle. Kukaan, ei edes ylläpitäjä, ei voi palauttaa niitä puolestasi.",
+   "s": "Salauslausettasi tai palautuslausettasi ei tallenneta palvelimelle. Kukaan, eivät edes järjestelmänvalvojat, ei voi palauttaa niitä puolestasi."
+  },
+  {
+   "id": "Common:KnowledgeBaseOwnerSelectorInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The shortened coordination lacks its hyphen and reads as 'only a room or a Full admin can become the owner'.",
+   "was": "Vain huoneen tai pääjärjestelmänvalvoja voi tulla tietämyskannan omistajaksi",
+   "s": "Vain huoneen järjestelmänvalvoja tai pääjärjestelmänvalvoja voi tulla tietämyskannan omistajaksi"
+  },
+  {
+   "id": "Common:LastActivityDate",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Viimeinen' means the final day of activity; the most recent one is 'viimeisin', as in the sibling 'Viimeisin muokkauspäivä'.",
+   "was": "Viimeinen toimintapäivä",
+   "s": "Viimeisin toimintapäivä"
+  },
+  {
+   "id": "Common:LibraryStatsTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sormiesi päässä' is a literal calque of 'at your fingertips'.",
+   "was": "Valmiit mallit sormiesi päässä",
+   "s": "Valmiit mallit käden ulottuvilla"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Selaa mallia saatavilla' is ungrammatical and the hyphen before 'kielellä' is missing.",
+   "was": "Selaa {{count}} mallia saatavilla {{language}} kielellä",
+   "s": "Selaa {{count}} mallia, jotka ovat saatavilla {{language}}-kielellä"
+  },
+  {
+   "id": "Common:LibraryTemplateFormat",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label names the file format, but the Finnish is the command 'Format!'.",
+   "was": "Muotoile",
+   "s": "Muoto"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button is labelled 'Käytä tätä mallia', not 'Käytä mallia'.",
+   "was": "Napsauta \"Käytä mallia\" lisätäksesi kopion \"Omat lomakkeet\" -osioon. Sieltä voit muokata lomakekenttiä, määrittää täyttöprosessin ja jakaa sen vastaanottajille. Kun lomake on täytetty, tulokset kerätään automaattisesti.",
+   "s": "Napsauta \"Käytä tätä mallia\" lisätäksesi kopion \"Omat lomakkeet\" -osioon. Sieltä voit muokata lomakekenttiä, määrittää täyttöprosessin ja jakaa sen vastaanottajille. Kun lomake on täytetty, tulokset kerätään automaattisesti."
+  },
+  {
+   "id": "Common:LicenseExpiresOn",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A date cannot take the inessive ending ':ssa'.",
+   "was": "Lisenssi vanhenee {{date}}:ssa",
+   "s": "Lisenssi vanhenee {{date}}"
+  },
+  {
+   "id": "Common:LinkDoesNotExist",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The existential negation needs the partitive 'linkkiä', and the comma closing the relative clause is missing.",
+   "was": "Linkki, jota yrität avata ei ole olemassa.",
+   "s": "Linkkiä, jota yrität avata, ei ole olemassa."
+  },
+  {
+   "id": "Common:LinkHasExpired",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma closing the relative clause is missing.",
+   "was": "Linkki, jota seurasit on vanhentunut.",
+   "s": "Linkki, jota seurasit, on vanhentunut."
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the nominative 'rajoittamaton', so the sentence reads 'voimassa rajoittamaton ajan' without agreement.",
+   "was": "Tämä linkki on voimassa <1>{{date}}</1> ajan",
+   "s": "Tämän linkin voimassaoloaika on <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkNewCardDesc",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Lisätäksesi' has no object and is wrongly separated by a comma.",
+   "was": "Lisätäksesi, napsauta alla olevaa painiketta",
+   "s": "Lisää kortti napsauttamalla alla olevaa painiketta"
+  },
+  {
+   "id": "Common:LinkSettingsExpiredToastDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Pidentä' is a broken form of 'pidennä', and 'luo linkki mahdollistamaan' is ungrammatical.",
+   "was": "Pidentä voimassaoloaika asetuksissa tai luo uusi linkki mahdollistamaan uusien käyttäjien rekisteröinnit.",
+   "s": "Pidennä voimassaoloaikaa asetuksissa tai luo uusi linkki, jotta uudet käyttäjät voivat rekisteröityä."
+  },
+  {
+   "id": "Common:LinkSettingsJoinedUsers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural subject needs the plural participle 'liittyneet'.",
+   "was": "Käyttäjät ovat liittynyt tämän linkin kautta",
+   "s": "Käyttäjät ovat liittyneet tämän linkin kautta"
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToastDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Säädä' takes the partitive here, and 'luo linkki mahdollistamaan' is ungrammatical.",
+   "was": "Säädä raja asetuksissa tai luo uusi linkki mahdollistamaan uusien käyttäjien rekisteröinnin.",
+   "s": "Säädä rajaa asetuksissa tai luo uusi linkki, jotta uudet käyttäjät voivat rekisteröityä."
+  },
+  {
+   "id": "Common:LinkValidUntil",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Siihen asti kuin' needs a following clause and breaks off before the date picker.",
+   "was": "Tämä linkki on voimassa siihen asti kuin",
+   "s": "Linkin voimassaolo päättyy"
+  },
+  {
+   "id": "Common:ListAccounts",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The panel title reads as the command 'List the accounts' instead of naming the list.",
+   "was": "Listaa tilit",
+   "s": "Tililuettelo"
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The dialog title reads as the command 'List the contacts' instead of naming the list.",
+   "was": "Listaa yhteystiedot",
+   "s": "Yhteystietoluettelo"
+  },
+  {
+   "id": "Common:LiveChatOff",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "A compound whose first part is two words needs a space before the hyphen.",
+   "was": "Live chat-yhteys onnistuneesti katkaistu",
+   "s": "Live chat -yhteys katkaistu onnistuneesti"
+  },
+  {
+   "id": "Common:LoadingProcessing",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A progress label uses 'Ladataan' elsewhere; the noun 'Lataaminen' does not say that loading is under way.",
+   "was": "Lataaminen...",
+   "s": "Ladataan..."
+  },
+  {
+   "id": "Common:LockedBy",
+   "type": "style",
+   "sev": "minor",
+   "d": "'On lukittu ... -käyttäjän toimesta' is a clumsy calque of the passive with a stray space before the hyphen and an added period.",
+   "was": "Tämä tiedosto on lukittu {{userName}} -käyttäjän toimesta.",
+   "s": "Käyttäjä {{userName}} on lukinnut tämän tiedoston"
+  },
+  {
+   "id": "Common:Login",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label of a profile tab and of the login field is rendered as the command 'Sign in'.",
+   "was": "Kirjaudu sisään",
+   "s": "Kirjautuminen"
+  },
+  {
+   "id": "Common:LogoLightSmall",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Otsikko' is a title; the header bar is 'ylätunniste' in the interface.",
+   "was": "Työtilan otsikon logo",
+   "s": "Logo työtilan ylätunnisteeseen"
+  },
+  {
+   "id": "Common:ManagerSearchBlockDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Poistaa ... pois käytöstä' doubles the verb, and sorting is 'lajittelu', not 'järjestely'.",
+   "was": "Voit poistaa haun, suodattimen ja järjestelyn pois käytöstä.",
+   "s": "Voit poistaa haun, suodattimen ja lajittelun käytöstä."
+  },
+  {
+   "id": "Common:MaxNumber",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Jopa' means 'as many as'; an upper limit is 'enintään'.",
+   "was": "Enimmäismäärä <1>(jopa {{usersCount}} käyttäjää)</1>",
+   "s": "Enimmäismäärä <1>(enintään {{usersCount}} käyttäjää)</1>"
+  },
+  {
+   "id": "Common:MediaError",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Media URL' is not joined or inflected as the object of the negated verb.",
+   "was": "Media URL ei voitu ladata",
+   "s": "Median URL-osoitetta ei voitu ladata"
+  },
+  {
+   "id": "Common:MigrateCurrentTariff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The plan is 'tilaus' in the interface, not 'tariffi'.",
+   "was": "Nykyinen tariffi",
+   "s": "Nykyinen tilaus"
+  },
+  {
+   "id": "Common:MigratePerMonth",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English abbreviation 'mo' is left in; the Finnish one is 'kk'.",
+   "was": "{{price}} /mo",
+   "s": "{{price}} /kk"
+  },
+  {
+   "id": "Common:MinCurrency",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation lacks its period, unlike the paired 'maks. {{currency}}'.",
+   "was": "min {{currency}}",
+   "s": "min. {{currency}}"
+  },
+  {
+   "id": "Common:MobileAndroid",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The app name 'Documents' is translated, so it offers to get some documents from Google Play.",
+   "was": "Hanki {{organizationName}}-dokumentteja Google Playsta",
+   "s": "Hanki {{organizationName}} Documents Google Playsta"
+  },
+  {
+   "id": "Common:MobileEditPdfNotAvailableInfo",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Editing PDF files is lost: it speaks only of editing or creating PDF forms.",
+   "was": "Tätä toimintoa ei tueta. Ole hyvä ja vaihda työpöytätilaan voidaksesi muokata tai luoda PDF-lomakkeita.",
+   "s": "Tätä toimintoa ei tueta. Vaihda työpöytätilaan, jotta voit muokata PDF-tiedostoja tai luoda PDF-lomakkeita."
+  },
+  {
+   "id": "Common:MobileIos",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The app name 'Documents' is translated, so it offers to download documents from the App Store.",
+   "was": "Lataa {{organizationName}}-asiakirjat App Storesta",
+   "s": "Lataa {{organizationName}} Documents App Storesta"
+  },
+  {
+   "id": "Common:MobileStartFillingPdfNotAvailableInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Tuntematon toiminto' means unknown action; the action is unsupported, as the sibling message says.",
+   "was": "Tuntematon toiminto. Ole hyvä ja vaihda työpöytätilaan täyttääksesi PDF-lomakkeet.",
+   "s": "Tätä toimintoa ei tueta. Vaihda työpöytätilaan täyttääksesi PDF-lomakkeita."
+  },
+  {
+   "id": "Common:MoveItems",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'elements' is left in, and 'kohteeseen' before the folder name is missing.",
+   "was": "<2>{{qty}} elements</2> onnistuneesti siirretty <1>{{folderName}}</1>",
+   "s": "<2>{{qty}} kohdetta</2> onnistuneesti siirretty kohteeseen <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:MoveOrCopy",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The second verb is capitalised in the middle of the label.",
+   "was": "Siirrä tai Kopioi",
+   "s": "Siirrä tai kopioi"
+  },
+  {
+   "id": "Common:NoFindingsFound",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Havaintoja' means observations; the title is shown when a filter returns no results.",
+   "was": "Havaintoja ei löytynyt",
+   "s": "Tuloksia ei löytynyt"
+  },
+  {
+   "id": "Common:NoMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the plural 'MCP-palvelimet', but the verb is singular.",
+   "was": "{{mcpServers}} ei ole vielä yhdistettynä",
+   "s": "{{mcpServers}} eivät ole vielä yhdistettyinä"
+  },
+  {
+   "id": "Common:NoPaymentMethodDesc",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The '-ksesi' construction is wrongly separated by a comma, and the clumsy second sentence hides who becomes the payer.",
+   "was": "Päästäksesi maksullisiin palveluihin, liitä maksutapa. Henkilöstä, joka lisää sen, tulee automaattisesti tämän tilin maksaja.",
+   "s": "Jos haluat käyttää maksullisia palveluja, liitä maksutapa. Sen lisääjästä tulee automaattisesti tämän tilin maksaja."
+  },
+  {
+   "id": "Common:NoSpendingActivity",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Kulutustoimintaa tälle kaudelle' is a calque with the wrong case for a time period.",
+   "was": "Ei kulutustoimintaa tälle kaudelle",
+   "s": "Ei kulutusta tällä kaudella"
+  },
+  {
+   "id": "Common:NoWalletTransactionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object must be in the genitive: 'käytön', not 'käyttö'.",
+   "was": "Kun aloitat lompakon käyttö, maksuhistoria näkyy täällä.",
+   "s": "Kun aloitat lompakon käytön, maksuhistoria näkyy täällä."
+  },
+  {
+   "id": "Common:NotFoundFilterGuestsDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Parametrejäsi' breaks vowel harmony, and the word 'search' is lost.",
+   "was": "Yksikään vieras ei vastaa hakuasi. Ole hyvä ja muokkaa parametrejäsi tai tyhjennä hakukenttä nähdäksesi täyden vieraslistan.",
+   "s": "Yksikään vieras ei vastaa hakuasi. Ole hyvä ja muokkaa hakuparametrejasi tai tyhjennä hakukenttä nähdäksesi täyden vieraslistan."
+  },
+  {
+   "id": "Common:NotFoundUsersDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Hakuparametrejäsi' breaks vowel harmony; the form is 'hakuparametrejasi'.",
+   "was": "Yksikään käyttäjä ei vastaa hakuasi. Ole hyvä ja muokkaa hakuparametrejäsi tai tyhjennä hakukenttä nähdäksesi täyden listan käyttäjistä.",
+   "s": "Yksikään käyttäjä ei vastaa hakuasi. Ole hyvä ja muokkaa hakuparametrejasi tai tyhjennä hakukenttä nähdäksesi täyden listan käyttäjistä."
+  },
+  {
+   "id": "Common:OAuthAccountsWriteDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Hallitse' takes the partitive, as in the sibling permissions for files and rooms.",
+   "was": "Näytä ja hallitse kaikki yhteystiedot",
+   "s": "Näytä ja hallitse kaikkia yhteystietoja"
+  },
+  {
+   "id": "Common:OAuthFilesName",
+   "type": "style",
+   "sev": "minor",
+   "d": "The ampersand and the capital in the middle are copied from English title case.",
+   "was": "Tiedostot & Kansiot",
+   "s": "Tiedostot ja kansiot"
+  },
+  {
+   "id": "Common:OAuthOpenidName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The protocol name OpenID is translated literally as 'open identifier'.",
+   "was": "Avoin tunnus",
+   "s": "OpenID"
+  },
+  {
+   "id": "Common:OpenFileMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hyphen joining the format name to 'muotoon' is missing.",
+   "was": "Avaamasi asiakirja muunnetaan Office Open XML muotoon nopeampaa katselua ja muokkausta varten.",
+   "s": "Avaamasi asiakirja muunnetaan Office Open XML -muotoon nopeaa katselua ja muokkausta varten."
+  },
+  {
+   "id": "Common:OutputCurrency",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Tuloste' is a printout; the column shows the price of the model's output tokens.",
+   "was": "Tuloste ({{currency}}/1M)",
+   "s": "Tuotos ({{currency}}/1M)"
+  },
+  {
+   "id": "Common:OverwriteSameNameDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The date hangs at the end without saying that it is the date the file was created.",
+   "was": "Uusi tiedosto korvaa olemassa olevan tiedoston uutena versiona. Täällä on useita tämännimisiä tiedostoja: versio lisätään ensimmäisenä luotuun, «{{fileName}}», {{date}}.",
+   "s": "Uusi tiedosto korvaa olemassa olevan tiedoston uutena versiona. Täällä on useita tämännimisiä tiedostoja: versio lisätään ensimmäisenä luotuun tiedostoon «{{fileName}}», joka on luotu {{date}}."
+  },
+  {
+   "id": "Common:Paid",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The badge marks a paid feature or a paid user type, but 'Maksettu' says that a payment has been made.",
+   "was": "Maksettu",
+   "s": "Maksullinen"
+  },
+  {
+   "id": "Common:PartialPaymentDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Laskituspäivänä' is a typo, and 'kerran laskutusjaksoissa' needs the singular.",
+   "was": "Tulevaisuudessa koko summa veloitetaan kerran laskutusjaksoissa tavanomaisena laskituspäivänä.",
+   "s": "Jatkossa koko summa veloitetaan kerran laskutusjaksossa tavanomaisena laskutuspäivänäsi."
+  },
+  {
+   "id": "Common:PartialPaymentNoDate",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "There must be no space between the unit GB and the hyphen, as in the sibling text with dates.",
+   "was": "Tänään maksat vain valitsemasi määrän {{storageUnit}} -tilaa jäljellä olevilta päiviltä laskutuspäivään asti.",
+   "s": "Tänään maksat vain valitsemasi määrän {{storageUnit}}-tilaa jäljellä olevilta päiviltä laskutuspäivään asti."
+  },
+  {
+   "id": "Common:PasswordLimitDigits",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The item continues 'Salasanan on sisällettävä' and must be in the partitive like the other requirements.",
+   "was": "numerot",
+   "s": "numeroita"
+  },
+  {
+   "id": "Common:PasswordLink",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The completed action needs the total object 'linkkisi', not the partitive.",
+   "was": "Lisää salasana suojataksesi linkkiäsi.",
+   "s": "Lisää salasana suojataksesi linkkisi."
+  },
+  {
+   "id": "Common:PayAsYouGoFromWallet",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "'Lompakostasi' is capitalised in the middle of the sentence, unlike in other texts.",
+   "was": "Käytön mukaan, veloitetaan Lompakostasi",
+   "s": "Käytön mukaan, veloitetaan lompakostasi"
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "This state is called 'armoaika' in the related banners; 'maksun lykkäys' suggests that a postponement was granted.",
+   "was": "Maksun lykkäys on aktivoitu",
+   "s": "Armoaika on voimassa"
+  },
+  {
+   "id": "Common:PeopleSelectorInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The shortened coordination lacks its hyphen and reads as 'only a room or a Full admin can become the owner'.",
+   "was": "Vain huoneen tai pääjärjestelmänvalvoja voi tulla huoneen omistajaksi",
+   "s": "Vain huoneen järjestelmänvalvoja tai pääjärjestelmänvalvoja voi tulla huoneen omistajaksi"
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the team is demoted to admins instead of being reduced to the given number of admins.",
+   "was": "Haluat alentaa tiimin <1>{{usersCount}}</1> ylläpitäjiksi ja nykyinen määrä sellaisia käyttäjiä työtilassa on <1>{{currentUsersCount}}</1>.",
+   "s": "Haluat pienentää tiimin <1>{{usersCount}}</1> ylläpitäjään, mutta työtilassa on tällä hetkellä <1>{{currentUsersCount}}</1> ylläpitäjää."
+  },
+  {
+   "id": "Common:PreparingForAI",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Valmistautuminen' is getting oneself ready; here the system is preparing the file.",
+   "was": "Valmistautuminen tekoälyä varten",
+   "s": "Valmistellaan tekoälyä varten"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "'Työtilan portaalisi' (your portal of the workspace) names the same thing twice.",
+   "was": "Salaus suoritetaan kokonaan selaimessasi, joten tiedostoja voivat lukea vain kutsumasi henkilöt. Luotat koodiin, jonka työtilan portaalisi tarjoaa — lukitse istuntosi, kun et käytä sitä.",
+   "s": "Salaus suoritetaan kokonaan selaimessasi, joten tiedostoja voivat lukea vain kutsumasi henkilöt. Luotat koodiin, jonka työtilasi tarjoaa — lukitse istuntosi, kun et käytä sitä."
+  },
+  {
+   "id": "Common:PrivateRoomsBackupWarningTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the wrong English claim that encrypted rooms are not backed up, contradicting the text below it, which says only the keys are left out.",
+   "was": "Salattuja huoneita ei varmuuskopioida",
+   "s": "Salattujen huoneiden tiedostoja ei voi avata palautuksen jälkeen"
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The portal is called 'työtila' in the rest of the interface.",
+   "was": "Kampanjakoodin voi lunastaa, kun portaaliin on tallennettu kortti. Mitään ei veloiteta: kortti vain tallennetaan tilillesi.",
+   "s": "Kampanjakoodin voi lunastaa, kun työtilaan on tallennettu kortti. Mitään ei veloiteta: kortti vain tallennetaan tilillesi."
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pyydämme valtuuttamaan' asks to authorise something unspecified instead of asking the user to sign in.",
+   "was": "Tämä huone avautuu <1>{{roomMode}}</1> -tilassa. Jos sinulla on tili tässä työtilassa, pyydämme valtuuttamaan.",
+   "s": "Tämä huone avautuu <1>{{roomMode}}</1>-tilassa. Jos sinulla on tili tässä työtilassa, kirjaudu sisään."
+  },
+  {
+   "id": "Common:PunycodeLocalPart",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Punycode-paikallinen' is not a possible Finnish compound.",
+   "was": "Punycode-paikallinen osa ei ole tuettu",
+   "s": "Punycode-muotoista paikallista osaa ei tueta"
+  },
+  {
+   "id": "Common:QuotaPaidUserLimitError",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Maksettu' modifies the limit instead of the users, and the limit is said to be exceeded rather than reached.",
+   "was": "Maksettu käyttäjien määrän raja on ylitetty.",
+   "s": "Maksullisten käyttäjien enimmäismäärä on saavutettu."
+  },
+  {
+   "id": "Common:ReachedOutPayerForPayment",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The '-ksesi' construction must not be separated by a comma.",
+   "was": "Liittääksesi uuden maksutavan, ota yhteyttä maksajaan",
+   "s": "Jos haluat liittää uuden maksutavan, ota yhteyttä maksajaan"
+  },
+  {
+   "id": "Common:ReactivateLink",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The action on an expired link loses 'again'.",
+   "was": "Aktivoi linkki",
+   "s": "Aktivoi linkki uudelleen"
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The uninflected role name cannot stand before the genitive 'vastaanottajan'.",
+   "was": "{{recipientName}} vastaanottajan kentät",
+   "s": "Vastaanottajan {{recipientName}} kentät"
+  },
+  {
+   "id": "Common:ReloadPage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order: the object goes before 'uudelleen'.",
+   "was": "Lataa uudelleen sivu",
+   "s": "Lataa sivu uudelleen"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The uninflected tag name must follow the word 'tunniste'.",
+   "was": "<1>{{tag}}</1> tunniste poistettu.",
+   "s": "Tunniste <1>{{tag}}</1> poistettu."
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Purkuunsalannut' is not a word, and one user is referred to in the plural.",
+   "was": "Poistetaanko tämä käyttäjä salatusta huoneesta? Heidän kääritty avaimensa poistetaan jokaisesta olemassa olevasta tiedostosta, joten he eivät enää voi ladata uusia kopioita. Kaikki, minkä he ovat jo purkuunsalannut laitteellaan, saattaa kuitenkin olla heille edelleen saatavilla.",
+   "s": "Poistetaanko tämä käyttäjä salatusta huoneesta? Hänen kääritty avaimensa poistetaan jokaisesta olemassa olevasta tiedostosta, joten hän ei voi enää ladata uusia kopioita. Kaikki, minkä salauksen hän on jo purkanut laitteellaan, saattaa kuitenkin olla edelleen hänen saatavillaan."
+  },
+  {
+   "id": "Common:ResetEncryptionKeysWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Uudella avaimellasi' says that the owners use your key for sharing; files are shared again for your new key.",
+   "was": "Tämä poistaa kaikki tilillesi rekisteröidyt salausavaimet. Menetät pääsyn kaikkiin olemassa oleviin salattuihin tiedostoihin. Huoneiden omistajat voivat jakaa tiedostot uudelleen uudella avaimellasi, mutta mitään, mitä ei jaeta uudelleen, ei voi palauttaa. Tämä toiminto vaikuttaa jokaiseen laitteeseen, jolle olet kirjautunut sisään, ei vain tähän.",
+   "s": "Tämä poistaa kaikki tilillesi rekisteröidyt salausavaimet. Menetät pääsyn kaikkiin olemassa oleviin salattuihin tiedostoihin. Huoneiden omistajat voivat jakaa tiedostot uudelleen uudelle avaimellesi, mutta mitään, mitä ei jaeta uudelleen, ei voi palauttaa. Tämä toiminto vaikuttaa jokaiseen laitteeseen, jolla olet kirjautunut sisään, ei vain tähän."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmBoldText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup file is 'varmuuskopiotiedosto' in the other restore texts, not 'varmuuskopiointitiedosto'.",
+   "was": "Olet aikeissa palauttaa työtilan varmuuskopiointitiedostosta.",
+   "s": "Olet aikeissa palauttaa työtilan varmuuskopiotiedostosta."
+  },
+  {
+   "id": "Common:Review",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The review permission is 'tarkistaminen' in the role texts; 'tarkastelu' is used for viewing.",
+   "was": "Tarkastelu",
+   "s": "Tarkistaminen"
+  },
+  {
+   "id": "Common:ReviewDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Tarkastelu' is close to viewing; reviewing is 'tarkistus' in the sibling 'Katselu, muokkaus, tarkistus, kommentointi.'",
+   "was": "Katselu, tarkastelu, kommentointi.",
+   "s": "Katselu, tarkistus, kommentointi."
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Heidän valmiita lomakkeita' lacks the possessive suffix and refers to other people instead of the fillers themselves.",
+   "was": "Lomakkeen täyttäjät voivat täyttää lomakkeita ja katsella vain heidän valmiita/aloitettuja lomakkeita Valmiit- ja Keskeneräiset-kansioissa.",
+   "s": "Lomakkeen täyttäjät voivat täyttää lomakkeita ja katsella vain omia valmiita tai aloitettuja lomakkeitaan Valmiit- ja Keskeneräiset-kansioissa."
+  },
+  {
+   "id": "Common:RoleReviewer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Tarkastaja' is an inspector; the right itself is called 'tarkistaminen' in the description of this role.",
+   "was": "Tarkastaja",
+   "s": "Tarkistaja"
+  },
+  {
+   "id": "Common:RoleReviewerDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Olemassa olevien' is written as two words, as in the sibling role texts.",
+   "was": "Toimenpiteet olemassaolevien tiedostojen kanssa: katselu, tarkistaminen, kommentointi.",
+   "s": "Toimenpiteet olemassa olevien tiedostojen kanssa: katselu, tarkistaminen, kommentointi."
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The role that can be assigned is room admin, but the Finnish says only 'admin'.",
+   "was": "Huoneen järjestelmänvalvojat voivat luoda ja hallita huoneita, kutsua uusia käyttäjiä ja antaa järjestelmänvalvojan tai alempia rooleja. Huoneen järjestelmänvalvojat voivat ladata lomakkeita tilaan ja saada täydet oikeudet Valmiit- ja Keskeneräiset-kansioihin.",
+   "s": "Huoneen järjestelmänvalvojat voivat luoda ja hallita huoneita, kutsua uusia käyttäjiä ja antaa huoneen järjestelmänvalvojan tai alempia rooleja. Huoneen järjestelmänvalvojat voivat ladata lomakkeita tilaan, ja heillä on täydet oikeudet Valmiit- ja Keskeneräiset-kansioihin."
+  },
+  {
+   "id": "Common:RoomFilesLifetime",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'On asetettu {{days}} {{period}}' lacks the case the verb requires, and the variables cannot be inflected.",
+   "was": "Tiedoston käyttöikä tässä huoneessa on asetettu {{days}} {{period}}",
+   "s": "Tiedostojen käyttöikä tässä huoneessa: {{days}} {{period}}"
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The ending '-sta' cannot be attached to a section name with a hyphen.",
+   "was": "Huone palautettu {{sectionName}}-sta",
+   "s": "Huone palautettu osiosta {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomGroupRemove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "One group was removed, but the Finnish says 'Groups removed'.",
+   "was": "Ryhmät poistettu",
+   "s": "Ryhmä poistettu"
+  },
+  {
+   "id": "Common:RoomLifeTimeDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'käyttöikä' elsewhere; 'ikä' is the age of a file.",
+   "was": "Tiedoston ikä on poistettu käytöstä tässä huoneessa",
+   "s": "Tiedostojen käyttöikä on poistettu käytöstä tässä huoneessa"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A history entry about what was done reads as the command 'Set', and the setting is called 'ikä' instead of 'käyttöikä'.",
+   "was": "Aseta <1>{{data}}</1> ikä kaikille huoneen tiedostoille",
+   "s": "Kaikille huoneen tiedostoille asetettu käyttöikä: <1>{{data}}</1>"
+  },
+  {
+   "id": "Common:RoomLinkExpired",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The existential negation needs the partitive, and the comma closing the relative clause is missing.",
+   "was": "Huoneen linkki, jota yrität avata ei ole olemassa tai on vanhentunut.",
+   "s": "Huoneen linkkiä, jota yrität avata, ei ole olemassa tai se on vanhentunut."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionCustomRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Documents are 'asiakirjat' in the sibling text for public rooms, not 'dokumentit'.",
+   "was": "Linkit kaikkiin huoneen tiedostoihin poistetaan. Aiemmat linkit ja upotetut dokumentit poistuvat käytöstä.",
+   "s": "Linkit kaikkiin huoneen tiedostoihin poistetaan. Aiemmat linkit ja upotetut asiakirjat poistuvat käytöstä."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionPublicRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says links to all forms instead of links to all files.",
+   "was": "Linkit kaikkiin huoneen lomakkeisiin luodaan uudelleen. Aiemmat linkit ja upotetut asiakirjat poistuvat käytöstä.",
+   "s": "Linkit kaikkiin huoneen tiedostoihin luodaan uudelleen. Aiemmat linkit ja upotetut asiakirjat poistuvat käytöstä."
+  },
+  {
+   "id": "Common:RoomShareLinkPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Salasanalla pääsy' is a broken noun phrase; the setting is called 'Salasanapääsy'.",
+   "was": "Salasanalla pääsy käytössä.",
+   "s": "Salasanapääsy käytössä."
+  },
+  {
+   "id": "Common:RoomSpaceQuotaExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Huonetilakiintiö' reads as a quota of room space; the sibling messages use the genitive with 'tilakiintiö'.",
+   "was": "Huonetilakiintiö ylitetty ({{size}}).",
+   "s": "Huoneen tilakiintiö ylitetty ({{size}})."
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The uninflected room name cannot stand before the genitive 'huoneen'.",
+   "was": "<bold>{{roomName}}</bold> huoneen tunnisteet",
+   "s": "Huoneen <bold>{{roomName}}</bold> tunnisteet"
+  },
+  {
+   "id": "Common:RoomToArchiveMove",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "There is a stray space before the hyphen, and a section is 'osio' in the other messages.",
+   "was": "Huone siirretty {{sectionName}} -kohtaan",
+   "s": "Huone siirretty {{sectionName}}-osioon"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'On määrätty' means 'has been ordered' and the word for role is missing, so the phrase makes no sense before the role name.",
+   "was": "on määrätty",
+   "s": "on saanut roolin"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'room to be backed up', while the option selects the room where the backup is stored.",
+   "was": "Varmuuskopioitava huone",
+   "s": "Varmuuskopiohuone"
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Huoneita ei ole enää kiinnitetty: 3' reads as if no rooms were pinned any more instead of reporting how many were unpinned.",
+   "was": "Huoneita ei ole enää kiinnitetty: {{count}}",
+   "s": "Huoneiden kiinnitys poistettu: {{count}}"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that removing the mismatch serves to proceed or to keep the plan, while keeping the plan is the alternative; the wording is also unintelligible.",
+   "was": "Ole hyvä ja poista ristiriitaisen parametrin yhteensopimattomuus jatkaaksesi tai säilyttääksesi aktiivinen tilauksesi.",
+   "s": "Ratkaise ristiriita uuden tilauksen rajojen kanssa jatkaaksesi tai säilytä nykyinen tilauksesi."
+  },
+  {
+   "id": "Common:SearchBlock",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The name of the search section is rendered as the command 'Find a block'.",
+   "was": "Etsi lohko",
+   "s": "Hakulohko"
+  }
+ ]
+}

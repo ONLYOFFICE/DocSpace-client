@@ -1,0 +1,2295 @@
+{
+ "lang": "fi",
+ "unit": "terms",
+ "at": "2026-12-24T15:45:35.177Z",
+ "terms": {
+  "room": "huone",
+  "form space": "lomaketila",
+  "space": "tila",
+  "folder": "kansio",
+  "file": "tiedosto",
+  "form": "lomake",
+  "template": "malli",
+  "workspace": "työtila",
+  "member": "jäsen",
+  "guest": "vieras",
+  "user": "käyttäjä",
+  "group": "ryhmä",
+  "owner": "omistaja",
+  "Full admin": "pääjärjestelmänvalvoja",
+  "Room admin": "huoneen järjestelmänvalvoja",
+  "admin / administrator": "järjestelmänvalvoja (paid seats in billing: ylläpitäjä)",
+  "Room manager / Agent manager": "huoneen hallinnoija / agentin hallinnoija",
+  "editor (application)": "editori",
+  "viewer (role)": "katselija",
+  "content creator": "sisällöntuottaja",
+  "form filler": "lomakkeen täyttäjä",
+  "quota": "kiintiö",
+  "storage": "tallennustila",
+  "storage quota": "tallennuskiintiö",
+  "storage management": "tallennustilan hallinta",
+  "backup": "varmuuskopio",
+  "backup codes": "varakoodit",
+  "restore": "palauta",
+  "plugin": "liitännäinen",
+  "add-on": "lisäosa",
+  "subscription": "tilaus",
+  "plan / tariff plan": "tilaus (tilauspaketti where it must differ from subscription)",
+  "wallet": "lompakko",
+  "top up": "lataa / lataus",
+  "credits": "krediitit",
+  "grace period": "armoaika",
+  "access rights": "käyttöoikeudet",
+  "link": "linkki",
+  "archive": "arkisto",
+  "trash": "roskakori",
+  "tag": "tunniste",
+  "two-factor authentication": "kaksivaiheinen todennus",
+  "authenticator app": "todennussovellus",
+  "passphrase": "salauslause",
+  "knowledge base": "tietämyskanta",
+  "knowledge room": "tietohuone",
+  "virtual data room": "virtuaalinen datahuone",
+  "skill set": "taitokokoelma",
+  "AI agent": "AI-agentti",
+  "AI agents & tools": "AI-agentit ja -työkalut",
+  "AI provider": "AI-palveluntarjoaja",
+  "MCP server": "MCP-palvelin",
+  "upload / download": "lataa",
+  "session": "istunto"
+ },
+ "findings": [
+  {
+   "id": "Common:RoomCreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The action creates a new link, but the Finnish says 'Copy password'.",
+   "was": "Kopioi salasana",
+   "s": "Luo uusi linkki"
+  },
+  {
+   "id": "Files:CreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The action creates a new link, but the Finnish says 'Copy password'.",
+   "was": "Kopioi salasana",
+   "s": "Luo uusi linkki"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'delete this agent' instead of 'leave', and uses the English 'admin' instead of järjestelmänvalvoja.",
+   "was": "Haluatko todella poistaa tämän agentin? Voit liittyä siihen uudelleen agentin adminin lähettämän uuden kutsun kautta.",
+   "s": "Haluatko todella poistua tästä agentista? Voit liittyä siihen uudelleen agentin järjestelmänvalvojan lähettämän uuden kutsun kautta."
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Vähentämätön palautus' is meaningless here (undeducted return); it must say that backups are unavailable, and top up is 'lataa'.",
+   "was": "Vähentämätön palautus — täydennä lompakko",
+   "s": "Varmuuskopiot eivät ole käytettävissä — lataa lompakko"
+  },
+  {
+   "id": "Common:BackupsAvailable",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Vähentämättä saatavilla' (available without deducting) does not mention backups and makes no sense.",
+   "was": "Vähentämättä saatavilla — {{currency}} per varmuuskopio",
+   "s": "Varmuuskopioita saatavilla — {{currency}} per varmuuskopio"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The string is corrupted into unreadable fragments.",
+   "was": "{{count}}ulukodaan ensimmäisenakkeen lähettämisen",
+   "s": "{{count}} taulukkoa luodaan ensimmäisen lomakkeen lähetyksen jälkeen"
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Et voi alentaa' (you cannot lower) replaces 'You have selected', and storage is called memory (muisti).",
+   "was": "Jatka yhdistämättä muistiin?\nEt voi alentaa kolmannen osapuolen muistivaihtoehtoa, joka ei ole vielä yhdistetty. Jos jatkat yhdistämättä palvelua, tätä vaihtoehtoa ei lisätä.",
+   "s": "Jatketaanko yhdistämättä tallennustilaa?\nOlet valinnut kolmannen osapuolen tallennustilan, jota ei ole vielä yhdistetty. Jos jatkat yhdistämättä palvelua, tätä vaihtoehtoa ei lisätä."
+  },
+  {
+   "id": "Files:AddUsersOrGroupsDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says admins can create groups (ryhmiä) instead of rooms, and uses pääkäyttäjä for admin.",
+   "was": "Lisätyt pääkäyttäjät voivat luoda ryhmiä käyttäen tätä mallia.",
+   "s": "Lisätyt järjestelmänvalvojat voivat luoda huoneita käyttäen tätä mallia."
+  },
+  {
+   "id": "PeopleTranslations:EnableUserButton",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The menu action needs a verb; 'Käytössä' is the state 'in use'.",
+   "was": "Käytössä",
+   "s": "Ota käyttöön"
+  },
+  {
+   "id": "PeopleTranslations:DisableUserButton",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Poisteta' is a broken form; Common:Disable has the correct imperative.",
+   "was": "Poisteta käytöstä",
+   "s": "Poista käytöstä"
+  },
+  {
+   "id": "Common:Restore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A button needs the imperative used by all other restore labels, not the infinitive.",
+   "was": "Palauttaa",
+   "s": "Palauta"
+  },
+  {
+   "id": "Common:TopUp",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Infinitive 'to add' on a button; the interface term for top up is the imperative 'lataa'.",
+   "was": "Lisätä",
+   "s": "Lataa"
+  },
+  {
+   "id": "Common:Duplicate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The menu action is a verb, but the Finnish is the noun 'a duplicate'.",
+   "was": "Duplikaatti",
+   "s": "Monista"
+  },
+  {
+   "id": "Common:RenewSubscription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Uusi tilaus' reads as 'New subscription' rather than the action of renewing.",
+   "was": "Uusi tilaus",
+   "s": "Uudista tilaus"
+  },
+  {
+   "id": "Common:ChangeShedule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label is a status ('Change scheduled'), not a command to change something scheduled; elsewhere it is 'Muutos ajoitettu'.",
+   "was": "Muuta ajoitettua",
+   "s": "Muutos ajoitettu"
+  },
+  {
+   "id": "Common:RoomMembersRemoveUser",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The last letter of 'käyttäjä' is missing.",
+   "was": "Poista käyttäj",
+   "s": "Poista käyttäjä"
+  },
+  {
+   "id": "People:RemoveUser",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The last letter of 'käyttäjä' is missing.",
+   "was": "Poista käyttäj",
+   "s": "Poista käyttäjä"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuests",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural title uses the singular 'vieras'.",
+   "was": "Ota vieras pois käytöstä",
+   "s": "Ota vieraat pois käytöstä"
+  },
+  {
+   "id": "Common:FormEditor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Muotoilun muokkaaja' means formatting editor; this is the editor of forms.",
+   "was": "Muotoilun muokkaaja",
+   "s": "Lomake-editori"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Toimittaja' is a journalist; the editors are applications (editori), and header is not 'otsikko' here.",
+   "was": "Toimittajan otsikon logo",
+   "s": "Logo editorien ylätunnisteeseen"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'in PDF format' instead of 'as PDF form'.",
+   "was": "Anna salasana tallentaaksesi PDF-muodossa",
+   "s": "Anna salasana tallentaaksesi PDF-lomakkeena"
+  },
+  {
+   "id": "Common:LightTheme",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kevyt' is light in weight; a light colour theme is 'vaalea', as in the theme descriptions.",
+   "was": "Kevyt teema",
+   "s": "Vaalea teema"
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the command 'Cancel the text of the button' instead of naming the Cancel button's text.",
+   "was": "Peruuta painikkeen teksti",
+   "s": "Peruuta-painikkeen teksti"
+  },
+  {
+   "id": "JavascriptSdk:UploadMode",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Malli' is a template or model; mode is 'tila'.",
+   "was": "Latausmalli",
+   "s": "Lataustila"
+  },
+  {
+   "id": "ConvertDialog:FileUploadTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Title of a dialog during upload says 'File uploaded'.",
+   "was": "Tiedosto ladattu",
+   "s": "Tiedoston lataus"
+  },
+  {
+   "id": "Common:ViewOnly",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The access level is called a 'viewing view'; elsewhere view-only is 'vain katselu'.",
+   "was": "katselunäkymä",
+   "s": "vain katselu"
+  },
+  {
+   "id": "JavascriptSdk:ViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The viewer is called 'esikatselu' (preview) while the same page calls it Katselija.",
+   "was": "Upota esikatselu salliaksesi käyttäjien avata tiedosto katseltavaksi vastaavasta huoneesta.",
+   "s": "Upota katselija, jotta käyttäjät voivat avata tiedoston katseltavaksi vastaavasta huoneesta."
+  },
+  {
+   "id": "Common:Plugins",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Lisäosat' is the term for paid add-ons in Billing; plugins are 'liitännäiset'.",
+   "was": "Lisäosat",
+   "s": "Liitännäiset"
+  },
+  {
+   "id": "Common:PluginEnabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugin is called 'lisäosa', the term for a paid add-on, instead of 'liitännäinen'.",
+   "was": "Lisäosa käytössä",
+   "s": "Liitännäinen käytössä"
+  },
+  {
+   "id": "Common:PluginDisabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugin is called 'lisäosa', the term for a paid add-on, instead of 'liitännäinen'.",
+   "was": "Lisäosa pois käytöstä",
+   "s": "Liitännäinen pois käytöstä"
+  },
+  {
+   "id": "Common:BuildWithProductDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugins are called 'lisäosat', the term for paid add-ons.",
+   "was": "Laajenna ratkaisuasi kehittäjätyökaluilla, API-rajapinnoilla ja lisäosilla.",
+   "s": "Laajenna ratkaisuasi kehittäjätyökaluilla, API-rajapinnoilla ja liitännäisillä."
+  },
+  {
+   "id": "DashboardTour:DashboardDevTools",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugins are called 'lisäosat', the term for paid add-ons.",
+   "was": "Tämä on kehittäjien keskuksesi: API:t, SDK:t, lisäosat, webhookit ja paljon muuta. Napsauta mitä tahansa korttia saadaksesi lisätietoa tai päästäksesi alkuun.",
+   "s": "Tämä on kehittäjien keskuksesi: API:t, SDK:t, liitännäiset, webhookit ja paljon muuta. Napsauta mitä tahansa korttia saadaksesi lisätietoa tai päästäksesi alkuun."
+  },
+  {
+   "id": "DocsConnect:ChipPlugins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugins are called 'lisäosat', the term for paid add-ons.",
+   "was": "Lisäosat ja makrot",
+   "s": "Liitännäiset ja makrot"
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugins are called 'laajennukset' here and 'liitännäiset' in the rest of the interface.",
+   "was": "Laajennukset-välilehti",
+   "s": "Liitännäiset-välilehti"
+  },
+  {
+   "id": "WebPlugins:PluginDeletedSuccessfully",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The delete dialog says 'liitännäinen' but this toast says 'lisäosa' (add-on).",
+   "was": "Lisäosa poistettu onnistuneesti",
+   "s": "Liitännäinen poistettu onnistuneesti"
+  },
+  {
+   "id": "WebPlugins:PluginLoadedSuccessfully",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugin is called 'lisäosa' (add-on) instead of 'liitännäinen'.",
+   "was": "Lisäosa ladattu onnistuneesti",
+   "s": "Liitännäinen ladattu onnistuneesti"
+  },
+  {
+   "id": "WebPlugins:PluginIsNotCompatible",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugin is called 'lisäosa' (add-on) instead of 'liitännäinen'.",
+   "was": "Lisäosan SDK-versio ei täsmää {{organizationName}} {{productName}}-version kanssa. Päivitä yhteensopivaan versioon.",
+   "s": "Liitännäisen SDK-versio ei täsmää {{organizationName}} {{productName}}-version kanssa. Päivitä yhteensopivaan versioon."
+  },
+  {
+   "id": "WebPlugins:PluginNotRegistered",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugin is called 'lisäosa' (add-on) instead of 'liitännäinen'.",
+   "was": "Skripti suoritettiin, mutta se ei rekisteröinyt lisäosaa nimeltä \"{{pluginName}}\"",
+   "s": "Skripti suoritettiin, mutta se ei rekisteröinyt liitännäistä nimeltä \"{{pluginName}}\""
+  },
+  {
+   "id": "WebPlugins:PluginNoDefaultExport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is called 'laajennus' instead of 'liitännäinen'.",
+   "was": "Laajennusmoduulilla ei ole oletusvientiä",
+   "s": "Liitännäismoduulilla ei ole oletusvientiä"
+  },
+  {
+   "id": "WebPlugins:PluginSDKInstruction",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugins are called 'lisäosat' (add-ons) instead of 'liitännäiset'.",
+   "was": "<1>Lue ohjeet</1> luodaksesi omia lisäosia.",
+   "s": "<1>Lue ohjeet</1> luodaksesi omia liitännäisiä."
+  },
+  {
+   "id": "WebPlugins:PluginSamples",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The descriptions call these 'esimerkkiliitännäiset'; 'laajennusmallit' reads as extension templates.",
+   "was": "Laajennusmallit",
+   "s": "Esimerkkiliitännäiset"
+  },
+  {
+   "id": "WebPlugins:PluginSDK",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'SDK-laajennus' means an extension of an SDK, and the page texts refer to this section as 'Plugin SDK'.",
+   "was": "SDK-laajennus",
+   "s": "Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'SDK-laajennus' means an SDK extension; the tool is called 'Plugin SDK' in all descriptions.",
+   "was": "Laajenna toimintoja SDK-laajennuksen avulla",
+   "s": "Laajenna toimintoja Plugin SDK:n avulla"
+  },
+  {
+   "id": "Common:AIProjectKnowledgeRooms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Tietokanta' is a database, which the product also has; knowledge base is 'tietämyskanta'.",
+   "was": "Tietokannat",
+   "s": "Tietämyskannat"
+  },
+  {
+   "id": "Common:AiChatAIOffDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Aktivoi AI, niin voit luoda agentteja, joilla on omat taitokokoelmansa ja tietokantansa, ja jakaa ne tiimisi kanssa.",
+   "s": "Aktivoi AI, niin voit luoda agentteja, joilla on omat taitokokoelmansa ja tietämyskantansa, ja jakaa ne tiimisi kanssa."
+  },
+  {
+   "id": "Common:AiChatAIOffStandaloneAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Yhdistä AI-palveluntarjoaja, niin voit luoda agentteja, joilla on omat taitokokoelmansa ja tietokantansa, ja jakaa ne tiimisi kanssa.",
+   "s": "Yhdistä AI-palveluntarjoaja, niin voit luoda agentteja, joilla on omat taitokokoelmansa ja tietämyskantansa, ja jakaa ne tiimisi kanssa."
+  },
+  {
+   "id": "Common:AiChatAIOffUserDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Agentit, taitokokoelmat ja tietokannat ovat käytettävissä, kun pääjärjestelmänvalvoja on määrittänyt AI:n.",
+   "s": "Agentit, taitokokoelmat ja tietämyskannat ovat käytettävissä, kun pääjärjestelmänvalvoja on määrittänyt AI:n."
+  },
+  {
+   "id": "Common:AIChatBenefitKnowledgeBases",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Saa vastauksia omista tiedostoistasi tietokantojen avulla",
+   "s": "Saa vastauksia omista tiedostoistasi tietämyskantojen avulla"
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopohja' instead of 'tietämyskanta', and agents are referred to with the human pronoun 'heidän'.",
+   "was": "Aktivoi AI chattataksesi agenttiesi kanssa, käyttääksesi heidän tietopohjaansa ja antaaksesi heidän suorittaa tehtäviä sovelluksissasi. AI:n käyttö veloitetaan lompakkosi saldosta.",
+   "s": "Aktivoi AI chattataksesi agenttiesi kanssa, käyttääksesi niiden tietämyskantaa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi. AI:n käyttö veloitetaan lompakkosi saldosta."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopohja' instead of 'tietämyskanta', and agents are referred to with the human pronoun 'heidän'.",
+   "was": "Ota yhteyttä pääjärjestelmänvalvojaan aktivoidaksesi AI:n ja chattataksesi agenttiesi kanssa, käyttääksesi heidän tietopohjaansa ja antaaksesi heidän suorittaa tehtäviä sovelluksissasi.",
+   "s": "Ota yhteyttä pääjärjestelmänvalvojaan aktivoidaksesi AI:n ja chattataksesi agenttiesi kanssa, käyttääksesi niiden tietämyskantaa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi."
+  },
+  {
+   "id": "Common:AIFeaturesActivateDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "<1>AI-agentit ja -työkalut eivät ole aktiiviset.</1> Aktivoi ne luodaksesi agentteja, joilla on oma tietokanta, jakaaksesi ne tiimisi kanssa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi.",
+   "s": "<1>AI-agentit ja -työkalut eivät ole aktiiviset.</1> Aktivoi ne luodaksesi agentteja, joilla on oma tietämyskanta, jakaaksesi ne tiimisi kanssa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi."
+  },
+  {
+   "id": "Common:EmptyAIAgentsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopohja' instead of 'tietämyskanta'.",
+   "was": "Aseta tiimillesi personoitu avustaja lisäämällä tietopohja, valitsemalla ihanteellinen malli ja yhdistämällä {{mcpServer}}. Kutsu kollegasi yhteistyöhön ja hyödynnä täysin agentin chat-ominaisuuksia.",
+   "s": "Aseta tiimillesi personoitu avustaja lisäämällä tietämyskanta, valitsemalla ihanteellinen malli ja yhdistämällä {{mcpServer}}. Kutsu kollegasi yhteistyöhön ja hyödynnä täysin agentin chat-ominaisuuksia."
+  },
+  {
+   "id": "Common:EmptyAIAgentsNotActiveYetDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopohja' instead of 'tietämyskanta'.",
+   "was": "Ota AI-agentit ja -työkalut käyttöön luodaksesi agentit omalla tietopohjallaan, jakaaksesi ne tiimisi kanssa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi.",
+   "s": "Ota AI-agentit ja -työkalut käyttöön luodaksesi agentteja, joilla on oma tietämyskanta, jakaaksesi ne tiimisi kanssa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi."
+  },
+  {
+   "id": "Common:EmptyAIDisabledContactAdminDesc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopohja' instead of 'tietämyskanta', and agents are referred to with the human pronoun 'heidän'.",
+   "was": "Ota yhteyttä pääjärjestelmänvalvojaan ottaaksesi AI-agentit ja -työkalut käyttöön ja luodaksesi agentit omalla tietopohjallaan, jakaaksesi ne tiimisi kanssa ja antaaksesi heidän suorittaa tehtäviä sovelluksissasi.",
+   "s": "Ota yhteyttä pääjärjestelmänvalvojaan ottaaksesi AI-agentit ja -työkalut käyttöön ja luodaksesi agentteja, joilla on oma tietämyskanta, jakaaksesi ne tiimisi kanssa ja antaaksesi niiden suorittaa tehtäviä sovelluksissasi."
+  },
+  {
+   "id": "Common:EmptyFilterKnowledgeBasesDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Mikään tietokanta ei vastaa tätä suodatinta. Kokeile toista tai poista suodatin nähdäksesi kaikki tietokannat.",
+   "s": "Mikään tietämyskanta ei vastaa tätä suodatinta. Kokeile toista tai poista suodatin nähdäksesi kaikki tietämyskannat."
+  },
+  {
+   "id": "Common:GetAccessToAIModels",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Tietokantatyökaluja' means database tools; knowledge base is 'tietämyskanta'.",
+   "was": "Saat käyttöösi laajan valikoiman AI-malleja, verkkohaun ja tietokantatyökaluja OpenRouter- ja Exa-integraatioiden kautta.",
+   "s": "Saat käyttöösi laajan valikoiman AI-malleja, verkkohaun ja tietämyskantatyökaluja OpenRouter- ja Exa-integraatioiden kautta."
+  },
+  {
+   "id": "Common:KnowledgeBaseDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Anna AI-agenteille pääsy tietokantaan. Asiakirjasi indeksoidaan text-embedding-3-small-mallilla, jotta agentit voivat hakea ja vastata kysymyksiin tietojesi perusteella. Tämä ominaisuus on suunniteltu olennaisen tiedon löytämiseen, eikä se luo yhteenvetoja tai suorita laajempaa analyysiä.",
+   "s": "Anna AI-agenteille pääsy tietämyskantaan. Asiakirjasi indeksoidaan text-embedding-3-small-mallilla, jotta agentit voivat hakea ja vastata kysymyksiin tietojesi perusteella. Tämä ominaisuus on suunniteltu olennaisen tiedon löytämiseen, eikä se luo yhteenvetoja tai suorita laajempaa analyysiä."
+  },
+  {
+   "id": "Common:KnowledgeDisabledSuccess",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Tietokanta poistettu käytöstä onnistuneesti",
+   "s": "Tietämyskanta poistettu käytöstä onnistuneesti"
+  },
+  {
+   "id": "Common:KnowledgeEnabledSuccess",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Tietokanta otettu käyttöön onnistuneesti",
+   "s": "Tietämyskanta otettu käyttöön onnistuneesti"
+  },
+  {
+   "id": "Common:KnowledgeKeyDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopohja' instead of 'tietämyskanta'.",
+   "was": "Syötä API-avain, jonka olet saanut tietopohjapalveluntarjoajaltasi.",
+   "s": "Syötä API-avain, jonka olet saanut tietämyskannan palveluntarjoajalta"
+  },
+  {
+   "id": "Common:KnowledgeRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Huone, jolla on oma tietokanta. Tänne lisätyt tiedostot indeksoidaan ja niitä käytetään hakukontekstina tämän huoneen chateissa.",
+   "s": "Huone, jolla on oma tietämyskanta. Tänne lisätyt tiedostot indeksoidaan ja niitä käytetään hakukontekstina tämän huoneen chateissa."
+  },
+  {
+   "id": "Common:KnowledgeRoomVectorizationOffAdmin",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Vektorointi ei toimi: tähän huoneeseen ei voi lisätä tiedostoja eikä sitä voi käyttää tietokantana, ennen kuin AI-asetuksissa on määritetty upotusten tarjoaja.",
+   "s": "Vektorointi ei toimi: tähän huoneeseen ei voi lisätä tiedostoja eikä sitä voi käyttää tietämyskantana, ennen kuin AI-asetuksissa on määritetty upotusten tarjoaja."
+  },
+  {
+   "id": "Common:KnowledgeRoomVectorizationOffUser",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Vektorointi ei toimi: tähän huoneeseen ei voi lisätä tiedostoja eikä sitä voi käyttää tietokantana. Ota yhteyttä pääjärjestelmänvalvojaan upotusten tarjoajan määrittämiseksi.",
+   "s": "Vektorointi ei toimi: tähän huoneeseen ei voi lisätä tiedostoja eikä sitä voi käyttää tietämyskantana. Ota yhteyttä pääjärjestelmänvalvojaan upotusten tarjoajan määrittämiseksi."
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopohja' instead of 'tietämyskanta', and 'hakua tietojasi läpi' is a word-for-word calque.",
+   "was": "Ota käyttöön tietopohja AI-agenteille. Järjestelmä indeksoi asiakirjasi käyttäen {{modelName}}-mallia tukemaan kysymysperäistä hakua tietojasi läpi. Tämä ominaisuus keskittyy relevantin tiedon löytämiseen, mutta se ei luo yhteenvetoja eikä suorita globaalia analyysiä.",
+   "s": "Ota käyttöön tietämyskanta AI-agenteille. Järjestelmä indeksoi asiakirjasi käyttäen {{modelName}}-mallia, jotta tiedoistasi voi hakea kysymysten avulla. Tämä ominaisuus keskittyy relevantin tiedon löytämiseen, mutta se ei luo yhteenvetoja eikä suorita globaalia analyysiä."
+  },
+  {
+   "id": "Common:KnowledgeUnavailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Tietokanta ei ole käytettävissä",
+   "s": "Tietämyskanta ei ole käytettävissä"
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is 'tietopankki' instead of 'tietämyskanta', the provider name differs from 'upotusten tarjoaja', and the second sentence is ungrammatical.",
+   "was": "Tietopankki on tällä hetkellä poissa käytöstä. Semanttisen haun ja asiakirjojen käsittelyn aktivointiin AI-agenttiesi varten, määritä upotukset-palveluntarjoaja työtilan asetuksissa.",
+   "s": "Tietämyskanta on tällä hetkellä poissa käytöstä. Jos haluat aktivoida semanttisen haun ja asiakirjojen käsittelyn AI-agenteillesi, määritä upotusten tarjoaja työtilan asetuksissa."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopankki' instead of 'tietämyskanta', and the provider name differs from 'upotusten tarjoaja' used elsewhere.",
+   "was": "Tietopankki on tällä hetkellä poissa käytöstä. Jos haluat aktivoida semanttisen haun ja asiakirjojen käsittelyn AI-agenttien varten, ota yhteyttä pääjärjestelmänvalvojaan upotukset-palveluntarjoajan määrittämiseksi.",
+   "s": "Tietämyskanta on tällä hetkellä poissa käytöstä. Jos haluat aktivoida semanttisen haun ja asiakirjojen käsittelyn AI-agentteja varten, ota yhteyttä pääjärjestelmänvalvojaan upotusten tarjoajan määrittämiseksi."
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopohja' instead of 'tietämyskanta'.",
+   "was": "Analysoimme ja käsittelemme tätä tiedostoa, jotta se voidaan ottaa käyttöön tekoälyn käytettäväksi tietopohjana. Kun valmistelu on valmis, tiedosto on käytettävissä hakuun, tiivistelmiin ja muihin tekoälypohjaisiin ominaisuuksiin.",
+   "s": "Analysoimme ja käsittelemme tätä tiedostoa, jotta tekoäly voi käyttää sitä osana tietämyskantaa. Kun valmistelu on valmis, tiedosto on käytettävissä hakuun, tiivistelmiin ja muihin tekoälypohjaisiin ominaisuuksiin."
+  },
+  {
+   "id": "Common:ResetKnowledgeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopohja' instead of 'tietämyskanta', and documents are 'dokumentti' instead of the usual 'asiakirja'.",
+   "was": "Tämä toiminto poistaa määritetyn API-avaimen ja poistaa käytöstä dokumenttien indeksoinnin tietopohjassa. Uusien dokumenttien lisääminen tietopohjaan ja niiden kanssa työskentely ei ole mahdollista ennen kuin uusi avain on annettu.",
+   "s": "Tämä toiminto poistaa määritetyn API-avaimen ja poistaa käytöstä asiakirjojen indeksoinnin tietämyskannassa. Uusien asiakirjojen lisääminen tietämyskantaan ja niiden kanssa työskentely ei ole mahdollista ennen kuin uusi avain on annettu."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'tietopankki' instead of 'tietämyskanta', and Result storage is left half in English and named differently in the Viewer role.",
+   "was": "Sisällöntuottajat voivat käyttää chattia ja työskennellä Result-tallennustilassa olevien tiedostojen kanssa.\nHe voivat ladata tiedostoja tietopankkiin, mutta he eivät voi hallita käyttäjiä tai käyttää agentin asetuksia.",
+   "s": "Sisällöntuottajat voivat käyttää chattia ja työskennellä tulosten tallennustilassa olevien tiedostojen kanssa.\nHe voivat ladata tiedostoja tietämyskantaan, mutta he eivät voi hallita käyttäjiä tai käyttää agentin asetuksia."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The role is 'Katselija', knowledge base is 'tietämyskanta', and Result storage is named differently in the sibling role texts.",
+   "was": "Katsojat voivat tarkastella vain tiedostoja Tulossäilytyksessä, jotka muut ovat luoneet.\nHeillä ei ole pääsyä chattiin tai tietopankkiin.",
+   "s": "Katselijat voivat tarkastella vain tulosten tallennustilassa olevia tiedostoja, jotka muut ovat luoneet.\nHeillä ei ole pääsyä chattiin tai tietämyskantaan."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Agenttien esimiehet' means bosses of agents; the role is 'agentin hallinnoija', and Result storage is left half in English.",
+   "was": "Agenttien esimiehet voivat hallita määritettyä AI-agenttia, kutsua uusia käyttäjiä ja määrittää rooleja alemmalla tasolla.\nHe voivat käyttää chatia, ladata tietotiedostoja, työskennellä Result-tallennustilassa ja hallita chat-asetuksia.",
+   "s": "Agentin hallinnoijat voivat hallita määritettyä AI-agenttia, kutsua uusia käyttäjiä ja määrittää omaa tasoaan alempia rooleja.\nHe voivat käyttää chattia, ladata tietämyskannan tiedostoja, työskennellä tulosten tallennustilassa ja hallita chat-asetuksia."
+  },
+  {
+   "id": "EmptyView:AgentsCreateDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Valitse malli, yhdistä taitokokoelmia ja tietokantoja ja kutsu henkilöitä",
+   "s": "Valitse malli, yhdistä taitokokoelmia ja tietämyskantoja ja kutsu henkilöitä"
+  },
+  {
+   "id": "EmptyView:AgentsEmptyDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Agentti kokoaa yhteen mallin, taitokokoelmat ja tietokannat ja jakaa tämän kokoonpanon kutsumillesi henkilöille.",
+   "s": "Agentti kokoaa yhteen mallin, taitokokoelmat ja tietämyskannat ja jakaa tämän kokoonpanon kutsumillesi henkilöille."
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseEmptyUserDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Tämän tietokannan järjestelmänvalvojien lisäämät tiedostot näkyvät täällä.",
+   "s": "Tämän tietämyskannan järjestelmänvalvojien lisäämät tiedostot näkyvät täällä."
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseInviteDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Lisää henkilöitä, jotka voivat käyttää tätä tietokantaa",
+   "s": "Lisää henkilöitä, jotka voivat käyttää tätä tietämyskantaa"
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesEmptyDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Tietokanta sisältää tiedostot, joista avustaja etsii vastauksia. Yhdistä se chattiin tai agenttiin.",
+   "s": "Tietämyskanta sisältää tiedostot, joista avustaja etsii vastauksia. Yhdistä se chattiin tai agenttiin."
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesEmptyTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Tietokantoja ei vielä ole",
+   "s": "Tietämyskantoja ei vielä ole"
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesEmptyUserDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Huoneiden järjestelmänvalvojat luovat tietokannat. Kun joku kutsuu sinut tietokantaan, se näkyy täällä.",
+   "s": "Huoneiden järjestelmänvalvojat luovat tietämyskannat. Kun joku kutsuu sinut tietämyskantaan, se näkyy täällä."
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesEmptyUserTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge bases are called databases (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Kanssasi ei ole vielä jaettu tietokantoja",
+   "s": "Kanssasi ei ole vielä jaettu tietämyskantoja"
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesNeedVectorizationAdmin",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Tietokannan voi luoda, kun vektorointi toimii: määritä upotusten tarjoaja AI-asetuksissa.",
+   "s": "Tietämyskannan voi luoda, kun vektorointi toimii: määritä upotusten tarjoaja AI-asetuksissa."
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesNeedVectorizationUser",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Knowledge base is called a database (tietokanta) instead of 'tietämyskanta'.",
+   "was": "Tietokannan voi luoda, kun vektorointi toimii. Ota yhteyttä pääjärjestelmänvalvojaan upotusten tarjoajan määrittämiseksi.",
+   "s": "Tietämyskannan voi luoda, kun vektorointi toimii. Ota yhteyttä pääjärjestelmänvalvojaan upotusten tarjoajan määrittämiseksi."
+  },
+  {
+   "id": "Common:SelectorVDREmptyScreenDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Virtual Data Room is called 'tietohuone', which is the term for a Knowledge room; the room type is 'virtuaalinen datahuone'.",
+   "was": "Jakaaksesi lomakkeen ja määrätäksesi rooleja huoneen osallistujille lomakkeen täyttöä varten, luo virtuaalinen tietohuone.",
+   "s": "Jakaaksesi lomakkeen ja määrätäksesi rooleja huoneen osallistujille lomakkeen täyttöä varten, luo virtuaalinen datahuone."
+  },
+  {
+   "id": "Common:AIAgentName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is 'AI-agentti' in the rest of the interface.",
+   "was": "Tekoälyagentti: {{AgentName}}",
+   "s": "AI-agentti: {{AgentName}}"
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is 'AI-agentti' in the rest of the interface.",
+   "was": "Valitse malli, muokkaa ja täytä se, ja kerää ja analysoi vastaukset tekoälyagenttien avulla",
+   "s": "Valitse malli, muokkaa ja täytä se, ja kerää ja analysoi vastaukset AI-agenttien avulla"
+  },
+  {
+   "id": "Common:LibraryStep3Desc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is 'AI-agentti' in the rest of the interface.",
+   "was": "Hanki tuloksia täytetyistä lomakkeista ja käytä tekoälyagentteja tietojen käsittelyyn",
+   "s": "Hanki tuloksia täytetyistä lomakkeista ja käytä AI-agentteja tietojen käsittelyyn"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The tour names the button 'AI Chat', but the button is labelled 'AI-keskustelu'.",
+   "was": "Jokainen valmis tiedosto on nimetty numerolla, lähetäjän nimellä ja lähetyspäivämäärällä. Käytä AI Chat -painiketta kysyäksesi kysymyksiä tai saadaksesi yhteenvetoja lähetyksistä.",
+   "s": "Jokainen valmis tiedosto on nimetty numerolla, lähettäjän nimellä ja lähetyspäivämäärällä. Käytä AI-keskustelu-painiketta kysyäksesi kysymyksiä tai saadaksesi yhteenvetoja lähetyksistä."
+  },
+  {
+   "id": "Common:LeaveTheAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other leave actions use 'Poistu'; 'Jätä agentti' reads as 'leave the agent behind'.",
+   "was": "Jätä agentti",
+   "s": "Poistu agentista"
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Server' is left in English.",
+   "was": "MCP server",
+   "s": "MCP-palvelin"
+  },
+  {
+   "id": "Common:MCPServers",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "A Finnish compound with an acronym needs a hyphen.",
+   "was": "MCP palvelimet",
+   "s": "MCP-palvelimet"
+  },
+  {
+   "id": "Common:MCPSettingTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "A Finnish compound with an acronym needs a hyphen.",
+   "was": "MCP palvelimet",
+   "s": "MCP-palvelimet"
+  },
+  {
+   "id": "Common:AgentManager",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The role name reads 'management of the agent'; it must name a person, like 'Huoneen hallinnoija'.",
+   "was": "Agentin hallinta",
+   "s": "Agentin hallinnoija"
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The heading lists people but reads 'management of forms'.",
+   "was": "Lomakkeiden hallinta",
+   "s": "Lomakkeiden hallinnoijat"
+  },
+  {
+   "id": "Common:RoleRoomManagerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room managers are called 'johtajat' (leaders) while the role is named 'Huoneen hallinnoija'.",
+   "was": "Huoneen johtajat voivat hallita määrättyjä huoneita, kutsua uusia käyttäjiä ja asettaa rooleja oman tasonsa alapuolella.",
+   "s": "Huoneen hallinnoijat voivat hallita määrättyjä huoneita, kutsua uusia käyttäjiä ja määrittää omaa tasoaan alempia rooleja."
+  },
+  {
+   "id": "Common:AIProjectReadOnly",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Hallitsijat' means rulers; the role is 'agentin hallinnoija'.",
+   "was": "Tämä agentti on sinulle vain luku -tilassa: voit keskustella sen kanssa, mutta vain agentin hallitsijat voivat muuttaa sen asetuksia.",
+   "s": "Tämä agentti on sinulle vain luku -tilassa: voit keskustella sen kanssa, mutta vain agentin hallinnoijat voivat muuttaa sen asetuksia."
+  },
+  {
+   "id": "CreateEditRoomDialog:ViewerInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Viewer is 'katselija' in the rest of the interface.",
+   "was": "Katsojan tiedot",
+   "s": "Katselijan tiedot"
+  },
+  {
+   "id": "Common:PerUserYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The monthly price says 'per ylläpitäjä', the yearly one 'per pääkäyttäjä'.",
+   "was": "<1>{{price}}</1> per pääkäyttäjä/vuosi",
+   "s": "<1>{{price}}</1> per ylläpitäjä/vuosi"
+  },
+  {
+   "id": "Common:UserEmptyDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Admins are called 'pääkäyttäjät' instead of 'järjestelmänvalvojat'.",
+   "was": "Pääkäyttäjien lataamat tiedostot ja kansiot ilmestyvät tänne.",
+   "s": "Järjestelmänvalvojien lataamat tiedostot ja kansiot ilmestyvät tänne."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room admin is 'huoneen järjestelmänvalvoja', not 'huoneen pääkäyttäjä'.",
+   "was": "Vieras <strong>{{userName}}</strong> siirretään {{membersSection}}-osioon ja hänelle määrätään <strong>'{{ secondType }}'</strong> tyyppi. Huoneen pääkäyttäjät voivat luoda ja hallita heille määrättyjä huoneita, kutsua uusia käyttäjiä ja määrätä huoneen pääkäyttäjän ja sen alla olevia rooleja. Huoneen pääkäyttäjillä on pääsy {{documentsSection}}-osioon.",
+   "s": "Vieras <strong>{{userName}}</strong> siirretään {{membersSection}}-osioon ja hänelle määrätään tyyppi <strong>'{{ secondType }}'</strong>. Huoneen järjestelmänvalvojat voivat luoda ja hallita heille määrättyjä huoneita, kutsua uusia käyttäjiä ja määrätä huoneen järjestelmänvalvojan ja sitä alempia rooleja. Huoneen järjestelmänvalvojilla on pääsy {{documentsSection}}-osioon."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room admin is 'huoneen järjestelmänvalvoja', not 'huoneen pääkäyttäjä'.",
+   "was": "Valitut vieraat siirretään {{membersSection}}-osioon ja heille määrätään <strong>'{{ secondType }}'</strong> tyyppi. Huoneen pääkäyttäjät voivat luoda ja hallita heille määrättyjä huoneita, kutsua uusia käyttäjiä ja määrätä huoneen pääkäyttäjän ja sen alla olevia rooleja. Huoneen pääkäyttäjillä on pääsy {{documentsSection}}-osioon.",
+   "s": "Valitut vieraat siirretään {{membersSection}}-osioon ja heille määrätään tyyppi <strong>'{{ secondType }}'</strong>. Huoneen järjestelmänvalvojat voivat luoda ja hallita heille määrättyjä huoneita, kutsua uusia käyttäjiä ja määrätä huoneen järjestelmänvalvojan ja sitä alempia rooleja. Huoneen järjestelmänvalvojilla on pääsy {{documentsSection}}-osioon."
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Administrators are called 'pääkäyttäjät' instead of 'järjestelmänvalvojat'.",
+   "was": "Pääkäyttäjien lataamat lomakkeet ilmestyvät tänne.",
+   "s": "Järjestelmänvalvojien lataamat lomakkeet ilmestyvät tänne."
+  },
+  {
+   "id": "Files:AddAdminByNameOrEmail",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object is in the genitive attached to 'name' so it reads 'Add by the admin's name', and admin is not 'pääkäyttäjä'.",
+   "was": "Lisää pääkäyttäjän nimen tai sähköpostin perusteella",
+   "s": "Lisää järjestelmänvalvoja nimen tai sähköpostin perusteella"
+  },
+  {
+   "id": "Files:LeaveRoomFormFillingWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Room admin is 'huoneen järjestelmänvalvoja', not 'huoneen ylläpitäjä'.",
+   "was": "Olet tällä hetkellä määritetty täyttämään lomakkeita tässä tilassa. Poistuminen keskeyttää lomakkeet sinun vaiheessasi. Voit liittyä uudelleen vain huoneen ylläpitäjän uuden kutsun kautta.",
+   "s": "Olet tällä hetkellä määritetty täyttämään lomakkeita tässä tilassa. Poistuminen keskeyttää lomakkeet sinun vaiheessasi. Voit liittyä uudelleen vain huoneen järjestelmänvalvojan uuden kutsun kautta."
+  },
+  {
+   "id": "Settings:SetDefaultRoomQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Room admin is 'huoneen järjestelmänvalvoja', not 'huoneen pääkäyttäjä'.",
+   "was": "Aseta oletustallennuskiintiö tämän työtilan huoneille. Huoneen pääkäyttäjä voi myöhemmin muokata sitä jokaisen huoneen osalta erikseen.",
+   "s": "Aseta oletustallennuskiintiö tämän työtilan huoneille. Huoneen järjestelmänvalvojat voivat myöhemmin muokata sitä yksittäisten huoneiden osalta."
+  },
+  {
+   "id": "Settings:ApiKeysDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Admin is called 'pääkäyttäjä' instead of 'järjestelmänvalvoja'.",
+   "was": "Omistajana/pääkäyttäjänä voit katsella ja hallita kaikkia API-avaimia tässä työtilassa.",
+   "s": "Omistajana tai järjestelmänvalvojana voit katsella ja hallita kaikkia tämän työtilan API-avaimia."
+  },
+  {
+   "id": "PortalUnavailable:AccessingProblemContact",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Administrator is called 'pääkäyttäjä' instead of 'järjestelmänvalvoja'.",
+   "was": "Jos sinulla on ongelmia tämän työtilan käyttöön liittyen, ota yhteyttä pääkäyttäjään.",
+   "s": "Jos sinulla on ongelmia tämän työtilan käytössä, ota yhteyttä järjestelmänvalvojaan."
+  },
+  {
+   "id": "OAuth:ClientHelpButton",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Admin is called 'pääkäyttäjä' instead of 'järjestelmänvalvoja', and redirect URI is reduced to 'redirections'.",
+   "was": "Kirjautumistiedot OAuth 2.0 käyttämiseen todennustyyppinäsi.<br/> <strong>Huomio:</strong> Kaikki yrityksen pääkäyttäjät, jotka tietävät sovelluksen client id:n voivat hakea tietoja sovelluksesta, mukaan lukien nimi, todennustyyppi, sovellusten laajuudet ja uudelleenohjaukset.",
+   "s": "Kirjautumistiedot OAuth 2.0:n käyttämiseen todennustyyppinäsi.<br/> <strong>Huomio:</strong> Kaikki yrityksen järjestelmänvalvojat, jotka tietävät sovelluksen client ID:n, voivat hakea tietoja sovelluksesta, mukaan lukien sovelluksen nimi, todennustyyppi, sovelluksen käyttöalueet ja uudelleenohjauksen URI."
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Paid admins are 'ylläpitäjät' in the sibling banners, not 'pääkäyttäjät', and the space after the link is missing.",
+   "was": "Kun raja on saavutettu, kaikille käyttäjille lisätään ainoastaan Käyttäjäoikeudet. Voidaksesi lisätä pääkäyttäjiä, <1>klikkaa tästä</1>päivittääksesi tilauksesi.",
+   "s": "Kun raja on saavutettu, kaikki käyttäjät lisätään vain Käyttäjä-oikeuksin. Jos haluat lisätä uusia ylläpitäjiä, <1>klikkaa tästä</1> päivittääksesi tilauksesi."
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Paid admins are 'ylläpitäjät' in the sibling banners, not 'pääkäyttäjät', and the space after the link is missing.",
+   "was": "Kaikille käyttäjille lisätään ainoastaan Käyttäjäoikeudet. Voidaksesi lisätä pääkäyttäjiä, <1>klikkaa tästä</1>päivittääksesi tilauksesi.",
+   "s": "Kaikki käyttäjät lisätään vain Käyttäjä-oikeuksin. Jos haluat lisätä uusia ylläpitäjiä, <1>klikkaa tästä</1> päivittääksesi tilauksesi."
+  },
+  {
+   "id": "MainBar:UserTariffLimitHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Paid admins are 'ylläpitäjät' in the sibling banner UserQuotaHeader, not 'pääkäyttäjät'.",
+   "was": "Pääkäyttäjien määrän raja on saavutettu: {{currentValue}} / {{maxValue}}",
+   "s": "Ylläpitäjien määrän raja on saavutettu: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Payments:NewUsersWillExceedMembersLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Paid admins are 'ylläpitäjät' in billing texts, and 'maksettujen käyttäjien' means users who have been paid.",
+   "was": "Uusien maksettujen käyttäjien lisääminen ei ole mahdollista, koska tilaukseesi kuuluvien pääkäyttäjien määrän raja on saavutettu.",
+   "s": "Uusien maksullisten käyttäjien lisääminen ei ole mahdollista, koska tilaukseesi kuuluvien ylläpitäjien määrän raja on saavutettu."
+  },
+  {
+   "id": "Payments:NumberOfUsersAccordingToTariff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Paid admins are 'ylläpitäjät' in billing texts, not 'pääkäyttäjät'.",
+   "was": "Pääkäyttäjien määrä tilauksesi mukaan: {{currentValue}}/{{maxValue}}",
+   "s": "Ylläpitäjien määrä tilauksesi mukaan: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Notifications:AdminSetupRequired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'installation of the admin is required'; it means that an administrator has to do the setup.",
+   "was": "Adminin asennus vaaditaan",
+   "s": "Järjestelmänvalvojan on tehtävä määritys"
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest list is called 'Vieraat' in the interface, not 'Vierailijat'.",
+   "was": "Lisää olemassa olevat työtilan yhteystiedot. Tai kutsu uusia käyttäjiä henkilökohtaisesti sähköpostitse. Uudet käyttäjät lisätään Vierailijat-luetteloosi.",
+   "s": "Lisää olemassa olevat työtilan yhteystiedot. Tai kutsu uusia käyttäjiä henkilökohtaisesti sähköpostitse. Uudet käyttäjät lisätään Vieraat-luetteloosi."
+  },
+  {
+   "id": "InviteDialog:InviteMembersSearchPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Members are 'jäsenet'; the string says users.",
+   "was": "Kutsu käyttäjiä sähköpostilla",
+   "s": "Kutsu jäseniä sähköpostilla"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Users are called members (jäsenille), although the link is meant for people who are not members.",
+   "was": "Salli ulkoisen linkin käyttö muille jäsenille.",
+   "s": "Salli ulkoisen linkin käyttö muille käyttäjille."
+  },
+  {
+   "id": "Common:AddedRoomTags",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tag is 'tunniste' in the interface, not 'tägi'.",
+   "was": "Tägit lisätty.",
+   "s": "Tunnisteet lisätty."
+  },
+  {
+   "id": "Common:DeletedRoomTags",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tag is 'tunniste' in the interface, not 'tägi'.",
+   "was": "Tägit poistettu.",
+   "s": "Tunnisteet poistettu."
+  },
+  {
+   "id": "Common:NoTags",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tag is 'tunniste' in the interface, not 'tagi'.",
+   "was": "Ei tageja",
+   "s": "Ei tunnisteita"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Merkki' is a character or badge; the same action elsewhere is 'Luo tunniste'.",
+   "was": "Luo merkki",
+   "s": "Luo tunniste"
+  },
+  {
+   "id": "Common:EditTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Muokkaa' takes the partitive.",
+   "was": "Muokkaa tunniste",
+   "s": "Muokkaa tunnistetta"
+  },
+  {
+   "id": "Common:FormTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is 'malli' in the interface, not 'pohja'.",
+   "was": "Lomakepohjat",
+   "s": "Lomakemallit"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks to select a language instead of a country, and template is 'malli' elsewhere.",
+   "was": "Valitse kieli, jotta voit selata saatavilla olevia lomakepohjia",
+   "s": "Valitse maa, jotta voit selata saatavilla olevia lomakemalleja"
+  },
+  {
+   "id": "FormGallery:OnlyPdfFormTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is 'malli' in the interface, not 'pohja'.",
+   "was": "Täällä voi käyttää vain PDF-lomakepohjia",
+   "s": "Täällä voi käyttää vain PDF-lomakemalleja"
+  },
+  {
+   "id": "Common:TourLibrary",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One text uses both 'lomakepohja' and 'malli' for template.",
+   "was": "Selaa valmiita lomakepohjia. Valitse malli luodaksesi nopeasti uuden lomakkeen ilman, että sinun tarvitsee aloittaa alusta.",
+   "s": "Selaa valmiita lomakemalleja. Valitse malli luodaksesi nopeasti uuden lomakkeen ilman, että sinun tarvitsee aloittaa alusta."
+  },
+  {
+   "id": "Common:FromTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is 'malli' in the interface, not 'mallipohja'.",
+   "was": "Mallipohjasta",
+   "s": "Mallista"
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplateWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same dialog calls the template 'malli', not 'mallipohja'.",
+   "was": "Ymmärrän seuraukset ja haluan poistaa mallipohjan.",
+   "s": "Ymmärrän seuraukset ja haluan poistaa mallin"
+  },
+  {
+   "id": "EmptyView:TemplateAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template is 'malli' in the interface, not 'mallipohja'.",
+   "was": "Hallitse, kuka voi käyttää tätä mallipohjaa.",
+   "s": "Hallitse, kuka voi käyttää tätä mallia"
+  },
+  {
+   "id": "Settings:DefaultTemplateApplied",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'template' is left in the text.",
+   "was": "Uusi oletustemplate on sovellettu.",
+   "s": "Uusi oletusmalli on otettu käyttöön."
+  },
+  {
+   "id": "Common:StorageQuota",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Muisti' is computer memory; disk storage is 'tallennustila' and its quota 'tallennuskiintiö'.",
+   "was": "Muistikiintiö",
+   "s": "Tallennuskiintiö"
+  },
+  {
+   "id": "Common:StorageAndQuota",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Storage is 'tallennustila', not 'muisti' (memory).",
+   "was": "Muisti / Kiintiö",
+   "s": "Tallennustila / Kiintiö"
+  },
+  {
+   "id": "Common:StorageQuotaDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Muistikiintiö poistettu käytöstä.",
+   "s": "Tallennuskiintiö poistettu käytöstä."
+  },
+  {
+   "id": "Common:StorageQuotaReset",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Muistikiintiö on onnistuneesti asetettu oletukseksi.",
+   "s": "Tallennuskiintiö on onnistuneesti palautettu oletukseksi."
+  },
+  {
+   "id": "Common:StorageQuotaSet",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Muistikiintiö on onnistuneesti asetettu.",
+   "s": "Tallennuskiintiö on onnistuneesti asetettu."
+  },
+  {
+   "id": "Common:DisableStorageQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Poista muistikiintiö käytöstä",
+   "s": "Poista tallennuskiintiö käytöstä"
+  },
+  {
+   "id": "Common:ManageStorageQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Hallitse muistikiintiötä",
+   "s": "Hallitse tallennuskiintiötä"
+  },
+  {
+   "id": "Common:AdditionalDiskStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage is 'tallennustila', not 'muisti' (memory).",
+   "was": "Lisälevymuisti",
+   "s": "Lisälevytila"
+  },
+  {
+   "id": "Common:AdditionalStorageInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Varastointi' is warehousing; storage is 'tallennustila'.",
+   "was": "Lisävarastointi",
+   "s": "Lisätallennustila"
+  },
+  {
+   "id": "Common:NewTotalStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Varastotila' is warehouse space; storage is 'tallennustila'.",
+   "was": "Uusi kokonaisvarastotila ({{storageUnit}})",
+   "s": "Uusi kokonaistallennustila ({{storageUnit}})"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage is called memory and the plan 'tariffi'.",
+   "was": "Uuden tariffin rajoitus on <1>{{storageValue}}</1> muistista ja käytetyn muistin määrä on <1>{{currentStorageValue}}</1>.",
+   "s": "Uuden tilauksen tallennustilan raja on <1>{{storageValue}}</1>, ja käytät tällä hetkellä tallennustilaa <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:TemporaryStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Varastointi' is warehousing; storage is 'tallennustila'.",
+   "was": "Väliaikainen varastointi",
+   "s": "Väliaikainen tallennustila"
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Additional storage is 'lisätallennustila', not 'lisäsäilytystila', and top up the wallet is 'lataa lompakko'.",
+   "was": "Jotta voit aktivoida tilauksesi uudelleen, lisää saldoasi Palvelut-osiossa. Kun maksu on valmis, lisäsäilytystilasi on jälleen käytettävissä.",
+   "s": "Jotta voit aktivoida tilauksesi uudelleen, lataa lompakkosi Palvelut-osiossa. Kun maksu on valmis, lisätallennustilasi on jälleen käytettävissä."
+  },
+  {
+   "id": "Common:WantToCancelStoragePlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Additional storage is 'lisätallennustila', not 'lisäsäilytystila'.",
+   "was": "Oletko varma, että haluat peruuttaa lisäsäilytystilan tilauksesi?",
+   "s": "Oletko varma, että haluat peruuttaa lisätallennustilan tilauksesi?"
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The room is not mentioned, unlike in the agent, skill set and knowledge base versions.",
+   "was": "Tallennustilan raja ylitetty (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Huoneen tallennustilan raja ylitetty (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Kuotararaja' is a broken word; quota is 'kiintiö'.",
+   "was": "Huoneen kuotararaja on lähellä saavuttamista.",
+   "s": "Huoneen kiintiön raja on lähellä täyttymistä."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'kiintiö', not 'kvota'.",
+   "was": "Huoneen kvotarajoitus on saavutettu.",
+   "s": "Huoneen kiintiön raja on saavutettu."
+  },
+  {
+   "id": "Common:UserQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'kiintiö', not 'kvota'.",
+   "was": "Käyttäjän kvotarajoitus on lähestymässä.",
+   "s": "Käyttäjän kiintiön raja on lähellä täyttymistä."
+  },
+  {
+   "id": "Common:UserQuotaReached",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'kiintiö', not 'kvota'.",
+   "was": "Käyttäjän kvotarajoitus on saavutettu.",
+   "s": "Käyttäjän kiintiön raja on saavutettu."
+  },
+  {
+   "id": "Common:PortalQuotaLimitWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota limit is called 'käyttöraja' (usage limit) instead of using 'kiintiö'.",
+   "was": "Työtilan käyttöraja on lähestymässä.",
+   "s": "Työtilan kiintiön raja on lähellä täyttymistä."
+  },
+  {
+   "id": "Common:PortalQuotaReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota limit is called 'käyttöraja' (usage limit) instead of using 'kiintiö'.",
+   "was": "Työtilan käyttöraja on saavutettu.",
+   "s": "Työtilan kiintiön raja on saavutettu."
+  },
+  {
+   "id": "Common:DisableBackupConfirm",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'kiintiö', not 'kvootta'.",
+   "was": "Varmuuskopiointipalvelun poistaminen käytöstä estää pääjärjestelmänvalvojia luomasta varmuuskopioita. Jos automaattinen varmuuskopiointi on käytössä, se pysyy aktiivisena ilmaisen kvootan rajoissa, mutta kun kvootta on käytetty kokonaan, se poistetaan pysyvästi käytöstä. Haluatko varmasti jatkaa?",
+   "s": "Varmuuskopiointipalvelun poistaminen käytöstä estää pääjärjestelmänvalvojia luomasta varmuuskopioita. Jos automaattinen varmuuskopiointi on käytössä, se pysyy aktiivisena ilmaisen kiintiön rajoissa, mutta kun kiintiö on käytetty kokonaan, se poistetaan pysyvästi käytöstä. Haluatko varmasti jatkaa?"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Muistin kiintiö asetettu per huone. Voit muuttaa tätä arvoa tai poistaa muistin rajan pois käytöstä.",
+   "s": "Tallennuskiintiö asetettu huonekohtaisesti. Voit muuttaa tätä arvoa tai poistaa tallennusrajan käytöstä."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Varastokvota' is a warehouse quota; storage quota is 'tallennuskiintiö'.",
+   "was": "Varastokvota asetettu agenttikohtaisesti. Voit muuttaa tätä arvoa tai poistaa tallennusrajan käytöstä.",
+   "s": "Tallennuskiintiö asetettu agenttikohtaisesti. Voit muuttaa tätä arvoa tai poistaa tallennusrajan käytöstä."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionFormSpace",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Muistin kiintiö asetettu per tila. Voit muuttaa tätä arvoa tai poistaa muistin rajan pois käytöstä.",
+   "s": "Tallennuskiintiö asetettu tilakohtaisesti. Voit muuttaa tätä arvoa tai poistaa tallennusrajan käytöstä."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageComboBoxPlaceholder",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage is 'tallennustila', not 'muisti' (memory).",
+   "was": "Valitse muisti",
+   "s": "Valitse tallennustila"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage is 'tallennustila', not 'muisti' (memory).",
+   "was": "Tiedostot on säilötty kolmannen osapuolen {{thirdpartyTitle}} muistiin \"{{thirdpartyFolderName}}\" -kansioon.\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "Tiedostot on tallennettu kolmannen osapuolen {{thirdpartyTitle}}-tallennustilan kansioon \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage is 'tallennustila', not 'muisti' (memory).",
+   "was": "Luo muistiin uusi kansio",
+   "s": "Luo tallennustilaan uusi kansio"
+  },
+  {
+   "id": "InfoPanel:StorageType",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Muistityyppi' is a type of memory; storage is 'tallennustila'.",
+   "was": "Muistityyppi",
+   "s": "Tallennustilan tyyppi"
+  },
+  {
+   "id": "InfoPanel:HistoryThirdParty",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Third-party storages are called memories (muisteihin) instead of 'tallennustila'.",
+   "was": "Historian näyttö ei ole saatavilla julkisiin huoneisiin, jotka ovat yhteydessä kolmansien osapuolien muisteihin.",
+   "s": "Historian näyttö ei ole saatavilla julkisissa huoneissa, joihin on yhdistetty kolmannen osapuolen tallennustila"
+  },
+  {
+   "id": "Settings:StorageManagement",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section title says only 'space', which also means a form space, and has a stray colon; storage is 'tallennustila'.",
+   "was": "Tilan hallinta:",
+   "s": "Tallennustilan hallinta"
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called memory management here and differently in the menu; storage is 'tallennustila'.",
+   "was": "Voidaksesi käyttää tätä attribuuttia, ota käyttöön käyttäjäkiintiö <0>Muistin hallinta-asetuksissa</0>",
+   "s": "Voidaksesi käyttää tätä attribuuttia, ota käyttäjäkiintiö käyttöön <0>Tallennustilan hallinta -asetuksissa</0>"
+  },
+  {
+   "id": "MainBar:TenantCustomQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called memory management here and differently in the menu; storage is 'tallennustila'.",
+   "was": "Voit poistaa tarpeettomat tiedostot tai muuttaa kiintiötä <1>Muistinhallinta-asetuksissa.</1>",
+   "s": "Voit poistaa tarpeettomat tiedostot tai muuttaa kiintiötä <1>Tallennustilan hallinta -asetuksissa.</1>"
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'free up disk space in order to manage the quota' instead of offering two options, and the section is called memory management.",
+   "was": "Ole hyvä ja vapauta levytilaa ladataksesi ja luodaksesi uusia tiedostoja ja kansioita, tai hallitaksesi kiintiötä per käyttäjä <1>Muistinhallinta-asetuksissa. </1>",
+   "s": "Jos haluat ladata ja luoda uusia tiedostoja ja kansioita, vapauta levytilaa tai hallitse käyttäjäkohtaista kiintiötä <1>Tallennustilan hallinta -asetuksissa.</1>"
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Bytes are translated as bits (bitteinä), the attribute example is translated, and storage quota is a memory quota.",
+   "was": "Asettaaksesi käyttäjälle muistikiintiön, lisää attribuutti LDAP-hakemistossa (esimerkiksi, KäyttäjienKiintiöraja) ja syötä kokonaislukuarvo tälle attribuutille. Se näyttää kiintiöarvon bitteinä. Määrittele tähän vain attribuutin nimi. Tämä attribuutti annetaan vain ensimmäisten asetusten aikana ja voidaan muuttaa myöhemmin manuaalisesti {{contactsName}}-osiossa.",
+   "s": "Jos haluat asettaa käyttäjälle tallennuskiintiön, lisää attribuutti LDAP-hakemistoon (esimerkiksi UsersQuotaLimit) ja anna sille kokonaislukuarvo. Se ilmaisee kiintiön arvon tavuina. Määritä tähän vain attribuutin nimi. Attribuuttia käytetään vain ensimmäisen määrityksen yhteydessä, ja sitä voi muuttaa myöhemmin manuaalisesti {{contactsName}}-osiossa."
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeader",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Henkilökohtainen muistikiintiösi on ylitetty",
+   "s": "Henkilökohtainen tallennuskiintiösi on ylitetty"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeaderForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Muistikiintiö per käyttäjä ylitetty",
+   "s": "Käyttäjäkohtainen tallennuskiintiö ylitetty"
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'kiintiö', not 'kvootta'.",
+   "was": "Jos haluat ladata ja luoda uusia tiedostoja ja kansioita, vapauta levytilaa tai ota yhteyttä pääjärjestelmänvalvojaan tallennuskvootan kasvattamiseksi.",
+   "s": "Jos haluat ladata ja luoda uusia tiedostoja ja kansioita, vapauta levytilaa tai ota yhteyttä pääjärjestelmänvalvojaan tallennuskiintiön kasvattamiseksi."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrContactToUpgradeQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'kiintiö', not 'kvootta'.",
+   "was": "Poista tarpeettomat tiedostot tai ota yhteyttä pääjärjestelmänvalvojaan tallennuskvootan kasvattamiseksi.",
+   "s": "Poista tarpeettomat tiedostot tai ota yhteyttä pääjärjestelmänvalvojaan tallennuskiintiön kasvattamiseksi."
+  },
+  {
+   "id": "MainBar:StorageAndRoomHeader",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage space is 'tallennustila', not memory space.",
+   "was": "Muistin tilan raja ja huoneiden määrä on täyttymässä",
+   "s": "Tallennustilan ja huoneiden määrän raja on ylittymässä"
+  },
+  {
+   "id": "MainBar:StorageAndRoomLimitHeader",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage space is 'tallennustila', not memory space.",
+   "was": "Muistin tilan ja huoneiden määrän raja on saavutettu",
+   "s": "Tallennustilan ja huoneiden määrän raja on saavutettu"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Storage space is 'tallennustila', not memory, and the wrong case makes the sentence ungrammatical.",
+   "was": "Muisti ja ylläpitäjien määrän raja on ylittymässä.",
+   "s": "Tallennustilan ja ylläpitäjien määrän raja on ylittymässä"
+  },
+  {
+   "id": "MainBar:StorageAndUserTariffLimitHeader",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage space is 'tallennustila', not memory space, and paid admins are 'ylläpitäjät'.",
+   "was": "Muistin tilan ja pääkäyttäjien määrän raja on saavutettu",
+   "s": "Tallennustilan ja ylläpitäjien määrän raja on saavutettu"
+  },
+  {
+   "id": "MainBar:StorageLimitHeader",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage space is 'tallennustila', not memory space, and the space after the colon is missing.",
+   "was": "Muistin tilan raja on saavutettu:{{currentValue}} / {{maxValue}}",
+   "s": "Tallennustilan raja on saavutettu: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Settings:StoragePeriod",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Varastointiaika' is a warehousing time; the retention period of data is 'säilytysaika'.",
+   "was": "Varastointiaika",
+   "s": "Säilytysaika"
+  },
+  {
+   "id": "Settings:StorageQuotaWarningDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Muistin kiintiö on käytössä tässä työtilassa: {{quotaLimits}}. Rajoituksia voi tulla tietojen tuonnin aikana.",
+   "s": "Tallennuskiintiö on käytössä tässä työtilassa: {{quotaLimits}}. Tietojen tuonnin aikana voi esiintyä rajoituksia."
+  },
+  {
+   "id": "Settings:WantToContinueQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage quota is 'tallennuskiintiö', not a memory quota.",
+   "was": "Haluatko jatkaa vai muuttaa käyttäjien muistin kiintiötä?",
+   "s": "Haluatko jatkaa vai muuttaa käyttäjien tallennuskiintiötä?"
+  },
+  {
+   "id": "Management:PortalStats",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Käytetty tilan muisti' means used memory of the space; it is the used storage space.",
+   "was": "Huoneet: {{roomCount}} | Käyttäjät: {{userCount}} | Käytetty tilan muisti: {{storageSpace}}",
+   "s": "Huoneet: {{roomCount}} | Käyttäjät: {{userCount}} | Käytetty tallennustila: {{storageSpace}}"
+  },
+  {
+   "id": "Common:BackupCreatedSuccess",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Turvatallenteen kopio' is a copy of a backup and not the settled term 'varmuuskopio'.",
+   "was": "Turvatallenteen kopio on luotu onnistuneesti.",
+   "s": "Varmuuskopio on luotu onnistuneesti."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Backup file is 'varmuuskopiotiedosto' elsewhere, not 'varmistustiedosto'.",
+   "was": "Jos tilisi ei sisälly varmistustiedostoon, menetät pääsyn. Varmista, että palautat oikean varmistustiedoston, sillä tätä toimintoa ei voida peruuttaa.",
+   "s": "Jos tilisi ei sisälly varmuuskopiotiedostoon, menetät pääsyn. Varmista, että palautat oikean varmuuskopiotiedoston, sillä tätä toimintoa ei voi kumota."
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The same dialog calls backup codes 'varakoodit'; 'varmuuskopiokoodit' refers to data backups.",
+   "was": "Varmuuskopiokoodit:",
+   "s": "varakoodit:"
+  },
+  {
+   "id": "Common:TariffPlan",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Hinnoittelusuunnitelma' is a plan for how to set prices; the plan is a 'tilaus/tilauspaketti'.",
+   "was": "Hinnoittelusuunnitelma",
+   "s": "Tilauspaketti"
+  },
+  {
+   "id": "Common:GoToTariffPlan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'Go to the pricing application'.",
+   "was": "Siirry hinnoittelusovellukseen",
+   "s": "Siirry tilauspakettiin"
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus' (compare 'Päivitä tilaus'), not 'suunnitelma' (a scheme).",
+   "was": "Suunnitelman päivitys",
+   "s": "Tilauksen päivitys"
+  },
+  {
+   "id": "Common:EditPlan",
+   "type": "terminology",
+   "sev": "major",
+   "d": "A pricing plan is 'tilaus', not 'ohjelma' (program).",
+   "was": "Muokkaa ohjelmaa",
+   "s": "Muokkaa tilausta"
+  },
+  {
+   "id": "Common:ChangePricingPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'hinnoitteluohjelma' (pricing program).",
+   "was": "Muuta hinnoitteluohjelmaa",
+   "s": "Vaihda tilausta"
+  },
+  {
+   "id": "Common:ChooseNewPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'hinnoitteluohjelma' (pricing program).",
+   "was": "Haluaisitko valita uuden hinnoitteluohjelman?",
+   "s": "Haluaisitko valita uuden tilauspaketin?"
+  },
+  {
+   "id": "Common:ActivatingPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Aktivoidaan {{planName}}-suunnitelma",
+   "s": "Aktivoidaan {{planName}}-tilausta"
+  },
+  {
+   "id": "Common:PlanActivated",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "{{planName}}-suunnitelma aktivoitu",
+   "s": "{{planName}}-tilaus aktivoitu"
+  },
+  {
+   "id": "Common:AvailableLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The current plan is 'nykyinen tilaus' elsewhere, not 'suunnitelma'.",
+   "was": "<1>Nykyisen suunnitelman käyttöraja:</1> {{amount}}",
+   "s": "<1>Nykyisen tilauksen käyttöraja:</1> {{amount}}"
+  },
+  {
+   "id": "Common:BusinessExpired",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word for the plan is missing, so only the plan's name 'has expired'.",
+   "was": "{{planName}} on vanhentunut {{date}}",
+   "s": "{{planName}}-tilauksesi on vanhentunut {{date}}"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "A pricing plan is not 'hinnoitteluohjelma', and 'enemmän {{peopleNumber}} ylläpitäjät' is ungrammatical.",
+   "was": "Hinnoitteluohjelmat, jotka sisältävät enemmän {{peopleNumber}} ylläpitäjät ovat saatavilla vain pyynnöstä.",
+   "s": "Tilauspaketit, joissa on yli {{peopleNumber}} ylläpitäjää, ovat saatavilla vain pyynnöstä."
+  },
+  {
+   "id": "Common:BusinessSuggestion",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'ohjelma' (program), and the hyphen is missing.",
+   "was": "Mukauta {{planName}} ohjelmaa",
+   "s": "Mukauta {{planName}}-tilaustasi"
+  },
+  {
+   "id": "Common:BusinessTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'ohjelma' (program).",
+   "was": "Käytät {{planName}}-ohjelmaa",
+   "s": "Käytössäsi on {{planName}}-tilaus"
+  },
+  {
+   "id": "Common:BusinessUpdated",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'ohjelma' (program), and the hyphen is missing.",
+   "was": "{{planName}} ohjelma päivitetty",
+   "s": "{{planName}}-tilaus päivitetty"
+  },
+  {
+   "id": "Common:CannotChangePlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The plan is called 'ohjelma' (program) and storage 'muisti' (memory).",
+   "was": "Et voi muuttaa ohjelmaasi, koska käytetyn muistin määrä tai ylläpitäjien määrä ylittää valitun ohjelman rajoitukset:",
+   "s": "Et voi vaihtaa tilaustasi, koska käytetyn tallennustilan tai ylläpitäjien määrä ylittää valitun tilauksen rajoitukset:"
+  },
+  {
+   "id": "Common:ContactToUpgradeTariff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The tariff plan is 'tilaus' in the sibling texts, not 'hinnoittelusuunnitelma'.",
+   "was": "Ota yhteyttä pääjärjestelmänvalvojaan hinnoittelusuunnitelman päivittämiseksi.",
+   "s": "Ota yhteyttä pääjärjestelmänvalvojaan tilauksen päivittämiseksi."
+  },
+  {
+   "id": "Common:CustomizeYourPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Mukauta {{plan}}-suunnitelmaasi",
+   "s": "Mukauta {{plan}}-tilaustasi"
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tariffisuunnitelma' is a calque; the plan is 'tilaus'.",
+   "was": "Tariffisuunnitelman päivittäminen epäonnistui. Yritä myöhemmin uudelleen tai ota yhteyttä myyntiosastoon.",
+   "s": "Tilauksen päivittäminen epäonnistui. Yritä myöhemmin uudelleen tai ota yhteyttä myyntiosastoon."
+  },
+  {
+   "id": "Common:FreePlanDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'ohjelma' (program).",
+   "was": "Käytät ilmaista {{planName}}-ohjelmaa.",
+   "s": "Käytössäsi on ilmainen {{planName}}-tilaus."
+  },
+  {
+   "id": "Common:PaidPlanDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'ohjelma' (program).",
+   "was": "Käytät {{planName}}-ohjelmaa. Tilaus uusiutuu automaattisesti {{finalDate}}",
+   "s": "Käytössäsi on {{planName}}-tilaus. Tilaus uusiutuu automaattisesti {{finalDate}}"
+  },
+  {
+   "id": "Common:StartupSuggestion",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'ohjelma' (program), and the hyphen is missing.",
+   "was": "Tee enemmän {{planName}} ohjelmalla",
+   "s": "Tee enemmän {{planName}}-tilauksella"
+  },
+  {
+   "id": "Common:StartupTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Käytät ilmaista {{planName}}-suunnitelmaa",
+   "s": "Käytössäsi on ilmainen {{planName}}-tilaus"
+  },
+  {
+   "id": "Common:MigrateNewPlanTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Uusi suunnitelma alkaa, laskutetaan lompakostasi",
+   "s": "Uusi tilaus alkaa, laskutetaan lompakostasi"
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The current plan is 'nykyinen tilaus' elsewhere, not 'suunnitelma'.",
+   "was": "Ei sisälly nykyiseen suunnitelmaan",
+   "s": "Ei sisälly nykyiseen tilaukseesi"
+  },
+  {
+   "id": "Common:PayerHandOverHint",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Jos haluat siirtää laskutuksen toiselle, vaihda Stripen asiakassähköposti toisen pääjärjestelmänvalvojan sähköpostiosoitteeksi. Lompakko, kortti ja suunnitelma säilyvät ennallaan.",
+   "s": "Jos haluat siirtää laskutuksen toiselle, vaihda Stripen asiakassähköposti toisen pääjärjestelmänvalvojan sähköpostiosoitteeksi. Lompakko, kortti ja tilaus säilyvät ennallaan."
+  },
+  {
+   "id": "Common:PayerResponsibleForBilling",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Maksaja lataa lompakon, vaihtaa suunnitelman ja hallinnoi korttia.",
+   "s": "Maksaja lataa lompakon, vaihtaa tilauksen ja hallinnoi korttia."
+  },
+  {
+   "id": "Common:PaymentMethodDesc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Maksaa suunnitelman ja lompakon lataukset.",
+   "s": "Maksaa tilauksen ja lompakon lataukset."
+  },
+  {
+   "id": "Common:PlanPaymentOverdue",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Ei voi lisätä uusia käyttäjiä eikä luoda uusia huoneita, salattuja huoneita tai AI-agentteja. {{planName}}-suunnitelman maksu on myöhässä.",
+   "s": "Ei voi lisätä uusia käyttäjiä eikä luoda uusia huoneita, salattuja huoneita tai AI-agentteja. {{planName}}-tilauksen maksu on myöhässä."
+  },
+  {
+   "id": "Common:PreviousPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "<1>Edellinen suunnitelma:</1> {{amount}} <2>({{price}}/kk)</2>",
+   "s": "<1>Edellinen tilaus:</1> {{amount}} <2>({{price}}/kk)</2>"
+  },
+  {
+   "id": "Common:YourCurrentPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The current plan is 'nykyinen tilaus' elsewhere, not 'suunnitelma'.",
+   "was": "<1>Nykyinen suunnitelmasi:</1> {{amount}} <2>({{price}}/kk)</2>",
+   "s": "<1>Nykyinen tilauksesi:</1> {{amount}} <2>({{price}}/kk)</2>"
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Tallennustilan kiintiö ylitetty. Vapauta tilaa tai päivitä suunnitelmasi ja yritä uudelleen.",
+   "s": "Tallennustilan kiintiö ylitetty. Vapauta tilaa tai päivitä tilauksesi ja yritä uudelleen."
+  },
+  {
+   "id": "Common:ServiceManagementUnavailable",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Grace period is 'armoaika' and the plan 'tilaus' in the related banners.",
+   "was": "Lisäosien hallinta ei ole käytettävissä lisäajan aikana, eikä lisäosista veloiteta maksuja tänä aikana. Palauttaaksesi täyden toiminnallisuuden päivitä {{planName}}-pakettiin.",
+   "s": "Lisäosien hallinta ei ole käytettävissä armoajan aikana, eikä lisäosista veloiteta maksuja tänä aikana. Palauttaaksesi täyden toiminnallisuuden päivitä {{planName}}-tilaukseen."
+  },
+  {
+   "id": "Common:TariffPlanAutoRenewedWithUpdate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The tariff plan is 'tilaus/tilauspaketti', not 'hinnoittelusuunnitelma'.",
+   "was": "Hinnoittelusuunnitelma uusiutuu automaattisesti {{date}} päivitetyillä hinnoilla ja tiedoilla",
+   "s": "Tilauspaketti uusiutuu automaattisesti {{date}} päivitetyillä hinnoilla ja tiedoilla"
+  },
+  {
+   "id": "Common:UnknownPayerForOwner",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Suunnitelma, lompakko ja lisäosat toimivat edelleen. Jotta joku voi ladata lompakkoa ja vaihtaa suunnitelmaa, vaihda Stripen asiakassähköposti pääjärjestelmänvalvojan sähköpostiosoitteeksi.",
+   "s": "Tilaus, lompakko ja lisäosat toimivat edelleen. Jotta joku voi ladata lompakkoa ja vaihtaa tilausta, vaihda Stripen asiakassähköposti pääjärjestelmänvalvojan sähköpostiosoitteeksi."
+  },
+  {
+   "id": "Common:UnknownPayerOwnerUnpaid",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Jos haluat maksaa suunnitelman, vaihda Stripen asiakassähköposti pääjärjestelmänvalvojan sähköpostiosoitteeksi.",
+   "s": "Jos haluat maksaa tilauksen, vaihda Stripen asiakassähköposti pääjärjestelmänvalvojan sähköpostiosoitteeksi."
+  },
+  {
+   "id": "Common:UpgradeAndAddAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'ohjelma' (program).",
+   "was": "Päivitä {{planName}}-ohjelmaan ja lisää lisäosia.",
+   "s": "Päivitä {{planName}}-tilaukseen ja lisää lisäosia."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tilaussuunnitelma' is a calque, and the form space is called a room.",
+   "was": "Hallitse tilaussuunnitelmaasi ja maksutietojasi tälle lomakkeiden huoneelle.",
+   "s": "Hallitse tämän lomaketilan tilausta ja maksutietoja."
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tariffi' is not used for the plan elsewhere; the charges are for the subscription.",
+   "was": "Tariffiveloitukset siirtyvät Stripestä lompakkoosi.",
+   "s": "Tilausveloitukset siirtyvät Stripestä lompakkoosi."
+  },
+  {
+   "id": "DocsConnect:PlanPurchased",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Suunnitelmasi on ostettu",
+   "s": "Tilauksesi on ostettu"
+  },
+  {
+   "id": "DocsConnect:TariffPlanAutoCanceled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The tariff plan is 'tilaus/tilauspaketti', not 'hinnoittelusuunnitelma'.",
+   "was": "Hinnoittelusuunnitelma peruuntuu automaattisesti <1>{{date}}</1>",
+   "s": "Tilauspaketti peruuntuu automaattisesti <1>{{date}}</1>"
+  },
+  {
+   "id": "MainBar:ArchivedRoomsOrContact",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The sibling banners for admins call the tariff plan 'tilaus', not 'hinnoittelusuunnitelma'.",
+   "was": "Voit arkistoida tarpeettomat huoneet tai ottaa yhteyttä pääjärjestelmänvalvojaan hinnoittelusuunnitelman päivittämiseksi.",
+   "s": "Voit arkistoida tarpeettomat huoneet tai ottaa yhteyttä pääjärjestelmänvalvojaan tilauksen päivittämiseksi."
+  },
+  {
+   "id": "MainBar:DeleteAIChatItemsOrContact",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The sibling banners for admins call the tariff plan 'tilaus', not 'hinnoittelusuunnitelma'.",
+   "was": "Voit poistaa tarpeettomat agentit, taitokokoelmat tai tietämyskannat tai ottaa yhteyttä pääjärjestelmänvalvojaan hinnoittelusuunnitelman päivittämiseksi.",
+   "s": "Voit poistaa tarpeettomat agentit, taitokokoelmat tai tietämyskannat tai ottaa yhteyttä pääjärjestelmänvalvojaan tilauksen päivittämiseksi."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrContactToUpgrade",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The sibling banners for admins call the tariff plan 'tilaus', not 'hinnoittelusuunnitelma'.",
+   "was": "Poista tarpeettomat tiedostot tai ota yhteyttä pääjärjestelmänvalvojaan hinnoittelusuunnitelman päivittämiseksi.",
+   "s": "Poista tarpeettomat tiedostot tai ota yhteyttä pääjärjestelmänvalvojaan tilauksen päivittämiseksi."
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReached",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The sibling banners for admins call the tariff plan 'tilaus', not 'hinnoittelusuunnitelma'.",
+   "was": "Kun raja on saavutettu, kaikki käyttäjät lisätään vain Käyttäjä-oikeuksin. Jos haluat lisätä uusia ylläpitäjiä, ota yhteyttä pääjärjestelmänvalvojaan hinnoittelusuunnitelman päivittämiseksi.",
+   "s": "Kun raja on saavutettu, kaikki käyttäjät lisätään vain Käyttäjä-oikeuksin. Jos haluat lisätä uusia ylläpitäjiä, ota yhteyttä pääjärjestelmänvalvojaan tilauksen päivittämiseksi."
+  },
+  {
+   "id": "MainBar:UserTariffReached",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The sibling banners for admins call the tariff plan 'tilaus', not 'hinnoittelusuunnitelma'.",
+   "was": "Kaikki käyttäjät lisätään vain Käyttäjä-oikeuksin. Jos haluat lisätä uusia ylläpitäjiä, ota yhteyttä pääjärjestelmänvalvojaan hinnoittelusuunnitelman päivittämiseksi.",
+   "s": "Kaikki käyttäjät lisätään vain Käyttäjä-oikeuksin. Jos haluat lisätä uusia ylläpitäjiä, ota yhteyttä pääjärjestelmänvalvojaan tilauksen päivittämiseksi."
+  },
+  {
+   "id": "UploadPanel:NotEnoughStorageDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is 'tilaus', not 'suunnitelma' (a scheme).",
+   "was": "Vapauta tilaa tai päivitä suunnitelmasi ja yritä uudelleen.",
+   "s": "Vapauta tilaa tai päivitä tilauksesi ja yritä uudelleen."
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Hintavaihtoehto' is a price option; the plan is 'tilaus'.",
+   "was": "Sinun hintavaihtoehtosi ei tue tätä mahdollisuutta",
+   "s": "Tilauksesi ei tue tätä vaihtoehtoa"
+  },
+  {
+   "id": "Common:SubscriptionAutoRenewedWithUpdate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the space (tila) renews' instead of the subscription (tilaus), with a typo in 'päivitetyeen'.",
+   "was": "Tila uusiutuu automaattisesti <1>{{finalDate}}</1> päivitetyeen hinnoitteluun ja teknisiin tietoihin — <1>{{price}}/month ({{amount}})</1>",
+   "s": "Tilaus uusiutuu automaattisesti <1>{{finalDate}}</1> päivitetyillä hinnoilla ja tiedoilla — <1>{{price}}/kk ({{amount}})</1>"
+  },
+  {
+   "id": "Common:SubscriptionWillBeAutomaticallyRenewed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the space (tila) continues' instead of the subscription (tilaus) being renewed.",
+   "was": "Tila jatkuu automaattisesti uudistumisella <1>{{finalDate}}</1>",
+   "s": "Tilaus uusiutuu automaattisesti <1>{{finalDate}}</1>"
+  },
+  {
+   "id": "Common:TopUpAndPay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'lataa' on the sibling buttons and in all wallet texts, not 'täydennä'.",
+   "was": "Täydennä ja maksa",
+   "s": "Lataa ja maksa"
+  },
+  {
+   "id": "Common:TopUpAndRenew",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'lataa' on the sibling buttons, and a bare 'uusi' reads as the adjective 'new'.",
+   "was": "Täydennä ja uusi",
+   "s": "Lataa ja uudista"
+  },
+  {
+   "id": "DocsConnect:TopUpAndBuy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'lataa' on the sibling buttons and in all wallet texts, not 'täydennä'.",
+   "was": "Täydennä ja osta",
+   "s": "Lataa ja osta"
+  },
+  {
+   "id": "Common:WalletTopUpRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top-up is 'lataus' in the wallet texts, not 'täydennys'.",
+   "was": "Täydennys vaaditaan: {{currency}}",
+   "s": "Lataus vaaditaan: {{currency}}"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Riittämätöntä rahaa' is a calque, and topping up is 'lataa', not 'täyttää'.",
+   "was": "Lompakossasi on riittämätöntä rahaa. Pyydämme täyttämään lompakkosi.",
+   "s": "Lompakossasi ei ole riittävästi varoja. Lataa lompakkosi."
+  },
+  {
+   "id": "Common:RecommendedTopUpAmount",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Lisäättävä' is a broken word, and top-up is 'lataus'.",
+   "was": "Suositeltu lisäättävä summa: {{amount}}",
+   "s": "Suositeltu lataussumma: {{amount}}"
+  },
+  {
+   "id": "Common:ToppedUpWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Topping up is 'ladata' in the other wallet messages.",
+   "was": "Olet onnistuneesti lisännyt saldoa lompakkoosi.",
+   "s": "Olet ladannut lompakkosi onnistuneesti."
+  },
+  {
+   "id": "Common:TopUpTakeSomeTimeToComplete",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top-up is 'lataus', not 'lisäys' (addition).",
+   "was": "Lisäys voi kestää jonkin aikaa",
+   "s": "Lataus voi kestää jonkin aikaa"
+  },
+  {
+   "id": "Common:WalletToppedUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Topped up is 'ladattu' in the other wallet messages, not 'täytetty'.",
+   "was": "Lompakko on täytetty onnistuneesti",
+   "s": "Lompakko on ladattu onnistuneesti"
+  },
+  {
+   "id": "Common:WouldYouLikeToEnableAutoTopUps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Automatic top-ups are 'automaattiset lataukset', the name of the setting, not 'lisäykset'.",
+   "was": "Haluaisitko ottaa automaattiset lisäykset käyttöön, jotta saldosi ei koskaan lopu?",
+   "s": "Haluaisitko ottaa automaattiset lataukset käyttöön, jotta saldosi ei koskaan lopu?"
+  },
+  {
+   "id": "Common:AvailableCredits",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Luottokupongit' (credit vouchers) is wrong; credits are 'krediitit'.",
+   "was": "Saatavilla olevat luottokupongit",
+   "s": "Saatavilla olevat krediitit"
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Luottokrediitti' is a tautology, and the question 'Continue?' is rendered as the command 'Jatka?'.",
+   "was": "Luottokrediittien lisääminen mahdollistaa automaattisesti {{organizationName}} AI:n ja tekee mallit saatavilla kaikille käyttäjille. Jatka?",
+   "s": "Krediittien lisääminen ottaa {{organizationName}} AI:n automaattisesti käyttöön ja tuo mallit kaikkien käyttäjien saataville. Jatketaanko?"
+  },
+  {
+   "id": "Common:BillingAICardDesc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Luotto' is a loan; credits are 'krediitit'.",
+   "was": "Tekoälyluotot, malliasetukset ja käyttö",
+   "s": "AI-krediitit, malliasetukset ja käyttö"
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'raise the credit limit back', while the field sets the amount to which the balance is topped up.",
+   "was": "Nosta luottoraja takaisin",
+   "s": "Palauta krediittien määrä tasolle"
+  },
+  {
+   "id": "Common:Credit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Luotto' is a loan; the transaction type is money added to the account.",
+   "was": "Luotto",
+   "s": "Hyvitys"
+  },
+  {
+   "id": "Common:Debit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The transaction type is a noun, but the Finnish is the infinitive 'to charge'.",
+   "was": "Veloittaa",
+   "s": "Veloitus"
+  },
+  {
+   "id": "Common:MigrateWalletCurrencyNote",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Wallet credits are 'krediitit'; 'hyvitykset' are refunds.",
+   "was": "Lompakon hyvitykset tallennetaan ja käytetään valuutassa {{currency}}",
+   "s": "Lompakon krediitit tallennetaan ja käytetään valuutassa {{currency}}"
+  },
+  {
+   "id": "Common:TopUpCredits",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word is spelled 'krediitti' in the rest of the interface.",
+   "was": "Lataa kredittejä",
+   "s": "Lataa krediittejä"
+  },
+  {
+   "id": "Common:TopUpCreditsAmountDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word is spelled 'krediitti' in the rest of the interface.",
+   "was": "Anna kredittien määrä, jonka haluat lisätä.",
+   "s": "Anna lisättävien krediittien määrä."
+  },
+  {
+   "id": "Common:WalletSectionDescriptionAddons",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word is spelled 'krediitti' in the rest of the interface.",
+   "was": "Lompakon avulla voit helposti ostaa lisäosia, kuten tallennustilaa, AI-työkaluja ja varmuuskopioita. Lisää kredittejä ja valitse tarvitsemasi <1>lisäosat</1> aloittaaksesi.",
+   "s": "Lompakon avulla voit helposti ostaa lisäosia, kuten tallennustilaa, AI-työkaluja ja varmuuskopioita. Lisää krediittejä ja valitse tarvitsemasi <1>lisäosat</1> aloittaaksesi."
+  },
+  {
+   "id": "DocsConnect:UnusedSubscriptionCredit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same subscription credit is called 'tilaushyvitys' in the invoice history tooltip.",
+   "was": "Käyttämätön tilauskrediitti",
+   "s": "Käyttämätön tilaushyvitys"
+  },
+  {
+   "id": "Common:GracePeriodActivatedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Grace period is 'armoaika' in the banners about the same state, not 'lisäaika' (overtime).",
+   "was": "Lisäajan aikana järjestelmänvalvojat eivät voi lisätä uusia käyttäjiä eivätkä luoda uusia huoneita, salattuja huoneita tai AI-agentteja. Lisäajan eräpäivän jälkeen työtilaa ei voi enää käyttää ennen kuin maksu on suoritettu.",
+   "s": "Armoajan aikana järjestelmänvalvojat eivät voi lisätä uusia käyttäjiä eivätkä luoda uusia huoneita, salattuja huoneita tai AI-agentteja. Armoajan päättymisen jälkeen työtilaa ei voi enää käyttää ennen kuin maksu on suoritettu."
+  },
+  {
+   "id": "Common:GracePeriodActivatedInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Grace period is 'armoaika' elsewhere, and the dash between the two dates is missing.",
+   "was": "Lisäaika on voimassa <1> {{fromDate}} {{byDate}}</1> (päivää jäljellä: {{delayDaysCount}}).",
+   "s": "Armoaika on voimassa <1>{{fromDate}}–{{byDate}}</1> (päivää jäljellä: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Grace period is 'armoaika' elsewhere, not 'armoajanjakso'.",
+   "was": "Armoajanjakso on voimassa <1>ajalta {{fromDate}} aina {{byDate}} asti</1> (jäljellä päiviä: {{delayDaysCount}}).",
+   "s": "Armoaika on voimassa <1>{{fromDate}}–{{byDate}}</1> (jäljellä päiviä: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Armoväli' is not a Finnish word; grace period is 'armoaika'.",
+   "was": "Lisenssi on vanhentunut. Armoväli alkoi <1>{{date}}</1>",
+   "s": "Lisenssi on vanhentunut. Armoaika alkoi <1>{{date}}</1>"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights are 'käyttöoikeudet' in the rest of the interface.",
+   "was": "Aseta pääsyoikeudet",
+   "s": "Aseta käyttöoikeudet"
+  },
+  {
+   "id": "Common:RoomPublicBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights are 'käyttöoikeudet' in the rest of the interface.",
+   "was": "Tämä huone on kaikille, joilla on linkki. Ulkoisilla käyttäjillä on pääsy riippuen valituista pääsyoikeuksista.",
+   "s": "Tämä huone on kaikille, joilla on linkki. Ulkoisten käyttäjien pääsy riippuu valituista käyttöoikeuksista."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights are 'käyttöoikeudet' in the rest of the interface.",
+   "was": "Tämä huone on kaikille, joilla on linkki. Ulkoisilla käyttäjillä on pääsy riippuen valituista pääsyoikeuksista.",
+   "s": "Tämä huone on kaikille, joilla on linkki. Ulkoisten käyttäjien pääsy riippuu valituista käyttöoikeuksista."
+  },
+  {
+   "id": "Common:Authentication",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is 'todennus' in the LDAP, SSO and OAuth settings; 'tunnistus' is recognition.",
+   "was": "Tunnistus",
+   "s": "Todennus"
+  },
+  {
+   "id": "Settings:ByApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The authenticator app is 'todennussovellus' elsewhere.",
+   "was": "Autentikointisovelluksella",
+   "s": "Todennussovelluksella"
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Two-factor authentication is 'kaksivaiheinen todennus', and the text says the code is entered into the phone number.",
+   "was": "Kaksivaiheinen varmentaminen on käyttäjille turvallisempi tapa kirjautua työtilaan. Kun kirjautumistiedot on syötetty, käyttäjän tulee syöttää tekstiviestillä saatu koodi puhelinnumeroon, joka määritettiin ensimmäisen työtilaan kirjautumisen yhteydessä, tai koodi todennussovelluksesta.",
+   "s": "Kaksivaiheinen todennus on käyttäjille turvallisempi tapa kirjautua työtilaan. Kun kirjautumistiedot on syötetty, käyttäjän on syötettävä koodi tekstiviestistä, joka lähetetään ensimmäisen työtilaan kirjautumisen yhteydessä määritettyyn matkapuhelinnumeroon, tai koodi todennussovelluksesta."
+  },
+  {
+   "id": "Confirm:TfaTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two-factor authentication is 'kaksivaiheinen todennus' in the settings.",
+   "was": "Kaksivaiheinen tunnistautuminen käytössä turvallisen pääsyn varmistamiseksi",
+   "s": "Kaksivaiheinen todennus käytössä turvallisen pääsyn varmistamiseksi"
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Two-factor authentication is 'kaksivaiheinen todennus', not 'kaksiosainen' (two-part).",
+   "was": "Kaksiosainen todennus on käytössä lisäsuojauksen tarjoamiseksi. Anna matkapuhelinnumerosi, jos haluat jatkaa työskentelyä työtilassa. Matkapuhelinnumero on annettava kansainvälisessä muodossa, jossa on maakoodi.",
+   "s": "Kaksivaiheinen todennus on käytössä lisäsuojauksen tarjoamiseksi. Anna matkapuhelinnumerosi, jos haluat jatkaa työskentelyä työtilassa. Matkapuhelinnumero on annettava kansainvälisessä muodossa, jossa on maakoodi."
+  },
+  {
+   "id": "Confirm:ConnectAppDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The authenticator app is 'todennussovellus' elsewhere, not 'tunnistussovellus'.",
+   "was": "Skannaa annettu QR-koodi tunnistussovelluksellasi. Vaihtoehtoisesti voit syöttää annetun salaisen avaimen manuaalisesti sovellukseesi: <1>{{ secretKey }}</1>.",
+   "s": "Skannaa annettu QR-koodi todennussovelluksellasi. Vaihtoehtoisesti voit syöttää annetun salaisen avaimen manuaalisesti sovellukseesi: <1>{{ secretKey }}</1>."
+  },
+  {
+   "id": "Confirm:EnterAppCodeTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The authenticator app is 'todennussovellus' elsewhere, not 'todentamissovellus'.",
+   "was": "Anna koodi todentamissovelluksesta",
+   "s": "Anna koodi todennussovelluksesta"
+  },
+  {
+   "id": "Confirm:VerifyConnectionDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "'Authenticator' is left in English; the app is 'todennussovellus' elsewhere.",
+   "was": "Syötä alla olevaan kenttään authenticator-sovelluksesi luoma 6-numeroinen koodi suorittaaksesi asetuksen loppuun.",
+   "s": "Syötä alla olevaan kenttään todennussovelluksesi luoma 6-numeroinen koodi viimeistelläksesi määrityksen."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "'Authenticator' is left in English; the app is 'todennussovellus' elsewhere.",
+   "was": "Authenticator -sovelluksen kokoonpano nollataan.",
+   "s": "Todennussovelluksen määritykset nollataan."
+  },
+  {
+   "id": "Common:PassphraseTooShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Passphrase is 'salauslause' in all other encryption texts, not 'salasanalause'.",
+   "was": "Salasanalauseen tulee olla vähintään {{length}} merkkiä pitkä",
+   "s": "Salauslauseen on oltava vähintään {{length}} merkkiä pitkä"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Isäntä' is a host as a person or master; the Host field is 'Palvelinosoite', and login is the user name here.",
+   "was": "Isännän kirjautuminen",
+   "s": "Palvelimen käyttäjätunnus"
+  },
+  {
+   "id": "SMTPSettings:HostPassword",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Isäntäsalasana' reads as 'master password'; host is 'palvelin' in the same form.",
+   "was": "Isäntäsalasana",
+   "s": "Palvelimen salasana"
+  },
+  {
+   "id": "Ldap:LdapAttributeMapping",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Kartoitus' is surveying; mapping attributes to each other is 'yhdistäminen'.",
+   "was": "Attribuuttien kartoitus",
+   "s": "Attribuuttien yhdistäminen"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatching",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Atribuuttien' is misspelled, and 'kartoitus' is surveying rather than mapping.",
+   "was": "Atribuuttien kartoitus",
+   "s": "Attribuuttien yhdistäminen"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetterTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Kartoitettu' means surveyed, and 'new' users is lost.",
+   "was": "Jos valittu, kaikki käyttäjät saavat tervetulokirjeen. Mahdollinen ainoastaan, kun Postiattribuutti on kartoitettu LDAP:hen.",
+   "s": "Jos valittu, kaikki uudet käyttäjät saavat tervetulokirjeen. Käytettävissä vain, kun Postiattribuutti on yhdistetty LDAP:hen."
+  },
+  {
+   "id": "Common:UploadFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring menu item is 'Lataa tiedostoja'; only this upload action adds 'ylös'.",
+   "was": "Lataa kansio ylös",
+   "s": "Lataa kansio"
+  },
+  {
+   "id": "FilesTour:TourBringFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The tour quotes the upload folder menu item, which should match 'Lataa tiedostoja' without 'ylös'.",
+   "was": "Valitse Uusi-valikosta ”Lataa tiedostoja” tai ”Lataa kansio ylös”, tai vedä ja pudota tiedostoja tiedostoluetteloon.",
+   "s": "Valitse Uusi-valikosta ”Lataa tiedostoja” tai ”Lataa kansio”, tai vedä ja pudota tiedostoja tiedostoluetteloon."
+  },
+  {
+   "id": "Common:CollectResultsInXlsxDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Spreadsheets are called spreadsheet programs (taulukkolaskentaohjelma), so programs 'are created in the folder'.",
+   "was": "Lomakkeiden vastaukset tallennetaan automaattisesti taulukkolaskentaohjelmiin. Taulukkolaskentaohjelmat luodaan samaan kansioon, johon täytetyt lomakekopiot tallennetaan. Jokaiselle lomakkeelle luodaan erillinen XLSX-tiedosto. Jokainen rivi edustaa yhtä täytettyä lomaketta, ja sarakkeet vastaavat lomakekenttiä.",
+   "s": "Lomakkeiden vastaukset tallennetaan automaattisesti laskentataulukoihin. Laskentataulukot luodaan samaan kansioon, johon täytetyt lomakekopiot tallennetaan. Jokaiselle lomakkeelle luodaan erillinen XLSX-tiedosto. Jokainen rivi edustaa yhtä täytettyä lomaketta, ja sarakkeet vastaavat lomakekenttiä."
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Spreadsheets are called spreadsheet programs (taulukkolaskentaohjelma), and the room's chat is called a bot.",
+   "was": "Monipuolinen keskustelubotti, joka perustuu valitsemaasi tekstimalliin. Käytä sitä päivittäisten tehtävien ratkaisemiseen ja tekstiasiakirjojen, taulukkolaskentaohjelmien ja esitysten yhteistyöhön. Kaikki huoneeseen lisätyt tiedostot käytetään automaattisesti kontekstina keskusteluissasi botin kanssa.",
+   "s": "Monipuolinen chat, joka perustuu valitsemaasi tekstimalliin. Käytä sitä päivittäisten tehtävien ratkaisemiseen ja yhteistyöhön tekstiasiakirjojen, laskentataulukoiden ja esitysten parissa. Kaikkia huoneeseen lisättyjä tiedostoja käytetään automaattisesti kontekstina chat-keskusteluissasi."
+  },
+  {
+   "id": "Common:SpreadsheetUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spreadsheet is 'laskentataulukko' elsewhere, not 'taulukkolaskelma'.",
+   "was": "{{formName}}-taulukkolaskelma on päivitetty kaikkien täytettyjen kopioiden perusteella",
+   "s": "Lomakkeen {{formName}} laskentataulukko on päivitetty kaikkien täytettyjen kopioiden perusteella"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Taulukkolaskenta' is the activity of spreadsheet computing, and the Complete folder is called 'Valmiit' in other texts.",
+   "was": "Lomakkeiden vastaukset tallennetaan automaattisesti Complete-kansioon taulukkolaskentana.",
+   "s": "Lomakkeiden vastaukset tallennetaan automaattisesti Valmiit-kansioon laskentataulukkona."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The folder name is left in English; other texts call it 'Valmiit'.",
+   "was": "Siirry Complete-kansioon",
+   "s": "Siirry Valmiit-kansioon"
+  }
+ ]
+}

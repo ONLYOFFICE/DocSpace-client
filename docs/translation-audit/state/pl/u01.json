@@ -1,0 +1,552 @@
+{
+ "lang": "pl",
+ "unit": "u01",
+ "at": "2026-12-24T14:29:48.602Z",
+ "hashes": "7cf72b0c3177f6c41f993789f865a55d79108e02f6d9b2d0455f78767fc2144308f58d85a110914cf3f392c900502eea09744e861bb7f67d9492f2dab57f165e39d608c7ae3f003dac96807cd3e05204a134b65e7c6ce9665f6755cd8e39dab4df56bcabc88602f9c41646d8ce552522bdf509258c65d277b11e80b3ea0d9e0bc3067cd3909540ad029eb2c0f017eb746defa793a8e3886378d8087d5a4bfc13a1be1eb61cd514349b549fde2a89541e873e575d600ba3067c6c999867be4464eb61390f89760b1bdf2ba9f3b58e49fb86efe2ddc27f251e10cc16951cd51434255f3d959b549fdef31bf71a385d3879b2e0664eacb61ac6a6ba5366c3db9a2fac9e3e6e5dc66981ffa4a0b2c28c652d18ee5ce3cb05c8d07e1c3da1828385db4565283761b886966def492c9dc1ec42a1be2612667c4eb3b43bb337ecc783eff225e82f717d8315196333fcde097bfe5a72ccbb2491c2f0c5867717783b0ddada6b671d035229c6b11c2ba498948bdbfbca0d3d9eee58a760aeac75ee0f6d244384fb2e5da1e512745c465582d4fa27d8f4f79b92b703b1dda151c416b5b1bbb3f25f483d747e8e0a210f1ad3b63ac5782fb43a50b9789f09ddd0d2b5e60e9526e920202453663d1054d73d9323f92193cbae7785e3348b7e1c9e2fd7732691456509814d49d279802dde569dc11a5a9329711e636daf0c8634f9df373cba2b74242ab52741801bba683eea38cd9cd1098d62c61fc8fe58d2a9a4d3b6fe00b09b43d6d40e5585fc73aaf1ef8268bac996840deac5889eea9107df7298fa48e84ff2e91fffba289b5ce1b8ed97e7652c72fce27253ec37a8ddf000799a2e4e35bf25ee12d3d3acd51ce3da8e85f0fe94fa6477f20d6ed95d9056e4f15316279bdda6278597a2931b8ef54b3f9d234354b8b8739224aefc60e88280dcd8971e34ca5c28713cf2d897bcd878c902a24833c80d0ac83cbdcb4a886eb281ea452b6abec39efca8c2d90209e5569f5f9fc0f764e846b292edcc20d2a8c369d54be993a00e1405e0579bcde6093f93259dbbe16d399843b16c5bce8f30b1d0bc8edec98945ec144f5bcbec68a4a8b80d882bb57f52b885ab9eaedf1f505b6c617ae6eb85eaff67864a66c4ee4d42c3aeb8c0e2820c1e732c70854b1f7e2bea581b7c1d56cd08ad7fbb2263be7ac0abcd6c34ea01a610b967193962fdc4cb2719131007a3026ce85926ae7e7dacc16eb3ae4b084aad48d6d2a018f4a4b55eafba3832fbed73acd8acd8c11f3a8a7ebadfb0bc97feac13d4fcc6f5ede22a71d291962ccd3bb72d41aec6404c5ee9280b2d90a919270d716000805908dc13edade3885a0dc02c9d9a49bd3281709f1f71be1aa6724ddac742ac23ac119777dd7edd4507750af8e93f7c0ca97e417dd2ca9de5c1d0a671dae6fa0eddd82b0df8fbef8f49fc858591fd7ac6e9524a20c357b6bfbbba7f3336a6497d219f0fd8117e3c5f5d74a8ef5ceba36c962a5f9fccd3e9910e342f8d138adaf144c73a01fe9d79dad0f34a688c05f2db67c00fd0242b58ba339feeb28ced34978e6a3f05a402f59f98ac7a456ee1a2014decf634bc9542342fcb602927697d510fa271d7faa7aa41a2222a0c8b661f4dc00ca42fa09978ac5e7e7bf986d314588e94200f5819ea6ee78c2c2f5de83b20c50920948987d66d34327f9d16dbc497ba6c0fd1afbd2c7d7ee5198b5bbfe72a4e03f3ab75f300c0a80b5d652352e8846a1c9502ae53e546a4539f037e19b10386a956ddc90fad1bdf0b8d5888c90ba830612d1375f51402df23a4e47075afc03d7fc36fbbe08d896cf5da389798d1b95f2c9d629749e0fa5b8a3d29d2037e3d746a61562a63dfcde9b19f0e2e4cc59e4cf4fce5795c0f04497164d4808eb88286d0a7c7a7eb814fce5434a55ca1cef769b77dcf29a8e44ed7ade62adf8d18901c24854cb243340f8d92ca340a8336c5a6fd7e064a5e0805970faf634801fb3ea740fc71780a071dc5b5e768826a7218656e7515113bb93bc291d89fe722891a8598c282f01ab9ce36bfde46745ec39eebce6d0b",
+ "findings": [
+  {
+   "id": "AiSuggestions:AiFormBreakDownTheAnswers",
+   "type": "style",
+   "sev": "minor",
+   "d": "Literal calque 'break the answers into parts'; the action shows how the answers are distributed.",
+   "was": "Rozbij odpowiedzi na części",
+   "s": "Przeanalizuj rozkład odpowiedzi"
+  },
+  {
+   "id": "AiSuggestions:AiFormBreakDownTheAnswersPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A form submission is 'zgłoszenie', not 'przesłanie', and 'rozbić pola' is a calque of 'break down'.",
+   "was": "Pokaż, jak rozkładają się odpowiedzi na ten formularz: liczbę dla każdego pola wyboru oraz rozkład przesłań w czasie. Wymień pola, których użyłeś. Jeśli te informacje nie zostały podane, zapytaj mnie, które pola rozbić w pierwszej kolejności.",
+   "s": "Pokaż, jak rozkładają się odpowiedzi na ten formularz: liczbę dla każdego pola wyboru oraz rozkład zgłoszeń w czasie. Wymień pola, których użyłeś. Jeśli te informacje nie zostały podane, zapytaj mnie, które pola przeanalizować w pierwszej kolejności."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Zmień nazwę folderu w bieżącym folderze i pokaż proponowaną zmianę przed jej zastosowaniem. Jeśli te informacje nie zostały podane, zapytaj mnie o nową nazwę.",
+   "s": "Zmień nazwę bieżącego folderu i pokaż proponowaną zmianę przed jej zastosowaniem. Jeśli te informacje nie zostały podane, zapytaj mnie o nową nazwę."
+  },
+  {
+   "id": "AiSuggestions:FilesSuggestFilesToCleanUp",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Pliki do wyczyszczenia' means files whose contents are to be cleared; the files are suggested for removal.",
+   "was": "Zaproponuj pliki do wyczyszczenia",
+   "s": "Zaproponuj pliki do usunięcia"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceConvertAFileIntoAFormPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Ustawienia wymagane przed jego utworzeniem' reads as settings required before creation instead of showing the required-field settings before creating the form.",
+   "was": "Przekształć wybrany plik źródłowy w formularz i pokaż proponowane pola, typy odpowiedzi oraz ustawienia wymagane przed jego utworzeniem. Jeśli te informacje nie zostały podane, zapytaj mnie o plik źródłowy, docelowych respondentów i pola, które muszą być wymagane.",
+   "s": "Przekształć wybrany plik źródłowy w formularz, ale zanim go utworzysz, pokaż proponowane pola, typy odpowiedzi i ustawienia pól wymaganych. Jeśli te informacje nie zostały podane, zapytaj mnie o plik źródłowy, docelowych respondentów i pola, które muszą być wymagane."
+  },
+  {
+   "id": "AiSuggestions:FormsConvertAFileIntoAFormPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Ustawienia wymagane przed jego utworzeniem' reads as settings required before creation instead of showing the required-field settings before creating the form.",
+   "was": "Przekształć wybrany plik źródłowy w formularz i pokaż proponowane pola, typy odpowiedzi oraz ustawienia wymagane przed jego utworzeniem. Jeśli te informacje nie zostały podane, zapytaj mnie o plik źródłowy, docelowych respondentów i pola, które muszą być wymagane.",
+   "s": "Przekształć wybrany plik źródłowy w formularz, ale zanim go utworzysz, pokaż proponowane pola, typy odpowiedzi i ustawienia pól wymaganych. Jeśli te informacje nie zostały podane, zapytaj mnie o plik źródłowy, docelowych respondentów i pola, które muszą być wymagane."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the garbled English: 'save an element as a template among the available templates' does not say that the current form is saved.",
+   "was": "Zapisz element jako szablon wśród dostępnych szablonów formularzy, w przejrzystej strukturze nadającej się do ponownego użycia. Jeśli te informacje nie zostały podane, zapytaj mnie o nazwę szablonu, planowane zastosowanie i zmiany, które należy wprowadzić.",
+   "s": "Zapisz bieżący formularz jako szablon o przejrzystej strukturze nadającej się do ponownego użycia. Jeśli te informacje nie zostały podane, zapytaj mnie o nazwę szablonu, planowane zastosowanie i zmiany, które należy wprowadzić."
+  },
+  {
+   "id": "AiSuggestions:PluginsFileType",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Otwieraj typ plików' is a literal calque; the plugin adds support for a file type.",
+   "was": "Otwieraj typ plików",
+   "s": "Dodaj obsługę typu plików"
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The room is deleted from the archive, not in it, and 'zarchiwizowany pokój w archiwum pokoi' repeats itself.",
+   "was": "Usuń zarchiwizowany pokój w archiwum pokoi tylko po pokazaniu skutków i uzyskaniu potwierdzenia. Jeśli te informacje nie zostały podane, zapytaj mnie o dokładne elementy i potwierdzenie przed każdą nieodwracalną operacją.",
+   "s": "Usuń pokój z archiwum tylko po pokazaniu skutków i uzyskaniu potwierdzenia. Jeśli te informacje nie zostały podane, zapytaj mnie o dokładne elementy i potwierdzenie przed każdą nieodwracalną operacją."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Zarchiwizuj wybrane pokoje wśród moich ulubionych pokoi' uses the wrong preposition; the rooms are chosen from the favorites ('spośród').",
+   "was": "Zarchiwizuj wybrane pokoje wśród moich ulubionych pokoi tylko po pokazaniu skutków i uzyskaniu potwierdzenia. Jeśli te informacje nie zostały podane, zapytaj mnie o dokładne elementy i potwierdzenie przed każdą nieodwracalną operacją.",
+   "s": "Zarchiwizuj wybrane pokoje spośród moich ulubionych tylko po pokazaniu skutków i uzyskaniu potwierdzenia. Jeśli te informacje nie zostały podane, zapytaj mnie o dokładne elementy i potwierdzenie przed każdą nieodwracalną operacją."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Zarchiwizuj nieaktywne pokoje wśród ostatnich pokoi' uses the wrong preposition; the rooms come from the Recent list.",
+   "was": "Zarchiwizuj nieaktywne pokoje wśród ostatnich pokoi tylko po pokazaniu skutków i uzyskaniu potwierdzenia. Jeśli te informacje nie zostały podane, zapytaj mnie o dokładne elementy i potwierdzenie przed każdą nieodwracalną operacją.",
+   "s": "Zarchiwizuj nieaktywne pokoje z bieżącej listy ostatnich tylko po pokazaniu skutków i uzyskaniu potwierdzenia. Jeśli te informacje nie zostały podane, zapytaj mnie o dokładne elementy i potwierdzenie przed każdą nieodwracalną operacją."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the garbled English: 'save an element as a template among the available templates' does not say that the current room is saved.",
+   "was": "Zapisz element jako szablon wśród dostępnych szablonów pokoi, w przejrzystej strukturze nadającej się do ponownego użycia. Jeśli te informacje nie zostały podane, zapytaj mnie o nazwę szablonu, planowane zastosowanie i zmiany, które należy wprowadzić.",
+   "s": "Zapisz bieżący pokój jako szablon o przejrzystej strukturze nadającej się do ponownego użycia. Jeśli te informacje nie zostały podane, zapytaj mnie o nazwę szablonu, planowane zastosowanie i zmiany, które należy wprowadzić."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the garbled English: 'update a template among the available templates' instead of updating the selected one.",
+   "was": "Zaktualizuj szablon wśród dostępnych szablonów pokoi i pokaż proponowaną zmianę przed jej zastosowaniem. Jeśli te informacje nie zostały podane, zapytaj mnie o nazwę szablonu, planowane zastosowanie i zmiany, które należy wprowadzić.",
+   "s": "Zaktualizuj wybrany szablon pokoju i pokaż proponowaną zmianę przed jej zastosowaniem. Jeśli te informacje nie zostały podane, zapytaj mnie o nazwę szablonu, planowane zastosowanie i zmiany, które należy wprowadzić."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says only the single latest code is valid, while the whole most recently generated set is valid.",
+   "was": "Każdy kod może zostać wykorzystany tylko raz. Nowe kody możesz uzyskać w dowolnym momencie. Ważny jest wyłącznie ostatnio wygenerowany kod.",
+   "s": "Każdy kod może zostać wykorzystany tylko raz. Nowe kody możesz uzyskać w dowolnym momencie. Ważne są wyłącznie ostatnio wygenerowane kody."
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label follows the number of codes ('10 kody zapasowe:'), so the genitive plural is needed.",
+   "was": "kody zapasowe:",
+   "s": "kodów zapasowych:"
+  },
+  {
+   "id": "ChangePortalOwner:AppointAdmin",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The list item continues 'Właściciel przestrzeni roboczej może:', so it needs an infinitive, not an imperative.",
+   "was": "Wyznacz administratorów",
+   "s": "Wyznaczać administratorów"
+  },
+  {
+   "id": "ChangePortalOwner:BackupPortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The list item continues 'Właściciel przestrzeni roboczej może:', so it needs an infinitive, not an imperative.",
+   "was": "Stwórz kopię zapasową danych przestrzeni roboczej",
+   "s": "Tworzyć kopię zapasową danych przestrzeni roboczej"
+  },
+  {
+   "id": "ChangePortalOwner:ChangeOwner",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The list item continues 'Właściciel przestrzeni roboczej może:', so it needs an infinitive, not an imperative.",
+   "was": "Zmień właściciela",
+   "s": "Zmieniać właściciela"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The list item continues 'Właściciel przestrzeni roboczej może:', but the text is a command to behave like administrators.",
+   "was": "Postępuj tak samo jak administratorzy",
+   "s": "Robić to samo co administratorzy"
+  },
+  {
+   "id": "ChangePortalOwner:ManagePortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The list item continues 'Właściciel przestrzeni roboczej może:', so it needs an infinitive, not an imperative.",
+   "was": "Zarządzaj konfiguracją przestrzeni roboczej",
+   "s": "Zarządzać konfiguracją przestrzeni roboczej"
+  },
+  {
+   "id": "ChangePortalOwner:ManageUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The list item continues 'Właściciel przestrzeni roboczej może:', so it needs an infinitive, not an imperative.",
+   "was": "Zarządzaj kontami użytkowników",
+   "s": "Zarządzać kontami użytkowników"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The list item continues 'Właściciel przestrzeni roboczej może:', so it needs an infinitive, not an imperative.",
+   "was": "Konfiguruj prawa dostępu",
+   "s": "Konfigurować prawa dostępu"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The role 'Room admin' is reduced to 'administrator', which is a different role.",
+   "was": "Gość <strong>{{userName}}</strong> zostanie przeniesiony do sekcji {{membersSection}} i zostanie mu przypisany rodzaj <strong>'{{ secondType }}'</strong>. Administratorzy pokoi mogą tworzyć pokoje i zarządzać nimi, zapraszać nowych użytkowników oraz przypisywać im rolę administratora lub niższą. Administratorzy pokoi mają dostęp do sekcji {{documentsSection}}.",
+   "s": "Gość <strong>{{userName}}</strong> zostanie przeniesiony do sekcji {{membersSection}} i zostanie mu przypisany rodzaj <strong>'{{ secondType }}'</strong>. Administratorzy pokoi mogą tworzyć pokoje i zarządzać przypisanymi pokojami, zapraszać nowych użytkowników oraz przypisywać im rolę administratora pokoju lub niższą. Administratorzy pokoi mają dostęp do sekcji {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The role 'Room admin' is reduced to 'administrator', which is a different role.",
+   "was": "Wybrani goście zostaną przeniesieni do sekcji {{membersSection}} i zostanie im przypisany rodzaj <strong>'{{ secondType }}'</strong>. Administratorzy pokoi mogą tworzyć pokoje i zarządzać nimi, zapraszać nowych użytkowników oraz przypisywać im rolę administratora lub niższą. Administratorzy pokoi mają dostęp do sekcji {{documentsSection}}.",
+   "s": "Wybrani goście zostaną przeniesieni do sekcji {{membersSection}} i zostanie im przypisany rodzaj <strong>'{{ secondType }}'</strong>. Administratorzy pokoi mogą tworzyć pokoje i zarządzać przypisanymi pokojami, zapraszać nowych użytkowników oraz przypisywać im rolę administratora pokoju lub niższą. Administratorzy pokoi mają dostęp do sekcji {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeMessage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the first type name is missing, so the words run together.",
+   "was": "Użytkownicy o rodzaju<strong>'{{ firstType }}'</strong> zostaną przeniesieni do rodzaju <strong>'{{ secondType }}'</strong>.",
+   "s": "Użytkownicy o rodzaju <strong>'{{ firstType }}'</strong> zostaną przeniesieni do rodzaju <strong>'{{ secondType }}'</strong>."
+  },
+  {
+   "id": "Common:AIExaPricingNote",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as a percentage of the service fee instead of a service fee of that percentage.",
+   "was": "<1>Cennik Exa</1> + {{percent}}% opłaty za usługę",
+   "s": "<1>Cennik Exa</1> plus opłata za usługę w wysokości {{percent}}%"
+  },
+  {
+   "id": "Common:AIFeaturesActivateDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Agenci i narzędzia' was given the masculine personal 'aktywni', so the pronoun must be 'ich', not 'je'.",
+   "was": "<1>Agenci i narzędzia AI nie są aktywni.</1> Aktywuj je, aby tworzyć agentów z własną bazą wiedzy, udostępniać ich zespołowi i pozwolić im wykonywać zadania w Twoich aplikacjach.",
+   "s": "<1>Agenci i narzędzia AI nie są aktywni.</1> Aktywuj ich, aby tworzyć agentów z własną bazą wiedzy, udostępniać ich zespołowi i pozwolić im wykonywać zadania w Twoich aplikacjach."
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Billing section is called 'Rozliczenia', not 'Płatności', and a space is missing after the last '>'.",
+   "was": "Szczegółowa historia transakcji, statystyki użycia oraz zarządzanie usługą są dostępne w sekcji Płatności > Dodatki >Agenci i narzędzia AI.",
+   "s": "Szczegółowa historia transakcji, statystyki użycia oraz zarządzanie usługą są dostępne w sekcji Rozliczenia > Dodatki > Agenci i narzędzia AI."
+  },
+  {
+   "id": "Common:AIImageModelPrice",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Wejście obrazów' and 'wyjście obrazów' are word-for-word calques; the sibling price string says 'tokenów wejściowych'.",
+   "was": "{{inputPrice}}/M wejście obrazów | {{imagePrice}}/M wyjście obrazów",
+   "s": "{{inputPrice}}/M tokenów wejściowych obrazu | {{imagePrice}}/M tokenów wyjściowych obrazu"
+  },
+  {
+   "id": "Common:AINewChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A chat is 'czat' elsewhere, and other messages tell the user to start a 'nowy czat'.",
+   "was": "Nowa rozmowa",
+   "s": "Nowy czat"
+  },
+  {
+   "id": "Common:AIOpenRouterPricingNote",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as a percentage of the service fee instead of a service fee of that percentage.",
+   "was": "<1>Cennik OpenRouter</1> + {{percent}}% opłaty za usługę",
+   "s": "<1>Cennik OpenRouter</1> plus opłata za usługę w wysokości {{percent}}%"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called an agent everywhere in the interface; 'projekt' is its old name.",
+   "was": "Edytuj projekt",
+   "s": "Edytuj agenta"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Sends the user to 'project settings', which do not exist; the interface calls the entity an agent.",
+   "was": "Model tego projektu nie jest już dostępny. Wybierz inny model w ustawieniach projektu, aby kontynuować czat.",
+   "s": "Model tego agenta nie jest już dostępny. Wybierz inny model w ustawieniach agenta, aby kontynuować czat."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names 'projekt' and 'menedżer projektu'; the role is 'menedżer agentów'.",
+   "was": "Model tego projektu nie jest już dostępny. Poproś menedżera projektu o wybranie innego modelu.",
+   "s": "Model tego agenta nie jest już dostępny. Poproś menedżera agentów o wybranie innego modelu."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called an agent everywhere in the interface; 'projekt AI' is its old name.",
+   "was": "Ten projekt AI nie jest już dostępny",
+   "s": "Ten agent nie jest już dostępny"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses old names: the interface says agent, skill sets and knowledge bases, not project, instruction rooms and knowledge rooms.",
+   "was": "Projekt, który łączy model, pokoje instrukcji i pokoje wiedzy na potrzeby czatów swoich członków.",
+   "s": "Agent, który łączy model, zestawy umiejętności i bazy wiedzy na potrzeby czatów swoich członków."
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Billing section is called 'Rozliczenia', not 'Płatności', so the path cannot be followed.",
+   "was": "Szczegółowa historia transakcji, statystyki użycia oraz zarządzanie usługą są dostępne w sekcji Płatności > Dodatki > Wyszukiwanie AI.",
+   "s": "Szczegółowa historia transakcji, statystyki użycia oraz zarządzanie usługą są dostępne w sekcji Rozliczenia > Dodatki > Wyszukiwanie AI."
+  },
+  {
+   "id": "Common:AISearchUsedInMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'W' needs the locative, but the month name is inserted in the nominative ('w październik'); sibling strings use 'w miesiącu'.",
+   "was": "Nie użyto wyszukiwania AI w {{month}}",
+   "s": "W miesiącu {{month}} nie użyto wyszukiwania AI"
+  },
+  {
+   "id": "Common:AIUsageChargedFromWallet",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Korzystanie jest naliczane z salda' is not idiomatic Polish; fees are what is taken from a balance.",
+   "was": "Korzystanie z AI jest naliczane z salda Twojego portfela.",
+   "s": "Opłaty za korzystanie z AI są pobierane z salda Twojego portfela."
+  },
+  {
+   "id": "Common:About",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The page title is just the preposition 'O', which means nothing on its own.",
+   "was": "O",
+   "s": "O programie"
+  },
+  {
+   "id": "Common:AccessPasswordMessage",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dany plik' is a calque for 'this file', and the run-on sentence lacks a comma before 'lub'.",
+   "was": "Dany plik jest chroniony, wpisz hasło, aby uzyskać do niego dostęp lub pobierz go w oryginalnym formacie.",
+   "s": "Ten plik jest chroniony. Wpisz hasło, aby uzyskać do niego dostęp, lub pobierz go w oryginalnym formacie."
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Access rights' is 'prawa dostępu' in the interface, not 'uprawnienia dostępu'.",
+   "was": "Uprawnienia dostępu zmienione",
+   "s": "Prawa dostępu zostały zmienione"
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "style",
+   "sev": "minor",
+   "d": "The plural 'Dostępy' is jargon copied from the wrong English plural; a tab is named 'Dostęp'.",
+   "was": "Dostępy",
+   "s": "Dostęp"
+  },
+  {
+   "id": "Common:ActionCannotBeUndone",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The negated verb requires the genitive: 'tej akcji', not 'tę akcję'.",
+   "was": "<1>Uwaga:</1> tę akcję nie można cofnąć.",
+   "s": "<1>Uwaga:</1> tej akcji nie można cofnąć."
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label and the price run together without a colon, so the sentence reads as broken.",
+   "was": "Dodatkowe kopie zapasowe {{currency}} za 1 kopię zapasową. <1>Szczegóły</1>.",
+   "s": "Dodatkowe kopie zapasowe: {{currency}} za 1 kopię zapasową. <1>Szczegóły</1>."
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label and the price run together without a colon, so the sentence reads as broken.",
+   "was": "Dodatkowe kopie zapasowe {{currency}} za 1 kopię zapasową. <1>Doładuj i aktywuj</1> funkcje kopii zapasowych",
+   "s": "Dodatkowe kopie zapasowe: {{currency}} za 1 kopię zapasową. <1>Doładuj i aktywuj</1> funkcje kopii zapasowych"
+  },
+  {
+   "id": "Common:AdditionalDiskStorage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means 'additional storage devices' in the plural; the service is extra disk space, called 'dodatkowa przestrzeń dyskowa' in its other messages.",
+   "was": "Dodatkowe pamięci masowe",
+   "s": "Dodatkowa przestrzeń dyskowa"
+  },
+  {
+   "id": "Common:AdditionalStorage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The masculine 'Dodatkowy' does not agree with an amount such as '100 GB'.",
+   "was": "Dodatkowy {{amount}}",
+   "s": "Dodatkowe {{amount}}"
+  },
+  {
+   "id": "Common:AdditionalStorageInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Dodatkowe pamięć masowe' mixes plural adjectives with a singular noun.",
+   "was": "Dodatkowe pamięć masowe",
+   "s": "Dodatkowa przestrzeń dyskowa"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Dożywotni' means for a person's whole life; the limit is a total that never resets, called 'łącznie' in the limit options.",
+   "was": "Dożywotni limit wydatków.",
+   "s": "Łączny limit wydatków."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Dożywotni' means for a person's whole life; the limit is a total that never resets, called 'łącznie' in the limit options.",
+   "was": "Dożywotni limit na użytkownika: {{amount}}. Wydatki poszczególnych użytkowników znajdziesz w sekcji <1>Kontakty</1>.",
+   "s": "Łączny limit na użytkownika: {{amount}}. Wydatki poszczególnych użytkowników znajdziesz w sekcji <1>Kontakty</1>."
+  },
+  {
+   "id": "Common:AdminAdjustment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means 'correction of the administrators', while the row shows a change in their number.",
+   "was": "Korekta administratorów",
+   "s": "Zmiana liczby administratorów"
+  },
+  {
+   "id": "Common:AdministratorDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Administrować' governs the instrumental, so 'ich administrowanie' is wrong; 'pokoje wirtualne' is also an outdated name for rooms.",
+   "was": "Konfiguracja przestrzeni roboczej, tworzenie pokoi i ich administrowanie, możliwość zapraszania użytkowników do przestrzeni roboczej i pokoi wirtualnych oraz zarządzania nimi, możliwość zarządzania prawami dostępu.",
+   "s": "Konfiguracja przestrzeni roboczej, tworzenie pokoi i administrowanie nimi, możliwość zapraszania użytkowników do przestrzeni roboczej i pokoi oraz zarządzania nimi, możliwość zarządzania prawami dostępu."
+  },
+  {
+   "id": "Common:AgentCover",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural 'agentów' is wrong: the cover belongs to one agent.",
+   "was": "Okładka agentów",
+   "s": "Okładka agenta"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is neuter here but feminine in the sibling messages ('AI nie jest aktywna'), and the section is now called 'Czat AI', not 'Pokoje AI'.",
+   "was": "AI zostało wyłączone. Pokoje AI będą niedostępne, dopóki superadministrator ponownie go nie włączy.",
+   "s": "AI została wyłączona. Czat AI będzie niedostępny, dopóki superadministrator ponownie jej nie włączy."
+  },
+  {
+   "id": "Common:AiTemplateInstructionsNotSaved",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The masculine 'został zainstalowany' does not fit every inserted name; the sibling message uses the impersonal 'Zainstalowano'.",
+   "was": "{{name}} został zainstalowany bez instrukcji z szablonu, ponieważ nie udało się ich zapisać.",
+   "s": "Zainstalowano {{name}} bez instrukcji z szablonu, ponieważ nie udało się ich zapisać."
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kwota' is a sum of money, while the field takes an amount of storage in gigabytes.",
+   "was": "Kwota ({{storageUnit}})",
+   "s": "Ilość ({{storageUnit}})"
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "style",
+   "sev": "minor",
+   "d": "'i 5 więcej' is a calque of 'and 5 more'; Polish says 'i jeszcze 5'.",
+   "was": "i <1>{{count}} więcej</1>",
+   "s": "i <1>jeszcze {{count}}</1>"
+  },
+  {
+   "id": "Common:Anonymous",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Uses the adverb 'anonymously', while the string stands in place of a user's name.",
+   "was": "Anonimowo",
+   "s": "Anonimowy użytkownik"
+  },
+  {
+   "id": "Common:AnyFiles",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Wszelkie pliki' means 'all manner of files'; for an accepted file type Polish uses 'dowolne'.",
+   "was": "Wszelkie pliki",
+   "s": "Dowolne pliki"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Domena' reads as an internet domain, while the sentence ends with the name of a field of knowledge.",
+   "was": "Stworzę {{count}} agenta-eksperta i 1 arbitra dla domeny",
+   "s": "Stworzę {{count}} agenta-eksperta i 1 arbitra w dziedzinie"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Domena' reads as an internet domain, while the sentence ends with the name of a field of knowledge.",
+   "was": "Stworzę {{count}} agentów-ekspertów i 1 arbitra dla domeny",
+   "s": "Stworzę {{count}} agentów-ekspertów i 1 arbitra w dziedzinie"
+  },
+  {
+   "id": "Common:ArbiterRunning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means 'starting up', while the status says the arbiter is already running.",
+   "was": "Uruchamianie...",
+   "s": "W toku..."
+  },
+  {
+   "id": "Common:ArchiveEmptyScreen",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma closing the clause 'których nie używasz' is missing.",
+   "was": "Możesz archiwizować pokoje, których nie używasz i przywracać je w przestrzeni roboczej w dowolnej chwili lub usuwać na stałe. Pokoje te pojawią się tutaj.",
+   "s": "Możesz archiwizować pokoje, których nie używasz, i przywracać je w przestrzeni roboczej w dowolnej chwili lub usuwać na stałe. Pokoje te pojawią się tutaj."
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The action is left in English, while another string already says 'Zapytaj AI'.",
+   "was": "Ask AI",
+   "s": "Zapytaj AI"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Speaks of 'recipient permissions', while roles are assigned, as in 'Przypisz role odbiorców' elsewhere.",
+   "was": "Formularz został pomyślnie wysłany do {{roomName}}. Przypisz uprawnienia odbiorcy wybranym użytkownikom, aby umożliwić im wypełnianie formularza. Czy chcesz kontynuować teraz, czy wrócić do tego później?",
+   "s": "Formularz został pomyślnie przesłany do {{roomName}}. Przypisz role odbiorców wybranym użytkownikom, aby umożliwić im wypełnianie formularza. Czy chcesz kontynuować teraz, czy wrócić do tego później?"
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Kopie zapaszy' is a broken phrase instead of 'kopie zapasowe', used twice.",
+   "was": "Utwórz kopie zapaszy danych, aby chronić swoje dane. Kopie zapaszy można tworzyć ręcznie lub automatycznie.",
+   "s": "Twórz kopie zapasowe, aby chronić swoje dane. Kopie zapasowe można tworzyć ręcznie lub automatycznie."
+  },
+  {
+   "id": "Common:BackupProgress",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon between the label and the percentage is missing.",
+   "was": "Kopia zapasowa {{progress}}%",
+   "s": "Kopia zapasowa: {{progress}}%"
+  }
+ ]
+}

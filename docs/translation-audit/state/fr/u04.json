@@ -1,0 +1,584 @@
+{
+ "lang": "fr",
+ "unit": "u04",
+ "at": "2026-12-24T13:32:58.449Z",
+ "hashes": "3cb67f72531810a85729148e0fb6bc93dc3b40093c942444f1485cbda017ceb6bc156e22259b82ad6075523e0f3e25d759b009f57ef784909bff1bf150293c321114b81650ba9fef6f5ca5e7ee536674292c3dfbbc38876c1cc2e73d28ea6f0cefd8a76bff40834a7446d48d281867bc91f13e9a2afed578417d2b983072ad67873765f9145e51d2d89c4bf8ec0dabddde27b0fbec853ff485e7a6f28b04dec2d8f7a5b813aa2ec5f8db9f21b3517960bb32aefaf1db31b6b4abc3cf4bdf58d9478fe9985826538b6f89f823264c7d794db67d6999412aed3ebaacfd3b3fa52f4b7daab2e902644389a52bbda6a39481d5404861158881cd4fa7678ac0dd3bc24294e9e2e1fe67f9e9e26f0bae43327b7de180b85fdd760790b9f3ea92e4d407f3120527d28cc038e5636c6e1cadec6c38a00015cca047cca72029354e7efb84e84221fb9b2f4838df02c4597c3b8af6ea010be92ab32effb6c3295974a97bd3c7e19afa441c91f5d9d8a50da5bf364501f19054a9e52e03f08abc431c1278d5c8895f4ceb2f5e02e9ccd42ffa49c2246d9107410718a9199dac4d85bb7e4d85cd6bb29d300f0d8180415770960ca3b508dd2504a92e73b2a304da9abaf472e25bc1f924727467acd0748209d3c935869ed2c1f3ea20472fd1ce8f942f59d4c157fe513ce9d20695848d5d8ee738d75359e33a6a62e881c9e3ab914f54be7a705caf8d3ed9a6e59f148e36f4ecdbcb6996bc2dfa7d8bba4cc1ded302087c3a6ac1a6b79cf0d1a7ba9cf9d1f204ba953f826ee7b6820ec3e2ff738c9f1f51a5df9802c9c778a10fb6badb4eca69b5f6403cebef5ae61179219886d35e78fa606b30045dfb8f701dee90d36c2623f5c8f4fbc31d225d5c6e1fc05c48a3c09da6dc0067d3f3b52d39ea3640b399ef2e49b0aad960c9f2079ba55a0d5439fe6d3ca2f1bf9bbc504ae2c995254b9bfa726374249b09fec4db177e26736be5dcf1458826fb12dab34cbbd8eca98cf17ae20b9cb72dfab239ba49217ade874aa3a3bf7e653972cf690ddc894487f5517a3421ec1b33a50f2ba03b73a4302477131f293802382fa23c4bde4bb6a9e7af03005b35f727d871e97f693b905751d7ea78c7b17396060f75e5a8969cdd53e40a409db0dbc3c5b18c3f5792b0b367956ecf189e34b351e53e05a68b7bf41ad1cf1e6784322a88100c97ed0e8f5933c05ae344749e095d711a26ff36865073820dfe9c50dde2baaa5fa2e0d19b79cc9e388988aa8945824a5fa2ba4642f08132687e66e8c5a48bf24303fe4b23091d8184a1ca8f96ef9ab79eb1a6bc9230a01c77232d29d25510b772d4b350eb723f297c1ffe9eadc8e2d4f0323fd9b1890ac5a58ee5851d16154746dec9f9605ed697ecef59a24c84f291ef371c8b81d68cff6edf4d96862dd66533e4b301219f508d4d51663edbcbe6ff964fb6ef08b48f9a3c747aefa71cf1beca27a3392036dc0287a0f824d3dde69542e79e1178da53cb8d61b6724836a081aea2e80aba0473d05eabbcc88d325ee57faa09b27ed39c230e7fbf52202d48588ac63f969ae6e6ddf6fac4047a2e116cf63e1162f8535369b2dbbb0adeb737c34a786c29200a35718fdf8519499bd891186d8c4b1a84aa073b67944b2bb32616fc6f54a85ca0a4be4ad201e5b8c7d20223325056603baa730322f67bfdeeeb78e1da70fa0f85026399a682351184757a8f9c6fecc334defdd628b6063fc748e391efb7e3ed1b1398e7d0a7e441aa6c2a6e696fa5486e4670b0ee9655a942953f63206d596afcd15a3f36ef77d92b7905947212a4c4db8b4251168e9873393269887e8018c5966b8dd913675e97b3ab7254a13dbbee38a8592a8e640acab996d25c6b5eb454925095afb6830a9a7983b8e491fab8458351769a6d35d201fb7807fd26088c3140fb2c3badfde5d145d16dabfede52bc5c376d7cfe9ba2e102121ad6250918515d6590964c1fd21db8b937dd2702f61f9d0d9b9e3c1b9988fd9c4f1223207328499f44e1da98516f4e2b86dc44ad7ca7db4b8f5b7a9c23a7246d031c115a5ba138466ac495e4d21a3378a2555dc7e38431e18bf857ce154123423b39be1440deb42222f317395444c6a4495896120d3612768d4618bcc24e8d2010fe4f19752f56de3ebf5d415ee8d76048b65b09e077d44bd259dc9430b4621b14502d03c4f1192879ed8c5e36b75f2ce70a30ba352daaa081a52db124e5aba7db4fc3ee9d826e2b153542d8769ad77fa757e5b6ad4d98f7e8f412212ef438d948bfdad58a326137282680f48414b56fc6637441b966509126d9fa09cb8ffd54a1781e08eb84ad7bd900b86884b71a4e3e4ff216a933cb77150b8ad16fd21600214c0fe93c019da41811f12d372584e279f725d6802c373f3e3ec5a51fd0c107bc89d729b355d845d4ff30cc8aae8da4219944e94804ad26d8c0cc1ff055aa9f067a98c7e682f6799ca35c1f26e175197207188706c90ff528e0688f65458b144f8160bdb7d78f75e817c3a100207a17e809888a7e2b6bb00843f2bb03aa7ff1dc6087fbfc3f61f07a3ee434b13a9126be643c733967908018e6352d9813d06c1889cfe83af83577618e9b0efd1c3fa2a537c567bc54956ac3907154989d5a36c21f6e0f9caa41",
+ "findings": [
+  {
+   "id": "Common:SectionMoveNotification",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is always the Trash section (Corbeille), which needs the article; the text reads 'vers Corbeille'.",
+   "was": "Le fichier sera déplacé vers {{sectionName}} {{date}}",
+   "s": "Le fichier sera déplacé vers la {{sectionName}} {{date}}"
+  },
+  {
+   "id": "Common:SelectAnOptionOrCreateOne",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken imperative: 'ou en créez une' must be 'ou créez-en une'.",
+   "was": "Sélectionnez une option ou en créez une",
+   "s": "Sélectionnez une option ou créez-en une"
+  },
+  {
+   "id": "Common:SelectorFormRoomEmptyScreenDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is called 'espace de remplissage de formulaires' everywhere else, and the definite article points to a space that does not exist yet.",
+   "was": "Pour partager votre formulaire et collecter des réponses, créez l'espace de remplissage des formulaires.",
+   "s": "Pour partager votre formulaire et collecter des réponses, créez un espace de remplissage de formulaires."
+  },
+  {
+   "id": "Common:ServerSideEncryptionMethod",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Server-side is 'côté serveur', as in the sibling Amazon S3 strings; 'partie serveur' is a calque.",
+   "was": "Méthode de chiffrement partie serveur",
+   "s": "Méthode de chiffrement côté serveur"
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product is called 'espace de travail', not 'portail', and the service name lacks its article while Recherche IA has one.",
+   "was": "Définissez des limites de dépenses pour l'ensemble du portail et par utilisateur. <1>Une seule limite couvre à la fois Agents et outils IA et la Recherche IA.</1>",
+   "s": "Définissez des limites de dépenses pour l'ensemble de l'espace de travail et par utilisateur. <1>Une seule limite couvre à la fois les agents et outils IA et la recherche IA.</1>"
+  },
+  {
+   "id": "Common:SetToDefault",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The action resets the quota to the default value, but the French says to define what the default value is.",
+   "was": "Définir la valeur par défaut",
+   "s": "Rétablir la valeur par défaut"
+  },
+  {
+   "id": "Common:SharePermissionsEntityAccessScope",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The last variable is 'le dossier' or 'la salle', so the text reads 'le contenu de le dossier' without the required contraction.",
+   "was": "<1>{{accessType}}</1> pourra <3>{{accessRights}}</3> {{shareContents}} de {{shareParent}}.",
+   "s": "<1>{{accessType}}</1> pourra <3>{{accessRights}}</3> {{shareContents}} dans {{shareParent}}."
+  },
+  {
+   "id": "Common:ShowFeedbackAndSupport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The link name is left in English, while the link itself is labelled 'Commentaires & assistance' in French.",
+   "was": "Afficher le lien Feedback & Support",
+   "s": "Afficher le lien Commentaires & assistance"
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The unit (Go) is masculine and lacks its article ('arrondie à Go la plus proche'), and 'votre 250 Go' has the wrong number.",
+   "was": "Vous garderez l'accès à la totalité de votre {{amount}} jusqu'à la fin de votre période de facturation payée. Si votre stockage dépasse la nouvelle limite au début de la période suivante, vous serez facturé pour l'utilisation réelle, arrondie à {{storageUnit}} la plus proche.",
+   "s": "Vous garderez l'accès à la totalité de vos {{amount}} jusqu'à la fin de votre période de facturation payée. Si votre stockage dépasse la nouvelle limite au début de la période suivante, vous serez facturé pour l'utilisation réelle, arrondie au {{storageUnit}} le plus proche."
+  },
+  {
+   "id": "Common:TariffAdminAdjustmentWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The French speaks of administrators assigned to the user instead of the administrators the workspace has assigned.",
+   "was": "Votre limite actuelle de {{admins}} administrateurs reste en vigueur jusqu'à la fin de votre période de facturation. Si vous dépassez la nouvelle limite, les frais seront basés sur les administrateurs qui vous sont assignés.",
+   "s": "Votre limite actuelle de {{admins}} administrateurs reste en vigueur jusqu'à la fin de votre période de facturation. Si vous dépassez la nouvelle limite, les frais seront calculés en fonction du nombre d'administrateurs attribués."
+  },
+  {
+   "id": "Common:TopUpCreditsChargeHint",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Après que' takes the indicative, not the subjunctive 'ayez ajouté'.",
+   "was": "Le montant saisi sera débité après que vous ayez ajouté votre méthode de paiement",
+   "s": "Le montant saisi sera débité après l'ajout de votre méthode de paiement"
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "style",
+   "sev": "minor",
+   "d": "The tour step uses the infinitive, while the other steps address the user in the imperative.",
+   "was": "Gérer votre plan d'abonnement et les détails de paiement pour cet espace de formulaires.",
+   "s": "Gérez votre plan d'abonnement et les détails de paiement pour cet espace de formulaires."
+  },
+  {
+   "id": "Common:TrashAutoDeleteWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is always Corbeille, which needs the article; the text reads 'dans Corbeille'.",
+   "was": "Les éléments dans {{sectionName}} sont automatiquement supprimés après 30 jours.",
+   "s": "Les éléments de la {{sectionName}} sont automatiquement supprimés après 30 jours."
+  },
+  {
+   "id": "Common:TrashFunctionalityDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is always Corbeille, which needs the article; the text reads 'dans Corbeille' and 'depuis Corbeille'.",
+   "was": "Tous les éléments supprimés de {{appName}} sont déplacés ici. Vous pouvez restaurer les éléments supprimés par erreur ou les supprimer définitivement. Les éléments dans {{sectionName}} sont automatiquement supprimés après 30 jours. Veuillez noter que les éléments supprimés depuis {{sectionName}} ne peuvent pas être restaurés.",
+   "s": "Tous les éléments supprimés de {{appName}} sont déplacés ici. Vous pouvez restaurer les éléments supprimés par erreur ou les supprimer définitivement. Les éléments de la {{sectionName}} sont automatiquement supprimés après 30 jours. Veuillez noter que les éléments supprimés de la {{sectionName}} ne peuvent pas être restaurés."
+  },
+  {
+   "id": "Common:TrashMoveConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is always Corbeille, which needs the article; the text reads 'vers Corbeille'.",
+   "was": "Afficher une notification lors du déplacement d'éléments vers {{sectionName}}",
+   "s": "Afficher une notification lors du déplacement d'éléments vers la {{sectionName}}"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The number is the days remaining, but the French reads as the length of the trial period.",
+   "was": "Période d'essai {{count}} jours",
+   "s": "Période d'essai : {{count}} jours restants"
+  },
+  {
+   "id": "Common:UnitCount",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "French needs a space before the colon, as in the rest of the interface.",
+   "was": "{{unit}}: {{count}}",
+   "s": "{{unit}} : {{count}}"
+  },
+  {
+   "id": "Common:UpgradeBeforeYouUpgrade",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upgrade to a paid edition is rendered as update; the settled term is mise à niveau.",
+   "was": "Avant la mise à jour",
+   "s": "Avant la mise à niveau"
+  },
+  {
+   "id": "Common:UpgradeChoosePathTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upgrade to a paid edition is rendered as update; the settled term is mise à niveau.",
+   "was": "Choisissez votre option de mise à jour",
+   "s": "Choisissez votre option de mise à niveau"
+  },
+  {
+   "id": "Common:UpgradeEditorsUnavailableNote",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upgrade is rendered as update; the settled term is mise à niveau.",
+   "was": "Veuillez noter que les éditeurs seront indisponibles pendant la mise à jour.",
+   "s": "Veuillez noter que les éditeurs seront indisponibles pendant la mise à niveau."
+  },
+  {
+   "id": "Common:UpgradeToProBannerHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Enterprise-ready is translated as ready to use, so the point about enterprise use is lost.",
+   "was": "Obtenez un accès gratuit à la suite bureautique prête à l'emploi pendant 30 jours",
+   "s": "Obtenez un accès gratuit à une suite bureautique adaptée aux entreprises pendant 30 jours"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationAboutShort",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word Edition and its word order are kept, which gives 'd'Entreprise Edition'.",
+   "was": "En savoir plus à propos d'{{license}} Edition sur le <1>site web officiel</1>",
+   "s": "En savoir plus sur l'édition {{license}} sur le <1>site web officiel</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationPurchase",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma after the introductory phrase is missing, and 'question d'achat' is a calque.",
+   "was": "Pour toute question d'achat contactez-nous à <1>{{email}}</1>",
+   "s": "Pour toute question sur l'achat, contactez-nous à <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemLicenseHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, while the neighbouring header 'Édition mobile.' in the same list has it.",
+   "was": "Licence à vie",
+   "s": "Licence à vie."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemMobileDescr",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The accent is missing in 'Éditez', while the header above it is written 'Édition mobile'.",
+   "was": "Editez les documents, les feuilles de calcul et les diapositives dans le navigateur web mobile.",
+   "s": "Éditez les documents, les feuilles de calcul et les présentations dans les navigateurs mobiles."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemScalabilityDescr",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The accent is missing in 'Éditez', while other strings write 'Édition' and 'Éditeurs'.",
+   "was": "Editez et coéditez vos documents confortablement quelle que soit la taille de votre équipe.",
+   "s": "Éditez et coéditez vos documents confortablement, quelle que soit la taille de votre équipe."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemScalabilityHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, while the neighbouring header 'Édition mobile.' in the same list has it.",
+   "was": "Scalabilité et regroupement en grappes",
+   "s": "Scalabilité et regroupement en grappes."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemSupportHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, while the neighbouring header 'Édition mobile.' in the same list has it.",
+   "was": "Assistance technique",
+   "s": "Assistance technique."
+  },
+  {
+   "id": "Common:UsageDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Frais' is always plural, so 'leur frais mensuel' is an agreement error.",
+   "was": "Examinez vos dépenses par service. Les services basés sur l’utilisation affichent les coûts réels ; les abonnements affichent leur frais mensuel pour la période sélectionnée.",
+   "s": "Examinez vos dépenses par service. Les services basés sur l’utilisation affichent les coûts réels ; les abonnements affichent leurs frais mensuels pour la période sélectionnée."
+  },
+  {
+   "id": "Common:UseTemplate",
+   "type": "style",
+   "sev": "minor",
+   "d": "This is a button, and buttons in the interface use the infinitive, not the imperative.",
+   "was": "Utilisez ce modèle",
+   "s": "Utiliser ce modèle"
+  },
+  {
+   "id": "Common:UserLimitDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Rejoindre' needs an object; the same panel already calls these people 'utilisateurs inscrits'.",
+   "was": "Définir le nombre d'utilisateurs pouvant rejoindre via ce lien d'invitation.",
+   "s": "Définir le nombre d'utilisateurs pouvant s'inscrire via ce lien d'invitation."
+  },
+  {
+   "id": "Common:ViewTiles",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Carreaux' means ceramic tiles; the view is called 'vue mosaïque' elsewhere in the interface.",
+   "was": "Carreaux",
+   "s": "Mosaïque"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is called 'gestionnaire d'agent', as in the sibling warning, and the final period is missing.",
+   "was": "Voulez-vous vraiment quitter cet agent ? Vous pourrez le rejoindre à nouveau via une nouvelle invitation envoyée par un administrateur de l'agent",
+   "s": "Voulez-vous vraiment quitter cet agent ? Vous pourrez le rejoindre à nouveau via une nouvelle invitation d'un gestionnaire d'agent."
+  },
+  {
+   "id": "Common:WantToContinue",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space before the question mark is missing.",
+   "was": "Voulez-vous vraiment continuer?",
+   "s": "Voulez-vous vraiment continuer ?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared links are called 'liens partagés' in the interface, not 'liens externes'.",
+   "was": "Tous les liens externes de cette salle deviendront actifs et son contenu sera accessible à tous les utilisateurs disposant du lien. Voulez-vous restaurer la salle ?",
+   "s": "Tous les liens partagés de cette salle deviendront actifs et son contenu sera accessible à tous les utilisateurs disposant du lien. Voulez-vous restaurer la salle ?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared links are called 'liens partagés' in the interface, and several rooms are meant, not one ('les liens de la salle').",
+   "was": "Tous les liens externes des salles restaurées deviendront actifs et leur contenu sera accessible à tous ceux qui possèdent les liens de la salle. Voulez-vous restaurer les salles ?",
+   "s": "Tous les liens partagés des salles restaurées deviendront actifs et leur contenu sera accessible à tous ceux qui possèdent les liens des salles. Voulez-vous restaurer les salles ?"
+  },
+  {
+   "id": "Common:WarningCopyToFormRoom",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The definite article makes it sound like one particular form of the company, while any PDF form of this format is meant.",
+   "was": "Le fichier ne peut pas être copié dans cet espace. Veuillez essayer de copier le formulaire PDF de {{organizationName}}.",
+   "s": "Le fichier ne peut pas être copié dans cet espace. Veuillez essayer de copier un formulaire PDF {{organizationName}}."
+  },
+  {
+   "id": "Common:WelcomeFeature2",
+   "type": "style",
+   "sev": "minor",
+   "d": "The other feature cards use the infinitive, and 'surveiller les progrès' is a calque of monitor progress.",
+   "was": "Surveillez les progrès et les soumissions instantanément",
+   "s": "Suivre la progression et les soumissions instantanément"
+  },
+  {
+   "id": "Common:WelcomeToAIForms",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Bienvenue sur Formulaires d'IA' is a calque, and the interface writes 'IA' without 'd'' in such names (Outils IA, Chat IA).",
+   "was": "Bienvenue sur Formulaires d'IA",
+   "s": "Bienvenue dans Formulaires IA"
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text is shown when no payment method was added, but the French says that no payment was added.",
+   "was": "Vous n'avez ajouté aucun paiement",
+   "s": "Vous n'avez ajouté aucune méthode de paiement"
+  },
+  {
+   "id": "Common:YouHaveUnsavedChanges",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Save is 'enregistrer' (as in 'Modifications non enregistrées'); 'sauvegarder' is used for backups.",
+   "was": "Vous avez des modifications non sauvegardées",
+   "s": "Vous avez des modifications non enregistrées"
+  },
+  {
+   "id": "Common:YouWillBeContacted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dangling infinitive: the sentence says that the sales team creates the request.",
+   "was": "L’équipe de vente vous contactera après avoir créé la demande.",
+   "s": "L’équipe de vente vous contactera une fois la demande créée."
+  },
+  {
+   "id": "CompletedForm:CheckReadyForms",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The button opens the folder with completed forms, but 'vérifier' means to verify them.",
+   "was": "Vérifier les formulaires prêts",
+   "s": "Consulter les formulaires remplis"
+  },
+  {
+   "id": "CompletedForm:CompletedFormDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence has no verb.",
+   "was": "Votre formulaire rempli et enregistré",
+   "s": "Votre formulaire a été rempli et enregistré"
+  },
+  {
+   "id": "CompletedForm:DescriptionForAnonymous",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order 'Au formulaire PDF soumis un numéro unique a été attribué' is not natural French.",
+   "was": "Au formulaire PDF soumis un numéro unique a été attribué. Pour vérifier l'état du formulaire, contactez le propriétaire du formulaire.",
+   "s": "Un numéro unique a été attribué au formulaire PDF que vous avez soumis. Pour vérifier son état, contactez le propriétaire du formulaire."
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term is 'authentification à deux facteurs', and 'continuer le travail dans l'espace de travail' is clumsy.",
+   "was": "L'authentification à 2 facteurs est activée pour assurer une protection supplémentaire. Entrez votre numéro de téléphone portable pour continuer le travail dans l'espace de travail. Le numéro de téléphone portable doit être entré en utilisant le format international avec le code du pays.",
+   "s": "L'authentification à deux facteurs est activée pour assurer une protection supplémentaire. Entrez votre numéro de téléphone portable pour continuer à travailler dans l'espace de travail. Le numéro de téléphone portable doit être saisi au format international avec l'indicatif du pays."
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the workspace was deactivated, but it says that the user's account was deactivated.",
+   "was": "Votre compte a été désactivé avec succès. Dans 10 secondes, vous serez redirigé vers le <1>site</1>.",
+   "s": "Votre espace de travail a été désactivé avec succès. Dans 10 secondes, vous serez redirigé vers le <1>site</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the workspace was reactivated, but it says that the user's account was reactivated.",
+   "was": "Votre compte a été réactivé avec succès. Dans 10 secondes, vous serez redirigé vers l'<1>espace de travail</1>.",
+   "s": "Votre espace de travail a été réactivé avec succès. Dans 10 secondes, vous serez redirigé vers l'<1>espace de travail</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the whole workspace was deleted, but it says that the user's account was deleted.",
+   "was": "Votre compte a été supprimé avec succès. Dans 10 secondes, vous serez redirigé vers le <1>site</1>.",
+   "s": "Votre espace de travail a été supprimé avec succès. Dans 10 secondes, vous serez redirigé vers le <1>site</1>."
+  },
+  {
+   "id": "Consent:ConsentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The app name is not connected to the rest: 'conformément à App la Politique de confidentialité et aux Conditions'.",
+   "was": "Les données partagées avec <strong>{{displayName}}</strong> seront traitées conformément à <strong>{{nameApp}}</strong> <6>la Politique de confidentialité</6> et <6>aux Conditions de service</6>. Vous pouvez révoquer ce consentement à tout moment dans les paramètres de votre compte {{organizationName}} {{productName}}.",
+   "s": "Les données partagées avec <strong>{{displayName}}</strong> seront traitées conformément à la <6>politique de confidentialité</6> et aux <6>conditions de service</6> de <strong>{{nameApp}}</strong>. Vous pouvez révoquer ce consentement à tout moment dans les paramètres de votre compte {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Consent:SignedInAs",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label shows the current user's own account, but the French says 'he signed in as'.",
+   "was": "S'est connecté en tant que",
+   "s": "Connecté en tant que"
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The site link follows this text, but the preposition 'to' is lost, so it reads 'Pour continuer site'.",
+   "was": "Pour continuer",
+   "s": "Pour continuer vers"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarkElements",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The section is for adding elements to one watermark, but the French says to add watermarks, like the checkbox above it.",
+   "was": "Ajouter des filigranes",
+   "s": "Ajouter des éléments au filigrane"
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Numéro de série' is the serial number of a product; the position number in a list is 'numéro d'ordre'.",
+   "was": "Activez l'indexation automatique pour indexer les fichiers et les dossiers par numéro de série. Le tri par numéro sera défini par défaut pour tous les utilisateurs.",
+   "s": "Activez l'indexation automatique pour indexer les fichiers et les dossiers par numéro d'ordre. Le tri par numéro sera défini par défaut pour tous les utilisateurs."
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomConfirmation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party storage is called 'stockage tiers' everywhere else, not 'stockage de tiers'.",
+   "was": "Poursuivre sans connecter le stockage ?\nVous avez sélectionné une option de stockage de tiers qui n’est pas encore connectée. Si vous continuez sans connecter le service, cette option ne sera pas ajoutée.",
+   "s": "Poursuivre sans connecter le stockage ?\nVous avez sélectionné une option de stockage tiers qui n’est pas encore connectée. Si vous continuez sans connecter le service, cette option ne sera pas ajoutée."
+  },
+  {
+   "id": "CreateEditRoomDialog:RoomEditing",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The dialog title says 'room of the editing' instead of 'editing of the room'.",
+   "was": "Salle de l’édition",
+   "s": "Modification de la salle"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing at the start of a full sentence.",
+   "was": "Quota de stockage est fixé par salle. Vous pouvez modifier cette valeur ou désactiver la limite de stockage.",
+   "s": "Le quota de stockage est fixé par salle. Vous pouvez modifier cette valeur ou désactiver la limite de stockage."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionFormSpace",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing at the start of a full sentence.",
+   "was": "Quota de stockage est fixé par espace. Vous pouvez modifier cette valeur ou désactiver la limite de stockage.",
+   "s": "Le quota de stockage est fixé par espace. Vous pouvez modifier cette valeur ou désactiver la limite de stockage."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Auparavant' means formerly; the sentence must say that the service has to be connected first.",
+   "was": "Auparavant, vous devez connecter le service correspondant dans la section \"Intégration\". Dans le cas contraire, la connexion ne sera pas possible.",
+   "s": "Vous devez d'abord connecter le service correspondant dans la section \"Intégration\". Dans le cas contraire, la connexion ne sera pas possible."
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreviewHelp",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Image' is feminine, so 'Cet image' is wrong, and 'image avec l'aperçu' is a calque.",
+   "was": "Cet image avec l'aperçu montre approximativement comment le filigrane s'affichera dans vos fichiers.",
+   "s": "Cet aperçu montre approximativement comment le filigrane s'affichera dans vos fichiers."
+  },
+  {
+   "id": "DataReassignmentDialog:DeleteProfileIsFinished",
+   "type": "style",
+   "sev": "minor",
+   "d": "This is an option label, which takes the infinitive; the imperative reads as an order to the user.",
+   "was": "Supprimez le profil lorsque la réaffectation est terminée",
+   "s": "Supprimer le profil lorsque la réaffectation est terminée"
+  },
+  {
+   "id": "DataReassignmentDialog:DescriptionDataReassignment",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'contact' is missing, so 'par contact' reads as 'by touch'.",
+   "was": "Nous transférerons les fichiers partagés et les salles créées par contact.",
+   "s": "Nous transférerons les fichiers partagés et les salles créés par le contact."
+  },
+  {
+   "id": "DataReassignmentDialog:RoomsOnlyReassignment",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'contact' is missing, so 'par contact' reads as 'by touch'.",
+   "was": "Nous transférerons les salles créées par contact.",
+   "s": "Nous transférerons les salles créées par le contact."
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescriptionPlural",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'éléments' is missing.",
+   "was": "Vous êtes sur le point de supprimer <1>éléments ({{count}})</1> de la liste. Souhaitez-vous vraiment continuer ?",
+   "s": "Vous êtes sur le point de supprimer les <1>éléments ({{count}})</1> de la liste. Souhaitez-vous vraiment continuer ?"
+  },
+  {
+   "id": "DeleteProfileEverDialog:CannotReassignFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reassign is 'réaffecter' on the buttons of the same dialog, not 'réattribuer'.",
+   "was": "Si vous supprimez plusieurs utilisateurs à la fois, vous ne pouvez pas réattribuer leurs fichiers à d'autres utilisateurs.",
+   "s": "Si vous supprimez plusieurs utilisateurs à la fois, vous ne pouvez pas réaffecter leurs fichiers à d'autres utilisateurs."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The text mixes 'réattribuer' and 'réaffectation' for one action, and the named administrator needs the definite article.",
+   "was": "{{warningMessageMyDocuments}} Tous les fichiers partagés ainsi que les salles créées par ce contact seront automatiquement réattribués à un administrateur effectuant la suppression : <1>{{userPerformedDeletion}} ({{userYou}})</1>. Réattribuez manuellement les données pour choisir un autre utilisateur de destination pour la réaffectation.",
+   "s": "{{warningMessageMyDocuments}} Tous les fichiers partagés ainsi que les salles créées par ce contact seront automatiquement réaffectés à l'administrateur effectuant la suppression : <1>{{userPerformedDeletion}} ({{userYou}})</1>. Réaffectez manuellement les données pour choisir un autre utilisateur de destination."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Several rooms and their owners are meant, not the owners of one room, and reassign is 'réaffecter' in this dialog.",
+   "was": "L'{{userCaption}} sera supprimé de toutes les salles dans lesquelles il a été invité. Les documents créés par cet {{userCaption}} dans les salles seront automatiquement réattribués aux propriétaires de la salle.",
+   "s": "L'{{userCaption}} sera supprimé de toutes les salles dans lesquelles il a été invité. Les documents créés par cet {{userCaption}} dans les salles seront automatiquement réaffectés aux propriétaires des salles."
+  },
+  {
+   "id": "DocsConnect:AnonymousSupport",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The setting allows anonymous access to documents, but 'support anonyme' reads as an anonymous help desk.",
+   "was": "Support anonyme",
+   "s": "Prise en charge de l'accès anonyme"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The French follows an older English text: it adds API keys and loses the online editing engine, the infrastructure and the scaling of the service.",
+   "was": "Intégrez les éditeurs {{productName}} — documents, feuilles de calcul, présentations, formulaires et PDF — dans votre propre plateforme. Déployez des instances cloud avec vos clés API et permettez à vos utilisateurs de co-éditer en temps réel via un abonnement flexible.",
+   "s": "Intégrez {{productName}} — un moteur d'édition en ligne pour les documents, feuilles de calcul, présentations, formulaires et PDF — dans votre propre infrastructure. Créez des instances cloud, activez la coédition en temps réel pour vos utilisateurs et faites évoluer votre service grâce à un abonnement flexible."
+  },
+  {
+   "id": "DocsConnect:DevPackSwitchFailed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before Dev Pack, while the neighbouring strings write 'passage au Dev Pack'.",
+   "was": "Impossible de passer à Dev Pack. Réessayez plus tard ou contactez l’équipe de support.",
+   "s": "Impossible de passer au Dev Pack. Réessayez plus tard ou contactez l’équipe de support."
+  },
+  {
+   "id": "DocsConnect:ReducedUsers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The row shows by how many the number of users goes down, but 'utilisateurs réduits' says that the users themselves are reduced.",
+   "was": "Utilisateurs réduits",
+   "s": "Réduction du nombre d'utilisateurs"
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The information that Dev Pack is included is lost, and the trial is given as one month instead of 30 days.",
+   "was": "Un essai gratuit d'un mois est disponible. Aucune carte bancaire requise.",
+   "s": "Un essai gratuit de 30 jours est disponible, Dev Pack inclus. Aucune carte bancaire requise."
+  }
+ ]
+}

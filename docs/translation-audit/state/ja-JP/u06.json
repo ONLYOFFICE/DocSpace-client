@@ -1,0 +1,672 @@
+{
+ "lang": "ja-JP",
+ "unit": "u06",
+ "at": "2026-12-24T14:04:48.863Z",
+ "hashes": "4c55124c760dce6ea2b25a5c99edc6463dc7989a62961340f72d957ee26d3a7f0672b335b6eb5c7cfe9976db2aece23068e83505ee5aac4916c72d10e44e48668270e6e2126ed52bc871fbfa6e4134a440b53a809638cf4f349026f15939903168be781c7783d93b6801be0c7bc4a13b7dd99cc28e69267f47ba02c13a175328dcaf2c7f77f44f25cea07b5448b2da1ae592a198867dd0a8bb2b258c7a303df81789d485e6024d788d639f3192aafa54371fb2138dc98cb95894359e0d3b0b86d137d8abeb7bc783676f131daa31a012f794cd37152eeb193be28de23b93b27cf0a62e466eaa39f02a41b740bad08ecc31582e55b7b06491e6d3c9a86f500333396ab716fea5f96cc283b87178d2b68ed56e8ceda0d3fcfffd5bf5ea1ef5c1e295b5f0dd791e07cdcccb409e7e2209f89895a1d21e2bb617a301bbed4b493b86a15f07b77cb415b75f2578db0b799d02e03a24eb0ff4ab2162c6be5e65134d265bed8577eef6b46e80ac417635ed88ee76ac49b500ea27fe9d1c14ae4f2580bf82afb7d1c297b5771e4affa3546545299155108381c4dbb059227d598dedc24d4be7becd6d37da7fa0eb040608702fdc0750b5729728b120e21ee6e2eb64759d4fb5091f5851544ae95b3ec283905670514df4c2d5560cc25b75b3e20cef4e5fd44a836b629e802568744787650eccb378149359311fea5d731e9d42a781e1cb95bc320427725ff412fa64101f7c5a2fc1bb8bf024aef58369f766b8f132189f9d589af93798989cae5ee5f76275c933d00f2ae716819e4c46a96b584e734ed9b53c883563f47ab6fd73ba3b4d98ce6316fa6f9ab601232c01e2c4b058bc8b88d64df80b7af2c6ff2bca16cd61f48a64f1137ac8720c9708ea090b61c2b1fb8e6c801cb4708f56ad3cc2ce1d2becafdf61f0093e24f8c3feb068e728f8195f2821212a1d26aeddfd242af5d4041dc56e5526573795036f0b2c60274aeb5de5cc53bfc59bcb478d8d08aff028d9c5723cb1ea71f2bba5905549c65641d4ec17e3c72bdbd43ec12a20c9388d3aefc35453586d8fa685e34578b8f0760cb195c2cde84aaacff2eb2a38f943c9c79a39e546e2f8c30adb82fa6fe90a73715283e5d4f0b8a67d11e64b3a62190185bcfa1dba9dae5b8cdc5dd24cf46a65a34fb7a8ed9f3d8a6c845a044fd2fdf39c6a8c40b2aa186702689ef3c7bcd94be350564cd5bd60664ea502f9f5420755bb2f69f2a16be1f12c6ea1da33aa5713ea9fcdd46d6688caffd69973ed0d4e7143698426033e75194a25d8fac640495e00aac19cbdc0aaa34477494ec0e75570c26778bc55434cfae3dea757ade3414cf06e4137c6fc0a306757c3ef5c53f5449d5245232de354288de13e79cfc83e8e02a22d584c7cc68c23f63695a0753ef2ce2cdcead422f2e0cff096846bd4eeb98cc0273d60dc61c4f91362d987fbb0b5476d73d1bce1b0bcda7329b9765d4331f29d2b10f424a6d49e878ded5286f172c68468034ccd55237833ef10f86696307463f63ee4a2ed2217a9f81a77cd21350a1c215a9a0fecedb885276364fd6c1099f21e016e46af37eb293d7d682b29497601e5e6470e33a5ae43ca040905965ddd449e65fd139d656d8209be3bb68336ba23a779842abeab73779391ff0d2df199c633bcbe5cc00ce26f5d89cfe7768b81d6b4fa7ea447ec455af91bff16d2c795a615a90754f287944bf86df03bd42942da9c0accbb1aa74be3f6f41cd31bd62ed9d3aa9a39b24de1424b31a196bae88754b2b3c70680c2b7653fae0d9b316bf3bd2473ea512f8269a58c0fbc5576f045ea2d4e23ca157728b8b325d25b693575adfa9a6584b3ff3a3cffffec25b1a4e0dcb742bf6ed4d9f82939ec3941b053489031c7c85ee9fddc42c8150586154d2192648eb7dc7919202558c08edb75c4a125e3896df358dcc18c7b01805fd0470d1049a3d8fe66ff6ac2ab1cbe738d89eba9e4ae95abe4081476eac27be113930fa2f59018579464bdfb7a2b6f055011411c4abaa2cee537c81a2a887a22310539d8b9d55d033ab113a05fb5b94ddf726c74862ecb6e41a5f3e73c2a06d7bb8f5515cabc7b3fd0c4b09e790f532573832c96e648566b66bf4da6c3e71cdc54639eb61f39f0ee3a408265292759a6a743246554aa25e938c29ce393c78fb4e49b1f3bf922d302c2b6097f9fdd8a0155b86c9877e7ae53c8c2b408a9404ce96c3acaf0da40eaf28c2802950d74d3e18f93d39c68aa0f4d751bb7576e37894d7359b242a2ec5bd8c5bafc11c91f5a32ebb69ded2db4bbe39bbb9b5c0d2a37db25ee70259c43c2567987c69e8b57acedff9bbbea5b31255f396bd3107ff56fc8bcdb950345ff86857ec30ad178c3e8ec2452597bcf655407a01167bfca408289161c7b852fa1c949b7971999b78ad39fd93632eb7cdac2086684911e2c0c061832995dfbda080cb043f8e9bf0d497ecddfd5700870affa67266fb65e683fe25ea03efe98b6dee5032f835495a85714deacc797ed4f87b31ddfb45c804c0e19c19bac827dbca29ae06631c1",
+ "findings": [
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public client is 「パブリッククライアント」 in the checkbox this help belongs to, not 「公開クライアント」.",
+   "was": "PKCEはクライアント認証の一形態ではなく、また、クライアントシークレットや他のクライアント認証の代替でもありません。クライアントがクライアントシークレットやprivate_key_jwtのような他のクライアント認証を使用している場合でも、PKCEの使用が推奨されます。 <br/> <strong>ご注意</strong>: PKCEはクライアント認証の代替ではないため、公開クライアントを機密クライアントとして扱うことはできません。",
+   "s": "PKCEはクライアント認証の一形態ではなく、また、クライアントシークレットや他のクライアント認証の代替でもありません。クライアントがクライアントシークレットやprivate_key_jwtのような他のクライアント認証を使用している場合でも、PKCEの使用が推奨されます。<br/> <strong>ご注意</strong>: PKCEはクライアント認証の代替ではないため、パブリッククライアントを機密クライアントとして扱うことはできません。"
+  },
+  {
+   "id": "OAuth:AllowedOrigins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「項目」 means items; the field takes allowed origins (URLs).",
+   "was": "許可された項目",
+   "s": "許可されたオリジン"
+  },
+  {
+   "id": "OAuth:CodeVerifier",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「検証者」 is a person who verifies; the PKCE code verifier is a string, 「コード検証子」.",
+   "was": "コード検証者",
+   "s": "コード検証子"
+  },
+  {
+   "id": "OAuth:DeleteApplication",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "「申請」 is an application in the sense of a request; here an app is deleted.",
+   "was": "申請を削除する",
+   "s": "アプリを削除する"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "「ドキュメントスペース」 copies an outdated name; the product calls it 「ワークスペース」.",
+   "was": "このアプリケーションを削除すると、すべてのアクティブな同意および承認が取り消されます。ユーザーがこのアプリケーションの同意画面を開こうとすると、ドキュメントスペースでエラーが発生し、指定のリダイレクトURLにリダイレクトされます。",
+   "s": "このアプリケーションを削除すると、すべてのアクティブな同意および承認が取り消されます。ユーザーがこのアプリケーションの同意画面を開こうとすると、ワークスペースでエラーが発生し、指定のリダイレクトURLにリダイレクトされます。"
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "「ドキュメントスペース」 copies an outdated name of the workspace, and the second sentence speaks of one application although several are deleted.",
+   "was": "これらのアプリケーションを削除すると、すべてのアクティブな同意および承認が取り消されます。ユーザーがこのアプリケーションの同意画面を開こうとすると、ドキュメントスペースでエラーが発生し、ユーザーは指定のリダイレクトURLにリダイレクトされます。",
+   "s": "これらのアプリケーションを削除すると、すべてのアクティブな同意および承認が取り消されます。ユーザーがこれらのアプリケーションの同意画面を開こうとすると、ワークスペースでエラーが発生し、ユーザーは指定のリダイレクトURLにリダイレクトされます。"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "OAuth 2.0 authorizes access to the API, but the translation says one accesses the product and uses the API for authentication; the brand names also run together without a space.",
+   "was": "OAuth 2.0を使用して {{organizationName}}{{productName}} にアクセスし、APIを使用して、認証やファイルへのアクセスなどのアクションを実行できます。ここでは、新しいアプリケーションを登録したり、作成したアプリケーションをリストで管理したり、無効にしたり有効にしたりすることができます。",
+   "s": "OAuth 2.0を使用して{{organizationName}} {{productName}} APIへのアクセスを認証し、ファイルへのアクセスなどの操作を実行できます。ここで新しいアプリケーションを登録し、リストから管理、有効化、無効化することができます。"
+  },
+  {
+   "id": "OAuth:Read",
+   "type": "style",
+   "sev": "minor",
+   "d": "A permission scope is called 「読み取り」 (compare 「読み取り専用」), not the plain verb 「読む」.",
+   "was": "読む",
+   "s": "読み取り"
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「URLのリダイレクト」 means redirecting URLs; the field holds redirect URLs.",
+   "was": "URLのリダイレクト",
+   "s": "リダイレクトURL"
+  },
+  {
+   "id": "OAuth:RevokeConsentLogin",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「更新する」 means to update or extend; after a revoke the user resumes automatic login.",
+   "was": "{{organizationName}}の{{productName}}を使用して{{name}}への自動ログインを更新する場合は、{{productName}}アカウントデータへのアクセス権を付与するよう求められます。",
+   "s": "{{organizationName}} {{productName}}を使用した{{name}}への自動ログインを再開する場合は、{{productName}}アカウントデータへのアクセス権を付与するよう求められます。"
+  },
+  {
+   "id": "OAuth:RevokeConsentLoginGroup",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「更新する」 means to update or extend; after a revoke the user resumes automatic login.",
+   "was": "{{organizationName}} {{productName}} を使用した自動ログインを更新する場合は、{{productName}} アカウントデータへのアクセス権を付与するよう求められます。",
+   "s": "{{organizationName}} {{productName}} を使用した自動ログインを再開する場合は、{{productName}} アカウントデータへのアクセス権を付与するよう求められます。"
+  },
+  {
+   "id": "OAuth:RevokeDialogHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spelled 「取消し」 here but 「取り消し」 in the related strings.",
+   "was": "トークンの取消し",
+   "s": "トークンの取り消し"
+  },
+  {
+   "id": "OAuth:ScopesHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says access to scopes; the header names the access scopes.",
+   "was": "スコープへのアクセス",
+   "s": "アクセススコープ"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "style",
+   "sev": "minor",
+   "d": "A permission scope is called 「書き込み」, not the plain verb 「書く」.",
+   "was": "書く",
+   "s": "書き込み"
+  },
+  {
+   "id": "Payments:NumberOfUsersAccordingToTariff",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「料金プランごとの」 means for each plan; it is the number under the current plan.",
+   "was": "料金プランごとの管理者の数：{{currentValue}}/{{maxValue}}",
+   "s": "料金プランに基づく管理者の数：{{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "PeopleTranslations:EmailChangeButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The email address is changed, which is 「メールアドレス」 in the interface; 「メール」 reads as a message.",
+   "was": "メールの変更",
+   "s": "メールアドレスの変更"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the invited guests will be removed instead of the selected guests.",
+   "was": "招待したゲストは、あなたが招待したすべてのルームから削除されます。この操作は元に戻すことはできません。",
+   "s": "選択したゲストは、あなたが招待したすべてのルームから削除されます。この操作は元に戻すことはできません。"
+  },
+  {
+   "id": "Profile:EmailChangeSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The email address was changed, which is 「メールアドレス」 in the interface; 「メール」 reads as a message.",
+   "was": "あなたのメールは正常に変更されました。",
+   "s": "メールアドレスが正常に変更されました。"
+  },
+  {
+   "id": "Profile:ErrorAccountAlreadyUse",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The error is a noun phrase (a linked account in use by others) instead of a statement.",
+   "was": "他のユーザーが使用中のリンクアカウント",
+   "s": "リンクされたアカウントは既に他のユーザーが使用しています"
+  },
+  {
+   "id": "Profile:TerminateAllSessions",
+   "type": "style",
+   "sev": "minor",
+   "d": "An action link is written as a full sentence with a period.",
+   "was": "現在のセッション以外のすべてのセッションを終了します。",
+   "s": "現在のセッション以外のすべてのセッションを終了する"
+  },
+  {
+   "id": "RoomsTour:RoomsCreateFirstTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Literal calque that reads as taking something for oneself; the step invites the user to create their own room.",
+   "was": "さあ、自分のものにしましょう",
+   "s": "次は自分のルームを作りましょう"
+  },
+  {
+   "id": "RoomsTour:RoomsPlacesTemplates",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "A stray Latin period follows the Japanese full stop, and your is lost.",
+   "was": "{{templates}} — ルームテンプレート。.",
+   "s": "{{templates}} — あなたのルームテンプレート。"
+  },
+  {
+   "id": "SMTPSettings:EnterLogin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The placeholder lost the verb enter that the neighbouring fields have.",
+   "was": "ログイン名",
+   "s": "ログイン名を入力"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「ログイン」 reads as the act of logging in; the field takes the login name.",
+   "was": "ホストのログイン",
+   "s": "ホストのログイン名"
+  },
+  {
+   "id": "SMTPSettings:HostPassword",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A Latin middle dot is put between the words, unlike the sibling field labels.",
+   "was": "ホスト·パスワード",
+   "s": "ホストのパスワード"
+  },
+  {
+   "id": "SMTPSettings:SendTestMail",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A full-width space splits 「テストメール」, and the description quotes the button without it.",
+   "was": "テスト　メールを送信する",
+   "s": "テストメールを送信"
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialog",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Pending describes the selected users, but the translation says the invitation is sent with the pending status.",
+   "was": "選択されたユーザーに招待状が「保留」ステータスで再度送信されます。",
+   "s": "「保留中」ステータスの選択されたユーザーに、招待状が再度送信されます。"
+  },
+  {
+   "id": "Settings:APIGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The verb read is lost, unlike the sibling link 「OAuth 2.0 ガイドを読む」.",
+   "was": "APIガイド",
+   "s": "APIガイドを読む"
+  },
+  {
+   "id": "Settings:AccountsUsersWithoutEmails",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Intransitive 「見つかりました」 cannot take the object particle 「を」.",
+   "was": "メールアドレスがないユーザーを<1>{{users}}人</1>見つかりました。次のステップで、それらのアカウントに必要なデータを追加できます。",
+   "s": "メールアドレスがないユーザーが<1>{{users}}人</1>見つかりました。次のステップで、それらのアカウントに必要なデータを追加できます。"
+  },
+  {
+   "id": "Settings:AccountsWithoutEmails",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Intransitive 「見つかりました」 cannot take the object particle 「を」.",
+   "was": "メールアドレスがないユーザーを<1>{{users}}人</1>見つかりました。メールアドレスを入力するか、この操作をスキップして続行できます。",
+   "s": "メールアドレスがないユーザーが<1>{{users}}人</1>見つかりました。メールアドレスを入力するか、この操作をスキップして続行できます。"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the history is saved only when the service is turned back on, while it is kept safe all along; editor is also 「エディタ」 elsewhere.",
+   "was": "{{productName}}および{{organizationName}}のすべてのエディターでAIエージェントとツールのオン/オフを切り替えます。無効にすると、{{aiSettings}}セクションが非表示になり、AIエージェントはすべてのユーザーが利用できなくなり、有料の{{organizationName}} {{aiServices}}にはアクセスできなくなります。{{aiServices}}を再度オンにすると、インタラクション履歴は安全に保存され、完全に復元されます。",
+   "s": "{{productName}}および{{organizationName}}のすべてのエディタでAIエージェントとツールのオン/オフを切り替えます。無効にすると、{{aiSettings}}セクションが非表示になり、AIエージェントはすべてのユーザーが利用できなくなり、有料の{{organizationName}} {{aiServices}}にはアクセスできなくなります。インタラクション履歴は安全に保持され、{{aiServices}}を再度オンにすると完全に復元されます。"
+  },
+  {
+   "id": "Settings:BlankDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Blank is 「空白の」 for the presentation and spreadsheet in the same list; 「新規」 means new.",
+   "was": "新規ドキュメント",
+   "s": "空白のドキュメント"
+  },
+  {
+   "id": "Settings:BlankForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Blank is 「空白の」 in the other items of the same list, not 「空の」.",
+   "was": "空の{{organizationName}} PDFフォーム",
+   "s": "空白の{{organizationName}} PDFフォーム"
+  },
+  {
+   "id": "Settings:BySms",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation SMS must be in capitals.",
+   "was": "smsで",
+   "s": "SMSで"
+  },
+  {
+   "id": "Settings:DeactivateOrDeleteSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Deactivating the workspace is 「停止する」 on its settings page, not 「無効にする」.",
+   "was": "ワークスペースを無効にする、または削除する。",
+   "s": "ワークスペースを停止または削除する。"
+  },
+  {
+   "id": "Settings:DeletePortalInfo",
+   "type": "missing_tag",
+   "sev": "minor",
+   "d": "The link wraps the verb as well instead of only the name of the Stripe customer portal.",
+   "was": "ワークスペースを削除する前に、自動課金がオフになっていることをご確認ください。自動課金の状態は、<1>Stripeカスタマーポータルで確認できます</1>。",
+   "s": "ワークスペースを削除する前に、自動課金がオフになっていることをご確認ください。自動課金の状態は、<1>Stripeカスタマーポータル</1>で確認できます。"
+  },
+  {
+   "id": "Settings:DeveloperToolsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product name Embed SDK stays in English in the other strings.",
+   "was": "開発者ツールを使って、{{organizationName}} {{editorsName}}と{{productName}}を統合・拡張・自動化しましょう — Docs Connectや埋め込みSDKから、ウェブフックやOAuthアプリまで。下からツールを選んで始めてください。",
+   "s": "開発者ツールを使って、{{organizationName}} {{editorsName}}と{{productName}}を統合・拡張・自動化しましょう — Docs ConnectやEmbed SDKから、ウェブフックやOAuthアプリまで。下からツールを選んで始めてください。"
+  },
+  {
+   "id": "Settings:DeveloperToolsDescriptionStandalone",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product name Embed SDK stays in English in the other strings.",
+   "was": "開発者ツールを使って、{{organizationName}} {{editorsName}}と{{productName}}を統合・拡張・自動化しましょう — 埋め込みSDKやウェブフックから、OAuthアプリやAPIキーまで。下からツールを選んで始めてください。",
+   "s": "開発者ツールを使って、{{organizationName}} {{editorsName}}と{{productName}}を統合・拡張・自動化しましょう — Embed SDKやウェブフックから、OAuthアプリやAPIキーまで。下からツールを選んで始めてください。"
+  },
+  {
+   "id": "Settings:DisableEmailDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray spaces surround 「ワークスペース」 inside the sentence, and the email address is verified, not a message.",
+   "was": "このボックスがチェックされている場合、{{sectionName}} ユーザーは ワークスペース で最初の認証後にメールを確認する必要がありません。",
+   "s": "このボックスがチェックされている場合、{{sectionName}}ユーザーは、ワークスペースでの最初の認証後にメールアドレスを確認する必要がありません。"
+  },
+  {
+   "id": "Settings:DocumentService",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Document Service is 「ドキュメントサービス」 in the fields of the same page, not 「文書サービス」.",
+   "was": "文書サービス",
+   "s": "ドキュメントサービス"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationHeaderHelp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the user checks the settings and then converts files; the service is what edits and converts them, and the clause 「編集・…に変換します」 is broken.",
+   "was": "クラウドワークスペースでデフォルトで使用される Docs サービスの設定を確認し、ファイルを編集・OfficeOpen XML形式に変換します。",
+   "s": "クラウドワークスペースで、ファイルの編集とOffice Open XML形式への変換にデフォルトで使用される Docs サービスの設定を確認してください。"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlApi",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Document is 「ドキュメント」 in the neighbouring fields, not 「文書」.",
+   "was": "文書編集サービスアドレス",
+   "s": "ドキュメント編集サービスのアドレス"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word internal is lost, though the sibling field has it.",
+   "was": "ワークスペースからのリクエスト用ドキュメントサービスアドレス",
+   "s": "ワークスペースからの内部リクエスト用のドキュメントサービスのアドレス"
+  },
+  {
+   "id": "Settings:EnterNumber",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「番号」 is an identifying number; the field takes a quantity of attempts.",
+   "was": "番号を入力してください",
+   "s": "数値を入力してください"
+  },
+  {
+   "id": "Settings:ErrorsWereFound",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The number stands before the noun without a counter.",
+   "was": "{{errors}} エラーが見つかりました",
+   "s": "{{errors}}件のエラーが見つかりました"
+  },
+  {
+   "id": "Settings:IPSecuritySettingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that login to the selected IP addresses is restricted; login is allowed only from them, and CIDR notation is not 「マスキング」.",
+   "was": "IPセキュリティを設定して、選択したIPアドレスへのログインを制限します。IPv4形式の正確なIPアドレス、IPレンジ、またはCIDRマスキングのいずれかを使用します。IPセキュリティはワークスペースの所有者には機能せず、どのIPアドレスからでもワークスペースにアクセスできます。",
+   "s": "ワークスペースへのログインを特定のIPアドレスからのみに制限します。正確なIPv4アドレス、IPレンジ、またはCIDR表記を入力できます。ご注意：所有者は、これらの制限に関係なく、どのIPアドレスからでも常にワークスペースにアクセスできます。"
+  },
+  {
+   "id": "Settings:PasswordMinLenght",
+   "type": "style",
+   "sev": "minor",
+   "d": "Literal calque that reads as the length of the smallest password.",
+   "was": "最小のパスワードの長さ",
+   "s": "パスワードの最小文字数"
+  },
+  {
+   "id": "Settings:PortalRenamingNote",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "「スペースアドレス」 is a leftover of the old product wording.",
+   "was": "<strong>ご注意：</strong>「保存」ボタンをクリックすると、古いスペースアドレスは新しいユーザーが利用できなくなります。",
+   "s": "<strong>ご注意：</strong>「保存」をクリックすると、以前のアドレスは新しいユーザーには利用できなくなります。"
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「現在の空白の状態」 means the current blank state; the text is about the current state of the template.",
+   "was": "現在の空白の状態をデフォルトにリセットしてもよろしいですか？\nこの操作は元に戻すことはできません。",
+   "s": "テンプレートの現在の状態をデフォルトにリセットしてもよろしいですか？\nこの操作は元に戻すことはできません。"
+  },
+  {
+   "id": "Settings:SuccessfullySaveGreetingSettingsMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is named 「ウェルカムページ」 everywhere else.",
+   "was": "ようこそページの設定が正常に保存されました。",
+   "s": "ウェルカムページの設定が正常に保存されました"
+  },
+  {
+   "id": "Settings:ThirdPartyPropsDeactivated",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast is in plain form while the other toasts are polite.",
+   "was": "正常に解除された",
+   "s": "正常に無効化されました"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "「マールドメイン」 is a typo for 「メールドメイン」, the setting takes domains rather than mail servers, and its title says 「信頼された」.",
+   "was": "信頼できるマールドメインの設定は、ユーザの自己登録に使用するメールサーバを指定する方法です。",
+   "s": "信頼されたメールドメインの設定は、ユーザーの自己登録に使用できるメールドメインを指定する方法です。"
+  },
+  {
+   "id": "Settings:WantToContinueQuota",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks whether to continue the quota; the choice is to continue the import or to change the quota.",
+   "was": "ユーザーストレージ容量制限を継続または変更しますか？",
+   "s": "このまま続行しますか？それとも、ユーザーのストレージ容量制限を変更しますか？"
+  },
+  {
+   "id": "Settings:WebhooksDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "「サイドで」 is a calque of on the side of that nobody would write.",
+   "was": "{{organizationName}} {{productName}} の様々なイベントに基づいて、使用している任意のアプリケーションやウェブサイトのサイドでカスタムアクションを実行します。",
+   "s": "{{organizationName}} {{productName}} の様々なイベントに基づいて、使用している任意のアプリケーションやウェブサイトでカスタムアクションを実行します。"
+  },
+  {
+   "id": "Settings:WithoutEmailHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email address is 「メールアドレス」 in the sibling strings of this step.",
+   "was": "メールのないユーザーはいません。次のステップに進んでください。",
+   "s": "メールアドレスのないユーザーはいません。次のステップに進んでください。"
+  },
+  {
+   "id": "SingleSignOn:AdvancedSettingsTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "A full sentence in plain form among polite descriptions.",
+   "was": "デフォルトの認証ページを非表示にし、自動的にSSOサービスにリダイレクトする。",
+   "s": "デフォルトの認証ページを非表示にし、自動的にSSOサービスにリダイレクトします。"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "There is no 「アカウント」 section; it is named 「連絡先」 in the interface.",
+   "was": "シングルサインオンの属性と「アカウント」セクションの項目との対応関係。",
+   "s": "シングルサインオンの属性と「連絡先」セクションの項目との対応関係。"
+  },
+  {
+   "id": "SingleSignOn:PlaceholderCert",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The two alternatives are joined in different verb forms.",
+   "was": "テキストを貼り付ける、または入力してください",
+   "s": "テキストを貼り付けるか、入力してください"
+  },
+  {
+   "id": "SingleSignOn:PrivateKey",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The counterpart of a public certificate (公開証明書) is 「秘密鍵」 in Japanese cryptography.",
+   "was": "プライベートキー",
+   "s": "秘密鍵"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Identity provider is 「ID プロバイダ」 on this page, here half in English and spelled differently.",
+   "was": "Identityプロバイダー側でシングルサインオンに使用するURL",
+   "s": "ID プロバイダ側でシングルサインオンに使用するURL"
+  },
+  {
+   "id": "SingleSignOn:UploadXML",
+   "type": "style",
+   "sev": "minor",
+   "d": "A full sentence in plain form among polite descriptions.",
+   "was": "XMLからメタデータを読み込み、必要な項目を自動で埋める。",
+   "s": "XMLからメタデータを読み込み、必要な項目を自動で入力します。"
+  },
+  {
+   "id": "Translations:FileProtected",
+   "type": "style",
+   "sev": "minor",
+   "d": "The message is in plain form while the other messages are polite.",
+   "was": "このファイルはパスワードで保護されている",
+   "s": "このファイルはパスワードで保護されています"
+  },
+  {
+   "id": "Translations:FolderTitleBoxNet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The brand Box is transliterated as the common word box, unlike Dropbox and the other services.",
+   "was": "ボックス ディレクトリ",
+   "s": "Boxディレクトリ"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product name Plugin SDK stays in English in the descriptions on the same page.",
+   "was": "プラグインSDKを使用した機能拡張",
+   "s": "Plugin SDKを使用した機能拡張"
+  },
+  {
+   "id": "WebPlugins:PluginIsNotCompatible",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product name Plugin SDK stays in English in the descriptions on the same page.",
+   "was": "プラグインSDKのバージョンが{{organizationName}} {{productName}}のバージョンと一致しません。互換性のあるバージョンに更新してください。",
+   "s": "Plugin SDKのバージョンが{{organizationName}} {{productName}}のバージョンと一致しません。互換性のあるバージョンに更新してください。"
+  },
+  {
+   "id": "Webhooks:Before",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「その前」 means before that; the label marks the end of the delivery time range.",
+   "was": "その前",
+   "s": "終了"
+  },
+  {
+   "id": "Webhooks:DisableSSL",
+   "type": "style",
+   "sev": "minor",
+   "d": "「おすすめではない」 is colloquial; the interface uses 「推奨」 for recommended.",
+   "was": "無効にする（おすすめではない）",
+   "s": "無効にする（非推奨）"
+  },
+  {
+   "id": "Webhooks:EnterSecretKey",
+   "type": "spelling",
+   "sev": "major",
+   "d": "「シクレットキー」 is a typo for 「シークレットキー」.",
+   "was": "シクレットキーの入力",
+   "s": "シークレットキーの入力"
+  },
+  {
+   "id": "Webhooks:FileMoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other events in the list are passive, including 「フォルダーが移動されました」.",
+   "was": "ファイルが移動しました",
+   "s": "ファイルが移動されました"
+  },
+  {
+   "id": "Webhooks:FolderDownloaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reads as the action of downloading a folder; the other events in the list state what happened.",
+   "was": "フォルダのダウンロード",
+   "s": "フォルダがダウンロードされました"
+  },
+  {
+   "id": "Webhooks:From",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The particle 「から」 stands before the time field, where it cannot be read; the label marks the start of the range.",
+   "was": "から",
+   "s": "開始"
+  },
+  {
+   "id": "Webhooks:RequestPostBody",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Body is 「ボディ」 in the copy toast and in the response heading, not 「本文」.",
+   "was": "POSTリクエスト本文",
+   "s": "POSTリクエストボディ"
+  },
+  {
+   "id": "Webhooks:WebhookRedilivered",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast is a bare noun phrase; the sibling toast says 「作成されました」.",
+   "was": "ウェブフック再配信",
+   "s": "ウェブフックが再配信されました"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Only the name of the guide is left; the invitation to read it to learn more is lost.",
+   "was": "ウェブフックガイド",
+   "s": "詳しくは、ウェブフックガイドをお読みください。"
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "「側で」 is a calque, and the second sentence is tangled with 「すべてのウェブフック」 and 「パフォーマンスを監査」.",
+   "was": "{{organizationName}} {{productName}}の様々なイベントに基づいて、使用しているアプリケーションやウェブサイトの側でカスタムアクションを実行するためにウェブフックを使用してください。\nここでは、すべてのウェブフックを作成・管理し、設定し、パフォーマンスを監査するためにすべてのウェブフックの履歴を閲覧することができます。",
+   "s": "ウェブフックを使用すると、{{organizationName}} {{productName}}で特定のイベントが発生したときに、他のアプリやウェブサイトでカスタムアクションを実行できます。\nここでウェブフックを作成・管理し、必要に応じて設定し、履歴ログで各ウェブフックの動作状況を確認できます。"
+  },
+  {
+   "id": "Wizard:ErrorPassword",
+   "type": "style",
+   "sev": "minor",
+   "d": "The error is in plain form while the other messages are polite.",
+   "was": "パスワードが要件を満たしていない",
+   "s": "パスワードが要件を満たしていません"
+  },
+  {
+   "id": "Wizard:ErrorUploadLicenseFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "The error under the field reads as a title instead of asking the user to select a file.",
+   "was": "ライセンスファイルの選択",
+   "s": "ライセンスファイルを選択してください"
+  },
+  {
+   "id": "Wizard:License",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text starts with a particle and the link follows it, so the line reads 「の条件を受け入れます ライセンス契約」.",
+   "was": "の条件を受け入れます ",
+   "s": "次の契約条件に同意します： "
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "「や」 joins both problems as a list of nouns, though either one is the cause, and the email address is meant.",
+   "was": "無効なメールや期限切れのリンク",
+   "s": "メールアドレスが無効か、リンクの有効期限が切れています"
+  },
+  {
+   "id": "login/Errors:ErrorExpiredActivationLink",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The sentence is cut off in the middle of the verb.",
+   "was": "リンクの有効期限が切れてい",
+   "s": "リンクの有効期限が切れています"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Machine translation: first is attached to the page (your first profile editing page), and 「あなたが…あなたの」 is unreadable.",
+   "was": "関連するサードパーティのアカウントを見つけることができません。あなたが最初のプロファイルの編集ページであなたのソーシャルネットワーキングのアカウントを接続する必要があります。",
+   "s": "関連付けられたサードパーティアカウントが見つかりません。まず、プロフィール編集ページでソーシャルネットワークのアカウントを接続する必要があります。"
+  },
+  {
+   "id": "login/Errors:LoginWithBruteForceCaptcha",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says I am not a robot, though the error asks the user to confirm it.",
+   "was": "私はロボットではありません",
+   "s": "ロボットではないことを確認してください"
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "「無効ようにされた」 is broken Japanese.",
+   "was": "ユーザーは無効ようにされた",
+   "s": "このユーザーは無効になっています"
+  }
+ ]
+}

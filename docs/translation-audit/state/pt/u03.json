@@ -1,0 +1,784 @@
+{
+ "lang": "pt",
+ "unit": "u03",
+ "at": "2026-12-24T14:42:37.568Z",
+ "hashes": "7ec7dbf22cec52833fb767fcf753285fd71a2151f24afeccaa014da9496db98b77264d76a35504a3d836401fa38e5e0520a3ae88f598385bfa0b85869756b35962485158700406ecfc530e8bc4228843c89ed1e7aa3e301dadeb3e8fd01ce090e3f5574457d49d1fc8c5e2cd904a6741b053febaa7cca309e10f757cdc65e95f16c8f13733950826541f608c64045b03bf73337c341cc586715eafdfb6c321bd6e4e5f05d8090c408fb5ce0a2ce542cdeba305cc066c12bcc0eaa800387e60276ba99ffd34f5d882072bbc1036e430577ad660a0b797d185b1b9d7d455d3f84d229b64f4e2b1c54f44c40f12f773c51e132fcd352bc3751ecb634f63d5b837a08a5d75aebad58a1099add12da7ea9cda350062cb45e15dc852bb07d32965041ddd7377f47209693e9d0873d403c18e4620dd58abf56c7f53e5f27c9280bb6af6c6413cc95a75d2750f88b33d71cbb619ccc693b389090d2543d3127ac1daf07082ada6b56710211465fe83cbd5783bed4d22c8b1999e3c6bbe90470e43eec3e85b205c1cc2bebd6758ca9ddfc4953409340937bdf679f6dc056cf2273463a50c18a309f30e9a73c83c7d7b95ae051f67e376a20ebe10d407c22ab8e1ddae07c0cfef7cb0fb7c23811fd517076affb6e089f46109c61228b728b7ac301a5f17cafb159b8d39bb7c21fe3117cabcd99d86e953cc9f201a6c174c314e8d5263b34774b2090a866735450fd7824fe2732cd1b86c9afff0182f15afe812e3c051bf40069ab3faaeb09a784caa8e7596022fbfe7bf59840664f5ef9cb7a9056fddcb864f1dbba6de9a429ebae1602b6108b65ec9e4b42e738ad9605e73e7dd6d558ec08390d88c0efa53e92ce5a61517a6a08b31a61040d298c31ca237d8a3a21ab7e3deebb1ca0a888b37f9386a0fa4157f224793ee6c82e3fedec13159740aaf387ede2d32208293a95092ffac3f0b2774a64ab514ddf14317d32f0ad2aeb690ff9e8ad537f17ed0efa853919e5bd8d67ae15c05ecc29e272963acd97b09382682e5ad84b17a444e99e911c93f377bceed1627472a45c90781131e3a4a144b8bf35b780de0ddf06af229f3baa7999eaabb54f467205c7eb5c58177b3d3fad72523ed92f6f9234620740a640c919a8b7a3b02d3092790a74a1c0ca6810c60c153bf6ab0c3166c36e909827395ad7fc1e2646876fe156d99c59dd92a523f4b832822a0e006a5cf086cf73a759bceb678e4183ea34130d9feb524fb4d447c3dd95a46fa67ddcecfdff1c4aee73171e8e31ea5e198ae93d8c5be7017c5759d5e4d190c640c64adf4012ef7d38d90af0e92b42b904e980e379f9411c4fded1896ddccc2fb8d858d6ad7d4536e9551a2ccbbd9e6dc5942e757238e25b9b37ebc90868b8bc163c7c2378b4763d4f6fc733d3606ed3be997a8a5cba4dc7b6ab435558ffeb41929fba990626b7fc2d6510e2ed30a7a92aaa87665f763d629c7709badf2a8b9c145c26ed551f136c34f556d41b2a13268fc793544ab87b421a02024065f9f6be3fd761fd5da3f5f5596060eddae124f3f68b655a7a73fd6fe0f366712471bc65a63ce6ac9c694f374cbb270aa2555a0bb546abb1b458be4b06c03c95c0337bb6d900c94e66aaf17f40004c0130573e760a2f5761f8025d290f89784207e60e2e1a3eeafd1acd36d11a8b8635c221f9558282e108ee13dfb889d014e5ab4da72ce3c4e5da23ce9f590930438e1a81124515a35ff4d81352970ce38f3ae5dce3399ba79213f9b7d64beb41aeab7f051c20d83e8c91614de058652a9b06889bc74f1edb31f1d79348e5380bc6fd29273344675a8f4b09d600e8e6f1d3a84b4ca370184d82e00141cf5a5e1dfacbe0cade2ce6f74a5cf459c8738b0f700dbc0a12ed8a1570fc8bc4e202217b8113cc9c2d7206ca61b95d020c93b0677db3b98557be405a24ac4819118120a76c3c3bb132e0566f48f5b3215fa0f80dd0066313311a441c79a8e32e5a07b0ff80f505ab3a6760da0637f045b38650fedebd0adb13e6bdaf57c01f3b4475e206e37a73796120b21bd43207aa9516328796f2d112648a4ffe1e872068f1a94fa46a5f044efe6c6161b23131680aabac0bfbaa5c39d038e0dac44ff4d5fe5c7e25044efee5e956960a0fb033546b5229271fe7e7ad7947200675c5c4c538799455626630e6beb351b9960c59aa4bea31c6780027deb2135802ffb3e0b297306c2a288d734de7262def10fec31c98c863c5d5a092221db8c34decfde30f07312dc3edae4c1e965541d7983fdb4c4a067110a2af48b00aa552557270caa550f184684b498cc2c3999ab8935e51610bee95dce5e862de46d925be4e8d0172e566b928c3220e9d6b0e83073a4595e04bf9286122b57993e9359ccd8408bf1df66b7446901ec48a677d702938620e5f266b1c68d6ccdd9cf40b0cef5c1da5cc344f2373a1540ef6190dd5745fccc8bf40d58aec873b590dd1302815d44cc3f48b59db34413e772760faa776aa9b8588b2c3db6d55c3a45f0300c13ffdb3f1b7b042c78a29ba9b2c9c248f2726ef8fddc06989b717109a3ae99de3f5d430da0409c8126b15cadb2605742ce6dd22728a70370a9272dcd06510f62b675811ddb69cead07ef6f6d9efbf4d9a2d56ea4fe56826b5df3759b4e08eb7b65ec44ded8cc07ce1bc73b3d13bc3fb6b4d7737830ad5bd0ab49ef5c5542ad0efae585c24700254113d38f133942",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomAddPlaceholder",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A field placeholder must not end with a period; the English and the sibling placeholder have none.",
+   "was": "Adicione pessoas por nome ou e-mail.",
+   "s": "Adicione pessoas por nome ou e-mail"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Autoautorização no agente\" is a calque that does not tell the user that the link lets people join.",
+   "was": "Crie um link universal para autoautorização no agente como convidado.",
+   "s": "Crie um link universal que permite entrar no agente como convidado."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Para membros para autoautorização\" is an unreadable calque with a doubled \"para\".",
+   "was": "Crie um link universal para membros para autoautorização no agente.",
+   "s": "Crie um link universal que permite aos membros entrar no agente."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Autoautorização no espaço\" is a calque that does not tell the user that the link lets people join.",
+   "was": "Crie um link universal para autoautorização no espaço como convidado.",
+   "s": "Crie um link universal que permite entrar no espaço como convidado."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Autoautorização na sala\" is a calque that does not tell the user that the link lets people join.",
+   "was": "Crie um link universal para autoautorização na sala como convidado.",
+   "s": "Crie um link universal que permite entrar na sala como convidado."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Para membros para autoautorização\" is an unreadable calque with a doubled \"para\".",
+   "was": "Crie um link universal para membros para autoautorização na sala.",
+   "s": "Crie um link universal que permite aos membros entrar na sala."
+  },
+  {
+   "id": "Common:Invited",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label stands next to one user who has been invited; the plural \"Convidados\" reads as the role name \"Guests\".",
+   "was": "Convidados",
+   "s": "Já convidado"
+  },
+  {
+   "id": "Common:KeyChangedDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Personificação\" is a false friend of \"impersonation\"; Portuguese says \"usurpação de identidade\".",
+   "was": "A chave de encriptação de {{user}} foi alterada desde a última vez que a visualizou. Isto pode acontecer quando o utilizador gera uma nova chave (por exemplo, após perder o acesso à anterior) — mas também pode indicar uma tentativa de personificação.",
+   "s": "A chave de encriptação de {{user}} foi alterada desde a última vez que a visualizou. Isto pode acontecer quando o utilizador gera uma nova chave (por exemplo, após perder o acesso à anterior) — mas também pode indicar uma tentativa de usurpação de identidade."
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label starts in lower case and is masculine, while the fingerprint is feminine and the sibling label is \"Vista pela primeira vez\".",
+   "was": "visto pela última vez: {{date}}",
+   "s": "Vista pela última vez: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedReasonAttack",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Personificar\" is a false friend of \"impersonate\"; Portuguese says \"fazer-se passar por\".",
+   "was": "Alguém está a tentar personificar o utilizador. Se não esperava uma alteração de chave, considere-a suspeita.",
+   "s": "Alguém está a tentar fazer-se passar pelo utilizador. Se não esperava uma alteração de chave, considere-a suspeita."
+  },
+  {
+   "id": "Common:KeySetupIntro",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Demorar\" is used with time, not with steps; the word for the setup process stays \"configuração\", since \"definição\" means a single setting.",
+   "was": "As salas encriptadas têm encriptação de ponta a ponta: a sua chave encripta os ficheiros no seu dispositivo e o servidor armazena-os apenas encriptados. A configuração demora dois passos.",
+   "s": "As salas encriptadas têm encriptação de ponta a ponta: a sua chave encripta os ficheiros no seu dispositivo e o servidor armazena-os apenas encriptados. A configuração é feita em dois passos."
+  },
+  {
+   "id": "Common:KnowledgeBaseDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Recurso\" for a product feature is Brazilian usage; European Portuguese says \"funcionalidade\".",
+   "was": "Dê aos agentes de IA acesso a uma base de conhecimento. Os seus documentos são indexados utilizando o modelo text-embedding-3-small, para que os agentes possam pesquisar e responder a perguntas com base nos seus dados. Este recurso foi criado para encontrar informações relevantes; não gera resumos nem realiza análises mais amplas.",
+   "s": "Dê aos agentes de IA acesso a uma base de conhecimento. Os seus documentos são indexados utilizando o modelo text-embedding-3-small, para que os agentes possam pesquisar e responder a perguntas com base nos seus dados. Esta funcionalidade foi criada para encontrar informações relevantes; não gera resumos nem realiza análises mais amplas."
+  },
+  {
+   "id": "Common:KnowledgeSelectIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button labels use the infinitive in this interface, not the imperative.",
+   "was": "Selecione no espaço de trabalho",
+   "s": "Selecionar no espaço de trabalho"
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "style",
+   "sev": "major",
+   "d": "The text is Brazilian (\"seus documentos\", \"busca\", \"recurso foca em\") and \"suportar a busca baseada em perguntas em seus dados\" is a clumsy calque.",
+   "was": "Ativar uma base de conhecimento para os agentes de IA. O sistema indexará seus documentos usando o modelo {{modelName}} para suportar a busca baseada em perguntas em seus dados. Este recurso foca em encontrar informações relevantes, mas não gera resumos nem realiza análises globais.",
+   "s": "Ative uma base de conhecimento para os agentes de IA. O sistema indexará os seus documentos com o modelo {{modelName}} para permitir a pesquisa por perguntas nos seus dados. Esta funcionalidade destina-se a encontrar informações relevantes, mas não gera resumos nem realiza análises globais."
+  },
+  {
+   "id": "Common:LastOpened",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Último aberto\" means \"the last one opened\"; the column shows the date of the last opening, like the siblings \"Última modificação\" and \"Última utilização\".",
+   "was": "Último aberto",
+   "s": "Última abertura"
+  },
+  {
+   "id": "Common:LearnHowItIsCounted",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Aprenda como é contado\" is a calque of \"learn\"; the interface uses \"Saiba\" for such links.",
+   "was": "Aprenda como é contado",
+   "s": "Saiba como é contado"
+  },
+  {
+   "id": "Common:LeftAndAppointNewOwner",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Você\" is Brazilian register; the European Portuguese interface omits the pronoun.",
+   "was": "Você saiu da sala e nomeou um novo proprietário",
+   "s": "Saiu da sala e nomeou um novo proprietário"
+  },
+  {
+   "id": "Common:LibraryTemplateFormat",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label names the file format (PDF, DOCX); \"Formatação\" means text formatting.",
+   "was": "Formatação",
+   "s": "Formato"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button is labelled \"Usar este modelo\", not \"Usar modelo\".",
+   "was": "Clique em «Usar modelo» para adicionar uma cópia em «Os meus formulários». A partir daí, pode editar os campos do formulário, configurar o fluxo de preenchimento e partilhá-lo com os destinatários. Após o preenchimento, os resultados são recolhidos automaticamente.",
+   "s": "Clique em «Usar este modelo» para adicionar uma cópia em «Os meus formulários». A partir daí, pode editar os campos do formulário, configurar o fluxo de preenchimento e partilhá-lo com os destinatários. Após o preenchimento, os resultados são recolhidos automaticamente."
+  },
+  {
+   "id": "Common:LicenseExpiresOn",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before the subject, while the sibling says \"A licença expirou\".",
+   "was": "Licença expira em {{date}}",
+   "s": "A licença expira em {{date}}"
+  },
+  {
+   "id": "Common:LinkDoesNotExist",
+   "type": "style",
+   "sev": "major",
+   "d": "\"Você está tentando\" is Brazilian; European Portuguese says \"está a tentar\".",
+   "was": "O link que você está tentando abrir não existe.",
+   "s": "O link que está a tentar abrir não existe."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a duration that already contains the preposition (\"em 5 dias\"), so the text reads \"expirará em em 5 dias\"; the wording is also Brazilian (\"arquivo compartilhado\").",
+   "was": "O arquivo compartilhado pelo link expirará em <1>{{date}}</1>",
+   "s": "O ficheiro partilhado através do link expirará <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkHasExpired",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Você\" is Brazilian register; the European Portuguese interface omits the pronoun.",
+   "was": "O link que você seguiu expirou.",
+   "s": "O link que seguiu expirou."
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is the word \"ilimitado\", so the text reads \"por um período de ilimitado\".",
+   "was": "Este link é válido por um período de <1>{{date}}</1>",
+   "s": "Este link é válido por tempo <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkLifetimeExpired",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Não está mais disponível\" and \"seu prazo\" without the article are Brazilian.",
+   "was": "O acesso via este link não está mais disponível, pois seu prazo de validade expirou.",
+   "s": "O acesso através deste link já não está disponível, pois o seu prazo de validade expirou."
+  },
+  {
+   "id": "Common:ListAccounts",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The panel title is a noun phrase, the list of accounts; \"Listar\" is a command.",
+   "was": "Listar contas",
+   "s": "Lista de contas"
+  },
+  {
+   "id": "Common:LoadingIsComplete",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Está completo 100%\" copies the wrong English word order.",
+   "was": "O carregamento está completo 100%",
+   "s": "Carregamento 100% concluído"
+  },
+  {
+   "id": "Common:Login",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The string is a tab name in the profile and a field label in the connection dialog, so a noun is needed, not the command \"Entrar\".",
+   "was": "Entrar",
+   "s": "Início de sessão"
+  },
+  {
+   "id": "Common:LoginButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Sign in\" is \"Iniciar sessão\" in the rest of the interface and pairs with \"Terminar sessão\".",
+   "was": "Entrar",
+   "s": "Iniciar sessão"
+  },
+  {
+   "id": "Common:LowCreditsBalance",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Os créditos estão a ficar baixos\" is a calque; Portuguese says the credits are running out.",
+   "was": "Os seus créditos estão a ficar baixos. Adicione mais créditos para evitar interrupções nos agentes e ferramentas de IA.",
+   "s": "Os seus créditos estão a acabar. Adicione mais créditos para evitar interrupções nos agentes e ferramentas de IA."
+  },
+  {
+   "id": "Common:ManagerSearchBlockDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Classificação\" for sorting and \"você\" are Brazilian; the interface says \"Ordenar\".",
+   "was": "Você pode desativar as opções de pesquisa, filtro e classificação.",
+   "s": "Pode desativar as opções de pesquisa, filtragem e ordenação."
+  },
+  {
+   "id": "Common:MaxNumber",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order \"Máx. número\" is English, and \"usuários\" is Brazilian.",
+   "was": "Máx. número <1>(até {{usersCount}} usuários)</1>",
+   "s": "Número máx. <1>(até {{usersCount}} utilizadores)</1>"
+  },
+  {
+   "id": "Common:MergeAndOverwrite",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Mesclar\" for merging folders is Brazilian usage; European Portuguese says \"unir\".",
+   "was": "Mesclar e substituir",
+   "s": "Unir e substituir"
+  },
+  {
+   "id": "Common:MergeFolders",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Mesclar\" for merging folders is Brazilian usage; European Portuguese says \"unir\".",
+   "was": "Mesclar pastas",
+   "s": "Unir pastas"
+  },
+  {
+   "id": "Common:MergeFoldersDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Mescladas em uma\" is Brazilian; European Portuguese says \"unidas numa só\".",
+   "was": "Duas pastas serão mescladas em uma com todo o conteúdo",
+   "s": "Duas pastas serão unidas numa só com todo o conteúdo"
+  },
+  {
+   "id": "Common:MinCurrency",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation of \"mínimo\" needs the accent and the period, like the sibling \"máx.\".",
+   "was": "min {{currency}}",
+   "s": "mín. {{currency}}"
+  },
+  {
+   "id": "Common:MoveToOperation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label shows an operation in progress; the infinitive \"Mover\" reads as a command.",
+   "was": "Mover",
+   "s": "A mover"
+  },
+  {
+   "id": "Common:MoveToPublicRoom",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Você quer continuar?\" is Brazilian register.",
+   "was": "Esta sala e todo o seu conteúdo estão disponíveis para qualquer pessoa com o link. Você quer continuar?",
+   "s": "Esta sala e todo o seu conteúdo estão disponíveis para qualquer pessoa com o link. Pretende continuar?"
+  },
+  {
+   "id": "Common:MoveToTrashItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before \"Lixo\"; the sibling says \"Mover para o Lixo\".",
+   "was": "Este item será movido para Lixo.",
+   "s": "Este item será movido para o Lixo."
+  },
+  {
+   "id": "Common:MoveToTrashItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before \"Lixo\"; the sibling says \"Mover para o Lixo\".",
+   "was": "Estes {{itemCount}} itens serão movidos para Lixo.",
+   "s": "Estes {{itemCount}} itens serão movidos para o Lixo."
+  },
+  {
+   "id": "Common:MultiplyOverwrite",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Mescladas em uma\" and \"arquivos\" are Brazilian, and the two clauses are joined only by a comma.",
+   "was": "Várias pastas serão mescladas em uma, os arquivos serão substituídos com a atualização da versão",
+   "s": "Várias pastas serão unidas numa só e os ficheiros serão substituídos com a atualização da versão"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "style",
+   "sev": "minor",
+   "d": "Possessives without the article (\"Sua carteira\") are Brazilian.",
+   "was": "Sua carteira possui fundos insuficientes. Por favor, recarregue sua carteira.",
+   "s": "A sua carteira não tem fundos suficientes. Por favor, recarregue a sua carteira."
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same sentence elsewhere says \"A sua próxima fatura mensal\"; \"conta\" means account here and the article is missing.",
+   "was": "Sua próxima conta mensal será de {{currency}} a partir de {{date}}",
+   "s": "A sua próxima fatura mensal será de {{currency}} a partir de {{date}}"
+  },
+  {
+   "id": "Common:NoFindingsFound2",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Descoberta\" means a discovery; the message says that the filter returned no results.",
+   "was": "Nenhuma descoberta encontrada",
+   "s": "Nenhum resultado encontrado"
+  },
+  {
+   "id": "Common:NoUpcomingPaymentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Subscrições\" is \"assinaturas\" elsewhere, and the final period is not in the English.",
+   "was": "Ainda sem subscrições ativas ou pagamentos agendados.",
+   "s": "Ainda sem assinaturas ativas ou pagamentos agendados"
+  },
+  {
+   "id": "Common:NoWalletTransaction",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The empty-state title must not end with a period; the English and sibling titles have none.",
+   "was": "Ainda não há transações.",
+   "s": "Ainda não há transações"
+  },
+  {
+   "id": "Common:NoWalletTransactionDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Você começar a usar\" is Brazilian register.",
+   "was": "Assim que você começar a usar a carteira, o histórico de pagamentos será exibido aqui.",
+   "s": "Assim que começar a utilizar a carteira, o histórico de pagamentos será apresentado aqui."
+  },
+  {
+   "id": "Common:NotAvailableUnderLicense",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Sob esta licença\" is a calque of \"under\".",
+   "was": "Não disponível sob esta licença",
+   "s": "Não disponível com esta licença"
+  },
+  {
+   "id": "Common:NotFoundGuestsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period of the sentence is missing.",
+   "was": "Os convidados que convidar para as suas salas vão aparecer aqui",
+   "s": "Os convidados que convidar para as suas salas vão aparecer aqui."
+  },
+  {
+   "id": "Common:NotFoundGuestsDescriptionAgent",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Você\" is Brazilian register; the European Portuguese interface omits the pronoun.",
+   "was": "Novos convidados serão adicionados aqui assim que você os convidar para o agente.",
+   "s": "Os novos convidados serão adicionados aqui assim que os convidar para o agente."
+  },
+  {
+   "id": "Common:NotFoundLanguage",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The translation program is not mentioned.",
+   "was": "Não consegue encontrar o seu idioma? Contacte-nos através do <1>{{supportEmail}}</1> para participar na tradução e ganhar recompensas.",
+   "s": "Não consegue encontrar o seu idioma? Contacte-nos através do <1>{{supportEmail}}</1> para participar no programa de tradução e ganhar recompensas."
+  },
+  {
+   "id": "Common:OpenFileMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The past tense \"abriu\" is wrong for a file that is going to be opened and converted, and the article before \"formato\" is missing.",
+   "was": "O documento que abriu será convertido para formato Office Open XML para uma visualização e edição rápida.",
+   "s": "O documento que abrir será convertido para o formato Office Open XML para uma visualização e edição rápidas."
+  },
+  {
+   "id": "Common:PartialPaymentNoDate",
+   "type": "style",
+   "sev": "major",
+   "d": "\"Você está pagando\" and \"até a data\" are Brazilian.",
+   "was": "Hoje, você está pagando apenas pela quantidade selecionada de {{storageUnit}} para os dias restantes até a data de cobrança.",
+   "s": "Hoje, paga apenas a quantidade selecionada de {{storageUnit}} pelos dias restantes até à sua data de cobrança."
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "style",
+   "sev": "major",
+   "d": "\"Você está pagando\" and \"até a data\" are Brazilian.",
+   "was": "Hoje, você está pagando apenas pela quantidade selecionada de {{storageUnit}} para os dias restantes até a data de cobrança ({{startDate}} a {{endDate}}).",
+   "s": "Hoje, paga apenas a quantidade selecionada de {{storageUnit}} pelos dias restantes até à sua data de cobrança ({{startDate}} a {{endDate}})."
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The status means that the grace period is active; \"o atraso no pagamento está ativado\" makes no sense to the user.",
+   "was": "O atraso no pagamento está ativado",
+   "s": "O período de carência está ativo"
+  },
+  {
+   "id": "Common:PaymentMethodDetailsStripe",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Stripe is masculine in all other strings (\"no Stripe\", \"do Stripe\").",
+   "was": "Os dados de pagamento são armazenados em segurança na Stripe",
+   "s": "Os dados de pagamento são armazenados em segurança no Stripe"
+  },
+  {
+   "id": "Common:PerStorageWitnMinValue",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation \"mín.\" needs a period.",
+   "was": "{{currency}} por {{amount}}/mês <1>(mín {{minValue}}{{storageUnit}})</1>",
+   "s": "{{currency}} por {{amount}}/mês <1>(mín. {{minValue}}{{storageUnit}})</1>"
+  },
+  {
+   "id": "Common:PreparationPortalDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Uma vez que ... tenha terminado\" is a calque: \"uma vez que\" means \"since\" in Portuguese.",
+   "was": "Uma vez que o processo de restauração tenha terminado, será automaticamente redirecionado para o espaço de trabalho.",
+   "s": "Assim que o processo de restauração terminar, será automaticamente redirecionado para o espaço de trabalho."
+  },
+  {
+   "id": "Common:Preparing",
+   "type": "style",
+   "sev": "major",
+   "d": "The gerund for an action in progress is Brazilian; European Portuguese uses \"A\" plus the infinitive, like \"A carregar...\".",
+   "was": "Preparando",
+   "s": "A preparar"
+  },
+  {
+   "id": "Common:PreparingForAI",
+   "type": "style",
+   "sev": "major",
+   "d": "The gerund is Brazilian, and the reflexive says that something prepares itself, while a file is being prepared.",
+   "was": "Preparando-se para a IA",
+   "s": "A preparar para a IA"
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The text is Brazilian (\"Estamos analisando\", \"arquivo\", \"recursos\"), and \"uma vez que\" is a calque of \"once\".",
+   "was": "Estamos analisando e processando este arquivo para que possa ser usado por IA como parte da base de conhecimento. Uma vez que a preparação esteja completa, o arquivo estará disponível para pesquisa, resumos e outros recursos alimentados por IA.",
+   "s": "Estamos a analisar e a processar este ficheiro para que possa ser utilizado pela IA como parte da base de conhecimento. Assim que a preparação estiver concluída, o ficheiro estará disponível para pesquisa, resumos e outras funcionalidades de IA."
+  },
+  {
+   "id": "Common:PreventDownloadFile",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Arquivo compartilhado\" and \"configuração\" are Brazilian, and the settled word for \"download\" is \"transferência\".",
+   "was": "Ative esta configuração para desativar o download deste arquivo compartilhado por um link.",
+   "s": "Ative esta definição para desativar a transferência deste ficheiro partilhado através de um link."
+  },
+  {
+   "id": "Common:PreventDownloadFilesAndFolders",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Arquivos\" and \"compartilhada\" are Brazilian, and the settled word for \"download\" is \"transferência\".",
+   "was": "Ative esta configuração para desativar downloads de arquivos e pastas desta sala compartilhada por meio de um link",
+   "s": "Ative esta definição para desativar a transferência de ficheiros e pastas desta sala partilhada através de um link"
+  },
+  {
+   "id": "Common:PreventDownloadFolder",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Arquivos\" and \"compartilhada\" are Brazilian, the settled word for \"download\" is \"transferência\", and the final period is not in the English.",
+   "was": "Ative esta configuração para desativar o download de arquivos e pastas a partir desta pasta compartilhada via link.",
+   "s": "Ative esta definição para desativar a transferência de ficheiros e pastas desta pasta partilhada através de um link"
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Autorize\" asks the user to authorize something; the user is asked to sign in.",
+   "was": "Esta sala está aberta no modo <1>{{roomMode}}</1>. Se possui uma conta neste espaço de trabalho, por favor, autorize.",
+   "s": "Esta sala está aberta no modo <1>{{roomMode}}</1>. Se tem uma conta neste espaço de trabalho, inicie sessão."
+  },
+  {
+   "id": "Common:PublicRoomInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Você\" is Brazilian register, mixed here with European Portuguese.",
+   "was": "Partilhe documentos para visualizar, editar, comentar ou rever sem registo. Você também pode incorporar esta sala em qualquer interface web.",
+   "s": "Partilhe documentos para visualizar, editar, comentar ou rever sem registo. Também pode incorporar esta sala em qualquer interface web."
+  },
+  {
+   "id": "Common:PublicRoomLabel",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label describes a room (\"sala\", feminine), like the siblings \"Personalizada\" and \"Encriptada\".",
+   "was": "Público",
+   "s": "Pública"
+  },
+  {
+   "id": "Common:ReadInstructions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button and link labels use the infinitive, like the sibling \"Ler documentação da API\".",
+   "was": "Leia as instruções",
+   "s": "Ler as instruções"
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The English word order is kept; in Portuguese the name follows the noun.",
+   "was": "{{recipientName}} campos de destinatário",
+   "s": "Campos do destinatário {{recipientName}}"
+  },
+  {
+   "id": "Common:RegularUpdatesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Aprimoramentos\" is Brazilian usage; European Portuguese says \"melhorias\".",
+   "was": "Receba um ano completo de acesso a todos os aprimoramentos funcionais e atualizações de segurança",
+   "s": "Receba um ano completo de acesso a todas as melhorias funcionais e atualizações de segurança"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The English word order is kept; in Portuguese the tag name follows the noun.",
+   "was": "<1>{{tag}}</1> tag removida.",
+   "s": "Tag <1>{{tag}}</1> removida."
+  },
+  {
+   "id": "Common:RequestsProcessedInMonth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Requests\" is \"pedidos\" in the rest of the interface; \"solicitações\" is Brazilian usage.",
+   "was": "Solicitações processadas em {{month}}",
+   "s": "Pedidos processados em {{month}}"
+  },
+  {
+   "id": "Common:ResetAndStartFilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button labels use the infinitive, and \"reset\" is \"repor\" elsewhere.",
+   "was": "Reinicie e comece a preencher",
+   "s": "Repor e começar a preencher"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAcknowledge",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Sobrescritos\" is Brazilian usage; the interface says \"substituir\" for \"overwrite\".",
+   "was": "Estou ciente de que todos os dados atuais serão sobrescritos.",
+   "s": "Estou ciente de que todos os dados atuais serão substituídos."
+  },
+  {
+   "id": "Common:RestrictionDownloadCopyRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Arquivos\" and \"configuração\" are Brazilian, \"no nível da sala\" is a calque, and the settled word for \"download\" is \"transferência\".",
+   "was": "Não é possível desativar a restrição de download e cópia de dados, pois essa configuração é imposta no nível da sala para todos os arquivos.",
+   "s": "Não é possível desativar a restrição de transferência e cópia de dados, pois esta definição é aplicada ao nível da sala a todos os ficheiros."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The text is Brazilian (\"arquivos\", \"gerenciar usuários\", \"acessar\"), and the section is called \"Saídas do chat\" in its tab.",
+   "was": "Criadores de conteúdo podem usar o chat e trabalhar com arquivos no armazenamento de resultados.\nEles podem enviar arquivos para a base de conhecimento, mas não podem gerenciar usuários ou acessar as configurações do agente.",
+   "s": "Os criadores de conteúdo podem utilizar o chat e trabalhar com ficheiros em Saídas do chat.\nPodem carregar ficheiros para a base de conhecimento, mas não podem gerir utilizadores nem aceder às definições do agente."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Result storage\" is left in English although the tab is called \"Saídas do chat\", and the rest is Brazilian (\"Gerentes\", \"gerenciar\", \"usuários\", \"arquivos\").",
+   "was": "Gerentes de Agente podem gerenciar o agente de IA atribuído, convidar novos usuários e atribuir funções abaixo do nível deles.\nEles podem usar o chat, fazer upload de arquivos de conhecimento, trabalhar com Result storage e gerenciar as configurações de chat.",
+   "s": "Os gestores de agentes podem gerir o agente de IA atribuído, convidar novos utilizadores e atribuir funções abaixo do seu nível.\nPodem utilizar o chat, carregar ficheiros de conhecimento, trabalhar com Saídas do chat e gerir as definições do chat."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Espectadores\" means an audience, the role is \"Visualizador\"; the section is called \"Saídas do chat\" in its tab, and \"arquivos\" is Brazilian.",
+   "was": "Os espectadores só podem visualizar arquivos no armazenamento de resultados com saídas geradas por outros.\nEles não têm acesso ao chat ou à base de conhecimento.",
+   "s": "Os visualizadores só podem ver ficheiros gerados por outros em Saídas do chat.\nNão têm acesso ao chat nem à base de conhecimento."
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The possessive without the article (\"apenas seus\") is Brazilian.",
+   "was": "Os preenchedores de formulários podem preencher formulários e visualizar apenas seus formulários concluídos/iniciados nas pastas Concluído e Em processamento.",
+   "s": "Os preenchedores de formulários podem preencher formulários e visualizar apenas os seus formulários concluídos/iniciados nas pastas Concluído e Em processamento."
+  },
+  {
+   "id": "Common:RoomActionCannotUndone",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Tem certeza\" without the article is Brazilian; the interface says \"Tem a certeza\".",
+   "was": "Esta ação não pode ser desfeita. Tem certeza de que deseja continuar?",
+   "s": "Esta ação não pode ser desfeita. Tem a certeza de que pretende continuar?"
+  },
+  {
+   "id": "Common:RoomAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is called \"administrador de sala\" in the other strings.",
+   "was": "Administrador de Salas",
+   "s": "Administrador de sala"
+  },
+  {
+   "id": "Common:RoomDenyDownloadDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled word for \"download\" is \"transferência\".",
+   "was": "Download e cópia irrestritos",
+   "s": "Transferência e cópia sem restrições"
+  },
+  {
+   "id": "Common:RoomDenyDownloadEnabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled word for \"download\" is \"transferência\".",
+   "was": "Download e cópia restritos",
+   "s": "Transferência e cópia restringidas"
+  },
+  {
+   "id": "Common:RoomEmptyAtTheMoment",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"No momento\" for \"at the moment\" is Brazilian.",
+   "was": "Esta sala está vazia no momento.",
+   "s": "Esta sala está vazia de momento."
+  },
+  {
+   "id": "Common:RoomInviteResend",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says that the invitations were resent; the infinitive reads as a command.",
+   "was": "Reenviar convites:",
+   "s": "Convites reenviados:"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says that the lifetime was set; \"Defina\" orders the user to set it.",
+   "was": "Defina o tempo de vida de <1>{{data}}</1> para todos os arquivos na sala",
+   "s": "Tempo de vida de <1>{{data}}</1> definido para todos os ficheiros na sala"
+  },
+  {
+   "id": "Common:RoomLinkExpired",
+   "type": "style",
+   "sev": "major",
+   "d": "\"Você está tentando\" is Brazilian; European Portuguese says \"está a tentar\".",
+   "was": "O link da sala que você está tentando abrir não existe ou expirou.",
+   "s": "O link da sala que está a tentar abrir não existe ou expirou."
+  },
+  {
+   "id": "Common:RoomManagerDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The usual noun is \"arquivamento\", and the role manages one room, not rooms in general.",
+   "was": "Administração e arquivação de salas, convite e gestão de utilizadores. Vários administradores podem ser designados para a sala.",
+   "s": "Administração e arquivamento da sala, convite e gestão de utilizadores. Podem ser designados vários administradores para a sala."
+  },
+  {
+   "id": "Common:RoomName",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing; the field holds the name of the room, like \"Nome do link\".",
+   "was": "Nome de sala",
+   "s": "Nome da sala"
+  },
+  {
+   "id": "Common:RoomRemoveUserConfirmationText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural \"eles estão envolvidos\" refers to a single user.",
+   "was": "Está prestes a retirar um utilizador da sala. Tenha em atenção que este utilizador está a participar ativamente no preenchimento do formulário. Se prosseguir, todos os formulários em que eles estão envolvidos serão interrompidos na sua etapa.",
+   "s": "Está prestes a remover um utilizador da sala. Tenha em atenção que este utilizador está a participar ativamente no preenchimento de formulários. Se prosseguir, todos os formulários em que ele esteja envolvido serão interrompidos na etapa dele."
+  },
+  {
+   "id": "Common:RoomSpaceQuotaExceeded",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing; the sibling message about the knowledge base has it.",
+   "was": "Cota de espaço da sala excedida ({{size}})",
+   "s": "Cota de espaço da sala excedida ({{size}})."
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The English word order is kept; in Portuguese the room name follows the noun.",
+   "was": "<bold>{{roomName}}</bold> etiquetas da sala",
+   "s": "Tags da sala <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:RoomUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Não afixada\" describes a room that is not pinned; the toast confirms that it was unpinned, \"desafixada\" as for agents.",
+   "was": "Sala não afixada",
+   "s": "Sala desafixada"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Foi assinado\" means \"was signed\"; the history entry says that the user was assigned a role.",
+   "was": "foi assinado",
+   "s": "recebeu a função"
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Solte alguns que estão fixados\" is masculine for \"salas\" and does not use the interface words \"afixar\" and \"desafixar\"; \"você\" is Brazilian.",
+   "was": "Você não pode fixar mais de 10 salas no topo. Solte alguns que estão fixados no momento.",
+   "s": "Não pode afixar mais de 10 salas no topo. Desafixe algumas das salas atualmente afixadas."
+  },
+  {
+   "id": "Common:RoomsPinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Pinned\" is \"afixado\" in all the sibling strings.",
+   "was": "Salas fixadas: {{count}}",
+   "s": "Salas afixadas: {{count}}"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Para prosseguir ou manter\" joins the wrong verbs: the user must resolve the conflict or keep the current plan; the text is also an unclear calque.",
+   "was": "Elimine a incompatibilidade no parâmetro conflitante para prosseguir ou manter seu plano de preços ativo.",
+   "s": "Para prosseguir, resolva o conflito com os limites do novo plano ou mantenha o seu plano de preços atual."
+  }
+ ]
+}

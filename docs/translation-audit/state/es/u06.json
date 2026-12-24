@@ -1,0 +1,648 @@
+{
+ "lang": "es",
+ "unit": "u06",
+ "at": "2026-12-24T13:29:55.799Z",
+ "hashes": "bbcc5d541cf8d8b9a702786705266e07c2c00da283e21ad67af57552113dbc80eb93efcca5ecb81e5251eefd092445a1d57dc3eb4a956af203ccd418fa1fd6966af94be83482db94a03c317cd79c316049f1b9cc63ca87fc610553ee0e3b0fb0018acc00ff749cc6ea9f74ddabe1428ae280e88425b6a0337a7a5436c63901d664cbab145931bc0216d6b63c66a85ffdac43dcec9e2fafde82e9654079fa585ebff03206dfd4bce7cc63f64592aabb93c5fad20da9588e5258946762bcd916c66c319472271e31553db5a913f19c16ff48a1e2549a706cdc4f0096d714535575d825cab0e91ed2cb863cc711f4b76445d29f8adc07dbbd71264065e3d31f84e5f98be50caa5e94017e5fe67c2eff5074281c13dda31fe25bb47a5db97b9a65d8036dff4e92bbb2ebcf10acb5e377ff2977ca2c97df38aa33f0d4cae909bfd1aa84a6ed7a6677b66f53f856da808e1f79e46d7a22aea196b0aa7c6bd71ba479d455b1a3022ea8bad8ca1216fcb2a1f3f3ea126a4033f37eb087923eafc3087407a0a08f2ac2d40fd0052ef27e778c1b647497b6b882549118217bb30244d361a5cdd8e5e3616013c72c4188b0c6fa1c698ece1803e492fff9aa37241d937c3e4a8f538dcbebc0ba697190999265a7d279e8defe3d48ffb18dc5ac23a37d9383243a502f3ab995dbc06fc5377715c443846919697c05c154898b5d5c5bebdca655f88149d6a1c8bcaa8ccdcbb57e75606ec7b18e5c128da95eee7428e09697d17daddd535f13e37953aa29e8b9450fc933713fb63c49080c7021b791b5a3bd17d983f3892443dfec7a4413925d7d10b2efadef8b2b715ea773ccbc5a357d39d67dfcd127b3334e633cdc15584aece3aac4af48e7327e6a2d124349841859876262acf7f90a472b43e5561b2e1c0590dac3a996899a7b10170a6b93f88230d8acc72121c7a1f4dcc5d6b4104ee999f830db280ce3df58c114f819b3f23b8b452f7e8c271ab9374109748fcaf891d7c3f9fd12b22285d48a4eb50c79a937553d8aba8b97c334ec2ae052f0cad89add4ac65435834733b31de740af36d1ef13f516ffe6a8acbc254083a1460ba51e9c65b958620dacf9d8b39cb43bb6eaf6bc3ac13e633d00e44c1963a6a7c8a668723a2f54341dc24ec2e6bd2d903697c8d9ea560494bffa1d958e9ff7bb4cf00287b032ec4be038d64b88e7ae9543d48067b778f629a5969fdf2cfa416f9cc2c9f0eeebabe88115d6a85abe667d27c86f99523fa5ded0c45daad52da9cd1c7b245dbed67acda56e8572781dcadaea73df4b9635c08dcd99a556d5dcd2e449e7d6954ecedbfafa1ba00c4eb2a5d47d5558d79c6df85e58bccdb557eb1f619e6130d2bdcd8da42f14a0aa5cad2a15c6d814a5a140d262546ad47d928adccb2dbc2e22503ed33179eff3ebb55b1230e0b98c0d359923356b0e9378d105ec694bdc5914f812b96f1a93152aab3e2f4b64f586a6b8d3f790d9c91810028af6a419122a3124690e0d9db46c6a47c77380d6d39dabbd0fa99f8ae4f2c6f7bd40a25f6049e447bbe5f11a890d8742940f3cea20c23b440663067dc9febf86af57e9b4716b269d2cf7e0a817f177a9f6f03b20726b78cac232385e3932d13004428e3bf9c3b4316b4539439350dd1337e5e79e63c57f0a7bdb0ddfce760cb377fd837207d7c4a1c0f09dbf19fabf3b9d62b3885aed7b0592caca8582edcd41aea2d4d2166521d75d62aa1253eadeafe656a3466b65427b011e70b29654144ad5941e875cbfed4bc11e540ecbab167979cdd0123fc1a8c6e570d951bc732dc22db78f42c3251d1a8c00f9fbf5dccc2a28197459d5de275fb75f41432fb0404bd5437184473645da9757325a07ad2a9ef8b107b1ecc8d08b34422ca6c01bbd3c1577dbc6fa78a6234f719fa9afbfd40cbe8b5a3893ea3d821ba631096a0df30eb04fa6f0b1575051460b9a489799868f5fcd37c8a31cbbbb1d4867b17d1a5e538e4037ebb6098e111fe992b169e6272aff89ad2b620b4cb9a8d0e51fdd441b75e6ed2d2f550190192f05179a62f9164edd5b13a086e7864f63bdd79cb11c6181ccd55fd7038eba1bfe8df640ce70d919f2b675fe714b73ec0d8ccbe798cfc0e99f0385f53fda002cd2cbaf8458cb1ae169ee41c24f2d4ce9227fc50119892129e625e55363da044c1c6bd66c137b184e232475fe6bba45896e6ef9dfbc3a629e71c7b89f5e0e8d7a270d3ea226976e541c0bc9d19925235d3aefac291e4f432f3e67d663c9bec2456fdcaae8254372c9d4c3411ad203042256722e9f3482c06bc8a9aeb48c7058ba53cc73c87edb87e0f892c12a89545e91f970b8c8d1643f76517730dbe3881154cf71d8ecacf99c5e10e4773e00ae478e97b58664315bff5658cb1d181c7b45285d81553d60fd2ccbdb7502860e8144e95364d32b61ad2480c61ee4ca3a962810a9ccd955f235e9476cece98a283f13cdcdfb7cc6947282e1b801965c01b23549f2e4e3f772ef373b724a09daba2a84a8db912abba2a3cecc35291e65936a4650046fad7708ea",
+ "findings": [
+  {
+   "id": "Notifications:ActionsWithFilesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uploads is 'subidas' while the settled term is 'cargar / carga'.",
+   "was": "Los distintivos resaltan las actividades de archivos, como subidas, ediciones y comparticiones, en las aplicaciones {{files}}, {{rooms}}, {{forms}} y agentes de IA.",
+   "s": "Los distintivos resaltan las actividades de archivos, como cargas, ediciones y comparticiones, en las aplicaciones {{files}}, {{rooms}}, {{forms}} y agentes de IA."
+  },
+  {
+   "id": "Notifications:DailyFeed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Fuente' reads as a source or font, not a news feed; the description of this option calls it 'resumen diario'.",
+   "was": "Fuente diaria de {{organizationName}} {{productName}}",
+   "s": "Resumen diario de {{organizationName}} {{productName}}"
+  },
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ojo' is colloquial for a technical note and differs from 'Nota' used elsewhere.",
+   "was": "PKCE no es una forma de autenticación de cliente, y PKCE no es un reemplazo para un secreto de cliente u otro tipo de autenticación de cliente. PKCE se recomienda incluso si un cliente está utilizando un secreto de cliente u otra forma de autenticación de cliente como private_key_jwt.<br/> <strong>Ojo</strong>: Como PKCE no sustituye a la autenticación de cliente, no permite tratar a un cliente público como confidencial.",
+   "s": "PKCE no es una forma de autenticación de cliente, y PKCE no es un reemplazo para un secreto de cliente u otro tipo de autenticación de cliente. PKCE se recomienda incluso si un cliente está utilizando un secreto de cliente u otra forma de autenticación de cliente como private_key_jwt.<br/> <strong>Nota</strong>: Como PKCE no sustituye a la autenticación de cliente, no permite tratar a un cliente público como confidencial."
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label names the authorization link, but the translation is a command to authorize a link.",
+   "was": "Autorizar enlace",
+   "s": "Enlace de autorización"
+  },
+  {
+   "id": "OAuth:ClientHelpButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ojo' is colloquial for a technical note and differs from 'Nota' used elsewhere.",
+   "was": "Credenciales para utilizar OAuth 2.0 como su tipo de autenticación.<br/> <strong>Ojo:</strong> Cualquier administrador empresarial que conozca el ID del cliente de la aplicación podrá recuperar información sobre la misma, como el nombre, el tipo de autenticación, los ámbitos y el URI de redirección.",
+   "s": "Credenciales para utilizar OAuth 2.0 como su tipo de autenticación.<br/> <strong>Nota:</strong> Cualquier administrador empresarial que conozca el ID del cliente de la aplicación podrá recuperar información sobre la misma, como el nombre, el tipo de autenticación, los ámbitos y el URI de redirección."
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Espacio de documentos' is an outdated name; the settled term is 'espacio de trabajo'.",
+   "was": "Si elimina esta aplicación, se revocarán todos los consentimientos y autorizaciones activos. Si un usuario intenta abrir la pantalla de consentimiento de esta app, se producirá un error en el espacio de documentos y el usuario será redirigido a la URL de redirección especificada.",
+   "s": "Si elimina esta aplicación, se revocarán todos los consentimientos y autorizaciones activos. Si un usuario intenta abrir la pantalla de consentimiento de esta aplicación, se producirá un error en el espacio de trabajo y el usuario será redirigido a la URL de redirección especificada."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uses the outdated 'espacio de documentos' and switches from several applications to 'esta app'.",
+   "was": "Si elimina estas aplicaciones, se revocarán todos los consentimientos y autorizaciones activos. Si un usuario intenta abrir la pantalla de consentimiento de esta app, se producirá un error en el espacio de documentos y el usuario será redirigido a la URL de redirección especificada.",
+   "s": "Si elimina estas aplicaciones, se revocarán todos los consentimientos y autorizaciones activos. Si un usuario intenta abrir la pantalla de consentimiento de alguna de estas aplicaciones, se producirá un error en el espacio de trabajo y el usuario será redirigido a la URL de redirección especificada."
+  },
+  {
+   "id": "OAuth:DisableApplicationNote",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is broken: 'Que todos los usuarios vuelvan a tener que' has no main clause and does not state that users will have to do it.",
+   "was": "<strong>Ojo:</strong> Que todos los usuarios vuelvan a tener que rellenar la pantalla de consentimiento",
+   "s": "<strong>Nota:</strong> Todos los usuarios deberán volver a completar la pantalla de consentimiento"
+  },
+  {
+   "id": "OAuth:GenerateTokenNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ojo' is colloquial for a technical note and differs from 'Nota' used elsewhere.",
+   "was": "<strong>Ojo:</strong> Si genera un nuevo token, el anterior dejará de ser válido.",
+   "s": "<strong>Nota:</strong> Si genera un nuevo token, el anterior dejará de ser válido."
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older English wording: OAuth is said to access the API 'for authorization and other actions' instead of authorizing access, and the text is clumsy.",
+   "was": "Utilice OAuth 2.0 para acceder a la API de {{organizationName}} {{productName}} para la autorización y otras acciones como acceso a archivos, etc. Aquí puede registrar una nueva aplicación, gestionar sus aplicaciones creadas en la lista, desactivarlas y activarlas.",
+   "s": "Utilice OAuth 2.0 para autorizar el acceso a la API de {{organizationName}} {{productName}} y realizar acciones como acceder a archivos. Registre aquí nuevas aplicaciones y gestiónelas, actívelas o desactívelas desde la lista."
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field label is translated as a verb, 'it redirects URLs', instead of 'redirect URLs'.",
+   "was": "Redirecciona URLs",
+   "s": "URL de redirección"
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description2",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Addresses the user as 'tú' while the interface uses 'usted', and 'reanudarlo' does not agree with 'los envíos'.",
+   "was": "Puedes reanudarlo más tarde para continuar recopilando respuestas.",
+   "s": "Podrá reanudarlos más tarde para continuar recopilando respuestas."
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Se detendrán a su paso' means 'will stop as he passes by', not that forms halt at the user's step.",
+   "was": "Está a punto de eliminar a un usuario de la sala. Por favor, tenga en cuenta que este usuario está participando activamente en el rellenado de formularios. Si continúa, todos los formularios en los que participe se detendrán a su paso.",
+   "s": "Está a punto de eliminar a un usuario de la sala. Por favor, tenga en cuenta que este usuario está participando activamente en el rellenado de formularios. Si continúa, todos los formularios en los que participe se detendrán en el paso que le corresponde."
+  },
+  {
+   "id": "PeopleTranslations:SuccessCopyContantLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before the subject 'Enlace de contacto'.",
+   "was": "Enlace de contacto se ha copiado correctamente. El enlace es <strong>válido durante 7 días.</strong>",
+   "s": "El enlace de contacto se ha copiado correctamente. El enlace es <strong>válido durante 7 días.</strong>"
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product is 'editores de escritorio' in the description under this option and elsewhere, but singular here.",
+   "was": "Sincronizar con la configuración del Editor de escritorio",
+   "s": "Sincronizar con la configuración de los editores de escritorio"
+  },
+  {
+   "id": "Profile:SuccessLogout",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The space after the colon is missing.",
+   "was": "Se ha cerrado la conexión activa:{{platform}}, {{browser}}",
+   "s": "Se ha cerrado la conexión activa: {{platform}}, {{browser}}"
+  },
+  {
+   "id": "Profile:TerminateAllSessions",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A final period is added to a short action label that has none.",
+   "was": "Terminar todas las sesiones excepto la actual.",
+   "s": "Terminar todas las sesiones excepto la actual"
+  },
+  {
+   "id": "Profile:TwoFactorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the interface, 'habilitar' here.",
+   "was": "El administrador ha habilitado la autenticación de dos factores mediante una aplicación de autenticación para todos los usuarios.",
+   "s": "El administrador ha activado la autenticación de dos factores mediante una aplicación de autenticación para todos los usuarios."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the anglicism 'resetearán' instead of 'restablecer', and 'aplicación para autenticación' lacks its article.",
+   "was": "Los ajustes de aplicación para autenticación se resetearán.",
+   "s": "La configuración de la aplicación de autenticación se restablecerá."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uses the anglicism 'Resetear' where the rest of the interface says 'Restablecer'.",
+   "was": "Resetear ajustes de aplicación",
+   "s": "Restablecer la configuración de la aplicación"
+  },
+  {
+   "id": "SMTPSettings:EnableSMTPSSL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the interface, 'habilitar' here.",
+   "was": "Habilitar SSL",
+   "s": "Activar SSL"
+  },
+  {
+   "id": "SMTPSettings:EnterPort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling placeholders of this form say 'Introduzca', this one uses the infinitive.",
+   "was": "Introducir puerto",
+   "s": "Introduzca el puerto"
+  },
+  {
+   "id": "Settings:APIKeyMaxDays",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The Spanish abbreviation of 'máximo' is 'máx.', with an accent and a period.",
+   "was": "Días <1>(Max {{days}})</1>",
+   "s": "Días <1>(Máx. {{days}})</1>"
+  },
+  {
+   "id": "Settings:AddTrustedDomain",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Trusted is translated as 'seguro' (secure), while this very setting is called 'Dominios de correo de confianza'.",
+   "was": "Añadir dominio seguro",
+   "s": "Añadir dominio de confianza"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'all editors of DocSpace and ONLYOFFICE' instead of DocSpace and the ONLYOFFICE editors, and the brand is put before the service name.",
+   "was": "Active o desactive los agentes y herramientas de IA en todos los editores de {{productName}} y {{organizationName}}. Cuando están desactivados, la sección {{aiSettings}} se oculta, los agentes de IA dejan de estar disponibles para todos los usuarios y los {{organizationName}} {{aiServices}} de pago ya no son accesibles. Su historial de interacciones se conserva de forma segura y se restaura completamente si vuelve a activar {{aiServices}}.",
+   "s": "Active o desactive los agentes y herramientas de IA en {{productName}} y en los editores de {{organizationName}}. Cuando están desactivados, la sección {{aiSettings}} se oculta, los agentes de IA dejan de estar disponibles para todos los usuarios y los {{aiServices}} de pago de {{organizationName}} ya no son accesibles. Su historial de interacciones se conserva de forma segura y se restaura completamente si vuelve a activar {{aiServices}}."
+  },
+  {
+   "id": "Settings:AppsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enabled is 'activado' in the interface, 'habilitadas' here.",
+   "was": "Gestione qué aplicaciones están disponibles en su espacio de trabajo. Las aplicaciones habilitadas aparecerán en el menú principal para los usuarios que tengan acceso a ellas.",
+   "s": "Gestione qué aplicaciones están disponibles en su espacio de trabajo. Las aplicaciones activadas aparecerán en el menú principal para los usuarios que tengan acceso a ellas."
+  },
+  {
+   "id": "Settings:ContactsInviteNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes 'Habilite' and 'desactívela' for the two states of one switch.",
+   "was": "Habilite esta opción para permitir que las personas envíen invitaciones a través de la sección {{sectionName}}, o desactívela si desea que las invitaciones se realicen únicamente a través de LDAP.",
+   "s": "Active esta opción para permitir que las personas envíen invitaciones a través de la sección {{sectionName}}, o desactívela si desea que las invitaciones se realicen únicamente a través de LDAP."
+  },
+  {
+   "id": "Settings:CreateNewSecretKey",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Crea' is an informal 'tú' imperative (or 'it creates'); buttons use the infinitive.",
+   "was": "Crea nueva clave secreta",
+   "s": "Crear nueva clave secreta"
+  },
+  {
+   "id": "Settings:DisableEmailVerification",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'desactivar' in the interface, 'deshabilitar' here.",
+   "was": "Deshabilitar verificación de correo electrónico",
+   "s": "Desactivar verificación de correo electrónico"
+  },
+  {
+   "id": "Settings:DocumentServiceDisableCertificat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'desactivar' in the interface, 'deshabilitar' here.",
+   "was": "Deshabilitar verificación de certificado (no seguro)",
+   "s": "Desactivar verificación de certificado (no seguro)"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlApi",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing: the address of the service is 'Dirección del servicio'.",
+   "was": "Dirección de servicio de edición de documentos",
+   "s": "Dirección del servicio de edición de documentos"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Internal' is lost, although it distinguishes this address field from the main one.",
+   "was": "Dirección del Servicio de Documentos para realizar peticiones desde el espacio de trabajo",
+   "s": "Dirección del Servicio de Documentos para peticiones internas desde el espacio de trabajo"
+  },
+  {
+   "id": "Settings:EnterTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'La hora' is a clock time, but the field takes a blocking duration in seconds.",
+   "was": "Introduzca la hora",
+   "s": "Introduzca el tiempo"
+  },
+  {
+   "id": "Settings:InvitationSettingsGuests",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The personal 'a' is missing before the direct object, unlike the sibling 'Invite a miembros'.",
+   "was": "Invitar invitados",
+   "s": "Invitar a invitados"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Una cuenta de el espacio de trabajo' is ungrammatical and must be 'en el espacio de trabajo'.",
+   "was": "El contador de límite de licencias consta de: cuentas ya existentes en el espacio de trabajo y nuevos usuarios que desea importar. Si importa usuarios que ya tienen una cuenta de el espacio de trabajo, no volverán a contarse en el contador. Su licencia de {{organizationName}} {{productName}} le permite tener un máximo de {{maxLimit}} usuarios.",
+   "s": "El contador de límite de licencias consta de: cuentas ya existentes en el espacio de trabajo y nuevos usuarios que desea importar. Si importa usuarios que ya tienen una cuenta en el espacio de trabajo, no volverán a contarse en el contador. Su licencia de {{organizationName}} {{productName}} le permite tener un máximo de {{maxLimit}} usuarios."
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The banner call uses the infinitive 'Habilitar', while its header addresses the user ('Proteja') and enable is 'activar'.",
+   "was": "Habilitar la autenticación de dos factores para proteger su espacio de trabajo",
+   "s": "Active la autenticación de dos factores para proteger su espacio de trabajo"
+  },
+  {
+   "id": "Settings:OAuthDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order 'la ONLYOFFICE DocSpace API' and a missing article before 'autorización'.",
+   "was": "Utilice la {{organizationName}} {{productName}} API para autorización y acciones como el acceso a archivos y más.",
+   "s": "Utilice la API de {{organizationName}} {{productName}} para la autorización y acciones como el acceso a archivos y más."
+  },
+  {
+   "id": "Settings:PortalRenamingModalText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Seguro que' lacks the required preposition 'de'.",
+   "was": "Usted está a punto de renombrar su espacio de trabajo. ¿Está seguro que quiere continuar?",
+   "s": "Está a punto de renombrar su espacio de trabajo. ¿Está seguro de que quiere continuar?"
+  },
+  {
+   "id": "Settings:PortalRenamingNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ojo' is colloquial and differs from 'Nota' used elsewhere.",
+   "was": "<strong>Ojo:</strong> En cuanto haga clic en Guardar, su dirección antigua dejará de funcionar para los nuevos usuarios.",
+   "s": "<strong>Nota:</strong> En cuanto haga clic en Guardar, su dirección antigua dejará de funcionar para los nuevos usuarios."
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The document template is called 'espacio en blanco' (blank space), so it is unclear what will be reset.",
+   "was": "¿Está seguro de que desea restablecer el estado actual del espacio en blanco a su estado predeterminado?\nNo podrá deshacer esta acción.",
+   "s": "¿Está seguro de que desea restablecer el estado actual de la plantilla a su estado predeterminado?\nNo podrá deshacer esta acción."
+  },
+  {
+   "id": "Settings:SharedFilesAndFoldersDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Access rights is 'permisos de acceso' here, the settled term is 'derechos de acceso'.",
+   "was": "Los archivos y carpetas compartidos por otros usuarios se importarán en <1>{{sectionName}}</1>.<br><1>Tenga en cuenta:</1> algunos permisos de acceso pueden perderse durante la importación.",
+   "s": "Los archivos y carpetas compartidos por otros usuarios se importarán en <1>{{sectionName}}</1>.<br><1>Tenga en cuenta:</1> algunos derechos de acceso pueden perderse durante la importación."
+  },
+  {
+   "id": "Settings:StorageManagement",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Other strings refer to this section as 'gestión de almacenamiento', and the sibling sections also use 'Gestión'.",
+   "was": "Administración de almacenamiento",
+   "s": "Gestión de almacenamiento"
+  },
+  {
+   "id": "Settings:UsersSectionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enabled is 'activado' in the interface, 'habilitada' here.",
+   "was": "La sección \"Usuarios\" incluye los usuarios que ha seleccionado en el paso anterior. De forma predeterminada, siempre está habilitada y no se puede deseleccionar.",
+   "s": "La sección \"Usuarios\" incluye los usuarios que ha seleccionado en el paso anterior. De forma predeterminada, siempre está activada y no se puede deseleccionar."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The section is called 'Contactos' in the interface, not 'Cuentas', and the sentence starts in lowercase without an article.",
+   "was": "correspondencia de los atributos de Inicio de sesión único con las entradas de la sección «Cuentas».",
+   "s": "La correspondencia de los atributos de inicio de sesión único con las entradas de la sección «Contactos»."
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field labels of this page say 'proveedor de identidad', this tooltip 'proveedor de identidades'.",
+   "was": "La dirección URL del proveedor de servicios donde recibe y procesa las aserciones del proveedor de identidades",
+   "s": "La dirección URL del proveedor de servicios donde recibe y procesa las aserciones del proveedor de identidad"
+  },
+  {
+   "id": "SingleSignOn:SPEntityIdTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field labels of this page say 'proveedor de identidad', this tooltip 'proveedor de identidades'.",
+   "was": "La dirección URL del XML del proveedor de servicios que el proveedor de identidades puede descargar y utilizar para identificar inequívocamente al proveedor de servicios",
+   "s": "La dirección URL del XML del proveedor de servicios que el proveedor de identidad puede descargar y utilizar para identificar inequívocamente al proveedor de servicios"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Única' agrees with 'sesión', but it is the logout that is single: 'cierre de sesión único', as in the other strings.",
+   "was": "URL de cierre de sesión única del proveedor de servicios (compatible con POST y redirección):",
+   "s": "URL de cierre de sesión único del proveedor de servicios (compatible con POST y redirección):"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field labels of this page say 'proveedor de identidad', this tooltip 'proveedor de identidades'.",
+   "was": "La URL utilizada para el cierre de sesión único en el lado del proveedor de identidades",
+   "s": "La URL utilizada para el cierre de sesión único en el lado del proveedor de identidad"
+  },
+  {
+   "id": "SingleSignOn:ServiceProviderSettingsDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "'Single Sign-On' is left in English while the section is called 'Inicio de sesión único'.",
+   "was": "Configure los ajustes del proveedor de servicios y añada certificados del proveedor de servicios para Single Sign-On.",
+   "s": "Configure los ajustes del proveedor de servicios y añada certificados del proveedor de servicios para el inicio de sesión único."
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field labels of this page say 'proveedor de identidad', this tooltip 'proveedor de identidades'.",
+   "was": "La URL utilizada para el inicio de sesión único en el lado del proveedor de identidades.",
+   "s": "La URL utilizada para el inicio de sesión único en el lado del proveedor de identidad."
+  },
+  {
+   "id": "SingleSignOn:TurnOnSSO",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'Habilitar' here, while the caption under the same switch says 'Active' and the settled term is 'activar'.",
+   "was": "Habilitar la autenticación de inicio de sesión único",
+   "s": "Activar la autenticación de inicio de sesión único"
+  },
+  {
+   "id": "Translations:SearchByOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling filter options say 'Buscar por', this one uses the noun 'Búsqueda'.",
+   "was": "Búsqueda por propietarios",
+   "s": "Buscar por propietarios"
+  },
+  {
+   "id": "WebPlugins:PluginDeletedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The only success message that says 'exitosamente'; the others use 'correctamente'.",
+   "was": "Plugin eliminado exitosamente",
+   "s": "Plugin eliminado correctamente"
+  },
+  {
+   "id": "WebPlugins:PluginSDKAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled 'SDK de plugins' but the text says 'Plugin SDK', and enable is 'activar'.",
+   "was": "Use el Plugin SDK para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. Habilite un plugin de la lista a continuación o cargue el suyo propio como archivo ZIP. El código fuente de los plugins de ejemplo está disponible en {{github}}.",
+   "s": "Use el SDK de plugins para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. Active un plugin de la lista a continuación o cargue el suyo propio como archivo ZIP. El código fuente de los plugins de ejemplo está disponible en {{github}}."
+  },
+  {
+   "id": "WebPlugins:PluginSDKAiDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'chat de IA' and 'Habilite' instead of the settled 'chat con IA' and 'activar'.",
+   "was": "Describa el plugin que necesita y la IA lo generará por usted en el chat de IA, o cargue el suyo propio como archivo ZIP. Habilite plugins de la lista a continuación. El código fuente de los plugins de ejemplo está disponible en {{github}}.",
+   "s": "Describa el plugin que necesita y la IA lo generará por usted en el chat con IA, o cargue el suyo propio como archivo ZIP. Active plugins de la lista a continuación. El código fuente de los plugins de ejemplo está disponible en {{github}}."
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same thing is 'Plugin SDK' and 'SDK de plugins' within one text, and enable is 'activar'.",
+   "was": "Use el Plugin SDK para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. Consulte a continuación los plugins de ejemplo, cuyo código fuente está disponible en {{github}}. Vaya a <1>SDK de plugins</1> en Herramientas de desarrollo para habilitarlos en su espacio de trabajo.",
+   "s": "Use el SDK de plugins para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. Consulte a continuación los plugins de ejemplo, cuyo código fuente está disponible en {{github}}. Vaya a <1>SDK de plugins</1> en Herramientas de desarrollo para activarlos en su espacio de trabajo."
+  },
+  {
+   "id": "WebPlugins:PluginSDKListDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled 'SDK de plugins' but the text says 'Plugin SDK', and enable is 'activar'.",
+   "was": "Use el Plugin SDK para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. Habilite un plugin de la lista a continuación. El código fuente de los plugins de ejemplo está disponible en {{github}}.",
+   "s": "Use el SDK de plugins para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. Active un plugin de la lista a continuación. El código fuente de los plugins de ejemplo está disponible en {{github}}."
+  },
+  {
+   "id": "WebPlugins:PluginSDKNoUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled 'SDK de plugins' but the text says 'Plugin SDK'.",
+   "was": "Use el Plugin SDK para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. El código fuente de los plugins de ejemplo está disponible en {{github}}.",
+   "s": "Use el SDK de plugins para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. El código fuente de los plugins de ejemplo está disponible en {{github}}."
+  },
+  {
+   "id": "WebPlugins:PluginSDKUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is titled 'SDK de plugins' but the text says 'Plugin SDK'.",
+   "was": "Use el Plugin SDK para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. Cargue su propio plugin como archivo ZIP: solo funcionará para usted. El código fuente de los plugins de ejemplo está disponible en {{github}}.",
+   "s": "Use el SDK de plugins para añadir nuevas funcionalidades, conectar servicios de terceros o mejorar la experiencia existente. Cargue su propio plugin como archivo ZIP: solo funcionará para usted. El código fuente de los plugins de ejemplo está disponible en {{github}}."
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field shows the moment of delivery, but 'Tiempo de entrega' means how long the delivery takes.",
+   "was": "Tiempo de entrega",
+   "s": "Hora de entrega"
+  },
+  {
+   "id": "Webhooks:EnterTargetId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling placeholders of this dialog say 'Introduzca', this one uses the infinitive.",
+   "was": "Introducir ID de objetivo",
+   "s": "Introduzca el ID de objetivo"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Detenido' is capitalized mid-phrase, unlike every other event in the list.",
+   "was": "Formulario Detenido",
+   "s": "Formulario detenido"
+  },
+  {
+   "id": "Webhooks:Request",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The tab names the request that was sent, but it is translated as the verb 'to request'; the paired tab is the noun 'Respuesta'.",
+   "was": "Solicitar",
+   "s": "Solicitud"
+  },
+  {
+   "id": "Webhooks:RequestPostBody",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This heading has an article while the paired 'Cuerpo de la respuesta POST' has none.",
+   "was": "El cuerpo de la solicitud POST",
+   "s": "Cuerpo de la solicitud POST"
+  },
+  {
+   "id": "Webhooks:RequestPostHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This heading has an article while the paired 'Encabezado de la respuesta POST' has none.",
+   "was": "El encabezado de la solicitud POST",
+   "s": "Encabezado de la solicitud POST"
+  },
+  {
+   "id": "Webhooks:SecretKeyHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Un secreto webhook' lacks the preposition 'de'.",
+   "was": "Establecer un secreto webhook le permite verificar las solicitudes enviadas a la URL de carga útil.",
+   "s": "Establecer un secreto de webhook le permite verificar las solicitudes enviadas a la URL de carga útil."
+  },
+  {
+   "id": "Webhooks:SelectDeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Plazo de entrega' is a delivery deadline or lead time, but the button adds a time of day to the filter.",
+   "was": "Seleccione plazo de entrega",
+   "s": "Seleccione la hora de entrega"
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Basado en' agrees with nothing, 'en el lado de cualquier aplicación' is a calque, and the text follows an older English wording.",
+   "was": "Utilice webhooks para realizar acciones personalizadas en el lado de cualquier aplicación o sitio web que está utilizando basado en varios eventos en {{organizationName}} {{productName}}.\nAquí usted puede crear y gestionar todos sus webhooks, configurarlos, y navegar por el historial de cada webhook para auditar su rendimiento.",
+   "s": "Utilice webhooks para activar acciones personalizadas en otras aplicaciones o sitios web cuando se produzcan determinados eventos en {{organizationName}} {{productName}}.\nCree y gestione aquí sus webhooks, configúrelos según sus necesidades y consulte el historial para supervisar el rendimiento de cada uno."
+  },
+  {
+   "id": "Wizard:ErrorPassword",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'No corresponde a los requisitos' is a calque; a password meets requirements with 'cumplir'.",
+   "was": "La contraseña no corresponde a los requisitos",
+   "s": "La contraseña no cumple los requisitos"
+  },
+  {
+   "id": "Wizard:License",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text is followed by the link 'Contratos de licencia', so 'de la' does not agree in gender and number.",
+   "was": "Aceptar las condiciones de la",
+   "s": "Aceptar las condiciones de los "
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An extra colon, while the Language label right above it has none.",
+   "was": "Zona horaria:",
+   "s": "Zona horaria"
+  },
+  {
+   "id": "login/Errors:ErrorExpiredActivationLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before the subject.",
+   "was": "Enlace ha expirado",
+   "s": "El enlace ha caducado"
+  },
+  {
+   "id": "login/Errors:ErrorUserNotFound",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing and the passive is unnatural.",
+   "was": "Usuario no ha sido encontrado",
+   "s": "No se ha podido encontrar al usuario"
+  },
+  {
+   "id": "login/Errors:InvalidUsernameOrPassword",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The feminine singular 'inválida' agrees only with 'contraseña', not with both nouns.",
+   "was": "Nombre de usuario o contraseña inválida",
+   "s": "Nombre de usuario o contraseña no válidos"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Sends the user to the portal editing page instead of the profile editing page, and 'la cuenta de los terceros' and 'Primeramente usted tiene que' are not natural Spanish.",
+   "was": "No se puede encontrar la cuenta de los terceros asociada. Primeramente usted tiene que conectar su cuenta de red social en la página de edición del portal.",
+   "s": "No se puede encontrar una cuenta de terceros asociada. Primero debe conectar su cuenta de red social en la página de edición del perfil."
+  },
+  {
+   "id": "login/Errors:LoginWithBruteForce",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before the subject, and a final period is added.",
+   "was": "Autorización está temporalmente bloqueada.",
+   "s": "La autorización está temporalmente bloqueada"
+  },
+  {
+   "id": "login/Errors:SsoAttributesNotFound",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing and the word order is broken in the parentheses.",
+   "was": "Error de autenticación (atributos de aserción no se han encontrado)",
+   "s": "Error de autenticación (no se han encontrado los atributos de la aserción)"
+  },
+  {
+   "id": "login/Errors:SsoError",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing: the standard phrase is 'Error interno del servidor'.",
+   "was": "Error interno de servidor",
+   "s": "Error interno del servidor"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Single sign-on' is left in English while the interface says 'Inicio de sesión único'.",
+   "was": "Single sign-on está desactivado",
+   "s": "El inicio de sesión único está desactivado"
+  },
+  {
+   "id": "login/Errors:SsoSettingsEmptyToken",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before 'token de autenticación'.",
+   "was": "No se puede encontrar token de autenticación",
+   "s": "No se puede encontrar el token de autenticación"
+  }
+ ]
+}

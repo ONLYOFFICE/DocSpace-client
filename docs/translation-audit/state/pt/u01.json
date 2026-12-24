@@ -1,0 +1,448 @@
+{
+ "lang": "pt",
+ "unit": "u01",
+ "at": "2026-12-24T14:41:38.699Z",
+ "hashes": "03b5020ef9d35d99cb5a40d6c8b322a171d1af53fd6979860b893dffb805a403a311fcd18610a64fed2ac35704349805c37c93e29247dc8f29c40967c9f4807c8b6a51337329e854142b0f085b3a26799576807344e77be11aacf1901c5a9d8f241f91953efe77195751f091eabad117010c1fea773276f141d5da0ad451e51441f0b8d29f3fa18c3935b91eb7558c0ad9f264cb637d0b47ec7442c1d9b85b6309b3ed1973d698347207decf463cdef3de259b5e01332d1f44e74c8d719ced3e5f04028dbc53547dea415849a1aed2db1236001820bb22e78c52813c73d69834a4fb2ba27207decfd43dd7b860b53e485bcd2b1308fdf8ce4a3181de9f2962d5166803b055d18c86f67c95137cdd3422ff63191c896c3be832597954d02b0f0ac00b885a3b90193fd9f28cc9310515f309b36b4f80bbd993519e886a8eedd6881d0e19002a271781b63bad10b0eb3eb54e3ebf51db56a809a98436b9a956d147ae2310ea4df3a8380d9ac93c2a84e65ff94a13b248fa555fdb6e3c1ee5562394b4d1cdee1786da53048b8e1033813dbcda5b39e5a1deda081207888ee938328d5cc1b6731f5089d103e074295b555b6e372f617e7c66eeea76f44b0ba0e4d7263db90532074a9c31345b9f5932526f546d5784512407e58b32598af689a67516c00b11b51e26f9470887bcd83105b5ed167bd8ae3acdfec7ad5e15af945f42d69276b247ae767df68baae609406b73ca553d69fa23f5ae880b3a779ad46a681011795b329f53de887e515af10606ae9716710ddee84d7cd067ee65bfe33f44c36491d6708687cb0ffec41e4d840c55afefd5d62bf258b8b8f344eca24f466a6c389a97a969b583a757e683d2bd18f77480e7c2c59e6f088d14da1371f0f7627686989d8142e368a21f99a6284d60cd51b40947f1269753f885c080dcaab3f8816f7a0721443619ca6fcd956d042ed07d8d71bdc269b43d3b54ff04ec08ada7410071891f498d750f9822d42c1c99a8a6a31d4a29a0ef2adf6c6b6de89b36ba0bf6895bc6b135645ed4bc885bdd82a086e9c8d94204b200a9be15182a55823262bd838534049bf44e5eefe816cc452f1b95390a1ef8df49e422dca9f062736cfb9bc1ff676adf37516904534e8b5f2501d51ccc4a4199d162ed9210e6a6490a0ff820008922e4798753791d1edf925a81149c9632e80ab6f653c0826a2e9d2c558f953b4f26ef21d3b7e4c8678d6707ed9215296dfb674447a9615eafcdec1e13ed737fa37fa335cc86c7e47bf10319c41061b3c2e8cdf3247949fd9434ba16a91832611318f8fd356ce3105ebf3d19b21e1698c1537928e2eca6d20076162a6e822ee3e02949a15863b3f2a18fea4f65f9a69b9af9df065f644a2a99aa479ecb34992c5ef0b6166b0a02f213505bea3590cd982aa0afae7531e657f7ded58937ccb275fcc2039e3f0bd31a8b94f3cab81711e67a424090c6b987828b901bb8fc24d60575d12968612d591b572540f99950ba37bb6affa8694c10feb3b4bc9154c9986ee7e32f67f1607a280ad8e26f6e1e95c0536c7c191f86052cca9a39861efa088cefb083968d957edebb88398fc81609fd16d7e7caa7cd41de69d692fc6f9c85bf4cf0fddd7b24a5190107a306a3d436335aae2663ef68feddc0d3d2e650b6a5c55bff56fb19c9a81f17fa296ad3b111214e44b1109d7d798a9a0b63d71ffe8fb8348859ea4d49650f8349a4dae96cd1834a9ed32914e5a7e69bea38b52b7c8415ce9f0c9c6413ff790bc758b489b3a6468db36b452e6b460ca59220b7462b1b7deb0caa92b1ccf723f6923064ba743350db95ad1a78a82d9f1c40486828ad7056101868d1302fed8bb9a2bc1db4fe32914f90b2c20b41ca054029dc6235ce5848db0c0aadc5e3a4c0e5814fdcc39f16551c637db6236e7f957c0d24c779617ce38935c0f5313845c5a6fd35eed3c44e49abd0a0bbc5176f209bbbfe7e66676c4d2670b6341fa98e192e2cd154337c976d6f2ca64d6c411451c6dc925a0b8d08a9bc595a40db30a06667b5712380357100cc92364b46ffce",
+ "findings": [
+  {
+   "id": "AiSuggestions:AiFormCreateAReportFromTheFormPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Comprimento\" is physical length; the length of a text is \"extensão\", as in all sibling prompts.",
+   "was": "Crie um relatório a partir do formulário anexado: o que recolhe, o que dizem as respostas e as conclusões que daí resultam. Mostre a estrutura proposta antes de guardar seja o que for. Se esta informação não for fornecida, pergunte-me qual é o público e o comprimento preferido.",
+   "s": "Crie um relatório a partir do formulário anexado: o que recolhe, o que dizem as respostas e as conclusões que daí resultam. Mostre a estrutura proposta antes de guardar seja o que for. Se esta informação não for fornecida, pergunte-me qual é o público e a extensão preferida."
+  },
+  {
+   "id": "AiSuggestions:FilesFavoritesFindInformationInFavoritesPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Estar à procura\" requires \"de\", so \"o que estou à procura\" is ungrammatical.",
+   "was": "Procure informação específica nos meus ficheiros favoritos. Pergunte-me o que estou à procura e, em seguida, mostre os ficheiros relevantes e resuma o que encontrou.",
+   "s": "Procure informação específica nos meus ficheiros favoritos. Pergunte-me o que procuro e, em seguida, mostre os ficheiros relevantes e resuma o que encontrou."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake and tells the assistant to rename a folder inside the current one, while the action renames the current folder itself.",
+   "was": "Mude o nome da pasta dentro da pasta atual e mostre a alteração proposta antes de a aplicar. Se esta informação não for fornecida, pergunte-me o novo nome.",
+   "s": "Mude o nome da pasta atual e mostre a alteração proposta antes de a aplicar. Se esta informação não for fornecida, pergunte-me o novo nome."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Guarde o item como modelo entre os modelos disponíveis\" copies the garbled English and does not say that the current form is saved.",
+   "was": "Guarde o item como modelo entre os modelos de formulário disponíveis, numa estrutura clara e reutilizável. Se esta informação não for fornecida, pergunte-me o nome do modelo, o caso de utilização previsto e as alterações a aplicar.",
+   "s": "Guarde o formulário atual como modelo, com uma estrutura clara e reutilizável. Se esta informação não for fornecida, pergunte-me o nome do modelo, o caso de utilização previsto e as alterações a aplicar."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Guarde o item como modelo entre os modelos disponíveis\" copies the garbled English and does not say that the current room is saved.",
+   "was": "Guarde o item como modelo entre os modelos de sala disponíveis, numa estrutura clara e reutilizável. Se esta informação não for fornecida, pergunte-me o nome do modelo, o caso de utilização previsto e as alterações a aplicar.",
+   "s": "Guarde a sala atual como modelo, com uma estrutura clara e reutilizável. Se esta informação não for fornecida, pergunte-me o nome do modelo, o caso de utilização previsto e as alterações a aplicar."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Atualize o modelo entre os modelos disponíveis\" copies the garbled English and makes no sense; the selected room template is updated.",
+   "was": "Atualize o modelo entre os modelos de sala disponíveis e mostre a alteração proposta antes de a aplicar. Se esta informação não for fornecida, pergunte-me o nome do modelo, o caso de utilização previsto e as alterações a aplicar.",
+   "s": "Atualize o modelo de sala selecionado e mostre a alteração proposta antes de a aplicar. Se esta informação não for fornecida, pergunte-me o nome do modelo, o caso de utilização previsto e as alterações a aplicar."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Restaure uma sala no lixo\" reads as restoring a room into the trash; it is restored from the trash.",
+   "was": "Restaure uma sala no lixo de salas e mostre o que será restaurado antes de aplicar a ação. Se esta informação não for fornecida, pergunte-me os itens exatos a restaurar e o destino, se aplicável.",
+   "s": "Restaure uma sala a partir do lixo de salas e mostre o que será restaurado antes de aplicar a ação. Se esta informação não for fornecida, pergunte-me os itens exatos a restaurar e o destino, se aplicável."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: it says that only one code is valid, while the whole most recently generated set is.",
+   "was": "Cada código só pode ser usado uma vez. Pode obter novos códigos a qualquer momento. Apenas o código mais recentemente gerado é válido.",
+   "s": "Cada código só pode ser usado uma vez. Pode obter novos códigos a qualquer momento. Apenas os códigos gerados mais recentemente são válidos."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The button requests a new set of codes, so the adjective must be plural.",
+   "was": "Solicitar novo",
+   "s": "Solicitar novos"
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneEraseDescription",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Still says that the user's phone will be erased, which the English no longer says, and omits whose email address is meant.",
+   "was": "O telefone do utilizador será apagado e as instruções para alterar o número de telemóvel do utilizador serão enviadas para o endereço de e-mail.",
+   "s": "As instruções para alterar o número de telemóvel do utilizador serão enviadas para o endereço de e-mail do utilizador."
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as an instruction to \"do the same as an administrator\"; it is an item in the list of what the owner can do, so it needs an infinitive and \"que os administradores\".",
+   "was": "Faça o mesmo como administrador",
+   "s": "Fazer o mesmo que os administradores"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Brazilian wording (você, excluir, usuários, desabilitados), and \"usuários como o proprietário e você mesmo\" is clumsy and presents the full list as examples.",
+   "was": "Posteriormente, você poderá excluir ou ativar os usuários desabilitados, se necessário. Observe que você não pode desativar usuários como o proprietário e você mesmo.",
+   "s": "Posteriormente, poderá eliminar ou ativar os utilizadores desativados, se necessário. Tenha em atenção que não pode desativar o proprietário nem a si próprio."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeContactType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog title is an imperative, while the other titles and buttons, such as \"Alterar tipo\", use the infinitive.",
+   "was": "Altere o tipo de contacto",
+   "s": "Alterar tipo de contacto"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled \"utilizadors\", Brazilian \"seção\" and \"arquivos\", and \"receberá o tipo de utilizador\" does not clearly name the User type.",
+   "was": "O convidado <strong>{{userName}}</strong> será movido para a seção {{membersSection}} e receberá o tipo de utilizador. Os utilizadors têm sua própria seção {{documentsSection}}, são capazes de criar e editar arquivos, mas não são capazes de criar salas.",
+   "s": "O convidado <strong>{{userName}}</strong> será movido para a secção {{membersSection}} e ser-lhe-á atribuído o tipo Utilizador. Os utilizadores têm a sua própria secção {{documentsSection}} e podem criar e editar ficheiros, mas não podem criar salas."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled \"utilizadors\", Brazilian \"seção\" and \"arquivos\", and \"receberão o tipo de utilizador\" does not clearly name the User type.",
+   "was": "Os convidados selecionados serão movidos para a seção {{membersSection}} e receberão o tipo de utilizador. Os utilizadors têm sua própria seção {{documentsSection}}, são capazes de criar e editar arquivos, mas não são capazes de criar salas.",
+   "s": "Os convidados selecionados serão movidos para a secção {{membersSection}} e ser-lhes-á atribuído o tipo Utilizador. Os utilizadores têm a sua própria secção {{documentsSection}} e podem criar e editar ficheiros, mas não podem criar salas."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Funções de administrador de sala e inferior\" lacks plural agreement.",
+   "was": "O convidado <strong>{{userName}}</strong> será movido para a secção {{membersSection}} e ser-lhe-á atribuído o tipo <strong>'{{ secondType }}'</strong>. Os administradores de salas podem criar e gerir as salas atribuídas, convidar novos utilizadores e atribuir funções de administrador de sala e inferior. Os administradores das salas têm acesso à secção {{documentsSection}}.",
+   "s": "O convidado <strong>{{userName}}</strong> será movido para a secção {{membersSection}} e ser-lhe-á atribuído o tipo <strong>'{{ secondType }}'</strong>. Os administradores de salas podem criar e gerir as salas atribuídas, convidar novos utilizadores e atribuir funções de administrador de sala e inferiores. Os administradores de salas têm acesso à secção {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Funções de administrador de sala e inferior\" lacks plural agreement.",
+   "was": "Os convidados selecionados serão movidos para a secção {{membersSection}} e ser-lhes-á atribuído o tipo <strong>'{{ secondType }}'</strong>. Os administradores de salas podem criar e gerir as salas atribuídas, convidar novos utilizadores e atribuir funções de administrador de sala e inferior. Os administradores das salas têm acesso à secção {{documentsSection}}.",
+   "s": "Os convidados selecionados serão movidos para a secção {{membersSection}} e ser-lhes-á atribuído o tipo <strong>'{{ secondType }}'</strong>. Os administradores de salas podem criar e gerir as salas atribuídas, convidar novos utilizadores e atribuir funções de administrador de sala e inferiores. Os administradores de salas têm acesso à secção {{documentsSection}}."
+  },
+  {
+   "id": "Common:AIAgentAccessRedirectNote",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"Automatically\" is lost, and \"Você\" and \"seção\" are Brazilian.",
+   "was": "Você será redirecionado para a seção {{sectionName}} em 5 segundos.",
+   "s": "Será redirecionado automaticamente para a secção {{sectionName}} dentro de 5 segundos."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockStandaloneDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Recursos\" for features and \"Conecte\" are Brazilian; the neighbouring strings use \"funcionalidades\" and \"Ligue\".",
+   "was": "Os recursos de IA estão atualmente desativados, o que significa que este agente não consegue processar chats nem tarefas. Conecte o seu próprio serviço de IA para desbloquear recursos avançados no espaço de trabalho.",
+   "s": "As funcionalidades de IA estão atualmente desativadas, o que significa que este agente não consegue processar chats nem tarefas. Ligue o seu próprio serviço de IA para desbloquear funcionalidades avançadas no espaço de trabalho."
+  },
+  {
+   "id": "Common:AILimitReset",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Reposto para o padrão\" is Brazilian and clumsy; European Portuguese uses \"valor predefinido\".",
+   "was": "Limite de gastos de IA reposto para o padrão com sucesso.",
+   "s": "Limite de gastos de IA reposto para o valor predefinido com sucesso."
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name \"projeto\" for what the interface now calls an agent.",
+   "was": "Editar projeto",
+   "s": "Editar agente"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name \"projeto\", so the user cannot find the \"definições do projeto\"; the interface calls it an agent.",
+   "was": "O modelo deste projeto já não está disponível. Escolha outro modelo nas definições do projeto para continuar a conversar.",
+   "s": "O modelo deste agente já não está disponível. Escolha outro modelo nas definições do agente para continuar a conversar."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names \"projeto\" and \"gestor de projeto\"; the role is the agent manager.",
+   "was": "O modelo deste projeto já não está disponível. Peça a um gestor de projeto para escolher outro modelo.",
+   "s": "O modelo deste agente já não está disponível. Peça a um gestor de agentes para escolher outro modelo."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name \"projeto de IA\" for what the interface now calls an agent.",
+   "was": "Este projeto de IA já não está disponível",
+   "s": "Este agente já não está disponível"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names project, instruction rooms and knowledge rooms; the interface says agent, skill sets and knowledge bases.",
+   "was": "Um projeto que reúne um modelo, salas de instruções e salas de conhecimento para os chats dos seus membros.",
+   "s": "Um agente que reúne um modelo, conjuntos de competências e bases de conhecimento para os chats dos seus membros."
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Brazilian \"planilhas\" and \"arquivos\", and the room is called \"espaço\", which is a different entity, instead of \"sala\".",
+   "was": "Um chat versátil alimentado pelo seu modelo de texto escolhido. Use-o para resolver tarefas do dia a dia e colaborar em documentos de texto, planilhas e apresentações. Todos os arquivos adicionados ao espaço são automaticamente usados como contexto durante suas conversas com o chat.",
+   "s": "Um chat versátil baseado no modelo de texto que escolheu. Use-o para resolver tarefas do dia a dia e colaborar em documentos de texto, folhas de cálculo e apresentações. Todos os ficheiros adicionados à sala são automaticamente usados como contexto durante as suas conversas com o chat."
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is called \"Pesquisa com IA\" everywhere else, not \"pesquisa de IA\".",
+   "was": "A pesquisa de IA requer agentes e ferramentas de IA.",
+   "s": "A pesquisa com IA requer agentes e ferramentas de IA."
+  },
+  {
+   "id": "Common:AISearchSpendMonth",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The caption states the month in which the money was spent; \"Para outubro\" reads as intended for October.",
+   "was": "Para {{month}}",
+   "s": "Em {{month}}"
+  },
+  {
+   "id": "Common:ActionCannotBeUndone",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Por favor, note\" is a literal calque of \"Please note\"; Portuguese says \"Tenha em atenção\".",
+   "was": "<1>Por favor, note:</1> esta ação não pode ser desfeita.",
+   "s": "<1>Tenha em atenção:</1> esta ação não pode ser desfeita."
+  },
+  {
+   "id": "Common:ActivateTariffDescrConnections",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Você está usando\" is Brazilian; European Portuguese uses \"Está a usar\".",
+   "was": "Você está usando {{organizationName}} {{productName}} {{license}}.",
+   "s": "Está a usar {{organizationName}} {{productName}} {{license}}."
+  },
+  {
+   "id": "Common:ActivateTariffLicenseExpired",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before the possessive is missing in European Portuguese, siblings write \"a {{date}}\", and English has no final period.",
+   "was": "Sua licença expirou em {{date}}.",
+   "s": "A sua licença expirou a {{date}}"
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"o AI\" leaves the English acronym with the wrong gender, and \"usuários\" is Brazilian.",
+   "was": "Adicionar créditos ativará automaticamente o AI {{organizationName}} e tornará os modelos disponíveis para todos os usuários. Continuar?",
+   "s": "Adicionar créditos ativará automaticamente a IA da {{organizationName}} e tornará os modelos disponíveis para todos os utilizadores. Continuar?"
+  },
+  {
+   "id": "Common:AddUserToRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action label is an imperative, while the sibling labels, such as \"Adicionar à sala\", use the infinitive.",
+   "was": "Adicione um utilizador à sala",
+   "s": "Adicionar utilizador à sala"
+  },
+  {
+   "id": "Common:AdditionalStorage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Adicional 10 GB\" has wrong word order and number agreement.",
+   "was": "Adicional {{amount}}",
+   "s": "{{amount}} adicionais"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Vitalício\" (for a person's life) is a calque for a limit that never resets; the limit period is called \"no total\" elsewhere.",
+   "was": "Limite de gastos vitalício.",
+   "s": "Limite de gastos total."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The section is misspelled \"Contatos\" for European Portuguese, and \"vitalício\" differs from \"no total\" used for this limit period elsewhere.",
+   "was": "Limite vitalício por utilizador: {{amount}}. Os gastos por utilizador estão em <1>Contatos</1>.",
+   "s": "Limite por utilizador: {{amount}} no total. Os gastos por utilizador estão em <1>Contactos</1>."
+  },
+  {
+   "id": "Common:AdjustStorageToExactAmount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Que você precisa\" lacks the required \"de\" and uses the Brazilian \"você\".",
+   "was": "Ajuste o armazenamento para a quantidade exata que você precisa",
+   "s": "Ajuste o armazenamento para a quantidade exata de que necessita"
+  },
+  {
+   "id": "Common:AgentCover",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Cobertura\" means coverage; the cover image is \"capa\", as in \"Personalizar capa\".",
+   "was": "Cobertura de agente",
+   "s": "Capa do agente"
+  },
+  {
+   "id": "Common:AgentProfileDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing.",
+   "was": "Escolha o modelo de IA que este agente utilizará nos chats",
+   "s": "Escolha o modelo de IA que este agente utilizará nos chats."
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the old section name \"salas de IA\"; the section is now the AI Chat.",
+   "was": "A IA foi desativada. As salas de IA ficam indisponíveis até que o superadministrador a volte a ativar.",
+   "s": "A IA foi desativada. O Chat de IA fica indisponível até que o superadministrador a volte a ativar."
+  },
+  {
+   "id": "Common:AmazonHTTPTip",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Ponto final do alvo\" is a literal calque of \"target endpoint\" (it reads as a full stop); the neighbouring tip uses \"endpoint\".",
+   "was": "Se esta propriedade for definida como verdadeira, o cliente tenta utilizar o protocolo HTTP, se o ponto final do alvo o suportar. Por defeito, esta propriedade é definida como falsa.",
+   "s": "Se esta propriedade for definida como verdadeira, o cliente tenta utilizar o protocolo HTTP, se o endpoint de destino o suportar. Por predefinição, esta propriedade é definida como falsa."
+  },
+  {
+   "id": "Common:AmazonSSE",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling label and the tip say \"do lado do cliente / do servidor\", not \"por parte do\".",
+   "was": "Encriptação por Parte do Servidor",
+   "s": "Encriptação do lado do Servidor"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field holds a quantity of storage in gigabytes, while \"Valor\" is used for sums of money.",
+   "was": "Valor ({{storageUnit}})",
+   "s": "Quantidade ({{storageUnit}})"
+  },
+  {
+   "id": "Common:AppointNewOwner",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Você\" is Brazilian and breaks the register of the rest of the interface.",
+   "was": "Você nomeou um novo proprietário.",
+   "s": "Nomeou um novo proprietário."
+  },
+  {
+   "id": "Common:ArbiterDesigningExpert",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Desenhar\" suggests drawing the expert; an AI expert is devised, \"conceber\".",
+   "was": "A desenhar o especialista {{number}}...",
+   "s": "A conceber o especialista {{number}}..."
+  },
+  {
+   "id": "Common:ArbiterDesigningExperts",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Desenhar\" suggests drawing the experts; AI experts are devised, \"conceber\".",
+   "was": "A desenhar os seus especialistas de IA",
+   "s": "A conceber os seus especialistas de IA"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before \"árbitro\" is missing, and a comma wrongly separates the two verbs.",
+   "was": "Isto eliminará o seu {{count}} agente especialista e árbitro, e iniciará uma nova conversa de configuração. O assistente de configuração em si será preservado. Esta ação não pode ser desfeita.",
+   "s": "Isto eliminará o seu {{count}} agente especialista e o árbitro e iniciará uma nova conversa de configuração. O assistente de configuração em si será preservado. Esta ação não pode ser desfeita."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Os seus agentes especialistas e árbitro\" lacks the singular article before \"árbitro\", and a comma wrongly separates the two verbs.",
+   "was": "Isto eliminará os seus {{count}} agentes especialistas e árbitro, e iniciará uma nova conversa de configuração. O assistente de configuração em si será preservado. Esta ação não pode ser desfeita.",
+   "s": "Isto eliminará os seus {{count}} agentes especialistas e o árbitro e iniciará uma nova conversa de configuração. O assistente de configuração em si será preservado. Esta ação não pode ser desfeita."
+  },
+  {
+   "id": "Common:ArchivedRoomsAction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The toast reports a finished action, and its singular counterpart says \"foi arquivada\".",
+   "was": "As salas estão arquivadas",
+   "s": "As salas foram arquivadas"
+  },
+  {
+   "id": "Common:ArchivingData",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a progress message shown while files are packed for download, but the infinitive reads as a command; other progress messages use \"A ...\".",
+   "was": "Arquivar dados",
+   "s": "A arquivar dados"
+  },
+  {
+   "id": "Common:AreYouSureWantLeaveRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "European Portuguese requires the article, \"Tem a certeza\", and \"pretende\" instead of the Brazilian \"deseja\".",
+   "was": "Tem certeza de que deseja sair desta sala?",
+   "s": "Tem a certeza de que pretende sair desta sala?"
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The action label is left in English.",
+   "was": "Ask AI",
+   "s": "Perguntar à IA"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Pergunte qualquer questão\" is a calque, \"o que você precisa\" lacks \"de\" and is Brazilian, and English has no final period.",
+   "was": "Pergunte qualquer questão ou descreva o que você precisa.",
+   "s": "Faça qualquer pergunta ou descreva aquilo de que precisa"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Brazilian \"usuários\", \"papéis\" instead of the settled \"funções\" for roles, and the calque \"retornar a ele mais tarde\".",
+   "was": "O formulário foi enviado com sucesso para {{roomName}}. Atribua papéis de destinatário aos usuários escolhidos para permitir o preenchimento do formulário. Deseja prosseguir agora ou retornar a ele mais tarde?",
+   "s": "O formulário foi enviado com sucesso para {{roomName}}. Atribua funções de destinatário aos utilizadores escolhidos para permitir o preenchimento do formulário. Pretende continuar agora ou voltar a isto mais tarde?"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective stands before the noun as in English; the header must read \"Servidores MCP disponíveis\".",
+   "was": "Disponíveis {{mcpServers}}",
+   "s": "{{mcpServers}} disponíveis"
+  }
+ ]
+}

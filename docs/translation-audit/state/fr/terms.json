@@ -1,0 +1,2127 @@
+{
+ "lang": "fr",
+ "unit": "terms",
+ "at": "2026-12-24T13:28:24.104Z",
+ "terms": {
+  "room": "salle",
+  "folder": "dossier",
+  "file": "fichier",
+  "form": "formulaire",
+  "form space": "espace de formulaires",
+  "template": "modèle",
+  "workspace": "espace de travail",
+  "member": "membre",
+  "guest": "invité",
+  "user": "utilisateur",
+  "group": "groupe",
+  "owner": "propriétaire",
+  "room manager": "responsable de salle",
+  "agent manager": "gestionnaire d'agent",
+  "form manager": "gestionnaire de formulaires",
+  "administrator": "administrateur",
+  "full admin": "super-administrateur",
+  "editor": "éditeur",
+  "viewer": "lecteur",
+  "reviewer": "réviseur",
+  "commenter": "commentateur",
+  "form filler": "remplisseur de formulaires",
+  "content creator": "créateur de contenu",
+  "quota": "quota",
+  "storage": "stockage",
+  "backup": "sauvegarde",
+  "backup code": "code de sauvegarde",
+  "restore": "restaurer",
+  "plugin": "module complémentaire",
+  "add-on": "extension",
+  "subscription": "abonnement",
+  "plan": "plan (tariff/pricing plan: plan tarifaire)",
+  "upgrade (a plan)": "mettre à niveau",
+  "payment": "paiement",
+  "payment method": "méthode de paiement",
+  "wallet": "portefeuille",
+  "top up": "recharger",
+  "credit": "crédit",
+  "invoice": "facture",
+  "billing": "facturation",
+  "link": "lien",
+  "share": "partager",
+  "access rights": "droits d'accès",
+  "invite": "inviter",
+  "archive": "archive (noun), archiver (verb)",
+  "trash": "corbeille",
+  "tag": "tag",
+  "webhook": "webhook",
+  "API key": "clé API",
+  "token": "jeton",
+  "third-party": "tiers",
+  "domain": "domaine",
+  "trusted domain": "domaine autorisé",
+  "sign in": "se connecter",
+  "log out": "se déconnecter",
+  "password": "mot de passe",
+  "email": "e-mail",
+  "two-factor authentication": "authentification à deux facteurs",
+  "encryption": "chiffrement",
+  "watermark": "filigrane",
+  "vectorization": "vectorisation",
+  "knowledge base": "base de connaissances",
+  "skill": "compétence",
+  "AI agents & tools": "agents et outils IA",
+  "AI provider": "fournisseur d'IA",
+  "chat": "chat",
+  "submission": "soumission",
+  "fill out": "remplir",
+  "spreadsheet": "feuille de calcul",
+  "version history": "historique des versions",
+  "notification": "notification",
+  "session": "session",
+  "device": "appareil",
+  "theme": "thème",
+  "upload": "téléverser",
+  "download": "télécharger",
+  "copy": "copier",
+  "move": "déplacer",
+  "rename": "renommer",
+  "delete": "supprimer",
+  "disable": "désactiver",
+  "enable": "activer",
+  "save": "enregistrer",
+  "apply": "appliquer",
+  "cancel": "annuler",
+  "settings": "paramètres"
+ },
+ "findings": [
+  {
+   "id": "Common:Upload",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the same word as Download (Télécharger), so the two actions cannot be told apart.",
+   "was": "Télécharger",
+   "s": "Téléverser"
+  },
+  {
+   "id": "Common:UploadFolder",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Télécharger le dossier",
+   "s": "Téléverser le dossier"
+  },
+  {
+   "id": "Common:Uploading",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploading is translated with the word used for downloading.",
+   "was": "Téléchargement",
+   "s": "Téléversement"
+  },
+  {
+   "id": "Common:Uploader",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploader is rendered as a downloader.",
+   "was": "Téléchargeur",
+   "s": "Téléverseur"
+  },
+  {
+   "id": "Common:UploadPDFForm",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Télécharger le formulaire PDF",
+   "s": "Téléverser le formulaire PDF"
+  },
+  {
+   "id": "Common:UploadFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The upload action is named Importer here, while the settled term is téléverser and importer means data import.",
+   "was": "Importer les fichiers",
+   "s": "Téléverser les fichiers"
+  },
+  {
+   "id": "Common:ActivateRenewalDescr",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The user must upload the license renewal, but the French says to download it.",
+   "was": "Pour activer le renouvellement que vous avez déjà acheté, téléchargez-le ci-dessous et cliquez sur le bouton Activer.",
+   "s": "Pour activer le renouvellement que vous avez déjà acheté, téléversez-le ci-dessous et cliquez sur le bouton Activer."
+  },
+  {
+   "id": "Common:ActivateUploadDescr",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as charger instead of the settled téléverser.",
+   "was": "Pour activer votre licence, chargez-la ci-dessous et cliquez sur le bouton d'activation.",
+   "s": "Pour activer votre licence, téléversez-la ci-dessous et cliquez sur le bouton d'activation."
+  },
+  {
+   "id": "Common:UploadLicenseFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as charger instead of the settled téléverser.",
+   "was": "Charger le fichier de licence",
+   "s": "Téléverser le fichier de licence"
+  },
+  {
+   "id": "Common:BrandingSubtitleMobile",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The French tells the user to download the logo instead of uploading it.",
+   "was": "Téléchargez votre logo ou générez-le à partir d'un texte pour offrir une expérience de marque à vos utilisateurs. Ces paramètres s'appliquent à tous vos espaces de travail.",
+   "s": "Téléversez votre logo ou générez-le à partir d'un texte pour offrir une expérience de marque à vos utilisateurs. Ces paramètres s'appliquent à tous vos espaces de travail."
+  },
+  {
+   "id": "Common:CancelUpload",
+   "type": "terminology",
+   "sev": "major",
+   "d": "An interrupted upload is described as a download.",
+   "was": "Le téléchargement a été interrompu. Certains fichiers n’ont pas été téléchargés.",
+   "s": "Le téléversement a été interrompu. Certains fichiers n’ont pas été téléversés."
+  },
+  {
+   "id": "Common:CancelUploadingProcess",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The question is about an upload but reads as cancelling a download.",
+   "was": "Voulez-vous annuler le téléchargement ?",
+   "s": "Voulez-vous annuler le téléversement ?"
+  },
+  {
+   "id": "Common:DropzoneFileArea",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The upload area is labelled as a download area.",
+   "was": "Zone de téléchargement de fichiers",
+   "s": "Zone de téléversement de fichiers"
+  },
+  {
+   "id": "Common:DropzoneFolderArea",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The upload area is labelled as a download area.",
+   "was": "Zone de téléchargement de dossier",
+   "s": "Zone de téléversement de dossier"
+  },
+  {
+   "id": "Common:EmptyKnowledgeDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploading files is described with the word used for downloading.",
+   "was": "Les fichiers que vous téléchargez ici sont indexés et utilisés comme contexte dans {{aiChat}}. Ajoutez des fichiers (jusqu'à 10 Mo chacun) pour poser des questions, générer du contenu ou travailler avec vos informations.",
+   "s": "Les fichiers que vous téléversez ici sont indexés et utilisés comme contexte dans {{aiChat}}. Ajoutez des fichiers (jusqu'à 10 Mo chacun) pour poser des questions, générer du contenu ou travailler avec vos informations."
+  },
+  {
+   "id": "Common:EmptyKnowledgeTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploaded is translated as downloaded.",
+   "was": "Aucun fichier téléchargé pour le moment",
+   "s": "Aucun fichier téléversé pour le moment"
+  },
+  {
+   "id": "Common:EmptyMyForms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Vous n'avez pas encore de formulaires. Créez ou téléchargez un formulaire pour commencer.",
+   "s": "Vous n'avez pas encore de formulaires. Créez ou téléversez un formulaire pour commencer."
+  },
+  {
+   "id": "Common:EncryptionReimportFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as importer instead of the settled téléverser.",
+   "was": "Ce fichier est une copie chiffrée téléchargée depuis une salle chiffrée. Pour l'importer, le fichier d'origine doit toujours se trouver dans cette salle afin que les clés d'accès puissent être restaurées. Le fichier n'a pas été envoyé.",
+   "s": "Ce fichier est une copie chiffrée téléchargée depuis une salle chiffrée. Pour le téléverser, le fichier d'origine doit toujours se trouver dans cette salle afin que les clés d'accès puissent être restaurées. Le fichier n'a pas été envoyé."
+  },
+  {
+   "id": "Common:ErrorUploadingFiles",
+   "type": "terminology",
+   "sev": "major",
+   "d": "An upload error is described as a download error.",
+   "was": "Erreur de téléchargement des fichiers : {{count}}",
+   "s": "Erreur de téléversement des fichiers : {{count}}"
+  },
+  {
+   "id": "Common:FileFormatNotAllowed",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The message says the file cannot be downloaded instead of uploaded.",
+   "was": "Ce fichier ne peut pas être téléchargé car son format n'est pas autorisé.",
+   "s": "Ce fichier ne peut pas être téléversé car son format n'est pas autorisé."
+  },
+  {
+   "id": "Common:FormFilingRoomInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Créez, modifiez ou téléchargez des formulaires PDF dans l'espace. Invitez des membres et des invités à remplir les formulaires. Consultez les copies remplies et analysez les données automatiquement collectées dans une feuille de calcul.",
+   "s": "Créez, modifiez ou téléversez des formulaires PDF dans l'espace. Invitez des membres et des invités à remplir les formulaires. Consultez les copies remplies et analysez les données automatiquement collectées dans une feuille de calcul."
+  },
+  {
+   "id": "Common:FullAccessDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploading is listed as downloading, which misstates the permitted operations.",
+   "was": "Opérations avec les fichiers et dossiers : partage, création, téléchargement, modification, révision, déplacement et suppression.",
+   "s": "Opérations avec les fichiers et dossiers : partage, création, téléversement, modification, révision, déplacement et suppression."
+  },
+  {
+   "id": "Common:GuestCantCreateOrUploadTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The message says guests cannot download files, while the restriction is on uploading.",
+   "was": "Les invités ne peuvent pas créer ni télécharger de fichiers.",
+   "s": "Les invités ne peuvent pas créer ni téléverser de fichiers."
+  },
+  {
+   "id": "Common:ItemsSuccessfullyUploaded",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploaded is translated as downloaded.",
+   "was": "Éléments téléchargés : {{count}}",
+   "s": "Éléments téléversés : {{count}}"
+  },
+  {
+   "id": "Common:KnowledgeDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Téléchargez des fichiers depuis votre ordinateur ou l'espace de travail pour fournir un meilleur contexte à la discussion. Remarque : une partie ou la totalité du contenu téléchargé peut être exposée pendant la conversation.",
+   "s": "Téléversez des fichiers depuis votre ordinateur ou l'espace de travail pour fournir un meilleur contexte au chat. Remarque : une partie ou la totalité du contenu téléversé peut être exposée pendant la conversation."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploading to the knowledge base is described as downloading.",
+   "was": "Les créateurs de contenu peuvent utiliser le chat et travailler avec des fichiers dans le stockage des résultats.\nIls peuvent télécharger des fichiers vers la base de connaissances, mais ne peuvent pas gérer les utilisateurs ni accéder aux paramètres de l'agent.",
+   "s": "Les créateurs de contenu peuvent utiliser le chat et travailler avec des fichiers dans le stockage des résultats.\nIls peuvent téléverser des fichiers vers la base de connaissances, mais ne peuvent pas gérer les utilisateurs ni accéder aux paramètres de l'agent."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploading knowledge files is described as downloading, and Result storage is left half in English unlike in the other role descriptions.",
+   "was": "Les gestionnaires d'agents peuvent gérer l'agent IA assigné, inviter de nouveaux utilisateurs et attribuer des rôles inférieurs à leur niveau.\nIls peuvent utiliser le chat, télécharger des fichiers de connaissances, travailler avec le stockage Result et gérer les paramètres de chat.",
+   "s": "Les gestionnaires d'agents peuvent gérer l'agent IA assigné, inviter de nouveaux utilisateurs et attribuer des rôles inférieurs à leur niveau.\nIls peuvent utiliser le chat, téléverser des fichiers de connaissances, travailler avec le stockage des résultats et gérer les paramètres de chat."
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploading forms to the space is described as downloading.",
+   "was": "Les utilisateurs peuvent télécharger des formulaires dans l'espace et ont un accès complet aux dossiers Terminé et En cours.",
+   "s": "Les utilisateurs peuvent téléverser des formulaires dans l'espace et ont un accès complet aux dossiers Terminé et En cours."
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploading forms to the space is described as downloading.",
+   "was": "Les administrateurs de salle peuvent créer et gérer des salles, inviter de nouveaux utilisateurs et attribuer des rôles d'administrateur de salle ou inférieurs. Les administrateurs de salle peuvent télécharger des formulaires dans l'espace et ont un accès complet aux dossiers Terminé et En cours.",
+   "s": "Les administrateurs de salle peuvent créer et gérer des salles, inviter de nouveaux utilisateurs et attribuer des rôles d'administrateur de salle ou inférieurs. Les administrateurs de salle peuvent téléverser des formulaires dans l'espace et ont un accès complet aux dossiers Terminé et En cours."
+  },
+  {
+   "id": "Common:SingleUploadWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploaded is translated as downloaded.",
+   "was": "Un seul fichier ou dossier peut être téléchargé à la fois. Veuillez sélectionner un seul élément.",
+   "s": "Un seul fichier ou dossier peut être téléversé à la fois. Veuillez sélectionner un seul élément."
+  },
+  {
+   "id": "Common:StorageRestrictions",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The restriction on uploading reads as a restriction on downloading.",
+   "was": "Sans action, le téléchargement, la création et la modification de fichiers et de dossiers seront limités jusqu'à ce que vous libériez de l'espace.",
+   "s": "Sans action, le téléversement, la création et la modification de fichiers et de dossiers seront limités jusqu'à ce que vous libériez de l'espace."
+  },
+  {
+   "id": "Common:TourMyForms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Ceci est votre espace de travail principal. Tous vos formulaires PDF y sont stockés. Téléchargez de nouveaux formulaires ou créez-les à partir de zéro.",
+   "s": "Ceci est votre espace de travail principal. Tous vos formulaires PDF y sont stockés. Téléversez de nouveaux formulaires ou créez-les à partir de zéro."
+  },
+  {
+   "id": "Common:TourPlusButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as importer instead of the settled téléverser.",
+   "was": "Utilisez ce bouton pour importer des formulaires PDF existants ou en créer de nouveaux à partir de zéro.",
+   "s": "Utilisez ce bouton pour téléverser des formulaires PDF existants ou en créer de nouveaux à partir de zéro."
+  },
+  {
+   "id": "Common:UploadOverEditedFile",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The uploaded file is called downloaded and the user is told to download it again.",
+   "was": "« {{fileName}} » est ouvert en modification et ne peut pas recevoir de nouvelle version pour le moment ; le fichier téléchargé est donc enregistré comme copie distincte. Pour mettre à jour le fichier lui-même, téléchargez-le à nouveau une fois la modification terminée.",
+   "s": "« {{fileName}} » est ouvert en modification et ne peut pas recevoir de nouvelle version pour le moment ; le fichier téléversé est donc enregistré comme copie distincte. Pour mettre à jour le fichier lui-même, téléversez-le à nouveau une fois la modification terminée."
+  },
+  {
+   "id": "Common:UserEmptyDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploaded is translated as downloaded.",
+   "was": "Les fichiers et dossiers téléchargés par les administrateurs apparaîtront ici.",
+   "s": "Les fichiers et dossiers téléversés par les administrateurs apparaîtront ici."
+  },
+  {
+   "id": "Common:WhiteLabelLogoSubtitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The French tells the user to download the logo instead of uploading it.",
+   "was": "Téléchargez votre logo avec un fond transparent (PNG, SVG ou JPG) pour les thèmes clair et sombre, ou saisissez simplement votre texte ci-dessous et nous en générerons un pour vous.",
+   "s": "Téléversez votre logo avec un fond transparent (PNG, SVG ou JPG) pour les thèmes clair et sombre, ou saisissez simplement votre texte ci-dessous et nous en générerons un pour vous."
+  },
+  {
+   "id": "Common:WhiteLabelTooltip",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upon upload is translated as upon download.",
+   "was": "Les tailles sont indiquées pour les écrans Retina. Pour les écrans de résolution standard, la largeur et la hauteur du logo seront redimensionnées en conséquence lors du téléchargement.",
+   "s": "Les tailles sont indiquées pour les écrans Retina. Pour les écrans de résolution standard, la largeur et la hauteur du logo seront redimensionnées en conséquence lors du téléversement."
+  },
+  {
+   "id": "Common:CannotTransferToPrivateRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as importer, while the other encrypted room messages say téléverser.",
+   "was": "Vous ne pouvez pas déplacer ni copier d'éléments dans une salle chiffrée. Importez les fichiers directement dans la salle pour qu'ils restent chiffrés.",
+   "s": "Vous ne pouvez pas déplacer ni copier d'éléments dans une salle chiffrée. Téléversez les fichiers directement dans la salle pour qu'ils restent chiffrés."
+  },
+  {
+   "id": "Common:CreateNewOrUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as importer instead of the settled téléverser.",
+   "was": "Créer ou <1>importer un fichier</1>",
+   "s": "Créer ou <1>téléverser un fichier</1>"
+  },
+  {
+   "id": "Common:EncryptionKeysRequiredForUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as importer, while the other encryption messages say téléverser.",
+   "was": "Configurez vos clés de chiffrement dans le Profil avant d'importer des fichiers dans une salle chiffrée.",
+   "s": "Configurez vos clés de chiffrement dans le Profil avant de téléverser des fichiers dans une salle chiffrée."
+  },
+  {
+   "id": "Common:FolderUploadNotSupportedInPrivateRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as importer, while the other encryption messages say téléverser.",
+   "was": "Les dossiers ne peuvent pas être importés dans une salle chiffrée et ont été ignorés.",
+   "s": "Les dossiers ne peuvent pas être téléversés dans une salle chiffrée et ont été ignorés."
+  },
+  {
+   "id": "Common:OpenPrivateRoomToUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as importer, while the other encryption messages say téléverser.",
+   "was": "Les fichiers n'ont pas été importés. Ouvrez la salle chiffrée pour y importer des fichiers.",
+   "s": "Les fichiers n'ont pas été téléversés. Ouvrez la salle chiffrée pour y téléverser des fichiers."
+  },
+  {
+   "id": "ConvertDialog:ConversionMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as transférer here, and the English conjunction or is left in the format list.",
+   "was": "Tous les documents transférés seront convertis au format Office Open XML (docx, xlsx or pptx) pour garantir une édition rapide.",
+   "s": "Tous les documents téléversés seront convertis au format Office Open XML (docx, xlsx ou pptx) pour garantir une édition rapide."
+  },
+  {
+   "id": "ConvertDialog:ConversionOtherFilesNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as charger instead of the settled téléverser.",
+   "was": "Les autres fichiers seront chargés dans leur format d'origine.",
+   "s": "Les autres fichiers seront téléversés dans leur format d'origine."
+  },
+  {
+   "id": "ConvertDialog:FileUploadTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as chargement instead of the settled téléversement.",
+   "was": "Chargement du fichier",
+   "s": "Téléversement du fichier"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUploadingObjects",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as chargement instead of the settled téléversement.",
+   "was": "Chargement d'éléments",
+   "s": "Téléversement d'éléments"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUploadFile",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Télécharger le fichier",
+   "s": "Téléverser le fichier"
+  },
+  {
+   "id": "Settings:UploadToServer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as charger instead of the settled téléverser.",
+   "was": "Charger sur le serveur",
+   "s": "Téléverser sur le serveur"
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetimeDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The lifetime starts at upload, but the French says at download, which changes the meaning.",
+   "was": "Définissez la durée de vie des fichiers pour supprimer automatiquement les fichiers de cette salle après une période définie. La durée de vie commence à la date de téléchargement/création du fichier.",
+   "s": "Définissez la durée de vie des fichiers pour supprimer automatiquement les fichiers de cette salle après une période définie. La durée de vie commence à la date de téléversement/création du fichier."
+  },
+  {
+   "id": "DashboardTour:DashboardCreate",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Choisissez un document texte, une feuille de calcul, une présentation ou un formulaire PDF, téléchargez des fichiers existants ou lancez un chat IA. Les nouveaux documents sont enregistrés dans {{files}}, prêts dès que vous en avez besoin.",
+   "s": "Choisissez un document texte, une feuille de calcul, une présentation ou un formulaire PDF, téléversez des fichiers existants ou lancez un chat IA. Les nouveaux documents sont enregistrés dans {{files}}, prêts dès que vous en avez besoin."
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Déposez les formulaires PDF ici ou téléchargez-les depuis l'espace de travail ou depuis un appareil.",
+   "s": "Déposez les formulaires PDF ici ou téléversez-les depuis l'espace de travail ou depuis un appareil."
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultUserDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploaded is translated as downloaded.",
+   "was": "Les formulaires téléchargés par les administrateurs apparaîtront ici.",
+   "s": "Les formulaires téléversés par les administrateurs apparaîtront ici."
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseUploadDeviceDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Téléchargez des fichiers depuis votre appareil",
+   "s": "Téléversez des fichiers depuis votre appareil"
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseUploadStorageDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Téléchargez des fichiers depuis vos documents ou vos salles",
+   "s": "Téléversez des fichiers depuis vos documents ou vos salles"
+  },
+  {
+   "id": "EmptyView:SectionsUploadDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Téléchargez n'importe quel type de fichiers à partir de {{sectionNameFirst}} ou {{sectionNameSecond}}",
+   "s": "Téléversez n'importe quel type de fichiers à partir de {{sectionNameFirst}} ou {{sectionNameSecond}}"
+  },
+  {
+   "id": "EmptyView:SkillSetUploadStorageDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Téléchargez des fichiers Markdown (.md) depuis vos documents ou vos salles",
+   "s": "Téléversez des fichiers Markdown (.md) depuis vos documents ou vos salles"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Téléchargez n'importe quel type de fichiers depuis votre appareil personnel",
+   "s": "Téléversez n'importe quel type de fichiers depuis votre appareil personnel"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Télécharger depuis l'appareil",
+   "s": "Téléverser depuis l'appareil"
+  },
+  {
+   "id": "EmptyView:UploadDevicePDFFormOptionDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Téléchargez un formulaire PDF prêt à l'emploi depuis votre appareil vers l'espace.",
+   "s": "Téléversez un formulaire PDF prêt à l'emploi depuis votre appareil vers l'espace."
+  },
+  {
+   "id": "EmptyView:UploadFromPortalTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload from storage reads as download from storage.",
+   "was": "Télécharger depuis le stockage",
+   "s": "Téléverser depuis le stockage"
+  },
+  {
+   "id": "EmptyView:UploadPDFFormOptionDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Sélectionnez un formulaire PDF prêt à l'emploi disponible dans l'espace de travail et téléchargez-le dans l'espace.",
+   "s": "Sélectionnez un formulaire PDF prêt à l'emploi disponible dans l'espace de travail et téléversez-le dans l'espace."
+  },
+  {
+   "id": "Files:UploadingProgress",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload progress is labelled as download progress.",
+   "was": "Téléchargement : {{progress}}%",
+   "s": "Téléversement : {{progress}}%"
+  },
+  {
+   "id": "FilesTour:TourBringFiles",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Upload menu items are quoted with the word used for Download.",
+   "was": "Choisissez Télécharger les fichiers ou Télécharger le dossier dans Nouveau, ou glissez-déposez des fichiers dans la liste des fichiers.",
+   "s": "Choisissez Téléverser les fichiers ou Téléverser le dossier dans Nouveau, ou glissez-déposez des fichiers dans la liste des fichiers."
+  },
+  {
+   "id": "FilesTour:TourCreateFirst",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Créez un document ou téléchargez vos propres fichiers. Tout ce que vous ajoutez apparaîtra dans {{sectionName}}, prêt à être organisé, modifié et partagé.",
+   "s": "Créez un document ou téléversez vos propres fichiers. Tout ce que vous ajoutez apparaîtra dans {{sectionName}}, prêt à être organisé, modifié et partagé."
+  },
+  {
+   "id": "FilesTour:TourFilesOverview",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Fichiers est l'endroit où créer, télécharger et organiser vos documents. Ouvrez un fichier pour y travailler dans votre navigateur, ou partagez-le lorsque quelqu'un d'autre a besoin d'y accéder.",
+   "s": "Fichiers est l'endroit où créer, téléverser et organiser vos documents. Ouvrez un fichier pour y travailler dans votre navigateur, ou partagez-le lorsque quelqu'un d'autre a besoin d'y accéder."
+  },
+  {
+   "id": "FormsTour:FormsBlank",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Voici le formulaire PDF que les gens remplissent. Téléchargez-en un que vous avez déjà, ou choisissez un modèle dans la galerie sans quitter l'espace de travail.",
+   "s": "Voici le formulaire PDF que les gens remplissent. Téléversez-en un que vous avez déjà, ou choisissez un modèle dans la galerie sans quitter l'espace de travail."
+  },
+  {
+   "id": "JavascriptSdk:AllowedFileTypes",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The setting limits uploads, but the French says downloads.",
+   "was": "Sélectionnez les types de fichiers que les utilisateurs sont autorisés à télécharger.",
+   "s": "Sélectionnez les types de fichiers que les utilisateurs sont autorisés à téléverser."
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleUploader",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploader is rendered as a downloader.",
+   "was": "Essayer une intégration Téléchargeur",
+   "s": "Essayer une intégration Téléverseur"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFilesSizeDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploaded is translated as downloaded, unlike the neighbouring size limits.",
+   "was": "Les fichiers dépassant cette taille ne peuvent pas être téléchargés.",
+   "s": "Les fichiers dépassant cette taille ne peuvent pas être téléversés."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFoldersSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Larger than this size is translated as of this size.",
+   "was": "Les dossiers de cette taille ne pourront pas être téléversés.",
+   "s": "Les dossiers dépassant cette taille ne pourront pas être téléversés."
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSize",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload size is translated as download size.",
+   "was": "Taille totale de téléchargement maximale",
+   "s": "Taille totale de téléversement maximale"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Limite la taille totale de tous les fichiers téléchargés simultanément. Si le total dépasse la limite, le téléchargement ne démarrera pas.",
+   "s": "Limite la taille totale de tous les fichiers téléversés simultanément. Si le total dépasse la limite, le téléversement ne démarrera pas."
+  },
+  {
+   "id": "JavascriptSdk:TotalSizeMustBeGreater",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is rendered as envoi, while the setting itself is about téléversement.",
+   "was": "La taille totale de l'envoi doit être supérieure ou égale à la limite de taille par fichier.",
+   "s": "La taille totale du téléversement doit être supérieure ou égale à la limite de taille par fichier."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFilesDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Les utilisateurs peuvent télécharger plusieurs fichiers en une seule opération.",
+   "s": "Les utilisateurs peuvent téléverser plusieurs fichiers en une seule opération."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFoldersDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Les utilisateurs peuvent télécharger plusieurs dossiers en une seule opération.",
+   "s": "Les utilisateurs peuvent téléverser plusieurs dossiers en une seule opération."
+  },
+  {
+   "id": "JavascriptSdk:SelectDestinationFolder",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploaded content is called downloaded content.",
+   "was": "Sélectionnez le dossier où le contenu téléchargé sera stocké.",
+   "s": "Sélectionnez le dossier où le contenu téléversé sera stocké."
+  },
+  {
+   "id": "JavascriptSdk:SingleFileDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploaded is translated as downloaded.",
+   "was": "Seul un fichier peut être téléchargé à la fois.",
+   "s": "Seul un fichier peut être téléversé à la fois."
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploader is rendered as a downloader.",
+   "was": "Intégrer un téléchargeur pour permettre aux utilisateurs de téléverser des fichiers dans le dossier sélectionné.",
+   "s": "Intégrer un téléverseur pour permettre aux utilisateurs de téléverser des fichiers dans le dossier sélectionné."
+  },
+  {
+   "id": "JavascriptSdk:UploaderPresetInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploader and upload are translated with the word used for Download.",
+   "was": "Intégrer le téléchargeur afin que les utilisateurs puissent télécharger des documents dans votre espace de travail sans inscription. Choisissez les types de fichiers autorisés pour le téléchargement.",
+   "s": "Intégrer le téléverseur afin que les utilisateurs puissent téléverser des documents dans votre espace de travail sans inscription. Choisissez les types de fichiers autorisés pour le téléversement."
+  },
+  {
+   "id": "JavascriptSdk:UploadFilesDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Les utilisateurs peuvent télécharger des fichiers individuels.",
+   "s": "Les utilisateurs peuvent téléverser des fichiers individuels."
+  },
+  {
+   "id": "JavascriptSdk:UploadFoldersDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Les utilisateurs peuvent télécharger des dossiers entiers en conservant leur structure.",
+   "s": "Les utilisateurs peuvent téléverser des dossiers entiers en conservant leur structure."
+  },
+  {
+   "id": "JavascriptSdk:UploadLimits",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload limits read as download limits.",
+   "was": "Limites de téléchargement",
+   "s": "Limites de téléversement"
+  },
+  {
+   "id": "JavascriptSdk:UploadMode",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload mode reads as download mode.",
+   "was": "Mode de téléchargement",
+   "s": "Mode de téléversement"
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download, and the infinitive and imperative after veuillez are mixed.",
+   "was": "Pour télécharger et créer de nouveaux fichiers et dossiers, veuillez libérer l'espace de stockage ou gérez des quotas d'utilisateurs à partir de la section <1>Paramètres de gestion du stockage.</1>",
+   "s": "Pour téléverser et créer de nouveaux fichiers et dossiers, veuillez libérer de l'espace disque ou gérer le quota par utilisateur dans les <1>Paramètres de gestion du stockage.</1>"
+  },
+  {
+   "id": "Settings:AboutDataImport",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Data upload is translated as data download, and the space before the colon is missing.",
+   "was": "L'importation de données comprend plusieurs étapes: téléchargement des données, analyse, configuration de l'importation et importation. Votre fichier de sauvegarde sera stocké sur les serveurs de {{organizationName}} {{productName}} pendant 24 heures et ensuite celui-ci sera automatiquement supprimé.",
+   "s": "L'importation de données comprend plusieurs étapes : téléversement des données, analyse, configuration de l'importation et importation. Votre fichier de sauvegarde sera stocké sur les serveurs de {{organizationName}} {{productName}} pendant 24 heures et ensuite celui-ci sera automatiquement supprimé."
+  },
+  {
+   "id": "Settings:BackupFileUploading",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploading to the server is described as downloading.",
+   "was": "Le fichier de sauvegarde est en cours de téléchargement sur le serveur. Veuillez patienter.",
+   "s": "Le fichier de sauvegarde est en cours de téléversement sur le serveur. Veuillez patienter."
+  },
+  {
+   "id": "Settings:DefaultTemplatesDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Définissez des modèles par défaut pour DOCX, XLSX, PPTX et les formulaires PDF. Ces modèles sont appliqués automatiquement lorsque les utilisateurs créent de nouveaux documents, en fonction de leur langue et de leur région. Téléchargez de nouveaux modèles ou réinitialisez-les aux valeurs par défaut.",
+   "s": "Définissez des modèles par défaut pour DOCX, XLSX, PPTX et les formulaires PDF. Ces modèles sont appliqués automatiquement lorsque les utilisateurs créent de nouveaux documents, en fonction de leur langue et de leur région. Téléversez de nouveaux modèles ou réinitialisez-les aux valeurs par défaut."
+  },
+  {
+   "id": "Settings:NoUsersInBackup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word used for Download.",
+   "was": "Aucun utilisateur n’a été trouvé. Réessayez ou téléchargez d’autres fichiers de sauvegarde.",
+   "s": "Aucun utilisateur n’a été trouvé. Réessayez ou téléversez d’autres fichiers de sauvegarde."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionGoogle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Data upload is translated as download, and there are agreement errors (les fichier, est lancé).",
+   "was": "Sélectionnez les fichier de sauvegarde de Google Workspace pour lancer l'importation. Il est possible de sélectionner plusieurs fichiers. Une fois le téléchargement et l'analyse de données terminés, l'étape suivante est lancé automatiquement.",
+   "s": "Sélectionnez les fichiers de sauvegarde de Google Workspace pour lancer l'importation. Il est possible de sélectionner plusieurs fichiers. Une fois le téléversement et l'analyse des données terminés, l'étape suivante sera lancée automatiquement."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionNextcloud",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Data upload is translated as download.",
+   "was": "Sélectionnez le fichier de sauvegarde Nextcloud pour lancer l'importation. Il est possible de sélectionner un seul fichier. Une fois le téléchargement et l'analyse de données terminés, l'étape suivante sera lancée automatiquement.",
+   "s": "Sélectionnez le fichier de sauvegarde Nextcloud pour lancer l'importation. Il est possible de sélectionner un seul fichier. Une fois le téléversement et l'analyse des données terminés, l'étape suivante sera lancée automatiquement."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionWorkspace",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Data upload is translated as download.",
+   "was": "Sélectionnez le fichier de sauvegarde d'{{organizationName}} Workspace pour lancer l'importation. Une fois le téléchargement et l'analyse de données terminés, l'étape suivante est lancée automatiquement.",
+   "s": "Sélectionnez le fichier de sauvegarde d'{{organizationName}} Workspace pour lancer l'importation. Une fois le téléversement et l'analyse des données terminés, l'étape suivante sera lancée automatiquement."
+  },
+  {
+   "id": "Settings:UploadBackupData",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The French tells the user to download a backup file from the service instead of uploading it here.",
+   "was": "Téléchargez un fichier de sauvegarde depuis le service que vous avez choisi pour lancer la migration.",
+   "s": "Téléversez un fichier de sauvegarde provenant du service que vous avez choisi pour lancer la migration."
+  },
+  {
+   "id": "Settings:WantToCancelUpload",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The question is about an upload but reads as cancelling a download.",
+   "was": "Voulez-vous annuler le téléchargement ?",
+   "s": "Voulez-vous annuler le téléversement ?"
+  },
+  {
+   "id": "UploadPanel:UploadingAndConversion",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uploading is translated as downloading, unlike the rest of the upload panel.",
+   "was": "Téléchargement et conversion",
+   "s": "Téléversement et conversion"
+  },
+  {
+   "id": "UploadPanel:UploadingError",
+   "type": "terminology",
+   "sev": "major",
+   "d": "An upload error is labelled as a download error, unlike the rest of the upload panel.",
+   "was": "Erreur de téléchargement",
+   "s": "Erreur de téléversement"
+  },
+  {
+   "id": "Common:Wallet",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Wallet is left in English, while about half of the interface says portefeuille.",
+   "was": "Wallet",
+   "s": "Portefeuille"
+  },
+  {
+   "id": "Common:AIApiKeysDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Connectez votre propre clé API d'un fournisseur pour exécuter un modèle avec. Votre clé est prioritaire : les requêtes vers ce modèle sont envoyées directement au fournisseur plutôt que via OpenRouter. Le fournisseur vous facture les jetons utilisés, et seuls les frais de service de {{percent}} % sur ce montant sont prélevés sur votre Wallet.",
+   "s": "Connectez votre propre clé API d'un fournisseur pour exécuter un modèle avec. Votre clé est prioritaire : les requêtes vers ce modèle sont envoyées directement au fournisseur plutôt que via OpenRouter. Le fournisseur vous facture les jetons utilisés, et seuls les frais de service de {{percent}} % sur ce montant sont prélevés sur votre portefeuille."
+  },
+  {
+   "id": "Common:AIApiKeysDescriptionNoPercent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Connectez votre propre clé API d'un fournisseur pour exécuter un modèle avec. Votre clé est prioritaire : les requêtes vers ce modèle sont envoyées directement au fournisseur plutôt que via OpenRouter. Le fournisseur vous facture les jetons utilisés, et seuls des frais de service sur ce montant sont prélevés sur votre Wallet.",
+   "s": "Connectez votre propre clé API d'un fournisseur pour exécuter un modèle avec. Votre clé est prioritaire : les requêtes vers ce modèle sont envoyées directement au fournisseur plutôt que via OpenRouter. Le fournisseur vous facture les jetons utilisés, et seuls des frais de service sur ce montant sont prélevés sur votre portefeuille."
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFee",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Les modèles fonctionnent via OpenRouter, et les prix affichés sont les tarifs OpenRouter. Les modèles marqués BYOK utilisent à la place votre propre clé de fournisseur : le fournisseur vous facture les jetons utilisés, et seuls les frais de service de {{percent}} % sur ce montant sont prélevés sur votre Wallet.",
+   "s": "Les modèles fonctionnent via OpenRouter, et les prix affichés sont les tarifs OpenRouter. Les modèles marqués BYOK utilisent à la place votre propre clé de fournisseur : le fournisseur vous facture les jetons utilisés, et seuls les frais de service de {{percent}} % sur ce montant sont prélevés sur votre portefeuille."
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFeeNoPercent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Les modèles fonctionnent via OpenRouter, et les prix affichés sont les tarifs OpenRouter. Les modèles marqués BYOK utilisent à la place votre propre clé de fournisseur : le fournisseur vous facture les jetons utilisés, et seuls des frais de service sur ce montant sont prélevés sur votre Wallet.",
+   "s": "Les modèles fonctionnent via OpenRouter, et les prix affichés sont les tarifs OpenRouter. Les modèles marqués BYOK utilisent à la place votre propre clé de fournisseur : le fournisseur vous facture les jetons utilisés, et seuls des frais de service sur ce montant sont prélevés sur votre portefeuille."
+  },
+  {
+   "id": "Common:AIUsageChargedFromWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "L'utilisation de l'IA est facturée sur le solde de votre Wallet.",
+   "s": "L'utilisation de l'IA est facturée sur le solde de votre portefeuille."
+  },
+  {
+   "id": "Common:AutoTopUpBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "<1>Rechargement automatique.</1> Lorsque les crédits passent en dessous de {{min}}, votre Wallet sera automatiquement rechargé à {{max}}.",
+   "s": "<1>Rechargement automatique.</1> Lorsque les crédits passent en dessous de {{min}}, votre portefeuille sera automatiquement rechargé à {{max}}."
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille, and plan is called forfait instead of plan.",
+   "was": "Paiement en attente. Dès que les fonds arrivent dans votre wallet, payez le forfait avant le {{date}} pour éviter le blocage du portail.",
+   "s": "Paiement en attente. Dès que les fonds arrivent dans votre portefeuille, payez le plan avant le {{date}} pour éviter le blocage du portail."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English, while the sibling processing hints say portefeuille.",
+   "was": "Recharge de votre wallet et activation des sauvegardes supplémentaires en cours. Cela prend généralement quelques secondes.",
+   "s": "Recharge de votre portefeuille et activation des sauvegardes supplémentaires en cours. Cela prend généralement quelques secondes."
+  },
+  {
+   "id": "Common:EmptyAIAgentsNotActiveYetDescriptionLine2",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "L'utilisation de l'IA est facturée sur le solde de votre Wallet",
+   "s": "L'utilisation de l'IA est facturée sur le solde de votre portefeuille"
+  },
+  {
+   "id": "Common:GracePeriodAwaitingPaymentNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille, and plan is called forfait instead of plan.",
+   "was": "<1>Période de grâce : {{fromDate}} – {{byDate}} ({{delayDaysCount}} jours restants).</1> Paiement en attente. Dès que les fonds arrivent dans votre wallet, payez le forfait pour le renouveler. Toutes les fonctionnalités restent disponibles jusqu'au {{byDate}}.",
+   "s": "<1>Période de grâce : {{fromDate}} – {{byDate}} ({{delayDaysCount}} jours restants).</1> Paiement en attente. Dès que les fonds arrivent dans votre portefeuille, payez le plan pour le renouveler. Toutes les fonctionnalités restent disponibles jusqu'au {{byDate}}."
+  },
+  {
+   "id": "Common:InsufficientCreditsContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Les crédits sont insuffisants pour le volume de stockage sélectionné. Contactez votre payeur (<1>{{payerContact}}</1>) pour recharger le wallet, ou sélectionnez un volume plus faible.",
+   "s": "Les crédits sont insuffisants pour le volume de stockage sélectionné. Contactez votre payeur (<1>{{payerContact}}</1>) pour recharger le portefeuille, ou sélectionnez un volume plus faible."
+  },
+  {
+   "id": "Common:InsufficientFundsContactPayerShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Contactez votre payeur pour recharger le wallet",
+   "s": "Contactez votre payeur pour recharger le portefeuille"
+  },
+  {
+   "id": "Common:InsufficientFundsWithContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Votre wallet dispose de fonds insuffisants. Veuillez contacter le payeur (<1>{{email}}</1>) pour le recharger et réessayer l'achat.",
+   "s": "Votre portefeuille dispose de fonds insuffisants. Veuillez contacter le payeur (<1>{{email}}</1>) pour le recharger et réessayer l'achat."
+  },
+  {
+   "id": "Common:InsufficientFundsWithTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Votre wallet dispose de fonds insuffisants. Veuillez <1>recharger votre wallet</1> et réessayer l'achat.",
+   "s": "Votre portefeuille dispose de fonds insuffisants. Veuillez <1>recharger votre portefeuille</1> et réessayer l'achat."
+  },
+  {
+   "id": "Common:MigrateAgree",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Je comprends et j'accepte de transférer ma facturation vers le Wallet de {{organizationName}}",
+   "s": "Je comprends et j'accepte de transférer ma facturation vers le portefeuille {{organizationName}}"
+  },
+  {
+   "id": "Common:MigrateAutoRenewsBalanceFirst",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Ensuite, {{price}}/mois est renouvelé automatiquement en utilisant d'abord le solde de votre Wallet. Si le solde est insuffisant, le montant restant sera débité de votre méthode de paiement par défaut.",
+   "s": "Ensuite, {{price}}/mois est renouvelé automatiquement en utilisant d'abord le solde de votre portefeuille. Si le solde est insuffisant, le montant restant sera débité de votre méthode de paiement par défaut."
+  },
+  {
+   "id": "Common:MigrateAutoRenewsBalanceFirstYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Ensuite, {{price}}/an est renouvelé automatiquement en utilisant d'abord le solde de votre Wallet. Si le solde est insuffisant, le montant restant sera débité de votre méthode de paiement par défaut.",
+   "s": "Ensuite, {{price}}/an est renouvelé automatiquement en utilisant d'abord le solde de votre portefeuille. Si le solde est insuffisant, le montant restant sera débité de votre méthode de paiement par défaut."
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Les frais de tarif passent de Stripe à votre Wallet.",
+   "s": "Les frais de tarif passent de Stripe à votre portefeuille."
+  },
+  {
+   "id": "Common:MigrateDialogTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Passer à la facturation par Wallet",
+   "s": "Passer à la facturation par portefeuille"
+  },
+  {
+   "id": "Common:MigrateFromWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Depuis votre Wallet",
+   "s": "Depuis votre portefeuille"
+  },
+  {
+   "id": "Common:MigrateNewPlanTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Le nouveau plan démarre, facturé depuis votre Wallet",
+   "s": "Le nouveau plan démarre, facturé depuis votre portefeuille"
+  },
+  {
+   "id": "Common:MigrateRefundToWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Remboursement sur le Wallet",
+   "s": "Remboursement sur le portefeuille"
+  },
+  {
+   "id": "Common:MigrateWalletCurrencyNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Les crédits du Wallet sont stockés et utilisés en {{currency}}",
+   "s": "Les crédits du portefeuille sont stockés et utilisés en {{currency}}"
+  },
+  {
+   "id": "Common:NoWalletTransactionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Une fois que vous aurez commencé à utiliser le wallet, l'historique des paiements s'affichera ici.",
+   "s": "Une fois que vous aurez commencé à utiliser le portefeuille, l'historique des paiements s'affichera ici."
+  },
+  {
+   "id": "Common:OnlyServiceFeeCharged",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Seuls les frais de service sont prélevés sur le Wallet.",
+   "s": "Seuls les frais de service sont prélevés sur le portefeuille."
+  },
+  {
+   "id": "Common:PayAsYouGoFromWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Paiement à l'usage, facturé depuis votre Wallet",
+   "s": "Paiement à l'usage, facturé depuis votre portefeuille"
+  },
+  {
+   "id": "Common:PayerHandOverHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Pour transférer la facturation, remplacez l'e-mail du client dans Stripe par l'e-mail d'un autre super-administrateur. Le Wallet, la carte et le plan restent inchangés.",
+   "s": "Pour transférer la facturation, remplacez l'e-mail du client dans Stripe par l'e-mail d'un autre super-administrateur. Le portefeuille, la carte et le plan restent inchangés."
+  },
+  {
+   "id": "Common:PayerResponsibleForBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Le payeur recharge le Wallet, change de plan et gère la carte.",
+   "s": "Le payeur recharge le portefeuille, change de plan et gère la carte."
+  },
+  {
+   "id": "Common:PaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Paie le plan et les recharges du Wallet.",
+   "s": "Paie le plan et les recharges du portefeuille."
+  },
+  {
+   "id": "Common:PromoCodeCreditsAdded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "<1>{{amount}}</1> de crédits promotionnels ont été ajoutés à votre Wallet.",
+   "s": "<1>{{amount}}</1> de crédits promotionnels ont été ajoutés à votre portefeuille."
+  },
+  {
+   "id": "Common:PromoCodeCurrencyMismatch",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "La devise de ce code ne correspond pas à celle de votre Wallet.",
+   "s": "La devise de ce code ne correspond pas à celle de votre portefeuille."
+  },
+  {
+   "id": "Common:PromoCodeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Saisissez un code promo pour ajouter des crédits promotionnels à votre Wallet.",
+   "s": "Saisissez un code promo pour ajouter des crédits promotionnels à votre portefeuille."
+  },
+  {
+   "id": "Common:PromoCodeNoCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Ici, vous pouvez saisir un code promo pour ajouter des crédits promotionnels à votre Wallet.",
+   "s": "Ici, vous pouvez saisir un code promo pour ajouter des crédits promotionnels à votre portefeuille."
+  },
+  {
+   "id": "Common:PromoCodePending",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "<1>{{amount}}</1> de crédits promotionnels seront ajoutés à votre Wallet sous peu.",
+   "s": "<1>{{amount}}</1> de crédits promotionnels seront ajoutés à votre portefeuille sous peu."
+  },
+  {
+   "id": "Common:RenewalChargeOrderTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Le solde de votre Wallet sera utilisé en premier. Si les fonds sont insuffisants, le montant restant sera débité de votre méthode de paiement par défaut.",
+   "s": "Le solde de votre portefeuille sera utilisé en premier. Si les fonds sont insuffisants, le montant restant sera débité de votre méthode de paiement par défaut."
+  },
+  {
+   "id": "Common:SubscriptionCreditTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Il s'agit d'un crédit d'abonnement : la valeur inutilisée de votre abonnement, ajoutée au Wallet lorsque vous êtes passé à celui-ci. Aucune facture n'est émise pour ce crédit.",
+   "s": "Il s'agit d'un crédit d'abonnement : la valeur inutilisée de votre abonnement, ajoutée au portefeuille lorsque vous êtes passé à celui-ci. Aucune facture n'est émise pour ce crédit."
+  },
+  {
+   "id": "Common:TopUpProcessingBankTransferDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Les virements bancaires peuvent prendre plusieurs jours ouvrés. Les crédits seront ajoutés à votre Wallet une fois le paiement effectué. Attendez qu'il soit effectué ou rechargez à nouveau uniquement si vous avez besoin de plus de crédits.",
+   "s": "Les virements bancaires peuvent prendre plusieurs jours ouvrés. Les crédits seront ajoutés à votre portefeuille une fois le paiement effectué. Attendez qu'il soit effectué ou rechargez à nouveau uniquement si vous avez besoin de plus de crédits."
+  },
+  {
+   "id": "Common:TopUpProcessingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Les crédits seront ajoutés à votre Wallet une fois le paiement effectué. Attendez qu'il soit effectué ou rechargez à nouveau uniquement si vous avez besoin de plus de crédits.",
+   "s": "Les crédits seront ajoutés à votre portefeuille une fois le paiement effectué. Attendez qu'il soit effectué ou rechargez à nouveau uniquement si vous avez besoin de plus de crédits."
+  },
+  {
+   "id": "Common:TopUpsProcessingBankTransferDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Les virements bancaires peuvent prendre plusieurs jours ouvrés. Les crédits seront ajoutés à votre Wallet une fois les paiements effectués. Attendez qu'ils soient effectués ou rechargez à nouveau uniquement si vous avez besoin de plus de crédits.",
+   "s": "Les virements bancaires peuvent prendre plusieurs jours ouvrés. Les crédits seront ajoutés à votre portefeuille une fois les paiements effectués. Attendez qu'ils soient effectués ou rechargez à nouveau uniquement si vous avez besoin de plus de crédits."
+  },
+  {
+   "id": "Common:TopUpsProcessingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Les crédits seront ajoutés à votre Wallet une fois les paiements effectués. Attendez qu'ils soient effectués ou rechargez à nouveau uniquement si vous avez besoin de plus de crédits.",
+   "s": "Les crédits seront ajoutés à votre portefeuille une fois les paiements effectués. Attendez qu'ils soient effectués ou rechargez à nouveau uniquement si vous avez besoin de plus de crédits."
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Pour réactiver votre abonnement, veuillez recharger votre Wallet via les Services. Une fois le paiement effectué, votre espace de stockage supplémentaire sera à nouveau disponible.",
+   "s": "Pour réactiver votre abonnement, veuillez recharger votre portefeuille via les Services. Une fois le paiement effectué, votre espace de stockage supplémentaire sera à nouveau disponible."
+  },
+  {
+   "id": "Common:UnknownPayerForOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Le plan, le Wallet et les extensions continuent de fonctionner. Pour que quelqu'un puisse recharger le Wallet et changer de plan, remplacez l'e-mail du client dans Stripe par l'e-mail d'un super-administrateur.",
+   "s": "Le plan, le portefeuille et les extensions continuent de fonctionner. Pour que quelqu'un puisse recharger le portefeuille et changer de plan, remplacez l'e-mail du client dans Stripe par l'e-mail d'un super-administrateur."
+  },
+  {
+   "id": "Common:WalletRefilled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English, while the same status elsewhere is Portefeuille rechargé.",
+   "was": "Wallet rechargé",
+   "s": "Portefeuille rechargé"
+  },
+  {
+   "id": "Common:WalletSectionDescriptionAddons",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Le Wallet vous permet d'acheter facilement des extensions telles que du stockage, des outils IA et des sauvegardes. Ajoutez des crédits et sélectionnez les <1>extensions</1> dont vous avez besoin pour commencer.",
+   "s": "Le portefeuille vous permet d'acheter facilement des extensions telles que du stockage, des outils IA et des sauvegardes. Ajoutez des crédits et sélectionnez les <1>extensions</1> dont vous avez besoin pour commencer."
+  },
+  {
+   "id": "Common:WalletToppedUp",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wallet is left in English and the article is missing.",
+   "was": "Wallet a été rechargé avec succès",
+   "s": "Le portefeuille a été rechargé avec succès"
+  },
+  {
+   "id": "Common:WalletTopUpGoToWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Accéder au Wallet",
+   "s": "Accéder au portefeuille"
+  },
+  {
+   "id": "Common:WalletTopUpErrorRetry",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before Portefeuille.",
+   "was": "Réessayer dans Portefeuille",
+   "s": "Réessayer dans le portefeuille"
+  },
+  {
+   "id": "Common:WebSearchPoweredByNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "La recherche et l'exploration du Web sont assurées par Exa : aucun compte Exa ni aucune configuration n'est nécessaire. L'utilisation est facturée via votre Wallet.",
+   "s": "La recherche et l'exploration du Web sont assurées par Exa : aucun compte Exa ni aucune configuration n'est nécessaire. L'utilisation est facturée via votre portefeuille."
+  },
+  {
+   "id": "Common:WhenBalanceDropsTo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Wallet is left in English instead of portefeuille.",
+   "was": "Lorsque le solde tombe à {{min}}, le wallet est automatiquement rechargé à {{max}}.",
+   "s": "Lorsque le solde tombe à {{min}}, le portefeuille est automatiquement rechargé à {{max}}."
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is rendered as créditer, while the sibling string and the button say recharger.",
+   "was": "Sauvegardes indisponibles — créditer le portefeuille",
+   "s": "Sauvegardes indisponibles — recharger le portefeuille"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is rendered as créditer instead of the settled recharger.",
+   "was": "Votre portefeuille dispose de fonds insuffisants. Veuillez créditer votre portefeuille.",
+   "s": "Votre portefeuille dispose de fonds insuffisants. Veuillez recharger votre portefeuille."
+  },
+  {
+   "id": "Common:CurrentPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is called forfait here and plan in the rest of the billing section.",
+   "was": "Forfait actuel",
+   "s": "Plan actuel"
+  },
+  {
+   "id": "Common:CustomizeYourPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is called forfait here and plan in the rest of the billing section.",
+   "was": "Personnalisez votre forfait {{plan}}",
+   "s": "Personnalisez votre plan {{plan}}"
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plan de paiement means an instalment schedule; a pricing plan is plan tarifaire everywhere else.",
+   "was": "Votre plan de paiement ne prend pas en charge cette option",
+   "s": "Votre plan tarifaire ne prend pas en charge cette option"
+  },
+  {
+   "id": "Common:Upgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button buys a higher plan, but Mettre à jour means update.",
+   "was": "Mettre à jour",
+   "s": "Mettre à niveau"
+  },
+  {
+   "id": "Common:UpgradeNow",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button upgrades the plan, but Mettre à jour means update.",
+   "was": "Mettre à jour maintenant",
+   "s": "Mettre à niveau maintenant"
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Upgrade is translated as update, unlike mettre à niveau used for plans elsewhere.",
+   "was": "Mise à jour du plan",
+   "s": "Mise à niveau du plan"
+  },
+  {
+   "id": "Common:UpgradePlan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Upgrade is translated as update, unlike mettre à niveau used for plans elsewhere.",
+   "was": "Mettre à jour le plan tarifaire",
+   "s": "Mettre à niveau le plan tarifaire"
+  },
+  {
+   "id": "Common:UpgradeSubscription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Upgrade is translated as update.",
+   "was": "Mettre à jour l'abonnement",
+   "s": "Mettre à niveau l'abonnement"
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrade your plan is rendered as améliorer l'abonnement instead of the settled wording.",
+   "was": "Quota de stockage dépassé. Libérez de l'espace ou améliorez votre abonnement, puis réessayez.",
+   "s": "Quota de stockage dépassé. Libérez de l'espace ou mettez à niveau votre plan, puis réessayez."
+  },
+  {
+   "id": "UploadPanel:NotEnoughStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrade your plan is rendered as améliorer l'abonnement instead of the settled wording.",
+   "was": "Libérez de l'espace ou améliorez votre abonnement, puis réessayez.",
+   "s": "Libérez de l'espace ou mettez à niveau votre plan, puis réessayez."
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Augmenter un plan is not idiomatic and differs from mettre à niveau used in the other banners.",
+   "was": "<1>Cliquez ici</1> pour augmenter votre plan tarifaire.",
+   "s": "<1>Cliquez ici</1> pour mettre à niveau votre plan tarifaire."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Augmenter un plan is not idiomatic and differs from mettre à niveau used in the other banners.",
+   "was": "Supprimez les fichiers inutiles ou <1>cliquez ici</1> pour augmenter votre plan tarifaire.",
+   "s": "Supprimez les fichiers inutiles ou <1>cliquez ici</1> pour mettre à niveau votre plan tarifaire."
+  },
+  {
+   "id": "Common:LinkPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called mode de paiement here and méthode de paiement in the section title and buttons.",
+   "was": "Lier un mode de paiement",
+   "s": "Lier une méthode de paiement"
+  },
+  {
+   "id": "Common:NoPaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called moyen de paiement instead of méthode de paiement.",
+   "was": "Pour accéder aux services payants, veuillez lier un moyen de paiement. La personne qui l'ajoute sera automatiquement désignée comme payeur de ce compte.",
+   "s": "Pour accéder aux services payants, veuillez lier une méthode de paiement. La personne qui l'ajoute sera automatiquement désignée comme payeur de ce compte."
+  },
+  {
+   "id": "Common:PaymentMethodLinked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called mode de paiement instead of méthode de paiement.",
+   "was": "Mode de paiement lié",
+   "s": "Méthode de paiement liée"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called mode de paiement instead of méthode de paiement.",
+   "was": "Mode de paiement dissocié",
+   "s": "Méthode de paiement dissociée"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called mode de paiement, while the button it quotes says méthode de paiement.",
+   "was": "<1>Mode de paiement dissocié.</1> Pour en ajouter un, veuillez suivre ce lien. <2>Ajouter un mode de paiement</2>",
+   "s": "<1>Méthode de paiement dissociée.</1> Pour en ajouter une, veuillez suivre ce lien. <2>Ajouter une méthode de paiement</2>"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called mode de paiement instead of méthode de paiement.",
+   "was": "<1>Mode de paiement dissocié.</1> Pour en ajouter un, veuillez contacter le payeur <2>{{email}}</2>",
+   "s": "<1>Méthode de paiement dissociée.</1> Pour en ajouter une, veuillez contacter le payeur <2>{{email}}</2>"
+  },
+  {
+   "id": "Common:PromoCodeNeedsCard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called mode de paiement instead of méthode de paiement.",
+   "was": "Liez d'abord un mode de paiement.",
+   "s": "Liez d'abord une méthode de paiement."
+  },
+  {
+   "id": "Common:ReachedOutPayerForPayment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called moyen de paiement instead of méthode de paiement.",
+   "was": "Pour lier un nouveau moyen de paiement, veuillez contacter le payeur",
+   "s": "Pour lier une nouvelle méthode de paiement, veuillez contacter le payeur"
+  },
+  {
+   "id": "Common:ServiceLimitsNoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called moyen de paiement instead of méthode de paiement, and the article before Agents et outils IA is missing.",
+   "was": "Les limites de dépenses nécessitent un moyen de paiement. Vous pouvez les définir avant d'activer Agents et outils IA ou la Recherche IA.",
+   "s": "Les limites de dépenses nécessitent une méthode de paiement. Vous pouvez les définir avant d'activer les agents et outils IA ou la recherche IA."
+  },
+  {
+   "id": "Common:TopUpCoverOverdueDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called mode de paiement instead of méthode de paiement.",
+   "was": "Ajoutez des crédits pour couvrir le paiement en retard. À l'étape suivante, vous associerez un mode de paiement de manière sécurisée via Stripe.",
+   "s": "Ajoutez des crédits pour couvrir le paiement en retard. À l'étape suivante, vous associerez une méthode de paiement de manière sécurisée via Stripe."
+  },
+  {
+   "id": "Common:TopUpCoverOverdueHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is called mode de paiement instead of méthode de paiement.",
+   "was": "Le montant minimum requis pour couvrir le paiement en retard est de <1>{{price}}</1>. Le montant saisi sera débité après l'association de votre mode de paiement.",
+   "s": "Le montant minimum requis pour couvrir le paiement en retard est de <1>{{price}}</1>. Le montant saisi sera débité après l'association de votre méthode de paiement."
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is called étiquette here and tag in the list title and the sibling Create tag string.",
+   "was": "Créer une étiquette",
+   "s": "Créer un tag"
+  },
+  {
+   "id": "Common:DeleteTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is called étiquette, while the confirmation text of the same dialog says tag.",
+   "was": "Supprimer l'étiquette",
+   "s": "Supprimer le tag"
+  },
+  {
+   "id": "Common:EditTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is called étiquette instead of the settled tag.",
+   "was": "Modifier l'étiquette",
+   "s": "Modifier le tag"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is called balise (an HTML tag) and the word order is English.",
+   "was": "<1>{{tag}}</1> balise supprimée.",
+   "s": "Tag <1>{{tag}}</1> supprimé."
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The English word order is kept so the room name is detached, and tag is called étiquette.",
+   "was": "<bold>{{roomName}}</bold> Étiquettes de la salle",
+   "s": "Tags de la salle <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Files:RoomTagsTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is called étiquette instead of the settled tag.",
+   "was": "Les étiquettes s'appliqueront à la salle qui sera créée à partir de ce modèle.",
+   "s": "Les tags s'appliqueront à la salle qui sera créée à partir de ce modèle."
+  },
+  {
+   "id": "GroupingRooms:RoomGrouping",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated as pièce (a room in a house) instead of salle.",
+   "was": "Regroupement de pièces",
+   "s": "Regroupement de salles"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated as pièce (a room in a house) instead of salle.",
+   "was": "Regroupement de pièces activé",
+   "s": "Le regroupement de salles est activé"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Grouping is called groupement here and regroupement in all sibling strings.",
+   "was": "Le groupement de salles est désactivé",
+   "s": "Le regroupement de salles est désactivé"
+  },
+  {
+   "id": "GroupingRooms:RoomsRemovedFromGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated as pièce (a room in a house) instead of salle.",
+   "was": "Les pièces sélectionnées ont été supprimées de <1>{{groupName}}</1>.",
+   "s": "Les salles sélectionnées ont été retirées de <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are called espaces, which is a different object (spaces).",
+   "was": "Vous pouvez regrouper les espaces dans des dossiers et basculer facilement entre eux.",
+   "s": "Vous pouvez regrouper les salles dans des dossiers et basculer facilement entre elles."
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are called espaces, which is a different object (spaces).",
+   "was": "Toute modification de ce tag affectera tous les espaces où il est utilisé.",
+   "s": "Toute modification de ce tag affectera toutes les salles où il est utilisé."
+  },
+  {
+   "id": "Common:EmptyDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are called espaces, which is a different object (spaces).",
+   "was": "La liste des utilisateurs précédemment invités à l'espace de travail ou à des espaces séparés apparaît ici. Vous pourrez à tout moment inviter ces utilisateurs à collaborer.",
+   "s": "La liste des utilisateurs précédemment invités à l'espace de travail ou à des salles séparées apparaîtra ici. Vous pourrez à tout moment inviter ces utilisateurs à collaborer."
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is called espace, so the quota seems to belong to the whole workspace or a space.",
+   "was": "La limite de quota de l'espace est sur le point d'être atteinte.",
+   "s": "La limite de quota de la salle est sur le point d'être atteinte."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is called espace, so the quota seems to belong to the whole workspace or a space.",
+   "was": "La limite de quota de l'espace a été atteinte.",
+   "s": "La limite de quota de la salle a été atteinte."
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The form space is called espace des formulaires instead of espace de formulaires.",
+   "was": "Gérez qui peut accéder à cet espace des formulaires. Ajoutez des Administrateurs de formulaires et des Gestionnaires de formulaires pour contrôler les permissions.",
+   "s": "Gérez qui peut accéder à cet espace de formulaires. Ajoutez des Administrateurs de formulaires et des Gestionnaires de formulaires pour contrôler les permissions."
+  },
+  {
+   "id": "Common:RoleRoomManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is named Responsable de salle, but its description calls it gestionnaire de salles.",
+   "was": "Les gestionnaires de salles peuvent gérer les salles qui leur sont attribuées, inviter de nouveaux utilisateurs et attribuer des rôles inférieurs à leur niveau.",
+   "s": "Les responsables de salle peuvent gérer les salles qui leur sont attribuées, inviter de nouveaux utilisateurs et attribuer des rôles inférieurs à leur niveau."
+  },
+  {
+   "id": "Settings:PrivateRoomLinksDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is named Responsable de salle, but it is called gestionnaire de salle here.",
+   "was": "Autoriser les propriétaires et les gestionnaires de salle à créer des liens externes vers les salles chiffrées ainsi que vers leurs fichiers et dossiers. Lorsque ce paramètre est désactivé, les liens existants cessent de fonctionner jusqu'à sa réactivation.",
+   "s": "Autoriser les propriétaires et les responsables de salle à créer des liens externes vers les salles chiffrées ainsi que vers leurs fichiers et dossiers. Lorsque ce paramètre est désactivé, les liens existants cessent de fonctionner jusqu'à sa réactivation."
+  },
+  {
+   "id": "Common:RoomMembersRemoveUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Removing a member from a room is worded exactly like deleting the user account.",
+   "was": "Supprimer l'utilisateur",
+   "s": "Retirer l'utilisateur"
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is called poubelle here and Corbeille everywhere else.",
+   "was": "Déplacement dans la poubelle",
+   "s": "Déplacement vers la corbeille"
+  },
+  {
+   "id": "Webhooks:FileTrashed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is called poubelle here and Corbeille everywhere else.",
+   "was": "Fichier déplacé dans la poubelle",
+   "s": "Fichier déplacé vers la corbeille"
+  },
+  {
+   "id": "Webhooks:FolderTrashed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is called poubelle here and Corbeille everywhere else.",
+   "was": "Dossier déplacé dans la poubelle",
+   "s": "Dossier déplacé vers la corbeille"
+  },
+  {
+   "id": "Settings:TwoFactorAuthSave",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The quoted button is called Sauvegarder, but the button itself is labelled Enregistrer.",
+   "was": "Cliquez sur le bouton <strong>Sauvegarder</strong> en bas pour appliquer.",
+   "s": "Cliquez sur le bouton <strong>Enregistrer</strong> en bas pour appliquer."
+  },
+  {
+   "id": "Common:SaveHereButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Save is rendered as sauvegarder (used for backups) instead of enregistrer.",
+   "was": "Sauvegarder ici",
+   "s": "Enregistrer ici"
+  },
+  {
+   "id": "Common:SaveToPublicRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Save is rendered as sauvegarder (used for backups) instead of enregistrer.",
+   "was": "Sauvegarder dans la salle publique",
+   "s": "Enregistrer dans la salle publique"
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Save is rendered as sauvegarder (used for backups) instead of enregistrer.",
+   "was": "Exportation de l'index de la salle sauvegardé dans {{sectionName}}",
+   "s": "Exportation de l'index de la salle enregistrée dans {{sectionName}}"
+  },
+  {
+   "id": "Common:BarMaintenanceDisclaimer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Save is rendered as sauvegarder (used for backups) instead of enregistrer.",
+   "was": "Veuillez vous assurer que tous les changements sont bien sauvegardés pendant cette journée.",
+   "s": "Veuillez vous assurer que toutes les modifications sont bien enregistrées pendant cette journée."
+  },
+  {
+   "id": "Common:YourFurtherEditsNotSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Save is rendered as sauvegarder (used for backups) instead of enregistrer.",
+   "was": "Vos modifications ultérieures pourraient ne pas être sauvegardées.",
+   "s": "Vos modifications ultérieures pourraient ne pas être enregistrées."
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordFormCaption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Save is rendered as sauvegarder (used for backups) instead of enregistrer.",
+   "was": "Entrez un mot de passe pour sauvegarder le modèle",
+   "s": "Entrez un mot de passe pour enregistrer le modèle"
+  },
+  {
+   "id": "Files:ExitWithoutSaving",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Save is rendered as sauvegarder (used for backups) instead of enregistrer.",
+   "was": "Quitter sans sauvegarder ?",
+   "s": "Quitter sans enregistrer ?"
+  },
+  {
+   "id": "Files:ExitWithoutSavingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Save is rendered as sauvegarder (used for backups) instead of enregistrer.",
+   "was": "Vous avez effectué des modifications dans l'index. Si vous continuez sans sauvegarder, ces changements ne seront pas appliqués.",
+   "s": "Vous avez effectué des modifications dans l'index. Si vous continuez sans enregistrer, ces changements ne seront pas appliqués."
+  },
+  {
+   "id": "Settings:IPSecurityWarningHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Save is rendered as sauvegarder, while the button is Enregistrer.",
+   "was": "Tout d’abord, vous devez spécifier votre adresse IP actuelle ou la plage d’adresses IP à laquelle votre adresse IP actuelle appartient, sinon l’accès à votre espace de travail sera bloqué dès que vous aurez sauvegardé les paramètres. Le propriétaire de l’espace de travail aura accès à l’espace de travail à partir de n’importe quelle adresse IP.",
+   "s": "Tout d’abord, vous devez spécifier votre adresse IP actuelle ou la plage d’adresses IP à laquelle votre adresse IP actuelle appartient, sinon l’accès à votre espace de travail sera bloqué dès que vous aurez enregistré les paramètres. Le propriétaire de l’espace de travail aura accès à l’espace de travail à partir de n’importe quelle adresse IP."
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Save as PDF form is translated as create a form, losing both the action and the format.",
+   "was": "Créer un formulaire",
+   "s": "Enregistrer comme formulaire PDF"
+  },
+  {
+   "id": "Common:RestoreTo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is restaurer for files and rooms, and rétablir à is not idiomatic for choosing a destination.",
+   "was": "Rétablir à",
+   "s": "Restaurer vers"
+  },
+  {
+   "id": "Common:AIModelOutputPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tokens is left in English, while the text of the same AI model settings says jetons.",
+   "was": "{{outputPrice}}/M tokens de sortie",
+   "s": "{{outputPrice}}/M jetons de sortie"
+  },
+  {
+   "id": "Common:AIModelPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tokens is left in English, while the text of the same AI model settings says jetons.",
+   "was": "{{inputPrice}}/M tokens d'entrée | {{outputPrice}}/M tokens de sortie",
+   "s": "{{inputPrice}}/M jetons d'entrée | {{outputPrice}}/M jetons de sortie"
+  },
+  {
+   "id": "Common:TokenUsage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tokens is left in English instead of jetons used elsewhere.",
+   "was": "Utilisation des tokens",
+   "s": "Utilisation des jetons"
+  },
+  {
+   "id": "Common:TokenUsageTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tokens is left in English instead of jetons used elsewhere.",
+   "was": "Utilisation des tokens : {{total}}",
+   "s": "Utilisation des jetons : {{total}}"
+  },
+  {
+   "id": "Common:SpreadsheetUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spreadsheet is called tableur (the application) instead of feuille de calcul.",
+   "was": "Le tableur pour {{formName}} est mis à jour sur la base de toutes les copies terminées",
+   "s": "La feuille de calcul pour {{formName}} est mise à jour sur la base de toutes les copies terminées"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spreadsheet is called tableur (the application) instead of feuille de calcul.",
+   "was": "Les réponses sont continuellement enregistrées dans un fichier tableur.",
+   "s": "Les réponses sont continuellement enregistrées dans une feuille de calcul."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spreadsheet is called tableur (the application) instead of feuille de calcul.",
+   "was": "Les réponses aux formulaires sont automatiquement enregistrées dans le dossier Terminé sous forme de tableur.",
+   "s": "Les réponses aux formulaires sont automatiquement enregistrées dans le dossier Terminé sous forme de feuille de calcul."
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The sentence is cut off after du, has a missing plural agreement, and database tables should be tables, not tableaux.",
+   "was": "{{count}} tableaux seront cré après première soumission du",
+   "s": "{{count}} tables seront créées après la première soumission du formulaire"
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The French says the submissions are what will be edited, while it is the form.",
+   "was": "Mettre les soumissions en pause pour les modifier ?",
+   "s": "Mettre les soumissions en pause pour modifier le formulaire ?"
+  },
+  {
+   "id": "CompletedForm:DescriptionForRegisteredUser",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Complete folder is named Terminé in the interface, not Complet.",
+   "was": "Le formulaire PDF soumis est mis à votre disposition dans le dossier Complet.",
+   "s": "Le formulaire PDF soumis est mis à votre disposition dans le dossier Terminé."
+  },
+  {
+   "id": "WebPlugins:PluginIsNotCompatible",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugin is left in English instead of the glossary term module complémentaire.",
+   "was": "La version du SDK du plugin ne correspond pas à la version de {{organizationName}} {{productName}}. Veuillez mettre à jour vers une version compatible.",
+   "s": "La version du SDK du module complémentaire ne correspond pas à la version de {{organizationName}} {{productName}}. Veuillez mettre à jour vers une version compatible."
+  },
+  {
+   "id": "WebPlugins:PluginLoadedSuccessfully",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugin is left in English instead of the glossary term module complémentaire.",
+   "was": "Plugin chargé avec succès",
+   "s": "Module complémentaire chargé avec succès"
+  },
+  {
+   "id": "WebPlugins:PluginNoDefaultExport",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugin is left in English instead of the glossary term module complémentaire.",
+   "was": "Le module du plugin n'a pas d'export par défaut",
+   "s": "Le code du module complémentaire n'a pas d'export par défaut"
+  },
+  {
+   "id": "Confirm:EnterAppCodeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup codes are called codes de secours here and codes de sauvegarde where the user gets them.",
+   "was": "Entrez le code à 6 chiffres généré par votre application. Si vous n'avez pas accès à votre téléphone, utilisez les codes de secours.",
+   "s": "Entrez le code à 6 chiffres généré par votre application. Si vous n'avez pas accès à votre téléphone, utilisez les codes de sauvegarde."
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeStartTlsTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Encrypted is rendered as crypté instead of chiffré used everywhere else.",
+   "was": "StartTLS permet de transformer une connexion en texte brut en une connexion cryptée (TLS ou SSL) au lieu d'utiliser un port distinct pour la communication cryptée.",
+   "s": "StartTLS permet de transformer une connexion en texte brut en une connexion chiffrée (TLS ou SSL) au lieu d'utiliser un port distinct pour la communication chiffrée."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is about to be disabled, but the French says it will be deleted.",
+   "was": "Attention ! Vous êtes sur le point de supprimer ce compte.",
+   "s": "Attention ! Vous êtes sur le point de désactiver votre compte."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The quoted action is to disable the account, but the French says delete.",
+   "was": "En cliquant sur \"Supprimer mon compte\", vous acceptez notre <1>politique de confidentialité.</1>",
+   "s": "En cliquant sur \"Désactiver mon compte\", vous acceptez notre <1>politique de confidentialité.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, but the French says it was deleted, contradicting the text below it.",
+   "was": "Votre compte a été supprimé avec succès.",
+   "s": "Votre compte est désactivé"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The instructions are for disabling the account, but the French says deleting the profile, and email lacks the hyphen.",
+   "was": "Envoyer les instructions de suppression du profil à l'adresse email",
+   "s": "Envoyer les instructions de désactivation du compte à l'adresse e-mail"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Disable your account is translated as delete, and ce espace should be cet espace.",
+   "was": "En tant que propriétaire de ce espace de travail, vous devez transférer la propriété à un autre utilisateur avant de pouvoir supprimer votre compte. Veuillez choisir un nouveau propriétaire pour continuer.",
+   "s": "En tant que propriétaire de cet espace de travail, vous devez transférer la propriété à un autre utilisateur avant de pouvoir désactiver votre compte. Veuillez choisir un nouveau propriétaire pour continuer."
+  },
+  {
+   "id": "ChangePasswordDialog:MessageSendPasswordChangeInstructionsOnEmail",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The French says the password itself will be sent, while only the change instructions are sent.",
+   "was": "Envoyer le mot de passe à <1>{{email}}</1>",
+   "s": "Envoyer les instructions de changement de mot de passe à l'adresse e-mail <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:IncorrectEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is written without the hyphen, unlike e-mail in the rest of the interface.",
+   "was": "Adresse email non valide",
+   "s": "Adresse e-mail non valide"
+  },
+  {
+   "id": "ChangeEmailDialog:EmailChangeTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is written without the hyphen, unlike e-mail in the rest of the interface.",
+   "was": "Changement d'adresse email",
+   "s": "Changement d'adresse e-mail"
+  },
+  {
+   "id": "ChangeEmailDialog:EnterNewEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is written without the hyphen, unlike e-mail in the rest of the interface.",
+   "was": "Entrer une nouvelle adresse email",
+   "s": "Entrer une nouvelle adresse e-mail"
+  },
+  {
+   "id": "Files:SendByEmail",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Émail means enamel; the word must be e-mail.",
+   "was": "Envoyer par émail",
+   "s": "Envoyer par e-mail"
+  },
+  {
+   "id": "Settings:DisableEmailDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is called adresse électronique, while the setting itself says e-mail.",
+   "was": "Si cette case est cochée, les utilisateurs de {{sectionName}} n'auront pas besoin de vérifier leur adresse électronique après la première autorisation dans l'espace de travail.",
+   "s": "Si cette case est cochée, les utilisateurs de {{sectionName}} n'auront pas besoin de vérifier leur adresse e-mail après la première autorisation dans l'espace de travail."
+  },
+  {
+   "id": "Confirm:EmailAndPasswordCopiedToClipboard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is called adresse mail instead of adresse e-mail.",
+   "was": "Adresse mail et mot de passe copiés dans le Presse-papier",
+   "s": "Adresse e-mail et mot de passe copiés dans le Presse-papier"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is written without the hyphen, unlike e-mail in the rest of the interface.",
+   "was": "Adresse email non valide ou lien expiré",
+   "s": "Adresse e-mail non valide ou lien expiré"
+  },
+  {
+   "id": "Login:RegistrationEmailWatermark",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is called adresse de courriel instead of e-mail.",
+   "was": "Adresse de courriel",
+   "s": "E-mail"
+  },
+  {
+   "id": "Wizard:ErrorEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is called adresse mail instead of adresse e-mail.",
+   "was": "Adresse mail invalide",
+   "s": "Adresse e-mail non valide"
+  },
+  {
+   "id": "PeopleTranslations:EmailChangeButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing after the verb.",
+   "was": "Modifier e-mail",
+   "s": "Modifier l'e-mail"
+  },
+  {
+   "id": "Login:MessageSendPasswordRecoveryInstructionsOnEmail",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The participle must agree (utilisée), and portail is added although the product is called espace de travail.",
+   "was": "Merci de renseigner l'adresse e-mail que vous avez utilisé lors de votre inscription sur le portail. Les instructions de récupération de votre mot de passe seront envoyées à cette adresse.",
+   "s": "Merci de renseigner l'adresse e-mail que vous avez utilisée lors de votre inscription. Les instructions de récupération de votre mot de passe seront envoyées à cette adresse."
+  },
+  {
+   "id": "Settings:CreateKey",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing, unlike the identical Common string.",
+   "was": "Créer clé",
+   "s": "Créer une clé"
+  },
+  {
+   "id": "Settings:AddTrustedDomain",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing.",
+   "was": "Ajouter domaine autorisé",
+   "s": "Ajouter un domaine autorisé"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trusted domains are called domaines autorisés in the setting title but de confiance here.",
+   "was": "Les paramètres du domaine de messagerie de confiance permettent de spécifier les serveurs de messagerie utilisés pour l'auto-enregistrement des utilisateurs.",
+   "s": "Les paramètres des domaines de messagerie autorisés permettent de spécifier les serveurs de messagerie utilisés pour l'auto-enregistrement des utilisateurs."
+  },
+  {
+   "id": "Settings:QuotaPerRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Per room is rendered as for the room, while the sibling string says par utilisateur.",
+   "was": "Quota pour la salle",
+   "s": "Quota par salle"
+  },
+  {
+   "id": "Ldap:LdapQuota",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Quota d'utilisateurs means a limit on the number of users, while this is each user's storage quota.",
+   "was": "Quota d'utilisateurs",
+   "s": "Quota par utilisateur"
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Quota d'utilisateurs means a limit on the number of users, while this is each user's storage quota.",
+   "was": "Pour pouvoir utiliser cet attribut, activez le quota d'utilisateurs dans les <0>Paramètres de gestion du stockage</0>.",
+   "s": "Pour pouvoir utiliser cet attribut, activez le quota par utilisateur dans les <0>Paramètres de gestion du stockage</0>."
+  },
+  {
+   "id": "Ldap:LdapUserDN",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The English word order is kept; in French the head noun DN comes first.",
+   "was": "Utilisateur DN",
+   "s": "DN de l'utilisateur"
+  },
+  {
+   "id": "Ldap:LdapGroupDN",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The English word order is kept; in French the head noun DN comes first.",
+   "was": "Groupe DN",
+   "s": "DN du groupe"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is rendered as autoriser, while the singular and the users variant say activer.",
+   "was": "Autoriser les invités",
+   "s": "Activer les invités"
+  },
+  {
+   "id": "Settings:DocumentServiceHide",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Hide is rendered as Cacher, while all other Hide buttons say Masquer.",
+   "was": "Cacher",
+   "s": "Masquer"
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is named Arbitre IA everywhere else.",
+   "was": "IA Arbitre",
+   "s": "Arbitre IA"
+  },
+  {
+   "id": "Common:FreeDaysLeft",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Days left is rendered as available days, unlike the identical string that says restants.",
+   "was": "{{count}} jours gratuits disponibles",
+   "s": "{{count}} jours gratuits restants"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "De is missing before plus, unlike the identical Common string.",
+   "was": "et <1>{{count}} plus</1>",
+   "s": "et <1>{{count}} de plus</1>"
+  },
+  {
+   "id": "Common:LogoForViewer",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The inserted name is Visionneuse de diagrammes, which is feminine.",
+   "was": "Logo pour le {{diagramViewer}}",
+   "s": "Logo pour la {{diagramViewer}}"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A colon is added that the English does not have, and it lacks the space French requires.",
+   "was": "Domaine:",
+   "s": "Domaine"
+  },
+  {
+   "id": "Common:AINewChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A chat is called discussion here, while All chats, Chat history and the other strings say chat.",
+   "was": "Nouvelle discussion",
+   "s": "Nouveau chat"
+  },
+  {
+   "id": "Common:CreateChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A chat is called discussion here, while All chats, Chat history and the other strings say chat.",
+   "was": "Créer une discussion",
+   "s": "Créer un chat"
+  },
+  {
+   "id": "Common:ShareFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Permission is rendered as permission, while the same sentence for documents says autorisation.",
+   "was": "Donnez accès au dossier et définissez les niveaux de permission.",
+   "s": "Donnez accès au dossier et définissez les niveaux d'autorisation."
+  }
+ ]
+}

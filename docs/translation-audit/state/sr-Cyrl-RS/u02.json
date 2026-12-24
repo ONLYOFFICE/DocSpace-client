@@ -1,0 +1,888 @@
+{
+ "lang": "sr-Cyrl-RS",
+ "unit": "u02",
+ "at": "2026-12-24T14:16:19.293Z",
+ "hashes": "9d70c5e798cf47ba5af53d444961aa79d7ad04a980eaa0c3e18204a998a38a62bee6adfe4a478ec849d0378113569ec4a87d6c0f0af1f74452fe4e81e1248dd453f1a8a8316b33da99b4fb2b598ce1900cd58c3a9a6cf2d7d381faffe256cb450e7d7bec2f7e75d147371221d9b55ad6af07d2c2f8837e857bff8fdced4fde81def08586e35dfbdb83b6c8188fd4a67f2a18093f521f3610fb4ce5dca12c91767a4d99702a12c4b4ce82656eeafefb8de52937859419cc4ea6d618ebfa8716209f7297ea981a34ee8e3cf730f68cd34873c8178e12945616e261301177ce38d3febdc74edf9382fa97201857a9c67b14672582264a411ef8cda1ddd62c2574a3f1b3066d3a8a85a371a3a17393b5af4c8d67b952b952e419353e205685401040a4df9d18cb062c24f400c470d240ff854979727c15600714382d38724cb73ba35e66abe7990fefd518b0cd3455dec0b7423331fd0dfe627fdd3ee3dfb6f7f51019d46d8b3fe87d2ab8426f3da6f846258f167fbefd02b3c1f98febff49e4d0b504ae4b6fc93dcd39d78ad724460d5d5c0131b20f6f42539f077c54712a58c4be1302380d469b42a7af1a36f7b0576f2b9e1517d4bf68fed0110e828eed872a797e4c8d11f1ad50054d81b2e4ba05bfc9944d98950ff71bcaaf0847d8f7fad5c936e800dd625bba91b0fe1ec7b85151ca8d797834a2ad3389dc5ad87fb81c0c6d1a986ca34ebaf265f8b700fb8f08b2dc516a5060635e523dfa9e2055d15348aafb15056ed845a69684472e8aa3c0b881969830178447c7ffcc7e3746f47910e42f5d933d55c705cb239c0bd3c7ff07e50db9218f20ef6515cb3ef6dc43e55f4992f1bb70a694e9365d9882403f28273dfd961b35b94f4a3ae4ca4999a63024989a26d125c58044e39c5a3658e30ba8d3034b9422da7b7e3f7e9a1fc8b26df133a0d3e6475796de57a910e10b4457cdc1c803b5d991affa7f39e0e97498bf0018948cfe724fda25482d64e98954decda67eba9e1946f0b07d4ebd263a31e131b079ff6e900f505164d2cc45ef7c1ac19227c74123437051a5827cc1fa79383c6cfaa0a6ef03d17a7448a77fb61829b2d7e850c3ec6f5589d9586a030ddcdcdd6c2830f692970854fd4cd5ff53edd5e0a045e787cf9b7ef9548525d4eb77d27ccb5782f41196a29bb659848962488901f6b36196918c1395fe0c6216331f634f4b63ed6593421fa85e65d39f8803ac423ba2839f5dc209381e65dd402c5cf820889a71a437ebd8aea2893b1e549eabf5835818036154593bff3aebf0ec11983ba15dd7b42b4578547c72112308dd8227f552b8e04078e7e3123dda4919e8790cbf07a16064b98e5a2d5b07d2c40ac1fe382d55737488dc97f52259919c3a3117825387fa0a7d86abe419a286bbe104f269bc2b2b3d3b9df8c8999f8774fbbe8a906f28c5e1311b43c1b58632a3bd7cbf9115134206b49d1498a20fcf997624d4cb71d8676341ff0debc397687c764530cd1f1136e28a88878a917858d63574c32f677faaabc61b017245ebeeb3246165a09a89d4d96fc010a086d1eb2d03956d815730574ac106638e297c433817f914544d1dca910f8108bc0e1f972244115639896386f2fcdfd1f0e2ff40ad9ddcaf7634172c6fbbfa9f7a98943c99c5e72e5464e7c0740a528cffffcb5f87a9e68c728e9ee34012d3cb7de0b4558bd949483c068e01ffea8fd34430ba8c87a5dc47a2687a69988215531550a90d6af4c6d26e6c6b792e59a9eced5a87fd19e2066bd0f5958c790110c7e83978e66ed2f11693da2c48c99500096445d78dc12b7f557bc79412830bc3559c01e755e61a6dc09fa823e5c09e8f881a9b2e44ffaed9ee7a76e161118209484749d6a975d54251711aca3447bb9d50f0251ef2822e9782d94158d4231c8d6b5be5a5bb102891e6ebc9531cf9bd408cdde219a58c30b19924a94e9e1beaf84c03eb96331c07595777dc6bb4a458b9328174922197b0920324b53c8d3b2945a27c3323540b2c9a3482660c7f94bd2869936a47e2fe8469c29a8e2dc1b78549d48acf60b467a5279f637d90943b45cd579c1bd54cf82d12c04317bbee994b91c064df9db1fe5d3817276c60bc766239104d4b4bf1a416c99a656331d8dee3e51228005a5a2bd02a9b2e1c8797adf6dbec301b8bb32a81f5d39ff811c8846970efc1ec2e5d682922bad4ee185d3c4ede7aafcda5645ad21990fd0904504fe514593c3b4d66b8fcf6d102cdca8b14fb3d8b35b8b01a4f3c8723b43d20206a94601511a86f6139c482bf0a41b4c6f60070d0e32f56eca8da9f44e9060fba0452396a748fcd1f9958651f9915e81f997487d2a30aeb248fda5538a2604dedbffec55d849a5fd8183e1d8e09045cd40e533804eecc2ee8867827bd6deb329548f1833f48018673c86a872ee35414c23b474d550e57fb5a7c8498a2dc1691ba7e10356a0f21a09dde8217aaddba5924b14fa1b892378edc4a04464777629d42b0010248b6115bf6af5712d338a3de288c36e94fbf47b92d51508ce5ed2b1782884ff22b1b1f52212b108b5ba67d16c680c18a6ab13194c3e9784956be92ac81ae6f0434d0e1a084abbaf354b4ea7e130409d36c9d07f4e1bfc50b05f5aa305d0b6104b3a0413a9ce3c639a80b9823a926ea1c254f73a2dc8195646b9b4b17922b27702c83e78bc85b9501e53415879c65b9ca8dfb8c72bcfa04b78d4eb7a2a7630102e43f12e72f05aa5d5c16995211b3f6b3f5f6218ba743bdf1689ec7c157e8634c8e85bde2d0b209fc",
+ "findings": [
+  {
+   "id": "Common:BadgeAlertDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the forms are not available 'for filling in this type of rooms' as if the rooms were filled in; the forms cannot be filled out inside this room type.",
+   "was": "У овом обрасцу је наведено неколико улога. Обрасци са више улога нису доступни за попуњавање ове врсте соба",
+   "s": "У овом обрасцу је наведено неколико улога. Обрасци са више улога не могу се попуњавати у овој врсти собе"
+  },
+  {
+   "id": "Common:BadgeDraftTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Доделите кориснике у улоге' is a calque with wrong government; roles are assigned to users.",
+   "was": "Доделите кориснике у улоге да почну да попуњавају образац",
+   "s": "Доделите улоге корисницима да бисте започели попуњавање обрасца"
+  },
+  {
+   "id": "Common:BadgeStoppedTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Насилно' means violently; a forced stop is 'принудно'.",
+   "was": "Попуњавање обрасца је насилно заустављено",
+   "s": "Попуњавање обрасца је принудно заустављено"
+  },
+  {
+   "id": "Common:BetaBadgeFeedback",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Путем' requires the genitive: 'форума', not 'форум'.",
+   "was": "Ако сте пронашли грешку, молимо вас да је пријавите путем <1>форум</1> или нас контактирате на <3>{{supportEmail}}</3>.",
+   "s": "Ако сте пронашли грешку, молимо вас да је пријавите путем <1>форума</1> или нас контактирате на <3>{{supportEmail}}</3>."
+  },
+  {
+   "id": "Common:BillingPaymentMethodCardDesc",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'linked data of the card and of payers'; it is the card that is linked and there is one payer.",
+   "was": "Повезани подаци картице и платилаца",
+   "s": "Подаци о повезаној картици и платиоцу"
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Literal infinitive calque 'bring the credit back to'; the field sets the amount the balance is topped up to.",
+   "was": "Довести кредит назад на",
+   "s": "Допуни кредит до"
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the service is already enabled on the Services page, while the string is shown when it is disabled and has to be enabled there.",
+   "was": "Уграђена АИ услуга, укључена на страници <1>Услуге</1>",
+   "s": "Уграђена АИ услуга (може се омогућити на страници <1>Услуге</1>)"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The meaning 'more than N admins' is lost, and 'планови цена' is a calque.",
+   "was": "Планови цена са више администратора ({{peopleNumber}}) доступни су само на захтев.",
+   "s": "Тарифни планови са више од {{peopleNumber}} администратора доступни су само на захтев."
+  },
+  {
+   "id": "Common:BusinessTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Third person 'uses' instead of 'you are using'.",
+   "was": "Користи {{planName}} план",
+   "s": "Користите {{planName}} план"
+  },
+  {
+   "id": "Common:CannotRemoveMemberWhileUploads",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Током отпремања у току' is a clumsy repetition, and the message speaks in the first person ('I cannot').",
+   "was": "Не могу уклонити члана током отпремања у току ({{count}}). Сачекајте да се серија заврши, па покушајте поново.",
+   "s": "Није могуће уклонити члана док је отпремање у току ({{count}}). Сачекајте да се серија заврши, па покушајте поново."
+  },
+  {
+   "id": "Common:ChangePricingPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'План тарифирања' is used nowhere else and is unnatural; the interface says 'тарифни план'.",
+   "was": "Промени план тарифирања",
+   "s": "Промени тарифни план"
+  },
+  {
+   "id": "Common:ChangeTheRoomOwner",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Власника' is capitalised in the middle of the phrase, unlike the sibling 'Промени власника собе'.",
+   "was": "Промени Власника собе",
+   "s": "Промени власника собе"
+  },
+  {
+   "id": "Common:ChooseExpirationDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Рок употребе' is the best-before date of food; a link has an expiration date. The informal imperative also breaks the formal register.",
+   "was": "Ограничи период доступности за овај линк постављањем рока употребе.",
+   "s": "Ограничите период доступности овог линка постављањем датума истека."
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to select a language instead of a country.",
+   "was": "Изаберите језик да бисте прегледали доступне шаблоне образаца",
+   "s": "Изаберите земљу да бисте прегледали доступне шаблоне образаца"
+  },
+  {
+   "id": "Common:Clean",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive 'to clean' on a button that clears the password; the other buttons say 'Обриши'.",
+   "was": "Очистити",
+   "s": "Обриши"
+  },
+  {
+   "id": "Common:Code",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Chat' instead of 'Code to insert'.",
+   "was": "Ћаскање",
+   "s": "Код за уметање"
+  },
+  {
+   "id": "Common:CodeSuccessfullyCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'На привремено чување података' does not read as clipboard, and 'код за унос' means a code to type in; the clipboard is 'привремена меморија'.",
+   "was": "Код за унос успешно копиран на привремено чување података.",
+   "s": "Код за уметање је успешно копиран у привремену меморију"
+  },
+  {
+   "id": "Common:CollaborationRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'ти' form while the sibling room descriptions address the user formally.",
+   "was": "Сарађуј на једном или више докумената са својим тимом",
+   "s": "Сарађујте на једном или више докумената са својим тимом"
+  },
+  {
+   "id": "Common:CollectResultsInXlsx",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Infinitive in a toggle label where the other labels use the imperative.",
+   "was": "Прикупити резултате у XLSX",
+   "s": "Прикупи резултате у XLSX"
+  },
+  {
+   "id": "Common:ConnectionSuccessful",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Повезаност' means connectedness; the toast says that connecting succeeded, matching 'Повезивање није успело'.",
+   "was": "Успешна повезаност",
+   "s": "Повезивање је успело"
+  },
+  {
+   "id": "Common:ContactNotFound",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'имејл' in this language, and 'са е-поштом' is unnatural for an address.",
+   "was": "Нема контакта са е-поштом <1>{{email}}</1>",
+   "s": "Нема контакта са имејл адресом <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:ContactUs",
+   "type": "style",
+   "sev": "minor",
+   "d": "'За питања продаје' is a calque that reads as 'questions of the sale'.",
+   "was": "За питања продаје, контактирајте нас на",
+   "s": "За питања у вези са продајом контактирајте нас на"
+  },
+  {
+   "id": "Common:ContainsSpecCharacter",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "A stray quotation mark is appended to the list of forbidden characters, and 'било који' after a negation should be 'ниједан'.",
+   "was": "Наслов не сме да садржи било који од следећих знакова: *+:\"<>?|/\"",
+   "s": "Наслов не сме да садржи ниједан од следећих знакова: *+:\"<>?|/"
+  },
+  {
+   "id": "Common:ContentRestricted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular neuter predicate 'је забрањено' with three coordinated subjects.",
+   "was": "Копирање садржаја, преузимање датотека и штампање је забрањено.",
+   "s": "Копирање садржаја, преузимање датотека и штампање су забрањени."
+  },
+  {
+   "id": "Common:CreateChatDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A tab is 'картица' in the other strings, and 'Посетите таб ... да започнете' is a calque.",
+   "was": "Посетите таб {{aiChat}} да започнете.",
+   "s": "Идите на картицу {{aiChat}} да бисте започели."
+  },
+  {
+   "id": "Common:CreateVirtualDataRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Buttons that create a room use the short imperative 'Креирај', as in 'Креирај собу'.",
+   "was": "Креирајте виртуелну собу за податке",
+   "s": "Креирај виртуелну собу за податке"
+  },
+  {
+   "id": "Common:CustomFilterDisable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Menu items use the short imperative 'Онемогући'.",
+   "was": "Онемогућите прилагођени филтер",
+   "s": "Онемогући прилагођени филтер"
+  },
+  {
+   "id": "Common:CustomFilterEnable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Menu items use the short imperative 'Омогући'.",
+   "was": "Омогућите прилагођени филтер",
+   "s": "Омогући прилагођени филтер"
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says 'Invite your team', the old text; the English now says it is ready for the whole team without invites.",
+   "was": "Позовите свој тим",
+   "s": "Спремно за цео тим"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Only says 'Keep this window open'; the reason and the warning that cancelling means starting over are missing.",
+   "was": "Оставите овај прозор отворен",
+   "s": "Не затварајте овај прозор док се подешавање не заврши — ако откажете, мораћете да почнете испочетка."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Reads as a command 'Create a blank form'; the step reports that the first form is being added.",
+   "was": "Направи празан образац",
+   "s": "Додавање вашег првог обрасца"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Reads as a command 'Create a room'; the step says that things are being set up.",
+   "was": "Направи собу",
+   "s": "Подешавање у току"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Reads as a command 'Invite everyone'; the step reports that the team is being invited.",
+   "was": "Позови све",
+   "s": "Позивање вашег тима"
+  },
+  {
+   "id": "Common:DaysRemaining",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order and agreement; the natural label is 'Преостало дана'.",
+   "was": "Дани преостали: {{daysRemaining}}",
+   "s": "Преостало дана: {{daysRemaining}}"
+  },
+  {
+   "id": "Common:DeleteAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Other delete menu items use the short imperative 'Обриши'.",
+   "was": "Обришите агента",
+   "s": "Обриши агента"
+  },
+  {
+   "id": "Common:DeleteItemForever",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Став' means attitude or paragraph; an item is 'ставка'.",
+   "was": "Овај став ће бити трајно обрисан. Да ли сте сигурни?",
+   "s": "Ова ставка ће бити трајно обрисана. Да ли сте сигурни?"
+  },
+  {
+   "id": "Common:DeleteItemsForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive 'ових ... ставки' does not agree with 'обрисане'.",
+   "was": "Ових {{itemCount}} ставки ће бити трајно обрисане. Да ли сте сигурни?",
+   "s": "Ових {{itemCount}} ставки биће трајно обрисано. Да ли сте сигурни?"
+  },
+  {
+   "id": "Common:DeleteKey",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The dialog title drops 'encryption', and the verb form differs from the other delete dialogs.",
+   "was": "Обришите кључ",
+   "s": "Обриши кључ за шифровање"
+  },
+  {
+   "id": "Common:DeveloperTools",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Алати програмера' means tools belonging to a programmer; Settings names this section 'Алати за програмере'.",
+   "was": "Алати програмера",
+   "s": "Алати за програмере"
+  },
+  {
+   "id": "Common:DisplaySettings",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'screen settings'; the section sets how the embedded content is displayed.",
+   "was": "Подешавања екрана",
+   "s": "Подешавања приказа"
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'change of the schedule' instead of 'a change is scheduled', and storage is 'складиште', not 'меморија'.",
+   "was": "Промена расписања: Прилагођавање меморије, {{fromSize}} → {{toSize}}",
+   "s": "Планирана промена: Прилагођавање складишта, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:DropzoneTitleSecondary",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal 'спусти' while the sibling dropzone texts say 'превуците'.",
+   "was": "или спусти датотеку овде",
+   "s": "или превуците датотеку овде"
+  },
+  {
+   "id": "Common:DueTodayProrationTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'У наставку' means 'below' or 'in the following text'; 'moving forward' is 'убудуће'.",
+   "was": "Данас плаћате само за одабрани број администратора за преостале дане до вашег датума наплате. У наставку, пун износ ће бити наплаћен једном по обрачунском циклусу на ваш редовни датум наплате.",
+   "s": "Данас плаћате само за одабрани број администратора за преостале дане до вашег датума наплате. Убудуће ће се пун износ наплаћивати једном по обрачунском циклусу на ваш редовни датум наплате."
+  },
+  {
+   "id": "Common:EditAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other edit menu items use the short imperative 'Уреди'.",
+   "was": "Уредите агента",
+   "s": "Уреди агента"
+  },
+  {
+   "id": "Common:EditLimitReachedInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'твој' in an interface that addresses the user formally.",
+   "was": "Када се достигне твој лимит корисника, остали корисници ће моћи да отварају документе само за преглед.",
+   "s": "Када се достигне ваш лимит корисника, остали корисници ће моћи да отварају документе само за преглед."
+  },
+  {
+   "id": "Common:EditUserCount",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order: 'N of the workspace of users'.",
+   "was": "{{count}} радног простора корисника",
+   "s": "{{count}} корисника радног простора"
+  },
+  {
+   "id": "Common:EditUserInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says something is already being edited; the number shows how many users are already editing.",
+   "was": "<1>Већ се уређује:</1> {{editingCount}}",
+   "s": "<1>Већ уређују:</1> {{editingCount}}"
+  },
+  {
+   "id": "Common:EditUserLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'твој' in an interface that addresses the user formally.",
+   "was": "<1>Твој лимит:</1> {{limit}} корисника",
+   "s": "<1>Ваш лимит:</1> {{limit}} корисника"
+  },
+  {
+   "id": "Common:EmbeddingBarAllowList",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'wеб' starts with a Latin letter, and there are stray spaces inside the link tag.",
+   "was": "Додајте URL wеб сајта за уграђивање на <1> листу дозвољених </1>.",
+   "s": "Додајте URL веб-сајта за уграђивање на <1>листу дозвољених</1>."
+  },
+  {
+   "id": "Common:EmptyAIAgentsDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Чета' is a misspelling that means a military company; the chat is 'ћаскање'.",
+   "was": "Поставите персонализованог помоћника за свој тим тако што ћете додати базу знања, одабрати идеалан модел и повезати {{mcpServer}}. Позовите колеге на сарадњу и максимално искористите могућности чета агента.",
+   "s": "Поставите персонализованог помоћника за свој тим тако што ћете додати базу знања, одабрати идеалан модел и повезати {{mcpServer}}. Позовите колеге на сарадњу и максимално искористите могућности ћаскања са агентом."
+  },
+  {
+   "id": "Common:EmptyFavoritesAgentsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'ти' address in a formal interface, and file is 'датотека', chat is 'ћаскање'.",
+   "was": "Означи звездицом фајлове направљене у разговорима са АИ агентима да ти буду при руци.",
+   "s": "Означите звездицом датотеке направљене у ћаскањима са АИ агентима да вам буду при руци."
+  },
+  {
+   "id": "Common:EmptyFavoritesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'ти' address in a formal interface, and file is 'датотека'.",
+   "was": "Означи фајлове и фолдере звездицом да ти буду при руци.",
+   "s": "Означите датотеке и фолдере звездицом да вам буду при руци."
+  },
+  {
+   "id": "Common:EmptyFavoritesFormsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'ти' address in a formal interface.",
+   "was": "Означи обрасце звездицом да ти буду при руци.",
+   "s": "Означите обрасце звездицом да вам буду при руци."
+  },
+  {
+   "id": "Common:EmptyFavoritesRoomsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'ти' address in a formal interface, and file is 'датотека'.",
+   "was": "Означи фајлове и фолдере у Собама звездицом да ти буду при руци.",
+   "s": "Означите датотеке и фолдере у Собама звездицом да вам буду при руци."
+  },
+  {
+   "id": "Common:EmptyFilterDescriptionText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Ниједна' requires a negated singular verb; the affirmative plural 'се поклапају' is ungrammatical.",
+   "was": "Ниједна датотека или фолдер се поклапају са овим филтером. Пробајте другачији или обришите филтер да бисте видели све датотеке.",
+   "s": "Ниједна датотека или фолдер не одговара овом филтеру. Пробајте другачији или обришите филтер да бисте видели све датотеке."
+  },
+  {
+   "id": "Common:EmptyHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Word-for-word 'without other accounts here yet' is not a Serbian sentence.",
+   "was": "Без других налога овде још",
+   "s": "Овде још нема других налога"
+  },
+  {
+   "id": "Common:EmptyRecentDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal masculine 'си отворио' in a formal interface, and file is 'датотека'.",
+   "was": "Фајлови које си недавно отворио приказују се овде и остају на листи 90 дана.",
+   "s": "Датотеке које сте недавно отворили приказују се овде и остају на листи 90 дана."
+  },
+  {
+   "id": "Common:EmptyRecentFormsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal masculine 'си отворио' in a formal interface.",
+   "was": "Обрасци које си недавно отворио приказују се овде и остају на листи 90 дана.",
+   "s": "Обрасци које сте недавно отворили приказују се овде и остају на листи 90 дана."
+  },
+  {
+   "id": "Common:EmptyRecentRoomsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal masculine 'си отворио' in a formal interface, and file is 'датотека'.",
+   "was": "Фајлови које си недавно отворио у Собама приказују се овде и остају на листи 90 дана.",
+   "s": "Датотеке које сте недавно отворили у Собама приказују се овде и остају на листи 90 дана."
+  },
+  {
+   "id": "Common:EmptyRoomsHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order; Serbian puts 'овде још' before the verb.",
+   "was": "Нема соба овде још",
+   "s": "Овде још нема соба"
+  },
+  {
+   "id": "Common:EmptyScreenFolder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order; Serbian puts 'овде још' before the verb.",
+   "was": "Нема докумената овде још",
+   "s": "Овде још нема докумената"
+  },
+  {
+   "id": "Common:EmptyShareDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'ти' address in a formal interface, and file is 'датотека'.",
+   "was": "Овде ћеш пронаћи фајлове и фолдере које су са тобом поделили други чланови радног простора. Твоји сопствени фајлови и садржај соба се овде не приказују.",
+   "s": "Овде ћете пронаћи датотеке и фолдере које су са вама поделили други чланови радног простора. Ваше сопствене датотеке и садржај соба се овде не приказују."
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerKeyMismatch",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Није поверен' means 'was not entrusted'; the key was not accepted as trusted. The message also speaks in the first person.",
+   "was": "Не могу пренети власништво на {{user}}: њихов кључ за шифровање је промењен и није поверен. Поново верификујте кључ и покушајте поново.",
+   "s": "Није могуће пренети власништво на {{user}}: кључ за шифровање овог корисника је промењен и није прихваћен као поуздан. Поново верификујте кључ и покушајте поново."
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerNoKeys",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Yet' is lost, and the message speaks in the first person ('I cannot').",
+   "was": "Не могу пренети власништво на {{user}}: они нису подесили кључеве за шифровање. Замолите их да генеришу кључеве у свом профилу, па покушајте поново.",
+   "s": "Није могуће пренети власништво на {{user}}: овај корисник још није подесио кључеве за шифровање. Замолите га да генерише кључеве у свом профилу, па покушајте поново."
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerNotMember",
+   "type": "style",
+   "sev": "minor",
+   "d": "First person 'I cannot' in a system message; the other messages use 'Није могуће'.",
+   "was": "Не могу пренети власништво на {{user}}: није члан ове собе.",
+   "s": "Није могуће пренети власништво на {{user}}: није члан ове собе."
+  },
+  {
+   "id": "Common:EncryptedReencryptPartialFailure",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Датотека(е) нису могле бити учињене' does not agree with any number.",
+   "was": "{{count}} шифрована датотека(е) нису могле бити учињене доступним новим члановима. Покушајте поново касније.",
+   "s": "Број шифрованих датотека које није било могуће учинити доступним новим члановима: {{count}}. Покушајте поново касније."
+  },
+  {
+   "id": "Common:EncryptedSkippedKeyMismatch",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Није поверен' means 'was not entrusted'; the key was not accepted as trusted.",
+   "was": "Прескочено {{users}}: њихов кључ за шифровање је промењен и није поверен. Проверите нови кључ са њима и покушајте поново.",
+   "s": "Прескочено {{users}}: њихов кључ за шифровање је промењен и није прихваћен као поуздан. Проверите нови кључ са њима и покушајте поново."
+  },
+  {
+   "id": "Common:EncryptedUploadNotSharedWith",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Није поверен' means 'was not entrusted'; the key was not accepted as trusted.",
+   "was": "Није подељено са {{names}}: њихов кључ за шифровање је промењен и није поверен.",
+   "s": "Није подељено са {{names}}: њихов кључ за шифровање је промењен и није прихваћен као поуздан."
+  },
+  {
+   "id": "Common:EncryptionKeysReload",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'encrypted keys' instead of 'encryption keys', and 'унешени' is a misspelling of 'унети'.",
+   "was": "Шифровани кључеви морају бити поново унешени",
+   "s": "Кључеви за шифровање морају се поново унети"
+  },
+  {
+   "id": "Common:EncryptionRequiresHttps",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The protocol name HTTPS is transliterated into Cyrillic.",
+   "was": "Шифровање није доступно: ова функција захтева безбедну ХТТПС везу.",
+   "s": "Шифровање није доступно: ова функција захтева безбедну HTTPS везу."
+  },
+  {
+   "id": "Common:EnterEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal 'Унеси' while the sibling placeholders say 'Унесите', and email is 'имејл'.",
+   "was": "Унеси емаил",
+   "s": "Унесите имејл"
+  },
+  {
+   "id": "Common:EnterName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal 'Унеси' while the sibling placeholders say 'Унесите'.",
+   "was": "Унеси име",
+   "s": "Унесите име"
+  },
+  {
+   "id": "Common:EnterPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Informal 'Унеси' while the sibling prompts say 'Унесите'.",
+   "was": "Унеси лозинку",
+   "s": "Унесите лозинку"
+  },
+  {
+   "id": "Common:ErrorOfflineText",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Без интернет конекције' is a calque; an error states 'Нема интернет везе'.",
+   "was": "Без интернет конекције",
+   "s": "Нема интернет везе"
+  },
+  {
+   "id": "Common:EveryWeek",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The nominative 'Свака недеља' does not express frequency and also reads as 'each Sunday'; the genitive is needed.",
+   "was": "Свака недеља",
+   "s": "Сваке недеље"
+  },
+  {
+   "id": "Common:EveryYear",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The nominative 'Свака година' does not express frequency; the genitive is needed.",
+   "was": "Свака година",
+   "s": "Сваке године"
+  },
+  {
+   "id": "Common:ExportResultsToDatabase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Export is 'Извези' in the other strings, not 'Експортирај'.",
+   "was": "Експортирај резултате у базу података",
+   "s": "Извези резултате у базу података"
+  },
+  {
+   "id": "Common:ExportResultsToDatabaseDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative 'Подеси' in a description; the interface addresses the user formally.",
+   "was": "Подеси аутоматско слање попуњених образаца из овог простора у спољну базу података. За сваки стандардни образац ће у бази података бити креирана табела након што се копија попуни или по распореду.",
+   "s": "Подесите аутоматско слање попуњених образаца из овог простора у спољну базу података. За сваки стандардни образац ће у бази података бити креирана табела након што се копија попуни или по распореду."
+  },
+  {
+   "id": "Common:ExternalAccessDisabledByAdmin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Полиса' is an insurance policy; an administrator's policy is 'политика'.",
+   "was": "Спољни приступ је онемогућен полисом администратора.",
+   "s": "Спољни приступ је онемогућен политиком администратора."
+  },
+  {
+   "id": "Common:FileCurrentlyEditedBy",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Файл' is a Russian word with a letter that Serbian does not have, and the verb must be plural before a list of users.",
+   "was": "Файл тренутно уређује:",
+   "s": "Датотеку тренутно уређују:"
+  },
+  {
+   "id": "Common:FileMovedTo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that several files were moved while a single file was.",
+   "was": "Датотеке су премештене у «{{folderTitle}}»",
+   "s": "Датотека је премештена у «{{folderTitle}}»"
+  },
+  {
+   "id": "Common:FileSizeExceedsLimit",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Файл' is a Russian word with a letter that Serbian does not have; file is 'датотека'.",
+   "was": "Файл је превелик. Максимална величина је {{maxSize}}.",
+   "s": "Датотека је превелика. Максимална величина је {{maxSize}}."
+  },
+  {
+   "id": "Common:FilesAndFolderWillNotBeCopied",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Фолдер' is singular although the message covers all selected files and folders.",
+   "was": "Датотеке и фолдер неће бити копирани",
+   "s": "Датотеке и фолдери неће бити копирани"
+  },
+  {
+   "id": "Common:FillFormButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Buttons use the short imperative.",
+   "was": "Попуните",
+   "s": "Попуни"
+  },
+  {
+   "id": "Common:FoldersAndFilesWillBeCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The destination is 'одредиште' in the sibling strings; 'дестинација' is a travel destination.",
+   "was": "Фолдери и датотеке ће бити копирани у дестинацију",
+   "s": "Фолдери и датотеке ће бити копирани на одредиште"
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'За дана' is ungrammatical.",
+   "was": "за дана: {{count}}",
+   "s": "број дана: {{count}}"
+  },
+  {
+   "id": "Common:ForcePathStyle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'На силу стил путање' is a meaningless word-for-word rendering of the S3 option.",
+   "was": "На силу стил путање",
+   "s": "Принудно користи стил путање"
+  },
+  {
+   "id": "Common:FormFilingRoomInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperatives while the sibling description of the form space is formal.",
+   "was": "Креирај, уреди или отпреми PDF обрасце у простору. Позови чланове и госте да попуне обрасце. Прегледај попуњене копије и анализирај податке аутоматски прикупљене у прорачунској табели.",
+   "s": "Креирајте, уређујте или отпремите PDF обрасце у простору. Позовите чланове и госте да попуне обрасце. Прегледајте попуњене копије и анализирајте податке аутоматски прикупљене у табели."
+  },
+  {
+   "id": "Common:FullAccessDescriptionDocument",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'коментисање' instead of 'коментарисање'.",
+   "was": "Дељење, уређивање, рецензирање, коментисање и преименовање.",
+   "s": "Дељење, уређивање, рецензирање, коментарисање и преименовање."
+  },
+  {
+   "id": "Common:GeneralLinkRevokedAndCreatedSuccessfully",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the new link was 'revoked and created', which contradicts itself, and 'генерални' is a calque for 'општи'.",
+   "was": "Нови генерални линк је успешно повучен и креиран",
+   "s": "Нови општи линк је успешно креиран"
+  },
+  {
+   "id": "Common:GenerateWithAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Са АИ' is a calque; the interface says 'помоћу АИ'.",
+   "was": "Генериши са АИ",
+   "s": "Генериши помоћу АИ"
+  },
+  {
+   "id": "Common:GetAccessToAIModels",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Веб' is capitalised in mid-sentence, and 'кроз' for 'through' is a calque.",
+   "was": "Добијте приступ широком спектру АИ модела, Веб претрази и алатима базе знања кроз OpenRouter и Exa интеграције.",
+   "s": "Добијте приступ широком спектру АИ модела, веб-претрази и алатима базе знања путем OpenRouter и Exa интеграција."
+  },
+  {
+   "id": "Common:GoToAddon",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other 'Go to' buttons say 'Иди на'.",
+   "was": "Идите на додатак",
+   "s": "Иди на додатак"
+  },
+  {
+   "id": "Common:GoToTariffPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other 'Go to' buttons say 'Иди на', not 'Отиђи на'.",
+   "was": "Отиђи на тарифни план",
+   "s": "Иди на тарифни план"
+  },
+  {
+   "id": "Common:GracePeriodActivatedInfo",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English 'from' is left in Cyrillic letters as 'фром'.",
+   "was": "Грејс период важи <1>фром {{fromDate}} до {{byDate}}</1> (преостали дани: {{delayDaysCount}}).",
+   "s": "Грејс период важи <1>од {{fromDate}} до {{byDate}}</1> (преостало дана: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'грејс период' in all other strings, not 'период попуштања'.",
+   "was": "Период попуштања је активан <1>од {{fromDate}} до {{byDate}}</1> (преостало дана: {{delayDaysCount}}).",
+   "s": "Грејс период је активан <1>од {{fromDate}} до {{byDate}}</1> (преостало дана: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GuestApprovalNote",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'твоју' in a formal interface, wrongly capitalised 'Гостију', and the section name cannot be inflected after 'у'.",
+   "was": "Када буде одобрен, дељени гост ће бити додат на твоју листу Гостију у {{sectionName}}.",
+   "s": "Када буде одобрен, подељени гост ће бити додат на вашу листу гостију у одељку {{sectionName}}."
+  },
+  {
+   "id": "Common:HasFullAccess",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The tooltip is shown for any user but calls everyone 'he'; Serbian does not need the pronoun.",
+   "was": "Он има потпун приступ соби",
+   "s": "Има потпун приступ соби"
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Broken letter 'ц́' instead of 'ћ' in 'онемогућите' and 'онемогућили'.",
+   "was": "Можете да онемогуц́ите заглавље у мобилној верзији да бисте ограничили приступ одељцима радног простора (баш као да онемогуц́ите леви мени у верзији за десктоп).",
+   "s": "Можете да онемогућите заглавље у мобилној верзији да бисте ограничили приступ одељцима радног простора (баш као што можете да онемогућите леви мени у верзији за десктоп)."
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order; the noun must precede the name, as in 'База знања «...» је креирана'.",
+   "was": "<1>«{{roomTitle}}»</1> агент креиран",
+   "s": "Агент <1>«{{roomTitle}}»</1> је креиран"
+  },
+  {
+   "id": "Common:HistoryFormSpaceCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order; the noun must precede the name, as in 'База знања «...» је креирана'.",
+   "was": "<1>«{{roomTitle}}»</1> простор је креиран",
+   "s": "Простор <1>«{{roomTitle}}»</1> је креиран"
+  },
+  {
+   "id": "Common:HistoryOpenedAtDate",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The form is not mentioned, so it is unclear what was opened.",
+   "was": "Отворено је за попуњавање",
+   "s": "Образац је отворен за попуњавање"
+  },
+  {
+   "id": "Common:HistoryRoomCopied",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Room is 'соба', there is a stray space in the tag, and the noun must precede the name.",
+   "was": "<1> «{{roomTitle}}»</1> просторија копирана",
+   "s": "Соба <1>«{{roomTitle}}»</1> је копирана"
+  },
+  {
+   "id": "Common:HistoryRoomCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Room is 'соба', there is a stray space in the tag, and the noun must precede the name.",
+   "was": "<1> «{{roomTitle}}»</1> просторија је креирана",
+   "s": "Соба <1>«{{roomTitle}}»</1> је креирана"
+  },
+  {
+   "id": "Common:InstructionsDescriptionAgent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The nominative list after the colon does not fit 'Реците агенту'; the objects need the accusative.",
+   "was": "Реците агенту како да се понаша: његова улога, тон и главни задаци.",
+   "s": "Реците агенту како да се понаша: наведите његову улогу, тон и главне задатке."
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is called 'радни простор', not 'портал'.",
+   "was": "Недовољно кредита. Допуните {{amount}} данас да бисте избегли блокирање портала након {{date}}.",
+   "s": "Недовољно кредита. Допуните {{amount}} данас да бисте избегли блокирање радног простора након {{date}}."
+  },
+  {
+   "id": "Common:InsufficientFundsWithContact",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'ти' address while the sibling messages about funds are formal.",
+   "was": "Твој новчаник нема довољно средстава. Контактирај платиоца (<1>{{email}}</1>) да допуни новчаник и покушај поново да извршиш куповину.",
+   "s": "Ваш новчаник нема довољно средстава. Контактирајте платиоца (<1>{{email}}</1>) да допуни новчаник и покушајте поново да извршите куповину."
+  },
+  {
+   "id": "Common:InsufficientFundsWithTopUp",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Доплати' means to pay extra; top up is 'допунити'. The message also uses the informal 'ти' address.",
+   "was": "Твој новчаник нема довољно средстава. Молимо те <1>доплати новчаник</1> и покушај поново да извршиш куповину.",
+   "s": "Ваш новчаник нема довољно средстава. <1>Допуните новчаник</1> и покушајте поново да извршите куповину."
+  },
+  {
+   "id": "Common:InvitationToPortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Документ сарадњу' puts two nouns together as in English, which is ungrammatical in Serbian.",
+   "was": "<1>{{displayName}}</1> вас позива да приступите радном простору <1>{{spaceAddress}}</1> за сигурну документ сарадњу.",
+   "s": "<1>{{displayName}}</1> вас позива да приступите радном простору <1>{{spaceAddress}}</1> за безбедну сарадњу на документима."
+  },
+  {
+   "id": "Common:InvitationToRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Документ сарадњу' puts two nouns together as in English, which is ungrammatical in Serbian.",
+   "was": "<1>{{displayName}}</1> вас позива да приступите соби <1>{{roomName}}</1> за сигурну документ сарадњу.",
+   "s": "<1>{{displayName}}</1> вас позива да приступите соби <1>{{roomName}}</1> за безбедну сарадњу на документима."
+  }
+ ]
+}

@@ -1,0 +1,912 @@
+{
+ "lang": "si",
+ "unit": "u01",
+ "at": "2026-12-24T16:10:35.254Z",
+ "hashes": "73bc26eabda9a86c5c0f15ff9082f15171461ff243ab4a4ef1183114033c7d657223800c23ed0ffe673bcac260516002dab92f80ad2da05587738aa7d6b57ccbb7dd7980311a55e71d6d88c11ad3374f64be63c22688c5fd8463022c28d6fae390d3b3b4913be9d219f97dbb28cf52d0d6c34d87402e9eac481f5bd3e337b75ce85c3e99d6096c7ead4e0d5973cb2ad662a89a273c7f61d9cfcb05d7d333929fbdd826b740275d799f9ce794d74bb80d160484a47ba1cc1e26887f2b773f822a87a5cd68fdcd91db4628cbc13f2b376ff39d673c89332474f2330a8640275d7912f2ff069f9ce7948a046b1348cbcb4665a0899977fb0ba05c6856831ebbbd604a97dd3a05aaddeaa473984f2273506ba85379f387b7e851025d9646757857ed9ef5f0abac8638d762a8519834173963bdd871d864de5daa7faae7cfdbd9dd3e848781f8b778aa37b3bd5979c3e355db8aacdfd183afebd9368777d6fa542387f33c5e35ae2aad6174d2a81e1198aa2caf462a1fe572319f7958d663eec6a68f5ccbaed8edfd2eed31cde939a0de8140f66237ff146f473044330ea554aa3bb3c0b1bf0d016b13bda494b8659e110e6199ddc26b500f75f717194d3d4eea65b25c06e7ebd628eb65d8a7dfcb96e39e233cfc1f76ce5fbfd8025dd61b4cb2ff5a9ef54305ef76f1de01b6506a341768e2d3bad4d0f6e7b9d2381ebc455916802b3795ad4885eae3d922c45e8e673bfb14f9d5620417861528b748f17093c2c84938da69ae7743c9e86a74f96d859d0398cac0ab22bc6017583c01fa5f7df25314f8a2255809847ac738dfdf75bc433afb879d07b5b21eaa776312d548d417251b1506754c4e3a336f221b9faf7c48eaa0eb5aa274a1f13367608912ea606c47772aa69f7d9e4108feca63c07c4af718be3e87c3519dee151d535f80dc665899ca15200246496a0b461b2d869031b24c3cd8a39acc3385392dc4c21616117624dedec0d8a67370c6ea580057c5433aa0b4a38afe2b0adc66b9ae94ab36349c8bb1a5ac1783eb770a8a53aa3df9160fd3a74d21370cd8980806f7dd318b56e1c0f45239d72466e2eab06fb33abd6d36dffddfd7bccba9b464c2690262cbd257266de8ebff67c2de7608691806035000208c8aa768c71e6d65f10e8b377bfaa24ffc4f589b7ec44b2ae81735203ce72b65924463878bdc7b4870b5220a1794236e8d0757f3d2ba0279a484384edaba793d9781672c9d480e46a3f00f5eaf355773fb446c5d0b5d0be4b13892caa28fd52d37d2a493be896771d87de62c8bce79698cca705ae50b20bc48f9a15869a2b9a6f09d6aa11493af1839a5766f2433e35fd397205f4be4c477efabdd875f124ef3205149ef1adf7ae91b74364434f35f04bbbe452d7bc1510bb43245aa803e1819043ea3d46445adb0be24c12c8f24b3e0801d63a616de0f2fc6fa920bd40bcf31cd39217661d43680e4b3d97ccaaf30dcc9d9b0cfb20adf1785d7187fa0e11208a7f879ff95aadd6c95585475ca1d5590b2199e89dac322f210ca77804b2d76f3ebb60ee6aed20b0d01809e3bf7ec16fc3b2d753720338279505431ac67214fbea20af62ecfb577a8268cfaf6afdbb72e3b56b5f609a96a61c32fa7c6d600ade714139d419478f68b072ce914c8844e8d67317f1e448bb19865ace68b8a1f40a5f9ea31d506312fa0e7291468198201157ac09de7a2c24179c5430158081a5a50cc5b78135d3e7e673bc116528c4689a1815c92773c72a38af3a657f02a8efaf8f783463d4461641445d0e950891a4e3312ec397193d1cf7c1851b9a3189f93e82ac535f6dabc510890c6038fd3db52a4b49835ae792a41551340de5f424f629d8fcd77cc06094da0b0abf66c0b3f3af120d2190dedea13d9ce91c5d437814fd78b56226111e32708c65e48954b4c3d4caf9c811108da58879ae0deaf40025ed3d3d3377901a8f8aaf89524f906a8a497e0d44aa93923dba5cf7086f3ff2c8fe2d32cedd62e6cd7bb386201a1ae77f687b6960af3dd00e5b1d28a7078a53e0f69e8a0e0a7eaec00b694d9e1",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "වත්මන් ෆෝල්ඩරය තුළ ඇති ෆෝල්ඩරයේ නම වෙනස් කර, යෙදීමට පෙර යෝජිත වෙනස පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නව නම මගෙන් අසන්න.",
+   "s": "වත්මන් ෆෝල්ඩරයේ නම වෙනස් කර, යෙදීමට පෙර යෝජිත වෙනස පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නව නම මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceAddAFormFromTheGalleryPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "තෝරාගත් ආකෘතිය සහ යෝජිත නම පෙන්වීමෙන් පසු ගැලරියෙන් පෝරමයක් වත්මන් පෝරම අවකාශයට එක් කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නිශ්චිත විෂය පථය, අපේක්ෂිත ප්‍රතිඵලය සහ වැදගත් සීමා මගෙන් අසන්න.",
+   "s": "තෝරාගත් සැකිල්ල සහ යෝජිත නම පෙන්වීමෙන් පසු ගැලරියෙන් පෝරමයක් වත්මන් පෝරම අවකාශයට එක් කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නිශ්චිත විෂය පථය, අපේක්ෂිත ප්‍රතිඵලය සහ වැදගත් සීමා මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsFindUnusualAnswersPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks to explain how the answers stand out instead of why.",
+   "was": "සාමාන්‍ය රටාවෙන් සැලකිය යුතු ලෙස වෙනස් වන පිළිතුරු හඳුනාගෙන ඒවා කෙසේ කැපී පෙනෙන්නේද යන්න පැහැදිලි කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, පෝරමය, දින පරාසය, ප්‍රතිචාරක කණ්ඩායම සහ ඇතුළත් කළ යුතු ප්‍රශ්න මගෙන් අසන්න.",
+   "s": "සාමාන්‍ය රටාවෙන් සැලකිය යුතු ලෙස වෙනස් වන පිළිතුරු හඳුනාගෙන ඒවා කැපී පෙනෙන්නේ මන්ද යන්න පැහැදිලි කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, පෝරමය, දින පරාසය, ප්‍රතිචාරක කණ්ඩායම සහ ඇතුළත් කළ යුතු ප්‍රශ්න මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:FormsStartFromAFormTemplatePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "සුදුසු පෝරම ආකෘතියක් නිර්දේශ කර එය නව පෝරම අවකාශයක් සඳහා ආරම්භක ලක්ෂ්‍යය ලෙස භාවිත කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව, ඉලක්කගත ප්‍රතිචාරකයන් සහ එක් රැස් කළ යුතු තොරතුරු මගෙන් අසන්න.",
+   "s": "සුදුසු පෝරම සැකිල්ලක් නිර්දේශ කර එය නව පෝරම අවකාශයක් සඳහා ආරම්භක ලක්ෂ්‍යය ලෙස භාවිත කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව, ඉලක්කගත ප්‍රතිචාරකයන් සහ එක් රැස් කළ යුතු තොරතුරු මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesAdaptTheTemplateToTheTaskPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "තෝරාගත් පෝරම ආකෘතිය මගේ භාවිත අවස්ථාවට ගැළපෙන ලෙස වෙනස් කර, යෙදීමට පෙර යෝජිත ක්ෂේත්‍ර වෙනස්කම් පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව, ඉලක්කගත ප්‍රතිචාරකයන් සහ එක් රැස් කළ යුතු තොරතුරු මගෙන් අසන්න.",
+   "s": "තෝරාගත් පෝරම සැකිල්ල මගේ භාවිත අවස්ථාවට ගැළපෙන ලෙස වෙනස් කර, යෙදීමට පෙර යෝජිත ක්ෂේත්‍ර වෙනස්කම් පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව, ඉලක්කගත ප්‍රතිචාරකයන් සහ එක් රැස් කළ යුතු තොරතුරු මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesCreateASpaceFromATemplatePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "තෝරාගත් ආකෘතියෙන් නව පෝරම අවකාශයක් සාදා, සෑදීමට පෙර යෝජිත සැකසුම පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, අවකාශයේ නම, එක් රැස් කිරීමේ අරමුණ, පෝරම, සහභාගිවන්නන් සහ නියමිත දිනය මගෙන් අසන්න.",
+   "s": "තෝරාගත් සැකිල්ලෙන් නව පෝරම අවකාශයක් සාදා, සෑදීමට පෙර යෝජිත සැකසුම පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, අවකාශයේ නම, එක් රැස් කිරීමේ අරමුණ, පෝරම, සහභාගිවන්නන් සහ නියමිත දිනය මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesRecommendAFormTemplatePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model, and the text says 'find' where the action recommends a template.",
+   "was": "ලබා ගත හැකි පෝරම ආකෘති අතරින් ආකෘතියක් සොයා වඩාත් අදාළ ප්‍රතිඵල ලබා දෙන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව, ඉලක්කගත ප්‍රතිචාරකයන් සහ එක් රැස් කළ යුතු තොරතුරු මගෙන් අසන්න.",
+   "s": "ලබා ගත හැකි පෝරම සැකිලි අතරින් සැකිල්ලක් නිර්දේශ කර වඩාත් අදාළ ප්‍රතිඵල ලබා දෙන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව, ඉලක්කගත ප්‍රතිචාරකයන් සහ එක් රැස් කළ යුතු තොරතුරු මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Template is translated with the word used for AI model, and the sentence about saving 'the item among the available templates' does not say that the current form is saved.",
+   "was": "අයිතමය ලබා ගත හැකි පෝරම ආකෘති අතරට පැහැදිලි හා නැවත භාවිත කළ හැකි ව්‍යුහයකින් ආකෘතියක් ලෙස සුරකින්න. මෙම තොරතුරු ලබා දී නොමැති නම්, ආකෘතියේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න.",
+   "s": "වත්මන් පෝරමය පැහැදිලි හා නැවත භාවිත කළ හැකි ව්‍යුහයක් සහිත සැකිල්ලක් ලෙස සුරකින්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සැකිල්ලේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesShowTemplateFieldsPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "තෝරාගත් පෝරම ආකෘතියේ සියලු ක්ෂේත්‍ර ඒවායේ වර්ගය, අනිවාර්ය බව සහ වලංගුකරණ නීති සමඟ පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, විෂය පථය, කාල පරාසය සහ අපේක්ෂිත විස්තර මට්ටම මගෙන් අසන්න.",
+   "s": "තෝරාගත් පෝරම සැකිල්ලේ සියලු ක්ෂේත්‍ර ඒවායේ වර්ගය, අනිවාර්ය බව සහ වලංගුකරණ නීති සමඟ පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, විෂය පථය, කාල පරාසය සහ අපේක්ෂිත විස්තර මට්ටම මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:OverviewFindATemplateFromTheLibraryPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "ආකෘති පුස්තකාලයෙන් මගේ කාර්යයට සුදුසු ආකෘතිය සොයන්න. මට සෑදීමට අවශ්‍ය කුමක්ද යන්න අසා, අරමුණ සහ අන්තර්ගතය පැහැදිලි කර, පසුව වඩාත් සුදුසු විකල්ප නිර්දේශ කර තෝරාගත් ආකෘතිය ගොනු තුළ විවෘත කරන්න.",
+   "s": "සැකිලි පුස්තකාලයෙන් මගේ කාර්යයට සුදුසු සැකිල්ල සොයන්න. මට සෑදීමට අවශ්‍ය කුමක්ද යන්න අසා, අරමුණ සහ අන්තර්ගතය පැහැදිලි කර, පසුව වඩාත් සුදුසු විකල්ප නිර්දේශ කර තෝරාගත් සැකිල්ල ගොනු තුළ විවෘත කරන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateCreateARoomFromThisTemplatePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "මෙම ආකෘතියෙන් කාමරයක් සාදා, සෑදීමට පෙර යෝජිත කාමර සැකසුම් පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නම, අරමුණ, ඉලක්කගත පිරිස සහ අවශ්‍ය ප්‍රතිඵලය මගෙන් අසන්න.",
+   "s": "මෙම සැකිල්ලෙන් කාමරයක් සාදා, සෑදීමට පෙර යෝජිත කාමර සැකසුම් පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නම, අරමුණ, ඉලක්කගත පිරිස සහ අවශ්‍ය ප්‍රතිඵලය මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateExplainTemplateStructurePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "විවෘත කාමර ආකෘතියේ ෆෝල්ඩර, ගොනු, භූමිකා සහ අපේක්ෂිත කාර්ය ප්‍රවාහය සරල භාෂාවෙන් පැහැදිලි කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව හෝ අවධානය යොමු කළ යුතු ආකෘතියේ නිශ්චිත කොටස මගෙන් අසන්න.",
+   "s": "විවෘත කාමර සැකිල්ලේ ෆෝල්ඩර, ගොනු, භූමිකා සහ අපේක්ෂිත කාර්ය ප්‍රවාහය සරල භාෂාවෙන් පැහැදිලි කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව හෝ අවධානය යොමු කළ යුතු සැකිල්ලේ නිශ්චිත කොටස මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateImproveTemplatePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "විවෘත කාමර ආකෘතිය සමාලෝචනය කර එහි ව්‍යුහය, නම්, භූමිකා සහ නැවත භාවිත කළ හැකි අන්තර්ගතය සඳහා වැඩිදියුණු කිරීම් යෝජනා කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, ආකෘතියේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න.",
+   "s": "විවෘත කාමර සැකිල්ල සමාලෝචනය කර එහි ව්‍යුහය, නම්, භූමිකා සහ නැවත භාවිත කළ හැකි අන්තර්ගතය සඳහා වැඩිදියුණු කිරීම් යෝජනා කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සැකිල්ලේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateShowTemplateRolesPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "විවෘත කාමර ආකෘතිය මගින් නිර්ණය කරන භූමිකා සහ ප්‍රවේශ සැකසුම් පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව හෝ අවධානය යොමු කළ යුතු ආකෘතියේ නිශ්චිත කොටස මගෙන් අසන්න.",
+   "s": "විවෘත කාමර සැකිල්ල මගින් නිර්ණය කරන භූමිකා සහ ප්‍රවේශ සැකසුම් පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව හෝ අවධානය යොමු කළ යුතු සැකිල්ලේ නිශ්චිත කොටස මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The archive is named with another word than the settled term.",
+   "was": "බලපෑම පෙන්වා තහවුරු කිරීමක් ඉල්ලා සිටීමෙන් පසුව පමණක් කාමර ලේඛනාගාරයේ ලේඛනාගත කාමරයක් මකන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නිශ්චිත අයිතම සහ ආපසු හැරවිය නොහැකි සෑම ක්‍රියාවකට පෙර තහවුරු කිරීම මගෙන් අසන්න.",
+   "s": "බලපෑම පෙන්වා තහවුරු කිරීමක් ඉල්ලා සිටීමෙන් පසුව පමණක් සංරක්ෂිතයෙන් කාමරයක් මකන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නිශ්චිත අයිතම සහ ආපසු හැරවිය නොහැකි සෑම ක්‍රියාවකට පෙර තහවුරු කිරීම මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveFindARoomInTheArchivePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Archived' uses another word than the settled term.",
+   "was": "නමකට, ටැගයකට, හිමිකරුට, වර්ගයට හෝ අරමුණකට ගැලපෙන ලේඛනාගත කාමර සොයන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සෙවුම් පදය සහ හිමිකරු, දිනය, වර්ගය හෝ තත්ත්වය වැනි ප්‍රයෝජනවත් පෙරහන් මගෙන් අසන්න.",
+   "s": "නමකට, ටැගයකට, හිමිකරුට, වර්ගයට හෝ අරමුණකට ගැලපෙන සංරක්ෂිත කාමර සොයන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සෙවුම් පදය සහ හිමිකරු, දිනය, වර්ගය හෝ තත්ත්වය වැනි ප්‍රයෝජනවත් පෙරහන් මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveRestoreARoomFromTheArchivePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The archive is named with another word than the settled term.",
+   "was": "තෝරාගත් කාමරයේ නම සහ වත්මන් ප්‍රවේශ සැකසුම් පෙන්වීමෙන් පසු එය ලේඛනාගාරයෙන් පුනර්ස්ථාපනය කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, පුනර්ස්ථාපනය කළ යුතු නිශ්චිත අයිතම සහ අදාළ නම් ගමනාන්තය මගෙන් අසන්න.",
+   "s": "තෝරාගත් කාමරයේ නම සහ වත්මන් ප්‍රවේශ සැකසුම් පෙන්වීමෙන් පසු එය සංරක්ෂිතයෙන් පුනර්ස්ථාපනය කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, පුනර්ස්ථාපනය කළ යුතු නිශ්චිත අයිතම සහ අදාළ නම් ගමනාන්තය මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveShowRoomArchivePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Archived' uses another word than the settled term.",
+   "was": "ලේඛනාගත කාමර වර්ගය හෝ ලේඛනාගත කළ දිනය අනුව කණ්ඩායම් කර, සෑම කාමරයකට කෙටි විස්තරයක් සමඟ පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, ලැයිස්තුව පටු කිරීමට හිමිකරු, වර්ගය හෝ දින පරාසය මගෙන් අසන්න.",
+   "s": "සංරක්ෂිත කාමර වර්ගය හෝ සංරක්ෂණය කළ දිනය අනුව කණ්ඩායම් කර, සෑම කාමරයකට කෙටි විස්තරයක් සමඟ පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, ලැයිස්තුව පටු කිරීමට හිමිකරු, වර්ගය හෝ දින පරාසය මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The verb 'archive' uses another word than the settled term.",
+   "was": "බලපෑම පෙන්වා තහවුරු කිරීමක් ඉල්ලා සිටීමෙන් පසුව පමණක් මගේ ප්‍රියතම කාමර අතරින් තෝරාගත් කාමර ලේඛනාගත කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නිශ්චිත අයිතම සහ ආපසු හැරවිය නොහැකි සෑම ක්‍රියාවකට පෙර තහවුරු කිරීම මගෙන් අසන්න.",
+   "s": "බලපෑම පෙන්වා තහවුරු කිරීමක් ඉල්ලා සිටීමෙන් පසුව පමණක් මගේ ප්‍රියතම කාමර අතරින් තෝරාගත් කාමර සංරක්ෂණය කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නිශ්චිත අයිතම සහ ආපසු හැරවිය නොහැකි සෑම ක්‍රියාවකට පෙර තහවුරු කිරීම මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The verb 'archive' uses another word than the settled term.",
+   "was": "බලපෑම පෙන්වා තහවුරු කිරීමක් ඉල්ලා සිටීමෙන් පසුව පමණක් මෑත කාමර අතරින් අක්‍රිය කාමර ලේඛනාගත කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නිශ්චිත අයිතම සහ ආපසු හැරවිය නොහැකි සෑම ක්‍රියාවකට පෙර තහවුරු කිරීම මගෙන් අසන්න.",
+   "s": "බලපෑම පෙන්වා තහවුරු කිරීමක් ඉල්ලා සිටීමෙන් පසුව පමණක් මෑත කාමර අතරින් අක්‍රිය කාමර සංරක්ෂණය කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නිශ්චිත අයිතම සහ ආපසු හැරවිය නොහැකි සෑම ක්‍රියාවකට පෙර තහවුරු කිරීම මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsSuggestRoomsToArchivePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The verb 'archive' uses another word than the settled term.",
+   "was": "කිසිවක් වෙනස් නොකර, ලේඛනාගත කිරීමට සූදානම් විය හැකි සම්පූර්ණ කළ හෝ අක්‍රිය කාමර හඳුනාගන්න. අක්‍රිය කාලය සහ බැහැර කළ යුතු කාමර මගෙන් අසන්න.",
+   "s": "කිසිවක් වෙනස් නොකර, සංරක්ෂණය කිරීමට සූදානම් විය හැකි සම්පූර්ණ කළ හෝ අක්‍රිය කාමර හඳුනාගන්න. අක්‍රිය කාලය සහ බැහැර කළ යුතු කාමර මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesCreateARoomFromATemplatePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "ආකෘතියකින් කාමරයක් සාදා, සෑදීමට පෙර යෝජිත කාමර සැකසුම් පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නම, අරමුණ, ඉලක්කගත පිරිස සහ අවශ්‍ය ප්‍රතිඵලය මගෙන් අසන්න.",
+   "s": "සැකිල්ලකින් කාමරයක් සාදා, සෑදීමට පෙර යෝජිත කාමර සැකසුම් පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, නම, අරමුණ, ඉලක්කගත පිරිස සහ අවශ්‍ය ප්‍රතිඵලය මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesExplainThisTemplatePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model instead of the settled term.",
+   "was": "මෙම ආකෘතිය පැහැදිලිව විස්තර කර ප්‍රයෝජනවත් වන තැන් උදාහරණ භාවිත කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව හෝ අවධානය යොමු කළ යුතු ආකෘතියේ නිශ්චිත කොටස මගෙන් අසන්න.",
+   "s": "මෙම සැකිල්ල පැහැදිලිව විස්තර කර ප්‍රයෝජනවත් වන තැන් උදාහරණ භාවිත කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, භාවිත අවස්ථාව හෝ අවධානය යොමු කළ යුතු සැකිල්ලේ නිශ්චිත කොටස මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesRecommendARoomTemplatePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Templates are translated with the word used for AI models instead of the settled term.",
+   "was": "මගේ වැඩ කරන ආකාරයට ගැළපෙන කාමර ආකෘති නිර්දේශ කර ඒවා අතර වෙනස්කම් කෙටියෙන් පැහැදිලි කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සෙවුම් පදය සහ හිමිකරු, දිනය, වර්ගය හෝ තත්ත්වය වැනි ප්‍රයෝජනවත් පෙරහන් මගෙන් අසන්න.",
+   "s": "මගේ වැඩ කරන ආකාරයට ගැළපෙන කාමර සැකිලි නිර්දේශ කර ඒවා අතර වෙනස්කම් කෙටියෙන් පැහැදිලි කරන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සෙවුම් පදය සහ හිමිකරු, දිනය, වර්ගය හෝ තත්ත්වය වැනි ප්‍රයෝජනවත් පෙරහන් මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Template is translated with the word used for AI model, and the sentence about saving 'the item among the available templates' does not say that the current room is saved.",
+   "was": "අයිතමය ලබා ගත හැකි කාමර ආකෘති අතරට පැහැදිලි හා නැවත භාවිත කළ හැකි ව්‍යුහයකින් ආකෘතියක් ලෙස සුරකින්න. මෙම තොරතුරු ලබා දී නොමැති නම්, ආකෘතියේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න.",
+   "s": "වත්මන් කාමරය පැහැදිලි හා නැවත භාවිත කළ හැකි ව්‍යුහයක් සහිත සැකිල්ලක් ලෙස සුරකින්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සැකිල්ලේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is translated with the word used for AI model, and 'the template from among the available templates' copies the garbled English.",
+   "was": "ලබා ගත හැකි කාමර ආකෘති අතරින් ආකෘතිය යාවත්කාලීන කර, යෙදීමට පෙර යෝජිත වෙනස පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, ආකෘතියේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න.",
+   "s": "තෝරාගත් කාමර සැකිල්ල යාවත්කාලීන කර, යෙදීමට පෙර යෝජිත වෙනස පෙන්වන්න. මෙම තොරතුරු ලබා දී නොමැති නම්, සැකිල්ලේ නම, අපේක්ෂිත භාවිත අවස්ථාව සහ යෙදිය යුතු වෙනස්කම් මගෙන් අසන්න."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'request again', while the button requests new backup codes.",
+   "was": "නැවත ඉල්ලන්න",
+   "s": "නව කේත ඉල්ලන්න"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The English permission names are left in parentheses although the interface shows them translated.",
+   "was": "මෙම ගොනුව සඳහා සංස්කරණය කිරීමේ (Editing) අවසරය සහිත සබැඳියක් දැනටමත් පවතී. ප්‍රවේශ අයිතිවාසිකම් පිරවීම (Filling) ලෙස වෙනස් කරමුද?",
+   "s": "මෙම ගොනුව සඳහා සංස්කරණය කිරීමේ අවසරය සහිත සබැඳියක් දැනටමත් පවතී. ප්‍රවේශ අයිතිවාසිකම් පිරවීම ලෙස වෙනස් කරන්නද?"
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneEraseDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for user is misspelled, and whose mobile number is changed is lost.",
+   "was": "ජංගම දුරකථන අංකය වෙනස් කරන ආකාරය පිළිබඳ උපදෙස් පරිශ්‍රීලකයාගේ වි-තැපැල් ලිපිනයට යවනු ලැබේ.",
+   "s": "පරිශීලකයාගේ ජංගම දුරකථන අංකය වෙනස් කරන ආකාරය පිළිබඳ උපදෙස් පරිශීලකයාගේ වි-තැපැල් ලිපිනයට යවනු ලැබේ."
+  },
+  {
+   "id": "ChangePortalOwner:NewPortalOwner",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order makes it 'owner of the new workspace' instead of 'new owner of the workspace'.",
+   "was": "නව වැඩ අවකාශයේ හිමිකරු",
+   "s": "වැඩ අවකාශයේ නව හිමිකරු"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'users like the owner and you' cannot be disabled, misspells 'user' and uses unsettled words for enable and disable.",
+   "was": "ඔබට වුවමනා නම් පසුව අබල කළ පරිශ්‍රීලකයින් මැකීමට හෝ සබල කිරීමට හැකිය. හිමිකරු සහ ඔබ වැනි පරිශ්‍රීලකයින් අබල කිරීමට නොහැකිය.",
+   "s": "අවශ්‍ය නම්, ඔබට පසුව අක්‍රිය කළ පරිශීලකයින් මැකීමට හෝ සක්‍රිය කිරීමට හැකිය. හිමිකරු සහ ඔබව අක්‍රිය කළ නොහැකි බව සලකන්න."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsGeneralDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'enable' is spelled differently from the settled form.",
+   "was": "අවශ්‍ය නම්, ඔබට පසුව අක්‍රිය කළ අමුත්තන් මකා දැමීමට හෝ සක්‍රීය කිරීමට හැකිය.",
+   "s": "අවශ්‍ය නම්, ඔබට පසුව අක්‍රිය කළ අමුත්තන් මකා දැමීමට හෝ සක්‍රිය කිරීමට හැකිය."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The word for user is misspelled and 'disable' is not the settled term used by the button.",
+   "was": "ඔබ මෙම පරිශ්‍රීලකයා අබල කළහොත්, ඔහුගේ/ඇයගේ ලේඛන සහ දත්ත යථාස්ථව පවතින නමුත් වැඩ අවකාශය වෙත පිවිසීමට නොහැකි වනු ඇත.",
+   "s": "ඔබ මෙම පරිශීලකයා අක්‍රිය කළහොත්, ඔවුන්ගේ ලේඛන සහ දත්ත නොවෙනස්ව පවතින නමුත් ඔවුන්ට වැඩ අවකාශයට පිවිසීමට නොහැකි වනු ඇත."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The word for users is misspelled and 'disable' is not the settled term used by the button.",
+   "was": "ඔබ මෙම පරිශ්‍රීලකයින් අබල කළහොත්, ඔවුන්ගේ ලේඛන සහ දත්ත යථාස්ථව පවතින නමුත් ඔවුන්ට වැඩ අවකාශය වෙත පිවිසීමට නොහැකි වනු ඇත.",
+   "s": "ඔබ මෙම පරිශීලකයින් අක්‍රිය කළහොත්, ඔවුන්ගේ ලේඛන සහ දත්ත නොවෙනස්ව පවතින නමුත් ඔවුන්ට වැඩ අවකාශයට පිවිසීමට නොහැකි වනු ඇත."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuest",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'enable' is spelled differently from the settled form.",
+   "was": "අමුත්තා සක්‍රීය කරන්න",
+   "s": "අමුත්තා සක්‍රිය කරන්න"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuests",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'enable' is spelled differently from the settled form.",
+   "was": "අමුත්තන් සක්‍රීය කරන්න",
+   "s": "අමුත්තන් සක්‍රිය කරන්න"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'enable' is spelled differently from the settled form.",
+   "was": "ඔබ මෙම අමුත්තන් සක්‍රීය කළහොත්, ඔවුන්ට නැවත වැඩ අවකාශය වෙත පිවිසිය හැකි වනු ඇත.",
+   "s": "ඔබ මෙම අමුත්තන් සක්‍රිය කළහොත්, ඔවුන්ට නැවත වැඩ අවකාශයට පිවිසිය හැකි වනු ඇත."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The word for user is misspelled and 'enable' is not the settled term used by the button.",
+   "was": "ඔබ මෙම පරිශ්‍රීලකයා සබල කළහොත්, ඔහුට/ඇයට නැවත වැඩ අවකාශය වෙත ඇතුළු වී ලේඛන සහ දත්ත වෙත ප්‍රවේශ වීමට හැකි වනු ඇත.",
+   "s": "ඔබ මෙම පරිශීලකයා සක්‍රිය කළහොත්, ඔවුන්ට නැවත වැඩ අවකාශයට පිවිස තම ලේඛන සහ දත්ත වෙත ප්‍රවේශ වීමට හැකි වනු ඇත."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The word for users is misspelled, 'enable' is not the settled term, and the subject 'they' is missing.",
+   "was": "ඔබ මෙම පරිශ්‍රීලකයින් සබල කළහොත්, නැවත වැඩ අවකාශය වෙත ඇතුළු වී ඔවුන්ගේ ලේඛන සහ දත්ත වෙත ප්‍රවේශ වීමට හැකි වනු ඇත.",
+   "s": "ඔබ මෙම පරිශීලකයින් සක්‍රිය කළහොත්, ඔවුන්ට නැවත වැඩ අවකාශයට පිවිස තම ලේඛන සහ දත්ත වෙත ප්‍රවේශ වීමට හැකි වනු ඇත."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeContactType",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "Says 'business contacts'; nothing in the source is about business.",
+   "was": "ව්‍යාපාර සම්බන්ධතා ආකාරය වෙනස් කරන්න",
+   "s": "සම්බන්ධතාවේ වර්ගය වෙනස් කරන්න"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The type name 'User' is left in English, while the plural variant of the string translates it.",
+   "was": "අමුත්තා <strong>{{userName}}</strong> {{membersSection}} කොටසට ගෙන යන අතර User වර්ගය ලබා දෙනු ඇත. පරිශීලකයින්ට ඔවුන්ගේම {{documentsSection}} කොටසක් ඇති අතර, ගොනු නිර්මාණය කිරීමට සහ සංස්කරණය කිරීමට හැකියාව ඇත, නමුත් කාමර නිර්මාණය කිරීමට ඔවුන්ට නොහැකිය.",
+   "s": "අමුත්තා <strong>{{userName}}</strong> {{membersSection}} කොටසට ගෙන යන අතර පරිශීලක වර්ගය පවරනු ලැබේ. පරිශීලකයින්ට ඔවුන්ගේම {{documentsSection}} කොටසක් ඇති අතර, ගොනු නිර්මාණය කිරීමට සහ සංස්කරණය කිරීමට හැකියාව ඇත, නමුත් කාමර නිර්මාණය කිරීමට ඔවුන්ට නොහැකිය."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Moved' is written with a word meaning 'having paid', 'lower roles' is a broken word, and guest uses an unsettled term.",
+   "was": "ආගන්තුක <strong>{{userName}}</strong> {{membersSection}} කොටසට ගෙවා, <strong>'{{ secondType }}'</strong> වර්ගයට පත් කරනු ලැබේ. කාමර පරිපාලකවරුන් පත් කරන කාමරයන් නිර්මාණය කර කළමනාකරණය කළ හැකි අතර, නව පරිශීලකයින් ආරාධනා කර කාමර පරිපාලක සහ පහත තනතුරැවරුන් පත් කළ හැකිය. කාමර පරිපාලකවරුන්ට {{documentsSection}} කොටසට ප්‍රවේශය ඇත.",
+   "s": "අමුත්තා <strong>{{userName}}</strong> {{membersSection}} කොටසට ගෙන යනු ලබන අතර, <strong>'{{ secondType }}'</strong> වර්ගයට පත් කරනු ලැබේ. කාමර පරිපාලකයින්ට පවරා ඇති කාමර නිර්මාණය කර කළමනාකරණය කිරීමට, නව පරිශීලකයින්ට ආරාධනා කිරීමට සහ කාමර පරිපාලක සහ ඊට පහළ භූමිකා පැවරීමට හැකිය. කාමර පරිපාලකයින්ට {{documentsSection}} කොටසට ප්‍රවේශය ඇත."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the selected members instead of guests, and the sentence about what Room admins can do is ungrammatical and has typos.",
+   "was": "තෝරාගත් සාමාජිකයින් {{membersSection}} කොටසට යවා <strong>'{{ secondType }}'</strong> වර්ගය පත්කරනු ලැබේ. කාමර පරිපාලකයින් පත්කරන ලද කාමර සාදාගෙන ඒවා කළමණාකරණය කරමින්, නව පරිශීලකයන් ආරාධනා කර, කාමර පරිපාලක සහ පහත තනතුරු පත්කරනු ලැබේ. කාමර පරිපාලකයින්ට {{documentsSection}} කොටසට ප්‍රවේශය ලැබේ.",
+   "s": "තෝරාගත් අමුත්තන් {{membersSection}} කොටසට ගෙන යනු ලබන අතර, <strong>'{{ secondType }}'</strong> වර්ගයට පත් කරනු ලැබේ. කාමර පරිපාලකයින්ට පවරා ඇති කාමර නිර්මාණය කර කළමනාකරණය කිරීමට, නව පරිශීලකයින්ට ආරාධනා කිරීමට සහ කාමර පරිපාලක සහ ඊට පහළ භූමිකා පැවරීමට හැකිය. කාමර පරිපාලකයින්ට {{documentsSection}} කොටසට ප්‍රවේශය ඇත."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for users is misspelled and the relation 'with the type' is ungrammatical.",
+   "was": "<strong>'{{ firstType }}'</strong> වර්ගය වන පරිශ්‍රීලකයින් <strong>'{{ secondType }}'</strong> වර්ගයට ගෙන යනු ඇත.",
+   "s": "<strong>'{{ firstType }}'</strong> වර්ගයේ පරිශීලකයින් <strong>'{{ secondType }}'</strong> වර්ගයට ගෙන යනු ඇත."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The possessive of 'this contact' is ungrammatical: the locative is attached to a bare plural noun.",
+   "was": "මෙම සම්බන්ධතා හි {{sectionName}} කොටසේ ඇති සියලුම ගොනු සහ ෆෝල්ඩර <1>දින 30 කින් ස්ථිරවම මකා දමනු ලැබේ</1>.",
+   "s": "මෙම සම්බන්ධතාවේ {{sectionName}} කොටසේ ඇති සියලුම ගොනු සහ ෆෝල්ඩර <1>දින 30කින් ස්ථිරවම මකා දමනු ලැබේ</1>."
+  },
+  {
+   "id": "ChangeUserTypeDialog:SuccessChangeUserType",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for user is misspelled and 'successfully' is lost.",
+   "was": "පරිශ්‍රීලකයාගේ වර්ගය වෙනස් වී ඇත",
+   "s": "පරිශීලකයාගේ වර්ගය සාර්ථකව වෙනස් කරන ලදී"
+  },
+  {
+   "id": "Common:AIApiKeysDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI model is translated with another word than the settled term.",
+   "was": "ඔබේම සපයන්නා API යතුර සම්බන්ධ කර එමගින් මාදිලියක් ධාවනය කරන්න. ඔබේ යතුරට ප්‍රමුඛතාවය ඇත: එම මාදිලියට යන ඉල්ලීම් OpenRouter හරහා නොව සෘජුවම සපයන්නා වෙත යයි. භාවිත කළ ටෝකන සඳහා සපයන්නා ඔබෙන් ගාස්තු අය කරන අතර, ඔබේ පසුම්බියෙන් අය කරනු ලබන්නේ එම මුදලින් {{percent}}% සේවා ගාස්තුව පමණි.",
+   "s": "ඔබේම සපයන්නා API යතුර සම්බන්ධ කර එමගින් ආකෘතියක් ධාවනය කරන්න. ඔබේ යතුරට ප්‍රමුඛතාවය ඇත: එම ආකෘතියට යන ඉල්ලීම් OpenRouter හරහා නොව සෘජුවම සපයන්නා වෙත යයි. භාවිත කළ ටෝකන සඳහා සපයන්නා ඔබෙන් ගාස්තු අය කරන අතර, ඔබේ පසුම්බියෙන් අය කරනු ලබන්නේ එම මුදලින් {{percent}}% සේවා ගාස්තුව පමණි."
+  },
+  {
+   "id": "Common:AIApiKeysDescriptionNoPercent",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI model is translated with another word than the settled term.",
+   "was": "ඔබේම සපයන්නා API යතුර සම්බන්ධ කර එමගින් මාදිලියක් ධාවනය කරන්න. ඔබේ යතුරට ප්‍රමුඛතාවය ඇත: එම මාදිලියට යන ඉල්ලීම් OpenRouter හරහා නොව සෘජුවම සපයන්නා වෙත යයි. භාවිත කළ ටෝකන සඳහා සපයන්නා ඔබෙන් ගාස්තු අය කරන අතර, ඔබේ පසුම්බියෙන් අය කරනු ලබන්නේ එම මුදල මත සේවා ගාස්තුවක් පමණි.",
+   "s": "ඔබේම සපයන්නා API යතුර සම්බන්ධ කර එමගින් ආකෘතියක් ධාවනය කරන්න. ඔබේ යතුරට ප්‍රමුඛතාවය ඇත: එම ආකෘතියට යන ඉල්ලීම් OpenRouter හරහා නොව සෘජුවම සපයන්නා වෙත යයි. භාවිත කළ ටෝකන සඳහා සපයන්නා ඔබෙන් ගාස්තු අය කරන අතර, ඔබේ පසුම්බියෙන් අය කරනු ලබන්නේ එම මුදල මත සේවා ගාස්තුවක් පමණි."
+  },
+  {
+   "id": "Common:AIChatBenefitKnowledgeBases",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The case ending is wrongly separated from the word for files.",
+   "was": "දැනුම් පදනම් සමඟ ඔබේම ගොනු වලින් පිළිතුරු ලබා ගන්න",
+   "s": "දැනුම් පදනම් සමඟ ඔබේම ගොනුවලින් පිළිතුරු ලබා ගන්න"
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The AI Chat feature is named with another word than the settled term for chat.",
+   "was": "AI කතාබස්",
+   "s": "AI කතාබහ"
+  },
+  {
+   "id": "Common:AIChatItemsLimitReached",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Limit reached' needs the dative; the plan also uses another word than the settled term.",
+   "was": "නියෝජිතයන්, කුසලතා කට්ටල සහ දැනුම් පදනම් සඳහා ඔබේ සැලැස්මේ සීමාව ළඟා වී ඇත.",
+   "s": "නියෝජිතයන්, කුසලතා කට්ටල සහ දැනුම් පදනම් සඳහා ඔබේ සැලසුමේ සීමාවට ළඟා වී ඇත."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Access their knowledge base' needs the dative case.",
+   "was": "ඔබේ නියෝජිතයන් සමඟ කතා කිරීමට, ඔවුන්ගේ දැනුම් පදනම ප්‍රවේශ වීමට සහ ඔබේ යෙදුම් හරහා කාර්යයන් ධාවනය කිරීමට AI සක්‍රිය කරන්න. AI භාවිතය ඔබේ පසුම්බි ශේෂයෙන් අය කෙරේ.",
+   "s": "ඔබේ නියෝජිතයන් සමඟ කතාබහ කිරීමට, ඔවුන්ගේ දැනුම් පදනමට ප්‍රවේශ වීමට සහ ඔබේ යෙදුම් හරහා ඔවුන්ට කාර්යයන් ධාවනය කිරීමට ඉඩ දීමට AI සක්‍රිය කරන්න. AI භාවිතය ඔබේ පසුම්බි ශේෂයෙන් අය කෙරේ."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Access their knowledge base' needs the dative case.",
+   "was": "ඔබේ නියෝජිතයන් සමඟ කතා කිරීමට, ඔවුන්ගේ දැනුම් පදනම ප්‍රවේශ වීමට සහ ඔබේ යෙදුම් හරහා කාර්යයන් ධාවනය කිරීමට AI සක්‍රිය කිරීමට සුපිරි පරිපාලක සම්බන්ධ කර ගන්න.",
+   "s": "AI සක්‍රිය කර ඔබේ නියෝජිතයන් සමඟ කතාබහ කිරීමට, ඔවුන්ගේ දැනුම් පදනමට ප්‍රවේශ වීමට සහ ඔබේ යෙදුම් හරහා ඔවුන්ට කාර්යයන් ධාවනය කිරීමට ඉඩ දීමට සුපිරි පරිපාලක සම්බන්ධ කර ගන්න."
+  },
+  {
+   "id": "Common:AIExaPricingNote",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pricing' is a calque meaning the act of setting prices; the interface says 'prices' elsewhere.",
+   "was": "<1>Exa මිල නියම කිරීම</1>, තවද {{percent}}% සේවා ගාස්තුවක්",
+   "s": "<1>Exa මිල ගණන්</1> සහ {{percent}}% සේවා ගාස්තුවක්"
+  },
+  {
+   "id": "Common:AIFeatureFormInsights",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'search for sharp intelligence of form data' instead of finding insights in it.",
+   "was": "පෝරම දත්තවල තීක්ෂ්ණ බුද්ධිය සොයන්න",
+   "s": "පෝරම දත්තවලින් වැදගත් නිගමන සොයාගන්න"
+  },
+  {
+   "id": "Common:AIFeatureWebSearch",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'search in the website' instead of searching the web.",
+   "was": "වෙබ් අඩවියේ සොයන්න",
+   "s": "වෙබයේ සොයන්න"
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The path names the Billing section with another word than its settled name.",
+   "was": "සවිස්තරාත්මක ගනුදෙනු ඉතිහාසය, භාවිත සංඛ්‍යාලේඛන සහ සේවා කළමනාකරණය බිල්පත් > ඇඩෝන > AI නියෝජිතයන් සහ මෙවලම් හි ලබා ගත හැකිය.",
+   "s": "සවිස්තරාත්මක ගනුදෙනු ඉතිහාසය, භාවිත සංඛ්‍යාලේඛන සහ සේවා කළමනාකරණය බිල්පත්කරණය > ඇඩෝන > AI නියෝජිතයන් සහ මෙවලම් තුළ ලබා ගත හැකිය."
+  },
+  {
+   "id": "Common:AIImageModels",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI models are translated with another word than the settled term.",
+   "was": "රූප මාදිලි",
+   "s": "රූප ආකෘති"
+  },
+  {
+   "id": "Common:AIInterruptedLimitReached",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Interrupted' needs the dative case of 'response'.",
+   "was": "ප්‍රතිචාරය බාධා විය: AI වියදම් සීමාවට ළඟා විය",
+   "s": "ප්‍රතිචාරයට බාධා විය: AI වියදම් සීමාවට ළඟා විය"
+  },
+  {
+   "id": "Common:AIInterruptedWalletEmpty",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Interrupted' needs the dative case of 'response'.",
+   "was": "ප්‍රතිචාරය බාධා විය: පසුම්බියේ මුදල් අවසන් විය",
+   "s": "ප්‍රතිචාරයට බාධා විය: පසුම්බියේ මුදල් අවසන් විය"
+  },
+  {
+   "id": "Common:AILimitReachedRaiseLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Settings are named with another word than the settled term.",
+   "was": "AI ඉල්ලීම් තාවකාලිකව නවතා ඇත. දැන් දිගටම කරගෙන යාමට AI සැකසීම් තුළ සීමාව වැඩි කරන්න.",
+   "s": "AI ඉල්ලීම් තාවකාලිකව නවතා ඇත. දැන් දිගටම කරගෙන යාමට AI සැකසුම් තුළ සීමාව වැඩි කරන්න."
+  },
+  {
+   "id": "Common:AILimitReachedResetsOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Settings are named with another word than the settled term.",
+   "was": "AI ඉල්ලීම් {{date}} දක්වා තාවකාලිකව නවතා ඇත. දැන් දිගටම කරගෙන යාමට AI සැකසීම් තුළ සීමාව වැඩි කරන්න.",
+   "s": "AI ඉල්ලීම් {{date}} දක්වා තාවකාලිකව නවතා ඇත. දැන් දිගටම කරගෙන යාමට AI සැකසුම් තුළ සීමාව වැඩි කරන්න."
+  },
+  {
+   "id": "Common:AIModels",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI models are translated with another word than the settled term.",
+   "was": "AI මාදිලි",
+   "s": "AI ආකෘති"
+  },
+  {
+   "id": "Common:AIModelsAndKnowledgeBase",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI models are translated with another word than the settled term.",
+   "was": "මාදිලි සහ දැනුම් පදනම",
+   "s": "ආකෘති සහ දැනුම් පදනම"
+  },
+  {
+   "id": "Common:AIModelsDescriptionNoByok",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI models are translated with another word than the settled term.",
+   "was": "OpenRouter හරහා පුළුල් පරාසයක AI මාදිලි වෙත ප්‍රවේශ වන්න. ඔබේම සපයන්නා යතුරින් මාදිලියක් ධාවනය කිරීමට, එය <1>BYOK</1> තුළ සම්බන්ධ කරන්න.",
+   "s": "OpenRouter හරහා පුළුල් පරාසයක AI ආකෘති වෙත ප්‍රවේශ වන්න. ඔබේම සපයන්නා යතුරින් ආකෘතියක් ධාවනය කිරීමට, එය <1>BYOK</1> තුළ සම්බන්ධ කරන්න."
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFee",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI models are translated with another word than the settled term.",
+   "was": "මාදිලි OpenRouter හරහා ක්‍රියා කරන අතර පෙන්වා ඇති මිල OpenRouter ගාස්තු වේ. BYOK ලෙස සලකුණු කළ මාදිලි ඒ වෙනුවට ඔබේම සපයන්නා යතුරින් ක්‍රියා කරයි: භාවිත කළ ටෝකන සඳහා සපයන්නා ඔබෙන් ගාස්තු අය කරන අතර, ඔබේ පසුම්බියෙන් අය කරනු ලබන්නේ එම මුදලින් {{percent}}% සේවා ගාස්තුව පමණි.",
+   "s": "ආකෘති OpenRouter හරහා ක්‍රියා කරන අතර පෙන්වා ඇති මිල OpenRouter ගාස්තු වේ. BYOK ලෙස සලකුණු කළ ආකෘති ඒ වෙනුවට ඔබේම සපයන්නා යතුරින් ක්‍රියා කරයි: භාවිත කළ ටෝකන සඳහා සපයන්නා ඔබෙන් ගාස්තු අය කරන අතර, ඔබේ පසුම්බියෙන් අය කරනු ලබන්නේ එම මුදලින් {{percent}}% සේවා ගාස්තුව පමණි."
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFeeNoPercent",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI models are translated with another word than the settled term.",
+   "was": "මාදිලි OpenRouter හරහා ක්‍රියා කරන අතර පෙන්වා ඇති මිල OpenRouter ගාස්තු වේ. BYOK ලෙස සලකුණු කළ මාදිලි ඒ වෙනුවට ඔබේම සපයන්නා යතුරින් ක්‍රියා කරයි: භාවිත කළ ටෝකන සඳහා සපයන්නා ඔබෙන් ගාස්තු අය කරන අතර, ඔබේ පසුම්බියෙන් අය කරනු ලබන්නේ එම මුදල මත සේවා ගාස්තුවක් පමණි.",
+   "s": "ආකෘති OpenRouter හරහා ක්‍රියා කරන අතර පෙන්වා ඇති මිල OpenRouter ගාස්තු වේ. BYOK ලෙස සලකුණු කළ ආකෘති ඒ වෙනුවට ඔබේම සපයන්නා යතුරින් ක්‍රියා කරයි: භාවිත කළ ටෝකන සඳහා සපයන්නා ඔබෙන් ගාස්තු අය කරන අතර, ඔබේ පසුම්බියෙන් අය කරනු ලබන්නේ එම මුදල මත සේවා ගාස්තුවක් පමණි."
+  },
+  {
+   "id": "Common:AIOpenRouterPricingNote",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pricing' is a calque meaning the act of setting prices; the interface says 'prices' elsewhere.",
+   "was": "<1>OpenRouter මිල නියම කිරීම</1>, තවද {{percent}}% සේවා ගාස්තුවක්",
+   "s": "<1>OpenRouter මිල ගණන්</1> සහ {{percent}}% සේවා ගාස්තුවක්"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The button says 'project', a name the interface no longer uses: the entity is an agent.",
+   "was": "ව්‍යාපෘතිය සංස්කරණය කරන්න",
+   "s": "නියෝජිතයා සංස්කරණය කරන්න"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Says 'project' and 'project settings', which the user cannot find: the interface calls it an agent.",
+   "was": "මෙම ව්‍යාපෘතියේ ආකෘතිය තවදුරටත් ලබා ගත නොහැක. කතාබහ දිගටම කරගෙන යාමට ව්‍යාපෘති සැකසුම්වල වෙනත් ආකෘතියක් තෝරන්න.",
+   "s": "මෙම නියෝජිතයාගේ ආකෘතිය තවදුරටත් ලබා ගත නොහැක. කතාබහ දිගටම කරගෙන යාමට නියෝජිතයාගේ සැකසුම්වල වෙනත් ආකෘතියක් තෝරන්න."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Says 'project' and 'project manager', while the interface has agents and the Agent manager role.",
+   "was": "මෙම ව්‍යාපෘතියේ ආකෘතිය තවදුරටත් ලබා ගත නොහැක. වෙනත් ආකෘතියක් තෝරන ලෙස ව්‍යාපෘති කළමනාකරුගෙන් ඉල්ලන්න.",
+   "s": "මෙම නියෝජිතයාගේ ආකෘතිය තවදුරටත් ලබා ගත නොහැක. වෙනත් ආකෘතියක් තෝරන ලෙස නියෝජිත කළමනාකරුගෙන් ඉල්ලන්න."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Says 'AI project', a name the interface no longer uses: the entity is an agent.",
+   "was": "මෙම AI ව්‍යාපෘතිය තවදුරටත් ලබා ගත නොහැක",
+   "s": "මෙම නියෝජිතයා තවදුරටත් ලබා ගත නොහැක"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Uses an intransitive verb ('gets tied') with objects, and the outdated names 'project', 'Instructions rooms' and 'Knowledge rooms'.",
+   "was": "එහි සාමාජිකයින්ගේ කතාබහ සඳහා ආකෘතියක්, උපදෙස් කාමර සහ දැනුම් කාමර එකට බැඳෙන ව්‍යාපෘතියක්.",
+   "s": "එහි සාමාජිකයින්ගේ කතාබහ සඳහා ආකෘතියක්, කුසලතා කට්ටල සහ දැනුම් පදනම් එකට ගෙන එන නියෝජිතයෙකි."
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'During your conversations' lacks the possessive, and presentations are called 'submissions', unlike the Presentation file type.",
+   "was": "ඔබ තෝරාගත් පෙළ ආකෘතියෙන් බල ගැන්වෙන බහුකාර්ය කතාබහක්. එදිනෙදා කාර්යයන් විසඳීමට සහ පෙළ ලේඛන, පැතුරුම්පත් සහ ඉදිරිපත් කිරීම් සමඟ සහයෝගයෙන් කටයුතු කිරීමට එය භාවිතා කරන්න. කාමරයට එකතු කරන ලද සියලුම ගොනු ඔබ කතාබස් සමඟ සංවාද අතරතුර සන්දර්භය ලෙස ස්වයංක්‍රීයව භාවිතා වේ.",
+   "s": "ඔබ තෝරාගත් පෙළ ආකෘතියෙන් බල ගැන්වෙන බහුකාර්ය කතාබහක්. එදිනෙදා කාර්යයන් විසඳීමට සහ පෙළ ලේඛන, පැතුරුම්පත් සහ ප්‍රසන්ටේෂන් සම්බන්ධයෙන් සහයෝගයෙන් කටයුතු කිරීමට එය භාවිත කරන්න. කාමරයට එකතු කරන ලද සියලුම ගොනු ඔබේ සංවාද අතරතුර සන්දර්භය ලෙස ස්වයංක්‍රීයව භාවිත වේ."
+  },
+  {
+   "id": "Common:AISearchEnabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uses another word for 'enabled' than the settled term.",
+   "was": "AI සෙවුම් සේවාව සාර්ථකව සබල කරන ලදී.",
+   "s": "AI සෙවුම් සේවාව සාර්ථකව සක්‍රිය කරන ලදී."
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The path names the Billing section with another word than its settled name.",
+   "was": "සවිස්තරාත්මක ගනුදෙනු ඉතිහාසය, භාවිත සංඛ්‍යාලේඛන සහ සේවා කළමනාකරණය බිල්පත් කිරීම > ඇඩෝන > AI සෙවීම තුළ ලබා ගත හැකිය.",
+   "s": "සවිස්තරාත්මක ගනුදෙනු ඉතිහාසය, භාවිත සංඛ්‍යාලේඛන සහ සේවා කළමනාකරණය බිල්පත්කරණය > ඇඩෝන > AI සෙවීම තුළ ලබා ගත හැකිය."
+  },
+  {
+   "id": "Common:AISearchEnabledTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'enabled' is spelled differently from the settled form.",
+   "was": "AI සෙවීම සක්‍රීයයි",
+   "s": "AI සෙවීම සක්‍රියයි"
+  },
+  {
+   "id": "Common:AITextModels",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI models are translated with another word than the settled term.",
+   "was": "පෙළ මාදිලි",
+   "s": "පෙළ ආකෘති"
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'enabled' is spelled differently from the settled form.",
+   "was": "AI මෙවලම් සේවාව සාර්ථකව සක්‍රීය කරන ලදී.",
+   "s": "AI මෙවලම් සේවාව සාර්ථකව සක්‍රිය කරන ලදී."
+  },
+  {
+   "id": "Common:ActivateAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word for 'enable' is misspelled and chats use another word than the settled term.",
+   "was": "අන්තර්ජාලයෙන් තත්කාලීන තොරතුරු AI කතාබස් වෙත ගෙන ඒම සඳහා වෙබ් සෙවුම සක්‍රීය කරන්න.",
+   "s": "අන්තර්ජාලයෙන් තත්කාලීන තොරතුරු AI කතාබහ වෙත ගෙන ඒම සඳහා වෙබ් සෙවුම සක්‍රිය කරන්න."
+  },
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'activate' is spelled differently from the settled form.",
+   "was": "ආරම්භ කිරීමට AI සෙවීම සක්‍රීය කරන්න",
+   "s": "ආරම්භ කිරීමට AI සෙවීම සක්‍රිය කරන්න"
+  },
+  {
+   "id": "Common:ActivatePurchaseBuyLicense",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The sentence has no final period, unlike the English and the neighbouring texts.",
+   "was": "බලපත්‍රයක් මිලදී ගැනීමට, පහත බොත්තම ඔබන්න",
+   "s": "බලපත්‍රයක් මිලදී ගැනීමට, පහත බොත්තම ඔබන්න."
+  },
+  {
+   "id": "Common:ActivateRenewalDescr",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The button name is left in English although the button itself is translated.",
+   "was": "ඔබ මිලදීගත් අලුත් කිරීම සක්‍රිය කිරීමට, එය පහතින් උඩුගත කර 'Activate' බොත්තම මත ක්ලික් කරන්න.",
+   "s": "ඔබ මිලදීගත් අලුත් කිරීම සක්‍රිය කිරීමට, එය පහතින් උඩුගත කර 'සක්‍රිය කරන්න' බොත්තම ක්ලික් කරන්න."
+  },
+  {
+   "id": "Common:ActivateTariffLicenseTrialExpiration",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The words after the date are run together.",
+   "was": "ඔබගේ අත්හදා බැලීමේ කාලසීමාව {{date}} දිනදී කල් ඉකුත් වේ.",
+   "s": "ඔබගේ අත්හදා බැලීමේ කාලසීමාව {{date}} දින කල් ඉකුත් වේ."
+  },
+  {
+   "id": "Common:ActivationRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Activation is named with another word than the Activate buttons use.",
+   "was": "ක්‍රියාකාරී කිරීම අවශ්‍යයි",
+   "s": "සක්‍රිය කිරීම අවශ්‍යයි"
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The question 'Continue?' is an unreadable non-word, the sentence is ungrammatical, and models use another word than the settled term.",
+   "was": "ක්‍රෙඩිට් එකතු කිරීම {{organizationName}} AI ස්වයංක්‍රීයව සක්‍රීය කරනු ඇති අතර මාදිලි සියලුම පරිශීලකයින්ට ලබා ගත හැකිය. ඉදචනය කිරීමටද?",
+   "s": "ක්‍රෙඩිට් එකතු කිරීමෙන් {{organizationName}} AI ස්වයංක්‍රීයව සක්‍රිය වන අතර ආකෘති සියලුම පරිශීලකයින්ට ලබා ගත හැකි වේ. ඉදිරියට යන්නද?"
+  },
+  {
+   "id": "Common:AddModel",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI model is translated with another word than the settled term.",
+   "was": "මාදිලිය එක් කරන්න",
+   "s": "ආකෘතිය එක් කරන්න"
+  },
+  {
+   "id": "Common:AdditionalStorage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'intermediate' instead of 'additional'.",
+   "was": "අතරමැදි {{amount}}",
+   "s": "අමතර {{amount}}"
+  },
+  {
+   "id": "Common:AdditionalStorageInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Names the action of storing instead of the storage space that is billed.",
+   "was": "අමතර ගබඩා කිරීම",
+   "s": "අමතර ගබඩාව"
+  },
+  {
+   "id": "Common:AddonActivationFailed",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'activation' is spelled differently from the settled form, and add-on is in the plural.",
+   "was": "ඇඩෝන සක්‍රීය කිරීම අසාර්ථක විය",
+   "s": "ඇඩෝනය සක්‍රිය කිරීම අසාර්ථක විය"
+  },
+  {
+   "id": "Common:AddonActivationFailedHint",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'activating' is spelled differently from the settled form.",
+   "was": "ඔබේ කාඩ්පත සුරකින ලද අතර ඔබේ පසුම්බියට මුදල් සාර්ථකව එක් කරන ලදී. කරුණාකර තෝරාගත් ඇඩෝනය නැවත සක්‍රීය කිරීමට උත්සාහ කරන්න.",
+   "s": "ඔබේ කාඩ්පත සුරකින ලද අතර ඔබේ පසුම්බියට මුදල් සාර්ථකව එක් කරන ලදී. කරුණාකර තෝරාගත් ඇඩෝනය නැවත සක්‍රිය කිරීමට උත්සාහ කරන්න."
+  },
+  {
+   "id": "Common:AdjustStorageToExactAmount",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Says to adjust the act of storing instead of the storage space.",
+   "was": "ඔබට අවශ්‍ය නිශ්චිත ප්‍රමාණයට ගබඩා කිරීම සකසන්න",
+   "s": "ගබඩාව ඔබට අවශ්‍ය නිශ්චිත ප්‍රමාණයට සකසන්න"
+  },
+  {
+   "id": "Common:AgentCover",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word means 'covering, coverage'; the cover image is named differently in 'Customize cover'.",
+   "was": "නියෝජිත ආවරණය",
+   "s": "නියෝජිතයාගේ කවරය"
+  },
+  {
+   "id": "Common:AgentRenamed",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is no space between the old and the new name, so they run together.",
+   "was": "නියෝජිතයා <1>«{{oldRoomTitle}}»</1><2>«{{roomTitle}}»</2> ලෙස නැවත නම් කරන ලදී",
+   "s": "නියෝජිතයා <1>«{{oldRoomTitle}}»</1> <2>«{{roomTitle}}»</2> ලෙස නැවත නම් කරන ලදී"
+  },
+  {
+   "id": "Common:AgentsPinLimitMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Transliterates 'pin', while the Pin action and its messages use a Sinhala verb.",
+   "was": "ඔබට ඉහළට නියෝජිතයන් 10කට වඩා පින් කළ නොහැක. දැනට පින් කර ඇති ඒවායින් කිහිපයක් ඉවත් කරන්න.",
+   "s": "ඔබට නියෝජිතයන් 10කට වඩා මුදුනට ඇමිණිය නොහැක. දැනට අමුණා ඇති කිහිපයක් ගළවන්න."
+  },
+  {
+   "id": "Common:AiContentEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat uses another word than the settled term.",
+   "was": "නියෝජිතයා සාදන ගොනු සහ මෙම කතාබසට ඔබ අමුණන ගොනු මෙහි දිස් වනු ඇත.",
+   "s": "නියෝජිතයා සාදන ගොනු සහ මෙම කතාබහට ඔබ අමුණන ගොනු මෙහි දිස් වනු ඇත."
+  },
+  {
+   "id": "Common:AmazonHTTPTip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the server instead of the client, and protocol is translated as 'draft'.",
+   "was": "මෙය සත්‍ය ලෙස සකසා ඇත්නම්, ඉලක්කගත අන්තය සහාය දක්වන්නේ නම්, සේවාදායකයා HTTP කෙටුම්පත භාවිතා කිරීමට තැත් කරයි. පෙරනිමි ලෙස, මෙය අසත්‍ය ලෙස සකසා ඇත.",
+   "s": "මෙම ගුණාංගය සත්‍ය ලෙස සකසා ඇත්නම්, ඉලක්කගත අන්තය සහාය දක්වන්නේ නම්, සේවාලාභියා HTTP ප්‍රොටෝකෝලය භාවිත කිරීමට උත්සාහ කරයි. පෙරනිමි ලෙස, මෙම ගුණාංගය අසත්‍ය ලෙස සකසා ඇත."
+  },
+  {
+   "id": "Common:AmazonSSETip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Server-side encryption is named differently from the option it explains.",
+   "was": "මෙම වස්තුව S3 තුළ ගබඩා කිරීමේදී භාවිතා කරන සේවාදායකයේ පස සංකේතන ඇල්ගොරිතමයයි.",
+   "s": "මෙම වස්තුව S3 තුළ ගබඩා කිරීමේදී භාවිත කරන සේවාදායක පාර්ශවීය සංකේතාංකන ඇල්ගොරිතමයයි."
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'money' where a quantity of storage is entered.",
+   "was": "මුදල ({{storageUnit}})",
+   "s": "ප්‍රමාණය ({{storageUnit}})"
+  },
+  {
+   "id": "Common:AnalyzeModeSuggestionsHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat uses another word than the settled term, and the text states that no files are attached instead of that they cannot be.",
+   "was": "{{fileName}} හි ඇති ප්‍රතිචාර ගැන විමසන්න. මෙම කතාබසට වෙනත් ගොනු අමුණා නැත.",
+   "s": "{{fileName}} හි ඇති ප්‍රතිචාර ගැන විමසන්න. මෙම කතාබහට වෙනත් ගොනු ඇමිණිය නොහැක."
+  },
+  {
+   "id": "Common:AnyoneWithLink",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The dative of 'anyone' is misspelled; the other strings have the correct form.",
+   "was": "සබැඳිය සතු ඕනෑම අයෙක්ට",
+   "s": "සබැඳිය සතු ඕනෑම අයෙකුට"
+  },
+  {
+   "id": "Common:ArchiveEmptyScreen",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Restore uses another word than the settled term, and the verb construction is broken.",
+   "was": "ඔබ භාවිත නොකරන කාමර සංරක්‍ෂණය කර ඕනෑම මොහොතක වැඩ අවකාශයේ ඒවා ප්‍රත්‍යර්පණයට හෝ සදහටම මැකීමට හැකිය. එවැනි කාමර මෙහි දිස් වනු ඇත.",
+   "s": "ඔබට භාවිත නොකරන කාමර සංරක්ෂණය කර, ඕනෑම මොහොතක වැඩ අවකාශයේ ඒවා පුනර්ස්ථාපනය කිරීමට හෝ ස්ථිරවම මැකීමට හැකිය. එවැනි කාමර මෙහි දිස් වනු ඇත."
+  },
+  {
+   "id": "Common:AreYouSureWantLeaveRoom",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Asks 'do you expect to leave' instead of 'are you sure you want to leave'.",
+   "was": "ඔබ මෙම කාමරයෙන් පිටවීමට බලාපොරොත්තු වන්නේද?",
+   "s": "ඔබට ඇත්තටම මෙම කාමරයෙන් පිටවීමට අවශ්‍යද?"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Or' is lost, so two alternatives read as two orders, and a period is added.",
+   "was": "ඕනෑම ප්‍රශ්නයක් අහන්න, ඔබට අවශ්‍ය දේ විස්තර කරන්න.",
+   "s": "ඕනෑම ප්‍රශ්නයක් අසන්න හෝ ඔබට අවශ්‍ය දේ විස්තර කරන්න"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'enable' is spelled differently from the settled form.",
+   "was": "පෝරමය {{roomName}} වෙත සාර්ථකව ඉදිරිපත් කරන ලදී. පෝරමය පිරවීම සක්‍රීය කිරීම සඳහා තෝරාගත් පරිශීලකයින්ට ලබන්නාගේ භූමිකාවන් පවරන්න. ඔබට දැන් ඉදිරියට යාමට අවශ්‍යද නැතහොත් පසුව එයට ආපසු යාමට අවශ්‍යද?",
+   "s": "පෝරමය {{roomName}} වෙත සාර්ථකව ඉදිරිපත් කරන ලදී. පෝරමය පිරවීම සක්‍රිය කිරීම සඳහා තෝරාගත් පරිශීලකයින්ට ලබන්නාගේ භූමිකාවන් පවරන්න. ඔබට දැන් ඉදිරියට යාමට අවශ්‍යද නැතහොත් පසුව එයට ආපසු යාමට අවශ්‍යද?"
+  },
+  {
+   "id": "Common:AttachFilesAnalyzingForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat uses another word than the 'New chat' button and the settled term.",
+   "was": "ප්‍රතිචාර විශ්ලේෂණය සක්‍රියයි: මෙම කතාබස ක්‍රියා කරන්නේ {{fileName}} සමඟ පමණි. වෙනත් ගොනු අමුණන්නට නම් නව කතාබසක් අරඹන්න.",
+   "s": "ප්‍රතිචාර විශ්ලේෂණය සක්‍රියයි: මෙම කතාබහ ක්‍රියා කරන්නේ {{fileName}} සමඟ පමණි. වෙනත් ගොනු ඇමිණීමට නව කතාබහක් අරඹන්න."
+  },
+  {
+   "id": "Common:AttachFilesAnalyzingFormUnnamed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat uses another word than the 'New chat' button and the settled term.",
+   "was": "ප්‍රතිචාර විශ්ලේෂණය සක්‍රියයි: මෙම කතාබස ක්‍රියා කරන්නේ එක් පෝරමයක් සමඟ පමණි. වෙනත් ගොනු අමුණන්නට නම් නව කතාබසක් අරඹන්න.",
+   "s": "ප්‍රතිචාර විශ්ලේෂණය සක්‍රියයි: මෙම කතාබහ ක්‍රියා කරන්නේ එක් පෝරමයක් සමඟ පමණි. වෙනත් ගොනු ඇමිණීමට නව කතාබහක් අරඹන්න."
+  },
+  {
+   "id": "Common:AttachFilesLimitOne",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Chat uses another word than the settled term.",
+   "was": "මෙම කතාබස වරකට එක් ගොනුවක් සමඟ පමණක් ක්‍රියා කරයි. තවත් එකක් එක් කිරීමට අමුණා ඇති ගොනුව ඉවත් කරන්න.",
+   "s": "මෙම කතාබහ වරකට එක් ගොනුවක් සමඟ පමණක් ක්‍රියා කරයි. තවත් එකක් එක් කිරීමට අමුණා ඇති ගොනුව ඉවත් කරන්න."
+  },
+  {
+   "id": "Common:AutoBackupDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Restore uses another word than the settled term.",
+   "was": "ඔබට අවශ්‍ය විටෙක නැවත ප්‍රත්‍යර්පණය කළ හැකි වන පරිදි, කාලසටහනකට අනුව ඔබේ දත්ත ස්වයංක්‍රීයව උපස්ථ කරන්න.",
+   "s": "අවශ්‍ය නම් පසුව පුනර්ස්ථාපනය කළ හැකි වන පරිදි, කාලසටහනකට අනුව ඔබේ දත්ත ස්වයංක්‍රීයව උපස්ථ කරන්න."
+  },
+  {
+   "id": "Common:AutoSavePeriodHelp",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The locative is doubled after 'workspace'.",
+   "was": "පහත දැක්වෙන වේලාව වැඩ අවකාශයේ හි සකසා තිබෙන කාල කලාපයට අනුරූප වේ.",
+   "s": "පහත දැක්වෙන වේලාව වැඩ අවකාශයේ සකසා තිබෙන කාල කලාපයට අනුරූප වේ."
+  },
+  {
+   "id": "Common:AvailableBackups",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'Backups' is left in parentheses.",
+   "was": "ලබාගත හැකි උපස්ථ (Backups)",
+   "s": "ලබා ගත හැකි උපස්ථ"
+  },
+  {
+   "id": "Common:AvailableLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The plan uses another word than the settled term.",
+   "was": "<1>වත්මන් සැලැස්ම යටතේ ලබා ගත හැකි සීමාව:</1> {{amount}}",
+   "s": "<1>වත්මන් සැලසුම යටතේ ලබා ගත හැකි සීමාව:</1> {{amount}}"
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word for 'all' is misspelled and 'corresponding' has a wrong case form.",
+   "was": "ඔබ ලැයිස්තුවෙන් කිසියම් අයිතමයක් මකා දැමුවහොත්, ඒවාට අදාළ වන ගොනු ද මකා දැමෙනු ඇත. මෙම ක්‍රියාමාර්ගය අප්‍රතිවර්ත්‍යයි. සියළුම ගොනු මැකීමට සබැඳිය යොදා ගන්න:",
+   "s": "ඔබ ලැයිස්තුවෙන් කිසියම් අයිතමයක් මකා දැමුවහොත්, ඊට අදාළ ගොනු ද මකා දැමෙනු ඇත. මෙම ක්‍රියාව අහෝසි කළ නොහැක. සියලුම ගොනු මැකීමට සබැඳිය යොදා ගන්න:"
+  }
+ ]
+}

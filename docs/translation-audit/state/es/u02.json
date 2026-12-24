@@ -1,0 +1,392 @@
+{
+ "lang": "es",
+ "unit": "u02",
+ "at": "2026-12-24T13:29:18.562Z",
+ "hashes": "9ced06dcb4a1120efb9f46be5972a58e15e859b242ed4c73cfad57d0736070f4fec3646ecd30fcedea6a3627b38473d345b3750e82adcea7ca847da1f1a3f4951a8c74fc983033a727b8cf73162cca5f5c232af73813efebbb452939378041b00e7d28038a081ea2c4d83cb0622439d9a9d716fcf9bcd3497159e739aa339d1a74269a7c5c610b691b83f397a1681ed55318a25defee1b51870cae19876782a616cea3ed59a31ee5243d3b8f79d0941e73105901fc3f1ac32a946cbcc28d8fd30863f77f6cead447de503406d9b5564e52d8c6fb0d848e2d190faa6a2a67340f77cbc52cb9d7783773bd688130f9cb6f2ba26597a742e17d6b694470dd141e6b034d55dd188cde06642addba5ce9e3ebb651281e281e64af9d917a7fd2713e510d1cf5348b85fbfb9357c827b34a3a1e1a9a805f86cb950ea73d6a246946db98bfbdb0bba3cdce810989d047e17f0c29ceabfae4558f1b4d0a1e2d3e22a479574ec0e208438e8a08bc1fc26eeef04b2ea8a7ec95dfa04e795d5f1457a673b0548b81077c360e250b5723317c2a444ac9a38659e43cd92162f140aecc0bfc36a829b84b692998162fca7efc294eb071b1e18a829878d8e16cf8053cdd24d4f4852ab622a0e5e8784cec3667cb92a4943af16e2d3bb1d9b00032f032f0d3c1608006965c85454a6d599f0bf24b5022a7f9cb9d98a05dd510a310aa67fc1c134c47b9a368bc4412859801c564727d3af05d49c8c6b0c2abec902ac2699706b271795eef9109ff5f7316f9f9437ac624c6b4156b3dcfd940e1253567d2c3827fc1209d74163eee849732d6b04817e125c7689dffdfc5012f15c4f2c6fd1f64ca685daae86f5f9553149be81eba45f907af7d4905ae5ea1eec07b415751972d0740fbe20a1f1e1eddd913ce1b224a70e4123956888219653d1e687a4a2eab4f97f3a9803d5fe021d04201f3b5b7cb738b75612e04dcc481c979945df6a15f75fecf6cedc837fa0d025c8f2ea853210af86512563f966597b223db798aa243020d770a36cad4e096fe4287408b66a01a7d6353294541239f590aa4a413f6b41323e2495a017dcb023aac7a24b2c24986f23c44e8d185a93f5ea8d29d890ee1256b0ca6712abcb3eb5f1fc4ed89b555f376e6859e0f2c38996aa6ea1d0c82ef65b6bf7a685b5db62252ec75a0ce38cff159c83d98914edc27dde7e1bfb0e2d689fc3130ef178de98f2284dc61650f123d44881cc089b448d2afafd614eb7a075fcd28a1b1a831e3e10961de0bd2c6acd84e8940550dbf3dbd5bf81f0ad96cfad4c3515a164cfaa0b8597ef6b8571aabe7e813f8e08a508380f985195f03de265682e336eef4c272dac3eebe655c63b539da8844aed60e73c988349815b183ce8ef7e7a3e33c279e81485c3ebb9b6382ecb11a6fd835d78f5fdf8ddbd00ce02456ec536fdcee15aa8f8061b1148f1b7b1727340a9898c77e3b8b97b04af029f112a4bf2c16072801caf2e9d88dc1e7529741a10652ad7ffd75395b3087957324d8fd132d1f41b1fb4ddaf6f0c402500596da628b985e62e71ee3b01691668ae67a58f21c066036ab6722f0ccce1d0af3b0763ce2504f3ac649de12689ba33c2c0beaa44993daf9a5a7a1c009cf4aa991f8ee2c97619bdbb2de29ad93937c12d9d2f93363954a99b1817d9e6b6ff0b5d04efcfc9f9c427169bae60ae514dd054b45fd3a6935fa8fd9f429fbac88677252bc2f588f4e8bcb7945d5f1f0dcab26532ab23b144a60da78377a0bfa0519af813d0e108bdfeae50ab1535516767904a0ed190bbf932c8d52bdfdba69141cb667557fcbff23f02795409cd984b0fa5922979fe5eb2662c940b8f1c6201168eba7a8f38bf6d237b7b7a348aefd34f592a4e9452b6c56db4aeea80572466bbaf2824877226fba9480bb8f93cf1dc15eaebc00e601cc039a6910d1a188a5b3fcc83fc5db3c1af2f2d8961305b2e708c0373788cf631448cf49cccdf8a7741821f8afc6c7435d8a2a67a2a9446d48666ad1fa3a1bda1b422b65c11fdbb0544c27ff0234c4b79bf338e764c9d031fb2c593cd01cbbf7070cca1dcfb2e281490d38091d4408dc04b6350913194970a4a34ab9da8cb8e28985cef78f253524e9f3f8a85576757b7dce6be1f20f6a14e1a8b5db8833dc149fb1ffaba2eae7c9722be91537ad75c088718556884adf41ac405991cc231bfd55e5a70366f3f0d80c0838b39a9b5d8a4e2ab99999493b6083ccc609a730c3914244264a3616afa0ae050b2f80c8964f46b7a99ed1d48da07efa69830fe8023e49584d8d1f1220365a7aed42baaee3104f9c2bdb801aa5b08844c2364eb0d3364ea0ad364e6ead41e508373a293b0c3f44001c1d0c5cd330dc570cad38d54775eb120ad0a2430dd40c967e02ed3a9d4cdc0558dc645748eb3225431a7d0590448df71391ec3514b214fe49e55fb09d054c480e130f6f58c27df7d365e8b4a7e43f655a97d5449820a817f694829b127014b41f48b173a6641f9e8ab29646c9374f59aac1d5d221460bc7f9a1e61a81b22b4cc414c67007da34f7cc8617ce29fd0332e8a0fce586cea2dfddecbaa563ca5694c6e2de5633ee84d2981cf9b92487018292e800e2d6f061c419cebc2a1bcd8f76368573d778833f821a0d6e7ac183255754b00df53c7285586a814607fe05a1635f98c7d2fb8e20a68d19608366593b06e42c9c4a61d2aba94bd6a6ea6497aca6174535ea6e7432d84cfbb55ae3ab4b8160154e1b104a4ccbb56ad8d98a6f5bf9963b041e096b851b51de0280df",
+ "findings": [
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Su finalización ha sido registrada' is a calque of broken English that no Spanish speaker would write, and it joins two sentences with a comma.",
+   "was": "Su finalización ha sido registrada, realice el seguimiento del formulario.",
+   "s": "Su parte se ha registrado. Realice el seguimiento del formulario."
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ojo:' is too colloquial for a formal interface, and 'interfaz de espacio de trabajo' lacks the article.",
+   "was": "Ojo: puede activar los idiomas RTL para la interfaz de espacio de trabajo en el modo beta. El soporte RTL para los editores estará disponible en breve.",
+   "s": "Tenga en cuenta: puede activar los idiomas RTL para la interfaz del espacio de trabajo en el modo beta. El soporte RTL para los editores estará disponible en breve."
+  },
+  {
+   "id": "Common:BrandNameSubtitleMobile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ingrese' is a Latin American form, while nearly all other strings use 'Introduzca'.",
+   "was": "Ingrese el nombre de su empresa o marca que se mostrará en notificaciones, hojas de cálculo exportadas y otros recursos.",
+   "s": "Introduzca el nombre de su empresa o marca que se mostrará en notificaciones, hojas de cálculo exportadas y otros recursos."
+  },
+  {
+   "id": "Common:BrandingSectionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing in 'la interfaz de espacio de trabajo'.",
+   "was": "Especifique la información de su empresa, añada enlaces a recursos externos y direcciones de correo electrónico que aparecen en la interfaz de espacio de trabajo.",
+   "s": "Especifique la información de su empresa, añada enlaces a recursos externos y direcciones de correo electrónico que aparecen en la interfaz del espacio de trabajo."
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'Recover the credit' and drops 'up to', so the label no longer says that the field holds the target balance.",
+   "was": "Recuperar el crédito",
+   "s": "Recargar el crédito hasta"
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown when the service is disabled, but says it is already enabled on the Services page.",
+   "was": "Servicio de IA integrado, habilitado en la página <1>Servicios</1>",
+   "s": "Servicio de IA integrado (se puede activar en la página <1>Servicios</1>)"
+  },
+  {
+   "id": "Common:BusinessRenewalPricingInfo",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'month' is left in the price.",
+   "was": "La suscripción se renovará automáticamente el {{finalDate}} con precios y especificaciones actualizados — <1>{{price}}/month (Administradores: {{adminsCount}} | {{perAdminPrice}} por administrador)</1>",
+   "s": "La suscripción se renovará automáticamente el {{finalDate}} con precios y especificaciones actualizados — <1>{{price}}/mes (Administradores: {{adminsCount}} | {{perAdminPrice}} por administrador)</1>"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for a pricing plan is 'plan tarifario', not 'plan de precios'.",
+   "was": "Los planes de precios con más de {{peopleNumber}} administradores solo están disponibles bajo solicitud.",
+   "s": "Los planes tarifarios con más de {{peopleNumber}} administradores solo están disponibles bajo solicitud."
+  },
+  {
+   "id": "Common:ChooseYourCountry",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the informal 'tú' form while the interface addresses the user formally.",
+   "was": "Elige tu país",
+   "s": "Elija su país"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to select a language ('idioma') instead of a country.",
+   "was": "Seleccione un idioma para ver las plantillas de formulario disponibles.",
+   "s": "Seleccione un país para ver las plantillas de formulario disponibles"
+  },
+  {
+   "id": "Common:CreateChatDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the informal 'tú' form while the interface addresses the user formally.",
+   "was": "Dirígete a la pestaña {{aiChat}} para empezar.",
+   "s": "Vaya a la pestaña {{aiChat}} para empezar."
+  },
+  {
+   "id": "Common:CustomFilterEnableDiscription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The file is a spreadsheet, not a table, and 'han abierto' limits the rule to users who opened it in the past.",
+   "was": "El Filtro personalizado está habilitado para esta tabla. Los usuarios que han abierto el archivo podrán personalizar la visualización de los datos en la tabla.",
+   "s": "El Filtro personalizado está activado para esta hoja de cálculo. Los usuarios que abran el archivo podrán personalizar la visualización de los datos en la hoja de cálculo."
+  },
+  {
+   "id": "Common:DashboardAIArbiterDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses informal imperatives while the neighboring descriptions address the user formally.",
+   "was": "Revisa versiones de documentos, detecta conflictos y deja que la IA sugiera la resolución ganadora, todo en un solo lugar.",
+   "s": "Revise versiones de documentos, detecte conflictos y deje que la IA sugiera la resolución ganadora, todo en un solo lugar."
+  },
+  {
+   "id": "Common:DashboardInstallBulletCreateRoomDescription",
+   "type": "style",
+   "sev": "major",
+   "d": "'Llega a una descripción general única — sin más búsqueda de' is a word-for-word calque; 'descripción general' does not mean an overview screen here.",
+   "was": "Cada formulario enviado llega a una descripción general única — sin más búsqueda de archivos adjuntos de correo electrónico.",
+   "s": "Todos los formularios enviados aparecen en una única vista general: ya no tendrá que buscar archivos adjuntos en el correo electrónico."
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Invite your team', while the feature title now says it is ready for the whole team and no invites are needed.",
+   "was": "Invitar a su equipo",
+   "s": "Listo para todo el equipo"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says only 'Keep this window open' and loses the warning that canceling means starting over.",
+   "was": "Mantener esta ventana abierta",
+   "s": "No cierre esta ventana hasta que finalice la configuración: si la cancela, tendrá que empezar de nuevo."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Create a blank form' instead of the progress label 'Adding your first form'.",
+   "was": "Crear un formulario en blanco",
+   "s": "Añadiendo su primer formulario"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says 'Create a room' instead of the progress label 'Setting things up'.",
+   "was": "Crear una sala",
+   "s": "Preparándolo todo"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Still says 'Invite everyone' as a command instead of the progress label 'Inviting your team'.",
+   "was": "Invitar a todos",
+   "s": "Invitando a su equipo"
+  },
+  {
+   "id": "Common:DeleteFormSpaceWarning",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A checkbox label should not end with a period; English and the parallel agent string have none.",
+   "was": "Entiendo las consecuencias y deseo eliminar el espacio.",
+   "s": "Entiendo las consecuencias y deseo eliminar el espacio"
+  },
+  {
+   "id": "Common:DeleteRoomWarning",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A checkbox label should not end with a period; English and the parallel agent string have none.",
+   "was": "Entiendo las consecuencias y deseo eliminar la sala.",
+   "s": "Entiendo las consecuencias y deseo eliminar la sala"
+  },
+  {
+   "id": "Common:DeleteVersionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition is missing: it must be 'seguro de que', as in the other dialogs.",
+   "was": "Está a punto de eliminar una versión de archivo. Ya no será posible verla ni restaurarla. ¿Está seguro que desea continuar?",
+   "s": "Está a punto de eliminar una versión de archivo. Ya no será posible verla ni restaurarla. ¿Está seguro de que desea continuar?"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A colon was added that the English label does not have.",
+   "was": "Dominio:",
+   "s": "Dominio"
+  },
+  {
+   "id": "Common:DropzoneFilesSecondary",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the informal 'deja caer', a literal calque of 'drop'; the interface is formal and says 'suelte'.",
+   "was": "o deja caer archivos aquí",
+   "s": "o suelte los archivos aquí"
+  },
+  {
+   "id": "Common:DropzoneFolderSecondary",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English 'or' is left in, and 'deja caer' is an informal calque.",
+   "was": "or deja caer la carpeta aquí",
+   "s": "o suelte la carpeta aquí"
+  },
+  {
+   "id": "Common:DropzoneFoldersSecondary",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English 'or' is left in, and 'deja caer' is an informal calque.",
+   "was": "or deja caer carpetas aquí",
+   "s": "o suelte las carpetas aquí"
+  },
+  {
+   "id": "Common:EmbeddingBarAllowList",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The word order says that the website is to be embedded into the allow list, instead of adding its URL to the list.",
+   "was": "Añada la URL del sitio web para incrustarlo en la <1>lista de permisos</1>.",
+   "s": "Para la incrustación, añada la URL del sitio web a la <1>lista de permitidos</1>."
+  },
+  {
+   "id": "Common:EmptyBackupList",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural 'No hay ningunas copias' is ungrammatical in Spanish.",
+   "was": "No hay ningunas copias de seguridad creadas todavía. Cree por lo menos una copia para que se muestre en esta lista.",
+   "s": "Todavía no se ha creado ninguna copia de seguridad. Cree una o más copias de seguridad para que aparezcan en esta lista."
+  },
+  {
+   "id": "Common:EmptyMyForms",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the informal 'tú' form while the interface addresses the user formally.",
+   "was": "Aún no tienes formularios. Crea o sube un formulario para empezar.",
+   "s": "Aún no tiene formularios. Cree o cargue un formulario para empezar."
+  },
+  {
+   "id": "Common:EmptyResultsTitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The heading ends with a period that English and the other empty-screen titles do not have.",
+   "was": "Aún no hay resultados.",
+   "s": "Aún no hay resultados"
+  },
+  {
+   "id": "Common:EnableAIFeaturesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Se agotan demasiado' (run out too much) is an illogical calque of 'run too low'.",
+   "was": "El uso de IA se factura de sus créditos disponibles. Si los créditos disponibles se agotan demasiado, las solicitudes de IA no se procesarán.",
+   "s": "El uso de IA se factura de sus créditos disponibles. Si quedan muy pocos créditos disponibles, las solicitudes de IA no se procesarán."
+  },
+  {
+   "id": "Common:EncryptionDecryptAllFailed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'not all files could be decrypted', but the message is shown when none of them could be.",
+   "was": "No se pudieron descifrar todos los archivos seleccionados",
+   "s": "No se pudo descifrar ninguno de los archivos seleccionados"
+  },
+  {
+   "id": "Common:EnterEmail",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, unlike in sibling placeholders such as 'Introduzca la descripción'.",
+   "was": "Introduzca correo electrónico",
+   "s": "Introduzca el correo electrónico"
+  },
+  {
+   "id": "Common:EnterKey",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, unlike in sibling placeholders such as 'Introduzca la URL'.",
+   "was": "Introduzca clave",
+   "s": "Introduzca la clave"
+  },
+  {
+   "id": "Common:EnterName",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, unlike in sibling placeholders such as 'Introduzca la descripción'.",
+   "was": "Introduzca nombre",
+   "s": "Introduzca el nombre"
+  },
+  {
+   "id": "Common:EnterPassphrase",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, unlike in the sibling 'Introduzca la frase de contraseña actual'.",
+   "was": "Introduzca frase de contraseña",
+   "s": "Introduzca la frase de contraseña"
+  },
+  {
+   "id": "Common:EnterPassword",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing and 'Contraseña' is capitalized in the middle of the phrase.",
+   "was": "Introduzca Contraseña",
+   "s": "Introduzca la contraseña"
+  },
+  {
+   "id": "Common:FeeAppliesToEachBackup",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A capital letter follows the colon in the middle of the sentence.",
+   "was": "Por favor, tenga en cuenta: Cada copia de seguridad tiene un coste adicional.",
+   "s": "Tenga en cuenta que cada copia de seguridad tiene un coste."
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is a calendar date, which needs the article 'el' in Spanish.",
+   "was": "El archivo se eliminará de forma permanente {{date}}",
+   "s": "El archivo se eliminará de forma permanente el {{date}}"
+  },
+  {
+   "id": "Common:FilesRejectedDueToFormat",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing in 'debido a formato no compatible'.",
+   "was": "{{count}} archivos fueron rechazados debido a formato no compatible.",
+   "s": "{{count}} archivos fueron rechazados debido a un formato no compatible."
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Para días: 5' is a word-for-word calque that is not a Spanish phrase.",
+   "was": "para días: {{count}}",
+   "s": "días: {{count}}"
+  },
+  {
+   "id": "Common:GoToTariffPlan",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing: it must be 'Ir al plan tarifario'.",
+   "was": "Ir a plan tarifario",
+   "s": "Ir al plan tarifario"
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing in 'las secciones de espacio de trabajo'.",
+   "was": "Puede desactivar el encabezado en la versión móvil para limitar el acceso a las secciones de espacio de trabajo (al igual que desactivar el menú de la izquierda en la versión de escritorio).",
+   "s": "Puede desactivar el encabezado en la versión móvil para limitar el acceso a las secciones del espacio de trabajo (al igual que desactivar el menú de la izquierda en la versión de escritorio)."
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Keeps the English word order; the parallel history entries say 'La sala «...» se ha creado'.",
+   "was": "<1>«{{roomTitle}}»</1> agente creado",
+   "s": "El agente <1>«{{roomTitle}}»</1> se ha creado"
+  },
+  {
+   "id": "Common:HistoryStopDate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A reflexive passive ('se ha detenido') cannot take an agent with 'por' in correct Spanish.",
+   "was": "El rellenado se ha detenido por <1>{{userName}}</1>",
+   "s": "<1>{{userName}}</1> ha detenido el rellenado"
+  },
+  {
+   "id": "Common:IndividualRights",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same tooltip for files and folders says 'Derechos individuales', and the settled term is 'derechos de acceso'.",
+   "was": "Permisos individuales en la sala",
+   "s": "Derechos individuales en la sala"
+  },
+  {
+   "id": "Common:InstructionsRoomDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A reflexive passive ('se usan') is combined with an agent introduced by 'por'.",
+   "was": "Una sala para habilidades de IA. Los archivos Markdown añadidos aquí se usan como instrucciones por los agentes de IA y los chats que hacen referencia a esta sala.",
+   "s": "Una sala para habilidades de IA. Los agentes de IA y los chats que hacen referencia a esta sala usan como instrucciones los archivos Markdown añadidos aquí."
+  },
+  {
+   "id": "Common:InviteToAgentManuallyInfoMembers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The personal 'a' is missing before the direct object that names people.",
+   "was": "Añada los miembros existentes al agente.",
+   "s": "Añada a los miembros existentes al agente."
+  }
+ ]
+}

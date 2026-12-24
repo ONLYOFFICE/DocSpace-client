@@ -1,0 +1,704 @@
+{
+ "lang": "sr-Cyrl-RS",
+ "unit": "u01",
+ "at": "2026-12-24T14:16:37.030Z",
+ "hashes": "7f8fba51b0df372386c72f7c9e4737bc6f79d3b52b7407f2d9d4a5517928928a7f2fafd75cefa87c67684941dcac2afcd479746f74d87f34d7460f328a8e0355b5844d7e7315111996baf1b13a48981a1d670dd6cbfdf081e7e7b5df2fbe9483d49e923fede2cd847a3852a3b6b56f9713f13564bfaffaecf44282bc157433ef4f62e52f8b423d438636a0957a2e11dd1404ac5fb0a3f33266b559f9972e8a0d50d0840b2797184e80e249ae5475897b67f6b42bd3977fa7cbfdf857ded76b7c3e345b51409e19c0d2dbfe0d148880e4aac43aab93604caa97dbfc552797184ef7ddecf980e249ae0ed058ce498f9dfc2744da6ed4a9d65c4c56f936bd26157f08b73a4c3579e312abed0e7b07dd3d5ab389370f1bacb064694bad7dae2b5303e974b0250c320384140450d153c4a6c750d095a9fbe3727414785201f6e966b57f187c4ee0f6dd18e8859dc1514c315d64da099e64ea7a121a09d7428eed5e773f6c8b4e5152fcc3c776d73894630764182b6700c8c6a94ba0077c9a1c6d981de8104385325cbac5a10034307ef4d06dfe6119f1d66c26f0077b70a3f0455f1acf9964c24746fd753d2d61c93eddbb7d354ce1a434a839a08a09f6f91b1cada19aea1ba15e6841cef67039adb8e62cb8543c2693085dfb89694bfbf532e218a0e9744aea45d328181a58823553c498d382ddff510b77cb0d230a64f661960ed08ed2dadcd0ef1a803426ea95eb94e9a7a032cb28feaad9c4d4f3ad42c3ef0e06b5325c09c8a964123a186e3fc0672a9da7c0b3ff896a08b4ce2ab86421235e9a6700815707eec7b4bd8e4ee2b4ba9b0e635280bdcd7747344f38221772d08e90f8cad0d87523473ea1628a5e8e55f1a417484527ddf2286939386bb86a43a0eafe065fc670d298da1918019e2d4138ac0095b3aff669b984eae680dc8f464e2fa89bc5f54604b79ba6e8c6163d926dd8df51355771407f2b5b4040ac8b2d7546755048aa574df75e2b8ff9c5137739c32c5f1e087f54439524cdb5bca10d6221ffe53f8fb12b61d21b3cc073dd95696978ca103efd0ab38b520614022b55ed25eadb095f567d793f7c31c1eef1903106fe3b807fea49c460509e067aecbd084c1275ff678e0d1eb9daa9a0c2e8ca137a49cf324101e87e7822b39cf8622aed73e6e5c255fa05446f3e28a620f09972dc418724c28fd7fb410332e17ba56387cfc0ad171515be642ee125a896734520c1d1bbe0b21d9d08d6f22988396cc20ef22b436cf46cf43069a9d7e0693436122f7aacc6a6f2a0690b0a3269d741e3bfc8d85921b2b1a7c7a0b5a1d54dbee37520744d53fc427e9b4916e0ca618a581277cba8f0c75fc14da89c8c125031a314aaac9e89098706cf1abec7554a36a3ac88309df24986d43b3a7b94cdcc17f4cbebc0865a3df41cb24b1c4d69dbd850c75ecea43abf074111c6e6d89656c80f215c6b90d104b501002d66a5ec8d7220147696536c8b524a1376486c675950f36aee479481feaca5237891d82197e8c0195264f6ef11fac83ee8fe68193398cce75f953b3c8b486386d092ae90d2c3475988c3cbed6077e8706161ee93eb5c947e02be730130c2cf326db03c11f82071fc360b904e5b7751afa3bfeb2da5cd4657d012fe16722a14f4007ee808139c9a27db1f06bc4b3cd6c9e19827df4803612c96c2eaefe63bc58cdfa66e2792240a7e945d4816661dcd9f8abd663e9eb2951d64044d2151e7a2b6f1134e07a2ce8690e40ff952a6aa321ddde7925ec056f839832a4c65eaa823a9af66ebe26c7aa8090a039aa37e2917c069936bf942547eb1897746be61c64b993498dd59abd4bad812fe3512bfcdfb4fe48683990ab1a05ab0d144716024b1970d7a70803d08c6a918d51fc857f1ff21888a95cbf4814fd5c7f8e5992f41e972fc5c2c19fa1bddc51d191337ab987e127fa6198857572560934e01cc891b64fc80295ec4f591f7cb0a0c1277293a6141116babbc676f1c1b47fffdb12ca82619f3edcfe2d3d555d82586ee8794b5e0108695abad471e358783dfceedd5eaa67e681545",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Преименуј фолдер у тренутном фолдеру и прикажи предложену промену пре него што је примениш. Ако ова информација није наведена, питај ме за нови назив.",
+   "s": "Преименуј тренутни фолдер и прикажи предложену промену пре него што је примениш. Ако ова информација није наведена, питај ме за нови назив."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Items are restored from the trash ('из корпе'), not in the trash ('у корпи').",
+   "was": "Поврати изабране ставке у корпи и прикажи шта ће бити повраћено пре извршења радње. Ако ова информација није наведена, питај ме које тачно ставке треба повратити и где, ако је то применљиво.",
+   "s": "Поврати изабране ставке из корпе и прикажи шта ће бити повраћено пре извршења радње. Ако ова информација није наведена, питај ме које тачно ставке треба повратити и где, ако је то применљиво."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatSInTrashPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Питај ме за необавезног власника' is a calque that reads as 'a non-mandatory owner'.",
+   "was": "Прикажи датотеке и фолдере који се тренутно налазе у корпи, са типом, првобитном локацијом и датумом брисања када је доступан. Ако ова информација није наведена, питај ме за необавезног власника, тип или временски период да би листа била краћа.",
+   "s": "Прикажи датотеке и фолдере који се тренутно налазе у корпи, са типом, првобитном локацијом и датумом брисања када је доступан. Ако ова информација није наведена, питај ме да ли желим да сузим листу по власнику, типу или временском периоду."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCompareGroupsOrPeriodsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Завршене предаје' is a calque for form submissions; 'предаја' reads as surrender or handover.",
+   "was": "Упореди групе или периоде међу завршеним предајама у тренутном простору образаца и истакни најзначајније сличности и разлике. Ако ова информација није наведена, питај ме које ставке, групе или периоде треба упоредити и по којим критеријумима.",
+   "s": "Упореди групе или периоде међу попуњеним обрасцима у тренутном простору образаца и истакни најзначајније сличности и разлике. Ако ова информација није наведена, питај ме које ставке, групе или периоде треба упоредити и по којим критеријумима."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsConvertToATableOrChartPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Завршене предаје' is a calque for form submissions; 'предаја' reads as surrender or handover.",
+   "was": "Претвори резултате завршених предаја у тренутном простору образаца у табелу или графикон и прикажи предложену структуру пре чувања. Ако ова информација није наведена, питај ме за образац или простор, временски период, сегменте и показатеље које треба укључити.",
+   "s": "Претвори резултате попуњених образаца у тренутном простору образаца у табелу или графикон и прикажи предложену структуру пре чувања. Ако ова информација није наведена, питај ме за образац или простор, временски период, сегменте и показатеље које треба укључити."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCreateAPresentationPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Презентација о завршеним предајама' is a calque; the presentation is based on the completed forms.",
+   "was": "Направи презентацију о завршеним предајама у тренутном простору образаца и прикажи предложени резултат пре него што је направиш. Ако ова информација није наведена, питај ме за публику, намену, жељену дужину и визуелни стил.",
+   "s": "Направи презентацију на основу попуњених образаца у тренутном простору образаца и прикажи предложени резултат пре него што је направиш. Ако ова информација није наведена, питај ме за публику, намену, жељену дужину и визуелни стил."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsFindCommonAnswersPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Завршене предаје' is a calque for form submissions; 'предаја' reads as surrender or handover.",
+   "was": "Пронађи одговоре и теме који се понављају у завршеним предајама и прикажи њихову учесталост. Ако ова информација није наведена, питај ме за образац, временски период, сегмент испитаника и питања које треба укључити.",
+   "s": "Пронађи одговоре и теме који се понављају у попуњеним обрасцима и прикажи њихову учесталост. Ако ова информација није наведена, питај ме за образац, временски период, сегмент испитаника и питања које треба укључити."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsFindUnusualAnswersPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Pattern' is rendered as 'образац', the interface term for a form, so it reads 'differ from the usual form'.",
+   "was": "Пронађи одговоре који значајно одступају од уобичајеног обрасца и објасни зашто се издвајају. Ако ова информација није наведена, питај ме за образац, временски период, сегмент испитаника и питања које треба укључити.",
+   "s": "Пронађи одговоре који значајно одступају од уобичајених и објасни зашто се издвајају. Ако ова информација није наведена, питај ме за образац, временски период, сегмент испитаника и питања које треба укључити."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsShowKeyMetricsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Завршене предаје' is a calque for form submissions; 'предаја' reads as surrender or handover.",
+   "was": "Прикажи кључне показатеље завршених предаја у тренутном простору образаца у прегледном и структурираном приказу. Ако ова информација није наведена, питај ме за образац или простор, временски период, сегменте и показатеље које треба укључити.",
+   "s": "Прикажи кључне показатеље попуњених образаца у тренутном простору образаца у прегледном и структурираном приказу. Ако ова информација није наведена, питај ме за образац или простор, временски период, сегменте и показатеље које треба укључити."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsSummarizeResultsPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Patterns' is rendered as 'шаблоне', the interface term for templates.",
+   "was": "Сажми завршене одговоре у тренутном простору образаца и истакни кључне налазе, уобичајене шаблоне, разлике и примењиве увиде. Ако ова информација није наведена, питај ме за образац, временски период, сегмент испитаника и питања које треба укључити.",
+   "s": "Сажми завршене одговоре у тренутном простору образаца и истакни кључне налазе, уобичајене тенденције, разлике и примењиве увиде. Ако ова информација није наведена, питај ме за образац, временски период, сегмент испитаника и питања које треба укључити."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Save the item as a template among available templates' is garbled and does not say that the form is saved.",
+   "was": "Сачувај ставку као шаблон међу доступним шаблонима образаца, у јасној структури коју је лако поново користити. Ако ова информација није наведена, питај ме за назив шаблона, предвиђену намену и промене које треба применити.",
+   "s": "Сачувај тренутни образац као шаблон са јасном структуром коју је лако поново користити. Ако ова информација није наведена, питај ме за назив шаблона, предвиђену намену и промене које треба применити."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Items are restored from the trash ('из корпе'), not in the trash ('у корпи').",
+   "was": "Поврати изабране ставке у корпи образаца и прикажи шта ће бити повраћено пре извршења радње. Ако ова информација није наведена, питај ме које тачно ставке треба повратити и где, ако је то применљиво.",
+   "s": "Поврати изабране ставке из корпе образаца и прикажи шта ће бити повраћено пре извршења радње. Ако ова информација није наведена, питај ме које тачно ставке треба повратити и где, ако је то применљиво."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashWhatSDeletedPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Питај ме за необавезног власника' is a calque that reads as 'a non-mandatory owner'.",
+   "was": "Прикажи обрасце и просторе образаца који се тренутно налазе у корпи, са типом и датумом брисања када је доступан. Ако ова информација није наведена, питај ме за необавезног власника, тип или временски период да би листа била краћа.",
+   "s": "Прикажи обрасце и просторе образаца који се тренутно налазе у корпи, са типом и датумом брисања када је доступан. Ако ова информација није наведена, питај ме да ли желим да сузим листу по власнику, типу или временском периоду."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveShowRoomArchivePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Питај ме за необавезног власника' is a calque that reads as 'a non-mandatory owner'.",
+   "was": "Прикажи архивиране собе, груписане по типу или датуму архивирања, са кратким описом сваке собе. Ако ова информација није наведена, питај ме за необавезног власника, тип или временски период да би листа била краћа.",
+   "s": "Прикажи архивиране собе, груписане по типу или датуму архивирања, са кратким описом сваке собе. Ако ова информација није наведена, питај ме да ли желим да сузим листу по власнику, типу или временском периоду."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Save the item as a template among available templates' is garbled and does not say that the room is saved.",
+   "was": "Сачувај ставку као шаблон међу доступним шаблонима соба, у јасној структури коју је лако поново користити. Ако ова информација није наведена, питај ме за назив шаблона, предвиђену намену и промене које треба применити.",
+   "s": "Сачувај тренутну собу као шаблон са јасном структуром коју је лако поново користити. Ако ова информација није наведена, питај ме за назив шаблона, предвиђену намену и промене које треба применити."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Update the template among available room templates' is garbled; one selected template is updated.",
+   "was": "Ажурирај шаблон међу доступним шаблонима соба и прикажи предложену промену пре него што је примениш. Ако ова информација није наведена, питај ме за назив шаблона, предвиђену намену и промене које треба применити.",
+   "s": "Ажурирај изабрани шаблон собе и прикажи предложену промену пре него што је примениш. Ако ова информација није наведена, питај ме за назив шаблона, предвиђену намену и промене које треба применити."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A room is restored from the trash ('из корпе'), not in the trash ('у корпи').",
+   "was": "Поврати собу у корпи соба и прикажи шта ће бити повраћено пре извршења радње. Ако ова информација није наведена, питај ме које тачно ставке треба повратити и где, ако је то применљиво.",
+   "s": "Поврати собу из корпе соба и прикажи шта ће бити повраћено пре извршења радње. Ако ова информација није наведена, питај ме које тачно ставке треба повратити и где, ако је то применљиво."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashWhatSDeletedPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Питај ме за необавезног власника' is a calque that reads as 'a non-mandatory owner'.",
+   "was": "Прикажи собе које се тренутно налазе у корпи, са типом, власником и датумом брисања када је доступан. Ако ова информација није наведена, питај ме за необавезног власника, тип или временски период да би листа била краћа.",
+   "s": "Прикажи собе које се тренутно налазе у корпи, са типом, власником и датумом брисања када је доступан. Ако ова информација није наведена, питај ме да ли желим да сузим листу по власнику, типу или временском периоду."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeWhatSSharedWithMePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Питај ме за необавезног власника' is a calque that reads as 'a non-mandatory owner'.",
+   "was": "Прикажи датотеке и фолдере дељене са мном, груписане по власнику или извору, са кратким описом сваке ставке. Ако ова информација није наведена, питај ме за необавезног власника, временски период или тип датотеке да би листа била краћа.",
+   "s": "Прикажи датотеке и фолдере дељене са мном, груписане по власнику или извору, са кратким описом сваке ставке. Ако ова информација није наведена, питај ме да ли желим да сузим листу по власнику, временском периоду или типу датотеке."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake and tells the user that only one code is valid, while the whole last generated set is valid.",
+   "was": "Сваки код може бити коришћен само једном. Нове кодове можете добити у било које време. Важи само последњи генерисани код.",
+   "s": "Сваки код може бити коришћен само једном. Нове кодове можете добити у било које време. Важе само последњи генерисани кодови."
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label follows a number (e.g. 10), which requires the genitive plural.",
+   "was": "резервни кодови:",
+   "s": "резервних кодова:"
+  },
+  {
+   "id": "ChangePhoneDialog:ChangePhoneInstructionSent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Instructions sent by email are called 'упутства' in the sibling dialogs, not 'инструкције'.",
+   "was": "Инструкције за промену телефона су успешно послате.",
+   "s": "Упутства за промену телефона су успешно послата."
+  },
+  {
+   "id": "ChangePortalOwner:AppointAdmin",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The item continues 'Власник радног простора може:', so an infinitive is needed instead of a noun.",
+   "was": "Именовање администратора",
+   "s": "Именовати администраторе"
+  },
+  {
+   "id": "ChangePortalOwner:BackupPortal",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The item continues 'Власник радног простора може:', so an infinitive is needed instead of a noun phrase.",
+   "was": "Резервна копија података радног простора",
+   "s": "Правити резервну копију података"
+  },
+  {
+   "id": "ChangePortalOwner:ChangeOwner",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The string is used only in the list after 'Власник радног простора може:', where the imperative is ungrammatical.",
+   "was": "Промени власника",
+   "s": "Променити власника"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The item continues 'Власник радног простора може:', where the imperative is ungrammatical.",
+   "was": "Учини исто као администратори",
+   "s": "Радити исто што и администратори"
+  },
+  {
+   "id": "ChangePortalOwner:ManagePortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The item continues 'Власник радног простора може:', where the imperative is ungrammatical.",
+   "was": "Управљај конфигурацијом радног простора",
+   "s": "Управљати конфигурацијом радног простора"
+  },
+  {
+   "id": "ChangePortalOwner:ManageUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The item continues 'Власник радног простора може:', where the imperative is ungrammatical.",
+   "was": "Управљај корисничким налозима",
+   "s": "Управљати корисничким налозима"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The item continues 'Власник радног простора може:', where the imperative is ungrammatical.",
+   "was": "Постави права приступа",
+   "s": "Постављати права приступа"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The letter 'ћ' is broken into 'ц' with a combining accent, and 'Власник' is capitalized mid-sentence.",
+   "was": "Касније можете избрисати или омогуц́ити онемогуц́ене кориснике ако је потребно. Имајте на уму да не можете онемогуц́ити кориснике као што су Власник и ви.",
+   "s": "Касније можете избрисати или омогућити онемогућене кориснике ако је потребно. Имајте на уму да не можете онемогућити власника ни себе."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The letter 'ћ' is broken into 'ц' with a combining accent throughout the sentence.",
+   "was": "Ако онемогуц́ите овог корисника, он/она нец́е моц́и да се пријави на радни простор, док ц́е његови/њени документи и подаци остати нетакнути.",
+   "s": "Ако онемогућите овог корисника, он/она неће моћи да се пријави на радни простор, док ће његови/њени документи и подаци остати нетакнути."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The letter 'ћ' is broken into 'ц' with a combining accent throughout the sentence.",
+   "was": "Ако омогуц́ите ове кориснике, они ц́е моц́и поново да се пријаве на радни простор и приступе својим документима и подацима.",
+   "s": "Ако омогућите ове кориснике, они ће моћи поново да се пријаве на радни простор и приступе својим документима и подацима."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Mixes future and past tense ('биће премештен... додељен му је') and calls a section 'секција' instead of 'одељак'.",
+   "was": "Гост <strong>{{userName}}</strong> биће премештен у {{membersSection}} секцију и додељен му је <strong>'{{ secondType }}'</strong> тип. Суперадминистратори могу приступити подешавањима, управљати собама и архивирати их, позивати нове кориснике и додељивати улоге испод свог нивоа. Суперадминистратори имају приступ {{documentsSection}} секцији.",
+   "s": "Гост <strong>{{userName}}</strong> биће премештен у одељак {{membersSection}} и биће му додељен тип <strong>'{{ secondType }}'</strong>. Суперадминистратори могу приступити подешавањима, управљати собама и архивирати их, позивати нове кориснике и додељивати улоге испод свог нивоа. Суперадминистратори имају приступ одељку {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A section is called 'одељак' in the interface, not 'секција'.",
+   "was": "Изабрани гости биће премештени у {{membersSection}} секцију и биће им додељен <strong>'{{ secondType }}'</strong> тип. Суперадминистратори могу приступити подешавањима, управљати собама и архивирати их, позивати нове кориснике и додељивати улоге испод свог нивоа. Суперадминистратори имају приступ {{documentsSection}} секцији.",
+   "s": "Изабрани гости биће премештени у одељак {{membersSection}} и биће им додељен тип <strong>'{{ secondType }}'</strong>. Суперадминистратори могу приступити подешавањима, управљати собама и архивирати их, позивати нове кориснике и додељивати улоге испод свог нивоа. Суперадминистратори имају приступ одељку {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Typo 'преместен', the guest is 'assigned' instead of the type, wrong government in 'креирати и управљати собама', and 'секција' instead of 'одељак'.",
+   "was": "Гост <strong>{{userName}}</strong> биће преместен у {{membersSection}} секцију и додељен <strong>'{{ secondType }}'</strong> тип. Администратори собе могу креирати и управљати додељеним собама, позивати нове кориснике и додељивати улоге администратора собе и ниже. Администратори собе имају приступ {{documentsSection}} секцији.",
+   "s": "Гост <strong>{{userName}}</strong> биће премештен у одељак {{membersSection}} и биће му додељен тип <strong>'{{ secondType }}'</strong>. Администратори собе могу креирати додељене собе и управљати њима, позивати нове кориснике и додељивати улоге администратора собе и ниже. Администратори собе имају приступ одељку {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Гости биће... додељени тип' is ungrammatical, wrong government in 'креирати и управљати собама', and 'секција' instead of 'одељак'.",
+   "was": "Изабрани гости биће премештени у {{membersSection}} секцију и додељени <strong>'{{ secondType }}'</strong> тип. Администратори собе могу креирати и управљати додељеним собама, позивати нове кориснике и додељивати улоге администратора собе и ниже. Администратори собе имају приступ {{documentsSection}} секцији.",
+   "s": "Изабрани гости биће премештени у одељак {{membersSection}} и биће им додељен тип <strong>'{{ secondType }}'</strong>. Администратори собе могу креирати додељене собе и управљати њима, позивати нове кориснике и додељивати улоге администратора собе и ниже. Администратори собе имају приступ одељку {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeMessage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The letter 'ћ' in 'биће' is broken into 'ц' with a combining accent.",
+   "was": "Корисници са типом <strong>'{{ firstType }}'</strong> биц́е премештени у тип <strong>'{{ secondType }}'</strong>.",
+   "s": "Корисници са типом <strong>'{{ firstType }}'</strong> биће премештени у тип <strong>'{{ secondType }}'</strong>."
+  },
+  {
+   "id": "ChangeUserTypeDialog:SuccessChangeGuestType",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra final period, absent in English and in the sibling user toast.",
+   "was": "Тип госта је успешно промењен.",
+   "s": "Тип госта је успешно промењен"
+  },
+  {
+   "id": "Common:AIAgentAccessRedirectNote",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Враћени на' means 'returned to' instead of 'redirected to', and the section name is placed before the noun.",
+   "was": "Аутоматски ћете бити враћени на {{sectionName}} одељак за 5 секунди.",
+   "s": "Аутоматски ћете бити преусмерени у одељак {{sectionName}} за 5 секунди."
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The entity is called an agent everywhere in the interface; 'пројекат' is the old name and misleads the user.",
+   "was": "Уреди пројекат",
+   "s": "Уреди агента"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name 'пројекат', so the user looks for project settings that do not exist; the entity is an agent.",
+   "was": "Модел овог пројекта више није доступан. Изаберите други модел у подешавањима пројекта да бисте наставили ћаскање.",
+   "s": "Модел овог агента више није доступан. Изаберите други модел у подешавањима агента да бисте наставили ћаскање."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names 'пројекат' and 'менаџер пројекта'; the role is 'менаџер агента'.",
+   "was": "Модел овог пројекта више није доступан. Замолите менаџера пројекта да изабере други модел.",
+   "s": "Модел овог агента више није доступан. Замолите менаџера агента да изабере други модел."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name 'АИ пројекат' for what the interface calls an agent.",
+   "was": "Овај АИ пројекат више није доступан",
+   "s": "Овај агент више није доступан"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names for the agent, skill sets and knowledge bases.",
+   "was": "Пројекат који повезује модел, собе за инструкције и собе знања за ћаскања својих чланова.",
+   "s": "Агент који повезује модел, скупове вештина и базе знања за ћаскања својих чланова."
+  },
+  {
+   "id": "Common:AISearchUsedInMonth",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The month name is inserted in the nominative, which is wrong after 'у', and 'нема коришћене претраге' is unnatural.",
+   "was": "Нема коришћене АИ претраге у {{month}}",
+   "s": "Нема коришћења АИ претраге за {{month}}"
+  },
+  {
+   "id": "Common:AIServiceToppedUp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The auxiliary 'је' is missing in a full sentence, the brand is placed before the noun, and sibling toasts say 'омогућена'.",
+   "was": "{{organizationName}} АИ услуга успешно активирана.",
+   "s": "АИ услуга {{organizationName}} је успешно омогућена."
+  },
+  {
+   "id": "Common:About",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'У вези са' is an unfinished 'regarding...', not a title of the About page.",
+   "was": "У вези са",
+   "s": "О програму"
+  },
+  {
+   "id": "Common:AboutCompanyTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'У вези овог програма' is ungrammatical and means 'regarding'; an About title is 'О програму'.",
+   "was": "У вези овог програма",
+   "s": "О овом програму"
+  },
+  {
+   "id": "Common:AboutHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'У вези овог програма' is ungrammatical and means 'regarding'; an About title is 'О програму'.",
+   "was": "У вези овог програма",
+   "s": "О овом програму"
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Приступања' means acts of accession; the tab lists access rights.",
+   "was": "Приступања",
+   "s": "Приступ"
+  },
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "style",
+   "sev": "minor",
+   "d": "Infinitive instead of the polite imperative used in the sibling banner.",
+   "was": "Активирати АИ претрагу за почетак",
+   "s": "Активирајте АИ претрагу да бисте почели"
+  },
+  {
+   "id": "Common:ActivateSwithToProHeader",
+   "type": "style",
+   "sev": "minor",
+   "d": "The license name is placed before the noun in English word order.",
+   "was": "Пребаците се на пуну {{license}} верзију",
+   "s": "Пребаците се на пуну верзију {{license}}"
+  },
+  {
+   "id": "Common:ActivateTariffDescrConnections",
+   "type": "style",
+   "sev": "major",
+   "d": "Informal 'Користиш' while the payment page addresses the user formally.",
+   "was": "Користиш {{organizationName}} {{productName}} {{license}}.",
+   "s": "Користите {{organizationName}} {{productName}} {{license}}."
+  },
+  {
+   "id": "Common:ActivateTariffDescrUsers",
+   "type": "style",
+   "sev": "major",
+   "d": "Informal 'Користиш' while the payment page addresses the user formally.",
+   "was": "Користиш {{organizationName}} {{productName}} {{license}} за <1>{{editingCount}}/{{limit}}</1> корисника.",
+   "s": "Користите {{organizationName}} {{productName}} {{license}} за <1>{{editingCount}}/{{limit}}</1> корисника."
+  },
+  {
+   "id": "Common:ActivateToProBannerHeaderTrial",
+   "type": "style",
+   "sev": "minor",
+   "d": "The license name is placed before the noun in English word order.",
+   "was": "Купите пуну {{license}} верзију да добијете:",
+   "s": "Купите пуну верзију {{license}} да бисте добили:"
+  },
+  {
+   "id": "Common:ActivateUploadDescr",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The reflexive 'своју' is required instead of 'вашу', and the word 'дугме' is missing, unlike the sibling string.",
+   "was": "Да бисте активирали вашу лиценцу, отпремите је испод и кликните на Активирај.",
+   "s": "Да бисте активирали своју лиценцу, отпремите је испод и кликните на дугме Активирај."
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'Додајање' instead of 'Додавање'.",
+   "was": "Додајање кредита аутоматски ће активирати {{organizationName}} АИ и укључити моделе за све кориснике. Да ли желите да наставите?",
+   "s": "Додавање кредита аутоматски ће активирати {{organizationName}} АИ и учинити моделе доступним свим корисницима. Да ли желите да наставите?"
+  },
+  {
+   "id": "Common:AddPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Buttons use the short imperative 'Додај', as in all neighbouring labels.",
+   "was": "Додајте начин плаћања",
+   "s": "Додај начин плаћања"
+  },
+  {
+   "id": "Common:AddToRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Buttons use the short imperative 'Додај', as in all neighbouring labels.",
+   "was": "Додајте у собу",
+   "s": "Додај у собу"
+  },
+  {
+   "id": "Common:AddUserToRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Buttons use the short imperative 'Додај', as in all neighbouring labels.",
+   "was": "Додајте корисника у собу",
+   "s": "Додај корисника у собу"
+  },
+  {
+   "id": "Common:AdditionalBackupsNotAvailable",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'допуни' in a message sentence, while messages address the user formally.",
+   "was": "Додатне резервне копије нису доступне — допуни новчаник",
+   "s": "Додатне резервне копије нису доступне — допуните новчаник"
+  },
+  {
+   "id": "Common:AdditionalDiskStorage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'additional memory disks' instead of additional disk storage space.",
+   "was": "Додатни дискови меморије",
+   "s": "Додатни складишни простор на диску"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order and case: 'у радног простора менију'.",
+   "was": "Одаберите да ли желите да прикажете линкове ка додатним ресурсима у радног простора менију.",
+   "s": "Одаберите да ли желите да прикажете линкове ка додатним ресурсима у менију радног простора."
+  },
+  {
+   "id": "Common:AdditionalStorageInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Додатни меморије' has no agreement and uses 'memory' instead of the storage term.",
+   "was": "Додатни меморије",
+   "s": "Додатни складишни простор"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Доживотни' means 'for a person's whole life'; the same limit is called 'за све време' elsewhere.",
+   "was": "Доживотни лимит потрошње.",
+   "s": "Лимит потрошње за све време."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Доживотни' means 'for a person's whole life'; the same limit is called 'за све време' elsewhere.",
+   "was": "Доживотни лимит по кориснику: {{amount}}. Потрошња по кориснику је у одељку <1>Контакти</1>.",
+   "s": "Лимит по кориснику за све време: {{amount}}. Потрошња по кориснику је у одељку <1>Контакти</1>."
+  },
+  {
+   "id": "Common:AdminAdjustment",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as 'administrator settings', while the row shows a change in the number of administrators.",
+   "was": "Подешавање администратора",
+   "s": "Промена броја администратора"
+  },
+  {
+   "id": "Common:AiContentEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term is 'ћаскање', not 'чат', and the clitic 'ће' is misplaced.",
+   "was": "Датотеке које направи агент и датотеке које приложите у овом чату ће се појавити овде.",
+   "s": "Датотеке које направи агент и датотеке које приложите у овом ћаскању појавиће се овде."
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "АИ is feminine here but masculine in all sibling messages, and the section is no longer called 'АИ собе'.",
+   "was": "АИ је искључена. АИ собе неће бити доступне док је суперадминистратор поново не укључи.",
+   "s": "АИ је искључен. АИ ћаскање неће бити доступно док га суперадминистратор поново не укључи."
+  },
+  {
+   "id": "Common:AmazonBucketTip",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Корпа' is the interface term for Trash; the sibling region hint keeps the S3 term 'bucket'.",
+   "was": "Унесите јединствено име Amazon S3 корпе где желите да чувате своје резервне копије.",
+   "s": "Унесите јединствено име Amazon S3 bucket-а у којем желите да чувате своје резервне копије."
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Када је тачно' reads as 'when it is correct' and 'адресирање путање' as 'addressing of the path' instead of path-style addressing.",
+   "was": "Када је тачно, захтеви ће увек користити адресирање путање.",
+   "s": "Када је вредност true, захтеви ће увек користити адресирање у стилу путање (path-style)."
+  },
+  {
+   "id": "Common:AmazonHTTPTip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object of 'подржава' is missing, and 'ендпоинт' is a transliteration where other strings say 'крајња тачка'.",
+   "was": "Ако је ова особина постављена на true, клијент покушава да користи HTTP протокол, ако циљни ендпоинт подржава. Подразумевано, ова особина је постављена на false.",
+   "s": "Ако је ова особина постављена на true, клијент покушава да користи HTTP протокол ако га циљна крајња тачка подржава. Ова особина је подразумевано постављена на false."
+  },
+  {
+   "id": "Common:AmazonSSE",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The first letter of 'серверу' is a Latin 'c'.",
+   "was": "Шифровање на cерверу",
+   "s": "Шифровање на серверу"
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ендпоинт' is a raw transliteration; other strings say 'крајња тачка'.",
+   "was": "Ово је опционална особина; промените је само ако желите да испробате други ендпоинт услуге.",
+   "s": "Ово је опционална особина; промените је само ако желите да испробате другу крајњу тачку услуге."
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'5 више' is a literal calque of '5 more'; Serbian says 'још 5', and there is a stray space inside the tag.",
+   "was": "и <1>{{count}} више </1>",
+   "s": "и <1>још {{count}}</1>"
+  },
+  {
+   "id": "Common:Anonymous",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The label stands in place of a user name, so the adverb 'Анонимно' is wrong.",
+   "was": "Анонимно",
+   "s": "Анонимни корисник"
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Да их одмери у вердикт' is a literal calque of 'weigh them into a verdict' and is not Serbian.",
+   "was": "Поставите питање, добијте независне одговоре од више АИ стручњака и пустите арбитра да их одмери у јединствен образложен вердикт.",
+   "s": "Поставите питање, добијте независне одговоре од више АИ стручњака и пустите арбитра да их одмери и обједини у један образложен закључак."
+  },
+  {
+   "id": "Common:ArbiterPanelReady",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English noun stacking 'АИ Арбитар панел' instead of a genitive.",
+   "was": "Ваш АИ Арбитар панел је спреман.",
+   "s": "Ваш панел АИ Арбитра је спреман."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The form is used for every count above one, so 2 to 4 give the wrong '3 стручних агената'.",
+   "was": "Направићу {{count}} стручних агената и 1 арбитра за домен",
+   "s": "Направићу стручне агенте ({{count}}) и 1 арбитра за домен"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The form is used for every count above one, so 2 to 4 give the wrong 'ваших 3 стручних агената'.",
+   "was": "Ово ће обрисати ваших {{count}} стручних агената и арбитра, а затим покренути нови разговор за подешавање. Сам чаробњак за подешавање биће сачуван. Ово се не може поништити.",
+   "s": "Ово ће обрисати ваше стручне агенте ({{count}}) и арбитра, а затим покренути нови разговор за подешавање. Сам чаробњак за подешавање биће сачуван. Ово се не може поништити."
+  },
+  {
+   "id": "Common:ArbiterRunning",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Покреће се' means 'starting', while the status says the arbiter is already running.",
+   "was": "Покреће се...",
+   "s": "Извршава се..."
+  },
+  {
+   "id": "Common:ArbiterSetupTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Постави' means 'place'; setting up is 'подеси', and the animate noun needs the accusative 'Арбитра'.",
+   "was": "Постави АИ Арбитар",
+   "s": "Подеси АИ Арбитра"
+  },
+  {
+   "id": "Common:ArchiveEmptyScreenHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Unnatural word order copied from English, with 'још' at the end.",
+   "was": "Нема архивираних соба овде још",
+   "s": "Овде још нема архивираних соба"
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The action label is left in English.",
+   "was": "Ask AI",
+   "s": "Питај АИ"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra final period in a placeholder, absent in English.",
+   "was": "Поставите било којо питање или опишите шта вам је потребно.",
+   "s": "Поставите било које питање или опишите шта вам је потребно"
+  },
+  {
+   "id": "Common:AssignOwner",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Власника' is a common noun and must not be capitalized mid-phrase.",
+   "was": "Додели Власника",
+   "s": "Додели власника"
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The letter 'ћ' is broken into 'ц' with a combining accent, and 'њихове' does not agree with the singular 'ставку'.",
+   "was": "Ако избришете било коју ставку са листе, њихове одговарајуц́е датотеке ц́е такође бити избрисане. Ова радња се не може опозвати. За брисање свих датотека користите линк:",
+   "s": "Ако избришете било које ставке са листе, њихове одговарајуће датотеке ће такође бити избрисане. Ова радња се не може опозвати. За брисање свих датотека користите линк:"
+  }
+ ]
+}

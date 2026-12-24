@@ -1,0 +1,672 @@
+{
+ "lang": "tr",
+ "unit": "u04",
+ "at": "2026-12-24T14:38:51.294Z",
+ "hashes": "bf1358173b301d88d72de4dde1fe8cac40f528d95c7be43d39a581677ceddb635c2c0262368d9a70e5d0c50c13f87af3dd5a77ac855faf8e8a439c4d9f5a896796e46bf492ae4911fe6450dc87dcb70ad62958fec9a51fc4b0a280e8607afbc061923d7932c344cc436ea517c1cc959c4ed5f68d8e0d3edccea1e1fc7c2f6b9f351b6175d90965a738e01f091d9f4986362e08f715d7f18549f5a2678faef33ed4fda8e73f56b96fae5f56cc3cf170fbb68803c359fce5bf050cdec01a392a54ca4644c9e925643dc8b6f415c5b1ffbf5892dbade4e00b9e3eba01495b5d46eedfb87d966cc94510cd357fda8f3262b3df275aefdaed12529f748fbcfbea8b44d025d6a864fa868cd6a8c58e71b7f4c0fbc0638eea98c1e4f4bdf2e0306e48a93b8b9d93607af092bd592ae9b6f71e98c180e1e08c50dada5a9bf4a3d816bafeecb2b07f974e4838fb17ef381809df089ecd64f21569e7255728b270e62ad55503da5dabb799514733cd375b61915811b249dab2b89daf96e5acca5f27ad5ec98062ac527c825b599cfed94f5d6bc018a4c2cbc198c286282b245c49dfbe5c492759e3f2af745c5515e8381a86f5f7317a82db084b043d21fc6ca7450ff4a2d6d87156f7be2910bb2308538b558126d303f5cd0c5593ee3d832e1f55f0981d5f9ca5fa9c640ef29059a727c18e7d5cfb25e12bfe12403c64dff3c16a8be6cc5c3dc1639c87827678e4dde7e6740955b225e0d8303f6b0839be8d96ddc0e1b19074271131de7a3a3f198b2b1033d043c4ec5d23748a5737dc1880daf503e0460714e84495979463699543766198c74d6aee5dd5251a3551908877c4c9b7a8e64d917f71be924bf0a386f2ec88f491dadc54e5624a8e999223b9568352c2502aac31a60c06d1b20c0b1bf51ef3abf7675f97238762d2e14fd51f898f0b17f5ce294e1d0d9d3352ab60c7a64164db4535d62e781f28240fd56428386be5ecf202e8b7767a151ab60639ee3b469e38b9888bf8f0ff715d5d01ee7b9e0ccb4cbc4248cdea070a69ea141c3c7f375bec78c7075ba3bcf99b42d0f6d943c128575ddcf16039e6370e32207208016349e9365ec4b1e965bcf2fc975d6f7d7b83f336f791e562b9b49971a896af3b44daeeb1a4ac0d9b19513dbd57926998f3a9917ceb99485448931c403cc45e41a4f4840e6431f0fbbc503c91c491a29be5f714f19444bdab0a0e31aaa605b8d13781f62d03ee6177f2a542454ae62c890331ff501b776a18dcb952e9e28e509ef1e09ca58e5633373330b8e3497ff2092d05dc4044b0cd56fe5077f6d2bdcf9767ab6675ca5a4851a65972d4e1deee516565d7cee2912dffbec21a10f6cb597c0ac574320fd54e932dce976fbf720fd1120ac9733476126cb417dde24e89f860d775da60c1c206944ca0d3c70116fef0de87db0b21791a0d9bce289dafd361bc2492948a75780ca66c772d84ed66027f622beaa8732b930ab9f86bde3c7cddabff6574f85f9c73c32fe25f6173d4c10718352cdb4bc920edbd60da391068fa56a950204478e5202daf4b92d3d63472f762ae8c7a663284beec6bd75f3bfbc9b138c9c522633fda6b3a41003cf85e1cf9c65c083a07ea3dc5e58fa74955ca3b023efda1c919ceaef6685db637a97b9bb9f4574a9c0dceca499de4e3cee26788f4f0ad1e573f89de8511412b7161d9d2b934773a64d9a761dd5bc97e6764bd8d277ae65e05d43f777fa191371a9dbb7ece460e51bf52ca572565f1e8e7577d44811c2588d8f03528e5fede4b439ac91553a4f0dabd71e7f1be0f5c470b97f82db7b191fd142d96fd6e303442399d9fbf1e13194b1e52b8c16bd8efa7410c352de1acff615f067b4461ff66ae6f5363c93010be232b6ecd80b1d7a4ba03a8ee7146a768198f212e95b76b48408cf2d65712033e7c8845142bd781face9be499df55935c160cc5d712ea91b7fc18bed31eff76429b48846bd87c9f72ebb72bdec345e8526fe9aefe2884fe7e55928219575921ace62069af4d4d591e66df07ce30b75dbf79d6a9504de5998726c442a9542f40b44e50b45cc93f5e44e364f22e815de657cd6935588b0947dfbde7e3db69fe8793f91ca8e79593f2a59de8a9e1609745cce76c26d92e77da487caf787843be7333940cee23e6a32bf1248af9c331b5e1e9665df32c7eb77e26c6ff33e347823c6c83b02d44d506abbe20fec179fd2c8509eef0bfceaa53a53099369e2cf47ef8569cc80d1cd7f980b21a34950cc91b523a12bf643d9e44c04737621b6c54203728a2a31531c38915ea35d6bc1810d970edf1f7ed0c33ac75ca781e6895d06908b5285249d06091e6c572379ba1ddac513d0b8aa123e72200c54c0fcceb7eb3239527e31af603c8e15be9d534c887da6dddc7bf26575b454cdd70744690b156ba70d8a1d82819d27c4899293815c2c3a0c9505126749198bd795887c7e682f6bbcfaa1528955f4c4e308dee85c79acb9175d7e38dd48c075af3ee7d8b3d9cd3aae46f2e1ad634f18b0520aff442cabbccef61022a6793bbc1b2728e6dec28b44b0a39c7a542777aa1086e0bfd6ee2389d9f51663b471af122e28a282457a7b7cec7c1581170d823860c1742959c93e93277987b3cb604999b1b9966b65feb28",
+ "findings": [
+  {
+   "id": "Common:SectionMoveConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The dialog asks to confirm moving an item, but the translation asks to switch to the section; the fixed suffix on the variable is also wrong.",
+   "was": "{{sectionName}}'e geç?",
+   "s": "{{sectionName}} bölümüne taşınsın mı?"
+  },
+  {
+   "id": "Common:SelectContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Contacts are 'Kişiler' in the interface; 'iletişim kişisi' is a calque.",
+   "was": "İletişim kişisini seçin",
+   "s": "Kişi seçin"
+  },
+  {
+   "id": "Common:ServiceUrl",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation URL is written 'Url'.",
+   "was": "Hizmet Url'si",
+   "s": "Hizmet URL'si"
+  },
+  {
+   "id": "Common:SetToDefault",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'set as the default', while the button resets the quota to the default value.",
+   "was": "Varsayılan olarak ayarla",
+   "s": "Varsayılana ayarla"
+  },
+  {
+   "id": "Common:ShareForUsers",
+   "type": "style",
+   "sev": "minor",
+   "d": "Literal 'sharing for users'; the header introduces the users the item is shared with.",
+   "was": "Kullanıcılar için paylaşım",
+   "s": "Kullanıcılarla paylaşım"
+  },
+  {
+   "id": "Common:SharePermissionsEntityAccessScope",
+   "type": "grammar",
+   "sev": "major",
+   "d": "With the inserted values the sentence falls apart ('klasör içindeki içeriği öğesine görüntüle erişebilecek').",
+   "was": "<1>{{accessType}}</1>, {{shareParent}} içindeki {{shareContents}} öğesine <3>{{accessRights}}</3> erişebilecek.",
+   "s": "<1>{{accessType}}</1>, {{shareParent}} {{shareContents}} için şu işlemi yapabilecek: <3>{{accessRights}}</3>."
+  },
+  {
+   "id": "Common:ShareWithPortalUsers",
+   "type": "style",
+   "sev": "minor",
+   "d": "The title starts with a lowercase letter.",
+   "was": "çalışma alanı kullanıcıları ile paylaşma",
+   "s": "Çalışma alanı kullanıcılarıyla paylaşım"
+  },
+  {
+   "id": "Common:SharedBy",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'was shared', while the column and filter name the person who shared the item.",
+   "was": "Paylaşıldı",
+   "s": "Paylaşan"
+  },
+  {
+   "id": "Common:SharedWithMe",
+   "type": "style",
+   "sev": "minor",
+   "d": "The section name is a finite sentence ('it was shared with me') instead of a noun phrase naming the items.",
+   "was": "Benimle paylaşıldı",
+   "s": "Benimle paylaşılanlar"
+  },
+  {
+   "id": "Common:SignUpWithNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling sign-up buttons all say 'ile kaydolun'.",
+   "was": "Nextcloud ile kayıt ol",
+   "s": "Nextcloud ile kaydolun"
+  },
+  {
+   "id": "Common:SignUpWithWechat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling sign-up buttons all say 'ile kaydolun'.",
+   "was": "WeChat ile kaydol",
+   "s": "WeChat ile kaydolun"
+  },
+  {
+   "id": "Common:StartFillingBarDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The object 'the fields' is lost, so the sentence does not say what is to be filled in.",
+   "was": "Bu formdaki her alıcı rolü için kimlerin dolduracağını seçin. Bir alıcı rolü seçin ve bir alan üyesine atayın.",
+   "s": "Bu formdaki her alıcı rolü için alanları kimin dolduracağını seçin. Bir alıcı rolü seçin ve bir alan üyesine atayın."
+  },
+  {
+   "id": "Common:StartupTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite object lacks the accusative ending.",
+   "was": "Ücretsiz {{planName}} planı kullanıyorsunuz",
+   "s": "Ücretsiz {{planName}} planını kullanıyorsunuz"
+  },
+  {
+   "id": "Common:StopFillingBody",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'After cancellation' is lost, so it says the form cannot be continued at all.",
+   "was": "Doldurmayı durdurmak istediğinizden emin misiniz? Bu formu doldurmaya devam etmek mümkün olmayacaktır. Doldurma işlemi mevcut aşamada durdurulacaktır. Dosya \"Durduruldu\" olarak işaretlenecektir.",
+   "s": "Doldurmayı durdurmak istediğinizden emin misiniz? İptal ettikten sonra bu formu doldurmaya devam etmek mümkün olmayacaktır. Doldurma işlemi mevcut aşamada durdurulacaktır. Dosya \"Durduruldu\" olarak işaretlenecektir."
+  },
+  {
+   "id": "Common:StorageAdjustment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Depolama ayarı' means a storage setting, while this is a change of the storage capacity.",
+   "was": "Depolama ayarı",
+   "s": "Depolama değişikliği"
+  },
+  {
+   "id": "Common:StorageRestrictions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Hareket edilmezse' means 'if nobody moves', and the condition tacked on at the end is ungrammatical in writing.",
+   "was": "Hareket edilmezse, dosya ve klasörleri yükleme, oluşturma ve düzenleme kısıtlanacaktır, ta ki alan açılana kadar.",
+   "s": "Herhangi bir işlem yapılmazsa, siz yer açana kadar dosya ve klasörleri yükleme, oluşturma ve düzenleme kısıtlanacaktır."
+  },
+  {
+   "id": "Common:StorageUpgradeMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: 'toplamda' cannot trail the values.",
+   "was": "{{fromSize}} → {{toSize}} toplamda",
+   "s": "Toplam: {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Tamamen ... erişiminiz' is not a possible phrase for 'full access', and 'limite aşarsa' has the wrong case.",
+   "was": "Tamamen {{amount}} erişiminiz, ücretli faturalandırma sürenizin sonuna kadar devam edecektir. Bir sonraki dönemin başlangıcında depolama alanınız yeni limite aşarsa, en yakın {{storageUnit}} değerine yuvarlanmış gerçek kullanımınız için ücretlendirileceksiniz.",
+   "s": "{{amount}} alanın tamamına erişiminiz, ücretli faturalandırma döneminizin sonuna kadar devam edecektir. Bir sonraki dönemin başlangıcında depolama kullanımınız yeni limiti aşarsa, en yakın {{storageUnit}} değerine yuvarlanmış gerçek kullanımınız için ücretlendirileceksiniz."
+  },
+  {
+   "id": "Common:TariffAdminAdjustmentScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Yönetici ayarı' means an administrator setting, while this is a change in the number of admins.",
+   "was": "Planlanmış değişiklik: Yönetici ayarı, {{fromCount}} → {{toCount}}",
+   "s": "Planlanmış değişiklik: Yönetici sayısı değişikliği, {{fromCount}} → {{toCount}}"
+  },
+  {
+   "id": "Common:TariffUserAdjustmentScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kullanıcı ayarı' means a user setting, while this is a change in the number of users.",
+   "was": "Planlanmış değişiklik: Kullanıcı ayarı, {{fromCount}} → {{toCount}}",
+   "s": "Planlanmış değişiklik: Kullanıcı sayısı değişikliği, {{fromCount}} → {{toCount}}"
+  },
+  {
+   "id": "Common:TopUpTakeSomeTimeToComplete",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive ending is missing: 'işlemi tamamlanması'.",
+   "was": "Bakiye yükleme işlemi tamamlanması biraz zaman alabilir",
+   "s": "Bakiye yükleme işleminin tamamlanması biraz zaman alabilir"
+  },
+  {
+   "id": "Common:TourCollectData",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to configure the feature from completed forms and to connect the results to a database, instead of collecting data from forms and connecting a database.",
+   "was": "Otomatik veri toplama özelliğini tamamlanmış formlardan ayarlayın. Sonuçları XLSX'e aktarın veya bir MySQL veritabanına bağlayın.",
+   "s": "Tamamlanmış formlardan otomatik veri toplamayı ayarlayın. Sonuçları XLSX'e aktarın veya bir MySQL veritabanı bağlayın."
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Submission is 'gönderim' in the interface; 'gönderi' is a post or parcel.",
+   "was": "Tamamlanmış Gönderiler",
+   "s": "Tamamlanmış gönderimler"
+  },
+  {
+   "id": "Common:TrashAutoDeleteWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The fixed suffix does not fit the inserted section name.",
+   "was": "{{sectionName}}'deki öğeler 30 gün sonra otomatik olarak silinir.",
+   "s": "{{sectionName}} bölümündeki öğeler 30 gün sonra otomatik olarak silinir."
+  },
+  {
+   "id": "Common:TrashMoveConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The fixed suffix does not fit the inserted section name.",
+   "was": "{{sectionName}}'e öğe taşırken bildirim göster",
+   "s": "Öğeler {{sectionName}} bölümüne taşınırken bildirim göster"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the length of the trial, while the label shows the days left.",
+   "was": "{{count}} gün deneme",
+   "s": "Deneme: {{count}} gün kaldı"
+  },
+  {
+   "id": "Common:UnblockFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action unlocks a locked file, and file locks are 'kilit' in the related messages.",
+   "was": "Engellemeyi Kaldır",
+   "s": "Kilidi aç"
+  },
+  {
+   "id": "Common:UpgradeAskPurchaseQuestionsLink",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Satın alma soruları sorun' is a calque nobody would write.",
+   "was": "Satın alma soruları sorun",
+   "s": "Satın alma hakkında soru sorun"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationPurchase",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Satın alma soruları sorun' is a calque nobody would write.",
+   "was": "<1>{{email}}</1> adresinden satın alma soruları sorun",
+   "s": "Satın almayla ilgili sorularınızı <1>{{email}}</1> adresine gönderin"
+  },
+  {
+   "id": "Common:Uploader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means 'the person who uploaded', while this names the file upload tool in the developer tools.",
+   "was": "Yükleyen",
+   "s": "Dosya yükleyici"
+  },
+  {
+   "id": "Common:UserAdjustment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kullanıcı ayarı' means a user setting, while this is a change in the number of users.",
+   "was": "Kullanıcı ayarı, {{fromCount}} → {{toCount}}",
+   "s": "Kullanıcı sayısı değişikliği, {{fromCount}} → {{toCount}}"
+  },
+  {
+   "id": "Common:UsersJoined",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A finite sentence cannot label the number that follows it.",
+   "was": "Kullanıcılar katıldı:",
+   "s": "Katılan kullanıcılar:"
+  },
+  {
+   "id": "Common:ValidUntil",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Geçerli tarih' means 'valid (current) date', not the date until which the link works.",
+   "was": "Geçerli tarih:",
+   "s": "Son geçerlilik tarihi:"
+  },
+  {
+   "id": "Common:ViewMore",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object form is missing: 'daha fazla görüntüle'.",
+   "was": "Daha fazla görüntüle",
+   "s": "Daha fazlasını görüntüle"
+  },
+  {
+   "id": "Common:WalletDelayedPaymentMethodBanner",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Kartla dahil olmak üzere' is ungrammatical, and 'still' is lost.",
+   "was": "SEPA havalesi gönderildi. Paranın hesaba geçmesi birkaç iş günü sürebilir. Para hesaba geçtikten sonra cüzdan bakiyeniz otomatik olarak güncellenir. Kartla dahil olmak üzere yeniden para yükleyebilirsiniz.",
+   "s": "SEPA havalesi gönderildi. Paranın hesaba geçmesi birkaç iş günü sürebilir. Para hesaba geçtikten sonra cüzdan bakiyeniz otomatik olarak güncellenir. Bu sırada, kartla ödeme dahil olmak üzere yeniden para yükleyebilirsiniz."
+  },
+  {
+   "id": "Common:WalletTopUpDelayedCallout",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Kartla dahil olmak üzere' is ungrammatical.",
+   "was": "Para hesaba geçtikten sonra cüzdan bakiyeniz otomatik olarak güncellenir. Kartla dahil olmak üzere yeniden para yükleyebilirsiniz.",
+   "s": "Para hesaba geçtikten sonra cüzdan bakiyeniz otomatik olarak güncellenir. Kartla ödeme dahil olmak üzere yeniden para yükleyebilirsiniz."
+  },
+  {
+   "id": "Common:WalletToppedUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Cüzdanınız yüklendi' reads as 'your wallet was uploaded'; money is loaded into the wallet.",
+   "was": "Cüzdanınız başarıyla yüklendi",
+   "s": "Cüzdanınıza başarıyla para yüklendi"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The question doubles 'gerçekten' and 'emin misiniz', 'yönetici tarafından yeni davetiye ile' is ungrammatical, and the role is 'ajan sorumlusu'.",
+   "was": "Bu ajanı gerçekten terk etmek istediğinizden emin misiniz? Bir ajan yöneticisi tarafından yeni davetiye ile tekrar katılabilirsiniz.",
+   "s": "Bu ajandan gerçekten ayrılmak istiyor musunuz? Bir ajan sorumlusunun yeni davetiyle tekrar katılabileceksiniz."
+  },
+  {
+   "id": "Common:WantToCancelStoragePlan",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'İptal etmekten emin misiniz' is ungrammatical; 'istediğinizden' is missing.",
+   "was": "Ek depolama aboneliğinizi iptal etmekten emin misiniz?",
+   "s": "Ek depolama aboneliğinizi iptal etmek istediğinizden emin misiniz?"
+  },
+  {
+   "id": "Common:WelcomeFeature3",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative, while the other feature cards of the same dialog use the polite form.",
+   "was": "Otomatik olarak yanıtları analiz et ve işle",
+   "s": "Yanıtları otomatik olarak analiz edin ve işleyin"
+  },
+  {
+   "id": "Common:WhenBalanceDropsTo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Fixed suffixes on the amounts do not fit most values, and the wallet itself is said to be 'loaded'.",
+   "was": "Bakiye {{min}}'e düştüğünde, cüzdan otomatik olarak {{max}}'a kadar yüklenecektir.",
+   "s": "Bakiye {{min}} değerine düştüğünde, cüzdana otomatik olarak {{max}} bakiyeye ulaşacak kadar para yüklenecektir."
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of a payment, while the text says that no payment method was added.",
+   "was": "Henüz ödeme eklemediniz",
+   "s": "Henüz bir ödeme yöntemi eklemediniz"
+  },
+  {
+   "id": "Common:YouWillBeContacted",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as if the sales team creates the request.",
+   "was": "Satış ekibi, talebi oluşturduktan sonra sizinle iletişime geçecektir.",
+   "s": "Siz talebi oluşturduktan sonra satış ekibi sizinle iletişime geçecektir."
+  },
+  {
+   "id": "CompletedForm:CheckReadyForms",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Hazır formlar' means ready-made forms, as in the template tour, while the button opens the completed forms.",
+   "was": "Hazır formları kontrol edin",
+   "s": "Tamamlanan formlara göz atın"
+  },
+  {
+   "id": "CompletedForm:DescriptionForRegisteredUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is broken by a stray 've', and 'your submitted' is lost.",
+   "was": "Doldurulan PDF formu ve Tamamlandı klasöründe sizin için kullanılabilir durumdadır.",
+   "s": "Gönderdiğiniz PDF formuna Tamamlandı klasöründen erişebilirsiniz."
+  },
+  {
+   "id": "CompletedForm:FormVDRSectionCompletedDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case: says the status is monitored 'according to the room and the panel' instead of in them.",
+   "was": "PDF formunun atanmış bölümü başarıyla tamamlandı. Formun doldurulma durumu odaya ve Doldurma durumu paneline göre takip edilebilir. Form tamamen doldurulduğu zaman e-posta bildirimi gönderilecektir.",
+   "s": "PDF formunun atanmış bölümü başarıyla tamamlandı. Formun doldurulma durumu odada ve Doldurma durumu paneli üzerinden takip edilebilir. Form tamamen doldurulduğunda bir e-posta bildirimi gönderilecektir."
+  },
+  {
+   "id": "Confirm:ConfirmOwnerPortalSuccessMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The possessive 'sahibi' has no noun it belongs to.",
+   "was": "Sahibi başarıyla değiştirildi. 10 saniye içinde yönlendirileceksiniz.",
+   "s": "Sahip başarıyla değiştirildi. 10 saniye içinde yönlendirileceksiniz."
+  },
+  {
+   "id": "Confirm:ConnectApp",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "A common noun takes its suffix without an apostrophe.",
+   "was": "Uygulama'yı bağlayın",
+   "s": "Uygulamayı bağlayın"
+  },
+  {
+   "id": "Confirm:ConnectAppDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The authenticator app is called 'provider app'.",
+   "was": "Sağlayıcı uygulamanızla sağlanan QR kodunu tarayın. Alternatif olarak, uygulamanıza verilen gizli anahtarı manuel olarak girin: <1>{{ secretKey }}</1>.",
+   "s": "Kimlik doğrulama uygulamanızla verilen QR kodunu tarayın. Alternatif olarak, verilen gizli anahtarı uygulamanıza manuel olarak girin: <1>{{ secretKey }}</1>."
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive 'Sahibi' has no noun it belongs to.",
+   "was": "{{organizationName}} {{productName}} hesabınız başarıyla devre dışı bırakıldı. Sahibi veya süper yönetici devre dışı bırakılan hesabınızı kalıcı olarak silebilir.",
+   "s": "{{organizationName}} {{productName}} hesabınız başarıyla devre dışı bırakıldı. Çalışma alanı sahibi veya süper yönetici, devre dışı bırakılan hesabınızı kalıcı olarak silebilir."
+  },
+  {
+   "id": "Confirm:EnterAppCodeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Uygulamanızdan oluşturulan' has the wrong case for 'generated by your app'.",
+   "was": "Uygulamanızdan oluşturulan 6 haneli kodu girin. Eğer telefonunuza erişiminiz yoksa yedek kodları kullanın.",
+   "s": "Uygulamanız tarafından oluşturulan 6 haneli kodu girin. Telefonunuza erişiminiz yoksa yedek kodları kullanın."
+  },
+  {
+   "id": "Confirm:GetSuitableAppDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the platforms trail after the verb and the sentence falls apart.",
+   "was": "Google Authenticator gibi uyumlu bir uygulama kullanın <1>Android</1> ve <4>iOS</4> için veya Authenticator <8>Windows Phone</8> için.",
+   "s": "<1>Android</1> ve <4>iOS</4> için Google Authenticator veya <8>Windows Phone</8> için Authenticator gibi uyumlu bir uygulama kullanın."
+  },
+  {
+   "id": "Confirm:InviteLinkQuotaErrorBody",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Artık' is attached to the reason instead of 'not available'.",
+   "was": "Bağlantı üzerinden kayıt artık sınır aşıldığı için mümkün değildir.",
+   "s": "Sınır aşıldığı için bağlantı üzerinden kayıt artık mümkün değildir."
+  },
+  {
+   "id": "Confirm:SetAppButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'connect to the app' instead of 'connect the app'.",
+   "was": "Uygulamaya bağlan",
+   "s": "Uygulamayı bağla"
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The page confirms that the workspace was deactivated, but the text says the user's account was; the final period is also missing.",
+   "was": "Hesabınız başarıyla devre dışı bırakıldı. 10 saniye içinde <1>siteye</1> yönlendirileceksiniz",
+   "s": "Çalışma alanınız başarıyla devre dışı bırakıldı. 10 saniye içinde <1>siteye</1> yönlendirileceksiniz."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The page confirms that the workspace was reactivated, but the text says the user's account was.",
+   "was": "Hesabınız başarıyla yeniden etkinleştirildi. 10 saniye içinde <1>çalışma alanına</1> yönlendirileceksiniz.",
+   "s": "Çalışma alanınız başarıyla yeniden etkinleştirildi. 10 saniye içinde <1>çalışma alanına</1> yönlendirileceksiniz."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The page confirms that the whole workspace was deleted, but the text says the user's account was removed.",
+   "was": "Hesabınız başarıyla kaldırıldı. 10 saniye içinde <1>siteye</1> yönlendirileceksiniz.",
+   "s": "Çalışma alanınız başarıyla silindi. 10 saniye içinde <1>siteye</1> yönlendirileceksiniz."
+  },
+  {
+   "id": "Confirm:TermsAndConditions",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Şartlar ve koşullar' lacks the accusative and possessive endings that its pair has, and 'anlıyor ve kabul ediyor olduğunuzu' is clumsy.",
+   "was": "Devam ederek, <1>Şartlar ve koşullar</1> ve <2>Gizlilik bildirimimizi</2> anlıyor ve kabul ediyor olduğunuzu beyan etmiş olursunuz.",
+   "s": "Devam ederek, <1>Şartlar ve koşullarımızı</1> ve <2>Gizlilik bildirimimizi</2> anladığınızı ve kabul ettiğinizi beyan etmiş olursunuz."
+  },
+  {
+   "id": "ConvertDialog:InfoCreateFileIn",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A broken suffix with a doubled quotation mark is attached to the folder name.",
+   "was": "Yeni '{{fileTitle}}' dosyası '{{folderTitle}}''da oluşturuldu",
+   "s": "Yeni '{{fileTitle}}' dosyası '{{folderTitle}}' klasöründe oluşturuldu"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still names the old 'Oform' format instead of a PDF form.",
+   "was": "Oform olarak kaydetmek için şifre girin",
+   "s": "PDF formu olarak kaydetmek için şifre girin"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocuments",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The checkbox label is a verbal noun, while the other checkboxes of the dialog use the imperative.",
+   "was": "Belgelere filigran ekleme",
+   "s": "Belgelere filigran ekle"
+  },
+  {
+   "id": "CreateEditRoomDialog:ChooseRoomType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room type is 'oda türü' in the other strings.",
+   "was": "Oda tipini seç",
+   "s": "Oda türünü seç"
+  },
+  {
+   "id": "CreateEditRoomDialog:ChooseSetType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Type is 'tür' in the other strings.",
+   "was": "Alan tipini seç",
+   "s": "Alan türünü seç"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaAgent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object lacks the accusative ending, unlike the same checkbox for rooms.",
+   "was": "Bu ajan için kota devre dışı bırak",
+   "s": "Bu ajan için kotayı devre dışı bırak"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaKnowledgeBase",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object lacks the accusative ending, unlike the same checkbox for rooms.",
+   "was": "Bu bilgi tabanı için kota devre dışı bırak",
+   "s": "Bu bilgi tabanı için kotayı devre dışı bırak"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaSkillSet",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object lacks the accusative ending, unlike the same checkbox for rooms.",
+   "was": "Bu beceri seti için kota devre dışı bırak",
+   "s": "Bu beceri seti için kotayı devre dışı bırak"
+  },
+  {
+   "id": "CreateEditRoomDialog:FilesOlderThan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks for a date, while the field takes a period (a number of days, months or years).",
+   "was": "Şu tarihten daha eski dosyalar:",
+   "s": "Şu süreden daha eski dosyalar:"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageRoomAdminNoStorageAlert",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive 'sahibiyle' has no noun it belongs to and reads as the owner of the integration.",
+   "was": "Üçüncü taraf bir depolama bağlamak için çalışma alanı ayarlarının Entegrasyon bölümünde ilgili hizmeti eklemeniz gerekir. Entegrasyonu etkinleştirmek için sahibiyle veya süper yöneticiyle iletişime geçin.",
+   "s": "Üçüncü taraf bir depolama bağlamak için çalışma alanı ayarlarının Entegrasyon bölümünde ilgili hizmeti eklemeniz gerekir. Entegrasyonu etkinleştirmek için çalışma alanı sahibiyle veya süper yöneticiyle iletişime geçin."
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Preview is written 'önizleme' in most strings.",
+   "was": "Filigran Ön izlemesi",
+   "s": "Filigran önizlemesi"
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreviewHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Preview is written 'önizleme' in most strings.",
+   "was": "Bu görüntü ön izlemesi, filigranın dosyalarınızda nasıl görüntüleneceğini kabaca gösterir.",
+   "s": "Bu görüntü önizlemesi, filigranın dosyalarınızda nasıl görüntüleneceğini kabaca gösterir."
+  },
+  {
+   "id": "DashboardTour:DashboardApps",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dative suffix of 'AI' required by 'kadar' is missing.",
+   "was": "Depolamadan iş birliğine, veri toplamadan otomasyona ve AI kadar — her uygulama farklı bir iş için tasarlanmıştır. Bir uygulamanın turuna katılmak veya turu yeniden izlemek için uygulama kartındaki mezuniyet kepi simgesini kullanın.",
+   "s": "Depolamadan iş birliğine, veri toplamadan otomasyona ve AI'ya kadar — her uygulama farklı bir iş için tasarlanmıştır. Bir uygulamanın turuna katılmak veya turu yeniden izlemek için uygulama kartındaki mezuniyet kepi simgesini kullanın."
+  },
+  {
+   "id": "DashboardTour:WelcomeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dative suffix of 'AI' is missing, so it says 'leave AI' instead of 'leave it to AI'.",
+   "was": "Belgeler oluşturun, odalarda birlikte çalışın, formlarla veri toplayın ve sıkıcı işleri AI bırakın — hepsi tek bir yerden. Hızlı bir tura hazır mısınız?",
+   "s": "Belgeler oluşturun, odalarda birlikte çalışın, formlarla veri toplayın ve sıkıcı işleri AI'ya bırakın — hepsi tek bir yerde. Hızlı bir tura hazır mısınız?"
+  },
+  {
+   "id": "DataReassignmentDialog:DescriptionDataReassignment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Contact' (a person) is translated as 'ileti', a message.",
+   "was": "İletki tarafından oluşturulan paylaşılan dosyaları ve odaları aktaracağız.",
+   "s": "Bu kişi tarafından oluşturulan paylaşılan dosyaları ve odaları aktaracağız."
+  },
+  {
+   "id": "DataReassignmentDialog:RoomsOnlyReassignment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Contact' is translated as 'guest', which is a different role.",
+   "was": "Konuk tarafından oluşturulan odaları aktaracağız.",
+   "s": "Bu kişi tarafından oluşturulan odaları aktaracağız."
+  },
+  {
+   "id": "DeepLink:DownloadApp",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "A common noun takes its suffix without an apostrophe.",
+   "was": "Uygulama'yı indirin",
+   "s": "Uygulamayı indirin"
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesForever",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Reads 'files that are about to delete' instead of saying that the user is about to delete them.",
+   "was": "Silmek üzere olan <strong>dosyalar ({{filesCount}})</strong>.",
+   "s": "<strong>Dosyaları ({{filesCount}})</strong> silmek üzeresiniz."
+  },
+  {
+   "id": "DeleteDialog:DeleteFoldersForever",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Reads 'folders that are about to delete' instead of saying that the user is about to delete them.",
+   "was": "Silmek üzere olan <strong>klasörler ({{foldersCount}})</strong>.",
+   "s": "<strong>Klasörleri ({{foldersCount}})</strong> silmek üzeresiniz."
+  },
+  {
+   "id": "DeleteDialog:DeleteItemForeverConfirm",
+   "type": "style",
+   "sev": "minor",
+   "d": "A sentence fragment instead of the warning that the user is about to delete the item.",
+   "was": "Silmek üzere olduğunuz öğe <strong>{{name}}</strong>.",
+   "s": "<strong>{{name}}</strong> öğesini silmek üzeresiniz."
+  },
+  {
+   "id": "DeleteProfileEverDialog:PersonalDataDeletionInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken phrase 'çalışma alanında içinde'.",
+   "was": "Kişisel veriler, seçili kullanıcıların {{sectionNameFirst}} ve {{sectionNameSecond}} bölümlerindeki* tüm kişisel dosyalar ve klasörler kalıcı olarak silinecektir. Odalar gibi ortak bölümlerde* saklanan seçili kullanıcıların dosya ve klasörleri çalışma alanında içinde kalacaktır.",
+   "s": "Kişisel veriler, seçili kullanıcıların {{sectionNameFirst}} ve {{sectionNameSecond}} bölümlerindeki* tüm kişisel dosyalar ve klasörler kalıcı olarak silinecektir. Seçili kullanıcıların odalar gibi ortak bölümlerde* saklanan dosya ve klasörleri çalışma alanında kalacaktır."
+  },
+  {
+   "id": "DocsConnect:AnonymousSupport",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as anonymous help or donation, while the setting allows access without signing in.",
+   "was": "Anonim destek",
+   "s": "Anonim erişim desteği"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows an older English text: the editing engine and scaling of the service are missing, and API keys are added.",
+   "was": "{{productName}} düzenleyicilerini — belgeler, e-tablolar, sunumlar, formlar ve PDF'ler — kendi platformunuza gömün. API anahtarlarınızla bulut örnekleri oluşturun ve kullanıcıların esnek bir abonelikle gerçek zamanlı olarak birlikte düzenleme yapmasını sağlayın.",
+   "s": "Belgeler, e-tablolar, sunumlar, formlar ve PDF'ler için çevrimiçi düzenleme motoru olan {{productName}} hizmetini kendi altyapınıza gömün. Bulut örnekleri oluşturun, kullanıcılarınız için gerçek zamanlı birlikte düzenlemeyi etkinleştirin ve hizmetinizi esnek bir abonelikle ölçeklendirin."
+  },
+  {
+   "id": "DocsConnect:GetStartedDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'İşbirlikçi' means a collaborator (traitor), not software made for collaborative work.",
+   "was": "Bulutta barındırılan Belge, E-Tablo, Sunum ve PDF düzenleyicilerini gömün — işbirlikçi ve MS Office uyumlu, kendi anahtarlarınızla. Kurulacak sunucu yok.",
+   "s": "Bulutta barındırılan Belge, E-Tablo, Sunum ve PDF düzenleyicilerini gömün — ortak çalışmaya uygun, MS Office uyumlu ve kendi anahtarlarınızla. Kurulacak sunucu yok."
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Does not say that the Dev Pack is included, and says 'one month' instead of 30 days.",
+   "was": "Ücretsiz bir aylık deneme sunulmaktadır. Kredi kartı gerekmez.",
+   "s": "Dev Pack dahil 30 günlük ücretsiz deneme sunulmaktadır. Kredi kartı gerekmez."
+  }
+ ]
+}

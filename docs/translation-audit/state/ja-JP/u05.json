@@ -1,0 +1,640 @@
+{
+ "lang": "ja-JP",
+ "unit": "u05",
+ "at": "2026-12-24T14:04:07.119Z",
+ "hashes": "a615d3a9b6225b4912798e466cc8a7c2b9cc395c844d4b90e347ebfcaefae209429c41aebd49db4908a89577f569e2f773cb98f005f67d03d87fd9e01136be63799b15dcc47ebe1399749efeac472749586f5d28758e36598c600c27d8ea402273bdd1878f9ee30cc14b85af077c019acd70675aee95c15f55b54878be8a569458aa872c24fcdbc18886059d42223b879044b76145c93f5313da5733d07e9deea037f3c8375cf19891a31c536f185f03658cb795ee1b37d41206967fec255187f42d1f6f480917fbf91e9f81b3f3cab5a394a223ab0ff21037a32ef03dda7ddb6bc678e1c50fd60c28d60d9c53f788e7faa4f41ea2d652d728d41abd532f9e5534243b9d4566d1adf87b3bfe429761cb8ee5a78136879eca328738266feb40deead6a8838218bd741fc6733842927d043cc73a347041a55a4d4862ab55d42d29c87c91884f54ff7a17486a5261422821032bdc01ce2a781e35cac4e75e200cf1bc41feb150d9aba2274602908c55f884f72db5970837bae9fc22dcc16b7fa19b03db800af1d2188b2b120f4410faa25e2ecaa6193dd79316eca05f147f780dd07b6d1a888065aeeb203c1c42e79d2524b7e1a39f0b3548e9e48c3e62f2b2a43b05b58c7e6206d7bfdd4b7a5328175504ecdf774491c984502379132483122313db48614e1254a12cb8012d2d8d948006b610905d2d1f9368d1a0608c5a7f93eee4eb3136ba158ee5e58fc52dfb8daacf12b316b182dba399896585b02e0b4926f0f26686277be566b498aa0bb0807858d9d8809964c1b5a66fb2eb2a581307e113966d1d886108ff278c69dada76efe138abf9f1483f13183d408390b72250ab02addd7265c554a2e6e2505fa66a51287de5d549dc6e463315634ac645660010d2a0e0dbd749c52b18401a05b572410771679ffab12077d5789de6e231968d3646069e4a1075eb8bf596a891968703d1bb318390a35c4980edbf598ab9ba514d8182bc0c1173a9b53990fe4c0de3d082fdf21b242e2863056a4093667d4df0e43a53e502c27d20f8b02643685e33cbcd19b564b0b022a54dc246210486fda8d1ed85188d7843e6afe9f678af4627557ddef009c3ce1324c75c75a9606f790fbdd015658da5795878323c37b5b1231927180405f3cca870b216b24257e33f3165f53b3d1ee596ae8e5cec5907fc2b71a2f1adca069f58bc69534146991cb9dfc5204e5837e803f8f285938c066aafc1b1b63c895945d3ad49d5ff97eba12432a2f106c77faf34ca300f22b873e26ace95decebe8ad31a1bb47231917f9b91d622312c70a2551993fdb8980eed695fb383782e347e28f852c721be019789b046af39ded6bbc532dd4ffa923c6ddb58e75d6ca52d49ed60fc56a66ae8287845c724a55be779ff4a86b870931a93a0dea428a98c8b3aa2bab1e78fdb5a01373faba4fa7352086d7fb6b804b8bc4bacdf372e870f85a21e8133274c3836e23acdae1fb174e4c20e6d16a8f71ecf82ff3b208ef07043a8ca77245e22917134bebb30d7a3f5ca65280a5848243761f98e5364d194633afaacf64d9d7ca80170ea1274039e0539896cdb74b3320c43d05fcb45a453e906f45cbe5c9d4dadb5b90fa6fd355005a2f1f5c44f8553e9127aa422706cb5c052dd7279a9e5e0f7575fc6edb1514964d680f08fa483d63e7607e0e1caed7e130fe6ad3b17a6e9c5ddd0c6151323bfc910e1ffcacf9322c9384fd4f7bf844706cfc3107cdb2807f69d5ec380dfdbdd6c4df8e68cfc52e8c067ccef86efc0e845dda1c9254afc95726c48d3e76969ce1f498a65f24d2bf42fd509f1428f63872912523235e6ad79fb5db2955b109be2033cea6ad9d6c8aeba6ec6bc09c79a9fb2ab8c34a581f46741d0f36410f5bdb2153f2c3aeee03d1879cfe8b9fc402d845fb8b591432af693c54ecf7c74ab12bbe9fe02673e04cfcb31eafc204942371e8436f59dc360440cc961ff32a98a57f5af424bfc7e7ce3482c80c165ce1f4e12accc9b1dad66914e6b10a3565298363240c99ffef4bfc41247ec709bf8e1c668fa2dfaeca6208cfe91acb1276f2c17e54f624835288ac693bed1a1321ee8c7004b6468bcbf638bca899246734c9930d85f3977ab291223b674ec79f32467f9e24b34efc15be6c73dbaf5dcba9a67385affe9e0f6b0c501335816f792e9160b986e1f4f2ce481dcfbe8456b766204e184001bd76a2f20904ccfd279b942e4d6a53e4cc99e65c0fdc2bb30daf1ddc2fa371fdc0b96892c40d505c94df90f84514cabfbbddcb7c6bebabb11bcd78d912cf8f78da10e0c4c0103de967ce408b79f6b4ff0963d8e52ac7c317e60498c832bfcfd80ca689ef7d03f6fa45cfe9e2568e3e3efd314b5fc6f3221156d6eac651275fb0784347ab4523cc061d59508fc7cdb63d0bf112378b6d4159709ca9d6c18817d96da0b569c5cf1995870be3ec555b72760d848a0cff0115b165180e3f14675f1207e89f2649539865aea72ff0c9d9da6252b83ce3633d988799c05bec34c02adc5d4f568172481e87c54b5aeea72e1641309017c34e7a6275be8a4e2e25321ad0e9d4dd5b0aac5b0279593742476fda4e0ca8e2b",
+ "findings": [
+  {
+   "id": "DocsConnect:UnusedSubscriptionCreditTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「再開」 means a paused cycle resumes, while the billing cycle starts anew today",
+   "was": "<1>現在のサブスクリプションの未使用分は、新しいサブスクリプションに自動的に充当されます。</1><2>未使用：{{amount}}</2><3>請求サイクルは本日から再開されます。</3>",
+   "s": "<1>現在のサブスクリプションの未使用分は、新しいサブスクリプションに自動的に充当されます。</1><2>未使用：{{amount}}</2><3>請求サイクルは本日から新たに開始されます。</3>"
+  },
+  {
+   "id": "EmptyView:MigrationDataDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「のWorkspace」 breaks up the product name and reads as a workspace belonging to the organization",
+   "was": "{{organizationName}} のWorkspace、Google Workspace、またはNextcloudから {{productName}} にデータを転送します。",
+   "s": "{{organizationName}} Workspace、Google Workspace、またはNextcloudから{{productName}}にデータを転送します。"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Doubled 「への…への」 makes the sentence ungrammatical and unclear",
+   "was": "他のユーザーへの外部リンクへのアクセスを許可します。",
+   "s": "他のユーザーに外部リンクからのアクセスを許可します。"
+  },
+  {
+   "id": "Errors:ErrorEmptyResponse",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「反応なし」 means no reaction; the service did answer, but with an empty response",
+   "was": "反応なし",
+   "s": "応答が空です"
+  },
+  {
+   "id": "Files:Duplicating",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Progress label reads as the command Duplicate; sibling operations end with 「中」",
+   "was": "複製",
+   "s": "複製中"
+  },
+  {
+   "id": "Files:ErrorChangeIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that changing the index causes an error in general instead of reporting that an error occurred",
+   "was": "インデックスを変更するとエラーが発生します。この問題はサーバー側で発生している可能性があります。ページを再読み込みするか、インターネット接続の設定を確認してください。",
+   "s": "インデックスの変更中にエラーが発生しました。サーバー側に問題がある可能性があります。ページを再読み込みするか、インターネット接続の設定を確認してください。"
+  },
+  {
+   "id": "Files:ErrorCopyItems",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The counter is missing after the number; the upload string says 「{{qty}}個の要素」",
+   "was": "<2>{{qty}} 要素</2>を<1>{{folderName}}</1>にコピー中にエラーが発生しました",
+   "s": "<2>{{qty}}個の要素</2>を<1>{{folderName}}</1>にコピー中にエラーが発生しました"
+  },
+  {
+   "id": "Files:ErrorMoveItems",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The counter is missing after the number; the upload string says 「{{qty}}個の要素」",
+   "was": "<2>{{qty}} 要素</2>を<1>{{folderName}}</1>に移動中にエラーが発生しました",
+   "s": "<2>{{qty}}個の要素</2>を<1>{{folderName}}</1>に移動中にエラーが発生しました"
+  },
+  {
+   "id": "Files:ExportRoomIndex",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Stray space in the middle of the phrase",
+   "was": "ルームインデックスを エクスポートする",
+   "s": "ルームインデックスをエクスポートする"
+  },
+  {
+   "id": "Files:FileRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A stray apostrophe ends the sentence and a completed rename is described as a future one",
+   "was": "ドキュメント'{{oldTitle}}'の名前が'{{newTitle}}'に変更されます。'",
+   "s": "ドキュメント'{{oldTitle}}'の名前が'{{newTitle}}'に変更されました"
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "After is lost, so it is unclear that the files are moved when their lifetime ends",
+   "was": "ファイルは{{sectionName}}に移動されます。",
+   "s": "その後、ファイルは{{sectionName}}に移動されます。"
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A stray apostrophe ends the sentence and a completed rename is described as a future one",
+   "was": "フォルダ'{{folderTitle}}'の名前が'{{newFoldedTitle}}'に変更されます。'",
+   "s": "フォルダ'{{folderTitle}}'の名前が'{{newFoldedTitle}}'に変更されました"
+  },
+  {
+   "id": "Files:FolderSuccessfullyCreated",
+   "type": "style",
+   "sev": "minor",
+   "d": "Toast is in plain form while the sibling toasts are polite",
+   "was": "<1>{{folderTitle}}</1>フォルダが作成された",
+   "s": "<1>{{folderTitle}}</1>フォルダが作成されました"
+  },
+  {
+   "id": "Files:MarkAsRevision",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「修正マーク」 means a correction mark, not the action of marking the version as a revision",
+   "was": "修正マーク",
+   "s": "リビジョンとしてマークする"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that a mark was read; the label means the items are being marked as read",
+   "was": "マークが読み取られました",
+   "s": "既読にしています"
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Progress label reads as the command Move to trash; sibling operations end with 「中」",
+   "was": "ゴミ箱に移動",
+   "s": "ゴミ箱に移動中"
+  },
+  {
+   "id": "Files:OpenedViaLink",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A Latin full stop ends a Japanese sentence, and bare 「アクセス」 does not name the access rights",
+   "was": "リンクを介して開きました: アクセス <strong>「{{access}}」</strong>.",
+   "s": "リンクを介して開きました：アクセス権 <strong>「{{access}}」</strong>。"
+  },
+  {
+   "id": "Files:RecentlyOpenedTooltip",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "Says file, but the tooltip is shown for rooms as well",
+   "was": "最近リンクで開いたファイル",
+   "s": "最近リンクから開いた項目"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「スペース」 reads as blank characters or form spaces instead of gaps in numbering, and 「オフセット順」 is meaningless",
+   "was": "「並び替える」アクションにより、インデックス内のスペースが削除されます。欠落したインデックスを埋めるために、ファイルはオフセット順に再インデックス化されます。",
+   "s": "「並び替える」アクションにより、インデックスの欠番がなくなります。欠番を埋めるように番号を詰めて、ファイルのインデックスが順番に振り直されます。"
+  },
+  {
+   "id": "Files:SaveAsTemplateToast",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Japanese; names are quoted with 「」 elsewhere",
+   "was": "ルームテンプレート <1>«{{title}}»</1> が保存されました",
+   "s": "ルームテンプレート<1>「{{title}}」</1>が保存されました"
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date is made the subject, so it says that the date itself will be moved",
+   "was": "{{date}} は {{sectionName}} に移動されます",
+   "s": "{{date}}に{{sectionName}}へ移動されます"
+  },
+  {
+   "id": "Files:TemplateAvailable",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong particle: 「全員に利用可能」 should be 「全員が利用できる」",
+   "was": "全員に利用可能なテンプレート",
+   "s": "全員が利用できるテンプレート"
+  },
+  {
+   "id": "Files:TemplateRoomCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Japanese; names are quoted with 「」 elsewhere",
+   "was": "テンプレート<1>«{{title}}»</1>に基づいてルームが作成されました。",
+   "s": "テンプレート<1>「{{title}}」</1>に基づいてルームが作成されました。"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The counter is missing after the number",
+   "was": "{{element}} 要素をコピー",
+   "s": "{{element}}個の要素をコピー"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The counter is missing after the number",
+   "was": "{{element}} 要素を移動",
+   "s": "{{element}}個の要素を移動"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date is made the subject, so it says that the date itself will be deleted",
+   "was": "{{date}}は完全に削除されます",
+   "s": "{{date}}に完全に削除されます"
+  },
+  {
+   "id": "FormGallery:ErrorViewDescriptionNetworkError",
+   "type": "style",
+   "sev": "minor",
+   "d": "「見当たらない」 is said about a lost object, not about a missing Internet connection",
+   "was": "インターネット接続が見当たらないようです。",
+   "s": "インターネットに接続されていないようです"
+  },
+  {
+   "id": "FormsTour:FormsShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quotes the Fill button, which should be 「フォームに記入」",
+   "was": "フォームのメニューから「記入を始める」を選んで、フォームを開始します。次に、そのリンクを共有するか、ユーザーを{{formFiller}}としてスペースに招待します。招待されたユーザーは「フォームへの入力」を選ぶかフォームを開いて、自分のコピーに記入できます。",
+   "s": "フォームのメニューから「記入を始める」を選んで、フォームを開始します。次に、そのリンクを共有するか、ユーザーを{{formFiller}}としてスペースに招待します。招待されたユーザーは「フォームに記入」を選ぶかフォームを開いて、自分のコピーに記入できます。"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysApplicationActions",
+   "type": "spelling",
+   "sev": "major",
+   "d": "A kanji is typed inside the word application: 「アップ理ケーション」",
+   "was": "アップ理ケーションのアクション",
+   "s": "アプリケーションのアクション"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling hotkeys end with 「作成する」, and the document type is 「ドキュメント」 in the other create commands",
+   "was": "文書を作成します",
+   "s": "ドキュメントを作成する"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysOpen",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「確認」 means to check; Enter confirms the action, that is 「確定」",
+   "was": "選択されているアイテムを開く/アクションを確認",
+   "s": "選択されているアイテムを開く/アクションを確定"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysRemove",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "「解除」 reads as clearing the selection, but the hotkey deletes the selected items",
+   "was": "選択されているアイテムを解除",
+   "s": "選択されているアイテムを削除"
+  },
+  {
+   "id": "InfoPanel:FeedLocationLabel",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Japanese; the room and space labels use 「」",
+   "was": "«{{folderTitle}}» フォルダ",
+   "s": "「{{folderTitle}}」フォルダ"
+  },
+  {
+   "id": "InfoPanel:FeedLocationSectionLabel",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Japanese; the room and space labels use 「」",
+   "was": "«{{folderTitle}}» セクション",
+   "s": "「{{folderTitle}}」セクション"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIAnalyzeTitle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says to analyze AI instead of analyzing the responses with AI",
+   "was": "AIを分析する",
+   "s": "AIで回答を分析する"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Two conflicting 「に」 phrases, 「データベースにここに」, break the sentence",
+   "was": "フォームからの回答は、接続されたデータベースにここに保存されます。AIでデータを分析するには、特定のフォームを開いて「Ask AI」をクリックしてください。",
+   "s": "フォームの回答は、ここに接続されたデータベースに保存されます。AIでデータを分析するには、特定のフォームを開いて「Ask AI」をクリックしてください。"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo in 「スプレッドシート」 and a missing particle after 「ファイル」",
+   "was": "回答はスッドシートファイル継続的に保存されます。",
+   "s": "回答はスプレッドシートファイルに継続的に保存されます。"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「コレクション」 is a set of collected objects; the card is about collecting responses",
+   "was": "回答のコレクション",
+   "s": "回答の収集"
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabaseAskAdmin",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The section name 「統合」 is not quoted, so 「に統合でデータベースを」 is hard to parse",
+   "was": "「Ask AI」でフォームデータを分析し、グラフを作成してインサイトを得るには、<1>スーパー管理者</1>に統合でデータベースを接続するよう依頼してください。",
+   "s": "「Ask AI」でフォームデータを分析し、グラフを作成してインサイトを得るには、<1>スーパー管理者</1>に「統合」でデータベースを接続するよう依頼してください。"
+  },
+  {
+   "id": "InfoPanel:FormRoomNoSubmissionsYet",
+   "type": "style",
+   "sev": "minor",
+   "d": "「提出回答」 is not a natural compound",
+   "was": "提出回答はまだありません。",
+   "s": "送信された回答はまだありません。"
+  },
+  {
+   "id": "InfoPanel:MembersEmptyScreenText",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "Tells the user to click here, but this is a placeholder with nothing to click",
+   "was": "メンバーの詳細はここをクリックしてご覧ください",
+   "s": "メンバーの詳細はこちら"
+  },
+  {
+   "id": "InviteDialog:InviteMembersManuallyDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to send an email from the workspace instead of inviting members to the workspace by email, with a stray space",
+   "was": "新しいメンバーを個人的に招待するには、ワークスペース からメールを送信してください",
+   "s": "メールで新しいメンバーを個別にワークスペースに招待します"
+  },
+  {
+   "id": "JavascriptSdk:Descending",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「下降」 is physical descent; the sort order opposite to 「昇順」 is 「降順」",
+   "was": "下降",
+   "s": "降順"
+  },
+  {
+   "id": "JavascriptSdk:EnterPage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「ページ数」 is the number of pages, not the page number",
+   "was": "ページ数を入力",
+   "s": "ページ番号を入力"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Typo: 「設定するに、」 lacks 「は」",
+   "was": "このリンクには{{parameter1}}、{{parameter2}}、{{parameter3}}が設定されています。設定するに、",
+   "s": "このリンクには{{parameter1}}、{{parameter2}}、{{parameter3}}が設定されています。設定するには、"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Larger than is lost, so it says that files of exactly this size cannot be uploaded",
+   "was": "このサイズのファイルはアップロードできません。",
+   "s": "このサイズより大きいファイルはアップロードできません。"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Larger than is lost, so it says that folders of exactly this size cannot be uploaded",
+   "was": "このサイズのフォルダはアップロードできません。",
+   "s": "このサイズより大きいフォルダはアップロードできません。"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFoldersSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Larger than is lost, so it says that folders of exactly this size cannot be uploaded",
+   "was": "このサイズのフォルダはアップロードできません。",
+   "s": "このサイズより大きいフォルダはアップロードできません。"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSize",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Total is lost, so the label does not differ from the per-file limit",
+   "was": "最大アップロードサイズ",
+   "s": "アップロードの最大合計サイズ"
+  },
+  {
+   "id": "JavascriptSdk:Page",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「数」 means a quantity; the field takes a page number",
+   "was": "表示ページ（数）",
+   "s": "表示ページ（番号）"
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the user must use the latest version, while the tooltip explains that the latest one is always used",
+   "was": "パッケージの接続には最新バージョンを使用する必要があります。",
+   "s": "パッケージとして接続する場合は、常に最新バージョンが使用されます"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as choosing a button text; the field sets the text of the Select button",
+   "was": "ボタンテキストの選択",
+   "s": "選択ボタンのテキスト"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "「ワークスペースに選択」 is ungrammatical; the sample button selects items from the workspace",
+   "was": "ワークスペースに選択",
+   "s": "ワークスペースから選択"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumns",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Columns are 「列」 in the description of this setting and in the other strings",
+   "was": "カラムの設定",
+   "s": "列の設定"
+  },
+  {
+   "id": "JavascriptSdk:VoidReturn",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「空白」 means blank space; the log label means that no value was returned",
+   "was": "空白",
+   "s": "戻り値なし"
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray spaces around and inside 「LDAPサーバー」",
+   "was": "現在のユーザーに LDAP サーバー からの読み取り権限がない場合は、このオプションを有効にし、読み取り権限を持つ別のユーザーの資格情報を入力してください。",
+   "s": "現在のユーザーにLDAPサーバーからの読み取り権限がない場合は、このオプションを有効にし、読み取り権限を持つ別のユーザーの資格情報を入力してください。"
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The section is named 「連絡先」, not accounts, and there are stray spaces between the words",
+   "was": "LDAP サーバー から ワークスペース アカウントにグループを追加する場合は、このオプションを有効にしてください。これらのグループに所属するユーザーのみが追加されることにご注意ください。",
+   "s": "LDAPサーバーからワークスペースの「連絡先」にグループを追加する場合は、このオプションを有効にしてください。これらのグループに所属するユーザーのみが追加されることにご注意ください。"
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "source_error",
+   "sev": "major",
+   "d": "The LDAP settings item is described with a text about branding copied from another section",
+   "was": "このオプションを使用して、ユーザーにオンブランドのエクスペリエンスを提供します。これらの設定はすべてのワークスペースに有効です。",
+   "s": "LDAPサーバーを接続してユーザーとグループをインポートし、ユーザーがLDAPの認証情報でサインインできるようにします。"
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "source_error",
+   "sev": "major",
+   "d": "The LDAP synchronization item is described with a text about company information copied from another section",
+   "was": "会社情報、外部リソースへのリンクの追加、オンラインオフィスのインターフェイス内に表示されるメールアドレスを指定します。",
+   "s": "ユーザーとグループをLDAPサーバーと手動で同期するか、自動同期を設定します。"
+  },
+  {
+   "id": "Ldap:LdapSettingsValidFrom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「有効期間」 is the whole validity period, while the label precedes the start date",
+   "was": "有効期間",
+   "s": "有効期間の開始日"
+  },
+  {
+   "id": "Ldap:LdapSyncDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Still gives the old definition of synchronization instead of telling the user to keep data up to date, and spells server 「サーバ」",
+   "was": "LDAPデータの同期は、ワークスペースとLDAPサーバ間のデータ変更を同期する方法です。「自動同期」オプションを有効にし、自動的に情報を更新する期間を設定します。",
+   "s": "LDAPサーバーの変更を反映して、データを最新の状態に保ちます。「自動同期」をオンにしてスケジュールを設定すると、自動的に更新されます。"
+  },
+  {
+   "id": "Ldap:LdapToggleDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Keeps the old wording with a garbled last sentence, stray spaces and the spellings 「ユーザ」 and 「サーバ」",
+   "was": "LDAPサーバーからワークスペースにユーザーを自動的に追加する場合、このオプションを有効にします。追加されたユーザーは LDAP サーバー 認証情報を使用して認証できます。ワークスペースはユーザのパスワードをローカルに保存せず、LDAPサーバにログイン名とパスワードを送信するユーザを認証します。",
+   "s": "オンにすると、LDAPサーバーからワークスペースにユーザーが自動的に追加されます。ユーザーはLDAPの認証情報を使用してサインインできます。パスワードはローカルに保存されず、サインインはLDAPサーバーで直接検証されます。"
+  },
+  {
+   "id": "Login:LDAPUsernamePlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sign-in error calls the same thing 「ユーザー名」",
+   "was": "{{ldap_domain}}のユーザーネーム",
+   "s": "{{ldap_domain}}のユーザー名"
+  },
+  {
+   "id": "Login:MessageEmailConfirmed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "「作動しました」 is said about a machine that started working, not about an activated email address",
+   "was": "あなたのメールは正常に作動しました。",
+   "s": "メールアドレスが正常に有効化されました。"
+  },
+  {
+   "id": "Login:MessageSendPasswordRecoveryInstructionsOnEmail",
+   "type": "style",
+   "sev": "minor",
+   "d": "「それに送られます」 is a word-for-word calque of sent to it",
+   "was": "登録時に使用したメールアドレスを入力してください。パスワード回復の手順がそれに送られます。",
+   "s": "登録時に使用したメールアドレスを入力してください。そのアドレスにパスワード回復の手順が送信されます。"
+  },
+  {
+   "id": "Login:RecoverContactEmailPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field takes an email address, which is 「メールアドレス」 in the interface",
+   "was": "連絡先メール",
+   "s": "連絡先メールアドレス"
+  },
+  {
+   "id": "Login:RegisterTextBodyBeforeDomainsList",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Starts with a dangling 「の」 although the domains are shown after the text",
+   "was": "のメールアカウントをお持ちの方は登録が可能です。",
+   "s": "次のドメインのメールアカウントをお持ちの方は登録できます："
+  },
+  {
+   "id": "Login:RegistrationEmailWatermark",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field takes an email address, which is 「メールアドレス」 in the interface",
+   "was": "メール",
+   "s": "メールアドレス"
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that this room is about to exceed a limit instead of the number of rooms",
+   "was": "このルームは、もうすぐ制限を超えます：{{currentValue}} / {{maxValue}}",
+   "s": "ルームの数がもうすぐ制限を超えます：{{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndAIAgentsHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong particle: 「制限が超えそう」 makes the limit the thing that exceeds",
+   "was": "ストレージ容量とエージェント、スキルセット、ナレッジベースの数の制限がもうすぐ超えそうです",
+   "s": "ストレージ容量とエージェント、スキルセット、ナレッジベースの数がもうすぐ制限を超えそうです"
+  },
+  {
+   "id": "MainBar:StorageAndRoomHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong particle: 「制限が超えそう」 makes the limit the thing that exceeds",
+   "was": "ストレージ容量とルーム数の制限がもうすぐ超えそうです。",
+   "s": "ストレージ容量とルーム数がもうすぐ制限を超えそうです"
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "「スペースアドレス」 should be the workspace address; a space is a form space in this product",
+   "was": "ドメインとIPアドレスの接続が完了しました。スペースアドレスの設定を編集するには、将来のワークスペース名を設定する必要があります。",
+   "s": "ドメインとIPアドレスの接続が完了しました。ワークスペースのアドレス設定を編集するには、今後使用するワークスペース名を設定する必要があります。"
+  },
+  {
+   "id": "Management:DecryptStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 「復号」 in the confirmation dialog of this button and in the other strings",
+   "was": "ストレージの暗号を解除する",
+   "s": "ストレージを復号する"
+  },
+  {
+   "id": "Management:DeleteEmptyPortalText",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Permanently is lost in the deletion warning",
+   "was": "<1>{{domain}}</1>のワークスペースを削除しようとしています。この操作は元に戻せません。",
+   "s": "<1>{{domain}}</1>のワークスペースを完全に削除しようとしています。この操作は元に戻せません。"
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The last sentence reads as if the backups will run automatically, while they will be disabled and stopped automatically",
+   "was": "ストレージの暗号化には時間がかかる場合があります。このプロセス中はワークスペースが利用できなくなります。十分なストレージがあること、データがバックアップされていることを確認してください。自動バックアップを無効にし、実行中のバックアップをすべて停止することを忘れないでください。そうしないと、自動的に実行されます。",
+   "s": "ストレージの暗号化には時間がかかる場合があります。このプロセス中はワークスペースが利用できなくなります。十分なストレージがあること、データがバックアップされていることを確認してください。自動バックアップを無効にし、実行中のバックアップをすべて停止することを忘れないでください。行わない場合は、自動的に無効化および停止されます。"
+  },
+  {
+   "id": "Management:MoreDetails",
+   "type": "style",
+   "sev": "minor",
+   "d": "「私たちの」 is a calque of our; the other help links omit it",
+   "was": "サービスを停止する方法の詳細については、私たちの<1>{{link}}</1>を参照してください。",
+   "s": "サービスを停止する方法の詳細については、<1>{{link}}</1>を参照してください。"
+  },
+  {
+   "id": "Management:SettingsDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the second workspace has to be applied to all workspaces, while it is the settings that will apply to them",
+   "was": "これらの設定は、2つ目のワークスペースが作成され、すべてのワークスペースに適用された後に利用可能になります。",
+   "s": "これらの設定は、2つ目のワークスペースを作成すると利用可能になり、すべてのワークスペースに適用されます。"
+  },
+  {
+   "id": "Management:VisitSpace",
+   "type": "style",
+   "sev": "minor",
+   "d": "Checkbox label is written as an instruction to the user instead of an option",
+   "was": "作成後、このワークスペースへ移動してください",
+   "s": "作成後にこのワークスペースへ移動する"
+  },
+  {
+   "id": "Metadata:OperatorContains",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The leading particle 「を」 dangles after the colon in the filter chip",
+   "was": "を含む",
+   "s": "含む"
+  }
+ ]
+}

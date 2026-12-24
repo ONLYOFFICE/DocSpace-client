@@ -1,0 +1,800 @@
+{
+ "lang": "ko-KR",
+ "unit": "u05",
+ "at": "2026-12-24T14:50:37.875Z",
+ "hashes": "7bbb57598ac902702ab2810a66de031fbf86b68f5900ecec006aba61066de2092b80a892e20b47c599d9f40ea7c42f5b1b08babec02a25ebf05f62067984dac75ad8b2619213c9c774dab73078a5d7a0f26391904d5e94d404d97c10bc053a254943ee782e334acd84abcd37a2f82f4dffb6c9d3616cbab540c0e61d3e5ad4f740e47c278b80ed58fe222f38c8b99143f9f35af2dfb16efebb84f06b40f3eb812f68ee796d9b70025b2fdd58cce12c92161280872f8174c5212b876a43452235aa1c38f54e9a63c20bf4a9d9e8831ef39a9e6daf0571089fea8638d40dffdefc539bdf94bfc2c1c88f40312ed01c3e50d7074f9dcfab65a38772f40b1cfd77cbef08000eee771ab1e3a54dad36617aee7e92e181c7487880a89e6542abb57a08cf07f47c3eea3f574cba4bb57026340f3f891be8ef2fbf045c16446771cddcc86749ebad197c34bc755eb382f21a9010779ec281397665007159df715011992e8e19956e5faf0d8907de1f107755335eed4e4ebd3878c4c2ddbd22bf2a1de680c84904f6d459dd0d02ad799d93e3f458214fe712866d341af8912cd6222a5bf86e325a29ae50d7b2f8696b24bf581ff78272627a7e45babd16c7388ba93609427c05ad9b23800b5efa427a907ae3f45f19c046acd65d11f9ffdcb969114d9e1827dbef992e3013a20f794e8b5de0bc2c570d5f86bb2fb4ae8aeae99faa5ba6fcb60f78aaeae8fe51cb47d1d89872331d63fd4b4ea3da7ae6cd478ceebfe1fca55d872a6f36b5540ecbd3caa96d1bf4fcbd0cac34099254faff568613d2de51720fda602411a9fbb3f7fea4307b01c906e6583978a6f7ff89937cd9e0a8b06e374a77e5a478cd53e01b4c93ac7c70b71a92d1d06e1a67fa71653026d82bd999d00da6e11e1deb7e86d6a83a7bcbcefefcd1d0113298debc0e89231b4cc81352a6ee1bf4294991298180462beeac8cfaa8ea63d9e0bc2846457a77b33b68a839eaba1efc6b64da91a87782bcda4ceef6df6ac7c99bb8976fcd9dd4709f4afbd9fed55b3982475e0e93bf3c13c7f6f22d615e99812fe0fc0e423f07f3cd92b27ce2748c22e397232586e91a2accf954f56774088918dbb16d9d68cefd3d27d87a200477c102569e1e48be63e79da091b58f3916f31081af2049f0892ee0dd713ebfbbe8346ae7499926b08e0eaf4c09f6d45aacc8c0911bf4aae2a2e4774a8fc732a1c8feb9a70fa4b91d4378a143f91c3c51aeb9979b724435115056436356d7a73e2498434ed3b42e04dfa060c7a42d632726228c2a86d88de0f2a0364a30114b5d827ebb0b2cc46119a89749cd538bc3c8cbe55cef776c95a2d6a1f82b45fb5f386855a18a394c0ec99cf3d939207a9e3b02ff116d29e5cd23acc103245bfeb7ef749be14923d5a2f5548c42b3940e0cff4d4a9015930b3151d5e5191b8222a0bb6cf38690bfdf1bcaeca2f9049913b051cf6aad086cb60908d7e2ce87b8f56a80f22313faae88e36396755566554410cb40cf10dc3d64e0186a3ec85a5c43f0283c0b6ec3f6801aaf03fa6745b44fb6470145fa3f5221e2c5eb7e0696483e14189f1161ec39fcdc6951955b08abfc3e8b463abe87cff9b3670fc539a67a8ea4d3e48119b2fbcadf52ed91a08face1153d3ef3d3dac0d83ad9277a21978ba7884632a5bf7860da64a75c67e679cbcb71db464509c4aa4198a5972808286ae9549625e50b2249cbf0bfd3b9e7907603609656ffb2f2c5d1d320a0056aebd691ae638df45778ec1c639504e3d80bed947aca4cd32aab12bbdacd73584ad16ca68c02872d982f97b8489d7963fcc0829947cf4733e69d15d853a678ff416fd7bb3f861eba634eecd6c85eeb6ec6ffa97cbf1b80887a9caca9e67cc89d138d037b0d1acb21c1b9a841c62cafb8683f22955f1d3fc3934d228f90ed0cfe9fbd5a5a1a3495e46ab5582b2cb8e211982049ea25df0cd5de0a4d7631016b99ef6e07a815e095b161c810382b6723484fe910aff900d7798ddc27bd951214693a0f81869e892d15c7996ea57c0d13360dd645c19cc10c4370ef70c485de5a3ded0a71e087c219922d09cdb20abd6850252d76b6581d2fc80eb8c00ef177309d2ff4b31999bb42d375f022224955264cd609aa390a5a0def8907fc977090da7632dad27c23130bf38c789f5db66aa1614b960fd848f4f6c65f3dca69d0da0004ca5ae2d873f905159ec48f24f7b92c4fce57297ea7948deb687870cdcc7ed52f077bb776b956c0287c66911784695120f68e2ccbb84ef44ce1e70b27a9a564b1a25a9f6d497b4aaa3880827fb0b8737c26c7615213891dadb8684596f1a8775b33f6491f3a3d3326576b8db4b194b2e091d05f55869f7791727b976fd0bbddc160ba0d73c079f9f8503b1f962f2768c631f9956e013f76a94c55a96c7a6bef4e400ff6a0db155896daed769e5b5900c92dc118d28763a94ea2e9732c79b837c19d83acd1ef3b9da0f0b7c42f6a60d22c3dd2d2b7d110f93b0dcef04ac3a0ede848ea8f5b36e3b80d407401462db0355cf622c8dfd9b68cfd9d9ffa69688810ae26d9736df34b9dd4c8655955eb9d06b87b1f3e464e1e62c26e1f50",
+ "findings": [
+  {
+   "id": "EmptyView:ManageAccess",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Access rights is '액세스 권한' in the interface, not '접근 권한'.",
+   "was": "접근 권한 관리",
+   "s": "액세스 권한 관리"
+  },
+  {
+   "id": "EmptyView:MigrationDataDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The particle '으로' is wrong after a product name ending in a vowel sound.",
+   "was": "{{organizationName}} Workspace, Google Workspace 또는 Nextcloud에서 {{productName}}으로 데이터를 이전하세요.",
+   "s": "{{organizationName}} Workspace, Google Workspace 또는 Nextcloud에서 {{productName}}(으)로 데이터를 이전하세요."
+  },
+  {
+   "id": "EmptyView:UploadFromPortalTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage is '스토리지' in the interface, not '저장소'.",
+   "was": "저장소에서 업로드",
+   "s": "스토리지에서 업로드"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'뒤의 파일' means 'the files behind'; the sentence says that after the lifetime ends the files are deleted.",
+   "was": "뒤의 파일은 영구적으로 삭제됩니다.",
+   "s": "그 후 파일은 영구적으로 삭제됩니다."
+  },
+  {
+   "id": "Files:ExitWithoutSavingDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'변경 사항을 만들었습니다' is a literal calque of 'made changes'.",
+   "was": "인덱스에서 변경 사항을 만들었습니다. 저장하지 않고 계속하면 해당 변경 사항이 적용되지 않습니다.",
+   "s": "인덱스를 변경했습니다. 저장하지 않고 계속하면 해당 변경 사항이 적용되지 않습니다."
+  },
+  {
+   "id": "Files:ExportingIndex",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Progress status reads as an action name; the sibling statuses use '중'.",
+   "was": "인덱스 내보내기",
+   "s": "인덱스 내보내는 중"
+  },
+  {
+   "id": "Files:FileRenamed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The particle '으로' is fixed although the title may end in a vowel.",
+   "was": "'{{oldTitle}}' 문서 이름이 '{{newTitle}}'으로 변경되었습니다",
+   "s": "'{{oldTitle}}' 문서 이름이 '{{newTitle}}'(으)로 변경되었습니다"
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'After that' is lost, and '파일들이 이동될 것입니다' is a calque.",
+   "was": "파일들이 {{sectionName}}으로 이동될 것입니다.",
+   "s": "그 후 파일은 {{sectionName}}으로 이동됩니다."
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The particle '으로' is fixed although the title may end in a vowel.",
+   "was": "'{{folderTitle}}' 폴더 이름이 '{{newFoldedTitle}}'으로 변경되었습니다",
+   "s": "'{{folderTitle}}' 폴더 이름이 '{{newFoldedTitle}}'(으)로 변경되었습니다"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is called '워크스페이스' in the interface, not '포털'.",
+   "was": "지식 기반용 파일 준비는 포털의 다른 AI 기능과 마찬가지로 유료입니다.",
+   "s": "지식 기반용 파일 준비는 워크스페이스의 다른 AI 기능과 마찬가지로 유료입니다."
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomWillBeCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'복사됨' says the files are already copied, while the heading lists files that will be copied.",
+   "was": "복사됨",
+   "s": "복사될 파일"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomWillNotBeCopied",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'복사되지 않음' reads as a past result; the heading lists files that will not be copied.",
+   "was": "복사되지 않음",
+   "s": "복사되지 않을 파일"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Progress status reads as an action name; the sibling statuses use '중'.",
+   "was": "읽음으로 표시",
+   "s": "읽음으로 표시 중"
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Progress status reads as the command 'Move to trash'; the sibling statuses use '중'.",
+   "was": "휴지통으로 이동",
+   "s": "휴지통으로 이동 중"
+  },
+  {
+   "id": "Files:OpenedViaLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'열음' is a wrong noun form of '열다', access rights is '액세스 권한', and the quotes are lost.",
+   "was": "링크를 통해 열음: 접근 <strong>{{access}}</strong>.",
+   "s": "링크를 통해 열림: 액세스 권한 <strong>\"{{access}}\"</strong>."
+  },
+  {
+   "id": "Files:Reorder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'재정리' means tidying up; the result toast says '재정렬'.",
+   "was": "재정리",
+   "s": "재정렬"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Gaps in numbering became '공간', the word for form spaces, and the second sentence is unintelligible.",
+   "was": "재정리 작업은 인덱스에서 공간을 제거합니다. 파일은 오프셋을 사용하여 누락된 인덱스를 채우는 순서대로 다시 인덱싱됩니다.",
+   "s": "재정렬 작업은 인덱스의 빈 번호를 제거합니다. 누락된 인덱스가 채워지도록 파일이 순서대로 다시 인덱싱됩니다."
+  },
+  {
+   "id": "Files:RoomEmptyContainerDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "A stray syllable '서' is left at the start of the sentence.",
+   "was": "서 첫 번째 방을 만드세요.",
+   "s": "첫 번째 방을 만드세요."
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The date is the subject, so the text says that the date itself will be moved.",
+   "was": "{{date}}은(는) {{sectionName}}으로 이동될 예정입니다.",
+   "s": "{{date}}에 {{sectionName}}으로 이동될 예정입니다"
+  },
+  {
+   "id": "Files:ShareFolderRoomDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'파일을 공동작업할' is ungrammatical, as '공동 작업하다' takes no object here.",
+   "was": "새 방이 생성되고 선택한 폴더의 모든 내용이 해당 방에 복사됩니다. 그 다음 다른 사용자를 초대하여 방에 있는 파일을 공동작업할 수 있습니다.",
+   "s": "새 방이 생성되고 선택한 폴더의 모든 내용이 해당 방에 복사됩니다. 그런 다음 다른 사용자를 초대하여 방에 있는 파일로 공동 작업할 수 있습니다."
+  },
+  {
+   "id": "Files:SyncWithDatabaseError",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'데이터화 실패' means 'failed to turn into data'; synchronization with the database is lost.",
+   "was": "데이터화 실패했습니다.",
+   "s": "데이터베이스와 동기화하지 못했습니다"
+  },
+  {
+   "id": "Files:SyncWithDatabaseStatus",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The counter '개' must be attached to the number.",
+   "was": "동기화됨: {{total}} 개 중 {{success}} 개",
+   "s": "동기화됨: {{total}}개 중 {{success}}개"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is a number and needs the counter '개'.",
+   "was": "{{element}} 요소 복사",
+   "s": "{{element}}개 요소 복사"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is a number and needs the counter '개'.",
+   "was": "{{element}} 요소 이동",
+   "s": "{{element}}개 요소 이동"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The date is the subject, so the text says that the date itself will be deleted.",
+   "was": "{{date}}이 영구적으로 삭제됩니다",
+   "s": "{{date}}에 영구적으로 삭제됩니다"
+  },
+  {
+   "id": "Files:YourUserTypeHasChanged",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "User type names end in a vowel, so the fixed particle '으로' is wrong.",
+   "was": "슈퍼 관리자 <1>{{adminName}}</1>이(가) 귀하의 사용자 유형을 <1>“{{userType}}”</1>으로 변경했습니다.",
+   "s": "슈퍼 관리자 <1>{{adminName}}</1>이(가) 귀하의 사용자 유형을 <1>“{{userType}}”</1>(으)로 변경했습니다."
+  },
+  {
+   "id": "FilesTour:TourSharedEmpty",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Access rights is '액세스 권한' in the interface, not '접근 권한'.",
+   "was": "아직 공유된 항목이 없습니다. 누군가 접근 권한을 주면 파일과 폴더가 여기에 표시됩니다.",
+   "s": "아직 공유된 항목이 없습니다. 누군가 액세스 권한을 주면 파일과 폴더가 여기에 표시됩니다."
+  },
+  {
+   "id": "FillPDFDialog:FillOutButtonLabel",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A button label must not end with a colon.",
+   "was": "작성:",
+   "s": "작성"
+  },
+  {
+   "id": "FillPDFDialog:FillPDFDialogTitle",
+   "type": "style",
+   "sev": "major",
+   "d": "'다음으로 작성:' is a word-for-word fragment that does not work as a dialog title.",
+   "was": "다음으로 작성:",
+   "s": "양식 작성 방법"
+  },
+  {
+   "id": "FormGallery:ErrorViewHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The gallery is the object of '사용할 수 없습니다', so the subject particle '가' is wrong.",
+   "was": "갤러리가 일시적으로 사용할 수 없습니다.",
+   "s": "갤러리를 일시적으로 사용할 수 없습니다"
+  },
+  {
+   "id": "FormsTour:FormsFillYourself",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The menu item Fill is labelled '채우기', so the quoted '양식을 작성해주세요' cannot be found.",
+   "was": "양식을 직접 작성하시나요? 양식이 시작되면 ‘양식을 작성해주세요’를 선택하거나 양식을 열어 내 사본을 작성하세요. 초안은 제출할 때까지 {{inProgress}}에 보관됩니다.",
+   "s": "양식을 직접 작성하시나요? 양식이 시작되면 ‘채우기’를 선택하거나 양식을 열어 내 사본을 작성하세요. 초안은 제출할 때까지 {{inProgress}}에 보관됩니다."
+  },
+  {
+   "id": "FormsTour:FormsShare",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The menu item Fill is labelled '채우기', so the quoted '양식을 작성해주세요' cannot be found.",
+   "was": "양식 메뉴에서 ‘작성 시작’을 선택해 양식을 시작하세요. 그런 다음 링크를 공유하거나 사람들을 {{formFiller}}(으)로 공간에 초대하세요. 초대된 사람은 ‘양식을 작성해주세요’를 선택하거나 양식을 열어 자신의 사본을 작성할 수 있습니다.",
+   "s": "양식 메뉴에서 ‘작성 시작’을 선택해 양식을 시작하세요. 그런 다음 링크를 공유하거나 사람들을 {{formFiller}}(으)로 공간에 초대하세요. 초대된 사람은 ‘채우기’를 선택하거나 양식을 열어 자신의 사본을 작성할 수 있습니다."
+  },
+  {
+   "id": "FormsTour:FormsTemplates",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Access rights is '액세스 권한' in the interface, not '접근 권한'.",
+   "was": "같은 양식을 다시 수집하시나요? 공간을 템플릿으로 저장해 양식, 폴더, 설정을 재사용하세요. 템플릿에서 다음 공간을 만든 후, 응답을 수집하기 전에 접근 권한이 있는 사람을 검토하세요.",
+   "s": "같은 양식을 다시 수집하시나요? 공간을 템플릿으로 저장해 양식, 폴더, 설정을 재사용하세요. 템플릿에서 다음 공간을 만든 후, 응답을 수집하기 전에 액세스 권한이 있는 사람을 검토하세요."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysClearAll",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'선택 삭제' reads as deleting the selected items; the hotkey only deselects them.",
+   "was": "모든 선택 삭제",
+   "s": "모든 선택 해제"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreatePresentation",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word is misspelled and split, and the form differs from the sibling labels ending in '만들기'.",
+   "was": "프리젠 테이션을 만듭니다",
+   "s": "프레젠테이션 만들기"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateSpreadsheet",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word is split by a space, and the form differs from the sibling labels ending in '만들기'.",
+   "was": "스프레드 시트를 만듭니다",
+   "s": "스프레드시트 만들기"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysGoToParentFolder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text says to move the folder one level up instead of going to the parent folder.",
+   "was": "한 레벨 위로 폴더 이동",
+   "s": "한 단계 위 폴더로 이동"
+  },
+  {
+   "id": "InfoPanel:FormRoomAINotConnectedDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object particle after 'Ask AI' must be '를'.",
+   "was": "응답을 구조화된 데이터로 저장합니다. \"Ask AI\"을 통한 AI 기반 분석을 사용하려면 공간 설정에서 데이터베이스 동기화를 활성화하세요.",
+   "s": "응답을 구조화된 데이터로 저장합니다. \"Ask AI\"를 통한 AI 기반 분석을 사용하려면 공간 설정에서 데이터베이스 동기화를 활성화하세요."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Two '에' phrases in a row break the first sentence, and the particle after 'Ask AI' must be '를'.",
+   "was": "양식의 응답은 연결된 데이터베이스에 여기에 저장됩니다. AI로 데이터를 분석하려면 특정 양식을 열고 \"Ask AI\"을 클릭하세요.",
+   "s": "양식의 응답은 연결된 데이터베이스를 통해 여기에 저장됩니다. AI로 데이터를 분석하려면 특정 양식을 열고 \"Ask AI\"를 클릭하세요."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The particles after 'Ask AI' must be '로' and '를'.",
+   "was": "\"Ask AI\"으로 데이터를 분석하고, 차트를 만들고, 인사이트를 발견하세요. 시작하려면 양식을 선택하고 \"Ask AI\"을 클릭하세요.",
+   "s": "\"Ask AI\"로 데이터를 분석하고, 차트를 만들고, 인사이트를 발견하세요. 시작하려면 양식을 선택하고 \"Ask AI\"를 클릭하세요."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIUnlockTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'힘을 잠금 해제하세요' is a literal calque of 'unlock the power'.",
+   "was": "AI의 힘을 잠금 해제하세요",
+   "s": "AI의 강력한 기능을 활용해 보세요"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The Complete folder is shown to users as '완료', but the English name is left here.",
+   "was": "양식 응답이 스프레드시트로 Complete 폴더에 자동 저장됩니다.",
+   "s": "양식 응답이 스프레드시트로 완료 폴더에 자동 저장됩니다."
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabase",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The particle after 'Ask AI' must be '로'.",
+   "was": "양식 데이터를 \"Ask AI\"으로 분석하고, 차트를 만들고, 인사이트를 발견하려면 \"통합\"에서 데이터베이스를 연결하세요.",
+   "s": "양식 데이터를 \"Ask AI\"로 분석하고, 차트를 만들고, 인사이트를 발견하려면 \"통합\"에서 데이터베이스를 연결하세요."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The Complete folder is shown to users as '완료', but the English name is left here.",
+   "was": "Complete 폴더로 이동",
+   "s": "완료 폴더로 이동"
+  },
+  {
+   "id": "InfoPanel:GroupsEmptyScreenText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling placeholders all say '여기에서 … 세부 정보를 확인하세요'.",
+   "was": "여기 그룹 세부 정보 보기",
+   "s": "여기에서 그룹 세부 정보를 확인하세요"
+  },
+  {
+   "id": "InfoPanel:Resolution",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'결의' is a resolution passed by a meeting; the label shows the image or video resolution.",
+   "was": "결의",
+   "s": "해상도"
+  },
+  {
+   "id": "JavascriptSdk:AllTypes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Type is '유형' in the interface, not '타입'.",
+   "was": "모든 타입",
+   "s": "모든 유형"
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The list is called '허용 목록' elsewhere, and 'secure resource download sources' is translated as 'secure resources'.",
+   "was": "이 설정은 콘텐츠 주입 공격으로부터 보호하는 데 사용할 수 있는 보안 메커니즘입니다. CSP는 보안 리소스 다운로드 소스를 설명합니다. '화이트리스트'에 포함되지 않은 리소스로부터의 다운로드는 차단됩니다. (프로토콜과 함께) 작동할 도메인을 지정하세요.",
+   "s": "이 설정은 콘텐츠 주입 공격으로부터 보호하는 데 사용할 수 있는 보안 메커니즘입니다. CSP는 리소스를 안전하게 불러올 수 있는 출처를 정의합니다. '허용 목록'에 포함되지 않은 리소스는 불러올 수 없도록 차단됩니다. 허용할 도메인을 프로토콜과 함께 지정하세요."
+  },
+  {
+   "id": "JavascriptSdk:CSPUrlHelp",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The ban on URL paths and extra characters is lost, and the sentence repeats '제공' without sense.",
+   "was": "제공된 도메인 이름만 제공해주세요.",
+   "s": "URL 경로나 추가 문자 없이 도메인 이름만 입력해 주세요."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateSubtitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The particle '과' is wrong after a product name ending in a vowel sound.",
+   "was": "{{organizationName}} {{productName}}과 {{serviceName}} 간의 문서 워크플로를 자동화하세요",
+   "s": "{{organizationName}} {{productName}}와(과) {{serviceName}} 간의 문서 워크플로를 자동화하세요"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The particle '을' is wrong after an organization name ending in a vowel sound.",
+   "was": "이미 준비된 통합 기능으로 {{organizationName}}을 비즈니스 플랫폼에 연결하거나, 샘플을 출발점으로 삼아 직접 통합 기능을 만들어 보세요.",
+   "s": "이미 준비된 통합 기능으로 {{organizationName}}을(를) 비즈니스 플랫폼에 연결하거나, 샘플을 출발점으로 삼아 직접 통합 기능을 만들어 보세요."
+  },
+  {
+   "id": "JavascriptSdk:FileTypeDisplay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Type is '유형' in the interface, not '타입'.",
+   "was": "파일 타입 표시",
+   "s": "파일 유형 표시"
+  },
+  {
+   "id": "JavascriptSdk:InitializeSDK",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Custom mode is labelled '사용자 지정', not '맞춤화'.",
+   "was": "제안된 모드 중 하나를 선택하거나 맞춤화를 이용하여 모든 매개변수를 수동으로 구성하세요.",
+   "s": "제안된 모드 중 하나를 선택하거나 '사용자 지정'을 이용하여 모든 매개변수를 수동으로 구성하세요."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCountDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'디스플레이 되는' is wrongly spaced, and the transliteration is unnatural for displaying a list.",
+   "was": "한 페이지에 디스플레이 되는 파일 / 폴더 수와 디스플레이를 시작할 페이지를 지정할 수 있습니다",
+   "s": "한 페이지에 표시되는 파일 / 폴더 수와 표시를 시작할 페이지를 지정할 수 있습니다"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The parameter can be '기간별 제한' or '파일 콘텐츠 복사 제한', after which '로' is wrong.",
+   "was": "이 링크는 {{parameter}}로 보호되어 있습니다. 링크를 구성하려면,",
+   "s": "이 링크는 {{parameter}}(으)로 보호되어 있습니다. 링크를 구성하려면,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The last parameter can end in a consonant ('제한'), after which '가' is wrong.",
+   "was": "이 링크에는 {{parameter1}} 및 {{parameter2}}가 설정되어 있습니다. 구성하려면,",
+   "s": "이 링크에는 {{parameter1}} 및 {{parameter2}}이(가) 설정되어 있습니다. 구성하려면,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The last parameter can end in a consonant ('제한'), after which '가' is wrong.",
+   "was": "이 링크에는 {{parameter1}}, {{parameter2}}, {{parameter3}}가 설정되어 있습니다. 구성하려면,",
+   "s": "이 링크에는 {{parameter1}}, {{parameter2}}, {{parameter3}}이(가) 설정되어 있습니다. 구성하려면,"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeConfigStep",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'매개변수' is written as one word everywhere else.",
+   "was": "필수 매개 변수를 사용하여 구성 개체를 생성하세요:",
+   "s": "필수 매개변수를 사용하여 구성 개체를 생성하세요:"
+  },
+  {
+   "id": "JavascriptSdk:RightPanelCollapsed",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox label is phrased as a message that the panel has been hidden.",
+   "was": "오른쪽 패널이 숨겨졌습니다",
+   "s": "오른쪽 패널 접힘"
+  },
+  {
+   "id": "JavascriptSdk:RoomTypeDisplay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Type is '유형' in the interface, not '타입'.",
+   "was": "방 타입 표시",
+   "s": "방 유형 표시"
+  },
+  {
+   "id": "JavascriptSdk:Scale",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'확대' means enlarging; the label is for the watermark scale percentage, which can also be smaller.",
+   "was": "확대",
+   "s": "배율"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field sets the text of the Select button; the translation says 'select the button text'.",
+   "was": "버튼 텍스트 선택",
+   "s": "선택 버튼 텍스트"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button selects items from the workspace; '워크스페이스로 선택' makes no sense.",
+   "was": "워크스페이스로 선택",
+   "s": "워크스페이스에서 선택"
+  },
+  {
+   "id": "JavascriptSdk:SelectTypes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Type is '유형' in the interface, not '타입'.",
+   "was": "타입 선택",
+   "s": "유형 선택"
+  },
+  {
+   "id": "JavascriptSdk:SubtitleDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'달으세요' is a wrong conjugation of '달다', and the source is a description, not a command.",
+   "was": "현재 디렉토리에 대한 추가 코멘트나 설명이 포함된 부제를 달으세요.",
+   "s": "현재 디렉토리에 대한 추가 코멘트나 설명이 포함된 부제입니다."
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label names the Plugins tab of the editor, not a plugin for tabs.",
+   "was": "탭 플러그인",
+   "s": "플러그인 탭"
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is '임베드' and in the imperative in all sibling descriptions.",
+   "was": "선택한 폴더에 파일을 업로드할 수 있는 업로더를 삽입합니다.",
+   "s": "사용자가 선택한 폴더에 파일을 업로드할 수 있도록 업로더를 임베드하세요."
+  },
+  {
+   "id": "JavascriptSdk:UploaderPresetInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed is '임베드' in all sibling descriptions, not '삽입'.",
+   "was": "등록 없이 사용자가 워크스페이스에 문서를 업로드할 수 있도록 업로더를 삽입하세요. 업로드할 수 있는 파일 형식을 선택하세요.",
+   "s": "등록 없이 사용자가 워크스페이스에 문서를 업로드할 수 있도록 업로더를 임베드하세요. 업로드할 수 있는 파일 형식을 선택하세요."
+  },
+  {
+   "id": "JavascriptSdk:VoidReturn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'공백' is a blank space; the log label means that the call returned no value.",
+   "was": "공백",
+   "s": "반환값 없음"
+  },
+  {
+   "id": "Ldap:LdapAddCertificateToStoreConfirmation",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'계속하시겠습니까' must be written without a space.",
+   "was": "이 인증서를 인증서 저장소에 추가하고 사용자 가져오기를 계속 하시겠습니까?",
+   "s": "이 인증서를 인증서 저장소에 추가하고 사용자 가져오기를 계속하시겠습니까?"
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says that all workspace data is pulled in, while syncing brings user data from the LDAP server.",
+   "was": "동기화하면 워크스페이스의 모든 데이터를 가져오고, 설정이 변경될 때마다 최신 상태로 유지됩니다. 가져올 새로운 사용자 데이터가 있을 때는 언제든지 동기화를 실행하세요.",
+   "s": "동기화하면 LDAP 서버에서 사용자 데이터를 가져와 워크스페이스에서 최신 상태로 유지합니다. 가져올 새로운 사용자 데이터가 있을 때는 언제든지 동기화를 실행하세요."
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'가져와집니다' is an ungrammatical double passive, and the last condition (neither gives a valid email) is distorted.",
+   "was": "다음 사항을 유의하세요: 워크스페이스 사용자 이메일은 '메일 속성' 설정에서 가져와집니다. 누락된 경우 다음과 같은 방식으로 구성됩니다: '로그인 속성 + @ + LDAP 도메인'. 이러한 이메일이 없는 경우 사용자는 워크스페이스 알림을 받지 못합니다.",
+   "s": "참고: 사용자의 이메일은 '메일 속성' 설정에서 가져옵니다. 해당 값이 없으면 '로그인 속성 + @ + LDAP 도메인' 형식으로 구성됩니다. 두 방법 모두 유효한 이메일을 제공하지 못하면 사용자는 알림을 받지 못합니다."
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The stray field name '그룹 DN' at the start breaks the sentence.",
+   "was": "그룹 DN 추가하려는 그룹이 포함된 디렉토리의 고유 이름을 입력하세요.",
+   "s": "추가하려는 그룹이 포함된 디렉토리의 고유 이름을 입력하세요."
+  },
+  {
+   "id": "Ldap:LdapGroupFilterTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'가져오기할' is not a valid verb form, and 'search LDAP filter' is copied word for word.",
+   "was": "가져오기할 그룹을 선택하기 위해 검색 LDAP 필터를 사용하세요. 해당 그룹의 사용자만 추가된다는 점을 참고하세요.",
+   "s": "가져올 그룹을 선택하려면 LDAP 검색 필터를 사용하세요. 해당 그룹의 사용자만 추가된다는 점을 참고하세요."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called '연락처' (Contacts) in the interface, not '계정'.",
+   "was": "LDAP 서버에서 워크스페이스 계정에 그룹을 추가하려면 이 옵션을 활성화하세요. 해당 그룹에 속한 사용자만 추가된다는 점을 참고하세요.",
+   "s": "LDAP 서버의 그룹을 워크스페이스 연락처에 추가하려면 이 옵션을 활성화하세요. 해당 그룹에 속한 사용자만 추가된다는 점을 참고하세요."
+  },
+  {
+   "id": "Ldap:LdapIntegrationDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name is '연락처', after which '을' is wrong, and member is '멤버' in the interface.",
+   "was": "LDAP를 통해 사용자와 그룹을 가져오고, 사용자가 LDAP 자격 증명으로 로그인할 수 있도록 합니다. 사용자는 이 설정을 저장하는 즉시 가져오며, 이후에 추가된 사용자는 처음 로그인할 때 가져옵니다. LDAP 로그인만 허용하려면 {{sectionName}}을 통한 신규 구성원 초대를 비활성화하세요: <1>{{link}}</1>",
+   "s": "LDAP를 통해 사용자와 그룹을 가져오고, 사용자가 LDAP 자격 증명으로 로그인할 수 있도록 합니다. 사용자는 이 설정을 저장하는 즉시 가져오며, 이후에 추가된 사용자는 처음 로그인할 때 가져옵니다. LDAP 로그인만 허용하려면 {{sectionName}}을(를) 통한 신규 멤버 초대를 비활성화하세요: <1>{{link}}</1>"
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The field expects the login of a user, while '로그인 사용자' reads as a logged-in user.",
+   "was": "LDAP 서버 읽기 액세스 권한을 가진 로그인 사용자를 지정하세요.",
+   "s": "LDAP 서버 읽기 액세스 권한이 있는 사용자의 로그인을 지정하세요."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subtitle of the LDAP item describes branding, copied from a wrong English source.",
+   "was": "사용자에게 브랜드 경험을 제공하기 위해 이 옵션을 사용하세요. 이러한 설정은 모든 워크스페이스에 적용됩니다.",
+   "s": "LDAP 서버를 연결하여 사용자와 그룹을 가져오고, 사용자가 LDAP 자격 증명으로 로그인할 수 있도록 하세요."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subtitle of the LDAP sync item describes company information, copied from a wrong English source.",
+   "was": "회사 정보를 지정하고, 외부 리소스에 대한 링크를 추가하고, 온라인 오피스 인터페이스에 표시되는 이메일 주소를 추가하세요.",
+   "s": "사용자와 그룹을 LDAP 서버와 수동으로 동기화하거나 자동 동기화를 설정하세요."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'두 번째 이름' is a literal 'second name'; the field is the surname, '성' in the interface.",
+   "was": "두 번째 이름",
+   "s": "성"
+  },
+  {
+   "id": "Ldap:LdapSettingsSerialNumber",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'일련번호' is one word.",
+   "was": "일련 번호",
+   "s": "일련번호"
+  },
+  {
+   "id": "Ldap:LdapToggleDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The last sentence follows an older text and says that the workspace authenticates users who send their login to the LDAP server.",
+   "was": "LDAP 서버의 사용자를 워크스페이스에 자동으로 추가하려면 이 옵션을 활성화하세요. 추가된 사용자는 LDAP 서버 자격 증명을 사용하여 인증할 수 있습니다. 워크스페이스에서는 사용자 비밀번호를 로컬에 저장하지 않고 LDAP 서버에 로그인 및 비밀번호를 전송하는 사용자를 인증합니다.",
+   "s": "LDAP 서버의 사용자를 워크스페이스에 자동으로 추가하려면 이 옵션을 활성화하세요. 추가된 사용자는 LDAP 자격 증명으로 로그인할 수 있습니다. 비밀번호는 로컬에 저장되지 않으며, 로그인은 LDAP 서버에서 직접 확인됩니다."
+  },
+  {
+   "id": "Ldap:LdapUserFilterTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'가져오기 해야 하는' is not a valid verb form, and 'search LDAP filter' is copied word for word.",
+   "was": "검색 LDAP 필터를 사용하여 가져오기 해야 하는 사용자를 선택하세요.",
+   "s": "LDAP 검색 필터를 사용하여 가져올 사용자를 선택하세요."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'10초 내에' means within 10 seconds; the redirect happens after 10 seconds.",
+   "was": "10초 내에 <1>워크스페이스</1>로 리디렉션됩니다",
+   "s": "10초 후에 <1>워크스페이스</1>로 리디렉션됩니다"
+  },
+  {
+   "id": "Login:MessageSendPasswordRecoveryInstructionsOnEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account recovery is '복구' on the same page; '복원' is used for restoring data.",
+   "was": "가입에 사용하신 이메일을 입력해주세요. 해당 이메일로 비밀번호 복원 방법이 발송됩니다.",
+   "s": "가입에 사용하신 이메일을 입력해주세요. 해당 이메일로 비밀번호 복구 방법이 발송됩니다."
+  },
+  {
+   "id": "Login:PasswordRecoveryTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account recovery is '복구' on the same page; '복원' is used for restoring data.",
+   "was": "비밀번호 복원",
+   "s": "비밀번호 복구"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button is labelled '요청 전송', not '가입 요청', and the address the link goes to is lost.",
+   "was": "가입하시려면, 이메일을 입력한 뒤 가입 요청을 클릭하세요. 활성화 링크가 전송됩니다.",
+   "s": "가입하시려면 이메일을 입력한 뒤 '요청 전송'을 클릭하세요. 입력하신 주소로 계정 활성화 링크가 포함된 메시지가 전송됩니다."
+  },
+  {
+   "id": "Login:RegisterTextBodyBeforeDomainsList",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says that anyone with an email account can register; the restriction to the listed domains is lost.",
+   "was": "이메일 계정을 가진 사용자만 가입할 수 있습니다 -",
+   "s": "다음 도메인의 이메일 계정을 가진 사용자만 가입할 수 있습니다:"
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'확인하세요' means verify; the user has to tick the checkbox.",
+   "was": "기본 세션 기간은 20분입니다. 1년으로 설정하려면 이 옵션을 확인하세요. 원하시는 값으로 설정하려면 설정으로 이동하세요.",
+   "s": "기본 세션 기간은 20분입니다. 1년으로 설정하려면 이 옵션을 선택하세요. 원하시는 값으로 설정하려면 설정으로 이동하세요."
+  },
+  {
+   "id": "Login:SignInLdapHelper",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "It says to apply credentials to the domain instead of using the credentials of the corporate domain.",
+   "was": "기업 도메인에 자격 증명 사용",
+   "s": "기업 도메인의 자격 증명을 사용하세요"
+  },
+  {
+   "id": "MainBar:ConfirmEmailHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The address in brackets stands before '이메일' without a space.",
+   "was": "워크스페이스 기능에 액세스하려면 ({{ email }})이메일을 활성화하세요.",
+   "s": "워크스페이스 기능에 액세스하려면 이메일({{ email }})을 활성화하세요."
+  },
+  {
+   "id": "MainBar:RequestActivation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The link also resends the deactivation and deletion emails, where 'request activation' says the opposite.",
+   "was": "다시 한 번 활성화 요청",
+   "s": "이메일 다시 요청"
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The number and the limit are lost, so it says that the room itself will be exceeded.",
+   "was": "방이 곧 초과될 예정입니다: {{currentValue}} / {{maxValue}}",
+   "s": "방 수가 곧 한도를 초과할 예정입니다: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageQuotaHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage space is '스토리지 공간' in the sibling banners, and the limit is not mentioned.",
+   "was": "저장 공간 용량이 곧 초과될 예정입니다: {{currentValue}} / {{maxValue}}",
+   "s": "스토리지 공간이 곧 한도를 초과할 예정입니다: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The limit that is about to be exceeded is not mentioned, unlike in the sibling banners.",
+   "was": "관리자 수가 곧 초과됩니다: {{currentValue}} / {{maxValue}}",
+   "s": "관리자 수가 곧 한도를 초과할 예정입니다: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:WalletLowBalanceHeader",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'부족합니다' says that credits are insufficient; they are only running low.",
+   "was": "크레딧이 부족합니다: {{balance}}",
+   "s": "크레딧이 얼마 남지 않았습니다: {{balance}}"
+  },
+  {
+   "id": "Management:ConfigurationDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'도메인에 연결한 후' means connecting to the domain; the domain itself is what gets connected.",
+   "was": "주소 설정을 변경하려면 도메인을 현재 IP에 연결해야 합니다. 그렇게 하려면 도메인 설정에 대한 액세스 권한이 있는지 확인하세요. 도메인에 연결한 후 워크스페이스 이름을 생성하세요. 생성한 이름은 나중에 워크스페이스 설정을 이용하여 변경할 수 있습니다.",
+   "s": "주소 설정을 변경하려면 도메인을 현재 IP에 연결해야 합니다. 그렇게 하려면 도메인 설정에 대한 액세스 권한이 있는지 확인하세요. 도메인을 연결한 후 워크스페이스 이름을 생성하세요. 생성한 이름은 나중에 워크스페이스 설정을 이용하여 변경할 수 있습니다."
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'미래의 워크스페이스 이름' is a literal calque of 'future workspace name'.",
+   "was": "도메인을 IP 주소에 연결했습니다. 워크스페이스 주소 설정을 편집하려면 미래의 워크스페이스 이름을 설정해야 합니다",
+   "s": "도메인을 IP 주소에 연결했습니다. 워크스페이스 주소 설정을 편집하려면 사용할 워크스페이스 이름을 설정해야 합니다"
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'아니면 자동으로 수행됩니다' is colloquial and does not say what is done automatically.",
+   "was": "스토리지 암호화에는 다소 시간이 소요될 수 있습니다. 또한 프로세스 중에는 워크스페이스를 사용할 수 없게 됩니다. 스토리지가 충분하고 데이터가 백업되었는지 확인하세요. 자동 백업을 비활성화하고 실행 중인 모든 백업을 중지하는 것도 잊지 마세요. 아니면 자동으로 수행됩니다.",
+   "s": "스토리지 암호화에는 다소 시간이 소요될 수 있습니다. 또한 프로세스 중에는 워크스페이스를 사용할 수 없게 됩니다. 스토리지가 충분하고 데이터가 백업되었는지 확인하세요. 자동 백업을 비활성화하고 실행 중인 모든 백업을 중지하는 것도 잊지 마세요. 그렇지 않으면 이 작업이 자동으로 수행됩니다."
+  }
+ ]
+}

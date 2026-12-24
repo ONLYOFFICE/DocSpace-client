@@ -1,0 +1,552 @@
+{
+ "lang": "zh-CN",
+ "unit": "u01",
+ "at": "2026-12-24T13:44:54.846Z",
+ "hashes": "c7c707b5bb5049960b750f4fe902285458741504a700f75aa84b4ee31739854eaaa3798805bb50dbc998bc481127691d21ae0e5c246e195066742713595a583327316cce3c67f080276c3ee94576d335511c4493b5eeaac7465d232efc9b08cd043e87ed5184a97d1ecbc8b5ce37a9d087b17883b4d0b591cdc6cc4c0329470f4d0fb59b398551befcd3f5511046580184bba52e810ad2f06090cb996a2eb63779f3504305e8e96d0f8d29b55b8314e7705c7cb269a8df3cb5ee25402b9ac5717850ccb76d1defe314accbb8012a644589db2b090cde2fc8e627ae2905e8e96d24eac6de0f8d29b5884fec53efb38e3eb665ac8e16559a207ce5ad3a77d881d985f276e9b8f67cdacef46ec7183326f0fd9e2624f1025750f6ffc3fecda46be18b15cb3649b384b984bbdb79df9845c679f3d62057ef8ed0f89bd5c4e307c3b3d50f64aac383aea2499ae2085b7e5ae3660e5339818ecb18cd16b12f6676a0c378454aea91d0d8e14c920085dd223bf2942b62ee13ac088ac3c9a6efe065c53f44ce8baf585eee374a1e8578d077ec79e105b12d2b40115afc6997c1f42fd8573c10058404da04b82c350d2a46f4b8b4c0236164a54b94e197b17ca8fbd3c8454b0b1dfb198354ad51d377e86fa0213bb8e55572403dc872f6ffcec001e3bf2e8b1579c4b7a60294b5147e42df9890db5c47e2bd40940e06e28f744801c7dcc318c8c2466a514caaafd1c919fa1ec3fb6c40d837cc9452fe499130da79754354e29ab25170891f204f70c0f81737d188c609e7e821f65d5c05ac78d10cddb7630a3095befb64677a889d292d78a4dd965e9946a67b1a3025a42e932443a9b620af766bd38f9b35305165840b39400b5e84d79f1b3442b866266ebf398fe8715629662672dc9a163be069877bb7cb13bfc434ed81e75c34df1ffb80dc0ee5b96beb239ab8f5584fbe4f12af94adeb68b0f8ff1b37c75924680379e1673988fbe0dcea22917e9cc6bc1e0b7250bfc3e5fa16e6c75f475aa40e2e20be2a17984b09499f431c890bca39b6e63225bc38a5ece0ed292da144708979c3b0612d4ec3932255bf6b1d24fab04908a2bb754a681b0e4740f99f1fed707f0495284b67f6b5e08cb55306fc99e7a538cf266ed7326a34e2f3d118d0cf9b3b7e804207a5a1cf305e7dfa5c511e5a6a4432fb860dff935aec18a4313ddeadbd2bffe6173aa3f3d1b05b52424f9350faa56f4e9b212b407f44104592fe41f51fc1f8dc61c580cd3600706770678f343ae388e57eb3dbe93f1af83e88c62eefc958955f875ce2f1069c75fe8b01b7e63f96babce8ea1d52c43ce4f2c8075b67aded80a1f9a82a82231f58381043076205ba0d3090e6705c4a258e99b7a6ce69c371266c506f0e817054349d1efe1ca93b79aa589c23303739023cb0b4253f8875b32bf42476565e0cb80f84104bc44b75d89286e31ae9dad5c0f1d58b2c7b80ccd74149ddedd394041bb0742d7cef26ebf55fd55b3c741fb49af74a672227aac9ca4663a4305740b25efa9bbce5ad7e4c779c2eb419e3c32ef759b714e9c2d3cc39f21131247511446533ebfb2d83148e14133b782c2a97bbf2a1cc66cd243858d5f23dc92c1f46e00603f36d00743293e96681105dcd37af449320c4b5f0189e68251fdd216c6fda207f9e24c8661bbe8476e6454fe543169bee30b9538e33e679d3b643a9fead03e3d345785cdbf23600777283e6eac7ba3b34097ea10bc9709124d43ed3199d1a64daa150dd8b109cd3c7bea020f2c60fb7db1d50b2c81234b6031be2147a524d6a4863838f9b5480311ba3ab57ce6b56a45cab9d6bddc46babde8d080a238e0547636177214ce082eab809540516f6619f11694364a6223da09e48a0e19bcc331c09f8bce8a5643a4208100ec56aec29ee052dcf3345265d690541288f9494b5fa67dd16e520ddc8e82bfdb5741caf9bf7be3254055bcbc7fcca928a5d35e2dd51bf87a9156f8e3baa530080dcf698e12f7daea593f0e5d9e1e0c720fea87f58b2140c335bac47439f4478992c4c2abf9818703a5a967fb90d",
+ "findings": [
+  {
+   "id": "AiSuggestions:AiFormCheckTheAnswersPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'附加表单' reads as 'an additional form'; the source means the form attached to the chat.",
+   "was": "检查附加表单中的答案是否存在缺失、不一致或不合理的值，并在不修改文件的情况下说明每一处发现。如果未提供这些信息，请询问我必填字段和校验规则。",
+   "s": "检查所附表单中的答案是否存在缺失、不一致或不合理的值，并在不修改文件的情况下说明每一处发现。如果未提供这些信息，请询问我必填字段和校验规则。"
+  },
+  {
+   "id": "AiSuggestions:AiFormCollectResponsesIntoATablePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'附加表单' reads as 'an additional form'; the source means the form attached to the chat.",
+   "was": "请将附加表单中的答案汇总成表格：每个字段一列，每条回复一行，并告诉我哪些值无法读取。如果未提供这些信息，请询问我需要包含哪些字段以及排列顺序。",
+   "s": "请将所附表单中的答案汇总成表格：每个字段一列，每条回复一行，并告诉我哪些值无法读取。如果未提供这些信息，请询问我需要包含哪些字段以及排列顺序。"
+  },
+  {
+   "id": "AiSuggestions:AiFormCreateAReportFromTheFormPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'附加的表单' reads as 'an additional form'; the source means the form attached to the chat.",
+   "was": "请根据附加的表单生成一份报告：它收集了什么、答案说明了什么，以及由此得出的结论。在保存任何内容之前，请先展示拟定的结构。如果未提供这些信息，请询问我目标读者和期望的篇幅。",
+   "s": "请根据所附表单生成一份报告：它收集了什么、答案说明了什么，以及由此得出的结论。在保存任何内容之前，请先展示拟定的结构。如果未提供这些信息，请询问我目标读者和期望的篇幅。"
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt says to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "重命名当前文件夹中的文件夹，并在应用前展示建议的更改。如果未提供这些信息，请询问我新的名称。",
+   "s": "重命名当前文件夹，并在应用前展示建议的更改。如果未提供这些信息，请询问我新的名称。"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceAddAFormFromTheGallery",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The gallery is the template gallery, named '模板库' elsewhere; a bare '库' is unclear.",
+   "was": "从库中添加表单",
+   "s": "从模板库中添加表单"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceAddAFormFromTheGalleryPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The gallery is the template gallery, named '模板库' elsewhere; a bare '库' is unclear.",
+   "was": "在展示所选模板和建议名称后，将库中的表单添加到当前表单空间。如果未提供这些信息，请询问我确切的范围、期望的结果以及任何重要限制。",
+   "s": "在展示所选模板和建议名称后，将模板库中的表单添加到当前表单空间。如果未提供这些信息，请询问我确切的范围、期望的结果以及任何重要限制。"
+  },
+  {
+   "id": "AiSuggestions:FormsFavoritesFindTheFormYouNeed",
+   "type": "style",
+   "sev": "minor",
+   "d": "This label addresses the user with informal '你', while the interface uses '您'.",
+   "was": "找到你需要的表单",
+   "s": "找到您需要的表单"
+  },
+  {
+   "id": "AiSuggestions:FormsRecentWhereActionIsNeededPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "The prompt asks to find 'situations' in spaces instead of the Form Spaces themselves, and the sentence is clumsy.",
+   "was": "找出最近的表单空间中设置未完成、回复待处理、存在错误或需要其他操作的情况。如果未提供这些信息，请询问我确切的范围、期望的结果以及任何重要限制。",
+   "s": "找出设置未完成、有待处理回复、存在错误或需要其他操作的最近的表单空间。如果未提供这些信息，请询问我确切的范围、期望的结果以及任何重要限制。"
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence copies the garbled English and says to save 'this item' as a template inside available templates; the current form is what gets saved.",
+   "was": "以清晰、可复用的结构，将该项目保存为可用表单模板中的模板。如果未提供这些信息，请询问我模板名称、预期使用场景以及需要应用的更改。",
+   "s": "将当前表单保存为结构清晰、可复用的模板。如果未提供这些信息，请询问我模板名称、预期使用场景以及需要应用的更改。"
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateADocumentFromADescriptionPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'在文件中创建' reads as 'create inside a file'; Files is the section, written “文件”部分 in the other prompts.",
+   "was": "根据描述创建文档。请询问我用途、受众、要点、语气和期望篇幅，然后在文件中创建。",
+   "s": "根据描述创建文档。请询问我用途、受众、要点、语气和期望篇幅，然后在“文件”部分中创建。"
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateAPresentationOnATopicPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'在文件中创建' reads as 'create inside a file'; Files is the section, written “文件”部分 in the other prompts.",
+   "was": "就某个主题创建演示文稿。请询问我受众、目的、要点、幻灯片数量和期望风格，然后在文件中创建。",
+   "s": "就某个主题创建演示文稿。请询问我受众、目的、要点、幻灯片数量和期望风格，然后在“文件”部分中创建。"
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateASpreadsheetForMyTaskPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'在文件中创建' reads as 'create inside a file'; Files is the section, written “文件”部分 in the other prompts.",
+   "was": "为我的任务创建电子表格。请询问我需要跟踪或计算什么、需要包含哪些字段以及结果应如何组织，然后在文件中创建。",
+   "s": "为我的任务创建电子表格。请询问我需要跟踪或计算什么、需要包含哪些字段以及结果应如何组织，然后在“文件”部分中创建。"
+  },
+  {
+   "id": "AiSuggestions:OverviewFindATemplateFromTheLibraryPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'在文件中打开' reads as 'open inside a file'; Files is the section, written “文件”部分 in the other prompts.",
+   "was": "在模板库中查找适合我任务的模板。请询问我想创建什么，明确用途和内容，然后推荐最合适的选项，并在文件中打开所选模板。",
+   "s": "在模板库中查找适合我任务的模板。请询问我想创建什么，明确用途和内容，然后推荐最合适的选项，并在“文件”部分中打开所选模板。"
+  },
+  {
+   "id": "AiSuggestions:OverviewPrepareADocumentForPDFPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'在文件中创建源文档' reads as 'create inside a file'; Files is the section, written “文件”部分 in the other prompts.",
+   "was": "准备可导出为 PDF 的文档。请询问我用途、内容、页面格式和视觉要求，然后在文件中创建源文档并为导出 PDF 做好准备。",
+   "s": "准备可导出为 PDF 的文档。请询问我用途、内容、页面格式和视觉要求，然后在“文件”部分中创建源文档并为导出 PDF 做好准备。"
+  },
+  {
+   "id": "AiSuggestions:PluginsChangePluginPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "The prompt addresses the assistant with formal '您', while the other prompts use '你'.",
+   "was": "我想更改您之前构建的一个插件。询问我是哪一个插件以及需要更改什么，然后根据其源代码压缩包重新构建。",
+   "s": "我想更改你之前构建的一个插件。询问我是哪一个插件以及需要更改什么，然后根据其源代码压缩包重新构建。"
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentWhereMyActionIsNeededPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "The prompt asks to find 'situations' in rooms instead of the rooms themselves, and the sentence is clumsy.",
+   "was": "找出最近的房间中包含需要我处理的任务、问题、审批或文档的情况。如果未提供这些信息，请询问我确切的范围、期望的结果以及任何重要限制。",
+   "s": "找出包含需要我处理的任务、问题、审批或文档的最近的房间。如果未提供这些信息，请询问我确切的范围、期望的结果以及任何重要限制。"
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence copies the garbled English and says to save 'this item' as a template inside available templates; the current room is what gets saved.",
+   "was": "以清晰、可复用的结构，将该项目保存为可用房间模板中的模板。如果未提供这些信息，请询问我模板名称、预期使用场景以及需要应用的更改。",
+   "s": "将当前房间保存为结构清晰、可复用的模板。如果未提供这些信息，请询问我模板名称、预期使用场景以及需要应用的更改。"
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The sentence copies the garbled English and does not say that the selected template is updated.",
+   "was": "在可用的房间模板中更新模板，并在应用前展示建议的更改。如果未提供这些信息，请询问我模板名称、预期使用场景以及需要应用的更改。",
+   "s": "更新所选房间模板，并在应用前展示建议的更改。如果未提供这些信息，请询问我模板名称、预期使用场景以及需要应用的更改。"
+  },
+  {
+   "id": "ChangeEmailDialog:EmailActivationDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The full sentence lacks its final period.",
+   "was": "激活说明将发送至输入的邮箱",
+   "s": "激活说明将发送至输入的邮箱。"
+  },
+  {
+   "id": "ChangePasswordDialog:MessageSendPasswordChangeInstructionsOnEmail",
+   "type": "style",
+   "sev": "minor",
+   "d": "'指示' means an order or directive; instructions sent by email are '说明', as in the neighbouring dialogs.",
+   "was": "将密码更改指示发送至<1>{{email}}</1>",
+   "s": "将密码更改说明发送至邮箱 <1>{{email}}</1>"
+  },
+  {
+   "id": "ChangePhoneDialog:ChangePhoneInstructionSent",
+   "type": "style",
+   "sev": "minor",
+   "d": "'指示' means an order; instructions are '说明' in the text of the same dialog, and the final period is missing.",
+   "was": "电话变更指示已成功发送",
+   "s": "手机号码更改说明已成功发送。"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural '他们' refers to a single user; the guest string uses '他'.",
+   "was": "如果您禁用此用户，他们将无法登录工作区，但他们的文档和数据将保持不变。",
+   "s": "如果您禁用此用户，他将无法登录工作区，但其文档和数据将保持不变。"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'此访客' is singular, while the message is about several guests.",
+   "was": "如果您启用此访客，他们将能够再次登录工作区。",
+   "s": "如果您启用这些访客，他们将能够再次登录工作区。"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural '他们' refers to a single user; the guest string uses '他'.",
+   "was": "如果您启用此用户，他们将能够再次登录工作区并访问他们的文档和数据。",
+   "s": "如果您启用此用户，他将能够再次登录工作区并访问其文档和数据。"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Room admins assign roles, but the translation says permissions ('权限').",
+   "was": "访客<strong>{{userName}}</strong>将被移至{{membersSection}}部分，并被分配<strong>'{{ secondType }}'</strong>类型。房间管理员可以创建和管理所分配的房间、邀请新用户并分配房间管理员及以下的权限。房间管理员可访问{{documentsSection}}部分。",
+   "s": "访客<strong>{{userName}}</strong>将被移至{{membersSection}}部分，并被分配<strong>'{{ secondType }}'</strong>类型。房间管理员可以创建和管理所分配的房间、邀请新用户并分配房间管理员及以下的角色。房间管理员可访问{{documentsSection}}部分。"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Room admins assign roles, but the translation says permissions ('权限').",
+   "was": "选定的访客将被移至{{membersSection}}部分，并被分配<strong>'{{ secondType }}'</strong>类型。房间管理员可以创建和管理所分配的房间、邀请新用户并分配房间管理员及以下的权限。房间管理员可访问{{documentsSection}}部分。",
+   "s": "所选访客将被移至{{membersSection}}部分，并被分配<strong>'{{ secondType }}'</strong>类型。房间管理员可以创建和管理所分配的房间、邀请新用户并分配房间管理员及以下的角色。房间管理员可访问{{documentsSection}}部分。"
+  },
+  {
+   "id": "Common:AIAgentAccessRedirectNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A section is '部分' in the twin room message and most strings, not '模块'.",
+   "was": "系统将在5秒后自动跳转至{{sectionName}}模块。",
+   "s": "系统将在 5 秒后自动跳转至{{sectionName}}部分。"
+  },
+  {
+   "id": "Common:AIAgentName",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A half-width colon is used in Chinese text instead of the full-width one.",
+   "was": "AI 智能体: {{AgentName}}",
+   "s": "AI 智能体：{{AgentName}}"
+  },
+  {
+   "id": "Common:AIApiKeysDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'token' is left in English, while the prices and usage strings of the same area say '令牌'.",
+   "was": "连接您自己的提供商 API 密钥，以使用该密钥运行模型。您的密钥优先：对该模型的请求将直接发送给提供商，而不经过 OpenRouter。提供商会就所用 token 向您收费，您的钱包仅需支付该金额 {{percent}}% 的服务费。",
+   "s": "连接您自己的提供商 API 密钥，以使用该密钥运行模型。您的密钥优先：对该模型的请求将直接发送给提供商，而不经过 OpenRouter。提供商会就所用令牌向您收费，您的钱包仅需支付该金额 {{percent}}% 的服务费。"
+  },
+  {
+   "id": "Common:AIApiKeysDescriptionNoPercent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'token' is left in English, while the prices and usage strings of the same area say '令牌'.",
+   "was": "连接您自己的提供商 API 密钥，以使用该密钥运行模型。您的密钥优先：对该模型的请求将直接发送给提供商，而不经过 OpenRouter。提供商会就所用 token 向您收费，您的钱包仅需支付基于该金额的服务费。",
+   "s": "连接您自己的提供商 API 密钥，以使用该密钥运行模型。您的密钥优先：对该模型的请求将直接发送给提供商，而不经过 OpenRouter。提供商会就所用令牌向您收费，您的钱包仅需支付基于该金额的服务费。"
+  },
+  {
+   "id": "Common:AIFeatureCheckGrammar",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'样式' is formatting style; the feature checks writing style, which is '文风'.",
+   "was": "检查语法和样式",
+   "s": "检查语法和文风"
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFee",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'token' is left in English, while the prices shown on the same page say '令牌'.",
+   "was": "模型通过 OpenRouter 运行，显示的价格为 OpenRouter 费率。标有 BYOK 的模型则使用您自己的提供商密钥运行：提供商会就所用 token 向您收费，您的钱包仅需支付该金额 {{percent}}% 的服务费。",
+   "s": "模型通过 OpenRouter 运行，显示的价格为 OpenRouter 费率。标有 BYOK 的模型则使用您自己的提供商密钥运行：提供商会就所用令牌向您收费，您的钱包仅需支付该金额 {{percent}}% 的服务费。"
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFeeNoPercent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'token' is left in English, while the prices shown on the same page say '令牌'.",
+   "was": "模型通过 OpenRouter 运行，显示的价格为 OpenRouter 费率。标有 BYOK 的模型则使用您自己的提供商密钥运行：提供商会就所用 token 向您收费，您的钱包仅需支付基于该金额的服务费。",
+   "s": "模型通过 OpenRouter 运行，显示的价格为 OpenRouter 费率。标有 BYOK 的模型则使用您自己的提供商密钥运行：提供商会就所用令牌向您收费，您的钱包仅需支付基于该金额的服务费。"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The entity is called an agent ('智能体') everywhere else; '项目' is the old name and also reads as 'item'.",
+   "was": "编辑项目",
+   "s": "编辑智能体"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The entity is called an agent ('智能体') in the interface, so the user cannot find '项目设置'.",
+   "was": "此项目的模型已不可用。请在项目设置中选择其他模型以继续对话。",
+   "s": "此智能体的模型已不可用。请在智能体设置中选择其他模型以继续对话。"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The entity is an agent and the role is '智能体管理员'; '项目经理' is a job title that does not exist in the interface.",
+   "was": "此项目的模型已不可用。请联系项目经理选择其他模型。",
+   "s": "此智能体的模型已不可用。请联系智能体管理员选择其他模型。"
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The entity is called an agent ('智能体') in the interface, not 'AI 项目'.",
+   "was": "此 AI 项目已不可用",
+   "s": "此智能体已不可用"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names project, instruction rooms and knowledge rooms instead of agent, skill sets and knowledge bases.",
+   "was": "为成员的对话绑定模型、指令房间和知识房间的项目。",
+   "s": "为成员的对话整合模型、技能集和知识库的智能体。"
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'与聊天对话' ('converse with the chat') is a calque that mixes two words for chat, and '在…上进行协作' is unnatural.",
+   "was": "由您选择的文本模型驱动的多功能对话。使用它来解决日常任务并在文本文档、电子表格和演示文稿上进行协作。添加到房间的所有文件将在您与聊天对话时自动用作上下文。",
+   "s": "由您选择的文本模型驱动的多功能对话。使用它来解决日常任务，并协作处理文本文档、电子表格和演示文稿。添加到房间的所有文件将在对话过程中自动用作上下文。"
+  },
+  {
+   "id": "Common:AccessSettings",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "As a settings tab '访问' reads as the verb 'visit'; the page manages access rights.",
+   "was": "访问",
+   "s": "访问权限"
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "As a tab name '访问' reads as 'visits'; the tab lists who has access to the template.",
+   "was": "访问",
+   "s": "访问权限"
+  },
+  {
+   "id": "Common:Active",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'启用' is the action 'Enable'; this is the status of a user, shown next to Pending and Disabled.",
+   "was": "启用",
+   "s": "已启用"
+  },
+  {
+   "id": "Common:AdditionalBackupsNotAvailable",
+   "type": "style",
+   "sev": "minor",
+   "d": "'充值钱包' is an unnatural collocation and the dash is not the Chinese one.",
+   "was": "额外备份不可用 — 充值钱包",
+   "s": "额外备份不可用——请为钱包充值"
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "style",
+   "sev": "minor",
+   "d": "The label and the price run together, so '额外备份每 1 次备份' reads as broken.",
+   "was": "额外备份每 1 次备份 {{currency}}。<1>详情</1>。",
+   "s": "额外备份：每次备份 {{currency}}。<1>详情</1>。"
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "style",
+   "sev": "minor",
+   "d": "The label and the price run together, so '额外备份每 1 次备份' reads as broken.",
+   "was": "额外备份每 1 次备份 {{currency}}。<1>充值并激活</1>备份功能",
+   "s": "额外备份：每次备份 {{currency}}。<1>充值并激活</1>备份功能"
+  },
+  {
+   "id": "Common:AdditionalBackupsTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: in Chinese the unit goes before the price.",
+   "was": "<1>额外备份</1>（{{currency}} 每 1 次备份）",
+   "s": "<1>额外备份</1>（每次备份 {{currency}}）"
+  },
+  {
+   "id": "Common:AdditionalDiskStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Additional storage is '额外…存储空间' in all other billing strings, not '附加…存储'.",
+   "was": "附加磁盘存储",
+   "s": "额外磁盘存储空间"
+  },
+  {
+   "id": "Common:AdditionalStorageInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Additional storage is '额外存储空间' in all other billing strings, not '附加存储'.",
+   "was": "附加存储",
+   "s": "额外存储空间"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The lifetime limit period is '总计' in the limit settings; '永久限额' reads as a limit that cannot be changed.",
+   "was": "永久支出限额。",
+   "s": "总支出限额。"
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The lifetime limit period is '总计' in the limit settings; '永久限额' reads as a limit that cannot be changed.",
+   "was": "每用户永久限额：{{amount}}。每位用户的支出可在<1>联系人</1>中查看。",
+   "s": "每用户限额：总计 {{amount}}。每位用户的支出可在<1>联系人</1>中查看。"
+  },
+  {
+   "id": "Common:AgentProfileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is '对话' in the interface, and '此智能体聊天中使用' lacks a linking word.",
+   "was": "请选择此智能体聊天中使用的 AI 模型。",
+   "s": "请选择此智能体在对话中使用的 AI 模型。"
+  },
+  {
+   "id": "Common:AgentRenamed",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in Chinese; names are quoted with “ ”.",
+   "was": "智能体<1>«{{oldRoomTitle}}»</1>已重命名为<2>«{{roomTitle}}»</2>",
+   "s": "智能体<1>“{{oldRoomTitle}}”</1>已重命名为<2>“{{roomTitle}}”</2>"
+  },
+  {
+   "id": "Common:AiContentEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A conversation with an agent is '对话' in the interface, not '聊天'.",
+   "was": "智能体创建的文件以及您在本次聊天中附加的文件会显示在此处。",
+   "s": "智能体创建的文件以及您在本次对话中附加的文件会显示在此处。"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The section is named 'AI 对话' now; 'AI 房间' is its old name, which the user cannot find.",
+   "was": "AI 已被关闭。在超级管理员重新开启之前，AI 房间将不可用。",
+   "s": "AI 已被关闭。在超级管理员重新开启之前，AI 对话将不可用。"
+  },
+  {
+   "id": "Common:AiTemplateInstallAgentDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Straight quotes are used in Chinese text, while sibling strings use “ ”.",
+   "was": "模板 <1>\"{{name}}\"</1> 将创建一个新智能体及其技能集和知识库。",
+   "s": "模板<1>“{{name}}”</1>将创建一个新智能体及其技能集和知识库。"
+  },
+  {
+   "id": "Common:AiTemplateInstallKnowledgeBaseDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Straight quotes are used in Chinese text, while sibling strings use “ ”.",
+   "was": "模板 <1>\"{{name}}\"</1> 将创建一个包含其文件的新知识库。",
+   "s": "模板<1>“{{name}}”</1>将创建一个包含其文件的新知识库。"
+  },
+  {
+   "id": "Common:AiTemplateInstallSkillSetDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Straight quotes are used in Chinese text, while sibling strings use “ ”.",
+   "was": "模板 <1>\"{{name}}\"</1> 将创建一个包含其技能的新技能集。",
+   "s": "模板<1>“{{name}}”</1>将创建一个包含其技能的新技能集。"
+  },
+  {
+   "id": "Common:AllTopUps",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'全部充值' reads as the action 'top up everything'; this is a filter option for all top-up records.",
+   "was": "全部充值",
+   "s": "所有充值记录"
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Path-style addressing' is a way of addressing (寻址), not a 'path type address'.",
+   "was": "为 True 时，请求将总是使用路径类型地址。",
+   "s": "为 True 时，请求将始终使用路径样式寻址。"
+  },
+  {
+   "id": "Common:AnalyzeModeSuggestionsHeader",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says that no other files happen to be attached, while the meaning is that they cannot be; chat is also '对话' in the interface.",
+   "was": "可以询问 {{fileName}} 中的回复。本次聊天未附加其他文件。",
+   "s": "可以询问 {{fileName}} 中的回复。本次对话无法附加其他文件。"
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Reasoned verdict' is a conclusion backed by reasons, not a 'reasonable court judgment', and '将其权衡为…判决' is ungrammatical.",
+   "was": "提出问题，从多位 AI 专家处获取独立答案，让仲裁者将其权衡为单一合理的判决。",
+   "s": "提出问题，获取多位 AI 专家的独立回答，再由仲裁者权衡这些回答，得出一个有理有据的结论。"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The domain name is appended after the string, so '该领域' in the middle leaves the name hanging at the end.",
+   "was": "我将为该领域创建 {{count}} 个专家智能体和 1 个仲裁者",
+   "s": "我将创建 {{count}} 个专家智能体和 1 个仲裁者，适用领域："
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The domain name is appended after the string, so '该领域' in the middle leaves the name hanging at the end.",
+   "was": "我将为该领域创建 {{count}} 个专家智能体和 1 个仲裁者",
+   "s": "我将创建 {{count}} 个专家智能体和 1 个仲裁者，适用领域："
+  },
+  {
+   "id": "Common:Archives",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "This is the file type filter for ZIP-like files, while '存档' is the section with archived rooms.",
+   "was": "存档",
+   "s": "压缩文件"
+  },
+  {
+   "id": "Common:ArchivingData",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown while files are packed into a ZIP for download; '存档数据' means moving data to the Archive.",
+   "was": "存档数据",
+   "s": "正在压缩数据"
+  },
+  {
+   "id": "Common:AttachFilesLimitOne",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An AI chat is '对话' in the interface, not '聊天'.",
+   "was": "本次聊天一次只能处理一个文件。请移除已附加的文件后再添加其他文件。",
+   "s": "本次对话一次只能处理一个文件。请移除已附加的文件后再添加其他文件。"
+  },
+  {
+   "id": "Common:Back",
+   "type": "style",
+   "sev": "minor",
+   "d": "The button that returns to the previous screen is '返回' in Chinese interfaces and in the other 'Back to' strings; '后退' is moving backwards.",
+   "was": "后退",
+   "s": "返回"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The space accepts only PDF forms, but the translation says any PDF files.",
+   "was": "无法将备份文件保存到表单填写空间，因为此空间类型仅支持 PDF 格式文件。",
+   "s": "无法将备份文件保存到表单填写空间，因为此空间类型只能包含 PDF 表单。"
+  }
+ ]
+}

@@ -1,0 +1,680 @@
+{
+ "lang": "uk-UA",
+ "unit": "u06",
+ "at": "2026-12-24T14:21:35.797Z",
+ "hashes": "95ef427d1ce504c06243fe69120e56850c197cd697ff9ba9278ac2e7899c5d76a88f38c9664a41a55614a2dc951fced5256258974abdef434607bef4209a3f19a8d41ede3a08faea8bf4f797aa7d4f5bdff6d0c77997f0e87912079c077d704a2cfdae75db609854aace04139be66984936027c8432c596b7dfb5fa5c3e520d41db042fa64db32e00582fbb4f33dc554ba1882418230c2a1554bfaf8f762931170fcbeb70a106447a989a6c357b3ab47c64df2aca7b989df58948d98f1ab7be279e335ac6125c2688f04674fbcc5371b31ba57af084d3c4ee58f2c4d682a92681159e5acfe3d617deabf91a70d0547ca27aebae6d6a146bf3d4f40ffc3ddb6da9f30f69a0dce611583366b7c4f72cf6c20789d7cb112ac21d86c99661cf519ea0945f94ddfe3f1de861d9b51971f552b6bc7fc5018a4872162841dd277d9e53ba4d923f871aa1a506ebf16ba54a7f871fd9f27bc94bd2088cd4166d4c9f775303172c55e87af1e81c7bc1b93a4c8be119d832158c2cce01cfe4ac8e4a269375fe2eb3185b0871ba9109183c08f5443ede66022d99441bc5a39b01e7b71c9a1b856f1fea3ef5fbcc8c60352e44766f532c9fc4a9602368bbca1c1890e93c329ea679387cf6e3201215441c70d46cd561556b7c28f33effbeed9b4f115315982520274fd9f1a65218f7050270f65157a234cf2aee3eedfbec33ee0d493e6730e5c7d6ed98b8064b262a24818aa211c9a552024ea82f32011ff7c134c4958456300344b4132dc2be4b3fcb5c604240cc93386305e2992d2d734aa8cfdfaf7f53d1f516ab0a8f7260a95591928f80b897df06f7582e16a123b723a026b577ba6b39b7b639bfd1ece9d142fa3d1d54995679cf3634f5d499afbecbbdb51edbfe64f28a50fe5e6e0f31be2a7c499adeeb5422349cef845b3e0a4ff30e13469f53642502121982bdcefac7bda9f2aaece65f4d8dfe81bd43e784811aa8edcf5e0077daac9d445bdcad7007c88f60e682827c14042327fa52ac5be2be0f000674b4c4ddab0ecbc3d163226118e9d375b74f304e69bbab384427238bbfc776960aae57e520f58ed7df4b9dfa332bab97a18a32df73193f95f901a677d2f48c3582b1138439a8bf7e40d68e1ca8c898b3e706e2f1ab904341093bec54125f97b68308de3559eab79ee78f9920c27d0c2d65d9a56643f0c41b3a1b950d7e20d758a4c314e34a3feceb02e82059036c793125d233fbcd762f382861a1392f182b1df2c2a4d55f469f063d74df4c55ad85a0d3d0aea17028128f17d0b1bff067b5f26e868168b1fcc81f0d9050461c920b082a1c571145edcbf566656a14778607ee6aa7df66f9492a2cec7a72c11ba097d3886dba4863e3176de9cff41933a86c17dbddaeea6b5842ffa0e5d957abbb8f36cbd6720d0d209879c9566970ab30bb98cb57aab7c2fe2e87e9f17ebae83c9df79f12740714a082a190c7f033db82e2f11da674e8e5870cf2dd82c759a904a242e0290cc6bbd1b16112a0d696ddf8838e382184f74916ed0104eeea8d0908c62a29c21e98d045374046ff7d89b33ca606e98f5224bdd7080e1d8167abcb00646e56ecd02e14784ee29a5bc796643b6e58ad1522fe7fdb34f15c7ad7d9c1cac996dfd83fde6b6e592d588e1eba45f211d57645ff185a18c57b05b362a9079c3056d74e5745d0245780923c285ac7b5b4b58130c3b67bdc98ae1f067da15f93adac34a7bc5e620191f35f2f873403744da3943fda47f1bc9b49f6652070639f8f85d41e8285ad6de448b96de227ac2cbe98a3dec2fbae4059cf37109e01364c365cf7505aadc1abd0d0d96cb0ff2e83e13d6748d5e00325f4087e955358a8def9bd95b1d15c4a68d25d27f7891519eb8469a8e723f93fb496a150502ef3d6d058d8afc9d6aafa6c1ea789897bdce527ee45038c4d4fa5bb695124b321531a78827deaff8d8aa2fa29141d599239aad849ed59109645dc40b12bb4d9e4b68505f18ed7668c4a8931b2b14a8c54a2f2bcb8d4b8a879200281327dd59d918699bbaebe8f78af501e6acb5c94647edf4ba0f8ad0771a2358aa7d9c26ffe787ab5c80e24db416812ce722887d1f152c93c85ec3e57a52b39f4169aaee2f0ff9ba2f4988240d25facc086af637d8ca72ae215c1cff57076b049a9ad3eb8f878b52a92237c0edfe57d266125df747ae53987cb2210152d799f4734103e482e07f2dfe17c3755bfaf2173fa19e428381c7b53b8707b54eea13fb846437674d5206f5eeab13e6b4432d931a1645af391444e81b5e44edb40ae359bca57ecae290f497214601633e02828448e3fb2f684ca4329e3296c9fbba1fafc0b994be2732c7e4829f0e3b53cb7c028d76f95f26caef46ba5fbb2bd21510db15ed418c0144f63723d700daec72656ec40499c83815491e5cc13ff22da3ab75fe13e1e1b7de208fc635dae433b3e63f108ac857e718d7288adaca17d75515c585bfc07084443e1baa1280683dc580f8d0d0080e71f649b04be18c6677b6937a1e742ccabc8100434df43c1bc601345426bb43b3",
+ "findings": [
+  {
+   "id": "Notifications:AdminSetupRequired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as \"the administrator must be set up\"; the setup has to be done by the administrator.",
+   "was": "Необхідне налаштування адміністратора",
+   "s": "Потрібне налаштування адміністратором"
+  },
+  {
+   "id": "Notifications:UsefulTipsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Дізнаватися\" does not take a direct object like \"поради та посібники\".",
+   "was": "Дізнавайтеся корисні поради та посібники з використання {{organizationName}} {{productName}}.",
+   "s": "Ознайомлюйтеся з корисними порадами та посібниками з використання {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "OAuth:AllowedOrigins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Оригінали\" means original documents; web origins are \"джерела\".",
+   "was": "Дозволені оригінали",
+   "s": "Дозволені джерела"
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label of a field with the authorization link is translated as an action \"authorize the link\".",
+   "was": "Авторизувати посилання",
+   "s": "Посилання для авторизації"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The workspace is \"робочий простір\" everywhere; \"простір документів\" is an outdated name.",
+   "was": "Якщо ви видалите цей застосунок, усі активні згоди та авторизації буде скасовано. Якщо користувач намагатиметься відкрити екран згоди для цього застосунку, в просторі документів з'явиться помилка і користувача буде перенаправлено на вказану URL-адресу переадресації.",
+   "s": "Якщо ви видалите цей застосунок, усі активні згоди та авторизації буде скасовано. Якщо користувач намагатиметься відкрити екран згоди для цього застосунку, в робочому просторі з'явиться помилка і користувача буде перенаправлено на вказану URL-адресу переадресації."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text starts with several applications and then speaks of \"this application\"; the workspace also has an outdated name.",
+   "was": "Якщо ви видалите ці застосунки, усі активні згоди та авторизації буде скасовано. Якщо користувач намагатиметься відкрити екран згоди для цього застосунку, в просторі документів з'явиться помилка і користувача буде перенаправлено на вказану URL-адресу переадресації.",
+   "s": "Якщо ви видалите ці застосунки, усі активні згоди та авторизації буде скасовано. Якщо користувач намагатиметься відкрити екран згоди для будь-якого з цих застосунків, в робочому просторі з'явиться помилка і користувача буде перенаправлено на вказану URL-адресу переадресації."
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Several applications are disabled, but the last sentence speaks of one.",
+   "was": "Якщо ви деактивуєте ці застосунки, усі активні згоди та авторизації буде скасовано. Якщо потрібно, ви зможете активувати деактивований застосунок пізніше.",
+   "s": "Якщо ви деактивуєте ці застосунки, усі активні згоди та авторизації буде скасовано. Якщо потрібно, ви зможете активувати деактивовані застосунки пізніше."
+  },
+  {
+   "id": "OAuth:Read",
+   "type": "style",
+   "sev": "minor",
+   "d": "The header of a permission column needs a noun, not the infinitive \"to read\".",
+   "was": "Читати",
+   "s": "Читання"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "style",
+   "sev": "minor",
+   "d": "The header of a permission column needs a noun; \"Записати\" reads as a one-time command.",
+   "was": "Записати",
+   "s": "Запис"
+  },
+  {
+   "id": "OAuth:RedirectsURLSHelpButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The user authorizes the application; the translation says the user is authorized in the application.",
+   "was": "Після успішної авторизації користувача в застосунку сервер авторизації перенаправить користувача назад до застосунку з конфіденційною інформацією.",
+   "s": "Після того як користувач успішно авторизує застосунок, сервер авторизації перенаправить користувача назад до застосунку з конфіденційною інформацією."
+  },
+  {
+   "id": "OAuth:SignIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other \"Sign in with ...\" buttons say \"Увійти за допомогою\"; \"увійти з\" means together with.",
+   "was": "Увійти з {{organizationName}} {{productName}}",
+   "s": "Увійти за допомогою {{organizationName}} {{productName}}"
+  },
+  {
+   "id": "OAuth:TermsOfService",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"Умови\" alone does not say which terms; the consent screen calls the document \"Умови обслуговування\".",
+   "was": "Умови",
+   "s": "Умови обслуговування"
+  },
+  {
+   "id": "OAuth:TermsOfServiceURL",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"Умови\" alone does not say which terms; the consent screen calls the document \"Умови обслуговування\".",
+   "was": "URL-адреса Умов",
+   "s": "URL-адреса Умов обслуговування"
+  },
+  {
+   "id": "Payments:CannotRestoreRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The message is about one room, the translation uses the plural.",
+   "was": "Неможливо відновити кімнати",
+   "s": "Неможливо відновити кімнату"
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "A group has a \"назва\", \"ім'я\" is used for people.",
+   "was": "Цю групу завантажено з LDAP. Якщо вам потрібно змінити її ім'я, додати або видалити користувачів, зверніться до каталогу LDAP.",
+   "s": "Цю групу завантажено з LDAP. Якщо вам потрібно змінити її назву, додати або видалити користувачів, зверніться до каталогу LDAP."
+  },
+  {
+   "id": "Profile:AutoDeleteTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Сеанси старше 60 днів\" lacks agreement and the preposition.",
+   "was": "Усі сеанси старше 60 днів будуть автоматично видалені.",
+   "s": "Усі сеанси, старші за 60 днів, буде автоматично видалено."
+  },
+  {
+   "id": "Profile:EmailChangeSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Email\" is left in Latin letters while the neighbouring profile strings say \"адреса електронної пошти\".",
+   "was": "Ваш email було успішно змінено.",
+   "s": "Вашу адресу електронної пошти успішно змінено."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The full sentence in the dialog lost its final period.",
+   "was": "Буде скинута конфігурація програми автентифікації",
+   "s": "Буде скинута конфігурація програми автентифікації."
+  },
+  {
+   "id": "SMTPSettings:SendTestMail",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The page description tells the user to press «Надіслати тестовий лист», but the button has another label.",
+   "was": "Надіслати тестове поштове повідомлення",
+   "s": "Надіслати тестовий лист"
+  },
+  {
+   "id": "Settings:AdManagement",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Management is \"керування\" in most of the interface.",
+   "was": "Управління рекламою",
+   "s": "Керування рекламою"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Editors\" belongs only to {{organizationName}}; the translation speaks of editors of {{productName}} and says \"не доступні\" apart.",
+   "was": "Вмикайте або вимикайте агентів та інструменти AI у всіх редакторах {{productName}} та {{organizationName}}. При вимкненні розділ {{aiSettings}} приховується, агенти AI стають недоступними для всіх користувачів, а платні {{organizationName}} {{aiServices}} більше не доступні. Історія взаємодій надійно зберігається та повністю відновлюється при повторному вмиканні {{aiServices}}.",
+   "s": "Вмикайте або вимикайте агентів та інструменти AI у {{productName}} та редакторах {{organizationName}}. При вимкненні розділ {{aiSettings}} приховується, агенти AI стають недоступними для всіх користувачів, а платні {{organizationName}} {{aiServices}} більше недоступні. Історія взаємодій надійно зберігається та повністю відновлюється при повторному вмиканні {{aiServices}}."
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dangling participle (the links do not prohibit anything), and the quoted option is really labelled «Лише користувачі робочого простору».",
+   "was": "Забороняючи створення посилань у {{myDocuments}}, нові посилання створюватимуться лише з типом «Тільки користувачі робочого простору».",
+   "s": "Якщо заборонити створення посилань у {{myDocuments}}, нові посилання створюватимуться лише з типом «Лише користувачі робочого простору»."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dangling participle (the links do not prohibit anything), and the quoted option is really labelled «Лише користувачі робочого простору».",
+   "was": "Забороняючи створення посилань у {{rooms}}, нові посилання створюватимуться лише з типом «Тільки користувачі робочого простору».",
+   "s": "Якщо заборонити створення посилань у {{rooms}}, нові посилання створюватимуться лише з типом «Лише користувачі робочого простору»."
+  },
+  {
+   "id": "Settings:BlankDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring templates in the same list are \"Порожня презентація\", \"Порожня таблиця\".",
+   "was": "Пустий документ",
+   "s": "Порожній документ"
+  },
+  {
+   "id": "Settings:BruteForceProtectionDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Атак грубою силою\" is a calque; the title of this setting says \"перебір паролів\".",
+   "was": "Установіть ліміт невдалих спроб входу, щоб захистити робочий простір від атак грубою силою. Коли ліміт буде досягнуто, пов’язана IP-адреса буде тимчасово заблокована або, якщо ввімкнено, їй буде запропоновано капчу.",
+   "s": "Установіть ліміт невдалих спроб входу, щоб захистити робочий простір від атак методом перебору паролів. Коли ліміт буде досягнуто, пов’язана IP-адреса буде тимчасово заблокована або, якщо ввімкнено, їй буде запропоновано капчу."
+  },
+  {
+   "id": "Settings:BruteForceProtectionDescriptionMobile",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Атак грубою силою\" is a calque; the title of this setting says \"перебір паролів\".",
+   "was": "Щоб захистити робочий простір від атак грубою силою, можна встановити ліміти невдалих спроб входу користувача.",
+   "s": "Щоб захистити робочий простір від атак методом перебору паролів, можна встановити ліміти невдалих спроб входу користувача."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Атак грубою силою\" is a calque; the related setting says \"перебір паролів\".",
+   "was": "Параметри надійності пароля — це спосіб визначити ефективність пароля для захисту від вгадування та атак грубою силою.",
+   "s": "Параметри надійності пароля — це спосіб визначити ефективність пароля для захисту від вгадування та атак методом перебору."
+  },
+  {
+   "id": "Settings:CustomTitlesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is called \"Сторінка привітання\" in its own title and in the success message.",
+   "was": "Установіть заголовок за замовчуванням, який показується на вітальній сторінці та в полі «Від» сповіщень електронною поштою.",
+   "s": "Установіть заголовок за замовчуванням, який показується на сторінці привітання та в полі «Від» сповіщень електронною поштою."
+  },
+  {
+   "id": "Settings:CustomTitlesSettingsNavDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is called \"Сторінка привітання\" in its own title and in the success message.",
+   "was": "Параметри вітальної сторінки — це спосіб змінити заголовок робочого простору за замовчуванням, який буде відображатися на вітальній сторінці вашого робочого простору. Це ж саме ім’я використовується у полі «Від» сповіщень робочого простору, що надсилаються електронною поштою.",
+   "s": "Параметри сторінки привітання — це спосіб змінити заголовок робочого простору за замовчуванням, який буде відображатися на сторінці привітання вашого робочого простору. Ця ж сама назва використовується у полі «Від» сповіщень робочого простору, що надсилаються електронною поштою."
+  },
+  {
+   "id": "Settings:Customization",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The section about look and branding is called \"Налаштування\", the same word as Settings, so the two menu names cannot be told apart.",
+   "was": "Налаштування",
+   "s": "Персоналізація"
+  },
+  {
+   "id": "Settings:DNSSettingsMobile",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Допоможуть вам із параметрами\" is a calque; the help is with configuring.",
+   "was": "Надішліть запит до нашої служби підтримки, і наші спеціалісти допоможуть вам із параметрами.",
+   "s": "Надішліть запит до нашої служби підтримки, і наші спеціалісти допоможуть вам із налаштуванням."
+  },
+  {
+   "id": "Settings:DefaultTemplateApplied",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo \"Застововано\".",
+   "was": "Застововано новий шаблон за замовчуванням.",
+   "s": "Застосовано новий шаблон за замовчуванням."
+  },
+  {
+   "id": "Settings:DisableAiServicesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dangling participle: the changes do not disable AI, the user does.",
+   "was": "Вимкнувши {{organizationName}} AI, набудуть чинності наступні зміни:",
+   "s": "Якщо вимкнути {{organizationName}} AI, набудуть чинності такі зміни:"
+  },
+  {
+   "id": "Settings:DocumentService",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The fields on this page call it \"служба документів\".",
+   "was": "Сервіс документів",
+   "s": "Служба документів"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlApi",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"service address of document editing\" instead of the address of the document editing service.",
+   "was": "Сервісна адреса редагування документів",
+   "s": "Адреса служби редагування документів"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word \"internal\" is lost, although it is what distinguishes this field.",
+   "was": "Адреса служби документів для запитів із робочого простору",
+   "s": "Адреса служби документів для внутрішніх запитів із робочого простору"
+  },
+  {
+   "id": "Settings:EnterNumber",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes a quantity of attempts; \"номер\" is an identifying number.",
+   "was": "Введіть номер",
+   "s": "Введіть число"
+  },
+  {
+   "id": "Settings:IPSecuritySettingDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "CIDR notation is a way of writing addresses, not \"маскування\" (masking, disguise).",
+   "was": "Обмежте вхід визначеними IP-адресами. Ви можете вказати точні IP-адреси у форматі IPv4, діапазон IP-адрес або маскування CIDR. Зверніть увагу: власники завжди можуть отримати доступ до робочого простору з будь-якої IP-адреси, незалежно від цих обмежень.",
+   "s": "Обмежте вхід визначеними IP-адресами. Ви можете вказати точні IP-адреси у форматі IPv4, діапазони IP-адрес або нотацію CIDR. Зверніть увагу: власники завжди можуть отримати доступ до робочого простору з будь-якої IP-адреси, незалежно від цих обмежень."
+  },
+  {
+   "id": "Settings:ImportFilesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Будуть імпортовано\" mixes the plural verb with the impersonal form.",
+   "was": "Користувацькі файли та документи будуть імпортовано до <1>{{sectionName}}</1>.",
+   "s": "Файли та документи користувачів буде імпортовано до <1>{{sectionName}}</1>."
+  },
+  {
+   "id": "Settings:ImportSectionDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Broken leftover \"простордо\" in the middle of the sentence.",
+   "was": "Виберіть розділи для імпорту. Вони з’являться у відповідних розділах простордо робочого простору.",
+   "s": "Виберіть розділи для імпорту. Вони з’являться у відповідних розділах робочого простору."
+  },
+  {
+   "id": "Settings:InviteViaContacts",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "It is a toggle label like the sibling \"Запрошувати гостей\", not a call to invite someone now.",
+   "was": "Запросіть учасників через {{sectionName}}",
+   "s": "Запрошувати учасників через {{sectionName}}"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken phrases \"у просторі робочому просторі\" and \"обліковий запис робочому просторі\" (preposition lost).",
+   "was": "Лічильник ліцензійних обмежень враховує облікові записи, що вже існують у просторі робочому просторі, та нових користувачів, яких ви хочете імпортувати. Якщо ви імпортуєте користувачів, які вже мають обліковий запис робочому просторі, лічильник не буде враховувати їх повторно. Ваша ліцензія {{organizationName}} {{productName}} дозволяє мати максимум {{maxLimit}} користувачів.",
+   "s": "Лічильник ліцензійних обмежень враховує облікові записи, що вже існують у робочому просторі, та нових користувачів, яких ви хочете імпортувати. Якщо ви імпортуєте користувачів, які вже мають обліковий запис у робочому просторі, лічильник не буде враховувати їх повторно. Ваша ліцензія {{organizationName}} {{productName}} дозволяє мати максимум {{maxLimit}} користувачів."
+  },
+  {
+   "id": "Settings:ManagementCategoryDataManagement",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Management is \"керування\" in most of the interface.",
+   "was": "Управління даними",
+   "s": "Керування даними"
+  },
+  {
+   "id": "Settings:PasswordMinLenght",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive of \"пароль\" is \"пароля\", as in the title of this setting.",
+   "was": "Мінімальна довжина паролю",
+   "s": "Мінімальна довжина пароля"
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A default template is reset, not a document.",
+   "was": "Ви впевнені, що хочете скинути поточний стан документа до його початкового стану?\nВи не зможете скасувати цю дію.",
+   "s": "Ви впевнені, що хочете скинути поточний стан шаблону до його початкового стану?\nВи не зможете скасувати цю дію."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says only users with emails \"will be selected\" instead of \"can be selected\".",
+   "was": "Виберіть користувачів зі списку для імпорту до простору {{organizationName}} {{productName}}. Будуть вибрані лише користувачі з адресами електронної пошти. Користувачі, які вже є в просторі {{organizationName}} {{productName}}, виділені зеленим кольором і не вибрані за замовчуванням.",
+   "s": "Виберіть користувачів зі списку для імпорту до простору {{organizationName}} {{productName}}. Можна вибрати лише користувачів з адресами електронної пошти. Користувачі, які вже є в просторі {{organizationName}} {{productName}}, виділені зеленим кольором і не вибрані за замовчуванням."
+  },
+  {
+   "id": "Settings:Services",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Other strings send the user to the section \"Сервіси\".",
+   "was": "Послуги",
+   "s": "Сервіси"
+  },
+  {
+   "id": "Settings:UseUpperCase",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Заголовні букви\" is a Russianism; the password hint says \"великі літери\".",
+   "was": "Використовувати заголовні букви",
+   "s": "Використовувати великі літери"
+  },
+  {
+   "id": "Settings:UsersAreRegistered",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Wrong comma before \"або\", and \"more users\" is translated as \"other users\".",
+   "was": "Ви вибрали користувачів, зареєстрованих у вашому робочому просторі, з уже встановленими ролями. Перейдіть до наступного кроку, або поверніться, щоб вибрати інших користувачів.",
+   "s": "Ви вибрали користувачів, зареєстрованих у вашому робочому просторі, з уже встановленими ролями. Перейдіть до наступного кроку або поверніться, щоб вибрати більше користувачів."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "There is no section «Облікові записи» in the interface, it is called «Контакти».",
+   "was": "Відповідність атрибутів єдиного входу записам розділу «Облікові записи».",
+   "s": "Відповідність атрибутів єдиного входу записам розділу «Контакти»."
+  },
+  {
+   "id": "SingleSignOn:CustomEntryButton",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Надпис\" is a Russianism, the Ukrainian word is \"напис\"; \"custom\" is \"власний\" elsewhere.",
+   "was": "Налаштовуваний надпис на кнопці входу",
+   "s": "Власний напис на кнопці входу"
+  },
+  {
+   "id": "SingleSignOn:CustomEntryTooltip",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Надпис\" is a Russianism, the Ukrainian word is \"напис\".",
+   "was": "Надпис для кнопки, яка використовується для входу до робочого простору за допомогою служби єдиного входу",
+   "s": "Напис для кнопки, яка використовується для входу до робочого простору за допомогою служби єдиного входу"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service provider is \"постачальник послуг\" in the headings of the same page.",
+   "was": "URL-адреса, яка використовується для єдиного виходу на стороні постачальника сервісу",
+   "s": "URL-адреса, яка використовується для єдиного виходу на стороні постачальника послуг"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service provider is \"постачальник послуг\" in the headings of the same page.",
+   "was": "URL-адреса служби обробника тверджень постачальника сервісу (підтримуються зв’язування POST та Redirect)",
+   "s": "URL-адреса служби обробника тверджень постачальника послуг (підтримуються зв’язування POST та Redirect)"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service provider is \"постачальник послуг\" in the headings of the same page.",
+   "was": "URL-адреса постачальника сервісу, де він отримує та обробляє твердження від постачальника посвідчень.",
+   "s": "URL-адреса постачальника послуг, де він отримує та обробляє твердження від постачальника посвідчень"
+  },
+  {
+   "id": "SingleSignOn:SPEntityId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service provider is \"постачальник послуг\" in the tooltip of this very field.",
+   "was": "Ідентифікатор сутності постачальника сервісу (посилання на XML-файл метаданих)",
+   "s": "Ідентифікатор сутності постачальника послуг (посилання на XML-файл метаданих)"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service provider is \"постачальник послуг\" in the headings of the same page.",
+   "was": "URL-адреса єдиного виходу постачальника сервісу (підтримуються зв’язування POST та Redirect):",
+   "s": "URL-адреса єдиного виходу постачальника послуг (підтримуються зв’язування POST та Redirect):"
+  },
+  {
+   "id": "SingleSignOn:spCertificates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service provider is \"постачальник послуг\" in the tooltip of this very heading.",
+   "was": "Сертифікати постачальника сервісу",
+   "s": "Сертифікати постачальника послуг"
+  },
+  {
+   "id": "SingleSignOn:idpSignExitRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling checkbox says \"Перевіряти\"; the setting is permanent, not a one-time check.",
+   "was": "Перевірити підпис запитів виходу",
+   "s": "Перевіряти підпис запитів виходу"
+  },
+  {
+   "id": "SingleSignOn:idpSignResponseRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling checkbox says \"Перевіряти\"; the setting is permanent, not a one-time check.",
+   "was": "Перевірити підпис відповідей виходу",
+   "s": "Перевіряти підпис відповідей виходу"
+  },
+  {
+   "id": "SingleSignOn:idpSigningAlgorithm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A digital signature is \"підпис\"; \"знак\" means a sign or mark.",
+   "was": "Алгоритм перевірки знаку за замовчуванням",
+   "s": "Алгоритм перевірки підпису за замовчуванням"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ContinueToProduct",
+   "type": "style",
+   "sev": "minor",
+   "d": "The button reads as an order \"keep going to the workspace\"; buttons use the infinitive.",
+   "was": "Продовжуйте до робочого простору",
+   "s": "Перейти до робочого простору"
+  },
+  {
+   "id": "Translations:NewForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same term is \"PDF-форма\" everywhere else.",
+   "was": "Форма PDF",
+   "s": "PDF-форма"
+  },
+  {
+   "id": "Translations:SubNewForm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The menu item creates a blank form, and \"форма\" is feminine.",
+   "was": "Порожній",
+   "s": "Порожня"
+  },
+  {
+   "id": "UploadPanel:Uploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings; \"передано\" means handed over.",
+   "was": "Передано",
+   "s": "Завантажено"
+  },
+  {
+   "id": "UploadPanel:UploadedOfTotal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings, including the quota message of the same panel.",
+   "was": "Передано: {{uploaded}} із {{total}}",
+   "s": "Завантажено: {{uploaded}} із {{total}}"
+  },
+  {
+   "id": "UploadPanel:UploadingAndConversion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings; \"передавання\" names the same action differently.",
+   "was": "Передавання та перетворення",
+   "s": "Завантаження та перетворення"
+  },
+  {
+   "id": "UploadPanel:UploadingError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings; \"передавання\" names the same action differently.",
+   "was": "Помилка передавання",
+   "s": "Помилка завантаження"
+  },
+  {
+   "id": "WebPlugins:GoToRepo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Сховище\" is the workspace storage everywhere else; the button opens a source code repository.",
+   "was": "Перейти до сховища",
+   "s": "Перейти до репозиторію"
+  },
+  {
+   "id": "WebPlugins:PluginIsNotCompatible",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive is \"плагіна\" in the other plugin strings, not \"плагіну\".",
+   "was": "Версія SDK плагіну не збігається з версією {{organizationName}} {{productName}}. Будь ласка, оновіть до сумісної версії.",
+   "s": "Версія SDK плагіна не збігається з версією {{organizationName}} {{productName}}. Будь ласка, оновіть до сумісної версії."
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring labels say \"доставлення\" (Дата доставлення, Виберіть час доставлення).",
+   "was": "Час доставки",
+   "s": "Час доставлення"
+  },
+  {
+   "id": "Webhooks:EnterWebhookName",
+   "type": "style",
+   "sev": "minor",
+   "d": "Things have a \"назва\"; \"ім'я\" is used for people.",
+   "was": "Введіть ім’я вебхуку",
+   "s": "Введіть назву вебхуку"
+  },
+  {
+   "id": "Webhooks:WebhookName",
+   "type": "style",
+   "sev": "minor",
+   "d": "Things have a \"назва\"; \"ім'я\" is used for people.",
+   "was": "Ім’я вебхуку",
+   "s": "Назва вебхуку"
+  },
+  {
+   "id": "Webhooks:FolderMoved",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Plural \"folders\" for an event about one folder, unlike all sibling events.",
+   "was": "Папки переміщено",
+   "s": "Папку переміщено"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other events in this list use the impersonal form (Файл створено).",
+   "was": "Форма зупинена",
+   "s": "Форму зупинено"
+  },
+  {
+   "id": "Webhooks:FormSubmit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other events in this list use the impersonal form (Файл створено).",
+   "was": "Форма відправлена",
+   "s": "Форму відправлено"
+  },
+  {
+   "id": "Webhooks:From",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The start of a time range is \"з\" (з 10:00 до 12:00), as in the other date range; \"від\" reads as a sender.",
+   "was": "Від",
+   "s": "З"
+  },
+  {
+   "id": "Webhooks:IndividualEvents",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Індивідуальні\" means personal; the option is to choose separate events.",
+   "was": "Індивідуальні події",
+   "s": "Окремі події"
+  },
+  {
+   "id": "Webhooks:ResponseBodyCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the request body was copied, but it is the response body.",
+   "was": "Тіло запиту POST успішно скопійовано до буфера обміну",
+   "s": "Тіло відповіді POST успішно скопійовано до буфера обміну"
+  },
+  {
+   "id": "Webhooks:ResponseHeaderCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the request header was copied, but it is the response header.",
+   "was": "Заголовок запиту POST успішно скопійовано до буфера обміну",
+   "s": "Заголовок відповіді POST успішно скопійовано до буфера обміну"
+  },
+  {
+   "id": "Webhooks:SendEverything",
+   "type": "style",
+   "sev": "minor",
+   "d": "A radio option that sets a permanent mode is translated as a one-time order to the user.",
+   "was": "Надішліть все",
+   "s": "Надсилати все"
+  },
+  {
+   "id": "Wizard:LicenseLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The link continues \"Прийняти умови ...\" and needs the genitive.",
+   "was": "Ліцензійні угоди",
+   "s": "Ліцензійних угод"
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra colon that English and the other time zone labels do not have.",
+   "was": "Часовий пояс:",
+   "s": "Часовий пояс"
+  },
+  {
+   "id": "login/Errors:InvalidUsernameOrPassword",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Невірний\" in the sense of incorrect is a Russianism (the sibling error says \"Неправильний\"), and the period is extra.",
+   "was": "Невірний логін або пароль.",
+   "s": "Неправильний логін або пароль"
+  }
+ ]
+}

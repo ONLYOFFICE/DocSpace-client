@@ -1,0 +1,560 @@
+{
+ "lang": "en",
+ "unit": "u01",
+ "at": "2026-12-24T13:07:56.339Z",
+ "hashes": "475519ee0669638a948fcdc4020971b9e7b8adbb66494267512b50209d914f917594acfc38af8cb569761ad114ff21954d01f5852943a4985479fe52a72960c06d48638320830c15aaf869d0229a93a1baa35a851c15408080a7c8a4d3c7bbe836d489935d0df4f8df5c338191455742372913ab524aa777ff2fa3cc8eaaaaba88991f3aa62f90fffc2ace5597965c5a89f38faae05f9bba4c42316a083d20c9414239a46c868e7691b7587e1b7f98dd580a748535ea53961c15a22f4c815f233ffadd0912e0633b28673e63ce9aadc95973b62a3ba24c9f6958f48a6c868e76db7667fe91b7587e371b82bc3bfefc65d9167573f126368507bf216abfb7cbffaf09a38085e4c1996074b8031a06695987d5ed8fb4d024ad48f57a0f2d367c9d86a5947c952d7cff89f3c754d82091e04142f3bc6fa915dfbb9be405ab97fce47938814787d9d989edd36427044c4d0e92c3efa7ca116cb9370f30fb4a524979196aaac5c40d8c2ded53437dbf3ba23a6f51998e55cb11e27153ac89b992c4f3ea0caf6bbe79f2f52916d3b446c1dc8b50c33cf3b6a39c6ac33e542653604a4f29ef0062fd07bdd99cf8a9bf41374a77ecc8d6983d860d8f54a678f279962684daf326580bcc1c842bc4722c1ba7788aef2356413b2b3c2748f5a81712fada8986a5eeb54756581e2eb53e65d820a6fce25528ac7cb29f3f09ed9bad822a4050c57feac13d427659af56e1a898e46e261121decaf6891d91e6f6dcc2dad73b7994206b99787172b89af295e4b453bd75100ab19b0d6a41c98fc22b6a2b18dfa7332e5920983fc59a8b32c2ab4bb431b145ac87c1d2525ccd8ca1b88ebf74843bc851844bbe4074ca6b0d5b74dce441950692e7cedddd2ad5038df84038fd48181696a70b97a20c23c4304f9c5601c615e2adbd6dc74e4ded74ac80dc74dbb1380b09c2bc1f2774db8958c70705d8260e0ee1961a18766bf26db144a7d3dd4b58b169487857e880b9d7fcc40d9a2a73f22b5908eb43ac49565a2e8f4e2dd6470ce0b59dfb6d50b97c9ffdedf5f121be2dd3eab77ec9fdecf433ed27d48943fd044a43fe322cb51c7d1e675cb7c550c6ffbbe6cc858079a500e85c28ad7b011a074f74ff674c2c98bd4a325e26106f73e3d2b6b6f10285f3f9eda77ffe2240c7c7444e3301d5885d8d51af74840cadfeba861d7291446cbaa223a71afee9bb94dd46083e6cbeca1ced4175ddc68c567c866807e9514e7b075026c35eaf20514cf6ed733ad63ad6e47e7b863d8f4a2acb9b12c1ab4cd19b96c35412e3f62a1b7feb43d644c63dcb2ad99993c391beb6870f22b417acf7fc3957a9991bebead11f31cc622128fc431f56820982be038c55472b8fbe9518e9e5e4b292d74e9e0a116e5eb0ce00fee24cdd6ebebeb0549a09c2df979906df7b2a2180f342c2a07e5426922a1cc296f38f519fa702f1b7121743d40084c504a93ccf117558b67eeb893fb8c4edf90eab359cb4ccfd00bfdc50eb43e54770fe332d32039e186fd0de58824bc0559db429021bdd6eee0b62d1275ab3a286e3d1cacb355c6cd2b1939f73e502ae683a392830ea113d2983f22a2c179b54b780360f2b0f8891664fdf6c1414f15cba6d1f4d72c0bef12a685304703949d2de58d374f54421b1723e3d68af72c004bb8961d5e1367f7309b0318cc3044a395257ab56bd396a6722fa0416270f9e51e7693d5ab610ba17e2bb99ab7d86a0e47743d5ea24049335c8029ba8d161f15a3b885f4eb5a9fef7c90f65d25fd5f7e51022f324b3111692f3cf55b927f40b59cb6a496ef9d17b3a64870e8101c381a3b29836845f2c04e310cafde5cfd02a3525bafafdf43012381a09c57691f98b51008a71d637b4abe501af88bf50e124c0f3084e4c1a316770454e814fcce528f4df5de06daab24bdd7546a21fb389ccf156098fbe98448184b24343e089bc9b8c333c6de586ee1cde2936d9525359006a75a1aff50e77759ade8545bb2d300b8d0ca07296b27c77c655aadedf44ed234aa9bcb57e20a387b14d3536bd71ce469ec41ef8910858ffce",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Rename folder in the current folder\" lacks an article and points to a subfolder, while the action renames the current folder itself.",
+   "was": "Rename folder in the current folder and show the proposed change before applying it. If this information is not provided, ask me for the new name.",
+   "s": "Rename the current folder and show the proposed change before applying it. If this information is not provided, ask me for the new name."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article and wrong preposition: items are restored from Trash, not in Trash.",
+   "was": "Restore selected items in Trash and show what will be restored before applying the action. If this information is not provided, ask me for the exact items to restore and the destination if applicable.",
+   "s": "Restore the selected items from Trash and show what will be restored before applying the action. If this information is not provided, ask me for the exact items to restore and the destination if applicable."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceChangeNameAndTagsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Change space name and tags in the current Form Space\" is a label pasted into a sentence: no article and a redundant \"space\".",
+   "was": "Change space name and tags in the current Form Space and show the proposed change before applying it. If this information is not provided, ask me for the new name and tags.",
+   "s": "Change the name and tags of the current Form Space and show the proposed change before applying it. If this information is not provided, ask me for the new name and tags."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsConvertToATableOrChartPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Convert results to a table or chart across completed submissions\" is garbled: the results come from the submissions, the table is not made across them.",
+   "was": "Convert results to a table or chart across completed submissions in the current Form Space and show the proposed structure before saving it. If this information is not provided, ask me for the form or space, date range, segments, and metrics to include.",
+   "s": "Convert the results of completed submissions in the current Form Space to a table or chart and show the proposed structure before saving it. If this information is not provided, ask me for the form or space, date range, segments, and metrics to include."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCreateAPresentationPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Create a presentation across completed submissions\" is ungrammatical; the presentation is based on the submissions.",
+   "was": "Create a presentation across completed submissions in the current Form Space and show the proposed result before creating it. If this information is not provided, ask me for the audience, purpose, preferred length, and visual style.",
+   "s": "Create a presentation based on completed submissions in the current Form Space and show the proposed result before creating it. If this information is not provided, ask me for the audience, purpose, preferred length, and visual style."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesRecommendAFormTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Find a form template across available form templates\" is redundant and does not match the action label \"Recommend a form template\".",
+   "was": "Find a form template across available form templates and return the most relevant results. If this information is not provided, ask me for the use case, target respondents, and information to collect.",
+   "s": "Recommend a form template from the available ones and return the most relevant results. If this information is not provided, ask me for the use case, target respondents, and information to collect."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Save as a template across available form templates\" has no object and makes no sense; it does not say what is saved.",
+   "was": "Save as a template across available form templates in a clear, reusable structure. If this information is not provided, ask me for the template name, intended use case, and changes to apply.",
+   "s": "Save the current form as a template with a clear, reusable structure. If this information is not provided, ask me for the template name, intended use case, and changes to apply."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesShowTemplateFieldsPrompt",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "The fallback asks for a \"time range\", which has no meaning for the fields of a template; the missing information would be the template itself.",
+   "was": "Show all fields in the selected form template with their type, required status, and validation rules. If this information is not provided, ask me for the scope, time range, and desired level of detail.",
+   "s": "Show all fields in the selected form template with their type, required status, and validation rules. If this information is not provided, ask me for the form template and desired level of detail."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashDeletePermanentlyPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Delete permanently in Forms Trash\" has no object, so the prompt does not say what to delete.",
+   "was": "Delete permanently in Forms Trash only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action.",
+   "s": "Permanently delete the selected items from Forms Trash only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article and wrong preposition: items are restored from Trash, not in Trash.",
+   "was": "Restore selected items in Forms Trash and show what will be restored before applying the action. If this information is not provided, ask me for the exact items to restore and the destination if applicable.",
+   "s": "Restore the selected items from Forms Trash and show what will be restored before applying the action. If this information is not provided, ask me for the exact items to restore and the destination if applicable."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomSuggestARoomStructurePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition and repetition: the structure is suggested for the current room, not in it.",
+   "was": "Suggest a room structure in the current room and explain the recommendation briefly. If this information is not provided, ask me for the room purpose, content types, participants, and access model.",
+   "s": "Suggest a structure for the current room and briefly explain the recommendation. If this information is not provided, ask me for the room purpose, content types, participants, and access model."
+  },
+  {
+   "id": "AiSuggestions:OverviewFindATemplateFromTheLibrary",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: a template is found in the library; the prompt itself says \"in the template library\".",
+   "was": "Find a template from the library",
+   "s": "Find a template in the library"
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Delete an archived room in the room archive\" is redundant and uses the wrong preposition.",
+   "was": "Delete an archived room in the room archive only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action.",
+   "s": "Delete a room from the archive only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Archive selected rooms across my favorite rooms\" is garbled; the selected rooms are among the favorites.",
+   "was": "Archive selected rooms across my favorite rooms only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action.",
+   "s": "Archive the selected rooms from my favorites only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Archive inactive rooms across the current Recent rooms\" is garbled; the rooms are taken from the Recent list.",
+   "was": "Archive inactive rooms across the current Recent rooms only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action.",
+   "s": "Archive inactive rooms from the current Recent list only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action."
+  },
+  {
+   "id": "AiSuggestions:RoomsShowRoomsWithExternalAccessPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Faulty parallel structure: \"accessible to guests, external users, or through public links\" mixes \"to\" and \"through\" in one list.",
+   "was": "Show rooms accessible to guests, external users, or through public links. Ask whether I want all rooms or a specific room type.",
+   "s": "Show rooms accessible to guests or external users, or through public links. Ask whether I want all rooms or a specific room type."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Save as a template across available room templates\" has no object and makes no sense; it does not say what is saved.",
+   "was": "Save as a template across available room templates in a clear, reusable structure. If this information is not provided, ask me for the template name, intended use case, and changes to apply.",
+   "s": "Save the current room as a template with a clear, reusable structure. If this information is not provided, ask me for the template name, intended use case, and changes to apply."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Update template across available room templates\" lacks an article and is garbled; one selected template is updated.",
+   "was": "Update template across available room templates and show the proposed change before applying it. If this information is not provided, ask me for the template name, intended use case, and changes to apply.",
+   "s": "Update the selected room template and show the proposed change before applying it. If this information is not provided, ask me for the template name, intended use case, and changes to apply."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashDeletePermanentlyPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Delete permanently in the room Trash\" has no object, so the prompt does not say what to delete.",
+   "was": "Delete permanently in the room Trash only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action.",
+   "s": "Permanently delete the selected items from the room Trash only after showing the impact and requesting confirmation. If this information is not provided, ask me for the exact items and confirmation before any destructive action."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: a room is restored from Trash, not in Trash.",
+   "was": "Restore a room in the room Trash and show what will be restored before applying the action. If this information is not provided, ask me for the exact items to restore and the destination if applicable.",
+   "s": "Restore a room from the room Trash and show what will be restored before applying the action. If this information is not provided, ask me for the exact items to restore and the destination if applicable."
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeCopyToMyFilesPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Copy to my files across files shared with me\" is garbled: the object to copy is missing.",
+   "was": "Copy to my files across files shared with me only after showing the planned destination. If this information is not provided, ask me for the exact items and destination folder.",
+   "s": "Copy the selected files shared with me to my files only after showing the planned destination. If this information is not provided, ask me for the exact items and destination folder."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "source_error",
+   "sev": "critical",
+   "d": "The dialog shows a set of codes generated together, but the text says only one code, the latest, is valid; the whole most recent set is valid.",
+   "was": "Each code can be used only once. You can get new codes at any time. Only the most recently generated code is valid.",
+   "s": "Each code can be used only once. You can get new codes at any time. Only the most recently generated codes are valid."
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong article and preposition: the link is mentioned for the first time, so it is \"A link to this file\".",
+   "was": "The link for this file already exists with the Editing permission. Change the access rights to Filling?",
+   "s": "A link to this file already exists with the Editing permission. Change the access rights to Filling?"
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneEraseDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing possessives: \"the user mobile number\" and \"the user email address\".",
+   "was": "The instructions on how to change the user mobile number will be sent to the user email address.",
+   "s": "The instructions on how to change the user's mobile number will be sent to the user's email address."
+  },
+  {
+   "id": "ChangePortalOwner:BackupPortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Backup\" is a noun; the verb is \"back up\".",
+   "was": "Backup the data",
+   "s": "Back up the data"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"You can't disable users such as the owner and yourself\" is clumsy and implies examples, though these two are the full list.",
+   "was": "You can later delete or enable the disabled users if needed. Note that you can’t disable users such as the owner and yourself.",
+   "s": "You can later delete or enable the disabled users if needed. Note that you can’t disable the owner or yourself."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Disable\" is capitalized in the middle of the sentence, unlike the sibling guest and enable strings.",
+   "was": "If you Disable this user, they won’t be able to log in to the workspace, while their documents and data will remain intact.",
+   "s": "If you disable this user, they won’t be able to log in to the workspace, while their documents and data will remain intact."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Disable\" is capitalized in the middle of the sentence, unlike the sibling guest and enable strings.",
+   "was": "If you Disable these users, they won’t be able to log in to the workspace, while their documents and data will remain intact.",
+   "s": "If you disable these users, they won’t be able to log in to the workspace, while their documents and data will remain intact."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before the second type: \"moved to the ... type\".",
+   "was": "Users with the <strong>'{{ firstType }}'</strong> type will be moved to <strong>'{{ secondType }}'</strong> type.",
+   "s": "Users with the <strong>'{{ firstType }}'</strong> type will be moved to the <strong>'{{ secondType }}'</strong> type."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeNote",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Change the type for the Full admin and for yourself\" is unidiomatic, and a negated pair needs \"or\".",
+   "was": "<1>Note:</1> you cannot change the type for the Full admin and for yourself.",
+   "s": "<1>Note:</1> you cannot change the type of a Full admin or your own type."
+  },
+  {
+   "id": "Common:AIAgentName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI Agent\" is capitalized here, while the rest of the interface writes \"AI agent\".",
+   "was": "AI Agent: {{AgentName}}",
+   "s": "AI agent: {{AgentName}}"
+  },
+  {
+   "id": "Common:AIAgentsEmptyScreenTent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A noun used as a modifier must be singular: \"AI agent details\".",
+   "was": "See AI agents details here",
+   "s": "See AI agent details here"
+  },
+  {
+   "id": "Common:AIExaPricingNote",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article \"an\" is fixed before a variable number and is wrong for most values (\"an 10%\").",
+   "was": "<1>Exa pricing</1>, plus an {{percent}}% service fee",
+   "s": "<1>Exa pricing</1>, plus a service fee of {{percent}}%"
+  },
+  {
+   "id": "Common:AIOpenRouterPricingNote",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article \"an\" is fixed before a variable number and is wrong for most values (\"an 10%\").",
+   "was": "<1>OpenRouter pricing</1>, plus an {{percent}}% service fee",
+   "s": "<1>OpenRouter pricing</1>, plus a service fee of {{percent}}%"
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Portal wallet\" is used where the interface says \"workspace\"; the sibling strings say \"workspace\" or just \"wallet\".",
+   "was": "There are not enough funds in the portal wallet. Contact your Payer to top it up",
+   "s": "There are not enough funds in the workspace wallet. Contact your Payer to top it up"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The entity is called an agent everywhere in the interface; the button still uses the old name \"project\".",
+   "was": "Edit project",
+   "s": "Edit agent"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name \"project\" for what the interface calls an agent, so the user cannot find the \"project settings\".",
+   "was": "The model of this project is no longer available. Choose another model in the project settings to continue chatting.",
+   "s": "The model of this agent is no longer available. Choose another model in the agent settings to continue chatting."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names \"project\" and \"Project manager\"; the role is called \"Agent manager\" in the interface.",
+   "was": "The model of this project is no longer available. Ask a Project manager to choose another model.",
+   "s": "The model of this agent is no longer available. Ask an Agent manager to choose another model."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name \"AI project\" for what the interface calls an agent.",
+   "was": "This AI project is no longer available",
+   "s": "This agent is no longer available"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names \"project\", \"Instructions rooms\" and \"Knowledge rooms\"; the interface says agent, skill sets and knowledge bases.",
+   "was": "A project that binds a model, Instructions rooms and Knowledge rooms for the chats of its members.",
+   "s": "An agent that combines a model, skill sets, and knowledge bases for the chats of its members."
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The path names \"AI Search\", while the item itself is labeled \"AI search\".",
+   "was": "Detailed transaction history, usage statistics, and service management are available in Billing > Add-ons > AI Search.",
+   "s": "Detailed transaction history, usage statistics, and service management are available in Billing > Add-ons > AI search."
+  },
+  {
+   "id": "Common:AISearchEnabledTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI Search\" is capitalized here, while the service label and most strings write \"AI search\".",
+   "was": "AI Search enabled",
+   "s": "AI search enabled"
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI Search\" is capitalized here, while the service label and most strings write \"AI search\".",
+   "was": "AI Search requires AI agents & tools.",
+   "s": "AI search requires AI agents & tools."
+  },
+  {
+   "id": "Common:AIUsageChargedFromWallet",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: usage is charged to a balance; the related strings say \"charged to your wallet\".",
+   "was": "AI usage is charged from your wallet balance.",
+   "s": "AI usage is charged to your wallet balance."
+  },
+  {
+   "id": "Common:APIKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"API Key\" is capitalized here, while all other strings write \"API key\".",
+   "was": "API Key",
+   "s": "API key"
+  },
+  {
+   "id": "Common:AboutCompanyEmailTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"E-mail\" is hyphenated here, while most of the interface writes \"email\".",
+   "was": "E-mail",
+   "s": "Email"
+  },
+  {
+   "id": "Common:AboutTermsOfUse",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Capitalization differs from the \"Privacy Policy\" link shown next to it.",
+   "was": "Terms of use",
+   "s": "Terms of Use"
+  },
+  {
+   "id": "Common:AccessPasswordMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Comma splice, and \"download in original format\" lacks its object and determiner.",
+   "was": "This file is protected, please enter the password to access it or download in original format.",
+   "s": "This file is protected. Please enter the password to access it or download it in its original format."
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Access\" is uncountable in this sense; \"Accesses\" is not used in English as a tab name.",
+   "was": "Accesses",
+   "s": "Access"
+  },
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"AI Search\" is capitalized here, while the service label and most strings write \"AI search\".",
+   "was": "Activate AI Search to get started",
+   "s": "Activate AI search to get started"
+  },
+  {
+   "id": "Common:ActivatePurchaseBuyLicense",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before \"license\".",
+   "was": "To buy license, click the button below.",
+   "s": "To buy a license, click the button below."
+  },
+  {
+   "id": "Common:ActivateUploadDescr",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word \"button\" is missing after \"the Activate\"; the sibling renewal string has it.",
+   "was": "To activate your license, upload it below and click the Activate.",
+   "s": "To activate your license, upload it below and click the Activate button."
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label and the price run together without a colon, so the sentence reads as broken.",
+   "was": "Additional backups {{currency}} per 1 backup. <1>Details</1>.",
+   "s": "Additional backups: {{currency}} per backup. <1>Details</1>."
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label and the price run together without a colon, so the sentence reads as broken.",
+   "was": "Additional backups {{currency}} per 1 backup. <1>Top up & activate</1> backup features",
+   "s": "Additional backups: {{currency}} per backup. <1>Top up & activate</1> backup features"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before \"workspace menu\".",
+   "was": "Choose whether you want to display links to additional resources in workspace menu.",
+   "s": "Choose whether you want to display links to additional resources in the workspace menu."
+  },
+  {
+   "id": "Common:AdministratorDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Virtual rooms\" is an outdated name; the interface calls them \"rooms\".",
+   "was": "Workspace configuration, room creation and administration, ability to invite and manage users in the workspace and in virtual rooms, ability to manage access rights.",
+   "s": "Workspace configuration, room creation and administration, ability to invite and manage users in the workspace and in rooms, ability to manage access rights."
+  },
+  {
+   "id": "Common:AdvancedSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the same Single Sign-On section says \"Show advanced settings\" and other headings use sentence case.",
+   "was": "Advanced Settings",
+   "s": "Advanced settings"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The section was renamed from \"AI rooms\" to \"AI Chat\"; the message still uses the old name.",
+   "was": "AI has been turned off. AI rooms are unavailable until the Full admin turns it on again.",
+   "s": "AI has been turned off. AI Chat is unavailable until the Full admin turns it on again."
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The compound modifier needs a hyphen: \"path-style addressing\".",
+   "was": "When true, requests will always use path style addressing.",
+   "s": "When true, requests will always use path-style addressing."
+  },
+  {
+   "id": "Common:AmazonHTTPTip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before \"HTTP protocol\" and an unneeded comma before the second \"if\".",
+   "was": "If this property is set to true, the client attempts to use HTTP protocol, if the target endpoint supports it. By default, this property is set to false.",
+   "s": "If this property is set to true, the client attempts to use the HTTP protocol if the target endpoint supports it. By default, this property is set to false."
+  },
+  {
+   "id": "Common:AmazonSSETip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Server-side\" is capitalized in the middle of the sentence.",
+   "was": "The Server-side encryption algorithm used when storing this object in S3.",
+   "s": "The server-side encryption algorithm used when storing this object in S3."
+  },
+  {
+   "id": "Common:AnalyzeModeSuggestionsHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition, and the restriction is stated as a fact: other files cannot be attached to this chat.",
+   "was": "Ask about the responses in {{fileName}}. Other files are not attached in this chat.",
+   "s": "Ask about the responses in {{fileName}}. Other files can't be attached to this chat."
+  },
+  {
+   "id": "Common:ArbiterIntroDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "British spelling \"synthesises\"; the sibling string has \"Synthesizes\" and the product uses American English.",
+   "was": "Multiple AI experts answer your question in parallel; an arbiter synthesises their answers into a single weighted reply.",
+   "s": "Multiple AI experts answer your question in parallel; an arbiter synthesizes their answers into a single weighted reply."
+  },
+  {
+   "id": "Common:ArbiterNonAdminDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: a feature is available to someone, as in \"available to admins only\".",
+   "was": "AI Arbiter is available for administrators only. Ask the Full admin to set it up.",
+   "s": "AI Arbiter is available to administrators only. Ask the Full admin to set it up."
+  },
+  {
+   "id": "Common:ArbiterSetupCancelled",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "British spelling \"cancelled\"; most strings use the American \"canceled\".",
+   "was": "Setup cancelled.",
+   "s": "Setup canceled."
+  },
+  {
+   "id": "Common:AssignOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case on a button, while sibling labels such as \"Change owner\" and \"Assign recipients\" use sentence case.",
+   "was": "Assign Owner",
+   "s": "Assign owner"
+  },
+  {
+   "id": "Common:AvailableLimit",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before \"current plan\".",
+   "was": "<1>Available limit under current plan:</1> {{amount}}",
+   "s": "<1>Available limit under the current plan:</1> {{amount}}"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"To avoid portal blocking\" is a calque, and the interface says \"workspace\", not \"portal\".",
+   "was": "Awaiting payment. Once the funds reach your wallet, pay for the plan before {{date}} to avoid portal blocking.",
+   "s": "Awaiting payment. Once the funds reach your wallet, pay for the plan before {{date}} to keep your workspace from being blocked."
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Missing comma after the introductory clause \"To delete all the files\".",
+   "was": "If you delete any items from the list, their corresponding files will also be deleted. This action cannot be undone. To delete all the files use the link:",
+   "s": "If you delete any items from the list, their corresponding files will also be deleted. This action cannot be undone. To delete all the files, use the link:"
+  }
+ ]
+}

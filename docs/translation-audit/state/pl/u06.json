@@ -1,0 +1,872 @@
+{
+ "lang": "pl",
+ "unit": "u06",
+ "at": "2026-12-24T14:30:35.064Z",
+ "hashes": "23526fd6cd4f09eb8b2dc1427ad3d96e7fc409ec3a0ace92d80b403342f256757f4b9ff24bc4a17181b5390d118e94f1f22c12e6aa8b827efb002d97130fe99d836d95122279c008cddc0088fcc65293533e8167f098f353ca012d9df5606228ed3339ce4bccecb67bcbe6e358f705b5141e18463fb33df7420e03a5de4bd7f6ae419f3357f9be76deef95b691b056179312f9ac0773e7207d12f7bc66828567a1d1280b1ab5a46df52bea7f92aa0a90ceab02f842272feb5894ef61a81f52a7727a48442fad038ea7bafd744e1f13ea5ed440333e58b7c028270166efbf7af2f8a0b03b997c0925e07ac0c7fc707b352583cea35c99fc10993565e3b215cb6e327b309684fa3e9b7408e24fb5e82b9ac95cf6cb463169b8da0daecd42928a2b13c0b85333c9672e456b1282f0c256d1fe5877140d8369b540d1afdee12b9b4319f9329dd0738b3bb9be903cb1c66e37e7c576f809192b469659323089b725577b5b62afd65f44c8082c8b1474df51a2fa187fc95387babaa63e9dc7b958598e4461d0f986ac52ba6803dd9e6522367288f9bc4caa744fa5f184257c9fad8ca7e9e9a572fd159705e4a6108747ceb854b9b5ce8eecd5304ecd058ce54542d33bc2679a9806dcb49dad8810b077bd1ad9d2ea2a50c3a60073ea3e69024399ba4af6f2dbdf6652a9d9f9e8010cc9de8806286876c68a057765768291085c1bc4cd437de53ccdcf65173f35180655e4efb19733ad15f7533f359584a3cec33df0962506b42fd4e6565fcb366c4a6f95c93352cb3a77858aa6062ae90727dadb084afa006adbff61e3fe7fa511c96b993a6f1f396fc84dc3104f5ac9d875a4bdd8ddbe72011cb99c5936937f260a62193ef42ce6b25d2c9adc7b6cc0a9603730d28641b5aa5c89ae8b4e30a61589915dfa737900a105db4d4b784a3e2c173dfd7467212121fd5d824c9e8404bbd9b39031d7720a7ab7501b0ac1565df93c95b30494ab5549bf0ab5e236e96e938e68ceb1b00463f356d595f0e70866ceb67ba0064d0e71f08de42a1fb35aa7f752c31a6bdfb72055d1ca5586391e71b0f37759d1b5bd0d941bac89eeaa7c95057926bcc1a3ad9ed20d693adeebe96cb4a98c4b51231404355ca7304498860a3351d04772fd4461951c0205e9197babfad99158cd21c207570b2682d7f6f240a1d182302ac39e6b37578b93f77e24f78640b24c245428a5a03e842027e7dcffa3940ce6a55919893ff414196757705f8321c92c5d1e833110910f10c41e2f49e3713771497ed1583282b3b7105193b103860e6ed5ff1c37edd00ac9df4272c38cb2ca626217f056b6b061a3bd62e68a5e7ffcc6add3bd0157fa9b029bc88a3538e09a9a270411aa3e7659c1a2a3c59cc70cb590be891eff7d8022bebe73a8dc48b680266a73c5ca7d5c29a535941567b98c3f5e8ec2949a42db0747c9d6111db1f55891359c6c9cf0bee8cff499aa02f8f52f51d559f35933ab1798f11c78d31a506c7aa793d57f76a4eefd70eb9b929a33a8e3c7987d88279ea16bc61b275b08adfb40c3ac2341eff2c9534d9353ae762eedc24f8843860beaf43477637d5ea6e758d0f135816d989fddf8068cb1c8cd18d7fc3f02d0abefa96c550f25ef164ef37fd020938dc0869f420f7e855612a80b9787eb79fd8edcdf4644263b54d74c0d1a6c76cc24c8035fe148ede6688cf7a69db8efef9fc72e3a71a5a7de556df98fdff563c38bc60ffe7fcf7a07e630a0549b4349f6bc7cfd21a0e6be493c5a41cda2da1d310e697ff244f452ae26702d9c091bc4661d2140757c376c292ce1f74ff853c58af2e6f01777874fc6738e75fce458e7c4133a583d21c34e29e26f1d938c9ffea5dbc609bb8d7ae1b0961d7ba8d4172b0800e1c7dfd5d1eaf8cc56647238f51ee3c875fa8f9d61914820bc83027e8c00fbe54f54ba57208a9dd6b3cb460fe57c95752e9d3e6e326eb9b9c56cab37f4711af677c113fcc4fa3801426817c7a3107bca0191f6db937b9fd1fe84feb64bc0b5fcc39dcf16e2961bfc4f136683eef44203e90d2600d5d24f87a59312e187f759fcc68f7d51a3b18eb2e97c064915b00f062fb6a231a33496a0ab70832ce5c1736e9b2fac2dda939babe6758a42180925684dd265d14e2a7de34e69dd4d6c0e5dc183083b30dea690f7c2b3c8a2a1a8716b77d8420b71e1a1d9734aff9e3198484e3931df3301d4157c30f03d10dd5ee474c396bb44e39216a61b07e3b09e105dd6f3534acb40e4152e09c54f52b8a21e807d214afe2d32bc87db40a0c5d4f760bb98782190afc573021bdb496ac9197934e1ffe025ed588ff419be3d49cc116f5d443a4328190ca095b83a571fb5c377f079d20db1c3f958672fb1fc57704e977db2aed67bdbd265584f1c7b6ab35cf54aa95a4ffe60c351c35afa9d7edc2d9bba5aca81eac2b6c3525876bb068467a929f6f7e9e58f87d1b56497f5a8c76343154161d8f7c5a184db7c3184b8da0de5ff3615c57ef37e85cc28d289a9291360d9b50d31329de280036362fd2d92fde04b9745d1",
+ "findings": [
+  {
+   "id": "Notifications:AdminSetupRequired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the administrator must be configured, while the administrator has to do the configuring.",
+   "was": "Wymagane skonfigurowanie administratora",
+   "s": "Wymagana konfiguracja przez administratora"
+  },
+  {
+   "id": "Notifications:RoomUpdateNotify",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Section names are inserted in the nominative right after 'w', giving 'Aktywność w Pliki, Pokoje'; a carrier noun is needed.",
+   "was": "Aktywność w {{files}}, {{rooms}}, {{forms}} i Agenci AI",
+   "s": "Aktywność w sekcjach {{files}}, {{rooms}}, {{forms}} i Agenci AI"
+  },
+  {
+   "id": "Notifications:RoomsActivityDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Section names are inserted in the nominative right after 'w'; a carrier noun is needed.",
+   "was": "Otrzymuj natychmiastowe powiadomienia e-mail o nowo udostępnionych plikach i folderach oraz o aktywności w {{files}}, {{rooms}}, {{forms}} i Agenci AI.",
+   "s": "Otrzymuj natychmiastowe powiadomienia e-mail o nowo udostępnionych plikach i folderach oraz o aktywności w sekcjach {{files}}, {{rooms}}, {{forms}} i Agenci AI."
+  },
+  {
+   "id": "Notifications:SuccessConnected",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The neuter 'zostało podłączone' does not agree with service names such as Telegram; a carrier noun fixes the agreement.",
+   "was": "{{serviceName}} zostało pomyślnie podłączone jako kanał powiadomień. Teraz będziesz tam otrzymywać aktualizacje.",
+   "s": "Usługa {{serviceName}} została pomyślnie podłączona jako kanał powiadomień. Teraz będziesz tam otrzymywać aktualizacje."
+  },
+  {
+   "id": "Notifications:SuccessDisconnected",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The neuter 'zostało odłączone' does not agree with service names such as Telegram; a carrier noun fixes the agreement.",
+   "was": "{{serviceName}} zostało pomyślnie odłączone jako kanał powiadomień. Powiadomienia nie będą już tam wysyłane.",
+   "s": "Usługa {{serviceName}} została pomyślnie odłączona jako kanał powiadomień. Powiadomienia nie będą już tam wysyłane."
+  },
+  {
+   "id": "OAuth:AuthButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Auth button' is translated as 'Authentication method', a copy of the neighbouring string.",
+   "was": "Metoda uwierzytelnienia",
+   "s": "Przycisk uwierzytelniania"
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label of the authorization link reads as a command to authorize a link.",
+   "was": "Autoryzuj link",
+   "s": "Link autoryzacji"
+  },
+  {
+   "id": "OAuth:CodeVerifier",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The PKCE code verifier verifies one code, not 'codes'.",
+   "was": "Weryfikator kodów",
+   "s": "Weryfikator kodu"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Document space' became 'the working area of the document'; it is the workspace, and 'authorizations' must be plural.",
+   "was": "Jeśli usuniesz tę aplikację, wszystkie aktywne zgody i autoryzacja zostaną cofnięte. Jeżeli użytkownik spróbuje otworzyć ekran zgody dla tej aplikacji, w obszarze roboczym dokumentu wystąpi błąd, a użytkownik zostanie przekierowany do określonego adresu URL przekierowania.",
+   "s": "Jeśli usuniesz tę aplikację, wszystkie aktywne zgody i autoryzacje zostaną cofnięte. Jeżeli użytkownik spróbuje otworzyć ekran zgody dla tej aplikacji, w przestrzeni roboczej wystąpi błąd, a użytkownik zostanie przekierowany do określonego adresu URL przekierowania."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Document space' became 'the working area of the document', and the text switches from several applications to one.",
+   "was": "Jeśli usuniesz te aplikacje, wszystkie aktywne zgody i autoryzacja zostaną cofnięte. Jeżeli użytkownik spróbuje otworzyć ekran zgody dla tej aplikacji, w obszarze roboczym dokumentu wystąpi błąd, a użytkownik zostanie przekierowany do określonego adresu URL przekierowania.",
+   "s": "Jeśli usuniesz te aplikacje, wszystkie aktywne zgody i autoryzacje zostaną cofnięte. Jeżeli użytkownik spróbuje otworzyć ekran zgody dla którejkolwiek z tych aplikacji, w przestrzeni roboczej wystąpi błąd, a użytkownik zostanie przekierowany do określonego adresu URL przekierowania."
+  },
+  {
+   "id": "OAuth:DeveloperTokenCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra final period, unlike the English and the sibling 'copied' toasts.",
+   "was": "Token programisty został pomyślnie skopiowany do schowka.",
+   "s": "Token programisty został pomyślnie skopiowany do schowka"
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dialog is about several applications, but the last sentence speaks of one.",
+   "was": "Jeśli wyłączysz te aplikacje, wszystkie aktywne zgody i autoryzacja zostaną cofnięte. W razie potrzeby możesz ponownie włączyć wyłączoną aplikację później.",
+   "s": "Jeśli wyłączysz te aplikacje, wszystkie aktywne zgody i autoryzacje zostaną cofnięte. W razie potrzeby możesz później ponownie włączyć wyłączone aplikacje."
+  },
+  {
+   "id": "OAuth:EnterToken",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The placeholder says 'Add token' instead of 'Enter token'.",
+   "was": "Dodaj token",
+   "s": "Wprowadź token"
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dany' means 'given', not 'this', and 'więcej go nie zobaczysz' is clumsy.",
+   "was": "Dany token może być użyty, by uzyskać dostęp do Twojego konta (<1>{{supportEmail}}</1>) za pośrednictwem wywołań API. Nikomu go nie udostępniaj. Upewnij się, że skopiowano token teraz, ponieważ więcej go nie zobaczysz.",
+   "s": "Ten token może zostać użyty do uzyskania dostępu do Twojego konta (<1>{{supportEmail}}</1>) za pośrednictwem wywołań API. Nikomu go nie udostępniaj. Skopiuj ten token teraz, ponieważ nie zobaczysz go ponownie."
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older English text, reverses the brand order and has a garbled purpose clause ('get access to the API in order to authorize and further actions').",
+   "was": "Użyj OAuth 2.0, aby uzyskać dostęp do API {{productName}} {{organizationName}} w celu autoryzacji i dalszych działań, takich jak dostęp do plików itp. Tutaj można zarejestrować nową aplikację, zarządzać utworzonymi aplikacjami na liście, a także włączać je i wyłączać.",
+   "s": "Użyj OAuth 2.0, aby autoryzować dostęp do API {{organizationName}} {{productName}} i wykonywać działania, takie jak uzyskiwanie dostępu do plików. Rejestruj tutaj nowe aplikacje oraz zarządzaj nimi, włączaj je lub wyłączaj na liście."
+  },
+  {
+   "id": "OAuth:Read",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is the name of a permission, not a command to the user to read.",
+   "was": "Czytaj",
+   "s": "Odczyt"
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field label reads 'It redirects URLs' instead of 'Redirect URLs'.",
+   "was": "Przekierowuje adresy URL",
+   "s": "Adresy URL przekierowania"
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing and 'authorizations' must be plural.",
+   "was": "Jeśli zresetujesz sekret klienta, wszystkie aktywne zgody i autoryzacja zostaną cofnięte. Aby zastosować kolejną zgodę, należy użyć nowego sekretu klienta. Należy pamiętać, że wszyscy użytkownicy będą musieli ponownie wypełnić ekran zgody",
+   "s": "Jeśli zresetujesz sekret klienta, wszystkie aktywne zgody i autoryzacje zostaną cofnięte. Aby zastosować kolejną zgodę, należy użyć nowego sekretu klienta. Należy pamiętać, że wszyscy użytkownicy będą musieli ponownie wypełnić ekran zgody."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The brand is split ('ONLYOFFICE for DocSpace') and reversed, and a missing comma runs the service name into the product name.",
+   "was": "Po wycofaniu zgody na użycie danych autoryzacji {{organizationName}} dla {{productName}} w usłudze {{name}} {{productName}} {{organizationName}} automatycznie przestanie logować się w {{name}}. Twoje konto w {{name}} nie zostanie usunięte.",
+   "s": "Po wycofaniu zgody na użycie danych autoryzacji {{organizationName}} {{productName}} w usłudze {{name}}, {{organizationName}} {{productName}} automatycznie przestanie logować Cię do {{name}}. Twoje konto w {{name}} nie zostanie usunięte."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The brand is split and reversed, and without a comma it reads as 'in the services DocSpace ONLYOFFICE'.",
+   "was": "Po wycofaniu zgody na użycie danych autoryzacji {{organizationName}} dla {{productName}} w usługach {{productName}} {{organizationName}} automatycznie przestanie się logować. Twoje konta nie zostaną usunięte.",
+   "s": "Po wycofaniu zgody na użycie danych autoryzacji {{organizationName}} {{productName}} w usługach, {{organizationName}} {{productName}} automatycznie przestanie Cię do nich logować. Twoje konta nie zostaną usunięte."
+  },
+  {
+   "id": "OAuth:RevokeConsentLogin",
+   "type": "style",
+   "sev": "minor",
+   "d": "The brand order is reversed and the form 'poproszony(na)' is malformed.",
+   "was": "Jeśli chcesz odnowić automatyczne logowanie w {{name}} przy użyciu {{productName}} {{organizationName}}, zostaniesz poproszony(na) o przyznanie dostępu do danych Twojego konta {{productName}}.",
+   "s": "Jeśli chcesz odnowić automatyczne logowanie w {{name}} przy użyciu {{organizationName}} {{productName}}, pojawi się prośba o przyznanie dostępu do danych Twojego konta {{productName}}."
+  },
+  {
+   "id": "OAuth:RevokeConsentLoginGroup",
+   "type": "style",
+   "sev": "minor",
+   "d": "The brand order is reversed and the form 'poproszony(na)' is malformed.",
+   "was": "Jeśli chcesz odnowić automatyczne logowanie przy użyciu {{productName}} {{organizationName}}, zostaniesz poproszony(na) o przyznanie dostępu do danych Twojego konta {{productName}}.",
+   "s": "Jeśli chcesz odnowić automatyczne logowanie przy użyciu {{organizationName}} {{productName}}, pojawi się prośba o przyznanie dostępu do danych Twojego konta {{productName}}."
+  },
+  {
+   "id": "OAuth:RevokeDialogDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dane działanie' ('the given action') is a calque; Polish says 'tego działania'.",
+   "was": "Wszystkie integracje korzystające z tego tokena utracą dostęp do API. Dane działanie nie może zostać cofnięte.",
+   "s": "Wszystkie integracje korzystające z tego tokena utracą dostęp do API. Tego działania nie można cofnąć."
+  },
+  {
+   "id": "OAuth:SupportAndLegalInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Stray capital letter in the middle of the phrase, unlike the sibling headers.",
+   "was": "Pomoc i Informacje prawne",
+   "s": "Pomoc i informacje prawne"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is the name of a permission, not a command to the user to write.",
+   "was": "Pisz",
+   "s": "Zapis"
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description2",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine 'ją' has nothing to refer to; the previous sentence speaks of 'składanie zgłoszeń' (neuter).",
+   "was": "Możesz wznowić ją później, aby kontynuować zbieranie odpowiedzi.",
+   "s": "Możesz wznowić je później, aby kontynuować zbieranie odpowiedzi."
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Przesyłanie' reads as pausing an upload; the text of the same dialog calls it 'składanie zgłoszeń'.",
+   "was": "Wstrzymać przesyłanie w celu edycji?",
+   "s": "Wstrzymać składanie zgłoszeń, aby edytować?"
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dane konto użytkownika' is a misuse of 'dany' for 'this' and reads like 'data'; disabling a user is 'dezaktywować'.",
+   "was": "Dane konto użytkownika jest ładowane z LDAP. Aby zmienić nazwę użytkownika i adres e-mail lub wyłączyć konto użytkownika, należy odwołać się do katalogu LDAP.",
+   "s": "To konto użytkownika jest ładowane z LDAP. Aby zmienić nazwę użytkownika i adres e-mail lub dezaktywować użytkownika, skorzystaj z katalogu LDAP."
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dana grupa' misuses 'dany' for 'this', and 'odwołać się do katalogu' is a calque.",
+   "was": "Dana grupa jest ładowana z LDAP. Aby zmienić jej nazwę, dodać lub usunąć użytkowników, należy odwołać się do katalogu LDAP.",
+   "s": "Ta grupa jest ładowana z LDAP. Aby zmienić jej nazwę, dodać lub usunąć użytkowników, skorzystaj z katalogu LDAP."
+  },
+  {
+   "id": "PeopleTranslations:NameChangeButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The dialog changes a person's first and last name, while 'nazwa' is the name of a thing.",
+   "was": "Zmień nazwę",
+   "s": "Zmień imię i nazwisko"
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Desktop Editors is kept in English in the rest of the interface, but here it is translated as an editor for desktop computers.",
+   "was": "Zsynchronizuj z ustawieniami edytora dla komputerów stacjonarnych",
+   "s": "Zsynchronizuj z ustawieniami Desktop Editors"
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Desktop Editors is kept in English in the rest of the interface, but here it is translated.",
+   "was": "Automatycznie przełączaj się między jasnym i ciemnym motywem w zależności od bieżącego motywu edytorów dla komputerów stacjonarnych.",
+   "s": "Automatycznie przełączaj się między jasnym i ciemnym motywem w zależności od bieżącego motywu Desktop Editors."
+  },
+  {
+   "id": "Profile:LogoutFrom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The platform and browser are swapped: it reads 'Log out from Windows on Chrome?'.",
+   "was": "Wylogować z {{platform}} na {{browser}}?",
+   "s": "Wylogować z {{browser}} na {{platform}}?"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that notifications come from Telegram, while they are delivered in Telegram; the action is called 'odłączyć' in the title.",
+   "was": "Twoje konto @{{username}} jest połączone w celu otrzymywania powiadomień z Telegrama. Możesz rozłączyć to konto. W takim przypadku nie będziesz otrzymywać powiadomień.",
+   "s": "Twoje konto @{{username}} jest połączone w celu otrzymywania powiadomień w Telegramie. Możesz odłączyć to konto. W takim przypadku nie będziesz otrzymywać powiadomień."
+  },
+  {
+   "id": "RoomsTour:RoomsCreateFirstTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Word-for-word calque of 'make it yours'; 'go' refers to nothing.",
+   "was": "Teraz zrób go swoim",
+   "s": "Teraz Twoja kolej"
+  },
+  {
+   "id": "RoomsTour:RoomsPlacesArchive",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Odłożone na bok z bieżącej pracy' is a calque nobody would write.",
+   "was": "{{archive}} — pokoje odłożone na bok z bieżącej pracy. Przywróć je, gdy znów będą potrzebne.",
+   "s": "{{archive}} — pokoje, z których obecnie nie korzystasz. Przywróć je, gdy znów będą potrzebne."
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes a login name, but 'Logowanie hosta' means the process of the host logging in.",
+   "was": "Logowanie hosta",
+   "s": "Login hosta"
+  },
+  {
+   "id": "SMTPSettings:SendTestMail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Poczta testowa' is a calque, and the page description quotes this button as 'Wyślij wiadomość testową'.",
+   "was": "Wyślij pocztę testową",
+   "s": "Wyślij wiadomość testową"
+  },
+  {
+   "id": "Settings:APIKeyExpired",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dany klucz' ('the given key') is used for 'this key'.",
+   "was": "Dany klucz API wygasł i nie jest już aktywny",
+   "s": "Ten klucz API wygasł i nie jest już aktywny"
+  },
+  {
+   "id": "Settings:AdManagement",
+   "type": "style",
+   "sev": "minor",
+   "d": "English title case copied into Polish.",
+   "was": "Zarządzanie Reklamami",
+   "s": "Zarządzanie reklamami"
+  },
+  {
+   "id": "Settings:AdminsMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The setting shows a form for writing to the administrators, but the title says a message from the administrator.",
+   "was": "Wiadomość administratora",
+   "s": "Wiadomość do administratora"
+  },
+  {
+   "id": "Settings:AdminsMessageMobileDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It is a message to the administrator, not from the administrator.",
+   "was": "Ustawienia wiadomości administratora to sposób na skontaktowanie się z superadministratorem.",
+   "s": "Ustawienia wiadomości do administratora to sposób na skontaktowanie się z superadministratorem."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'in all editors of DocSpace and ONLYOFFICE' instead of 'across DocSpace and the ONLYOFFICE editors', and the inserted service name does not fit the genitive at the end.",
+   "was": "Włącz lub wyłącz agentów i narzędzia AI we wszystkich edytorach {{productName}} i {{organizationName}}. Po wyłączeniu sekcja {{aiSettings}} jest ukryta, agenci AI stają się niedostępni dla wszystkich użytkowników, a płatne {{organizationName}} {{aiServices}} nie są już dostępne. Historia interakcji jest bezpiecznie przechowywana i w pełni przywracana po ponownym włączeniu {{aiServices}}.",
+   "s": "Włącz lub wyłącz agentów i narzędzia AI w {{productName}} i edytorach {{organizationName}}. Po wyłączeniu sekcja {{aiSettings}} jest ukryta, agenci AI stają się niedostępni dla wszystkich użytkowników, a płatne {{organizationName}} {{aiServices}} nie są już dostępne. Historia interakcji jest bezpiecznie przechowywana i zostanie w pełni przywrócona, gdy ponownie włączysz {{aiServices}}."
+  },
+  {
+   "id": "Settings:ApiKeysCardDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Twórz' needs the accusative and cannot share the instrumental object of 'zarządzaj'.",
+   "was": "Twórz i zarządzaj wszystkimi kluczami API dla {{organizationName}} {{productName}}.",
+   "s": "Twórz klucze API dla {{organizationName}} {{productName}} i zarządzaj nimi wszystkimi."
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dangling participle (the new links seem to prohibit creation) and an unquoted option name make the sentence hard to parse.",
+   "was": "Zabraniając tworzenia linków w {{myDocuments}}, nowe linki będą tworzone wyłącznie z typem tylko użytkownicy przestrzeni roboczej.",
+   "s": "Jeśli zabronisz tworzenia linków w sekcji {{myDocuments}}, nowe linki będą tworzone wyłącznie z typem „Tylko użytkownicy przestrzeni roboczej”."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dangling participle (the new links seem to prohibit creation) and an unquoted option name make the sentence hard to parse.",
+   "was": "Zabraniając tworzenia linków w {{rooms}}, nowe linki będą tworzone wyłącznie z typem tylko użytkownicy przestrzeni roboczej.",
+   "s": "Jeśli zabronisz tworzenia linków w sekcji {{rooms}}, nowe linki będą tworzone wyłącznie z typem „Tylko użytkownicy przestrzeni roboczej”."
+  },
+  {
+   "id": "Settings:AuditTrailNav",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Szlak audytu' is a literal calque; Polish software calls this log 'dziennik audytu'.",
+   "was": "Szlak audytu",
+   "s": "Dziennik audytu"
+  },
+  {
+   "id": "Settings:CustomizationDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older English text and misuses 'Dana sekcja' for 'this section'.",
+   "was": "Dana sekcja umożliwia zmianę wyglądu Twojej przestrzeni roboczej. Możesz dodać logo swojej firmy, nazwę oraz tekst, które będą pasować do Twojej marki.",
+   "s": "Dostosuj wygląd swojej przestrzeni roboczej, dodając własne logo, nazwę i tekst pasujące do Twojej marki."
+  },
+  {
+   "id": "Settings:DataImportAdminLimitExceeded",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the limit is reached, while it is exceeded, which is why the user has to act.",
+   "was": "Osiągnięto limit administratorów. Aby kontynuować, zmień liczbę administratorów lub zwiększ limit administratorów.",
+   "s": "Przekroczono limit administratorów. Aby kontynuować, zmień liczbę administratorów lub zwiększ limit administratorów."
+  },
+  {
+   "id": "Settings:DisableAiServices",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable holds 'Agenci i narzędzia AI' in the nominative, giving 'Wyłącz Agenci'; a carrier noun is needed.",
+   "was": "Wyłącz {{aiServices}}",
+   "s": "Wyłącz usługę „{{aiServices}}”"
+  },
+  {
+   "id": "Settings:DisableAiServicesConfirm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable holds 'Agenci i narzędzia AI' in the nominative, giving 'włączyć Agenci'; a carrier noun is needed.",
+   "was": "Możesz ponownie włączyć {{aiServices}} w dowolnym momencie. Czy na pewno chcesz kontynuować?",
+   "s": "Możesz ponownie włączyć usługę „{{aiServices}}” w dowolnym momencie. Czy na pewno chcesz kontynuować?"
+  },
+  {
+   "id": "Settings:DisableAiServicesServicesDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "With the inserted name it reads 'Płatne Agenci i narzędzia AI zostaną', which has no agreement; a carrier noun is needed.",
+   "was": "Płatne {{aiServices}} zostaną dezaktywowane.",
+   "s": "Płatna usługa „{{aiServices}}” zostanie dezaktywowana."
+  },
+  {
+   "id": "Settings:DisableEmailDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The variable is LDAP or SSO, not a section, and 'dane pole' misuses 'dany' for 'this'.",
+   "was": "Jeśli dane pole jest zaznaczone, użytkownicy sekcji {{sectionName}} nie będą musieli weryfikować swojego adresu e-mail po pierwszej autoryzacji w przestrzeni roboczej.",
+   "s": "Jeśli to pole jest zaznaczone, użytkownicy {{sectionName}} nie będą musieli weryfikować swojego adresu e-mail po pierwszej autoryzacji w przestrzeni roboczej."
+  },
+  {
+   "id": "Settings:DocumentService",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Usługi dokumentacyjne' means documentation services; the fields on this page call it Document Service.",
+   "was": "Usługi dokumentacyjne",
+   "s": "Document Service"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'internal' is lost, although it is what tells this address from the public one.",
+   "was": "Adres Document Service dla żądań z przestrzeni roboczej",
+   "s": "Adres Document Service dla wewnętrznych żądań z przestrzeni roboczej"
+  },
+  {
+   "id": "Settings:DocumentServiceSecretKeySubtitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra final period, unlike the English and the sibling field hint.",
+   "was": "Pozostaw puste pole, aby wyłączyć.",
+   "s": "Pozostaw puste pole, aby wyłączyć"
+  },
+  {
+   "id": "Settings:EnterNumber",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The field takes a quantity (login attempts), which is 'liczba'; 'numer' is an identifying number.",
+   "was": "Wpisz numer",
+   "s": "Wpisz liczbę"
+  },
+  {
+   "id": "Settings:ErrorMessageBruteForceProtection",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Wybrany argument' (the selected argument) makes no sense to an admin who typed a value into a field.",
+   "was": "Wybrany argument znajdował się poza zakresem prawidłowych wartości.",
+   "s": "Podana wartość wykracza poza zakres prawidłowych wartości."
+  },
+  {
+   "id": "Settings:ErrorOccuredDownloadLog",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button this message refers to is labelled 'Pobierz log', not 'dziennik'.",
+   "was": "W trakcie importowania danych wystąpiły błędy. Pobierz dziennik, aby je sprawdzić.",
+   "s": "W trakcie importowania danych wystąpiły błędy. Pobierz log, aby je sprawdzić."
+  },
+  {
+   "id": "Settings:ErrorsWereFound",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'błędy(-ów)' is a malformed plural notation; a count after a colon avoids it.",
+   "was": "Znaleziono {{errors}} błędy(-ów)",
+   "s": "Liczba znalezionych błędów: {{errors}}"
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The nominative 'Administratorzy' is stuck to 'Limit licencji' without agreement.",
+   "was": "Limit licencji Administratorzy:",
+   "s": "Limit licencji dla administratorów:"
+  },
+  {
+   "id": "Settings:LoginSubheaderTitle",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older English text and misuses 'Dana podsekcja' for 'this subsection'.",
+   "was": "Dana podsekcja służy do monitorowania logowania przez użytkowników, w tym udanych i nieudanych prób zalogowania ze wskazaniem przyczyny.",
+   "s": "Monitoruj ostatnią aktywność logowania, w tym udane i nieudane próby, wraz z przyczyną każdego niepowodzenia."
+  },
+  {
+   "id": "Settings:PortalRenamingNote",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza'; 'obszar' is the term for a form space.",
+   "was": "<strong>Uwaga:</strong> Twój stary adres obszaru stanie się niedostępny dla nowych użytkowników po kliknięciu przycisku Zapisz.",
+   "s": "<strong>Uwaga:</strong> po kliknięciu przycisku Zapisz Twój stary adres przestrzeni roboczej przestanie działać dla nowych użytkowników."
+  },
+  {
+   "id": "Settings:RegisterApp",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The link starts an action, but the translation is a noun ('App registration').",
+   "was": "Rejestracja aplikacji",
+   "s": "Zarejestruj aplikację"
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Calls the template an 'empty document', although it is a document template that may be a form or a spreadsheet and need not be empty.",
+   "was": "Czy na pewno chcesz przywrócić bieżący stan pustego dokumentu do stanu domyślnego?\nNie będzie można cofnąć tej akcji.",
+   "s": "Czy na pewno chcesz przywrócić domyślny stan tego szablonu?\nNie będzie można cofnąć tej akcji."
+  },
+  {
+   "id": "Settings:RoomQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Limit pokoi' reads as a limit on the number of rooms; the setting is a storage limit per room ('Limit na pokój').",
+   "was": "Limit pokoi został wyłączony.",
+   "s": "Limit na pokój został wyłączony."
+  },
+  {
+   "id": "Settings:RoomQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Limit pokoi' reads as a limit on the number of rooms; the setting is a storage limit per room ('Limit na pokój').",
+   "was": "Limit pokoi został włączony.",
+   "s": "Limit na pokój został włączony."
+  },
+  {
+   "id": "Settings:SessionLifetimeMobileDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Czas, zanim użytkownicy będą musieli' is a broken construction; Polish needs 'czas, po którym'.",
+   "was": "Długość sesji pozwala wybrać czas (w minutach), zanim użytkownicy przestrzeni roboczej będą musieli ponownie wpisać swoje dane logowania, aby uzyskać do niej dostęp.",
+   "s": "Długość sesji pozwala ustawić czas (w minutach), po którym użytkownicy przestrzeni roboczej będą musieli ponownie wpisać swoje dane logowania, aby uzyskać do niej dostęp."
+  },
+  {
+   "id": "Settings:SessionLifetimeSettingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza', not 'obszar', and 'czas ... czas przed wylogowaniem' is clumsy.",
+   "was": "Dostosuj czas trwania sesji, aby zdefiniować czas przed automatycznym wylogowaniem. Po zapisaniu wszyscy użytkownicy zostaną wylogowani z obszaru.",
+   "s": "Ustaw, po jakim czasie użytkownicy będą automatycznie wylogowywani. Po zapisaniu wszyscy użytkownicy zostaną wylogowani z przestrzeni roboczej."
+  },
+  {
+   "id": "Settings:SuccessfullySaveGreetingSettingsMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Welcome page is 'Strona powitalna' in the title and descriptions of the same setting, not 'strona startowa'.",
+   "was": "Ustawienia strony startowej zostały pomyślnie zapisane",
+   "s": "Ustawienia strony powitalnej zostały pomyślnie zapisane"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The setting takes email domains, not mail servers, and 'to sposób, aby wybrać' is a calque.",
+   "was": "Ustawienia zaufanej domeny poczty to sposób, aby wybrać serwery poczty do samodzielnej rejestracji przez użytkowników.",
+   "s": "Ustawienia zaufanych domen mailowych pozwalają określić domeny e-mail dozwolone do samodzielnej rejestracji użytkowników."
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'we wiadomości' is wrong; the preposition here is 'w'.",
+   "was": "Weryfikacja dwuetapowa to bezpieczniejszy sposób logowania dla użytkowników przestrzeni roboczej. Po wpisaniu danych logowania użytkownik musi podać kod otrzymany we wiadomości SMS wysłanej na numer telefonu wskazany podczas pierwszego logowania w przestrzeni roboczej lub kod z aplikacji uwierzytelniającej.",
+   "s": "Weryfikacja dwuetapowa to bezpieczniejszy sposób logowania dla użytkowników przestrzeni roboczej. Po wpisaniu danych logowania użytkownik musi podać kod otrzymany w wiadomości SMS wysłanej na numer telefonu wskazany podczas pierwszego logowania w przestrzeni roboczej lub kod z aplikacji uwierzytelniającej."
+  },
+  {
+   "id": "Settings:TypesAndPrivileges",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Administrowanie' governs the instrumental, so 'ich administrowanie' and 'Administrowanie i archiwizowanie pokoi' are wrong.",
+   "was": "<1>Rodzaje kont administratora i ich uprawnienia</1> <br> <br> <2>Superadministrator</2> <br> Konfiguracja przestrzeni roboczej, tworzenie pokoi i ich administrowanie, możliwość zapraszania użytkowników do przestrzeni roboczej i pokoi wirtualnych oraz zarządzania nimi, możliwość zarządzania prawami dostępu. <br> <br> <3>Administrator pokoju</3> <br> Administrowanie i archiwizowanie pokoi, zapraszanie użytkowników i zarządzanie nimi. Do jednego pokoju można przypisać kilku administratorów. <br> <br> <4>Użytkownik</4> <br> Użytkownicy mogą tworzyć i edytować pliki w pokoju, ale nie mogą tworzyć pokoi, zarządzać użytkownikami ani uzyskiwać dostępu do ustawień.",
+   "s": "<1>Rodzaje kont administratora i ich uprawnienia</1> <br> <br> <2>Superadministrator</2> <br> Konfiguracja przestrzeni roboczej, tworzenie pokoi i administrowanie nimi, możliwość zapraszania użytkowników do przestrzeni roboczej i pokoi wirtualnych oraz zarządzania nimi, możliwość zarządzania prawami dostępu. <br> <br> <3>Administrator pokoju</3> <br> Administrowanie pokojami i ich archiwizowanie, zapraszanie użytkowników i zarządzanie nimi. Do jednego pokoju można przypisać kilku administratorów. <br> <br> <4>Użytkownik</4> <br> Użytkownicy mogą tworzyć i edytować pliki w pokoju, ale nie mogą tworzyć pokoi, zarządzać użytkownikami ani uzyskiwać dostępu do ustawień."
+  },
+  {
+   "id": "Settings:UpdatingStatistics",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Trochę czasu' (a little time) loses the warning that the update can take a long time.",
+   "was": "Zaktualizowanie statystyk może zająć trochę czasu",
+   "s": "Aktualizacja statystyk może zająć dużo czasu"
+  },
+  {
+   "id": "Settings:UploadBackupData",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The word 'poniżej' is left from an older text and is attached to the wrong noun.",
+   "was": "Prześlij kopię zapasową z wybranej usługi poniżej, aby rozpocząć migrację.",
+   "s": "Prześlij plik kopii zapasowej z wybranej usługi, aby rozpocząć migrację."
+  },
+  {
+   "id": "Settings:UseDigits",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A password contains digits ('cyfry'), not numbers ('liczby').",
+   "was": "Użyj liczb",
+   "s": "Użyj cyfr"
+  },
+  {
+   "id": "SingleSignOn:AdvancedSettingsTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'logowanie jednokrotne' in the page title and on the login page.",
+   "was": "Ukryj domyślną stronę uwierzytelniania i automatycznie kieruj do usługi pojedynczego logowania.",
+   "s": "Ukryj domyślną stronę uwierzytelniania i automatycznie przekierowuj do usługi logowania jednokrotnego."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Kontakty' in the interface, there is no 'Konta', and single sign-on is 'logowanie jednokrotne'.",
+   "was": "Zgodność atrybutów pojedynczego logowania (Single Sign-On) z wpisami w sekcji „Konta”.",
+   "s": "Zgodność atrybutów logowania jednokrotnego (Single Sign-On) z wpisami w sekcji „Kontakty”."
+  },
+  {
+   "id": "SingleSignOn:CustomEntryTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'logowanie jednokrotne' in the page title and on the login page.",
+   "was": "Podpis dla przycisku służącego do logowania się w przestrzeni roboczej za pomocą usługi pojedynczego logowania",
+   "s": "Podpis przycisku służącego do logowania się w przestrzeni roboczej za pomocą usługi logowania jednokrotnego"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "SAML assertions are 'asercje' in the tooltip of this field and in the other strings, not 'potwierdzenia'.",
+   "was": "Adres URL odbiorcy potwierdzeń usługodawcy (obsługa powiązań POST i Redirect)",
+   "s": "Adres URL odbiorcy asercji usługodawcy (obsługa powiązań POST i Redirect)"
+  },
+  {
+   "id": "SingleSignOn:ServiceProviderSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'logowanie jednokrotne' in the page title and on the login page.",
+   "was": "Skonfiguruj ustawienia usługodawcy i dodaj jego certyfikaty dla pojedynczego logowania.",
+   "s": "Skonfiguruj ustawienia usługodawcy i dodaj jego certyfikaty dla logowania jednokrotnego."
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrl",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'logowanie jednokrotne' in the page title and on the login page.",
+   "was": "Adres URL punktu końcowego pojedynczego logowania dostawcy tożsamości",
+   "s": "Adres URL punktu końcowego logowania jednokrotnego dostawcy tożsamości"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'logowanie jednokrotne' in the page title and on the login page.",
+   "was": "URL używany do pojedynczego logowania po stronie dostawcy tożsamości",
+   "s": "URL używany do logowania jednokrotnego po stronie dostawcy tożsamości"
+  },
+  {
+   "id": "SingleSignOn:TurnOnSSO",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'logowanie jednokrotne' in the page title and on the login page.",
+   "was": "Włącz uwierzytelnianie za pomocą pojedynczego logowania",
+   "s": "Włącz uwierzytelnianie za pomocą logowania jednokrotnego"
+  },
+  {
+   "id": "SingleSignOn:TurnOnSSOCaption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'logowanie jednokrotne' in the page title and on the login page.",
+   "was": "Włącz tę opcję, jeśli chcesz automatycznie dodawać użytkowników z usługi pojedynczego logowania do swojej przestrzeni roboczej.",
+   "s": "Włącz tę opcję, jeśli chcesz automatycznie dodawać użytkowników z usługi logowania jednokrotnego do swojej przestrzeni roboczej."
+  },
+  {
+   "id": "SingleSignOn:idpAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "In SAML these are authentication responses ('uwierzytelnianie', as in the rest of the page), not authorization ones.",
+   "was": "Zweryfikuj podpis odpowiedzi autoryzacji",
+   "s": "Zweryfikuj podpis odpowiedzi uwierzytelniania"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "In SAML these are authentication requests ('uwierzytelnianie', as in the rest of the page), not authorization ones.",
+   "was": "Podpisz żądania autoryzacji",
+   "s": "Podpisz żądania uwierzytelniania"
+  },
+  {
+   "id": "SmartBanner:SmartBannerAppName",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order with a lowercase noun; in Polish the brand follows the noun.",
+   "was": "{{organizationName}} dokumenty",
+   "s": "Dokumenty {{organizationName}}"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ReviewAccountDetails",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Proszę poświęć' is ungrammatical: 'proszę' cannot be joined to an imperative like this.",
+   "was": "Proszę poświęć chwilę na zapoznanie się ze szczegółami swojego konta:",
+   "s": "Poświęć chwilę na sprawdzenie szczegółów swojego konta:"
+  },
+  {
+   "id": "Translations:TrashItemsDeleteSuccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative, giving 'usunięte z Kosz'; a carrier noun is needed.",
+   "was": "Wybrane elementy zostały pomyślnie usunięte z {{sectionName}}",
+   "s": "Wybrane elementy zostały pomyślnie usunięte z sekcji {{sectionName}}"
+  },
+  {
+   "id": "WebPlugins:DeletePluginDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dana wtyczka' is used for 'this plugin'; the personal version of the message says 'Ta wtyczka'.",
+   "was": "Dana wtyczka nie będzie już dostępna dla użytkowników przestrzeni roboczej. Czy na pewno chcesz kontynuować?",
+   "s": "Ta wtyczka nie będzie już dostępna dla użytkowników przestrzeni roboczej. Czy na pewno chcesz kontynuować?"
+  },
+  {
+   "id": "WebPlugins:NotNeedSettings",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says there is no need to go into the settings, while the point is that no settings have to be filled in.",
+   "was": "Nie trzeba wchodzić w ustawienia",
+   "s": "Nie trzeba wprowadzać ustawień"
+  },
+  {
+   "id": "WebPlugins:PluginSamples",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Próbki' are physical specimens; the descriptions on the same page say 'przykładowe wtyczki'.",
+   "was": "Próbki wtyczek",
+   "s": "Przykładowe wtyczki"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Dostawa' is a delivery of goods; the other webhook strings say 'dostarczenie'.",
+   "was": "Czas dostawy",
+   "s": "Czas dostarczenia"
+  },
+  {
+   "id": "Webhooks:EventTime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A webhook event is 'zdarzenie' in the neighbouring labels; 'wydarzenie' is a social event.",
+   "was": "Czas wydarzenia",
+   "s": "Czas zdarzenia"
+  },
+  {
+   "id": "Webhooks:FileDownloaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other file events in the same list use the form 'Plik został ...'.",
+   "was": "Plik pobrany",
+   "s": "Plik został pobrany"
+  },
+  {
+   "id": "Webhooks:FolderDownloaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other folder events in the same list use the form '... został ...'.",
+   "was": "Pobrano folder",
+   "s": "Folder został pobrany"
+  },
+  {
+   "id": "Webhooks:FormFilledOut",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reads as 'a filled-out form' (an object) instead of the event, unlike the other events in the list.",
+   "was": "Wypełniony formularz",
+   "s": "Formularz został wypełniony"
+  },
+  {
+   "id": "Webhooks:FormSubmit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other events in the same list use the form '... został ...'.",
+   "was": "Formularz przesłany",
+   "s": "Formularz został przesłany"
+  },
+  {
+   "id": "Webhooks:IndividualEvents",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A webhook event is 'zdarzenie' in the rest of the section; 'wydarzenie' is a social event.",
+   "was": "Pojedyncze wydarzenia",
+   "s": "Pojedyncze zdarzenia"
+  },
+  {
+   "id": "Webhooks:SSLHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ładunki danych' is a calque of 'payload' used nowhere else; the section says 'dane właściwe'.",
+   "was": "Domyślnie weryfikujemy certyfikaty SSL podczas dostarczania ładunków danych.",
+   "s": "Domyślnie weryfikujemy certyfikaty SSL podczas dostarczania danych właściwych."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older English text and lacks the comma closing 'z której korzystasz', so the sentence reads wrongly.",
+   "was": "Używaj webhooków do wykonywania niestandardowych działań po stronie dowolnej aplikacji lub witryny internetowej, z której korzystasz na podstawie różnych zdarzeń w {{organizationName}} {{productName}}.\nTutaj możesz tworzyć webhooki, zarządzać nimi, konfigurować je, a także przeglądać historię wszystkich webhooków, by zweryfikować ich wydajność.",
+   "s": "Używaj webhooków, aby wyzwalać niestandardowe działania w innych aplikacjach lub witrynach, gdy w {{organizationName}} {{productName}} wystąpią określone zdarzenia.\nTutaj możesz tworzyć webhooki i nimi zarządzać, konfigurować je zgodnie z potrzebami oraz sprawdzać w historii, jak działa każdy z nich."
+  },
+  {
+   "id": "Wizard:LicenseLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The link continues 'Zaakceptuj warunki', which requires the genitive.",
+   "was": "Umowy licencyjne",
+   "s": "Umowy licencyjnej"
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon is not in the English label.",
+   "was": "Strefa czasowa:",
+   "s": "Strefa czasowa"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The two halves do not match: a noun phrase is joined to a clause with English-like word order.",
+   "was": "Nieprawidłowy e-mail lub wygasł link",
+   "s": "Nieprawidłowy adres e-mail lub nieaktualny link"
+  },
+  {
+   "id": "login/Errors:InvalidUsernameOrPassword",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra final period, unlike the English and the sibling error messages.",
+   "was": "Nieprawidłowa nazwa użytkownika lub hasło.",
+   "s": "Nieprawidłowa nazwa użytkownika lub hasło"
+  },
+  {
+   "id": "login/Errors:OAuthApplicationDisabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dana aplikacja' ('the given application') is used for 'this application'.",
+   "was": "Dana aplikacja jest wyłączona",
+   "s": "Ta aplikacja jest wyłączona"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'logowanie jednokrotne' on the login page and in the settings title.",
+   "was": "Pojedyncze logowanie jest wyłączone",
+   "s": "Logowanie jednokrotne jest wyłączone"
+  }
+ ]
+}

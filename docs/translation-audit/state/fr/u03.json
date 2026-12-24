@@ -1,0 +1,472 @@
+{
+ "lang": "fr",
+ "unit": "u03",
+ "at": "2026-12-24T13:31:57.301Z",
+ "hashes": "46d9ca2b86b611f8b57cb4f0ed56fe950eb02b35d3174b44b7e67dc9ba4eb68743704c6859fae4cb99f57aa41e3b44030de63161aa056e22b49edc4019d38d54d164e2d4bf3e90a9e3d9dea61c01f352fcbf6fecc13668747b8721342d14595d6b3445bdafce2c2116d9e560cc8a5d9bd5edb88083304ccb7346ae569b8725acbcfa0ba4b016ce2de053ae90129369590583377914a247bd1c4000f940864305d816ac816e96f4ac9161a98de931e81070756c4818ebd76932addc702c1467cf484605ffa90e96522805fc5cd3961b6a70177c3357819c66c2a43220e4622c3c85cff7044d4a8b0aa1e56e50ee1b788f44781fd17793530a2982ee258b6afe17ec9a7414c4605157d0df8f69bf94ad2c2e84caf8e9da674014485c74bcba83904b007a40072cacfdb5d652a50f90bd18df48e493eae1ea39de772840265777b5d038de6070cc86c9c30debe6c660c0f3cc2694b8c0959dcefec9c9f11d9fcb121d4c3405bd8a0064da9f6275543720c6706596c1c050cb41e88ab5e0b0ec026a590f6da4422d2b065ec7ff4400c7491b491b7a433a557179e715a52ca35bf34517d31decac84605a8a5c327c5b9275e1dd9d7c1f6409b7cced37fb7f0d9e3b90777a7cb0d3ec7ca9ff5adf97bc91a8bf253a6476f139414541450fb6d43fd86182a59433440fe319c45cd861041e0aa824a13614b174ec4d028a492f7966ad4d30cee86695686392d1f8c02c5765e66791e9a0a2671225073a4a9aca014948be490937c3fa80564d001059104deb5609aa392620bd782b1130f2794f787439b0a3221224ccf7dcc566a67acdf4c00295de05167641d60c11e11cd32e6d5569b450ad389403c6002ef1163690d065dc051e6ca5f7d8c1f5afee16921aa88dcc54e922fc22e4cfc62a32f9429ced947da1f6e8047adfc5741d39f3f13172692c146f3f165d7b6352e941de2ae76c97d0fa9ee5ad0baa9a9fcf44f18ba91f748eeb91d7d4b02de462c1dca899af615fe47493fdd2abda227bbc3b6bd19b6e19f9dbc2e5ef73b4df3c163045639d50380a687379a194a8452b400597a40a6caff06cd24dc5c8b09773536d661aa7bd32279efac0e62c0d7cff1c0b17d07713ce3483811235e17e46384be6a0574eec3139897ab79caf23fdd0cac89b1e0dc5132c9530a2ba2faa6f0ac5243460e3cc550b99774c156d273af7de5d6270b259dd22a0bd0b691915cd24b21b8fa2bbc585183e7d6f3a2de3a8a646170069e71b61b8d907611355f2f332ebffb808091dd8a83298ae62ee4f8c5145ca588c23fe0c419141912a5611f986e85e75391153e26946e199871dfc3ba2ad922fe28f545684600980907701f67dc23c33b331849038b5ed6776e88a3b8bad9c853954e8a18ed94ee869ffe7d1cc56d9e6ed473115ed3b5f9cd8afaf153141c972b2dad15a2b8b89abec9eed8801575688555d812667f12942bfd716041aad273b32c359c32ef5ec66c58865a7dea10ac6528687c3d10c01fd9df844586bd4dd245089472b0f9a446fdacb691c163c9cf3e2e713b0cdbd64b0ecc521eb4ccf248538b82b378a69aa5d0ef4dd9fbb7174345b2ef60ab5081deb27b5458bd04896cfb1fc7b4660c1212322035bd60676c9cc44822ddb183288d0e1a2c3f74285ab5a8322f1b896ffc435443a2c629cf937c58d0a51ec6bf90a24635ab5ea5f98feac88f4c243b6fbad29b15cf03e5b1691ac91bd57f2bb888c50d6e976abb00878d9a82e704eca5c9939fbc59e7f710e3a8d424e484d2c8460f2d0f4d5ffbcd9c5664314185e366a7b32796378f11074b7f8c746c1630033e7ee497b2f77f3cb3c4ad8fffcac81f5a57a729f4613ad5b2771826396c8ac0b7371691976732c83f024673595b13dbae46509c7bbfb511aa31f00d5d8ebbfd75dfe14ad018e39fff0a45d23aadfb83c608d306b7bbe348d41f4345461c9ddb686c2821cd06816beb6b3ed03c16a9d4d4e5af68bd9a075c88a4bc1099a3ce2dd7910c7d83e48db72ebbf30b0b6d517b3fe4e3dd16e3e9cb233a888a19455191e4a1f78e3b82d60ffe91512fe5a719b90ce24c4993ffb6496bbfd3423a5847e872a24143b653600ae7e1dd5e1c198d02310b62a77039c76a3badda584f2139f506d32e321b3988fcd480a2a27ba5cf064164cb4a8e82bbf16bafef16b518e1ee490903c234bfb56cefe37db3c7c013f5d237ecc9ef81528ec5c1d17d05d0d0b2baf4cd5f66529a5c90a1ddc953d5e49706f6c7692aa1d918fdd44dae4a5dac06617eb258eae59def2458941dade95d2fba8e6e9b0d81b073a31bcd1f16ae99c34e789bde1cf6b6c4f322b87bf87ed2d598a1e6fecc979b483d8ea5a5f7cdde92bf6fb25fb97a3941f823b946eb434742209e3925fe972a36d6f11c0eedc6d9f7a221f510e0c922da906d6266a3a7ac9f932fa5d01412467d76bf70ee817df8bf47fc63b46ae49cddb798d90f6f0438f352364fb53cd8363d207df7b5296c3b622d11a3140581d52f13289f79e1ce68a146149544e350ef1685cf15706c8a917b76889ccd61a8c4e3725b1e8e46911da662ac0fcd9de1a8186358ff9c5bc5c169a525943f2e44e5009c7c975d51ec93fcc7dee56eff02e0b88c3c53b5e2c8c14f53ea2b0fde068015b6c691b8fbe1d26b03041165eac3812a955d5a76b6e244a8592d926efe31265b5773b02503465ae5e841e51ccdfc7699dd41a9ba01b00",
+ "findings": [
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "major",
+   "d": "'Auto-autorisation dans l'agent' is a calque that does not tell a French reader the link lets people join as guests.",
+   "was": "Créer un lien universel pour l'auto-autorisation dans l'agent en tant qu'invité.",
+   "s": "Créer un lien universel permettant de rejoindre l'agent en tant qu'invité."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "major",
+   "d": "'S'autoriser eux-mêmes dans l'agent' is a calque that means nothing in French; the link lets members join the agent.",
+   "was": "Créer un lien universel pour les membres afin qu'ils puissent s'autoriser eux-mêmes dans l'agent.",
+   "s": "Créer un lien universel permettant aux membres de rejoindre l'agent."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "major",
+   "d": "'Auto-autorisation dans l'espace' is a calque that does not tell a French reader the link lets people join as guests.",
+   "was": "Créer un lien universel pour l'auto-autorisation dans l'espace en tant qu'invité.",
+   "s": "Créer un lien universel permettant de rejoindre l'espace en tant qu'invité."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "major",
+   "d": "'Auto-autorisation dans la salle' is a calque that does not tell a French reader the link lets people join as guests.",
+   "was": "Créer un lien universel pour l'auto-autorisation dans la salle en tant qu'invité.",
+   "s": "Créer un lien universel permettant de rejoindre la salle en tant qu'invité."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "major",
+   "d": "'Pour les membres pour l'auto-autorisation' is an unreadable calque with a doubled 'pour'; the link lets members join the room.",
+   "was": "Créer un lien universel pour les membres pour l'auto-autorisation dans la salle.",
+   "s": "Créer un lien universel permettant aux membres de rejoindre la salle."
+  },
+  {
+   "id": "Common:KeyChangedActiveFor",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Était active depuis' means 'had been active since'; a finished period of time needs the passé composé with 'pendant'.",
+   "was": "Cette clé était active depuis {{duration}}.",
+   "s": "Cette clé a été active pendant {{duration}}."
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The line starts with a lowercase letter, unlike its sibling 'Première observation'.",
+   "was": "dernière observation : {{date}}",
+   "s": "Dernière observation : {{date}}"
+  },
+  {
+   "id": "Common:LeaveKnowledgeBaseDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A role is named without the article in French: 'le rôle de propriétaire', not 'le rôle du propriétaire'.",
+   "was": "Vous êtes le propriétaire de cette base de connaissances. Avant de la quitter, vous devez transférer le rôle du propriétaire à un autre utilisateur.",
+   "s": "Vous êtes le propriétaire de cette base de connaissances. Avant de la quitter, vous devez transférer le rôle de propriétaire à un autre utilisateur."
+  },
+  {
+   "id": "Common:LeaveRoomDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A role is named without the article in French: 'le rôle de propriétaire', not 'le rôle du propriétaire'.",
+   "was": "Vous êtes le propriétaire de cette salle. Avant de quitter la salle, vous devez transférer le rôle du propriétaire à un autre utilisateur.",
+   "s": "Vous êtes le propriétaire de cette salle. Avant de quitter la salle, vous devez transférer le rôle de propriétaire à un autre utilisateur."
+  },
+  {
+   "id": "Common:LeaveSkillSetDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A role is named without the article in French: 'le rôle de propriétaire', not 'le rôle du propriétaire'.",
+   "was": "Vous êtes le propriétaire de cet ensemble de compétences. Avant de le quitter, vous devez transférer le rôle du propriétaire à un autre utilisateur.",
+   "s": "Vous êtes le propriétaire de cet ensemble de compétences. Avant de le quitter, vous devez transférer le rôle de propriétaire à un autre utilisateur."
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun must be repeated after each imperative: 'modifiez-le et remplissez-le'.",
+   "was": "Choisissez un modèle, modifiez et remplissez-le, puis collectez et analysez les réponses avec des agents IA",
+   "s": "Choisissez un modèle, modifiez-le et remplissez-le, puis collectez et analysez les réponses avec des agents IA"
+  },
+  {
+   "id": "Common:LibrarySampleDocuments",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Un modèle pour remplir' leaves the verb without an object; a template to fill in is 'un modèle à remplir'.",
+   "was": "Choisissez un modèle pour remplir",
+   "s": "Choisissez un modèle à remplir"
+  },
+  {
+   "id": "Common:LibraryStatsTemplates",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Languages take the preposition 'en' in French, not 'dans'.",
+   "was": "{{count}} modèles disponibles dans {{language}}",
+   "s": "{{count}} modèles disponibles en {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Languages take the preposition 'en' in French, not 'dans'.",
+   "was": "Parcourir {{count}} modèles disponibles dans {{language}}",
+   "s": "Parcourir {{count}} modèles disponibles en {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep2Desc",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing in 'pour remplissage'; the sibling text says 'pour le remplissage'.",
+   "was": "Personnalisez le modèle et partagez-le pour remplissage",
+   "s": "Personnalisez le modèle et partagez-le pour le remplissage"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Une fois rempli, les résultats' makes the results the thing that is filled in, and the quoted button name does not match the button 'Use this template'.",
+   "was": "Cliquez sur « Utiliser le modèle » pour ajouter une copie à « Mes formulaires ». De là, vous pouvez modifier les champs du formulaire, configurer le flux de remplissage et le partager avec les destinataires. Une fois rempli, les résultats sont collectés automatiquement.",
+   "s": "Cliquez sur « Utiliser ce modèle » pour ajouter une copie à « Mes formulaires ». De là, vous pouvez modifier les champs du formulaire, configurer le flux de remplissage et le partager avec les destinataires. Une fois le formulaire rempli, les résultats sont collectés automatiquement."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The date variable already comes with its own 'dans' (dans 5 jours), so the text reads 'expirera dans dans 5 jours'.",
+   "was": "Le fichier partagé par lien expirera dans <1>{{date}}</1>",
+   "s": "Le fichier partagé par lien expirera <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is always the word 'illimité', so the text reads 'valable pendant illimité', which is ungrammatical.",
+   "was": "Ce lien est valable pendant <1>{{date}}</1>",
+   "s": "Délai de validité de ce lien : <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkSettings",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The panel configures one shared link, but the title is in the plural.",
+   "was": "Paramètres des liens",
+   "s": "Paramètres du lien"
+  },
+  {
+   "id": "Common:LinkSettingsJoinedUsers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Rejoindre' needs an object, so 'ont rejoint via ce lien' is incomplete; the caption stands next to a counter of users registered through the link.",
+   "was": "Les utilisateurs ont rejoint via ce lien",
+   "s": "Utilisateurs inscrits via ce lien"
+  },
+  {
+   "id": "Common:LinkValidUntil",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label is followed by a date, which requires 'jusqu'au', and the future tense is lost.",
+   "was": "Ce lien est valable jusqu'à",
+   "s": "Ce lien sera valable jusqu'au"
+  },
+  {
+   "id": "Common:LocalDomain",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective does not agree with 'domaines' (locaux), and 'supportés' is an anglicism for 'pris en charge', used everywhere else.",
+   "was": "Les domaines local ne sont pas supportés",
+   "s": "Les domaines locaux ne sont pas pris en charge"
+  },
+  {
+   "id": "Common:ManyEmails",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The error is about too many addresses found in the field, not about too many e-mail messages to analyse.",
+   "was": "Trop d'e-mails à analyser",
+   "s": "Trop d'adresses e-mail détectées"
+  },
+  {
+   "id": "Common:Media",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The French word takes an accent, and the filter covers several files, so the plural is needed.",
+   "was": "Media",
+   "s": "Médias"
+  },
+  {
+   "id": "Common:MergeAndOverwrite",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Réécrire' means to write again; overwriting files is 'écraser', as in the other strings of the same dialog.",
+   "was": "Fusionner et réécrire",
+   "s": "Fusionner et écraser"
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Frais de tarif' is a calque nobody would write; these are the charges of the plan, and Wallet is left in English instead of portefeuille.",
+   "was": "Les frais de tarif passent de Stripe à votre Wallet.",
+   "s": "Les frais de votre plan passent de Stripe à votre portefeuille."
+  },
+  {
+   "id": "Common:MigrateCurrentTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same dialog calls the subscription 'plan' (Le nouveau plan démarre), while 'tarif' reads as a price.",
+   "was": "Tarif actuel",
+   "s": "Plan actuel"
+  },
+  {
+   "id": "Common:MobileEditPdfNotAvailableInfo",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Desktop' is left in English; the sibling message says 'mode bureau'.",
+   "was": "Action non prise en charge. Veuillez passer en mode desktop pour pouvoir éditer des PDF ou créer des formulaires PDF.",
+   "s": "Action non prise en charge. Veuillez passer en mode bureau pour pouvoir éditer des PDF ou créer des formulaires PDF."
+  },
+  {
+   "id": "Common:NewVersionAvailable",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence has no verb, and 'la nouvelle version' should be indefinite.",
+   "was": "La nouvelle version du site web disponible",
+   "s": "Une nouvelle version du site web est disponible"
+  },
+  {
+   "id": "Common:NoMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The heading reads 'Serveurs MCP ne sont pas connectés', a sentence whose subject has no article, instead of saying that none are connected yet.",
+   "was": "{{mcpServers}} ne sont pas connectés pour le moment",
+   "s": "Pas encore de {{mcpServers}} connectés"
+  },
+  {
+   "id": "Common:OpenFileMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Rapide' must refer to both viewing and editing, and 'le fichier du document' is a calque.",
+   "was": "Le fichier du document que vous ouvrez sera converti au format Office Open XML pour l'affichage et l'édition rapide.",
+   "s": "Le document que vous ouvrez sera converti au format Office Open XML pour un affichage et une édition rapides."
+  },
+  {
+   "id": "Common:OpenLocation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The button opens the location of this particular file, not some location.",
+   "was": "Ouvrir un emplacement",
+   "s": "Ouvrir l'emplacement"
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A range of dates is written 'du ... au ...' in French.",
+   "was": "Aujourd'hui, vous ne payez que la quantité sélectionnée de {{storageUnit}} pour les jours restants jusqu'à votre date de facturation ({{startDate}} à {{endDate}}).",
+   "s": "Aujourd'hui, vous ne payez que la quantité sélectionnée de {{storageUnit}} pour les jours restants jusqu'à votre date de facturation (du {{startDate}} au {{endDate}})."
+  },
+  {
+   "id": "Common:PassphraseTooShort",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The passphrase is called 'phrase de passe' everywhere else; 'phrase secrète' looks like another secret, such as the recovery phrase.",
+   "was": "La phrase secrète doit comporter au moins {{length}} caractères",
+   "s": "La phrase de passe doit comporter au moins {{length}} caractères"
+  },
+  {
+   "id": "Common:PasswordProtectedFiles",
+   "type": "style",
+   "sev": "minor",
+   "d": "Two 'pour' in a row make the sentence hard to read.",
+   "was": "Veuillez <0>entrer un mot de passe</0> pour les fichiers protégés pour continuer",
+   "s": "Pour continuer, veuillez <0>entrer un mot de passe</0> pour les fichiers protégés"
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Délai de paiement' means payment terms; the interface calls this state 'période de grâce'.",
+   "was": "Le délai de paiement est activé",
+   "s": "La période de grâce est active"
+  },
+  {
+   "id": "Common:PerUserYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Yearly prices are written '/an' in the other billing strings.",
+   "was": "<1>{{price}}</1> par administrateur/année",
+   "s": "<1>{{price}}</1> par administrateur/an"
+  },
+  {
+   "id": "Common:PinToTop",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "The item is pinned to the top of the list, not of the page.",
+   "was": "Épingler en haut de page",
+   "s": "Épingler en haut"
+  },
+  {
+   "id": "Common:PreparationPortalDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Une fois le processus est terminé' is ungrammatical, and 'redirigé' takes 'vers'.",
+   "was": "Une fois le processus de restauration est terminé, vous serez automatiquement redirigé à l'espace de travail.",
+   "s": "Une fois le processus de restauration terminé, vous serez automatiquement redirigé vers l'espace de travail."
+  },
+  {
+   "id": "Common:PreparingForAI",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Préparation à l'IA' reads as training a person for AI; the file is prepared 'pour l'IA', as in the sibling message.",
+   "was": "Préparation à l'IA",
+   "s": "Préparation pour l'IA"
+  },
+  {
+   "id": "Common:PunycodeDomain",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Supportés' is an anglicism; the interface says 'pris en charge'.",
+   "was": "Les domaines Punycode ne sont pas supportés",
+   "s": "Les domaines Punycode ne sont pas pris en charge"
+  },
+  {
+   "id": "Common:Reconnect",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label is a command, but the French is a noun; the sibling says 'Reconnecter le stockage'.",
+   "was": "Reconnexion",
+   "s": "Reconnecter"
+  },
+  {
+   "id": "Common:ReducedAdmins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Administrateurs réduits' says the administrators themselves are reduced; the row shows how many administrators are taken off the plan.",
+   "was": "Administrateurs réduits",
+   "s": "Administrateurs en moins"
+  },
+  {
+   "id": "Common:RestoreBackupWarningText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Une fois terminé, toutes les modifications' has no matching subject; it is the process that is finished.",
+   "was": "Votre espace de travail sera indisponible pendant le processus de restauration. Une fois terminé, toutes les modifications effectuées après le point de restauration sélectionné seront perdues.",
+   "s": "Votre espace de travail sera indisponible pendant le processus de restauration. Une fois celui-ci terminé, toutes les modifications effectuées après le point de restauration sélectionné seront perdues."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word for download, and the section is called 'stockage des résultats' while its tab is labeled 'Résultats du chat'.",
+   "was": "Les créateurs de contenu peuvent utiliser le chat et travailler avec des fichiers dans le stockage des résultats.\nIls peuvent télécharger des fichiers vers la base de connaissances, mais ne peuvent pas gérer les utilisateurs ni accéder aux paramètres de l'agent.",
+   "s": "Les créateurs de contenu peuvent utiliser le chat et travailler avec les fichiers de la section Résultats du chat.\nIls peuvent téléverser des fichiers vers la base de connaissances, mais ne peuvent pas gérer les utilisateurs ni accéder aux paramètres de l'agent."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Upload is translated with the word for download, 'Result' is left in English, and the section's tab is labeled 'Résultats du chat'.",
+   "was": "Les gestionnaires d'agents peuvent gérer l'agent IA assigné, inviter de nouveaux utilisateurs et attribuer des rôles inférieurs à leur niveau.\nIls peuvent utiliser le chat, télécharger des fichiers de connaissances, travailler avec le stockage Result et gérer les paramètres de chat.",
+   "s": "Les gestionnaires d'agent peuvent gérer l'agent IA assigné, inviter de nouveaux utilisateurs et attribuer des rôles inférieurs à leur niveau.\nIls peuvent utiliser le chat, téléverser des fichiers de connaissances, travailler avec la section Résultats du chat et gérer les paramètres de chat."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The restriction is misplaced and 'avec les sorties générées par d'autres' is unclear; viewers can only view the files others generated, in the tab labeled 'Résultats du chat'.",
+   "was": "Les lecteurs ne peuvent consulter les fichiers que dans le stockage des résultats avec les sorties générées par d'autres.\nIls n'ont pas accès au chat ni à la base de connaissances.",
+   "s": "Les lecteurs peuvent uniquement consulter les fichiers générés par d'autres utilisateurs dans la section Résultats du chat.\nIls n'ont pas accès au chat ni à la base de connaissances."
+  },
+  {
+   "id": "Common:RoomDeleteSharedLink",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The present tense 'devient' clashes with the future in the next sentence; the link will become unavailable after confirmation.",
+   "was": "Le lien précédent devient indisponible. Un nouveau lien partagé sera créé.",
+   "s": "Le lien précédent deviendra indisponible. Un nouveau lien partagé sera créé."
+  },
+  {
+   "id": "Common:RoomGroupRemove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The group was removed from the room, but 'supprimé' says that the group was deleted.",
+   "was": "Groupe supprimé",
+   "s": "Groupe retiré"
+  },
+  {
+   "id": "Common:RoomLifeTimeDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The lifetime is that of the files, but the French says of the folder.",
+   "was": "Durée de vie du dossier désactivée dans la salle",
+   "s": "Durée de vie des fichiers désactivée dans la salle"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is an entry of the room history, but the French reads as a command to set the lifetime.",
+   "was": "Définir la durée de vie de <1>{{data}}</1> pour tous les fichiers de la salle",
+   "s": "Durée de vie de <1>{{data}}</1> définie pour tous les fichiers de la salle"
+  },
+  {
+   "id": "Common:RoomRemoveUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The user was removed from the room, but 'supprimé' says that the account was deleted.",
+   "was": "Utilisateur supprimé.",
+   "s": "Utilisateur retiré."
+  },
+  {
+   "id": "Common:RoomRemoveUserConfirmationText",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Removing someone from a room is 'retirer', not 'supprimer', and form filling is called 'remplissage', not 'achèvement'.",
+   "was": "Vous êtes sur le point de supprimer un utilisateur de la salle. Veuillez noter que cet utilisateur participe activement à l'achèvement d'un formulaire. Si vous continuez, tous les formulaires auxquels il participe seront interrompus à leur étape.",
+   "s": "Vous êtes sur le point de retirer un utilisateur de la salle. Veuillez noter que cet utilisateur participe activement au remplissage de formulaires. Si vous continuez, tous les formulaires auxquels il participe seront interrompus à leur étape."
+  },
+  {
+   "id": "Common:RoomShareLinkRestrictionActivated",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The French says that copying and downloading are activated, the opposite of the meaning: all three actions are restricted.",
+   "was": "La copie du contenu des fichiers, le téléchargement des fichiers et la restriction de l'impression sont activés.",
+   "s": "La copie du contenu, le téléchargement et l'impression des fichiers sont restreints."
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'role' is lost, so the history entry says that the user was assigned instead of having received a role.",
+   "was": "a été assigné",
+   "s": "a reçu le rôle"
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The French tells the user to unpin all the pinned rooms instead of some of them, and rooms are pinned to the top of the list, not of the page.",
+   "was": "Vous ne pouvez pas épingler plus de 10 salles en haut de la page. Désépinglez celles qui sont déjà épinglées.",
+   "s": "Vous ne pouvez pas épingler plus de 10 salles en haut de la liste. Désépinglez certaines des salles actuellement épinglées."
+  },
+  {
+   "id": "Common:SalesDepartmentRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Demande du service commercial' is a request made by the sales department; the user sends a request to it.",
+   "was": "Demande du service commercial",
+   "s": "Demande au service commercial"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The French says the mismatch must be removed both to proceed and to keep the plan, while keeping the current plan is the alternative; 'éliminer la différence entre les paramètres' is also unclear.",
+   "was": "Veuillez éliminer la différence entre les paramètres en conflit afin de poursuivre ou de conserver votre plan tarifaire actif.",
+   "s": "Pour continuer, veuillez résoudre le conflit avec les limites du nouveau plan, ou conservez votre plan tarifaire actif."
+  }
+ ]
+}

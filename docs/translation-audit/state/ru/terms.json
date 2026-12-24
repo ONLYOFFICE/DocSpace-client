@@ -1,0 +1,1381 @@
+{
+ "lang": "ru",
+ "unit": "terms",
+ "at": "2026-12-24T13:15:49.599Z",
+ "terms": {
+  "room": "комната",
+  "folder": "папка",
+  "file": "файл",
+  "form": "форма",
+  "form space": "пространство форм",
+  "form filling space": "пространство заполнения форм",
+  "template": "шаблон",
+  "workspace": "рабочее пространство",
+  "portal": "портал",
+  "member": "участник",
+  "guest": "гость",
+  "user": "пользователь",
+  "group": "группа",
+  "owner": "владелец",
+  "Full admin": "суперадминистратор",
+  "Room admin": "администратор комнаты",
+  "manager": "менеджер",
+  "payer": "плательщик",
+  "viewer (role)": "читатель",
+  "viewer (component)": "просмотрщик",
+  "reviewer / reviewing": "рецензент / рецензирование",
+  "commenter": "комментатор",
+  "form filler": "заполнитель формы",
+  "content creator": "создатель контента",
+  "quota": "квота",
+  "storage": "хранилище",
+  "storage quota": "квота хранилища",
+  "backup": "резервная копия / резервное копирование",
+  "plugin": "плагин",
+  "add-on": "дополнение",
+  "subscription": "подписка",
+  "plan": "тарифный план (short: тариф)",
+  "wallet": "кошелек",
+  "top up": "пополнить",
+  "credit": "кредит",
+  "billing": "биллинг",
+  "billing period": "расчетный период",
+  "invoice": "счет",
+  "public link": "публичная ссылка",
+  "shared link": "общая ссылка",
+  "external link": "внешняя ссылка",
+  "share": "предоставить доступ",
+  "access rights / permissions": "права доступа",
+  "archive": "архив",
+  "trash": "корзина",
+  "tag": "тег",
+  "logo": "логотип",
+  "webhook": "вебхук",
+  "API key": "ключ API",
+  "account": "учетная запись",
+  "email": "адрес электронной почты",
+  "session": "сессия",
+  "AI agent": "ИИ-агент",
+  "AI agents & tools": "ИИ-агенты и инструменты",
+  "AI search": "ИИ-поиск",
+  "AI chat": "ИИ-чат",
+  "AI tools": "ИИ-инструменты",
+  "AI model": "ИИ-модель",
+  "AI provider": "ИИ-провайдер",
+  "embeddings provider": "провайдер эмбеддингов",
+  "knowledge base": "база знаний",
+  "skill set": "набор навыков",
+  "service": "сервис",
+  "submission": "отправленная форма / ответ",
+  "upload": "загрузить",
+  "download": "скачать",
+  "enable / disable (setting)": "включить / отключить",
+  "enable / disable (user)": "подключить / отключить"
+ },
+ "findings": [
+  {
+   "id": "Common:Tags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is spelled 'тег' in most strings (Создать тег, Удалить тег, Нет тегов); 'тэг' is a deviating spelling.",
+   "was": "Тэги",
+   "s": "Теги"
+  },
+  {
+   "id": "Common:TagsPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spelled 'тэг' while the identical English in Common:AddTag uses the settled 'тег'.",
+   "was": "Добавить тэг",
+   "s": "Добавить тег"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Spelled 'тэг' while the identical English in Common:CreateTag uses the settled 'тег'.",
+   "was": "Создать тэг",
+   "s": "Создать тег"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceChangeNameAndTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling for tag is 'тег', not 'тэг'.",
+   "was": "Изменить название и тэги",
+   "s": "Изменить название и теги"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceChangeNameAndTagsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling for tag is 'тег', not 'тэг'.",
+   "was": "Измените название и тэги текущего пространства форм и покажите предлагаемое изменение до его применения. Если эта информация не указана, спросите меня о новом названии и тэгах.",
+   "s": "Измените название и теги текущего пространства форм и покажите предлагаемое изменение до его применения. Если эта информация не указана, спросите меня о новом названии и тегах."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomChangeNameAndTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling for tag is 'тег', not 'тэг'.",
+   "was": "Изменить название и тэги",
+   "s": "Изменить название и теги"
+  },
+  {
+   "id": "AiSuggestions:InsideRoomChangeNameAndTagsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling for tag is 'тег', not 'тэг'.",
+   "was": "Обновите название и тэги текущей комнаты, предварительно показав предлагаемые значения. Если эта информация не указана, спросите меня о новом названии и тэгах.",
+   "s": "Обновите название и теги текущей комнаты, предварительно показав предлагаемые значения. Если эта информация не указана, спросите меня о новом названии и тегах."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveFindARoomInTheArchivePrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling for tag is 'тег'; also 'спросите меня поисковый запрос' has wrong government.",
+   "was": "Найдите архивные комнаты, соответствующие названию, тэгу, владельцу, типу или назначению. Если эта информация не указана, спросите меня поисковый запрос и полезные фильтры, такие как владелец, дата, тип или статус.",
+   "s": "Найдите архивные комнаты, соответствующие названию, тегу, владельцу, типу или назначению. Если эта информация не указана, спросите меня о поисковом запросе и полезных фильтрах, таких как владелец, дата, тип или статус."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesFindAFavoriteRoomPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling for tag is 'тег'; also 'спросите любые детали' has wrong government.",
+   "was": "Найдите комнату среди моих избранных. Спросите любые детали, которые я помню: название, тэг, участника или файл.",
+   "s": "Найдите комнату среди моих избранных. Спросите о любых деталях, которые я помню: название, тег, участник или файл."
+  },
+  {
+   "id": "Common:KnowledgeRoomCreationNeedsVectorizationAdmin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Embeddings (vector representations) are translated as 'встраивание', the word the interface uses for embedding a workspace into a site.",
+   "was": "Комнату знаний можно создать, когда заработает векторизация: настройте провайдера встраивания в настройках ИИ.",
+   "s": "Комнату знаний можно создать, когда заработает векторизация: настройте провайдера эмбеддингов в настройках ИИ."
+  },
+  {
+   "id": "Common:KnowledgeRoomCreationNeedsVectorizationUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Embeddings (vectors) are translated as 'встраивание', which means embedding into a web page.",
+   "was": "Комнату знаний можно создать, когда заработает векторизация. Обратитесь к суперадминистратору, чтобы настроить провайдера встраивания.",
+   "s": "Комнату знаний можно создать, когда заработает векторизация. Обратитесь к суперадминистратору, чтобы он настроил провайдера эмбеддингов."
+  },
+  {
+   "id": "Common:KnowledgeRoomVectorizationOffAdmin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Embeddings (vectors) are translated as 'встраивание', which means embedding into a web page.",
+   "was": "Векторизация не работает: в эту комнату нельзя добавлять файлы, и ее нельзя использовать как базу знаний, пока в настройках ИИ не настроен провайдер встраивания.",
+   "s": "Векторизация не работает: в эту комнату нельзя добавлять файлы, и ее нельзя использовать как базу знаний, пока в настройках ИИ не настроен провайдер эмбеддингов."
+  },
+  {
+   "id": "Common:KnowledgeRoomVectorizationOffUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Embeddings (vectors) are translated as 'встраивание', which means embedding into a web page.",
+   "was": "Векторизация не работает: в эту комнату нельзя добавлять файлы, и ее нельзя использовать как базу знаний. Обратитесь к суперадминистратору, чтобы настроить провайдера встраивания.",
+   "s": "Векторизация не работает: в эту комнату нельзя добавлять файлы, и ее нельзя использовать как базу знаний. Обратитесь к суперадминистратору, чтобы он настроил провайдера эмбеддингов."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Embeddings (vectors) are translated as 'встраивание'; workspace settings are 'настройки', not 'параметры'.",
+   "was": "База знаний в данный момент отключена. Для активации семантического поиска и обработки документов для ваших ИИ-агентов, пожалуйста, настройте провайдера встраивания в параметрах рабочего пространства.",
+   "s": "База знаний в данный момент отключена. Для активации семантического поиска и обработки документов для ваших ИИ-агентов, пожалуйста, настройте провайдера эмбеддингов в настройках рабочего пространства."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Embeddings (vectors) are translated as 'встраивание', which means embedding into a web page.",
+   "was": "База знаний в данный момент отключена. Для активации семантического поиска и обработки документов для ИИ-агентов, пожалуйста, обратитесь к суперадминистратору для настройки провайдера встраивания.",
+   "s": "База знаний в данный момент отключена. Для активации семантического поиска и обработки документов для ИИ-агентов, пожалуйста, обратитесь к суперадминистратору для настройки провайдера эмбеддингов."
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesNeedVectorizationAdmin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Embeddings (vectors) are translated as 'встраивание', which means embedding into a web page.",
+   "was": "Базу знаний можно создать, когда заработает векторизация: настройте провайдера встраивания в настройках ИИ.",
+   "s": "Базу знаний можно создать, когда заработает векторизация: настройте провайдера эмбеддингов в настройках ИИ."
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesNeedVectorizationUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Embeddings (vectors) are translated as 'встраивание', which means embedding into a web page.",
+   "was": "Базу знаний можно создать, когда заработает векторизация. Обратитесь к суперадминистратору, чтобы настроить провайдера встраивания.",
+   "s": "Базу знаний можно создать, когда заработает векторизация. Обратитесь к суперадминистратору, чтобы он настроил провайдера эмбеддингов."
+  },
+  {
+   "id": "Common:DownloadReportBtnText",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Download is 'Скачать' in the interface and 'Загрузить' means Upload; the same English in DocsConnect:DownloadReport is 'Скачать отчет'.",
+   "was": "Загрузить отчет",
+   "s": "Скачать отчет"
+  },
+  {
+   "id": "Files:DownloadAll",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "A download button is named 'Загрузить', the word used for Upload; Common:Download is 'Скачать'.",
+   "was": "Загрузить все",
+   "s": "Скачать все"
+  },
+  {
+   "id": "Files:Downloading",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Загрузка' is the interface word for upload, so the download status is ambiguous.",
+   "was": "Загрузка",
+   "s": "Скачивание"
+  },
+  {
+   "id": "Files:FileDownloadingIsRestricted",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Reads as 'uploading files is restricted', because 'загрузка' is the word for upload.",
+   "was": "Загрузка файлов в этой комнате ограничена.",
+   "s": "Скачивание файлов в этой комнате ограничено."
+  },
+  {
+   "id": "Webhooks:FolderDownloaded",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The trigger reads as 'Folder uploaded': next to it 'Файл загружен' is File uploaded and 'Файл скачан' is File downloaded.",
+   "was": "Папка загружена",
+   "s": "Папка скачана"
+  },
+  {
+   "id": "Common:CancelDownload",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Отменить загрузку' is the interface text for cancelling an upload; this button cancels a download.",
+   "was": "Отменить загрузку",
+   "s": "Отменить скачивание"
+  },
+  {
+   "id": "Common:DownloadOperationTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'скачивание' in the interface; 'загрузка' means upload.",
+   "was": "Идет загрузка файла",
+   "s": "Идет скачивание файла"
+  },
+  {
+   "id": "Common:EncryptionDownloadFailed",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Reads as a failed upload; download is 'скачать'.",
+   "was": "Не удалось загрузить зашифрованный файл.",
+   "s": "Не удалось скачать зашифрованный файл."
+  },
+  {
+   "id": "Common:AccessPasswordMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'скачать' in the interface; 'загрузить' means upload.",
+   "was": "Этот файл защищен. Введите пароль для доступа к нему или загрузите в исходном формате.",
+   "s": "Этот файл защищен. Введите пароль для доступа к нему или скачайте его в исходном формате."
+  },
+  {
+   "id": "Common:FileProtectionMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'скачать' in the interface; 'загрузить' means upload.",
+   "was": "Эти файлы защищены. Попробуйте ввести пароль для всех файлов. Если вы забыли пароль, но вам нужны эти файлы, вы можете загрузить их в исходном формате или удалить из списка. Затем вы сможете загрузить остальные файлы.",
+   "s": "Эти файлы защищены. Попробуйте ввести пароль для всех файлов. Если вы забыли пароль, но вам нужны эти файлы, вы можете скачать их в исходном формате или удалить из списка. Затем вы сможете скачать остальные файлы."
+  },
+  {
+   "id": "Common:ContentRestricted",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Загрузка' means upload in the interface, so the restriction is misread; download is 'скачивание'.",
+   "was": "Копирование содержимого, загрузка и печать файлов ограничены.",
+   "s": "Копирование содержимого, скачивание и печать файлов ограничены."
+  },
+  {
+   "id": "Common:DisableDownload",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Загрузка' means upload in the interface, so the restriction is misread; download is 'скачивание'.",
+   "was": "Ограничить копирование, загрузку и печать содержимого файла",
+   "s": "Ограничить копирование содержимого, скачивание и печать файла"
+  },
+  {
+   "id": "Common:PreventDownloadFile",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Загрузка' means upload in the interface; the setting forbids downloading.",
+   "was": "Включите этот параметр, чтобы отключить загрузку этого файла, доступного по ссылке.",
+   "s": "Включите этот параметр, чтобы запретить скачивание этого файла, доступного по ссылке."
+  },
+  {
+   "id": "Common:PreventDownloadFilesAndFolders",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Загрузка' means upload in the interface; the setting forbids downloading.",
+   "was": "Включите этот параметр, чтобы запретить загрузку файлов и папок, к которым предоставлен доступ по ссылке, из этой комнаты",
+   "s": "Включите этот параметр, чтобы запретить скачивание файлов и папок, к которым предоставлен доступ по ссылке, из этой комнаты"
+  },
+  {
+   "id": "Common:PreventDownloadFolder",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Загрузка' means upload in the interface; the setting forbids downloading.",
+   "was": "Включите этот параметр, чтобы отключить загрузку файлов и папок из этой папки, доступной по ссылке",
+   "s": "Включите этот параметр, чтобы запретить скачивание файлов и папок из этой папки, доступной по ссылке"
+  },
+  {
+   "id": "Common:RestrictionDownloadCopyRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'скачивание' in the interface; 'загрузка' means upload.",
+   "was": "Вы не можете отключить ограничение на загрузку и копирование данных, поскольку эта настройка применяется на уровне комнаты для всех файлов.",
+   "s": "Вы не можете отключить ограничение на скачивание и копирование данных, поскольку эта настройка применяется на уровне комнаты для всех файлов."
+  },
+  {
+   "id": "Common:RoomDenyDownloadEnabled",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The history entry reads as 'uploading restricted'; download is 'скачивание'.",
+   "was": "Загрузка и копирование ограничены",
+   "s": "Скачивание и копирование ограничены"
+  },
+  {
+   "id": "Common:RoomShareLinkRestrictionActivated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'скачивание' in the interface; 'загрузка' means upload.",
+   "was": "Включено ограничение на копирование содержимого файла, загрузку и печать файлов.",
+   "s": "Включено ограничение на копирование содержимого файла, скачивание и печать файлов."
+  },
+  {
+   "id": "Common:TemporaryStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'скачать' in the interface; 'загрузить' means upload.",
+   "was": "Резервная копия будет храниться в разделе \"Резервное копирование\", вы сможете загрузить ее в течение 24 часов с момента создания.",
+   "s": "Резервная копия будет храниться в разделе «Резервное копирование», вы сможете скачать ее в течение 24 часов с момента создания."
+  },
+  {
+   "id": "Common:VirtualDataRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restricts downloading, but 'загрузка' is the interface word for upload.",
+   "was": "Используйте виртуальную комнату данных, чтобы обеспечить эффективный контроль и прозрачность при работе с документами. Добавьте водяные знаки, индексируйте и отслеживайте весь контент автоматически, ограничьте загрузку и копирование.",
+   "s": "Используйте виртуальную комнату данных, чтобы обеспечить эффективный контроль и прозрачность при работе с документами. Добавьте водяные знаки, индексируйте и отслеживайте весь контент автоматически, ограничьте скачивание и копирование."
+  },
+  {
+   "id": "CreateEditRoomDialog:RestrictCopyAndDownload",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The room setting reads as restricting uploads; download is 'скачивание'.",
+   "was": "Ограничить копирование и загрузку",
+   "s": "Ограничить копирование и скачивание"
+  },
+  {
+   "id": "CreateEditRoomDialog:RestrictCopyAndDownloadDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The description reads as disabling uploads; download is 'скачивание'.",
+   "was": "Включите эту настройку, чтобы отключить загрузки и копирование контента для пользователей с ролью \"{{role}}\".",
+   "s": "Включите эту настройку, чтобы отключить скачивание и копирование контента для пользователей с ролью \"{{role}}\"."
+  },
+  {
+   "id": "Settings:ErrorOccuredDownloadLog",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Tells the user to upload the log, while the button next to it is 'Скачать журнал'.",
+   "was": "При импорте данных произошли ошибки. Загрузите журнал для проверки.",
+   "s": "При импорте данных произошли ошибки. Скачайте журнал для проверки."
+  },
+  {
+   "id": "Settings:UnsupportedFilesDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Backup files became 'файлы резервных комнат' (backup rooms); download is also rendered with the word for upload.",
+   "was": "Некоторые файлы резервных комнат не поддерживаются. Нажмите «Проверьте неподдерживаемые файлы», чтобы загрузить список неподдерживаемых элементов.",
+   "s": "Некоторые файлы резервных копий не поддерживаются. Нажмите «Проверьте неподдерживаемые файлы», чтобы скачать список неподдерживаемых элементов."
+  },
+  {
+   "id": "SingleSignOn:DownloadMetadataXML",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button downloads the file, but 'Загрузить' means upload, and the same page also has an XML upload field.",
+   "was": "Загрузить XML-файл метаданных поставщика сервиса",
+   "s": "Скачать XML-файл метаданных поставщика сервиса"
+  },
+  {
+   "id": "DeepLink:DownloadApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'Скачать' in the interface; 'Загрузить' means upload.",
+   "was": "Загрузить приложение",
+   "s": "Скачать приложение"
+  },
+  {
+   "id": "Common:MobileIos",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'Скачать' in the interface; 'Загрузить' means upload.",
+   "was": "Загрузить Документы {{organizationName}} в App Store",
+   "s": "Скачать Документы {{organizationName}} в App Store"
+  },
+  {
+   "id": "Common:MobileLinux",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'Скачать' in the interface; 'Загрузить' means upload.",
+   "was": "Загрузить десктопные редакторы {{organizationName}} для Linux",
+   "s": "Скачать десктопные редакторы {{organizationName}} для Linux"
+  },
+  {
+   "id": "Common:MobileMac",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'Скачать' in the interface; 'Загрузить' means upload.",
+   "was": "Загрузить десктопные редакторы {{organizationName}} для macOS",
+   "s": "Скачать десктопные редакторы {{organizationName}} для macOS"
+  },
+  {
+   "id": "Common:MobileWin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'Скачать' in the interface; 'Загрузить' means upload.",
+   "was": "Загрузить десктопные редакторы {{organizationName}} для Windows",
+   "s": "Скачать десктопные редакторы {{organizationName}} для Windows"
+  },
+  {
+   "id": "Common:FileAvailableViaParentFolderLinkTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Parent folder is translated as 'корневая папка' (root folder), which is another folder.",
+   "was": "Файл доступен по ссылке на корневую папку",
+   "s": "Файл доступен по ссылке на родительскую папку"
+  },
+  {
+   "id": "Common:FileAvailableViaParentFolderLinkDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Parent folder is translated as root folder; permissions are 'права доступа'.",
+   "was": "Этот файл доступен по общей ссылке из корневой папки, но вы можете создать пользовательскую внешнюю ссылку с определенными разрешениями.",
+   "s": "Этот файл доступен по общей ссылке из родительской папки, но вы можете создать пользовательскую внешнюю ссылку с определенными правами доступа."
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Parent folder is translated as 'корневая папка' (root folder), which is another folder.",
+   "was": "Папка доступна по ссылке на корневую папку",
+   "s": "Папка доступна по ссылке на родительскую папку"
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Parent folder is translated as root folder; permissions are 'права доступа'.",
+   "was": "Эта папка доступна по общей ссылке из корневой папки, но вы можете создать пользовательскую внешнюю ссылку с определенными разрешениями.",
+   "s": "Эта папка доступна по общей ссылке из родительской папки, но вы можете создать пользовательскую внешнюю ссылку с определенными правами доступа."
+  },
+  {
+   "id": "Common:CopySharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared link is 'общая ссылка' everywhere else (Общие ссылки, Редактировать общую ссылку).",
+   "was": "Копировать общедоступную ссылку",
+   "s": "Копировать общую ссылку"
+  },
+  {
+   "id": "Common:PublicLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public link is given the term for shared link; the settings that control it say 'публичные ссылки'.",
+   "was": "Общая ссылка",
+   "s": "Публичная ссылка"
+  },
+  {
+   "id": "Common:CopyPublicLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public link is given the term for shared link; the settings that control it say 'публичные ссылки'.",
+   "was": "Копировать общую ссылку",
+   "s": "Копировать публичную ссылку"
+  },
+  {
+   "id": "PDFFormDialog:PDFFormSuccessfullyCreatedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public link is given the term for shared link; use 'публичная ссылка' as in the settings.",
+   "was": "Ваша PDF-форма готова к заполнению. Скопируйте общую ссылку, чтобы начать процесс заполнения формы, или пригласите других пользователей в это пространство.",
+   "s": "Ваша PDF-форма готова к заполнению. Скопируйте публичную ссылку, чтобы начать процесс заполнения формы, или пригласите других пользователей в это пространство."
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Shared links are 'общие ссылки'; 'их содержимое' refers to the links, while the English means the contents of the room.",
+   "was": "Все ссылки для доступа в этой комнате станут активными, и их содержимое будет доступно всем, у кого есть ссылка. Вы хотите восстановить комнату?",
+   "s": "Все общие ссылки в этой комнате станут активными, и ее содержимое будет доступно всем, у кого есть ссылка. Вы хотите восстановить комнату?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Shared links are 'общие ссылки' elsewhere; 'их содержимое' reads as the contents of the links.",
+   "was": "Все ссылки для доступа в восстановленных комнатах станут активными, и их содержимое будет доступно всем, у кого есть ссылки на комнаты. Вы хотите восстановить комнаты?",
+   "s": "Все общие ссылки в восстановленных комнатах станут активными, и содержимое комнат будет доступно всем, у кого есть ссылки на них. Вы хотите восстановить комнаты?"
+  },
+  {
+   "id": "Common:RoomExternalLinkRevoked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Revoke is 'отозвать' for links (Отозвать ссылку); 'аннулирована' is another word for the same action.",
+   "was": "Предыдущая ссылка <1>«{{linkTitle}}»</1> аннулирована. <br/> Создана новая ссылка <1>«{{linkTitle}}»</1>",
+   "s": "Предыдущая ссылка <1>«{{linkTitle}}»</1> отозвана. <br/> Создана новая ссылка <1>«{{linkTitle}}»</1>"
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The path names a section 'Оплата' that does not exist; the section is called 'Биллинг'.",
+   "was": "Подробная история транзакций, статистика использования и управление сервисом доступны в разделе Оплата > Дополнения > ИИ-агенты и инструменты.",
+   "s": "Подробная история транзакций, статистика использования и управление сервисом доступны в разделе Биллинг > Дополнения > ИИ-агенты и инструменты."
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The path names a section 'Оплата' that does not exist; the section is called 'Биллинг'.",
+   "was": "Подробная история транзакций, статистика использования и управление сервисом доступны в разделе Оплата > Дополнения > ИИ-поиск.",
+   "s": "Подробная история транзакций, статистика использования и управление сервисом доступны в разделе Биллинг > Дополнения > ИИ-поиск."
+  },
+  {
+   "id": "Common:OpenPortalBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The billing page is 'Биллинг' in the interface, not 'раздел оплаты'.",
+   "was": "Перейти к разделу оплаты в рабочем пространстве",
+   "s": "Перейти к биллингу рабочего пространства"
+  },
+  {
+   "id": "Common:BusinessTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is 'тарифный план'; the name placed before the noun is also English word order.",
+   "was": "Вы используете {{planName}} план",
+   "s": "Вы используете тарифный план {{planName}}"
+  },
+  {
+   "id": "Common:BusinessSuggestion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is 'тарифный план'; the name placed before the noun is also English word order.",
+   "was": "Настройте свой {{planName}} план",
+   "s": "Настройте свой тарифный план {{planName}}"
+  },
+  {
+   "id": "Common:BusinessUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The name placed before the noun is English word order; the settled term is 'тарифный план'.",
+   "was": "{{planName}} тариф обновлён",
+   "s": "Тарифный план {{planName}} обновлён"
+  },
+  {
+   "id": "Common:BusinessExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The name placed before the noun is English word order; the settled term is 'тарифный план'.",
+   "was": "Срок действия вашего {{planName}} тарифа истек {{date}}",
+   "s": "Срок действия вашего тарифного плана {{planName}} истек {{date}}"
+  },
+  {
+   "id": "Common:CustomizeYourPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A bare 'план' is used for the subscription plan; the settled term is 'тарифный план'.",
+   "was": "Настройте свой план {{plan}}",
+   "s": "Настройте свой тарифный план {{plan}}"
+  },
+  {
+   "id": "Common:DiscoverAppsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A bare 'план' is used for the subscription plan; the settled term is 'тарифный план'.",
+   "was": "Ваш план {{planName}} включает приложения для хранения документов, управления ими и автоматизации. Узнайте, что умеет каждое приложение, или сразу приступайте к работе.",
+   "s": "Ваш тарифный план {{planName}} включает приложения для хранения документов, управления ими и автоматизации. Узнайте, что умеет каждое приложение, или сразу приступайте к работе."
+  },
+  {
+   "id": "Common:FreePlanDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A bare 'план' is used for the subscription plan; the settled term is 'тарифный план'.",
+   "was": "Вы используете бесплатный план {{planName}}.",
+   "s": "Вы используете бесплатный тарифный план {{planName}}."
+  },
+  {
+   "id": "Common:PaidPlanDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A bare 'план' is used for the subscription plan; the settled term is 'тарифный план'.",
+   "was": "Вы используете план {{planName}}. Подписка будет автоматически продлена {{finalDate}}",
+   "s": "Вы используете тарифный план {{planName}}. Подписка будет автоматически продлена {{finalDate}}"
+  },
+  {
+   "id": "Common:PlanPaymentOverdue",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A bare 'план' is used for the subscription plan; the settled term is 'тарифный план'.",
+   "was": "Невозможно добавить новых пользователей, создать новые комнаты, зашифрованные комнаты или ИИ-агентов. Оплата плана {{planName}} просрочена.",
+   "s": "Невозможно добавить новых пользователей, создать новые комнаты, зашифрованные комнаты или ИИ-агентов. Оплата тарифного плана {{planName}} просрочена."
+  },
+  {
+   "id": "Common:UpgradeAndAddAddons",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A bare 'план' is used for the subscription plan; the settled term is 'тарифный план'.",
+   "was": "Перейдите на план {{planName}} и добавьте дополнения.",
+   "s": "Перейдите на тарифный план {{planName}} и добавьте дополнения."
+  },
+  {
+   "id": "Common:MigrateNewPlanTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Начинается новый план' without 'тарифный' does not read as a subscription plan.",
+   "was": "Начинается новый план с оплатой из вашего кошелька",
+   "s": "Начинает действовать новый тарифный план с оплатой из вашего кошелька"
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The form space is called 'комната форм', while the same tour (TourAccess) and the interface say 'пространство форм'; plan is 'тарифный план'.",
+   "was": "Управляйте вашим планом подписки и платежными данными для этой комнаты форм.",
+   "s": "Управляйте вашим тарифным планом и платежными данными для этого пространства форм."
+  },
+  {
+   "id": "Common:EmptyAIDisabledContactAdminDesc",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The service name must be 'ИИ-агенты и инструменты' (glossary), not 'агенты и инструменты ИИ'; the chain of nouns also loses who shares and runs tasks.",
+   "was": "Обратитесь к суперадминистратору для активации агентов и инструментов ИИ и создания агентов с собственной базой знаний, совместного использования с командой и выполнения задач в ваших приложениях.",
+   "s": "Обратитесь к суперадминистратору, чтобы активировать ИИ-агентов и инструменты, создавать агентов с собственной базой знаний, делиться ими с командой и поручать им выполнение задач в ваших приложениях."
+  },
+  {
+   "id": "Common:UpgradeAIToolsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tools is 'ИИ-инструменты' in Files:AITools and follows the prefix pattern of the glossary.",
+   "was": "Инструменты ИИ",
+   "s": "ИИ-инструменты"
+  },
+  {
+   "id": "Common:UpgradeBothSolutionsInclude",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tools follows the prefix form 'ИИ-инструменты' used by the interface.",
+   "was": "Оба решения включают инструменты ИИ, редактирование на мобильных устройствах, масштабируемость и кластеризацию, а также техническую поддержку.",
+   "s": "Оба решения включают ИИ-инструменты, редактирование на мобильных устройствах, масштабируемость и кластеризацию, а также техническую поддержку."
+  },
+  {
+   "id": "Common:UpgradeFullFeatureSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tools follows the prefix form 'ИИ-инструменты' used by the interface.",
+   "was": "Включает инструменты ИИ, редактирование на мобильных устройствах, масштабируемость и кластеризацию, а также техническую поддержку.",
+   "s": "Включает ИИ-инструменты, редактирование на мобильных устройствах, масштабируемость и кластеризацию, а также техническую поддержку."
+  },
+  {
+   "id": "Common:WalletSectionDescriptionAddons",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tools follows the prefix form 'ИИ-инструменты' used by the interface.",
+   "was": "Кошелек позволяет легко приобретать дополнения, такие как хранилище, инструменты ИИ и резервные копии. Добавьте кредиты и выберите нужные вам <1>дополнения</1>, чтобы начать работу.",
+   "s": "Кошелек позволяет легко приобретать дополнения, такие как хранилище, ИИ-инструменты и резервные копии. Добавьте кредиты и выберите нужные вам <1>дополнения</1>, чтобы начать работу."
+  },
+  {
+   "id": "Common:ActivateAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is 'ИИ-чат' everywhere else, not 'чат ИИ'.",
+   "was": "Включите веб-поиск, чтобы получать актуальную информацию из интернета в чатах ИИ.",
+   "s": "Включите веб-поиск, чтобы получать актуальную информацию из интернета в ИИ-чатах."
+  },
+  {
+   "id": "Common:WebSearchEngineDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is 'ИИ-чат' everywhere else, and 'поисковая система в вебе' is a calque of web search engine.",
+   "was": "Используйте поисковую систему в вебе, чтобы дополнить чаты ИИ актуальной информацией из интернета",
+   "s": "Используйте систему веб-поиска, чтобы дополнить ИИ-чаты актуальной информацией из интернета"
+  },
+  {
+   "id": "Metadata:AINoModelTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI model is 'ИИ-модель' in all other strings.",
+   "was": "Модель ИИ не выбрана",
+   "s": "ИИ-модель не выбрана"
+  },
+  {
+   "id": "Metadata:AIBusy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI provider is 'ИИ-провайдер'; 'поставщик ИИ' is used only here.",
+   "was": "Поставщик ИИ занят. Повторите попытку через минуту.",
+   "s": "ИИ-провайдер занят. Повторите попытку через минуту."
+  },
+  {
+   "id": "Common:AIProviderOutOfCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI provider is 'ИИ-провайдер' as in the label Common:AIProvider.",
+   "was": "У провайдера ИИ закончились кредиты",
+   "s": "У ИИ-провайдера закончились кредиты"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI provider is 'ИИ-провайдер' as in the label Common:AIProvider.",
+   "was": "Подключите провайдера ИИ в настройках рабочего пространства, чтобы анализировать данные форм с помощью «Ask AI», создавать диаграммы и находить полезную информацию.",
+   "s": "Подключите ИИ-провайдера в настройках рабочего пространства, чтобы анализировать данные форм с помощью «Ask AI», создавать диаграммы и находить полезную информацию."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI provider is 'ИИ-провайдер' as in the label Common:AIProvider.",
+   "was": "Попросите <1>суперадминистратора</1> подключить и включить провайдера ИИ в настройках рабочего пространства, чтобы анализировать данные форм с помощью «Ask AI», создавать диаграммы и находить полезную информацию.",
+   "s": "Попросите <1>суперадминистратора</1> подключить и включить ИИ-провайдера в настройках рабочего пространства, чтобы анализировать данные форм с помощью «Ask AI», создавать диаграммы и находить полезную информацию."
+  },
+  {
+   "id": "Common:KnowledgeKeyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The provider of AI services is 'провайдер' in this area; 'поставщик' is another word for it.",
+   "was": "Введите ключ API, полученный от поставщика вашей базы знаний.",
+   "s": "Введите ключ API, полученный от провайдера вашей базы знаний."
+  },
+  {
+   "id": "Common:AISearchEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A paid service is 'сервис'; the sibling toast AIToolsEnabled says 'Сервис ... включен'.",
+   "was": "Служба ИИ-поиска успешно включена.",
+   "s": "Сервис ИИ-поиска успешно включен."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paid service is 'сервис' elsewhere, not 'служба'.",
+   "was": "Этот раздел позволяет пользователям работать с ИИ-агентами — умными помощниками для работы с документами и другими задачами.\nДля начала использования служба ИИ-агентов и инструментов должна быть активирована суперадминистратором.",
+   "s": "Этот раздел позволяет пользователям работать с ИИ-агентами — умными помощниками для работы с документами и другими задачами.\nЧтобы начать ими пользоваться, суперадминистратор должен включить сервис «ИИ-агенты и инструменты»."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paid service is 'сервис' elsewhere, not 'служба'.",
+   "was": "Для создания и использования ИИ-агентов подключите кошелёк и включите службу ИИ-агентов и инструментов в настройках рабочего пространства. После этого вы сможете работать с ИИ-агентами и сотрудничать с командой.",
+   "s": "Для создания и использования ИИ-агентов подключите кошелёк и включите сервис «ИИ-агенты и инструменты» в настройках рабочего пространства. После этого вы сможете работать с ИИ-агентами и сотрудничать с командой."
+  },
+  {
+   "id": "Profile:TerminateAllSessions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same block is titled 'Активные сессии', and its dialog also says 'сессии'; here it is 'сеансы'.",
+   "was": "Завершить все сеансы, кроме текущего",
+   "s": "Завершить все сессии, кроме текущей"
+  },
+  {
+   "id": "Profile:AutoDeleteTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Дольше 60 дней' is wrong for 'older than', and the block uses 'сессии', not 'сеансы'.",
+   "was": "Все сеансы дольше 60 дней будут автоматически удалены.",
+   "s": "Все сессии старше 60 дней будут автоматически удалены."
+  },
+  {
+   "id": "Settings:SessionLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Session is 'сессия' in the rest of the interface.",
+   "was": "Срок действия сеанса",
+   "s": "Срок действия сессии"
+  },
+  {
+   "id": "Settings:SessionLifetimeMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Session is 'сессия' in the rest of the interface.",
+   "was": "Срок действия сеанса позволяет задать время (в минутах), прежде чем пользователям рабочего пространства потребуется заново вводить учетные данные для получения доступа к нему.",
+   "s": "Срок действия сессии позволяет задать время (в минутах), по истечении которого пользователям рабочего пространства потребуется заново вводить учетные данные для получения доступа к нему."
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Session lifetime is 'срок действия' in the settings this text refers to, not 'время существования'.",
+   "was": "Время существования сессии по умолчанию составляет 20 минут. Отметьте эту опцию, чтобы установить значение 1 год. Чтобы задать собственное значение, перейдите в настройки.",
+   "s": "Срок действия сессии по умолчанию составляет 20 минут. Отметьте эту опцию, чтобы установить значение 1 год. Чтобы задать собственное значение, перейдите в настройки."
+  },
+  {
+   "id": "PeopleTranslations:DisableUserButton",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button says 'Заблокировать' while the dialog it belongs to and all other strings say 'Отключить пользователя'.",
+   "was": "Заблокировать",
+   "s": "Отключить"
+  },
+  {
+   "id": "PeopleTranslations:EnableUserButton",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button says 'Разблокировать' while the dialog it opens says 'Подключить пользователя'.",
+   "was": "Разблокировать",
+   "s": "Подключить"
+  },
+  {
+   "id": "PeopleTranslations:DisabledEmployeeStatus",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The status is 'Заблокирован' while the dialogs speak of 'отключенные пользователи'.",
+   "was": "Заблокирован",
+   "s": "Отключен"
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A disabled user is 'отключен' in the dialogs and the profile, not 'заблокирован'.",
+   "was": "Этот пользователь заблокирован",
+   "s": "Этот пользователь отключен"
+  },
+  {
+   "id": "Settings:AIChatQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Подключена' means connected; a quota is enabled ('включена').",
+   "was": "Квота для ИИ-чата успешно подключена.",
+   "s": "Квота для ИИ-чата успешно включена."
+  },
+  {
+   "id": "Settings:RoomQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Подключена' means connected; a quota is enabled ('включена').",
+   "was": "Квота для комнаты успешно подключена.",
+   "s": "Квота для комнаты успешно включена."
+  },
+  {
+   "id": "Settings:UserQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Подключена' means connected; a quota is enabled ('включена').",
+   "was": "Квота для пользователя успешно подключена.",
+   "s": "Квота для пользователя успешно включена."
+  },
+  {
+   "id": "Common:CustomFilterEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A filter is 'включен' in all sibling strings; 'подключен' means connected.",
+   "was": "Пользовательский фильтр для выбранного файла подключен",
+   "s": "Пользовательский фильтр для выбранного файла включен"
+  },
+  {
+   "id": "Settings:SetDefaultRoomQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage quota is 'квота хранилища'; 'квота хранения' appears only in two strings.",
+   "was": "Установите квоту хранения по умолчанию для комнат в этом рабочем пространстве. Позже администратор комнаты сможет скорректировать квоту для каждой комнаты индивидуально.",
+   "s": "Установите квоту хранилища по умолчанию для комнат в этом рабочем пространстве. Позже администраторы комнат смогут скорректировать ее для каждой комнаты индивидуально."
+  },
+  {
+   "id": "Settings:StorageQuotaWarningDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage quota is 'квота хранилища'; 'квота хранения' appears only in two strings.",
+   "was": "Квота хранения включена для этого рабочего пространства: {{quotaLimits}}. Во время импорта данных могут возникнуть ограничения.",
+   "s": "Квота хранилища включена для этого рабочего пространства: {{quotaLimits}}. Во время импорта данных могут возникнуть ограничения."
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling banners say 'Лимит объема хранилища и количества ...'; here it is 'дисковое пространство' and the word limit is lost.",
+   "was": "Объем дискового пространства и количество администраторов скоро будут превышены",
+   "s": "Лимит объема хранилища и количества администраторов скоро будет превышен"
+  },
+  {
+   "id": "MainBar:StorageQuotaHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling banners say 'лимит объема хранилища'; the volume itself is not exceeded, its limit is.",
+   "was": "Объем дискового пространства скоро будет превышен: {{currentValue}} / {{maxValue}}",
+   "s": "Лимит объема хранилища скоро будет превышен: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The system folders are named 'В процессе' and 'Завершено' in the interface, not 'Незавершенные' and 'Завершенные'.",
+   "was": "В системных папках хранятся копии форм на разных стадиях заполнения. Заполняемые формы хранятся в папке «Незавершенные», а заполненные формы — в папке «Завершенные».",
+   "s": "В системных папках хранятся копии форм на разных стадиях заполнения. Заполняемые формы хранятся в папке «В процессе», а заполненные формы — в папке «Завершено»."
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Завершенные отправки' is a calque; a completed submission is a filled-out form.",
+   "was": "Завершенные отправки",
+   "s": "Заполненные формы"
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Организованные по подаче' is a meaningless calque, and submitted copies are 'отправленные копии' in the interface.",
+   "was": "Каждая папка содержит все поданные копии определенной формы, организованные по подаче.",
+   "s": "Каждая папка содержит все отправленные копии определенной формы, упорядоченные по отправкам."
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submissions are 'отправленные формы'; 'предоставленные материалы' hides that these are forms.",
+   "was": "Каждый завершенный файл назван номером, именем отправителя и датой отправки. Используйте кнопку «ИИ-чат», чтобы задать вопросы или получить сводки о предоставленных материалах.",
+   "s": "В названии каждого заполненного файла указаны номер, имя отправителя и дата отправки. Используйте кнопку «ИИ-чат», чтобы задать вопросы или получить сводки об отправленных формах."
+  },
+  {
+   "id": "Common:WelcomeFeature2",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submissions are 'отправленные формы'; 'предоставленные материалы' hides that these are forms.",
+   "was": "Отслеживайте прогресс и предоставленные материалы в реальном времени",
+   "s": "Отслеживайте прогресс и отправленные формы в реальном времени"
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description2",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog pauses 'сбор ответов', but here the user is told to resume 'отправку'.",
+   "was": "Вы можете возобновить отправку позже, чтобы продолжить сбор ответов.",
+   "s": "Позже вы сможете возобновить сбор ответов."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A hyphen with spaces is used instead of a dash, and the role name does not need the extra 'пользователей'.",
+   "was": "Редактирование приостановит сбор ответов и скроет форму от пользователей - заполнителей формы.",
+   "s": "Редактирование приостановит сбор ответов и скроет форму от заполнителей формы."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCompareGroupsOrPeriodsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Заполненные отправки' is a calque of completed submissions; these are 'заполненные формы'.",
+   "was": "Сравните группы или периоды по заполненным отправкам в текущем пространстве форм и выделите наиболее значимые сходства и различия. Если эта информация не указана, спросите меня, какие элементы, группы или периоды сравнивать и по каким критериям.",
+   "s": "Сравните группы или периоды по заполненным формам в текущем пространстве форм и выделите наиболее значимые сходства и различия. Если эта информация не указана, спросите меня, какие элементы, группы или периоды сравнивать и по каким критериям."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsConvertToATableOrChartPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Заполненные отправки' is a calque of completed submissions; these are 'заполненные формы'.",
+   "was": "Преобразуйте результаты по заполненным отправкам в текущем пространстве форм в таблицу или диаграмму и покажите предлагаемую структуру до сохранения. Если эта информация не указана, спросите меня о форме или пространстве, периоде, сегментах и показателях, которые нужно включить.",
+   "s": "Преобразуйте результаты по заполненным формам в текущем пространстве форм в таблицу или диаграмму и покажите предлагаемую структуру до сохранения. Если эта информация не указана, спросите меня о форме или пространстве, периоде, сегментах и показателях, которые нужно включить."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCreateAPresentationPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Заполненные отправки' is a calque of completed submissions; these are 'заполненные формы'.",
+   "was": "Создайте презентацию по заполненным отправкам в текущем пространстве форм и покажите предлагаемый результат до её создания. Если эта информация не указана, спросите меня об аудитории, цели, желаемом объёме и визуальном стиле.",
+   "s": "Создайте презентацию по заполненным формам в текущем пространстве форм и покажите предлагаемый результат до её создания. Если эта информация не указана, спросите меня об аудитории, цели, желаемом объёме и визуальном стиле."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsShowKeyMetricsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Заполненные отправки' is a calque of completed submissions; these are 'заполненные формы'.",
+   "was": "Покажите ключевые показатели по заполненным отправкам в текущем пространстве форм в компактном и структурированном виде. Если эта информация не указана, спросите меня о форме или пространстве, периоде, сегментах и показателях, которые нужно включить.",
+   "s": "Покажите ключевые показатели по заполненным формам в текущем пространстве форм в компактном и структурированном виде. Если эта информация не указана, спросите меня о форме или пространстве, периоде, сегментах и показателях, которые нужно включить."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsFindCommonAnswersPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Заполненные отправки' is a calque of completed submissions; these are 'заполненные формы'.",
+   "was": "Определите повторяющиеся ответы и темы в заполненных отправках и покажите их частоту. Если эта информация не указана, спросите меня о форме, периоде, сегменте респондентов и вопросах, которые нужно включить.",
+   "s": "Определите повторяющиеся ответы и темы в заполненных формах и покажите их частоту. Если эта информация не указана, спросите меня о форме, периоде, сегменте респондентов и вопросах, которые нужно включить."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsSummarizeResultsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Заполненные ответы' is not said in Russian: forms are filled in, answers are received.",
+   "was": "Кратко изложите заполненные ответы в текущем пространстве форм и выделите ключевые выводы, общие закономерности, различия и практические рекомендации. Если эта информация не указана, спросите меня о форме, периоде, сегменте респондентов и вопросах, которые нужно включить.",
+   "s": "Кратко изложите полученные ответы в текущем пространстве форм и выделите ключевые выводы, общие закономерности, различия и практические рекомендации. Если эта информация не указана, спросите меня о форме, периоде, сегменте респондентов и вопросах, которые нужно включить."
+  },
+  {
+   "id": "AiSuggestions:FormsCreateAFormSpacePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Заполненные ответы на формы' is not said in Russian: forms are filled in, answers are received.",
+   "was": "Создайте новое пространство форм для сбора заполненных ответов на формы. Если эта информация не указана, спросите меня о названии пространства, цели сбора, формах, участниках и сроке.",
+   "s": "Создайте новое пространство форм для сбора ответов на формы. Если эта информация не указана, спросите меня о названии пространства, цели сбора, формах, участниках и сроке."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCreateAResultsReportPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Заполненные ответы на форму' is not said in Russian: forms are filled in, answers are received.",
+   "was": "Создайте структурированный отчёт по заполненным ответам на форму, включая ключевые показатели, выводы и практические рекомендации. Если эта информация не указана, спросите меня об аудитории, охвате, отчётном периоде и предпочтительном формате вывода.",
+   "s": "Создайте структурированный отчёт по полученным ответам на форму, включая ключевые показатели, выводы и практические рекомендации. Если эта информация не указана, спросите меня об аудитории, охвате, отчётном периоде и предпочтительном формате вывода."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceSummarizeSpace",
+   "type": "style",
+   "sev": "minor",
+   "d": "One cannot 'изложить пространство'; the sibling suggestions say 'Кратко изложить содержимое комнаты / папки'.",
+   "was": "Кратко изложить пространство форм",
+   "s": "Кратко изложить содержимое пространства форм"
+  },
+  {
+   "id": "AiSuggestions:FormsFavoritesSummarizeFavoriteSpaces",
+   "type": "style",
+   "sev": "minor",
+   "d": "One cannot 'изложить пространства'; the sibling suggestions say 'Кратко изложить содержимое комнаты / папки'.",
+   "was": "Кратко изложить избранные пространства форм",
+   "s": "Кратко изложить содержимое избранных пространств форм"
+  },
+  {
+   "id": "AiSuggestions:FormsRecentSummarizeRecentSpaces",
+   "type": "style",
+   "sev": "minor",
+   "d": "One cannot 'изложить пространства'; the sibling suggestions say 'Кратко изложить содержимое комнаты / папки'.",
+   "was": "Кратко изложить недавние пространства форм",
+   "s": "Кратко изложить содержимое недавних пространств форм"
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesSummarizeFavoriteRooms",
+   "type": "style",
+   "sev": "minor",
+   "d": "One cannot 'изложить комнаты'; the sibling suggestion says 'Кратко изложить содержимое комнаты'.",
+   "was": "Кратко изложить избранные комнаты",
+   "s": "Кратко изложить содержимое избранных комнат"
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentSummarizeRecentRooms",
+   "type": "style",
+   "sev": "minor",
+   "d": "One cannot 'изложить комнаты'; the sibling suggestion says 'Кратко изложить содержимое комнаты'.",
+   "was": "Кратко изложить недавние комнаты",
+   "s": "Кратко изложить содержимое недавних комнат"
+  },
+  {
+   "id": "Common:RoleFormFillerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reviewing is 'рецензирование' in all other role descriptions; 'проверка' is another action.",
+   "was": "Операции с существующими файлами: просмотр, заполнение форм, проверка, комментирование.",
+   "s": "Операции с существующими файлами: просмотр, заполнение форм, рецензирование, комментирование."
+  },
+  {
+   "id": "CreateEditRoomDialog:ViewerInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The watermark shows data about the person viewing the document, but the text says 'information about the viewing tool'.",
+   "was": "Информация о средстве просмотра",
+   "s": "Информация о просматривающем пользователе"
+  },
+  {
+   "id": "DocsConnect:LiveViewerSubtitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Читатели документов только для чтения' is a tautology that says the readers are read-only.",
+   "was": "Читатели документов только для чтения",
+   "s": "Пользователи с доступом к документам только для просмотра"
+  },
+  {
+   "id": "EmptyView:CollaborationRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is named 'Комната для совместного редактирования', but its welcome title uses another name.",
+   "was": "Добро пожаловать в комнату для совместной работы!",
+   "s": "Добро пожаловать в комнату для совместного редактирования!"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The option selects a room where the backup is saved; 'Резервная комната' means a spare room.",
+   "was": "Резервная комната",
+   "s": "Комната для резервной копии"
+  },
+  {
+   "id": "PeopleTranslations:ShareGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Поделиться гостем' is a calque; the invitation text says 'поделиться контактом гостя'.",
+   "was": "Поделиться гостем",
+   "s": "Поделиться контактом гостя"
+  },
+  {
+   "id": "Common:GuestApprovalNote",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The shared guest became 'the guest you are communicating with'; the English means the guest whose contact was shared.",
+   "was": "После одобрения гость, с которым вы общаетесь, будет добавлен в ваш список гостей в разделе {{sectionName}}.",
+   "s": "После одобрения гость, контактом которого с вами поделились, будет добавлен в ваш список гостей в разделе {{sectionName}}."
+  },
+  {
+   "id": "EmptyView:ShareOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Share space is 'Предоставить доступ к пространству' in the menu (Files:ShareSpace).",
+   "was": "Поделиться пространством",
+   "s": "Предоставить доступ к пространству"
+  },
+  {
+   "id": "PeopleTranslations:PendingInviteTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Ожидание приглашения' says the user is waiting to be invited; the invitation was already sent and awaits acceptance.",
+   "was": "Ожидание приглашения",
+   "s": "Приглашение ожидает принятия"
+  },
+  {
+   "id": "WebPlugins:PluginSDK",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Плагин SDK' means a plugin called SDK; the page texts call the product 'Plugin SDK'.",
+   "was": "Плагин SDK",
+   "s": "Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same product is 'Plugin SDK' at the start and 'Плагин SDK' in the link.",
+   "was": "Используйте Plugin SDK, чтобы добавлять новые функции, подключать сторонние сервисы или улучшать существующие возможности. Ознакомьтесь с примерами плагинов ниже, их исходный код доступен на {{github}}. Перейдите в <1>Плагин SDK</1> в разделе «Инструменты разработчика», чтобы включить их для вашего рабочего пространства.",
+   "s": "Используйте Plugin SDK, чтобы добавлять новые функции, подключать сторонние сервисы или улучшать существующие возможности. Ознакомьтесь с примерами плагинов ниже, их исходный код доступен на {{github}}. Перейдите в <1>Plugin SDK</1> в разделе «Инструменты разработчика», чтобы включить их для вашего рабочего пространства."
+  },
+  {
+   "id": "Settings:EmbedSDK",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name is kept as 'Embed SDK' in the neighbouring texts, like Plugin SDK and JavaScript SDK.",
+   "was": "SDK для встраивания",
+   "s": "Embed SDK"
+  },
+  {
+   "id": "Settings:DeveloperToolsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embed SDK is translated here but kept in the standalone version of the same text.",
+   "was": "Интегрируйте, расширяйте и автоматизируйте {{organizationName}} {{editorsName}} и {{productName}} с помощью инструментов разработчика — от Docs Connect и SDK для встраивания до вебхуков и приложений OAuth. Выберите инструмент ниже, чтобы начать.",
+   "s": "Интегрируйте, расширяйте и автоматизируйте {{organizationName}} {{editorsName}} и {{productName}} с помощью инструментов разработчика — от Docs Connect и Embed SDK до вебхуков и приложений OAuth. Выберите инструмент ниже, чтобы начать."
+  },
+  {
+   "id": "Settings:DeveloperToolsDescriptionStandalone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "API keys are 'ключи API' everywhere else, including the card this text introduces.",
+   "was": "Интегрируйте, расширяйте и автоматизируйте {{organizationName}} {{editorsName}} и {{productName}} с помощью инструментов разработчика — от Embed SDK и вебхуков до OAuth-приложений и API-ключей. Выберите инструмент ниже, чтобы начать.",
+   "s": "Интегрируйте, расширяйте и автоматизируйте {{organizationName}} {{editorsName}} и {{productName}} с помощью инструментов разработчика — от Embed SDK и вебхуков до приложений OAuth и ключей API. Выберите инструмент ниже, чтобы начать."
+  },
+  {
+   "id": "Common:UpgradeAutomationApiTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature name is kept as 'Automation API' in all DocsConnect strings.",
+   "was": "API автоматизации",
+   "s": "Automation API"
+  },
+  {
+   "id": "Common:PortalNameEmpty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись' in the paired error PortalNameLength; 'Поле имя' also lacks agreement.",
+   "was": "Поле имя аккаунта не заполнено",
+   "s": "Имя учетной записи не заполнено"
+  },
+  {
+   "id": "Common:NoPaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись' in the interface, 'аккаунт' is a minority variant.",
+   "was": "Для доступа к платным услугам, пожалуйста, привяжите способ оплаты. Пользователь, который его добавит, автоматически станет плательщиком этого аккаунта.",
+   "s": "Для доступа к платным услугам, пожалуйста, привяжите способ оплаты. Пользователь, который его добавит, автоматически станет плательщиком этой учетной записи."
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись' in the interface, 'аккаунт' is a minority variant.",
+   "was": "Промокод можно активировать, когда на портале есть сохраненная карта. Деньги не списываются: карта только сохраняется в вашем аккаунте.",
+   "s": "Промокод можно активировать, когда на портале есть сохраненная карта. Деньги не списываются: карта только сохраняется в вашей учетной записи."
+  },
+  {
+   "id": "Common:ProviderNotConnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись' in the interface, 'аккаунт' is a minority variant.",
+   "was": "Провайдер не подключен к вашему аккаунту",
+   "s": "Провайдер не подключен к вашей учетной записи"
+  },
+  {
+   "id": "Common:ResetEncryptionKeysWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись' in the interface, including the other encryption strings.",
+   "was": "Это действие удалит все ключи шифрования, зарегистрированные для вашего аккаунта. Вы потеряете доступ ко всем существующим зашифрованным файлам. Владельцы комнат смогут снова предоставить доступ к файлам с вашим новым ключом, однако всё, к чему доступ не будет предоставлен снова, восстановить невозможно. Это действие затронет все устройства, на которых выполнен вход, а не только это.",
+   "s": "Это действие удалит все ключи шифрования, зарегистрированные для вашей учетной записи. Вы потеряете доступ ко всем существующим зашифрованным файлам. Владельцы комнат смогут снова предоставить доступ к файлам с вашим новым ключом, однако всё, к чему доступ не будет предоставлен снова, восстановить невозможно. Это действие затронет все устройства, на которых выполнен вход, а не только это."
+  },
+  {
+   "id": "OAuth:ProfileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись' in the other OAuth strings.",
+   "was": "Просматривайте приложения, которым вы предоставили доступ к своему аккаунту, и отзывайте доступ при необходимости.",
+   "s": "Просматривайте приложения, которым вы предоставили доступ к своей учетной записи, и отзывайте доступ при необходимости."
+  },
+  {
+   "id": "PeopleTranslations:AccountLoginType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись' in the interface, 'аккаунт' is a minority variant.",
+   "was": "Тип входа в аккаунт",
+   "s": "Тип входа в учетную запись"
+  },
+  {
+   "id": "Profile:ConnectSocialNetworks",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись' on the same profile page.",
+   "was": "Подключите свои аккаунты",
+   "s": "Подключите свои учетные записи"
+  },
+  {
+   "id": "Profile:TelegramAccountDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись' in the neighbouring Telegram strings.",
+   "was": "Чтобы получать уведомления вашего аккаунта в Telegram, перейдите по ссылке ниже или нажмите «Подключить».",
+   "s": "Чтобы получать уведомления вашей учетной записи в Telegram, перейдите по ссылке ниже или нажмите «Подключить»."
+  },
+  {
+   "id": "SingleSignOn:SpMetadataDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись'; trusted service provider is 'доверенный', not 'надежный' (reliable).",
+   "was": "Получите доступ к метаданным поставщика сервиса, чтобы добавить {{organizationName}} {{productName}} в качестве надежного поставщика сервиса в ваш аккаунт поставщика учетных записей.",
+   "s": "Получите доступ к метаданным поставщика сервиса, чтобы добавить {{organizationName}} {{productName}} в качестве доверенного поставщика сервиса в вашу учетную запись у поставщика учетных записей."
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ReviewAccountDetails",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Account is 'учетная запись' in the interface, 'аккаунт' is a minority variant.",
+   "was": "Пожалуйста, уделите немного времени проверке данных вашего аккаунта:",
+   "s": "Пожалуйста, уделите немного времени проверке данных вашей учетной записи:"
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired message SuccessReactivate says 'учетная запись'.",
+   "was": "Ваш аккаунт успешно деактивирован. Через 10 секунд вы будете перенаправлены на <1>сайт</1>.",
+   "s": "Ваша учетная запись успешно деактивирована. Через 10 секунд вы будете перенаправлены на <1>сайт</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired message SuccessReactivate says 'учетная запись'.",
+   "was": "Ваш аккаунт успешно удален. Через 10 секунд вы будете перенаправлены на <1>сайт</1>.",
+   "s": "Ваша учетная запись успешно удалена. Через 10 секунд вы будете перенаправлены на <1>сайт</1>."
+  },
+  {
+   "id": "PeopleTranslations:EmailChangeButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The English word is left in, while the dialog it opens is titled 'Изменить адрес электронной почты'.",
+   "was": "Изменить email",
+   "s": "Изменить адрес электронной почты"
+  },
+  {
+   "id": "Settings:PortalDeactivationHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'электронная почта' in the interface; 'email' is left in English.",
+   "was": "Нажмите «Деактивировать», чтобы заблокировать доступ к вашему рабочему пространству и его данным на определённый период. Ссылка для подтверждения будет отправлена на email владельца.\nЧтобы позже повторно активировать рабочее пространство, вам понадобится вторая ссылка из этого же письма — сохраните его в надёжном месте.",
+   "s": "Нажмите «Деактивировать», чтобы заблокировать доступ к вашему рабочему пространству и его данным на определённый период. Ссылка для подтверждения будет отправлена на адрес электронной почты владельца.\nЧтобы позже повторно активировать рабочее пространство, вам понадобится вторая ссылка из этого же письма — сохраните его в надёжном месте."
+  },
+  {
+   "id": "CreateEditRoomDialog:UserEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email address is 'адрес электронной почты' in the interface, not 'электронный адрес'.",
+   "was": "Электронный адрес пользователя",
+   "s": "Адрес электронной почты пользователя"
+  },
+  {
+   "id": "Management:EnterSpaceName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field is labelled 'Имя рабочего пространства', but its placeholder says 'название'.",
+   "was": "Введите название рабочего пространства",
+   "s": "Введите имя рабочего пространства"
+  },
+  {
+   "id": "JavascriptSdk:Logo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is 'логотип' everywhere else; 'лого' is colloquial.",
+   "was": "Лого",
+   "s": "Логотип"
+  },
+  {
+   "id": "Common:Show",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Show button is 'Показать' in the rest of the interface.",
+   "was": "Отобразить",
+   "s": "Показать"
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The information that Dev Pack is included is lost, and 30 days became one month.",
+   "was": "Доступен бесплатный пробный период на один месяц. Банковская карта не требуется.",
+   "s": "Доступен бесплатный 30-дневный пробный период, включая Dev Pack. Банковская карта не требуется."
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The pronoun 'его' does not agree with the feminine 'группа'.",
+   "was": "Эта группа загружается из LDAP. Если вам нужно переименовать его, добавить или удалить пользователей, обратитесь к каталогу LDAP.",
+   "s": "Эта группа загружается из LDAP. Если вам нужно переименовать ее, добавить или удалить пользователей, обратитесь к каталогу LDAP."
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The text is about several applications, but the last sentence speaks of one.",
+   "was": "Если вы отключите эти приложения, все активные согласия и авторизации будут отозваны. При необходимости вы сможете включить отключенное приложение позже.",
+   "s": "Если вы отключите эти приложения, все активные согласия и авторизации будут отозваны. При необходимости вы сможете включить отключенные приложения позже."
+  }
+ ]
+}

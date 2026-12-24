@@ -1,0 +1,472 @@
+{
+ "lang": "de",
+ "unit": "u01",
+ "at": "2026-12-24T13:32:16.576Z",
+ "hashes": "06033282b49bb5dcab9153cd73263f2b2dccafef1512896af48c542d522a8bbf7c13e741e0955944f602cc1634c9ec73daf60564d4cd579048382424b0e6b324e80d376d0063cd786345ccfe26be8149abf262aa32fac752d16eda8f7e0874c77bdaa5c3835408e305b5d3e6cafae76e1aff107db3516530540b0c69daa41b96e80052cb1ccbdf32140c996ec8f333cb319646a68ac8eb99f3af5725ef8cf3651fe0bd7097c5a57c212a96584619825f6416661d3c159d7b32fa63dffb16e10f8d0b67c5db08237bde5ac0ac7468f7925e4618e6caa683adb40a7ed597c5a57c28104ce1212a96583c023a303ac9ff295373f59cd873b6c354a63486142f0f3bc6c8a252d4875b37ae0cf68af96900a757aa5dfd3029d361fe1ce0ed1446eec386788697af402c8d319625f32cb15da91fe091acc559c16ab5213ddf819d479c91e4c592a014e89b2a7292801ae8643a8cf0e10d2dcbca2c4f791db77b5f54aeaf247a322699d3a1d18322cc3c8a74b9ad80ee8dc02e38829d23138a8bec95fe608734ff5dc7e55cb922e57bfb2433c91e71bc284a40d0bba41d1a512cb617c7611d5f13f95cdb6d5908bfcceb54d29fd0532e6df26067e6e8cec7a8f976e3bdf4117441fb2cdcb6a4402df95fc5fecd8292275c0cc7019afe1c89b7df2efebf86781b297ad8e44a542d74592cb19427d20d327e8290a7ad9bc820aa596311de98e3be2930bd879c34c80f877b57ec938a2ec58d13ef350bca1e16bdf3159ff87b7f5c8647f66e9c8a676ed813ab481f3588b4db28938d095d3ca0df9597de41c7656fbf90c6f985dcde188ac0c80eccafffa42fba39ccf6ad97849ccbbb160513f04b2834f7b2418521cb46847b23dc56b8199604a53c0c770783f09e15e3a60d8330576b8a7f2cd7fa7d29bb489bced39c4b8f341ccaae6aac80dc7cb74d35da0c0c20a9bf8bed04554b8cbada1fde84fcfd713e35abd465cc458fce7fefb8da916d5234b463a61f24ef5d8bb3f5486f48b58106bbc060e5865a12d81ab66dce206862bdaf270069fbc7a8355dc2a063009fc0dbee0d3287aa517695b8b1c13261c670de0b81f5fdd0071c47e55b45aa245f8629a9c732b73a44cb611a57973832ff67b3cbb7070321b76cbfa379e70c4e8c832cf8e3b6cda1d7d64f9df25b0a0c023a380774a2fa4cad25a67ff90ad2f4c46fb63e6eee9410ab688bd842e52498c2b93fc5476ea4654260830419d9b2846772070f65e33e0d5eaf2020bc9d1d5c5ad30f9893ed3fed9a8390aa2387359f1c43ed2a3fd1e22ab0e0b946becaff0cfa8f0ef32dee386e940269142090b2254d449e2db565ae7253e377babbbe5616cf675532b851046565c2a1a5bb939c5d1ba4be112ae404cfec6d0c0a2df63d8c76a329a34931d49cb52c92a7e71d7f17bc79b0cf178cc545e68e36a1522ce54df8629b2da1df0458ea47665468a4b0f885b004bb2ea11c9c5c1a35465abbf52ba4660eab16008175681c9808315a40c618fd1e17084131a372f2f6e76607c73e33c87a932c27f86ec909a99a1924558e980f75ee0e35b8b29744640fdb90a4a199f6cce27ea2e174dd8cc8f83fef192038c5a611d1e269bda8d2fb42fd9ebd1d1d4e0fc619adc39cdaf772e73d0176728194f06fab9d3efe62e67d3c81f9fb26163027dd800439b634a8979e80d42f9e4e883a2e2db13494cb2ad56e68bd87bcf06ee5a09ba8ba17da9458d842de06069d167f66f5e6a4e399625b1f4f9742d9d07693b57beea25dc90fe62c0ce964d5aee0876f0464bce71593c831132950213599c7eefc9526a57c75105341b9262f99cf72fa5f2cd9d1db1c949b011a00648b17a346ab50338b57aad64b7ef41d351ce6ee9de2404d737805932279a3aa7dc71e43b4bb0e4df77bcf814fb5cecf1861aa259a06d27fc536d1c5510a58c4b40389a18cfd5c6007b24387df6ec53179cf5e7e4c84708644117652fbed46d0b87cc3c7c403542f65c2847775f928179cfcaed7b4bac60707e3e51e958dc3cdc7a9bc05d50e363cfd9b118687cfacb7921006f2e43c7133c3",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Benennen Sie den Ordner im aktuellen Ordner um und zeigen Sie die vorgeschlagene Änderung, bevor Sie sie anwenden. Falls diese Angaben fehlen, fragen Sie mich nach dem neuen Namen.",
+   "s": "Benennen Sie den aktuellen Ordner um und zeigen Sie die vorgeschlagene Änderung, bevor Sie sie anwenden. Falls diese Angaben fehlen, fragen Sie mich nach dem neuen Namen."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'organisieren' takes the dative here ('in Ordnern'), as in the sibling prompt.",
+   "was": "Schlagen Sie vor, wie sich die Dateien aus der aktuellen Liste „Zuletzt verwendet“ in Ordner organisieren lassen, ohne bereits etwas zu verschieben. Falls diese Angaben fehlen, fragen Sie mich nach den bevorzugten Gruppierungsregeln und einer Bestätigung, bevor Sie etwas verschieben.",
+   "s": "Schlagen Sie vor, wie sich die Dateien aus der aktuellen Liste „Zuletzt verwendet“ in Ordnern organisieren lassen, ohne bereits etwas zu verschieben. Falls diese Angaben fehlen, fragen Sie mich nach den bevorzugten Gruppierungsregeln und einer Bestätigung, bevor Sie etwas verschieben."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as restoring the items in the Trash; they are restored from it.",
+   "was": "Stellen Sie die ausgewählten Elemente im Papierkorb wieder her und zeigen Sie vor der Ausführung, was wiederhergestellt wird. Falls diese Angaben fehlen, fragen Sie mich nach den genauen wiederherzustellenden Elementen und gegebenenfalls dem Zielort.",
+   "s": "Stellen Sie die ausgewählten Elemente aus dem Papierkorb wieder her und zeigen Sie vor der Ausführung, was wiederhergestellt wird. Falls diese Angaben fehlen, fragen Sie mich nach den genauen wiederherzustellenden Elementen und gegebenenfalls dem Zielort."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanently",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A direct question in German needs a question mark, as in the sibling 'Was sagen mir die Antworten?'.",
+   "was": "Was kann dauerhaft gelöscht werden",
+   "s": "Was kann dauerhaft gelöscht werden?"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatSInTrash",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A direct question in German needs a question mark.",
+   "was": "Was ist im Papierkorb",
+   "s": "Was ist im Papierkorb?"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceStartCollectingResponses",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Antworten sammeln starten' is ungrammatical; the verb must be nominalised.",
+   "was": "Antworten sammeln starten",
+   "s": "Sammeln von Antworten starten"
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Save the element as a template among the available form templates in a structure' is a senseless calque; the current form is saved as a template.",
+   "was": "Speichern Sie das Element als Vorlage unter den verfügbaren Formularvorlagen in einer klaren, wiederverwendbaren Struktur. Falls diese Angaben fehlen, fragen Sie mich nach dem Vorlagennamen, dem vorgesehenen Anwendungsfall und den anzuwendenden Änderungen.",
+   "s": "Speichern Sie das aktuelle Formular als Vorlage mit einer klaren, wiederverwendbaren Struktur. Falls diese Angaben fehlen, fragen Sie mich nach dem Vorlagennamen, dem vorgesehenen Anwendungsfall und den anzuwendenden Änderungen."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesShowTemplateFieldsPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Pflichtangabe' means a mandatory entry, not the required status of a field, and a time range makes no sense for template fields.",
+   "was": "Zeigen Sie alle Felder der ausgewählten Formularvorlage mit ihrem Typ, ihrer Pflichtangabe und ihren Validierungsregeln. Falls diese Angaben fehlen, fragen Sie mich nach dem Umfang, dem Zeitraum und dem gewünschten Detailgrad.",
+   "s": "Zeigen Sie alle Felder der ausgewählten Formularvorlage mit Typ, Pflichtfeldstatus und Validierungsregeln. Falls diese Angaben fehlen, fragen Sie mich nach der Formularvorlage und dem gewünschten Detailgrad."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as restoring the items in the Trash; they are restored from it.",
+   "was": "Stellen Sie die ausgewählten Elemente im Formular-Papierkorb wieder her und zeigen Sie vor der Ausführung, was wiederhergestellt wird. Falls diese Angaben fehlen, fragen Sie mich nach den genauen wiederherzustellenden Elementen und gegebenenfalls dem Zielort.",
+   "s": "Stellen Sie die ausgewählten Elemente aus dem Formular-Papierkorb wieder her und zeigen Sie vor der Ausführung, was wiederhergestellt wird. Falls diese Angaben fehlen, fragen Sie mich nach den genauen wiederherzustellenden Elementen und gegebenenfalls dem Zielort."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashWhatSDeleted",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A direct question in German needs a question mark.",
+   "was": "Was wurde gelöscht",
+   "s": "Was wurde gelöscht?"
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateADocumentFromADescriptionPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Files section is written as plain 'in Dateien' ('in files'); other prompts say 'im Bereich „Dateien“'.",
+   "was": "Erstellen Sie ein Dokument aus einer Beschreibung. Fragen Sie mich nach Zweck, Zielgruppe, Kernpunkten, Tonalität und gewünschter Länge und erstellen Sie es dann in Dateien.",
+   "s": "Erstellen Sie ein Dokument aus einer Beschreibung. Fragen Sie mich nach Zweck, Zielgruppe, Kernpunkten, Tonalität und gewünschter Länge und erstellen Sie es dann im Bereich „Dateien“."
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateAPresentationOnATopicPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Files section is written as plain 'in Dateien' ('in files'); other prompts say 'im Bereich „Dateien“'.",
+   "was": "Erstellen Sie eine Präsentation zu einem Thema. Fragen Sie mich nach Zielgruppe, Zweck, Kernpunkten, Anzahl der Folien und gewünschtem Stil und erstellen Sie sie dann in Dateien.",
+   "s": "Erstellen Sie eine Präsentation zu einem Thema. Fragen Sie mich nach Zielgruppe, Zweck, Kernpunkten, Anzahl der Folien und gewünschtem Stil und erstellen Sie sie dann im Bereich „Dateien“."
+  },
+  {
+   "id": "AiSuggestions:OverviewCreateASpreadsheetForMyTaskPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Files section is written as plain 'in Dateien' ('in files'); other prompts say 'im Bereich „Dateien“'.",
+   "was": "Erstellen Sie eine Tabellenkalkulation für meine Aufgabe. Fragen Sie, was ich verfolgen oder berechnen muss, welche Felder enthalten sein sollen und wie das Ergebnis aufgebaut sein soll, und erstellen Sie sie dann in Dateien.",
+   "s": "Erstellen Sie eine Tabellenkalkulation für meine Aufgabe. Fragen Sie, was ich verfolgen oder berechnen muss, welche Felder enthalten sein sollen und wie das Ergebnis aufgebaut sein soll, und erstellen Sie sie dann im Bereich „Dateien“."
+  },
+  {
+   "id": "AiSuggestions:OverviewFindATemplateFromTheLibraryPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Files section is written as plain 'in Dateien' ('in files'); other prompts say 'im Bereich „Dateien“'.",
+   "was": "Finden Sie in der Vorlagenbibliothek die passende Vorlage für meine Aufgabe. Fragen Sie, was ich erstellen möchte, klären Sie Zweck und Inhalt, empfehlen Sie dann die geeignetsten Optionen und öffnen Sie die ausgewählte Vorlage in Dateien.",
+   "s": "Finden Sie in der Vorlagenbibliothek die passende Vorlage für meine Aufgabe. Fragen Sie, was ich erstellen möchte, klären Sie Zweck und Inhalt, empfehlen Sie dann die geeignetsten Optionen und öffnen Sie die ausgewählte Vorlage im Bereich „Dateien“."
+  },
+  {
+   "id": "AiSuggestions:OverviewPrepareADocumentForPDFPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Files section is written as plain 'in Dateien' ('in files'); other prompts say 'im Bereich „Dateien“'.",
+   "was": "Bereiten Sie ein PDF-fertiges Dokument vor. Fragen Sie mich nach Zweck, Inhalt, Seitenformat und visuellen Anforderungen, erstellen Sie dann das Quelldokument in Dateien und bereiten Sie es für den PDF-Export vor.",
+   "s": "Bereiten Sie ein PDF-fertiges Dokument vor. Fragen Sie mich nach Zweck, Inhalt, Seitenformat und visuellen Anforderungen, erstellen Sie dann das Quelldokument im Bereich „Dateien“ und bereiten Sie es für den PDF-Export vor."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Archivieren ... unter meinen Favoritenräumen' reads as archiving the rooms under the favorites instead of taking them from the favorites.",
+   "was": "Archivieren Sie ausgewählte Räume unter meinen Favoritenräumen erst, nachdem Sie die Auswirkungen gezeigt und eine Bestätigung eingeholt haben. Falls diese Angaben fehlen, fragen Sie mich nach den genauen Elementen und einer Bestätigung vor jeder unwiderruflichen Aktion.",
+   "s": "Archivieren Sie die ausgewählten Räume aus meinen Favoriten erst, nachdem Sie die Auswirkungen gezeigt und eine Bestätigung eingeholt haben. Falls diese Angaben fehlen, fragen Sie mich nach den genauen Elementen und einer Bestätigung vor jeder unwiderruflichen Aktion."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Save the element as a template among the available room templates in a structure' is a senseless calque; the current room is saved as a template.",
+   "was": "Speichern Sie das Element als Vorlage unter den verfügbaren Raumvorlagen in einer klaren, wiederverwendbaren Struktur. Falls diese Angaben fehlen, fragen Sie mich nach dem Vorlagennamen, dem vorgesehenen Anwendungsfall und den anzuwendenden Änderungen.",
+   "s": "Speichern Sie den aktuellen Raum als Vorlage mit einer klaren, wiederverwendbaren Struktur. Falls diese Angaben fehlen, fragen Sie mich nach dem Vorlagennamen, dem vorgesehenen Anwendungsfall und den anzuwendenden Änderungen."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Aktualisieren Sie die Vorlage unter den verfügbaren Raumvorlagen' is a calque of the garbled English; the selected template is updated.",
+   "was": "Aktualisieren Sie die Vorlage unter den verfügbaren Raumvorlagen und zeigen Sie die vorgeschlagene Änderung, bevor Sie sie anwenden. Falls diese Angaben fehlen, fragen Sie mich nach dem Vorlagennamen, dem vorgesehenen Anwendungsfall und den anzuwendenden Änderungen.",
+   "s": "Aktualisieren Sie die ausgewählte Raumvorlage und zeigen Sie die vorgeschlagene Änderung, bevor Sie sie anwenden. Falls diese Angaben fehlen, fragen Sie mich nach dem Vorlagennamen, dem vorgesehenen Anwendungsfall und den anzuwendenden Änderungen."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as restoring a room in the Trash; it is restored from it.",
+   "was": "Stellen Sie einen Raum im Raum-Papierkorb wieder her und zeigen Sie vor der Ausführung, was wiederhergestellt wird. Falls diese Angaben fehlen, fragen Sie mich nach den genauen wiederherzustellenden Elementen und gegebenenfalls dem Zielort.",
+   "s": "Stellen Sie einen Raum aus dem Raum-Papierkorb wieder her und zeigen Sie vor der Ausführung, was wiederhergestellt wird. Falls diese Angaben fehlen, fragen Sie mich nach den genauen wiederherzustellenden Elementen und gegebenenfalls dem Zielort."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashWhatSDeleted",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A direct question in German needs a question mark.",
+   "was": "Was wurde gelöscht",
+   "s": "Was wurde gelöscht?"
+  },
+  {
+   "id": "AiSuggestions:SharedWithMeWhatSSharedWithMe",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A direct question in German needs a question mark.",
+   "was": "Was ist für mich freigegeben",
+   "s": "Was ist für mich freigegeben?"
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says only one code, the last generated, is valid, while the whole most recent set of codes is valid.",
+   "was": "Jeder Code kann nur einmal verwendet werden. Sie können jederzeit neue Codes erhalten. Nur der zuletzt generierte Code ist gültig.",
+   "s": "Jeder Code kann nur einmal verwendet werden. Sie können jederzeit neue Codes erhalten. Nur die zuletzt generierten Codes sind gültig."
+  },
+  {
+   "id": "ChangePhoneDialog:ChangePhoneInstructionSent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Telefonwechsel' means switching to another device; the instructions are about changing the phone number.",
+   "was": "Die Anweisungen zum Telefonwechsel wurden erfolgreich gesendet.",
+   "s": "Die Anweisungen zur Änderung der Telefonnummer wurden erfolgreich gesendet."
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneEraseDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Does not say whose email address the instructions go to (the user's).",
+   "was": "Die Hinweise zum Ändern der Mobilnummer des Benutzers werden an die E-Mail-Adresse gesendet.",
+   "s": "Die Hinweise zum Ändern der Mobilnummer des Benutzers werden an die E-Mail-Adresse des Benutzers gesendet."
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An item of the list 'Der Arbeitsbereichsbesitzer kann:' is translated as a command to the reader.",
+   "was": "Machen Sie dasselbe wie die Administratoren",
+   "s": "Dasselbe tun wie Administratoren"
+  },
+  {
+   "id": "ChangePortalOwner:ManageUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User accounts' is 'Benutzerkonten' in the other strings, not 'Benutzerprofile'.",
+   "was": "Benutzerprofile verwalten",
+   "s": "Benutzerkonten verwalten"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The noun 'bereich' is lowercase and detached after the variable, and the type name 'User' is left in English instead of 'Benutzer'.",
+   "was": "Gast <strong>{{userName}}</strong> wird in den Bereich \"{{membersSection}}\" verschoben und dem Benutzertyp \"User\" zugewiesen. Benutzer haben ihren eigenen {{documentsSection}} bereich, können Dateien erstellen und bearbeiten, jedoch keine Räume erstellen.",
+   "s": "Gast <strong>{{userName}}</strong> wird in den Bereich {{membersSection}} verschoben und erhält den Typ \"Benutzer\". Benutzer haben ihren eigenen Bereich {{documentsSection}}, können Dateien erstellen und bearbeiten, jedoch keine Räume erstellen."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The noun 'bereich' is lowercase and detached after the variable, and the type name 'User' is left in English instead of 'Benutzer'.",
+   "was": "Die ausgewählten Gäste werden in den Bereich \"{{membersSection}}\" verschoben und dem Benutzertyp \"User\" zugewiesen. Benutzer haben ihren eigenen {{documentsSection}} bereich, können Dateien erstellen und bearbeiten, jedoch keine Räume erstellen.",
+   "s": "Die ausgewählten Gäste werden in den Bereich {{membersSection}} verschoben und erhalten den Typ \"Benutzer\". Benutzer haben ihren eigenen Bereich {{documentsSection}}, können Dateien erstellen und bearbeiten, jedoch keine Räume erstellen."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'innerhalb von 30 Tagen' means at any time within 30 days, while the files are deleted after 30 days.",
+   "was": "Alle Dateien und Ordner im Abschnitt {{sectionName}} dieses Kontakts werden <1>innerhalb von 30 Tagen dauerhaft gelöscht</1>.",
+   "s": "Alle Dateien und Ordner im Abschnitt {{sectionName}} dieses Kontakts werden <1>nach 30 Tagen dauerhaft gelöscht</1>."
+  },
+  {
+   "id": "Common:AIModelPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes English 'Input-Tokens' with German 'Ausgabe-Tokens' in one line.",
+   "was": "{{inputPrice}}/M Input-Tokens | {{outputPrice}}/M Ausgabe-Tokens",
+   "s": "{{inputPrice}}/M Eingabe-Tokens | {{outputPrice}}/M Ausgabe-Tokens"
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The interface says 'Arbeitsbereich', not 'Portal'.",
+   "was": "Das Wallet des Portals hat nicht genügend Guthaben. Wenden Sie sich an Ihren Zahler, um es aufzuladen",
+   "s": "Das Wallet des Arbeitsbereichs hat nicht genügend Guthaben. Wenden Sie sich an Ihren Zahler, um es aufzuladen"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 'Agent' everywhere in the interface; 'Projekt' is the old name.",
+   "was": "Projekt bearbeiten",
+   "s": "Agent bearbeiten"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'Projekt' for an agent, so the user cannot find the 'Projekteinstellungen'.",
+   "was": "Das Modell dieses Projekts ist nicht mehr verfügbar. Wählen Sie in den Projekteinstellungen ein anderes Modell, um weiterzuchatten.",
+   "s": "Das Modell dieses Agenten ist nicht mehr verfügbar. Wählen Sie in den Agenteneinstellungen ein anderes Modell, um weiterzuchatten."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names 'Projekt' and 'Projekt-Manager'; the role is 'Agentenmanager' in the interface.",
+   "was": "Das Modell dieses Projekts ist nicht mehr verfügbar. Bitten Sie einen Projekt-Manager, ein anderes Modell zu wählen.",
+   "s": "Das Modell dieses Agenten ist nicht mehr verfügbar. Bitten Sie einen Agentenmanager, ein anderes Modell zu wählen."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old name 'KI-Projekt' for what the interface calls an agent.",
+   "was": "Dieses KI-Projekt ist nicht mehr verfügbar",
+   "s": "Dieser Agent ist nicht mehr verfügbar"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names 'Projekt', 'Anweisungsräume' and 'Wissensräume' instead of agent, skill sets and knowledge bases.",
+   "was": "Ein Projekt, das ein Modell, Anweisungsräume und Wissensräume für die Chats seiner Mitglieder verbindet.",
+   "s": "Ein Agent, der ein Modell, Skill-Sets und Wissensdatenbanken für die Chats seiner Mitglieder verbindet."
+  },
+  {
+   "id": "Common:ActivatePaidTariffExpiration",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "A stray comma after the date breaks the sentence.",
+   "was": "Ihr Abonnement ist bis {{date}}, gültig.",
+   "s": "Ihr Abonnement läuft am {{date}} ab."
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Personal renewal terms' became 'if you need special conditions', and the article before 'Verlängerung' is missing.",
+   "was": "Wenn Sie besondere Bedingungen für Verlängerung brauchen, wenden Sie sich an Ihren Manager oder kontaktieren Sie uns unter <1>{{email}}</1>",
+   "s": "Um Ihre persönlichen Verlängerungsbedingungen zu erhalten, wenden Sie sich an Ihren persönlichen Manager oder schreiben Sie uns an <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:ActivationRequired",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The noun 'Aktivierung' must be capitalised in German, also inside brackets.",
+   "was": "aktivierung erforderlich",
+   "s": "Aktivierung erforderlich"
+  },
+  {
+   "id": "Common:AddManually",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The heading in the invite panel is about adding people; 'einfügen' means to insert or paste.",
+   "was": "Manuell einfügen",
+   "s": "Manuell hinzufügen"
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label and the price run together without a colon, and 'pro 1 Backup' is unidiomatic (the sibling title says 'pro Backup').",
+   "was": "Zusätzliche Backups {{currency}} pro 1 Backup. <1>Details</1>.",
+   "s": "Zusätzliche Backups: {{currency}} pro Backup. <1>Details</1>."
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that backup functions are topped up; the wallet is topped up and the functions are activated.",
+   "was": "Zusätzliche Backups {{currency}} pro 1 Backup. Backup-Funktionen <1>aufladen & aktivieren</1>",
+   "s": "Zusätzliche Backups: {{currency}} pro Backup. <1>Wallet aufladen und Backup-Funktionen aktivieren</1>"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Lebenslang' (for life) is a calque for a limit that never resets; the limit options say 'insgesamt'.",
+   "was": "Lebenslanges Ausgabenlimit.",
+   "s": "Ausgabenlimit insgesamt."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Lebenslanges Limit' is a calque for a limit that never resets; the limit options say 'insgesamt'.",
+   "was": "Lebenslanges Limit pro Benutzer: {{amount}}. Die Ausgaben pro Benutzer finden Sie unter <1>Kontakte</1>.",
+   "s": "Limit pro Benutzer: {{amount}} insgesamt. Die Ausgaben pro Benutzer finden Sie unter <1>Kontakte</1>."
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'KI-Chat' in the interface; 'KI-Räume' is the old name.",
+   "was": "KI wurde deaktiviert. KI-Räume sind nicht verfügbar, bis der Super-Administrator sie wieder aktiviert.",
+   "s": "KI wurde deaktiviert. Der KI-Chat ist nicht verfügbar, bis der Super-Administrator sie wieder aktiviert."
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Optional' is translated as 'additional'.",
+   "was": "Dies ist eine zusätzliche Einstellung; ändern Sie diese nur, wenn Sie einen anderen Dienstendpunkt ausprobieren möchten.",
+   "s": "Dies ist eine optionale Einstellung; ändern Sie diese nur, wenn Sie einen anderen Dienstendpunkt ausprobieren möchten."
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Betrag' is a sum of money; the field takes a quantity of gigabytes.",
+   "was": "Betrag ({{storageUnit}})",
+   "s": "Menge ({{storageUnit}})"
+  },
+  {
+   "id": "Common:ArbiterClear",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The link clears the results view; 'Löschen' is the interface word for deleting.",
+   "was": "Löschen",
+   "s": "Leeren"
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'sie zu einem Urteil abwägen' is a calque that German grammar does not allow.",
+   "was": "Stellen Sie eine Frage, erhalten Sie unabhängige Antworten von mehreren KI-Experten und lassen Sie den Arbiter sie zu einem einzigen begründeten Urteil abwägen.",
+   "s": "Stellen Sie eine Frage, erhalten Sie unabhängige Antworten von mehreren KI-Experten und lassen Sie den Arbiter sie gegeneinander abwägen und zu einem einzigen begründeten Urteil zusammenführen."
+  },
+  {
+   "id": "Common:ArbiterPanelReady",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound must be hyphenated throughout.",
+   "was": "Ihr KI Arbiter-Panel ist bereit.",
+   "s": "Ihr KI-Arbiter-Panel ist bereit."
+  },
+  {
+   "id": "Common:ArbiterReadyTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen: 'KI-Arbiter'.",
+   "was": "KI Arbiter bereit",
+   "s": "KI-Arbiter bereit"
+  },
+  {
+   "id": "Common:ArbiterResetConfigurationTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound must be hyphenated throughout.",
+   "was": "KI Arbiter-Konfiguration zurücksetzen",
+   "s": "KI-Arbiter-Konfiguration zurücksetzen"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural 'werden' is wrongly carried over to the singular 'ein neues Einrichtungsgespräch'.",
+   "was": "Dadurch werden Ihr {{count}} Expertenagent und Arbiter gelöscht und anschließend ein neues Einrichtungsgespräch gestartet. Der Einrichtungsassistent selbst bleibt erhalten. Dies kann nicht rückgängig gemacht werden.",
+   "s": "Dadurch werden Ihr {{count}} Expertenagent und der Arbiter gelöscht, und anschließend wird ein neues Einrichtungsgespräch gestartet. Der Einrichtungsassistent selbst bleibt erhalten. Dies kann nicht rückgängig gemacht werden."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural 'werden' is wrongly carried over to the singular 'ein neues Einrichtungsgespräch'.",
+   "was": "Dadurch werden Ihre {{count}} Expertenagenten und der Arbiter gelöscht und anschließend ein neues Einrichtungsgespräch gestartet. Der Einrichtungsassistent selbst bleibt erhalten. Dies kann nicht rückgängig gemacht werden.",
+   "s": "Dadurch werden Ihre {{count}} Expertenagenten und der Arbiter gelöscht, und anschließend wird ein neues Einrichtungsgespräch gestartet. Der Einrichtungsassistent selbst bleibt erhalten. Dies kann nicht rückgängig gemacht werden."
+  },
+  {
+   "id": "Common:ArbiterSetupTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen: 'KI-Arbiter'.",
+   "was": "KI Arbiter einrichten",
+   "s": "KI-Arbiter einrichten"
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The action label is left in English; the InfoPanel hints that quote 'Ask AI' must be changed together with it.",
+   "was": "Ask AI",
+   "s": "KI fragen"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective before the plural noun 'MCP-Server' lacks its ending.",
+   "was": "Verfügbar {{mcpServers}}",
+   "s": "Verfügbare {{mcpServers}}"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space type is named 'Space zum Formularausfüllen' in the interface.",
+   "was": "Die Sicherungsdatei kann nicht im Formularausfüll-Space gespeichert werden, da dieser Space-Typ nur PDF-Formulare enthalten kann.",
+   "s": "Die Sicherungsdatei kann nicht im Space zum Formularausfüllen gespeichert werden, da dieser Space-Typ nur PDF-Formulare enthalten kann."
+  }
+ ]
+}

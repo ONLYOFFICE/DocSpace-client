@@ -1,0 +1,616 @@
+{
+ "lang": "nl",
+ "unit": "u01",
+ "at": "2026-12-24T14:44:40.151Z",
+ "hashes": "f354b285fc78e9785210f4d4e38e457c05f6be7faf9fb80426c73e84b0ff81a31b1217dd7c678837ad8d59b4fa07a1f55721a268dde0448ee514aa5a71108636b08aed50b054f7912bdc31158f7c9d9d756cb18859cced302f8398a7b16da1ead0d685e0460d59cc4d6067cef403cb4d637e01c2bdaff0cc8e41f4e46b83d185635980475d7860549da597d54558c35456a3114e2e27999f6ef5cde3e0da135698df222c93ee6f85cbd78cc87db5bca941bdb470f9e8ce1b59cca46f8748f7803f2e10384eb196f1fa04a4c601a632d9f1922c84f43e2026da888b1693ee6f85fecbb45acbd78cc84e70adacdeb6cc1c67c32b164ddcebe0208df25ce661478d658b6eb713aa76cd14cc90ec18cfd7a056486713ff7891a7ac68f1f3fd5784c98d5122c06d803ea356a310d3fc3c6fe598df3a45c38cd889e0e3cc7c923722c98c70fc09b2c6da08207388343877c17426a0cd62dbd382708429d3c44a13311ca54cc150b2d906f9277f085555d0ff77113ccb47e137243c7262dcad1a92d3a82a5cb02375a87ae681141bcf6fde975ad7170035f45c190bab5f7b522bd27ab6669123ab8eb971528310933b7529a0dd146ec53af7dc01509161e19bb757c19d9c833b6007bed17d66783fcd6abafdcce129d077cc7917e6ac6870897f3315608d517a2eb400e959c4b2b935fc3cd1995d0be122e54b68eb5f9a7cdfe8d6d22312dfbb9559a40f48442bd9c0bb0a9f883d163e95259c60a655496444540ad82a61cf4907c110e75a1af48a021d7ef8f1e216f790ac8a38a3ad737ffef426378dc61888889909e793ded683c14d39a550019510f096ef61849cb594174a5e72d732647a12108b7872272bc4994d00037ff4b9bec4282784318d7be4a9c1b4121e169604b197a22e1f26a67312a078cccc04440edd369167d0a29680dc57a814b619425a93ab3a74dbf0366fa4a7c04a393166e14a563f63eee04c2df2fb64b119960fe321056fd54b63142503955b1f3f1978b8a61f619098c7fd1f1cb520c3708e919dfb9af48268fe8d81773a981c4274ccf69a6792864b95219d66aef868d1cae73a006dce3b6a553efe4762aa7618ce6b02821f2f7c9fb7f1c4cbeb28a4d33d73ff67ab0f39452b0452b05a325eb18a353a69791304281e4b60985b78dba400fc1bb27e499d0456ffbe31ef957ce18e0372916f08632d16ab0c849cbbf72500c9ef8a17fb9cd4b64b9f018c560cb0e71d622a71550640f6345eaf5996a8beed733fc53fc5014afd97e4b5c1b3942082c85ac35574a237541226643f151ace5ffa74b0251b73d4855c75be8757f23e49ba33c897e8b2e97dbdca6604ba812cc02969690b244c161b4cb72b3964b111ef8fd02663c05d9c988a6aabd3469cd499fc14664ad58cbe83fab9f40ed9225a383526fd53f540d3cbb3f5be510cbe5a62f97a0238b2adaa04d46f531f1a37f813b997670f243bca8df5d3f41861dfa5f3b2791e0eab962af751f876cf3ae9ae788f79f67ef0689560ba8e88a282be03f6e17770ebac999e68ae862ee1d3f8007fafab9a75eefd283b5d5c4b088e14d9ddb64df5c5acfeb11ede73136567d331336d31b340c584d3d182646be24dc491996a2b7d952e3de8c39c2e9eef81e265d1872e78cb4d14dbd0eebf8d99b53fc767f7926e0f0879187d922b86e2f56da4777f3a3303af83e4b2d6f74bbb6523c4843ac0a594bb25e9ba17fa0f8db931152664443bf139810aaf486e7c4cf9bc9ea00a3b8827555e0e9d21c90f9aece08ef4fcd4ccc8447aca587184499f9660a1203ffd30d6188e21d5e82ed3d8e4aaa03af266b803875f2c61899ecd47456f5933ece0d258869b981ccb64a3537ff992d6ce0e4b46072f10ca634eeeaef227669edb0033021222c42196ba58814f386afc727f36b5c7036be606549f77e938676a588e1dfa2d11bf2df7b243211a561ac0e50d7b2de6641f4ea4fba465081fcd97c5de0f0a290354481b7539cb91cad488a5704a114ec6b7990f5cade8a7a5ed9731446558154a2dbccfc4540b202885e7751e5113f6599ab81a",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Hernoem de map in de huidige map en laat de voorgestelde wijziging zien voordat je die doorvoert. Als deze informatie niet is opgegeven, vraag me dan naar de nieuwe naam.",
+   "s": "Hernoem de huidige map en laat de voorgestelde wijziging zien voordat je die doorvoert. Als deze informatie niet is opgegeven, vraag me dan naar de nieuwe naam."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: items are restored from the trash ('uit'), not in it.",
+   "was": "Herstel de geselecteerde items in de prullenbak en laat zien wat er wordt hersteld voordat je de actie uitvoert. Als deze informatie niet is opgegeven, vraag me dan precies welke items je moet herstellen en waarheen, als dat van toepassing is.",
+   "s": "Herstel de geselecteerde items uit de prullenbak en laat zien wat er wordt hersteld voordat je de actie uitvoert. Als deze informatie niet is opgegeven, vraag me dan precies welke items je moet herstellen en waarheen, als dat van toepassing is."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Sla het item op als sjabloon tussen de beschikbare formuliersjablonen' is garbled and does not say that the current form is saved.",
+   "was": "Sla het item op als sjabloon tussen de beschikbare formuliersjablonen, in een duidelijke en herbruikbare structuur. Als deze informatie niet is opgegeven, vraag me dan naar de naam van het sjabloon, de beoogde use case en de wijzigingen die je moet doorvoeren.",
+   "s": "Sla het huidige formulier op als sjabloon met een duidelijke en herbruikbare structuur. Als deze informatie niet is opgegeven, vraag me dan naar de naam van het sjabloon, de beoogde use case en de wijzigingen die je moet doorvoeren."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: items are restored from the trash ('uit'), not in it.",
+   "was": "Herstel de geselecteerde items in de prullenbak voor formulieren en laat zien wat er wordt hersteld voordat je de actie uitvoert. Als deze informatie niet is opgegeven, vraag me dan precies welke items je moet herstellen en waarheen, als dat van toepassing is.",
+   "s": "Herstel de geselecteerde items uit de prullenbak voor formulieren en laat zien wat er wordt hersteld voordat je de actie uitvoert. Als deze informatie niet is opgegeven, vraag me dan precies welke items je moet herstellen en waarheen, als dat van toepassing is."
+  },
+  {
+   "id": "AiSuggestions:PluginsChangePluginPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "Addresses the assistant with formal 'u', while every other prompt, and 'Vraag me' in this one, uses 'je'.",
+   "was": "Ik wil een plug-in wijzigen die u eerder hebt gemaakt. Vraag me welke het is en wat er moet veranderen, en bouw hem daarna opnieuw vanuit het archief met de broncode.",
+   "s": "Ik wil een plug-in wijzigen die je eerder hebt gemaakt. Vraag me welke het is en wat er moet veranderen, en bouw hem daarna opnieuw vanuit het archief met de broncode."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Sla het item op als sjabloon tussen de beschikbare kamersjablonen' is garbled and does not say that the current room is saved.",
+   "was": "Sla het item op als sjabloon tussen de beschikbare kamersjablonen, in een duidelijke en herbruikbare structuur. Als deze informatie niet is opgegeven, vraag me dan naar de naam van het sjabloon, de beoogde use case en de wijzigingen die je moet doorvoeren.",
+   "s": "Sla de huidige kamer op als sjabloon met een duidelijke en herbruikbare structuur. Als deze informatie niet is opgegeven, vraag me dan naar de naam van het sjabloon, de beoogde use case en de wijzigingen die je moet doorvoeren."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Werk het sjabloon bij tussen de beschikbare kamersjablonen' makes no sense in Dutch; the selected room template is updated.",
+   "was": "Werk het sjabloon bij tussen de beschikbare kamersjablonen en laat de voorgestelde wijziging zien voordat je die doorvoert. Als deze informatie niet is opgegeven, vraag me dan naar de naam van het sjabloon, de beoogde use case en de wijzigingen die je moet doorvoeren.",
+   "s": "Werk het geselecteerde kamersjabloon bij en laat de voorgestelde wijziging zien voordat je die doorvoert. Als deze informatie niet is opgegeven, vraag me dan naar de naam van het sjabloon, de beoogde use case en de wijzigingen die je moet doorvoeren."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashFindADeletedFileOrFolder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Een verwijderd' does not agree with the de-word 'map'; the prompt itself repeats the article and adjective.",
+   "was": "Een verwijderd bestand of map zoeken",
+   "s": "Een verwijderd bestand of een verwijderde map zoeken"
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: a room is restored from the trash ('uit'), not in it.",
+   "was": "Herstel een kamer in de prullenbak voor kamers en laat zien wat er wordt hersteld voordat je de actie uitvoert. Als deze informatie niet is opgegeven, vraag me dan precies welke items je moet herstellen en waarheen, als dat van toepassing is.",
+   "s": "Herstel een kamer uit de prullenbak voor kamers en laat zien wat er wordt hersteld voordat je de actie uitvoert. Als deze informatie niet is opgegeven, vraag me dan precies welke items je moet herstellen en waarheen, als dat van toepassing is."
+  },
+  {
+   "id": "AiSuggestions:VdrRoomFindSensitiveDataPrompt",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compounds 'datakamer' and 'complianceregels' are one word in Dutch.",
+   "was": "Scan de geselecteerde documenten in de virtuele data kamer op persoonlijke, financiële, vertrouwelijke of anderszins gevoelige informatie en rapporteer de bevindingen zonder bestanden te wijzigen. Als deze informatie niet is opgegeven, vraag me dan naar de gegevenscategorieën of compliance-regels die je moet controleren.",
+   "s": "Scan de geselecteerde documenten in de virtuele datakamer op persoonlijke, financiële, vertrouwelijke of anderszins gevoelige informatie en rapporteer de bevindingen zonder bestanden te wijzigen. Als deze informatie niet is opgegeven, vraag me dan naar de gegevenscategorieën of complianceregels die je moet controleren."
+  },
+  {
+   "id": "AiSuggestions:VdrRoomOrganizeVDRDocumentsPrompt",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'datakamer' is one word in Dutch.",
+   "was": "Organiseer de documenten in deze virtuele data kamer in een overzichtelijke mapstructuur. Vraag hoe ze gegroepeerd moeten worden of stel een structuur voor, en vraag daarna om bevestiging voordat je bestanden verplaatst.",
+   "s": "Organiseer de documenten in deze virtuele datakamer in een overzichtelijke mapstructuur. Vraag hoe ze gegroepeerd moeten worden of stel een structuur voor, en vraag daarna om bevestiging voordat je bestanden verplaatst."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, 'back-upcodes', and sign in is 'aanmelden' elsewhere.",
+   "was": "Gebruik back-up codes om in te loggen als u geen toegang hebt tot uw telefoon.",
+   "s": "Gebruik back-upcodes om u aan te melden als u geen toegang hebt tot uw telefoon."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says only one single code, the latest, is valid, while the whole most recently generated set is valid.",
+   "was": "Elke code kan slechts één keer gebruikt worden. U kunt op elk moment nieuwe codes krijgen. Alleen de meest recent gegenereerde code is geldig.",
+   "s": "Elke code kan slechts één keer gebruikt worden. U kunt op elk moment nieuwe codes krijgen. Alleen de meest recent gegenereerde codes zijn geldig."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Back-up codes",
+   "s": "Back-upcodes"
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "back-up codes:",
+   "s": "back-upcodes:"
+  },
+  {
+   "id": "ChangeEmailDialog:EmailActivationDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen: 'activatie-instructies'.",
+   "was": "De activatie instructies worden naar het ingevoerde e-mailadres gestuurd.",
+   "s": "De activatie-instructies worden naar het ingevoerde e-mailadres gestuurd."
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'toegangrechten' is misspelled, and 'bestaat al met de bewerkingsrechten' and 'wijzigen naar' are not idiomatic Dutch.",
+   "was": "De link voor dit bestand bestaat al met de bewerkingsrechten. De toegangrechten wijzigen naar invullen?",
+   "s": "Er bestaat al een link naar dit bestand met bewerkingsrechten. De toegangsrechten wijzigen in Invullen?"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The list item follows 'De eigenaar van de werkruimte kan:', so it needs an infinitive like its siblings, not an imperative.",
+   "was": "Doe hetzelfde als beheerders",
+   "s": "Hetzelfde doen als beheerders"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Plural 'kunnen ze' refers to the singular 'deze gast', and 'niet meer' is meant.",
+   "was": "Als u deze gast uitschakelt, kunnen ze niet inloggen op de werkruimte.",
+   "s": "Als u deze gast uitschakelt, kan de gast niet meer inloggen op de werkruimte."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Plural 'kunnen zij' refers to the singular 'deze gast'.",
+   "was": "Als u deze gast inschakelt, kunnen zij weer inloggen op de werkruimte.",
+   "s": "Als u deze gast inschakelt, kan de gast weer inloggen op de werkruimte."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'de {{x}} sectie' is English word order; Dutch, and other strings, say 'de sectie {{x}}'.",
+   "was": "Gast <strong>{{userName}}</strong> wordt verplaatst naar de {{membersSection}} sectie en krijgt het type Gebruiker toegewezen. Gebruikers hebben hun eigen {{documentsSection}} sectie, kunnen bestanden maken en bewerken, maar kunnen geen kamers maken.",
+   "s": "Gast <strong>{{userName}}</strong> wordt verplaatst naar de sectie {{membersSection}} en krijgt het type Gebruiker toegewezen. Gebruikers hebben hun eigen sectie {{documentsSection}}, kunnen bestanden maken en bewerken, maar kunnen geen kamers maken."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'de {{x}} sectie' is English word order; Dutch says 'de sectie {{x}}'.",
+   "was": "De geselecteerde gasten worden verplaatst naar de {{membersSection}} sectie en krijgen het type Gebruiker toegewezen. Gebruikers hebben hun eigen {{documentsSection}} sectie, kunnen bestanden maken en bewerken, maar kunnen geen kamers maken.",
+   "s": "De geselecteerde gasten worden verplaatst naar de sectie {{membersSection}} en krijgen het type Gebruiker toegewezen. Gebruikers hebben hun eigen sectie {{documentsSection}}, kunnen bestanden maken en bewerken, maar kunnen geen kamers maken."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'de {{x}} sectie' and 'het {{x}} type' are English word order, and the verb 'toegewezen' is missing.",
+   "was": "Gast <strong>{{userName}}</strong> wordt verplaatst naar de {{membersSection}} sectie en krijgt het <strong>'{{ secondType }}'</strong> type. Superbeheerders hebben toegang tot de instellingen, kunnen kamers beheren en archiveren, nieuwe gebruikers uitnodigen en rollen onder hun niveau toewijzen. Superbeheerders hebben toegang tot de {{documentsSection}} sectie.",
+   "s": "Gast <strong>{{userName}}</strong> wordt verplaatst naar de sectie {{membersSection}} en krijgt het type <strong>'{{ secondType }}'</strong> toegewezen. Superbeheerders hebben toegang tot de instellingen, kunnen kamers beheren en archiveren, nieuwe gebruikers uitnodigen en rollen onder hun niveau toewijzen. Superbeheerders hebben toegang tot de sectie {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'de {{x}} sectie' and 'het {{x}} type' are English word order, and the verb 'toegewezen' is missing.",
+   "was": "De geselecteerde gasten worden verplaatst naar de {{membersSection}} sectie en krijgen het <strong>'{{ secondType }}'</strong> type. Superbeheerders hebben toegang tot de instellingen, kunnen kamers beheren en archiveren, nieuwe gebruikers uitnodigen en rollen onder hun niveau toewijzen. Superbeheerders hebben toegang tot de {{documentsSection}} sectie.",
+   "s": "De geselecteerde gasten worden verplaatst naar de sectie {{membersSection}} en krijgen het type <strong>'{{ secondType }}'</strong> toegewezen. Superbeheerders hebben toegang tot de instellingen, kunnen kamers beheren en archiveren, nieuwe gebruikers uitnodigen en rollen onder hun niveau toewijzen. Superbeheerders hebben toegang tot de sectie {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'rollen van Kamerbeheerder en onder hun niveau toewijzen' is broken Dutch, and 'de {{x}} sectie' is English word order.",
+   "was": "Gast <strong>{{userName}}</strong> wordt verplaatst naar de {{membersSection}} sectie en krijgt het <strong>'{{ secondType }}'</strong> type. Kamerbeheerders kunnen de toegewezen kamers aanmaken en beheren, nieuwe gebruikers uitnodigen en rollen van Kamerbeheerder en onder hun niveau toewijzen. Kamerbeheerders hebben toegang tot de {{documentsSection}} sectie.",
+   "s": "Gast <strong>{{userName}}</strong> wordt verplaatst naar de sectie {{membersSection}} en krijgt het type <strong>'{{ secondType }}'</strong> toegewezen. Kamerbeheerders kunnen de toegewezen kamers aanmaken en beheren, nieuwe gebruikers uitnodigen en de rol van kamerbeheerder of lager toewijzen. Kamerbeheerders hebben toegang tot de sectie {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Stray letter 'c' after 'type.', and 'rollen van Kamerbeheerder en onder hun niveau toewijzen' is broken Dutch.",
+   "was": "De geselecteerde gasten worden verplaatst naar de {{membersSection}} sectie en krijgen het <strong>'{{ secondType }}'</strong> type.c Kamerbeheerders kunnen de toegewezen kamers aanmaken en beheren, nieuwe gebruikers uitnodigen en rollen van Kamerbeheerder en onder hun niveau toewijzen. Kamerbeheerders hebben toegang tot de {{documentsSection}} sectie.",
+   "s": "De geselecteerde gasten worden verplaatst naar de sectie {{membersSection}} en krijgen het type <strong>'{{ secondType }}'</strong> toegewezen. Kamerbeheerders kunnen de toegewezen kamers aanmaken en beheren, nieuwe gebruikers uitnodigen en de rol van kamerbeheerder of lager toewijzen. Kamerbeheerders hebben toegang tot de sectie {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'type' is a het-word, so 'de ... type' is wrong, and the article is missing before the second type.",
+   "was": "Gebruikers met de <strong>'{{ firstType }}'</strong> type worden verplaatst naar <strong>'{{ secondType }}'</strong> type.",
+   "s": "Gebruikers met het type <strong>'{{ firstType }}'</strong> worden verplaatst naar het type <strong>'{{ secondType }}'</strong>."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'binnen 30 dagen' means at some moment within 30 days; the reassignment happens after 30 days, 'over 30 dagen'.",
+   "was": "Alle gedeelde bestanden die door deze contactpersoon zijn aangemaakt, worden <1>automatisch binnen 30 dagen aan u toegewezen</1>. Om de kamers/gedeelde bestanden opnieuw toe te wijzen aan een andere persoon, klikt u op de bijbehorende link hieronder.",
+   "s": "Alle gedeelde bestanden die door deze contactpersoon zijn aangemaakt, worden <1>over 30 dagen automatisch aan u toegewezen</1>. Om de kamers/gedeelde bestanden opnieuw toe te wijzen aan een andere persoon, klikt u op de bijbehorende link hieronder."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'binnen 30 dagen' means within 30 days, but the deletion happens after 30 days; also 'de {{x}} sectie' is English word order.",
+   "was": "Alle bestanden en mappen in de {{sectionName}} sectie van dit contact worden <1>definitief verwijderd binnen 30 dagen</1>.",
+   "s": "Alle bestanden en mappen in de sectie {{sectionName}} van deze contactpersoon worden <1>over 30 dagen definitief verwijderd</1>."
+  },
+  {
+   "id": "Common:AIAgentAccessRedirectNote",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'in 5 seconden' reads as the duration of the redirect; it happens after 5 seconds, 'over 5 seconden', and the section name belongs after 'sectie'.",
+   "was": "U wordt automatisch doorgestuurd naar de {{sectionName}} sectie in 5 seconden.",
+   "s": "U wordt over 5 seconden automatisch doorgestuurd naar de sectie {{sectionName}}."
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called an agent everywhere in the interface; 'project' is its old name.",
+   "was": "Project bewerken",
+   "s": "Agent bewerken"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called an agent in the interface, so the user cannot find 'projectinstellingen'.",
+   "was": "Het model van dit project is niet meer beschikbaar. Kies een ander model in de projectinstellingen om verder te chatten.",
+   "s": "Het model van deze agent is niet meer beschikbaar. Kies een ander model in de agentinstellingen om verder te chatten."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names 'project' and 'projectbeheerder'; the role is 'agentmanager' in the interface.",
+   "was": "Het model van dit project is niet meer beschikbaar. Vraag een projectbeheerder om een ander model te kiezen.",
+   "s": "Het model van deze agent is niet meer beschikbaar. Vraag een agentmanager om een ander model te kiezen."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called an agent everywhere in the interface; 'AI-project' is its old name.",
+   "was": "Dit AI-project is niet meer beschikbaar",
+   "s": "Deze agent is niet meer beschikbaar"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names project, instruction rooms and knowledge rooms; the interface says agent, 'vaardighedensets' and 'kennisbanken'.",
+   "was": "Een project dat een model, instructiekamers en kenniskamers bundelt voor de chats van zijn leden.",
+   "s": "Een agent die een model, vaardighedensets en kennisbanken bundelt voor de chats van zijn leden."
+  },
+  {
+   "id": "Common:AIProviderOutOfCreditsTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 'opwaarderen' elsewhere, and 'uw account aanvullen' reads as completing the account details.",
+   "was": "Vul uw account bij de provider aan en probeer het verzoek opnieuw",
+   "s": "Waardeer uw account bij de provider op en probeer het verzoek opnieuw"
+  },
+  {
+   "id": "Common:AIServices",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, as in 'AI-service' and 'AI-services' in the other strings.",
+   "was": "AI services",
+   "s": "AI-services"
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'AI-tools service' is a split compound, not a Dutch phrase.",
+   "was": "AI-tools service succesvol ingeschakeld.",
+   "s": "De service AI-tools is succesvol ingeschakeld."
+  },
+  {
+   "id": "Common:AIUsageChargedFromWallet",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is written without a hyphen: 'portemonneesaldo'.",
+   "was": "AI-gebruik wordt afgeschreven van uw portemonnee-saldo.",
+   "s": "AI-gebruik wordt afgeschreven van uw portemonneesaldo."
+  },
+  {
+   "id": "Common:AccessLevel",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'level' left in the compound; the Dutch word is 'toegangsniveau'.",
+   "was": "Toegangslevel",
+   "s": "Toegangsniveau"
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The tab label 'Toegang tot' (access to) ends in a dangling preposition.",
+   "was": "Toegang tot",
+   "s": "Toegang"
+  },
+  {
+   "id": "Common:ActivateSwithToProHeader",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound of the license name and 'versie' needs a hyphen.",
+   "was": "Stap over naar de volledige {{license}} versie",
+   "s": "Stap over naar de volledige {{license}}-versie"
+  },
+  {
+   "id": "Common:ActivateToProBannerHeaderTrial",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound of the license name and 'versie' needs a hyphen.",
+   "was": "Koop de volledige {{license}} versie en ontvang het volgende:",
+   "s": "Koop de volledige {{license}}-versie en ontvang het volgende:"
+  },
+  {
+   "id": "Common:ActivatingPlan",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This is a progress status, but the infinitive reads as an action to take; sibling steps say 'wordt geactiveerd', and the compound needs a hyphen.",
+   "was": "{{planName}} plan activeren",
+   "s": "{{planName}}-plan wordt geactiveerd"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'werkruimtemenu' is one word in Dutch.",
+   "was": "Kies of u links naar aanvullende bronnen wilt weergeven in het werkruimte menu.",
+   "s": "Kies of u links naar aanvullende bronnen wilt weergeven in het werkruimtemenu."
+  },
+  {
+   "id": "Common:AdditionalStorage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Aanvullende 100 GB' is not Dutch; before an amount 'extra' is used.",
+   "was": "Aanvullende {{amount}}",
+   "s": "Extra {{amount}}"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Levenslang' means lifelong; the same limit is shown as 'in totaal' in the AI limit settings.",
+   "was": "Levenslange uitgavenlimiet.",
+   "s": "Totale uitgavenlimiet."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Levenslang' means lifelong; the same limit is shown as 'in totaal' in the AI limit settings.",
+   "was": "Levenslange limiet per gebruiker: {{amount}}. Uitgaven per gebruiker staan in <1>Contacten</1>.",
+   "s": "Totale limiet per gebruiker: {{amount}}. Uitgaven per gebruiker staan in <1>Contacten</1>."
+  },
+  {
+   "id": "Common:AdvancedSettings",
+   "type": "style",
+   "sev": "minor",
+   "d": "English title case; Dutch headings use sentence case.",
+   "was": "Geavanceerde Instellingen",
+   "s": "Geavanceerde instellingen"
+  },
+  {
+   "id": "Common:AgentInfo",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch, like 'agentacties' and 'agentmanager'.",
+   "was": "Agent informatie",
+   "s": "Agentinformatie"
+  },
+  {
+   "id": "Common:AgentProfileDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period of the sentence is missing.",
+   "was": "Kies het AI-model dat deze agent in chats zal gebruiken",
+   "s": "Kies het AI-model dat deze agent in chats zal gebruiken."
+  },
+  {
+   "id": "Common:AgentRenamed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'heeft de naam veranderd naar' says that the agent itself changed a name; the agent was renamed.",
+   "was": "Agent <1>«{{oldRoomTitle}}»</1> heeft de naam veranderd naar <2>«{{roomTitle}}»</2>",
+   "s": "Agent <1>«{{oldRoomTitle}}»</1> hernoemd naar <2>«{{roomTitle}}»</2>"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'AI-Chat' in the interface; 'AI-kamers' is its old name.",
+   "was": "AI is uitgeschakeld. AI-kamers zijn niet beschikbaar totdat de superbeheerder AI weer inschakelt.",
+   "s": "AI is uitgeschakeld. AI-Chat is niet beschikbaar totdat de superbeheerder AI weer inschakelt."
+  },
+  {
+   "id": "Common:AmazonBucketTip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen before 'bucket', as in 'Amazon-bucket' in the region tip.",
+   "was": "Voer de unieke naam in van de Amazon S3 bucket waar u uw back-ups wilt opslaan.",
+   "s": "Voer de unieke naam in van de Amazon S3-bucket waar u uw back-ups wilt opslaan."
+  },
+  {
+   "id": "Common:AmazonCSE",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'klantzijde' means the customer's side; the technical term is 'clientzijde', used elsewhere in the interface.",
+   "was": "Versleuteling aan de klantzijde",
+   "s": "Versleuteling aan de clientzijde"
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "style",
+   "sev": "minor",
+   "d": "'path-stijl adressering' is a half-translated split compound; the option itself is called 'padstijl'.",
+   "was": "Indien ingeschakeld, zullen verzoeken altijd gebruik maken van path-stijl adressering.",
+   "s": "Indien ingeschakeld, gebruiken verzoeken altijd adressering in padstijl."
+  },
+  {
+   "id": "Common:AmazonHTTPTip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The two values of the property are given as 'waar' and 'false', one translated and one not; 'doeleindpunt' has no hyphen.",
+   "was": "Als deze eigenschap is ingesteld op waar, probeert de client het HTTP-protocol te gebruiken, indien het doel-eindpunt dit ondersteunt. Standaard is deze eigenschap ingesteld op false.",
+   "s": "Als deze eigenschap is ingesteld op true, probeert de client het HTTP-protocol te gebruiken, indien het doeleindpunt dit ondersteunt. Standaard is deze eigenschap ingesteld op false."
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'eigenschap' is a de-word, so 'het' is wrong, and 'service-eindpunt' is one compound.",
+   "was": "Dit is een optionele eigenschap; verander het alleen als u een ander service eindpunt wilt proberen.",
+   "s": "Dit is een optionele eigenschap; wijzig deze alleen als u een ander service-eindpunt wilt proberen."
+  },
+  {
+   "id": "Common:AmountSelection",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Split compound; a Dutch section title would be 'Bedrag selecteren'.",
+   "was": "Bedrag selectie",
+   "s": "Bedrag selecteren"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Bedrag' is an amount of money; this field takes a quantity of storage in gigabytes.",
+   "was": "Bedrag ({{storageUnit}})",
+   "s": "Hoeveelheid ({{storageUnit}})"
+  },
+  {
+   "id": "Common:AnalyzeModeSuggestionsHeader",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "States that no other files are attached, while the meaning is that other files cannot be attached to this chat.",
+   "was": "Stel vragen over de antwoorden in {{fileName}}. In deze chat zijn geen andere bestanden bijgevoegd.",
+   "s": "Stel vragen over de antwoorden in {{fileName}}. In deze chat kunnen geen andere bestanden worden bijgevoegd."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Capital letter inside the word 'expertAgent'.",
+   "was": "Ik maak {{count}} expertAgent en 1 arbiter voor het domein",
+   "s": "Ik maak {{count}} expertagent en 1 arbiter voor het domein"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Capital letter inside the word 'expertAgenten'.",
+   "was": "Ik maak {{count}} expertAgenten en 1 arbiter voor het domein",
+   "s": "Ik maak {{count}} expertagenten en 1 arbiter voor het domein"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Capital letter inside the word 'expertAgent'.",
+   "was": "Dit verwijdert uw {{count}} expertAgent en arbiter en start vervolgens een nieuw installatiegesprek. De installatiewizard zelf blijft behouden. Dit kan niet ongedaan worden gemaakt.",
+   "s": "Dit verwijdert uw {{count}} expertagent en arbiter en start vervolgens een nieuw installatiegesprek. De installatiewizard zelf blijft behouden. Dit kan niet ongedaan worden gemaakt."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Capital letter inside the word 'expertAgenten'.",
+   "was": "Dit verwijdert uw {{count}} expertAgenten en arbiter en start vervolgens een nieuw installatiegesprek. De installatiewizard zelf blijft behouden. Dit kan niet ongedaan worden gemaakt.",
+   "s": "Dit verwijdert uw {{count}} expertagenten en arbiter en start vervolgens een nieuw installatiegesprek. De installatiewizard zelf blijft behouden. Dit kan niet ongedaan worden gemaakt."
+  },
+  {
+   "id": "Common:AreYouSureWantLeaveRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Weet u het zeker dat' is ungrammatical; before a dat-clause the 'het' must go.",
+   "was": "Weet u het zeker dat u deze kamer wilt verlaten?",
+   "s": "Weet u zeker dat u deze kamer wilt verlaten?"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'je' where the interface addresses the user as 'u', 'elke vraag' is a calque, and the placeholder has no final period in English.",
+   "was": "Stel elke vraag of beschrijf wat je nodig hebt.",
+   "s": "Stel een vraag of beschrijf wat u nodig hebt"
+  },
+  {
+   "id": "Common:AssignOwner",
+   "type": "style",
+   "sev": "minor",
+   "d": "English title case on a button; the other Dutch buttons use sentence case.",
+   "was": "Eigenaar Toewijzen",
+   "s": "Eigenaar toewijzen"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition ('indienen naar' does not exist), and 'het later nog eens bekijken' means look at it again rather than return to it later.",
+   "was": "Het formulier is succesvol ingediend naar {{roomName}}. Wijs ontvangersrollen toe aan de gekozen gebruikers om het invullen van het formulier mogelijk te maken. Wilt u nu verdergaan of het later nog eens bekijken?",
+   "s": "Het formulier is succesvol ingediend in {{roomName}}. Wijs ontvangersrollen toe aan de gekozen gebruikers om het invullen van het formulier mogelijk te maken. Wilt u nu verdergaan of er later op terugkomen?"
+  },
+  {
+   "id": "Common:AutoSavePeriod",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'Autosave' left in and the compound is split.",
+   "was": "Autosave periode",
+   "s": "Periode voor automatisch opslaan"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective must agree with the plural 'MCP servers'.",
+   "was": "Beschikbaar {{mcpServers}}",
+   "s": "Beschikbare {{mcpServers}}"
+  },
+  {
+   "id": "Common:BackupCreatedSuccess",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'back-upkopie' is one word in Dutch.",
+   "was": "De back-up kopie is succesvol aangemaakt.",
+   "s": "De back-upkopie is succesvol aangemaakt."
+  },
+  {
+   "id": "Common:BackupList",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Back-up lijst",
+   "s": "Back-uplijst"
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After the introductory 'om'-clause the main clause needs inversion with 'u', not a bare imperative.",
+   "was": "Als u items uit de lijst verwijdert, worden hun bijbehorende bestanden ook verwijderd. Deze actie kan niet ongedaan gemaakt worden. Om alle bestanden te verwijderen, gebruik de link:",
+   "s": "Als u items uit de lijst verwijdert, worden de bijbehorende bestanden ook verwijderd. Deze actie kan niet ongedaan gemaakt worden. Gebruik de volgende link om alle bestanden te verwijderen:"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen: 'PDF-formulieren'.",
+   "was": "Het back-upbestand kan niet worden opgeslagen in de Ruimte voor het invullen van formulieren, omdat dit ruimtetype alleen PDF formulieren kan bevatten.",
+   "s": "Het back-upbestand kan niet worden opgeslagen in de Ruimte voor het invullen van formulieren, omdat dit ruimtetype alleen PDF-formulieren kan bevatten."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackStepActivate",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This is a progress status, but the infinitive reads as an action to take; the sibling step says 'worden geactiveerd'.",
+   "was": "Extra back-ups activeren",
+   "s": "Extra back-ups worden geactiveerd"
+  }
+ ]
+}

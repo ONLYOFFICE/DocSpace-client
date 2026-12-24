@@ -1,0 +1,616 @@
+{
+ "lang": "lv",
+ "unit": "u01",
+ "at": "2026-12-24T15:52:33.868Z",
+ "hashes": "cacf41fda7926f9e02eb27c9f295e9e0235a50028b01564ada3eb0b93e3085bb13d3695951bb30f35d158e15fa9dcb46a25e2f3e8ae552dc86000ed9875d05e1dd8a13ac11973c8dc7b7c78c8224a6bb0dd50bdc516cbc841c2a64117a1d83a279ac94e3a94f738a7883b35e1e4018530c33b2e039e417b928a233904669b0868d58f586a98aa19ace78691920ddd85a397e432cae64071dd48611e6be882cade0b508ea39b7787baefed6df331aef5f9119ed58bb9268e2516c1465f291f33e1f4dc011b33080ded51fe159beebc7c251b3f456ecab43672445798039b7787b2dd362baaefed6df5fa03460a0a3b173c925409295d0befbdb0348596e2f113aacee6e60cb9ad5427ede8aada176f3caf18e14db6cbfd83fb2d4cb1493a3ecf1d76c823114527f29397ed6238e301f87e0b5c867b76db6e71fe06ce0a6bbc2c5204ed8c1b6f63139f03e783f074e443a6fa52e786f4676daee3f0ee3ee8388d95ed0d21bab1e11371ee7dd8b96d9dab309554e1bafff531a2f1252eabc69537e5f19c84568250861d936716f220c65c279b25db0480df1f5c88433125dc911828244a4530817975ca86d3242b1e38524c642620575bb5e6aee2e31fdf01b00be1d0b9aad8e0f4dd1d7a5f599321c075fc3010d95bcdc79b9b2d44978aede83afd76cc8ac736d0fdc914eefb38e301360c44cced5e19680ad5a3a28c0a261b1ce464404d9872bfaac3d5ea6a001c3bd7a6b7ebfc46c4341b126772e27467a93bc54e8bff2e8a4c7988c1494c693746fb6174645e8c1295e48ef5f1e0f39e605ec38b2497e6f3301ed2e05f4450dbb6c3f9c364b37c0a843b961d97c14d8d6ba3e16fbae966d20ff485a03f8c03825f9e415bbb5af2a20b4c758b556492dd2384797c749401b5ef03e6f3f30e0cb47b5ef5641fab44182d1679a4480dc19dc45ec8ed765e2f376040f66085ae29898be7c74fd72416e082bb500d9b55ffa835fd16bf5f027aa1f4a1a04475be242f4c041a3f9e66ba3eda8a4b1212fa7a9f05b190fbd6dd1eb51db5cbdd031d40e378f8ed34f393ffa92e113ffcf1795340eac0059689170ea09a050cde53bef0363184ffab120e65c48172c06954121840fe87e9059ff677c9c222b89ca9d1b68ba2285d3e853c89001049d256e473aafbb13f7e4b2acd74609cd4b8a576c4d829daa8f38fa8fa2ded6521e6c7c429b13a26f9e805ce719de0ed5683c2689cda503f93d29cfcb0b152d590b850d5eaf4c3acf4b7a6c40d540d5b6b1f7c2c1376cb88c1669c7769863d400e2e22a171cb384a8095c7a7a8b78bb9788a947dd2e64417c02567d315e82f3915cfea0a962afa9860c17d16bec2e88cce7d8743be534eead0576ae3a10dec43193e34a58fd8568c8c4e2636285739061ccc755705ab61ac817f3a301e486653ee6c4da6a09dc6aacacf8c183d4f2caccca71392b53a7c244086981d1cd3f0695c9bafe31240a138cec56f2edb66afb886fa0b76617bbd13776a6489c143887c76cc06ef87f3bd87747f7683ed4bc8ecf2227a4d100128f8c1410fffab6e231143c08ecba05b418c5cb0c340d456e8cd6d2cab40aeb445ad88a3088acf764b302a565934852cea1b03370570eee4dfb8a8d6a4e70be9af89960073d0d6b2406f82f805fb421cf74f6192fcf27b4276089f232c49e1fa5360f83996b20698caee6ff8acfd572101754b2adfafa4dd3abcf38522e9f5a50c43e94bdd79495d554801d7e0947bf30f9d9a33e2be00b8b2b7dcad5ec755d17f236c6810f134e1d71218c50c6ae17c1a590ff9d873ec0c88f32697eaff1ddd1fef7793bfd5f4f8e3dc82dcbf9e8745a600f5e5bb8f7761b42138ec3c9a88777c0c4689f8dd7056ce99b0da7fa00668b1f78dea24e2935319b4fe4fcbea72c814fd995cf908f037215cf5fd19cf8604a5a40a65fb251416285e27f4576b2431e6de0f93601ce18b6fed004831e370c9cbc0d3ce57264afbedcff3e149d4b3a651b6919cd190c7f1837d01bb56c01465a7ed5c2be749c7e219f41f12d93c033a136cb5f7ac26c2d328cdca672d2",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Neseno saraksta failus' lacks the noun after 'neseno'; the section is called 'Nesenie faili'.",
+   "was": "Ierosiniet, kā sakārtot pašreizējā neseno saraksta failus mapēs, vēl neko nepārvietojot. Ja šī informācija nav norādīta, pajautājiet man vēlamos grupēšanas noteikumus un apstiprinājumu pirms jebkādas pārvietošanas.",
+   "s": "Ierosiniet, kā sakārtot mapēs failus no pašreizējā neseno failu saraksta, vēl neko nepārvietojot. Ja šī informācija nav norādīta, pajautājiet man vēlamos grupēšanas noteikumus un apstiprinājumu pirms jebkādas pārvietošanas."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentSummarizeRecentFilesPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Neseno saraksta failus' lacks the noun after 'neseno'; the section is called 'Nesenie faili'.",
+   "was": "Apkopojiet pašreizējā neseno saraksta failus un izceliet to galvenās tēmas, lēmumus, uzdevumus un termiņus. Ja šī informācija nav norādīta, pajautājiet man vēlamo tvērumu, uzsvarus un kopsavilkuma garumu.",
+   "s": "Apkopojiet failus no pašreizējā neseno failu saraksta un izceliet to galvenās tēmas, lēmumus, uzdevumus un termiņus. Ja šī informācija nav norādīta, pajautājiet man vēlamo tvērumu, uzsvarus un kopsavilkuma garumu."
+  },
+  {
+   "id": "AiSuggestions:FilesSelectedFileCreateAPresentationFromTheFilePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Slaidu izkārtojums' is the slide layout (design), while the source asks for the outline of the slides.",
+   "was": "Izveidojiet prezentāciju, balstoties uz atlasīto failu, un pirms tās ģenerēšanas parādiet piedāvāto slaidu izkārtojumu. Ja šī informācija nav norādīta, pajautājiet man par auditoriju, mērķi, vēlamo apjomu un vizuālo stilu.",
+   "s": "Izveidojiet prezentāciju, balstoties uz atlasīto failu, un pirms tās ģenerēšanas parādiet piedāvāto slaidu plānu. Ja šī informācija nav norādīta, pajautājiet man par auditoriju, mērķi, vēlamo apjomu un vizuālo stilu."
+  },
+  {
+   "id": "AiSuggestions:FormsRecentContinueFormSetupPrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Singular 'iestatījumu' means one setting, not the setup of the form.",
+   "was": "Pārskatiet pašreizējo veidlapas iestatījumu, nosakiet, kas nav pabeigts, un izvediet mani cauri nākamajam solim. Ja šī informācija nav norādīta, pajautājiet man vēlamo rezultātu un zināmos nepabeigtos iestatījumus.",
+   "s": "Pārskatiet pašreizējo veidlapas iestatīšanu, nosakiet, kas nav pabeigts, un palīdziet man veikt nākamo soli. Ja šī informācija nav norādīta, pajautājiet man vēlamo rezultātu un zināmos nepabeigtos iestatījumus."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesCreateASpaceFromATemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Singular 'ierosināto iestatījumu' means one proposed setting, not the whole proposed setup.",
+   "was": "Izveidojiet jaunu veidlapu telpu no atlasītās veidnes un pirms izveides parādiet ierosināto iestatījumu. Ja šī informācija nav norādīta, pajautājiet man telpas nosaukumu, vākšanas mērķi, veidlapas, dalībniekus un termiņu.",
+   "s": "Izveidojiet jaunu veidlapu telpu no atlasītās veidnes un pirms izveides parādiet ierosinātos iestatījumus. Ja šī informācija nav norādīta, pajautājiet man telpas nosaukumu, vākšanas mērķi, veidlapas, dalībniekus un termiņu."
+  },
+  {
+   "id": "AiSuggestions:PluginsExternalService",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Savienot' needs a second object; connecting a service, model or database is 'Pievienot' elsewhere.",
+   "was": "Savienot ārēju pakalpojumu",
+   "s": "Pievienot ārēju pakalpojumu"
+  },
+  {
+   "id": "AiSuggestions:RoomsFindRoomsByParticipantPrompt",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Plural 'viņu' is a calque of singular 'their' and does not agree with 'šīs personas'.",
+   "was": "Atrodiet telpas, kurās ir konkrēts dalībnieks. Pajautājiet man šīs personas vārdu vai e-pasta adresi un, ja nepieciešams, viņu lomu.",
+   "s": "Atrodiet telpas, kurās ir konkrēts dalībnieks. Pajautājiet man šīs personas vārdu vai e-pasta adresi un, ja nepieciešams, tās lomu."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The locative says the room is to be restored in the trash instead of from it, and 'telpu telpu' is confusing.",
+   "was": "Atjaunojiet telpu telpu miskastē un pirms darbības veikšanas parādiet, kas tiks atjaunots. Ja šī informācija nav norādīta, pajautājiet man, kuri tieši elementi jāatjauno un kur, ja tas ir attiecināms.",
+   "s": "Atjaunojiet telpu no telpu miskastes un pirms darbības veikšanas parādiet, kas tiks atjaunots. Ja šī informācija nav norādīta, pajautājiet man, kuri tieši elementi jāatjauno un kur, ja tas ir attiecināms."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says only one code, the last one, is valid, while the whole most recent set of codes is valid.",
+   "was": "Katru kodu var izmantot tikai vienu reizi. Jūs varat saņemt jaunus kodus jebkurā laikā. Derīgs ir tikai pēdējais ģenerētais kods.",
+   "s": "Katru kodu var izmantot tikai vienu reizi. Jūs varat saņemt jaunus kodus jebkurā laikā. Derīgi ir tikai pēdējie ģenerētie kodi."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button requests new codes (masculine plural), so the adjective must be 'jaunus'.",
+   "was": "Pieprasīt jaunu",
+   "s": "Pieprasīt jaunus"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case and number: 'saites' for one link and nominative 'atļauja' after 'ar'.",
+   "was": "Faila saites jau pastāv ar rediģēšanas atļauja. Vai mainīt piekļuves tiesības uz aizpildīšanu?",
+   "s": "Saite uz šo failu jau pastāv ar rediģēšanas atļauju. Vai mainīt piekļuves tiesības uz aizpildīšanu?"
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneChangeTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog title is an imperative, while the sibling titles are nouns ('E-pasta maiņa', 'Paroles maiņa').",
+   "was": "Mainiet mobilā tālruņa numuru",
+   "s": "Mobilā tālruņa numura maiņa"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The item continues 'Darbvietas īpašnieks var:' and needs the infinitive, not the imperative 'Dariet'.",
+   "was": "Dariet to pašu, ko administratori",
+   "s": "Darīt to pašu, ko administratori"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Īpašnieks' is nominative next to accusative 'sevi', and the capital letter is wrong.",
+   "was": "Ja nepieciešams, vēlāk varat izdzēst vai iespējot atspējotos lietotājus. Ņemiet vērā, ka jūs nevarat atspējot tādus lietotājus kā Īpašnieks un sevi.",
+   "s": "Ja nepieciešams, vēlāk varat izdzēst vai iespējot atspējotos lietotājus. Ņemiet vērā, ka nevarat atspējot īpašnieku un sevi."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kamēr' reads as 'as long as', so the user seems blocked only while the documents remain intact.",
+   "was": "Ja atspējosiet šo lietotāju, viņš nevarēs pieteikties darbvietā, kamēr viņa dokumenti un dati paliks neskarti.",
+   "s": "Ja atspējosiet šo lietotāju, viņš nevarēs pieteikties darbvietā, bet viņa dokumenti un dati paliks neskarti."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kamēr' reads as 'as long as', so the users seem blocked only while the documents remain intact.",
+   "was": "Ja atspējosiet šos lietotājus, viņi nevarēs pieteikties darbvietā, kamēr viņu dokumenti un dati paliks neskarti.",
+   "s": "Ja atspējosiet šos lietotājus, viņi nevarēs pieteikties darbvietā, bet viņu dokumenti un dati paliks neskarti."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Vēlreiz' means one more time; regained access is 'atkal'.",
+   "was": "Ja iespējosiet šo viesi, viņš (-a) varēs pieteikties darbvietā vēlreiz.",
+   "s": "Ja iespējosiet šo viesi, viņš (-a) atkal varēs pieteikties darbvietā."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Vēlreiz' means one more time; regained access is 'atkal'.",
+   "was": "Ja iespējosiet šos viesus, viņi varēs pieteikties darbvietā vēlreiz.",
+   "s": "Ja iespējosiet šos viesus, viņi atkal varēs pieteikties darbvietā."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Vēlreiz' means one more time; regained access is 'atkal'.",
+   "was": "Ja iespējosiet šo lietotāju, viņš varēs vēlreiz pieteikties darbvietā un piekļūt saviem dokumentiem un datiem.",
+   "s": "Ja iespējosiet šo lietotāju, viņš atkal varēs pieteikties darbvietā un piekļūt saviem dokumentiem un datiem."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Vēlreiz' means one more time; regained access is 'atkal'.",
+   "was": "Ja iespējosiet šos lietotājus, viņi varēs vēlreiz pieteikties darbvietā un piekļūt saviem dokumentiem un datiem.",
+   "s": "Ja iespējosiet šos lietotājus, viņi atkal varēs pieteikties darbvietā un piekļūt saviem dokumentiem un datiem."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user type is 'veids' in this dialog's title, button and singular message, but 'tips' here.",
+   "was": "Atlasītie viesi tiks pārvietoti uz sadaļu {{membersSection}} un tiem tiks piešķirts tips Lietotājs. Lietotājiem ir sava {{documentsSection}} sadaļa, viņi var izveidot un rediģēt failus, bet nevar izveidot telpas.",
+   "s": "Atlasītie viesi tiks pārvietoti uz sadaļu {{membersSection}} un tiem tiks piešķirts veids Lietotājs. Lietotājiem ir sava {{documentsSection}} sadaļa, viņi var izveidot un rediģēt failus, bet nevar izveidot telpas."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user type is 'veids' in this dialog's title and button, but 'tips' here.",
+   "was": "Viesis <strong>{{userName}}</strong> tiks pārvietots uz {{membersSection}} sadaļu un tam tiks piešķirts <strong>'{{ secondType }}'</strong> tips. Superadministratori var piekļūt iestatījumiem, pārvaldīt un arhivēt telpas, uzaicināt jaunus lietotājus un piešķirt lomas, kas ir zemākas par viņu līmeni. Superadministratoriem ir piekļuve {{documentsSection}} sadaļai.",
+   "s": "Viesis <strong>{{userName}}</strong> tiks pārvietots uz {{membersSection}} sadaļu un tam tiks piešķirts <strong>'{{ secondType }}'</strong> veids. Superadministratori var piekļūt iestatījumiem, pārvaldīt un arhivēt telpas, uzaicināt jaunus lietotājus un piešķirt lomas, kas ir zemākas par viņu līmeni. Superadministratoriem ir piekļuve {{documentsSection}} sadaļai."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user type is 'veids' in this dialog's title and button, but 'tips' here.",
+   "was": "Izvēlētie viesi tiks pārvietoti uz {{membersSection}} sadaļu un tiem tiks piešķirts <strong>'{{ secondType }}'</strong> tips. Superadministratori var piekļūt iestatījumiem, pārvaldīt un arhivēt telpas, uzaicināt jaunus lietotājus un piešķirt lomas, kas ir zemākas par viņu līmeni. Superadministratoriem ir piekļuve {{documentsSection}} sadaļai.",
+   "s": "Atlasītie viesi tiks pārvietoti uz {{membersSection}} sadaļu un tiem tiks piešķirts <strong>'{{ secondType }}'</strong> veids. Superadministratori var piekļūt iestatījumiem, pārvaldīt un arhivēt telpas, uzaicināt jaunus lietotājus un piešķirt lomas, kas ir zemākas par viņu līmeni. Superadministratoriem ir piekļuve {{documentsSection}} sadaļai."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user type is 'veids' in this dialog's title and button, but 'tips' here.",
+   "was": "Viesis <strong>{{userName}}</strong> tiks pārvietots uz {{membersSection}} sadaļu un tam tiks piešķirts <strong>'{{ secondType }}'</strong> tips. Telpu administratori var izveidot un pārvaldīt piešķirtās telpas, uzaicināt jaunus lietotājus un piešķirt Telpas administratora un zemākas lomas. Telpas administratoriem ir piekļuve {{documentsSection}} sadaļai.",
+   "s": "Viesis <strong>{{userName}}</strong> tiks pārvietots uz {{membersSection}} sadaļu un tam tiks piešķirts <strong>'{{ secondType }}'</strong> veids. Telpu administratori var izveidot un pārvaldīt piešķirtās telpas, uzaicināt jaunus lietotājus un piešķirt telpas administratora un zemākas lomas. Telpu administratoriem ir piekļuve {{documentsSection}} sadaļai."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user type is 'veids' in this dialog's title and button, but 'tips' here.",
+   "was": "Atlasītie viesi tiks pārvietoti uz {{membersSection}} sadaļu un tiem tiks piešķirts <strong>'{{ secondType }}'</strong> tips. Telpu administratori var izveidot un pārvaldīt piešķirtās telpas, uzaicināt jaunus lietotājus un piešķirt telpas administratora un zemākas lomas. Telpas administratoriem ir piekļuve {{documentsSection}} sadaļai.",
+   "s": "Atlasītie viesi tiks pārvietoti uz {{membersSection}} sadaļu un tiem tiks piešķirts <strong>'{{ secondType }}'</strong> veids. Telpu administratori var izveidot un pārvaldīt piešķirtās telpas, uzaicināt jaunus lietotājus un piešķirt telpas administratora un zemākas lomas. Telpu administratoriem ir piekļuve {{documentsSection}} sadaļai."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user type is 'veids' in this dialog's title and button, but 'tips' here.",
+   "was": "<1>Piezīme:</1> jūs nevarat mainīt tipu superadministratoram un sev.",
+   "s": "<1>Piezīme:</1> jūs nevarat mainīt veidu superadministratoram un sev."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'to assign rooms / a shared file with another person' instead of reassigning the rooms and shared files to another person.",
+   "was": "Visi kopīgotie faili, ko izveidojis šis kontakts, tiks <1>automātiski piešķirti jums pēc 30 dienām</1>. Lai piešķirtu telpas/ kopīgotu failus ar citu personu, noklikšķiniet uz attiecīgās saites zemāk.",
+   "s": "Visi kopīgotie faili, ko izveidojis šis kontakts, tiks <1>automātiski piešķirti jums pēc 30 dienām</1>. Lai piešķirtu telpas/kopīgotos failus citai personai, noklikšķiniet uz attiecīgās saites zemāk."
+  },
+  {
+   "id": "Common:AIAgentAccessRedirectNote",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'5 sekundēs' means within five seconds; the redirect happens after five seconds.",
+   "was": "Jūs tiksiet automātiski novirzīts uz {{sectionName}} sadaļu 5 sekundēs.",
+   "s": "Pēc 5 sekundēm jūs tiksiet automātiski novirzīts uz {{sectionName}} sadaļu."
+  },
+  {
+   "id": "Common:AIApiKeysDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tokens are 'tokeni' in the price list and usage strings; 'marķieris' is used for access tokens.",
+   "was": "Pievienojiet savu pakalpojumu sniedzēja API atslēgu, lai ar to darbinātu modeli. Jūsu atslēgai ir prioritāte: pieprasījumi šim modelim tiek nosūtīti tieši pakalpojumu sniedzējam, nevis caur OpenRouter. Pakalpojumu sniedzējs jums izraksta rēķinu par izmantotajiem marķieriem, bet no jūsu maka tiek iekasēta tikai {{percent}}% pakalpojuma maksa no šīs summas.",
+   "s": "Pievienojiet savu pakalpojumu sniedzēja API atslēgu, lai ar to darbinātu modeli. Jūsu atslēgai ir prioritāte: pieprasījumi šim modelim tiek nosūtīti tieši pakalpojumu sniedzējam, nevis caur OpenRouter. Pakalpojumu sniedzējs jums izraksta rēķinu par izmantotajiem tokeniem, bet no jūsu maka tiek iekasēta tikai {{percent}}% pakalpojuma maksa no šīs summas."
+  },
+  {
+   "id": "Common:AIApiKeysDescriptionNoPercent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tokens are 'tokeni' in the price list and usage strings; 'marķieris' is used for access tokens.",
+   "was": "Pievienojiet savu pakalpojumu sniedzēja API atslēgu, lai ar to darbinātu modeli. Jūsu atslēgai ir prioritāte: pieprasījumi šim modelim tiek nosūtīti tieši pakalpojumu sniedzējam, nevis caur OpenRouter. Pakalpojumu sniedzējs jums izraksta rēķinu par izmantotajiem marķieriem, bet no jūsu maka tiek iekasēta tikai pakalpojuma maksa no šīs summas.",
+   "s": "Pievienojiet savu pakalpojumu sniedzēja API atslēgu, lai ar to darbinātu modeli. Jūsu atslēgai ir prioritāte: pieprasījumi šim modelim tiek nosūtīti tieši pakalpojumu sniedzējam, nevis caur OpenRouter. Pakalpojumu sniedzējs jums izraksta rēķinu par izmantotajiem tokeniem, bet no jūsu maka tiek iekasēta tikai pakalpojuma maksa no šīs summas."
+  },
+  {
+   "id": "Common:AIFeaturesActivateDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Feminine 'tās' does not agree with masculine 'aģenti un rīki'.",
+   "was": "<1>MI aģenti un rīki nav aktīvi.</1> Aktivizējiet tās, lai izveidotu aģentus ar savu zināšanu bāzi, kopīgotu tos ar savu komandu un ļautu tiem izpildīt uzdevumus visās jūsu lietotnēs.",
+   "s": "<1>MI aģenti un rīki nav aktīvi.</1> Aktivizējiet tos, lai izveidotu aģentus ar savu zināšanu bāzi, kopīgotu tos ar savu komandu un ļautu tiem izpildīt uzdevumus visās jūsu lietotnēs."
+  },
+  {
+   "id": "Common:AIModelPrice",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Ielietotājiem' is not a word and 'izplatītiem' means distributed; the sibling string says 'izvades tokeni'.",
+   "was": "{{inputPrice}}/M ielietotājiem tokeniem | {{outputPrice}}/M izplatītiem tokeniem",
+   "s": "{{inputPrice}}/M ievades tokeni | {{outputPrice}}/M izvades tokeni"
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFee",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tokens are 'tokeni' in the price list and usage strings; 'marķieris' is used for access tokens.",
+   "was": "Modeļi darbojas caur OpenRouter, un norādītās cenas ir OpenRouter tarifi. Ar BYOK atzīmētie modeļi tā vietā darbojas ar jūsu pašu pakalpojumu sniedzēja atslēgu: pakalpojumu sniedzējs jums izraksta rēķinu par izmantotajiem marķieriem, bet no jūsu maka tiek iekasēta tikai {{percent}}% pakalpojuma maksa no šīs summas.",
+   "s": "Modeļi darbojas caur OpenRouter, un norādītās cenas ir OpenRouter tarifi. Ar BYOK atzīmētie modeļi tā vietā darbojas ar jūsu pašu pakalpojumu sniedzēja atslēgu: pakalpojumu sniedzējs jums izraksta rēķinu par izmantotajiem tokeniem, bet no jūsu maka tiek iekasēta tikai {{percent}}% pakalpojuma maksa no šīs summas."
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFeeNoPercent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tokens are 'tokeni' in the price list and usage strings; 'marķieris' is used for access tokens.",
+   "was": "Modeļi darbojas caur OpenRouter, un norādītās cenas ir OpenRouter tarifi. Ar BYOK atzīmētie modeļi tā vietā darbojas ar jūsu pašu pakalpojumu sniedzēja atslēgu: pakalpojumu sniedzējs jums izraksta rēķinu par izmantotajiem marķieriem, bet no jūsu maka tiek iekasēta tikai pakalpojuma maksa no šīs summas.",
+   "s": "Modeļi darbojas caur OpenRouter, un norādītās cenas ir OpenRouter tarifi. Ar BYOK atzīmētie modeļi tā vietā darbojas ar jūsu pašu pakalpojumu sniedzēja atslēgu: pakalpojumu sniedzējs jums izraksta rēķinu par izmantotajiem tokeniem, bet no jūsu maka tiek iekasēta tikai pakalpojuma maksa no šīs summas."
+  },
+  {
+   "id": "Common:AIModelsDisabledAgentAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "English 'AI' is left in, although the same string and the rest of the interface use 'MI'.",
+   "was": "Visi MI modeļi šajā darbvietā ir atspējoti. Lai turpinātu, iespējojiet šī aģenta modeli AI iestatījumos.",
+   "s": "Visi MI modeļi šajā darbvietā ir atspējoti. Lai turpinātu, iespējojiet šī aģenta modeli MI iestatījumos."
+  },
+  {
+   "id": "Common:AIModelsDisabledChatAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "English 'AI' is left in, although the same string and the rest of the interface use 'MI'.",
+   "was": "Visi MI modeļi šajā darbvietā ir atspējoti. Lai turpinātu, iespējojiet vismaz vienu modeli AI iestatījumos.",
+   "s": "Visi MI modeļi šajā darbvietā ir atspējoti. Lai turpinātu, iespējojiet vismaz vienu modeli MI iestatījumos."
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The entity is called an agent everywhere in the interface; 'projekts' names something the user cannot find.",
+   "was": "Rediģēt projektu",
+   "s": "Rediģēt aģentu"
+  },
+  {
+   "id": "Common:AIProjectKnowledgeHint",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tērzēšana' is the activity of chatting and cannot search; the feature is 'čats'.",
+   "was": "Tērzēšana meklē atlasīto zināšanu bāzu failos. Var atlasīt vairākas zināšanu bāzes.",
+   "s": "Čats meklē atlasīto zināšanu bāzu failos. Var atlasīt vairākas zināšanu bāzes."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name 'projekts' for an agent, so the user cannot find the settings the text refers to.",
+   "was": "Šī projekta modelis vairs nav pieejams. Izvēlieties citu modeli projekta iestatījumos, lai turpinātu tērzēšanu.",
+   "s": "Šī aģenta modelis vairs nav pieejams. Izvēlieties citu modeli aģenta iestatījumos, lai turpinātu tērzēšanu."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names 'projekts' and 'projekta pārvaldnieks'; the role is 'aģenta vadītājs'.",
+   "was": "Šī projekta modelis vairs nav pieejams. Lūdziet projekta pārvaldniekam izvēlēties citu modeli.",
+   "s": "Šī aģenta modelis vairs nav pieejams. Lūdziet aģenta vadītājam izvēlēties citu modeli."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name 'MI projekts' for what the interface calls an agent.",
+   "was": "Šis MI projekts vairs nav pieejams",
+   "s": "Šis aģents vairs nav pieejams"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names project, instruction rooms and knowledge rooms; the interface says agent, skill sets and knowledge bases.",
+   "was": "Projekts, kas apvieno modeli, instrukciju telpas un zināšanu telpas tā dalībnieku tērzēšanām.",
+   "s": "Aģents, kas apvieno modeli, prasmju kopas un zināšanu bāzes tā dalībnieku čatiem."
+  },
+  {
+   "id": "Common:AISearchSpendMonth",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Par' requires the accusative, but the month name is inserted in the nominative.",
+   "was": "Par {{month}}",
+   "s": "Mēnesis: {{month}}"
+  },
+  {
+   "id": "Common:AIServiceToppedUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An AI service is 'MI pakalpojums' in the section name and sibling toasts, not 'dienests'.",
+   "was": "{{organizationName}} MI dienests veiksmīgi iespējots.",
+   "s": "{{organizationName}} MI pakalpojums veiksmīgi iespējots."
+  },
+  {
+   "id": "Common:AIUsageChargedFromWallet",
+   "type": "style",
+   "sev": "minor",
+   "d": "Usage cannot be collected ('lietojums tiek iekasēts'); the payment for it is.",
+   "was": "MI lietojums tiek iekasēts no jūsu maka bilances.",
+   "s": "Maksa par MI izmantošanu tiek iekasēta no jūsu maka atlikuma."
+  },
+  {
+   "id": "Common:AccessDenied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is 'piekļuve' in every other string, including the 403 page.",
+   "was": "Pieeja ir liegta",
+   "s": "Piekļuve ir liegta"
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural 'Piekļuves' copies the faulty English; the tab name should be singular.",
+   "was": "Piekļuves",
+   "s": "Piekļuve"
+  },
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The banner addresses the user, and its sibling for AI agents & tools uses the imperative 'Aktivizējiet'.",
+   "was": "Aktivizēt MI meklēšanu, lai sāktu",
+   "s": "Aktivizējiet MI meklēšanu, lai sāktu"
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "'Šajā jomā' (in this area) is invented, and 'īpašo pārvaldnieku' does not say that the manager is assigned to the customer.",
+   "was": "Lai uzzinātu savus personīgos atjaunošanas noteikumus, sazinieties ar savu īpašo pārvaldnieku šajā jomā vai rakstiet mums uz <1>{{email}}</1>",
+   "s": "Lai uzzinātu savus personīgos atjaunošanas noteikumus, sazinieties ar jums piešķirto pārvaldnieku vai rakstiet mums uz <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:AdditionalStorage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The adjective 'additional' is 'papildu'; 'papildus' is an adverb (in addition).",
+   "was": "Papildus {{amount}}",
+   "s": "Papildu {{amount}}"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Mūža limits' is a calque about a person's life; the limit option itself is labelled 'kopā'.",
+   "was": "Mūža izdevumu limits.",
+   "s": "Kopējais izdevumu limits visam laikam."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Mūža limits' is a calque about a person's life; the limit option itself is labelled 'kopā'.",
+   "was": "Mūža limits vienam lietotājam: {{amount}}. Izdevumi pa lietotājiem ir sadaļā <1>Kontakti</1>.",
+   "s": "Kopējais limits vienam lietotājam visam laikam: {{amount}}. Izdevumi pa lietotājiem ir sadaļā <1>Kontakti</1>."
+  },
+  {
+   "id": "Common:AdminAdjustment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the administrators are being adapted; the row shows a change in the number of administrators.",
+   "was": "Administratoru pielāgošana",
+   "s": "Administratoru skaita korekcija"
+  },
+  {
+   "id": "Common:AiRoomsCreateDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tērzēšana' is the activity of chatting and cannot search; the feature is 'čats'.",
+   "was": "Prasmju kopa, zināšanu bāze, kurā meklē tērzēšana, vai aģents, kas tās apvieno",
+   "s": "Prasmju kopa, zināšanu bāze, kurā meklē čats, vai aģents, kas tās apvieno"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The section is called 'MI čats' now; 'MI telpas' is its old name.",
+   "was": "MI ir izslēgts. MI telpas nebūs pieejamas, līdz superadministrators to atkal ieslēgs.",
+   "s": "MI ir izslēgts. MI čats nebūs pieejams, līdz superadministrators atkal ieslēgs MI."
+  },
+  {
+   "id": "Common:AllTypesAvailableForEditing",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition 'in' is lost, so the brand name hangs after 'rediģēšanai' without any link.",
+   "was": "visi failu tipi, kas pieejami rediģēšanai {{organizationName}}",
+   "s": "visi failu tipi, kas pieejami rediģēšanai pakalpojumā {{organizationName}}"
+  },
+  {
+   "id": "Common:AmazonBucketTip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kopne' is a data bus, not a storage bucket (the region tip says 'krātuve'), and the final period is missing.",
+   "was": "Ievadiet unikālo Amazon S3 kopnes nosaukumu, kurā vēlaties saglabāt dublējumus",
+   "s": "Ievadiet tās Amazon S3 krātuves unikālo nosaukumu, kurā vēlaties glabāt dublējumkopijas."
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Summa' is a sum of money; the label is about the quantity of storage.",
+   "was": "Summa ({{storageUnit}})",
+   "s": "Apjoms ({{storageUnit}})"
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Vairāk' after a number is a calque meaning 'greater by'; the info panel already uses 'vēl'.",
+   "was": "un <1>{{count}} vairāk</1>",
+   "s": "un <1>vēl {{count}}</1>"
+  },
+  {
+   "id": "Common:Anonymous",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label stands for one unnamed user, but the word is plural (or an adverb).",
+   "was": "Anonīmi",
+   "s": "Anonīms"
+  },
+  {
+   "id": "Common:ArbiterDesigningExpert",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Projektēts' is used for buildings and devices, not for setting up an AI expert.",
+   "was": "Eksperts {{number}} tiek projektēts...",
+   "s": "Tiek veidots {{number}}. eksperts..."
+  },
+  {
+   "id": "Common:ArbiterDesigningExperts",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Projektēti' is used for buildings and devices, not for setting up AI experts.",
+   "was": "Jūsu MI eksperti tiek projektēti",
+   "s": "Tiek veidoti jūsu MI eksperti"
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Izvērtēt vienam pamatotam spriedumam' has a dative that makes no sense; the answers are weighed into one verdict.",
+   "was": "Uzdodiet jautājumu, saņemiet neatkarīgas atbildes no vairākiem MI ekspertiem un ļaujiet arbitram tās izvērtēt vienam pamatotam spriedumam.",
+   "s": "Uzdodiet jautājumu, saņemiet neatkarīgas atbildes no vairākiem MI ekspertiem un ļaujiet arbitram tās izvērtēt un apvienot vienā pamatotā spriedumā."
+  },
+  {
+   "id": "Common:ArbiterPanelReady",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Arbitru' is accusative or plural; the genitive singular 'Arbitra' is needed.",
+   "was": "Jūsu MI Arbitru panelis ir gatavs.",
+   "s": "Jūsu MI Arbitra panelis ir gatavs."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Domēns' reads as an internet domain; the text means the subject area that follows.",
+   "was": "Es izveidošu {{count}} eksperta aģentu un 1 arbitru domēnam",
+   "s": "Es izveidošu {{count}} eksperta aģentu un 1 arbitru jomai"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Domēns' reads as an internet domain; the text means the subject area that follows.",
+   "was": "Es izveidošu {{count}} ekspertu aģentus un 1 arbitru domēnam",
+   "s": "Es izveidošu {{count}} ekspertu aģentus un 1 arbitru jomai"
+  },
+  {
+   "id": "Common:ArbiterResetConfigurationTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Arbitru' is accusative or plural; the genitive singular 'Arbitra' is needed.",
+   "was": "Atiestatīt MI Arbitru konfigurāciju",
+   "s": "Atiestatīt MI Arbitra konfigurāciju"
+  },
+  {
+   "id": "Common:ArbiterRunning",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Tiek palaists' means it is being started, while the status says it is already running.",
+   "was": "Tiek palaists...",
+   "s": "Notiek izpilde..."
+  },
+  {
+   "id": "Common:AskAI",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The menu item is left in English.",
+   "was": "Ask AI",
+   "s": "Jautāt MI"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Uzvāciet' (clean up) is a wrong word that makes the sentence nonsense, and the final period is not in the source.",
+   "was": "Uzvāciet jebkuru jautājumu vai aprakstiet, kas jums nepieciešams.",
+   "s": "Uzdodiet jebkuru jautājumu vai aprakstiet, kas jums nepieciešams"
+  },
+  {
+   "id": "Common:Assign",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button uses the third person 'Piešķir' instead of the infinitive.",
+   "was": "Piešķir",
+   "s": "Piešķirt"
+  },
+  {
+   "id": "Common:AssignRecipients",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Assign' is 'piešķirt' in the button and sibling strings; 'piesaistīt' means attract.",
+   "was": "Piesaistīt saņēmējus",
+   "s": "Piešķirt saņēmējus"
+  },
+  {
+   "id": "Common:AssignToRecipient",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Assignēt' is not a Latvian word.",
+   "was": "Assignēt saņēmējam",
+   "s": "Piešķirt saņēmējam"
+  },
+  {
+   "id": "Common:AutoTopUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Papildinājums' is the term for an add-on, so this reads as 'auto add-on'; the banner says 'Automātiskā papildināšana'.",
+   "was": "Auto papildinājums",
+   "s": "Automātiskā papildināšana"
+  },
+  {
+   "id": "Common:AvailableCredits",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A label for the balance needs the definite form, as in 'Pieejamie kredīti: ...'.",
+   "was": "Pieejami kredīti",
+   "s": "Pieejamie kredīti"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A list title needs the definite form of the adjective.",
+   "was": "Pieejami {{mcpServers}}",
+   "s": "Pieejamie {{mcpServers}}"
+  }
+ ]
+}

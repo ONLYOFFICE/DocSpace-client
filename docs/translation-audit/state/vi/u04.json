@@ -1,0 +1,368 @@
+{
+ "lang": "vi",
+ "unit": "u04",
+ "at": "2026-12-24T14:59:52.787Z",
+ "hashes": "c7b9ba9cb5b6f09657c555d541c01e7a7f13d0ef236dfa3e1981dd5c11739eda52e7dbdaf79f85ff806fabc91ab2fa59f237a15ab73452e49f5f0fb8fb94977eb49fc2718e26a1641eb1b7e233cad2f128df2fd6f6d0acd161846dec7e316b259aa439f9ca9551a90268f0ece8cf00f0ed437b919fba12222dcb908a0deff6760763ec49202becf4684e007d493b202d7ff539167ba69372f42a3db76f442e01a8851bb3deb74121d4b5ca609253d2a0135fedb433e007979c653afed2629db01d9da09b4a931b4f117537e79efc805a849f42349b65b3092e3d9ee47a69c21486455b722033e856c85414a2d4693488e5ab35a0ae4339ffe3d54a8c09012dd1aede97217c6b42799721d8613e7d1df443dfbf366d7922294fc0b953207291de2f4d7763e37252bebd599c4041cb0d26bd17a64406a00bcd63ba968d6046a73174823bd2a048483830ecbed77238bfd678cb478e7f2845ec47a25bc2bd66d4601bf035c8c560980d80f63c6e5d73f881d067bac58a28c8c874aecc0ebde686dd758cdac0b671209f59165e46952095eaf1aa7817b798dc94fbc6d3461231d34672643641e9b2039243af2df5fcd12e67a35609a65fefd115975eb77e255779d0f348adc1e3fee35805b9e5414d0046222d9963aeb69c3f8c6058b7a036040d5cd0b13cb1265afa5e24363d6802ac5cfb2b79a54c7c22baf81f24440e77f24fa8ecfb82ce40f6155d55d5aee23d358ad9349dc692f72670c59b86ea30f0a6a54c3972ba0b69d52e3e32faa85c086af7a8a5b6b6ae59fc5e28bbd93d165f706ff62c5e8ba8c65bc33b087d5cc819f6a597b713fe56d9afbaf2b6db6db17113ee2d001484bf265ce82c563031d74ea50de5c013da98eedd6f7f42ab195ecb9be0591aedf911c5518909a5096867fadb22ec0000b2180a0d0775c73ec0af0c369f772722d912a5b193a136e108c759f8a1e12255176b484f562f12286be5d582b31643d3c9733322704d3a495caaaf59e3d731cd256948fdf773e0b303f4878d14cf694d55f322493efdc88ab0a5e7dfd783b22de07edbc967c9a2e36434d8d2cedc068f5d38e883e35565c1c3f97d5ec6ff9ea06d736e33ab0ee84878d34be856278d4b9d9606aca8962a958570efa9b35c8f8896423f4357924c81d83ab52640b7287ec3d86008dbff2660465fe5e8f877a8e6c4e4061f36a50d4dd0ad48024f1645aef9b2bd213cf5e2cc8e27d0f60b88a7455d59978505ba1b063029de4ad17ceb10c0bbd8054c073cb0a12bdd94b2a4833bde7f76ce1dc3bc385c96d60e18b5d80f655214f0e0bf0eb368cc1d13add317a32a2572d4eb9cf9da8a18d7ce05841e80b9d8e8b678f2cf55e2cdbe5941e32f643a9eca108f97a478faefacd719f2c74dfa7e91c2d92d1cd5fb77a97862a092085c71e4fba108adb909475dd7f82254cc377cc73e6a66881c579b65e9a9892ada6d683d643ae8659fcb1c26ad8a8b9c4e9b654b1e48e6f09803a58d36aab2b6b8c50826fc3d8d173ded02d75485c205b2b258b90e5191042e4850e462b181202df669a6a2e02e60dad5dfa7fa3062508513c4aed4f8d43f8107c9d611267288b582084d149310898be8b74cc33423ec4e9a47a5e6e588d3663e5da02252e192ed317120d0520e2890a5899034f9b405f9268f1fa00b5be3f058f177b5c65a62e4069772dd4d1733a82c2090b0b0b13d36bcd9f1cba421ab24b1e96c5f001f6550472bf6ef2e765f4b58c5ea31fbcd47d32f3d27dcb525179e871f087963a97e43442dcb54fe23c1679549980796bdfa6b30385c5fc6464ef0eb2a061ef31375fdfa8d4011b9fbb19cce5c61dcf7586026fed6d61c845351b4671faf9c71535af14059678b2a98f396b38aa7d36f6085b89fb2da71d830d9ae1a3c36993ffa600a360ec6772ee19e201d50ce34d2b5ec100f0944ccf51260541b9d46459c1c2823c20a6e999109a91e969a959f9911d389354d352f332d1087a3ad9957f571b8855405ea6ebbb21579785f10e2be51c45a7ffe5f908165eeeb14007f9292fc3bcf4ef8ab47104acbe11fce0eb20774f7b9960bad1befa2fc36cbf26345313df6a04bf5b94d2599fe00b7c4628a3f33e11ef158ccbec7f1db5fa1072b1567645cb6a0704ad6a597cf19213938dabd0e842d7fd9785852d9959a26a311b2e34ed23d7d10ee366bfa31b467556dca1d57fa84573b02036808971aa411398f2067cf269d5c489306537e2e07e7095644f6b1f8b856d4f68ef284e26f810e8586e4c390aedd89eaa2f46c32de06ed7284843acc7287d9ef637bdfa3e98e81234497c5bfd63be21db83daceb7d8cde9a739d6b85c820bda147d029f0d5d40b8a3a22078f21574c0fcc6aca046739c9f43527315bca5664d7486106004c1151405670724b10dc1bf10a08f0454c8e1ec24442e3e521f7ca3d80d92374fe8572e019ef817b7ee75613c7e682f63f3e29fe459fed5e19a034666847eb4c3b74151b12f5458b4838f4a6abe5e0fa0409a965c5cd0354737e6296c992858e1e245ecf1c3b71df72392cba44165fdc024a639d65732c9733fd956275fd8af0b9fb7a6d52015d8acad6273d4c43d881e284254ac80671a62e5880f200f0f080303e590bd090fdfde44957cf1f696d58",
+ "findings": [
+  {
+   "id": "Common:SelectorEmptyScreenHeaderKnowledge",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A header must not end with a period; the English and the sibling SelectorEmptyScreenHeader have none.",
+   "was": "Chưa có tệp nào ở đây.",
+   "s": "Chưa có tệp nào ở đây"
+  },
+  {
+   "id": "Common:ServiceUrl",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "URL is an acronym and is written in capitals in the other strings.",
+   "was": "Url dịch vụ",
+   "s": "URL dịch vụ"
+  },
+  {
+   "id": "Common:SetToDefault",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'make this the default', while the action resets the quota to the default value.",
+   "was": "Đặt thành mặc định",
+   "s": "Đặt về mặc định"
+  },
+  {
+   "id": "Common:ShareDocumentDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'cấp phép' means licensing; the sibling ShareFolderDescription says 'các mức quyền'.",
+   "was": "Cung cấp quyền truy cập vào tài liệu và đặt mức cấp phép.",
+   "s": "Cung cấp quyền truy cập vào tài liệu và thiết lập các mức quyền."
+  },
+  {
+   "id": "Common:Shared",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the command 'Share', while the label marks people the item has already been shared with.",
+   "was": "Chia sẻ",
+   "s": "Đã chia sẻ"
+  },
+  {
+   "id": "Common:SortingIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'phân loại' means classification; sorting is 'sắp xếp' in the rest of the interface.",
+   "was": "Chỉ mục phân loại",
+   "s": "Chỉ mục sắp xếp"
+  },
+  {
+   "id": "Common:StopFillingTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button and the body of the same dialog say 'Ngừng điền', the title says 'Dừng điền'.",
+   "was": "Dừng điền?",
+   "s": "Ngừng điền?"
+  },
+  {
+   "id": "Common:StorageQuotaReset",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the quota was made the default one, while it was reset to the default; AILimitReset already says 'về mặc định'.",
+   "was": "Hạn mức lưu trữ được đặt làm mặc định thành công.",
+   "s": "Đã đặt hạn mức lưu trữ về mặc định thành công."
+  },
+  {
+   "id": "Common:SubmitToGallery",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The gallery is called 'thư viện' in all other strings, not 'Bộ Sưu Tập'.",
+   "was": "Gửi đến Bộ Sưu Tập",
+   "s": "Gửi đến Thư viện"
+  },
+  {
+   "id": "Common:SubscriptionsEmptyDesc",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'theo bảng giá' means 'according to the price list'; the tariff plan is 'gói cước'.",
+   "was": "Các gói đăng ký theo bảng giá và tiện ích bổ sung sẽ xuất hiện tại đây",
+   "s": "Các gói đăng ký gói cước và tiện ích bổ sung sẽ xuất hiện tại đây"
+  },
+  {
+   "id": "Common:SwitchViewToCompact",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'đơn giản' means simple, not compact, and 'chế độ' is missing unlike in the sibling SwitchToThumbnails.",
+   "was": "Chuyển sang xem đơn giản",
+   "s": "Chuyển sang chế độ xem thu gọn"
+  },
+  {
+   "id": "Common:Thinking",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This is a progress status of the assistant, so it needs the progressive 'Đang'.",
+   "was": "Suy nghĩ",
+   "s": "Đang suy nghĩ"
+  },
+  {
+   "id": "Common:TotalPricePerMonth",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A stray space inside the tag puts a gap before '/tháng'; the yearly string has none.",
+   "was": "<2>{{price}} </2><3>/tháng</3>",
+   "s": "<2>{{price}}</2><3>/tháng</3>"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Reads as the length of the trial, while the label shows the days remaining; 'Ngày' is also capitalised in mid-phrase.",
+   "was": "{{count}} Ngày dùng thử",
+   "s": "Còn {{count}} ngày dùng thử"
+  },
+  {
+   "id": "Common:UnsavedChangesDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'bản cập nhật' are software updates; the user's edits are 'thay đổi'.",
+   "was": "Bạn có những thay đổi chưa được lưu. Nếu bạn rời khỏi trang này, các bản cập nhật của bạn sẽ bị mất. Bạn có chắc chắn muốn rời khỏi trang này không?",
+   "s": "Bạn có những thay đổi chưa được lưu. Nếu bạn rời khỏi trang này, các thay đổi của bạn sẽ bị mất. Bạn có chắc chắn muốn rời khỏi trang này không?"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemLicenseDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'register for 1 year in order to update'; it is a subscription to functionality and security updates.",
+   "was": "+ Đăng ký 1 năm để cập nhật chức năng và bảo mật.",
+   "s": "+ Gói đăng ký 1 năm cho các bản cập nhật chức năng và bảo mật."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemSupportHeader",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "Names the support team instead of the feature; the sibling UpgradeTechSupportTitle is 'Hỗ trợ kỹ thuật'.",
+   "was": "Nhóm hỗ trợ kỹ thuật.",
+   "s": "Hỗ trợ kỹ thuật."
+  },
+  {
+   "id": "Common:UploadLicenseFile",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'file' is lost: the user picks a license file.",
+   "was": "Tải giấy phép lên",
+   "s": "Tải tệp giấy phép lên"
+  },
+  {
+   "id": "Common:UploadPDFForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Tải' without 'lên' is normally read as 'download'; the button uploads a form.",
+   "was": "Tải biểu mẫu PDF",
+   "s": "Tải biểu mẫu PDF lên"
+  },
+  {
+   "id": "Common:Uploader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the person who uploads', while it names the embeddable upload tool, called 'trình tải lên' in JavascriptSdk.",
+   "was": "Người tải lên",
+   "s": "Trình tải lên"
+  },
+  {
+   "id": "Common:Usage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'how to use', while the section shows the consumption of the service.",
+   "was": "Cách sử dụng",
+   "s": "Mức sử dụng"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackErrorHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'lại' is torn from its verb and left at the end of the sentence.",
+   "was": "Thẻ của bạn đã được lưu thành công. Vui lòng thử nạp tiền vào ví của bạn lại.",
+   "s": "Thẻ của bạn đã được lưu thành công. Vui lòng thử nạp lại tiền vào ví của bạn."
+  },
+  {
+   "id": "Common:WalletTopUpStepCardSaved",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reads as the noun phrase 'the saved payment method'; the sibling completed steps begin with 'Đã'.",
+   "was": "Phương thức thanh toán đã lưu",
+   "s": "Đã lưu phương thức thanh toán"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "There is no 'agent administrator' role in the interface; the role is 'Quản lý tác nhân'.",
+   "was": "Bạn có chắc chắn muốn rời khỏi tác nhân này không? Bạn có thể tham gia lại thông qua lời mời mới từ quản trị viên tác nhân.",
+   "s": "Bạn có chắc chắn muốn rời khỏi tác nhân này không? Bạn có thể tham gia lại thông qua lời mời mới từ quản lý tác nhân."
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Still says 'external links', while the English and the SharedLinks section say 'shared links'.",
+   "was": "Tất cả các liên kết bên ngoài trong phòng này sẽ hoạt động và nội dung của nó sẽ khả dụng cho tất cả mọi người có liên kết. Bạn có muốn khôi phục phòng không?",
+   "s": "Tất cả các liên kết được chia sẻ trong phòng này sẽ hoạt động và nội dung của nó sẽ khả dụng cho tất cả mọi người có liên kết. Bạn có muốn khôi phục phòng không?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Still says 'external links' instead of 'shared links', and the question speaks of one room instead of several.",
+   "was": "Tất cả các liên kết bên ngoài trong các phòng được khôi phục sẽ hoạt động, và nội dung của chúng sẽ khả dụng cho tất cả mọi người có liên kết phòng. Bạn có muốn khôi phục phòng không?",
+   "s": "Tất cả các liên kết được chia sẻ trong các phòng được khôi phục sẽ hoạt động, và nội dung của chúng sẽ khả dụng cho tất cả mọi người có liên kết phòng. Bạn có muốn khôi phục các phòng không?"
+  },
+  {
+   "id": "Common:WebSearchKeyHiddenDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'API key' is left in English; the term is 'khóa API' in all other strings.",
+   "was": "API key chỉ hiển thị một lần khi lưu và sau đó sẽ bị ẩn để đảm bảo an toàn.",
+   "s": "Khóa API chỉ hiển thị một lần khi lưu và sau đó sẽ bị ẩn để đảm bảo an toàn."
+  },
+  {
+   "id": "Common:WhenBalanceDropsTo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The only string that calls the wallet 'ví điện tử'; it is 'ví' everywhere else.",
+   "was": "Khi số dư giảm xuống {{min}}, ví điện tử sẽ tự động được nạp lại lên {{max}}.",
+   "s": "Khi số dư giảm xuống {{min}}, ví sẽ tự động được nạp lại lên {{max}}."
+  },
+  {
+   "id": "Common:WhiteLabelLogoSubtitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'giao diện' is the interface; a theme is 'chủ đề'.",
+   "was": "Tải lên logo có nền trong suốt (PNG, SVG hoặc JPG) cho cả giao diện sáng và tối, hoặc chỉ cần nhập văn bản của bạn bên dưới và chúng tôi sẽ tạo logo cho bạn.",
+   "s": "Tải lên logo có nền trong suốt (PNG, SVG hoặc JPG) cho cả chủ đề sáng và tối, hoặc chỉ cần nhập văn bản của bạn bên dưới và chúng tôi sẽ tạo logo cho bạn."
+  },
+  {
+   "id": "Common:WorkInProgress",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says an operation is being carried out, while the toast tells that the feature is not implemented yet.",
+   "was": "Đang thực hiện",
+   "s": "Đang được phát triển"
+  },
+  {
+   "id": "Common:YourTurn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Phiên' is the word for a session in the interface, so it reads as 'Your session'; the user's turn is 'lượt'.",
+   "was": "Phiên của bạn",
+   "s": "Đến lượt bạn"
+  },
+  {
+   "id": "CompletedForm:DescriptionForAnonymous",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the user, not the form, was assigned a number, and ends with a broken phrase about providing that number.",
+   "was": "Bạn đã gửi biểu mẫu PDF đã điền và được gán một số riêng biệt. Để kiểm tra trạng thái, hãy liên hệ với chủ sở hữu biểu mẫu cung cấp số được gán.",
+   "s": "Biểu mẫu PDF bạn đã gửi được gán một số biểu mẫu duy nhất. Để kiểm tra trạng thái, vui lòng liên hệ với chủ sở hữu biểu mẫu."
+  },
+  {
+   "id": "CompletedForm:FormVDRSectionCompletedDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The name of the Filling status panel is broken up, it is 'Trạng thái điền thông tin'; 'hoàn thành xong' is also a pleonasm.",
+   "was": "Phần được chỉ định của biểu mẫu PDF đã được hoàn thành xong. Trạng thái điền thông tin của biểu mẫu có thể được theo dõi trong phòng và thông qua bảng trạng thái Điền thông tin. Một thông báo qua email sẽ được gửi sau khi biểu mẫu được hoàn thành đầy đủ.",
+   "s": "Phần được chỉ định của biểu mẫu PDF đã được hoàn thành. Trạng thái điền thông tin của biểu mẫu có thể được theo dõi trong phòng và thông qua bảng Trạng thái điền thông tin. Một thông báo qua email sẽ được gửi sau khi biểu mẫu được hoàn thành đầy đủ."
+  },
+  {
+   "id": "Confirm:AccountWillBeCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A stray space after the email leaves a gap before the period.",
+   "was": "Một tài khoản {{organizationName}} {{productName}} sẽ được tạo cho <1>{{email}} </1>. Xin vui lòng hoàn tất đăng ký của bạn:",
+   "s": "Một tài khoản {{organizationName}} {{productName}} sẽ được tạo cho <1>{{email}}</1>. Xin vui lòng hoàn tất đăng ký của bạn:"
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Repeats the English mistake and tells the user that their account was deactivated, while it was the workspace; 'trang' alone means a page, not a site.",
+   "was": "Tài khoản của bạn đã bị vô hiệu hóa thành công. Trong 10 giây, bạn sẽ được chuyển hướng đến <1>trang</1>.",
+   "s": "Không gian làm việc của bạn đã được vô hiệu hóa thành công. Trong 10 giây, bạn sẽ được chuyển hướng đến <1>trang web</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Repeats the English mistake and speaks of the user's account, while the workspace was reactivated.",
+   "was": "Tài khoản của bạn đã được kích hoạt lại thành công. Trong 10 giây, bạn sẽ được chuyển hướng đến <1>không gian làm việc</1>.",
+   "s": "Không gian làm việc của bạn đã được kích hoạt lại thành công. Trong 10 giây, bạn sẽ được chuyển hướng đến <1>không gian làm việc</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Repeats the English mistake and speaks of the user's account, while the whole workspace was deleted; 'trang' alone means a page, not a site.",
+   "was": "Tài khoản của bạn đã được xóa thành công. Trong vòng 10 giây, bạn sẽ được chuyển hướng đến <1>trang</1>.",
+   "s": "Không gian làm việc của bạn đã được xóa thành công. Trong 10 giây, bạn sẽ được chuyển hướng đến <1>trang web</1>."
+  },
+  {
+   "id": "Consent:ConsentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the owner's name must follow the policy and terms with 'của'; there are also stray spaces inside the link.",
+   "was": "Dữ liệu được chia sẻ với <strong>{{displayName}}</strong> sẽ được điều chỉnh bởi <strong>{{nameApp}}</strong> <6> chính sách quyền riêng tư </6> và <6>điều khoản dịch vụ</6>. Bạn có thể thu hồi sự đồng ý này bất kỳ lúc nào trong phần cài đặt tài khoản {{organizationName}} {{productName}} của mình.",
+   "s": "Dữ liệu được chia sẻ với <strong>{{displayName}}</strong> sẽ được điều chỉnh bởi <6>chính sách quyền riêng tư</6> và <6>điều khoản dịch vụ</6> của <strong>{{nameApp}}</strong>. Bạn có thể thu hồi sự đồng ý này bất kỳ lúc nào trong phần cài đặt tài khoản {{organizationName}} {{productName}} của mình."
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The text is followed by the app name, and without 'to' it reads as 'Continue {app}'.",
+   "was": "Tiếp tục",
+   "s": "Để tiếp tục đến"
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'phòng mẫu' is a sample room; a room template is 'mẫu phòng' everywhere else.",
+   "was": "Bạn có thực sự muốn xóa phòng mẫu <1>«{{templateName}}»</1> không? Không thể khôi phục mẫu.",
+   "s": "Bạn có thực sự muốn xóa mẫu phòng <1>«{{templateName}}»</1> không? Không thể khôi phục mẫu."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplateWarning",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A checkbox label must not end with a period; the English has none.",
+   "was": "Tôi hiểu những hậu quả và muốn xóa mẫu.",
+   "s": "Tôi hiểu những hậu quả và muốn xóa mẫu"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'in this room', while documents in all rooms are reassigned; reassign is 'chuyển giao' in this dialog.",
+   "was": "{{userCaption}} sẽ bị xóa khỏi tất cả các phòng mà họ được mời. Tài liệu được {{userCaption}} tạo trong phòng này sẽ tự động được chỉ định lại cho chủ sở hữu phòng.",
+   "s": "{{userCaption}} sẽ bị xóa khỏi tất cả các phòng mà họ được mời. Tài liệu do {{userCaption}} này tạo trong các phòng sẽ tự động được chuyển giao lại cho chủ sở hữu phòng."
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows an older English text: mentions API keys, and lacks the online editing engine, the infrastructure and scaling the service.",
+   "was": "Nhúng các trình chỉnh sửa {{productName}} — tài liệu, bảng tính, bản trình bày, biểu mẫu và PDF — vào nền tảng của riêng bạn. Khởi tạo các phiên bản trên đám mây bằng khóa API của bạn và cho phép người dùng cùng chỉnh sửa theo thời gian thực với gói đăng ký linh hoạt.",
+   "s": "Nhúng {{productName}} — công cụ chỉnh sửa trực tuyến dành cho tài liệu, bảng tính, bản trình bày, biểu mẫu và PDF — vào hạ tầng của riêng bạn. Tạo các phiên bản trên đám mây, cho phép người dùng cùng chỉnh sửa theo thời gian thực và mở rộng quy mô dịch vụ với gói đăng ký linh hoạt."
+  },
+  {
+   "id": "DocsConnect:SubscriptionCanceledDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Gia hạn đăng ký để khôi phục quyền truy cập vào phiên bản, khóa API và cài đặt tích hợp của bạn.",
+   "s": "Gia hạn gói đăng ký để khôi phục quyền truy cập vào phiên bản, khóa API và cài đặt tích hợp của bạn."
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Does not say that Dev Pack is included, and says 'one month' instead of 30 days.",
+   "was": "Có bản dùng thử miễn phí một tháng. Không cần thẻ tín dụng.",
+   "s": "Có bản dùng thử miễn phí 30 ngày, bao gồm Dev Pack. Không cần thẻ tín dụng."
+  }
+ ]
+}

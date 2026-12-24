@@ -1,0 +1,944 @@
+{
+ "lang": "vi",
+ "unit": "u06",
+ "at": "2026-12-24T15:00:58.229Z",
+ "hashes": "13a426cfb7ab538fc8a49b7d993a7289c4a19999739ada13064373438531988a7504695b4fae5eee99194e5d3e58c077e18e154d52d5cb35051cd120cc8597fe7652aca8e88e7692aa381861e8a5dc6cc874542ea3eb5770a311d12314ff34109d1f1e37dfe854221028b6e473e41049d1f2d6c8d90cc6ff3c34324370c0185402beaca9054b640f22dd9c01589d36677b6bd113e26271ab0198c68d5aac5220914eacbe49770f2e0412027d92aa153a8b6eb45bef68693c58941281a08fb8319b99b6f3eb5487e6f4790c0ba2517dd76fbb50875a2e0478c4a3a203f040ef57a13a1dd57220664f6e119982a2cdcf20cecb2cf73929a62d8806481b6657c2f0022173583d3abce0ba3f1589ca3b96323e3a5c185bc1599ce299c6891eb3cbee5235723830877febb85602c0d96fd5b17d5db13b3a892208446b63f6bb2968c1111dc5d785b597bbe9a9372c2f650ec44ecea814bb270a7eae7aebbcbdee4933914d89cb43f20e8b76526c59ba5f928070fbdb29ea202eb43e6f7ec8fcdb7784d7a75fd533b8673644e39281df066481cd90d538c084d285e31e06ba938f142d41efad5736f5a733d53a68ea5407777f0519bb18c4dce8b1bc9c909744f4d5389d3fed8d171714b5abba9b01a34160f4b1efd5c14a4039a6ec6ff3f26b6597d92deef65d756aa9d96dfb4c1ce6f6013f44aa31cca2343ccc927c5dc92451ab97311d982fe88672ad0123cb5428ada5c70affe011bf2582710baa5f17eae890d61f645fcd2cc1c13389042458a623c933dcc2e3befae35432419b008f166bde4cef706bf9c28bb7de9fa14df99d80baaefe4cd452a7daf2c44c00b088ab8a0f13b2556129b3a98178aea577b43804951d15dc5a27a9b90ce02206a9171378703f9f26662185b8759f618f5041f9dadad7a147b106ce1ecb781a285e633aba154421210f6ff0ecf39789524709276e7a8bc8ddfc8e205ab40c832a04cfd29f3f5b7c30c775b8ea6e8f20d55a364bb6ac211b6c9d2a1e635143796e75f874e8eb9d1768bf7f43f9d84826fe43115e194568a4d76979f4162807e7796a8a8c8df214e9f2d86225d821007257dfafd7b832de69da5d8a9999a885f2a7bc441e0edc4f1714767dee656d45acee1e90a1c7ca10b6559325d9002043fce704c3e1d617c9e0e407b27028f0256a99e95ddffed3a6f3ce240d6f21737a7e7f3f627564a5965641f26bcc011d40f02f6199b1ede5308a40a0a76d869e81c627b3d5407aa05ce5deb34e722bc446212b873c72e5d8272541ab6a2cb2e7bf0e606c4dcabc0da00bba16ac24e34bab543ad737447903a820728c5a3f26be5369688024e8a58740afdb88af71ff8b6c6655a9c89e2dcdfb8d90d0f5ed4e6a59363fef470f4fdf881170e9f44071167fafb4f3a9d911cb3bea198129d46f0b24e994c197e19e4ddab5e20d5a9f4da32e16fc65d9f1e12ae73e7cee02de152151a770253ad4f2934b237a79b284ab87d987d7f48bf7d59c000304b79ac0453c0bec1133c698b8fecac08c8041ebe42afe30bf743ce613c5990c3650928d42175ab6e8395b8f0e22be9f7b3081e36265bcfc7daf437fac12371a4483ae6852272d371a003295b11342ca83ad8380d1e5ed4ef5c6d60313cc2ff3af0ad377809ded9156e6c18bc2d47f7d1fce2a1be24ae333da32eded08b3fa10df0a59f60d16e93a66e21212c3edab99e3e5cd7b1001260a894d8e4ddad7405d0c77d0bb23774262136b8c9d8f150c748ba685d044df03ed7b25b2cc7a530abb903e3eb96d8483e9c69be4ea4bf34faa3422f7f7e23406fe92a33b2ac5a4e8cb3a729edfa9ae26c8b48c56878cd76aa0f9d493d5f647b09bd76f32c7882947dadc6dd23baa82819e006905eff9c54def37d64e37b79555c0528b57ae00e911521acbbc863c266d03279f333d9e9791d372231532740fe3290598a6daa7725719b399423fe7c2769a7ba3f90f20dcf65451c7d410d2694dfa8c58de09dd8cd0232aeacfda7dc5f3f7f45b4da73bcc34581a5a286e83feb86f5f29ac8695ebd3588b88b6751a709f2b73b42d8f65c00d601f4881f8e134d13b84db1b394fab49b04d9fe3fa038c196c65ea6000196e1f1f2267b6da8bd62a0c8e4b61121a664fd64cb01d86ac04cf993f7651529255ced2a53e801d577830134b1788a09fa33b9fe78e5cc3b1111e339bc4b7ef34dfa40570d2aef12df9629c456dff47f7721aed0fba85cd8168beea405233c80a9b1497d77561e7562cdcca54d54d116f37540025a44a64c4a5b4389e8be123e099e07b7d75d71d50a7896ae5bd1a8e1076b1eed94f3be9438a3c7c79c2164cb62d92bda92ce9b62a88cdbc01fe02769e57a8d5765d8aca84d6e063f4af6ccc8d9b0d3ff25258361eb01dad2b1c7bd11aa82d5c8e2829f7d892954ad67fb12dee098144eaeba5b289ba08c7a4ceaa2810ce7c0654621d9c666ac9e66b9b29e02d8c0150363ead5e68be9f1ceeb4df1d56c5168ff51fa504cc4390adec2ec9a0a9f78bf9ed0873e71165ba4b71d4361e45a36413232811",
+ "findings": [
+  {
+   "id": "Notifications:ActionsWithFilesDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Danh hiệu' is an honorary title, not a notification badge.",
+   "was": "Danh hiệu làm nổi bật các hoạt động tệp như tải lên, chỉnh sửa và chia sẻ trong các ứng dụng {{files}}, {{rooms}}, {{forms}} và tác nhân AI.",
+   "s": "Huy hiệu làm nổi bật các hoạt động tệp như tải lên, chỉnh sửa và chia sẻ trong các ứng dụng {{files}}, {{rooms}}, {{forms}} và tác nhân AI."
+  },
+  {
+   "id": "Notifications:AdminSetupRequired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'the administrator's settings are necessary' in broken word order; it must say that an admin has to set the channel up.",
+   "was": "Thiết lập quản trị viên cần thiết",
+   "s": "Cần quản trị viên thiết lập"
+  },
+  {
+   "id": "Notifications:Badges",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Danh hiệu' is an honorary title, not a notification badge.",
+   "was": "Danh hiệu",
+   "s": "Huy hiệu"
+  },
+  {
+   "id": "Notifications:SuccessConnected",
+   "type": "style",
+   "sev": "minor",
+   "d": "'như một kênh' is a calque of 'as a channel' and reads 'like a channel'.",
+   "was": "{{serviceName}} đã được kết nối thành công như một kênh thông báo. Bạn sẽ nhận được thông báo ở đó từ bây giờ.",
+   "s": "{{serviceName}} đã được kết nối thành công làm kênh thông báo. Từ bây giờ, bạn sẽ nhận được thông báo ở đó."
+  },
+  {
+   "id": "Notifications:SuccessDisconnected",
+   "type": "style",
+   "sev": "minor",
+   "d": "'hủy kết nối thành công như một kênh' reads 'disconnected like a channel'; also 'ngắt kết nối' is used elsewhere.",
+   "was": "{{serviceName}} đã được hủy kết nối thành công như một kênh thông báo. Thông báo sẽ không còn được gửi đến đó.",
+   "s": "Đã ngắt kết nối thành công kênh thông báo {{serviceName}}. Thông báo sẽ không còn được gửi đến đó."
+  },
+  {
+   "id": "OAuth:AccessGranted",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the action 'approve access right', while the label states that access has been granted.",
+   "was": "Chấp thuận quyền truy cập",
+   "s": "Đã cấp quyền truy cập"
+  },
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The last sentence calls a confidential client 'khách bí mật' (secret guest) and mixes three words for client.",
+   "was": "PKCE không phải là một hình thức xác thực máy khách và PKCE không phải là sự thay thế cho client secret hoặc loại xác thực máy khách khác. PKCE được khuyến nghị ngay cả khi máy khách đang sử dụng client secret hoặc một hình thức xác thực máy khách khác như private_key_jwt.<br/> <strong>Lưu ý</strong>: Vì PKCE không thay thế cho xác thực client (khách), nên nó không cho phép xử lý một public client như một khách bí mật.",
+   "s": "PKCE không phải là một hình thức xác thực máy khách và PKCE không phải là sự thay thế cho client secret hoặc loại xác thực máy khách khác. PKCE được khuyến nghị ngay cả khi máy khách đang sử dụng client secret hoặc một hình thức xác thực máy khách khác như private_key_jwt.<br/> <strong>Lưu ý</strong>: Vì PKCE không thay thế cho xác thực máy khách, nên nó không cho phép xử lý một public client như một confidential client."
+  },
+  {
+   "id": "OAuth:AllowedOriginsHelpButton",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The English plural 'URLs' is kept; Vietnamese marks the plural with 'các'.",
+   "was": "URLs được thêm vào đây được sử dụng để cải thiện bảo mật chuyển hướng OAuth.",
+   "s": "Các URL được thêm vào đây được sử dụng để cải thiện bảo mật chuyển hướng OAuth."
+  },
+  {
+   "id": "OAuth:AppName",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Stray capital in the middle of the label, unlike the sibling 'Biểu tượng của ứng dụng'.",
+   "was": "Tên Ứng dụng",
+   "s": "Tên ứng dụng"
+  },
+  {
+   "id": "OAuth:ApplicationEnabledSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enabling an application is 'bật' in the plural toast and in the opposite action 'tắt'.",
+   "was": "Đã kích hoạt ứng dụng thành công",
+   "s": "Đã bật ứng dụng thành công"
+  },
+  {
+   "id": "OAuth:Apps",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Stray capital in the middle of the column header.",
+   "was": "Các Ứng dụng",
+   "s": "Ứng dụng"
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'authorized link', while it is the link used for authorization.",
+   "was": "Liên kết được ủy quyền",
+   "s": "Liên kết ủy quyền"
+  },
+  {
+   "id": "OAuth:Client",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Khách' is the guest role in this interface; an OAuth client is 'máy khách'.",
+   "was": "Khách",
+   "s": "Máy khách"
+  },
+  {
+   "id": "OAuth:ClientCopy",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'id khách' means guest ID; the client ID is 'ID máy khách' as in ClientHelpButton.",
+   "was": "Đã sao chép id khách vào bộ nhớ tạm thành công",
+   "s": "Đã sao chép ID máy khách vào bộ nhớ tạm thành công"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'mở đồng ý cho màn hình cho ứng dụng' is garbled for 'open the consent screen', and 'không gian tài liệu' is an outdated name of the workspace.",
+   "was": "Nếu bạn xóa ứng dụng này, tất cả sự đồng ý và ủy quyền đang có hiệu lực sẽ bị thu hồi. Nếu người dùng cố gắng mở đồng ý cho màn hình cho ứng dụng này, sẽ xảy ra lỗi trong không gian tài liệu và người dùng sẽ được chuyển hướng đến URL chuyển hướng được chỉ định.",
+   "s": "Nếu bạn xóa ứng dụng này, tất cả sự đồng ý và ủy quyền đang có hiệu lực sẽ bị thu hồi. Nếu người dùng cố gắng mở màn hình đồng ý của ứng dụng này, sẽ xảy ra lỗi trong không gian làm việc và người dùng sẽ được chuyển hướng đến URL chuyển hướng được chỉ định."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'mở đồng ý cho màn hình cho ứng dụng' is garbled for 'open the consent screen', it speaks of one app, and 'không gian tài liệu' is an outdated name of the workspace.",
+   "was": "Nếu bạn xóa các ứng dụng này, tất cả sự đồng ý và ủy quyền đang có hiệu lực sẽ bị thu hồi. Nếu người dùng cố gắng mở đồng ý cho màn hình cho ứng dụng này, sẽ xảy ra lỗi trong không gian tài liệu và người dùng sẽ được chuyển hướng đến URL chuyển hướng được chỉ định.",
+   "s": "Nếu bạn xóa các ứng dụng này, tất cả sự đồng ý và ủy quyền đang có hiệu lực sẽ bị thu hồi. Nếu người dùng cố gắng mở màn hình đồng ý của bất kỳ ứng dụng nào trong số này, sẽ xảy ra lỗi trong không gian làm việc và người dùng sẽ được chuyển hướng đến URL chuyển hướng được chỉ định."
+  },
+  {
+   "id": "OAuth:DisableApplicationNote",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'hoàn thành đồng ý cho màn hình' means 'complete agreeing for the screen'; the consent screen is lost.",
+   "was": "<strong>Lưu ý:</strong> Tất cả người dùng một lần nữa phải hoàn thành đồng ý cho màn hình",
+   "s": "<strong>Lưu ý:</strong> Tất cả người dùng sẽ phải hoàn tất lại màn hình đồng ý"
+  },
+  {
+   "id": "OAuth:GenerateTokenScope",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'ứng dụng trong phạm vi' means 'apps within the scope', not apps that have scopes set.",
+   "was": "Đối với các ứng dụng trong phạm vi, mã token sẽ có cùng phạm vi với ứng dụng.",
+   "s": "Đối với các ứng dụng được giới hạn phạm vi, mã token sẽ có cùng phạm vi với ứng dụng."
+  },
+  {
+   "id": "OAuth:OAuthHeaderBlock",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The English plural 'URLs' is kept.",
+   "was": "URLs OAuth",
+   "s": "Các URL OAuth"
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURLHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'của bạn' is attached to the laws ('your applicable laws') instead of the privacy policy.",
+   "was": "Cung cấp liên kết URL đến Chính sách quyền riêng tư tuân thủ luật pháp và quy định hiện hành của bạn và nêu rõ cách bạn thu thập, sử dụng, chia sẻ, lưu giữ và xử lý thông tin cá nhân.",
+   "s": "Cung cấp liên kết URL đến Chính sách quyền riêng tư của bạn. Chính sách này phải tuân thủ luật pháp và quy định hiện hành, đồng thời nêu rõ cách bạn thu thập, sử dụng, chia sẻ, lưu giữ và xử lý thông tin cá nhân theo cách khác."
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'URLS' is a misspelled English plural.",
+   "was": "URLS chuyển hướng",
+   "s": "Các URL chuyển hướng"
+  },
+  {
+   "id": "OAuth:RedirectsURLSHelpButton",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'thông tin mật' is secret information; the source says sensitive.",
+   "was": "Sau khi người dùng ủy quyền thành công cho một ứng dụng, máy chủ ủy quyền sẽ chuyển hướng người dùng trở lại ứng dụng với thông tin mật.",
+   "s": "Sau khi người dùng ủy quyền thành công cho một ứng dụng, máy chủ ủy quyền sẽ chuyển hướng người dùng trở lại ứng dụng kèm theo thông tin nhạy cảm."
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'hoàn thành đồng ý cho màn hình' is garbled for 'complete the consent screen'.",
+   "was": "Nếu bạn đặt lại client secret, tất cả sự đồng ý và ủy quyền đang hoạt động sẽ bị thu hồi. Để áp dụng sự đồng ý tiếp theo, cần sử dụng client secret mới. Lưu ý rằng tất cả người dùng sẽ được yêu cầu hoàn thành đồng ý cho màn hình một lần nữa.",
+   "s": "Nếu bạn đặt lại client secret, tất cả sự đồng ý và ủy quyền đang có hiệu lực sẽ bị thu hồi. Để áp dụng sự đồng ý tiếp theo, bạn cần sử dụng client secret mới. Lưu ý rằng tất cả người dùng sẽ phải hoàn tất lại màn hình đồng ý."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "The space between {{productName}} and {{organizationName}} is missing, so the names stick together, and their order is reversed against the rest of the interface.",
+   "was": "Khi bạn thu hồi sự đồng ý sử dụng dữ liệu xác thực {{productName}} {{organizationName}} trong dịch vụ {{name}}, {{productName}}{{organizationName}} sẽ tự động ngừng đăng nhập vào {{name}}. Tài khoản của bạn trong {{name}} sẽ không bị xóa.",
+   "s": "Khi bạn thu hồi sự đồng ý sử dụng dữ liệu xác thực {{organizationName}} {{productName}} trong dịch vụ {{name}}, {{organizationName}} {{productName}} sẽ tự động ngừng đăng nhập bạn vào {{name}}. Tài khoản của bạn trong {{name}} sẽ không bị xóa."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'ngừng ghi nhật ký' says that event logging stops, while it is signing in to the services that stops.",
+   "was": "Khi bạn thu hồi sự đồng ý sử dụng dữ liệu xác thực {{productName}} {{organizationName}} trong các dịch vụ, {{productName}} {{organizationName}} sẽ tự động ngừng ghi nhật ký. Tài khoản của bạn sẽ không bị xóa.",
+   "s": "Khi bạn thu hồi sự đồng ý sử dụng dữ liệu xác thực {{organizationName}} {{productName}} trong các dịch vụ, {{organizationName}} {{productName}} sẽ tự động ngừng đăng nhập bạn vào các dịch vụ đó. Các tài khoản của bạn sẽ không bị xóa."
+  },
+  {
+   "id": "OAuth:RevokeConsentLogin",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'gia hạn' is extending a term; here automatic login is turned on again, and the brand order is reversed.",
+   "was": "Nếu bạn muốn gia hạn đăng nhập tự động vào {{name}} sử dụng {{productName}} {{organizationName}}, bạn sẽ được yêu cầu cấp quyền truy cập vào dữ liệu tài khoản {{productName}} của mình.",
+   "s": "Nếu bạn muốn khôi phục đăng nhập tự động vào {{name}} bằng {{organizationName}} {{productName}}, bạn sẽ được yêu cầu cấp quyền truy cập vào dữ liệu tài khoản {{productName}} của mình."
+  },
+  {
+   "id": "OAuth:RevokeConsentLoginGroup",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'gia hạn' is extending a term; here automatic login is turned on again, and the brand order is reversed.",
+   "was": "Nếu bạn muốn gia hạn đăng nhập tự động sử dụng {{productName}} {{organizationName}}, bạn sẽ được yêu cầu cấp quyền truy cập vào dữ liệu tài khoản {{productName}} của mình.",
+   "s": "Nếu bạn muốn khôi phục đăng nhập tự động bằng {{organizationName}} {{productName}}, bạn sẽ được yêu cầu cấp quyền truy cập vào dữ liệu tài khoản {{productName}} của mình."
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Viết' is writing a text; the write permission is 'Ghi'.",
+   "was": "Viết",
+   "s": "Ghi"
+  },
+  {
+   "id": "PDFFormDialog:PDFFormIsReadyToast",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra space inside the tag after the file name gives a double space.",
+   "was": "Biểu mẫu PDF <1>{{filename}} </1> đã sẵn sàng để được điền.",
+   "s": "Biểu mẫu PDF <1>{{filename}}</1> đã sẵn sàng để được điền."
+  },
+  {
+   "id": "PeopleTranslations:GuestsRemoved",
+   "type": "style",
+   "sev": "minor",
+   "d": "'(Các) Khách' copies the English '(s)', which Vietnamese does not need.",
+   "was": "(Các) Khách đã được xóa thành công",
+   "s": "Đã xóa khách thành công"
+  },
+  {
+   "id": "Profile:ActiveSessions",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Stray capital in the middle of the header.",
+   "was": "Các phiên Hoạt động",
+   "s": "Các phiên hoạt động"
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Desktop Editors is translated here but kept in the description right under this option.",
+   "was": "Đồng bộ hóa với cài đặt Trình chỉnh sửa trên máy tính",
+   "s": "Đồng bộ hóa với cài đặt Desktop Editors"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says notifications come from telegram, not through it, and the name is in lower case.",
+   "was": "Tài khoản @{{username}} của bạn đang được kết nối để nhận thông báo từ telegram. Bạn có thể ngắt kết nối khỏi tài khoản này. Trong trường hợp đó, bạn sẽ không nhận được thông báo.",
+   "s": "Tài khoản @{{username}} của bạn đang được kết nối để nhận thông báo qua Telegram. Bạn có thể ngắt kết nối khỏi tài khoản này. Trong trường hợp đó, bạn sẽ không nhận được thông báo."
+  },
+  {
+   "id": "SMTPSettings:EnterLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'thông tin đăng nhập' means credentials; the field takes only the login name.",
+   "was": "Nhập thông tin đăng nhập",
+   "s": "Nhập tên đăng nhập"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the action 'log in to Host'; the label names the login name field.",
+   "was": "Đăng nhập Host",
+   "s": "Tên đăng nhập host"
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialogMessage",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "A stray unclosed quotation mark opens the sentence.",
+   "was": "\"Sau khi người dùng chấp nhận lời mời, trạng thái của họ sẽ được thay đổi thành 'Đang hoạt động'.",
+   "s": "Sau khi người dùng chấp nhận lời mời, trạng thái của họ sẽ được thay đổi thành 'Đang hoạt động'."
+  },
+  {
+   "id": "Settings:AIChatQuotaDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Turning a feature off is 'tắt'; 'bị vô hiệu hóa' is for users.",
+   "was": "Hạn mức Trò chuyện AI đã bị vô hiệu hóa thành công.",
+   "s": "Đã tắt hạn mức Trò chuyện AI thành công."
+  },
+  {
+   "id": "Settings:AIChatQuotaEnabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Turning a feature on is 'bật'; 'kích hoạt' is for users.",
+   "was": "Hạn mức Trò chuyện AI đã được kích hoạt thành công.",
+   "s": "Đã bật hạn mức Trò chuyện AI thành công."
+  },
+  {
+   "id": "Settings:APIGuide",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb is lost, unlike the sibling link 'Đọc hướng dẫn OAuth 2.0'.",
+   "was": "Hướng dẫn API",
+   "s": "Đọc hướng dẫn API"
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Dangling 'Bằng cách cấm...' and the unquoted option name make the sentence hard to parse.",
+   "was": "Bằng cách cấm tạo liên kết trong {{myDocuments}}, các liên kết mới sẽ chỉ được tạo với loại chỉ dành cho người dùng không gian làm việc.",
+   "s": "Nếu bạn cấm tạo liên kết trong {{myDocuments}}, các liên kết mới sẽ chỉ được tạo với loại \"Chỉ dành cho người dùng không gian làm việc\"."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Dangling 'Bằng cách cấm...' and the unquoted option name make the sentence hard to parse.",
+   "was": "Bằng cách cấm tạo liên kết trong {{rooms}}, các liên kết mới sẽ chỉ được tạo với loại chỉ dành cho người dùng không gian làm việc.",
+   "s": "Nếu bạn cấm tạo liên kết trong {{rooms}}, các liên kết mới sẽ chỉ được tạo với loại \"Chỉ dành cho người dùng không gian làm việc\"."
+  },
+  {
+   "id": "Settings:AppsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Quản lý các ứng dụng nào có sẵn' uses the question word 'nào' ungrammatically.",
+   "was": "Quản lý các ứng dụng nào có sẵn trong không gian làm việc của bạn. Các ứng dụng đã bật sẽ xuất hiện trong menu chính cho những người dùng có quyền truy cập vào chúng.",
+   "s": "Quản lý những ứng dụng có sẵn trong không gian làm việc của bạn. Các ứng dụng đã bật sẽ xuất hiện trong menu chính cho những người dùng có quyền truy cập vào chúng."
+  },
+  {
+   "id": "Settings:AuditTrailNav",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kiểm tra Truy nguyên' is a word-for-word calque that does not name a log of actions.",
+   "was": "Kiểm tra Truy nguyên",
+   "s": "Nhật ký kiểm tra"
+  },
+  {
+   "id": "Settings:BackupFileUploading",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Tập sao lưu' is a broken word for file; the term is 'tệp'.",
+   "was": "Tập sao lưu đang được tải lên máy chủ. Xin vui lòng chờ.",
+   "s": "Tệp sao lưu đang được tải lên máy chủ. Xin vui lòng chờ."
+  },
+  {
+   "id": "Settings:BruteForceProtection",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Without 'chống' it says the attack is being protected.",
+   "was": "Bảo vệ tấn công brute force",
+   "s": "Bảo vệ chống tấn công brute-force"
+  },
+  {
+   "id": "Settings:BySms",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation SMS must be in capitals.",
+   "was": "Bằng sms",
+   "s": "Bằng SMS"
+  },
+  {
+   "id": "Settings:CustomDomains",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the action 'customize the domain name'; the option means custom domains.",
+   "was": "Tùy chỉnh tên miền",
+   "s": "Tên miền tùy chỉnh"
+  },
+  {
+   "id": "Settings:CustomTitlesSettingsNavDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Tên tương tự' means a similar name; the source says the same name.",
+   "was": "Cài đặt Trang Chào mừng là một cách để thay đổi tiêu đề không gian làm việc mặc định sẽ được hiển thị trên Trang Chào mừng của không gian làm việc của bạn. Tên tương tự cũng được sử dụng cho trường Từ trong thông báo email của không gian làm việc của bạn.",
+   "s": "Cài đặt Trang Chào mừng là một cách để thay đổi tiêu đề không gian làm việc mặc định sẽ được hiển thị trên Trang Chào mừng của không gian làm việc của bạn. Chính tên này cũng được sử dụng cho trường Từ trong thông báo email của không gian làm việc của bạn."
+  },
+  {
+   "id": "Settings:DefaultSharingLinkTypeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Đặt loại liên kết nào được chọn' copies the English 'which' into a statement.",
+   "was": "Đặt loại liên kết nào được chọn theo mặc định khi người dùng tạo liên kết chia sẻ.",
+   "s": "Đặt loại liên kết được chọn theo mặc định khi người dùng tạo liên kết chia sẻ."
+  },
+  {
+   "id": "Settings:DeletePortalInfo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra space inside the link tag gives a double space, and 'của mình' does not match 'bạn' in the sentence.",
+   "was": "Trước khi bạn xóa không gian làm việc, xin vui lòng đảm bảo rằng thanh toán tự động đã được tắt. Bạn có thể kiểm tra trạng thái thanh toán tự động trong <1> cổng thông tin khách hàng Stripe của mình</1>.",
+   "s": "Trước khi bạn xóa không gian làm việc, xin vui lòng đảm bảo rằng thanh toán tự động đã được tắt. Bạn có thể kiểm tra trạng thái thanh toán tự động trong <1>cổng thông tin khách hàng Stripe của bạn</1>."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Công cụ nhà phát triển' in the menu.",
+   "was": "Khả năng hiển thị công cụ dành cho nhà phát triển",
+   "s": "Khả năng hiển thị Công cụ nhà phát triển"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Công cụ nhà phát triển' in the menu.",
+   "was": "Chọn xem tất cả người dùng (trừ khách) có thể thấy phần Công cụ dành cho Nhà phát triển hay không, hoặc giới hạn chỉ cho chủ sở hữu và siêu quản trị viên bằng cách chọn Đã vô hiệu hóa.",
+   "s": "Chọn xem tất cả người dùng (trừ khách) có thể thấy phần Công cụ nhà phát triển hay không, hoặc giới hạn chỉ cho chủ sở hữu và siêu quản trị viên bằng cách chọn Đã vô hiệu hóa."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Công cụ nhà phát triển' in the menu.",
+   "was": "Cài đặt này cho phép bạn hiển thị phần Công cụ dành cho nhà phát triển cho tất cả người dùng, ngoại trừ khách.",
+   "s": "Cài đặt này cho phép bạn hiển thị phần Công cụ nhà phát triển cho tất cả người dùng, ngoại trừ khách."
+  },
+  {
+   "id": "Settings:DisableAiServicesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Dangling 'Bằng cách vô hiệu hóa': the changes do not disable AI; a feature is also 'tắt'.",
+   "was": "Bằng cách vô hiệu hóa AI của {{organizationName}}, các thay đổi sau sẽ có hiệu lực:",
+   "s": "Nếu bạn tắt AI của {{organizationName}}, các thay đổi sau sẽ có hiệu lực:"
+  },
+  {
+   "id": "Settings:DisableEmailDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'ủy quyền' is granting authority; the first authorization here is the first sign-in.",
+   "was": "Nếu mục này được chọn, người dùng {{sectionName}} sẽ không cần xác minh email của họ sau lần ủy quyền đầu tiên trong không gian làm việc.",
+   "s": "Nếu mục này được chọn, người dùng {{sectionName}} sẽ không cần xác minh email của họ sau lần đăng nhập đầu tiên vào không gian làm việc."
+  },
+  {
+   "id": "Settings:DocumentServiceAuthHeaderSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'tiêu đề' reads as a title, while the field above is called 'Header Authorization'.",
+   "was": "Để trống để sử dụng tiêu đề mặc định",
+   "s": "Để trống để sử dụng header mặc định"
+  },
+  {
+   "id": "Settings:ErrorsWereFound",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standalone message starts with a small letter.",
+   "was": "đã tìm thấy {{errors}} lỗi",
+   "s": "Đã tìm thấy {{errors}} lỗi"
+  },
+  {
+   "id": "Settings:IPSecuritySettingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Hạn chế quyền đăng nhập vào các địa chỉ IP' says that logging in to the IP addresses is restricted, not that login is allowed only from them.",
+   "was": "Hạn chế quyền đăng nhập vào các địa chỉ IP cụ thể. Bạn có thể nhập địa chỉ IPv4 chính xác, dải IP hoặc ký hiệu CIDR. Lưu ý: chủ sở hữu luôn có thể truy cập không gian làm việc từ bất kỳ địa chỉ IP nào, bất kể các hạn chế này.",
+   "s": "Chỉ cho phép đăng nhập từ các địa chỉ IP cụ thể. Bạn có thể nhập địa chỉ IPv4 chính xác, dải IP hoặc ký hiệu CIDR. Lưu ý: chủ sở hữu luôn có thể truy cập không gian làm việc từ bất kỳ địa chỉ IP nào, bất kể các hạn chế này."
+  },
+  {
+   "id": "Settings:InviteLetterTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'thông tin về việc ủy quyền' speaks of delegating authority; the letter holds the sign-in details.",
+   "was": "Nếu được chọn, tất cả người dùng mới sẽ nhận được thư mời kèm theo thông tin chi tiết về việc ủy quyền.",
+   "s": "Nếu được chọn, tất cả người dùng mới sẽ nhận được thư mời kèm theo thông tin đăng nhập."
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "terminology",
+   "sev": "major",
+   "d": "A license is 'giấy phép', not 'bản quyền' (copyright), and the word order copies the broken English.",
+   "was": "Giới hạn bản quyền Quản trị viên:",
+   "s": "Giới hạn giấy phép cho quản trị viên:"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "A license is 'giấy phép', not 'bản quyền' (copyright), and the counter is rendered as an unclear 'số lượng giới hạn'.",
+   "was": "Số lượng giới hạn bản quyền bao gồm: tài khoản đã tồn tại trong không gian làm việc và người dùng mới mà bạn muốn nhập. Nếu bạn nhập người dùng đã có tài khoản không gian làm việc, họ sẽ không được tính lại trong số lượng. Bản quyền {{organizationName}} {{productName}} cho phép bạn có tối đa {{maxLimit}} người dùng.",
+   "s": "Bộ đếm giới hạn giấy phép bao gồm: các tài khoản đã tồn tại trong không gian làm việc và người dùng mới mà bạn muốn nhập. Nếu bạn nhập người dùng đã có tài khoản trong không gian làm việc, họ sẽ không được tính lại trong bộ đếm. Giấy phép {{organizationName}} {{productName}} của bạn cho phép có tối đa {{maxLimit}} người dùng."
+  },
+  {
+   "id": "Settings:Migration",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Di chuyển' alone is the Move command; the section is about data migration.",
+   "was": "Di chuyển",
+   "s": "Di chuyển dữ liệu"
+  },
+  {
+   "id": "Settings:NumberOfAttempts",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Số lần thực hiện' is the number of executions; the field limits login attempts.",
+   "was": "Số lần thực hiện",
+   "s": "Số lần thử"
+  },
+  {
+   "id": "Settings:PortalDeletionEmailSended",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'hoạt động' is activity; an operation to confirm is 'thao tác', as in other strings.",
+   "was": "Một liên kết để xác nhận hoạt động đã được gửi đến {{ownerEmail}} (địa chỉ email của chủ sở hữu không gian làm việc).",
+   "s": "Một liên kết để xác nhận thao tác đã được gửi đến {{ownerEmail}} (địa chỉ email của chủ sở hữu không gian làm việc)."
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'ô trống' is an empty cell; the text is about the document template.",
+   "was": "Bạn có chắc chắn muốn đặt lại trạng thái hiện tại của ô trống về mặc định không?\nBạn sẽ không thể hoàn tác hành động này.",
+   "s": "Bạn có chắc chắn muốn đặt lại trạng thái hiện tại của mẫu về mặc định không?\nBạn sẽ không thể hoàn tác hành động này."
+  },
+  {
+   "id": "Settings:RoomQuotaDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Turning a feature off is 'tắt'; 'bị vô hiệu hóa' is for users.",
+   "was": "Hạn mức phòng đã bị vô hiệu hóa thành công.",
+   "s": "Đã tắt hạn mức phòng thành công."
+  },
+  {
+   "id": "Settings:RoomQuotaEnabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Turning a feature on is 'bật'; 'kích hoạt' is for users.",
+   "was": "Hạn mức phòng đã được kích hoạt thành công.",
+   "s": "Đã bật hạn mức phòng thành công."
+  },
+  {
+   "id": "Settings:SMTPSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button name does not match the button 'Gửi thư thử nghiệm'.",
+   "was": "Thiết lập SMTP để gửi thông báo từ tài khoản email của riêng bạn thay vì máy chủ mặc định của {{organizationName}}. Điền vào các trường bên dưới và nhấp \"Lưu\". Bạn có thể dùng \"Gửi Mail thử nghiệm\" để kiểm tra mọi thứ hoạt động chính xác.",
+   "s": "Thiết lập SMTP để gửi thông báo từ tài khoản email của riêng bạn thay vì máy chủ mặc định của {{organizationName}}. Điền vào các trường bên dưới và nhấp \"Lưu\". Bạn có thể dùng \"Gửi thư thử nghiệm\" để kiểm tra mọi thứ hoạt động chính xác."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kiểm tra' means inspect; the user has to tick users in the list.",
+   "was": "Kiểm tra người dùng từ danh sách để nhập vào {{organizationName}} {{productName}}. Người dùng từ Google Workspace sẽ được nhập mà không có Tên / Họ, và tên email của họ sẽ được sử dụng thay thế. Tên của người dùng có thể được thay đổi sau khi nhập. Người dùng đã tồn tại trong {{organizationName}} {{productName}} được tô sáng bằng màu xanh lá cây và không được chọn theo mặc định.",
+   "s": "Chọn người dùng từ danh sách để nhập vào {{organizationName}} {{productName}}. Người dùng từ Google Workspace sẽ được nhập mà không có Tên / Họ, và tên email của họ sẽ được sử dụng thay thế. Tên của người dùng có thể được thay đổi sau khi nhập. Người dùng đã tồn tại trong {{organizationName}} {{productName}} được tô sáng bằng màu xanh lá cây và không được chọn theo mặc định."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kiểm tra' means inspect; the user has to tick users in the list.",
+   "was": "Kiểm tra người dùng từ danh sách để nhập vào {{organizationName}} {{productName}}. Chỉ những người dùng có email mới có thể được chọn. Người dùng đã tồn tại trong {{organizationName}} {{productName}} được tô sáng bằng màu xanh lá cây và không được chọn theo mặc định.",
+   "s": "Chọn người dùng từ danh sách để nhập vào {{organizationName}} {{productName}}. Chỉ những người dùng có email mới có thể được chọn. Người dùng đã tồn tại trong {{organizationName}} {{productName}} được tô sáng bằng màu xanh lá cây và không được chọn theo mặc định."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kiểm tra' means inspect; the user has to tick users in the list.",
+   "was": "Kiểm tra người dùng từ danh sách để nhập vào {{organizationName}} {{productName}}. Người dùng đã tồn tại trong {{organizationName}} {{productName}} được tô sáng bằng màu xanh lá cây và không được chọn theo mặc định.",
+   "s": "Chọn người dùng từ danh sách để nhập vào {{organizationName}} {{productName}}. Người dùng đã tồn tại trong {{organizationName}} {{productName}} được tô sáng bằng màu xanh lá cây và không được chọn theo mặc định."
+  },
+  {
+   "id": "Settings:StorageQuotaWarningDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "An enabled feature is 'bật'; 'kích hoạt' is for users.",
+   "was": "Hạn mức lưu trữ được kích hoạt cho không gian làm việc này: {{quotaLimits}}. Hạn chế có thể xảy ra trong quá trình nhập dữ liệu.",
+   "s": "Hạn mức lưu trữ đang được bật cho không gian làm việc này: {{quotaLimits}}. Có thể phát sinh hạn chế trong quá trình nhập dữ liệu."
+  },
+  {
+   "id": "Settings:TrustedMail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The English 'mail' is left in, while the interface says 'email'.",
+   "was": "Tên miền mail được tin cậy",
+   "s": "Tên miền email được tin cậy"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is named differently from its title, and it takes email domains, not mail servers.",
+   "was": "Cài đặt Tên miền Thư Tin cậy là một cách để chỉ định các máy chủ thư được sử dụng để người dùng tự đăng ký.",
+   "s": "Cài đặt Tên miền email được tin cậy là một cách để chỉ định các tên miền email được phép dùng để người dùng tự đăng ký."
+  },
+  {
+   "id": "Settings:TrustedMailSettingDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The question word 'nào' stands in a statement, and the English 'mail' is left in.",
+   "was": "Đặt tên miền mail nào được phép sử dụng để tự đăng ký.",
+   "s": "Đặt các tên miền email được phép sử dụng để tự đăng ký."
+  },
+  {
+   "id": "Settings:UserQuotaDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Turning a feature off is 'tắt'; 'bị vô hiệu hóa' is for users and here reads as if users were disabled.",
+   "was": "Hạn mức người dùng đã bị vô hiệu hóa thành công.",
+   "s": "Đã tắt hạn mức người dùng thành công."
+  },
+  {
+   "id": "Settings:UserQuotaEnabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Turning a feature on is 'bật'; 'kích hoạt' is for users.",
+   "was": "Hạn mức người dùng đã được kích hoạt thành công.",
+   "s": "Đã bật hạn mức người dùng thành công."
+  },
+  {
+   "id": "Settings:WantToContinueQuota",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A choice between two options needs 'hay'; 'hoặc ... không' makes it a yes/no question.",
+   "was": "Bạn có muốn tiếp tục hoặc thay đổi hạn mức lưu trữ người dùng không?",
+   "s": "Bạn muốn tiếp tục hay thay đổi hạn mức lưu trữ người dùng?"
+  },
+  {
+   "id": "Settings:WebhooksDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'cùng với' says the actions run together with an application, not in it.",
+   "was": "Thực hiện các hành động tùy chỉnh cùng với bất kỳ ứng dụng hoặc trang web nào bạn đang sử dụng dựa trên các sự kiện khác nhau trong {{organizationName}} {{productName}}.",
+   "s": "Thực hiện các hành động tùy chỉnh trong bất kỳ ứng dụng hoặc trang web nào bạn đang sử dụng dựa trên các sự kiện khác nhau trong {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Settings:WithoutEmailHint",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Opposite meaning: says there are no users with an email, while the source says no users are without one.",
+   "was": "Bạn chưa có người dùng nào có email. Vui lòng chuyển sang bước tiếp theo.",
+   "s": "Bạn không có người dùng nào thiếu email. Vui lòng chuyển sang bước tiếp theo."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "There is no 'Tài khoản' section; it is called 'Liên lạc' in the interface.",
+   "was": "Sự tương ứng của các thuộc tính Đăng nhập một lần với các mục nhập của phần 'Tài khoản'.",
+   "s": "Sự tương ứng của các thuộc tính Đăng nhập một lần với các mục nhập của phần 'Liên lạc'."
+  },
+  {
+   "id": "SingleSignOn:Binding",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Liên kết' is the word for a link in this interface; the SAML binding is kept as 'binding' in the sibling strings.",
+   "was": "Liên kết:",
+   "s": "Binding:"
+  },
+  {
+   "id": "SingleSignOn:CustomEntryButton",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Chú thích' is an annotation; the field sets the text on the button.",
+   "was": "Chú thích nút đăng nhập tùy chỉnh",
+   "s": "Nhãn tùy chỉnh của nút đăng nhập"
+  },
+  {
+   "id": "SingleSignOn:CustomEntryTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Chú thích' is an annotation; the field sets the text on the button.",
+   "was": "Chú thích cho nút được sử dụng để đăng nhập vào không gian làm việc với dịch vụ Đăng nhập một lần",
+   "s": "Nhãn của nút được sử dụng để đăng nhập vào không gian làm việc bằng dịch vụ Đăng nhập một lần"
+  },
+  {
+   "id": "SingleSignOn:OpenCertificate",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Giấy chứng nhận công cộng' is a paper certificate for the public; elsewhere it is 'chứng chỉ công khai'.",
+   "was": "Giấy chứng nhận công cộng",
+   "s": "Chứng chỉ công khai"
+  },
+  {
+   "id": "SingleSignOn:idpSigningAlgorithm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Xác minh Ký tên' joins two verbs; the algorithm verifies a signature, 'chữ ký'.",
+   "was": "Thuật toán Xác minh Ký tên Mặc định",
+   "s": "Thuật toán xác minh chữ ký mặc định"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'request signature authentication'; the option signs authentication requests, as in 'Ký yêu cầu đăng xuất'.",
+   "was": "Yêu cầu xác thực ký tên",
+   "s": "Ký yêu cầu xác thực"
+  },
+  {
+   "id": "SingleSignOn:spDecryptStatements",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "SAML assertions are 'xác nhận' in the other strings, not 'khẳng định'.",
+   "was": "Giải mã các khẳng định",
+   "s": "Giải mã các xác nhận"
+  },
+  {
+   "id": "SmartBanner:AppStore",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Please rate us on the App Store', while the label only tells where the app is available.",
+   "was": "Xin hãy đánh giá chúng tôi trên App Store",
+   "s": "Trên App Store"
+  },
+  {
+   "id": "SmartBanner:GooglePlay",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition; a store takes 'trên', as in other strings.",
+   "was": "Trong Google Play",
+   "s": "Trên Google Play"
+  },
+  {
+   "id": "SmartBanner:SmartBannerAppName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The mobile app name is translated here, but kept as '{{organizationName}} Documents' in the other strings.",
+   "was": "Tài liệu {{organizationName}}",
+   "s": "{{organizationName}} Documents"
+  },
+  {
+   "id": "WebPlugins:NeedSettings",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'vào cài đặt' means opening the settings; the plugin needs its settings to be filled in.",
+   "was": "Cần vào cài đặt",
+   "s": "Cần nhập cài đặt"
+  },
+  {
+   "id": "WebPlugins:NotNeedSettings",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'vào cài đặt' means opening the settings; no settings have to be filled in.",
+   "was": "Không cần vào cài đặt",
+   "s": "Không cần nhập cài đặt"
+  },
+  {
+   "id": "WebPlugins:PluginNotRegistered",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugins are 'plugin' everywhere else, not 'tiện ích'.",
+   "was": "Tập lệnh đã chạy nhưng không đăng ký tiện ích nào có tên \"{{pluginName}}\"",
+   "s": "Tập lệnh đã chạy nhưng không đăng ký plugin nào có tên \"{{pluginName}}\""
+  },
+  {
+   "id": "Webhooks:Delivery",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Chuyển phát' is a courier service; a webhook is sent.",
+   "was": "Chuyển phát",
+   "s": "Lần gửi"
+  },
+  {
+   "id": "Webhooks:DeliveryDate",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'giao hàng' is delivery of goods; a webhook is sent.",
+   "was": "Ngày giao hàng",
+   "s": "Ngày gửi"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'giao hàng' is delivery of goods; a webhook is sent.",
+   "was": "Thời gian giao hàng",
+   "s": "Thời gian gửi"
+  },
+  {
+   "id": "Webhooks:DisableSSL",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Turning a feature off is 'tắt'.",
+   "was": "Vô hiệu hóa (không khuyến khích)",
+   "s": "Tắt (không khuyến khích)"
+  },
+  {
+   "id": "Webhooks:EnableSSL",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Turning a feature on is 'bật', as in 'Bật SSL'.",
+   "was": "Kích hoạt tính năng xác minh SSL",
+   "s": "Bật xác minh SSL"
+  },
+  {
+   "id": "Webhooks:FileDownloaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other events in the list have the form 'Đã ... tệp'.",
+   "was": "Tệp đã tải xuống",
+   "s": "Đã tải tệp xuống"
+  },
+  {
+   "id": "Webhooks:FolderDownloaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other events in the list have the form 'Đã ... thư mục'.",
+   "was": "Thư mục đã được tải xuống",
+   "s": "Đã tải thư mục xuống"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other events in the list have the form 'Đã ...'.",
+   "was": "Biểu mẫu đã dừng",
+   "s": "Đã dừng biểu mẫu"
+  },
+  {
+   "id": "Webhooks:IndividualEvents",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'cá nhân' means personal; the option lets the user pick separate events.",
+   "was": "Các sự kiện cá nhân",
+   "s": "Các sự kiện riêng lẻ"
+  },
+  {
+   "id": "Webhooks:ReadMore",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Stray capital in the middle of the link.",
+   "was": "Đọc Thêm",
+   "s": "Đọc thêm"
+  },
+  {
+   "id": "Webhooks:RoomArchived",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other events in the list have the form 'Đã ... phòng'.",
+   "was": "Phòng đã được lưu trữ",
+   "s": "Đã lưu trữ phòng"
+  },
+  {
+   "id": "Webhooks:SSLHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The English plural 'payloads' is kept, while other strings use 'payload'.",
+   "was": "Theo mặc định, chúng tôi xác minh chứng chỉ SSL khi gửi payloads.",
+   "s": "Theo mặc định, chúng tôi xác minh chứng chỉ SSL khi gửi payload."
+  },
+  {
+   "id": "Webhooks:SecretKeyHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'webhook secret' is left in English, while the field is called 'Khóa bí mật'.",
+   "was": "Thiết lập webhook secret cho phép bạn xác minh các yêu cầu được gửi đến URL payload.",
+   "s": "Thiết lập khóa bí mật của webhook cho phép bạn xác minh các yêu cầu được gửi đến URL payload."
+  },
+  {
+   "id": "Webhooks:SelectDeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'giao hàng' is delivery of goods; a webhook is sent.",
+   "was": "Chọn thời gian giao hàng",
+   "s": "Chọn thời gian gửi"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Only 'Webhook guide' is left of the sentence that invites the user to read it to learn more.",
+   "was": "Hướng dẫn Webhook",
+   "s": "Đọc hướng dẫn về Webhooks để tìm hiểu thêm."
+  },
+  {
+   "id": "Wizard:ErrorInstanceId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The field is called 'ID phiên bản'; 'Mã phiên bản (instance id)' names it differently and mixes in English.",
+   "was": "Mã phiên bản (instance id) không hợp lệ",
+   "s": "ID phiên bản không hợp lệ"
+  },
+  {
+   "id": "login/Errors:LoginWithBruteForce",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'ủy quyền' is granting authority; it is signing in that is blocked.",
+   "was": "Việc ủy quyền tạm thời bị chặn",
+   "s": "Đăng nhập tạm thời bị chặn"
+  },
+  {
+   "id": "login/Errors:OAuthApplicationDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling an OAuth application is 'tắt' in the settings.",
+   "was": "Ứng dụng này đã bị vô hiệu hóa",
+   "s": "Ứng dụng này đã bị tắt"
+  },
+  {
+   "id": "login/Errors:OAuthClientEmpty",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'khách hàng' is a customer; the OAuth client ID is 'ID máy khách'.",
+   "was": "Không thể tìm thấy ID khách hàng",
+   "s": "Không thể tìm thấy ID máy khách"
+  },
+  {
+   "id": "login/Errors:OAuthInvalidRequest",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'xác thực' is authentication; an OAuth authorization request is 'yêu cầu ủy quyền'.",
+   "was": "Yêu cầu xác thực không hợp lệ. Kiểm tra URI chuyển hướng trong cài đặt ứng dụng",
+   "s": "Yêu cầu ủy quyền không hợp lệ. Kiểm tra URI chuyển hướng trong cài đặt ứng dụng"
+  },
+  {
+   "id": "login/Errors:SsoError",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The English 'server' is left in; the term is 'máy chủ'.",
+   "was": "Lỗi server nội bộ",
+   "s": "Lỗi máy chủ nội bộ"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The phrase lacks 'đã bị' and reads broken, and single sign-on is 'Đăng nhập một lần' elsewhere.",
+   "was": "Xác thực một lần tắt",
+   "s": "Đăng nhập một lần đã bị tắt"
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'không hoạt động' means inactive; the account has been disabled.",
+   "was": "Người dùng này không hoạt động",
+   "s": "Người dùng này đã bị vô hiệu hóa"
+  }
+ ]
+}

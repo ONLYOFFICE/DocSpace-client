@@ -1,0 +1,584 @@
+{
+ "lang": "de",
+ "unit": "u04",
+ "at": "2026-12-24T13:33:47.642Z",
+ "hashes": "50ae7ca3f6294c88fe6f881186ed16e08babc3d2b02952825c28581e10b8aa5350ac5350daa782ab70ead2ffa3b4c879e26d6f156ac642062ac272bcf7c30a2a839527a36a616fc44848bfe26dd7639bf2a309cd4d6ec8cc27f9ab71607ceb06c21bccda386db44b3cf456425a199a1bbd3759a53731e6299833c1248abeba465c3ce3a61d89e6ec6fc286f25f5a3bd218f85fd73d570a929dc84ad468b21c42c75a59c9cf5cf92143aab9785a0c3e636ee350894292c658c49cf1e893e0cd0aaab89018aaa6f14e03580f9ed9ca8b046f11f34864aefb4b6b559f53739cf0cc04aafd2d68574dd14320762b3bb86c922ecd489c9c97b62b5af3cc9a8af4edea2674cbce121fe686cbcedcf6ed771d6702ececacc0017dd408a9bccb42d89c0968789bdd9b30730ebd593f459dd36554607d21e4b3618e0f0d45293533e70fad1c46559146b14838f8e0ab7cb853dfb522a41bfdb6d589890dd42c5870f8b12f3628e112ab83703610062973f3542807e14ecf1a02d18dfa03ac7df878ac315a94522240bae75c1c9ecb582459ef2e6539a2b4aec4c57b3f2a955f7372235f738366fba645b142b4804175f298a0703be8ca51aedd42c11dff2b8a68fdccc366f7d39f53f865382c216b80d7d3c94931a0758aa8b99f778ef0999757d6274aa6fd659e9358ed8dfd515a651562a75cfb575caa6de9748be961f887fc58d8f66668b0b75f2d3d190f30dc5d02f004642b0c0b2dfaa4732d49f8749ca6021daa6d50033f7fb40d9649fff7739070424517c7c2ca5d59d49e98668838883794078970d43fdbffce5b0c93b43bd12da6a974e7fbe552c5880e3911e4bb82dda69488ae498fe012e2d948988b377e739e0396b7f87118b37d94a2d990f141dbf8f6bd67b4ae8a84ed328b2f5d4647483b5677f0301a87c542762fa9881741ef9df8d7d934e04aab0577ccec1abfa561e5c4d5e5954a667e9b1ce3b4796be55d95074d6feacd49dc77a506d32e7d49f7f8f3add15ccb3468f194557f8b314af404b6b1d267c097edab202fe5e9bc5422fa11b211c7be7e06bd0ecea857a42aea61118ca4febb5a7c9cc358fceef7ebeebb303e70b0196023653ea45f35ccb472c6670dfe8bf051db93a89673f0c74697129cfaeb7908f2ac905792ad3d9051316b9dab6e8e8d3a1f00e6e2de77bbde84498a2fb85b263612c46fe160fe894739b84983bdd0e68c16dca4a0f519b40e7070c4f856644406ea2f0a64ff8d21ba5443b5a4c8a027e39b6b9b28c6850e327aaab8d492e83e334c6e77d9cd4c1c7a40a788072ef11e9480a9e9a96e854352aa225c228d2510b772d4b3503d425306d7ce5ecd090a0efc227a0c56a7d30ac5a425e38227844eae296e1f5c726fc372ecef795421ec274af2eb99c06ca69e608bf1ebaed9c3ea6d2ed8c462351dc3b729cb13e1b8d5fe880972038e2ba310643bb8473bea9bef767061bb65eedce968fc3d3cb270a5344e026dbd64bfc25c9603598ad85396175fdeca9a4316faa27d78c5a119eacf9f20d517241ad09ec9a5c1b6c9f1202d2ef38354e3a7cfad1a0161788213a3f15e4d50126df896406b4e146061b55ef477c7bc5ecef3ef98dc17ceec39ca14f27edffa61fb8e5dbebe220bd7ac12c1aa64befa2a825af19851f38e9ede3d697a7dd0b2e6e1f17bb1e87eacce8fe24c7e324ab7c4a5820cc072ba6cfbda29e9f2ff408bacff9d3277cc6c92a33ec46e2cbd403fc8c76d1dbe00467278c0c53c2071a7700c0d13f2865bb13010d30d360cb4c19e31758e499ed0e292fce509548ad6a9389613de7e9be57c653bf5d3ed07441a9e90d28195238cafbb5261a09e60b5dc9a15e38c633d076d44c0d67c1aeb0eeefba329dd3fecc6241ee55ac54992a544a38877cba3fc7e62644d834d8f187a9a31054ec3aa17dfadbc386c05de74ca0a2139de52eaf8de13cad321be694e27f2ea513ff6bd4caf3c88e0d7bd0946bcb862f4c61ba3f4491970833f1a0756f4c14df0233665245edba48a9ade4a80e92d2e333d1bf41f01dba483c9a5f20fd83da57fdb648c658069563ec32141c6076031700911848b6ee00d74d7d0f1ff8ff137823e26c60a041b8cb44d00b5c09d08b249f261461b5785ee7db264ad481a100c90c8d342867649efc6560365b772e2ad6c9c189ae29bf9dab1a6ef997352f5985b3eb0d89c4773bd5c61fcdb94f845285b7e23d56ff19f30a6c6d619e4f1497a3e49d70ac4c7c7d8265a3a06a9da77e1b388e9c300a3427360d589f350dfe7c7a212fb5cc337281a489723ad8a6fc6c4d51e51ac380d2297a58eb99344ca99781ea3d36fe1d88b0872b32465cf14f2b9e3e1d551e9a70e0b8a2324b255537e4c0faac92f4fefdf05e57bc08d7a4f20ba09ba2fc8b4cb5d8d053c639ed9aa8b0f4cb11d8b330a562cd6bb2bf5ca196ff7dfbc5367d07a8c1e1c42bf6bb977eaf8a4c7e682f6cd56c26b47cbdafaf64488d21183671261ce5a3d7153458b916252659f750baaabea6b71825fc6cc124bf80d01afc989556f52468eca739ae06433595a11223ac3718ecc12021919a21524fa75402e6965feacc14301bb55d5277dade83ac67ba419211223325ab1d452f21d9a1be14f0809878e6ad864b55340ce70ced15b89",
+ "findings": [
+  {
+   "id": "Common:SectionMoveConfirmation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Verschieben nach Papierkorb/Archiv' is ungrammatical with these section names; 'nach' is not used for containers.",
+   "was": "Verschieben nach {{sectionName}}?",
+   "s": "In „{{sectionName}}“ verschieben?"
+  },
+  {
+   "id": "Common:SectionMoveNotification",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section is always the trash (Papierkorb), so 'nach Papierkorb verschoben' is ungrammatical.",
+   "was": "Die Datei wird am {{date}} nach {{sectionName}} verschoben",
+   "s": "Die Datei wird am {{date}} in den {{sectionName}} verschoben"
+  },
+  {
+   "id": "Common:ServerSideEncryptionMethod",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Server-seitigen' is misspelled; the adjective is written 'serverseitig'.",
+   "was": "Methode der Server-seitigen Verschlüsselung",
+   "s": "Methode der serverseitigen Verschlüsselung"
+  },
+  {
+   "id": "Common:SpreadsheetGenerated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling message about the same file says 'Tabelle'; 'Tabellenblatt' is a single sheet inside a file.",
+   "was": "Das Tabellenblatt für {{formName}} wurde basierend auf allen ausgefüllten Kopien erstellt",
+   "s": "Die Tabelle für {{formName}} wurde basierend auf allen ausgefüllten Kopien erstellt"
+  },
+  {
+   "id": "Common:StopFilling",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Mit dem Ausfüllen stoppen' is not idiomatic German; 'stoppen' takes a direct object.",
+   "was": "Mit dem Ausfüllen stoppen",
+   "s": "Ausfüllen stoppen"
+  },
+  {
+   "id": "Common:StopFillingBody",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Fortsetzen des Formulars' says the form is resumed instead of filling it out, and 'abbrechen' does not match the button 'stoppen' and the status 'Gestoppt'.",
+   "was": "Möchten Sie das Ausfüllen wirklich abbrechen? Nach dem Abbruch ist ein Fortsetzen des Formulars nicht mehr möglich. Das Ausfüllen wird an der aktuellen Stelle abgebrochen. Die Datei wird als \"Gestoppt\" gekennzeichnet.",
+   "s": "Möchten Sie das Ausfüllen wirklich stoppen? Danach kann das Ausfüllen dieses Formulars nicht mehr fortgesetzt werden. Das Ausfüllen wird an der aktuellen Stelle gestoppt. Die Datei wird als \"Gestoppt\" gekennzeichnet."
+  },
+  {
+   "id": "Common:StopFillingTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Mit dem Ausfüllen stoppen' is not idiomatic German; 'stoppen' takes a direct object.",
+   "was": "Mit dem Ausfüllen stoppen?",
+   "s": "Ausfüllen stoppen?"
+  },
+  {
+   "id": "Common:StorageUsed",
+   "type": "style",
+   "sev": "minor",
+   "d": "A label with a definite article reads wrong in German.",
+   "was": "<1>Der belegte Speicherplatz:</1> {{amount}}",
+   "s": "<1>Belegter Speicherplatz:</1> {{amount}}"
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Units such as GB are neuter, so 'die nächste GB' is wrong, and 'rounded to the nearest' is not 'aufgerundet' (rounded up).",
+   "was": "Sie behalten Ihren vollen {{amount}}-Zugriff bis zum Ende Ihres bezahlten Abrechnungszeitraums. Überschreitet Ihr Speicherplatz zu Beginn des nächsten Zeitraums das neue Limit, wird Ihnen der tatsächliche Verbrauch, aufgerundet auf die nächste {{storageUnit}}, in Rechnung gestellt.",
+   "s": "Sie behalten Ihren vollen {{amount}}-Zugriff bis zum Ende Ihres bezahlten Abrechnungszeitraums. Überschreitet Ihr Speicherplatz zu Beginn des nächsten Zeitraums das neue Limit, wird Ihnen der tatsächliche Verbrauch, gerundet auf das nächste {{storageUnit}}, in Rechnung gestellt."
+  },
+  {
+   "id": "Common:SubmitToGallery",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Einreichen' takes 'bei', not 'zu', for the recipient.",
+   "was": "Zur Galerie einreichen",
+   "s": "Bei der Galerie einreichen"
+  },
+  {
+   "id": "Common:SubscriptionAutoRenewedWithUpdate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The date and the price details stand after the participle, copying English word order.",
+   "was": "Das Abonnement wird automatisch verlängert <1>am {{finalDate}}</1> mit aktualisierten Preisen und Spezifikationen — <1>{{price}}/Monat ({{amount}})</1>",
+   "s": "Das Abonnement wird <1>am {{finalDate}}</1> automatisch mit aktualisierten Preisen und Spezifikationen verlängert — <1>{{price}}/Monat ({{amount}})</1>"
+  },
+  {
+   "id": "Common:SubscriptionWillBeAutomaticallyRenewed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The date stands after the participle, copying English word order; the same sentence elsewhere is correct.",
+   "was": "Abonnement wird automatisch verlängert <1>am {{finalDate}}</1>",
+   "s": "Das Abonnement wird automatisch <1>am {{finalDate}}</1> verlängert"
+  },
+  {
+   "id": "Common:TemplateGallery",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs the linking 'n' ('Vorlagengalerie'), as the forms tour already writes it.",
+   "was": "Vorlagegalerie",
+   "s": "Vorlagengalerie"
+  },
+  {
+   "id": "Common:TemporaryStorage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Vorläufig' means provisional; the option is a temporary storage place next to 'Drittanbieter-Speicher'.",
+   "was": "Vorläufige Speicherung",
+   "s": "Temporärer Speicher"
+  },
+  {
+   "id": "Common:TokensProcessedInMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Month names need 'im' ('Im Dezember'), as in 'Ausgaben im {{month}}'.",
+   "was": "In {{month}} verarbeitete Tokens",
+   "s": "Im {{month}} verarbeitete Tokens"
+  },
+  {
+   "id": "Common:TopUpCreditsChargeHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "An amount is 'abgebucht'; 'belastet' is said of an account or a card.",
+   "was": "Der eingegebene Betrag wird nach dem Hinzufügen Ihrer Zahlungsmethode belastet",
+   "s": "Der eingegebene Betrag wird nach dem Hinzufügen Ihrer Zahlungsmethode abgebucht"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The first sentence is an infinitive without 'Sie', while the second and the rest of the tour use the imperative.",
+   "was": "Verwalten, wer auf diesen Formularraum zugreifen kann. Fügen Sie Formular-Admins und Formular-Manager hinzu, um die Berechtigungen zu steuern.",
+   "s": "Verwalten Sie, wer auf diesen Formularraum zugreifen kann. Fügen Sie Formular-Admins und Formular-Manager hinzu, um die Berechtigungen zu steuern."
+  },
+  {
+   "id": "Common:TrashAutoDeleteWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section is always the trash, so 'in Papierkorb' lacks the article.",
+   "was": "Elemente in {{sectionName}} werden nach 30 Tagen automatisch gelöscht.",
+   "s": "Elemente im {{sectionName}} werden nach 30 Tagen automatisch gelöscht."
+  },
+  {
+   "id": "Common:TrashFunctionalityDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section is always the trash, so 'in Papierkorb' and 'aus Papierkorb' lack the article.",
+   "was": "Alle gelöschten Elemente aus {{appName}} werden hierher verschoben. Sie können versehentlich gelöschte Elemente wiederherstellen oder endgültig löschen. Elemente in {{sectionName}} werden nach 30 Tagen automatisch gelöscht. Bitte beachten Sie, dass aus {{sectionName}} gelöschte Elemente nicht wiederhergestellt werden können.",
+   "s": "Alle gelöschten Elemente aus {{appName}} werden hierher verschoben. Sie können versehentlich gelöschte Elemente wiederherstellen oder endgültig löschen. Elemente im {{sectionName}} werden nach 30 Tagen automatisch gelöscht. Bitte beachten Sie, dass aus dem {{sectionName}} gelöschte Elemente nicht wiederhergestellt werden können."
+  },
+  {
+   "id": "Common:TrashMoveConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section is always the trash, so 'nach Papierkorb' is ungrammatical.",
+   "was": "Benachrichtigung beim Verschieben von Elementen nach {{sectionName}} anzeigen",
+   "s": "Benachrichtigung beim Verschieben von Elementen in den {{sectionName}} anzeigen"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label shows the days remaining, but the German reads as the length of the trial.",
+   "was": "Testversion {{count}} Tage",
+   "s": "Testversion: noch {{count}} Tage"
+  },
+  {
+   "id": "Common:UnarchivedRoomAction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the room 'is not archived', while the toast confirms that it was taken out of the archive.",
+   "was": "Der Raum '{{name}}' ist nicht archiviert.",
+   "s": "Der Raum '{{name}}' wurde aus dem Archiv wiederhergestellt."
+  },
+  {
+   "id": "Common:UnarchivedRoomsAction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the rooms 'are not archived', while the toast confirms that they were taken out of the archive.",
+   "was": "Die Räume sind nicht archiviert.",
+   "s": "Die Räume wurden aus dem Archiv wiederhergestellt."
+  },
+  {
+   "id": "Common:Unpin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Entpinnen' is used only here; the messages about the same action speak of 'anheften' and 'die Anheftung aufheben'.",
+   "was": "Entpinnen",
+   "s": "Anheftung aufheben"
+  },
+  {
+   "id": "Common:UpgradeAutomationApiTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is named 'Automation API' in all other strings.",
+   "was": "Automatisierungs-API",
+   "s": "Automation API"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationAboutShort",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before 'Edition' is missing.",
+   "was": "Mehr Informationen zu {{license}} Edition auf der <1>offiziellen Website</1>",
+   "s": "Mehr Informationen zur {{license}} Edition auf der <1>offiziellen Website</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationDemo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'Demo' is missing.",
+   "was": "Fordern Sie Demo <1>hier</1> an",
+   "s": "Fordern Sie <1>hier</1> eine Demo an"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationPurchase",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong preposition: questions are sent 'an' an email address, not 'unter'.",
+   "was": "Senden Sie Ihre Fragen zum Kauf unter <1>{{email}}</1>",
+   "s": "Senden Sie Ihre Fragen zum Kauf an <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationSupport",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition before the URL is missing; the sibling string has 'unter'.",
+   "was": "Erhalten Sie technische Hilfe <1>{{helpUrl}}</1>",
+   "s": "Erhalten Sie technische Hilfe unter <1>{{helpUrl}}</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemSupportDescr",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Quick' is lost, and the definite article in 'den professionellen Support' is wrong.",
+   "was": "Erhalten Sie den professionellen Support bei allen Schwierigkeiten.",
+   "s": "Erhalten Sie schnelle, professionelle Hilfe bei allen Problemen."
+  },
+  {
+   "id": "Common:UseSSL",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox label is worded as an instruction; the sibling is 'HTTP nutzen'.",
+   "was": "Verwenden Sie SSL",
+   "s": "SSL verwenden"
+  },
+  {
+   "id": "Common:UseTemplate",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label is worded as an instruction to the user instead of the infinitive used on other buttons.",
+   "was": "Verwenden Sie diese Vorlage",
+   "s": "Diese Vorlage verwenden"
+  },
+  {
+   "id": "Common:UsersInvited",
+   "type": "style",
+   "sev": "minor",
+   "d": "The toast reports a completed action, but the German describes a state.",
+   "was": "Benutzer sind eingeladen",
+   "s": "Benutzer wurden eingeladen"
+  },
+  {
+   "id": "Common:ViewTiles",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Zellen' means cells; the tile view is 'Kachelansicht' in the interface.",
+   "was": "Zellen",
+   "s": "Kacheln"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "The step shows an action in progress, but the German reads as a command; the sibling steps use 'wird ...'.",
+   "was": "{{price}} zu Ihrem Wallet hinzufügen",
+   "s": "{{price}} wird Ihrem Wallet hinzugefügt"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The role is called 'Agentenmanager' in the interface; there is no 'Agentenadministrator'.",
+   "was": "Möchten Sie diesen Agenten wirklich verlassen? Sie können ihm über eine neue Einladung eines Agentenadministrators wieder beitreten.",
+   "s": "Möchten Sie diesen Agenten wirklich verlassen? Sie können ihm über eine neue Einladung eines Agentenmanagers wieder beitreten."
+  },
+  {
+   "id": "Common:WantToContinue",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Fortsetzen' needs an object; the intransitive verb is 'fortfahren', as in the other confirmations.",
+   "was": "Sind Sie sicher, dass Sie fortsetzen wollen?",
+   "s": "Sind Sie sicher, dass Sie fortfahren möchten?"
+  },
+  {
+   "id": "Common:WarningCopyToFormRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Das PDF-Formular {{organizationName}}' reads as one form with that name, while any PDF form of this kind is meant.",
+   "was": "Die Datei kann nicht in diesen Space kopiert werden. Bitte versuchen Sie, das PDF-Formular {{organizationName}} zu kopieren.",
+   "s": "Die Datei kann nicht in diesen Space kopiert werden. Bitte versuchen Sie stattdessen, ein {{organizationName}} PDF-Formular zu kopieren."
+  },
+  {
+   "id": "Common:Website",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Webseite' is a single page; the rest of the interface says 'Website'.",
+   "was": "Webseite",
+   "s": "Website"
+  },
+  {
+   "id": "Common:WelcomeStartUsing",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Beginnen mit' is an unfinished phrase ('Begin with') on a button.",
+   "was": "Beginnen mit",
+   "s": "Loslegen"
+  },
+  {
+   "id": "Common:WelcomeToAIForms",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Bei' requires the dative plural.",
+   "was": "Willkommen bei KI-Formulare",
+   "s": "Willkommen bei KI-Formularen"
+  },
+  {
+   "id": "Common:WhenBalanceGoesBellow",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb stands in the middle of a 'wenn' clause, which is wrong word order; a label before an input needs another wording.",
+   "was": "Wenn der Kontostand fällt unter",
+   "s": "Bei einem Kontostand unter"
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text is shown when no payment method was added, but the German speaks about a payment.",
+   "was": "Sie haben keine Zahlung hinzugefügt",
+   "s": "Sie haben keine Zahlungsmethode hinzugefügt"
+  },
+  {
+   "id": "CompletedForm:FormVDRSectionCompletedDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The 'Filling status' panel is called a field ('Feld').",
+   "was": "Der zugewiesene Teil des PDF-Formulars wurde erfolgreich ausgefüllt. Der Füllstatus des Formulars kann im Raum und über das Feld \"Füllstatus\" verfolgt werden. Sobald das Formular vollständig ausgefüllt ist, wird eine E-Mail-Benachrichtigung gesendet.",
+   "s": "Der zugewiesene Teil des PDF-Formulars wurde erfolgreich ausgefüllt. Der Füllstatus des Formulars kann im Raum und im Bereich \"Füllstatus\" verfolgt werden. Sobald das Formular vollständig ausgefüllt ist, wird eine E-Mail-Benachrichtigung gesendet."
+  },
+  {
+   "id": "CompletedForm:FormVDRYouFirstRecepientDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sie sind dazu bestimmt' means 'you are destined to'.",
+   "was": "Sie sind dazu bestimmt, das Formular als erster Empfänger auszufüllen. Eine Benachrichtigung wurde an Ihre E-Mail-Adresse gesendet. Sie können es jetzt ausfüllen oder den Link zum Ausfüllen kopieren und später zurückkehren.",
+   "s": "Sie wurden als erster Empfänger für das Ausfüllen des Formulars festgelegt. Eine Benachrichtigung wurde an Ihre E-Mail-Adresse gesendet. Sie können jetzt mit dem Ausfüllen beginnen oder den Link zum Ausfüllen kopieren und später zurückkehren."
+  },
+  {
+   "id": "Confirm:ConnectAppDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The app is called 'Authentifizierungs-App' in the next steps and in the settings.",
+   "was": "Scannen Sie den bereitgestellten QR-Code mit Ihrer Authenticator-App. Alternativ können Sie den angegebenen geheimen Schlüssel manuell in Ihre App eingeben: <1>{{ secretKey }}</1>.",
+   "s": "Scannen Sie den bereitgestellten QR-Code mit Ihrer Authentifizierungs-App. Alternativ können Sie den angegebenen geheimen Schlüssel manuell in Ihre App eingeben: <1>{{ secretKey }}</1>."
+  },
+  {
+   "id": "Confirm:CurrentNumber",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Mobile' is lost, while the title on the same page says 'Mobiltelefonnummer'.",
+   "was": "Ihre aktuelle Telefonnummer",
+   "s": "Ihre aktuelle Mobiltelefonnummer"
+  },
+  {
+   "id": "Confirm:EmailAndPasswordCopiedToClipboard",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural subject needs 'wurden'.",
+   "was": "E-Mail und Passwort wurde in die Zwischenablage kopiert",
+   "s": "E-Mail und Passwort wurden in die Zwischenablage kopiert"
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The first sentence lost 'enabled', the user is asked for a 'new' phone number, and 'auf dem Arbeitsbereich' has the wrong preposition.",
+   "was": "Die Zwei-Faktor-Authentifizierung ist für die zusätzliche Sicherheit. Geben Sie eine neue Telefonnummer ein, um die Arbeit auf dem Arbeitsbereich fortzusetzen. Die Mobiltelefonnummer muss im internationalen Format mit dem Ländercode eingegeben werden.",
+   "s": "Die Zwei-Faktor-Authentifizierung ist aktiviert, um zusätzliche Sicherheit zu bieten. Geben Sie Ihre Mobiltelefonnummer ein, um die Arbeit im Arbeitsbereich fortzusetzen. Die Mobiltelefonnummer muss im internationalen Format mit der Ländervorwahl eingegeben werden."
+  },
+  {
+   "id": "Confirm:SignUp",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The registration button says 'Anmelden' (sign in).",
+   "was": "Anmelden",
+   "s": "Registrieren"
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Shown after the workspace was deactivated, but tells the user that the account was deactivated; 'Seite' is also a page, not the website.",
+   "was": "Ihr Konto wurde erfolgreich deaktiviert. In 10 Sekunden werden Sie auf die <1>Seite</1> weitergeleitet.",
+   "s": "Ihr Arbeitsbereich wurde erfolgreich deaktiviert. In 10 Sekunden werden Sie auf die <1>Website</1> weitergeleitet."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown after the workspace was reactivated, but tells the user that the account was reactivated.",
+   "was": "Ihr Konto wurde erfolgreich wieder aktiviert. In 10 Sekunden werden Sie zum <1>Arbeitsbereich</1> weitergeleitet.",
+   "s": "Ihr Arbeitsbereich wurde erfolgreich wieder aktiviert. In 10 Sekunden werden Sie zum <1>Arbeitsbereich</1> weitergeleitet."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Shown after the whole workspace was deleted, but tells the user that the account was removed; 'Seite' is also a page, not the website.",
+   "was": "Ihr Konto wurde erfolgreich entfernt. In 10 Sekunden werden Sie auf die <1>Seite</1> weitergeleitet.",
+   "s": "Ihr Arbeitsbereich wurde erfolgreich gelöscht. In 10 Sekunden werden Sie auf die <1>Website</1> weitergeleitet."
+  },
+  {
+   "id": "ConvertDialog:ConversionMessage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'hochgeladenden', and the hyphen in 'Office Open XML-Format' is missing.",
+   "was": "Alle hochgeladenden Dokumente werden ins Office Open XML Format (DOCX, XLSX oder PPTX) für eine schnellere Bearbeitung konvertiert.",
+   "s": "Alle hochgeladenen Dokumente werden für eine schnellere Bearbeitung in das Office Open XML-Format (DOCX, XLSX oder PPTX) konvertiert."
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The file is saved as a PDF form, not a form saved as PDF.",
+   "was": "Geben Sie ein Passwort ein, um das Formular als PDF zu speichern",
+   "s": "Geben Sie ein Passwort ein, um die Datei als PDF-Formular zu speichern"
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Seriennummer' is the serial number of a product; a sequential number is meant.",
+   "was": "Aktivieren Sie die automatische Indexierung, um Dateien und Ordner nach Seriennummer zu indexieren. Die Sortierung nach Nummer wird für alle Benutzer als Standard festgelegt.",
+   "s": "Aktivieren Sie die automatische Indexierung, um Dateien und Ordner nach laufender Nummer zu indexieren. Die Sortierung nach Nummer wird für alle Benutzer als Standard festgelegt."
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomConfirmation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Weiterfahren' means to drive on in standard German, and 'anschließen' suggests plugging in hardware; the rest of the text says 'fortfahren' and 'verbinden'.",
+   "was": "Möchten Sie weiterfahren, ohne den Speicher anzuschließen?\nSie haben eine Speicheroption eines Drittanbieters ausgewählt, die noch nicht verbunden ist. Wenn Sie fortfahren, ohne den Dienst zu verbinden, wird diese Option nicht hinzugefügt.",
+   "s": "Möchten Sie fortfahren, ohne den Speicher zu verbinden?\nSie haben eine Speicheroption eines Drittanbieters ausgewählt, die noch nicht verbunden ist. Wenn Sie fortfahren, ohne den Dienst zu verbinden, wird diese Option nicht hinzugefügt."
+  },
+  {
+   "id": "CreateEditRoomDialog:RoomEditing",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The dialog edits one room, but the title speaks of rooms in general.",
+   "was": "Bearbeitung von Räumen",
+   "s": "Raum bearbeiten"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Drittspeicher' is not a word used for this; the term is 'Drittanbieter-Speicher'.",
+   "was": "Die Dateien werden in einem Drittspeicher {{thirdpartyTitle}} im Ordner \"{{thirdpartyFolderName}}\" gespeichert.\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "Die Dateien werden im Drittanbieter-Speicher {{thirdpartyTitle}} im Ordner \"{{thirdpartyFolderName}}\" gespeichert.\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "DataReassignmentDialog:DescriptionDataReassignment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of data created by contacts in general, while only the data of the selected contact is transferred.",
+   "was": "Wir werden freigegebene Dateien und Räume, die von Kontakten erstellt wurden, übertragen.",
+   "s": "Wir werden freigegebene Dateien und Räume, die von diesem Kontakt erstellt wurden, übertragen."
+  },
+  {
+   "id": "DataReassignmentDialog:RoomsOnlyReassignment",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Durch Kontaktaufnahme erstellt' means 'created by getting in touch'; the rooms were created by the contact.",
+   "was": "Wir übertragen die durch Kontaktaufnahme erstellten Räume.",
+   "s": "Wir werden die von diesem Kontakt erstellten Räume übertragen."
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesAndFoldersForever",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sie werden ... löschen' reads as a prediction or an order; 'you are about to' is 'Sie sind dabei' in the other dialogs.",
+   "was": "Sie werden die <strong>Dateien ({{filesCount}})</strong> und <strong>Ordner ({{foldersCount}})</strong> löschen.",
+   "s": "Sie sind dabei, die <strong>Dateien ({{filesCount}})</strong> und <strong>Ordner ({{foldersCount}})</strong> zu löschen."
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesForever",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sie werden ... löschen' reads as a prediction or an order, and the number in brackets stands before the noun, unlike the sibling strings.",
+   "was": "Sie werden <strong>({{filesCount}}) Dateien</strong> löschen.",
+   "s": "Sie sind dabei, <strong>Dateien ({{filesCount}})</strong> zu löschen."
+  },
+  {
+   "id": "DeleteDialog:DeleteFoldersForever",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sie werden ... löschen' reads as a prediction or an order, and the number in brackets stands before the noun, unlike the sibling strings.",
+   "was": "Sie werden <strong>({{foldersCount}}) Ordner</strong> löschen.",
+   "s": "Sie sind dabei, <strong>Ordner ({{foldersCount}})</strong> zu löschen."
+  },
+  {
+   "id": "DeleteDialog:DeleteItemForeverConfirm",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sie werden ... löschen' reads as a prediction or an order; 'you are about to' is 'Sie sind dabei' in the other dialogs.",
+   "was": "Sie werden <strong>{{name}}</strong> löschen.",
+   "s": "Sie sind dabei, <strong>{{name}}</strong> zu löschen."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The object is called 'Raumvorlage' in the sibling strings, not 'Vorlagenraum'.",
+   "was": "Möchten Sie den Vorlagenraum <1>«{{templateName}}»</1> wirklich löschen? Die Vorlage kann nicht wiederhergestellt werden.",
+   "s": "Möchten Sie die Raumvorlage <1>«{{templateName}}»</1> wirklich löschen? Die Vorlage kann nicht wiederhergestellt werden."
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sie werden ... entfernen' reads as a prediction or an order; 'you are about to' is 'Sie sind dabei' in the other dialogs.",
+   "was": "Sie werden <1>{{title}}</1> aus der Liste entfernen. Sind Sie sicher, dass Sie fortfahren möchten?",
+   "s": "Sie sind dabei, <1>{{title}}</1> aus der Liste zu entfernen. Sind Sie sicher, dass Sie fortfahren möchten?"
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescriptionPlural",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sie werden ... entfernen' reads as a prediction or an order, and the number in brackets stands before the noun, unlike the sibling strings.",
+   "was": "Sie werden <1>({{count}}) Elemente</1> aus der Liste entfernen. Sind Sie sicher, dass Sie fortfahren möchten?",
+   "s": "Sie sind dabei, <1>Elemente ({{count}})</1> aus der Liste zu entfernen. Sind Sie sicher, dass Sie fortfahren möchten?"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeletePersonalDataApplicable",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Anwendbar für' is a calque; a footnote says 'Gilt für'.",
+   "was": "*Anwendbar für die ausgewählten Benutzer, die solche Dateien und Ordner haben.",
+   "s": "*Gilt für die ausgewählten Benutzer, die solche Dateien und Ordner haben."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The admin is named right after the colon, so 'einem Administrator' is wrong, and the last sentence is an infinitive instead of an instruction.",
+   "was": "{{warningMessageMyDocuments}} Alle freigegebenen Dateien sowie Räume, die von diesem Kontakt erstellt wurden, werden automatisch einem Administrator zugewiesen, der die Löschung durchführt: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Daten manuell zuweisen, um einen anderen Zielbenutzer für die Zuweisung auszuwählen.",
+   "s": "{{warningMessageMyDocuments}} Alle freigegebenen Dateien sowie Räume, die von diesem Kontakt erstellt wurden, werden automatisch dem Administrator zugewiesen, der die Löschung durchführt: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Weisen Sie die Daten manuell zu, um einen anderen Zielbenutzer für die Zuweisung auszuwählen."
+  },
+  {
+   "id": "DocsConnect:AnonymousSupport",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Anonyme Unterstützung' means help given anonymously; the setting allows access without authentication.",
+   "was": "Anonyme Unterstützung",
+   "s": "Unterstützung für anonymen Zugriff"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still mentions own API keys, which English no longer does, and lacks the editing engine, the infrastructure and scaling of the service.",
+   "was": "Betten Sie {{productName}}-Editoren – Dokumente, Tabellenkalkulationen, Präsentationen, Formulare und PDFs – in Ihre eigene Plattform ein. Erstellen Sie Cloud-Instanzen mit Ihren eigenen API-Schlüsseln und lassen Sie Benutzer in Echtzeit im Rahmen eines flexiblen Abonnements gemeinsam bearbeiten.",
+   "s": "Betten Sie {{productName}} – eine Online-Bearbeitungs-Engine für Dokumente, Tabellenkalkulationen, Präsentationen, Formulare und PDFs – in Ihre eigene Infrastruktur ein. Erstellen Sie Cloud-Instanzen, ermöglichen Sie Ihren Benutzern die gemeinsame Bearbeitung in Echtzeit und skalieren Sie Ihren Dienst mit einem flexiblen Abonnement."
+  }
+ ]
+}

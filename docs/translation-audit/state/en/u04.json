@@ -1,0 +1,720 @@
+{
+ "lang": "en",
+ "unit": "u04",
+ "at": "2026-12-24T13:08:21.284Z",
+ "hashes": "0a9261c7b2aae76a49e346eda80239776584b172c34246e2b950212a14467730db38e363df7e2b0033fb5f4305f3bfb88b52fce45c2c9c8fb2886ad566797d0ddbb011668ee3ace10b8c68da589b3596b80bf5afcbe7b8e14a3b265f4a946f0c0e1cde2628a9ea3487d6b6a14cfc74ecd9bcc90997963d060c0bc1e5b714e367de5165fb292639d14c8f3ab477dfd43ff14d429c9684873ef3761461df7fd2d3dda449e793a4504ff19d6d18a50a8e4b81f84b4448179806f577c3423b3a02bc71481a4da0582a42fd883b1b7de4f0b31affee00ded7abcb3ebaf6cf5e68625c37d350d4e902f254393b619ab4272ebc9643680fb2f6e951c6a1bec79f158e4f267431d3dc126bc131d3269a2a35b515925f80b84a0065d1120b75d6f6d749a91cc6df1a764e08dbbd59be13a57210f3b7b4e13c9c8a31e46f492935f50d2a911a7e7c0b8a7e48381099d181b853dc44a8394c64b52712382767ec89483241c138d969d686ca38d0c41e99885fa3a3ae31ca5716f4f11408c82d01c3df0b84c31845d23cbae70b066d32a358c9bb4c6a5ff9b6b9668f699d3d3f84420d3f8442b6e06cb66add399f1c7a2fb32b561241db3a2a2e2a3ca4a9d2140c749c199de1f5434dcc254a53fd6e7e0dddd3c94cdd5ccc083a45d3d8c607ac1c34249f292f9f47180dc546a9873f690a5343825cfbc9d04b21424abfa9ad37bace5da8ecb01424bfe18dac504b46ed29a23d18743d676fc692cd240cd4d5959b0893d34b217b75a9de9cc9cc1356c9ad6eb2698ec587387d3f31f6ce950442ff12eb07691a59d892b9e9632ace44bec03b0c3277ef06e18483cf0b423b54353972f156f0228f62d8d2b997034d32816a9590eb71fef2dc64b0d6ef0202ae04a5aeedf7eede4257a549643eb22f0ad9260bc7ee231ded1cffdc712dd05910d08790fc985bf6f37c9f17d909e0134991361bfc056374bc1df24589332ffff5486be5741958c4c02cc11228dd0f3e3dd094e1445db37fa5fc83496180fd29c99b82d0386f19fcd3d455aa8ccaf448f852121353b911b25293a0e7b2072334d01350877380372816a2fe1e50ece02b8e9620c9a4d0ecf15302910040852520ccf86b0a92476f11f0ee00cda9a9a8967c71327318c7b15c52836d311a7c5792dee7990aa0069e45cb317398b86101ab59be4df481e003a60dbfe288b60a1c1a60700b4770ee4c60c22e1a4a9c123f95f7aa6660ec8eb8d620e102f889835a00ff8df5a0547e4cb85ce4557b55b2da91074795a9a320b3d1661697e4a430909b9390f2b27d2c8cd12f9caba959db74dff06ab7f506b32906200510b772d4b350eb72eef0d7cee18bd262e00bd683696e9e5da9539b5331c013f8162d14bcc92ae554d9ddecefa200c8a5ada501d22dfbc3343efc20356b5ee9c07a495438239ead38cc986462ae36488ef9696fb0cec95d0be36d2ed49ba1678929a804f84bc079179c5ba9e7d22d85ba6e3693ede71cce47881e065aaab263c52b36871d58affe74c1cea39a36b7bac3c7bb7b2e726d2a880ca9e824bcce202d548bcc931adbdb99decc930235f4f1d082c994b7283e12a4e4e66b5aa434e1c51b98d9f862d56db92a7ce4cc9d19dd80321862082f7b62f27e4665a8442cf66a8f37be7ade9abeae4c1562ac0f9c2c3111a258a02ee4c65509f3da6361266f8626f40e46a71b9d2b9f25636c709b90b795437f83453d578133bf4fbe9c316226020aa468cb09a421ec7eaf3bee97ae5e1ceb241d58159b07261d34dcdd31ee96391040b60210f45975db98b83cd76ead71ac5d4a71768933d096f7d5653ff2256a584c4116216d9330ba1ba0617872a4ee1a75829dbd7d7948fde2441e731a5a3b43fae1cdff9c70e59b10f213f71d4060c24fee77cb88a22bb8ab38d85ac64ed106ca71659cf038260dbc384a71edb469c3074fde5208ff060278f8ef42fdc00fd5c988916e8abd41c221065b96b235002c6f14880effeaf7c63b668c78f7b6f26c450704a1da68653bd8f7a1352ae55618946860b0124ff84e73510ca9e52e8bbe3b791750e7d64f98dd756e3d0cad8bdcd14ca0d037bc523e8685582201e64205b40c7bad6ee118a0dab56f06836beb016d2b334902f39406d3b66e52e9c7795884be57be223319f02be64aed9ad6ed13874b58a1ae7f4183dedc488605e04680ff255ba04ac6ae28c547c84bf203c4fce6ce19a515df3ddd7c4738219abc03421ae5af6b6a37e13fc9e4fe1f2bd063e912a09ba8e428d6b338e1578fa9afede158f8b13b3c633728487d7453da4b6fc66374d949b9abca12e24248440a45f435781ed0c784adc93a614079dabe2f30092983fd5405b844810b8ac78fb7b014f44c0f198adfa2d6d6f38b0072b43ecfa20d0de27ab309bd04acaf51a65aa704976a0e1892355f4461dc0771108f7575cc57328cea03bf9ad263adf127bb929c752d8ec7e682f6ae895fc896a45ab33639eec27a54b8c8e0cd36a0530b458b3f98a9562d6dda9cea4ddcc4518537e12103dc58df51682ef39108d53a5f967f4108ece3295f64d207212eb73c1b351a925c035bf225d6f816217ffa10ab02bf778b0054e59cc9ed45733c63991ef8270e07032074ec64a55dbac6f55c5ace25b1e1fd0dd4419f6e",
+ "findings": [
+  {
+   "id": "Common:SelectorFormRoomEmptyScreenDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The user creates a new, not yet mentioned space, so the indefinite article is needed (compare 'via a Form filling space').",
+   "was": "To share your form and collect responses, please create the Form filling space.",
+   "s": "To share your form and collect responses, please create a Form filling space."
+  },
+  {
+   "id": "Common:ServerSideEncryptionMethod",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Server-side' is a compound modifier and needs a hyphen, as in the sibling string 'Server-Side Encryption'.",
+   "was": "Server Side Encryption Method",
+   "s": "Server-Side Encryption Method"
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product is called 'workspace' everywhere else in the interface, not 'portal'.",
+   "was": "Set spending limits for the whole portal and per user. <1>One limit covers both AI agents & tools and AI search.</1>",
+   "s": "Set spending limits for the whole workspace and per user. <1>One limit covers both AI agents & tools and AI search.</1>"
+  },
+  {
+   "id": "Common:SetQuotaStorageLimit",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Articles are missing before the countable nouns 'quota' and 'storage limit'.",
+   "was": "Set quota to define storage limit.",
+   "s": "Set a quota to define the storage limit."
+  },
+  {
+   "id": "Common:ShareForUsers",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "Wrong preposition: the header introduces the people the item is shared with, and one shares with users, not for users.",
+   "was": "Share for users",
+   "s": "Share with users"
+  },
+  {
+   "id": "Common:StartFillingBarDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The second sentence has no final period although the first one has.",
+   "was": "Select who will complete the fields for each recipient role on this form. Select a recipient role and assign it to a space member",
+   "s": "Select who will complete the fields for each recipient role on this form. Select a recipient role and assign it to a space member."
+  },
+  {
+   "id": "Common:StartupSuggestion",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before the plan name.",
+   "was": "Do more with {{planName}} plan",
+   "s": "Do more with the {{planName}} plan"
+  },
+  {
+   "id": "Common:StartupTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before 'free ... plan'.",
+   "was": "You are using free {{planName}} plan",
+   "s": "You are using the free {{planName}} plan"
+  },
+  {
+   "id": "Common:SwitchToThumbnails",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A noun used as a modifier is singular: 'thumbnail view'.",
+   "was": "Switch to thumbnails view",
+   "s": "Switch to thumbnail view"
+  },
+  {
+   "id": "Common:ThirdPartyDisconnectPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "{{service}} is the connection title (e.g. Google Drive), so the article before it is wrong.",
+   "was": "Are you sure you want to remove the {{service}}? This will not affect your {{account}} account in any way.",
+   "s": "Are you sure you want to remove {{service}}? This will not affect your {{account}} account in any way."
+  },
+  {
+   "id": "Common:ThirdPartyStorageDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "No folder was mentioned before, so 'the existing one' must be 'an existing one'.",
+   "was": "Use third-party services as data storage for this room. You can create a new folder or select the existing one in the connected storage.",
+   "s": "Use third-party services as data storage for this room. You can create a new folder or select an existing one in the connected storage."
+  },
+  {
+   "id": "Common:TitleShowActions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case in a tooltip, while sibling tooltips such as 'Show version history' and 'Show menu' use sentence case.",
+   "was": "Show File Actions",
+   "s": "Show file actions"
+  },
+  {
+   "id": "Common:TitleShowFolderActions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case in a tooltip, while sibling tooltips such as 'Show version history' and 'Show menu' use sentence case.",
+   "was": "Show Folder Actions",
+   "s": "Show folder actions"
+  },
+  {
+   "id": "Common:TopUpAndActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling buttons 'Top up & Pay', 'Top up & Renew', 'Top up & Upgrade' and 'Top up & Buy' capitalize the second verb.",
+   "was": "Top up & activate",
+   "s": "Top up & Activate"
+  },
+  {
+   "id": "Common:TopUpDelayedPaymentMethodWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is capitalized here, while the sibling top-up messages write 'your wallet'.",
+   "was": "Bank transfers may take several business days to process. Credits will be added to your Wallet only after the funds arrive.",
+   "s": "Bank transfers may take several business days to process. Credits will be added to your wallet only after the funds arrive."
+  },
+  {
+   "id": "Common:TopUpInProgress",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The noun is written with a hyphen ('top-up'), as in the sibling strings; 'top up' is the verb.",
+   "was": "Top up in progress",
+   "s": "Top-up in progress"
+  },
+  {
+   "id": "Common:TopUpWalletStorageHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is capitalized here, while the parallel hint TopUpAndUpgradeHint writes 'Your wallet will be topped up'.",
+   "was": "Your Wallet will be topped up by <1>{{currency}}</1>. Return after the funds arrive to purchase additional storage. Top-up amounts are rounded up to the next whole dollar.",
+   "s": "Your wallet will be topped up by <1>{{currency}}</1>. Return after the funds arrive to purchase additional storage. Top-up amounts are rounded up to the next whole dollar."
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The object is called a 'form space' and the roles 'Form admins' and 'Form managers' in the rest of the interface, not 'forms room', 'Form Admins' and 'Form Managers'.",
+   "was": "Manage who can access this forms room. Add Form Admins and Form Managers to control permissions.",
+   "s": "Manage who can access this form space. Add Form admins and Form managers to control permissions."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The object is called a 'form space' in the rest of the interface, not 'forms room'.",
+   "was": "Manage your subscription plan and payment details for this forms room.",
+   "s": "Manage your subscription plan and payment details for this form space."
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "source_error",
+   "sev": "major",
+   "d": "The label shows the days remaining, but the text reads as a broken phrase or as the trial length because 'left' is missing.",
+   "was": "Trial {{count}} days",
+   "s": "Trial: {{count}} days left"
+  },
+  {
+   "id": "Common:TurnOffDiskSpaceLimit",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'disk space limit'.",
+   "was": "Turn off disk space limit for this workspace.",
+   "s": "Turn off the disk space limit for this workspace."
+  },
+  {
+   "id": "Common:UpgradeLearnMoreAbout",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The words 'on the' are missing before the link, so the sentence is broken; the sibling UpgradeToProBannerInformationAboutShort has them.",
+   "was": "Learn more about {{organizationName}} {{license}} <1>official website</1>",
+   "s": "Learn more about {{organizationName}} {{license}} on the <1>official website</1>"
+  },
+  {
+   "id": "Common:UpgradeMobileEditingDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The list has no 'and' before its last item, and 'no app required' is spliced on with a comma.",
+   "was": "Edit docs, sheets, slides, PDFs right from your mobile browser, no app required.",
+   "s": "Edit docs, sheets, slides, and PDFs right from your mobile browser — no app required."
+  },
+  {
+   "id": "Common:UpgradeToProBannerHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before 'enterprise-ready office suite'.",
+   "was": "Get free access to enterprise-ready office suite for 30 days",
+   "s": "Get free access to an enterprise-ready office suite for 30 days"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationDemo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'demonstration'.",
+   "was": "Request demonstration <1>here</1>",
+   "s": "Request a demonstration <1>here</1>"
+  },
+  {
+   "id": "Common:UpgradeToProBannerInformationSupport",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The preposition 'at' before the URL is missing; the sibling UpgradeGetTechAssistance has it.",
+   "was": "Get tech assistance <1>{{helpUrl}}</1>",
+   "s": "Get tech assistance at <1>{{helpUrl}}</1>"
+  },
+  {
+   "id": "Common:UseHttp",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The protocol name is an acronym and must be written HTTP, like SSL in 'Use SSL'.",
+   "was": "Use Http",
+   "s": "Use HTTP"
+  },
+  {
+   "id": "Common:VirtualDataRoomDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The list of three actions has no 'and' before the last one.",
+   "was": "Use VDR for advanced file security and transparency. Set watermarks, automatically index and track all content, restrict downloading and copying.",
+   "s": "Use VDR for advanced file security and transparency. Set watermarks, automatically index and track all content, and restrict downloading and copying."
+  },
+  {
+   "id": "Common:WalletDelayedPaymentMethodBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is capitalized here, while most messages write 'your wallet balance'.",
+   "was": "SEPA transfer sent. Funds can take several business days to arrive. Your Wallet balance will update automatically after the funds arrive. You can still top up again, including by card.",
+   "s": "SEPA transfer sent. Funds can take several business days to arrive. Your wallet balance will update automatically after the funds arrive. You can still top up again, including by card."
+  },
+  {
+   "id": "Common:WalletTopUpDelayedCallout",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is capitalized here, while most messages write 'your wallet balance'.",
+   "was": "Your Wallet balance updates automatically after the funds arrive. You can top up again, including by card.",
+   "s": "Your wallet balance updates automatically after the funds arrive. You can top up again, including by card."
+  },
+  {
+   "id": "Common:WalletTopUpDelayedStepFunds",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is capitalized here, while the sibling steps write 'your wallet' ('Adding {{price}} to your wallet').",
+   "was": "Funds will be added to your Wallet",
+   "s": "Funds will be added to your wallet"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The article is missing before 'new invitation', and the role is called 'agent manager' in the interface, as in LeaveAgentConversationsWarning, not 'agent admin'.",
+   "was": "Do you really want to leave this agent? You will be able to join it again via new invitation by an agent admin.",
+   "s": "Do you really want to leave this agent? You will be able to join it again via a new invitation from an agent manager."
+  },
+  {
+   "id": "Common:WantLeaveRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before 'new invitation', and an invitation comes 'from', not 'by', a person.",
+   "was": "Do you really want to leave this room? You will be able to join it again via new invitation by a room admin.",
+   "s": "Do you really want to leave this room? You will be able to join it again via a new invitation from a room admin."
+  },
+  {
+   "id": "Common:WarningCopyToFormRoom",
+   "type": "source_error",
+   "sev": "major",
+   "d": "'Please try to copy the ... PDF form' sounds as if a particular form was meant; the message should say that an {{organizationName}} PDF form is required.",
+   "was": "The file cannot be copied to this space. Please try to copy the {{organizationName}} PDF form.",
+   "s": "The file cannot be copied to this space. Please try copying an {{organizationName}} PDF form instead."
+  },
+  {
+   "id": "Common:WebSearchEngineDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Web' is capitalized in mid-sentence and the final period is missing.",
+   "was": "Use a Web search engine to enhance AI chats with real-time information from the internet",
+   "s": "Use a web search engine to enhance AI chats with real-time information from the internet."
+  },
+  {
+   "id": "Common:WelcomeFeature1",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'From templates or scratch' breaks the set phrase 'from scratch'; the preposition must be repeated.",
+   "was": "Create PDF forms from templates or scratch",
+   "s": "Create PDF forms from templates or from scratch"
+  },
+  {
+   "id": "Common:WhenBalanceGoesBellow",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'balance'; the sibling string says 'When the balance drops to'.",
+   "was": "When balance goes below",
+   "s": "When the balance goes below"
+  },
+  {
+   "id": "Common:WhiteLabelLogoSubtitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The two alternatives run together without a comma before 'or'.",
+   "was": "Upload your logo with a transparent background (PNG, SVG, or JPG) for both light and dark themes or just enter your text below and we'll generate one for you.",
+   "s": "Upload your logo with a transparent background (PNG, SVG, or JPG) for both light and dark themes, or just enter your text below and we'll generate one for you."
+  },
+  {
+   "id": "Common:WhiteLabelTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The articles before 'Retina displays' and 'displays' are wrong, 'resolutions' should be singular, and a comma is missing after the introductory phrase.",
+   "was": "The sizes are shown for the Retina displays. For the displays with standard resolutions the logo width and height will be resized accordingly upon upload.",
+   "s": "The sizes are shown for Retina displays. For displays with standard resolution, the logo width and height will be resized accordingly upon upload."
+  },
+  {
+   "id": "Common:YouDontHaveEnoughPermission",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "In the sense of access rights the noun is countable and must be plural here.",
+   "was": "You don't have enough permission",
+   "s": "You don't have enough permissions"
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The text is shown when no payment method was added, but the word 'method' is missing, so it speaks about a payment.",
+   "was": "You have not added any payment",
+   "s": "You have not added any payment method"
+  },
+  {
+   "id": "Common:YouWillBeContacted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dangling participle: it reads as if the sales team creates the request.",
+   "was": "The sales team will contact you after creating the request.",
+   "s": "The sales team will contact you after you create the request."
+  },
+  {
+   "id": "CompletedForm:CompletedFormDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The auxiliary verb is missing.",
+   "was": "Your form completed and saved",
+   "s": "Your form has been completed and saved"
+  },
+  {
+   "id": "CompletedForm:DescriptionForRegisteredUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb 'is' is missing.",
+   "was": "Your submitted PDF form available to you in the Complete folder.",
+   "s": "Your submitted PDF form is available to you in the Complete folder."
+  },
+  {
+   "id": "CompletedForm:FormFinalized",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the sibling headings 'Form completed successfully' and 'The form is completed' use sentence case.",
+   "was": "Form Finalized",
+   "s": "Form finalized"
+  },
+  {
+   "id": "CompletedForm:FormSectionCompleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the sibling headings 'Form completed successfully' and 'The form is completed' use sentence case.",
+   "was": "Form Section Completed",
+   "s": "Form section completed"
+  },
+  {
+   "id": "CompletedForm:FormVDRConfirmationOfStartTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Articles are missing and 'ready for filling in room' is not idiomatic English.",
+   "was": "Form is ready for filling in room",
+   "s": "The form is ready to be filled out in the room"
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "One agrees to a policy, not with it, and the period belongs outside the link.",
+   "was": "By clicking \"Disable my account\" you agree with our <1>Privacy policy.</1>",
+   "s": "By clicking \"Disable my account\", you agree to our <1>Privacy policy</1>."
+  },
+  {
+   "id": "Confirm:EnterAppCodeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing and the word order '6-digit generated code from your app' is wrong.",
+   "was": "Enter 6-digit generated code from your app. If you don't have access to your phone, use the backup codes.",
+   "s": "Enter the 6-digit code generated by your app. If you don't have access to your phone, use the backup codes."
+  },
+  {
+   "id": "Confirm:EnterAppCodeTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The app is called 'authenticator app' in the sibling strings, not 'authentication app', and the articles are missing.",
+   "was": "Enter code from authentication app",
+   "s": "Enter the code from your authenticator app"
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before 'two-factor authentication' is superfluous, the one before 'mobile phone number' is missing, and a format is used 'in', not 'using'.",
+   "was": "The two-factor authentication is enabled to provide additional security. Enter your mobile phone number to continue working in the workspace. Mobile phone number must be entered using an international format with the country code.",
+   "s": "Two-factor authentication is enabled to provide additional security. Enter your mobile phone number to continue working in the workspace. The mobile phone number must be entered in international format with the country code."
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "source_error",
+   "sev": "critical",
+   "d": "The message is shown after the workspace was deactivated (PortalSuspend page), but it says that the user's account was deactivated; the translator comment repeats the mistake.",
+   "was": "Your account has been successfully deactivated. In 10 seconds you will be redirected to the <1>site</1>.",
+   "s": "Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the <1>site</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "source_error",
+   "sev": "critical",
+   "d": "The message is shown after the workspace was reactivated (PortalContinue page), but it says that the user's account was reactivated; the translator comment repeats the mistake.",
+   "was": "Your account has been successfully reactivated. In 10 seconds you will be redirected to the <1>workspace</1>.",
+   "s": "Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the <1>workspace</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "source_error",
+   "sev": "critical",
+   "d": "The message is shown after the whole workspace was deleted (PortalRemove page), but it says that the user's account was removed; the translator comment repeats the mistake.",
+   "was": "Your account has been successfully removed. In 10 seconds you will be redirected to the <1>site</1>.",
+   "s": "Your workspace has been successfully deleted. In 10 seconds you will be redirected to the <1>site</1>."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the other settings titles of the same dialog ('File lifetime', 'Automatic indexing') use sentence case.",
+   "was": "System Folders",
+   "s": "System folders"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'storage limit'.",
+   "was": "Storage quota set per room. You can change this value or turn off storage limit.",
+   "s": "Storage quota set per room. You can change this value or turn off the storage limit."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'storage limit'.",
+   "was": "Storage quota set per agent. You can change this value or turn off storage limit.",
+   "s": "Storage quota set per agent. You can change this value or turn off the storage limit."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionFormSpace",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'storage limit'.",
+   "was": "Storage quota set per space. You can change this value or turn off storage limit.",
+   "s": "Storage quota set per space. You can change this value or turn off the storage limit."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionKnowledgeBase",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'storage limit'.",
+   "was": "Storage quota set per knowledge base. You can change this value or turn off storage limit.",
+   "s": "Storage quota set per knowledge base. You can change this value or turn off the storage limit."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionSkillSet",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'storage limit'.",
+   "was": "Storage quota set per skill set. You can change this value or turn off storage limit.",
+   "s": "Storage quota set per skill set. You can change this value or turn off the storage limit."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Before, you need to connect' is not English; 'First' is meant.",
+   "was": "Before, you need to connect the corresponding service in the “Integration” section. Otherwise, the connection will not be possible.",
+   "s": "First, you need to connect the corresponding service in the “Integration” section. Otherwise, the connection will not be possible."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageRoomAdminNoStorageAlert",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Storage' is uncountable here, so 'a third-party storage' is wrong.",
+   "was": "To connect a third-party storage, you need to add the corresponding service in the Integration section of workspace settings. Contact the owner or Full admin to enable the integration.",
+   "s": "To connect third-party storage, you need to add the corresponding service in the Integration section of workspace settings. Contact the owner or Full admin to enable the integration."
+  },
+  {
+   "id": "CreateEditRoomDialog:UserEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the other labels of the watermark settings ('Viewer info', 'Add static text') use sentence case.",
+   "was": "User Email",
+   "s": "User email"
+  },
+  {
+   "id": "CreateEditRoomDialog:UserIPAddress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the other labels of the watermark settings ('Viewer info', 'Add static text') use sentence case.",
+   "was": "User IP Address",
+   "s": "User IP address"
+  },
+  {
+   "id": "CreateEditRoomDialog:UserName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the other labels of the watermark settings ('Viewer info', 'Add static text') use sentence case.",
+   "was": "User Name",
+   "s": "User name"
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the other labels of the watermark settings ('Viewer info', 'Add static text') use sentence case.",
+   "was": "Watermark Preview",
+   "s": "Watermark preview"
+  },
+  {
+   "id": "DashboardTour:WelcomeDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Without a dash 'all in one place' attaches to 'busywork' instead of summing up the whole list.",
+   "was": "Create documents, collaborate in rooms, collect data with forms, and let AI handle the busywork all in one place. Ready for a quick tour?",
+   "s": "Create documents, collaborate in rooms, collect data with forms, and let AI handle the busywork — all in one place. Ready for a quick tour?"
+  },
+  {
+   "id": "DataReassignmentDialog:DescriptionDataReassignment",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before 'contact'.",
+   "was": "We will transfer shared files and rooms created by contact.",
+   "s": "We will transfer shared files and rooms created by the contact."
+  },
+  {
+   "id": "DataReassignmentDialog:ReassigningDataToAnother",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Take a considerable time' is unidiomatic; 'a considerable amount of time' is needed.",
+   "was": "The process of data reassignment from user <0>{{fromUser}}</0> to user <1>{{toUser}}</1> has started. Please note that it may take a considerable time.",
+   "s": "The process of data reassignment from user <0>{{fromUser}}</0> to user <1>{{toUser}}</1> has started. Please note that it may take a considerable amount of time."
+  },
+  {
+   "id": "DataReassignmentDialog:ReassigningDataToItself",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Take a considerable time' is unidiomatic; 'a considerable amount of time' is needed.",
+   "was": "The process of data reassignment from user <0>{{fromUser}}</0> to user <1>{{toUser}}</1> <2>{{you}}</2> has started. Please note that it may take a considerable time.",
+   "s": "The process of data reassignment from user <0>{{fromUser}}</0> to user <1>{{toUser}}</1> <2>{{you}}</2> has started. Please note that it may take a considerable amount of time."
+  },
+  {
+   "id": "DataReassignmentDialog:RoomsOnlyReassignment",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before 'contact'.",
+   "was": "We will transfer rooms created by contact.",
+   "s": "We will transfer rooms created by the contact."
+  },
+  {
+   "id": "DeepLink:DeepLinkText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: other strings say 'in the workspace', not 'on the workspace'.",
+   "was": "You can open the document on the workspace or in the mobile application",
+   "s": "You can open the document in the workspace or in the mobile application"
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, and the object is called 'room template' in the sibling strings, not 'template room'.",
+   "was": "Do you really want to delete template room <1>«{{templateName}}»</1>? The template cannot be restored.",
+   "s": "Do you really want to delete the room template <1>«{{templateName}}»</1>? The template cannot be restored."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplates",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'selected room templates'.",
+   "was": "Do you really want to delete selected room templates? They cannot be restored.",
+   "s": "Do you really want to delete the selected room templates? They cannot be restored."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeletePersonalDataApplicable",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The adjective 'applicable' takes 'to', not 'for'.",
+   "was": "*Applicable for the selected users who have such files and folders.",
+   "s": "*Applicable to the selected users who have such files and folders."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The admin is named right after the colon, so the definite article is needed.",
+   "was": "{{warningMessageMyDocuments}} All shared files as well as rooms created by this contact will be reassigned automatically to an admin performing the deletion: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Reassign data manually to choose another destination user for reassignment.",
+   "s": "{{warningMessageMyDocuments}} All shared files as well as rooms created by this contact will be reassigned automatically to the admin performing the deletion: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Reassign data manually to choose another destination user for reassignment."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Being an owner' is a calque, and a workspace has only one owner.",
+   "was": "Being an owner of this workspace, you must transfer the ownership to another user before you can disable your account. Please choose a new owner to proceed.",
+   "s": "As the owner of this workspace, you must transfer the ownership to another user before you can disable your account. Please choose a new owner to proceed."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Instructions for account disabling' is a calque nobody would write.",
+   "was": "Send the instructions for account disabling to the email address",
+   "s": "Send the instructions for disabling your account to the email address"
+  },
+  {
+   "id": "DocsConnect:AccessRules",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the sibling section headers ('File size limits', 'Anonymous support') and 'Reset access rules' use sentence case.",
+   "was": "Access Rules",
+   "s": "Access rules"
+  },
+  {
+   "id": "DocsConnect:AddRule",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the dialog it opens is titled 'Add access rule' and other buttons use sentence case.",
+   "was": "Add Rule",
+   "s": "Add rule"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before 'online editing engine', and so is the serial comma before the last action.",
+   "was": "Embed {{productName}} — online editing engine for documents, spreadsheets, presentations, forms, and PDFs — into your own infrastructure. Create cloud instances, enable real-time co-editing for your users and scale your service with a flexible subscription.",
+   "s": "Embed {{productName}} — an online editing engine for documents, spreadsheets, presentations, forms, and PDFs — into your own infrastructure. Create cloud instances, enable real-time co-editing for your users, and scale your service with a flexible subscription."
+  },
+  {
+   "id": "DocsConnect:DropInIntegrationDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "This text promises '40+ ready connectors' while PromoDescription of the same product promises '50+ ready-made connectors'; the number and the term must agree (confirm the right figure with the product team).",
+   "was": "Docs API and WOPI, 40+ ready connectors, and samples for every language.",
+   "s": "Docs API and WOPI, 50+ ready-made connectors, and samples for every language."
+  },
+  {
+   "id": "DocsConnect:IpFiltering",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while the sibling section headers ('File size limits', 'Anonymous support') use sentence case.",
+   "was": "IP Filtering",
+   "s": "IP filtering"
+  },
+  {
+   "id": "DocsConnect:MaxDownloadBytesDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A space is missing between the number and the unit.",
+   "was": "Maximum number of bytes that can be downloaded (e.g., 104857600 = 100MB)",
+   "s": "Maximum number of bytes that can be downloaded (e.g., 104857600 = 100 MB)"
+  },
+  {
+   "id": "DocsConnect:PreviewDesktopOnlyTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'desktop version'.",
+   "was": "This section is only available in desktop version",
+   "s": "This section is only available in the desktop version"
+  },
+  {
+   "id": "DocsConnect:PromoDevPackNote",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is broken: 'Get the Dev Pack unlocks' has two verbs and no valid subject.",
+   "was": "Get the Dev Pack unlocks the <1>Automation API</1> and <2>branding options</2>.",
+   "s": "Get the Dev Pack to unlock the <1>Automation API</1> and <2>branding options</2>."
+  },
+  {
+   "id": "DocsConnect:TariffPlanAutoCanceled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired renewal string and the rest of the Docs Connect page speak of a 'subscription', not a 'tariff plan'.",
+   "was": "Tariff plan will be automatically canceled <1>on {{date}}</1>",
+   "s": "Subscription will be automatically canceled <1>on {{date}}</1>"
+  },
+  {
+   "id": "DocsConnect:TopUpWalletHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is capitalized here, while the sibling hints TopUpHint and InsufficientCreditsForSubscription write 'wallet'.",
+   "was": "There aren't enough credits for the selected {{service}} subscription. Top up your Wallet, then return to complete the purchase.",
+   "s": "There aren't enough credits for the selected {{service}} subscription. Top up your wallet, then return to complete the purchase."
+  },
+  {
+   "id": "DocsConnect:TotalDueTodayTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Users' is countable, so 'number' is needed instead of 'amount'.",
+   "was": "Today, you're only paying for the selected amount of users for the remaining days until your billing date. Moving forward, the full amount will be charged once per billing cycle on your regular billing date.",
+   "s": "Today, you're only paying for the selected number of users for the remaining days until your billing date. Moving forward, the full amount will be charged once per billing cycle on your regular billing date."
+  }
+ ]
+}

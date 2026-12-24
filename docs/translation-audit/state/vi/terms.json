@@ -1,0 +1,3295 @@
+{
+ "lang": "vi",
+ "unit": "terms",
+ "at": "2026-12-24T14:57:32.146Z",
+ "terms": {
+  "room": "phòng",
+  "folder": "thư mục",
+  "file": "tệp",
+  "form": "biểu mẫu",
+  "template": "mẫu",
+  "workspace": "không gian làm việc",
+  "form space": "không gian biểu mẫu",
+  "member": "thành viên",
+  "guest": "khách",
+  "user": "người dùng",
+  "group": "nhóm",
+  "owner": "chủ sở hữu",
+  "manager": "quản lý",
+  "administrator": "quản trị viên",
+  "Full admin": "siêu quản trị viên",
+  "editor (app)": "trình chỉnh sửa",
+  "editor (role)": "người chỉnh sửa",
+  "viewer (app)": "trình xem",
+  "viewer (role)": "người xem",
+  "reviewer": "người đánh giá",
+  "commenter": "người nhận xét",
+  "form filler": "người điền biểu mẫu",
+  "content creator": "người tạo nội dung",
+  "quota": "hạn mức",
+  "storage": "lưu trữ / dung lượng lưu trữ",
+  "backup": "sao lưu / bản sao lưu",
+  "backup code": "mã dự phòng",
+  "restore": "khôi phục",
+  "plugin": "plugin",
+  "add-on": "tiện ích bổ sung",
+  "subscription": "gói đăng ký",
+  "plan": "gói",
+  "tariff plan": "gói cước",
+  "payment": "thanh toán",
+  "payer": "người thanh toán",
+  "wallet": "ví",
+  "top up": "nạp tiền",
+  "credit": "tín dụng",
+  "invoice": "hóa đơn",
+  "billing": "thanh toán",
+  "link": "liên kết",
+  "share": "chia sẻ",
+  "access rights": "quyền truy cập",
+  "permissions": "quyền",
+  "invite": "mời",
+  "archive": "lưu trữ",
+  "trash": "thùng rác",
+  "tag": "thẻ",
+  "branding": "thương hiệu",
+  "webhook": "webhook",
+  "API key": "khóa API",
+  "third-party": "bên thứ ba",
+  "domain": "tên miền",
+  "sign in": "đăng nhập",
+  "log out": "đăng xuất",
+  "password": "mật khẩu",
+  "passphrase": "mật khẩu bảo vệ",
+  "two-factor": "xác thực hai yếu tố",
+  "encryption": "mã hóa",
+  "encrypted room": "phòng mã hoá",
+  "watermark": "watermark",
+  "vectorization": "vectơ hóa",
+  "knowledge base": "cơ sở kiến thức",
+  "skill": "kỹ năng",
+  "AI agent": "tác nhân AI",
+  "AI agents & tools": "tác nhân và công cụ AI",
+  "MCP server": "máy chủ MCP",
+  "AI provider": "nhà cung cấp AI",
+  "chat": "trò chuyện / cuộc trò chuyện",
+  "tool": "công cụ",
+  "submission": "lượt gửi",
+  "fill out": "điền",
+  "version history": "lịch sử phiên bản",
+  "notification": "thông báo",
+  "session": "phiên",
+  "device": "thiết bị",
+  "theme": "chủ đề",
+  "presentation": "bản trình bày",
+  "connector": "trình kết nối",
+  "upload": "tải lên",
+  "download": "tải xuống",
+  "copy": "sao chép",
+  "move": "di chuyển / chuyển",
+  "rename": "đổi tên",
+  "delete": "xóa",
+  "remove": "xóa",
+  "disable (user)": "vô hiệu hóa",
+  "disable (feature)": "tắt",
+  "enable (user)": "kích hoạt",
+  "enable (feature)": "bật",
+  "save": "lưu",
+  "apply": "áp dụng",
+  "cancel": "hủy",
+  "settings": "cài đặt"
+ },
+ "findings": [
+  {
+   "id": "Common:ArchivedRoomsAction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'sao lưu' means backed up; archiving is 'lưu trữ' as in ArchivedRoomAction.",
+   "was": "Các phòng đã được sao lưu",
+   "s": "Các phòng đã được lưu trữ"
+  },
+  {
+   "id": "Common:ArchiveEmptyScreenHeader",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'phòng sao lưu' means backup rooms, not archived rooms.",
+   "was": "Chưa có phòng sao lưu nào ở đây",
+   "s": "Chưa có phòng lưu trữ nào ở đây"
+  },
+  {
+   "id": "Common:ArchiveRoom",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the user is about to back up a room, while the action archives it.",
+   "was": "Bạn sắp sao lưu một phòng.",
+   "s": "Bạn sắp lưu trữ một phòng."
+  },
+  {
+   "id": "Common:ArchiveRooms",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the user is about to back up rooms, while the action archives them.",
+   "was": "Bạn sắp sao lưu các phòng.",
+   "s": "Bạn sắp lưu trữ các phòng."
+  },
+  {
+   "id": "Common:MoveToArchive",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The action says 'move to backup' instead of 'move to Archive'.",
+   "was": "Di chuyển đến sao lưu",
+   "s": "Chuyển vào Lưu trữ"
+  },
+  {
+   "id": "Common:UnarchivedRoomAction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the room has not been backed up yet; it was taken out of the archive.",
+   "was": "Phòng '{{name}}' chưa được sao lưu.",
+   "s": "Phòng '{{name}}' đã được bỏ lưu trữ."
+  },
+  {
+   "id": "Common:UnarchivedRoomsAction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the rooms have not been backed up yet; they were taken out of the archive.",
+   "was": "Các phòng chưa được sao lưu.",
+   "s": "Các phòng đã được bỏ lưu trữ."
+  },
+  {
+   "id": "Files:ArchiveEmptyScreenUser",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'sao lưu' means backed up; the rooms are archived.",
+   "was": "Các phòng đã được sao lưu sẽ xuất hiện ở đây.",
+   "s": "Các phòng đã được lưu trữ sẽ xuất hiện ở đây."
+  },
+  {
+   "id": "Common:ArchivingData",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is the progress label of packing files into a ZIP for download, not storing data or moving it to the Archive.",
+   "was": "Lưu trữ dữ liệu",
+   "s": "Đang nén dữ liệu"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Phòng dự phòng' means a spare room; backup is 'sao lưu' everywhere else.",
+   "was": "Phòng dự phòng",
+   "s": "Phòng sao lưu"
+  },
+  {
+   "id": "Common:DatabasePort",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Cảng' is a sea port; a network port is 'Cổng' as in SMTPSettings:Port.",
+   "was": "Cảng",
+   "s": "Cổng"
+  },
+  {
+   "id": "Common:PortalLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'cổng' alone reads as a gate or network port; the limit is for the whole workspace.",
+   "was": "Giới hạn cổng",
+   "s": "Giới hạn không gian làm việc"
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called 'không gian làm việc' in the rest of the interface.",
+   "was": "Ví của cổng thông tin không đủ tiền. Hãy liên hệ với người thanh toán để nạp tiền",
+   "s": "Ví của không gian làm việc không đủ tiền. Hãy liên hệ với người thanh toán để nạp tiền"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called 'không gian làm việc' in the rest of the interface.",
+   "was": "Đang chờ thanh toán. Khi tiền đã vào ví của bạn, hãy thanh toán gói trước {{date}} để tránh bị chặn cổng thông tin.",
+   "s": "Đang chờ thanh toán. Khi tiền đã vào ví của bạn, hãy thanh toán gói trước {{date}} để tránh bị chặn không gian làm việc."
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called 'không gian làm việc' in the rest of the interface.",
+   "was": "Không đủ tín dụng. Hãy nạp {{amount}} ngay hôm nay để tránh bị chặn cổng thông tin sau {{date}}.",
+   "s": "Không đủ tín dụng. Hãy nạp {{amount}} ngay hôm nay để tránh bị chặn không gian làm việc sau {{date}}."
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called 'không gian làm việc' in the rest of the interface.",
+   "was": "Có thể sử dụng mã khuyến mãi khi cổng thông tin đã có thẻ được lưu. Không có khoản phí nào bị trừ: thẻ chỉ được lưu vào tài khoản của bạn.",
+   "s": "Có thể sử dụng mã khuyến mãi khi không gian làm việc đã có thẻ được lưu. Không có khoản phí nào bị trừ: thẻ chỉ được lưu vào tài khoản của bạn."
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called 'không gian làm việc' in the rest of the interface.",
+   "was": "Đặt giới hạn chi tiêu cho toàn bộ cổng thông tin và cho từng người dùng. <1>Một giới hạn áp dụng cho cả Tác nhân và công cụ AI lẫn Tìm kiếm AI.</1>",
+   "s": "Đặt giới hạn chi tiêu cho toàn bộ không gian làm việc và cho từng người dùng. <1>Một giới hạn áp dụng cho cả Tác nhân và công cụ AI lẫn Tìm kiếm AI.</1>"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called 'không gian làm việc' in the rest of the interface.",
+   "was": "Việc chuẩn bị tệp cho cơ sở kiến thức là có tính phí, giống như các tính năng AI khác trên cổng thông tin.",
+   "s": "Việc chuẩn bị tệp cho cơ sở kiến thức là có tính phí, giống như các tính năng AI khác trên không gian làm việc."
+  },
+  {
+   "id": "Common:PluginEnabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Tiện ích bổ sung' is the term for paid add-ons; plugins are 'plugin' everywhere else.",
+   "was": "Tiện ích bổ sung đã bật",
+   "s": "Plugin đã được bật"
+  },
+  {
+   "id": "WebPlugins:PluginDeletedSuccessfully",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugins are 'plugin' everywhere else, not 'tiện ích'.",
+   "was": "Tiện ích đã bị xóa thành công",
+   "s": "Plugin đã được xóa thành công"
+  },
+  {
+   "id": "Common:AIAgentNotificationsDisabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the AI agent was unpinned instead of its notifications being disabled.",
+   "was": "Tác nhân AI đã bỏ ghim",
+   "s": "Thông báo tác nhân AI đã tắt"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Số tiền' is a sum of money; the field takes a quantity of storage.",
+   "was": "Số tiền ({{storageUnit}})",
+   "s": "Dung lượng ({{storageUnit}})"
+  },
+  {
+   "id": "Common:Permissions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Sự cho phép' is the abstract act of allowing; API key permissions are 'Quyền'.",
+   "was": "Sự cho phép",
+   "s": "Quyền"
+  },
+  {
+   "id": "Files:AccessSettingsTitle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Reads as the command 'access the settings' instead of settings of access.",
+   "was": "Truy cập cài đặt",
+   "s": "Cài đặt quyền truy cập"
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'delete the text for the button' instead of naming the text of the Cancel button.",
+   "was": "Xóa chữ cho nút",
+   "s": "Văn bản nút Hủy"
+  },
+  {
+   "id": "Common:Viewer",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label of the access role reads as a viewer program; the role is 'Người xem' (the key is also reused for the SDK preset, which needs its own key).",
+   "was": "Trình xem",
+   "s": "Người xem"
+  },
+  {
+   "id": "Common:Editor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label of the access role reads as an editing program; the role is 'Người chỉnh sửa' (the key is also reused for the SDK preset, which needs its own key).",
+   "was": "Trình chỉnh sửa",
+   "s": "Người chỉnh sửa"
+  },
+  {
+   "id": "Common:RoleReviewer",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Người phê duyệt' is an approver; the role only reviews, and Common:Review is 'Đánh giá'.",
+   "was": "Người phê duyệt",
+   "s": "Người đánh giá"
+  },
+  {
+   "id": "Common:User",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The only string with 'người sử dụng'; the user type is 'Người dùng' everywhere else.",
+   "was": "Người sử dụng",
+   "s": "Người dùng"
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'tận tâm' means devoted; a dedicated manager is the one assigned to the customer.",
+   "was": "Để nhận các điều khoản gia hạn cho riêng bạn, hãy liên hệ với người quản lý tận tâm của bạn hoặc gửi thư cho chúng tôi qua <1>{{email}}</1>",
+   "s": "Để nhận các điều khoản gia hạn cho riêng bạn, hãy liên hệ với người quản lý phụ trách của bạn hoặc gửi thư cho chúng tôi qua <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The place is called 'không gian biểu mẫu' elsewhere, not 'khu vực biểu mẫu'.",
+   "was": "Quản lý người có thể truy cập khu vực biểu mẫu này. Thêm Quản trị viên Biểu mẫu và Quản lý Biểu mẫu để kiểm soát quyền hạn.",
+   "s": "Quản lý người có thể truy cập không gian biểu mẫu này. Thêm Quản trị viên Biểu mẫu và Quản lý Biểu mẫu để kiểm soát quyền hạn."
+  },
+  {
+   "id": "Common:RoomChangeOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room owner is 'chủ sở hữu phòng' everywhere else.",
+   "was": "Chủ phòng đã thay đổi.",
+   "s": "Chủ sở hữu phòng đã thay đổi."
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Knowledge base is 'cơ sở kiến thức' in all other strings.",
+   "was": "Chúng tôi đang phân tích và xử lý tệp này để có thể sử dụng cho AI như một phần của cơ sở tri thức. Khi quá trình chuẩn bị hoàn tất, tệp sẽ có sẵn để tìm kiếm, tóm tắt và các tính năng hỗ trợ bởi AI khác.",
+   "s": "Chúng tôi đang phân tích và xử lý tệp này để có thể sử dụng cho AI như một phần của cơ sở kiến thức. Khi quá trình chuẩn bị hoàn tất, tệp sẽ có sẵn để tìm kiếm, tóm tắt và các tính năng hỗ trợ bởi AI khác."
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Left in English while MCP servers are 'Máy chủ MCP' elsewhere.",
+   "was": "MCP server",
+   "s": "Máy chủ MCP"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable already holds 'Máy chủ MCP', so the word is repeated and the order is broken.",
+   "was": "Các máy chủ khả dụng {{mcpServers}}",
+   "s": "{{mcpServers}} khả dụng"
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Result storage' is left in English; the sibling role descriptions say 'bộ nhớ Kết quả'.",
+   "was": "Quản lý tác nhân có thể quản lý tác nhân AI được chỉ định, mời người dùng mới và gán các vai trò dưới cấp của họ.\nHọ có thể sử dụng tính năng trò chuyện, tải lên các tệp kiến thức, làm việc với Result storage, và quản lý cài đặt trò chuyện.",
+   "s": "Quản lý tác nhân có thể quản lý tác nhân AI được chỉ định, mời người dùng mới và gán các vai trò dưới cấp của họ.\nHọ có thể sử dụng tính năng trò chuyện, tải lên các tệp kiến thức, làm việc với bộ nhớ Kết quả và quản lý cài đặt trò chuyện."
+  },
+  {
+   "id": "Common:ChangeQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'hạn mức' in the interface, not 'định mức'.",
+   "was": "Thay đổi định mức",
+   "s": "Thay đổi hạn mức"
+  },
+  {
+   "id": "Common:PortalQuotaReached",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'quota' is left in English; the term is 'hạn mức'.",
+   "was": "Giới hạn quota của không gian làm việc đã đạt mức tối đa.",
+   "s": "Đã đạt đến giới hạn hạn mức của không gian làm việc."
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'hạn mức' in the interface, not 'hạn ngạch'.",
+   "was": "Đã vượt quá hạn ngạch lưu trữ. Hãy giải phóng dung lượng hoặc nâng cấp gói, rồi thử lại.",
+   "s": "Đã vượt quá hạn mức lưu trữ. Hãy giải phóng dung lượng hoặc nâng cấp gói, rồi thử lại."
+  },
+  {
+   "id": "Common:RetryAfterQuotaUpgrade",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'hạn mức' in the interface, not 'hạn ngạch'.",
+   "was": "Thử lại sau khi nâng cấp hạn ngạch",
+   "s": "Thử lại sau khi nâng cấp hạn mức"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaAgent",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'hạn mức' in the interface, not 'hạn ngạch'.",
+   "was": "Vô hiệu hóa hạn ngạch cho tác nhân này",
+   "s": "Vô hiệu hóa hạn mức cho tác nhân này"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'hạn mức' in the interface, not 'hạn ngạch'.",
+   "was": "Hạn ngạch lưu trữ được thiết lập cho mỗi tác nhân. Bạn có thể thay đổi giá trị này hoặc tắt giới hạn lưu trữ.",
+   "s": "Hạn mức lưu trữ được thiết lập cho mỗi tác nhân. Bạn có thể thay đổi giá trị này hoặc tắt giới hạn lưu trữ."
+  },
+  {
+   "id": "Settings:UserDefaultQuotaDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'hạn mức' in the interface, not 'hạn ngạch'.",
+   "was": "Đặt hạn ngạch lưu trữ cho người dùng của không gian làm việc này. Hạn ngạch người dùng ảnh hưởng đến giới hạn lưu trữ cho thư mục {{sectionName}} của mỗi người dùng.",
+   "s": "Đặt hạn mức lưu trữ cho người dùng — hạn mức này giới hạn dung lượng mà thư mục {{sectionName}} của mỗi người dùng có thể sử dụng."
+  },
+  {
+   "id": "UploadPanel:QuotaExceededDuringUpload",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is 'hạn mức' in the interface, not 'hạn ngạch'.",
+   "was": "<0>{{uploaded}} trong số {{total}}</0> đã tải lên. Đã vượt quá hạn ngạch lưu trữ — <1>xem chi tiết</1>.",
+   "s": "<0>{{uploaded}} trong số {{total}}</0> đã tải lên. Đã vượt quá hạn mức lưu trữ — <1>xem chi tiết</1>."
+  },
+  {
+   "id": "Common:AdditionalDiskStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Bộ nhớ' suggests memory; purchased storage is 'dung lượng lưu trữ' in the other billing strings.",
+   "was": "Bộ nhớ đĩa bổ sung",
+   "s": "Dung lượng lưu trữ bổ sung"
+  },
+  {
+   "id": "Common:StorageAdjustment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bộ nhớ' suggests memory; purchased storage is 'dung lượng lưu trữ' in the other billing strings.",
+   "was": "Điều chỉnh bộ nhớ",
+   "s": "Điều chỉnh dung lượng lưu trữ"
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bộ nhớ' suggests memory; purchased storage is 'dung lượng lưu trữ' in the other billing strings.",
+   "was": "Ví của bạn sẽ được nạp thêm <1>{{currency}}</1> và bộ nhớ đã chọn sẽ được mua tự động. Số tiền nạp được làm tròn lên đến đô la nguyên tiếp theo.",
+   "s": "Ví của bạn sẽ được nạp thêm <1>{{currency}}</1> và dung lượng lưu trữ đã chọn sẽ được mua tự động. Số tiền nạp được làm tròn lên đến đô la nguyên tiếp theo."
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'kế hoạch' is a plan of action; a pricing plan is 'gói'.",
+   "was": "Không nằm trong kế hoạch hiện tại",
+   "s": "Không có trong gói hiện tại của bạn"
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'kế hoạch' is a plan of action; a pricing plan is 'gói'.",
+   "was": "Nâng cấp kế hoạch",
+   "s": "Nâng cấp gói"
+  },
+  {
+   "id": "Common:PreviousPlan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Kế hoạch' is a plan of action; a pricing plan is 'gói'.",
+   "was": "<1>Kế hoạch trước:</1> {{amount}} <2>({{price}}/tháng)</2>",
+   "s": "<1>Gói trước:</1> {{amount}} <2>({{price}}/tháng)</2>"
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says the price table of the plan could not be updated; the object is the tariff plan, 'gói cước'.",
+   "was": "Không thể cập nhật bảng phí cho gói dịch vụ. Hãy thử lại sau hoặc liên hệ với bộ phận kinh doanh.",
+   "s": "Không thể cập nhật gói cước. Hãy thử lại sau hoặc liên hệ với bộ phận kinh doanh."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackProcessingTitle",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'credits' is left in English; the term is 'tín dụng'.",
+   "was": "Đang thêm credits vào ví của bạn",
+   "s": "Đang thêm tín dụng vào ví của bạn"
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'điểm tín dụng' is a credit score; the label is about refilling the wallet credit.",
+   "was": "Nâng điểm tín dụng lên",
+   "s": "Nạp lại tín dụng lên đến"
+  },
+  {
+   "id": "Common:NoPaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role is 'Người thanh toán', not 'Bên thanh toán'.",
+   "was": "Để truy cập các dịch vụ trả phí, vui lòng liên kết phương thức thanh toán. Người thêm phương thức sẽ tự động được chỉ định là Bên thanh toán cho tài khoản này.",
+   "s": "Để truy cập các dịch vụ trả phí, vui lòng liên kết phương thức thanh toán. Người thêm phương thức sẽ tự động được chỉ định là Người thanh toán cho tài khoản này."
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role is 'Người thanh toán', not 'Người trả tiền'.",
+   "was": "Chỉ Người trả tiền mới có thể quản lý phần này. <1>Tìm hiểu thêm</1>",
+   "s": "Chỉ Người thanh toán mới có thể quản lý phần này. <1>Tìm hiểu thêm</1>"
+  },
+  {
+   "id": "Common:ReachedOutPayerForPayment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer is 'người thanh toán', not 'bên thanh toán'.",
+   "was": "Để liên kết phương thức thanh toán mới, vui lòng liên hệ với bên thanh toán",
+   "s": "Để liên kết phương thức thanh toán mới, vui lòng liên hệ với người thanh toán"
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role is 'Người thanh toán', not 'Người trả tiền'.",
+   "was": "Chúng tôi không tìm thấy liên hệ nào khớp với email của Stripe. Chúng tôi khuyến nghị liên hệ với chủ sở hữu không gian làm việc để chọn Người trả tiền mới.",
+   "s": "Chúng tôi không tìm thấy liên hệ nào khớp với email của Stripe. Chúng tôi khuyến nghị liên hệ với chủ sở hữu không gian làm việc để chọn Người thanh toán mới."
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role is 'Người thanh toán', not 'Người trả tiền'.",
+   "was": "Chúng tôi không tìm thấy liên hệ nào khớp với email của Stripe. Việc thanh toán và tiện ích bổ sung sẽ tiếp tục hoạt động, nhưng chúng tôi khuyến nghị liên hệ với chủ sở hữu không gian làm việc để chỉ định Người trả tiền mới.",
+   "s": "Chúng tôi không tìm thấy liên hệ nào khớp với email của Stripe. Việc thanh toán và tiện ích bổ sung sẽ tiếp tục hoạt động, nhưng chúng tôi khuyến nghị liên hệ với chủ sở hữu không gian làm việc để chỉ định Người thanh toán mới."
+  },
+  {
+   "id": "MainBar:WalletLowBalanceContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role is 'Người thanh toán', not 'Bên thanh toán'.",
+   "was": "Hãy liên hệ với Bên thanh toán (<1>{{payerContact}}</1>) để nạp tiền vào ví và tránh gián đoạn các dịch vụ trả phí.",
+   "s": "Hãy liên hệ với Người thanh toán (<1>{{payerContact}}</1>) để nạp tiền vào ví và tránh gián đoạn các dịch vụ trả phí."
+  },
+  {
+   "id": "DocsConnect:Subscription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Đăng ký' alone reads as 'Register'; the noun is 'Gói đăng ký'.",
+   "was": "Đăng ký",
+   "s": "Gói đăng ký"
+  },
+  {
+   "id": "Common:RemoveSubscription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'đăng ký' alone reads as a registration; the dialog body says 'gói đăng ký'.",
+   "was": "Xóa đăng ký",
+   "s": "Xóa gói đăng ký"
+  },
+  {
+   "id": "Common:EditSubscription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Chỉnh sửa đăng ký",
+   "s": "Chỉnh sửa gói đăng ký"
+  },
+  {
+   "id": "Common:UpgradeSubscription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Nâng cấp đăng ký",
+   "s": "Nâng cấp gói đăng ký"
+  },
+  {
+   "id": "Common:SubscriptionExpiredTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Đăng ký đã hết hạn",
+   "s": "Gói đăng ký đã hết hạn"
+  },
+  {
+   "id": "Common:SubscriptionExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The noun is 'gói đăng ký', not 'gói dịch vụ đăng ký'.",
+   "was": "Gói dịch vụ đăng ký để hỗ trợ và cập nhật của bạn đã hết hạn",
+   "s": "Gói đăng ký hỗ trợ và cập nhật của bạn đã hết hạn"
+  },
+  {
+   "id": "Common:SubscriptionIsExpiring",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The noun is 'gói đăng ký', not 'gói dịch vụ đăng ký'.",
+   "was": "Gói dịch vụ đăng ký của bạn sẽ hết hạn vào {{date}}",
+   "s": "Gói đăng ký của bạn sẽ hết hạn vào {{date}}"
+  },
+  {
+   "id": "Common:ActivatePaidTariffExpiration",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The noun is 'gói đăng ký', not 'đăng ký dịch vụ'.",
+   "was": "Đăng ký dịch vụ của bạn hết hạn vào {{date}}.",
+   "s": "Gói đăng ký của bạn hết hạn vào {{date}}."
+  },
+  {
+   "id": "Common:BusinessRenewalNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Đăng ký sẽ được gia hạn tự động vào {{finalDate}} với mức giá và thông số kỹ thuật đã được cập nhật.",
+   "s": "Gói đăng ký sẽ được gia hạn tự động vào {{finalDate}} với mức giá và thông số kỹ thuật đã được cập nhật."
+  },
+  {
+   "id": "Common:BusinessRenewalPricingInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Đăng ký sẽ được gia hạn tự động vào {{finalDate}} với mức giá và thông số kỹ thuật đã được cập nhật — <1>{{price}}/tháng (Quản trị viên: {{adminsCount}} | {{perAdminPrice}} mỗi quản trị viên)</1>",
+   "s": "Gói đăng ký sẽ được gia hạn tự động vào {{finalDate}} với mức giá và thông số kỹ thuật đã được cập nhật — <1>{{price}}/tháng (Quản trị viên: {{adminsCount}} | {{perAdminPrice}} mỗi quản trị viên)</1>"
+  },
+  {
+   "id": "Common:SubscriptionAutoRenewed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Đăng ký sẽ được gia hạn tự động vào {{finalDate}} với mức giá và thông số kỹ thuật đã được cập nhật.",
+   "s": "Gói đăng ký sẽ được gia hạn tự động vào {{finalDate}} với mức giá và thông số kỹ thuật đã được cập nhật."
+  },
+  {
+   "id": "Common:SubscriptionAutoCancellation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Đăng ký sẽ tự động bị hủy vào {{finalDate}}",
+   "s": "Gói đăng ký sẽ tự động bị hủy vào {{finalDate}}"
+  },
+  {
+   "id": "Common:SubscriptionDeactivated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Đăng ký' alone reads as a registration; SubscriptionDeactivatedDescription says 'gói đăng ký'.",
+   "was": "Đăng ký đã bị vô hiệu hóa — không thanh toán",
+   "s": "Gói đăng ký đã bị vô hiệu hóa — không thanh toán"
+  },
+  {
+   "id": "Common:SubscriptionDeactivatedNonPayment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Đăng ký' alone reads as a registration; SubscriptionDeactivatedDescription says 'gói đăng ký'.",
+   "was": "Đăng ký đã bị vô hiệu hóa — không thanh toán",
+   "s": "Gói đăng ký đã bị vô hiệu hóa — không thanh toán"
+  },
+  {
+   "id": "Common:StorageTariffDeactivated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Đăng ký lưu trữ bổ sung của bạn đã bị hủy kích hoạt do thanh toán không thành công.",
+   "s": "Gói đăng ký dung lượng lưu trữ bổ sung của bạn đã bị vô hiệu hóa do không thanh toán"
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Services' is left in English, and 'đăng ký' should be 'gói đăng ký'.",
+   "was": "Để kích hoạt lại đăng ký của bạn, vui lòng nạp tiền vào ví của bạn thông qua Services. Sau khi thanh toán hoàn tất, không gian lưu trữ bổ sung của bạn sẽ khả dụng trở lại.",
+   "s": "Để kích hoạt lại gói đăng ký của bạn, vui lòng nạp tiền vào ví của bạn thông qua Dịch vụ. Sau khi thanh toán hoàn tất, dung lượng lưu trữ bổ sung của bạn sẽ khả dụng trở lại."
+  },
+  {
+   "id": "Common:NoUpcomingPaymentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'đăng ký hoạt động' reads as an activity registration; the noun is 'gói đăng ký'.",
+   "was": "Chưa có đăng ký hoạt động hoặc thanh toán đã lên lịch.",
+   "s": "Chưa có gói đăng ký đang hoạt động hoặc thanh toán đã lên lịch"
+  },
+  {
+   "id": "Common:UsageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'các đăng ký' reads as registrations; the noun is 'gói đăng ký'.",
+   "was": "Xem lại chi tiêu của bạn theo dịch vụ. Các dịch vụ dựa trên mức sử dụng hiển thị chi phí thực tế; các đăng ký hiển thị phí hàng tháng cho kỳ đã chọn.",
+   "s": "Xem lại chi tiêu của bạn theo dịch vụ. Các dịch vụ dựa trên mức sử dụng hiển thị chi phí thực tế; các gói đăng ký hiển thị phí hàng tháng cho kỳ đã chọn."
+  },
+  {
+   "id": "Common:BillingPortalNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Để quản lý đầy đủ việc thanh toán và đăng ký, vui lòng truy cập không gian làm việc.",
+   "s": "Để quản lý đầy đủ việc thanh toán và gói đăng ký, vui lòng truy cập không gian làm việc."
+  },
+  {
+   "id": "DocsConnect:PlanUpdateFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Không thể cập nhật đăng ký. Hãy thử lại sau hoặc liên hệ với bộ phận hỗ trợ.",
+   "s": "Không thể cập nhật gói đăng ký. Hãy thử lại sau hoặc liên hệ với bộ phận hỗ trợ."
+  },
+  {
+   "id": "DocsConnect:SubscriptionCanceledTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Đăng ký' alone reads as a registration; the noun is 'gói đăng ký'.",
+   "was": "Đăng ký trả phí {{service}} của bạn đã bị quản trị viên hủy.",
+   "s": "Gói đăng ký trả phí {{service}} của bạn đã bị quản trị viên hủy."
+  },
+  {
+   "id": "DocsConnect:UnusedSubscriptionCredit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Tín dụng đăng ký' reads as registration credit; the noun is 'gói đăng ký'.",
+   "was": "Tín dụng đăng ký chưa sử dụng",
+   "s": "Tín dụng gói đăng ký chưa sử dụng"
+  },
+  {
+   "id": "Common:CompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Mẫu' is a template; a form is 'biểu mẫu'.",
+   "was": "Mẫu đã hoàn thành",
+   "s": "Biểu mẫu đã hoàn thành"
+  },
+  {
+   "id": "Common:FormCompletelyFilled",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'Biểu mẫy' for 'Biểu mẫu'.",
+   "was": "Biểu mẫy đã được điền đầy đủ.",
+   "s": "Biểu mẫu đã được điền đầy đủ."
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Mẫu đơn' is an application form on paper; a form is 'biểu mẫu', and submitting is 'gửi'.",
+   "was": "Đã nộp phần của họ. Mẫu đơn đã được gửi đến người nhận tiếp theo.",
+   "s": "Đã gửi phần của họ. Biểu mẫu đã được gửi đến người nhận tiếp theo."
+  },
+  {
+   "id": "Common:RecipientBasedFillingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A form is 'biểu mẫu', not 'mẫu đơn'.",
+   "was": "Điền vào mẫu đơn gốc cùng với những người nhận khác trong phòng dữ liệu ảo (VDR).",
+   "s": "Điền vào biểu mẫu gốc cùng với những người nhận khác trong phòng dữ liệu ảo (VDR)."
+  },
+  {
+   "id": "Common:ShareForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A form is 'biểu mẫu', not 'mẫu đơn'.",
+   "was": "mẫu đơn",
+   "s": "biểu mẫu"
+  },
+  {
+   "id": "CompletedForm:FormVDRFinalizedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A form is 'biểu mẫu', not 'mẫu đơn'.",
+   "was": "Mẫu đơn đã được điền đầy đủ bởi tất cả người nhận và hiện đã được hoàn thiện. Nó hiện đang ở chế độ chỉ xem.",
+   "s": "Biểu mẫu đã được điền đầy đủ bởi tất cả người nhận và hiện đã được hoàn thiện. Biểu mẫu hiện ở chế độ chỉ xem."
+  },
+  {
+   "id": "Common:TourMyForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'mẫu' is a template; forms are 'biểu mẫu'.",
+   "was": "Đây là không gian làm việc chính của bạn. Tất cả các mẫu PDF của bạn được lưu trữ tại đây. Tải lên các mẫu mới hoặc tạo chúng từ đầu.",
+   "s": "Đây là không gian làm việc chính của bạn. Tất cả các biểu mẫu PDF của bạn được lưu trữ tại đây. Tải lên các biểu mẫu mới hoặc tạo chúng từ đầu."
+  },
+  {
+   "id": "Common:TourPlusButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'mẫu' is a template; forms are 'biểu mẫu'.",
+   "was": "Sử dụng nút này để tải lên các mẫu PDF hiện có hoặc tạo các mẫu mới từ đầu.",
+   "s": "Sử dụng nút này để tải lên các biểu mẫu PDF hiện có hoặc tạo các biểu mẫu mới từ đầu."
+  },
+  {
+   "id": "Translations:NewForm",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Mẫu PDF' is a PDF template; the item creates a PDF form.",
+   "was": "Mẫu PDF",
+   "s": "Biểu mẫu PDF"
+  },
+  {
+   "id": "EmptyView:CreateForm",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'form' is left in English.",
+   "was": "Tạo một form PDF mới",
+   "s": "Tạo biểu mẫu PDF mới"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still names the old oform format instead of a PDF form.",
+   "was": "Nhập mật khẩu để lưu dưới dạng oform",
+   "s": "Nhập mật khẩu để lưu dưới dạng biểu mẫu PDF"
+  },
+  {
+   "id": "Files:SyncWithDatabaseSuccess",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word for 'synchronized' is broken off and 'mẫu' means template, so the message makes no sense.",
+   "was": "Tất cả mẫu được bộ với cơ sở dữ liệu ngoài dưới nền",
+   "s": "Tất cả biểu mẫu sẽ được đồng bộ với cơ sở dữ liệu bên ngoài trong nền"
+  },
+  {
+   "id": "Common:FromTemplateRoomInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the room is created from a form instead of a template, and uses 'tập tin' for file.",
+   "was": "Tạo phòng dựa trên biểu mẫu. Tất cả các cài đặt, người dùng, thư mục và tập tin sẽ được lấy từ mẫu phòng đã chọn.",
+   "s": "Tạo phòng dựa trên mẫu. Tất cả các cài đặt, người dùng, thư mục và tệp sẽ được lấy từ mẫu phòng đã chọn."
+  },
+  {
+   "id": "InfoPanel:GalleryEmptyScreenText",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The panel shows details of a form template, not of a form.",
+   "was": "Xem chi tiết biểu mẫu tại đây",
+   "s": "Xem chi tiết mẫu biểu mẫu tại đây"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Asks to choose a language, while the user must select a country.",
+   "was": "Chọn một ngôn ngữ để xem các mẫu biểu mẫu có sẵn.",
+   "s": "Chọn một quốc gia để xem các mẫu biểu mẫu có sẵn"
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submissions are 'lượt gửi' in the rest of the interface, not 'bản nộp'.",
+   "was": "Người dùng có thể xem và quản lý các bản nộp biểu mẫu.",
+   "s": "Người dùng có thể xem và quản lý các lượt gửi biểu mẫu."
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The AI Chat button is labelled 'Trò chuyện AI', and submissions are 'lượt gửi', not 'tài liệu đã nộp'.",
+   "was": "Mỗi tệp hoàn thành được đặt tên theo một số, tên người gửi và ngày nộp. Sử dụng nút AI Chat để đặt câu hỏi hoặc nhận bản tóm tắt về các tài liệu đã nộp.",
+   "s": "Mỗi tệp hoàn thành được đặt tên theo một số, tên người gửi và ngày gửi. Sử dụng nút Trò chuyện AI để đặt câu hỏi hoặc nhận bản tóm tắt về các lượt gửi."
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bài nộp' is schoolwork; submissions are 'lượt gửi'.",
+   "was": "Các bài nộp đã hoàn thành",
+   "s": "Các lượt gửi đã hoàn thành"
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submitting a form is 'gửi' in the rest of the interface, not 'nộp'.",
+   "was": "Mỗi thư mục chứa tất cả các bản sao đã nộp của một biểu mẫu cụ thể, được tổ chức theo lần nộp.",
+   "s": "Mỗi thư mục chứa tất cả các bản sao đã gửi của một biểu mẫu cụ thể, được sắp xếp theo lượt gửi."
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Submitting a form is 'gửi' in the rest of the interface, not 'nộp'.",
+   "was": "Mỗi thư mục tương ứng với một biểu mẫu cụ thể và chứa các tệp nháp từ những người đã bắt đầu điền nhưng chưa nộp.",
+   "s": "Mỗi thư mục tương ứng với một biểu mẫu cụ thể và chứa các tệp nháp từ những người đã bắt đầu điền nhưng chưa gửi."
+  },
+  {
+   "id": "Common:WelcomeFeature2",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bài nộp' is schoolwork; submissions are 'lượt gửi'.",
+   "was": "Theo dõi tiến độ và các bài nộp ngay lập tức",
+   "s": "Theo dõi tiến độ và các lượt gửi ngay lập tức"
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'nộp bài' is handing in schoolwork; form submissions are 'lượt gửi'.",
+   "was": "Tạm dừng nộp bài để chỉnh sửa?",
+   "s": "Tạm dừng nhận lượt gửi để chỉnh sửa?"
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bài gửi' means posts; form submissions are 'lượt gửi'.",
+   "was": "Chỉnh sửa sẽ tạm dừng các bài gửi và ẩn biểu mẫu khỏi Người điền biểu mẫu.",
+   "s": "Chỉnh sửa sẽ tạm dừng việc nhận lượt gửi và ẩn biểu mẫu khỏi Người điền biểu mẫu."
+  },
+  {
+   "id": "InfoPanel:FormRoomNoSubmissionsYet",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Broken word 'Ch' for 'Chưa', and submissions are 'lượt gửi'.",
+   "was": "Ch có bản gửi nào",
+   "s": "Chưa có lượt gửi nào."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIAnalyzeTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The verb is cut to 'Ph'; it must be 'Phân tích'.",
+   "was": "Ph phản hồi bằng AI",
+   "s": "Phân tích phản hồi bằng AI"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word is broken off ('Bộ sưu'); the block is about collecting responses.",
+   "was": "Bộ sưu phản hồi",
+   "s": "Thu thập phản hồi"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Các hồi' is a broken 'phản hồi', and spreadsheet is 'bảng tính'.",
+   "was": "Các hồi của biểu mẫu sẽ tự lưu vào thư mục Complete dạng một bảng",
+   "s": "Các phản hồi của biểu mẫu được tự động lưu vào thư mục Hoàn thành dưới dạng bảng tính."
+  },
+  {
+   "id": "Common:DarkTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Nền' is a background; a theme is 'chủ đề' as in InterfaceTheme and SystemTheme.",
+   "was": "Nền tối",
+   "s": "Chủ đề tối"
+  },
+  {
+   "id": "Common:LightTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Nền' is a background; a theme is 'chủ đề' as in InterfaceTheme and SystemTheme.",
+   "was": "Nền sáng",
+   "s": "Chủ đề sáng"
+  },
+  {
+   "id": "Common:InterfaceTheme",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "A stray quotation mark is shown at the end of the label.",
+   "was": "Chủ đề giao diện\"",
+   "s": "Chủ đề giao diện"
+  },
+  {
+   "id": "Settings:DeleteTheme",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'theme' is left in English; the term is 'chủ đề'.",
+   "was": "Xóa theme",
+   "s": "Xóa chủ đề"
+  },
+  {
+   "id": "Settings:DeleteThemeForever",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'theme' is left in English; the term is 'chủ đề'.",
+   "was": "Xóa theme vĩnh viễn?",
+   "s": "Xóa chủ đề vĩnh viễn?"
+  },
+  {
+   "id": "Settings:DeleteThemeNotice",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Theme' is left in English; the term is 'chủ đề'.",
+   "was": "Theme sẽ bị xóa vĩnh viễn. Bạn sẽ không thể hoàn tác thao tác này.",
+   "s": "Chủ đề sẽ bị xóa vĩnh viễn. Bạn sẽ không thể hoàn tác thao tác này."
+  },
+  {
+   "id": "Settings:LimitThemesTooltip",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'theme' is left in English; the term is 'chủ đề'.",
+   "was": "Bạn chỉ có thể tạo 3 theme tùy chỉnh. Để tạo một theme mới, bạn phải xóa một trong các theme trước đó.",
+   "s": "Bạn chỉ có thể tạo 3 chủ đề tùy chỉnh. Để tạo một chủ đề mới, bạn phải xóa một trong các chủ đề trước đó."
+  },
+  {
+   "id": "Common:CancelDownload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Download is 'tải xuống' everywhere else, not 'tải về'.",
+   "was": "Hủy tải về",
+   "s": "Hủy tải xuống"
+  },
+  {
+   "id": "Settings:DownloadLog",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The log is 'nhật ký' in the message that refers to this button.",
+   "was": "Tải log",
+   "s": "Tải nhật ký xuống"
+  },
+  {
+   "id": "Common:HelpCenter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Help Center is 'Trung tâm Trợ giúp' in the other strings.",
+   "was": "Trung tâm Hỗ trợ",
+   "s": "Trung tâm Trợ giúp"
+  },
+  {
+   "id": "Common:DeleteAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling actions say 'Xóa', not 'Xóa bỏ'.",
+   "was": "Xóa bỏ tác nhân",
+   "s": "Xóa tác nhân"
+  },
+  {
+   "id": "Common:RoomUnpinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Unpin is 'bỏ ghim' everywhere else.",
+   "was": "Phòng đã hủy ghim",
+   "s": "Phòng đã bỏ ghim"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "style",
+   "sev": "minor",
+   "d": "'thẻ tag' says 'tag' twice; CreateTag is 'Tạo thẻ'.",
+   "was": "Tạo thẻ tag",
+   "s": "Tạo thẻ"
+  },
+  {
+   "id": "Files:RoomTagsTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order 'được sẽ' and doubled 'Thẻ tag'.",
+   "was": "Thẻ tag được sẽ áp dụng cho phòng được tạo dựa trên mẫu này.",
+   "s": "Thẻ sẽ được áp dụng cho phòng được tạo dựa trên mẫu này."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same command is 'Làm trống thùng rác' in Common:EmptyTrash.",
+   "was": "Dọn sạch thùng rác",
+   "s": "Làm trống thùng rác"
+  },
+  {
+   "id": "Common:RoomExternalLinkRevoked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Revoking a link is 'thu hồi' elsewhere, not 'hủy'.",
+   "was": "Liên kết trước <1>«{{linkTitle}}»</1> đã được hủy <br/> Liên kết mới <1>«{{linkTitle}}»</1> đã được tạo",
+   "s": "Liên kết trước <1>«{{linkTitle}}»</1> đã được thu hồi <br/> Liên kết mới <1>«{{linkTitle}}»</1> đã được tạo"
+  },
+  {
+   "id": "Common:PassphraseTooShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Passphrase is 'mật khẩu bảo vệ' in all other strings.",
+   "was": "Cụm mật khẩu phải có ít nhất {{length}} ký tự",
+   "s": "Mật khẩu bảo vệ phải có ít nhất {{length}} ký tự"
+  },
+  {
+   "id": "Common:DomainAlreadyAdded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is 'tên miền' elsewhere.",
+   "was": "Miền này đã được thêm vào rồi.",
+   "s": "Tên miền này đã được thêm"
+  },
+  {
+   "id": "JavascriptSdk:CSPHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is 'tên miền' elsewhere.",
+   "was": "Thêm các miền được phép cho không gian làm việc này.",
+   "s": "Thêm các tên miền được phép cho không gian làm việc này"
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is 'tên miền' elsewhere.",
+   "was": "Cài đặt này là một cơ chế bảo mật có thể được sử dụng để bảo vệ chống lại các cuộc tấn công injection. CSP mô tả các nguồn tài nguyên tải xuống an toàn. Việc tải xuống từ các nguồn tài nguyên không có trong “danh sách trắng” sẽ bị chặn. Chỉ định các miền (cùng với giao thức) mà nó sẽ hoạt động.",
+   "s": "Cài đặt này là một cơ chế bảo mật có thể được sử dụng để bảo vệ chống lại các cuộc tấn công injection. CSP mô tả các nguồn tài nguyên tải xuống an toàn. Việc tải xuống từ các nguồn tài nguyên không có trong “danh sách trắng” sẽ bị chặn. Chỉ định các tên miền (cùng với giao thức) mà nó sẽ hoạt động."
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocumentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'watermark' in all neighbouring strings, and 'hình mờ nước' is a calque.",
+   "was": "Bảo vệ tất cả các tài liệu trong phòng này bằng hình mờ nước.\nNếu một tài liệu đã chứa hình mờ nước, nó sẽ không được thay thế.\nKhi cài đặt này được bật, tài liệu chỉ có thể được tải xuống dưới dạng tệp PDF để đảm bảo hình mờ nước vẫn còn nguyên vẹn.",
+   "s": "Bảo vệ tất cả các tài liệu trong phòng này bằng watermark.\nNếu một tài liệu đã chứa watermark, nó sẽ không được thay thế.\nKhi cài đặt này được bật, tài liệu chỉ có thể được tải xuống dưới dạng tệp PDF để đảm bảo watermark vẫn còn nguyên vẹn."
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarkElements",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'các phần' means portions; the elements of a watermark are 'thành phần'.",
+   "was": "Thêm các phần watermark",
+   "s": "Thêm các thành phần watermark"
+  },
+  {
+   "id": "Common:CopyItems",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'phần' means portions or sections; copied items are 'mục'.",
+   "was": "<2> {{qty}} phần </2> được sao chép thành công vào <1>{{folderName}} </1>",
+   "s": "<2>{{qty}} mục</2> được sao chép thành công vào <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:MoveItems",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'phần' means portions or sections; moved items are 'mục'.",
+   "was": "<2>{{qty}} phần</2> đã được di chuyển thành công đến <1>{{folderName}}</1>",
+   "s": "<2>{{qty}} mục</2> đã được di chuyển thành công đến <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorCopyItems",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'phần' means portions or sections; copied items are 'mục'.",
+   "was": "Đã xảy ra lỗi khi sao chép <2>{{qty}} phần</2> vào <1>{{folderName}}</1>",
+   "s": "Đã xảy ra lỗi khi sao chép <2>{{qty}} mục</2> vào <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorMoveItems",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'phần' means portions or sections; moved items are 'mục'.",
+   "was": "Lỗi khi di chuyển <2>{{qty}} phần</2> đến <1>{{folderName}}</1>",
+   "s": "Lỗi khi di chuyển <2>{{qty}} mục</2> đến <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Selected files and folders are 'mục', not 'thành phần'.",
+   "was": "Sao chép {{element}} thành phần",
+   "s": "Sao chép {{element}} mục"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Selected files and folders are 'mục', not 'thành phần'.",
+   "was": "Di chuyển {{element}} thành phần",
+   "s": "Di chuyển {{element}} mục"
+  },
+  {
+   "id": "Common:FilesSuccessfullyUploadedToFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Files and folders are 'mục', not 'phần tử'.",
+   "was": "<2>{{qty}} phần tử</2> đã được tải lên thành công vào <1>{{folderName}}</1>",
+   "s": "<2>{{qty}} mục</2> đã được tải lên thành công vào <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:ItemsSuccessfullyUploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Files and folders are 'mục', not 'phần tử'.",
+   "was": "Các phần tử đã tải lên: {{count}}",
+   "s": "Các mục đã tải lên: {{count}}"
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescriptionPlural",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'items' is left in English.",
+   "was": "Bạn sắp xóa <1>items ({{count}})</1> khỏi danh sách. Bạn có chắc chắn muốn tiếp tục không?",
+   "s": "Bạn sắp xóa <1>các mục ({{count}})</1> khỏi danh sách. Bạn có chắc chắn muốn tiếp tục không?"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "style",
+   "sev": "minor",
+   "d": "'hơn thế nữa' after a number is a calque of 'more'.",
+   "was": "và <1>{{count}} hơn thế nữa</1>",
+   "s": "và <1>{{count}} mục khác</1>"
+  },
+  {
+   "id": "Common:TitleShowFolderActions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Hoạt động' is an activity history; the button opens the menu of actions.",
+   "was": "Hiển thị Hoạt động Thư mục",
+   "s": "Hiển thị thao tác với thư mục"
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Presentation is 'bản trình bày' elsewhere, not 'bài thuyết trình'.",
+   "was": "Một công cụ trò chuyện linh hoạt được hỗ trợ bởi mô hình văn bản bạn chọn. Sử dụng nó để giải quyết các tác vụ hàng ngày và cộng tác trên các tài liệu văn bản, bảng tính và bài thuyết trình. Tất cả các tệp được thêm vào phòng sẽ tự động được sử dụng làm ngữ cảnh trong các cuộc trò chuyện của bạn với công cụ trò chuyện.",
+   "s": "Một công cụ trò chuyện linh hoạt được hỗ trợ bởi mô hình văn bản bạn chọn. Sử dụng nó để giải quyết các tác vụ hàng ngày và cộng tác trên các tài liệu văn bản, bảng tính và bản trình bày. Tất cả các tệp được thêm vào phòng sẽ tự động được sử dụng làm ngữ cảnh trong các cuộc trò chuyện của bạn với công cụ trò chuyện."
+  },
+  {
+   "id": "DashboardTour:DashboardCreate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Presentation is 'bản trình bày' elsewhere, not 'bản trình chiếu'.",
+   "was": "Chọn tài liệu văn bản, bảng tính, bản trình chiếu hoặc biểu mẫu PDF, tải lên tệp có sẵn hoặc bắt đầu một cuộc trò chuyện AI. Tài liệu mới được lưu vào {{files}}, sẵn sàng bất cứ khi nào bạn cần.",
+   "s": "Chọn tài liệu văn bản, bảng tính, bản trình bày hoặc biểu mẫu PDF, tải lên tệp có sẵn hoặc bắt đầu một cuộc trò chuyện AI. Tài liệu mới được lưu vào {{files}}, sẵn sàng bất cứ khi nào bạn cần."
+  },
+  {
+   "id": "FilesTour:TourCreateAnything",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Presentation is 'bản trình bày' elsewhere, not 'bản trình chiếu'.",
+   "was": "Chọn “Mới” để tạo tài liệu, bảng tính, bản trình chiếu, biểu mẫu PDF hoặc thư mục ngay trong trình duyệt — không cần phần mềm bổ sung.",
+   "s": "Chọn “Mới” để tạo tài liệu, bảng tính, bản trình bày, biểu mẫu PDF hoặc thư mục ngay trong trình duyệt — không cần phần mềm bổ sung."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreatePresentation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Presentation is 'bản trình bày' elsewhere, not 'bản trình chiếu'.",
+   "was": "Tạo Bản trình chiếu",
+   "s": "Tạo Bản trình bày"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateInstallStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'kết nối' is a connection; a connector is 'trình kết nối' as in DocsConnect.",
+   "was": "Thêm kết nối {{organizationName}} {{productName}} trong {{serviceName}} từ thư mục ứng dụng của nó.",
+   "s": "Thêm trình kết nối {{organizationName}} {{productName}} trong {{serviceName}} từ thư mục ứng dụng của nó."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorCustomizeStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'kết nối' is a connection; a connector is 'trình kết nối' as in DocsConnect.",
+   "was": "Điều chỉnh giao diện đã nhúng bằng Embed SDK, hoặc dùng mã nguồn của kết nối làm điểm khởi đầu cho tích hợp riêng của bạn.",
+   "s": "Điều chỉnh giao diện đã nhúng bằng Embed SDK, hoặc dùng mã nguồn của trình kết nối làm điểm khởi đầu cho tích hợp riêng của bạn."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'kết nối' is a connection; a connector is 'trình kết nối' as in DocsConnect.",
+   "was": "Khám phá các kết nối sẵn dùng",
+   "s": "Khám phá các trình kết nối sẵn dùng"
+  },
+  {
+   "id": "JavascriptSdk:SeeAllConnectors",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'kết nối' is a connection; a connector is 'trình kết nối' as in DocsConnect.",
+   "was": "Xem tất cả các kết nối",
+   "s": "Xem tất cả các trình kết nối"
+  },
+  {
+   "id": "Common:EmptyFilterAIAgentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bỏ qua bộ lọc' means ignore the filter; other empty screens say 'xóa bộ lọc'.",
+   "was": "Không có tác nhân nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc bỏ qua bộ lọc để xem tất cả các tác nhân.",
+   "s": "Không có tác nhân nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc xóa bộ lọc để xem tất cả các tác nhân."
+  },
+  {
+   "id": "Common:EmptyFilterKnowledgeBasesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bỏ qua bộ lọc' means ignore the filter; other empty screens say 'xóa bộ lọc'.",
+   "was": "Không có cơ sở kiến thức nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc bỏ qua bộ lọc để xem tất cả các cơ sở kiến thức.",
+   "s": "Không có cơ sở kiến thức nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc xóa bộ lọc để xem tất cả các cơ sở kiến thức."
+  },
+  {
+   "id": "Common:EmptyFilterKnowledgeFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bỏ qua bộ lọc' means ignore the filter; other empty screens say 'xóa bộ lọc'.",
+   "was": "Không có tệp nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc bỏ qua bộ lọc để xem tất cả các tệp.",
+   "s": "Không có tệp nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc xóa bộ lọc để xem tất cả các tệp."
+  },
+  {
+   "id": "Common:EmptyFilterSkillsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bỏ qua bộ lọc' means ignore the filter; other empty screens say 'xóa bộ lọc'.",
+   "was": "Không có kỹ năng nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc bỏ qua bộ lọc để xem tất cả các kỹ năng.",
+   "s": "Không có kỹ năng nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc xóa bộ lọc để xem tất cả các kỹ năng."
+  },
+  {
+   "id": "Common:EmptyFilterSkillSetsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bỏ qua bộ lọc' means ignore the filter; other empty screens say 'xóa bộ lọc'.",
+   "was": "Không có bộ kỹ năng nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc bỏ qua bộ lọc để xem tất cả các bộ kỹ năng.",
+   "s": "Không có bộ kỹ năng nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc xóa bộ lọc để xem tất cả các bộ kỹ năng."
+  },
+  {
+   "id": "Common:NoTransactionsFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'bỏ qua bộ lọc' means ignore the filter; other empty screens say 'xóa bộ lọc'.",
+   "was": "Không có giao dịch nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc bỏ qua bộ lọc để xem tất cả các giao dịch.",
+   "s": "Không có giao dịch nào phù hợp với bộ lọc này. Hãy thử một bộ lọc khác hoặc xóa bộ lọc để xem tất cả các giao dịch."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Says the account will be deleted, while it is only disabled.",
+   "was": "Chú ý! Bạn sắp xóa tài khoản của mình.",
+   "s": "Chú ý! Bạn sắp vô hiệu hóa tài khoản của mình."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Names a 'Delete my account' button, while the button disables the account; spaces around the quotes are missing too.",
+   "was": "Với việc nhấp vào\"Xóa tài khoản của tôi\"bạn đồng ý với <1>Chính sách Bảo mật của chúng tôi.</1>",
+   "s": "Với việc nhấp vào \"Vô hiệu hóa tài khoản của tôi\", bạn đồng ý với <1>Chính sách Bảo mật của chúng tôi.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Says the account was deleted, while it is disabled.",
+   "was": "Tài khoản của bạn đã được xóa thành công.",
+   "s": "Tài khoản của bạn đã bị vô hiệu hóa"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Says 'delete your account', while the action disables it.",
+   "was": "Là chủ sở hữu của không gian làm việc này, bạn phải chuyển quyền sở hữu cho người dùng khác trước khi bạn có thể xóa tài khoản của mình. Xin vui lòng chọn chủ sở hữu mới để tiếp tục.",
+   "s": "Là chủ sở hữu của không gian làm việc này, bạn phải chuyển quyền sở hữu cho người dùng khác trước khi bạn có thể vô hiệu hóa tài khoản của mình. Xin vui lòng chọn chủ sở hữu mới để tiếp tục."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Promises instructions for deleting the profile instead of disabling the account.",
+   "was": "Gửi hướng dẫn xóa hồ sơ đến địa chỉ email",
+   "s": "Gửi hướng dẫn vô hiệu hóa tài khoản đến địa chỉ email"
+  },
+  {
+   "id": "Common:AIChatInAnyAppDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+   "was": "Một cuộc trò chuyện AI tích hợp sẵn trong mọi trình soạn thảo và trên các ứng dụng. Hỏi về tài liệu bạn đang làm việc, soạn thảo văn bản hoặc nhận giải thích — mà không cần chuyển tab.",
+   "s": "Một cuộc trò chuyện AI tích hợp sẵn trong mọi trình chỉnh sửa và trên các ứng dụng. Hỏi về tài liệu bạn đang làm việc, soạn thảo văn bản hoặc nhận giải thích — mà không cần chuyển tab."
+  },
+  {
+   "id": "Common:IntegrationInstallOwnStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+   "was": "Triển khai API {{organizationName}} {{productName}} trong ứng dụng của bạn: tạo cấu hình trình soạn thảo với URL tài liệu, URL gọi lại và khóa, tải trình soạn thảo trên trang của bạn và xử lý lệnh gọi lại để lưu tài liệu đã chỉnh sửa trở lại bộ lưu trữ của bạn.",
+   "s": "Triển khai API {{organizationName}} {{productName}} trong ứng dụng của bạn: tạo cấu hình trình chỉnh sửa với URL tài liệu, URL gọi lại và khóa, tải trình chỉnh sửa trên trang của bạn và xử lý lệnh gọi lại để lưu tài liệu đã chỉnh sửa trở lại bộ lưu trữ của bạn."
+  },
+  {
+   "id": "Common:LogoForEditors",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in the neighbouring logo strings, not 'trình soạn thảo'.",
+   "was": "Logo cho trình soạn thảo {{editorName}}",
+   "s": "Logo cho trình chỉnh sửa {{editorName}}"
+  },
+  {
+   "id": "Common:UnlockAIDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+   "was": "Bật tác nhân và công cụ AI để trò chuyện với AI, chạy tác nhân và kết nối các công cụ bên ngoài — trên tất cả các trình soạn thảo và ứng dụng. Được hỗ trợ bởi OpenRouter.",
+   "s": "Bật tác nhân và công cụ AI để trò chuyện với AI, chạy tác nhân và kết nối các công cụ bên ngoài — trên tất cả các trình chỉnh sửa và ứng dụng. Được hỗ trợ bởi OpenRouter."
+  },
+  {
+   "id": "Common:UpgradeApiIntegrationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+   "was": "Nhúng trực tiếp trình soạn thảo vào sản phẩm hoặc quy trình làm việc của riêng bạn.",
+   "s": "Nhúng trực tiếp trình chỉnh sửa vào sản phẩm hoặc quy trình làm việc của riêng bạn."
+  },
+  {
+   "id": "Common:UpgradeDeveloperDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+   "was": "Dành cho doanh nghiệp muốn tùy chỉnh và nhúng trình soạn thảo vào sản phẩm của riêng mình",
+   "s": "Dành cho doanh nghiệp muốn tùy chỉnh và nhúng trình chỉnh sửa vào sản phẩm của riêng mình"
+  },
+  {
+   "id": "Common:UpgradeEditorsUnavailableNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+   "was": "Xin lưu ý rằng trình soạn thảo sẽ không khả dụng trong quá trình nâng cấp.",
+   "s": "Xin lưu ý rằng trình chỉnh sửa sẽ không khả dụng trong quá trình nâng cấp."
+  },
+  {
+   "id": "Common:UpgradeEnterpriseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+   "was": "Dành cho doanh nghiệp muốn nhúng trình soạn thảo vào nền tảng mà họ đang sử dụng",
+   "s": "Dành cho doanh nghiệp muốn nhúng trình chỉnh sửa vào nền tảng mà họ đang sử dụng"
+  },
+  {
+   "id": "Common:UpgradeWhiteLabelingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+   "was": "Tùy chỉnh trình soạn thảo với thương hiệu của riêng bạn để phù hợp với sản phẩm.",
+   "s": "Tùy chỉnh trình chỉnh sửa với thương hiệu của riêng bạn để phù hợp với sản phẩm."
+  },
+  {
+   "id": "DashboardTour:DashboardIntegrations",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+   "was": "Đã sử dụng một nền tảng khác? Hãy chọn một tích hợp sẵn dùng để đưa trình soạn thảo và ứng dụng vào các công cụ mà nhóm bạn đang sử dụng. Mở một thẻ để xem hướng dẫn thiết lập.",
+   "s": "Đã sử dụng một nền tảng khác? Hãy chọn một tích hợp sẵn dùng để đưa trình chỉnh sửa và ứng dụng vào các công cụ mà nhóm bạn đang sử dụng. Mở một thẻ để xem hướng dẫn thiết lập."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is 'trình chỉnh sửa' in most strings, not 'trình soạn thảo'.",
+   "was": "Bật hoặc tắt các tác nhân và công cụ AI trên tất cả các trình soạn thảo {{productName}} và {{organizationName}}. Khi bị vô hiệu hóa, phần {{aiSettings}} bị ẩn, các tác nhân AI không còn khả dụng với tất cả người dùng và các {{organizationName}} {{aiServices}} trả phí không còn có thể truy cập. Lịch sử tương tác của bạn được giữ an toàn và khôi phục hoàn toàn nếu bạn bật lại {{aiServices}}.",
+   "s": "Bật hoặc tắt các tác nhân và công cụ AI trên {{productName}} và các trình chỉnh sửa {{organizationName}}. Khi bị vô hiệu hóa, phần {{aiSettings}} bị ẩn, các tác nhân AI không còn khả dụng với tất cả người dùng và không thể truy cập các {{aiServices}} trả phí của {{organizationName}} nữa. Lịch sử tương tác của bạn được giữ an toàn và khôi phục hoàn toàn nếu bạn bật lại {{aiServices}}."
+  },
+  {
+   "id": "DeleteDialog:DeleteGroupTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The interface spells the verb 'Xóa'; GroupingRooms:DeleteGroup already does.",
+   "was": "Xoá nhóm",
+   "s": "Xóa nhóm"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteUser",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The interface spells the verb 'Xóa'; the sibling DeleteGuest already does.",
+   "was": "Xoá người dùng",
+   "s": "Xóa người dùng"
+  },
+  {
+   "id": "Common:RoomRemoveUser",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The interface spells the verb 'xóa', not 'xoá'.",
+   "was": "Đã xoá người dùng.",
+   "s": "Đã xóa người dùng."
+  },
+  {
+   "id": "Common:ButtonDeleteFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, and the verb is spelled 'Xóa'.",
+   "was": "Xoá tập tin",
+   "s": "Xóa tệp"
+  },
+  {
+   "id": "Common:AccessPasswordMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin này được bảo vệ, xin vui lòng nhập mật khẩu để truy cập hoặc tải xuống ở định dạng gốc.",
+   "s": "Tệp này được bảo vệ, xin vui lòng nhập mật khẩu để truy cập hoặc tải xuống ở định dạng gốc."
+  },
+  {
+   "id": "Common:AllTypesAvailableForEditing",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "tất cả các loại tập tin có sẵn để chỉnh sửa trong {{organizationName}}",
+   "s": "tất cả các loại tệp có sẵn để chỉnh sửa trong {{organizationName}}"
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'file' is left in English; the term is 'tệp'.",
+   "was": "Nếu bạn xóa bất kỳ mục nào trong danh sách, các file tương ứng của chúng cũng sẽ bị xóa. Tác vụ này không thể được hoàn tác. Để xóa tất cả các file này sử dụng liên kết:",
+   "s": "Nếu bạn xóa bất kỳ mục nào trong danh sách, các tệp tương ứng của chúng cũng sẽ bị xóa. Tác vụ này không thể được hoàn tác. Để xóa tất cả các tệp, hãy sử dụng liên kết:"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không thể lưu tập tin sao lưu vào không gian Điền Biểu Mẫu vì loại không gian này chỉ có thể chứa các biểu mẫu PDF.",
+   "s": "Không thể lưu tệp sao lưu vào không gian Điền Biểu Mẫu vì loại không gian này chỉ có thể chứa các biểu mẫu PDF."
+  },
+  {
+   "id": "Common:CancelUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Quá trình tải lên đã bị gián đoạn. Một số tập tin chưa được tải lên.",
+   "s": "Quá trình tải lên đã bị gián đoạn. Một số tệp chưa được tải lên."
+  },
+  {
+   "id": "Common:CannotMoveToAnotherPrivateRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không thể di chuyển tập tin sang phòng mã hoá khác. Hãy sao chép chúng.",
+   "s": "Không thể di chuyển tệp sang phòng mã hoá khác. Hãy sao chép chúng."
+  },
+  {
+   "id": "Common:CannotTransferToPrivateRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'; the preposition before 'phòng' is missing too.",
+   "was": "Bạn không thể di chuyển hoặc sao chép các mục vào phòng mã hoá. Hãy tải tập tin lên trực tiếp phòng để giữ chúng được mã hoá.",
+   "s": "Bạn không thể di chuyển hoặc sao chép các mục vào phòng mã hoá. Hãy tải tệp lên trực tiếp vào phòng để giữ chúng được mã hoá."
+  },
+  {
+   "id": "Common:CommonFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Các tập tin chung",
+   "s": "Các tệp chung"
+  },
+  {
+   "id": "Common:ContentRestricted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Việc sao chép, tải xuống và in tập tin bị hạn chế.",
+   "s": "Việc sao chép nội dung, tải xuống và in tệp bị hạn chế."
+  },
+  {
+   "id": "Common:CreatePassphraseHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn sẽ nhập mật khẩu bảo vệ này để mở khoá khi mở các tập tin được mã hoá.",
+   "s": "Bạn sẽ nhập mật khẩu bảo vệ này để mở khoá khi mở các tệp được mã hoá."
+  },
+  {
+   "id": "Common:DashboardE2eRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Các phòng được mã hoá đầu cuối. Tập tin được mã hoá trên thiết bị của bạn trước khi tải lên và chỉ những người bạn mời mới có thể đọc chúng.",
+   "s": "Các phòng được mã hoá đầu cuối. Tệp được mã hoá trên thiết bị của bạn trước khi tải lên và chỉ những người bạn mời mới có thể đọc chúng."
+  },
+  {
+   "id": "Common:DefaultFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Thả tập tin vào đây hoặc tạo tập tin mới.",
+   "s": "Thả tệp vào đây hoặc tạo tệp mới."
+  },
+  {
+   "id": "Common:DeleteKeyAffectedRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn sẽ không thể mở tập tin của các phòng mã hoá này nữa: {{rooms}}",
+   "s": "Bạn sẽ không thể mở tệp của các phòng mã hoá này nữa: {{rooms}}"
+  },
+  {
+   "id": "Common:DeleteKeyNoAffectedRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không phòng mã hoá nào của bạn có tập tin được mã hoá cho bạn, nên không phòng nào bị ảnh hưởng.",
+   "s": "Không phòng mã hoá nào của bạn có tệp được mã hoá cho bạn, nên không phòng nào bị ảnh hưởng."
+  },
+  {
+   "id": "Common:DeleteKeyWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Cảnh báo: Việc xoá khoá mã hoá này sẽ khiến các tập tin được mã hoá bằng khoá đó không thể truy cập được. Hãy đảm bảo bạn đã có bản sao lưu trước khi xoá. Bạn có chắc chắn muốn tiếp tục không?",
+   "s": "Cảnh báo: Việc xoá khoá mã hoá này sẽ khiến các tệp được mã hoá bằng khoá đó không thể truy cập được. Hãy đảm bảo bạn đã có bản sao lưu trước khi xoá. Bạn có chắc chắn muốn tiếp tục không?"
+  },
+  {
+   "id": "Common:DeleteVersionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn sắp xóa một phiên bản tập tin. Sẽ không thể xem hoặc khôi phục nó lại. Bạn có chắc chắn muốn tiếp tục không?",
+   "s": "Bạn sắp xóa một phiên bản tệp. Sẽ không thể xem hoặc khôi phục nó lại. Bạn có chắc chắn muốn tiếp tục không?"
+  },
+  {
+   "id": "Common:DisableDownload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Hạn chế sao chép nội dung tập tin, tải xuống và in tập tin",
+   "s": "Hạn chế sao chép nội dung tệp, tải xuống và in tệp"
+  },
+  {
+   "id": "Common:DisplayFileExtension",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Hiển thị phần mở rộng tập tin bên cạnh tên tập tin",
+   "s": "Hiển thị phần mở rộng tệp bên cạnh tên tệp"
+  },
+  {
+   "id": "Common:DontAskAgain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không hỏi lại tên tập tin khi tạo tập tin.",
+   "s": "Không hỏi lại tên tệp khi tạo tệp."
+  },
+  {
+   "id": "Common:DownloadOperationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Khi đã sẵn sàng, bạn có thể tìm thấy các tập tin trong thư mục tải xuống của trình duyệt và đóng tab này.",
+   "s": "Khi đã sẵn sàng, bạn có thể tìm thấy các tệp trong thư mục tải xuống của trình duyệt và đóng tab này."
+  },
+  {
+   "id": "Common:DownloadOperationTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đang tải tập tin xuống",
+   "s": "Đang tải tệp xuống"
+  },
+  {
+   "id": "Common:DropzoneTitleSecondary",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "hoặc thả tập tin vào đây",
+   "s": "hoặc thả tệp vào đây"
+  },
+  {
+   "id": "Common:EmptyFilterFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không có tập tin hay thư mục nào khớp với bộ lọc này. Hãy thử một bộ lọc khác hoặc xóa bộ lọc để xem tất cả các tập tin.",
+   "s": "Không có tệp hay thư mục nào khớp với bộ lọc này. Hãy thử một bộ lọc khác hoặc xóa bộ lọc để xem tất cả các tệp."
+  },
+  {
+   "id": "Common:EncryptedAccessRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "{{user}} hiện đã có quyền truy cập vào tất cả các tập tin được mã hoá trong phòng.",
+   "s": "{{user}} hiện đã có quyền truy cập vào tất cả các tệp được mã hoá trong phòng."
+  },
+  {
+   "id": "Common:EncryptedCopyFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không thể sao chép các tập tin được mã hoá: {{names}}",
+   "s": "Không thể sao chép các tệp được mã hoá: {{names}}"
+  },
+  {
+   "id": "Common:EncryptedFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin được mã hoá",
+   "s": "Tệp được mã hoá"
+  },
+  {
+   "id": "Common:EncryptedFileNoKeyText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tài liệu này nằm trong phòng mã hoá. Hãy tạo khoá mã hoá của bạn để làm việc với các tập tin của phòng mã hoá.",
+   "s": "Tài liệu này nằm trong phòng mã hoá. Hãy tạo khoá mã hoá của bạn để làm việc với các tệp của phòng mã hoá."
+  },
+  {
+   "id": "Common:EncryptedFileNoKeyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn cần khoá mã hoá để mở tập tin này",
+   "s": "Bạn cần khoá mã hoá để mở tệp này"
+  },
+  {
+   "id": "Common:EncryptedMovePartialFailure",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không thể di chuyển các tập tin này ra khỏi phòng mã hoá và chúng vẫn ở trong đó: {{names}}",
+   "s": "Không thể di chuyển các tệp này ra khỏi phòng mã hoá và chúng vẫn ở trong đó: {{names}}"
+  },
+  {
+   "id": "Common:EncryptedReencryptFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không thể chia sẻ các tập tin được mã hoá hiện có với các thành viên mới. Hãy thử lại từ bảng Thành viên.",
+   "s": "Không thể chia sẻ các tệp được mã hoá hiện có với các thành viên mới. Hãy thử lại từ bảng Thành viên."
+  },
+  {
+   "id": "Common:EncryptedReencryptPartialFailure",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "{{count}} tập tin được mã hoá không thể được cung cấp cho thành viên mới. Hãy thử lại sau.",
+   "s": "{{count}} tệp được mã hoá không thể được cung cấp cho thành viên mới. Hãy thử lại sau."
+  },
+  {
+   "id": "Common:EncryptedRoomsNoKeyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin trong phòng mã hoá được mã hoá đầu cuối. Chỉ bạn và các thành viên phòng mới có thể mở chúng. Quản trị viên ngoài phòng thì không thể.",
+   "s": "Tệp trong phòng mã hoá được mã hoá đầu cuối. Chỉ bạn và các thành viên phòng mới có thể mở chúng. Quản trị viên ngoài phòng thì không thể."
+  },
+  {
+   "id": "Common:EncryptedRoomsNoKeyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Mã hoá những tập tin nhạy cảm nhất của bạn",
+   "s": "Mã hoá những tệp nhạy cảm nhất của bạn"
+  },
+  {
+   "id": "Common:EncryptedSkippedNoKeys",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin được mã hoá chưa được cung cấp cho {{users}}: họ chưa thiết lập khoá mã hoá. Hãy yêu cầu họ tạo khoá trong hồ sơ cá nhân và thử lại.",
+   "s": "Tệp được mã hoá chưa được cung cấp cho {{users}}: họ chưa thiết lập khoá mã hoá. Hãy yêu cầu họ tạo khoá trong hồ sơ cá nhân và thử lại."
+  },
+  {
+   "id": "Common:EncryptedTransferBannerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Nếu bạn di chuyển hoặc sao chép tập tin được mã hoá ra ngoài phòng mã hoá này, chúng sẽ được lưu ở dạng đã giải mã.",
+   "s": "Nếu bạn di chuyển hoặc sao chép tệp được mã hoá ra ngoài phòng mã hoá này, chúng sẽ được lưu ở dạng đã giải mã."
+  },
+  {
+   "id": "Common:EncryptedTransferBannerTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin được mã hoá",
+   "s": "Tệp được mã hoá"
+  },
+  {
+   "id": "Common:EncryptionDeviceSetupHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn chưa có khoá mã hoá. <0>Thiết lập mã hoá</0> để truy cập các tập tin được mã hoá.",
+   "s": "Bạn chưa có khoá mã hoá. <0>Thiết lập mã hoá</0> để truy cập các tệp được mã hoá."
+  },
+  {
+   "id": "Common:EncryptionKeyMissingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Hãy thiết lập khoá trong hồ sơ của bạn để làm việc với các tập tin được mã hoá.",
+   "s": "Hãy thiết lập khoá trong hồ sơ của bạn để làm việc với các tệp được mã hoá."
+  },
+  {
+   "id": "Common:EncryptionKeysNotConfigured",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn chưa có khoá mã hoá. Hãy thiết lập khoá trong hồ sơ của bạn để làm việc với các tập tin được mã hoá.",
+   "s": "Bạn chưa có khoá mã hoá. Hãy thiết lập khoá trong hồ sơ của bạn để làm việc với các tệp được mã hoá."
+  },
+  {
+   "id": "Common:EncryptionKeysRequiredForUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Hãy thiết lập khoá mã hoá trong Hồ sơ trước khi tải tập tin lên phòng mã hoá.",
+   "s": "Hãy thiết lập khoá mã hoá trong Hồ sơ trước khi tải tệp lên phòng mã hoá."
+  },
+  {
+   "id": "Common:EncryptionLockedAddMembers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Mã hoá đang bị khoá — các thành viên mới không thể truy cập các tập tin hiện có cho đến khi bạn mở khoá khoá của mình.",
+   "s": "Mã hoá đang bị khoá — các thành viên mới không thể truy cập các tệp hiện có cho đến khi bạn mở khoá khoá của mình."
+  },
+  {
+   "id": "Common:EncryptionReimportFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin này là bản sao được mã hoá đã tải xuống từ một phòng mã hoá. Để tải lên, tập tin gốc phải vẫn còn trong phòng này để có thể khôi phục khoá truy cập. Tập tin chưa được gửi.",
+   "s": "Tệp này là bản sao được mã hoá đã tải xuống từ một phòng mã hoá. Để tải lên, tệp gốc phải vẫn còn trong phòng này để có thể khôi phục khoá truy cập. Tệp chưa được gửi."
+  },
+  {
+   "id": "Common:ErrorUploadingFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Lỗi khi tải tập tin lên: {{count}}",
+   "s": "Lỗi khi tải tệp lên: {{count}}"
+  },
+  {
+   "id": "Common:FileActionRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đích đến đã chứa một tập tin có tên «<1>{{fileName}}</1>».",
+   "s": "Đích đến đã chứa một tệp có tên «<1>{{fileName}}</1>»."
+  },
+  {
+   "id": "Common:FileAvailableViaParentFolderLinkDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tệp tin'.",
+   "was": "Tệp tin này có thể truy cập thông qua liên kết dùng chung từ thư mục cha, nhưng bạn có thể tạo một liên kết ngoài tùy chỉnh với các quyền cụ thể.",
+   "s": "Tệp này có thể truy cập thông qua liên kết dùng chung từ thư mục cha, nhưng bạn có thể tạo một liên kết ngoài tùy chỉnh với các quyền cụ thể."
+  },
+  {
+   "id": "Common:FileAvailableViaParentFolderLinkTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tệp tin'.",
+   "was": "Tệp tin có sẵn qua liên kết thư mục cha.",
+   "s": "Tệp có sẵn qua liên kết thư mục cha"
+  },
+  {
+   "id": "Common:FileManagement",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Quản lý tập tin",
+   "s": "Quản lý tệp"
+  },
+  {
+   "id": "Common:FileName",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'file' is left in English; the term is 'tệp'.",
+   "was": "Tên file",
+   "s": "Tên tệp"
+  },
+  {
+   "id": "Common:FileNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tệp tin'.",
+   "was": "Tệp tin không khả dụng",
+   "s": "Tệp không khả dụng"
+  },
+  {
+   "id": "Common:FileProtectionMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Các tập tin này được bảo vệ. Vui lòng thử nhập mật khẩu cho tất cả các tập tin. Nếu bạn không nhớ mật khẩu nhưng cần những tập tin này, bạn có thể tải chúng xuống ở định dạng gốc hoặc chỉ cần xóa chúng khỏi danh sách. Sau đó, bạn có thể tải các tập tin còn lại xuống.",
+   "s": "Các tệp này được bảo vệ. Vui lòng thử nhập mật khẩu cho tất cả các tệp. Nếu bạn không nhớ mật khẩu nhưng cần những tệp này, bạn có thể tải chúng xuống ở định dạng gốc hoặc chỉ cần xóa chúng khỏi danh sách. Sau đó, bạn có thể tải các tệp còn lại xuống."
+  },
+  {
+   "id": "Common:FilesAlreadyContains",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đích đến đã chứa các tập tin có cùng tên.",
+   "s": "Đích đến đã chứa các tệp có cùng tên."
+  },
+  {
+   "id": "Common:FilesAndFoldersAlreadyContains",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đích đến đã chứa các tập tin và thư mục có cùng tên.",
+   "s": "Đích đến đã chứa các tệp và thư mục có cùng tên."
+  },
+  {
+   "id": "Common:FilesAndFolderWillNotBeCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin và thư mục sẽ không được sao chép",
+   "s": "Tệp và thư mục sẽ không được sao chép"
+  },
+  {
+   "id": "Common:FileSelector",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Trình chọn tập tin",
+   "s": "Trình chọn tệp"
+  },
+  {
+   "id": "Common:FilesWillAppearHere",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Các tập tin và thư mục được thêm vào phòng sẽ xuất hiện ở đây.",
+   "s": "Các tệp và thư mục được thêm vào phòng sẽ xuất hiện ở đây."
+  },
+  {
+   "id": "Common:FileUnlocked",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'File' is left in English; the term is 'tệp'.",
+   "was": "Đã mở khóa File",
+   "s": "Đã mở khóa tệp"
+  },
+  {
+   "id": "Common:FileVersionRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã xóa phiên bản tập tin: V.{{version}}.",
+   "s": "Đã xóa phiên bản tệp: V.{{version}}."
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin sẽ bị xóa vĩnh viễn {{date}}",
+   "s": "Tệp sẽ bị xóa vĩnh viễn {{date}}"
+  },
+  {
+   "id": "Common:FoldersAndFilesWillBeCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Thư mục và tập tin sẽ được sao chép vào đích đến",
+   "s": "Thư mục và tệp sẽ được sao chép vào đích đến"
+  },
+  {
+   "id": "Common:GhostStateDetected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Khoá mã hoá của bạn trên thiết bị này không thể mở một số tập tin. Các thành viên khác có thể đã thay đổi khoá của họ, hoặc khoá của bạn có thể không đồng bộ. <0>Mở cài đặt mã hoá</0> để xác minh lại hoặc đặt lại.",
+   "s": "Khoá mã hoá của bạn trên thiết bị này không thể mở một số tệp. Các thành viên khác có thể đã thay đổi khoá của họ, hoặc khoá của bạn có thể không đồng bộ. <0>Mở cài đặt mã hoá</0> để xác minh lại hoặc đặt lại."
+  },
+  {
+   "id": "Common:KeyChangedWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không chia sẻ tập tin được mã hoá với người dùng này cho đến khi bạn đã xác minh sự thay đổi qua một kênh khác.",
+   "s": "Không chia sẻ tệp được mã hoá với người dùng này cho đến khi bạn đã xác minh sự thay đổi qua một kênh khác."
+  },
+  {
+   "id": "Common:KeySetupIntro",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Phòng mã hoá được mã hoá đầu cuối: khoá của bạn mã hoá tập tin trên thiết bị của bạn, và máy chủ chỉ lưu trữ chúng ở dạng đã mã hoá. Thiết lập gồm hai bước.",
+   "s": "Phòng mã hoá được mã hoá đầu cuối: khoá của bạn mã hoá tệp trên thiết bị của bạn, và máy chủ chỉ lưu trữ chúng ở dạng đã mã hoá. Thiết lập gồm hai bước."
+  },
+  {
+   "id": "Common:KeySetupKeyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Mã hoá các tập tin bạn lưu trong phòng mã hoá. Khoá thuộc về tài khoản của bạn nên hoạt động ở bất cứ nơi nào bạn đăng nhập.",
+   "s": "Mã hoá các tệp bạn lưu trong phòng mã hoá. Khoá thuộc về tài khoản của bạn nên hoạt động ở bất cứ nơi nào bạn đăng nhập."
+  },
+  {
+   "id": "Common:KeysManagementIntro",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Khoá mã hoá của bạn bảo vệ tập tin trong các phòng được mã hoá đầu cuối: máy chủ chỉ lưu trữ chúng ở dạng đã mã hoá. Mật khẩu bảo vệ dùng để mở khoá; cụm từ khôi phục giúp khôi phục quyền truy cập nếu bạn quên mật khẩu bảo vệ.",
+   "s": "Khoá mã hoá của bạn bảo vệ tệp trong các phòng được mã hoá đầu cuối: máy chủ chỉ lưu trữ chúng ở dạng đã mã hoá. Mật khẩu bảo vệ dùng để mở khoá; cụm từ khôi phục giúp khôi phục quyền truy cập nếu bạn quên mật khẩu bảo vệ."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tệp tin'.",
+   "was": "Tệp tin được chia sẻ qua liên kết sẽ hết hạn vào <1>{{date}}</1>",
+   "s": "Tệp được chia sẻ qua liên kết sẽ hết hạn vào <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LocalFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin cục bộ",
+   "s": "Tệp cục bộ"
+  },
+  {
+   "id": "Common:LockedBy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tệp tin'.",
+   "was": "Tệp tin này đang bị khóa bởi {{userName}}",
+   "s": "Tệp này đang bị khóa bởi {{userName}}"
+  },
+  {
+   "id": "Common:MessageExported",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A chat message is 'tin nhắn', not 'thông báo' (notification), and 'file' is left in English.",
+   "was": "Thông báo được xuất ra file: <1>{{fileName}}</1>",
+   "s": "Tin nhắn đã được xuất ra tệp: <1>{{fileName}}</1>"
+  },
+  {
+   "id": "Common:MobileEditPdfNotAvailableInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Hành động không được hỗ trợ. Vui lòng chuyển sang chế độ máy tính để có thể chỉnh sửa tập tin PDF hoặc tạo biểu mẫu PDF.",
+   "s": "Hành động không được hỗ trợ. Vui lòng chuyển sang chế độ máy tính để có thể chỉnh sửa tệp PDF hoặc tạo biểu mẫu PDF."
+  },
+  {
+   "id": "Common:MultiplyOverwrite",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Một số thư mục sẽ được hợp nhất thành một, các tập tin sẽ được ghi đè bằng phiên bản cập nhật.",
+   "s": "Một số thư mục sẽ được hợp nhất thành một, các tệp sẽ được ghi đè và cập nhật phiên bản"
+  },
+  {
+   "id": "Common:NoAccessToEncryptedFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã được mã hoá. Hãy thiết lập khoá mã hoá trong hồ sơ của bạn để truy cập tập tin này",
+   "s": "Đã được mã hoá. Hãy thiết lập khoá mã hoá trong hồ sơ của bạn để truy cập tệp này"
+  },
+  {
+   "id": "Common:NoEncryptionKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Khoá bảo vệ tập tin trong các phòng mã hoá. Bạn chọn một mật khẩu bảo vệ và nhận 24 từ khôi phục.",
+   "s": "Khoá bảo vệ tệp trong các phòng mã hoá. Bạn chọn một mật khẩu bảo vệ và nhận 24 từ khôi phục."
+  },
+  {
+   "id": "Common:NotSupportedFormat",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'file' is left in English; the term is 'tệp'.",
+   "was": "Rất tiếc, định dạng file này không được hỗ trợ",
+   "s": "Rất tiếc, định dạng tệp này không được hỗ trợ"
+  },
+  {
+   "id": "Common:OAuthFilesName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin & Thư mục",
+   "s": "Tệp & Thư mục"
+  },
+  {
+   "id": "Common:OAuthFilesReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Xem tất cả các tập tin và thư mục",
+   "s": "Xem tất cả các tệp và thư mục"
+  },
+  {
+   "id": "Common:OAuthFilesWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Xem và quản lý tất cả các tập tin và thư mục",
+   "s": "Xem và quản lý tất cả các tệp và thư mục"
+  },
+  {
+   "id": "Common:OpenPrivateRoomToUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin chưa được tải lên. Hãy mở phòng mã hoá để tải tập tin lên đó.",
+   "s": "Tệp chưa được tải lên. Hãy mở phòng mã hoá để tải tệp lên đó."
+  },
+  {
+   "id": "Common:PassphraseHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Nhập mật khẩu bảo vệ để mở tập tin trong các phòng mã hoá.",
+   "s": "Nhập mật khẩu bảo vệ để mở tệp trong các phòng mã hoá."
+  },
+  {
+   "id": "Common:PasswordProtectedFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Vui lòng <0>nhập mật khẩu</0> cho các tập tin được bảo vệ để tiếp tục",
+   "s": "Vui lòng <0>nhập mật khẩu</0> cho các tệp được bảo vệ để tiếp tục"
+  },
+  {
+   "id": "Common:PreparationForAIFailedInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tệp tin'.",
+   "was": "Không thể chuẩn bị tệp tin cho AI — hãy chạy lại quá trình chuẩn bị.",
+   "s": "Không thể chuẩn bị tệp cho AI — hãy chạy lại quá trình chuẩn bị."
+  },
+  {
+   "id": "Common:PreventDownloadFilesAndFolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bật cài đặt này để tắt tải xuống tập tin và thư mục từ phòng này được chia sẻ qua liên kết",
+   "s": "Bật cài đặt này để tắt tải xuống tệp và thư mục từ phòng này được chia sẻ qua liên kết"
+  },
+  {
+   "id": "Common:PrivateRoomConvertNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chưa thể mở trong phòng mã hoá những tập tin cần chuyển đổi.",
+   "s": "Chưa thể mở trong phòng mã hoá những tệp cần chuyển đổi."
+  },
+  {
+   "id": "Common:PrivateRoomCreateNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không thể tạo tập tin có phần mở rộng .{{extension}} trong phòng mã hoá.",
+   "s": "Không thể tạo tệp có phần mở rộng .{{extension}} trong phòng mã hoá."
+  },
+  {
+   "id": "Common:PrivateRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Mã hoá đầu cuối: chỉ thành viên phòng mới đọc được tập tin",
+   "s": "Mã hoá đầu cuối: chỉ thành viên phòng mới đọc được tệp"
+  },
+  {
+   "id": "Common:PrivateRoomDocServiceNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' and an editor is 'trình chỉnh sửa' in the interface.",
+   "was": "Không thể tạo phòng mã hoá: các trình soạn thảo kết nối với không gian làm việc này không thể làm việc với tập tin được mã hoá.",
+   "s": "Không thể tạo phòng mã hoá: các trình chỉnh sửa kết nối với không gian làm việc này không thể làm việc với tệp được mã hoá."
+  },
+  {
+   "id": "Common:PrivateRoomEmptyBenefitAEAD",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Mỗi tập tin có khoá mã hoá riêng.",
+   "s": "Mỗi tệp có khoá mã hoá riêng."
+  },
+  {
+   "id": "Common:PrivateRoomEmptyBenefitE2EE",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin được mã hoá ngay trên thiết bị của bạn.",
+   "s": "Tệp được mã hoá ngay trên thiết bị của bạn."
+  },
+  {
+   "id": "Common:PrivateRoomEmptyCreateFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bắt đầu làm việc trong phòng bằng cách tạo tập tin hoặc thư mục",
+   "s": "Bắt đầu làm việc trong phòng bằng cách tạo tệp hoặc thư mục"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin trong phòng này được mã hoá đầu cuối",
+   "s": "Tệp trong phòng này được mã hoá đầu cuối"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tải lên tập tin thuộc bất kỳ loại nào từ thiết bị cá nhân của bạn",
+   "s": "Tải lên tệp thuộc bất kỳ loại nào từ thiết bị cá nhân của bạn"
+  },
+  {
+   "id": "Common:PrivateRoomFolderEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bắt đầu làm việc trong thư mục bằng cách tạo tập tin hoặc thư mục",
+   "s": "Bắt đầu làm việc trong thư mục bằng cách tạo tệp hoặc thư mục"
+  },
+  {
+   "id": "Common:PrivateRoomFormatNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không thể mở định dạng tập tin này trong phòng mã hoá. Hãy tải tập tin xuống để mở.",
+   "s": "Không thể mở định dạng tệp này trong phòng mã hoá. Hãy tải tệp xuống để mở."
+  },
+  {
+   "id": "Common:PrivateRoomPanelDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Phòng dành cho tập tin bí mật với mã hoá đầu cuối: tập tin được mã hoá trên thiết bị của bạn và chỉ thành viên phòng mới đọc được. Phòng mã hoá không thể chuyển thành phòng thông thường.",
+   "s": "Phòng dành cho tệp bí mật với mã hoá đầu cuối: tệp được mã hoá trên thiết bị của bạn và chỉ thành viên phòng mới đọc được. Phòng mã hoá không thể chuyển thành phòng thông thường."
+  },
+  {
+   "id": "Common:PrivateRoomsBackupWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bản sao lưu không bao gồm khoá mã hoá của các phòng mã hoá. Không gian làm việc được khôi phục từ bản sao lưu không thể mở tập tin trong các phòng mã hoá của nó.",
+   "s": "Bản sao lưu không bao gồm khoá mã hoá của các phòng mã hoá. Không gian làm việc được khôi phục từ bản sao lưu không thể mở tệp trong các phòng mã hoá của nó."
+  },
+  {
+   "id": "Common:PrivateRoomsCannotPassToUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Người dùng đã chọn không thể tiếp quản các phòng mã hoá của tài khoản này. Họ cần có khoá mã hoá và quyền truy cập vào mọi tập tin được mã hoá trong các phòng đó.",
+   "s": "Người dùng đã chọn không thể tiếp quản các phòng mã hoá của tài khoản này. Họ cần có khoá mã hoá và quyền truy cập vào mọi tệp được mã hoá trong các phòng đó."
+  },
+  {
+   "id": "Common:PrivateRoomsListEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Phòng mã hoá được mã hoá đầu cuối. Tập tin được mã hoá trên thiết bị của bạn trước khi tải lên và chỉ những người bạn mời mới đọc được.",
+   "s": "Phòng mã hoá được mã hoá đầu cuối. Tệp được mã hoá trên thiết bị của bạn trước khi tải lên và chỉ những người bạn mời mới đọc được."
+  },
+  {
+   "id": "Common:PrivateRoomsSectionNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin ở đây được mã hoá đầu cuối: chỉ thành viên của phòng mới có thể đọc.",
+   "s": "Tệp ở đây được mã hoá đầu cuối: chỉ thành viên của phòng mới có thể đọc."
+  },
+  {
+   "id": "Common:ProtectedFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin được bảo vệ",
+   "s": "Tệp được bảo vệ"
+  },
+  {
+   "id": "Common:RecoveryFileNotSelected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Lỗi khôi phục. Tập tin khôi phục không được chọn.",
+   "s": "Lỗi khôi phục. Tệp khôi phục chưa được chọn."
+  },
+  {
+   "id": "Common:RecoveryPhraseHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Nếu bạn quên mật khẩu bảo vệ, 24 từ này là cách duy nhất để lấy lại quyền truy cập vào các tập tin được mã hoá của bạn. Hãy ghi lại theo đúng thứ tự hoặc tải xuống, và cất giữ ở nơi an toàn, ngoại tuyến.",
+   "s": "Nếu bạn quên mật khẩu bảo vệ, 24 từ này là cách duy nhất để lấy lại quyền truy cập vào các tệp được mã hoá của bạn. Hãy ghi lại theo đúng thứ tự hoặc tải xuống, và cất giữ ở nơi an toàn, ngoại tuyến."
+  },
+  {
+   "id": "Common:RecoveryPhraseWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bất kỳ ai có cụm từ này đều có thể giải mã các tập tin của bạn. Tuyệt đối không chia sẻ. Chúng tôi không thể khôi phục nó cho bạn.",
+   "s": "Bất kỳ ai có cụm từ này đều có thể giải mã các tệp của bạn. Tuyệt đối không chia sẻ. Chúng tôi không thể khôi phục nó cho bạn."
+  },
+  {
+   "id": "Common:RecoveryPhraseWarningTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bất kỳ ai có cụm từ này đều có thể giải mã tập tin của bạn",
+   "s": "Bất kỳ ai có cụm từ này đều có thể giải mã tệp của bạn"
+  },
+  {
+   "id": "Common:ReEncryptingFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đang mã hoá lại tập tin",
+   "s": "Đang mã hoá lại tệp"
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Xoá người dùng này khỏi phòng được mã hoá? Khoá bọc của họ sẽ bị xoá khỏi mọi tập tin hiện có, do đó họ không thể tải xuống bản sao mới. Tuy nhiên, bất cứ thứ gì họ đã giải mã trên thiết bị của họ vẫn có thể truy cập được.",
+   "s": "Xoá người dùng này khỏi phòng mã hoá? Khoá bọc của họ sẽ bị xoá khỏi mọi tệp hiện có, do đó họ không thể tải xuống bản sao mới. Tuy nhiên, họ vẫn có thể truy cập bất cứ thứ gì đã giải mã trên thiết bị của mình."
+  },
+  {
+   "id": "Common:ResetEncryptionKeysHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chỉ sử dụng nếu bạn đã mất cả mật khẩu bảo vệ lẫn cụm từ khôi phục. Bạn sẽ mất vĩnh viễn quyền truy cập vào mọi tập tin được mã hoá bằng khoá này, trên tất cả thiết bị.",
+   "s": "Chỉ sử dụng nếu bạn đã mất cả mật khẩu bảo vệ lẫn cụm từ khôi phục. Bạn sẽ mất vĩnh viễn quyền truy cập vào mọi tệp được mã hoá bằng khoá này, trên tất cả thiết bị."
+  },
+  {
+   "id": "Common:ResetEncryptionKeysWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' and a room owner is 'chủ sở hữu phòng' in the interface.",
+   "was": "Thao tác này sẽ xoá mọi khoá mã hoá đã đăng ký trong tài khoản của bạn. Bạn sẽ mất quyền truy cập vào tất cả các tập tin được mã hoá hiện có. Chủ phòng có thể chia sẻ lại tập tin bằng khoá mới của bạn, nhưng bất cứ thứ gì không được chia sẻ lại sẽ không thể khôi phục. Hành động này ảnh hưởng đến mọi thiết bị bạn đang đăng nhập, không chỉ thiết bị này.",
+   "s": "Thao tác này sẽ xoá mọi khoá mã hoá đã đăng ký trong tài khoản của bạn. Bạn sẽ mất quyền truy cập vào tất cả các tệp được mã hoá hiện có. Chủ sở hữu phòng có thể chia sẻ lại tệp bằng khoá mới của bạn, nhưng bất cứ thứ gì không được chia sẻ lại sẽ không thể khôi phục. Hành động này ảnh hưởng đến mọi thiết bị bạn đang đăng nhập, không chỉ thiết bị này."
+  },
+  {
+   "id": "Common:RoleCommentatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Hoạt động với các tập tin hiện có: xem, nhận xét.",
+   "s": "Hoạt động với các tệp hiện có: xem, nhận xét."
+  },
+  {
+   "id": "Common:RoleContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Người tạo nội dung có thể tạo và chỉnh sửa các tập tin trong phòng, nhưng không thể quản lý người dùng hoặc truy cập cài đặt.",
+   "s": "Người tạo nội dung có thể tạo và chỉnh sửa các tệp trong phòng, nhưng không thể quản lý người dùng hoặc truy cập cài đặt."
+  },
+  {
+   "id": "Common:RoleEditorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'; reviewing is 'đánh giá' as in Common:Review.",
+   "was": "Hoạt động với các tập tin hiện có: xem, chỉnh sửa, điền biểu mẫu, xem lại, nhận xét.",
+   "s": "Hoạt động với các tệp hiện có: xem, chỉnh sửa, điền biểu mẫu, đánh giá, nhận xét."
+  },
+  {
+   "id": "Common:RoleFormFillerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'; reviewing is 'đánh giá' as in Common:Review.",
+   "was": "Hoạt động với các tập tin hiện có: xem, điền biểu mẫu, xem lại, nhận xét.",
+   "s": "Hoạt động với các tệp hiện có: xem, điền biểu mẫu, đánh giá, nhận xét."
+  },
+  {
+   "id": "Common:RoleReviewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'; 'xem, xem lại' reads as 'view, view again', reviewing is 'đánh giá'.",
+   "was": "Hoạt động với các tập tin hiện có: xem, xem lại, nhận xét.",
+   "s": "Hoạt động với các tệp hiện có: xem, đánh giá, nhận xét."
+  },
+  {
+   "id": "Common:RoleViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Xem tập tin.",
+   "s": "Xem tệp."
+  },
+  {
+   "id": "Common:RoomFilesLifetime",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The unit is placed before the number ('days 7'), and a file is 'tệp'.",
+   "was": "Thời gian tồn tại của tập tin được đặt thành {{period}} {{days}} trong phòng này",
+   "s": "Thời gian tồn tại của tệp được đặt thành {{days}} {{period}} trong phòng này"
+  },
+  {
+   "id": "Common:RoomIndexingDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tự động lập chỉ mục tập tin đã bị vô hiệu hóa trong phòng",
+   "s": "Tự động lập chỉ mục tệp đã bị vô hiệu hóa trong phòng"
+  },
+  {
+   "id": "Common:RoomIndexingEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tự động lập chỉ mục tập tin đã được bật trong phòng",
+   "s": "Tự động lập chỉ mục tệp đã được bật trong phòng"
+  },
+  {
+   "id": "Common:RoomLifeTimeDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã tắt thời gian tồn tại của tập tin trong phòng",
+   "s": "Đã tắt thời gian tồn tại của tệp trong phòng"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đặt thời gian tồn tại <1>{{data}}</1> cho tất cả các tập tin trong phòng",
+   "s": "Đặt thời gian tồn tại <1>{{data}}</1> cho tất cả các tệp trong phòng"
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionCustomRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'links to rooms that have files' instead of links to the files of the room, and uses 'tập tin'.",
+   "was": "Liên kết đến tất cả các tập tin trong phòng sẽ bị xóa. Các liên kết trước đó đến phòng có tập tin và tài liệu nhúng sẽ không khả dụng.",
+   "s": "Liên kết đến tất cả các tệp trong phòng sẽ bị xóa. Các liên kết trước đó đến tệp trong phòng và tài liệu nhúng sẽ không khả dụng."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionPublicRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'links to rooms that have files' instead of links to the files of the room, and uses 'tập tin'.",
+   "was": "Liên kết đến tất cả các tập tin trong phòng sẽ được tạo lại. Các liên kết trước đó đến phòng có tập tin và tài liệu nhúng sẽ không khả dụng.",
+   "s": "Liên kết đến tất cả các tệp trong phòng sẽ được tạo lại. Các liên kết trước đó đến tệp trong phòng và tài liệu nhúng sẽ không khả dụng."
+  },
+  {
+   "id": "Common:RoomShareLinkRestrictionActivated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã kích hoạt hạn chế sao chép nội dung tập tin, tải tập tin xuống và in tập tin.",
+   "s": "Đã kích hoạt hạn chế sao chép nội dung tệp, tải tệp xuống và in tệp."
+  },
+  {
+   "id": "Common:RoomWatermarkDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Watermark cho các tập tin trong phòng đã bị vô hiệu hóa",
+   "s": "Watermark cho các tệp trong phòng đã bị vô hiệu hóa"
+  },
+  {
+   "id": "Common:RoomWatermarkSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Watermark cho các tập tin trong phòng đã được bật",
+   "s": "Watermark cho các tệp trong phòng đã được bật"
+  },
+  {
+   "id": "Common:SectionMoveNotification",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tệp tin'.",
+   "was": "Tệp tin sẽ được chuyển đến {{sectionName}} {{date}}",
+   "s": "Tệp sẽ được chuyển đến {{sectionName}} {{date}}"
+  },
+  {
+   "id": "Common:SelectDOCXFFormat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chọn tập tin .DOCXF",
+   "s": "Chọn tệp .DOCXF"
+  },
+  {
+   "id": "Common:SelectExtensionFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chọn các tập tin {{extension}}",
+   "s": "Chọn các tệp {{extension}}"
+  },
+  {
+   "id": "Common:SelectFileInGZFormat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chọn tập tin có định dạng GZ",
+   "s": "Chọn tệp có định dạng .GZ"
+  },
+  {
+   "id": "Common:SelectFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chọn tập tin",
+   "s": "Chọn tệp"
+  },
+  {
+   "id": "Common:SelectFileType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Vui lòng chọn một loại tập tin:",
+   "s": "Vui lòng chọn một loại tệp:"
+  },
+  {
+   "id": "Common:SelectorEmptyScreenHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chưa có tập tin và thư mục nào ở đây",
+   "s": "Chưa có tệp và thư mục nào ở đây"
+  },
+  {
+   "id": "Common:SelectPDFFormat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chọn tập tin .PDF",
+   "s": "Chọn tệp .PDF"
+  },
+  {
+   "id": "Common:StopFillingBody",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn có chắc chắn muốn ngừng điền biểu mẫu không? Bạn sẽ không thể tiếp tục điền vào biểu mẫu này sau khi hủy. Việc điền vào biểu mẫu sẽ bị dừng ở giai đoạn hiện tại. Tập tin sẽ được đánh dấu là \"Đã dừng\".",
+   "s": "Bạn có chắc chắn muốn ngừng điền biểu mẫu không? Bạn sẽ không thể tiếp tục điền vào biểu mẫu này sau khi hủy. Việc điền vào biểu mẫu sẽ bị dừng ở giai đoạn hiện tại. Tệp sẽ được đánh dấu là \"Đã dừng\"."
+  },
+  {
+   "id": "Common:TitleShowActions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Hoạt động' is an activity history while the button opens the menu of actions, and 'File' is left in English.",
+   "was": "Hiển thị Hoạt động của File",
+   "s": "Hiển thị thao tác với tệp"
+  },
+  {
+   "id": "Common:UserEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Các tập tin và thư mục được quản trị viên tải lên sẽ được hiển thị ở đây.",
+   "s": "Các tệp và thư mục được quản trị viên tải lên sẽ được hiển thị ở đây."
+  },
+  {
+   "id": "Common:VirtualDataRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Sử dụng VDR để minh bạch và bảo mật tập tin nâng cao. Đặt watermark, tự động lập chỉ mục và theo dõi tất cả nội dung, hạn chế tải xuống và sao chép.",
+   "s": "Sử dụng VDR để minh bạch và bảo mật tệp nâng cao. Đặt watermark, tự động lập chỉ mục và theo dõi tất cả nội dung, hạn chế tải xuống và sao chép."
+  },
+  {
+   "id": "Common:WarningCopyToFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không thể sao chép tập tin vào không gian này. Xin hãy thử sao chép biểu mẫu PDF {{organizationName}}.",
+   "s": "Không thể sao chép tệp vào không gian này. Xin hãy thử sao chép biểu mẫu PDF {{organizationName}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Without a comma it says only users who have their own section can create files; a file is 'tệp'.",
+   "was": "Khách <strong>{{userName}}</strong> sẽ được chuyển đến phần {{membersSection}} và được chỉ định kiểu Người dùng. Người dùng có phần {{documentsSection}} riêng có thể tạo và chỉnh sửa tập tin, nhưng không thể tạo phòng.",
+   "s": "Khách <strong>{{userName}}</strong> sẽ được chuyển đến phần {{membersSection}} và được chỉ định kiểu Người dùng. Người dùng có phần {{documentsSection}} riêng, có thể tạo và chỉnh sửa tệp, nhưng không thể tạo phòng."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Without a comma it says only users who have their own section can create files; a file is 'tệp'.",
+   "was": "Những khách được chọn sẽ được chuyển đến phần {{membersSection}} và được chỉ định kiểu Người dùng. Người dùng có phần {{documentsSection}} riêng có thể tạo và chỉnh sửa tập tin, nhưng không thể tạo phòng.",
+   "s": "Những khách được chọn sẽ được chuyển đến phần {{membersSection}} và được chỉ định kiểu Người dùng. Người dùng có phần {{documentsSection}} riêng, có thể tạo và chỉnh sửa tệp, nhưng không thể tạo phòng."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tất cả các tập tin được chia sẻ được tạo bởi liên hệ này sẽ được <1>tự động chỉ định cho bạn trong 30 ngày</1>. Để chỉ định lại phòng/tập tin được chia sẻ cho người khác, hãy nhấp vào liên kết tương ứng bên dưới.",
+   "s": "Tất cả các tệp được chia sẻ do liên hệ này tạo sẽ được <1>tự động chỉ định cho bạn sau 30 ngày</1>. Để chỉ định lại phòng/tệp được chia sẻ cho người khác, hãy nhấp vào liên kết tương ứng bên dưới."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'; 'trong 30 ngày' should be 'sau 30 ngày'.",
+   "was": "Tất cả các tập tin và thư mục trong phần {{sectionName}} của liên hệ này sẽ bị <1> xóa vĩnh viễn trong 30 ngày</1>.",
+   "s": "Tất cả các tệp và thư mục trong phần {{sectionName}} của liên hệ này sẽ bị <1>xóa vĩnh viễn sau 30 ngày</1>."
+  },
+  {
+   "id": "ConvertDialog:ConvertedFileDestination",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'file' is left in English; the term is 'tệp'.",
+   "was": "Bản sao của file sẽ được tạo trong thư mục <strong>{{folderTitle}}</strong>.",
+   "s": "Bản sao của tệp sẽ được tạo trong thư mục <strong>{{folderTitle}}</strong>."
+  },
+  {
+   "id": "ConvertDialog:FileUploadTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tải tập tin lên",
+   "s": "Tải tệp lên"
+  },
+  {
+   "id": "ConvertDialog:InfoCreateFileIn",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'File' is left in English; the term is 'tệp'.",
+   "was": "File '{{fileTitle}}' được tạo trong '{{folderTitle}}'",
+   "s": "Tệp mới '{{fileTitle}}' được tạo trong '{{folderTitle}}'"
+  },
+  {
+   "id": "ConvertPasswordDialog:CreationError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Lỗi tạo tập tin. Đã nhập sai mật khẩu",
+   "s": "Lỗi tạo tệp. Đã nhập sai mật khẩu."
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The purpose clause is garbled ('and folders index by series number'), and a file is 'tệp'.",
+   "was": "Cho phép lập chỉ mục tự động cho các tập tin và thư mục chỉ mục theo số seri. Sắp xếp theo số sẽ được đặt làm mặc định cho tất cả người dùng.",
+   "s": "Bật lập chỉ mục tự động để lập chỉ mục các tệp và thư mục theo số thứ tự. Sắp xếp theo số sẽ được đặt làm mặc định cho tất cả người dùng."
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Thời gian tồn tại của tập tin",
+   "s": "Thời gian tồn tại của tệp"
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetimeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đặt thời gian tồn tại của tập tin để tự động xóa các tập tin trong phòng này sau một khoảng thời gian xác định. Thời gian tồn tại bắt đầu vào ngày tạo/tải tập tin lên.",
+   "s": "Đặt thời gian tồn tại của tệp để tự động xóa các tệp trong phòng này sau một khoảng thời gian xác định. Thời gian tồn tại bắt đầu vào ngày tạo/tải tệp lên."
+  },
+  {
+   "id": "CreateEditRoomDialog:FilesOlderThan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin cũ hơn:",
+   "s": "Tệp cũ hơn:"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Các tập tin được lưu trữ trong bộ nhớ của bên thứ ba {{thirdpartyTitle}} trong thư mục \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "Các tệp được lưu trữ trong bộ nhớ của bên thứ ba {{thirdpartyTitle}} trong thư mục \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreviewHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bản xem trước hình ảnh này cho thấy gần đúng cách watermark sẽ được hiển thị trong các tập tin của bạn.",
+   "s": "Bản xem trước hình ảnh này cho thấy gần đúng cách watermark sẽ được hiển thị trong các tệp của bạn."
+  },
+  {
+   "id": "DeleteDialog:DontAskAgainHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn có thể bật lại xác nhận này trong Hồ sơ của tôi → Quản lý tập tin.",
+   "s": "Bạn có thể bật lại xác nhận này trong Hồ sơ của tôi → Quản lý tệp."
+  },
+  {
+   "id": "DeleteDialog:FilePermanentlyDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tệp tin'.",
+   "was": "Tệp tin sẽ bị xóa vĩnh viễn khỏi {{trashSection}}.",
+   "s": "Tệp sẽ bị xóa vĩnh viễn khỏi {{trashSection}}."
+  },
+  {
+   "id": "DeleteProfileEverDialog:CannotReassignFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Nếu bạn xóa nhiều người dùng cùng một lúc, bạn không thể chuyển giao tập tin của họ lại cho người dùng khác.",
+   "s": "Nếu bạn xóa nhiều người dùng cùng một lúc, bạn không thể chuyển giao tệp của họ cho người dùng khác."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeletePersonalDataApplicable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "*Áp dụng cho những người dùng đã chọn có các tập tin và thư mục đó.",
+   "s": "*Áp dụng cho những người dùng đã chọn có các tệp và thư mục đó."
+  },
+  {
+   "id": "EmptyView:CreateNewFileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bắt đầu làm việc trong phòng bằng cách tạo tập tin hoặc thư mục",
+   "s": "Bắt đầu làm việc trong phòng bằng cách tạo tệp hoặc thư mục"
+  },
+  {
+   "id": "EmptyView:CreateNewFileTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tạo một tập tin mới",
+   "s": "Tạo một tệp mới"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tải lên bất kỳ loại tập tin nào từ thiết bị cá nhân của bạn",
+   "s": "Tải lên bất kỳ loại tệp nào từ thiết bị cá nhân của bạn"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Sau đó các tập tin sẽ bị xóa vĩnh viễn.",
+   "s": "Sau đó các tệp sẽ bị xóa vĩnh viễn."
+  },
+  {
+   "id": "Files:DecryptAllFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'; Common:EncryptionDecryptAllFailed already says so.",
+   "was": "Không thể giải mã tất cả các tập tin đã chọn",
+   "s": "Không thể giải mã tất cả các tệp đã chọn"
+  },
+  {
+   "id": "Files:EmptyFormSubFolderHeaderText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chưa có tập tin nào trong thư mục này",
+   "s": "Chưa có tệp nào trong thư mục này"
+  },
+  {
+   "id": "Files:FileDownloadingIsRestricted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Việc tải tập tin xuống bị hạn chế trong phòng này.",
+   "s": "Việc tải tệp xuống bị hạn chế trong phòng này."
+  },
+  {
+   "id": "Files:LifetimeDialogDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đếm ngược thời gian tồn tại bắt đầu vào ngày tạo tập tin. Một số tập tin trong phòng này vượt quá thời gian tồn tại đề xuất và sẽ bị xóa sau khi bạn bật cài đặt.",
+   "s": "Đếm ngược thời gian tồn tại bắt đầu vào ngày tạo tệp. Một số tệp trong phòng này vượt quá thời gian tồn tại đề xuất và sẽ bị xóa sau khi bạn bật cài đặt."
+  },
+  {
+   "id": "Files:LifetimeDialogDescriptionHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Các tập tin cũ hơn vượt quá thời gian tồn tại sẽ bị xóa",
+   "s": "Các tệp cũ hơn vượt quá thời gian tồn tại sẽ bị xóa"
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Các tập tin và thư mục cá nhân của bạn trong phần {{sectionName}} này sẽ <1>bị xóa</1> vì Khách không có quyền truy cập vào phần này. Các tập tin vẫn khả dụng để xem và tải xuống <1>trong 30 ngày</1>.",
+   "s": "Các tệp và thư mục cá nhân của bạn trong phần {{sectionName}} sẽ <1>bị xóa</1> vì Khách không có quyền truy cập vào phần này. Các tệp vẫn khả dụng để xem và tải xuống <1>trong 30 ngày</1>."
+  },
+  {
+   "id": "Files:PersonalFolderErasureWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Loại người dùng của bạn đã được thay đổi thành Khách. Các tập tin cá nhân sẽ bị xóa sau 30 ngày.",
+   "s": "Loại người dùng của bạn đã được thay đổi thành Khách. Các tệp cá nhân sẽ bị xóa sau 30 ngày."
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Thao tác Sắp xếp lại sẽ xóa khoảng trắng trong các chỉ mục. Các tập tin sẽ được lập chỉ mục lại theo thứ tự với khoảng trống để điền vào các chỉ mục bị thiếu.",
+   "s": "Thao tác Sắp xếp lại sẽ xóa khoảng trống trong các chỉ mục. Các tệp sẽ được lập chỉ mục lại theo thứ tự và dịch chuyển để lấp các chỉ mục bị thiếu."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'links to rooms that have files' instead of links to the files of the room, and uses 'tập tin'.",
+   "was": "Liên kết đến tất cả các tập tin trong phòng sẽ bị xóa. Các liên kết trước đó đến phòng có tập tin và tài liệu nhúng sẽ không khả dụng.",
+   "s": "Liên kết đến tất cả các tệp trong phòng sẽ bị xóa. Các liên kết trước đó đến tệp trong phòng và tài liệu nhúng sẽ không khả dụng."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionPublicRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'links to rooms that have files' instead of links to the files of the room, and uses 'tập tin'.",
+   "was": "Liên kết đến tất cả các tập tin trong phòng sẽ được tạo lại. Các liên kết trước đó đến phòng có tập tin và tài liệu nhúng sẽ không khả dụng.",
+   "s": "Liên kết đến tất cả các tệp trong phòng sẽ được tạo lại. Các liên kết trước đó đến tệp trong phòng và tài liệu nhúng sẽ không khả dụng."
+  },
+  {
+   "id": "Files:ShareFolderRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Một phòng mới sẽ được tạo và tất cả nội dung của thư mục đã chọn sẽ được sao chép vào đó. Sau đó, bạn có thể mời những người dùng khác cộng tác trên các tập tin trong phòng.",
+   "s": "Một phòng mới sẽ được tạo và tất cả nội dung của thư mục đã chọn sẽ được sao chép vào đó. Sau đó, bạn có thể mời những người dùng khác cộng tác trên các tệp trong phòng."
+  },
+  {
+   "id": "Files:WarningCopyToFormRoomServal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'; 'một số' (some) should be 'nhiều' (several at once).",
+   "was": "Không hỗ trợ sao chép một số tập tin vào không gian Điền Biểu mẫu. Hãy sao chép từng biểu mẫu PDF {{ organizationName }} mỗi lần.",
+   "s": "Không hỗ trợ sao chép nhiều tệp vào không gian Điền Biểu mẫu. Hãy sao chép từng biểu mẫu PDF {{ organizationName }} mỗi lần."
+  },
+  {
+   "id": "Files:WarningMoveToFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không thể di chuyển tập tin đến không gian này. Xin hãy thử di chuyển biểu mẫu PDF {{ organizationName }}.",
+   "s": "Không thể di chuyển tệp đến không gian này. Xin hãy thử di chuyển biểu mẫu PDF {{ organizationName }}."
+  },
+  {
+   "id": "Files:WarningMoveToFormRoomServal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'; 'một số' (some) should be 'nhiều' (several at once).",
+   "was": "Không hỗ trợ di chuyển một số tập tin vào không gian Điền Biểu mẫu. Hãy di chuyển từng biểu mẫu PDF {{ organizationName }} mỗi lần.",
+   "s": "Không hỗ trợ di chuyển nhiều tệp vào không gian Điền Biểu mẫu. Hãy di chuyển từng biểu mẫu PDF {{ organizationName }} mỗi lần."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFormFromFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tạo mẫu biểu mẫu từ tập tin",
+   "s": "Tạo mẫu biểu mẫu từ tệp"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectAll",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chọn tất cả các thư mục và tập tin có thể nhìn thấy",
+   "s": "Chọn tất cả các thư mục và tệp có thể nhìn thấy"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUploadFile",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'file' is left in English; the term is 'tệp'.",
+   "was": "Tải file lên",
+   "s": "Tải tệp lên"
+  },
+  {
+   "id": "JavascriptSdk:ActionButtonDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn có thể tắt các nút Hành động và + trong tiêu đề phần hiện tại để giới hạn việc tạo tập tin, thư mục và phòng.",
+   "s": "Bạn có thể tắt các nút Hành động và + trong tiêu đề phần hiện tại để giới hạn việc tạo tệp, thư mục và phòng."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateBuildStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Xây dựng các quy trình làm việc tự động tạo phòng, tải lên tập tin và chia sẻ liên kết.",
+   "s": "Xây dựng các quy trình làm việc tự động tạo phòng, tải lên tệp và chia sẻ liên kết."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorEmbedSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Nhúng các phòng và tập tin {{organizationName}} {{productName}} của bạn trực tiếp vào {{serviceName}}",
+   "s": "Nhúng các phòng và tệp {{organizationName}} {{productName}} của bạn trực tiếp vào {{serviceName}}"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleFileSelector",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Thử nhúng Trình chọn tập tin",
+   "s": "Thử nhúng Trình chọn tệp"
+  },
+  {
+   "id": "JavascriptSdk:DisplayColumns",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Hiển thị các cột trong một hàng tập tin",
+   "s": "Hiển thị các cột trong một hàng tệp"
+  },
+  {
+   "id": "JavascriptSdk:EditorPresetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Nhúng trình chỉnh sửa để cho phép người dùng chỉnh sửa tập tin từ phòng tương ứng.",
+   "s": "Nhúng trình chỉnh sửa để cho phép người dùng chỉnh sửa tệp từ phòng tương ứng."
+  },
+  {
+   "id": "JavascriptSdk:FileContentCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Hạn chế sao chép nội dung tập tin",
+   "s": "Hạn chế sao chép nội dung tệp"
+  },
+  {
+   "id": "JavascriptSdk:FileFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bộ lọc Tập Tin",
+   "s": "Bộ lọc tệp"
+  },
+  {
+   "id": "JavascriptSdk:FileId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "ID tập tin",
+   "s": "ID tệp"
+  },
+  {
+   "id": "JavascriptSdk:FilePreview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Xem trước tập tin",
+   "s": "Xem trước tệp"
+  },
+  {
+   "id": "JavascriptSdk:FileSelectorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Nhúng trình chọn tập tin để cho phép người dùng truy cập bất kỳ tập tin nào từ danh sách các tập tin có sẵn.",
+   "s": "Nhúng trình chọn tệp để cho phép người dùng truy cập bất kỳ tệp nào từ danh sách các tệp có sẵn."
+  },
+  {
+   "id": "JavascriptSdk:FilesSearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tìm kiếm tập tin trong thư mục/phòng đã mở.",
+   "s": "Tìm kiếm tệp trong thư mục/phòng đã mở."
+  },
+  {
+   "id": "JavascriptSdk:FileTypeDisplay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Hiển thị kiểu tập tin",
+   "s": "Hiển thị loại tệp"
+  },
+  {
+   "id": "JavascriptSdk:HtmlCodeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Nhúng không gian làm việc hoặc một phần của nó bằng thẻ <script>. Hãy sao chép mã HTML bên dưới và chèn nó vào tập tin HTML của bạn.",
+   "s": "Nhúng không gian làm việc hoặc một phần của nó bằng thẻ <script>. Hãy sao chép mã HTML bên dưới và chèn nó vào tệp HTML của bạn."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCountDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn có thể chỉ định số lượng tập tin / thư mục được hiển thị trên một trang, cũng như chỉ định trang nào sẽ bắt đầu hiển thị",
+   "s": "Bạn có thể chỉ định số lượng tệp / thư mục được hiển thị trên một trang, cũng như chỉ định trang nào sẽ bắt đầu hiển thị"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeInstallStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Cài đặt gói từ npm và lưu nó vào tập tin package.json với --save:",
+   "s": "Cài đặt gói từ npm và lưu nó vào tệp package.json với --save:"
+  },
+  {
+   "id": "JavascriptSdk:PortalDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Nhúng toàn bộ không gian làm việc để cho phép người dùng tương tác với tất cả các phòng, tập tin và cài đặt.",
+   "s": "Nhúng toàn bộ không gian làm việc để cho phép người dùng tương tác với tất cả các phòng, tệp và cài đặt."
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumnsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Bạn có thể vô hiệu hóa khả năng người dùng quản lý và tùy chỉnh các cột thông tin tập tin trong chế độ xem danh sách.",
+   "s": "Bạn có thể vô hiệu hóa khả năng người dùng quản lý và tùy chỉnh các cột thông tin tệp trong chế độ xem danh sách."
+  },
+  {
+   "id": "JavascriptSdk:ViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Nhúng trình xem để cho phép người dùng mở tập tin để xem từ phòng tương ứng.",
+   "s": "Nhúng trình xem để cho phép người dùng mở tệp để xem từ phòng tương ứng."
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Để tải lên và tạo các tập tin và thư mục mới, vui lòng giải phóng dung lượng đĩa hoặc quản lý hạn mức cho mỗi người dùng trong <1> cài đặt Quản lý lưu trữ.</1>",
+   "s": "Để tải lên và tạo các tệp và thư mục mới, vui lòng giải phóng dung lượng đĩa hoặc quản lý hạn mức cho mỗi người dùng trong <1>cài đặt Quản lý lưu trữ.</1>"
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Xóa các tập tin không cần thiết hoặc <1>nhấp vào đây</1> để nâng cấp gói dịch vụ của bạn.",
+   "s": "Xóa các tệp không cần thiết hoặc <1>nhấp vào đây</1> để nâng cấp gói dịch vụ của bạn."
+  },
+  {
+   "id": "MainBar:TenantCustomQuotaDescription",
+   "type": "missing_tag",
+   "sev": "critical",
+   "d": "The link tag wraps only the full stop, so the settings link cannot be clicked; a file is 'tệp'.",
+   "was": "Bạn có thể xóa các tập tin không cần thiết hoặc thay đổi hạn mức trong cài đặt Quản lý lưu trữ <1>.</1>",
+   "s": "Bạn có thể xóa các tệp không cần thiết hoặc thay đổi hạn mức trong <1>cài đặt Quản lý lưu trữ.</1>"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The first sentence is garbled ('to access the API to authorize and perform'), and a file is 'tệp'.",
+   "was": "Sử dụng OAuth 2.0 để truy cập API {{productName}} {{organizationName}} để ủy quyền và thực hiện các hành động khác như truy cập tập tin, v.v. Tại đây, bạn có thể đăng ký một ứng dụng mới, quản lý các ứng dụng đã tạo trong danh sách, vô hiệu hóa và kích hoạt chúng.",
+   "s": "Sử dụng OAuth 2.0 để ủy quyền truy cập API {{organizationName}} {{productName}} và thực hiện các hành động như truy cập tệp. Tại đây, bạn có thể đăng ký ứng dụng mới, cũng như quản lý, bật hoặc tắt chúng từ danh sách."
+  },
+  {
+   "id": "Settings:AboutDataImport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Việc nhập dữ liệu bao gồm một số bước: tải lên dữ liệu, phân tích cú pháp, cấu hình nhập và nhập dữ liệu. Tập tin sao lưu của bạn sẽ được lưu trữ trên máy chủ {{organizationName}} {{productName}} trong 24 giờ và sau đó nó sẽ bị xóa tự động.",
+   "s": "Việc nhập dữ liệu bao gồm một số bước: tải lên dữ liệu, phân tích cú pháp, cấu hình nhập và nhập dữ liệu. Tệp sao lưu của bạn sẽ được lưu trữ trên máy chủ {{organizationName}} {{productName}} trong 24 giờ và sau đó sẽ tự động bị xóa."
+  },
+  {
+   "id": "Settings:BackupFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin sao lưu",
+   "s": "Tệp sao lưu"
+  },
+  {
+   "id": "Settings:CheckUnsupportedFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Kiểm tra các tập tin không được hỗ trợ",
+   "s": "Kiểm tra các tệp không được hỗ trợ"
+  },
+  {
+   "id": "Settings:ChooseBackupFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chọn tập tin sao lưu",
+   "s": "Chọn tệp sao lưu"
+  },
+  {
+   "id": "Settings:CommonFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes 'tệp' and 'tập tin' for file in one sentence.",
+   "was": "Đối với các tệp trong mục Các tập tin chung, một phòng riêng sẽ được tạo (phòng Các tập tin chung). Chỉ siêu quản trị viên có quyền truy cập vào phòng này. Theo mặc định, chủ sở hữu của phòng sẽ là người dùng khởi tạo việc nhập: {{user}} (Bạn).",
+   "s": "Đối với các tệp trong mục Các tệp chung, một phòng riêng sẽ được tạo (phòng Các tệp chung). Chỉ siêu quản trị viên có quyền truy cập vào phòng này. Theo mặc định, chủ sở hữu của phòng sẽ là người dùng khởi tạo việc nhập: {{user}} (Bạn)."
+  },
+  {
+   "id": "Settings:GoogleDriveFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin Google Drive",
+   "s": "Tệp Google Drive"
+  },
+  {
+   "id": "Settings:NoUsersInBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Không tìm thấy người dùng. Hãy thử lại hoặc tải các tập tin sao lưu khác lên.",
+   "s": "Không tìm thấy người dùng. Hãy thử lại hoặc tải các tệp sao lưu khác lên."
+  },
+  {
+   "id": "Settings:PersonalFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin cá nhân",
+   "s": "Tệp cá nhân"
+  },
+  {
+   "id": "Settings:PrivateRoomLinksDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Cho phép chủ sở hữu phòng và quản lý phòng tạo liên kết ngoài tới các phòng mã hoá cùng các tập tin và thư mục của chúng. Khi tắt cài đặt này, các liên kết hiện có sẽ ngừng hoạt động cho đến khi bật lại.",
+   "s": "Cho phép chủ sở hữu phòng và quản lý phòng tạo liên kết ngoài tới các phòng mã hoá cùng các tệp và thư mục của chúng. Khi tắt cài đặt này, các liên kết hiện có sẽ ngừng hoạt động cho đến khi bật lại."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionGoogle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chọn các tập tin sao lưu Google Workspace để bắt đầu nhập dữ liệu. Có thể chọn nhiều tập tin. Sau khi quá trình tải lên và phân tích dữ liệu hoàn tất, bước tiếp theo sẽ được bắt đầu tự động.",
+   "s": "Chọn các tệp sao lưu Google Workspace để bắt đầu nhập dữ liệu. Có thể chọn nhiều tệp. Sau khi quá trình tải lên và phân tích dữ liệu hoàn tất, bước tiếp theo sẽ được bắt đầu tự động."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chọn tập tin sao lưu Nextcloud để bắt đầu nhập dữ liệu. Chỉ có thể chọn một tập tin. Sau khi quá trình tải lên và phân tích dữ liệu hoàn tất, bước tiếp theo sẽ được bắt đầu tự động.",
+   "s": "Chọn tệp sao lưu Nextcloud để bắt đầu nhập dữ liệu. Chỉ có thể chọn một tệp. Sau khi quá trình tải lên và phân tích dữ liệu hoàn tất, bước tiếp theo sẽ được bắt đầu tự động."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionWorkspace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Chọn tập tin sao lưu {{organizationName}} Workspace để bắt đầu nhập dữ liệu. Sau khi quá trình tải lên và phân tích dữ liệu hoàn tất, bước tiếp theo sẽ được bắt đầu tự động.",
+   "s": "Chọn tệp sao lưu {{organizationName}} Workspace để bắt đầu nhập dữ liệu. Sau khi quá trình tải lên và phân tích dữ liệu hoàn tất, bước tiếp theo sẽ được bắt đầu tự động."
+  },
+  {
+   "id": "Settings:UnsupportedFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Một số tập tin sao lưu không được hỗ trợ. Nhấp vào \"Kiểm tra các tập tin không được hỗ trợ\" để tải xuống danh sách các tập tin không được hỗ trợ",
+   "s": "Một số tệp sao lưu không được hỗ trợ. Nhấp vào \"Kiểm tra các tệp không được hỗ trợ\" để tải xuống danh sách các mục không được hỗ trợ"
+  },
+  {
+   "id": "Settings:UploadBackupData",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tải lên tập tin sao lưu từ dịch vụ bạn đã chọn để bắt đầu di chuyển.",
+   "s": "Tải lên tệp sao lưu từ dịch vụ bạn đã chọn để bắt đầu di chuyển."
+  },
+  {
+   "id": "Settings:UsersFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin của người dùng",
+   "s": "Tệp của người dùng"
+  },
+  {
+   "id": "SingleSignOn:MetadataLoadError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' and metadata is 'siêu dữ liệu' in the interface.",
+   "was": "Tập tin metadata chưa được chuyển",
+   "s": "Tệp siêu dữ liệu chưa được chuyển"
+  },
+  {
+   "id": "Translations:FileProtected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Tập tin được bảo vệ bằng mật khẩu",
+   "s": "Tệp được bảo vệ bằng mật khẩu"
+  },
+  {
+   "id": "Webhooks:FileCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã sao chép tập tin",
+   "s": "Đã sao chép tệp"
+  },
+  {
+   "id": "Webhooks:FileCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã tạo tập tin",
+   "s": "Đã tạo tệp"
+  },
+  {
+   "id": "Webhooks:FileDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã xóa tập tin",
+   "s": "Đã xóa tệp"
+  },
+  {
+   "id": "Webhooks:FileMoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã di chuyển tập tin",
+   "s": "Đã di chuyển tệp"
+  },
+  {
+   "id": "Webhooks:FileRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã khôi phục tập tin",
+   "s": "Đã khôi phục tệp"
+  },
+  {
+   "id": "Webhooks:FileTrashed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã chuyển tập tin vào thùng rác",
+   "s": "Đã chuyển tệp vào thùng rác"
+  },
+  {
+   "id": "Webhooks:FileUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã cập nhật tập tin",
+   "s": "Đã cập nhật tệp"
+  },
+  {
+   "id": "Webhooks:FileUploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tập tin'.",
+   "was": "Đã tải tập tin lên",
+   "s": "Đã tải tệp lên"
+  },
+  {
+   "id": "Editor:MailMergeFileType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tệp tin', and 'trong định dạng' is a calque.",
+   "was": "Chọn tệp tin trong định dạng XLSX",
+   "s": "Chọn tệp .XLSX"
+  },
+  {
+   "id": "Editor:SelectFilesType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A file is 'tệp' in the interface, not 'tệp tin'.",
+   "was": "Chọn tệp tin loại: {{fileType}}",
+   "s": "Chọn loại tệp: {{fileType}}"
+  }
+ ]
+}

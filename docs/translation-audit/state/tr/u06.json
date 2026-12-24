@@ -1,0 +1,912 @@
+{
+ "lang": "tr",
+ "unit": "u06",
+ "at": "2026-12-24T14:39:16.994Z",
+ "hashes": "e22a2f16604b1d670d7c4a03155ea2221186c00e4765d12be42c7d9da31de310aa1025e7a31d14b8d3a66609f573a5688d96d748ff23cf1b8cd4a3f2ec7b586c1ca490b387a274b663543331b80cb37cb677d88248d07e6f7d74260b6a8caf3909199405e66984f584fc11aaa4630ff5bfabba8cbe62f9315fd6b0e73cc32d28ec5b92f8d99f777411c2679df98f3e43c598d3dc076f84b5a850936835a5a7d648be892b45733a58079440c589d2a3cddd40768e21bb65db589437933a7021820eeea6249e07f91bbb63ba7492b1e6d86bc0ed620221425905d3461ccdfd1acb78eb4c718a5d3b0e9039db28893fe7f7332ef9d601e0ecb194d165e3362dd29f6096c4f9f36ef8ebae8c81bfa7b124f2e740e8ccd58cbf9b8b8512c7f3bb520274971809179b204980b290604959351111325eddb753d617f1d1c146f2e8d702cba3469c61d99b5846938fdf281e259c7aa8c111c1922fed7b23b7de0ab40a816f14de3175752a143ec521fbf0d9565fd4ac851f0d5af1e92d2c822eb0a5e45da9a2ad05cb91c4c4b1e1452b92c2ffa6d9c5bb4e9e5e1c995c0b3af9d15ce11072b4ce4e7d3678ba496850438fff83101c57c18add7fc16c5969923e3be610b0a7138ce671c46d0ed9af9ffe50898bcd9f999c6b2d24c40114dc64b9dfc488a3690d96c896434224490260a5b01e58481376ee85b3f81254895e7ba7329ceb870e20a277721712765301b425bbe478a72a769e0991d9758e1910b24d66966d4b8bc1bba2657f15c2808d9a9df8f8c933121679524a24f219791f7fd50510832da70ad6421939e9c8535f7544fa28a747cf61a7047a9fb54b86801a45a264a6c91644c967f918d851752057f5bb37e47244ac3a3be9071ce94c16776d36e89bf1e87c1b10954e81d533e6bde192337ec09892d28d774167deca6785cae412eea52121ebd9f9480bc06c1d27b39a56c0b9e0d839ece816e3b6a90dd790e5a88480acec0243d66edc9f54ae3a231dd9dfeec0de4a533ad6203dcca7937294a4d8a7c66e0c6977268f0b4ad504016bbe129e85af05d1d7380f7461ec94446d91bafafe1eb80ab8294596ee3615f56fb55a17ea4e1af10031d4fd7bf0b027d5f4a1227652f144798bb05d33863775008db55694494a3810bbfd8136b746f170e42b8afa1edb8b9025b250df6d70b7d65f4e2c5993cc7d3f3ff00a1e3487d38ab55872b33820ad21f9266338470f84464f48ef38bca8ac7110c033a6ef37af676e6c0acabf559b6e29d9ad335d18252081ee4124348088097e80f382d0d50d77467b0eeaea0d3c9758cb311c3ad1d6b66d0073ed3193ba0fdcb139ad005308b80c4cc4e019e8536ff37c4122f25d7fdf89588fe4f094ba30e83567aca4ef67b2317f44ed9c29173aec2eaae1b26c6188d89e09a4db795a1fed7f8078edb98c11172e5c26c5b674f202096657b9051380d3ab0b9db6df08915d2151e17d26eba01f8bfa04b58471f895bca83bb58b99f4f07425ca96c01926edf5b3515656d5894256e7816dc71169a3fa2afa6f93e928460b27c1cb355bb21ad688e73a0f974e83dfb46c707713d2fbbb697f4c38a9a48622899d34b8658ab55480ebb1839abe98d28c5b8303cc5e53303a32cd5b16f452982e50852cbe1b9c07ce3e200325453a5e370890752f58372494eb874f65a1a770280163b976d0bd6c550d8e743a0ce372c320e3fb7a881b153c665a999416db98c10c81e962955aba110ee9771fb3e7a3a0c3858d528c7faeb3fe9c1394104a1b3e6a59b2a4ae6e2fad48bfa0953a2c09318cab4cd34dfadda36a89d44ad5a84d7838b52a669d05a7bbd27ca47b5e209b4a96bf614e4816cad55cc0cf89fbe6765d651a173e905e71ea79df00cb4d728560820e7d99b895b89dd6745db11b8b90c721a21e900b889ea1c07170b116bb3f90ddbf1b93ab28a9515c5eb8df413bee36357b9a8ac52861fa77fab05db9ea9ec0e787484ea197ef58c7ecf7d59eebab5238df2be17e0a0e9a466693fe98abc5617e77b99415a6fe9de28785236fad83b354f05c4b75f7f2883c6d0a3566804281b80cfc7ca87d53532bbe9d216818ae2cbce9f592298aef81c61cbd1117ab60791e8a1a3eb713b363417e3afa5b4c3b0effffd4115f8996317b47698e051bc8d7399166092c310ccb079015b3caa75869b56c8ab8fb9f8abb9d3289958e0c8ad37fa8cd66f9b9556ad665eccc789d5663b63bdd20911de64910bda09eb70c9e5520e021adf91d0fc2c8b7b2b8aeefb86519154e1697f6012aed4ac51f5ec80cc0087fc0c91676d2f57d3745bc8313cb2fcc69125c30ae7249cbca7c8833ef53ae2fd587c1f6d183a460c97f9fd8489b6d0ac01af1bdd373c9734a4a91d4d269fb17bea4f18435d4111acf1c7bf3d020cbc7f3c81d1d1271800eb9a49054843cd95642fc80bcc4785c9f7e8c3ce97ae0be3583ff1160b3344d1297d52a5a4d11f6941a3035cfa7b2132971a17081c4576e74cdf08464104d2d3faa890b0ffb2000d9b3818651ebc7e8189fb81e24d92f089e80fc17",
+ "findings": [
+  {
+   "id": "Notifications:SuccessDisconnected",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject has no genitive link to 'bağlantısı', so the first sentence is ungrammatical, and the second has unnatural word order.",
+   "was": "{{serviceName}} bildirim kanalı olarak başarıyla bağlantısı kesildi. Orada bildirimler artık gönderilmeyecektir.",
+   "s": "{{serviceName}} bildirim kanalının bağlantısı başarıyla kesildi. Bildirimler artık oraya gönderilmeyecektir."
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Belge alanı' is an outdated name; the workspace is 'çalışma alanı' everywhere else.",
+   "was": "Bu uygulamayı silerseniz, tüm etkin izinler ve yetkilendirmeler iptal edilir. Bir kullanıcı bu uygulama için izin ekranını açmaya çalışırsa, belge alanında bir hata oluşur ve kullanıcı belirtilen yönlendirme URL’sine yönlendirilir.",
+   "s": "Bu uygulamayı silerseniz, tüm etkin izinler ve yetkilendirmeler iptal edilir. Bir kullanıcı bu uygulama için izin ekranını açmaya çalışırsa, çalışma alanında bir hata oluşur ve kullanıcı belirtilen yönlendirme URL’sine yönlendirilir."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Belge alanı' is an outdated name for the workspace, and the second sentence switches to one application although several are deleted.",
+   "was": "Bu uygulamaları silerseniz, tüm etkin izinler ve yetkilendirmeler iptal edilir. Bir kullanıcı bu uygulama için izin ekranını açmaya çalışırsa, belge alanında bir hata oluşur ve kullanıcı belirtilen yönlendirme URL’sine yönlendirilir.",
+   "s": "Bu uygulamaları silerseniz, tüm etkin izinler ve yetkilendirmeler iptal edilir. Bir kullanıcı bu uygulamalardan biri için izin ekranını açmaya çalışırsa, çalışma alanında bir hata oluşur ve kullanıcı belirtilen yönlendirme URL’sine yönlendirilir."
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The second sentence speaks of one disabled application while several are being disabled.",
+   "was": "Bu uygulamaları devre dışı bırakırsanız, tüm etkin izinler ve yetkilendirmeler iptal edilir. Gerekirse, devre dışı bırakılan uygulamayı daha sonra etkinleştirebilirsiniz.",
+   "s": "Bu uygulamaları devre dışı bırakırsanız, tüm etkin izinler ve yetkilendirmeler iptal edilir. Gerekirse, devre dışı bırakılan uygulamaları daha sonra etkinleştirebilirsiniz."
+  },
+  {
+   "id": "OAuth:GenerateTokenDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same token is called both 'belirteç' and 'token' in one text; the OAuth pages use 'token'.",
+   "was": "Bir geliştirici erişim belirteci oluşturarak, hesabınız için yetkilendirme olmadan API çağrıları yapabileceksiniz. Diğer kullanıcılar için erişim tokenleri almak için standart OAuth akışını uygulayın.",
+   "s": "Bir geliştirici erişim tokeni oluşturarak, hesabınız için yetkilendirme olmadan API çağrıları yapabileceksiniz. Diğer kullanıcılar için erişim tokenleri almak için standart OAuth akışını uygulayın."
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same token is called both 'token' and 'belirteç' in one text.",
+   "was": "Bu token, API çağrıları aracılığıyla hesabınıza (<1>{{supportEmail}}</1>) erişmek için kullanılabilir. Bunu kimseyle paylaşmayın. Bu belirteci bir daha görmeyeceğiniz için şimdi kopyaladığınızdan emin olun.",
+   "s": "Bu token, API çağrıları aracılığıyla hesabınıza (<1>{{supportEmail}}</1>) erişmek için kullanılabilir. Bunu kimseyle paylaşmayın. Bu tokeni bir daha görmeyeceğiniz için şimdi kopyaladığınızdan emin olun."
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older English text, with a clumsy double 'için' and authorization listed as one of the actions.",
+   "was": "Yetkilendirme ve dosyalara erişim gibi diğer eylemler için {{organizationName}} {{productName}} API'ına erişmek için OAuth 2.0'ı kullanın. Burada yeni bir uygulama kaydedebilir, oluşturduğunuz uygulamaları listeden yönetebilir, devre dışı bırakabilir ve etkinleştirebilirsiniz.",
+   "s": "{{organizationName}} {{productName}} API'sine erişimi yetkilendirmek ve dosyalara erişim gibi eylemler gerçekleştirmek için OAuth 2.0'ı kullanın. Yeni uygulamaları buradan kaydedin; listeden yönetin, etkinleştirin veya devre dışı bırakın."
+  },
+  {
+   "id": "OAuth:RedirectsURLSHelpButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the user is sent to 'the application that contains sensitive information' instead of being sent back together with sensitive information.",
+   "was": "Bir kullanıcı bir uygulamayı başarıyla yetkilendirdikten sonra, yetkilendirme sunucusu kullanıcıyı hassas bilgiler içeren uygulamaya geri yönlendirecektir.",
+   "s": "Bir kullanıcı bir uygulamayı başarıyla yetkilendirdikten sonra, yetkilendirme sunucusu kullanıcıyı hassas bilgilerle birlikte uygulamaya geri yönlendirecektir."
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Consent and the consent screen are 'izin' and 'izin ekranı' in all sibling OAuth texts, but 'onay' here.",
+   "was": "İstemci sırrını sıfırlarsanız, tüm etkin onaylar ve yetkilendirmeler iptal edilir. Bir sonraki onayı uygulamak için yeni istemci sırrı kullanmanız gerekir. Tüm kullanıcıların tekrar onay ekranını tamamlaması gerekeceğini unutmayın.",
+   "s": "İstemci sırrını sıfırlarsanız, tüm etkin izinler ve yetkilendirmeler iptal edilir. Bir sonraki izni uygulamak için yeni bir istemci sırrı kullanmanız gerekir. Tüm kullanıcıların izin ekranını tekrar tamamlaması gerekeceğini unutmayın."
+  },
+  {
+   "id": "OAuth:Revoke",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The button reads exactly like the Cancel button ('İptal') standing next to it in the revoke dialogs, so the user cannot tell which one revokes.",
+   "was": "İptal",
+   "s": "Geçersiz kıl"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says that event logging will stop ('günlük kaydı') instead of the automatic sign-in to the services.",
+   "was": "Hizmetlerde {{organizationName}} {{productName}} kimlik doğrulama verilerini kullanma iznini iptal ettiğinizde, {{organizationName}} {{productName}} otomatik olarak günlük kaydını durduracaktır. Hesaplarınız silinmeyecektir.",
+   "s": "Hizmetlerde {{organizationName}} {{productName}} kimlik doğrulama verilerini kullanma iznini iptal ettiğinizde, {{organizationName}} {{productName}} bu hizmetlerde otomatik olarak oturum açmayı durduracaktır. Hesaplarınız silinmeyecektir."
+  },
+  {
+   "id": "OAuth:RevokeDialogDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The token is 'token' on the rest of the OAuth pages, not 'belirteç'.",
+   "was": "Bu belirteci kullanan entegrasyonlar artık API'ye erişemeyecek. Bu işlemi geri alamazsınız.",
+   "s": "Bu tokeni kullanan entegrasyonlar artık API'ye erişemeyecek. Bu işlemi geri alamazsınız."
+  },
+  {
+   "id": "OAuth:RevokeDialogEnterToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The token is 'token' on the rest of the OAuth pages, not 'belirteç'.",
+   "was": "İptali onaylamak için belirteci girin:",
+   "s": "İptali onaylamak için tokeni girin:"
+  },
+  {
+   "id": "OAuth:RevokeDialogHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The token is 'token' on the rest of the OAuth pages, including the toast after this action, not 'belirteç'.",
+   "was": "Belirteci iptal et",
+   "s": "Tokeni iptal et"
+  },
+  {
+   "id": "OAuth:ScopesHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the command 'access the scopes'; the section header means 'scopes of access'.",
+   "was": "Kapsamlara eriş",
+   "s": "Erişim kapsamları"
+  },
+  {
+   "id": "OAuth:SecretCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The client secret is 'istemci sırrı' in all other strings.",
+   "was": "İstemci gizli bilgisi panoya başarıyla kopyalandı",
+   "s": "İstemci sırrı panoya başarıyla kopyalandı"
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description2",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Garbled: says 'to continue later you can continue collecting responses' instead of resuming submissions in order to keep collecting responses.",
+   "was": "Daha sonra devam etmek için yanıt toplamaya devam edebilirsiniz.",
+   "s": "Yanıt toplamaya devam etmek için gönderimleri daha sonra yeniden başlatabilirsiniz."
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Pause submissions to edit the stances?'; 'duruşları' is a meaningless invented object, and the question form is missing.",
+   "was": "Duruşları düzenlemek için gönderimleri duraklat?",
+   "s": "Düzenlemek için gönderimler duraklatılsın mı?"
+  },
+  {
+   "id": "PeopleTranslations:ResetAuth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling items of the same user menu use the short imperative ('değiştir', 'kaldır'), this one the polite form.",
+   "was": "Kimlik doğrulamayı sıfırlayın",
+   "s": "Kimlik doğrulamayı sıfırla"
+  },
+  {
+   "id": "PeopleTranslations:ShareGuest",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The action applies to a specific guest, so the object needs the accusative, as in the sibling 'Konuğu kaldır'.",
+   "was": "Konuk paylaş",
+   "s": "Konuğu paylaş"
+  },
+  {
+   "id": "PeopleTranslations:WithoutGroup",
+   "type": "style",
+   "sev": "minor",
+   "d": "A calque meaning 'without there being a group'; the filter option describes people who belong to no group.",
+   "was": "Grup olmadan",
+   "s": "Grupsuz"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The brand name Telegram is written in lower case, and 'bu hesaptan bağlantıyı kesmek' is a calque.",
+   "was": "@{{username}} hesabınız telegram bildirimleri için bağlıdır. Bu hesaptan bağlantıyı kesebilirsiniz. Bu durumda, bildirimler almayacaksınız.",
+   "s": "@{{username}} hesabınız Telegram bildirimleri için bağlı. Bu hesabın bağlantısını kesebilirsiniz. Bu durumda bildirim almazsınız."
+  },
+  {
+   "id": "SMTPSettings:EnterLogin",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'login' is left in the text; the field takes the user name.",
+   "was": "Login girin",
+   "s": "Kullanıcı adını girin"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Sunucu girişi' means entry or signing in to the server; the field takes the login name.",
+   "was": "Sunucu girişi",
+   "s": "Sunucu kullanıcı adı"
+  },
+  {
+   "id": "Settings:APIGuide",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The link lost the verb 'read', and a guide is 'kılavuz' in the sibling OAuth and webhook links.",
+   "was": "API Rehberi",
+   "s": "API kılavuzunu okuyun"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffixes ’e and ’i do not fit the inserted name 'Yapay Zeka Hizmetleri', editors are 'düzenleyici', and the last sentence makes keeping the history safe depend on turning the services back on.",
+   "was": "AI ajanlarını ve araçlarını tüm {{productName}} ve {{organizationName}} editörlerinde açın veya kapatın. Devre dışı bırakıldığında {{aiSettings}} bölümü gizlenir, AI ajanları tüm kullanıcılar için kullanılamaz hale gelir ve ücretli {{organizationName}} {{aiServices}}’e artık erişilemez. {{aiServices}}’i yeniden açarsanız etkileşim geçmişiniz güvende tutulur ve tamamen geri yüklenir.",
+   "s": "{{productName}} ve {{organizationName}} düzenleyicilerinde AI ajanlarını ve araçlarını açın veya kapatın. Devre dışı bırakıldığında {{aiSettings}} bölümü gizlenir, AI ajanları tüm kullanıcılar için kullanılamaz hale gelir ve ücretli {{organizationName}} {{aiServices}} artık kullanılamaz. Etkileşim geçmişiniz güvende tutulur ve {{aiServices}} yeniden açıldığında tamamen geri yüklenir."
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The converb 'yasaklayarak' has a different subject from the main clause, so the links appear to do the prohibiting.",
+   "was": "{{myDocuments}} bölümünde bağlantı oluşturmayı yasaklayarak yeni bağlantılar yalnızca çalışma alanı kullanıcılarına özel türde oluşturulacaktır.",
+   "s": "{{myDocuments}} bölümünde bağlantı oluşturmayı yasakladığınızda yeni bağlantılar yalnızca çalışma alanı kullanıcılarına özel türde oluşturulacaktır."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The converb 'yasaklayarak' has a different subject from the main clause, so the links appear to do the prohibiting.",
+   "was": "{{rooms}} bölümünde bağlantı oluşturmayı yasaklayarak yeni bağlantılar yalnızca çalışma alanı kullanıcılarına özel türde oluşturulacaktır.",
+   "s": "{{rooms}} bölümünde bağlantı oluşturmayı yasakladığınızda yeni bağlantılar yalnızca çalışma alanı kullanıcılarına özel türde oluşturulacaktır."
+  },
+  {
+   "id": "Settings:BackupCreatedError",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "Speaks of a 'site administrator', which does not exist in the product; the source says 'your administrator'.",
+   "was": "Bir hata oluştu. Lütfen site yöneticisi ile görüşün.",
+   "s": "Bir hata oluştu. Lütfen yöneticinizle iletişime geçin."
+  },
+  {
+   "id": "Settings:BlankSpreadsheet",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Çalışma sayfası' is a worksheet inside a file; a spreadsheet is 'elektronik tablo' in the interface.",
+   "was": "Boş Çalışma Sayfası",
+   "s": "Boş Elektronik Tablo"
+  },
+  {
+   "id": "Settings:BySms",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation SMS must be in capitals.",
+   "was": "Sms ile",
+   "s": "SMS ile"
+  },
+  {
+   "id": "Settings:ConfirmEmailSended",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon that must introduce the name after 'şu kişiye gönderildi' is missing.",
+   "was": "Onay e-postası şu kişiye gönderildi {{ownerName}}",
+   "s": "Onay e-postası şu kişiye gönderildi: {{ownerName}}"
+  },
+  {
+   "id": "Settings:DNSSettingsHint",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The English word 'domain' is glued in brackets to the middle of the Turkish term 'alan adı'.",
+   "was": "Alan(domain) adını bu şekilde girin:",
+   "s": "Alan adını şu şekilde girin:"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest role is 'konuk' in the interface, not 'misafir'.",
+   "was": "Misafirler haricindeki tüm kullanıcıların Geliştirici Araçları bölümünü görüp göremeyeceğini seçin veya Devre Dışı seçeneğini seçerek bunu yalnızca sahip ve süper yöneticilerle sınırlandırın.",
+   "s": "Konuklar haricindeki tüm kullanıcıların Geliştirici Araçları bölümünü görüp göremeyeceğini seçin veya Devre Dışı seçeneğini seçerek bunu yalnızca sahip ve süper yöneticilerle sınırlandırın."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest role is 'konuk' in the interface, not 'misafir'.",
+   "was": "Bu ayar, Geliştirici Araçları bölümünü misafirler haricindeki tüm kullanıcılara görünür hale getirmenizi sağlar.",
+   "s": "Bu ayar, Geliştirici Araçları bölümünü konuklar haricindeki tüm kullanıcılara görünür hale getirmenizi sağlar."
+  },
+  {
+   "id": "Settings:DeveloperToolsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Embed SDK stays English in the SDK section itself; 'Gömülü SDK' also means 'an SDK that is embedded'.",
+   "was": "{{organizationName}} {{editorsName}} ve {{productName}} ürünlerini geliştirici araçlarıyla entegre edin, genişletin ve otomatikleştirin — Docs Connect ve Gömülü SDK'dan Webhook'lara ve OAuth uygulamalarına kadar. Başlamak için aşağıdan bir araç seçin.",
+   "s": "{{organizationName}} {{editorsName}} ve {{productName}} ürünlerini geliştirici araçlarıyla entegre edin, genişletin ve otomatikleştirin — Docs Connect ve Embed SDK'dan webhook'lara ve OAuth uygulamalarına kadar. Başlamak için aşağıdan bir araç seçin."
+  },
+  {
+   "id": "Settings:DeveloperToolsDescriptionStandalone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Embed SDK stays English in the SDK section itself; 'Gömülü SDK' also means 'an SDK that is embedded'.",
+   "was": "{{organizationName}} {{editorsName}} ve {{productName}} ürünlerini geliştirici araçlarıyla entegre edin, genişletin ve otomatikleştirin — Gömülü SDK ve Webhook'lardan OAuth uygulamalarına ve API anahtarlarına kadar. Başlamak için aşağıdan bir araç seçin.",
+   "s": "{{organizationName}} {{editorsName}} ve {{productName}} ürünlerini geliştirici araçlarıyla entegre edin, genişletin ve otomatikleştirin — Embed SDK ve webhook'lardan OAuth uygulamalarına ve API anahtarlarına kadar. Başlamak için aşağıdan bir araç seçin."
+  },
+  {
+   "id": "Settings:DisableAiServices",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix 'i does not fit the inserted name 'AI ajanları ve araçları'.",
+   "was": "{{aiServices}}'i Devre Dışı Bırak",
+   "s": "{{aiServices}} özelliğini devre dışı bırak"
+  },
+  {
+   "id": "Settings:DisableAiServicesConfirm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix 'i does not fit the inserted name 'AI ajanları ve araçları'.",
+   "was": "{{aiServices}}'i istediğiniz zaman yeniden etkinleştirebilirsiniz. Devam etmek istediğinizden emin misiniz?",
+   "s": "{{aiServices}} özelliğini istediğiniz zaman yeniden etkinleştirebilirsiniz. Devam etmek istediğinizden emin misiniz?"
+  },
+  {
+   "id": "Settings:DisableAiServicesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The converb 'bırakarak' has a different subject from the main clause, so the changes appear to disable AI.",
+   "was": "{{organizationName}} AI'yı devre dışı bırakarak, aşağıdaki değişiklikler yürürlüğe girecektir:",
+   "s": "{{organizationName}} AI'yı devre dışı bıraktığınızda aşağıdaki değişiklikler yürürlüğe girecektir:"
+  },
+  {
+   "id": "Settings:DisableEmailDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Çalışma alanında içinde' has a leftover duplicate locative.",
+   "was": "Bu kutu işaretlenirse, {{sectionName}} kullanıcılarının çalışma alanında içinde ilk yetkilendirmeden sonra e-posta doğrulaması yapması gerekmez.",
+   "s": "Bu kutu işaretlenirse, {{sectionName}} kullanıcılarının çalışma alanındaki ilk yetkilendirmeden sonra e-posta doğrulaması yapması gerekmez."
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Çalışma alanı gelen talepler' lacks the ablative, 'internal' is lost, the label starts in lower case, and the service is named differently from its section title 'Belge Servisi'.",
+   "was": "çalışma alanı gelen talepler için Belge Hizmeti adresi",
+   "s": "Çalışma alanından gelen dahili talepler için Belge Servisi adresi"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlPortal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section title and the neighbouring address field call the service 'Belge Servisi', not 'Belge Hizmeti'.",
+   "was": "Belge Hizmetinden gelen dahili talepler için çalışma alanı adresi",
+   "s": "Belge Servisinden gelen dahili talepler için çalışma alanı adresi"
+  },
+  {
+   "id": "Settings:EditColorScheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same dialog is titled 'Yeni renk şeması' for a new scheme, and 'düzenini düzenle' is an awkward repetition.",
+   "was": "Renk düzenini düzenle",
+   "s": "Renk şemasını düzenle"
+  },
+  {
+   "id": "Settings:EmbedSDK",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Gömülü SDK' means 'an SDK that is embedded'; the product name Embed SDK stays English in the SDK section itself.",
+   "was": "Gömülü SDK",
+   "s": "Embed SDK"
+  },
+  {
+   "id": "Settings:EnterNumber",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Numara' is an identifying number such as a phone number; the field takes a count of attempts.",
+   "was": "Numarayı gir",
+   "s": "Sayı girin"
+  },
+  {
+   "id": "Settings:EnterTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks for a clock time ('saat') while the field takes a duration in seconds.",
+   "was": "Saati gir",
+   "s": "Süreyi girin"
+  },
+  {
+   "id": "Settings:GotAnyProblems",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The second sentence starts with a lower-case letter.",
+   "was": "Herhangi bir sorun mu var? <1>destek ekibimizle</1> iletişime geçin",
+   "s": "Herhangi bir sorun mu var? <1>Destek ekibimizle</1> iletişime geçin"
+  },
+  {
+   "id": "Settings:ImportFilesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The suffix ’e does not agree with the inserted section name 'Dosyalar'; the sibling string uses 'bölümüne'.",
+   "was": "Kullanıcı dosyaları ve belgeler <1>{{sectionName}}</1>’e aktarılacaktır.",
+   "s": "Kullanıcı dosyaları ve belgeleri <1>{{sectionName}}</1> bölümüne aktarılacaktır."
+  },
+  {
+   "id": "Settings:ImportFromPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Workspace is here the name of another product and stays English in the sibling import strings; the translation reads as the user's own workspace.",
+   "was": "{{organizationName}} Çalışma Alanından içe aktar",
+   "s": "{{organizationName}} Workspace’ten içe aktar"
+  },
+  {
+   "id": "Settings:ImportSectionDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix 'yi does not fit the inserted name 'Paylaşılan dosyalar ve klasörler'.",
+   "was": "{{importSectionName}}'yi içe aktarmak için öncelikle \"<1>{{sectionName}}</1>\" seçeneğini etkinleştirin.",
+   "s": "{{importSectionName}} bölümünü içe aktarmak için öncelikle \"<1>{{sectionName}}</1>\" seçeneğini etkinleştirin."
+  },
+  {
+   "id": "Settings:ImportedUsers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After a number the noun must be singular and without a possessive ending.",
+   "was": "{{selectedUsers}}/{{importedUsers}} kullanıcıları başarıyla içe aktarıldı.",
+   "s": "{{selectedUsers}}/{{importedUsers}} kullanıcı başarıyla içe aktarıldı."
+  },
+  {
+   "id": "Settings:InvitationSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest role is 'konuk' in the interface, not 'misafir'.",
+   "was": "Çalışma alanınıza yeni üyelerin ve misafirlerin nasıl davet edilebileceğini denetleyin.",
+   "s": "Çalışma alanınıza yeni üyelerin ve konukların nasıl davet edilebileceğini denetleyin."
+  },
+  {
+   "id": "Settings:InvitationSettingsGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest role is 'konuk' in the interface, not 'misafir'.",
+   "was": "Misafir davet et",
+   "s": "Konuk davet et"
+  },
+  {
+   "id": "Settings:InvitationSettingsGuestsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest role is 'konuk' in the interface, not 'misafir'.",
+   "was": "Tüm üyelerin odalara harici misafirler davet etmesine izin vermek için bunu açın.",
+   "s": "Tüm üyelerin odalara harici konuklar davet etmesine izin vermek için bunu açın."
+  },
+  {
+   "id": "Settings:InvitationSettingsMobile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest role is 'konuk' in the interface, not 'misafir', and external is 'harici'.",
+   "was": "Çalışma alanınızın iç üyeleri ve dış misafirleri için davet seçeneklerini yapılandırın.",
+   "s": "Çalışma alanınızın dahili üyeleri ve harici konukları için davet seçeneklerini yapılandırın."
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Two unconnected nouns copy the broken English word order and do not read as a label.",
+   "was": "Lisans sınırı Yöneticiler:",
+   "s": "Yönetici lisans sınırı:"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Çalışma alanında’de' carries a leftover second locative suffix, and 'bir çalışma alanında' speaks of some workspace instead of this one.",
+   "was": "Lisans limiti sayacı, çalışma alanında’de zaten var olan hesaplar ve içe aktarmak istediğiniz yeni kullanıcılardan oluşur. Zaten bir çalışma alanında hesabı olan kullanıcıları içe aktarırsanız, bunlar sayaçta tekrar sayılmayacaktır. {{organizationName}} {{productName}} lisansınız en fazla {{maxLimit}} kullanıcıya sahip olmanıza izin verir.",
+   "s": "Lisans sınırı sayacı, çalışma alanında zaten var olan hesaplardan ve içe aktarmak istediğiniz yeni kullanıcılardan oluşur. Çalışma alanında zaten hesabı olan kullanıcıları içe aktarırsanız, bunlar sayaçta tekrar sayılmayacaktır. {{organizationName}} {{productName}} lisansınız en fazla {{maxLimit}} kullanıcıya sahip olmanıza izin verir."
+  },
+  {
+   "id": "Settings:LinksKeepWorking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public links are 'genel bağlantılar' in the paired option of the same setting.",
+   "was": "Daha önce oluşturulan herkese açık bağlantılar kaldırılana kadar çalışmaya devam eder.",
+   "s": "Daha önce oluşturulan genel bağlantılar kaldırılana kadar çalışmaya devam eder."
+  },
+  {
+   "id": "Settings:Migration",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Yer değiştirme' means changing places; the data migration is called 'migrasyon' in the other strings of this section.",
+   "was": "Yer Değiştirme",
+   "s": "Migrasyon"
+  },
+  {
+   "id": "Settings:PreviewTooltipDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Seçilen renkle uygulanmış arayüz' says the interface was applied with the colour instead of the colour being applied to the interface.",
+   "was": "Seçilen renkle uygulanmış arayüz ön izlemesini görüntüleyin",
+   "s": "Seçilen rengin uygulandığı arayüzün ön izlemesini görüntüleyin"
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Boşluk' means a gap or empty space; the text is about resetting a document template.",
+   "was": "Boşluğun mevcut durumunu varsayılan durumuna sıfırlamak istediğinizden emin misiniz?\nBu işlemi geri alamayacaksınız.",
+   "s": "Şablonun mevcut durumunu varsayılan durumuna sıfırlamak istediğinizden emin misiniz?\nBu işlemi geri alamayacaksınız."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "The space between {{organizationName}} and {{productName}} is missing twice, so the two names are glued together.",
+   "was": "{{organizationName}}{{productName}}’e aktarmak için listeden kullanıcıları işaretleyin. {{organizationName}}{{productName}}’de zaten var olan kullanıcılar yeşil renkle vurgulanır ve varsayılan olarak işaretlenmezler.",
+   "s": "{{organizationName}} {{productName}}’e aktarmak için listeden kullanıcıları işaretleyin. {{organizationName}} {{productName}}’de zaten var olan kullanıcılar yeşil renkle vurgulanır ve varsayılan olarak işaretlenmezler."
+  },
+  {
+   "id": "Settings:SelectUsersWithEmail",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'select users by email' instead of selecting the users who have an email address.",
+   "was": "E-posta ile kullanıcıları seçin",
+   "s": "E-postası olan kullanıcıları seçin"
+  },
+  {
+   "id": "Settings:SessionLifetimeSettingDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The first sentence is ungrammatical: 'kullanıcıların ... oturum açık kalacağını' has a broken genitive chain.",
+   "was": "Kullanıcıların otomatik olarak oturumunun kapatılmasından önce ne kadar süre oturum açık kalacağını ayarlayın. Bunu kaydetmek herkesin oturumunu kapatacaktır.",
+   "s": "Kullanıcı oturumlarının otomatik olarak kapatılmadan önce ne kadar süre açık kalacağını ayarlayın. Bunu kaydetmek herkesin oturumunu kapatacaktır."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The account password is 'şifre', as in the title 'Şifre gücü' above this text, not 'parola'.",
+   "was": "Parola Gücü Ayarları, bir parolanın tahmin etme ve brute force saldırılarına karşı direncini belirlemenin bir yoludur.",
+   "s": "Şifre Gücü Ayarları, bir şifrenin tahmin etme ve brute force saldırılarına karşı direncini belirlemenin bir yoludur."
+  },
+  {
+   "id": "Settings:SingleSignOn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Tek seferlik giriş' means a one-time login; the term is 'tek oturum açma'.",
+   "was": "Tek Seferlik Giriş",
+   "s": "Tek Oturum Açma"
+  },
+  {
+   "id": "Settings:TimeZone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Time zone is 'saat dilimi' in all other strings, including the title of this page.",
+   "was": "Zaman Dilimi",
+   "s": "Saat dilimi"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Posta Alanı' reads as a mail area; the setting is titled 'Güvenilir e-posta alan adları' and takes email domains, not mail servers.",
+   "was": "Güvenilen Posta Alanı Ayarları, kullanıcının kendi kendine kaydı için kullanılan posta sunucularını belirtmenin bir yoludur.",
+   "s": "Güvenilir E-posta Alan Adı Ayarları, kullanıcıların kendi kendine kaydolması için izin verilen e-posta alan adlarını belirlemenin bir yoludur."
+  },
+  {
+   "id": "Settings:TwoFactorAuth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is 'iki faktörlü kimlik doğrulama' in every other string.",
+   "was": "İki faktörlü kimlik doğrulaması",
+   "s": "İki faktörlü kimlik doğrulama"
+  },
+  {
+   "id": "Settings:UseDigits",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Sayı' is a number; a digit is 'rakam', as in the matching password hint.",
+   "was": "Sayıları kullan",
+   "s": "Rakam kullan"
+  },
+  {
+   "id": "Settings:WebhooksDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Web sitesinin yan tarafında' literally means at the physical side of the site, a calque nobody would write.",
+   "was": "{{organizationName}} {{productName}} üzerindeki çeşitli olaylara dayanarak kullandığınız herhangi bir uygulama veya web sitesinin yan tarafında özel eylemler gerçekleştirin.",
+   "s": "{{organizationName}} {{productName}} üzerindeki çeşitli olaylara bağlı olarak kullandığınız herhangi bir uygulamada veya web sitesinde özel eylemler gerçekleştirin."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatching",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The tooltip of this heading calls attributes 'öznitelik', and mapping of fields is 'eşleme', as in the LDAP settings.",
+   "was": "Nitelik haritalama",
+   "s": "Öznitelik eşleme"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Points to a section 'Hesaplar' that does not exist (it is 'Kişiler'), and single sign-on is 'tek oturum açma'.",
+   "was": "Tekli Oturum Açma öznitelikleri 'Hesaplar' bölümündeki girişlere karşılık gelir.",
+   "s": "Tek Oturum Açma özniteliklerinin 'Kişiler' bölümündeki girişlerle eşleşmesi."
+  },
+  {
+   "id": "SingleSignOn:MetadataLoadError",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Metadata is 'meta veri' in all other strings, including this page.",
+   "was": "Metadata dosyası transfer edilmedi",
+   "s": "Meta veri dosyası aktarılmadı"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "SAML assertion is named three ways ('bildirim', 'iddia', 'onay'), and 'bildirim' means notification in this product.",
+   "was": "Hizmet sağlayıcı bildirim tüketici URL'si (POST ve Yönlendirme bağlamayı destekler)",
+   "s": "Hizmet sağlayıcı onay tüketici URL'si (POST ve Yönlendirme bağlamayı destekler)"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The relative clause has no subject, so it is unclear who receives, and 'bildirimleri' reads as notifications instead of SAML assertions.",
+   "was": "Kimlik sağlayıcıdan bildirimleri aldığı ve işlediği Hizmet sağlayıcı URL adresi",
+   "s": "Hizmet sağlayıcının, Kimlik sağlayıcıdan gelen onayları aldığı ve işlediği URL adresi"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrl",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'tek oturum açma', not 'tekli'.",
+   "was": "Kimlik sağlayıcı tekli oturum açma uç noktası URL'si",
+   "s": "Kimlik sağlayıcı tek oturum açma uç noktası URL'si"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'tek oturum açma', not 'tekli'.",
+   "was": "Kimlik sağlayıcı tarafında tekli oturum açma için kullanılan URL",
+   "s": "Kimlik sağlayıcı tarafında tek oturum açma için kullanılan URL"
+  },
+  {
+   "id": "SingleSignOn:TurnOnSSO",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'tek oturum açma', not 'tekli'.",
+   "was": "Tekli oturum açma kimlik doğrulamasını etkinleştir",
+   "s": "Tek oturum açma kimlik doğrulamasını etkinleştir"
+  },
+  {
+   "id": "SingleSignOn:idpAuthRequest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive ending is missing on 'yanıtları' before 'imzasını'.",
+   "was": "Kimlik doğrulama yanıtları imzasını doğrula",
+   "s": "Kimlik doğrulama yanıtlarının imzasını doğrula"
+  },
+  {
+   "id": "SingleSignOn:idpSignExitRequest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive ending is missing on 'istekleri' before 'imzasını'.",
+   "was": "Çıkış istekleri imzasını doğrula",
+   "s": "Çıkış isteklerinin imzasını doğrula"
+  },
+  {
+   "id": "SingleSignOn:idpSignResponseRequest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive ending is missing on 'yanıtları' before 'imzasını', and logout is 'çıkış' in the sibling checkboxes.",
+   "was": "Oturum kapatma yanıtları imzasını doğrula",
+   "s": "Çıkış yanıtlarının imzasını doğrula"
+  },
+  {
+   "id": "SingleSignOn:spDecryptStatements",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'İddia' is a claim or allegation; the SAML assertion is 'onay' in the SSO error message.",
+   "was": "İddiaların şifresini çöz",
+   "s": "Onayların şifresini çöz"
+  },
+  {
+   "id": "SmartBanner:AppStore",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The ablative says 'from the App Store'; the label means 'on', as in the sibling 'Google Play'de'.",
+   "was": "App Store'dan",
+   "s": "App Store'da"
+  },
+  {
+   "id": "SmartBanner:SmartBannerAppName",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Döküman' is a misspelling, and documents are 'belgeler' in the interface.",
+   "was": "{{organizationName}} dökümanları",
+   "s": "{{organizationName}} Belgeleri"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ChangeData",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The account password is 'şifre' in the rest of this dialog, not 'parola'.",
+   "was": "Verileri ve parolayı değiştir",
+   "s": "Verileri ve şifreyi değiştir"
+  },
+  {
+   "id": "Translations:FolderTitleBoxNet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The brand name Box is translated as the common noun 'box' ('kutu').",
+   "was": "Kutu dizini",
+   "s": "Box dizini"
+  },
+  {
+   "id": "Translations:TrashItemsDeleteSuccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix 'den does not agree with the inserted section name 'Çöp', and 'selected' is lost.",
+   "was": "{{sectionName}}'den öğeler başarıyla silindi",
+   "s": "Seçilen öğeler {{sectionName}} bölümünden başarıyla silindi"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Plugin SDK stays English in the descriptions of this page but is translated in this heading.",
+   "was": "Eklenti SDK'sını kullanarak işlevselliği genişletin",
+   "s": "Plugin SDK'yı kullanarak işlevselliği genişletin"
+  },
+  {
+   "id": "WebPlugins:NotNeedSettings",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The dative says 'no need to go into the settings'; the status means that no settings have to be filled in.",
+   "was": "Ayarlara girmenize gerek yok",
+   "s": "Ayarları girmenize gerek yok"
+  },
+  {
+   "id": "WebPlugins:PluginSDK",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page title translates the product name that every description on the page leaves as 'Plugin SDK'.",
+   "was": "Eklenti SDK'sı",
+   "s": "Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same product is 'Plugin SDK' in the first sentence and 'Eklenti SDK'sı' in the link of the last one.",
+   "was": "Yeni işlevler eklemek, üçüncü taraf hizmetleri bağlamak veya mevcut deneyimi iyileştirmek için Plugin SDK'yı kullanın. Kaynak kodu {{github}} üzerinde bulunan örnek eklentilere aşağıdan göz atın. Bunları çalışma alanınızda etkinleştirmek için Geliştirici Araçları'ndaki <1>Eklenti SDK'sı</1> bölümüne gidin.",
+   "s": "Yeni işlevler eklemek, üçüncü taraf hizmetleri bağlamak veya mevcut deneyimi iyileştirmek için Plugin SDK'yı kullanın. Kaynak kodu {{github}} üzerinde bulunan örnek eklentilere aşağıdan göz atın. Bunları çalışma alanınızda etkinleştirmek için Geliştirici Araçları'ndaki <1>Plugin SDK</1> bölümüne gidin."
+  },
+  {
+   "id": "Webhooks:Before",
+   "type": "style",
+   "sev": "minor",
+   "d": "A Turkish postposition cannot stand before the time field it refers to; a range needs a noun label.",
+   "was": "Önce",
+   "s": "Bitiş"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Teslimat süresi' is how long the delivery took; the field shows the moment of delivery.",
+   "was": "Teslimat süresi",
+   "s": "Teslimat zamanı"
+  },
+  {
+   "id": "Webhooks:EventID",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The webhook event is 'olay' in the trigger label; 'etkinlik' is the term for activity.",
+   "was": "Etkinlik Kimliği",
+   "s": "Olay kimliği"
+  },
+  {
+   "id": "Webhooks:EventTime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The webhook event is 'olay' in the trigger label; 'etkinlik' is the term for activity.",
+   "was": "Etkinlik zamanı",
+   "s": "Olay zamanı"
+  },
+  {
+   "id": "Webhooks:EventType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The webhook event is 'olay' in the trigger label; 'etkinlik' is the term for activity.",
+   "was": "Etkinlik türü",
+   "s": "Olay türü"
+  },
+  {
+   "id": "Webhooks:From",
+   "type": "style",
+   "sev": "minor",
+   "d": "The postposition 'itibaren' cannot stand before the time field it refers to; a range needs a noun label.",
+   "was": "İtibaren",
+   "s": "Başlangıç"
+  },
+  {
+   "id": "Webhooks:IndividualEvents",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as 'personal activities'; the option means choosing separate events, and a webhook event is 'olay'.",
+   "was": "Bireysel etkinlikler",
+   "s": "Belirli olaylar"
+  },
+  {
+   "id": "Webhooks:SSLHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payload is 'payload' in the neighbouring strings; 'yükleri teslim etmek' reads as delivering cargo.",
+   "was": "Varsayılan olarak, yükleri teslim ederken SSL sertifikalarını doğruluyoruz.",
+   "s": "Varsayılan olarak, payload'ları teslim ederken SSL sertifikalarını doğruluyoruz."
+  },
+  {
+   "id": "Webhooks:TargetId",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The compound lacks its possessive ending, unlike the placeholder of the same field ('Hedef kimliği').",
+   "was": "Hedef kimlik",
+   "s": "Hedef kimliği"
+  },
+  {
+   "id": "Webhooks:ViewRawPayload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payload is 'payload' in the neighbouring strings, not 'yük'.",
+   "was": "Ham yükü görüntüle",
+   "s": "Ham payload'u görüntüle"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The English is now a full sentence inviting to read the guide; the translation is only its old title.",
+   "was": "Webhook Kılavuzu",
+   "s": "Daha fazla bilgi edinmek için Webhook kılavuzunu okuyun."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows the old English ('at the side of any website you use'), and 'webhook’larını' has the wrong possessive person.",
+   "was": "{{organizationName}} {{productName}}'deki çeşitli olaylara dayalı olarak kullandığınız herhangi bir uygulama veya web sitesinin yanında özel eylemler gerçekleştirmek için webhook kullanın.\nBurada, tüm webhook’larını oluşturup yönetebilir, yapılandırabilir ve performanslarını denetlemek için her bir webhook’un geçmişine göz atabilirsiniz.",
+   "s": "{{organizationName}} {{productName}} üzerinde belirli olaylar gerçekleştiğinde diğer uygulamalarda veya web sitelerinde özel eylemleri tetiklemek için webhook'ları kullanın.\nWebhook'larınızı buradan oluşturup yönetin, gerektiği gibi yapılandırın ve her birinin nasıl çalıştığını izlemek için geçmiş günlüğüne göz atın."
+  },
+  {
+   "id": "Wizard:License",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The possessive 'şartlarını' has no owner before it, so together with the following link the sentence falls apart.",
+   "was": "Şartlarını kabul edin ",
+   "s": "Şu belgenin şartlarını kabul edin: "
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon is not in the source and the neighbouring label 'Dil' has none.",
+   "was": "Saat Dilimi:",
+   "s": "Saat dilimi"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Third-party is 'üçüncü taraf' in the interface, and 'first' is lost.",
+   "was": "İlişkili üçüncü parti hesap bulunamıyor. Sosyal ağ hesabınızı profil düzenleme sayfasında bağlamanız gerekiyor.",
+   "s": "İlişkili üçüncü taraf hesabı bulunamıyor. Önce sosyal ağ hesabınızı profil düzenleme sayfasında bağlamanız gerekiyor."
+  },
+  {
+   "id": "login/Errors:SsoSettingsCantCreateUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Akıllı anahtar' is a smart key; the source speaks of the authentication token.",
+   "was": "Bu akıllı anahtarla kullanıcı oluşturulamadı",
+   "s": "Bu kimlik doğrulama tokeniyle kullanıcı oluşturulamadı"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Single sign-on is 'tek oturum açma'; 'tek giriş' reads as a single entry.",
+   "was": "Tek giriş devre dışı bırakıldı",
+   "s": "Tek oturum açma devre dışı"
+  },
+  {
+   "id": "login/Errors:SsoSettingsEmptyToken",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'the password generator could not be found' instead of the authentication token.",
+   "was": "Şifre üretici bulunamadı",
+   "s": "Kimlik doğrulama tokeni bulunamadı"
+  },
+  {
+   "id": "login/Errors:SsoSettingsNotValidToken",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'invalid password generator' instead of invalid authentication token.",
+   "was": "Geçersiz şifre üreteci",
+   "s": "Geçersiz kimlik doğrulama tokeni"
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Etkisiz kılınmış' means neutralised; a disabled account is 'devre dışı bırakılmış'.",
+   "was": "Bu kullanıcı etkisiz kılınmış",
+   "s": "Bu kullanıcı devre dışı bırakılmış"
+  }
+ ]
+}

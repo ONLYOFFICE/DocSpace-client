@@ -1,0 +1,944 @@
+{
+ "lang": "az",
+ "unit": "u02",
+ "at": "2026-12-24T15:51:32.381Z",
+ "hashes": "1f764a969071d7a0cd33077a44c7902d374a7738ccef65ee07770b47a399cb42b161cd3240303f1da9177e84f662dd9ce692c9877319d8fc898f8ecaca59952544d5cc8c4e57a771a9fed62c0391f78c395e99960c3dd2d51e8b2f9ebdaffdbc0e7dc71d573dbd1ff597c0bfab501d35892a03c8805504f307efe3c471053af9c57414d9948a59ace6b92177b5869f1db58385a260140e737c377d7a05d5b651fcc16c3d25ac3845bd39cbab318adad962156ac4030c5e177be8224df054ee0260415acae9c3dbe8f4523b22c9c6314c0a2920f515f00275c8ae48bee0298faed2ef4048d9f4541e4df506c5e1bd92f1b93c29de67d37c60ceb4e1a6bd58e4a2d436827038beef45285eeacdce2519a81305a642a642504eacf0471a2f257404e58263849f6524d15b73509e505f64b7ce266e82c56b2dac2c30925a4e76059b70df9b8ca0ae26e4f4c5c215992ffbbd3753dd9a1fe7040935766cc64c69f472018fb83268d52d95e505d81265c5e65ad3a3cd329cdb4215345f6638a1d99767bde4eaca532d6962590c14da53ca03f0639e1bd9c2c5bf0d56061ac0ef9f23447ff57ef0356e6dff37361992518b81ac83f277703770996f5a7dfc529ea588927745b7a7a0f1fa7f37206dbb993243d6c59735b1576b85057cb5f1a031c592cb2137ab7f84416ea15055b0eb690e4ca1b2450543da4aa57d6a8c8c8e4120f1ebfb6673c319f9b41a6f264814b5c8ed2a6a8c190ad705ab175da65af8c5767dbe21b498e938ea0f3f13a6ef2a59fb7a15ccb378622513ed9a7f092841091a77348abbaf79da8a4e0995415efded9a33c1bffb9389a4e9c9deca90ec0546eea56e14bd1ffc4ec0d36dc937f8afcd279c50b8aaf1a4ccee4eaafc553c37e3a881c0f75c3089c4539c647b8ba780bc9978564dec3f6c798ce55ac97c80c92929528a36e9ff6083d5c2d0d64f800490bdd3e30e3b264f63398a8170181c7d35f433ebc82e110493baaa8cea0cbc46211fde2592abd8e75a561cc56ccc0062cd8e445aacf65d28a7ae8fb6b3a5fef72e0905a377328d0c8065046efad03e8acc0054a241e8f6a355aa58b25526a64ddb4093025493ff09150a7945c716b5e33ab358566c9290078f369e7351b4a639c930a2e7b656a547903886fb4b884b52ab8e60f1f41cad8efc54e12713874f02a9f4f6c88344bc87c95b313c067353916a203eeffe576b95bcdcbef645fc2bc9983e9ec7bd798a09af61b48da4104f5b18eb2e786af063ffc355fa0dae10453e397196436f5847e4fe5e74ba951d513851117c82611f777fa470a746e804b413010da33048213681d1c86316b3a4c3c438ea0dcb30850fcf78188037262aee29fab8eb5d312fd713167291b6f262fdc36b5cb8cb7c46e07de9033d0a6b9ecd54461d5ec466ee96da1c008d0a515a91999b3949e4a17abd78b6cc26f93adf69d28d4cc7b07aa7f3e64617362d07ab60824227508448ae4d7f5bc523efabf695c5664e3f447230ea87c664529cfc304499bae95f74b8de8a186f61fa9a59827b75df60b7031da18c3481f191131a257347399c3bc7b4870265a53c951d1dcf92c5eed5d3b8d2253f0e3953dd9078ae57b0f2188ba1ae20fc1c7fd27f41c780e9682944ddcca878e402a85751c8253703b6f2851ca2db4699d03240c378318837e85398f6aa35f705c3ce85a3b0e004ee9fcac9512c17e654041f9cc4713c8fb0dbff99807f601c3180dd06f5df74a9b9d629aa9b7f4291bdddd903194bd9ffdc377fb32d549533f43986d685c6431e142defb3fd981c95f69331cede5d46d36bc78a4f2c87077fda9a67c21a0134e29dbd38480c3b292f84942d97b96501cf96aee9ccbe0ee3f35ded4ed1f667b2aba3bdfdf3f48a8128361f641d3a76c849f282ef3cfbf87bbcbf2b43bf5ef2aa65f4e0347858a28af62b06cf9a69e13874f5879d5e87d8feca7f353aac6609eb26cc6188cf64ac54caeb3de4f178c403f1a1f1d016cd60586a53163f7f1cca4399146985989e71a7760ec8fc0cd5a8b180133bbabc044f04b16542feb392fdd5560a2763def590f453eb99da021d1b7b1969e0ce9a3d1e2dc41aee5a71472362b17da3ead2adb8669d47c3c0d0ca2fcc1245852236c7ec02c12cab6916545f1e5ffe9ad7f9436ec5e171e3cfb55e9f10de064041330b908d707cf8241ef653acb4a620818d77589ea144bd9199d9a3ce3db79f1f46e0454129e3a1f49b13ad2fbace7132f291a51444325a095124f52bce5fb4b7ed5285d8cf61431ceea8758538a023b7f2486c31a1c5273347899a8eaf05fa37b993336abe9bdf7f1a6a05e3a3ad56ba45ad56cfefad562a82a76256802861fd86aed542784b88b4c7a62994078382a930a004fd3298b9bcf01ac207c2e99c4f5f75bb92f316206c29faec75e1abc453548aed762e2abfa8cfb2148fefffd1f3baa640c2815a7970352332415aa38ee6446375fb79f4d6bc8adf9685ae2699033f645ce0e30b85bf6b0d3fe8434bea92abe15c75fdbf45e1ca6dea9342d953546aa41c789c1d9d0835357be5ab04cc1bb54a47e493f3d8870f4963c3183ee3817fc007a893295e4c746ea03f9cd60a67baf66cda9e92c3bf873e528dc19bf96e4f9ad2e5549dd20b3c305358b14bd6ce8711521fb0a7a5d533798ec0af9cdf501b6721542f7ffbd4b93458014eb34d5b29e38cf0ded3a6c9a2edd3bccb06eda0d939cde606c6abf4498e1bdcb6c4a47db5840aca543ef61e51ce85d44194466cad94454f86d4618d6a2ddf81d55895ce85",
+ "findings": [
+  {
+   "id": "Common:BackupServiceEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Backup service is called \"Yedəkləmə xidməti\" in the other strings, here it is \"Ehtiyat Nüsxə xidməti\".",
+   "was": "Ehtiyat Nüsxə xidməti uğurla aktivləşdirilib.",
+   "s": "Yedəkləmə xidməti uğurla aktivləşdirildi."
+  },
+  {
+   "id": "Common:BadgeCompletedTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The present tense \"doldurulur\" says the form is still being filled out, while the badge means it is complete.",
+   "was": "Forma bütün üzvlər tərəfindən tam şəkildə doldurulur.",
+   "s": "Forma bütün üzvlər tərəfindən tam doldurulub"
+  },
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Tamamlamağınız qeydə alınır\" is an unclear literal calque in the wrong tense; the user's part has already been recorded.",
+   "was": "Tamamlamağınız qeydə alınır, formanı izləyin.",
+   "s": "Sizin hissəniz qeydə alındı. Formanın gedişatını izləyin."
+  },
+  {
+   "id": "Common:BadgeMyDraftTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Layihəm\" reads as \"my project\"; the badge marks a personal draft.",
+   "was": "Layihəm",
+   "s": "Qaralamam"
+  },
+  {
+   "id": "Common:BadgeYourTurnTitle",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The badge must say that it is the current user who has to fill out the form; the translation only says the form must be filled out.",
+   "was": "Bu forma doldurulmalıdır",
+   "s": "Bu formanı siz doldurmalısınız"
+  },
+  {
+   "id": "Common:BarMaintenanceDisclaimer",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"bu gün ərzindəki bütün dəyişikliklər\" reads as \"all of today's changes\", while the text refers to the maintenance day named above.",
+   "was": "Lütfən, bu gün ərzindəki bütün dəyişikliklərin uğurla yadda saxlandığına əmin olun.",
+   "s": "Lütfən, həmin gün bütün dəyişikliklərin uğurla yadda saxlandığına əmin olun."
+  },
+  {
+   "id": "Common:BillingAdditionalStorageCardDesc",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"qiymətlandırma\" is misspelled, and the intended word means evaluation rather than prices.",
+   "was": "Əlavə disk sahəsi, abunəlik və qiymətlandırma",
+   "s": "Əlavə disk sahəsi, abunəlik və qiymətlər"
+  },
+  {
+   "id": "Common:BlockFile",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The noun \"Blok\" is used for the menu action \"Block\"; the paired action is the verb \"Blokdan çıxarın\".",
+   "was": "Blok",
+   "s": "Bloklayın"
+  },
+  {
+   "id": "Common:BrandNameLength",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"hərfi arası olmalıdır\" is ungrammatical, and \"characters\" are not only letters.",
+   "was": "Brendin adı {{minLength}} ilə {{maxLength}} hərfi arası olmalıdır.",
+   "s": "Brend adının uzunluğu {{minLength}} ilə {{maxLength}} simvol arasında olmalıdır"
+  },
+  {
+   "id": "Common:Branding",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term for branding is \"brendinq\", here it is \"Brendləşmə\".",
+   "was": "Brendləşmə",
+   "s": "Brendinq"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Daha çox {{peopleNumber}} admin olan\" copies the broken English and does not say \"more than N admins\".",
+   "was": "Daha çox {{peopleNumber}} admin olan qiymət planları yalnız sorğu əsasında mümkündür.",
+   "s": "Admin sayı {{peopleNumber}} nəfərdən çox olan qiymət planları yalnız sorğu əsasında mümkündür."
+  },
+  {
+   "id": "Common:BusinessUpdated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The possessive ending is missing after the plan name: \"plan\" must be \"planı\".",
+   "was": "{{planName}} plan yeniləndi",
+   "s": "{{planName}} planı yeniləndi"
+  },
+  {
+   "id": "Common:ByErasure",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Təmizləmə\" means cleaning; the column shows when an item was erased.",
+   "was": "Təmizləmə",
+   "s": "Silinmə"
+  },
+  {
+   "id": "Common:Bytes",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The unit is shown after a number, where Azerbaijani requires the singular.",
+   "was": "Baytlar",
+   "s": "bayt"
+  },
+  {
+   "id": "Common:CancelChange",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The object is lost: the button cancels a scheduled change, but reads as a plain \"Cancel\".",
+   "was": "Ləğv et",
+   "s": "Dəyişikliyi ləğv edin"
+  },
+  {
+   "id": "Common:CancelDownload",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The passive form \"Endirilməni\" is wrong here; the noun for a download is \"endirmə\".",
+   "was": "Endirilməni ləğv edin",
+   "s": "Endirməni ləğv edin"
+  },
+  {
+   "id": "Common:CanceledOperation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The attributive participle \"Ləğv edilmiş\" cannot stand alone as a status.",
+   "was": "{{operationName}}: Ləğv edilmiş",
+   "s": "{{operationName}}: Ləğv edildi"
+  },
+  {
+   "id": "Common:CancellationScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Dəyişdirilmiş cədvəl\" means \"changed schedule\" instead of \"a change is scheduled\".",
+   "was": "Dəyişdirilmiş cədvəl: Abunəlik ləğvi, {{fromSize}} → {{toSize}}",
+   "s": "Dəyişiklik planlaşdırılıb: Abunəliyin ləğvi, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:CannotRemoveMemberWhileUploads",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Partiyının\" is misspelled, and \"partiya\" is not used for a batch of uploads.",
+   "was": "Yükləmələr davam edərkən ({{count}}) üzv çıxarıla bilməz. Partiyının bitməsini gözləyin, sonra yenidən cəhd edin.",
+   "s": "Yükləmələr davam edərkən ({{count}}) üzvü silmək olmaz. Bütün yükləmələrin bitməsini gözləyin, sonra yenidən cəhd edin."
+  },
+  {
+   "id": "Common:ChangeShedule",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Cədvəl üzrə dəyişiklik\" means \"change according to a timetable\"; the label says that a change has been scheduled.",
+   "was": "Cədvəl üzrə dəyişiklik",
+   "s": "Dəyişiklik planlaşdırılıb"
+  },
+  {
+   "id": "Common:ChargeAmount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"əvvəlki\" means previous, not saved, and \"Sizə ... hesablanacaq\" can read as crediting the user; the payment method is also called \"ödəniş üsulu\" elsewhere.",
+   "was": "Sizə əvvəlki ödəniş vasitənizlə <1>{{price}}</1> məbləği hesablanacaq.",
+   "s": "Saxlanmış ödəniş üsulunuzdan <1>{{price}}</1> məbləği tutulacaq."
+  },
+  {
+   "id": "Common:ChooseAIAgentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in the rest of the interface, here it is spelled out as \"süni intellekt\".",
+   "was": "Seçilmiş fayl haqqında süni intellektlə söhbət etmək istədiyiniz agenti seçin. Mövcud agentlərdən birini seçə bilərsiniz.",
+   "s": "Seçilmiş fayl haqqında AI ilə söhbət etmək istədiyiniz agenti seçin. Mövcud agentlərdən birini seçə bilərsiniz."
+  },
+  {
+   "id": "Common:ClearAll",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Hamısını silin\" means \"Delete all\", while the button clears the applied filters.",
+   "was": "Hamısını silin",
+   "s": "Hamısını təmizləyin"
+  },
+  {
+   "id": "Common:CommentDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Viewing and commenting are \"Baxış\" and \"şərh etmə\" in the sibling permission descriptions; \"İzləmə\" means watching or tracking.",
+   "was": "İzləmə, şərh yazma.",
+   "s": "Baxış, şərh etmə."
+  },
+  {
+   "id": "Common:CommentDescriptionSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Viewing and commenting are \"Baxış\" and \"şərh etmə\" in the sibling permission descriptions; \"İzləmə\" means watching or tracking.",
+   "was": "İzləmə, şərh yazma.",
+   "s": "Baxış, şərh etmə."
+  },
+  {
+   "id": "Common:Connected",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Bağlı\" as a status also reads as \"Closed\"; the interface uses \"qoşmaq\" for connecting.",
+   "was": "Bağlı",
+   "s": "Qoşulub"
+  },
+  {
+   "id": "Common:Content",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Content is \"məzmun\" in the rest of the interface, here it is \"Kontent\".",
+   "was": "Kontent",
+   "s": "Məzmun"
+  },
+  {
+   "id": "Common:ContinueWith",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dialog title starts with a dangling lowercase postposition \"ilə\" with no noun before it.",
+   "was": "ilə davam edin",
+   "s": "Davam etmə üsulunu seçin"
+  },
+  {
+   "id": "Common:ConvertToZip",
+   "type": "missing_tag",
+   "sev": "major",
+   "d": "The bold tag is wrapped round \"Fayllar .zip\" instead of the words \".zip file\".",
+   "was": "<strong>Fayllar .zip</strong> formatına sıxlaşdırılacaq",
+   "s": "Fayllar <strong>.zip faylına</strong> sıxlaşdırılacaq"
+  },
+  {
+   "id": "Common:CopyHere",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The locative \"Burada\" is used where the direction \"Bura\" is needed.",
+   "was": "Burada kopyalayın",
+   "s": "Bura kopyalayın"
+  },
+  {
+   "id": "Common:CopyItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The noun after a number must be singular, and the second tag must cover only the folder name.",
+   "was": "<2>{{qty}} elementlər</2> uğurla <1>{{folderName}} qovluğuna</1> kopyalandı",
+   "s": "<2>{{qty}} element</2> uğurla <1>{{folderName}}</1> qovluğuna kopyalandı"
+  },
+  {
+   "id": "Common:CountPerPage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"{{count}} hər səhifə üzrə\" is a broken word-for-word rendering of \"per page\".",
+   "was": "{{count}} hər səhifə üzrə",
+   "s": "Səhifədə {{count}}"
+  },
+  {
+   "id": "Common:CreateFormSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Form space is called \"Form sahəsi\" in the other strings, here it is \"Forma sahəsi\".",
+   "was": "Forma sahəsi yaradın",
+   "s": "Form sahəsi yaradın"
+  },
+  {
+   "id": "Common:CreatedBy",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The column header begins with the postposition \"Tərəfindən\" without the noun it needs.",
+   "was": "Tərəfindən yaradılmışdır",
+   "s": "Yaradan"
+  },
+  {
+   "id": "Common:CustomFilterDescriptionSpreadsheet",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Filtrlər tətbiq edilib göstərilir\" says that the filters are shown, not that the file is viewed with filters applied.",
+   "was": "Filtrlər tətbiq edilib göstərilir. Digər bütün redaktə seçimləri mövcuddur.",
+   "s": "Tətbiq edilmiş filtrlərlə baxış. Digər bütün redaktə seçimləri mövcuddur."
+  },
+  {
+   "id": "Common:DashboardArbiterInstallConfirmIntro",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"arbitrin cavablarını\" reads as \"the arbiter's answers\", while the arbiter weighs the answers of the experts.",
+   "was": "Eyni sualı bir neçə AI ekspertinə verin və arbitrin cavablarını çəkiləndirməsinə icazə verin — sonra tək, yaxşı əsaslandırılmış hökm alın. Hər şeyi bir anda hazırlayacağıq.",
+   "s": "Eyni sualı bir neçə AI ekspertinə verin və arbitrə onların cavablarını qiymətləndirməyə imkan verin — sonra tək, yaxşı əsaslandırılmış hökm alın. Hər şeyi bir anda hazırlayacağıq."
+  },
+  {
+   "id": "Common:DashboardInstallBulletCreateRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"tək bir ümumi baxışa düşür\" is a literal calque of \"lands in a single overview\" that is hard to understand.",
+   "was": "Göndərilən hər forma tək bir ümumi baxışa düşür — artıq e-poçt əlavələrini axtarmaq lazım deyil.",
+   "s": "Göndərilən bütün formalar bir yerdə toplanır — artıq e-poçt əlavələrini axtarmaq lazım deyil."
+  },
+  {
+   "id": "Common:DashboardInstallConfirmIntro",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"bir anında\" is a wrong form of \"bir anda\".",
+   "was": "Formalar yaradın, onları komandanızla paylaşın və bütün cavabları bir yerdə görün. Hər şeyi bir anında sizin üçün quracağıq.",
+   "s": "Formalar yaradın, onları komandanızla paylaşın və bütün cavabları bir yerdə görün. Hər şeyi bir anda sizin üçün quracağıq."
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The translation only says \"Keep this window open\"; until when and the warning about starting over are missing.",
+   "was": "Bu pəncərəni açıq saxlayın",
+   "s": "Quraşdırma bitənə qədər bu pəncərəni bağlamayın — ləğv etsəniz, yenidən başlamalı olacaqsınız."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The progress step reads as an instruction \"Create a blank form\" instead of \"Adding your first form\".",
+   "was": "Boş forma yaradın",
+   "s": "İlk formanız əlavə edilir"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankFormDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive ending is missing in the compound \"PDF forması\".",
+   "was": "Dərhal başlamanız üçün boş bir PDF forma",
+   "s": "Dərhal başlamanız üçün boş PDF forması"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The progress step reads as an instruction \"Create a room\" instead of \"Setting things up\".",
+   "was": "Otaq yaradın",
+   "s": "Hazırlıq gedir"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The progress step reads as an instruction \"Invite everyone\" instead of \"Inviting your team\".",
+   "was": "Hamını dəvət edin",
+   "s": "Komandanız dəvət olunur"
+  },
+  {
+   "id": "Common:Days",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The unit is shown after a number, where Azerbaijani requires the singular.",
+   "was": "günlər",
+   "s": "gün"
+  },
+  {
+   "id": "Common:DecryptionPortalTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Dekriptə etmə\" is used nowhere else; the interface says \"şifrənin açılması\".",
+   "was": "Dekriptə etmə prosesi davam edir",
+   "s": "Şifrənin açılması prosesi davam edir"
+  },
+  {
+   "id": "Common:Default",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The badge is left in English, while other strings use \"Defolt\".",
+   "was": "Default",
+   "s": "Defolt"
+  },
+  {
+   "id": "Common:DeleteAIAgentTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The accusative \"agenti\" does not agree with the passive verb \"silinsin\".",
+   "was": "Bu agenti silinsin?",
+   "s": "Bu agent silinsin?"
+  },
+  {
+   "id": "Common:DeleteFormSpaceTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark is not a question in Azerbaijani; sibling titles use \"silinsin?\".",
+   "was": "Bu sahəni sil?",
+   "s": "Bu sahə silinsin?"
+  },
+  {
+   "id": "Common:DeleteKnowledgeBaseTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark is not a question in Azerbaijani; sibling titles use \"silinsin?\".",
+   "was": "Bu bilik bazasını sil?",
+   "s": "Bu bilik bazası silinsin?"
+  },
+  {
+   "id": "Common:DeleteKnowledgeBasesTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark is not a question in Azerbaijani; sibling titles use \"silinsin?\".",
+   "was": "Bu bilik bazalarını sil?",
+   "s": "Bu bilik bazaları silinsin?"
+  },
+  {
+   "id": "Common:DeleteNamedTagConfirmation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"qaldıracaq\" is a Turkish calque that means \"will lift\" in Azerbaijani, not \"will remove\".",
+   "was": "<1>{{tagName}}</1> etiketini silmək onu istifadə olunduğu bütün otaqlardan qaldıracaq.",
+   "s": "<1>{{tagName}}</1> etiketinin silinməsi onu istifadə olunduğu bütün otaqlardan siləcək."
+  },
+  {
+   "id": "Common:DeleteRoomTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark is not a question in Azerbaijani; sibling titles use \"silinsin?\".",
+   "was": "Bu otağı sil?",
+   "s": "Bu otaq silinsin?"
+  },
+  {
+   "id": "Common:DeleteRoomsTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark is not a question in Azerbaijani; sibling titles use \"silinsin?\".",
+   "was": "Bu otaqları sil?",
+   "s": "Bu otaqlar silinsin?"
+  },
+  {
+   "id": "Common:DeleteSkillSetTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark is not a question in Azerbaijani; sibling titles use \"silinsin?\".",
+   "was": "Bu bacarıq dəstini sil?",
+   "s": "Bu bacarıq dəsti silinsin?"
+  },
+  {
+   "id": "Common:DeleteSkillSetsTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark is not a question in Azerbaijani; sibling titles use \"silinsin?\".",
+   "was": "Bu bacarıq dəstlərini sil?",
+   "s": "Bu bacarıq dəstləri silinsin?"
+  },
+  {
+   "id": "Common:DenyAccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Girişə icazə vermə\" can be read as the noun \"granting access\", the opposite of the action.",
+   "was": "Girişə icazə vermə",
+   "s": "Girişi qadağan edin"
+  },
+  {
+   "id": "Common:Disabled",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Deaktiv edildi\" reports an event (\"was disabled\"), while the label shows a state or an option.",
+   "was": "Deaktiv edildi",
+   "s": "Deaktiv"
+  },
+  {
+   "id": "Common:DocsConnectTrialAvailable",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"aydan {{price}}\" is broken: the \"from\" ending is attached to the month instead of the price.",
+   "was": "Pulsuz sınaq mövcuddur | Sonra istifadəçi başına aydan {{price}}",
+   "s": "Pulsuz sınaq mövcuddur | Sonra istifadəçi başına ayda {{price}} məbləğindən başlayaraq"
+  },
+  {
+   "id": "Common:DocumentAgentRangeError",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"rəqəm\" means a digit, not a number, and the ending \"-a\" does not fit most values of {{max}}.",
+   "was": "1-dən {{max}}-a qədər rəqəm daxil edin.",
+   "s": "1 ilə {{max}} arasında ədəd daxil edin."
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Dəyişdirilmiş cədvəl\" means \"changed schedule\" instead of \"a change is scheduled\".",
+   "was": "Dəyişdirilmiş cədvəl: Yaddaş tənzimlənməsi, {{fromSize}} → {{toSize}}",
+   "s": "Dəyişiklik planlaşdırılıb: Yaddaşın tənzimlənməsi, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:DueToday",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"çatdırılmalı\" means \"to be delivered\"; the label is about a payment due today, and \"bu gün\" is written separately.",
+   "was": "Bugün çatdırılmalı",
+   "s": "Bu gün ödənilməli"
+  },
+  {
+   "id": "Common:DueTodayProrationTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The billing cycle and date are \"ödəniş dövrü\" and \"ödəniş tarixi\" in the sibling strings, here \"fakturalaşdırma\" is repeated three times.",
+   "was": "Bu gün siz yalnız fakturalaşdırma tarixinizə qədər qalan günlər üçün seçilmiş admin sayına görə ödəniş edirsiniz. Bundan sonra tam məbləğ adi fakturalaşdırma tarixinizdə hər fakturalaşdırma dövründə bir dəfə tutulacaq.",
+   "s": "Bu gün siz yalnız ödəniş tarixinizə qədər qalan günlər üçün seçilmiş admin sayına görə ödəniş edirsiniz. Bundan sonra tam məbləğ hər ödəniş dövründə bir dəfə, adi ödəniş tarixinizdə tutulacaq."
+  },
+  {
+   "id": "Common:Duplicate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The noun \"Dublikat\" is used for a menu action that creates a copy.",
+   "was": "Dublikat",
+   "s": "Dublikat yaradın"
+  },
+  {
+   "id": "Common:EditAccessInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is ungrammatical (\"Sənədlərə redaktəyə girişə\", \"istifadəçilərinin\") and does not explain the figures shown below it.",
+   "was": "Sənədlərə redaktəyə girişə sahib olan istifadəçilərinin sayını biz müəyyən etdik.",
+   "s": "Burada neçə istifadəçinin sənədləri redaktə edə biləcəyini görə bilərsiniz."
+  },
+  {
+   "id": "Common:EditLimitReachedInfo",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The sentence starts with a lowercase letter.",
+   "was": "istifadəçilərinizin sayı limitə çatdıqda, digər istifadəçilər sənədləri yalnız baxmaq üçün açmaq imkanı alacaqlar.",
+   "s": "İstifadəçilərinizin sayı limitə çatdıqda, digər istifadəçilər sənədləri yalnız baxmaq üçün aça biləcəklər."
+  },
+  {
+   "id": "Common:EditUserCount",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The possessive ending is missing in \"iş sahəsi istifadəçisi\".",
+   "was": "{{count}} iş sahəsi istifadəçi",
+   "s": "{{count}} iş sahəsi istifadəçisi"
+  },
+  {
+   "id": "Common:EditUserInfo",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Redaktə olunur\" says that something is being edited; the figure is the number of users who are already editing.",
+   "was": "<1>Redaktə olunur:</1> {{editingCount}}",
+   "s": "<1>Artıq redaktə edənlər:</1> {{editingCount}}"
+  },
+  {
+   "id": "Common:EditorDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"yenidən baxma\" reads as \"viewing again\"; reviewing is \"nəzərdən keçirmə\" in the sibling descriptions.",
+   "was": "Mövcud fayllarla əməliyyatlar: baxma, redaktə etmə, yenidən baxma, şərh etmə.",
+   "s": "Mövcud fayllarla əməliyyatlar: baxma, redaktə etmə, nəzərdən keçirmə, şərh etmə."
+  },
+  {
+   "id": "Common:EmbeddingBarAllowList",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"allow list\" is left in English and lacks the case ending the verb requires.",
+   "was": "Saytın URL-ni yerləşdirmə üçün <1>allow list</1> əlavə edin.",
+   "s": "Yerləşdirmə üçün saytın URL-ni <1>icazə siyahısına</1> əlavə edin."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledStandaloneAdminDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The Turkish word \"Kendi\" is used, \"iş sahəsində içərisində\" is broken, and the first sentence is ungrammatical.",
+   "was": "Kendi AI xidmətinizlə qoşun və iş sahəsində içərisində daha inkişaf etmiş funksionallıqları açın. Əlavə edildikdən sonra, o, {{aiChats}} içində bütün istifadəçilərə əlçatan olacaq.",
+   "s": "İş sahəsində qabaqcıl funksiyaları açmaq üçün öz AI xidmətinizi qoşun. Əlavə edildikdən sonra o, {{aiChats}} daxilində bütün istifadəçilər üçün əlçatan olacaq."
+  },
+  {
+   "id": "Common:EmptyDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"fərdi otaq\" is the name of the Custom room type; here separate rooms are meant, and \"iş sahəsi\" lacks its case ending.",
+   "was": "Əvvəllər iş sahəsi və ya fərdi otaqlara dəvət edilmiş istifadəçilərin siyahısı burada görünəcək. Siz istənilən vaxt bu istifadəçiləri əməkdaşlığa dəvət edə biləcəksiniz.",
+   "s": "Əvvəllər iş sahəsinə və ya ayrı-ayrı otaqlara dəvət edilmiş istifadəçilərin siyahısı burada görünəcək. Siz istənilən vaxt bu istifadəçiləri əməkdaşlığa dəvət edə biləcəksiniz."
+  },
+  {
+   "id": "Common:EmptyInProgressForms",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"emal edilən\" means \"being processed\"; the forms in progress are the ones being filled out.",
+   "was": "Hazırkı anda emal edilən formalar yoxdur.",
+   "s": "Hazırda doldurulmaqda olan forma yoxdur."
+  },
+  {
+   "id": "Common:EmptyRootRoomHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dative case required by \"xoş gəlmisiniz\" is missing after the product name.",
+   "was": "{{organizationName}} {{productName}} xoş gəlmisiniz",
+   "s": "{{organizationName}} {{productName}} platformasına xoş gəlmisiniz"
+  },
+  {
+   "id": "Common:EmptyShareTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ortaq hesab olunan məhsul\" means \"a product considered common\"; shared files and folders are meant.",
+   "was": "Hələlik ortaq hesab olunan məhsul yoxdur",
+   "s": "Hələlik paylaşılan element yoxdur"
+  },
+  {
+   "id": "Common:EnableAiRoomsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"özəlləşdirilə bilən\" means \"that can be privatized\" in Azerbaijani; customizable is \"fərdiləşdirilə bilən\".",
+   "was": "Faylları təşkil etmək və komandalar və ya müştərilərlə əməkdaşlıq etmək üçün özəlləşdirilə bilən iş sahələri. Hər layihə üçün xüsusi giriş hüquqları və mühitlər təyin edin.",
+   "s": "Faylları təşkil etmək və komandalar və ya müştərilərlə əməkdaşlıq etmək üçün fərdiləşdirilə bilən iş sahələri. Hər layihə üçün xüsusi giriş hüquqları və mühitlər təyin edin."
+  },
+  {
+   "id": "Common:EnableThirdPartyIntegration",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"administratorndan\" is a typo for \"administratordan\".",
+   "was": "Zəhmət olmasa, sahibdən və ya super administratorndan iş sahəsi parametrlərinin İnteqrasiya bölməsində müvafiq xidməti aktivləşdirməsini xahiş edin.",
+   "s": "Zəhmət olmasa, sahibdən və ya super administratordan iş sahəsi parametrlərinin İnteqrasiya bölməsində müvafiq xidməti aktivləşdirməsini xahiş edin."
+  },
+  {
+   "id": "Common:Enabled",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Aktiv edildi\" reports an event (\"was enabled\"), while the label names an option or a state.",
+   "was": "Aktiv edildi",
+   "s": "Aktiv"
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerKeyMismatch",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The ending \"-ə\" does not fit most names, and the plural \"onların\" is a calque of singular \"they\" for one user.",
+   "was": "Sahibliyi {{user}}-ə ötürmək mümkün deyil: onların şifrələmə açarı dəyişib və etibarlı sayılmayıb. Açarı yenidən yoxlayın və cəhd edin.",
+   "s": "Sahibliyi {{user}} adlı istifadəçiyə ötürmək mümkün deyil: onun şifrələmə açarı dəyişib və etibarlı sayılmayıb. Açarı yenidən yoxlayın və cəhd edin."
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerNoKeys",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The ending \"-ə\" does not fit most names, and the plural \"onlar\" is a calque of singular \"they\" for one user.",
+   "was": "Sahibliyi {{user}}-ə ötürmək mümkün deyil: onlar hələ şifrələmə açarlarını qurmayıblar. Onlardan profillərində açar yaratmalarını xahiş edin, sonra yenidən cəhd edin.",
+   "s": "Sahibliyi {{user}} adlı istifadəçiyə ötürmək mümkün deyil: o, hələ şifrələmə açarlarını qurmayıb. Ondan profilində açar yaratmasını xahiş edin, sonra yenidən cəhd edin."
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerNotMember",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The ending \"-ə\" does not fit most names, and the plural \"onlar\" is a calque of singular \"they\" for one user.",
+   "was": "Sahibliyi {{user}}-ə ötürmək mümkün deyil: onlar bu otağın üzvü deyil.",
+   "s": "Sahibliyi {{user}} adlı istifadəçiyə ötürmək mümkün deyil: o, bu otağın üzvü deyil."
+  },
+  {
+   "id": "Common:EncryptedInviteFailed",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The names stand without the accusative ending that \"dəvət etmək\" requires.",
+   "was": "{{users}} dəvət etmək mümkün olmadı. Yenidən cəhd edin.",
+   "s": "Dəvət etmək mümkün olmadı: {{users}}. Yenidən cəhd edin."
+  },
+  {
+   "id": "Common:EncryptionKeysReload",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"düymələri\" means buttons; the message is about encryption keys (\"açarları\").",
+   "was": "Şifrələmə düymələri yenidən daxil edilməlidir",
+   "s": "Şifrələmə açarları yenidən daxil edilməlidir"
+  },
+  {
+   "id": "Common:EnterAmount",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Ədəd məbləği\" means \"the amount of the number\"; a whole number is required.",
+   "was": "Ədəd məbləği daxil edin...",
+   "s": "Tam ədəd məbləğ daxil edin..."
+  },
+  {
+   "id": "Common:EnterKey",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The field placeholder is translated as \"the Enter button\" instead of asking to type an API key.",
+   "was": "Daxil etmə düyməsi",
+   "s": "Açarı daxil edin"
+  },
+  {
+   "id": "Common:ErrorEmptyList",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Aktivlərin\" means assets; the list contains entities such as files and folders.",
+   "was": "Aktivlərin siyahısı dəyişdirilib. Zəhmət olmasa, məzmunu yoxlayın və yenidən cəhd edin.",
+   "s": "Obyektlərin siyahısı dəyişdirilib. Zəhmət olmasa, məzmunu yoxlayın və yenidən cəhd edin."
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"departamentilə\" is a wrong contraction of \"departamenti ilə\".",
+   "was": "Tarif planını yeniləmək mümkün olmadı. Daha sonra yenidən cəhd edin və ya satış departamentilə əlaqə saxlayın.",
+   "s": "Tarif planını yeniləmək mümkün olmadı. Daha sonra yenidən cəhd edin və ya satış departamenti ilə əlaqə saxlayın."
+  },
+  {
+   "id": "Common:ErrorReportDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"aydın şəkildə\" means \"clearly\"; the text invites users to describe the problem in free form.",
+   "was": "Hansı məlumatın daxil olduğunu görmək üçün aşağıdakı hesabatı açın. Xəta hesabatlarında istifadəçilərin şəxsi məlumatları əks olunmur. Komandamızın problemi daha yaxşı başa düşməsi üçün şərh sahəsindən istifadə edərək məsələni aydın şəkildə təsvir edin.",
+   "s": "Hansı məlumatın daxil olduğunu görmək üçün aşağıdakı hesabatı açın. Xəta hesabatlarında istifadəçilərin şəxsi məlumatları əks olunmur. Komandamızın problemi daha yaxşı başa düşməsi üçün onu şərh sahəsində öz sözlərinizlə təsvir edin."
+  },
+  {
+   "id": "Common:FeeAppliesToEachBackup",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Xahiş edirik bildirin ki\" asks the user to inform somebody instead of saying \"please note\".",
+   "was": "Xahiş edirik bildirin ki, hər bir ehtiyat nüsxəsi üçün ödəniş mövcuddur.",
+   "s": "Nəzərə alın ki, hər bir ehtiyat nüsxə üçün ödəniş tutulur."
+  },
+  {
+   "id": "Common:FileConverted",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"dəyişdirildi\" means the file was changed; conversion is \"çevrilmə\" in the interface.",
+   "was": "Fayl dəyişdirildi.",
+   "s": "Fayl çevrildi."
+  },
+  {
+   "id": "Common:FileNotAvailable",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dative \"Fayla\" is used where the nominative is needed.",
+   "was": "Fayla mövcud deyil",
+   "s": "Fayl mövcud deyil"
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The warning that the deletion is permanent is lost.",
+   "was": "Fayl {{date}} tarixində silinəcək",
+   "s": "Fayl {{date}} tarixində həmişəlik silinəcək"
+  },
+  {
+   "id": "Common:FilesAddedNotify",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Faylar\" is a typo for \"Fayllar\".",
+   "was": "Faylar əlavə edildi.",
+   "s": "Fayllar əlavə edildi."
+  },
+  {
+   "id": "Common:FilesCopiedNotify",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The singular \"Fayl\" is used for a message about several files.",
+   "was": "Fayl kopyalandı.",
+   "s": "Fayllar kopyalandı."
+  },
+  {
+   "id": "Common:FilesRejectedDueToFormat",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural accusative \"faylları\" after a number does not agree with the passive verb.",
+   "was": "{{count}} faylları dəstəklənməyən format səbəbindən rədd edildi.",
+   "s": "{{count}} fayl dəstəklənməyən format səbəbindən rədd edildi."
+  },
+  {
+   "id": "Common:FilledOutForm",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The activity feed entry reads as the noun \"a completed form\" instead of saying that the user filled out the form.",
+   "was": "Doldurulmuş forma.",
+   "s": "Formanı doldurdu."
+  },
+  {
+   "id": "Common:FirstAddPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payment method is called \"ödəniş üsulu\" in the other strings, here it is \"ödəniş vasitəsi\".",
+   "was": "Əvvəl siz ödəniş vasitəsi əlavə etməlisiniz.",
+   "s": "Əvvəlcə ödəniş üsulu əlavə etməlisiniz"
+  },
+  {
+   "id": "Common:ForcePathStyle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Keçid\" means a link in this interface; the S3 option is about the path style of the address.",
+   "was": "Məcburi Keçid Üslubu",
+   "s": "Məcburi yol üslubu"
+  },
+  {
+   "id": "Common:FormAdminsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The description of a role became a statement that users have full \"çıxış\", which also means \"exit\"; access is \"giriş\".",
+   "was": "İstifadəçilər bu formanı və onun parametrlərini idarə etmək üçün tam çıxışa malikdir.",
+   "s": "Bu formanı və onun parametrlərini idarə etmək üçün tam girişi olan istifadəçilər."
+  },
+  {
+   "id": "Common:FormStartedToFill",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The impersonal \"başlanıldı\" does not fit a feed entry about what the user did, and the object is missing.",
+   "was": "Doldurmağa başlanıldı.",
+   "s": "Formanı doldurmağa başladı."
+  },
+  {
+   "id": "Common:FormStoppedNotify",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Forma dayandı\" says that the form stopped by itself; its filling was stopped by a user.",
+   "was": "Forma dayandı.",
+   "s": "Formanın doldurulması dayandırıldı."
+  },
+  {
+   "id": "Common:FromPricePerUserMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"aydan {{price}}\" is broken: the \"from\" ending is attached to the month instead of the price.",
+   "was": "İstifadəçi başına aydan {{price}}",
+   "s": "İstifadəçi başına ayda {{price}} məbləğindən başlayaraq"
+  },
+  {
+   "id": "Common:FullAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reviewing is \"nəzərdən keçirmə\" in the sibling descriptions, here it is \"baxıb yoxlama\"; \"yaradılma\" also breaks the row of active nouns.",
+   "was": "Fayl və qovluqlarda əməliyyatlar: paylaşma, yaradılma, yükləmə, redaktə etmə, baxıb yoxlama, köçürmə və silmə.",
+   "s": "Fayl və qovluqlarla əməliyyatlar: paylaşma, yaratma, yükləmə, redaktə etmə, nəzərdən keçirmə, köçürmə və silmə."
+  },
+  {
+   "id": "Common:FullAccessDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reviewing is \"nəzərdən keçirmə\" in the sibling descriptions, here it is \"baxıb qiymətləndirmə\".",
+   "was": "Paylaşma, redaktə etmə, baxıb qiymətləndirmə, şərh etmə və adını dəyişmə.",
+   "s": "Paylaşma, redaktə etmə, nəzərdən keçirmə, şərh etmə və adını dəyişmə."
+  },
+  {
+   "id": "Common:GoToMyRooms",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The translation still names the section \"My rooms\", while the English now says just \"rooms\".",
+   "was": "Otaqlarım bölməsinə keçin",
+   "s": "Otaqlara keçin"
+  },
+  {
+   "id": "Common:GoToStripe",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The ending \"-ə\" breaks vowel harmony with the pronunciation of Stripe; other strings write \"Stripe-a\".",
+   "was": "Stripe-ə keçin",
+   "s": "Stripe-a keçin"
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The grace period is \"Güzəşt müddəti\" elsewhere, not \"Təxir müddəti\", and the end date lacks the ending that means \"until\".",
+   "was": "Təxir müddəti <1>{{fromDate}}-dan {{byDate}}</1> aktivdir (qalan günlər: {{delayDaysCount}}).",
+   "s": "Güzəşt müddəti <1>{{fromDate}} tarixindən {{byDate}} tarixinədək</1> aktivdir (qalan günlər: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GroupMaxAvailableRoleWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence says groups can be added to a room that has the role, instead of naming the highest role a group can get.",
+   "was": "Qruplar maksimum {{roleName}} rolu olan otağa əlavə edilə bilər. Bununla belə, qrup uğurla əlavə edildikdən sonra qrupdakı fərdi istifadəçilərin rolunu dəyişə bilərsiniz.",
+   "s": "Qruplar otağa ən yüksək {{roleName}} rolu ilə əlavə edilə bilər. Bununla belə, qrup uğurla əlavə edildikdən sonra qrupdakı fərdi istifadəçilərin rolunu dəyişə bilərsiniz."
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The sentence starts with a lowercase letter.",
+   "was": "iş sahəsi bölmələrinə girişi məhdudlaşdırmaq üçün mobil versiyada başlığı deaktiv edə bilərsiniz (masaüstü versiyada sol menyunu söndürmək kimi).",
+   "s": "İş sahəsi bölmələrinə girişi məhdudlaşdırmaq üçün mobil versiyada başlığı deaktiv edə bilərsiniz (masaüstü versiyada sol menyunu söndürmək kimi)."
+  },
+  {
+   "id": "Common:Height",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Uzunluq\" means length; the field sets the height, which is \"Hündürlük\" in the neighboring placeholder.",
+   "was": "Uzunluq",
+   "s": "Hündürlük"
+  },
+  {
+   "id": "Common:HistoryFormSpaceCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive ending required after the name is missing, unlike in the agent entry (\"agenti yaradıldı\").",
+   "was": "<1>«{{roomTitle}}»</1> sahə yaradıldı",
+   "s": "<1>«{{roomTitle}}»</1> sahəsi yaradıldı"
+  },
+  {
+   "id": "Common:HistoryRoomCopied",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive ending required after the name is missing, unlike in the agent entry (\"agenti yaradıldı\").",
+   "was": "<1>«{{roomTitle}}»</1> otaq kopyalandı",
+   "s": "<1>«{{roomTitle}}»</1> otağı kopyalandı"
+  },
+  {
+   "id": "Common:HistoryRoomCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The possessive ending required after the name is missing, unlike in the agent entry (\"agenti yaradıldı\").",
+   "was": "<1>«{{roomTitle}}»</1> otaq yaradıldı",
+   "s": "<1>«{{roomTitle}}»</1> otağı yaradıldı"
+  },
+  {
+   "id": "Common:Icon",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Simvol\" means a character or symbol and is used for that in the interface; an icon is \"ikona\", as in \"İkonasız\".",
+   "was": "Simvol",
+   "s": "İkona"
+  },
+  {
+   "id": "Common:IndividualRightsShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Rights are \"hüquqlar\" in the twin tooltip and elsewhere, here they are \"haqlar\".",
+   "was": "Fərdi haqlar",
+   "s": "Fərdi hüquqlar"
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product is called \"iş sahəsi\" in the interface, not \"portal\".",
+   "was": "Kredit kifayət deyil. {{date}} tarixindən sonra portalın bloklanmasının qarşısını almaq üçün bu gün {{amount}} əlavə edin.",
+   "s": "Kredit kifayət deyil. {{date}} tarixindən sonra iş sahəsinin bloklanmasının qarşısını almaq üçün bu gün balansı {{amount}} artırın."
+  },
+  {
+   "id": "Common:InsufficientFundsWithContact",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The ablative \"ödəyicidən\" does not fit \"əlaqə saxlayın\", and the last part does not say whose balance is topped up and that the purchase is retried.",
+   "was": "Cüzdanınızda kifayət qədər vəsait yoxdur. Xahiş edirik, ödəyicidən (<1>{{email}}</1>) əlaqə saxlayın və balansını doldurub yenidən cəhd edin.",
+   "s": "Cüzdanınızda kifayət qədər vəsait yoxdur. Xahiş edirik, onu doldurmaq üçün ödəyici ilə (<1>{{email}}</1>) əlaqə saxlayın və yenidən satın almağa cəhd edin."
+  },
+  {
+   "id": "Common:InvitationToPortal",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The ending \"-ə\" is attached to an arbitrary address and \"iş sahəsi\" stands before the name; the sibling room string has the right order.",
+   "was": "<1>{{displayName}}</1> təhlükəsiz sənəd əməkdaşlığı üçün sizi iş sahəsi <1>{{spaceAddress}}</1>-ə qoşulmağa dəvət edir.",
+   "s": "<1>{{displayName}}</1> təhlükəsiz sənəd əməkdaşlığı üçün sizi <1>{{spaceAddress}}</1> iş sahəsinə qoşulmağa dəvət edir."
+  }
+ ]
+}

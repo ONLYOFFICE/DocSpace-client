@@ -1,0 +1,1935 @@
+{
+ "lang": "zh-CN",
+ "unit": "terms",
+ "at": "2026-12-24T13:42:41.950Z",
+ "terms": {
+  "room": "房间",
+  "folder": "文件夹",
+  "file": "文件",
+  "form": "表单",
+  "form space": "表单空间",
+  "Form filling space": "表单填写空间",
+  "Virtual Data Room": "虚拟数据室",
+  "Public room / public link": "公共房间 / 公共链接",
+  "template": "模板",
+  "template gallery": "模板库",
+  "workspace (also portal)": "工作区",
+  "member": "成员",
+  "guest": "访客",
+  "user": "用户",
+  "group (of users)": "群组",
+  "room group": "房间组",
+  "contacts": "联系人",
+  "account": "账户",
+  "owner": "所有者",
+  "Full admin": "超级管理员",
+  "room admin": "房间管理员",
+  "room manager": "房间负责人",
+  "agent manager": "智能体管理员",
+  "form manager": "表单负责人",
+  "editor (role)": "编辑者",
+  "editor (application)": "编辑器",
+  "viewer (role)": "查看者",
+  "viewer (application)": "查看器",
+  "form filler": "表单填写者",
+  "content creator": "内容创作者",
+  "AI agent": "AI 智能体",
+  "AI agents & tools": "AI 智能体和工具",
+  "AI Chat / chat (noun)": "AI 对话 / 对话",
+  "live chat": "在线客服",
+  "AI Arbiter": "AI 仲裁者",
+  "knowledge base": "知识库",
+  "skill / skill set": "技能 / 技能集",
+  "vectorization": "矢量化",
+  "provider": "提供商 (SSO: 供应商)",
+  "quota": "配额",
+  "storage": "存储空间 / 存储",
+  "backup": "备份",
+  "backup codes (2FA)": "备用代码",
+  "restore": "恢复",
+  "plugin": "插件",
+  "add-on": "附加组件",
+  "subscription": "订阅",
+  "plan / tariff plan": "套餐 / 资费套餐",
+  "payment method": "支付方式",
+  "payer": "付款人",
+  "wallet": "钱包",
+  "top up": "充值",
+  "credits": "积分",
+  "invoice": "发票",
+  "billing": "账单",
+  "link": "链接",
+  "share (button)": "分享",
+  "shared (state)": "共享",
+  "access rights": "访问权限",
+  "archive": "存档",
+  "trash": "回收站",
+  "tag": "标签",
+  "logo": "徽标",
+  "filter": "筛选",
+  "Custom filter": "自定义过滤器",
+  "response (form)": "回复",
+  "in progress": "进行中",
+  "two-factor authentication": "双因素身份验证",
+  "sign in": "登录",
+  "log out": "退出登录",
+  "session lifetime": "会话有效期",
+  "notification": "通知",
+  "encryption": "加密",
+  "passphrase": "密码短语",
+  "delete": "删除",
+  "remove": "移除",
+  "disable": "禁用",
+  "enable": "启用"
+ },
+ "findings": [
+  {
+   "id": "Common:DatabasePort",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'港口' is a sea harbour; the label is the network port of a database connection.",
+   "was": "港口",
+   "s": "端口"
+  },
+  {
+   "id": "Common:Name",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label is also used for the name of a skill, where '姓名' (a person's name) is wrong; '名称' matches the placeholder '输入名称'.",
+   "was": "姓名",
+   "s": "名称"
+  },
+  {
+   "id": "Common:LibraryTemplateSize",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label shows a file size in KB, but '尺寸' means physical dimensions; elsewhere Size is '大小'.",
+   "was": "尺寸",
+   "s": "大小"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes a quantity of gigabytes, but '金额' means a sum of money.",
+   "was": "金额（{{storageUnit}}）",
+   "s": "数量（{{storageUnit}}）"
+  },
+  {
+   "id": "Common:PartialPaymentNoDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'所选金额' says a sum of money instead of the selected quantity of storage, and the clause about the remaining days is garbled.",
+   "was": "今天，只需支付所选金额{{storageUnit}}，即可享受结算日期剩余天数的服务。",
+   "s": "今天，您只需为所选数量的{{storageUnit}}支付结算日期前剩余天数的费用。"
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'所选金额' says a sum of money instead of the selected quantity of storage, and the clause about the remaining days is garbled.",
+   "was": "今天，只需支付所选金额{{storageUnit}}，即可获得结算日期（{{startDate}} 至 {{endDate}}）剩余天数的服务。",
+   "s": "今天，您只需为所选数量的{{storageUnit}}支付结算日期前剩余天数（{{startDate}} 至 {{endDate}}）的费用。"
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The text says the account is about to be deleted, while it will only be disabled.",
+   "was": "注意！您即将删除账户。",
+   "s": "注意！您即将停用您的账户。"
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "It quotes the button as 'Delete my account', but the button reads '停用我的账户' and only disables the account.",
+   "was": "点击“删除我的账户”即表示您同意我们的 <1>隐私政策。</1>",
+   "s": "点击“停用我的账户”即表示您同意我们的 <1>隐私政策。</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The message says the account was deleted, while it was only disabled.",
+   "was": "您的账户已成功删除。",
+   "s": "您的账户已停用。"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The dialog disables the account, but the translation speaks of instructions for deleting a profile ('档案删除').",
+   "was": "将档案删除指示发送至邮件地址",
+   "s": "将账户禁用说明发送至电子邮件地址"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'删除一组房间' reads as deleting a set of rooms, while only the room group is deleted.",
+   "was": "您即将删除一组房间。您确定要继续吗？",
+   "s": "您即将删除该房间组。您确定要继续吗？"
+  },
+  {
+   "id": "GroupingRooms:RemoveSpaceGroupConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'删除一组空间' reads as deleting a set of spaces, while only the space group is deleted.",
+   "was": "您即将删除一组空间。您确定要继续吗？",
+   "s": "您即将删除该空间组。您确定要继续吗？"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated as '空间' (the word for form spaces or disk space) instead of '房间', unlike the paired RoomQuotaReached.",
+   "was": "空间配额限制即将达到。",
+   "s": "房间配额限制即将达到。"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated as '空间' instead of '房间'; the option means a backup room.",
+   "was": "备份空间",
+   "s": "备份房间"
+  },
+  {
+   "id": "Common:RoomLinkExpired",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'room' is lost: the message is about a room link.",
+   "was": "您正在尝试打开的链接不存在或已失效。",
+   "s": "您正在尝试打开的房间链接不存在或已失效。"
+  },
+  {
+   "id": "Common:RoomManagerDescription",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "The full stop between the two sentences is missing, so the role description runs together and is misread.",
+   "was": "房间管理和存档，用户邀请和管理可为房间指派多名管理员。",
+   "s": "房间管理和存档，用户邀请和管理。可为房间指派多名管理员。"
+  },
+  {
+   "id": "Common:PrivateRoomDocServiceNotSupported",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Workspace is '工作区' everywhere else, not '工作空间'.",
+   "was": "无法创建加密房间：连接到此工作空间的编辑器无法处理加密文件。",
+   "s": "无法创建加密房间：连接到此工作区的编辑器无法处理加密文件。"
+  },
+  {
+   "id": "Common:PrivateRoomsBackupWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Workspace is '工作区' and restore is '恢复' everywhere else, not '工作空间' and '还原'.",
+   "was": "备份不包含加密房间的加密密钥。从备份还原的工作空间无法打开其加密房间中的文件。",
+   "s": "备份不包含加密房间的加密密钥。从备份恢复的工作区无法打开其加密房间中的文件。"
+  },
+  {
+   "id": "Common:RestoreAll",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other Restore buttons use '恢复', this one uses '还原'.",
+   "was": "全部还原",
+   "s": "全部恢复"
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Shared links' became external links and restore is '还原', while the plural variant of this text says '共享链接' and '恢复'.",
+   "was": "此房间的所有外部链接都会变为活动状态，所有拥有此链接的人都可以访问房间内容。要还原房间吗？",
+   "s": "此房间的所有共享链接都会变为活动状态，所有拥有此链接的人都可以访问房间内容。您确定要恢复房间吗？"
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product instance is called '工作区' everywhere else; '门户' is an unknown term to the user.",
+   "was": "门户钱包余额不足。请联系您的付款人充值",
+   "s": "工作区钱包余额不足。请联系您的付款人充值"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product instance is called '工作区' everywhere else, not '门户'.",
+   "was": "等待付款。资金到达您的钱包后，请在 {{date}} 之前支付套餐费用，以免门户被封锁。",
+   "s": "等待付款。资金到达您的钱包后，请在 {{date}} 之前支付套餐费用，以免工作区被封锁。"
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product instance is called '工作区' everywhere else, not '门户'.",
+   "was": "积分不足。请于今日充值 {{amount}}，以免 {{date}} 之后门户被封锁。",
+   "s": "积分不足。请于今日充值 {{amount}}，以免 {{date}} 之后工作区被封锁。"
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product instance is called '工作区' everywhere else, not '门户'.",
+   "was": "门户保存银行卡后即可兑换优惠码。不会扣取任何费用：银行卡仅会保存到您的账户。",
+   "s": "工作区保存银行卡后即可兑换优惠码。不会扣取任何费用：银行卡仅会保存到您的账户。"
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product instance is called '工作区' everywhere else, not '门户'.",
+   "was": "为整个门户和每位用户设置支出限额。<1>一个限额同时涵盖 AI 智能体和工具以及 AI 搜索。</1>",
+   "s": "为整个工作区和每位用户设置支出限额。<1>一个限额同时涵盖 AI 智能体和工具以及 AI 搜索。</1>"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product instance is called '工作区' everywhere else, not '门户'.",
+   "was": "为知识库准备文件需要付费，与门户上的其他 AI 功能相同。",
+   "s": "为知识库准备文件需要付费，与工作区中的其他 AI 功能相同。"
+  },
+  {
+   "id": "Common:EmptyAIAgentsNotActiveYetDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The glossary forbids '代理' for agent; the same sentence already uses '智能体'.",
+   "was": "激活 AI 智能体和工具，以创建拥有自己知识库的代理，与您的团队共享，并让它们在您的应用中执行任务。",
+   "s": "激活 AI 智能体和工具，以创建拥有自己知识库的智能体，与您的团队共享，并让它们在您的应用中执行任务。"
+  },
+  {
+   "id": "Common:EmbeddingBarDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'管理员' is doubled in the role name: '超级管理员管理员'.",
+   "was": "嵌入仅适用于 JavaScript SDK 设置中超级管理员管理员指定的 URL。",
+   "s": "嵌入仅适用于 JavaScript SDK 设置中超级管理员指定的 URL。"
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'管理器' is a software tool; the section lists people who manage forms, and room managers are called '负责人'.",
+   "was": "表单管理器",
+   "s": "表单负责人"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form Managers are called '表单经理' here; the role needs one name in line with '房间负责人'.",
+   "was": "管理谁可以访问此表单空间。添加表单管理员和表单经理来控制权限。",
+   "s": "管理谁可以访问此表单空间。添加表单管理员和表单负责人来控制权限。"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'项目经理' is the job title of a project manager, while the role that manages an AI agent is called '管理员' elsewhere.",
+   "was": "此项目的模型已不可用。请联系项目经理选择其他模型。",
+   "s": "此项目的模型已不可用。请联系项目管理员选择其他模型。"
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Viewers' is lost and the modifiers of 'Result storage' are scrambled, so the sentence is hard to understand.",
+   "was": "只能查看其他人生成的输出结果存储中的文件。\n他们无法访问对话或知识库。",
+   "s": "查看者只能查看结果存储中由其他人生成的输出文件。\n他们无法访问对话或知识库。"
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is called '表单填写者' and the In Process folder '进行中' elsewhere, not '填表人' and '正在处理中'.",
+   "was": "填表人可以填写表单，并且能在“完成”和“正在处理中”文件夹中，仅查看他们已完成/已开始的表单。",
+   "s": "表单填写者可以填写表单，并且能在“完成”和“进行中”文件夹中，仅查看他们已完成/已开始的表单。"
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The In Process folder is called '进行中' in the interface and in the User role description, not '正在处理中'.",
+   "was": "房间管理员可以创建和管理房间、邀请新用户并为他人设置房间管理员或更低级别的权限。房间管理员可以将表单上传到空间，并拥有“完成”和“正在处理中”文件夹的完全访问权限。",
+   "s": "房间管理员可以创建和管理房间、邀请新用户并为他人设置房间管理员或更低级别的权限。房间管理员可以将表单上传到空间，并拥有“完成”和“进行中”文件夹的完全访问权限。"
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The In progress folder is called '进行中' in the interface, not '处理中'.",
+   "was": "不同完成阶段的表单副本存储在“系统”文件夹中。正在填写的表单存储在“处理中”文件夹中，填写完成的表单存储在“完成”文件夹中。",
+   "s": "不同完成阶段的表单副本存储在“系统”文件夹中。正在填写的表单存储在“进行中”文件夹中，填写完成的表单存储在“完成”文件夹中。"
+  },
+  {
+   "id": "Common:CreateFormFillingRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Form filling space type is named '表单填写空间', not '填表空间'.",
+   "was": "创建填表空间",
+   "s": "创建表单填写空间"
+  },
+  {
+   "id": "Common:SelectorFormRoomEmptyScreenDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Form filling space type is named '表单填写空间', not '填表空间'.",
+   "was": "要共享您的表单并收集回复，请创建填表空间。",
+   "s": "要共享您的表单并收集回复，请创建表单填写空间。"
+  },
+  {
+   "id": "Common:CreateVirtualDataRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is named '虚拟数据室' (the industry term), not '虚拟数据房间'.",
+   "was": "创建虚拟数据房间",
+   "s": "创建虚拟数据室"
+  },
+  {
+   "id": "Common:RecipientBasedFillingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is named '虚拟数据室' (the industry term), not '虚拟数据房间'.",
+   "was": "在虚拟数据房间（VDR）中与其他接收者共同填写原始表单。",
+   "s": "在虚拟数据室（VDR）中与其他接收者共同填写原始表单。"
+  },
+  {
+   "id": "Common:SelectorInfoBarOfVDRDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is named '虚拟数据室' (the industry term), not '虚拟数据房间'.",
+   "was": "通过虚拟数据房间共享您的表单。为房间参与者分配接收者角色，以便他们可以相应地填写表单。选择一个现有的房间或创建新房间。",
+   "s": "通过虚拟数据室共享您的表单。为房间参与者分配接收者角色，以便他们可以相应地填写表单。选择一个现有的房间或创建新房间。"
+  },
+  {
+   "id": "Common:SelectorVDREmptyScreenDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is named '虚拟数据室' (the industry term), not '虚拟数据房间'.",
+   "was": "要共享表单并为房间成员分配填写角色，请创建虚拟数据房间。",
+   "s": "要共享表单并为房间成员分配填写角色，请创建虚拟数据室。"
+  },
+  {
+   "id": "EmptyView:VirtualDataRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is named '虚拟数据室' (the industry term), not '虚拟数据房间'.",
+   "was": "欢迎来到虚拟数据房间",
+   "s": "欢迎来到虚拟数据室"
+  },
+  {
+   "id": "Settings:AppliesToRoomsWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Public room type is named '公共房间', not '公开房间'.",
+   "was": "公开房间也将变为仅限内部访问，外部用户将无法访问。",
+   "s": "公共房间也将变为仅限内部访问，外部用户将无法访问。"
+  },
+  {
+   "id": "Settings:ExternalSharingLinksDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public link is '公共链接' in the menus, not '公开链接'.",
+   "was": "控制用户是否可以创建公开链接。",
+   "s": "控制用户是否可以创建公共链接。"
+  },
+  {
+   "id": "Settings:LinksKeepWorking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public link is '公共链接' in the menus, not '公开链接'.",
+   "was": "之前创建的公开链接在被删除之前将继续有效。",
+   "s": "之前创建的公共链接在被删除之前将继续有效。"
+  },
+  {
+   "id": "Settings:LinkStopWorking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public link is '公共链接' in the menus, not '公开链接'.",
+   "was": "之前创建的公开链接将停止工作。",
+   "s": "之前创建的公共链接将停止工作。"
+  },
+  {
+   "id": "AiSuggestions:RoomsShowRoomsWithExternalAccessPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public link is '公共链接' in the menus, not '公开链接'.",
+   "was": "显示访客、外部用户或通过公开链接可以访问的房间。询问我需要全部房间还是某一种特定类型的房间。",
+   "s": "显示访客、外部用户或通过公共链接可以访问的房间。询问我需要全部房间还是某一种特定类型的房间。"
+  },
+  {
+   "id": "Common:SubmitToGallery",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'图库' is a picture gallery; the template gallery is called '模板库'.",
+   "was": "提交至图库",
+   "s": "提交至模板库"
+  },
+  {
+   "id": "FormGallery:ErrorViewHeader",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'图库' is a picture gallery; the screen is the template gallery, called '模板库'.",
+   "was": "图库暂时不可用",
+   "s": "模板库暂时不可用"
+  },
+  {
+   "id": "Common:CompletedForms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is '表单' everywhere; '表格' means a table or spreadsheet, a different object in this product.",
+   "was": "已完成的表格",
+   "s": "已完成的表单"
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is '表单' everywhere; '表格' means a table or spreadsheet, a different object in this product.",
+   "was": "每个文件夹包含特定表格的所有提交副本，并按提交记录进行组织。",
+   "s": "每个文件夹包含特定表单的所有提交副本，并按提交记录进行组织。"
+  },
+  {
+   "id": "Files:SyncWithDatabaseSuccess",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'表' is missing from '表单' and the sentence is broken: '所有单后台'.",
+   "was": "所有单后台与外部数据库同步",
+   "s": "所有表单将在后台与外部数据库同步"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The action is 'Save as PDF form', but the translation still says 'Make form'.",
+   "was": "制作表单",
+   "s": "另存为 PDF 表单"
+  },
+  {
+   "id": "Files:SaveAsTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is '另存为模板' in the other places.",
+   "was": "保存为模板",
+   "s": "另存为模板"
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form responses are '回复'; '响应' is a technical (HTTP) response.",
+   "was": "选择一个模板，编辑并填写内容，然后使用 AI 智能体收集和分析响应",
+   "s": "选择一个模板，编辑并填写内容，然后使用 AI 智能体收集和分析回复"
+  },
+  {
+   "id": "FormsTour:FormsInProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called '回复' in the interface, not '答复'.",
+   "was": "当有人填写表单时，工作副本会保存在 {{inProgress}} 中。只有提交后才会计为一份答复。以 {{formFiller}} 身份受邀的人只能看到自己的答复。",
+   "s": "当有人填写表单时，工作副本会保存在 {{inProgress}} 中。只有提交后才会计为一份回复。以 {{formFiller}} 身份受邀的人只能看到自己的回复。"
+  },
+  {
+   "id": "FormsTour:FormsItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called '回复' in the interface, not '答复'.",
+   "was": "每一行都是一个表单空间。打开它来管理其中的表单和答复，将其置顶以便快速访问，或使用三点菜单邀请用户、复制共享链接以及将空间另存为模板。",
+   "s": "每一行都是一个表单空间。打开它来管理其中的表单和回复，将其置顶以便快速访问，或使用三点菜单邀请用户、复制共享链接以及将空间另存为模板。"
+  },
+  {
+   "id": "FormsTour:FormsOverview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called '回复' in the interface, not '答复'.",
+   "was": "在“表单”中，你可以准备表单、共享以供填写并收集填写完成的副本。每个表单空间都会将表单及其答复保存在一起。",
+   "s": "在“表单”中，你可以准备表单、共享以供填写并收集填写完成的副本。每个表单空间都会将表单及其回复保存在一起。"
+  },
+  {
+   "id": "FormsTour:FormsTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called '回复' in the interface, not '答复'.",
+   "was": "需要再次收集相同的表单？将空间另存为模板，即可复用其中的表单、文件夹和设置。基于它创建下一个空间，然后在收集答复前检查谁拥有访问权限。",
+   "s": "需要再次收集相同的表单？将空间另存为模板，即可复用其中的表单、文件夹和设置。基于它创建下一个空间，然后在收集回复前检查谁拥有访问权限。"
+  },
+  {
+   "id": "InfoPanel:FormRoomAINotConnectedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called '回复' in the same panel, not '回答'.",
+   "was": "将回答存储为结构化数据。在空间设置中启用数据库同步，以解锁\"问 AI\"的 AI 驱动分析功能。",
+   "s": "将回复存储为结构化数据。在空间设置中启用数据库同步，以解锁\"问 AI\"的 AI 驱动分析功能。"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called '回复' in the same panel, not '回答'.",
+   "was": "来自表单的回答存储在此处的已连接数据库中。要使用 AI 分析数据，请打开特定表单并点击\"问 AI\"。",
+   "s": "来自表单的回复存储在此处的已连接数据库中。要使用 AI 分析数据，请打开特定表单并点击\"问 AI\"。"
+  },
+  {
+   "id": "Common:BusinessExpired",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plan is '套餐'; '版本' reads as a software version.",
+   "was": "您的{{planName}}版本已于{{date}}过期",
+   "s": "您的{{planName}}套餐已于{{date}}过期"
+  },
+  {
+   "id": "Common:BusinessSuggestion",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plan is '套餐'; '版本' reads as a software version.",
+   "was": "自定义您的{{planName}}版本",
+   "s": "自定义您的{{planName}}套餐"
+  },
+  {
+   "id": "Common:BusinessTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plan is '套餐'; '版本' reads as a software version.",
+   "was": "您正在使用{{planName}}版本",
+   "s": "您正在使用{{planName}}套餐"
+  },
+  {
+   "id": "Common:BusinessUpdated",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plan is '套餐'; '版本已更新' reads as a software version update.",
+   "was": "{{planName}}版本已更新",
+   "s": "{{planName}}套餐已更新"
+  },
+  {
+   "id": "Common:DiscoverAppsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐'; '版本' reads as a software version.",
+   "was": "您的{{planName}}版本包含用于文档存储、管理和自动化的应用。了解每个应用的功能，或直接开始使用。",
+   "s": "您的{{planName}}套餐包含用于文档存储、管理和自动化的应用。了解每个应用的功能，或直接开始使用。"
+  },
+  {
+   "id": "Common:FreePlanDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐'; '版本' reads as a software version.",
+   "was": "您正在使用免费的{{planName}}版本。",
+   "s": "您正在使用免费的{{planName}}套餐。"
+  },
+  {
+   "id": "Common:PaidPlanDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐'; '版本' reads as a software version.",
+   "was": "您正在使用{{planName}}版本。订阅将在{{finalDate}}自动续订",
+   "s": "您正在使用{{planName}}套餐。订阅将在{{finalDate}}自动续订"
+  },
+  {
+   "id": "Common:StartupTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐'; '版本' reads as a software version.",
+   "was": "您正在使用免费{{planName}}版本",
+   "s": "您正在使用免费{{planName}}套餐"
+  },
+  {
+   "id": "Common:StartupSuggestion",
+   "type": "terminology",
+   "sev": "major",
+   "d": "A pricing plan is '套餐'; '计划' is a plan of action.",
+   "was": "使用{{planName}}计划做更多事情",
+   "s": "使用{{planName}}套餐做更多事情"
+  },
+  {
+   "id": "Common:CustomizeYourPlan",
+   "type": "terminology",
+   "sev": "major",
+   "d": "A pricing plan is '套餐'; '计划' is a plan of action.",
+   "was": "定制您的 {{plan}} 计划",
+   "s": "定制您的 {{plan}} 套餐"
+  },
+  {
+   "id": "Common:CannotChangePlan",
+   "type": "terminology",
+   "sev": "major",
+   "d": "A pricing plan is '套餐'; '更改您的计划' reads as changing one's plans.",
+   "was": "您无法更改您的计划，因为已使用的存储量或管理员数量超出了所选计划限额：",
+   "s": "您无法更改您的套餐，因为已使用的存储量或管理员数量超出了所选套餐的限额："
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is '套餐', not '定价计划', and the word order around the number is wrong.",
+   "was": "拥有更多{{peopleNumber}}名管理员的定价计划仅在请求时提供。",
+   "s": "管理员超过 {{peopleNumber}} 名的资费套餐仅应要求提供。"
+  },
+  {
+   "id": "Common:ChangePricingPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is '套餐', and Change is '更改' on buttons and titles, not '改变'.",
+   "was": "改变定价方案",
+   "s": "更改资费套餐"
+  },
+  {
+   "id": "Common:ChooseNewPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A pricing plan is '套餐'; '定价版本' reads as a version of prices.",
+   "was": "是否选择新的定价版本？",
+   "s": "是否选择新的资费套餐？"
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is '资费套餐' elsewhere, not '计费方案'.",
+   "was": "更新计费方案失败。请稍后重试或联系销售部门。",
+   "s": "更新资费套餐失败。请稍后重试或联系销售部门。"
+  },
+  {
+   "id": "Common:NewRoomWillExceedLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐'; '费用版本' is not used for it anywhere in natural Chinese.",
+   "was": "由于当前费用版本的房间数量已达上限，因此无法创建该房间。",
+   "s": "由于当前套餐的房间数量已达上限，因此无法创建该房间。"
+  },
+  {
+   "id": "Common:AIChatItemsLimitReached",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐', not '费用版本'.",
+   "was": "您的费用版本中智能体、技能集和知识库的数量已达上限。",
+   "s": "您的套餐中智能体、技能集和知识库的数量已达上限。"
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐', not '方案'.",
+   "was": "不包含在您当前的方案中",
+   "s": "不包含在您当前的套餐中"
+  },
+  {
+   "id": "Common:NumberOfAIChatItemsAccordingToTariff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is '资费套餐', not '费用版本'.",
+   "was": "您的费用版本的智能体、技能集和知识库数量为：{{currentValue}}/{{maxValue}}",
+   "s": "您的资费套餐的智能体、技能集和知识库数量为：{{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Common:NumberOfRoomsAccordingToTariff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is '资费套餐', not '费用版本'.",
+   "was": "您的费用版本的房间数量为：{{currentValue}}/{{maxValue}}",
+   "s": "您的资费套餐的房间数量为：{{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐', not '定价方案', and the figure is the limit of the new plan.",
+   "was": "新定价方案的存储量为 <1>{{storageValue}}</1>，而您目前使用的存储量为 <1>{{currentStorageValue}}</1>。",
+   "s": "新套餐的存储空间上限为 <1>{{storageValue}}</1>，而您目前使用的存储量为 <1>{{currentStorageValue}}</1>。"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The option to keep the active plan is lost and the instruction to resolve the conflicting parameter is replaced; plan is '套餐'.",
+   "was": "要更改目前的定价方案，请确保您的需求与该方案所提供的服务相符。",
+   "s": "请消除冲突参数中的不匹配项以继续，或保留您当前的资费套餐。"
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A subscription plan is '订阅套餐'; '计划' is a plan of action.",
+   "was": "管理此表单空间的订阅计划和支付详情。",
+   "s": "管理此表单空间的订阅套餐和支付详情。"
+  },
+  {
+   "id": "MainBar:AIAgentsQuotaDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Pricing plan is '资费套餐', not '费用版本'.",
+   "was": "您可以删除不需要的智能体、技能集或知识库，或者<1>点击此处</1>为工作区找到更合适的费用版本。",
+   "s": "您可以删除不需要的智能体、技能集或知识库，或者<1>点击此处</1>为工作区找到更合适的资费套餐。"
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is '资费套餐', not '费用版本'.",
+   "was": "<1>点击此处</1>升级您的费用版本。",
+   "s": "<1>点击此处</1>升级您的资费套餐。"
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is '资费套餐', not '费用版本'.",
+   "was": "删除不必要的文件或<1>点击此处</1>升级费用版本。",
+   "s": "删除不必要的文件或<1>点击此处</1>升级资费套餐。"
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Pricing plan is '资费套餐', not '费用版本'.",
+   "was": "您可以存档不需要的房间，或者<1>点击此处</1>为工作区找到更合适的费用版本。",
+   "s": "您可以存档不需要的房间，或者<1>点击此处</1>为工作区找到更合适的资费套餐。"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is '资费套餐', not '资费计划'.",
+   "was": "一旦达到限制，所有新添加用户将仅具有用户权限。若要添加更多管理员，<1>点击此处</1>升级您的资费计划。",
+   "s": "一旦达到限制，所有新添加用户将仅具有用户权限。若要添加更多管理员，<1>点击此处</1>升级您的资费套餐。"
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is '资费套餐', not '资费计划'.",
+   "was": "所有新添加用户将仅具有用户权限。若要添加更多管理员，<1>点击此处</1>升级您的资费计划。",
+   "s": "所有新添加用户将仅具有用户权限。若要添加更多管理员，<1>点击此处</1>升级您的资费套餐。"
+  },
+  {
+   "id": "Payments:NewUsersWillExceedMembersLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐', not '费用版本'.",
+   "was": "由于当前费用版本的管理员数量已达上限，因此无法添加新的付费用户。",
+   "s": "由于当前套餐的管理员数量已达上限，因此无法添加新的付费用户。"
+  },
+  {
+   "id": "Payments:NotPossibleRoomRestoring",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐', not '费用版本'.",
+   "was": "由于当前费用版本的房间数量已达上限，因此无法恢复此房间。",
+   "s": "由于当前套餐的房间数量已达上限，因此无法恢复此房间。"
+  },
+  {
+   "id": "Payments:NumberOfUsersAccordingToTariff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is '资费套餐', not '资费计划'.",
+   "was": "您资费计划的管理员数量：{{currentValue}} / {{maxValue}}",
+   "s": "您资费套餐的管理员数量：{{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Settings:IncludedInBusiness",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is '套餐', not '方案', and the phrase is unnatural as a label.",
+   "was": "专业版方案中包括",
+   "s": "包含在专业版套餐中"
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Pricing plan is '资费套餐', not '定价方案'.",
+   "was": "您的定价方案不支持该选项",
+   "s": "您的资费套餐不支持该选项"
+  },
+  {
+   "id": "Common:Payer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer is '付款人' in most strings; the role label must match them.",
+   "was": "付款者",
+   "s": "付款人"
+  },
+  {
+   "id": "Common:PayerResponsibleForBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer is '付款人' in most strings, not '付款者'.",
+   "was": "付款者为钱包充值、更改套餐并管理银行卡。",
+   "s": "付款人为钱包充值、更改套餐并管理银行卡。"
+  },
+  {
+   "id": "Common:NoPaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer is '付款人' in most strings, not '付款者'.",
+   "was": "如需访问付费服务，请关联一种支付方式。添加支付方式的人将自动成为该账户的付款者。",
+   "s": "如需访问付费服务，请关联一种支付方式。添加支付方式的人将自动成为该账户的付款人。"
+  },
+  {
+   "id": "Common:ReachedOutPayerForPayment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer is '付款人' in most strings, not '付款者'.",
+   "was": "如需关联新的支付方式，请联系付款者",
+   "s": "如需关联新的支付方式，请联系付款人"
+  },
+  {
+   "id": "MainBar:WalletLowBalanceContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer is '付款人' in most strings, not '付款者'.",
+   "was": "请联系付款者 (<1>{{payerContact}}</1>) 为钱包充值，以避免付费服务中断。",
+   "s": "请联系付款人 (<1>{{payerContact}}</1>) 为钱包充值，以避免付费服务中断。"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is '支付方式' on the billing pages, including the button '添加支付方式'.",
+   "was": "<1>付款方式已取消关联。</1> 要添加付款方式，请点击此链接。<2>添加付款方式</2>",
+   "s": "<1>支付方式已取消关联。</1> 要添加支付方式，请点击此链接。<2>添加支付方式</2>"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is '支付方式' on the billing pages, not '付款方式'.",
+   "was": "<1>付款方式已取消关联。</1> 要添加付款方式，请联系付款人 <2>{{email}}</2>",
+   "s": "<1>支付方式已取消关联。</1> 要添加支付方式，请联系付款人 <2>{{email}}</2>"
+  },
+  {
+   "id": "Common:TopUpCoverOverdueDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is '支付方式' on the billing pages, not '付款方式'.",
+   "was": "添加积分以支付逾期款项。在下一步中，您将通过 Stripe 安全绑定付款方式。",
+   "s": "添加积分以支付逾期款项。在下一步中，您将通过 Stripe 安全绑定支付方式。"
+  },
+  {
+   "id": "Common:TopUpCoverOverdueHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is '支付方式' on the billing pages, not '付款方式'.",
+   "was": "支付逾期款项所需的最低金额为 <1>{{price}}</1>。输入的金额将在您绑定付款方式后扣除。",
+   "s": "支付逾期款项所需的最低金额为 <1>{{price}}</1>。输入的金额将在您绑定支付方式后扣除。"
+  },
+  {
+   "id": "Common:WalletTopUpPaymentMethodSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is '支付方式' on the billing pages, not '付款方式'.",
+   "was": "您的付款方式已成功保存。",
+   "s": "您的支付方式已成功保存。"
+  },
+  {
+   "id": "Common:WalletTopUpStepCardSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is '支付方式' on the billing pages, not '付款方式'.",
+   "was": "付款方式已保存",
+   "s": "支付方式已保存"
+  },
+  {
+   "id": "Common:BillingPaymentMethodCardDesc",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'已定的卡片' is meaningless; it is the linked bank card.",
+   "was": "已定的卡片和付款人详情",
+   "s": "已关联的银行卡和付款人详情"
+  },
+  {
+   "id": "Common:Credit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The filter option means credit transactions, paired with '借记' (debit); '信用额度' means a credit line.",
+   "was": "信用额度",
+   "s": "贷记"
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'信用额度' is a credit line; the field sets the balance of credits, called '积分'.",
+   "was": "将信用额度恢复至",
+   "s": "将积分恢复至"
+  },
+  {
+   "id": "Common:TopUpCredits",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Credits are '积分' everywhere else, not '点数'.",
+   "was": "充值点数",
+   "s": "充值积分"
+  },
+  {
+   "id": "Common:MigrateWalletCurrencyNote",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Credits are '积分' everywhere else, not '信用点'.",
+   "was": "钱包信用点以 {{currency}} 存储和使用",
+   "s": "钱包积分以 {{currency}} 存储和使用"
+  },
+  {
+   "id": "DocsConnect:UnusedSubscriptionCredit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Subscription credit is '订阅抵扣积分' in the wallet tooltip; '额度' is the word for a limit.",
+   "was": "未使用的订阅额度",
+   "s": "未使用的订阅抵扣积分"
+  },
+  {
+   "id": "DocsConnect:OptionalAddOn",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Add-on is '附加组件' everywhere else, not '附加项'.",
+   "was": "可选附加项",
+   "s": "可选附加组件"
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The information that Dev Pack is included in the trial is lost.",
+   "was": "提供为期一个月的免费试用，无需信用卡。",
+   "s": "提供 30 天免费试用，包含 Dev Pack。无需信用卡。"
+  },
+  {
+   "id": "Settings:Quotas",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The section title says 'allocate the limit', while quota is '配额' in the whole section.",
+   "was": "分配额度",
+   "s": "配额"
+  },
+  {
+   "id": "Settings:DefineQuotaPerRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is '配额', not '额度'.",
+   "was": "设置每个房间的额度",
+   "s": "设置每个房间的配额"
+  },
+  {
+   "id": "Settings:DefineQuotaPerUser",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is '配额', not '额度'.",
+   "was": "设置每个用户的额度",
+   "s": "设置每个用户的配额"
+  },
+  {
+   "id": "Settings:QuotasDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage is '存储空间' everywhere else, not '储存空间'.",
+   "was": "您可以设置用户和房间的储存空间额度。",
+   "s": "您可以设置用户和房间的存储空间限制。"
+  },
+  {
+   "id": "Settings:StoragePeriod",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'贮存期' is the shelf life of goods; the setting is how long the history data is kept.",
+   "was": "贮存期",
+   "s": "存储期限"
+  },
+  {
+   "id": "Common:RolePortalAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archive is '存档' in the section name and buttons, not '归档'.",
+   "was": "管理工作区：创建和归档房间、邀请用户、配置 AI 智能体、分配更低的角色。对{{sectionName}}拥有完全访问权限。",
+   "s": "管理工作区：创建和存档房间、邀请用户、配置 AI 智能体、分配更低的角色。对{{sectionName}}拥有完全访问权限。"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archive is '存档' in the section name and buttons, not '归档'.",
+   "was": "访客<strong>{{userName}}</strong>将被移至{{membersSection}}部分，并被分配<strong>'{{ secondType }}'</strong>类型。超级管理员可以访问设置、管理和归档房间、邀请新用户并分配低于其级别的角色。超级管理员可访问{{documentsSection}}部分。",
+   "s": "访客<strong>{{userName}}</strong>将被移至{{membersSection}}部分，并被分配<strong>'{{ secondType }}'</strong>类型。超级管理员可以访问设置、管理和存档房间、邀请新用户并分配低于其级别的角色。超级管理员可访问{{documentsSection}}部分。"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archive is '存档' in the section name and buttons, not '归档'.",
+   "was": "所选访客将被移至{{membersSection}}部分，并被分配<strong>'{{ secondType }}'</strong>类型。超级管理员可以访问设置、管理和归档房间、邀请新用户并分配低于其级别的角色。超级管理员可访问{{documentsSection}}部分。",
+   "s": "所选访客将被移至{{membersSection}}部分，并被分配<strong>'{{ secondType }}'</strong>类型。超级管理员可以访问设置、管理和存档房间、邀请新用户并分配低于其级别的角色。超级管理员可访问{{documentsSection}}部分。"
+  },
+  {
+   "id": "MainBar:ArchivedRoomsOrContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archive is '存档' in the section name and buttons, not '归档'.",
+   "was": "您可以归档不需要的房间，或联系超级管理员升级资费套餐。",
+   "s": "您可以存档不需要的房间，或联系超级管理员升级资费套餐。"
+  },
+  {
+   "id": "Settings:TypesAndPrivileges",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archiving is '存档' in the section name and buttons, not '归档'.",
+   "was": "<1>管理员账户类型及其权限</1> <br> <br> <2>超级管理员</2> <br> 工作区配置、房间创建和管理、在工作区和虚拟房间中邀请和管理用户的能力、管理访问权限的能力。 <br> <br> <3>房间管理员</3> <br> 房间管理和归档、用户邀请和管理。一个房间可以指定多个管理员。 <br> <br> <4>用户</4> <br> 用户可以在房间中创建和编辑文件，但无法创建房间、管理用户或访问设置。",
+   "s": "<1>管理员账户类型及其权限</1> <br> <br> <2>超级管理员</2> <br> 工作区配置、房间创建和管理、在工作区和虚拟房间中邀请和管理用户的能力、管理访问权限的能力。 <br> <br> <3>房间管理员</3> <br> 房间管理和存档、用户邀请和管理。一个房间可以指定多个管理员。 <br> <br> <4>用户</4> <br> 用户可以在房间中创建和编辑文件，但无法创建房间、管理用户或访问设置。"
+  },
+  {
+   "id": "Webhooks:RoomArchived",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archive is '存档' in the section name and buttons, not '归档'.",
+   "was": "房间已归档",
+   "s": "房间已存档"
+  },
+  {
+   "id": "WebPlugins:DeletePluginTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is '删除'; '移除' is the word for Remove.",
+   "was": "移除插件？",
+   "s": "删除插件？"
+  },
+  {
+   "id": "Webhooks:DeleteWebhook",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete is '删除'; '移除' is the word for Remove.",
+   "was": "移除 webhook",
+   "s": "删除 webhook"
+  },
+  {
+   "id": "Webhooks:DeleteWebhookForeverQuestion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Delete forever is '永久删除'; '移除' is the word for Remove.",
+   "was": "要永久移除 webhook 吗？",
+   "s": "要永久删除 webhook 吗？"
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'备份代码' reads as 'back up the code' (data backup); the spare sign-in codes are '备用代码' in the text of the same dialog.",
+   "was": "备份代码",
+   "s": "备用代码"
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'备份代码' reads as 'back up the code' (data backup); the spare sign-in codes are '备用代码' in the text of the same dialog.",
+   "was": "备份代码：",
+   "s": "备用代码："
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two-factor authentication is '双因素身份验证' in the settings, not '双重身份验证'.",
+   "was": "启用双重身份验证以提供额外的安全性。输入您的手机号码以继续在工作区中工作。必须使用带有国家代码的国际格式输入手机号码。",
+   "s": "启用双因素身份验证以提供额外的安全性。输入您的手机号码以继续在工作区中工作。必须使用带有国家代码的国际格式输入手机号码。"
+  },
+  {
+   "id": "Confirm:TfaTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two-factor authentication is '双因素身份验证' in the settings, not '双重身份验证'.",
+   "was": "启用双重身份验证以确保安全访问",
+   "s": "启用双因素身份验证以确保安全访问"
+  },
+  {
+   "id": "Profile:LogoutBtn",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'注销' is widely understood as cancelling the account; the user menu says '退出登录'.",
+   "was": "注销",
+   "s": "退出登录"
+  },
+  {
+   "id": "Profile:LogoutActiveConnection",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'注销' is widely understood as cancelling an account; signing out is '退出登录' in the user menu.",
+   "was": "从活动连接中注销",
+   "s": "退出活动连接的登录"
+  },
+  {
+   "id": "Profile:LogoutFrom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'注销' is widely understood as cancelling an account; signing out is '退出登录' in the user menu.",
+   "was": "从 {{platform}} {{browser}} 中注销？",
+   "s": "要退出 {{platform}} {{browser}} 的登录吗？"
+  },
+  {
+   "id": "Settings:SessionLifetimeMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is named '会话有效期', not '会话生命周期'.",
+   "was": "会话生命周期允许设置工作区用户需要再次输入工作区凭据才能访问工作区的时间（以分钟为单位）。",
+   "s": "会话有效期允许设置工作区用户需要再次输入工作区凭据才能访问工作区的时间（以分钟为单位）。"
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting the user is sent to is named '会话有效期', not '会话寿命'.",
+   "was": "默认会话寿命为20分钟。勾选此选项以将其设为1年。如需自行设置其值，请前往设置。",
+   "s": "默认会话有效期为20分钟。勾选此选项以将其设为1年。如需自行设置其值，请前往设置。"
+  },
+  {
+   "id": "Common:ClearFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The list filter is '筛选' in the interface; '过滤器' is kept for the Custom filter feature.",
+   "was": "清除过滤器",
+   "s": "清除筛选"
+  },
+  {
+   "id": "Common:EmptyFilterDescriptionText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The list filter is '筛选' in the interface, not '过滤'.",
+   "was": "没有符合此过滤条件的文件或文件夹。请尝试另一个过滤条件或清除条件以查看所有文件。",
+   "s": "没有符合此筛选条件的文件或文件夹。请尝试其他筛选条件或清除筛选以查看所有文件。"
+  },
+  {
+   "id": "Common:SearchEmptyRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The list filter is '筛选' in the interface, not '过滤'.",
+   "was": "没有符合此过滤条件的房间。请尝试另一个过滤条件或清除条件以查看所有房间。",
+   "s": "没有符合此筛选条件的房间。请尝试其他筛选条件或清除筛选以查看所有房间。"
+  },
+  {
+   "id": "Common:NoInvoicesFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The list filter is '筛选' in the interface and in the paired transactions text, not '过滤器'.",
+   "was": "没有与此过滤器匹配的发票。请尝试其他过滤器，或清除过滤器以查看所有发票。",
+   "s": "没有符合此筛选条件的发票。请尝试其他筛选条件，或清除筛选以查看所有发票。"
+  },
+  {
+   "id": "Common:CustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is named '自定义过滤器' in all its other strings.",
+   "was": "自定义过滤条件",
+   "s": "自定义过滤器"
+  },
+  {
+   "id": "Common:BrandingSubtitleMobile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is '徽标' in the section title and settings, but stays in English here.",
+   "was": "上传企业logo或通过文本生成，为用户提供品牌化体验。此设置将应用于所有工作区。",
+   "s": "上传企业徽标或通过文本生成，为用户提供品牌化体验。此设置将应用于所有工作区。"
+  },
+  {
+   "id": "Common:ChangeLogoButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is '徽标' in the section title and settings, but stays in English here.",
+   "was": "更改Logo",
+   "s": "更改徽标"
+  },
+  {
+   "id": "Common:GenerateLogoLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is '徽标' in the section title and settings, but stays in English here.",
+   "was": "从文本生成logo",
+   "s": "从文本生成徽标"
+  },
+  {
+   "id": "Common:LogoCompact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is '徽标' in the neighbouring field for the About page, but stays in English here.",
+   "was": "紧凑左菜单Logo",
+   "s": "紧凑左菜单徽标"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is '徽标' in the neighbouring field for the About page, but stays in English here.",
+   "was": "编辑器标头Logo",
+   "s": "编辑器标头徽标"
+  },
+  {
+   "id": "Common:LogoForEditors",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is '徽标' in the neighbouring field for the About page, but stays in English here.",
+   "was": "{{editorName}}编辑器 logo",
+   "s": "{{editorName}}编辑器徽标"
+  },
+  {
+   "id": "Common:LogoForViewer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is '徽标' in the neighbouring field for the About page, but stays in English here.",
+   "was": "{{diagramViewer}} logo",
+   "s": "{{diagramViewer}}徽标"
+  },
+  {
+   "id": "Common:LogoLightSmall",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is '徽标' in the neighbouring field for the About page, but stays in English here.",
+   "was": "工作区的标头 Logo",
+   "s": "工作区标头徽标"
+  },
+  {
+   "id": "Common:LogoLogin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is '徽标' in the neighbouring field for the About page, but stays in English here.",
+   "was": "用于登录页面和电子邮件的Logo",
+   "s": "用于登录页面和电子邮件的徽标"
+  },
+  {
+   "id": "Common:YourLogo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is '徽标' in the section title and settings, but stays in English here.",
+   "was": "您的logo",
+   "s": "您的徽标"
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The AI Chat section is named 'AI 对话'; the button that opens it must carry the same name.",
+   "was": "AI 聊天",
+   "s": "AI 对话"
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+   "was": "AI 聊天",
+   "s": "AI 对话"
+  },
+  {
+   "id": "Common:ActivateAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+   "was": "启用网络搜索，将互联网上的实时信息引入 AI 聊天。",
+   "s": "启用网络搜索，将互联网上的实时信息引入 AI 对话。"
+  },
+  {
+   "id": "Common:AIChatInAnyAppDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+   "was": "在每个编辑器和各个应用中内置的 AI 聊天。无需切换标签页，即可询问您正在处理的文档、起草文本或获取解释。",
+   "s": "在每个编辑器和各个应用中内置的 AI 对话。无需切换标签页，即可询问您正在处理的文档、起草文本或获取解释。"
+  },
+  {
+   "id": "Common:DefaultAISetupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+   "was": "设置 AI 聊天和智能体默认使用的模型。",
+   "s": "设置 AI 对话和智能体默认使用的模型。"
+  },
+  {
+   "id": "Common:DocumentAgentEnableHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+   "was": "用户可以在 AI 聊天中将文档任务交给该智能体处理。",
+   "s": "用户可以在 AI 对话中将文档任务交给该智能体处理。"
+  },
+  {
+   "id": "Common:EnableAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+   "was": "使用 AI 搜索引擎，通过来自互联网的实时信息增强 AI 聊天",
+   "s": "使用 AI 搜索引擎，通过来自互联网的实时信息增强 AI 对话"
+  },
+  {
+   "id": "Common:WebSearchEngineDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+   "was": "使用网络搜索引擎，通过来自互联网的实时信息增强 AI 聊天",
+   "s": "使用网络搜索引擎，通过来自互联网的实时信息增强 AI 对话"
+  },
+  {
+   "id": "Common:MCPDescriptionServers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+   "was": "使用管理员设置的 {{mcpServers}}，为 AI 聊天提供数据提取、摘要生成、智能建议等额外功能。",
+   "s": "使用管理员设置的 {{mcpServers}}，为 AI 对话提供数据提取、摘要生成、智能建议等额外功能。"
+  },
+  {
+   "id": "Common:OAuthAiReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+   "was": "查看 AI 聊天和设置",
+   "s": "查看 AI 对话和设置"
+  },
+  {
+   "id": "Common:OAuthAiWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Chat is named 'AI 对话' in the interface, not 'AI 聊天'.",
+   "was": "与 AI 聊天，查看和管理 AI 聊天和设置",
+   "s": "与 AI 对话，查看和管理 AI 对话和设置"
+  },
+  {
+   "id": "Common:EmptyRecentAgentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired Favorites text says '智能体对话' for agent chats, this one says '聊天'.",
+   "was": "AI 智能体聊天中最近生成的文件将显示在此处，并在列表中保留 90 天。",
+   "s": "AI 智能体对话中最近生成的文件将显示在此处，并在列表中保留 90 天。"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The button name is left in English, while the button itself is translated.",
+   "was": "每个已完成的文件都以编号、提交者姓名和提交日期命名。使用“AI Chat”按钮提问或获取关于提交内容的摘要。",
+   "s": "每个已完成的文件都以编号、提交者姓名和提交日期命名。使用“AI 对话”按钮提问或获取关于提交内容的摘要。"
+  },
+  {
+   "id": "Common:AttachFilesAnalyzingForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A chat is '对话' and the action it points to is '新对话', not '新的聊天'.",
+   "was": "回复分析已开启：本次聊天仅处理 {{fileName}}。如需附加其他文件，请开始新的聊天。",
+   "s": "回复分析已开启：本次对话仅处理 {{fileName}}。如需附加其他文件，请开始新对话。"
+  },
+  {
+   "id": "Common:AttachFilesAnalyzingFormUnnamed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A chat is '对话' and the action it points to is '新对话', not '新的聊天'.",
+   "was": "回复分析已开启：本次聊天仅处理一个表单。如需附加其他文件，请开始新的聊天。",
+   "s": "回复分析已开启：本次对话仅处理一个表单。如需附加其他文件，请开始新对话。"
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The chat is called '对话' in the Content creator and Viewer role descriptions of the same list, not '聊天'.",
+   "was": "智能体管理员可以管理分配的 AI 智能体，邀请新用户，并分配低于其级别的角色。\n他们可以使用聊天功能，上传知识文件，使用结果存储，并管理聊天设置。",
+   "s": "智能体管理员可以管理分配的 AI 智能体，邀请新用户，并分配低于其级别的角色。\n他们可以使用对话功能，上传知识文件，使用结果存储，并管理对话设置。"
+  },
+  {
+   "id": "Common:ResultStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An AI chat is '对话' in the interface, not '聊天'.",
+   "was": "聊天输出",
+   "s": "对话输出"
+  },
+  {
+   "id": "Common:LiveChatOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item that triggers this toast is named '在线客服', and it is disconnected, not a finished chat.",
+   "was": "实时聊天已结束",
+   "s": "在线客服已成功断开连接"
+  },
+  {
+   "id": "Common:LiveChatOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item that triggers this toast is named '在线客服', and it is connected, not a started chat.",
+   "was": "实时聊天已开始",
+   "s": "在线客服已成功连接"
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Arbiter is '仲裁者' in all other strings, not '仲裁器'.",
+   "was": "AI 仲裁器",
+   "s": "AI 仲裁者"
+  },
+  {
+   "id": "Common:ArbiterOpenAiArbiter",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The name is left in English on the button, while it is 'AI 仲裁者' everywhere else.",
+   "was": "打开 AI Arbiter",
+   "s": "打开 AI 仲裁者"
+  },
+  {
+   "id": "Files:ShareFolderAction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action Share is '分享' for rooms and spaces; '共享文件夹' reads as the noun 'shared folder'.",
+   "was": "共享文件夹",
+   "s": "分享文件夹"
+  },
+  {
+   "id": "Common:ShareFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired string for a document says '分享此文档', and the Share action is '分享'.",
+   "was": "共享此文件夹",
+   "s": "分享此文件夹"
+  },
+  {
+   "id": "Files:SharePDFFormModalTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action Share is '分享' on the buttons; '共享 PDF 表单' reads as the noun 'shared PDF form'.",
+   "was": "共享 PDF 表单",
+   "s": "分享 PDF 表单"
+  },
+  {
+   "id": "EmptyView:ShareOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action is '分享空间' in the menu; '共享空间' reads as the noun 'shared space'.",
+   "was": "共享空间",
+   "s": "分享空间"
+  },
+  {
+   "id": "Common:EmptyGroupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A user group is '群组' in the interface, not '组'.",
+   "was": "该组为空",
+   "s": "该群组为空"
+  },
+  {
+   "id": "DeleteDialog:DeleteAllGroupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A user group is '群组' in the interface, not '组'.",
+   "was": "所选组将被删除。组中的用户不会从工作区中删除。您确定要继续吗？",
+   "s": "所选群组将被删除。群组中的用户不会从工作区中移除。您确定要继续吗？"
+  },
+  {
+   "id": "DeleteDialog:DeleteGroupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A user group is '群组' in the interface, not '组'.",
+   "was": "组 {{groupName}} 将被删除。组中的用户不会从工作区中删除。您确定要继续吗？",
+   "s": "群组 {{groupName}} 将被删除。群组中的用户不会从工作区中移除。您确定要继续吗？"
+  },
+  {
+   "id": "EmptyView:EmptyGroupAddedUserOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A user group is '群组' in the interface, and its head is '组长', not '负责人'.",
+   "was": "添加组成员并指定负责人",
+   "s": "添加群组成员并指定组长"
+  },
+  {
+   "id": "EmptyView:EmptyGroupDeleteOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A user group is '群组' in the interface, not '组'.",
+   "was": "如果您不再需要此组",
+   "s": "如果您不再需要此群组"
+  },
+  {
+   "id": "InfoPanel:SelectedGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A user group is '群组' in the interface, not '组'.",
+   "was": "已选中的组",
+   "s": "已选群组"
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A user group is '群组' in the interface, not '组'.",
+   "was": "此组从 LDAP 加载。如果您需要重命名、添加或删除用户，请参阅 LDAP 目录。",
+   "s": "此群组从 LDAP 加载。如果您需要重命名、添加或移除用户，请参阅 LDAP 目录。"
+  },
+  {
+   "id": "GroupingRooms:GroupIcon",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A room group is '组' in this dialog ('组名称', '房间组'); '群组' is a group of users.",
+   "was": "群组图标",
+   "s": "组图标"
+  },
+  {
+   "id": "Management:DomainSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is '域名' on this page; '网域' is used nowhere else.",
+   "was": "网域设置",
+   "s": "域名设置"
+  },
+  {
+   "id": "Common:ProviderNotConnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is '提供商' in the interface, not '供应商'.",
+   "was": "供应商未连接至您的账户",
+   "s": "提供商未连接至您的账户"
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyConnected",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Provider is '提供商'; '供应方' is a supplying party in a contract.",
+   "was": "供应方成功连接",
+   "s": "提供商已成功连接"
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyDisconnected",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Provider is '提供商'; '供应方' is a supplying party in a contract.",
+   "was": "供应方成功断开连接",
+   "s": "提供商已成功断开连接"
+  },
+  {
+   "id": "Common:RoomNotificationsEnabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The status toast lacks '已'; the paired AI agent string says '通知已启用'.",
+   "was": "房间通知启用",
+   "s": "房间通知已启用"
+  },
+  {
+   "id": "Common:RoomNotificationsDisabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The status toast lacks '已'; the paired AI agent string says '通知已禁用'.",
+   "was": "房间通知禁用",
+   "s": "房间通知已禁用"
+  },
+  {
+   "id": "Common:OAuthAccountsName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Contacts section is '联系人', and so are the descriptions of this permission group.",
+   "was": "联系人信息",
+   "s": "联系人"
+  },
+  {
+   "id": "DataReassignmentDialog:RoomsOnlyReassignment",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The characters are transposed: '转由移' instead of '转移由'.",
+   "was": "我们将转由移联系人创建的房间。",
+   "s": "我们将转移由联系人创建的房间。"
+  },
+  {
+   "id": "Settings:AdminsMessageMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is named '管理员消息', not '管理员留言设置'.",
+   "was": "您可通过“管理员留言设置”联系超级管理员",
+   "s": "您可通过“管理员消息设置”联系超级管理员。"
+  },
+  {
+   "id": "Profile:EmailNotVerified",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'邮件' is a message; it is the email address that is not verified.",
+   "was": "邮件未验证",
+   "s": "电子邮件地址未验证"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "'Email' is left in English, while the interface says '电子邮件'.",
+   "was": "Email地址无效，或链接已过期",
+   "s": "电子邮件地址无效，或链接已过期"
+  },
+  {
+   "id": "SMTPSettings:SenderEmailAddress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is '电子邮件' in the interface; '电邮' is Hong Kong usage.",
+   "was": "发件人电邮地址",
+   "s": "发件人电子邮件地址"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; this screen uses '你'.",
+   "was": "你可以在“房间”板块中从现有房间创建一个模板",
+   "s": "您可以在“房间”板块中从现有房间创建一个模板"
+  },
+  {
+   "id": "EmptyView:EmptyFormTemplatesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The interface addresses the user as '您'; this screen uses '你'.",
+   "was": "你可以在“表单空间”板块中从现有表单空间创建一个模板",
+   "s": "您可以在“表单空间”板块中从现有表单空间创建一个模板"
+  },
+  {
+   "id": "RoomsTour:RoomsPlacesTemplates",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A stray full stop follows the Chinese one.",
+   "was": "{{templates}} — 你的房间模板。.",
+   "s": "{{templates}} — 你的房间模板。"
+  },
+  {
+   "id": "Common:SignUpWithApple",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling is '账号'; '帐号' is a non-recommended variant and the interface uses '账'.",
+   "was": "用 Apple 帐号注册",
+   "s": "用 Apple 账号注册"
+  },
+  {
+   "id": "Common:SignUpWithFacebook",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling is '账号'; '帐号' is a non-recommended variant and the interface uses '账'.",
+   "was": "用 Facebook 帐号注册",
+   "s": "用 Facebook 账号注册"
+  },
+  {
+   "id": "Common:SignUpWithGoogle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling is '账号'; '帐号' is a non-recommended variant and the interface uses '账'.",
+   "was": "用 Google 帐号注册",
+   "s": "用 Google 账号注册"
+  },
+  {
+   "id": "Common:SignUpWithLinkedIn",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling is '账号'; '帐号' is a non-recommended variant and the interface uses '账'.",
+   "was": "用领英帐号注册",
+   "s": "用领英账号注册"
+  },
+  {
+   "id": "Common:SignUpWithMicrosoft",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling is '账号'; '帐号' is a non-recommended variant and the interface uses '账'.",
+   "was": "用 Microsoft 帐号注册",
+   "s": "用 Microsoft 账号注册"
+  },
+  {
+   "id": "Common:SignUpWithTwitter",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling is '账号', and the space after X is missing.",
+   "was": "用 X帐号注册",
+   "s": "用 X 账号注册"
+  },
+  {
+   "id": "Common:SignUpWithZoom",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling is '账号'; '帐号' is a non-recommended variant and the interface uses '账'.",
+   "was": "用 Zoom 帐号注册",
+   "s": "用 Zoom 账号注册"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "作为此工作区的所有者，您必须将所有权转让给其他用户，然后才能禁用您的帐户。请选择新所有者以继续。",
+   "s": "作为此工作区的所有者，您必须将所有权转让给其他用户，然后才能禁用您的账户。请选择新所有者以继续。"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "禁用帐户",
+   "s": "禁用账户"
+  },
+  {
+   "id": "PeopleTranslations:DeleteSelfProfile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "禁用帐户",
+   "s": "禁用账户"
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "此用户帐户从 LDAP 加载。如果您需要更改用户名和电子邮件地址，或禁用用户，请参阅 LDAP 目录。",
+   "s": "此用户账户从 LDAP 加载。如果您需要更改用户名和电子邮件地址，或禁用用户，请参阅 LDAP 目录。"
+  },
+  {
+   "id": "PeopleTranslations:SSOAccountTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "此用户帐户从 SSO 加载。如果您需要更改用户名和电子邮件地址，请参阅 SSO 服务器。",
+   "s": "此用户账户从 SSO 加载。如果您需要更改用户名和电子邮件地址，请参阅 SSO 服务器。"
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; there is also a stray space after '服务器'.",
+   "was": "如果您想将 LDAP 服务器 中的组添加到工作区帐户，请启用此选项。请注意，只会添加属于这些组的用户。",
+   "s": "如果您想将 LDAP 服务器中的组添加到工作区账户，请启用此选项。请注意，只会添加属于这些组的用户。"
+  },
+  {
+   "id": "Notifications:LdapEmailTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "此用户帐户通过 LDAP 加载。用户的邮箱地址未指定，当前的为自动生成，无法用于发送通知。",
+   "s": "此用户账户通过 LDAP 加载。用户的邮箱地址未指定，当前的为自动生成，无法用于发送通知。"
+  },
+  {
+   "id": "OAuth:GenerateTokenDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "通过生成开发者访问令牌，您能够在不需要授权的情况下对您的帐户进行 API 调用。要为其他用户获取访问令牌，请应用标准 OAuth 流程。",
+   "s": "通过生成开发者访问令牌，您能够在不需要授权的情况下对您的账户进行 API 调用。要为其他用户获取访问令牌，请应用标准 OAuth 流程。"
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "此令牌可用于通过 API 调用访问您的帐户（<1>{{supportEmail}}</1>）。请勿与任何人共享此令牌。由于令牌不会再次显示，请立即复制此令牌。",
+   "s": "此令牌可用于通过 API 调用访问您的账户（<1>{{supportEmail}}</1>）。请勿与任何人共享此令牌。由于令牌不会再次显示，请立即复制此令牌。"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "在您撤销在服务{{name}}中使用{{organizationName}} {{productName}}身份验证数据的同意后，{{organizationName}} {{productName}}将自动停止登录{{name}}。您的{{name}}帐户不会被删除。",
+   "s": "在您撤销在服务{{name}}中使用{{organizationName}} {{productName}}身份验证数据的同意后，{{organizationName}} {{productName}}将自动停止登录{{name}}。您的{{name}}账户不会被删除。"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "在您撤销在服务中使用{{organizationName}} {{productName}}身份验证数据的同意后，{{organizationName}} {{productName}}将自动停止登录。您的帐户不会被删除。",
+   "s": "在您撤销在服务中使用{{organizationName}} {{productName}}身份验证数据的同意后，{{organizationName}} {{productName}}将自动停止登录。您的账户不会被删除。"
+  },
+  {
+   "id": "OAuth:RevokeConsentLogin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'续订' is renewing a subscription, not an automatic login; account is also spelled '账户' elsewhere.",
+   "was": "如果您希望通过{{organizationName}} {{productName}}续订对{{name}}的自动登录，您需要授予对您的{{productName}}帐户数据的访问权限。",
+   "s": "如果您希望通过{{organizationName}} {{productName}}恢复对{{name}}的自动登录，您需要授予对您的{{productName}}账户数据的访问权限。"
+  },
+  {
+   "id": "OAuth:RevokeConsentLoginGroup",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'续订' is renewing a subscription, not an automatic login; account is also spelled '账户' elsewhere.",
+   "was": "如果您想通过{{organizationName}} {{productName}}续订自动登录，您需要授权您的{{productName}}帐户数据的访问权限。",
+   "s": "如果您想通过{{organizationName}} {{productName}}恢复自动登录，您需要授予对您的{{productName}}账户数据的访问权限。"
+  },
+  {
+   "id": "Profile:ConnectSocialNetworks",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "连接您的帐户",
+   "s": "连接您的账户"
+  },
+  {
+   "id": "Profile:ErrorAccountAlreadyUse",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "关联帐户已被其他用户使用",
+   "s": "关联账户已被其他用户使用"
+  },
+  {
+   "id": "Profile:TelegramAccount",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "Telegram 帐户",
+   "s": "Telegram 账户"
+  },
+  {
+   "id": "Profile:TelegramAccountDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "要通过 Telegram 接收您帐户的通知，请点击下方链接，或点击“连接”。",
+   "s": "要通过 Telegram 接收您账户的通知，请点击下方链接，或点击“连接”。"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "您的 @{{username}} 帐户已启用 Telegram 通知。您可以随时取消关联，届时将不再接收通知。",
+   "s": "您的 @{{username}} 账户已启用 Telegram 通知。您可以随时取消关联，届时将不再接收通知。"
+  },
+  {
+   "id": "Settings:AccountAlreadyExists",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "帐户已存在",
+   "s": "账户已存在"
+  },
+  {
+   "id": "Settings:AccountsUsersWithoutEmails",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "我们发现<1>{{users}}个用户</1>没有电子邮件。您可以在下一步中向其帐户添加必要数据。",
+   "s": "我们发现<1>{{users}}个用户</1>没有电子邮件。您可以在下一步中向其账户添加必要数据。"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "许可证限制计数器包括：工作区中已存在的帐户和您要导入的新用户。如果您导入已拥有工作区帐户的用户，则不会再次将其计入计数器。您的{{organizationName}} {{productName}}许可证允许您最多拥有 {{maxLimit}} 个用户。",
+   "s": "许可证限制计数器包括：工作区中已存在的账户和您要导入的新用户。如果您导入已拥有工作区账户的用户，则不会再次将其计入计数器。您的{{organizationName}} {{productName}}许可证允许您最多拥有 {{maxLimit}} 个用户。"
+  },
+  {
+   "id": "SingleSignOn:SpMetadataDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "访问服务供应商元数据以将 {{organizationName}}{{productName}}添加为您的身份供应商帐户中的受信任服务供应商。",
+   "s": "访问服务供应商元数据以将 {{organizationName}} {{productName}}添加为您的身份供应商账户中的受信任服务供应商。"
+  },
+  {
+   "id": "Confirm:AccountWillBeCreated",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "将为 <1>{{email}}</1>创建{{organizationName}} {{productName}}帐户。请完成您的注册：",
+   "s": "将为 <1>{{email}}</1> 创建{{organizationName}} {{productName}}账户。请完成您的注册："
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Account is spelled '账户' in most of the interface; '帐户' is a non-recommended variant.",
+   "was": "找不到相关的第三方帐户。 您需要先在资料编辑页面连接您的社交网络帐户。",
+   "s": "找不到相关的第三方账户。您需要先在资料编辑页面连接您的社交网络账户。"
+  }
+ ]
+}

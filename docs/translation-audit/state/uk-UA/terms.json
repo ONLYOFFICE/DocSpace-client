@@ -1,0 +1,2018 @@
+{
+ "lang": "uk-UA",
+ "unit": "terms",
+ "at": "2026-12-24T14:18:40.830Z",
+ "terms": {
+  "room": "кімната",
+  "folder": "папка",
+  "file": "файл",
+  "form": "форма",
+  "form space": "простір форм",
+  "template": "шаблон",
+  "workspace": "робочий простір",
+  "member": "учасник",
+  "guest": "гість",
+  "user": "користувач",
+  "group": "група",
+  "owner": "власник",
+  "full admin": "суперадміністратор",
+  "manager": "менеджер",
+  "viewer": "переглядач",
+  "reviewer": "рецензент",
+  "commenter": "коментатор",
+  "form filler": "заповнювач форм",
+  "content creator": "автор контенту",
+  "quota": "квота",
+  "storage": "сховище",
+  "backup": "резервна копія / резервне копіювання",
+  "restore": "відновити",
+  "plugin": "плагін",
+  "add-on": "доповнення",
+  "subscription": "підписка",
+  "plan": "план / тарифний план",
+  "upgrade (plan)": "підвищити",
+  "payer": "платник",
+  "wallet": "гаманець",
+  "top up": "поповнити",
+  "credit": "кредит",
+  "billing": "білінг",
+  "billing period": "розрахунковий період",
+  "grace period": "пільговий період",
+  "link": "посилання",
+  "share": "поділитися / надати спільний доступ",
+  "trash": "кошик",
+  "archive": "архів",
+  "webhook": "вебхук",
+  "API key": "ключ API",
+  "third-party": "сторонній",
+  "authentication": "автентифікація",
+  "token (OAuth)": "маркер",
+  "AI agent": "агент AI",
+  "AI agents & tools": "Агенти та інструменти AI",
+  "AI search": "AI-пошук",
+  "AI chat": "чат AI",
+  "provider": "постачальник",
+  "MCP server": "MCP-сервер",
+  "knowledge base": "база знань",
+  "skill": "навичка",
+  "upload": "завантажити",
+  "download": "завантажити",
+  "disable (feature)": "вимкнути",
+  "enable (feature)": "увімкнути",
+  "disable (account)": "деактивувати",
+  "enable (account)": "активувати",
+  "cancel": "скасувати",
+  "settings": "налаштування",
+  "app": "застосунок",
+  "recipient": "одержувач",
+  "custom filter": "спеціальний фільтр",
+  "session": "сеанс",
+  "notification": "сповіщення"
+ },
+ "findings": [
+  {
+   "id": "Common:RoomRemoveUser",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"Icon changed\" (copied from RoomLogoChanged) instead of \"User removed\".",
+   "was": "Піктограму змінено",
+   "s": "Користувача видалено."
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "It is a label \"text of the Cancel button\", but the translation reads as an action \"cancel the button text\".",
+   "was": "Скасувати текст кнопки",
+   "s": "Текст кнопки «Скасувати»"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Option for saving a backup to a room; \"Резервна кімната\" means a spare room.",
+   "was": "Резервна кімната",
+   "s": "Кімната для резервної копії"
+  },
+  {
+   "id": "JavascriptSdk:TabPlugins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The checkbox toggles the \"Plugins\" tab of the editor; the translation says \"plugins of tabs\".",
+   "was": "Плагіни вкладок",
+   "s": "Вкладка «Плагіни»"
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Credit here is the wallet balance, not a \"credit rating\".",
+   "was": "Підніміть кредитний рейтинг до",
+   "s": "Поповнювати кредити до"
+  },
+  {
+   "id": "Common:DisplaySettings",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Section header (noun), translated as an action \"show the settings\".",
+   "was": "Показати параметри",
+   "s": "Параметри відображення"
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "AI chat is \"Чат AI\" everywhere; \"chatbots with artificial intelligence\" is a different thing.",
+   "was": "Чат-боти зі штучним інтелектом",
+   "s": "Чати AI"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateForm",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word \"form\" is lost, so \"Create an empty from template\" makes no sense.",
+   "was": "Створити пустий із шаблону",
+   "s": "Створити порожній шаблон форми"
+  },
+  {
+   "id": "Editor:FileLocation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Button opens the folder with the file; the translation says \"Go to documents\".",
+   "was": "Перейти до документів",
+   "s": "Відкрити розташування файлу"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"ссилки\" is a Russianism; the interface term for link is \"посилання\".",
+   "was": "Неправильний email або закінчився термін дії ссилки",
+   "s": "Неправильний email або закінчився термін дії посилання"
+  },
+  {
+   "id": "Common:SelectAction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Confirm button of selectors needs the infinitive like other buttons, not the prompt \"Choose\".",
+   "was": "Виберіть",
+   "s": "Вибрати"
+  },
+  {
+   "id": "Common:LoginButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label is a noun (\"Entry\"); buttons use verbs and other sign-in strings say \"Увійти\".",
+   "was": "Вхід",
+   "s": "Увійти"
+  },
+  {
+   "id": "Common:LogoutButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label is a noun (\"Exit\"), while Profile:LogoutBtn for the same action is \"Вийти\".",
+   "was": "Вихід",
+   "s": "Вийти"
+  },
+  {
+   "id": "Common:AddTag",
+   "type": "style",
+   "sev": "major",
+   "d": "Informal singular imperative; the same English is \"Додати тег\" in TagsPlaceholder.",
+   "was": "Додай тег",
+   "s": "Додати тег"
+  },
+  {
+   "id": "Common:ShareFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Dialog title uses the imperative while the sibling title ShareDocument uses the infinitive.",
+   "was": "Поділіться цією папкою",
+   "s": "Поділитися цією папкою"
+  },
+  {
+   "id": "Files:ShareFolderAction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sibling dialog titles (room, space, PDF form) say \"Поділитися ...\".",
+   "was": "Спільний доступ до папки",
+   "s": "Поділитися папкою"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra colon that English and other labels do not have.",
+   "was": "Домен:",
+   "s": "Домен"
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "\"простору робочого простору\" duplicates the word for workspace.",
+   "was": "Ви можете вимкнути заголовок у мобільній версії, щоб обмежити доступ до розділів простору робочого простору (подібно вимкненню лівого меню у версії для настільного комп’ютера).",
+   "s": "Ви можете вимкнути заголовок у мобільній версії, щоб обмежити доступ до розділів робочого простору (подібно вимкненню лівого меню у версії для настільного комп’ютера)."
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order; sibling history entries put the noun before the name.",
+   "was": "<1>«{{roomTitle}}»</1> агента створено",
+   "s": "Агента <1>«{{roomTitle}}»</1> створено"
+  },
+  {
+   "id": "Common:AgentRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"перейменовано\" needs the accusative of the animate noun, \"агента\".",
+   "was": "Агент <1>«{{oldRoomTitle}}»</1> перейменовано на <2>«{{roomTitle}}»</2>",
+   "s": "Агента <1>«{{oldRoomTitle}}»</1> перейменовано на <2>«{{roomTitle}}»</2>"
+  },
+  {
+   "id": "Common:CancelButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other \"cancel\" strings use \"Скасувати\"; \"Відмінити\" is the odd one out.",
+   "was": "Відмінити",
+   "s": "Скасувати"
+  },
+  {
+   "id": "Common:ActionCannotBeUndone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Other strings say \"скасувати\" for undoing an action.",
+   "was": "<1>Будь ласка, зверніть увагу:</1> цю дію неможливо буде відмінити.",
+   "s": "<1>Будь ласка, зверніть увагу:</1> цю дію неможливо буде скасувати."
+  },
+  {
+   "id": "Common:Settings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Texts send users to \"Налаштування\" (GoToSettings, NoMCPServersDescription, RememberHelper), but the section label says \"Параметри\".",
+   "was": "Параметри",
+   "s": "Налаштування"
+  },
+  {
+   "id": "Settings:LDAP",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring section is \"Налаштування SMTP\".",
+   "was": "Параметри LDAP",
+   "s": "Налаштування LDAP"
+  },
+  {
+   "id": "Settings:StorageManagement",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Links to this section call it \"керування сховищем\"; \"керування\" is used for management elsewhere.",
+   "was": "Управління сховищем",
+   "s": "Керування сховищем"
+  },
+  {
+   "id": "Settings:AdminsMessageSettingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin must be \"суперадміністратор\" by the glossary.",
+   "was": "Показуйте на сторінці входу форму, яка дозволяє звернутися до ваших повних адміністраторів.",
+   "s": "Показуйте на сторінці входу форму, яка дозволяє звернутися до ваших суперадміністраторів."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The role is \"Автор контенту\" elsewhere; \"Розробники\" names another role.",
+   "was": "Розробники контенту можуть використовувати чат і працювати з файлами у сховищі результатів.\nВони можуть завантажувати файли до бази знань, але не можуть керувати користувачами або отримувати доступ до налаштувань агента.",
+   "s": "Автори контенту можуть використовувати чат і працювати з файлами у сховищі результатів.\nВони можуть завантажувати файли до бази знань, але не можуть керувати користувачами або отримувати доступ до налаштувань агента."
+  },
+  {
+   "id": "CreateEditRoomDialog:ViewerInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Viewer is \"переглядач\" everywhere; \"глядач\" means a spectator.",
+   "was": "Інформація про глядача",
+   "s": "Інформація про переглядача"
+  },
+  {
+   "id": "Common:InsufficientFundsWithContact",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Payer is \"платник\" everywhere else.",
+   "was": "Ваш гаманець має недостатньо коштів. Будь ласка, зверніться до оплатувача (<1>{{email}}</1>), щоб поповнити його та спробувати повторити покупку.",
+   "s": "Ваш гаманець має недостатньо коштів. Будь ласка, зверніться до платника (<1>{{email}}</1>), щоб поповнити його та спробувати повторити покупку."
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Payer is \"платник\" everywhere else; \"Платіжник\" is not the term.",
+   "was": "Тільки Платіжник може керувати цим розділом. <1>Дізнатися більше</1>",
+   "s": "Тільки Платник може керувати цим розділом. <1>Дізнатися більше</1>"
+  },
+  {
+   "id": "Common:StartFillingBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Member is \"учасник\" everywhere else.",
+   "was": "Виберіть, хто заповнюватиме поля для кожної ролі одержувача у цій формі. Виберіть роль одержувача та призначте її члену простору.",
+   "s": "Виберіть, хто заповнюватиме поля для кожної ролі одержувача у цій формі. Виберіть роль одержувача та призначте її учаснику простору."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Result\" is left in English; sibling role descriptions say \"сховище результатів\".",
+   "was": "Менеджери агентів можуть керувати призначеним агентом AI, запрошувати нових користувачів та призначати ролі нижчого рівня.\nВони можуть використовувати чат, завантажувати файли знань, працювати зі сховищем Result та керувати налаштуваннями чату.",
+   "s": "Менеджери агентів можуть керувати призначеним агентом AI, запрошувати нових користувачів та призначати ролі нижчого рівня.\nВони можуть використовувати чат, завантажувати файли знань, працювати зі сховищем результатів та керувати налаштуваннями чату."
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is \"одержувач\" in most strings; \"отримувач\" names the same role differently.",
+   "was": "Форма успішно надіслана до {{roomName}}. Призначте ролі отримувача обраним користувачам, щоб дозволити заповнення форми. Ви хочете продовжити зараз чи повернутися до цього пізніше?",
+   "s": "Форма успішно надіслана до {{roomName}}. Призначте ролі одержувача обраним користувачам, щоб дозволити заповнення форми. Ви хочете продовжити зараз чи повернутися до цього пізніше?"
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is \"одержувач\" in most strings; \"отримувач\" names the same role differently.",
+   "was": "Надіслали свою частину. Форма була надіслана наступному отримувачу.",
+   "s": "Надіслали свою частину. Форма була надіслана наступному одержувачу."
+  },
+  {
+   "id": "Common:RecipientBasedFilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is \"одержувач\" in most strings; \"отримувач\" names the same role differently.",
+   "was": "Рольове заповнення для отримувача",
+   "s": "Рольове заповнення для одержувача"
+  },
+  {
+   "id": "Common:StartFillingBarHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is \"одержувач\" in most strings; \"отримувач\" names the same role differently.",
+   "was": "Як працює призначення отримувача",
+   "s": "Як працює призначення одержувача"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceStartCollectingResponsesPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is \"одержувач\" in most strings; \"отримувач\" names the same role differently.",
+   "was": "Почніть збирання відповідей за вибраною формою після перевірки отримувачів, доступу, терміну та готовності форми. Якщо ця інформація не вказана, запитайте мене про форму, отримувачів, спосіб доступу та термін приймання відповідей.",
+   "s": "Почніть збирання відповідей за вибраною формою після перевірки одержувачів, доступу, терміну та готовності форми. Якщо ця інформація не вказана, запитайте мене про форму, одержувачів, спосіб доступу та термін приймання відповідей."
+  },
+  {
+   "id": "CompletedForm:FormVDRNextRecepientDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is \"одержувач\" in most strings; \"отримувач\" names the same role differently.",
+   "was": "Вже надіслано сповіщення користувачу, призначеному першим отримувачем, з проханням заповнити форму. Ви можете перейти до кімнати або поділитися посиланням для заповнення з учасниками.",
+   "s": "Вже надіслано сповіщення користувачу, призначеному першим одержувачем, з проханням заповнити форму. Ви можете перейти до кімнати або поділитися посиланням для заповнення з учасниками."
+  },
+  {
+   "id": "Common:SelectorInfoBarOfVDRDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Recipient roles are assigned to the participants; the translation assigns \"roles of room participants\" and loses \"recipient\".",
+   "was": "Поділіться своєю формою через Віртуальну кімнату даних. Призначте ролі учасників кімнати, щоб вони могли заповнити форму відповідно. Оберіть існуючу кімнату або створіть нову.",
+   "s": "Поділіться своєю формою через Віртуальну кімнату даних. Призначте учасникам кімнати ролі одержувачів, щоб вони могли заповнити форму належним чином. Оберіть існуючу кімнату або створіть нову."
+  },
+  {
+   "id": "Common:Addons",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Add-on is \"доповнення\" in most billing strings; \"надбудова\" names the same thing differently.",
+   "was": "Надбудови",
+   "s": "Доповнення"
+  },
+  {
+   "id": "Common:ConnectAndConfigureAddons",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Add-on is \"доповнення\" in most billing strings; \"надбудова\" names the same thing differently.",
+   "was": "Цей розділ використовується для підключення та налаштування надбудов.",
+   "s": "Цей розділ використовується для підключення та налаштування доповнень."
+  },
+  {
+   "id": "Common:NeedMoreGoToAddons",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Add-on is \"доповнення\" in most billing strings; \"надбудова\" names the same thing differently.",
+   "was": "Потрібно більше? Перейдіть до <1>Надбудов</1>",
+   "s": "Потрібно більше? Перейдіть до <1>Доповнень</1>"
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Add-on is \"доповнення\" in most billing strings; \"надбудова\" names the same thing differently.",
+   "was": "Ми не змогли знайти контакт, що відповідає електронній пошті Stripe. Білінг та надбудови продовжуватимуть працювати, але ми рекомендуємо звернутися до власника робочого простору, щоб призначити нового платника.",
+   "s": "Ми не змогли знайти контакт, що відповідає електронній пошті Stripe. Білінг та доповнення продовжуватимуть працювати, але ми рекомендуємо звернутися до власника робочого простору, щоб призначити нового платника."
+  },
+  {
+   "id": "Common:UnknownPayerForOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Add-on is \"доповнення\" and plan is \"план\" in most billing strings.",
+   "was": "Тариф, гаманець і надбудови продовжують працювати. Щоб хтось міг поповнювати гаманець і змінювати тариф, замініть адресу електронної пошти клієнта в Stripe на адресу суперадміністратора.",
+   "s": "План, гаманець і доповнення продовжують працювати. Щоб хтось міг поповнювати гаманець і змінювати план, замініть адресу електронної пошти клієнта в Stripe на адресу суперадміністратора."
+  },
+  {
+   "id": "Common:WalletSectionDescriptionAddons",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Add-on is \"доповнення\" in most billing strings; \"надбудова\" names the same thing differently.",
+   "was": "Гаманець дозволяє легко купувати надбудови, такі як сховище, інструменти AI та резервні копії. Додайте кредити та виберіть потрібні <1>надбудови</1>, щоб почати.",
+   "s": "Гаманець дозволяє легко купувати доповнення, такі як сховище, інструменти AI та резервні копії. Додайте кредити та виберіть потрібні <1>доповнення</1>, щоб почати."
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The menu path must repeat the real labels: Billing is \"Білінг\", add-ons are \"доповнення\".",
+   "was": "Детальна історія транзакцій, статистика використання та керування сервісом доступні в розділі Оплата > Надбудови > Агенти та інструменти AI.",
+   "s": "Детальна історія транзакцій, статистика використання та керування сервісом доступні в розділі Білінг > Доповнення > Агенти та інструменти AI."
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The menu path must repeat the real labels: Billing is \"Білінг\", add-ons are \"доповнення\".",
+   "was": "Детальна історія транзакцій, статистика використання та керування сервісом доступні в розділі Оплата > Надбудови > AI-пошук.",
+   "s": "Детальна історія транзакцій, статистика використання та керування сервісом доступні в розділі Білінг > Доповнення > AI-пошук."
+  },
+  {
+   "id": "DocsConnect:OptionalAddOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Add-on is \"доповнення\"; \"опція\" loses the term.",
+   "was": "Додаткова опція",
+   "s": "Необов'язкове доповнення"
+  },
+  {
+   "id": "Common:CurrentPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is \"план\" / \"тарифний план\"; the bare \"тариф\" (rate) is a second name for it.",
+   "was": "Поточний тариф",
+   "s": "Поточний план"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is \"план\" / \"тарифний план\"; the bare \"тариф\" (rate) is a second name for it.",
+   "was": "Очікується оплата. Щойно кошти надійдуть на гаманець, оплатіть тариф до {{date}}, щоб уникнути блокування порталу.",
+   "s": "Очікується оплата. Щойно кошти надійдуть на гаманець, оплатіть план до {{date}}, щоб уникнути блокування порталу."
+  },
+  {
+   "id": "Common:GracePeriodAwaitingPaymentNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is \"план\", not the bare \"тариф\", and renew is \"поновити\" elsewhere.",
+   "was": "<1>Пільговий період: {{fromDate}} – {{byDate}} (залишилося днів: {{delayDaysCount}}).</1> Очікується оплата. Щойно кошти надійдуть на гаманець, оплатіть тариф, щоб продовжити його. Усі функції залишаються доступними до {{byDate}}.",
+   "s": "<1>Пільговий період: {{fromDate}} – {{byDate}} (залишилося днів: {{delayDaysCount}}).</1> Очікується оплата. Щойно кошти надійдуть на гаманець, оплатіть план, щоб поновити його. Усі функції залишаються доступними до {{byDate}}."
+  },
+  {
+   "id": "Common:PayerHandOverHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is \"план\" / \"тарифний план\"; the bare \"тариф\" (rate) is a second name for it.",
+   "was": "Щоб передати керування оплатою, замініть адресу електронної пошти клієнта в Stripe на адресу іншого суперадміністратора. Гаманець, картка й тариф залишаться без змін.",
+   "s": "Щоб передати керування оплатою, замініть адресу електронної пошти клієнта в Stripe на адресу іншого суперадміністратора. Гаманець, картка й план залишаться без змін."
+  },
+  {
+   "id": "Common:PayerResponsibleForBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is \"план\" / \"тарифний план\"; the bare \"тариф\" (rate) is a second name for it.",
+   "was": "Платник поповнює гаманець, змінює тариф і керує карткою.",
+   "s": "Платник поповнює гаманець, змінює план і керує карткою."
+  },
+  {
+   "id": "Common:PaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is \"план\" / \"тарифний план\"; the bare \"тариф\" (rate) is a second name for it.",
+   "was": "Оплачує тариф і поповнення гаманця.",
+   "s": "Оплачує план і поповнення гаманця."
+  },
+  {
+   "id": "Common:UnknownPayerOwnerUnpaid",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is \"план\" / \"тарифний план\"; the bare \"тариф\" (rate) is a second name for it.",
+   "was": "Щоб оплатити тариф, замініть адресу електронної пошти клієнта в Stripe на адресу суперадміністратора.",
+   "s": "Щоб оплатити план, замініть адресу електронної пошти клієнта в Stripe на адресу суперадміністратора."
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrading a plan is \"підвищити план\"; \"оновити\" means update and is used for \"plan updated\".",
+   "was": "Оновлення плану",
+   "s": "Підвищення плану"
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrading a plan is \"підвищити план\"; \"оновити\" means update and is used for \"plan updated\".",
+   "was": "Перевищено квоту сховища. Звільніть місце або оновіть план, а потім повторіть спробу.",
+   "s": "Перевищено квоту сховища. Звільніть місце або підвищте план, а потім повторіть спробу."
+  },
+  {
+   "id": "UploadPanel:NotEnoughStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upgrading a plan is \"підвищити план\"; \"оновити\" means update and is used for \"plan updated\".",
+   "was": "Звільніть місце або оновіть план, а потім повторіть спробу.",
+   "s": "Звільніть місце або підвищте план, а потім повторіть спробу."
+  },
+  {
+   "id": "Common:BillingOverview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing is \"Білінг\"; \"Огляд платежів\" is an overview of payments, a separate item.",
+   "was": "Огляд платежів",
+   "s": "Огляд білінгу"
+  },
+  {
+   "id": "Common:OpenPortalBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing is the section \"Білінг\".",
+   "was": "Перейти до оплати робочого простору",
+   "s": "Перейти до білінгу робочого простору"
+  },
+  {
+   "id": "Common:BillingPortalNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing is \"білінг\"; \"виставлення рахунків\" is only invoicing.",
+   "was": "Для повного керування виставленням рахунків та підписками, будь ласка, відвідайте робочий простір.",
+   "s": "Для повного керування білінгом та підписками, будь ласка, відвідайте робочий простір."
+  },
+  {
+   "id": "Common:DueTodayProrationTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing cycle is \"розрахунковий цикл\" in other strings; several names are used for it.",
+   "was": "Сьогодні ви сплачуєте лише за вибрану кількість адміністраторів на решту днів до дати оплати. Надалі повна сума стягуватиметься один раз за платіжний цикл у вашу звичайну дату оплати.",
+   "s": "Сьогодні ви сплачуєте лише за вибрану кількість адміністраторів на решту днів до дати оплати. Надалі повна сума стягуватиметься один раз за розрахунковий цикл у вашу звичайну дату оплати."
+  },
+  {
+   "id": "Common:PartialPaymentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing cycle is \"розрахунковий цикл\" in other strings; the comma after the opening adverb is also wrong.",
+   "was": "Згодом, повна сума буде стягуватися один раз за кожний білінг-цикл у звичайну дату оплати.",
+   "s": "Надалі повна сума буде стягуватися один раз за кожен розрахунковий цикл у звичайну дату оплати."
+  },
+  {
+   "id": "Common:RemainingDays",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing cycle is \"розрахунковий цикл\" in other strings; several names are used for it.",
+   "was": "Залишилось днів у тарифікаційному циклі: {{count}}",
+   "s": "Залишилось днів у розрахунковому циклі: {{count}}"
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing period is \"розрахунковий період\" in other strings; several names are used for it.",
+   "was": "Ви збережете повний доступ {{amount}} до кінця вашого періоду оплати. Якщо ваш обсяг сховища перевищить новий ліміт на початку наступного періоду, вам буде нараховано оплату за фактичне використання, округлене до найближчого {{storageUnit}}.",
+   "s": "Ви збережете повний доступ {{amount}} до кінця вашого оплаченого розрахункового періоду. Якщо ваш обсяг сховища перевищить новий ліміт на початку наступного періоду, вам буде нараховано оплату за фактичне використання, округлене до найближчого {{storageUnit}}."
+  },
+  {
+   "id": "Common:TariffAdminAdjustmentWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing period is \"розрахунковий період\" in other strings; several names are used for it.",
+   "was": "Ваш поточний ліміт у {{admins}} адміністраторів зберігається до кінця вашого платіжного періоду. Якщо ви перевищите новий ліміт, плата стягуватиметься на основі призначених вам адміністраторів.",
+   "s": "Ваш поточний ліміт у {{admins}} адміністраторів зберігається до кінця вашого розрахункового періоду. Якщо ви перевищите новий ліміт, плата стягуватиметься на основі призначених вам адміністраторів."
+  },
+  {
+   "id": "Common:SubscriptionAutoRenewed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same English is translated \"поновлена ... характеристиками\" elsewhere.",
+   "was": "Підписка буде автоматично продовжена {{finalDate}} з оновленими цінами та специфікаціями.",
+   "s": "Підписка буде автоматично поновлена {{finalDate}} з оновленими цінами та характеристиками."
+  },
+  {
+   "id": "Common:ActivateRenewalDescr",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Renewal is \"поновлення\"; \"оновлення\" means a software update.",
+   "was": "Щоб активувати оновлення, яке ви вже купили, завантажте його нижче та натисніть «Активувати».",
+   "s": "Щоб активувати поновлення, яке ви вже купили, завантажте його нижче та натисніть «Активувати»."
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Grace period is \"пільговий період\" in the other strings.",
+   "was": "Період відстрочки діє <1>з {{fromDate}} до {{byDate}}</1> (залишок днів: {{delayDaysCount}}).",
+   "s": "Пільговий період діє <1>з {{fromDate}} до {{byDate}}</1> (залишилося днів: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Grace period is \"пільговий період\" in the other strings.",
+   "was": "Ліцензія закінчилася. Період відстрочки розпочався <1>{{date}}</1>",
+   "s": "Ліцензія закінчилася. Пільговий період розпочався <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:FreeDaysLeft",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Free\" is \"безкоштовний\" in the rest of the interface.",
+   "was": "Залишилося безплатних днів: {{count}}",
+   "s": "Залишилося безкоштовних днів: {{count}}"
+  },
+  {
+   "id": "Common:UpgradeToProBannerHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Free\" is \"безкоштовний\" in the rest of the interface.",
+   "was": "Отримайте безплатний доступ до корпоративного офісного пакета на 30 днів.",
+   "s": "Отримайте безкоштовний доступ до корпоративного офісного пакета на 30 днів."
+  },
+  {
+   "id": "Common:AIAgentNotificationsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\" in most strings and in the glossary form of the service name.",
+   "was": "Сповіщення AI-агента вимкнені",
+   "s": "Сповіщення агента AI вимкнені"
+  },
+  {
+   "id": "Common:AIAgentNotificationsEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\" in most strings and in the glossary form of the service name.",
+   "was": "Сповіщення AI-агента увімкнені",
+   "s": "Сповіщення агента AI увімкнені"
+  },
+  {
+   "id": "Common:ContactAdminToActivateAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\" in most strings; the sentence also needs an imperative, not an infinitive.",
+   "was": "<1>Агенти та інструменти AI не активні.</1> Зв'язатися з суперадміністратором для активації агентів та інструментів AI та створення нових AI-агентів.",
+   "s": "<1>Агенти та інструменти AI не активні.</1> Зверніться до суперадміністратора, щоб активувати агентів та інструменти AI і створювати нових агентів AI."
+  },
+  {
+   "id": "Common:EmptyAIAgentsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\" in most strings and in the glossary form of the service name.",
+   "was": "Створіть свого AI-агента",
+   "s": "Створіть свого агента AI"
+  },
+  {
+   "id": "Common:GracePeriodActivatedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\" in most strings and in the glossary form of the service name.",
+   "was": "Протягом пільгового періоду адміністратори не можуть додавати нових користувачів, створювати нові кімнати, зашифровані кімнати чи AI-агентів. Після закінчення пільгового періоду робочий простір стане недоступним до моменту здійснення платежу.",
+   "s": "Протягом пільгового періоду адміністратори не можуть додавати нових користувачів, створювати нові кімнати, зашифровані кімнати чи агентів AI. Після закінчення пільгового періоду робочий простір стане недоступним до моменту здійснення платежу."
+  },
+  {
+   "id": "Common:GracePeriodActivatedNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\" in most strings and in the glossary form of the service name.",
+   "was": "<1>Пільговий період: {{fromDate}} – {{byDate}} (залишилося днів: {{delayDaysCount}}).</1> Протягом цього часу адміністратори не можуть додавати користувачів, створювати кімнати, зашифровані кімнати чи AI-агентів. Після {{byDate}} робочий простір стане недоступним до моменту здійснення платежу.",
+   "s": "<1>Пільговий період: {{fromDate}} – {{byDate}} (залишилося днів: {{delayDaysCount}}).</1> Протягом цього часу адміністратори не можуть додавати користувачів, створювати кімнати, зашифровані кімнати чи агентів AI. Після {{byDate}} робочий простір стане недоступним до моменту здійснення платежу."
+  },
+  {
+   "id": "Common:LibraryStep3Desc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\" in most strings and is declined as animate.",
+   "was": "Отримайте результати з заповнених форм та використовуйте AI-агенти для обробки даних",
+   "s": "Отримайте результати з заповнених форм та використовуйте агентів AI для обробки даних"
+  },
+  {
+   "id": "Common:NoAccessAIAgentTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\" in most strings and in the glossary form of the service name.",
+   "was": "Вибачте, у вас немає доступу до цього AI-агента",
+   "s": "Вибачте, у вас немає доступу до цього агента AI"
+  },
+  {
+   "id": "Common:NoAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\" in most strings and in the glossary form of the service name.",
+   "was": "Немає AI-агента",
+   "s": "Немає агента AI"
+  },
+  {
+   "id": "Common:PlanPaymentOverdue",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\" in most strings and in the glossary form of the service name.",
+   "was": "Не вдається додати нових користувачів, створити нові кімнати, зашифровані кімнати чи AI-агентів. Оплата плану {{planName}} прострочена.",
+   "s": "Не вдається додати нових користувачів, створити нові кімнати, зашифровані кімнати чи агентів AI. Оплата плану {{planName}} прострочена."
+  },
+  {
+   "id": "Common:RoleNewUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI agent is \"агент AI\", as in the next sentence of the same string.",
+   "was": "Заходить лише до кімнат, куди його запросили, бачить результати, які видав AI-агент, і спільні чати. Не може створювати кімнати та агентів AI. Повний доступ до розділу {{sectionName}}.",
+   "s": "Заходить лише до кімнат, куди його запросили, бачить результати, які видав агент AI, і спільні чати. Не може створювати кімнати та агентів AI. Повний доступ до розділу {{sectionName}}."
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tools are \"інструменти AI\" everywhere; AI is not spelled out in the interface.",
+   "was": "Успішно активовано сервіс інструментів на основі штучного інтелекту.",
+   "s": "Сервіс інструментів AI успішно ввімкнено."
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is not spelled out in the rest of the interface.",
+   "was": "Ми аналізуємо та обробляємо цей файл, щоб його можна було використовувати штучним інтелектом як частину бази знань. Після завершення підготовки файл буде доступний для пошуку, резюме та інших функцій, що працюють на основі штучного інтелекту.",
+   "s": "Ми аналізуємо та обробляємо цей файл, щоб його можна було використовувати в AI як частину бази знань. Після завершення підготовки файл буде доступний для пошуку, резюме та інших функцій, що працюють на основі AI."
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI search is \"AI-пошук\" everywhere else.",
+   "was": "Пошук з AI потребує агентів та інструментів AI.",
+   "s": "AI-пошук потребує агентів та інструментів AI."
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled \"Чат AI\"; the tour must quote the real label.",
+   "was": "Кожен завершений файл має назву з номером, ім'ям подавача та датою подання. Використовуйте кнопку AI-чат, щоб поставити запитання або отримати резюме щодо поданих матеріалів.",
+   "s": "Кожен завершений файл має назву з номером, ім'ям подавача та датою подання. Використовуйте кнопку «Чат AI», щоб поставити запитання або отримати резюме щодо поданих матеріалів."
+  },
+  {
+   "id": "Common:AIProviderOutOfCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "У провайдера AI закінчилися кредити",
+   "s": "У постачальника AI закінчилися кредити"
+  },
+  {
+   "id": "Common:AIProviderOutOfCreditsTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Поповніть рахунок у провайдера та повторіть запит",
+   "s": "Поповніть рахунок у постачальника та повторіть запит"
+  },
+  {
+   "id": "Common:CacheLifetimeDependsOnProvider",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Час життя кешу залежить від провайдера",
+   "s": "Час життя кешу залежить від постачальника"
+  },
+  {
+   "id": "Common:KnowledgeRoomCreationNeedsVectorizationAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Кімнату знань можна створити, коли запрацює векторизація: налаштуйте провайдера вбудовування в налаштуваннях AI.",
+   "s": "Кімнату знань можна створити, коли запрацює векторизація: налаштуйте постачальника вбудовування в налаштуваннях AI."
+  },
+  {
+   "id": "Common:KnowledgeRoomCreationNeedsVectorizationUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Кімнату знань можна створити, коли запрацює векторизація. Зверніться до суперадміністратора, щоб налаштувати провайдера вбудовування.",
+   "s": "Кімнату знань можна створити, коли запрацює векторизація. Зверніться до суперадміністратора, щоб налаштувати постачальника вбудовування."
+  },
+  {
+   "id": "Common:KnowledgeRoomVectorizationOffAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Векторизація не працює: до цієї кімнати не можна додавати файли, і її не можна використовувати як базу знань, доки в налаштуваннях AI не налаштовано провайдера вбудовування.",
+   "s": "Векторизація не працює: до цієї кімнати не можна додавати файли, і її не можна використовувати як базу знань, доки в налаштуваннях AI не налаштовано постачальника вбудовування."
+  },
+  {
+   "id": "Common:KnowledgeRoomVectorizationOffUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Векторизація не працює: до цієї кімнати не можна додавати файли, і її не можна використовувати як базу знань. Зверніться до суперадміністратора, щоб налаштувати провайдера вбудовування.",
+   "s": "Векторизація не працює: до цієї кімнати не можна додавати файли, і її не можна використовувати як базу знань. Зверніться до суперадміністратора, щоб налаштувати постачальника вбудовування."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "База знань наразі вимкнена. Щоб активувати семантичний пошук та обробку документів для ваших агентів AI, будь ласка, налаштуйте провайдера вбудовування в налаштуваннях робочого простору.",
+   "s": "База знань наразі вимкнена. Щоб активувати семантичний пошук та обробку документів для ваших агентів AI, будь ласка, налаштуйте постачальника вбудовування в налаштуваннях робочого простору."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "База знань наразі вимкнена. Щоб активувати семантичний пошук та обробку документів для агентів AI, зверніться до суперадміністратора, щоб він налаштував провайдера вбудовування.",
+   "s": "База знань наразі вимкнена. Щоб активувати семантичний пошук та обробку документів для агентів AI, зверніться до суперадміністратора, щоб він налаштував постачальника вбудовування."
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesNeedVectorizationAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Базу знань можна створити, коли запрацює векторизація: налаштуйте провайдера вбудовування в налаштуваннях AI.",
+   "s": "Базу знань можна створити, коли запрацює векторизація: налаштуйте постачальника вбудовування в налаштуваннях AI."
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesNeedVectorizationUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Базу знань можна створити, коли запрацює векторизація. Зверніться до суперадміністратора, щоб налаштувати провайдера вбудовування.",
+   "s": "Базу знань можна створити, коли запрацює векторизація. Зверніться до суперадміністратора, щоб налаштувати постачальника вбудовування."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Підключіть провайдера AI в налаштуваннях робочого простору, щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити корисну інформацію.",
+   "s": "Підключіть постачальника AI в налаштуваннях робочого простору, щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити корисну інформацію."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Попросіть <1>суперадміністратора</1> підключити та увімкнути провайдера AI в налаштуваннях робочого простору, щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити інсайти.",
+   "s": "Попросіть <1>суперадміністратора</1> підключити та увімкнути постачальника AI в налаштуваннях робочого простору, щоб аналізувати дані форм за допомогою «Ask AI», створювати діаграми та знаходити інсайти."
+  },
+  {
+   "id": "DocsConnect:EnableWopiDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Дозволити інтеграції з провайдерами сховищ, сумісними з WOPI",
+   "s": "Дозволити інтеграції з постачальниками сховищ, сумісними з WOPI"
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyConnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Провайдер успішно підключений",
+   "s": "Постачальник успішно підключений"
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyDisconnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is \"постачальник\" (Provider, Select provider, AI provider); \"провайдер\" is a second name for it.",
+   "was": "Провайдер успішно відключений",
+   "s": "Постачальник успішно відключений"
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Hyphen is needed in the compound, as in ConnectMCPServersTitle.",
+   "was": "MCP сервер",
+   "s": "MCP-сервер"
+  },
+  {
+   "id": "Common:MCPServers",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Hyphen is needed in the compound, as in ConnectMCPServersTitle.",
+   "was": "MCP сервери",
+   "s": "MCP-сервери"
+  },
+  {
+   "id": "Common:MCPSettingTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Hyphen is needed in the compound, as in ConnectMCPServersTitle.",
+   "was": "MCP сервери",
+   "s": "MCP-сервери"
+  },
+  {
+   "id": "Common:KnowledgeKeyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "API key is \"ключ API\" everywhere else.",
+   "was": "Введіть API-ключ, отриманий від вашого постачальника бази знань.",
+   "s": "Введіть ключ API, отриманий від вашого постачальника бази знань."
+  },
+  {
+   "id": "Settings:ApiKeysCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "API key is \"ключ API\" everywhere else; the two verbs also govern different cases.",
+   "was": "Створюйте та керуйте всіма API-ключами для вашої {{organizationName}} {{productName}}.",
+   "s": "Створюйте ключі API та керуйте ними для вашої {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrationsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is \"вебхук\" everywhere else and by the current orthography.",
+   "was": "Використовуйте веб-хуки для надсилання даних до власної системи або підключіть форми до тисяч сервісів через Zapier.",
+   "s": "Використовуйте вебхуки для надсилання даних до власної системи або підключіть форми до тисяч сервісів через Zapier."
+  },
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"автентифікація\" elsewhere; \"аутентифікація\" is a Russianism.",
+   "was": "PKCE не є формою аутентифікації клієнта, а також не є заміною секрету клієнта або іншого типу аутентифікації клієнта. PKCE рекомендується, навіть якщо клієнт використовує секрет клієнта або іншу форму аутентифікації клієнта, таку як private_key_jwt.<br/> <strong>Примітка.</strong> Оскільки PKCE не є заміною аутентифікації клієнта, він не дозволяє розглядати публічного клієнта як конфіденційного.",
+   "s": "PKCE не є формою автентифікації клієнта, а також не є заміною секрету клієнта або іншого типу автентифікації клієнта. PKCE рекомендується, навіть якщо клієнт використовує секрет клієнта або іншу форму автентифікації клієнта, таку як private_key_jwt.<br/> <strong>Примітка.</strong> Оскільки PKCE не є заміною автентифікації клієнта, він не дозволяє розглядати публічного клієнта як конфіденційного."
+  },
+  {
+   "id": "OAuth:AuthenticationMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"автентифікація\" elsewhere; \"аутентифікація\" is a Russianism.",
+   "was": "Метод аутентифікації",
+   "s": "Метод автентифікації"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"автентифікація\" elsewhere; \"аутентифікація\" is a Russianism.",
+   "was": "Після того як ви відкликаєте згоду на використання даних аутентифікації {{productName}} {{organizationName}} в службі {{name}}, {{productName}} {{organizationName}} припинить автоматично входити до {{name}}. Ваш обліковий запис в {{name}} не буде видалено.",
+   "s": "Після того як ви відкликаєте згоду на використання даних автентифікації {{productName}} {{organizationName}} в службі {{name}}, {{productName}} {{organizationName}} припинить автоматично входити до {{name}}. Ваш обліковий запис в {{name}} не буде видалено."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"автентифікація\" elsewhere; \"аутентифікація\" is a Russianism.",
+   "was": "Після того як ви відкликаєте згоду на використання даних аутентифікації {{productName}} {{organizationName}} в службах, {{productName}} {{organizationName}} припинить автоматичний вхід. Ваші облікові записи не буде видалено.",
+   "s": "Після того як ви відкликаєте згоду на використання даних автентифікації {{productName}} {{organizationName}} в службах, {{productName}} {{organizationName}} припинить автоматичний вхід. Ваші облікові записи не буде видалено."
+  },
+  {
+   "id": "login/Errors:SsoAttributesNotFound",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"автентифікація\" elsewhere; \"аутентифікація\" is a Russianism.",
+   "was": "Помилка аутентифікації (атрибути твердження не знайдено)",
+   "s": "Помилка автентифікації (атрибути твердження не знайдено)"
+  },
+  {
+   "id": "login/Errors:SsoAuthFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"автентифікація\" elsewhere; \"аутентифікація\" is a Russianism.",
+   "was": "Помилка аутентифікації",
+   "s": "Помилка автентифікації"
+  },
+  {
+   "id": "login/Errors:SsoSettingsNotValidToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"автентифікація\" elsewhere; \"аутентифікація\" is a Russianism.",
+   "was": "Недійсний маркер аутентифікації",
+   "s": "Недійсний маркер автентифікації"
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"автентифікація\" elsewhere; \"аутентифікація\" is a Russianism.",
+   "was": "Двофакторна аутентифікація — це більш надійний спосіб доступу користувачів до робочого простору. Після введення облікових даних користувач має ввести код із SMS-повідомлення, отриманого на номер мобільного телефону, який було вказано під час першого входу до робочого простору, або код із застосунку для аутентифікації.",
+   "s": "Двофакторна автентифікація — це більш надійний спосіб доступу користувачів до робочого простору. Після введення облікових даних користувач має ввести код із SMS-повідомлення, отриманого на номер мобільного телефону, який було вказано під час першого входу до робочого простору, або код із застосунку для автентифікації."
+  },
+  {
+   "id": "SMTPSettings:AuthViaNTLM",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"автентифікація\" elsewhere; \"аутентифікація\" is a Russianism.",
+   "was": "Аутентифікація через NTLM",
+   "s": "Автентифікація через NTLM"
+  },
+  {
+   "id": "OAuth:AuthButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authentication is \"автентифікація\" elsewhere; \"аутентифікація\" is a Russianism.",
+   "was": "Кнопка «Аутентифікація»",
+   "s": "Кнопка автентифікації"
+  },
+  {
+   "id": "OAuth:ClientHelpButton",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "App scopes are \"області дії\", not \"ділянки\" (plots); authentication is \"автентифікація\"; a comma is missing before \"зможе\".",
+   "was": "Облікові дані для використання OAuth 2.0 як типу аутентифікації.<br/> <strong>Примітка.</strong> Будь-який адміністратор підприємства, який знає ідентифікатор клієнта застосунку зможе отримати інформацію про застосунок, включно з назвою застосунку, типом аутентифікації, ділянками застосунку та URI-адресою перенаправлення.",
+   "s": "Облікові дані для використання OAuth 2.0 як типу автентифікації.<br/> <strong>Примітка.</strong> Будь-який адміністратор підприємства, який знає ідентифікатор клієнта застосунку, зможе отримати інформацію про застосунок, включно з назвою застосунку, типом автентифікації, областями дії застосунку та URI-адресою перенаправлення."
+  },
+  {
+   "id": "login/Errors:SsoSettingsEmptyToken",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Authentication is translated as authorization, and token is \"маркер\" in the sibling errors.",
+   "was": "Токен авторизації не знайдено",
+   "s": "Маркер автентифікації не знайдено"
+  },
+  {
+   "id": "OAuth:EnterToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "OAuth token is \"маркер\" in all other OAuth strings.",
+   "was": "Введіть токен",
+   "s": "Введіть маркер"
+  },
+  {
+   "id": "OAuth:Scopes",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "OAuth scope is an area of permissions; \"ділянка\" is a plot of land, and WebPlugins uses \"Області дії\".",
+   "was": "Ділянки",
+   "s": "Області дії"
+  },
+  {
+   "id": "OAuth:ScopesHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "OAuth scope is an area of permissions; \"ділянка\" is a plot of land.",
+   "was": "Ділянки доступу",
+   "s": "Області доступу"
+  },
+  {
+   "id": "OAuth:ScopesHelp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "OAuth scope is an area of permissions; \"ділянка\" is a plot of land.",
+   "was": "Ділянки використовуються для обмеження доступу застосунку до всіх пов'язаних із користувачем даних. Вони дозволяють вказати, який саме доступ потрібен.",
+   "s": "Області дії використовуються для обмеження доступу застосунку до всіх пов'язаних із користувачем даних. Вони дозволяють вказати, який саме доступ потрібен."
+  },
+  {
+   "id": "OAuth:GenerateTokenScope",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "OAuth scope is an area of permissions; \"ділянкові застосунки\" makes no sense.",
+   "was": "Для ділянкових застосунків маркер матиме таку ж ділянку, як застосунок.",
+   "s": "Для застосунків з обмеженими областями дії маркер матиме ті самі області дії, що й застосунок."
+  },
+  {
+   "id": "PeopleTranslations:DisableUserButton",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Accounts are \"деактивувати\" for guests and own account; \"відключити\" is a third word for the same action.",
+   "was": "Відключити",
+   "s": "Деактивувати"
+  },
+  {
+   "id": "PeopleTranslations:EnableUserButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Включити\" (include) is a Russianism for enable; accounts are \"активувати\".",
+   "was": "Включити",
+   "s": "Активувати"
+  },
+  {
+   "id": "PeopleTranslations:DisabledEmployeeStatus",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A disabled account is \"деактивований\" for guests and own account.",
+   "was": "Відключено",
+   "s": "Деактивовано"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest version of the dialog says \"деактивувати\"; people are not switched off.",
+   "was": "Вимкнути користувача",
+   "s": "Деактивувати користувача"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest version of the dialog says \"деактивувати\"; people are not switched off.",
+   "was": "Вимкнути користувачів",
+   "s": "Деактивувати користувачів"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest version of the dialog says \"активувати\"; people are not switched on.",
+   "was": "Увімкнути користувача",
+   "s": "Активувати користувача"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest version of the dialog says \"активувати\"; people are not switched on.",
+   "was": "Увімкнути користувачів",
+   "s": "Активувати користувачів"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest version of the dialog says \"деактивувати\"; people are not switched off.",
+   "was": "Якщо ви вимкнете цього користувача, він не зможе увійти до робочого простору, але його документи та дані залишаться недоторканими.",
+   "s": "Якщо ви деактивуєте цього користувача, він не зможе увійти до робочого простору, але його документи та дані залишаться недоторканими."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest version of the dialog says \"деактивувати\"; people are not switched off.",
+   "was": "Якщо ви вимкнете цих користувачів, вони не зможуть увійти до робочого простору, але їхні документи та дані залишаться недоторканими.",
+   "s": "Якщо ви деактивуєте цих користувачів, вони не зможуть увійти до робочого простору, але їхні документи та дані залишаться недоторканими."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest version of the dialog says \"активувати\"; people are not switched on.",
+   "was": "Якщо ви ввімкнете цього користувача, він знову зможе увійти до робочого простору та отримати доступ до своїх документів і даних.",
+   "s": "Якщо ви активуєте цього користувача, він знову зможе увійти до робочого простору та отримати доступ до своїх документів і даних."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest version of the dialog says \"активувати\"; people are not switched on.",
+   "was": "Якщо ви ввімкнете цих користувачів, вони знову зможуть увійти до робочого простору та отримати доступ до своїх документів і даних.",
+   "s": "Якщо ви активуєте цих користувачів, вони знову зможуть увійти до робочого простору та отримати доступ до своїх документів і даних."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest version of the dialog says \"деактивувати\"; people are not switched off.",
+   "was": "Ви можете пізніше видалити або ввімкнути вимкнених користувачів, якщо необхідно. Зауважте, що ви не можете вимкнути користувача «Власник» і себе.",
+   "s": "Ви можете пізніше видалити або активувати деактивованих користувачів, якщо необхідно. Зауважте, що ви не можете деактивувати власника та себе."
+  },
+  {
+   "id": "DeleteProfileEverDialog:ActionCannotBeUndoneUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The guest version of the same text says \"деактивовані\".",
+   "was": "Вибрані вимкнені користувачі будуть видалені з робочого простору. Цю дію не можна скасувати.",
+   "s": "Вибрані деактивовані користувачі будуть видалені з робочого простору. Цю дію не можна скасувати."
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling an account is \"деактивувати\"; people are not switched off.",
+   "was": "Цей обліковий запис користувача завантажено з LDAP. Якщо вам потрібно змінити ім'я користувача та його адресу електронної пошти або вимкнути користувача, зверніться до каталогу LDAP.",
+   "s": "Цей обліковий запис користувача завантажено з LDAP. Якщо вам потрібно змінити ім'я користувача та його адресу електронної пошти або деактивувати користувача, зверніться до каталогу LDAP."
+  },
+  {
+   "id": "Common:UsersCannotBeAdded",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Disabled contacts are \"деактивовані\"; \"заблоковані\" is another state.",
+   "was": "Не вдасться додати заблокованих контактів до кімнати.",
+   "s": "Не вдасться додати деактивовані контакти до кімнати."
+  },
+  {
+   "id": "Common:PrivateRoomOwnerCannotBeDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling an account is \"деактивувати\" in the account strings.",
+   "was": "Не вимкнено: обліковий запис власника зашифрованої кімнати не можна вимкнути. Спочатку змініть власника кожної з його зашифрованих кімнат.",
+   "s": "Не деактивовано: обліковий запис власника зашифрованої кімнати не можна деактивувати. Спочатку змініть власника кожної з його зашифрованих кімнат."
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling an account is \"деактивувати\"; \"відключений\" reads as disconnected.",
+   "was": "Користувач відключений",
+   "s": "Цього користувача деактивовано"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The account is disabled, not deleted: deletion is a separate irreversible action of an admin.",
+   "was": "Оскільки ви є власником цього робочого простору, перш ніж видалити свій обліковий запис, ви повинні передати право власності іншому користувачеві. Виберіть нового власника, щоб продовжити.",
+   "s": "Оскільки ви є власником цього робочого простору, перш ніж деактивувати свій обліковий запис, ви повинні передати право власності іншому користувачеві. Виберіть нового власника, щоб продовжити."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, not deleted: deletion is a separate irreversible action of an admin.",
+   "was": "Увага! Ви збираєтеся видалити свій обліковий запис.",
+   "s": "Увага! Ви збираєтеся деактивувати свій обліковий запис."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The quoted button is labelled \"Деактивувати мій обліковий запис\"; the text says \"Delete\".",
+   "was": "Натискаючи \"Видалити мій обліковий запис\", ви погоджуєтесь із <1>Політикою конфіденційності.</1>",
+   "s": "Натискаючи \"Деактивувати мій обліковий запис\", ви погоджуєтесь із <1>Політикою конфіденційності.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, not deleted: deletion is a separate irreversible action of an admin.",
+   "was": "Ваш обліковий запис успішно видалено.",
+   "s": "Ваш обліковий запис успішно деактивовано."
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button that leads here says \"Деактивувати мій обліковий запис\".",
+   "was": "Ваш обліковий запис {{organizationName}} {{productName}} успішно вимкнено. Власник або суперадміністратор може остаточно видалити ваш вимкнений обліковий запис.",
+   "s": "Ваш обліковий запис {{organizationName}} {{productName}} успішно деактивовано. Власник або суперадміністратор може остаточно видалити ваш деактивований обліковий запис."
+  },
+  {
+   "id": "Common:Disable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "In settings it is paired with \"Увімкнути\" (Enable) and the status \"Вимкнено\"; \"Деактивувати\" does not match them.",
+   "was": "Деактивувати",
+   "s": "Вимкнути"
+  },
+  {
+   "id": "Common:DevPackWillBeDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling a feature is \"вимкнути\" everywhere else.",
+   "was": "Dev Pack буде відключено",
+   "s": "Dev Pack буде вимкнено"
+  },
+  {
+   "id": "Common:TariffDevPackDisableScheduledWithPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling a feature is \"вимкнути\" everywhere else.",
+   "was": "Заплановано зміну: Dev Pack буде відключено  |  {{price}}/місяць",
+   "s": "Заплановано зміну: Dev Pack буде вимкнено  |  {{price}}/місяць"
+  },
+  {
+   "id": "Common:TariffUserAdjustmentDevPackDisableScheduledWithPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling a feature is \"вимкнути\" everywhere else.",
+   "was": "Заплановано зміну: користувачі {{fromCount}} → {{toCount}}  |  Dev Pack буде відключено  |  {{price}}/місяць",
+   "s": "Заплановано зміну: користувачі {{fromCount}} → {{toCount}}  |  Dev Pack буде вимкнено  |  {{price}}/місяць"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling a feature is \"вимкнути\" everywhere else.",
+   "was": "Єдиний вхід відключено",
+   "s": "Єдиний вхід вимкнено"
+  },
+  {
+   "id": "Common:RestrictionDownloadCopyRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabling a feature is \"вимкнути\" everywhere else.",
+   "was": "Ви не можете відключити обмеження на завантаження та копіювання даних, оскільки це налаштування застосовується на рівні кімнати для всіх файлів.",
+   "s": "Ви не можете вимкнути обмеження на завантаження та копіювання даних, оскільки це налаштування застосовується на рівні кімнати для всіх файлів."
+  },
+  {
+   "id": "Common:CustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Custom filter is \"спеціальний фільтр\" in the other strings; the same feature has four names.",
+   "was": "Настроюваний фільтр",
+   "s": "Спеціальний фільтр"
+  },
+  {
+   "id": "Common:CustomFilterDisable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Custom filter is \"спеціальний фільтр\" in the other strings, including the paired Enable item.",
+   "was": "Вимкнути користувацький фільтр",
+   "s": "Вимкнути спеціальний фільтр"
+  },
+  {
+   "id": "Common:UseCustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Custom filter is \"спеціальний фільтр\" in the other strings, and an access-level name must not be an imperative.",
+   "was": "використовуйте власний фільтр",
+   "s": "використовувати спеціальний фільтр"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is \"квота\" for rooms, spaces and everywhere else; \"ліміт\" is limit.",
+   "was": "Вимкнути ліміт для цього агента",
+   "s": "Вимкнути квоту для цього агента"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is \"квота\" for rooms, spaces and everywhere else; \"ліміт\" is limit.",
+   "was": "Встановлено ліміт сховища для кожного агента. Ви можете змінити це значення або вимкнути обмеження сховища.",
+   "s": "Встановлено квоту сховища для кожного агента. Ви можете змінити це значення або вимкнути обмеження сховища."
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is \"квота\" for rooms, spaces and everywhere else; \"ліміт\" is limit.",
+   "was": "Вимкнути ліміт для цієї бази знань",
+   "s": "Вимкнути квоту для цієї бази знань"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is \"квота\" for rooms, spaces and everywhere else; \"ліміт\" is limit.",
+   "was": "Встановлено ліміт сховища для кожної бази знань. Ви можете змінити це значення або вимкнути обмеження сховища.",
+   "s": "Встановлено квоту сховища для кожної бази знань. Ви можете змінити це значення або вимкнути обмеження сховища."
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is \"квота\" for rooms, spaces and everywhere else; \"ліміт\" is limit.",
+   "was": "Вимкнути ліміт для цього набору навичок",
+   "s": "Вимкнути квоту для цього набору навичок"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is \"квота\" for rooms, spaces and everywhere else; \"ліміт\" is limit.",
+   "was": "Встановлено ліміт сховища для кожного набору навичок. Ви можете змінити це значення або вимкнути обмеження сховища.",
+   "s": "Встановлено квоту сховища для кожного набору навичок. Ви можете змінити це значення або вимкнути обмеження сховища."
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is \"кімната\"; \"простір\" is the term for a (form) space, a different object.",
+   "was": "Ліміт квоти простору майже досягнуто.",
+   "s": "Ліміт квоти кімнати майже досягнуто."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is \"кімната\"; \"простір\" is the term for a (form) space, a different object.",
+   "was": "Обмеження квоти простору досягнуто.",
+   "s": "Обмеження квоти кімнати досягнуто."
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Room is \"кімната\", not \"простір\", and storage is \"сховище\", as in the agent version of this warning.",
+   "was": "Ліміт зберігання простору перевищено (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Перевищено ліміт сховища кімнати (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:StorageCapacityUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage is \"сховище\" everywhere else; \"пам'ять\" suggests device memory.",
+   "was": "Обсяг пам’яті оновлено.",
+   "s": "Обсяг сховища оновлено."
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage is \"сховище\" everywhere else; the comma after \"оплати\" is also wrong.",
+   "was": "Щоб повторно активувати вашу підписку, будь ласка, поповніть свій гаманець через Сервіси. Після завершення оплати, ваш додатковий обсяг пам’яті знову стане доступним.",
+   "s": "Щоб повторно активувати вашу підписку, будь ласка, поповніть свій гаманець через Сервіси. Після завершення оплати ваше додаткове сховище знову стане доступним."
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage is \"сховище\" everywhere else; \"лиши\" is a typo for \"лише\".",
+   "was": "Щоб установити квоту пам'яті для користувача, додайте атрибут в каталозі LDAP (наприклад, UsersQuotaLimit) та введіть ціле значення для цього атрибута. Буде показано значення квоти в байтах. Тут вкажіть лиши ім'я атрибута. Цей атрибут буде застосовано лише під час першого налаштування та може бути пізніше змінено вручну в розділі «{{contactsName}}».",
+   "s": "Щоб установити квоту сховища для користувача, додайте атрибут в каталозі LDAP (наприклад, UsersQuotaLimit) та введіть ціле значення для цього атрибута. Буде показано значення квоти в байтах. Тут вкажіть лише ім'я атрибута. Цей атрибут буде застосовано лише під час першого налаштування та може бути пізніше змінено вручну в розділі «{{contactsName}}»."
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage is \"сховище\" everywhere else; \"пам'ять\" suggests device memory.",
+   "was": "Перевищено вашу персональну квоту пам'яті",
+   "s": "Перевищено вашу персональну квоту сховища"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeaderForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage is \"сховище\" everywhere else; \"пам'ять\" suggests device memory.",
+   "was": "Перевищено квоту пам'яті на користувача",
+   "s": "Перевищено квоту сховища на користувача"
+  },
+  {
+   "id": "Common:NewTotalStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage is \"сховище\"; \"обсяг зберігання\" is a calque.",
+   "was": "Новий загальний обсяг зберігання ({{storageUnit}})",
+   "s": "Новий загальний обсяг сховища ({{storageUnit}})"
+  },
+  {
+   "id": "Common:ReducedStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage is \"сховище\"; \"обсяг зберігання\" is a calque.",
+   "was": "Зменшений обсяг зберігання",
+   "s": "Зменшений обсяг сховища"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu action is \"Спорожнити кошик\" (also \"Спорожнити розділ\").",
+   "was": "Очистити кошик",
+   "s": "Спорожнити кошик"
+  },
+  {
+   "id": "Files:ArchiveAction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Empty\" as an action on a section is \"спорожнити\" elsewhere.",
+   "was": "Очистити архів",
+   "s": "Спорожнити архів"
+  },
+  {
+   "id": "FilesTour:TourCreateAnything",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+   "was": "Виберіть «Новий», щоб створювати документи, таблиці, презентації, PDF-форми або теки просто в браузері — без додаткових програм.",
+   "s": "Виберіть «Новий», щоб створювати документи, таблиці, презентації, PDF-форми або папки просто в браузері — без додаткових програм."
+  },
+  {
+   "id": "FilesTour:TourPlacesShared",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+   "was": "{{sectionName}} — файли й теки, до яких вам надали доступ.",
+   "s": "{{sectionName}} — файли й папки, до яких вам надали доступ."
+  },
+  {
+   "id": "FilesTour:TourShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+   "was": "Наведіть курсор на файл або теку, щоб побачити швидкі дії. За допомогою «Надати спільний доступ» виберіть, хто може відкрити елемент і що йому дозволено робити, або створіть зовнішнє посилання, якщо зовнішній доступ дозволено.",
+   "s": "Наведіть курсор на файл або папку, щоб побачити швидкі дії. За допомогою «Надати спільний доступ» виберіть, хто може відкрити елемент і що йому дозволено робити, або створіть зовнішнє посилання, якщо зовнішній доступ дозволено."
+  },
+  {
+   "id": "FilesTour:TourSharedEmpty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+   "was": "Вам поки що нічого не надали. Файли та теки з’являться тут, щойно хтось надасть вам до них доступ.",
+   "s": "Вам поки що нічого не надали. Файли та папки з’являться тут, щойно хтось надасть вам до них доступ."
+  },
+  {
+   "id": "FilesTour:TourSharedList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+   "was": "Файли й теки, до яких вам надають доступ, з’являються в розділі {{sectionName}}. Відкрийте файл, щоб працювати з ним у браузері, — оригінал залишається на своєму місці, тож усі працюють з одним і тим самим спільним файлом.",
+   "s": "Файли й папки, до яких вам надають доступ, з’являються в розділі {{sectionName}}. Відкрийте файл, щоб працювати з ним у браузері, — оригінал залишається на своєму місці, тож усі працюють з одним і тим самим спільним файлом."
+  },
+  {
+   "id": "FormsTour:FormsTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+   "was": "Знову збираєте ті самі форми? Збережіть простір як шаблон, щоб повторно використовувати його форми, теки та налаштування. Створіть із нього наступний простір, а потім перевірте, хто має доступ, перш ніж збирати відповіді.",
+   "s": "Знову збираєте ті самі форми? Збережіть простір як шаблон, щоб повторно використовувати його форми, папки та налаштування. Створіть із нього наступний простір, а потім перевірте, хто має доступ, перш ніж збирати відповіді."
+  },
+  {
+   "id": "FormsTour:FormsInProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+   "was": "Поки людина заповнює форму, робоча копія зберігається в теці {{inProgress}}. Відповіддю вона вважається лише після надсилання. Люди, запрошені з роллю {{formFiller}}, бачать лише свої відповіді.",
+   "s": "Поки людина заповнює форму, робоча копія зберігається в папці {{inProgress}}. Відповіддю вона вважається лише після надсилання. Люди, запрошені з роллю {{formFiller}}, бачать лише свої відповіді."
+  },
+  {
+   "id": "RoomsTour:RoomsTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is \"папка\" everywhere else; \"тека\" appears only in the tours.",
+   "was": "Збережіть кімнату як шаблон, щоб повторно використовувати її налаштування, теки та файли. Створіть із нього нову кімнату, потім перевірте її учасників і доступ, перш ніж почати роботу.",
+   "s": "Збережіть кімнату як шаблон, щоб повторно використовувати її налаштування, папки та файли. Створіть із нього нову кімнату, потім перевірте її учасників і доступ, перш ніж почати роботу."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankFormDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "PDF form is \"PDF-форма\" everywhere else; \"бланк\" is a paper blank.",
+   "was": "Порожній PDF-бланк, щоб ви могли розпочати одразу",
+   "s": "Порожня PDF-форма, щоб ви могли розпочати одразу"
+  },
+  {
+   "id": "Settings:ThirdPartyAuthorization",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is \"сторонній\" elsewhere; \"третьої сторони\" is a calque.",
+   "was": "Авторизація третьої сторони",
+   "s": "Авторизація сторонніх сервісів"
+  },
+  {
+   "id": "Translations:ThirdPartyInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is \"сторонній\" elsewhere; \"третьої сторони\" is a calque.",
+   "was": "Змінити інформацію третьої сторони",
+   "s": "Змінити інформацію про сторонній сервіс"
+  },
+  {
+   "id": "SingleSignOn:SsoIntro",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is \"сторонній\" elsewhere; \"третьої сторони\" is a calque.",
+   "was": "Увімкніть автентифікацію третьої сторони за допомогою SAML, щоб надати користувачам швидший, простіший і безпечніший спосіб доступу до робочого простору.",
+   "s": "Увімкніть сторонню автентифікацію за допомогою SAML, щоб надати користувачам швидший, простіший і безпечніший спосіб доступу до робочого простору."
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is \"сторонній\" elsewhere; \"третьої сторони\" is a calque.",
+   "was": "Не вдається знайти пов’язаний обліковий запис третьої сторони. Спочатку потрібно під’єднати обліковий запис у соціальній мережі на сторінці редагування профілю.",
+   "s": "Не вдається знайти пов’язаний сторонній обліковий запис. Спочатку потрібно під’єднати обліковий запис у соціальній мережі на сторінці редагування профілю."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+   "was": "Активуйте AI для спілкування з агентами, доступу до їхньої бази знань та виконання завдань у ваших додатках. Використання AI оплачується з балансу вашого гаманця.",
+   "s": "Активуйте AI для спілкування з агентами, доступу до їхньої бази знань та виконання завдань у ваших застосунках. Використання AI оплачується з балансу вашого гаманця."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface, and the sentence needs an imperative.",
+   "was": "Зв'язатися з суперадміністратором для активації AI та спілкування з агентами, доступу до їхньої бази знань та виконання завдань у ваших додатках.",
+   "s": "Зверніться до суперадміністратора для активації AI та спілкування з агентами, доступу до їхньої бази знань та виконання завдань у ваших застосунках."
+  },
+  {
+   "id": "Common:EmptyAIAgentsNotActiveYetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+   "was": "Активуйте агентів та інструменти AI для створення агентів з власною базою знань, спільного використання з командою та виконання завдань у ваших додатках.",
+   "s": "Активуйте агентів та інструменти AI для створення агентів з власною базою знань, спільного використання з командою та виконання завдань у ваших застосунках."
+  },
+  {
+   "id": "Common:EmptyAIDisabledContactAdminDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface, and the sentence needs an imperative.",
+   "was": "Зв'язатися з суперадміністратором для активації агентів та інструментів AI та створення агентів з власною базою знань, спільного використання з командою та виконання завдань у ваших додатках.",
+   "s": "Зверніться до суперадміністратора для активації агентів та інструментів AI та створення агентів з власною базою знань, спільного використання з командою та виконання завдань у ваших застосунках."
+  },
+  {
+   "id": "Common:UnlockAIDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+   "was": "Увімкніть агентів та інструменти AI для спілкування з AI, запуску агентів та підключення зовнішніх інструментів — у всіх редакторах і додатках. Працює на OpenRouter.",
+   "s": "Увімкніть агентів та інструменти AI для спілкування з AI, запуску агентів та підключення зовнішніх інструментів — у всіх редакторах і застосунках. Працює на OpenRouter."
+  },
+  {
+   "id": "Settings:RegisterApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+   "was": "Реєструвати додаток",
+   "s": "Зареєструвати застосунок"
+  },
+  {
+   "id": "DeepLink:DownloadApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+   "was": "Завантажте додаток",
+   "s": "Завантажте застосунок"
+  },
+  {
+   "id": "Confirm:ConnectApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+   "was": "Підключіть додаток",
+   "s": "Підключіть застосунок"
+  },
+  {
+   "id": "Confirm:GetSuitableApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+   "was": "Отримайте відповідний додаток",
+   "s": "Отримайте відповідний застосунок"
+  },
+  {
+   "id": "Confirm:GetSuitableAppDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+   "was": "Використовуйте сумісний додаток, такий як Google Authenticator для <1>Android</1> та <4>iOS</4>, або Authenticator для <8>Windows Phone</8>.",
+   "s": "Використовуйте сумісний застосунок, такий як Google Authenticator для <1>Android</1> та <4>iOS</4>, або Authenticator для <8>Windows Phone</8>."
+  },
+  {
+   "id": "Confirm:VerifyConnectionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "App is \"застосунок\" in the rest of the interface; \"додаток\" is a second name.",
+   "was": "Введіть 6-значний код, згенерований вашим додатком автентифікації, у поле нижче, щоб завершити налаштування.",
+   "s": "Введіть 6-значний код, згенерований вашим застосунком автентифікації, у поле нижче, щоб завершити налаштування."
+  },
+  {
+   "id": "Management:PortalName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same English is \"Назва робочого простору\" elsewhere; \"ім'я\" is for people and files.",
+   "was": "Ім’я робочого простору",
+   "s": "Назва робочого простору"
+  },
+  {
+   "id": "Management:EnterSpaceName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Workspace name is \"назва\" elsewhere; \"ім'я\" is for people and files.",
+   "was": "Введіть ім’я робочого простору",
+   "s": "Введіть назву робочого простору"
+  },
+  {
+   "id": "Files:TemplateName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Template name is \"назва шаблону\" elsewhere; \"ім'я\" is for people and files.",
+   "was": "Ім'я шаблону",
+   "s": "Назва шаблону"
+  },
+  {
+   "id": "Common:RoomName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Names of groups, spaces and knowledge bases are \"назва\"; \"ім'я\" is for people and files.",
+   "was": "Ім’я кімнати",
+   "s": "Назва кімнати"
+  },
+  {
+   "id": "Common:CancelUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передавання перервано. Деякі файли не передано.",
+   "s": "Завантаження перервано. Деякі файли не завантажено."
+  },
+  {
+   "id": "Common:CancelUploadingProcess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Хочете скасувати передавання?",
+   "s": "Хочете скасувати завантаження?"
+  },
+  {
+   "id": "Common:ErrorUploadingFiles",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Помилка передавання файлів: {{count}}",
+   "s": "Помилка завантаження файлів: {{count}}"
+  },
+  {
+   "id": "Common:FormFilingRoomInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings, including the parallel FormSetDescription.",
+   "was": "Створюйте, редагуйте або передавайте PDF-форми у просторі. Запрошуйте учасників і гостей для заповнення форм. Перевіряйте заповнені копії та аналізуйте дані, які автоматично збираються в таблиці.",
+   "s": "Створюйте, редагуйте або завантажуйте PDF-форми у просторі. Запрошуйте учасників і гостей для заповнення форм. Перевіряйте заповнені копії та аналізуйте дані, які автоматично збираються в таблиці."
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Користувачі можуть передавати форми до простору та мають повний доступ до папок «Заповнені» та «В процесі».",
+   "s": "Користувачі можуть завантажувати форми до простору та мають повний доступ до папок «Заповнені» та «В процесі»."
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Адміністратори кімнат можуть створювати кімнати та керувати ними, запрошувати нових користувачів і призначати ролі адміністратора кімнати та нижче. Адміністратори кімнат можуть передавати форми до простору й мають повний доступ до папок «Заповнені» та «В процесі».",
+   "s": "Адміністратори кімнат можуть створювати кімнати та керувати ними, запрошувати нових користувачів і призначати ролі адміністратора кімнати та нижче. Адміністратори кімнат можуть завантажувати форми до простору й мають повний доступ до папок «Заповнені» та «В процесі»."
+  },
+  {
+   "id": "Common:Uploading",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передавання",
+   "s": "Завантаження"
+  },
+  {
+   "id": "Common:UserEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Тут з'являться файли та папки, передані адміністраторами.",
+   "s": "Тут з'являться файли та папки, завантажені адміністраторами."
+  },
+  {
+   "id": "Common:WhiteLabelTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Розміри вказані для дисплеїв Retina. Для дисплеїв зі стандартною роздільною здатністю ширина та висота логотипа будуть відповідно змінені після передавання.",
+   "s": "Розміри вказані для дисплеїв Retina. Для дисплеїв зі стандартною роздільною здатністю ширина та висота логотипа будуть відповідно змінені після завантаження."
+  },
+  {
+   "id": "ConvertDialog:ConversionMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Усі документи, які ви передаєте, буде конвертовано в формат Office Open XML (docx, xlsx або pptx) для більш швидкого редагування.",
+   "s": "Усі документи, які ви завантажуєте, буде конвертовано в формат Office Open XML (docx, xlsx або pptx) для більш швидкого редагування."
+  },
+  {
+   "id": "ConvertDialog:ConversionOtherFilesNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Інші файли буде передано у власних форматах.",
+   "s": "Інші файли буде завантажено у власних форматах."
+  },
+  {
+   "id": "ConvertDialog:FileUploadTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передавання файлу",
+   "s": "Завантаження файлу"
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetimeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Задайте період існування файлів, щоб автоматично видаляти файли в цій кімнаті після закінчення заданого періоду. Період існування починається в день передавання/створення файлу.",
+   "s": "Задайте період існування файлів, щоб автоматично видаляти файли в цій кімнаті після закінчення заданого періоду. Період існування починається в день завантаження/створення файлу."
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Перетягніть PDF-форми сюди або передайте з робочого простору чи пристрою.",
+   "s": "Перетягніть PDF-форми сюди або завантажте з робочого простору чи пристрою."
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Тут з'являться форми, передані адміністраторами.",
+   "s": "Тут з'являться форми, завантажені адміністраторами."
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseUploadDeviceDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передайте файли зі свого пристрою",
+   "s": "Завантажте файли зі свого пристрою"
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseUploadStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передайте файли зі своїх документів або кімнат",
+   "s": "Завантажте файли зі своїх документів або кімнат"
+  },
+  {
+   "id": "EmptyView:SectionsUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передайте файли будь-якого типу з {{sectionNameFirst}} або {{sectionNameSecond}}",
+   "s": "Завантажте файли будь-якого типу з {{sectionNameFirst}} або {{sectionNameSecond}}"
+  },
+  {
+   "id": "EmptyView:SkillSetUploadStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передайте файли Markdown (.md) зі своїх документів або кімнат",
+   "s": "Завантажте файли Markdown (.md) зі своїх документів або кімнат"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передайте файли будь-якого типу зі свого особистого пристрою",
+   "s": "Завантажте файли будь-якого типу зі свого особистого пристрою"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передати з пристрою",
+   "s": "Завантажити з пристрою"
+  },
+  {
+   "id": "EmptyView:UploadDevicePDFFormOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передайте готову PDF-форму до простору зі свого пристрою.",
+   "s": "Завантажте готову PDF-форму до простору зі свого пристрою."
+  },
+  {
+   "id": "EmptyView:UploadFromPortalTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передати зі сховища",
+   "s": "Завантажити зі сховища"
+  },
+  {
+   "id": "EmptyView:UploadPDFFormOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Виберіть готову PDF-форму, доступну в робочому просторі, і передайте її до простору.",
+   "s": "Виберіть готову PDF-форму, доступну в робочому просторі, і завантажте її до простору."
+  },
+  {
+   "id": "Files:UploadingProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передавання: {{progress}}%",
+   "s": "Завантаження: {{progress}}%"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUploadingObjects",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings, including HotkeysUploadFile in the same panel.",
+   "was": "Передавання елементів",
+   "s": "Завантаження елементів"
+  },
+  {
+   "id": "UploadPanel:FilesNotUploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Не передано: {{count}}",
+   "s": "Не завантажено: {{count}}"
+  },
+  {
+   "id": "UploadPanel:FilesUploaded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передано: {{count}}",
+   "s": "Завантажено: {{count}}"
+  },
+  {
+   "id": "UploadPanel:FileTooLargeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Можна передавати файли розміром до {{size}}.",
+   "s": "Можна завантажувати файли розміром до {{size}}."
+  },
+  {
+   "id": "UploadPanel:Uploads",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Передавання файлів",
+   "s": "Завантаження файлів"
+  },
+  {
+   "id": "UploadPanel:UploadFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings and on the Upload button; \"передати\" (hand over) names the same action differently.",
+   "was": "Не вдалося передати",
+   "s": "Не вдалося завантажити"
+  },
+  {
+   "id": "Common:GuestCantCreateOrUploadTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings; \"вивантажити\" is a third word for the same action.",
+   "was": "Гості не можуть створювати або вивантажувати файли.",
+   "s": "Гості не можуть створювати або завантажувати файли."
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings, including the user version of this banner.",
+   "was": "Щоб вивантажити та створити нові файли й папки, звільніть місце на диску або керуйте квотою користувача в <1>Параметрах керування сховищем</1>.",
+   "s": "Щоб завантажувати та створювати нові файли й папки, звільніть місце на диску або керуйте квотою користувача в <1>Параметрах керування сховищем</1>."
+  },
+  {
+   "id": "Settings:AboutDataImport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings; \"вивантажити\" is a third word for the same action.",
+   "was": "Імпорт даних містить кілька етапів: вивантаження даних, аналіз, налаштування імпорту та імпорт. Ваш файл резервної копії зберігатиметься на серверах {{organizationName}} {{productName}} протягом 24 годин, а потім буде автоматично видалений.",
+   "s": "Імпорт даних містить кілька етапів: завантаження даних, аналіз, налаштування імпорту та імпорт. Ваш файл резервної копії зберігатиметься на серверах {{organizationName}} {{productName}} протягом 24 годин, а потім буде автоматично видалений."
+  },
+  {
+   "id": "Settings:BackupFileUploading",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings; \"вивантажити\" is a third word for the same action.",
+   "was": "Файл резервної копії вивантажується на сервер. Зачекайте.",
+   "s": "Файл резервної копії завантажується на сервер. Зачекайте."
+  },
+  {
+   "id": "Settings:NoUsersInBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings; \"вивантажити\" is a third word for the same action.",
+   "was": "Користувачів не знайдено. Спробуйте ще раз або вивантажте інші файли резервної копії.",
+   "s": "Користувачів не знайдено. Спробуйте ще раз або завантажте інші файли резервної копії."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionGoogle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Workspace version of the same text says \"завантаження\"; \"вивантаження\" is a third word for upload.",
+   "was": "Виберіть файли резервної копії Google Workspace, щоб почати імпорт даних. Можна вибрати декілька файлів. Після завершення вивантаження й аналізу даних наступний крок буде розпочато автоматично.",
+   "s": "Виберіть файли резервної копії Google Workspace, щоб почати імпорт даних. Можна вибрати декілька файлів. Після завершення завантаження й аналізу даних наступний крок буде розпочато автоматично."
+  },
+  {
+   "id": "Settings:SelectFileDescriptionNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Workspace version of the same text says \"завантаження\"; \"вивантаження\" is a third word for upload.",
+   "was": "Виберіть файл резервної копії Nextcloud, щоб почати імпорт даних. Можна вибрати лише один файл. Після завершення вивантаження й аналізу даних наступний крок буде розпочато автоматично.",
+   "s": "Виберіть файл резервної копії Nextcloud, щоб почати імпорт даних. Можна вибрати лише один файл. Після завершення завантаження й аналізу даних наступний крок буде розпочато автоматично."
+  },
+  {
+   "id": "Settings:UploadBackupData",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings; \"вивантажити\" is a third word for the same action.",
+   "was": "Вивантажте файл резервної копії з обраного сервісу, щоб розпочати перенесення.",
+   "s": "Завантажте файл резервної копії з обраного сервісу, щоб розпочати перенесення."
+  },
+  {
+   "id": "Settings:WantToCancelUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is \"завантажити\" in most strings; \"вивантажити\" is a third word for the same action.",
+   "was": "Бажаєте скасувати вивантаження?",
+   "s": "Бажаєте скасувати завантаження?"
+  }
+ ]
+}

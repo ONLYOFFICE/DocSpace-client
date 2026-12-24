@@ -1,0 +1,480 @@
+{
+ "lang": "zh-CN",
+ "unit": "u04",
+ "at": "2026-12-24T13:46:15.566Z",
+ "hashes": "812b4e376caf4cc5e52cb0565cc5563901c12bc8804f2c607114f4e07621af644962435e4be94f20d353a0f080d8b2e726dc09524f8a8fda0f19a9d28f1949cc139547399eaaa63034da4aecfedd63cf0558a86c991b8d0529b8e0a65c4495496981bc5f9635a89cb56035ef8ec53949e07447c7016f6e8914ceb09f8053efb34d150181ec7f690bdd2f408ab87187ec74c11582769659feaa6279cc0e5571486eb96e5b4749e4168aa1bf02ed2f30cde303b1c135232f7c52c56fb3b88b5cb1066ad796fde8057dd368d25ab04158f1435a9e009196a9ff3d7eb656bf6a6d6f45b021878aabfe386802f2cd2c8b48fc7c90fd9970eb577cd98d3509cc270ca3cf567d7f6dce73727d7ff0ff05474f2e2000135ff93aeda665702c2c48c53083ebb2261d207c5cccbd59f01038bc05dc8a2c8072d7fbdf917c98e82298d13e7f874ce6cea4604838de4c7d72d92510d05d48bb56295882ea4904aa81ff1cb6cc191787b53e3898df18702eeb4c4e7acee27cd5a9fdacdebd2a71fedbf4c9dfff61bdaa8469788da7094d6a706d4355a60634da1f17b02273fd8bb235d045b23522a2092f033a66e21d497fc788094826f994e192039fe2fcda31df9d7f525ca2527d7ca58612d7cdd743597c18551ca932b0531e6532b3d0966c9eeb573d2aa0ff5834a61a612e69a2ea912ca3dc5cfbaa02bd75c4153e0924ee1a861b24b2a2fe6e375991565bdbb05649695c515540ecfc5f99e218eb89853f2d3e3872585820343bd9f453c9b7e315a3fa99e66642627eff2fafb0ac7b581d726c51cbe7c5a02ad7573923d31d16fd46dd8876084947e0cbbe47bcecf0644a237e2b790863924ffdc3a51c58d5d4958ce66cc7d634ae70da0f8ef88ab7b059cc378ecb317aa10a3822c538a0a0e0b14b2aa942437776a614d6b4cb9f30243a82ba7612faa01dfe62102d99ad1c96c96cbda60f682acac79e1e892a19a00c376be587f3c91e0e4ddbab65e26890835c97ce82b9f7f629fa3c437ca6b4ac1c121884377314abbf07551b6f59797738631903342901abaff6b0c17578f7db40192a40b311e091ed2ae4a8c5ff5bd84dabee5ffbd8c422e97a18f362b4fb9665a564a9af91c53fbf67b1528568712ac3894353430aad0fbd0e5005a89257920b1db17cfa1afb8a49da955b8717db92d12c055c8e85cfc03b5926a88e5fc6f54e0f357b70474f1664938c8f9b8b4d22fe280928dd8a6842d65a47c2be629cb6d87fa2420d2ef0d37c49587f678390d2900ef818b0c3ffa46e0379b8ab0d0fcdcad20c5045e1ed1a738a4e1be2c5ea35d52e6659d459980b5b7a12db72d44497fe77a20719239cbbd1e1065e1d8a23558b0b983496daa02a362b88b7b5b96a0c2402b956a0036588209167363b1073d0abe7cf63f1129cc90c99b71aa4c529640570f02207f21777d5ca22538de8b07c8a6d929120421232f803af1371d9b30f88fd7e5a943a406dec8d48e7ac1aac1e2a2fcbaa9d181556e859127ccd412264242bbeff7311f86a845a29bbba873b333212293123fe9387cf2c9c92493ddd1f3bae29b326e7d7248221c2c81f54207861faa5651f2e5c860567d0fc84004dd546f3450772d26abe6f2580c7b6632d3e04e849909929d1cf7c4db247192c1749aabfbcc3af67d17553f1a4051ca0e8894997a288fec82d63f0680a8018f0e5c6ec2bbcdadf94eced892e4ec9b32aa707d5d5fdaae6e7d486e28bc02cc67ef5ea612832eceeab5e21f67cd5ad1cec9054c641f4b01364974898e5d3bbe0f6d94574e5dec59d8080457d3349d8817694c9892ad2671c1262be55d2e55db297297ece877252a4ec139f06b721eed6c8603f2132288530353507d5f33d48cf74615eb3da4ea57e94925ee6587c309a29098d4ac66048fb693f1c15491d0a892489fcc5d532ee55be94699253db4086d64bd6f5459f9e956cd94a3389ced72b04450e0bf6633ed9178020b6ea1f3c77f6a0c195f56d77a477076cf67ffc03c514e5edc4ed4d3360ca467e4d6b3163621e9d54f1156ee993692931c2bd049c77ddd878bf866299d8812043b375b7f80027c2ff22e76df9d9b28aab4bbc06c807aa066a4c34927f06f775a0a14a9fded7bf4608f794ea61d2c0fb52448a0004ab007dc20f459e02aa83bc24ca60139fba5d40d66d62baec9d3777edd8e8d505f1b699ba81443d27f6e4453e5e3562adcf4a8a505e40dd93e81f8f445600a43a8eb05e675e07257b9c2404ae3a614b0d75433648753a964981c13ff7bdf92d119fa4ce03eddde0915a7815079ae50c42682afa44c87d271cb092e3265308a0bf4be129287433e5e6e65bb2e40233b08cb08e6c2fb89028510b8aed43f2a5eda64c0f76ae58de08010aefce4d0226a41f87c0f46a35f100b2508deb8328fa55160eddb0e735cd45edc68c60668b8570a68dcb14c50af843984695898781667c3cd6fac7e682f6a86410476b02039d99e75facce0560a3c6d650de1b972a18511fb0d734830e784956e6a35f56401430dcc6a9b1abbd749d0ff986123e32c50e3e42ac21049b0084ff2161c1d92f9b22324f1d55d2d1e9297ec001d999dff91041a3ea7a2d95bed7a8f8161b2e9055b1376942394963f70305d0a3d2834d0d01bc566d92f7ce83",
+ "findings": [
+  {
+   "id": "Common:SelectNewImage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'镜像' is a disk or container image; the button chooses a picture for an icon or watermark.",
+   "was": "选择新镜像",
+   "s": "选择新图像"
+  },
+  {
+   "id": "Common:SelectorInfoBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are '回复' in the sibling texts, while '数据' means data in general.",
+   "was": "分享您的表单并通过表单填写空间收集数据。选择现有的空间或创建新的空间。",
+   "s": "通过表单填写空间共享您的表单并收集回复。选择现有的空间或创建新的空间。"
+  },
+  {
+   "id": "Common:SharedBy",
+   "type": "style",
+   "sev": "minor",
+   "d": "'共享自' is a calque; the column header names the person who shared the item.",
+   "was": "共享自",
+   "s": "共享者"
+  },
+  {
+   "id": "Common:SizeImageLarge",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'尺寸' means pixel dimensions, but the error is about the file size limit.",
+   "was": "图像尺寸过大，请选择另一张图像。",
+   "s": "图像文件过大，请选择另一张图像。"
+  },
+  {
+   "id": "Common:SkipFolderDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'没有文件夹将会被复制' is a word-for-word calque of 'No folder will be copied'; the sibling string says '不会复制任何文件'.",
+   "was": "没有文件夹将会被复制",
+   "s": "不会复制任何文件夹"
+  },
+  {
+   "id": "Common:SortingIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'分类' means classification; the header is about the sort order of items.",
+   "was": "分类索引",
+   "s": "排序索引"
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says the fee is rounded to the nearest storage unit, while the actual usage is rounded; '付费计费周期' and '{{amount}}访问权限' are also calques.",
+   "was": "在付费计费周期结束前，您将继续享有完整的{{amount}}访问权限。若下一周期开始时存储空间超过新限额，系统将按实际使用量收费，费用将四舍五入至最近的{{storageUnit}}。",
+   "s": "在已付费的结算周期结束前，您仍可使用全部 {{amount}} 存储空间。若下一周期开始时您的存储用量超过新限额，系统将按实际用量收费，用量将四舍五入至最接近的 {{storageUnit}}。"
+  },
+  {
+   "id": "Common:SwitchViewToCompact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'转到' means go to; the paired tooltip for the same control says '切换到'.",
+   "was": "转到紧凑视图",
+   "s": "切换到紧凑视图"
+  },
+  {
+   "id": "Common:TariffAdminAdjustmentScheduled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sibling strings say '已安排更改' and '用户数调整', and here '管理员调整' does not say that the number of admins changes.",
+   "was": "已计划变更：管理员调整，{{fromCount}} → {{toCount}}",
+   "s": "已安排更改：管理员数调整，{{fromCount}} → {{toCount}}"
+  },
+  {
+   "id": "Common:TokensProcessedInMonth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Token is '令牌' in all the other usage strings, here it is left in English.",
+   "was": "{{month}} 已处理的 token 数",
+   "s": "{{month}} 已处理的令牌数"
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "style",
+   "sev": "minor",
+   "d": "Services is the name of a page, but without quotes '通过服务' reads as 'by means of a service'.",
+   "was": "要重新激活您的订阅，请通过服务为您的钱包充值。付款完成后，您的额外存储空间将再次可用。",
+   "s": "要重新激活您的订阅，请在“服务”页面为您的钱包充值。付款完成后，您的额外存储空间将再次可用。"
+  },
+  {
+   "id": "Common:TransactionPeriod",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'周期' is a recurring cycle; the filter heading is a date range, as in '充值期间'.",
+   "was": "交易周期",
+   "s": "交易期间"
+  },
+  {
+   "id": "Common:TransactionSourceFile",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A half-width colon is used after Chinese text instead of the full-width one.",
+   "was": "文件: {{fileName}}",
+   "s": "文件：{{fileName}}"
+  },
+  {
+   "id": "Common:TransactionSourceFolder",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A half-width colon is used after Chinese text instead of the full-width one.",
+   "was": "文件夹: {{folderName}}",
+   "s": "文件夹：{{folderName}}"
+  },
+  {
+   "id": "Common:TransactionSourceFormSpace",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A half-width colon is used after Chinese text instead of the full-width one.",
+   "was": "表单空间: {{formSpaceName}}",
+   "s": "表单空间：{{formSpaceName}}"
+  },
+  {
+   "id": "Common:TransactionSourceRoom",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A half-width colon is used after Chinese text instead of the full-width one.",
+   "was": "房间: {{roomName}}",
+   "s": "房间：{{roomName}}"
+  },
+  {
+   "id": "Common:TrashAutoDeleteWarning",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final full stop of the sentence is missing.",
+   "was": "{{sectionName}}中的项目将在30天后自动删除",
+   "s": "{{sectionName}}中的项目将在30天后自动删除。"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label shows the days remaining, but '试用{{count}}天' reads as the length of the trial.",
+   "was": "试用{{count}}天",
+   "s": "试用期剩余 {{count}} 天"
+  },
+  {
+   "id": "Common:TryBusiness",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is shown as 'Business' in the interface (Common:BusinessPlan), so '专业版' (Pro edition) names a plan the user cannot find.",
+   "was": "试用专业版",
+   "s": "试用 Business"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemScalabilityDescr",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'可以易于编辑和协作文档' is ungrammatical: '易于' cannot follow '可以' and '协作' takes no object.",
+   "was": "任何规模的团队都可以易于编辑和协作文档。",
+   "s": "无论团队规模大小，都可以轻松编辑文档并进行协作。"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemSupportDescr",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal '你' is used where the interface says '您', and the final full stop is missing.",
+   "was": "获得快速的专业帮助，解决你的任何问题",
+   "s": "获得快速的专业帮助，解决您遇到的任何问题。"
+  },
+  {
+   "id": "Common:Uploader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'上传者' is a person who uploads; here it is the title of an upload component in developer tools.",
+   "was": "上传者",
+   "s": "上传器"
+  },
+  {
+   "id": "Common:Usage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'用法' means how to use something; the section shows the consumption and costs of a service.",
+   "was": "用法",
+   "s": "用量"
+  },
+  {
+   "id": "Common:UseHttp",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The protocol acronym must be HTTP, with a space as in '使用 SSL'.",
+   "was": "使用Http",
+   "s": "使用 HTTP"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling dialogs for room, knowledge base and skill set, and the toast '您已退出智能体', use '退出', and they address the user with '您'.",
+   "was": "确定要离开此智能体吗？您可以通过智能体管理员的新邀请重新加入。",
+   "s": "您确定要退出此智能体吗？您可以通过智能体管理员的新邀请再次加入。"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a stray space after the full-width full stop, and '要' is missing in the question, unlike the other confirmations.",
+   "was": "恢复房间后，其所有的共享链接都将重新生效，并且拥有房间链接的人都可以访问其内容。 您确定恢复房间吗？",
+   "s": "恢复房间后，其所有的共享链接都将重新生效，并且拥有房间链接的人都可以访问其内容。您确定要恢复房间吗？"
+  },
+  {
+   "id": "Common:WhiteLabelTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says the size will be displayed for Retina screens, while the text explains that the sizes given are those for Retina displays.",
+   "was": "该尺寸将针对 Retina 屏幕进行显示。对于标准分辨率的显示器，徽标宽度和高度将在上传时相应调整。",
+   "s": "所示尺寸适用于 Retina 显示屏。对于标准分辨率的显示屏，徽标的宽度和高度将在上传时相应调整。"
+  },
+  {
+   "id": "Common:WorkInProgress",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The toast says a feature is not implemented yet, but '进行中' tells the user that an operation is running.",
+   "was": "进行中",
+   "s": "功能正在开发中"
+  },
+  {
+   "id": "Common:Years",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "It is a unit after a number next to '天' and '月', so '年数' (number of years) gives '2 年数'.",
+   "was": "年数",
+   "s": "年"
+  },
+  {
+   "id": "CompletedForm:CheckReadyForms",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'检查' means to inspect for errors; the button opens the folder with completed forms.",
+   "was": "检查已完成的表单",
+   "s": "查看已完成的表单"
+  },
+  {
+   "id": "CompletedForm:DescriptionForAnonymous",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'检查状态' means to inspect the status; one looks it up, '查看状态', and 'form number' is '表单编号'.",
+   "was": "您提交的 PDF 表单已分配了一个唯一的编号。若要检查状态，请联系表单所有者。",
+   "s": "您提交的 PDF 表单已分配了一个唯一的表单编号。若要查看状态，请联系表单所有者。"
+  },
+  {
+   "id": "CompletedForm:FormFinalized",
+   "type": "style",
+   "sev": "minor",
+   "d": "'表单最终化' is a calque nobody would write as a status heading.",
+   "was": "表单最终化",
+   "s": "表单已定稿"
+  },
+  {
+   "id": "CompletedForm:FormSectionCompleted",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'表单部分已完成' reads as 'the form is partially completed', while the user's section of the form is complete.",
+   "was": "表单部分已完成",
+   "s": "您负责的表单部分已填写完成"
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message appears after the workspace was deactivated, but it tells the user that their account was deactivated.",
+   "was": "您的账户已成功停用。10 秒后您将被重定向至<1>站点</1>。",
+   "s": "您的工作区已成功停用。10 秒后您将被重定向至<1>站点</1>。"
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message appears after the workspace was reactivated, but it speaks of the user's account.",
+   "was": "您的账户已成功重新启用。10 秒后您将被重定向至<1>工作区</1>。",
+   "s": "您的工作区已成功重新激活。10 秒后您将被重定向至<1>工作区</1>。"
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The link text 'site' is left in English, and the message speaks of the account while the whole workspace was deleted.",
+   "was": "您的账户已删除成功。10 秒钟后，您将被重新转到<1>site</1>。",
+   "s": "您的工作区已成功删除。10 秒后您将被重定向至<1>站点</1>。"
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The phrase precedes a site link, but '若要继续' loses 'to', so the link hangs without a verb.",
+   "was": "若要继续",
+   "s": "若要继续访问"
+  },
+  {
+   "id": "ConvertDialog:ConvertedFileDestination",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The folder name stands after the verb, so it reads as if an item of that name is created in a folder; the full stop is also a Western one.",
+   "was": "该文件的副本将在文件夹中创建<strong>{{folderTitle}}</strong>.",
+   "s": "该文件的副本将在<strong>{{folderTitle}}</strong>文件夹中创建。"
+  },
+  {
+   "id": "ConvertDialog:InfoCreateFileIn",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'设置为' says the file is set to the folder, while the new file is created in the folder.",
+   "was": "新的文件“{{fileTitle}}”设置为“{{folderTitle}}”",
+   "s": "新文件“{{fileTitle}}”已在“{{folderTitle}}”中创建"
+  },
+  {
+   "id": "ConvertPasswordDialog:CreationError",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The second sentence has no final full stop although the first one has.",
+   "was": "文件创建错误。密码不正确",
+   "s": "文件创建错误。输入的密码不正确。"
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'序列号' is a product serial number; here it is the ordinal number, called '序号' in the next sentence.",
+   "was": "启用自动索引，通过序列号对文件和文件夹进行索引。所有用户的默认排序方式将设置为按序号排序。",
+   "s": "启用自动索引，按序号对文件和文件夹进行索引。所有用户的默认排序方式将设置为按序号排序。"
+  },
+  {
+   "id": "CreateEditRoomDialog:ConfigureDatabaseConnection",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept: the location is appended after a comma instead of standing before the verb.",
+   "was": "配置数据库连接，在集成 → 第三方服务中",
+   "s": "请在“集成 → 第三方服务”中配置数据库连接"
+  },
+  {
+   "id": "CreateEditRoomDialog:Diagonal",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'对角线' is a diagonal line; the option is the orientation of the watermark.",
+   "was": "对角线",
+   "s": "对角"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same checkbox for agents, knowledge bases and skill sets says '禁用此…的配额'.",
+   "was": "停用该房间的配额",
+   "s": "禁用此房间的配额"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaFormSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same checkbox for agents, knowledge bases and skill sets says '禁用此…的配额'.",
+   "was": "停用该空间的配额",
+   "s": "禁用此空间的配额"
+  },
+  {
+   "id": "CreateEditRoomDialog:Horizontal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'水平线' is a horizontal line or the horizon; the option is the orientation of the watermark.",
+   "was": "水平线",
+   "s": "水平"
+  },
+  {
+   "id": "CreateEditRoomDialog:RestrictCopyAndDownloadDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The variable is a role, but the text calls it '权限' (permission).",
+   "was": "使用此设置，可禁止具有\"{{role}}\"权限的用户下载和复制内容。",
+   "s": "启用此设置，可禁止具有“{{role}}”角色的用户下载和复制内容。"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageRoomAdminNoStorageAlert",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There are stray spaces around '工作区' in the middle of the sentence.",
+   "was": "要连接第三方存储，您需要在 工作区 设置的“集成”部分中添加相应服务。请联系所有者或超级管理员以启用该集成。",
+   "s": "要连接第三方存储，您需要在工作区设置的“集成”部分中添加相应服务。请联系所有者或超级管理员以启用该集成。"
+  },
+  {
+   "id": "CreateEditRoomDialog:WatermarkPreviewHelp",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final full stop of the sentence is missing.",
+   "was": "此图像预览将大致展示水印在您的文件中的显示效果",
+   "s": "此图像预览将大致展示水印在您的文件中的显示效果。"
+  },
+  {
+   "id": "DashboardTour:DashboardAppsTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal '你' is used where the rest of the interface addresses the user with '您'.",
+   "was": "探索你的应用",
+   "s": "探索您的应用"
+  },
+  {
+   "id": "DashboardTour:DashboardDevTools",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal '你' is used where the rest of the interface addresses the user with '您'.",
+   "was": "这里是你的开发者中心：API、SDK、插件、Webhook 等等。点击任意卡片即可了解详情或立即开始使用。",
+   "s": "这里是您的开发者中心：API、SDK、插件、Webhook 等等。点击任意卡片即可了解详情或立即开始使用。"
+  },
+  {
+   "id": "DashboardTour:DashboardIntegrationsTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal '你' is used where the rest of the interface addresses the user with '您'.",
+   "was": "连接你的平台",
+   "s": "连接您的平台"
+  },
+  {
+   "id": "DashboardTour:DashboardProfile",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal '你' is used where the rest of the interface addresses the user with '您'.",
+   "was": "这里显示你的工作区名称和个人资料详情。使用可用的操作重命名工作区或管理密码。打开“个人资料”页面可进行其他个人设置。",
+   "s": "这里显示您的工作区名称和个人资料详情。使用可用的操作重命名工作区或管理密码。打开“个人资料”页面可进行其他个人设置。"
+  },
+  {
+   "id": "DashboardTour:DashboardProfileTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal '你' is used where the rest of the interface addresses the user with '您', and profile is '个人资料'.",
+   "was": "查看你的资料详情",
+   "s": "查看您的个人资料详情"
+  },
+  {
+   "id": "DataReassignmentDialog:UserToWhomTheDataWillBeTransferred",
+   "type": "style",
+   "sev": "minor",
+   "d": "'数据传输对象用户' is a pile of nouns that is hard to understand.",
+   "was": "数据传输对象用户",
+   "s": "接收数据的用户"
+  },
+  {
+   "id": "DeepLink:StayInBrowser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'始终在浏览器中' means 'always in the browser' and has no verb; the button continues in the browser this time.",
+   "was": "始终在浏览器中",
+   "s": "留在浏览器中"
+  },
+  {
+   "id": "DeleteDialog:DeleteFoldersForever",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray parentheses are left around the number before the measure word, unlike the paired string for files.",
+   "was": "您即将删除<strong>({{foldersCount}})个文件夹</strong>。",
+   "s": "您即将删除<strong>{{foldersCount}}个文件夹</strong>。"
+  },
+  {
+   "id": "DocsConnect:ActivityForPeriod",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'上月' is the previous calendar month, while the statistics cover the most recent month.",
+   "was": "上月用户活动",
+   "s": "最近一个月的用户活动"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "It mentions API keys and an own platform that the English no longer has, and loses 'online editing engine' and scaling the service.",
+   "was": "将 {{productName}} 编辑器——文档、电子表格、演示文稿、表单和 PDF——嵌入您自己的平台。使用您的 API 密钥快速创建云实例，让用户通过灵活的订阅实时协同编辑。",
+   "s": "将 {{productName}}——用于文档、电子表格、演示文稿、表单和 PDF 的在线编辑引擎——嵌入您自己的基础架构。创建云实例，为您的用户启用实时协同编辑，并通过灵活的订阅扩展您的服务。"
+  }
+ ]
+}

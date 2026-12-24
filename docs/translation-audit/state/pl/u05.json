@@ -1,0 +1,712 @@
+{
+ "lang": "pl",
+ "unit": "u05",
+ "at": "2026-12-24T14:30:16.449Z",
+ "hashes": "0077d616047064b3dde3319021db1f72fadfbbf2f8209e3f371ee95f2bfce2094b92bb93a74cba21a8c63c486351b45a3ce2eacd77da0cf307c7ad2d0f6f6e1e7073b0f0a97df390050b902d5dd5b0d362c931d2731b92b4420574d963a6e9d04f14dfd57f2225c072f2127154646072b8128f66ba3f35d08f25a7fad91cfe41ab1c6d317f23ae11cacc3a9c783fcf2cf6a9b93bf77c75d5cde86621086dfb25a02f9fb11c403a2ce720f3dc5d9996e7052de0e3242cca57d5055c226cc12c5ad030c9d09f7e2cbf9243497c9b497dd13fb80e58adff5f6727accaa0825df4c45122f236400b8394b2168159b34f892cf175c9bd6a3b23a480c845b4cb6b34f72c15b2c5d2f5c19b4eab7674c4df30f3a050202f925da21bde9b75a9b4a5fa1918a78285a200dafc5522de743d8e7688d9679638ee61374566d1db68fc4bdf4a12e660449d7fbf8f32bbc91c9508020ca8b2057b2304736b238d9db040cfe7ef2061d426dbdf8d00e6327191a75434d3d80b208dc6d0abe3941054bac4626f930518001cc231688e48f222ee726405390954ad858acff152a6877b3ee2bac27dfb2d822d7e14894eaeaafcc501e184421cdb76feb3375b72ae37a78c2395b0200abcaddba16e0986e1cd4fe3f63546de4cc79eed782ec1bc6143e5b2d38c045ef21176cd7e1c839c7485cb6761ab22256f884aebce30efa5d98a37631592e67ae431187f8b04e38bbc597c0498a848c9ef46d098da06afcf32c5d257dfdff7d75f7d02076d8d813fc2278ffac1776680dc2d0792fd42e16c99585fde083ce58ce9da59f126fec6c099b601bc2e8a541b42df36a26bbc9e8ee4c477bd0711c246ac356cf20b7005d08ce5f096ff5f22d75a82af1f607f4e1446b6572b5db94506a78367d664b22da003fa769ece8e7cb1605e3f4b304e8e2d22218ce5404bbba966dba32a59bab8cd11550aa622309016925177bd0de7267793814d3e0bc6d2ea404c251da66dfd346ed9d8aaaf08321096ccbe49ca511597037a5f46783444256a2faa86c98f0faa31b7081e1bf4dd37276dfdce58017040a2948f312ec6d071797e0e1ec49d9853b228c48ec86218402767bd0196ab57da666c816eb53a0c95ef8fb012daaf02749bceb6bf0a52629236027b6d95e8bd159f14eafac739d1a393e173129fbe1b4c49471a6015cfb1dd2266e39f700f4a16e8f43e685ccbb06a0fa1303cdaa84b98ba0d8d4416259062de35c66712d309da367da2e99dfeeeddd2c1113cf0bea1b10c4c3344fe7a823b3aaa40ae5fa96475181d52c511d682fdff7d56d6357bd40ce26ef008e1adc955327b95e7576bab30ce0b2a3c1cfc6a6a60f2d331fa3822a90c3b9616b334b0a9daaf3d8cf5ed8cae312efed91293054efc201761f9d43858e53a47932862b417a8d0c1b33a090bebef7221f931f1288575071d11c0a7d919d03f1b9acc3d0d4a1d01cbeb00c3ebfec4d1ac7fe9d475af79f7f72460ce9ce10db5e47fa68327d30640da43018e60b23cc437d413c14177470794f38c4cb128b51173aaa006ebddd842472517b921445a79b2b0499d6a66d20ab4192b92ca9ed01e6a3458339c7bd06281560dbd1df183cb0437b7ae202d705e2862a11b15d36efa4c255efc298fe651de52dafc73272d97967d9b2be270bb660dd7ff23379d75ee613e58de57e694e70dfcac740346f6d7b000218bc7e0a85af931243f5b6c9be8f1e0bfce862580aae352ace50359db031ddac21f20e5cce9800bbd054101736de524ecd0096eaf1f29e2533a2757247793ea097543cc7b68264f6dc1ae8d382d21f428f2d5b54a0e5e8a44c7b4731cca9691bd52a34b24de063a75d7d6c831366ec67c635431979f4806f6106c9ca5e455b3a2045b7d4999e18757acfa57d8e23f5aa9c6665705e3b82d31287cfd50fd8b18e6875b86149bfd3dfc2cebd7b861e12d2049b50ae649d6ecd3ef03ff2454bfadc2b12ee978dcaae1cdbcf7c5e1a303ea27198cf25be859e5e5ff054badf6baa236f6d2b0fd88e1380ed51aef0672328d09468d9aa8e57c564458c0e3c2af895dbaba4c9999a0acd53a21ddd5b2e30ae762db75efab4df2161d5d79bad12ace2908dd2a46547bd13582112a82c4bbff32dbd1b7a418b458b0957f7fe0c1d5146de639b916c8f51e6e005fbbd3d628b16401e8d523b9ecfcc2527e8c3e42c79679cc622e2ef64b7e91fcd5f16394ab5fa3dcdade6eab8f33e494da88aa2bb0b217b82c38a70381c36578c498cf8cb1274df617d0d5b6050d878c9f94172e27346381640547826a822ad32b3ac1d9c6a5cc5b5e85d2f46a93ad63251e577f951e25c73eaa6ab0fffe25b8eef3c21dfcf249c93b4ec228410623eab88131bae7236c5df778572bb0188b219916d9dafad0fba43cfeae0f542cc84eef21d8c3857b95a1070a2ad28096da6379d62e18919c6f9ec0b84db7a34a099ae14cf244b30a50de2a0f73715bc0a4dcbc4618b7735d783bfc6c8256ed26946cd8f79111dcb3d7795e9cc9eb8bd7c1f00d07e9621526aee09de0f6e0e98fd924b39d900f7e233d4fe734b3e112cebfb47d1ae29a438358672dc1e962e4e6d8128f",
+ "findings": [
+  {
+   "id": "DocsConnect:TrialDaysRemaining",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The approximation sign stands before the verb instead of before the number it belongs to.",
+   "was": "~ Pozostało {{count}} dni",
+   "s": "Pozostało ~{{count}} dni"
+  },
+  {
+   "id": "DocsConnect:UserAdjustmentLabel",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Korekta użytkowników' says that the users are corrected; the row shows a change in the number of users.",
+   "was": "Korekta użytkowników",
+   "s": "Zmiana liczby użytkowników"
+  },
+  {
+   "id": "Editor:SelectFilesType",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Wybierz pliki z rodzaju' is a phrase nobody would write in Polish.",
+   "was": "Wybierz pliki z rodzaju: {{fileType}}",
+   "s": "Wybierz typ plików: {{fileType}}"
+  },
+  {
+   "id": "EmptyView:AgentsEmptyUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is called 'administratorzy pokoi' in all other strings, not 'pokojów'.",
+   "was": "Agentów konfigurują administratorzy pokojów. Gdy ktoś zaprosi Cię do agenta, pojawi się on tutaj.",
+   "s": "Agentów konfigurują administratorzy pokoi. Gdy ktoś zaprosi Cię do agenta, pojawi się on tutaj."
+  },
+  {
+   "id": "EmptyView:CustomRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The adjective is capitalized in the middle of the sentence, unlike the sibling 'Witaj w pokoju publicznym'.",
+   "was": "Witaj w pokoju Niestandardowym",
+   "s": "Witaj w pokoju niestandardowym"
+  },
+  {
+   "id": "EmptyView:EmptyGroupDeleteOptionDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The description ends with a dangling comma although nothing follows it.",
+   "was": "Jeśli nie potrzebujesz już tej grupy,",
+   "s": "Jeśli nie potrzebujesz już tej grupy"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The section is called 'Pokoje', so there is no section 'Pokój' to go to.",
+   "was": "Możesz utworzyć szablon z pokoju w sekcji Pokój",
+   "s": "Możesz utworzyć szablon z pokoju w sekcji Pokoje"
+  },
+  {
+   "id": "EmptyView:KnowledgeBasesEmptyUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is called 'administratorzy pokoi' in all other strings, not 'pokojów'.",
+   "was": "Bazy wiedzy tworzą administratorzy pokojów. Gdy ktoś zaprosi Cię do bazy, pojawi się ona tutaj.",
+   "s": "Bazy wiedzy tworzą administratorzy pokoi. Gdy ktoś zaprosi Cię do bazy, pojawi się ona tutaj."
+  },
+  {
+   "id": "EmptyView:MigrationDataDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The product name '{{organizationName}} Workspace' is reversed, while 'Google Workspace' next to it keeps its order.",
+   "was": "Przenieś swoje dane do {{productName}} z Workspace {{organizationName}}, Google Workspace lub Nextcloud.",
+   "s": "Przenieś swoje dane do {{productName}} z {{organizationName}} Workspace, Google Workspace lub Nextcloud."
+  },
+  {
+   "id": "EmptyView:SkillSetsEmptyUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is called 'administratorzy pokoi' in all other strings, not 'pokojów'.",
+   "was": "Zestawy umiejętności tworzą administratorzy pokojów. Gdy ktoś zaprosi Cię do zestawu, pojawi się on tutaj.",
+   "s": "Zestawy umiejętności tworzą administratorzy pokoi. Gdy ktoś zaprosi Cię do zestawu, pojawi się on tutaj."
+  },
+  {
+   "id": "Files:EmptyFormFolderDoneDescriptionText",
+   "type": "style",
+   "sev": "minor",
+   "d": "'W danej sekcji' means 'in a given section'; the text speaks of this section.",
+   "was": "W danej sekcji będą wyświetlane wszystkie gotowe formularze.",
+   "s": "W tej sekcji będą wyświetlane wszystkie gotowe formularze."
+  },
+  {
+   "id": "Files:EmptyFormFolderProgressDescriptionText",
+   "type": "style",
+   "sev": "minor",
+   "d": "'W danej sekcji' means 'in a given section'; the text speaks of this section.",
+   "was": "W danej sekcji będą wyświetlane wszystkie formularze w trakcie wypełniania.",
+   "s": "W tej sekcji będą wyświetlane formularze w trakcie wypełniania."
+  },
+  {
+   "id": "Files:ErrorMoveItems",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word 'przenoszenia' is broken by a space and its last letter is glued to the number.",
+   "was": "Błąd podczas przenoszeni a<2>{{qty}} elementu(-tów)</2> do <1>{{folderName}}</1>",
+   "s": "Błąd podczas przenoszenia <2>{{qty}} elementu(-tów)</2> do <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text is an unfinished fragment 'After moving the files to ...', while it must say that the files will then be moved.",
+   "was": "Po przeniesieniu plików do {{sectionName}}.",
+   "s": "Następnie pliki zostaną przeniesione do sekcji {{sectionName}}."
+  },
+  {
+   "id": "Files:LifetimeDialogDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says the files have exceeded their own lifetime, while they exceed the proposed one that is not enabled yet.",
+   "was": "Odliczanie okresu ważności rozpoczyna się w dniu utworzenia pliku. Niektóre pliki w tym pokoju przekroczyły swój okres ważności i zostaną usunięte po włączeniu ustawienia.",
+   "s": "Odliczanie okresu ważności rozpoczyna się w dniu utworzenia pliku. Niektóre pliki w tym pokoju przekraczają proponowany okres ważności i zostaną usunięte po włączeniu ustawienia."
+  },
+  {
+   "id": "Files:NoAccessSectionTitle",
+   "type": "style",
+   "sev": "major",
+   "d": "Uses the formal 'Pan/Pani', while the interface and the sibling room message address the user as 'ty'.",
+   "was": "Przepraszamy, nie ma Pan/Pani dostępu do tej sekcji",
+   "s": "Przepraszamy, nie masz dostępu do tej sekcji"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Spacje' are space characters, while gaps in the numbering are meant, and 'zgodnie z offsetem' is unintelligible.",
+   "was": "Działanie Uporządkuj usunie spacje w indeksach. Pliki zostaną ponownie zindeksowane zgodnie z offsetem, aby uzupełnić brakujące indeksy.",
+   "s": "Działanie Uporządkuj usunie luki w indeksach. Pliki zostaną ponownie zindeksowane po kolei, z przesunięciem wypełniającym brakujące indeksy."
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The date reads as the thing that will be moved, and the nominative section name does not fit after 'do'.",
+   "was": "{{date}} zostanie przeniesione do {{sectionName}}",
+   "s": "Przeniesienie do sekcji {{sectionName}} nastąpi {{date}}"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is a count, so 'Skopiuj elementy 5' reads as an item name or number.",
+   "was": "Skopiuj elementy {{element}}",
+   "s": "Skopiuj elementy: {{element}}"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is a count, so 'Przenieś elementy 5' reads as an item name or number.",
+   "was": "Przenieś elementy {{element}}",
+   "s": "Przenieś elementy: {{element}}"
+  },
+  {
+   "id": "FilesTour:TourBringFilesTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Przynieś swoje pliki' is a literal calque that suggests physically carrying files.",
+   "was": "Przynieś swoje pliki",
+   "s": "Dodaj swoje pliki"
+  },
+  {
+   "id": "FilesTour:TourCreateAnythingTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Twórz cokolwiek' means 'create whatever, no matter what' and sounds dismissive.",
+   "was": "Twórz cokolwiek",
+   "s": "Twórz, co tylko chcesz"
+  },
+  {
+   "id": "FormsTour:FormsCreateFirstTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Zrób go swoim' is a literal calque with a pronoun that refers to nothing on the screen.",
+   "was": "Teraz zrób go swoim",
+   "s": "Teraz Twoja kolej"
+  },
+  {
+   "id": "FormsTour:FormsFillYourself",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item the user is told to choose is called 'Wypełnij', not 'Wypełnij formularz'.",
+   "was": "Wypełniasz formularz samodzielnie? Po uruchomieniu formularza wybierz Wypełnij formularz lub otwórz go, aby wypełnić własną kopię. Twoja wersja robocza pozostaje w folderze {{inProgress}}, dopóki jej nie prześlesz.",
+   "s": "Wypełniasz formularz samodzielnie? Po uruchomieniu formularza wybierz Wypełnij lub otwórz go, aby wypełnić własną kopię. Twoja wersja robocza pozostaje w folderze {{inProgress}}, dopóki jej nie prześlesz."
+  },
+  {
+   "id": "FormsTour:FormsShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item the user is told to choose is called 'Wypełnij', not 'Wypełnij formularz'.",
+   "was": "Wybierz Rozpocznij wypełnianie w menu formularza, aby go uruchomić. Następnie udostępnij jego link lub zaproś osoby do obszaru jako {{formFiller}}. Mogą one wybrać Wypełnij formularz lub otworzyć formularz, aby wypełnić własną kopię.",
+   "s": "Wybierz Rozpocznij wypełnianie w menu formularza, aby go uruchomić. Następnie udostępnij jego link lub zaproś osoby do obszaru jako {{formFiller}}. Mogą one wybrać Wypełnij lub otworzyć formularz, aby wypełnić własną kopię."
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "style",
+   "sev": "major",
+   "d": "Uses the formal 'Państwo' and 'Pan/Pani' mixed together, while the sibling for spaces and the interface use 'ty'.",
+   "was": "Zamierzają Państwo usunąć grupę pokoi. Czy ma Pan/Pani pewność, że chce kontynuować?",
+   "s": "Zamierzasz usunąć grupę pokoi. Czy na pewno chcesz kontynuować?"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelected",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Items' became 'files', although folders are copied too and the other hotkeys say 'elementy'.",
+   "was": "Kopiuj zaznaczone pliki do schowka",
+   "s": "Kopiuj zaznaczone elementy do schowka"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelectedItems",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'copy the selected text elements', while the hotkey copies the text of the selected items.",
+   "was": "Skopiuj wybrane elementy tekstu",
+   "s": "Skopiuj tekst zaznaczonych elementów"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCutSelected",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Items' became 'files', although folders are cut too and the other hotkeys say 'elementy'.",
+   "was": "Wytnij zaznaczone pliki do schowka",
+   "s": "Wytnij zaznaczone elementy do schowka"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysPasteSelected",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Items' became 'files', although folders are pasted too and the other hotkeys say 'elementy'.",
+   "was": "Wklej zaznaczone pliki ze schowka",
+   "s": "Wklej zaznaczone elementy ze schowka"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUploadFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The hotkey is described with a noun, while the others use the imperative and the menu says 'Wgraj pliki'.",
+   "was": "Przesyłanie pliku",
+   "s": "Wgraj plik"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Zapytaj AI, aby przeanalizować' makes the user the one who analyzes; AI must be asked to do it.",
+   "was": "Zapytaj AI, aby przeanalizować odpowiedzi z tego formularza, wygenerować wnioski i zwizualizować dane.",
+   "s": "Poproś AI o przeanalizowanie odpowiedzi z tego formularza, wygenerowanie wniosków i zwizualizowanie danych."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Zbiór' is a set of responses, while the card is about the process of collecting them.",
+   "was": "Zbiór odpowiedzi",
+   "s": "Zbieranie odpowiedzi"
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings section is called 'Integracja', not 'Integracje'.",
+   "was": "Połącz bazę danych w sekcji \"Integracje\", aby analizować dane z formularzy za pomocą \"Ask AI\", tworzyć wykresy i odkrywać nowe spostrzeżenia.",
+   "s": "Połącz bazę danych w sekcji \"Integracja\", aby analizować dane z formularzy za pomocą \"Ask AI\", tworzyć wykresy i odkrywać nowe spostrzeżenia."
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabaseAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings section is called 'Integracja', not 'Integracje'.",
+   "was": "Poproś <1>superadministratora</1> o podłączenie bazy danych w sekcji Integracje, aby analizować dane formularzy za pomocą \"Ask AI\", tworzyć wykresy i odkrywać wnioski.",
+   "s": "Poproś <1>superadministratora</1> o podłączenie bazy danych w sekcji Integracja, aby analizować dane formularzy za pomocą \"Ask AI\", tworzyć wykresy i odkrywać wnioski."
+  },
+  {
+   "id": "InfoPanel:SelectedUsers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'Select accounts' as a command, while the label names the accounts already selected.",
+   "was": "Wybierz konta",
+   "s": "Wybrane konta"
+  },
+  {
+   "id": "JavascriptSdk:AllTypesSupportedByEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The radio button label starts with a lowercase letter, unlike the option 'Wszystkie rodzaje' next to it.",
+   "was": "wszystkie typy obsługiwane przez edytory {{organizationName}}",
+   "s": "Wszystkie typy obsługiwane przez edytory {{organizationName}}"
+  },
+  {
+   "id": "JavascriptSdk:CSPDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'W której' does not fit 'połączyć', which needs 'z którą'.",
+   "was": "Wprowadź adres usługi, w której chcesz osadzić lub połączyć przestrzeń roboczą.",
+   "s": "Wprowadź adres usługi, w której chcesz osadzić przestrzeń roboczą lub z którą chcesz ją połączyć."
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dane ustawienie' is a calque for 'this setting' and can be misread as 'data', and 'Białej Liście' is capitalized for no reason.",
+   "was": "Dane ustawienie to mechanizm zabezpieczający przed atakami polegającymi na wstrzykiwaniu zawartości. Zasady zabezpieczeń zawartości (CSP) opisują bezpieczne źródła pobierania zasobów. Pobieranie z zasobów, które nie znajdują się na Białej Liście, jest zablokowane. Określ domeny (wraz z protokołem), z którymi będzie to działać.",
+   "s": "To ustawienie to mechanizm zabezpieczający przed atakami polegającymi na wstrzykiwaniu zawartości. Zasady zabezpieczeń zawartości (CSP) opisują bezpieczne źródła pobierania zasobów. Pobieranie z zasobów, które nie znajdują się na białej liście, jest zablokowane. Określ domeny (wraz z protokołem), z którymi będzie to działać."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateInstallStep",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Wtyczka' is the term for plugins; a connector is 'konektor', as in the Docs Connect section.",
+   "was": "Dodaj wtyczkę {{organizationName}} {{productName}} w {{serviceName}} z jej katalogu aplikacji.",
+   "s": "Dodaj konektor {{organizationName}} {{productName}} w {{serviceName}} z katalogu aplikacji tej usługi."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorCustomizeStep",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Wtyczka' is the term for plugins; a connector is 'konektor', as in the Docs Connect section.",
+   "was": "Dostosuj osadzony interfejs za pomocą Embed SDK lub użyj kodu źródłowego wtyczki jako punktu wyjścia do własnej integracji.",
+   "s": "Dostosuj osadzony interfejs za pomocą Embed SDK lub użyj kodu źródłowego konektora jako punktu wyjścia do własnej integracji."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorsTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Wtyczka' is the term for plugins; a connector is 'konektor', as in the Docs Connect section.",
+   "was": "Poznaj gotowe do użycia wtyczki",
+   "s": "Poznaj gotowe do użycia konektory"
+  },
+  {
+   "id": "JavascriptSdk:DefaultColumnsOption",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Columns are countable, so 'liczba' is needed instead of 'ilość'.",
+   "was": "Domyślnie (ilość zależy od szerokości ekranu)",
+   "s": "Domyślnie (liczba zależy od szerokości ekranu)"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dla danego linku' means 'for a given link'; the hint speaks of this link.",
+   "was": "Dla danego linku ustawiono parametry {{parameter1}} i {{parameter2}}. Aby go skonfigurować,",
+   "s": "Dla tego linku ustawiono parametry {{parameter1}} i {{parameter2}}. Aby go skonfigurować,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dla danego linku' means 'for a given link'; the hint speaks of this link.",
+   "was": "Dla danego linku ustawiono parametry {{parameter1}}, {{parameter2}} i {{parameter3}}. Aby go skonfigurować,",
+   "s": "Dla tego linku ustawiono parametry {{parameter1}}, {{parameter2}} i {{parameter3}}. Aby go skonfigurować,"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A code sample follows, so the sentence must end with a colon like the neighbouring steps.",
+   "was": "Utwórz element HTML z identyfikatorem z konfiguracji i umieść go w body dokumentu jako kontener dla ramki SDK.",
+   "s": "Utwórz element HTML z identyfikatorem z konfiguracji i umieść go w body dokumentu jako kontener dla ramki SDK:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeUsageStep",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A code sample follows, so the sentence must end with a colon like the neighbouring steps.",
+   "was": "Wywołaj metodę init SDK, aby utworzyć ramkę SDK.",
+   "s": "Wywołaj metodę init SDK, aby utworzyć ramkę SDK:"
+  },
+  {
+   "id": "JavascriptSdk:NoEventsYet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The log is called 'Dziennik zdarzeń', while 'wydarzenia' are social or calendar events.",
+   "was": "Brak wydarzeń.",
+   "s": "Brak zdarzeń."
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the user to use the latest version, while the tooltip explains that the version cannot be chosen because the latest one is always used.",
+   "was": "Aby podłączyć pakiet, skorzystaj z najnowszej wersji",
+   "s": "W przypadku podłączania jako pakiet zawsze używana jest najnowsza wersja"
+  },
+  {
+   "id": "JavascriptSdk:SearchTerm",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The field label is a noun, 'search term', not the command 'search for a phrase'.",
+   "was": "Wyszukaj frazę",
+   "s": "Wyszukiwana fraza"
+  },
+  {
+   "id": "JavascriptSdk:SeeAllConnectors",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Wtyczka' is the term for plugins; a connector is 'konektor', as in the Docs Connect section.",
+   "was": "Zobacz wszystkie wtyczki",
+   "s": "Zobacz wszystkie konektory"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Wybierz do przestrzeni roboczej' is meaningless; the button selects items from the workspace.",
+   "was": "Wybierz do przestrzeni roboczej",
+   "s": "Wybierz z przestrzeni roboczej"
+  },
+  {
+   "id": "JavascriptSdk:SingleFolder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'a folder with a single item', while the option allows uploading one folder.",
+   "was": "Folder z pojedynczym elementem",
+   "s": "Pojedynczy folder"
+  },
+  {
+   "id": "JavascriptSdk:SubtitleDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The place is called 'folder' everywhere in the interface, not 'katalog'.",
+   "was": "Podtytuł z dodatkowymi komentarzami lub opisami do bieżącego katalogu.",
+   "s": "Podtytuł z dodatkowymi komentarzami lub opisami do bieżącego folderu."
+  },
+  {
+   "id": "JavascriptSdk:UploadFoldersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Swoją' refers to the users, so the structure becomes that of the users instead of the folders.",
+   "was": "Użytkownicy mogą przesyłać całe foldery wraz ze swoją strukturą.",
+   "s": "Użytkownicy mogą przesyłać całe foldery wraz z ich strukturą."
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Ładowarka' is a battery charger or a loader vehicle; the component is called 'uploader' in the neighbouring strings.",
+   "was": "Wbuduj ładowarkę, aby umożliwić użytkownikom przesyłanie plików do wybranego folderu.",
+   "s": "Osadź uploader, aby umożliwić użytkownikom przesyłanie plików do wybranego folderu."
+  },
+  {
+   "id": "JavascriptSdk:UploaderPresetInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Embed' is 'osadź' in all other presets, not 'wbuduj'.",
+   "was": "Wbuduj uploader, aby użytkownicy mogli przesyłać dokumenty do Twojej przestrzeni roboczej bez rejestracji. Wybierz dozwolone typy plików do przesyłania.",
+   "s": "Osadź uploader, aby użytkownicy mogli przesyłać dokumenty do Twojej przestrzeni roboczej bez rejestracji. Wybierz dozwolone typy plików do przesyłania."
+  },
+  {
+   "id": "JavascriptSdk:VoidReturn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pustka' means emptiness or a vacuum, while the event log says that no value was returned.",
+   "was": "Pustka",
+   "s": "Brak wartości"
+  },
+  {
+   "id": "Ldap:LdapAttributeMapping",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "'DOS' is invented: the heading is about LDAP attributes.",
+   "was": "Mapowanie atrybutów DOS",
+   "s": "Mapowanie atrybutów"
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma that closes the 'jeśli' clause is missing, so the second instruction reads as part of the condition.",
+   "was": "Włącz tę opcję, jeśli bieżący użytkownik nie ma uprawnień do odczytu z serwera LDAP i wprowadź dane uwierzytelniające innego użytkownika z uprawnieniami do odczytu.",
+   "s": "Włącz tę opcję, jeśli bieżący użytkownik nie ma uprawnień do odczytu z serwera LDAP, i wprowadź dane uwierzytelniające innego użytkownika z uprawnieniami do odczytu."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Following the wrong English, it says that all data is pulled from the workspace, while user data comes from the LDAP server.",
+   "was": "Synchronizacja pobiera wszystkie dane z Twojej przestrzeni roboczej i aktualizuje je za każdym razem, gdy zmienią się ustawienia — uruchom ją, kiedy tylko pojawią się nowe dane użytkowników do zaimportowania.",
+   "s": "Synchronizacja pobiera dane użytkowników z serwera LDAP i aktualizuje je w przestrzeni roboczej — uruchom ją, kiedy tylko pojawią się nowe dane użytkowników do zaimportowania."
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Nazwę wyróżniającą do katalogu' is a calque; the noun needs the genitive without a preposition.",
+   "was": "Wprowadź nazwę wyróżniającą do katalogu zawierającego grupy, które chcesz dodać.",
+   "s": "Wprowadź nazwę wyróżniającą katalogu zawierającego grupy, które chcesz dodać."
+  },
+  {
+   "id": "Ldap:LdapLoginAttribute",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label has an extra colon that the sibling labels do not have.",
+   "was": "Atrybut logowania:",
+   "s": "Atrybut logowania"
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Użytkownika loginu' is meaningless; the field expects the login of a user with read access.",
+   "was": "Określ użytkownika loginu, który ma uprawnienia dostępu do odczytu serwera LDAP.",
+   "s": "Podaj login użytkownika, który ma uprawnienia do odczytu z serwera LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Following the wrong English, it describes branding, while the item opens the LDAP settings.",
+   "was": "Użyj tej opcji, aby pokazywać użytkownikom branding marki. Ustawienia te zostaną zastosowane we wszystkich Twoich przestrzeniach roboczych.",
+   "s": "Połącz serwer LDAP, aby importować użytkowników i grupy oraz umożliwić użytkownikom logowanie się przy użyciu danych uwierzytelniających LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Following the wrong English, it describes company information, while the item opens LDAP synchronization.",
+   "was": "Udostępnij informacje na temat swojej firmy, dodaj linki do zasobów zewnętrznych i adresy e-mail wyświetlane w interfejsie biura online.",
+   "s": "Synchronizuj użytkowników i grupy z serwerem LDAP ręcznie lub skonfiguruj automatyczną synchronizację."
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedCa",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma that closes the relative clause is missing.",
+   "was": "Urząd certyfikacji, który wydał certyfikat nie jest zaufany",
+   "s": "Urząd certyfikacji, który wydał certyfikat, nie jest zaufany"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedRoot",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma that closes the relative clause is missing.",
+   "was": "Główny urząd certyfikacji, który wydał certyfikat nie jest zaufany",
+   "s": "Główny urząd certyfikacji, który wydał certyfikat, nie jest zaufany"
+  },
+  {
+   "id": "Ldap:LdapSettingsIssuerName",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The issuer of a certificate is 'wystawca', as in the sibling error; 'emitent' issues securities.",
+   "was": "Nazwa emitenta",
+   "s": "Nazwa wystawcy"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Nazwę wyróżniającą do katalogu' is a calque; the noun needs the genitive without a preposition.",
+   "was": "Wprowadź nazwę wyróżniającą do katalogu zawierającego użytkowników, których chcesz dodać.",
+   "s": "Wprowadź nazwę wyróżniającą katalogu zawierającego użytkowników, których chcesz dodać."
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The quota is changed in the {{contactsName}} section, not in settings, and 'dany atrybut' stands for 'this attribute'.",
+   "was": "Aby skonfigurować limit pamięci dla użytkownika, dodaj atrybut w katalogu LDAP (np. UsersQuotaLimit) i wpisz wartość całkowitą dla danego atrybutu. Wartość limitu zostanie wyświetlona w bajtach. Tutaj określ wyłącznie nazwę atrybutu. Dany atrybut zostanie zastosowany tylko podczas pierwszej konfiguracji i może później zostać zmieniony ręcznie w ustawieniach {{contactsName}}.",
+   "s": "Aby skonfigurować limit pamięci dla użytkownika, dodaj atrybut w katalogu LDAP (np. UsersQuotaLimit) i wpisz wartość całkowitą dla tego atrybutu. Wartość limitu zostanie wyświetlona w bajtach. Tutaj określ wyłącznie nazwę atrybutu. Atrybut ten zostanie zastosowany tylko podczas pierwszej konfiguracji i może później zostać zmieniony ręcznie w sekcji {{contactsName}}."
+  },
+  {
+   "id": "Ldap:LdapUserTypeTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user type is 'rodzaj użytkownika' in the rest of the interface, not 'typ'.",
+   "was": "Wszyscy użytkownicy zostaną dodani do przestrzeni roboczej z wybranym typem.",
+   "s": "Wszyscy użytkownicy zostaną dodani do przestrzeni roboczej z wybranym rodzajem użytkownika."
+  },
+  {
+   "id": "Ldap:LdapUsersType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user type is 'rodzaj użytkownika' in the rest of the interface, not 'typ'.",
+   "was": "Typ użytkowników",
+   "s": "Rodzaj użytkowników"
+  },
+  {
+   "id": "Login:ConfirmEmailChangeText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Proszę zaloguj się' is ungrammatical, and 'Zażądałeś' addresses only men.",
+   "was": "Zażądałeś zmiany adresu e-mail na koncie {{organizationName}} {{productName}}. Aby kontynuować, proszę zaloguj się przy użyciu aktualnych danych uwierzytelniających.",
+   "s": "Otrzymaliśmy prośbę o zmianę adresu e-mail na Twoim koncie {{organizationName}} {{productName}}. Aby kontynuować, zaloguj się przy użyciu aktualnych danych uwierzytelniających."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition 'na' does not agree with the genitive 'przestrzeni roboczej'.",
+   "was": "Za 10 sekund nastąpi przekierowanie na <1>przestrzeni roboczej</1>",
+   "s": "Za 10 sekund nastąpi przekierowanie do <1>przestrzeni roboczej</1>"
+  },
+  {
+   "id": "Login:RecoverTextBody",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There must be no comma before 'lub'.",
+   "was": "Jeśli nie możesz się zalogować za pomocą istniejącego konta, lub chcesz zarejestrować się jako nowy użytkownik, skontaktuj się z superadministratorem.",
+   "s": "Jeśli nie możesz się zalogować za pomocą istniejącego konta lub chcesz zarejestrować się jako nowy użytkownik, skontaktuj się z superadministratorem."
+  },
+  {
+   "id": "Login:Register",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The reflexive 'się' is missing, so the button says to register something else instead of oneself.",
+   "was": "Zarejestruj",
+   "s": "Zarejestruj się"
+  },
+  {
+   "id": "Login:RegisterTextBodyBeforeDomainsList",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An address is 'w domenie', not 'na domenie'.",
+   "was": "Rejestracja jest dostępna dla użytkowników posiadających adres e-mail na następujących domenach:",
+   "s": "Rejestracja jest dostępna dla użytkowników posiadających adres e-mail w następujących domenach:"
+  },
+  {
+   "id": "Login:SignInLDAP",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The preposition 'to' is lost, so the domain reads as if it were the user who signs in.",
+   "was": "Zaloguj się: {{ldap_domain}}",
+   "s": "Zaloguj się do: {{ldap_domain}}"
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tariff plan' is 'plan taryfowy', as in the version of this text for other users.",
+   "was": "<1>Kliknij tutaj</1>, aby uaktualnić swój plan cenowy.",
+   "s": "<1>Kliknij tutaj</1>, aby uaktualnić swój plan taryfowy."
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence says that the quota exceeded something and breaks off; it must be passive.",
+   "was": "Twój osobisty limit pamięci przekroczył",
+   "s": "Twój osobisty limit pamięci został przekroczony"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeaderForAdmins",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence says that the quota exceeded something and breaks off; it must be passive.",
+   "was": "Limit pamięci na użytkownika przekroczył",
+   "s": "Limit pamięci na użytkownika został przekroczony"
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tariff plan' is 'plan taryfowy', as in the version of this text for other users.",
+   "was": "Usuń niepotrzebne pliki lub <1>kliknij tutaj</1>, aby uaktualnić swój plan cenowy.",
+   "s": "Usuń niepotrzebne pliki lub <1>kliknij tutaj</1>, aby uaktualnić swój plan taryfowy."
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb 'zostanie' is missing, it is the limit that will be exceeded, and there is an extra period after the numbers.",
+   "was": "Liczba administratorów wkrótce przekroczona: {{currentValue}} / {{maxValue}}.",
+   "s": "Limit liczby administratorów zostanie wkrótce przekroczony: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tariff plan' is 'plan taryfowy', as in the version of this text for other users.",
+   "was": "Po osiągnięciu limitu wszyscy użytkownicy będą dodawani tylko z uprawnieniami użytkownika. Aby móc dodać kolejnych administratorów, <1>kliknij tutaj</1> i uaktualnij swój plan cenowy.",
+   "s": "Po osiągnięciu limitu wszyscy użytkownicy będą dodawani tylko z uprawnieniami użytkownika. Aby móc dodać kolejnych administratorów, <1>kliknij tutaj</1> i uaktualnij swój plan taryfowy."
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tariff plan' is 'plan taryfowy', as in the version of this text for other users.",
+   "was": "Wszyscy użytkownicy będą dodawani wyłącznie z uprawnieniami użytkownika. Aby móc dodać kolejnych administratorów, <1>kliknij tutaj</1> i uaktualnij swój plan cenowy.",
+   "s": "Wszyscy użytkownicy będą dodawani wyłącznie z uprawnieniami użytkownika. Aby móc dodać kolejnych administratorów, <1>kliknij tutaj</1> i uaktualnij swój plan taryfowy."
+  },
+  {
+   "id": "MainBar:WalletLowBalanceContactPayer",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After 'aby' the finite 'doładował' and the infinitive 'uniknąć' are joined, which is ungrammatical.",
+   "was": "Skontaktuj się z płatnikiem (<1>{{payerContact}}</1>), aby doładował portfel i uniknąć przerw w działaniu płatnych usług.",
+   "s": "Skontaktuj się z płatnikiem (<1>{{payerContact}}</1>), aby doładował portfel, co pozwoli uniknąć przerw w działaniu płatnych usług."
+  },
+  {
+   "id": "Management:MoreDetails",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The link is 'Centrum pomocy', which is neuter, so 'nasz' does not agree with it.",
+   "was": "Aby dowiedzieć się więcej na temat tego, jak zatrzymać usługi, sprawdź nasz <1>{{link}}</1>.",
+   "s": "Aby dowiedzieć się więcej na temat tego, jak zatrzymać usługi, sprawdź nasze <1>{{link}}</1>."
+  }
+ ]
+}

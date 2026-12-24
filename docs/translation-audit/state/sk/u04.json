@@ -1,0 +1,744 @@
+{
+ "lang": "sk",
+ "unit": "u04",
+ "at": "2026-12-24T15:35:14.269Z",
+ "hashes": "ac2c4f60d624790116c53c6b0e3846921531a85ff69d17c13267aa382b5b6b683b6cdfedc7931a17ae9dd3b3e1cda94043f6fe29e72faace4bdf48648c94ebeed77d11c63a675743c06d9cf9afb6e671702f90649feb958f2c6e77c27a2caa25acbcd824f414e7a05425adc8a921a6aba97f0ea6ad11876bd5aa7ab255c4a0e9d58a62045061e79a9af8a275f14207bffc4c5ae58ebd4f67063dfbd671ea003eb91fcc80f3a9956095f168926703b4555494af66c0fa2362bbd9761c1a96a2c7638beab2b63b845acdf5a87eb5f86627154cf650380535f1b725248afd77935cb782249c5940e5b9e598f0a8ecccae1f197acd4da35462eaa70c05cdd47583449c4c8db4ffb5df5c8db45693868260ffe280aa3adf4f22e7ff027076db570e35ef97eb0fbc408992bd59f888d5865949b1c7196be523dee84b2b5b9641e603293cd6b7859e8c4838d726f60b6943912c8089a6ad640a4dc6bc6b9c436fc65a689b76e8c9f2fe0735207ae6a2f53d96d7f0c477718243568d16b5488fac9f43e17bbe07015510b8ad69152315a8926097a76cff9a7563760f30a0d16643bcd16647f26a10e190202344923e09e93d443d7fef867fdd9ae04eec1c7aeb86e38c05f9c08abe05c50a860e8ae54d55cc977e1de7574c8c69d1b4347a1f339fb5fa7c8d34295478359aa4ab365bd565365cfbafe14b0f2f0bff7e19ac5d83af92d8265afaad4de75d53bc3c6b6811a19f3f994b722dfa257254fa5f7554d293389036fffcbedf686f712aef0e33cb09beafb8b2efd3a3cf760eb1855727cef6b89128a96f79f5ece514a26fed11363deb048749215f9a2b6f4a129765332be92a46390e99507585b20588c98334e86b6a7e05990540f9eddee60d22cf006b16e5fbd06b617519cd1dfe1fe3b57e620faaeddfaf43530919b7cc2ae383e9fa18cd607164a9485fe4eebecd456fa722c481c4d500457a7731b868aebba06be5eb8671d518b0e27c05e15be9ba72eda291ab9e49257459eda9f5a2f2406b6f7825a58f49565a2e3b1062e14094b9dbdf5225ab3e9e59445d08dd252fe448ac9e99473d0016503f261a75aa39d39cc7772a764d6ac96dd43e3e7504ed24b2192905e05ed7836fabb2917ba896b2f09621d8856488a52aa41e8b9f5792d585942b4428ec38c7b36dca3764852c0f43d9634d28754ba04a7cb12b20187f9a9311160d842b69a008f34b809bc20c511f0727d1428f85116d52cc393f1c673972e59d6577d943b3b0f7f1c2d44279e0f3c9ddeca9a07332107ba868f5371539b397c8b55ef84678d536e4fc3376edbe8c6a212dabf9123911dd6d72d4b350287b1cc4d7ce476268117e6e09960f32b06fd954a85a86ee134100d751959d63ef33e9d9b98aeead0ceff01eef97574fc60995257e94b98e41fcb66d20c8bd959dad6dc1a1b747177a17b30dbd48785f1938141ac651a79e64c6f79dc44a319df93a2c1ab4c0415788f37859d59fbeff8972e9606fc5bed4affa41e43235567a3f7e3057648a6efd7f66a4f0ba5c00010e9519459bd787e5202d7577c26686bd3b2587afb1ffc01c6ee5f2a09507e098959b09a9fbd834b0f93fcfdc1dc44c7c91de1fe6143ceeb5ffa63d5ff5a0fddc4647d5e90619769864784eb4db1c305911e121e8b680785b25982e7f4c788207f8898efeb1d16fedf44e6d063369eff02892d3f14355a8897659e83786bf2972408d74b25e40c206415219bbccfd4cccab3915cdcd72e182962e4f878fe55c3860e6124fa962aa5319a26ae2ea1c5c995a620b1a61cffe3ea4b7ff8db623c18a31b8c64fce9ee136a3bc5d05530776c2f2015d345d6c089694188720ae59bfdbb24c31929fa7d242c040554a0569be90b30f10ce6650ab8def01dca4de709ac4d23eaf5506401747287e44d8c17cfbb12c2ac8876234c358743a75b8e8dbf5a3d2cdcc5dce483f531f363868ff44ff006106f20b6387c36606a301abc6c304c90cecd7e04679874f6b0ba668a64a2edfbcdfde586c2a6f6fea29652274fe5bbe85f79560ed5bb0e442b9135afed79e6500728227553ac452fab0e7fbeeed8493bc591ab05718595a132c73988bdd7f5ccaae1299c4b436a05b8da3e30ab954f4a1599b5a88076d587641847a4b06987f7f81fc296a9874ad20f44e4fe1beacc281b968538fbc496a7f3ac595e8127cd05d7bc70afa29d1bd621e69279e75dcfc5616789aa410b1841d62aed6225a6d574736287bb0d99d8110722fc0a9ba569c84238fcffb96a2c2e91b377d5420b8561f1a372807703b006059fd80c4d5fb6f4502c1ecbaf96df207e826af781e92ea89a4210771df79da88521e46ddd8974b103078100b8a254764bd03924c0f32be89f8fbc173b00c74e639d8c1d6d6e2655ddc3dc8909a06d51e0a76426fc00eda6bd42f3d5742fd0f4b2487e9be1fc11b05b73a6b78258eac498598db50f3c7e682f67af6e25328b9b3566035cf1366ac7eb571f7ead1f4ec458b3a1d0eddfccc16612e813986523b75f9ac9dd8ff3a9f7c369e76634158f148911bf670f3eca68551349376c8788f709bc5958ebfa3bcd7607da28b0c0b1556bc4eccace689b4a8d9eb111c99809dab61d33e33f3a6abd8673f1dfbcd1bd358cb637c7bd7caed12af",
+ "findings": [
+  {
+   "id": "Common:SectionMoveConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('do Archív'), so the case is wrong; a carrier noun is needed.",
+   "was": "Presunúť do {{sectionName}}?",
+   "s": "Presunúť do sekcie {{sectionName}}?"
+  },
+  {
+   "id": "Common:SectionMoveNotification",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('do Kôš'), so the case is wrong; a carrier noun is needed.",
+   "was": "Súbor bude presunutý do {{sectionName}} {{date}}",
+   "s": "Súbor bude presunutý do sekcie {{sectionName}} {{date}}"
+  },
+  {
+   "id": "Common:SelectAnOptionOrCreateOne",
+   "type": "style",
+   "sev": "minor",
+   "d": "'vytvorte ju' refers to the same option that is being selected; a new one is meant.",
+   "was": "Vyberte možnosť alebo vytvorte ju",
+   "s": "Vyberte možnosť alebo vytvorte novú"
+  },
+  {
+   "id": "Common:SelectorInfoBarOfVDRDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says roles are assigned to recipients, while recipient roles are assigned to room participants; the plural of 'rola' is also wrong.",
+   "was": "Zdieľajte svoj formulár prostredníctvom virtuálnej dátovej miestnosti. Priraďte role príjemcom v rámci účastníkov miestnosti, aby mohli formulár vyplniť podľa potreby. Vyberte existujúcu miestnosť alebo vytvorte novú.",
+   "s": "Zdieľajte svoj formulár prostredníctvom virtuálnej dátovej miestnosti. Priraďte účastníkom miestnosti roly príjemcov, aby mohli formulár príslušne vyplniť. Vyberte existujúcu miestnosť alebo vytvorte novú."
+  },
+  {
+   "id": "Common:ShowAboutWindow",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The About item is called 'O aplikácii' in the interface, while 'O nás' means 'About us'.",
+   "was": "Zobraziť okno O nás",
+   "s": "Zobraziť okno O aplikácii"
+  },
+  {
+   "id": "Common:SignUpWithNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling sign-up buttons read 'Zaregistrujte sa cez ...'.",
+   "was": "Registrovať sa pomocou Nextcloud",
+   "s": "Zaregistrujte sa cez Nextcloud"
+  },
+  {
+   "id": "Common:SpendingInMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The month name is inserted in the nominative, so 'v december' is ungrammatical; 'za' fits the inserted form.",
+   "was": "Výdavky v {{month}}",
+   "s": "Výdavky za {{month}}"
+  },
+  {
+   "id": "Common:SpreadsheetGenerated",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Údajnica' is an invented word; a spreadsheet is 'tabuľka' as in the sibling string.",
+   "was": "Údajnica pre {{formName}} bola vygenerovaná na základe všetkých vyplnených kópií",
+   "s": "Tabuľka pre {{formName}} bola vygenerovaná na základe všetkých vyplnených kópií"
+  },
+  {
+   "id": "Common:StopFillingBody",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The confirmation question uses 'istí' in most of the interface, and the status label itself is 'Zastavené', not 'Zastavený'.",
+   "was": "Ste si istý, že chcete prestať vypĺňať? Po zrušení nebude možné vypĺňanie tohto formulára obnoviť. Vypĺňanie formulára bude zastavené v aktuálnej fáze. Súbor bude označený ako „Zastavený“.",
+   "s": "Ste si istí, že chcete prestať vypĺňať? Po zrušení nebude možné vypĺňanie tohto formulára obnoviť. Vypĺňanie formulára bude zastavené v aktuálnej fáze. Súbor bude označený ako „Zastavené“."
+  },
+  {
+   "id": "Common:StorageAdjustment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage is 'úložisko' everywhere else, not 'úložné miesto'.",
+   "was": "Úprava úložného miesta",
+   "s": "Úprava úložiska"
+  },
+  {
+   "id": "Common:StorageCapacityUpdated",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "The word 'aktuálna' (current) is invented and clashes with 'aktualizovaná'; the final period is also extra.",
+   "was": "Aktuálna kapacita úložiska bola aktualizovaná.",
+   "s": "Kapacita úložiska bola aktualizovaná"
+  },
+  {
+   "id": "Common:StorageRestrictions",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'nezvoľníte' is a broken word, and 'Bez akcie bude' is a calque with wrong number agreement.",
+   "was": "Bez akcie bude nahrávanie, vytváranie a upravovanie súborov a priečinkov obmedzené, kým nezvoľníte miesto.",
+   "s": "Ak nepodniknete žiadne kroky, nahrávanie, vytváranie a upravovanie súborov a priečinkov budú obmedzené, kým neuvoľníte miesto."
+  },
+  {
+   "id": "Common:StorageTariffDeactivated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'predplatné' is neuter, but it is declined as the feminine 'dodatočná predplatná', which breaks the sentence.",
+   "was": "Vaša dodatočná predplatná na úložisko bola deaktivovaná z dôvodu nezaplatenia.",
+   "s": "Vaše predplatné ďalšieho úložiska bolo deaktivované z dôvodu nezaplatenia"
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The gender before the unit is wrong ('najbližšiu GB'), 'plný prístup {{amount}}' lacks a preposition and 'limit' is rendered as 'obmedzenie'.",
+   "was": "Udržíte si plný prístup {{amount}} až do konca svojho plateného fakturačného obdobia. Ak vaše úložisko presiahne nové obmedzenie na začiatku nasledujúceho obdobia, zaplatíte za skutočné využitie, zaokrúhlené na najbližšiu {{storageUnit}}.",
+   "s": "Plný prístup k {{amount}} vám zostane až do konca plateného fakturačného obdobia. Ak vaše úložisko na začiatku nasledujúceho obdobia presiahne nový limit, bude vám účtované skutočné využitie zaokrúhlené na najbližší {{storageUnit}}."
+  },
+  {
+   "id": "Common:Subscribe",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Odoberať' means following news or a newsletter; the button buys a paid subscription.",
+   "was": "Odoberať",
+   "s": "Predplatiť"
+  },
+  {
+   "id": "Common:SuggestFeature",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative, while the interface addresses the user formally and uses infinitives in menus.",
+   "was": "Navrhni funkciu",
+   "s": "Navrhnúť funkciu"
+  },
+  {
+   "id": "Common:SwitchPlan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Čoskoro prejdete' says the switch will happen soon by itself, not that the user is about to make it.",
+   "was": "Čoskoro prejdete na plán <1>{{planName}}</1>.",
+   "s": "Chystáte sa prejsť na plán <1>{{planName}}</1>."
+  },
+  {
+   "id": "Common:SwitchToThumbnails",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The singular 'náhľadu' reads as a preview; thumbnails are meant.",
+   "was": "Prepnúť na zobrazenie náhľadu",
+   "s": "Prepnúť na zobrazenie miniatúr"
+  },
+  {
+   "id": "Common:TemporaryStorageDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "There is a wrong comma before 'a', the quotation marks are not Slovak, and the word order suggests the wrong thing about the 24 hours.",
+   "was": "Zálohované údaje sa ukladajú v sekcii 'Záloha', a môžete si ich stiahnuť do 24 hodín po vytvorení.",
+   "s": "Záloha sa ukladá v sekcii „Záloha“ a po vytvorení si ju môžete stiahnuť do 24 hodín."
+  },
+  {
+   "id": "Common:ToUseAddProvider",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The provider is inserted in the nominative, but after 'pripojili' the accusative is required ('aspoň jeden Poskytovateľ AI').",
+   "was": "Aby ste mohli použiť {{value}}, najprv sa uistite, že ste pripojili aspoň jeden {{aiProvider}}.",
+   "s": "Ak chcete použiť {{value}}, najprv sa uistite, že je pripojený aspoň jeden {{aiProvider}}."
+  },
+  {
+   "id": "Common:TokensProcessedInMonth",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The month name is inserted in the nominative, so 'v december' is ungrammatical; 'za' fits the inserted form.",
+   "was": "Tokeny spracované v {{month}}",
+   "s": "Tokeny spracované za {{month}}"
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The information that amounts are rounded up is lost, and 'dolar' is misspelled ('dolár').",
+   "was": "Vaša peňaženka bude dobitá o <1>{{currency}}</1> a vybrané úložisko bude zakúpené automaticky. Sumy dobíjania sú zaokrúhlené na celý dolar.",
+   "s": "Vaša peňaženka bude doplnená o <1>{{currency}}</1> a vybrané úložisko bude zakúpené automaticky. Sumy doplnenia sa zaokrúhľujú nahor na celé doláre."
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma after the introductory phrase is wrong in Slovak.",
+   "was": "Na obnovenie predplatného, doplňte prosím peňaženku cez Služby. Po dokončení platby bude vaše dodatočné úložisko opäť dostupné.",
+   "s": "Ak chcete znova aktivovať predplatné, doplňte si peňaženku v sekcii Služby. Po dokončení platby bude vaše ďalšie úložisko opäť dostupné."
+  },
+  {
+   "id": "Common:TourCollectData",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'connect (the results) to a MySQL database' without a valid object, instead of 'connect a MySQL database'.",
+   "was": "Nastavte automatické zhromažďovanie údajov z vyplnených formulárov. Exportujte výsledky do XLSX alebo pripojte k databáze MySQL.",
+   "s": "Nastavte automatické zhromažďovanie údajov z vyplnených formulárov. Exportujte výsledky do XLSX alebo pripojte databázu MySQL."
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'návrhové súbory' means design files, not drafts, and the verbs 'vyplňovať' and 'neposlali' are left without an object.",
+   "was": "Každý priečinok zodpovedá konkrétnemu formuláru a obsahuje návrhové súbory od ľudí, ktorí začali vyplňovať, ale ešte neposlali.",
+   "s": "Každý priečinok zodpovedá konkrétnemu formuláru a obsahuje rozpracované súbory od ľudí, ktorí ho začali vypĺňať, ale ešte ho neodoslali."
+  },
+  {
+   "id": "Common:TourLibrary",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Speaks of ready-made forms instead of form templates.",
+   "was": "Prejdite si hotové formuláre. Vyberte si šablónu, aby ste mohli rýchlo vytvoriť nový formulár bez začínania od nuly.",
+   "s": "Prezrite si hotové šablóny formulárov. Vyberte si šablónu a rýchlo vytvorte nový formulár bez toho, aby ste začínali od nuly."
+  },
+  {
+   "id": "Common:TrashAutoDeleteWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('v Kôš'), so the case is wrong; a carrier noun is needed.",
+   "was": "Položky v {{sectionName}} sú automaticky odstránené po 30 dňoch.",
+   "s": "Položky v sekcii {{sectionName}} sa po 30 dňoch automaticky odstránia."
+  },
+  {
+   "id": "Common:TrashFunctionalityDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('v Kôš', 'z Kôš'), so the case is wrong; a carrier noun is needed.",
+   "was": "Všetky odstránené položky z {{appName}} sa presúvajú sem. Položky odstránené omylom môžete obnoviť alebo ich odstrániť natrvalo. Položky v {{sectionName}} sú automaticky odstránené po 30 dňoch. Upozorňujeme, že položky odstránené z {{sectionName}} nie je možné obnoviť.",
+   "s": "Všetky odstránené položky z {{appName}} sa presúvajú sem. Položky odstránené omylom môžete obnoviť alebo ich odstrániť natrvalo. Položky v sekcii {{sectionName}} sa po 30 dňoch automaticky odstránia. Upozorňujeme, že položky odstránené zo sekcie {{sectionName}} nie je možné obnoviť."
+  },
+  {
+   "id": "Common:TrashMoveConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('do Kôš'), so the case is wrong; a carrier noun is needed.",
+   "was": "Zobraziť upozornenie pri presúvaní položiek do {{sectionName}}",
+   "s": "Zobraziť upozornenie pri presúvaní položiek do sekcie {{sectionName}}"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as the total length of the trial, while the label shows the days that remain.",
+   "was": "Skúšobné obdobie {{count}} dní",
+   "s": "Skúšobné obdobie, zostáva dní: {{count}}"
+  },
+  {
+   "id": "Common:UnarchivedRoomAction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'rozbalená z archívu' means unpacked from a ZIP archive, not returned from the Archive section.",
+   "was": "Miestnosť '{{name}}' bola rozbalená z archívu.",
+   "s": "Miestnosť '{{name}}' bola obnovená z archívu."
+  },
+  {
+   "id": "Common:UnarchivedRoomsAction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'the rooms are not archived', which reads as a failure instead of confirming that they were unarchived.",
+   "was": "Miestnosti nie sú archivované.",
+   "s": "Miestnosti boli obnovené z archívu."
+  },
+  {
+   "id": "Common:UnlockAIDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Poháňané OpenRouter' is a calque of 'powered by' without case or agreement.",
+   "was": "Zapnite AI agentov a nástroje, aby ste mohli chatovať s AI, spúšťať agentov a pripájať externé nástroje — vo všetkých editoroch a aplikáciách. Poháňané OpenRouter.",
+   "s": "Zapnite AI agentov a nástroje, aby ste mohli chatovať s AI, spúšťať agentov a pripájať externé nástroje — vo všetkých editoroch a aplikáciách. Využíva službu OpenRouter."
+  },
+  {
+   "id": "Common:UnsavedChanges",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Nezapísané' means 'not written down'; the text of the same dialog says 'neuložené zmeny'.",
+   "was": "Nezapísané zmeny",
+   "s": "Neuložené zmeny"
+  },
+  {
+   "id": "Common:UpgradeToProBannerHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Before a word starting with 'k' the preposition must be 'ku'.",
+   "was": "Získajte bezplatný prístup k kancelárskemu balíku pre firmy na 30 dní",
+   "s": "Získajte bezplatný prístup ku kancelárskemu balíku pre firmy na 30 dní"
+  },
+  {
+   "id": "Common:UploadFilesPortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section names are inserted in the nominative after 'z', so the case is wrong; a carrier noun is needed.",
+   "was": "Pridajte súbory z {{files}}, {{rooms}}, {{forms}} alebo z ďalších AI agentov",
+   "s": "Pridajte súbory zo sekcií {{files}}, {{rooms}}, {{forms}} alebo od iných AI agentov"
+  },
+  {
+   "id": "Common:Uploader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Nahrávateľ' is a person who uploads, while the label names the upload tool.",
+   "was": "Nahrávateľ",
+   "s": "Nástroj na nahrávanie"
+  },
+  {
+   "id": "Common:UseCustomFilter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text continues the sentence '... bude môcť', so an infinitive is needed instead of the imperative.",
+   "was": "použite vlastný filter",
+   "s": "použiť vlastný filter"
+  },
+  {
+   "id": "Common:UsersJoined",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'prišli' means that the users arrived or came; they joined via a link.",
+   "was": "Používatelia prišli:",
+   "s": "Pripojení používatelia:"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the user will be able to add the agent again instead of joining it again; the role is called 'manažér agenta'.",
+   "was": "Skutočne chcete opustiť tohto agenta? Budete ho môcť opätovne pridať prostredníctvom novej pozvánky od administrátora agenta.",
+   "s": "Naozaj chcete opustiť tohto agenta? Budete sa k nemu môcť opäť pripojiť prostredníctvom novej pozvánky od manažéra agenta."
+  },
+  {
+   "id": "Common:WantToCancelStoragePlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The confirmation question uses the formal plural 'istí' in most of the interface.",
+   "was": "Ste si istý, že chcete zrušiť svoje predplatné dodatočného úložiska?",
+   "s": "Ste si istí, že chcete zrušiť svoje predplatné ďalšieho úložiska?"
+  },
+  {
+   "id": "Common:WantToContinue",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The confirmation question uses the formal plural 'istí' in most of the interface.",
+   "was": "Ste si istý, že chcete pokračovať?",
+   "s": "Ste si istí, že chcete pokračovať?"
+  },
+  {
+   "id": "Common:WebSearchAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same feature is called 'webové vyhľadávanie' in all other strings.",
+   "was": "Hľadanie v sieti",
+   "s": "Webové vyhľadávanie"
+  },
+  {
+   "id": "Common:Website",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling is 'webová stránka', used elsewhere in the interface.",
+   "was": "Web stránka",
+   "s": "Webová stránka"
+  },
+  {
+   "id": "Common:WelcomeFeature1",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Before a word starting with 'š' the preposition must be 'zo'.",
+   "was": "Vytvárať PDF formuláre z šablón alebo od nuly",
+   "s": "Vytvárajte PDF formuláre zo šablón alebo od nuly"
+  },
+  {
+   "id": "Common:WelcomeFeature3Title",
+   "type": "style",
+   "sev": "minor",
+   "d": "The English title case and word order are copied; Slovak does not capitalise the second word.",
+   "was": "AI Spracovanie",
+   "s": "Spracovanie pomocou AI"
+  },
+  {
+   "id": "Common:WelcomeToAIForms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The name is left in the nominative after 'v'; the locative with 'vo' is required.",
+   "was": "Vitajte v Formuláre AI",
+   "s": "Vitajte vo Formulároch AI"
+  },
+  {
+   "id": "Common:WorkInProgress",
+   "type": "style",
+   "sev": "major",
+   "d": "'Práca v pokroku' is a word-for-word calque that is not Slovak.",
+   "was": "Práca v pokroku",
+   "s": "Na tejto funkcii sa pracuje"
+  },
+  {
+   "id": "Common:YouHaveNotAddedAnyPayment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says no payments were added, while the text is shown when there is no payment method.",
+   "was": "Neboli pridané žiadne platby.",
+   "s": "Nepridali ste žiadnu platobnú metódu"
+  },
+  {
+   "id": "CompletedForm:CheckReadyForms",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'pripravené formuláre' are forms prepared for filling, while the button opens the folder with completed forms.",
+   "was": "Skontrolovať pripravené formuláre",
+   "s": "Zobraziť vyplnené formuláre"
+  },
+  {
+   "id": "CompletedForm:DescriptionForRegisteredUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is broken by the superfluous 'ho'.",
+   "was": "Vyplnený formulár PDF môžete ho nájsť v priečinku Vyplnené.",
+   "s": "Odoslaný formulár PDF nájdete v priečinku Vyplnené."
+  },
+  {
+   "id": "CompletedForm:LinkToViewOnlyForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means 'link to the form overview' instead of a link to a view-only form.",
+   "was": "Odkaz na prehľad formulára:",
+   "s": "Odkaz na formulár len na zobrazenie:"
+  },
+  {
+   "id": "Confirm:ConnectAppDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "'Alternatívne,' with a comma is an English construction.",
+   "was": "Naskenujte poskytnutý QR kód pomocou vašej autentifikačnej aplikácie. Alternatívne, manuálne zadajte daný tajný kľúč do vašej aplikácie: <1>{{ secretKey }}</1>.",
+   "s": "Naskenujte poskytnutý QR kód pomocou svojej autentifikačnej aplikácie. Prípadne zadajte do aplikácie ručne tento tajný kľúč: <1>{{ secretKey }}</1>."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the user is about to delete the account, while it will only be disabled.",
+   "was": "Pozor! Idete si zmazať účet.",
+   "s": "Pozor! Chystáte sa deaktivovať svoj účet."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Quotes a button 'Vymazať môj účet' that does not exist (it is 'Deaktivovať môj účet') and speaks of deletion; the policy name is also misformed.",
+   "was": "Odkliknutím \"Vymazať môj účet\" súhlasíte s našou <1>politikou Ochrany súkromia.</1>",
+   "s": "Kliknutím na „Deaktivovať môj účet“ vyjadrujete súhlas s našimi <1>pravidlami ochrany osobných údajov</1>."
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the workspace was deactivated, but the user is told that their account was.",
+   "was": "Váš účet bol úspešne deaktivovaný. Po 10 sekundách budete presmerovaní na <1>webovú stránku</1>.",
+   "s": "Váš pracovný priestor bol úspešne deaktivovaný. O 10 sekúnd budete presmerovaní na <1>webovú stránku</1>."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the workspace was reactivated, but the user is told that their account was.",
+   "was": "Váš účet bol úspešne znovu aktivovaný. Po 10 sekundách budete presmerovaní do <1>pracovného priestoru</1>.",
+   "s": "Váš pracovný priestor bol úspešne znova aktivovaný. O 10 sekúnd budete presmerovaní do <1>pracovného priestoru</1>."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The message is shown after the whole workspace was deleted, but the user is told that their account was.",
+   "was": "Váš účet bol úspešne odstránený. O 10 sekúnd budete presmerovaní na <1>webovú stránku</1>.",
+   "s": "Váš pracovný priestor bol úspešne odstránený. O 10 sekúnd budete presmerovaní na <1>webovú stránku</1>."
+  },
+  {
+   "id": "Consent:ToContinue",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The preposition before the link to the website that follows is missing, so the sentence does not join.",
+   "was": "Ak chcete pokračovať",
+   "s": "Ak chcete pokračovať na"
+  },
+  {
+   "id": "ConvertDialog:InfoCreateFileIn",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: the file name must follow the noun, and the folder name needs a carrier noun.",
+   "was": "Nový '{{fileTitle}}' súbor je vytvorený v '{{folderTitle}}'",
+   "s": "Nový súbor '{{fileTitle}}' bol vytvorený v priečinku '{{folderTitle}}'"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still mentions the old 'oform' format instead of a PDF form.",
+   "was": "Zadajte heslo na uloženie oform",
+   "s": "Zadajte heslo na uloženie ako PDF formulár"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocumentsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Watermark is rendered as 'vodové známky' and as 'vodovoz' (a water tanker) instead of 'vodoznak'.",
+   "was": "Chráňte všetky dokumenty v tejto miestnosti vodovými známkami.\nAk dokument už obsahuje vodovoz, nebude nahradený.\nKeď je táto funkcia zapnutá, dokumenty je možné sťahovať len ako PDF súbory, aby sa zabezpečilo, že vodoznak zostane nezmenený.",
+   "s": "Chráňte všetky dokumenty v tejto miestnosti vodoznakmi.\nAk dokument už obsahuje vodoznak, nebude nahradený.\nKeď je toto nastavenie zapnuté, dokumenty je možné sťahovať len vo formáte PDF, aby vodoznak zostal zachovaný."
+  },
+  {
+   "id": "CreateEditRoomDialog:AutomaticIndexingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'sériové číslo' is a product serial number; the order number of a file is meant.",
+   "was": "Povoľte automatické indexovanie na indexovanie súborov a priečinkov podľa sériového čísla. Triedenie podľa čísla bude nastavené ako predvolené pre všetkých používateľov.",
+   "s": "Povoľte automatické indexovanie, aby sa súbory a priečinky indexovali podľa poradového čísla. Triedenie podľa čísla bude nastavené ako predvolené pre všetkých používateľov."
+  },
+  {
+   "id": "CreateEditRoomDialog:ConfigureDatabaseConnection",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The section is called 'Služby tretích strán' in the interface, and the nominative after 'v' needs a carrier noun.",
+   "was": "Nakonfigurujte pripojenie k databáze v Integrácia → Tretie strany",
+   "s": "Nakonfigurujte pripojenie k databáze v sekcii Integrácia → Služby tretích strán"
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomConfirmation",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The question that the user has to answer ('Continue without connecting the storage?') is missing.",
+   "was": "Vybrali ste si možnosť úložiska od tretej strany, ktoré ešte nie je pripojené.\nAk budete pokračovať bez aktivácie služby, táto možnosť nebude pridaná.",
+   "s": "Pokračovať bez pripojenia úložiska?\nVybrali ste úložisko tretej strany, ktoré ešte nie je pripojené. Ak budete pokračovať bez pripojenia služby, táto možnosť nebude pridaná."
+  },
+  {
+   "id": "CreateEditRoomDialog:Diagonal",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The noun 'diagonála' names a line, while the option describes the orientation of the watermark.",
+   "was": "Diagonála",
+   "s": "Diagonálne"
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetimeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'dátumom odoslania' is the date of sending, not of uploading.",
+   "was": "Nastavte dobu používania súborov na automatické vymazanie súborov v tejto miestnosti po uplynutí definovaného obdobia. Doba používania sa začína dátumom odoslania/vytvorenia súboru.",
+   "s": "Nastavte dobu používania súborov na automatické odstránenie súborov v tejto miestnosti po uplynutí definovaného obdobia. Doba používania sa začína dátumom nahrania/vytvorenia súboru."
+  },
+  {
+   "id": "CreateEditRoomDialog:Horizontal",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The noun 'horizontála' names a line, while the option describes the orientation of the watermark.",
+   "was": "Horizontála",
+   "s": "Horizontálne"
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'k tisícom službami' has the wrong case and 'webhooks' keeps the English plural.",
+   "was": "Použite webhooks na odoslanie údajov do vlastného systému alebo pripojte formuláre k tisícom službami cez Zapier.",
+   "s": "Použite webhooky na odosielanie údajov do vlastného systému alebo pripojte formuláre k tisícom služieb cez Zapier."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Prístrojové kvóty' (device quotas) is nonsense; the sibling strings say 'Kvóta úložiska je nastavená pre ...'.",
+   "was": "Prístrojové kvóty úložiska sú nastavené na agenta. Môžete zmeniť túto hodnotu alebo vypnúť limit úložiska.",
+   "s": "Kvóta úložiska je nastavená pre každého agenta. Túto hodnotu môžete zmeniť alebo limit úložiska vypnúť."
+  },
+  {
+   "id": "DataReassignmentDialog:DescriptionDataReassignment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Prevezmeme' says that we will take over the files, instead of transferring them.",
+   "was": "Prevezmeme zdieľané súbory a miestnosti vytvorené kontaktom.",
+   "s": "Presunieme zdieľané súbory a miestnosti vytvorené kontaktom."
+  },
+  {
+   "id": "DataReassignmentDialog:Interrupted",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says the data cannot be transferred, while the transfer of some data failed.",
+   "was": "Prerušené, niektoré údaje nie je možné preniesť",
+   "s": "Prerušené, niektoré údaje sa nepodarilo preniesť"
+  },
+  {
+   "id": "DataReassignmentDialog:Reassign",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A noun on a button that performs an action; other buttons use the infinitive.",
+   "was": "Opätovné priradenie",
+   "s": "Opätovne priradiť"
+  },
+  {
+   "id": "DataReassignmentDialog:ReassignData",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A noun on a button that performs an action; other buttons use the infinitive.",
+   "was": "Opätovné priradenie údajov",
+   "s": "Opätovne priradiť údaje"
+  },
+  {
+   "id": "DeepLink:OpeningDocument",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The perfective noun does not express that the document is being opened now.",
+   "was": "Otvorenie dokumentu",
+   "s": "Otváranie dokumentu"
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'šablónová miestnosť' is a calque; the object is called 'šablóna miestnosti' elsewhere.",
+   "was": "Naozaj chcete vymazať šablónovú miestnosť <1>«{{templateName}}»</1>? Šablóna sa už nedá obnoviť.",
+   "s": "Naozaj chcete odstrániť šablónu miestnosti <1>«{{templateName}}»</1>? Šablónu nebude možné obnoviť."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplateWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'rozumieť' takes the dative, so 'Rozumiem dôsledky' is wrong; the sibling checkboxes say 'Rozumiem následkom'.",
+   "was": "Rozumiem dôsledky a chcem odstrániť šablónu.",
+   "s": "Rozumiem následkom a chcem odstrániť šablónu"
+  },
+  {
+   "id": "DeleteDialog:FilePermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('z Kôš'), so the case is wrong; a carrier noun is needed.",
+   "was": "Súbor bude trvale odstránený z {{trashSection}}.",
+   "s": "Súbor bude natrvalo odstránený zo sekcie {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FilesPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('z Kôš'), so the case is wrong; a carrier noun is needed.",
+   "was": "Súbory budú trvale odstránené z {{trashSection}}.",
+   "s": "Súbory budú natrvalo odstránené zo sekcie {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FolderPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('z Kôš'), and folder is 'priečinok', not 'zložka'.",
+   "was": "Zložka bude trvale odstránená z {{trashSection}}.",
+   "s": "Priečinok bude natrvalo odstránený zo sekcie {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FoldersPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('z Kôš'), and folders are 'priečinky', not 'zložky'.",
+   "was": "Zložky budú trvale odstránené z {{trashSection}}.",
+   "s": "Priečinky budú natrvalo odstránené zo sekcie {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:ItemsPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('z Kôš'), so the case is wrong; a carrier noun is needed.",
+   "was": "Tieto položky budú trvale odstránené z {{trashSection}}.",
+   "s": "Tieto položky budú natrvalo odstránené zo sekcie {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'istý/á' is used only here; the interface says 'Ste si istí'.",
+   "was": "Odstránite <1>{{title}}</1> zo zoznamu. Ste si istý/á, že chcete pokračovať?",
+   "s": "Chystáte sa odstrániť <1>{{title}}</1> zo zoznamu. Ste si istí, že chcete pokračovať?"
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescriptionPlural",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'from the list' is lost, so the user is told that the items themselves will be deleted.",
+   "was": "Odstránite <1>{{count}} položiek</1>. Ste si istí, že chcete pokračovať?",
+   "s": "Chystáte sa odstrániť <1>položky ({{count}})</1> zo zoznamu. Ste si istí, že chcete pokračovať?"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of deleting the account instead of disabling it, and 'priestoru pracovného priestoru' is a broken repetition.",
+   "was": "Ako vlastník tohto priestoru pracovného priestoru musíte pred vymazaním svojho účtu previesť vlastníctvo na iného používateľa. Ak chcete pokračovať, vyberte nového vlastníka.",
+   "s": "Ako vlastník tohto pracovného priestoru musíte pred deaktiváciou svojho účtu previesť vlastníctvo na iného používateľa. Ak chcete pokračovať, vyberte nového vlastníka."
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Follows another text: it mentions API keys, omits the online editing engine and scaling, and attaches the list of formats wrongly.",
+   "was": "Vložte editory {{productName}} — dokumenty, tabuľky, prezentácie, formuláre a PDF — priamo do svojej vlastnej platformy. Spustite cloudové inštancie s vlastnými API kľúčmi a umožnite používateľom spoločne upravovať dokumenty v reálnom čase na základe flexibilného predplatného.",
+   "s": "Vložte {{productName}} — online nástroj na úpravu dokumentov, tabuliek, prezentácií, formulárov a súborov PDF — do vlastnej infraštruktúry. Vytvárajte cloudové inštancie, umožnite používateľom spoločné úpravy v reálnom čase a škálujte svoju službu vďaka flexibilnému predplatnému."
+  },
+  {
+   "id": "DocsConnect:EditorUsage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The card counts people with editor seats, while the singular reads as use of the editor application.",
+   "was": "Využitie editora",
+   "s": "Využitie editorov"
+  },
+  {
+   "id": "DocsConnect:RemainingBalanceAfter",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Zostávajúci zostatok' is a tautology.",
+   "was": "Zostávajúci zostatok po nákupe: {{amount}}",
+   "s": "Zostatok po nákupe: {{amount}}"
+  },
+  {
+   "id": "DocsConnect:ReportGenerationHint",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The section name is inserted in the nominative ('do Súbory'), so the case is wrong; a carrier noun is needed.",
+   "was": "Generovanie správy môže chvíľu trvať. Po dokončení bude uložená do {{sectionName}}.",
+   "s": "Generovanie správy môže chvíľu trvať. Po dokončení bude uložená do sekcie {{sectionName}}."
+  },
+  {
+   "id": "DocsConnect:ResetAccessRulesTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Obnoviť' reads as restoring the rules, while the action permanently deletes all of them.",
+   "was": "Obnoviť pravidlá prístupu",
+   "s": "Resetovať pravidlá prístupu"
+  },
+  {
+   "id": "DocsConnect:SubscriptionCanceledTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Administrator is 'administrátor' in the rest of the interface, not 'správca'.",
+   "was": "Vaše platené predplatné {{service}} bolo zrušené správcom.",
+   "s": "Vaše platené predplatné {{service}} zrušil administrátor."
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The information that Dev Pack is included is lost, and 30 days became 'one month'.",
+   "was": "K dispozícii je bezplatná jednomesačná skúšobná verzia. Nevyžaduje sa kreditná karta.",
+   "s": "K dispozícii je bezplatná 30-dňová skúšobná verzia vrátane Dev Pack. Nevyžaduje sa kreditná karta."
+  }
+ ]
+}

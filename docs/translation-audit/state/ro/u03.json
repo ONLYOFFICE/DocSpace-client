@@ -1,0 +1,1344 @@
+{
+ "lang": "ro",
+ "unit": "u03",
+ "at": "2026-12-24T13:58:20.529Z",
+ "hashes": "0d5842b5001430bcc1f41453a0fced05f49862f688e96be31a823777e79a94a4b49fb33254a13bf287c7dad5af126af2bf07993d321e9b276514285c837579d2f9c52fd888e5e58e644da8b61e8283e09855f924ab1d0e4f78305e8f8567ababfa687f9b7f58a39cab042d494868970e19a3e46d102ec12fc37e74ede2ede95ffe9ea69b9614d90613d503d215cee9432690769589f1249b5bd8ade8f7fdebd093deaa6ff2d0b7ecf2bb2ea528824889f5a0cdd22ee8b679734a71b2ea48c91f6fa59e305d59bf1aed6b4187c281db3ac9a4e060ddb0c66d4237b867529c8ad9dbf851afabf6c7e72c30918c4067699081d7d3fa6642ccb51e558abc7b2023eb94cc28e1e7249d23d1576f9f3f5dee0da39a59c048101c96ab91bfc72e5ad43c29d4e08f5d5ccacd206a182709d19919d728c0cd8983a6a10b095b3f8c24354c58c38236e1749fe9d8b1912f645761f5bc4655bf70fa972243d3c948fc5f7fed684fa9925e729c1a9b8d6aabbde9ab5a3ac11aa2d2040763c74eada3fdadbeade3857c7cd88ce047bdb7322c70b632bf32bf604c645cd6818c6a8aeed35fabf163f5e0517b83d04a1af9b26bc4fc644912f0dd6d869fffe2a68b7d096c43167733467cb037c357c4f77d5c030aed2f4b85564426cc73256bceac0c2842dd92fc3f7297322652bb1fc3da92fc7c3dbb8965cb807b6a772237a3571cc7eb506e9addb36c05054f84284d21f88db6c6d58df05ca044f17a91f55b7a28072be67cdb069a37c377b74b094caabd0437b4c4164c3eb0b6603fb6be0277a125fe66e7dbdd98754d2375eab5199008624bf3e9d0de052140ad6bbc217c912b8ffa91a8ebfd3d81684148609b3b07bd6b7a08094e436febf9a169d2683916e860e88375d3bedf5240cd8f7880fd07d3455a5716542109b95d62fcb459fc8ac292af26249cd61079232bae2f45403237d0a3e7f93d1a598940bf0c2a39a3bbfcc107c8a3f582d51e7fc77b017dbe456197448e1b9d37ce0465bd37a2d0d721faabbd093dee95cf0587ba64131e4e0c25a065e927f94ec27ed7036c55bc33c27cfafeac3f24e3fadc94d9e104a907ba418ab230482922ce0d79b8ed7b0ab505ca4caa2cf0645f1c4298c74d1ab4d1782f12901606e85786104267e142c7a4da28ce81cb567df0138a4ca322e41cd4dcf81eb0c2eed05caa156d8eb3dc585e10e8fc1fbc22a03f7769194505d34dbf2c07b18cc7183ef4da3a2d3bd113a2b78d5f9410c2aa3ef53e841d47cc3cc91779a018bd39726fb6846f990f14b450c575bd5649104a8c4a8cb416256f9c56ffd4ed15463cb399c72e65f9a73dd74d2dadfa289fb9e438efffc8bb93ff09c1e4ea9011345818eaed026ad030d7a6787ee86b80a16e040f2d6e80f0049010eddc8a46da90417a50f0bfd24c12a99ede035c05b5d11d0ee16a54d0696c0e080584d7d0782e36db55308c767bf4c99d87d3b77d68e52ced8ee345e5f0b41be7e2ecfa131e932726794b7a58ebc982cc44efa8ab7018cd17044da44e376e08ffe56016081a9fe58c912e866ed3032cd6fe8ff1252b867ac5a435c57b3f3471d5eb48fb27f41da34dff6c386dfa458bbae5a32d5fd6d3c2c3b20f55276446f0699f32ca818fc7bd2dca61c12c5f85733378ec9e660a243073f742d1e292d20388e663fd635c89c4b6dc2f55c7ca2f59f54b8ca4ba9d6af3259150ec462e6789f05055781d1a0f631b9b3057f0a6739f4dddffa54b08dbe9de5f3d8b7a14e40a6bee4b606b79ea7ae1d0872d79fb420cd2d86164941297c12eb1792f0007669e716e306d434fa9ad2ffa01bae8a271997c6357d59396b1e0af9a537f382a5a4d6e28757c9c4ea8d29a9e129269195026a3dc80960d8a57ca1b79d85f397c378f6c136a5717ebb51aa0b0c2bc54d578b6c91dc494caa290abfc2734e3d97aa9f4f3d4a84968edfe9a412757685c66e49e25fc7b6ffaede03db6cecf38aea919bc635f54f9ad369a3cf4af570d5cd1ccd5f1b1cb42c0e4d307996ac5d2eb41b5e7f3b9f539f3b3014bd24b767b2ff21d940c7323a3125d1fd98fcd02e3f741a74b62e9216de12777b75bc0ec1d4c86dc40b76837e2a8d01af3ae99f03640292c22342796ab77b7a87ee5c3a01fd39eb01eb3935d17312ff081d1f15c961f2c94976c122314870030d8073bf7eaf7196312bb02ee7772da7242e5163ccdea3554ad84c99fd62a0565936e57457e354bb6a6621b0b6a93b8790a58024e0767c24fca334a3584dae47c86550cf2bf45e9e39938a5b99bbfb96d684a36e74a1cab4a366a59ee55038948b87a413963ec1e8a5c7c9df7bbff1336b593cc14019ab5ef0e1d821049ee8c57337b7539cb69b149d14d9b5e26acc1240edb587b476403dd9422d4ebae7830ce376720fc5a68d07d171c43355c591435e96ded05bb2846510fa5c04c612d741a2714fd62ff1ca9e75d9e3bfe0e29ba2dbc94ab9aa5a37b65b9a2f44b0d93d1752c1d25cd21384a53ae399413cc9ba0d11b723a9be193fa3f6be8b2723d4d3583f215cc99f8fd42954fbb54f2cc44f449f31f5f59460c88cfa09ac0a06489a39f5d8dd5138c9ba749c65113f9520bdf9bb087ade49fb757c65570a06aa2f7f63f5d28aacb3dc838f2144495671cbf2cba8f96b0628203267ae0ab3784b0d7e172df0e2460cea74f2bf77d8d18cbedf0c86a62b08fa01c9c98ab45a8d1c44a5279cc",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomAddPlaceholder",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ţ is used instead of the correct Romanian comma-below ț.",
+   "was": "Adăugaţi persoane după nume sau după email",
+   "s": "Adăugați persoane după nume sau după email"
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ţ are mixed with comma-below ț, and 'lista Invitații' reads as 'Invitations' while the section is called 'Invitați'.",
+   "was": "Adăugaţi utilizatorii existenți ai spațiului de lucru sau invitaţi utilizatori noi personal prin email. Noii utilizatori vor fi adăugați pe lista Invitații.",
+   "s": "Adăugați utilizatorii existenți ai spațiului de lucru sau invitați utilizatori noi personal prin email. Noii utilizatori vor fi adăugați în lista Invitați."
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoMembers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order says 'add the members who are already in the room' instead of 'add existing members to the room'.",
+   "was": "Adăugați membrii deja existenți în sală.",
+   "s": "Adăugați în sală membri existenți."
+  },
+  {
+   "id": "Common:InviteToRoomSearchPlaceholder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite form 'adresa' is wrong next to the indefinite 'nume'.",
+   "was": "Căutare și invitare după nume sau adresa de e-mail",
+   "s": "Căutare și invitare după nume sau adresă de e-mail"
+  },
+  {
+   "id": "Common:InviteViaLink",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ţ is used instead of the correct Romanian comma-below ț.",
+   "was": "Invitaţi prin link",
+   "s": "Invitați prin link"
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'în agentul' with the definite article is ungrammatical after the preposition without a modifier.",
+   "was": "Creați un link universal pentru autentificare în agentul în calitate de invitat.",
+   "s": "Creați un link universal pentru autentificare în agent în calitate de invitat."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "The doubled 'pentru membri pentru autentificare' is a clumsy copy of the English.",
+   "was": "Creați un link universal pentru membri pentru autentificare în agent.",
+   "s": "Creați un link universal prin care membrii se pot autentifica în agent."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla ţ instead of ț, and 'auto-autentificare' is a calque that the sibling agent string does not use.",
+   "was": "Creaţi un link universal de auto-autentificare în spațiu în calitate de invitat.",
+   "s": "Creați un link universal pentru autentificare în spațiu în calitate de invitat."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'în sala' must be 'în sală' here; also a cedilla ţ and the calque 'auto-autentificare'.",
+   "was": "Creaţi un link universal de auto-autentificare în sala în calitate de invitat.",
+   "s": "Creați un link universal pentru autentificare în sală în calitate de invitat."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla ţ instead of ț, and 'auto-autentificare' is a calque that the sibling agent string does not use.",
+   "was": "Creaţi un link universal de auto-autentificare în sală pentru membri.",
+   "s": "Creați un link universal prin care membrii se pot autentifica în sală."
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The label starts with a lowercase letter, unlike the sibling 'Prima vizualizare'.",
+   "was": "ultima vizualizare: {{date}}",
+   "s": "Ultima vizualizare: {{date}}"
+  },
+  {
+   "id": "Common:KnowledgeBaseOwnerSelectorInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'superadministrator' and the role is called 'administrator de sală'.",
+   "was": "Doar un administrator al sălii sau superadministrator poate deveni proprietarul bazei de cunoștințe",
+   "s": "Doar un administrator de sală sau un superadministrator poate deveni proprietarul bazei de cunoștințe"
+  },
+  {
+   "id": "Common:KnowledgeBaseRemoved",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A definite noun with a bare participle is an incomplete sentence; the sibling toasts say 'a fost eliminat'.",
+   "was": "Baza de cunoștințe eliminată",
+   "s": "Baza de cunoștințe a fost eliminată"
+  },
+  {
+   "id": "Common:KnowledgeBasesRemoved",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A definite noun with a bare participle is an incomplete sentence; the sibling toasts say 'au fost eliminați'.",
+   "was": "Bazele de cunoștințe eliminate",
+   "s": "Bazele de cunoștințe au fost eliminate"
+  },
+  {
+   "id": "Common:KnowledgeDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'partajat' (shared) hides the warning that the content may be exposed, and 'contextul suplimentar chat-ului' is unnatural.",
+   "was": "Încărcați fișierele de pe calculatorul dvs. sau din spațiul de lucru pentru a oferi contextul suplimentar chat-ului. Mențiune: o parte sau întregul conținut încărcat poate fi partajat în timpul conversației.",
+   "s": "Încărcați fișiere de pe calculatorul dvs. sau din spațiul de lucru pentru a oferi chatului un context mai bun. Notă: conținutul încărcat poate fi dezvăluit, parțial sau integral, în timpul conversației."
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'nu generează ... sau nu efectuează' is a wrong coordination of two negated verbs.",
+   "was": "Activați o bază de cunoștințe pentru agenții IA. Sistemul va indexa documentele dvs. folosind modelul {{modelName}} pentru a susține căutarea bazată pe întrebări în datele dvs. Această funcționalitate se concentrează pe găsirea informațiilor relevante, dar nu generează sinteze sau nu efectuează analize globale.",
+   "s": "Activați o bază de cunoștințe pentru agenții IA. Sistemul va indexa documentele dvs. folosind modelul {{modelName}} pentru a susține căutarea bazată pe întrebări în datele dvs. Această funcționalitate se concentrează pe găsirea informațiilor relevante, dar nu generează rezumate și nu efectuează analize globale."
+  },
+  {
+   "id": "Common:LastActivityDate",
+   "type": "style",
+   "sev": "minor",
+   "d": "The label is a wordy paraphrase ('the date when the last activity took place'), unlike 'Data ultimei modificări'.",
+   "was": "Data când a avut loc ultima activitate",
+   "s": "Data ultimei activități"
+  },
+  {
+   "id": "Common:LastOpened",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The column shows the date of the last opening, but the text says 'recently opened' (plural items).",
+   "was": "Deschise recent",
+   "s": "Ultima deschidere"
+  },
+  {
+   "id": "Common:LatePayment",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite noun with an indefinite adjective reads as an unfinished sentence; a label needs 'Plată'.",
+   "was": "Plata întârziată",
+   "s": "Plată întârziată"
+  },
+  {
+   "id": "Common:LeaveAgentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'În calitate de proprietarul actual' is ungrammatical (no article after 'în calitate de'), and cedilla ţ is used.",
+   "was": "În calitate de proprietarul actual, înainte de a părăsi acest agent, trebuie să transferaţi dreptul de proprietate unui alt utilizator.",
+   "s": "În calitate de proprietar actual, trebuie să transferați dreptul de proprietate unui alt utilizator înainte de a părăsi acest agent."
+  },
+  {
+   "id": "Common:LeftAndAppointNewOwner",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its period, and the pronoun is superfluous.",
+   "was": "Dvs ați părăsit sala și ați desemnat un nou proprietar",
+   "s": "Ați părăsit sala și ați desemnat un nou proprietar"
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperatives are used while the rest of the page addresses the user formally.",
+   "was": "Selectează un șablon, editează și completează-l, apoi colectează și analizează răspunsurile cu agenți IA",
+   "s": "Selectați un șablon, editați-l și completați-l, apoi colectați și analizați răspunsurile cu agenți IA"
+  },
+  {
+   "id": "Common:LibrarySampleDocuments",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Alege' is mixed with the formal address of the page, and the object of 'completa' is missing.",
+   "was": "Alege un șablon pentru a completa",
+   "s": "Alegeți un șablon de completat"
+  },
+  {
+   "id": "Common:LibraryStatsSubtitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'alimentată de IA' is a literal calque of 'AI-powered'.",
+   "was": "Șabloane profesionale cu colectarea datelor alimentată de IA",
+   "s": "Șabloane profesionale cu colectare de date bazată pe IA"
+  },
+  {
+   "id": "Common:LibraryStep1Title",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Alege' while the next steps use the formal 'Editați', 'Colectați'.",
+   "was": "Alege un șablon",
+   "s": "Alegeți un șablon"
+  },
+  {
+   "id": "Common:LibraryStep3Desc",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperatives while the other steps use the formal address.",
+   "was": "Obține rezultate din formularele completate și folosește agenți IA pentru a procesa datele",
+   "s": "Obțineți rezultate din formularele completate și folosiți agenți IA pentru a procesa datele"
+  },
+  {
+   "id": "Common:LibraryTemplateFormat",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label shows the file format (PDF, DOCX), but 'Formatare' means text formatting.",
+   "was": "Formatare",
+   "s": "Format"
+  },
+  {
+   "id": "Common:LibraryTemplateHowTo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'să folosești' while the text below uses the formal address.",
+   "was": "Cum să folosești acest șablon",
+   "s": "Cum să folosiți acest șablon"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The quoted button does not exist under this name (it is labeled 'Folosiți acest șablon'), and 'Odată completat' does not agree with 'rezultatele'.",
+   "was": "Faceți clic pe «Folosește șablonul» pentru a adăuga o copie în «Formularele mele». De acolo puteți edita câmpurile formularului, configura fluxul de completare și îl puteți partaja cu destinatarii. Odată completat, rezultatele sunt colectate automat.",
+   "s": "Faceți clic pe «Folosiți acest șablon» pentru a adăuga o copie în «Formularele mele». De acolo puteți edita câmpurile formularului, puteți configura fluxul de completare și îl puteți partaja cu destinatarii. După completare, rezultatele sunt colectate automat."
+  },
+  {
+   "id": "Common:LibraryTemplateLastRevision",
+   "type": "style",
+   "sev": "minor",
+   "d": "'reviziune' is an obsolete form; the current word is 'revizie'.",
+   "was": "Ultima reviziune",
+   "s": "Ultima revizie"
+  },
+  {
+   "id": "Common:LimitTimeBlockFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'link-ul' with a hyphen is not standard and differs from 'linkul' used elsewhere; 'in a' space is rendered as one definite space.",
+   "was": "În Spațiul de completare a formularelor, link-ul principal rămâne valabil pentru o perioadă nelimitată de timp.",
+   "s": "Într-un spațiu de completare a formularelor, linkul principal rămâne valabil pentru o perioadă nelimitată de timp."
+  },
+  {
+   "id": "Common:LimitTimeBlockPublicRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'link-ul' is mixed with 'linkuri' in the same string, and 'În Sala publică' points to one specific room.",
+   "was": "În Sala publică, link-ul principal rămâne valabil pentru o perioadă nelimitată de timp. Puteți crea linkuri suplimentare limitate la o anumită perioadă de timp.",
+   "s": "Într-o sală publică, linkul principal rămâne valabil pentru o perioadă nelimitată de timp. Puteți crea linkuri suplimentare limitate la o anumită perioadă de timp."
+  },
+  {
+   "id": "Common:LinkCopiedToClipboard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul' with a hyphen is not standard and differs from 'Linkul' in the sibling toast LinkCopySuccess.",
+   "was": "Link-ul a fost copiat în clipboard",
+   "s": "Linkul a fost copiat în clipboard"
+  },
+  {
+   "id": "Common:LinkCopySuccessWithCustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul' with a hyphen is not standard and differs from 'Linkul' used elsewhere.",
+   "was": "Link-ul către fișierul cu <strong>Filtru particularizat</strong> activ a fost copiat cu succes în clipboard.",
+   "s": "Linkul către fișierul cu <strong>Filtru particularizat</strong> activ a fost copiat cu succes în clipboard."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date value already contains 'peste' ('peste 5 zile'), so the text reads 'va expira după peste 5 zile'.",
+   "was": "Fișierul partajat printr-un link va expira după <1>{{date}}</1>",
+   "s": "Fișierul partajat printr-un link va expira <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkExpireAfter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul' with a hyphen is not standard and differs from 'Linkul' used elsewhere.",
+   "was": "Link-ul va expira <1>{{date}}</1>",
+   "s": "Linkul va expira <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul' with a hyphen is not standard and differs from 'Linkul' in the sibling LinkHasExpired.",
+   "was": "Link-ul a expirat.",
+   "s": "Linkul a expirat."
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is always 'nelimitat', so the text reads 'pentru o perioadă de nelimitat', which is ungrammatical.",
+   "was": "Acest link este valabil pentru o perioadă de <1>{{date}}</1>.",
+   "s": "Acest link este valabil pe termen <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkNoExpiration",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb is missing: 'The link without expiration date' instead of 'The link has no expiration date'.",
+   "was": "Linkul <1>fără dată de expirare</1>",
+   "s": "Linkul <1>nu are dată de expirare</1>"
+  },
+  {
+   "id": "Common:LinkNoLongerAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul' with a hyphen is not standard and differs from 'Linkul' used elsewhere.",
+   "was": "Link-ul nu mai este disponibil",
+   "s": "Linkul nu mai este disponibil"
+  },
+  {
+   "id": "Common:LinkRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul' with a hyphen is not standard and differs from 'Linkul' used elsewhere.",
+   "was": "Link-ul a fost eliminat",
+   "s": "Linkul a fost eliminat"
+  },
+  {
+   "id": "Common:LinkSuccessfullyCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul' with a hyphen is not standard and differs from 'Linkul' used elsewhere.",
+   "was": "Link-ul a fost copiat cu succes în clipboard",
+   "s": "Linkul a fost copiat cu succes în clipboard"
+  },
+  {
+   "id": "Common:ListAccounts",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The panel title should name the list, but 'Listare' is the action of listing or printing.",
+   "was": "Listare conturi",
+   "s": "Listă de conturi"
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The dialog title should name the list, but the text says 'Display contact list' as an action.",
+   "was": "Afișare listă de contacte",
+   "s": "Listă de contacte"
+  },
+  {
+   "id": "Common:LocalFile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The option names a kind of source, so the definite article is wrong.",
+   "was": "Fișierul local",
+   "s": "Fișier local"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling labels use 'Logo pentru ...' without the article.",
+   "was": "Logo-ul pentru antetul aplicațiilor de editare",
+   "s": "Logo pentru antetul aplicațiilor de editare"
+  },
+  {
+   "id": "Common:LogoLightSmall",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling labels use 'Logo pentru ...' without the article.",
+   "was": "Logo-ul pentru antetul spațiului de lucru",
+   "s": "Logo pentru antetul spațiului de lucru"
+  },
+  {
+   "id": "Common:MCPDescriptionServers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'a alimenta chat-ul IA cu capacități' is a calque of 'to power', and 'chat-ul' with a hyphen is not standard.",
+   "was": "Folosiți {{mcpServers}} configurate de administratorul dvs. pentru a alimenta chat-ul IA cu capacități suplimentare, precum extragerea datelor, rezumate și sugestii inteligente",
+   "s": "Folosiți {{mcpServers}} configurate de administratorul dvs. pentru a oferi chatului IA capacități suplimentare, precum extragerea datelor, rezumate și sugestii inteligente"
+  },
+  {
+   "id": "Common:ManagerSearchBlockDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ţ are used instead of comma-below ț.",
+   "was": "Puteţi dezactiva opţiunile de căutare, filtrare și sortare.",
+   "s": "Puteți dezactiva opțiunile de căutare, filtrare și sortare."
+  },
+  {
+   "id": "Common:ManagerTypesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition is missing in 'cont administrator', and cedilla ş is used.",
+   "was": "Tipurile de cont administrator şi privilegiile aferente",
+   "s": "Tipurile de cont de administrator și privilegiile aferente"
+  },
+  {
+   "id": "Common:ManyEmails",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The error is about too many email addresses found in the input, not about too many emails to analyze.",
+   "was": "Prea multe e-mailuri de analizat",
+   "s": "Prea multe adrese de e-mail identificate"
+  },
+  {
+   "id": "Common:MaxLengthExceeded",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Numerals from 20 up need 'de' before the noun.",
+   "was": "Lungimea maximă a numelui de utilizator sau a unei alte părți locale este de 64 caractere.",
+   "s": "Lungimea maximă a numelui de utilizator sau a unei alte părți locale este de 64 de caractere."
+  },
+  {
+   "id": "Common:MaxNumber",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: in Romanian the adjective follows the noun.",
+   "was": "Max. număr <1>(până la {{usersCount}} utilizatori)</1>",
+   "s": "Număr max. <1>(până la {{usersCount}} utilizatori)</1>"
+  },
+  {
+   "id": "Common:MaximumNumberOfExternalLinksCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The phrase is an unfinished sentence, and 'link-uri' with a hyphen is not standard.",
+   "was": "Numărul maxim de link-uri externe create",
+   "s": "A fost creat numărul maxim de linkuri externe"
+  },
+  {
+   "id": "Common:MediaError",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The subject 'URL' needs the definite article.",
+   "was": "URL media nu s-a putut încărca",
+   "s": "URL-ul media nu a putut fi încărcat"
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same dialog and the rest of the interface speak of a 'plan', not a 'tarif'.",
+   "was": "Taxele pentru tarif se mută de la Stripe la portofelul dvs.",
+   "s": "Taxele pentru plan se mută de la Stripe la portofelul dvs."
+  },
+  {
+   "id": "Common:MigrateCurrentTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term is 'plan', and the same dialog contrasts this row with the new plan.",
+   "was": "Tarif curent",
+   "s": "Plan curent"
+  },
+  {
+   "id": "Common:MobileIos",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Documents' is part of the app name, but it is translated as 'the documents of ...'; the Android string keeps it.",
+   "was": "Descarcă documentele {{organizationName}} din App Store",
+   "s": "Descarcă {{organizationName}} Documents din App Store"
+  },
+  {
+   "id": "Common:MoveItems",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The toast says the elements were copied, but they were moved.",
+   "was": "<2>{{qty}} elemente</2> au fost copiate cu succes în <1>{{folderName}}</1>",
+   "s": "<2>{{qty}} elemente</2> au fost deplasate cu succes în <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:MoveToPublicRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'link-ul' with a hyphen is not standard and differs from 'linkul' used elsewhere.",
+   "was": "Această sală și tot conținutul său vor fi disponibile oricui are link-ul. Doriți să continuați?",
+   "s": "Această sală și tot conținutul său vor fi disponibile oricui are linkul. Doriți să continuați?"
+  },
+  {
+   "id": "Common:MultiplyOverwrite",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'fișiere vor fi suprascrise' lacks the article, the clauses are not joined, and 'de versiunea' uses the wrong preposition.",
+   "was": "Mai multe foldere vor fi îmbinate într-un singur folder, fișiere vor fi suprascrise de versiunea actualizată",
+   "s": "Mai multe foldere vor fi îmbinate într-un singur folder, iar fișierele vor fi suprascrise cu versiunea actualizată"
+  },
+  {
+   "id": "Common:NewPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The definite article differs from the sibling names 'Document nou', 'Prezentare nouă'.",
+   "was": "Formularul PDF nou",
+   "s": "Formular PDF nou"
+  },
+  {
+   "id": "Common:NoAIAgents",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term is 'agent IA', not 'agent de inteligență artificială'.",
+   "was": "Nu există agenți de inteligență artificială disponibili",
+   "s": "Nu există agenți IA disponibili"
+  },
+  {
+   "id": "Common:NoAIAgentsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Creează' in a sentence addressed to the user; the interface uses the formal address.",
+   "was": "Se pare că nu există agenți gată să continue această conversație. Creează un agent nou pentru a prelua discuția exact de unde s-a oprit.",
+   "s": "Se pare că nu există agenți gată să continue această conversație. Creați un agent nou pentru a prelua discuția exact de unde s-a oprit."
+  },
+  {
+   "id": "Common:NoAIAgentsSearch",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term is 'agent IA', not 'agent de inteligență artificială'.",
+   "was": "Nu s-au găsit agenți de inteligență artificială",
+   "s": "Nu s-au găsit agenți IA"
+  },
+  {
+   "id": "Common:NoAIAgentsSearchDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Filtru dvs' lacks the definite article and the period of the abbreviation; 'Configurați' is the wrong verb for adjusting a filter.",
+   "was": "Filtru dvs de agenți nu a produs rezultate. Configurați sau goliți filtrul pentru a afișa toți agenții disponibili.",
+   "s": "Niciun agent nu corespunde filtrului dvs. actual. Modificați sau goliți filtrul pentru a afișa toți agenții disponibili."
+  },
+  {
+   "id": "Common:NoItemsHereYet",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order 'Niciun element încă nu există aici' is unnatural; siblings use 'Încă nu există ...'.",
+   "was": "Niciun element încă nu există aici",
+   "s": "Încă nu există elemente aici"
+  },
+  {
+   "id": "Common:NoPaymentMethod",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Nici o' must be written 'Nicio' here, and 'legată' (tied) differs from 'conectată' used for payment methods.",
+   "was": "Nici o metodă de plată legată",
+   "s": "Nicio metodă de plată conectată"
+  },
+  {
+   "id": "Common:NotAvailableUnderLicense",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ţ is used instead of comma-below ț.",
+   "was": "Nu este disponibil pentru această licenţă",
+   "s": "Nu este disponibil pentru această licență"
+  },
+  {
+   "id": "Common:NotFoundFilterGuestsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'dintre invitații' has a wrong article form, and 'configurați' means to configure rather than adjust.",
+   "was": "Niciunul dintre invitații nu se potrivește cu ceea ce căutați. Vă rugăm să configurați parametrii de căutare sau să goliți câmpul de căutare pentru a vizualiza lista completă de invitați.",
+   "s": "Niciunul dintre invitați nu se potrivește cu ceea ce căutați. Vă rugăm să ajustați parametrii de căutare sau să goliți câmpul de căutare pentru a vizualiza lista completă de invitați."
+  },
+  {
+   "id": "Common:NotFoundLanguage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'contribuiți la traducerea' has a wrong article, 'dvs' lacks its period, and the address lacks the preposition 'la'.",
+   "was": "Limba dvs nu este afișată? Vă invităm să ne contactați prin email <1>{{supportEmail}}</1> dacă doriți să contribuiți la traducerea și să obțineți beneficii.",
+   "s": "Limba dvs. nu este afișată? Contactați-ne la <1>{{supportEmail}}</1> pentru a participa la programul de traducere și a obține recompense."
+  },
+  {
+   "id": "Common:NumberOfRoomsAccordingToTariff",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The string shows the current number of rooms out of the maximum, not the limit; 'dvs' also lacks its period.",
+   "was": "Limita de săli permisă conform planului dvs tarifar: {{currentValue}}/{{maxValue}}",
+   "s": "Numărul de săli conform planului dvs. tarifar: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Common:OAuthAccountsReadDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'toate persoane' lacks the definite article; the section is called 'Contacte'.",
+   "was": "Afișează toate persoane de contact",
+   "s": "Vizualizarea tuturor contactelor"
+  },
+  {
+   "id": "Common:OAuthAccountsWriteDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'toate persoane' lacks the definite article; the section is called 'Contacte'.",
+   "was": "Afișează și gestionează toate persoane de contact",
+   "s": "Vizualizarea și gestionarea tuturor contactelor"
+  },
+  {
+   "id": "Common:OAuthAiReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling permission descriptions use 'Vizualizarea ...', and 'chat-urile' with a hyphen is not standard.",
+   "was": "Afișează chat-urile IA și setările IA",
+   "s": "Vizualizarea chaturilor IA și a setărilor IA"
+  },
+  {
+   "id": "Common:OAuthAiWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'chat-urilor' with a hyphen is not standard and differs from 'chaturile' used elsewhere.",
+   "was": "Chat cu IA, vizualizarea și gestionarea chat-urilor IA și a setărilor IA",
+   "s": "Chat cu IA, vizualizarea și gestionarea chaturilor IA și a setărilor IA"
+  },
+  {
+   "id": "Common:OAuthFilesReadDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'all' is lost, which matters in a permission description.",
+   "was": "Vizualizarea fișierelor și folderelor",
+   "s": "Vizualizarea tuturor fișierelor și folderelor"
+  },
+  {
+   "id": "Common:OAuthFilesWriteDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'all' is lost, which matters in a permission description.",
+   "was": "Vizualizarea și gestionarea fișierelor și folderelor",
+   "s": "Vizualizarea și gestionarea tuturor fișierelor și folderelor"
+  },
+  {
+   "id": "Common:OAuthRoomsReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling permission descriptions use the noun form 'Vizualizarea ...'.",
+   "was": "Afișează toate sălile",
+   "s": "Vizualizarea tuturor sălilor"
+  },
+  {
+   "id": "Common:OAuthRoomsWriteDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'all' is lost, which matters in a permission description.",
+   "was": "Vizualizarea și gestionarea sălilor",
+   "s": "Vizualizarea și gestionarea tuturor sălilor"
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Plătitor' needs the definite article, and informal 'Află' differs from 'Aflați mai mult'.",
+   "was": "Doar Plătitor poate gestiona această secțiune. <1>Află mai multe</1>",
+   "s": "Doar plătitorul poate gestiona această secțiune. <1>Aflați mai mult</1>"
+  },
+  {
+   "id": "Common:OpenFileMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ş and ţ are used instead of comma-below ș and ț.",
+   "was": "Fişierul pe care îl deschideţi va fi convertit în formatul Office Open XML pentru vizualizare şi editare rapidă.",
+   "s": "Fișierul pe care îl deschideți va fi convertit în formatul Office Open XML pentru vizualizare și editare rapidă."
+  },
+  {
+   "id": "Common:OrderSummary",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "English title case: 'Comenzii' must be lowercase in Romanian.",
+   "was": "Rezumatul Comenzii",
+   "s": "Rezumatul comenzii"
+  },
+  {
+   "id": "Common:OverwriteTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Suprascriere la o versiune' uses the wrong preposition.",
+   "was": "Suprascriere la o versiune actualizată",
+   "s": "Suprascriere cu o versiune actualizată"
+  },
+  {
+   "id": "Common:PartialPaymentDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ş is used instead of comma-below ș.",
+   "was": "În continuare, suma totală va fi facturată o dată pe ciclu de facturare la data obişnuită de facturare.",
+   "s": "În continuare, suma totală va fi facturată o dată pe ciclu de facturare la data obișnuită de facturare."
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'de la' stands outside the parenthesis, which breaks the date range.",
+   "was": "Astăzi, plătiți doar pentru spațiul de stocare selectat de {{storageUnit}} pentru zilele rămase până la data de facturare de la ({{startDate}} până la {{endDate}}).",
+   "s": "Astăzi, plătiți doar pentru spațiul de stocare selectat de {{storageUnit}} pentru zilele rămase până la data de facturare (de la {{startDate}} până la {{endDate}})."
+  },
+  {
+   "id": "Common:PasswordLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'link-ul' with a hyphen is not standard and differs from 'linkul' used elsewhere.",
+   "was": "Adăugați o parolă pentru a proteja link-ul dvs.",
+   "s": "Adăugați o parolă pentru a proteja linkul dvs."
+  },
+  {
+   "id": "Common:PasswordProtectedFiles",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'pentru fișiere protejate' needs the definite article, as it refers to the listed files.",
+   "was": "Introduceți <0>parola</0> pentru fișiere protejate pentru a continua",
+   "s": "Introduceți <0>parola</0> pentru fișierele protejate pentru a continua"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'în sală protejată' lacks an article.",
+   "was": "Fișierul <1>{{fileName}}</1> se află în sală protejată prin parolă. Introduceți parola pentru sală",
+   "s": "Fișierul <1>{{fileName}}</1> se află într-o sală protejată cu parolă. Introduceți parola pentru sală"
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The state is called 'perioada de grație' elsewhere; 'the payment delay is activated' does not make sense to a user.",
+   "was": "Întârzierea plății este activată",
+   "s": "Perioada de grație este activă"
+  },
+  {
+   "id": "Common:PeopleSelectorInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before 'superadministrator' and the role is called 'administrator de sală'.",
+   "was": "Doar un administrator al sălii sau superadministrator poate deveni proprietarul sălii",
+   "s": "Doar un administrator de sală sau un superadministrator poate deveni proprietarul sălii"
+  },
+  {
+   "id": "Common:PerStorageWitnMinValue",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'per' is lost, so the price and the storage amount run together; the sibling PerStorage has 'pentru'.",
+   "was": "{{currency}} {{amount}}/lună <1>(min {{minValue}} {{storageUnit}})</1>",
+   "s": "{{currency}} pentru {{amount}}/lună <1>(min {{minValue}} {{storageUnit}})</1>"
+  },
+  {
+   "id": "Common:PerUserYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The monthly counterpart says 'per administrator/lună'.",
+   "was": "<1>{{price}}</1> pe administrator/an",
+   "s": "<1>{{price}}</1> per administrator/an"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'O limită la abonamentul nou este ... de spațiu' is broken Romanian, and the plan is called 'abonament'.",
+   "was": "O limită la abonamentul nou este <1>{{storageValue}}</1> de spațiu de stocare, și spațiul de stocare ocupat este de <1>{{currentStorageValue}}</1>.",
+   "s": "Limita de stocare a noului plan este de <1>{{storageValue}}</1>, iar spațiul de stocare ocupat în prezent este de <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "'să retrogradați echipa' (demote the team) is a literal calque of 'downgrade'.",
+   "was": "Doriți să retrogradați echipa la <1>{{usersCount}}</1> administratori, iar numărul curent de astfel de utilizatori din spațiul de lucru este <1>{{currentUsersCount}}</1>.",
+   "s": "Doriți să reduceți echipa la <1>{{usersCount}}</1> administratori, iar numărul curent de administratori din spațiul de lucru este <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:PlusMore",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'mai mult' means 'more' as a degree; here it counts further connectors.",
+   "was": "+{{count}} mai mult",
+   "s": "+{{count}} altele"
+  },
+  {
+   "id": "Common:PortalRestriction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Adresa IP a dvs.' is ungrammatical, and 'sau vă conectați' does not continue the imperatives.",
+   "was": "Adresa IP a dvs. nu este inclusă în lista adreselor IP cu permisiuni de acces la acest spațiu de lucru. Dacă utilizați VPN, dezactivați VPN-ul și reîncărcați pagina sau vă conectați cu o altă adresă IP.",
+   "s": "Adresa dvs. IP nu este inclusă în lista adreselor IP cu permisiuni de acces la acest spațiu de lucru. Dacă utilizați un VPN, dezactivați-l și reîncărcați pagina sau conectați-vă de la o altă adresă IP."
+  },
+  {
+   "id": "Common:PreparationForAIFailedInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The failure already happened, so the present tense is wrong; a hyphen is used instead of a dash.",
+   "was": "Nu se poate pregăti fișierul pentru IA - lansați pregătirea din nou.",
+   "s": "Fișierul nu a putut fi pregătit pentru IA — lansați pregătirea din nou."
+  },
+  {
+   "id": "Common:PreventDownloadFile",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "There is a double space before 'fișier'.",
+   "was": "Activați această opțiune pentru a dezactiva descărcarea acestui  fișier dacă este partajat printr-un link.",
+   "s": "Activați această opțiune pentru a dezactiva descărcarea acestui fișier dacă este partajat printr-un link."
+  },
+  {
+   "id": "Common:PriceCalculation",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ţ are used instead of comma-below ț.",
+   "was": "Calculaţi preţul",
+   "s": "Calculați prețul"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'de spațiului de lucru' has a wrong case, and 'Aveți încredere' states trust instead of dependence.",
+   "was": "Criptarea rulează integral în browserul dvs., astfel încât fișierele pot fi citite doar de persoanele pe care le invitați. Aveți încredere în codul oferit de spațiului de lucru — blocați-vă sesiunea când nu o utilizați.",
+   "s": "Criptarea rulează integral în browserul dvs., astfel încât fișierele pot fi citite doar de persoanele pe care le invitați. Vă bazați pe codul oferit de spațiul de lucru — blocați-vă sesiunea când nu o utilizați."
+  },
+  {
+   "id": "Common:PrivateRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All other strings say 'criptate end-to-end'.",
+   "was": "Fișierele din această sală sunt criptate de la un capăt la altul",
+   "s": "Fișierele din această sală sunt criptate end-to-end"
+  },
+  {
+   "id": "Common:Projects",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Misspelled: the Romanian word is 'Proiecte'.",
+   "was": "Projecte",
+   "s": "Proiecte"
+  },
+  {
+   "id": "Common:Properties",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ţ is used instead of comma-below ț.",
+   "was": "Proprietăţi",
+   "s": "Proprietăți"
+  },
+  {
+   "id": "Common:ReadInstructions",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object needs the definite article, as in 'Citiți documentația API'.",
+   "was": "Citiți instrucțiuni",
+   "s": "Citiți instrucțiunile"
+  },
+  {
+   "id": "Common:ReconnectStorage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object needs the definite article, and cedilla ţ is used.",
+   "was": "Reconectați spaţiu de stocare",
+   "s": "Reconectați spațiul de stocare"
+  },
+  {
+   "id": "Common:RecoveryFileNotSelected",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'la recuperarea' must not have the definite article.",
+   "was": "Eroare la recuperarea. Fișierul de recuperare nu a fost selectat.",
+   "s": "Eroare la recuperare. Fișierul de recuperare nu a fost selectat."
+  },
+  {
+   "id": "Common:RecoveryKitHowText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The number is 24, so 'de' is required before 'cuvinte', as in the sibling strings.",
+   "was": "Pe orice dispozitiv, deschideți setările cheilor de criptare, alegeți „{{action}}” și introduceți aceste {{wordCount}} cuvinte în ordine.",
+   "s": "Pe orice dispozitiv, deschideți setările cheii de criptare, alegeți „{{action}}” și introduceți aceste {{wordCount}} de cuvinte în ordine."
+  },
+  {
+   "id": "Common:RegistrationEmail",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Email-ul dvs. de înregistrare' is a calque with a nonstandard hyphen and loses 'address'.",
+   "was": "Email-ul dvs. de înregistrare",
+   "s": "Adresa dvs. de e-mail folosită la înregistrare"
+  },
+  {
+   "id": "Common:RemainingPeriod",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Punctuația' means punctuation marks; the label is about the remaining time period.",
+   "was": "Punctuația rămasă",
+   "s": "Perioada rămasă"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the noun must precede the tag name, and the verb is missing.",
+   "was": "<1>{{tag}}</1> eticheta eliminată.",
+   "s": "Eticheta <1>{{tag}}</1> a fost eliminată."
+  },
+  {
+   "id": "Common:RemovedFromList",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'din lista' must be 'din listă', and 'remove' is 'eliminare' rather than 'ștergere'.",
+   "was": "Șters din lista",
+   "s": "Eliminat din listă"
+  },
+  {
+   "id": "Common:RenewTheLicense",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Renovați' means to renovate a building; a license is renewed with 'a reînnoi'.",
+   "was": "Renovați licența",
+   "s": "Reînnoiți licența"
+  },
+  {
+   "id": "Common:RepeatInvitation",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ţ is used instead of comma-below ț.",
+   "was": "Repetare invitaţie",
+   "s": "Repetare invitație"
+  },
+  {
+   "id": "Common:RequestDetails",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ţ is used instead of comma-below ț.",
+   "was": "Descrieţi detaliile solicitării dvs. aici.",
+   "s": "Descrieți detaliile solicitării dvs. aici."
+  },
+  {
+   "id": "Common:ResetEncryptionKeysHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Utilizați aceasta' is a calque of 'Use this'; Romanian needs a noun.",
+   "was": "Utilizați aceasta doar dacă ați pierdut atât fraza de acces, cât și fraza de recuperare. Veți pierde permanent accesul la toate fișierele criptate cu această cheie, pe toate dispozitivele.",
+   "s": "Utilizați această opțiune doar dacă ați pierdut atât fraza de acces, cât și fraza de recuperare. Veți pierde permanent accesul la toate fișierele criptate cu această cheie, pe toate dispozitivele."
+  },
+  {
+   "id": "Common:ResetEncryptionKeysPartialFailure",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'cheie(i)' is not a possible Romanian form (the plural is 'chei').",
+   "was": "Resetarea s-a finalizat, dar {{count}} cheie(i) nu au putut fi șterse de pe server. Încercați din nou mai târziu.",
+   "s": "Resetarea s-a finalizat, dar unele chei nu au putut fi șterse de pe server ({{count}}). Încercați din nou mai târziu."
+  },
+  {
+   "id": "Common:RestoreAllRooms",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ţ is mixed with comma-below ț in one sentence.",
+   "was": "Sigur doriţi să restaurați toate sălile?",
+   "s": "Sigur doriți să restaurați toate sălile?"
+  },
+  {
+   "id": "Common:RestoreBackupResetInfoWarningText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'link-ul' with a hyphen is not standard and differs from 'linkul' used elsewhere.",
+   "was": "Toate parolele curente vor fi resetate. Utilizatorii spațiului de lucru vor primi prin email un mesaj cu link-ul pentru restaurarea accesului.",
+   "s": "Toate parolele curente vor fi resetate. Utilizatorii spațiului de lucru vor primi prin email un mesaj cu linkul pentru restaurarea accesului."
+  },
+  {
+   "id": "Common:RestoreRoom",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ţ is mixed with comma-below ț, and the dialog is about the selected room, not just any room.",
+   "was": "Sigur doriţi să restaurați o sală?",
+   "s": "Sigur doriți să restaurați această sală?"
+  },
+  {
+   "id": "Common:RestoreRooms",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ţ is mixed with comma-below ț, and the dialog is about the selected rooms.",
+   "was": "Sigur doriţi să restaurați sălile?",
+   "s": "Sigur doriți să restaurați aceste săli?"
+  },
+  {
+   "id": "Common:RestoreTo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A target folder takes 'în', as in 'Mutare în'.",
+   "was": "Restaurare la",
+   "s": "Restaurare în"
+  },
+  {
+   "id": "Common:RestrictionDownloadCopyRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'la nivelul de sală' is wrong; the genitive is needed.",
+   "was": "Nu puteți dezactiva blocarea descărcărilor și copierii datelor deoarece această setare este aplicată la nivelul de sală pentru toate fișierele.",
+   "s": "Nu puteți dezactiva restricția privind descărcarea și copierea datelor deoarece această setare este aplicată la nivelul sălii pentru toate fișierele."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'chat-ul' with a hyphen is not standard and differs from 'chatul' used elsewhere.",
+   "was": "Creatorii de conținut pot folosi chat-ul și pot lucra cu fișiere în stocarea rezultatelor.\nPot încărca fișiere în baza de cunoștințe, dar nu pot gestiona utilizatorii sau accesa setările agentului.",
+   "s": "Creatorii de conținut pot folosi chatul și pot lucra cu fișiere în stocarea rezultatelor.\nPot încărca fișiere în baza de cunoștințe, dar nu pot gestiona utilizatorii sau accesa setările agentului."
+  },
+  {
+   "id": "Common:RoleCommentatorDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ţ and ş are used instead of comma-below ț and ș.",
+   "was": "Operaţii cu fişiere existente: vizualizare, comentare.",
+   "s": "Operații cu fișiere existente: vizualizare, comentare."
+  },
+  {
+   "id": "Common:RoleEditorDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ţ and ş are used instead of comma-below ț and ș.",
+   "was": "Operaţii cu fişiere existente: vizualizare, editare, completare formulare, revizuire, comentare.",
+   "s": "Operații cu fișiere existente: vizualizare, editare, completare formulare, revizuire, comentare."
+  },
+  {
+   "id": "Common:RoleFormFillerDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ţ and ş are used instead of comma-below ț and ș.",
+   "was": "Operaţii cu fişiere existente: vizualizare, completare formulare, revizuire, comentare.",
+   "s": "Operații cu fișiere existente: vizualizare, completare formulare, revizuire, comentare."
+  },
+  {
+   "id": "Common:RoleReviewerDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ţ and ş are used instead of comma-below ț and ș.",
+   "was": "Operaţii cu fişiere existente: vizualizare, revizuire, comentare.",
+   "s": "Operații cu fișiere existente: vizualizare, revizuire, comentare."
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ş and ţ are mixed with comma-below letters.",
+   "was": "Administratorii sălilor pot crea şi gestiona sălile, pot invita noi utilizatori şi pot atribui roluri de administrator de sală sau de nivel inferior. Administratorii sălilor pot încărca formulare în spațiu şi au acces complet la folderele Formulare completate şi În curs de completare.",
+   "s": "Administratorii de sală pot crea și gestiona săli, pot invita noi utilizatori și pot atribui roluri de administrator de sală sau de nivel inferior. Administratorii de sală pot încărca formulare în spațiu și au acces complet la folderele Formulare completate și În curs de completare."
+  },
+  {
+   "id": "Common:RoleViewerDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla ş is used, and the singular 'fișier' is wrong for a general right to view files.",
+   "was": "Vizualizare fişier.",
+   "s": "Vizualizare fișiere."
+  },
+  {
+   "id": "Common:RoomActionCannotUndone",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ţ are mixed with comma-below ț.",
+   "was": "Această acţiune nu poate fi anulată. Sigur doriţi să continuați?",
+   "s": "Această acțiune nu poate fi anulată. Sigur doriți să continuați?"
+  },
+  {
+   "id": "Common:RoomCopyLinkPassword",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Copiere parola' joins a verbal noun with a definite object without the genitive.",
+   "was": "Copiere parola linkului",
+   "s": "Copiere parolă link"
+  },
+  {
+   "id": "Common:RoomCreateUserCount",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The message is about several users, but the text says 'The user was added'.",
+   "was": "Utilizatorul a fost adăugat ({{count}}).",
+   "s": "Utilizatori adăugați ({{count}})."
+  },
+  {
+   "id": "Common:RoomDeleteSharedCustomPublic",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letters ş and ţ are used, and 'Link-ul' with a hyphen is not standard.",
+   "was": "Link-ul va fi şters definitiv. Această acţiune nu poate fi anulată.",
+   "s": "Linkul va fi șters definitiv. Această acțiune nu poate fi anulată."
+  },
+  {
+   "id": "Common:RoomDeleteSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul' with a hyphen is not standard and differs from 'Linkul' used elsewhere.",
+   "was": "Link-ul anterior va deveni indisponibil. Un nou link partajat va fi creat.",
+   "s": "Linkul anterior va deveni indisponibil. Un nou link partajat va fi creat."
+  },
+  {
+   "id": "Common:RoomDenyDownloadDisabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Încărcarea' means uploading; the message is about downloading.",
+   "was": "Încărcarea și copierea nu sunt restricționate",
+   "s": "Descărcarea și copierea nu sunt restricționate"
+  },
+  {
+   "id": "Common:RoomDenyDownloadEnabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Încărcarea' means uploading; the message is about downloading.",
+   "was": "Încărcarea și copierea sunt restricționate",
+   "s": "Descărcarea și copierea sunt restricționate"
+  },
+  {
+   "id": "Common:RoomExternalLinkRevoked",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry reports a link already created, but the text says it will be created.",
+   "was": "Linkul precedent <1>«{{linkTitle}}»</1> a fost revocat <br/> Un link nou <1>«{{linkTitle}}»</1> va fi creat",
+   "s": "Linkul precedent <1>«{{linkTitle}}»</1> a fost revocat <br/> Un link nou <1>«{{linkTitle}}»</1> a fost creat"
+  },
+  {
+   "id": "Common:RoomFilesLifetime",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject lacks the article, 'acestă' is misspelled, and 'constituie' is the wrong verb.",
+   "was": "Durată de viață a fișierelor în acestă sală constituie {{days}} {{period}}",
+   "s": "Durata de viață a fișierelor din această sală este de {{days}} {{period}}"
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Sală' needs the definite article.",
+   "was": "Sală a fost recuperată din {{sectionName}}",
+   "s": "Sala a fost recuperată din {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomGroupAdded",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The subject needs the definite article, as in 'Utilizatorii au fost adăugați'.",
+   "was": "Grupuri au fost adăugate.",
+   "s": "Grupurile au fost adăugate."
+  },
+  {
+   "id": "Common:RoomGroupAddedCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The subject without an article does not fit the full sentence; a count label is needed.",
+   "was": "Grupuri au fost adăugate ({{count}}).",
+   "s": "Grupuri adăugate ({{count}})."
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The exported file is the index of one room's contents, not an 'index of rooms'.",
+   "was": "Fișierul cu index de săli exportat a fost salvat în secțiunea {{sectionName}}",
+   "s": "Exportul indexului sălii a fost salvat în {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomInviteResend",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Invitații' needs the definite article.",
+   "was": "Invitații au fost trimise din nou:",
+   "s": "Invitațiile au fost trimise din nou:"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb 'set' is lost, and 'toate fișiere din sala' has wrong articles.",
+   "was": "Durata de viață de <1>{{data}}</1> pentru toate fișiere din sala",
+   "s": "A fost setată o durată de viață de <1>{{data}}</1> pentru toate fișierele din sală"
+  },
+  {
+   "id": "Common:RoomLinkDeletedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul' with a hyphen is not standard and differs from 'Linkul' used elsewhere.",
+   "was": "Link-ul a fost șters cu succes",
+   "s": "Linkul a fost șters cu succes"
+  },
+  {
+   "id": "Common:RoomLinkExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul de sală' is unnatural for 'room link', and the hyphen is not standard.",
+   "was": "Link-ul de sală pe care încercați să-l deschideți nu există sau a expirat.",
+   "s": "Linkul sălii pe care încercați să-l deschideți nu există sau a expirat."
+  },
+  {
+   "id": "Common:RoomLinkSuccessfullyCreatedAndCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-ul' with a hyphen is not standard and differs from 'Linkul' used elsewhere.",
+   "was": "Link-ul a fost creat și copiat cu succes în clipboard",
+   "s": "Linkul a fost creat și copiat cu succes în clipboard"
+  },
+  {
+   "id": "Common:RoomManagerDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'invitaţia' is the invitation itself, not the act of inviting users; cedilla letters are used as well.",
+   "was": "Administrarea şi arhivarea sălii, invitaţia şi gestionarea utilizatorilor. Mai mulţi administratori pot fi desemnaţi pentru o sală.",
+   "s": "Administrarea și arhivarea sălii, invitarea și gestionarea utilizatorilor. Mai mulți administratori pot fi desemnați pentru o sală."
+  },
+  {
+   "id": "Common:RoomMembersAvailableViaExternalLink",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Access through a link takes 'prin', not 'pe'.",
+   "was": "Sala este disponibilă pe link extern",
+   "s": "Sala este disponibilă prin link extern"
+  },
+  {
+   "id": "Common:RoomMembersAvailableViaSharedLink",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Access through a link takes 'prin', not 'pe'.",
+   "was": "Spațiul este disponibil pe link partajat",
+   "s": "Spațiul este disponibil prin link partajat"
+  },
+  {
+   "id": "Common:RoomPinned",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A definite noun with a bare participle is an incomplete sentence.",
+   "was": "Sala fixată",
+   "s": "Sala a fost fixată"
+  },
+  {
+   "id": "Common:RoomRemoveUserConfirmationText",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'implicire' is not a word and 'implicit' (default) is written for 'implicat' (involved); cedilla ţ is used too.",
+   "was": "Sunteţi pe cale să eliminați utilizatorul din sală. Vă rugăm să notați că acest utilizator demonstrează o implicire activă în completarea formularului. Dacă continuați, completarea tuturor formularelor în care acest utilizator este implicit se va opri la etapa actuală.",
+   "s": "Sunteți pe cale să eliminați un utilizator din sală. Vă rugăm să rețineți că acest utilizator participă activ la completarea formularelor. Dacă continuați, completarea tuturor formularelor în care este implicat se va opri la etapa sa."
+  },
+  {
+   "id": "Common:RoomRemoved",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A definite noun with a bare participle is an incomplete sentence; the sibling toasts say 'a fost eliminat'.",
+   "was": "Sala eliminată",
+   "s": "Sala a fost eliminată"
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Link-urile' with a hyphen is not standard and differs from 'Linkurile' used elsewhere.",
+   "was": "Link-urile către toate formularele din spațiu vor fi regenerate. Link-urile precedente către formularele din spațiu și formularele încorporate vor deveni indisponibile.",
+   "s": "Linkurile către toate formularele din spațiu vor fi regenerate. Linkurile precedente către formularele din spațiu și formularele încorporate vor deveni indisponibile."
+  },
+  {
+   "id": "Common:RoomSelector",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition is missing and 'Sală' is capitalized as in English.",
+   "was": "Selector Sală",
+   "s": "Selector de sală"
+  },
+  {
+   "id": "Common:RoomShareLinkPassword",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Acces' needs the definite article.",
+   "was": "Acces cu parolă a fost activat.",
+   "s": "Accesul cu parolă a fost activat."
+  },
+  {
+   "id": "Common:RoomShareLinkRestrictionActivated",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The text says that copying and downloading are enabled, while they are restricted.",
+   "was": "Copierea conținutului, descărcarea fișierelor și restricția de imprimare sunt activate.",
+   "s": "Restricția privind copierea conținutului, descărcarea și imprimarea fișierelor a fost activată."
+  },
+  {
+   "id": "Common:RoomSuccessSentMultipleInvitatios",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Cedilla letter ţ is used instead of comma-below ț.",
+   "was": "Invitaţiile au fost trimise cu succes",
+   "s": "Invitațiile au fost trimise cu succes"
+  },
+  {
+   "id": "Common:RoomUnpinned",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A definite noun with a bare participle is an incomplete sentence.",
+   "was": "Fixarea sălii anulată",
+   "s": "Fixarea sălii a fost anulată"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "After the user's name it reads 'the user was assigned' and the word 'role' is lost.",
+   "was": "a fost atribuit",
+   "s": "a primit rolul"
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "style",
+   "sev": "minor",
+   "d": "'fixa în sus' (pin upwards) is a wrong rendering of 'pin to the top', and cedilla ţ is used.",
+   "was": "Nu puteţi fixa în sus mai mult de 10 săli. Anulați fixarea unor săli.",
+   "s": "Nu puteți fixa mai mult de 10 săli în partea de sus. Anulați fixarea unora dintre sălile fixate în prezent."
+  },
+  {
+   "id": "Common:RoomsPinned",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A count label needs the indefinite form, as in 'Elemente încărcate: {{count}}'.",
+   "was": "Sălile fixate: {{count}}",
+   "s": "Săli fixate: {{count}}"
+  },
+  {
+   "id": "Common:RoomsRemoved",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A definite noun with a bare participle is an incomplete sentence; the sibling toasts say 'au fost eliminați'.",
+   "was": "Sălile eliminate",
+   "s": "Sălile au fost eliminate"
+  },
+  {
+   "id": "Common:SalesDepartmentRequest",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The dialog title needs the indefinite form.",
+   "was": "Solicitarea către departamentul de vânzări",
+   "s": "Solicitare către departamentul de vânzări"
+  },
+  {
+   "id": "Common:SearchByGroupMembers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'membrii de grup' is wrong; the genitive is needed.",
+   "was": "Căutare după membrii de grup",
+   "s": "Căutare după membrii grupului"
+  },
+  {
+   "id": "Common:SearchEmptyRoomsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Filtru' lacks the article and 'filtru de sală' is unnatural; cedilla letters are mixed in.",
+   "was": "Filtru de sală nu a produs rezultate. Încercaţi un alt filtru sau ştergeţi filtrul pentru a vedea toate sălile.",
+   "s": "Nicio sală nu corespunde acestui filtru. Încercați un alt filtru sau ștergeți filtrul pentru a vedea toate sălile."
+  }
+ ]
+}

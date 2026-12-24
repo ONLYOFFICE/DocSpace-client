@@ -1,0 +1,568 @@
+{
+ "lang": "es",
+ "unit": "u05",
+ "at": "2026-12-24T13:29:58.038Z",
+ "hashes": "eda73b60ad77c706df2399025fe40934c9768fd5f6aef2056a5f0a27c5e7e209e7e779fed04e7d94d46227976cd28035c807ec3d2b1775538ea5977a54ca96f061dd269b0734af067256b07547c37936fb2a4b70802197ca3b35fce7c1c37375e9573ef649268017714dbc9939e4cab6691e0b8498698cb0f02e2d268089f4e6e350805a491226665391147e7d874bf1c28272caaf7ff2c2f1cd0eb8b4e29c675a979c57e9d39fb078086bc2590177e112d5586ce2fc0a120e92e2eccedbb0d74155e765b79861f545e73ac7d38c4ed8cfd0b1967c1e4482185cd0a434788b6dd09cae6cfcb79dec7aae34815cce0470cb306bfba283d9b03e4d25a602a5c0f88fdc8783e765fa586b5c346fcd94766e6423e7a66451589c8d6602c42feb45c3a6c591e86266f35edd81dd785de40e9125b858b1d1f34b5f1b679f52ce602face671caba7ae36eb71d413cc66bc488982ab1511c0afb2b1076ae708f99713dce8b9f754981363580ce7e9f398d5cae5c7af5a9659c1480dfd22c6a0d1f01a183da57250082144b11509a3824fa2e79f13502332fb85b1c9e2a28ecfe5b874ff883aa7bc009ef39b45b6ca9cf935b70a656a746c1acee1978f6763ba20ca897733f56994de252e2bf319e7e541814f6da8e2bfe5d6faa4476d1ad3dce4107f16368dc50a2be391621473ed899a8da84ecfbdec8a6ab5100a3fe9c2da37b3beee17545a018f662be5d3143c5fd0b04a20d665eff8d53b73f80185dbd1ffd4ec54a8b3c057d6ef763acf394492cf61a9511ba97ff64497bb88bfbe1b05ea0a5dee0f3dfa29c31d273d8e2095aa2df1822bd7a91e74958a1e0d8f58d65a78b2516d8db49e5231e406bab241d1eb1cc83445b5800006aea83d83461c0ead57f99da0407e3e2c17d629b5dd0af162a1803ddd676c44e5bfff94cc37cf0241ddf73e4a140e0a833b940b4071eed417e4eeb5eeb5ff665a7d7749ca18eb009c8b84fe8de447ca03fce39e045d27dff175fe46a6a7fcbfebdf159fb9dd338ad8e7580c43dfb0b35ee1435cc1e627a1e6a1c35a10a6523bfe036e23d79e3ed9a30d9b63039492d4fb4cb5d57b59cb2bf3660bffa03d403fd6dd1ef8fcb9f0a5bec421eaa6966ccad5e67593a9bd96682bf8bdb2d5c7e870cda88e380a69fc38d0db103b3fda7e34085edd634d8590708749d9c9ef1a114d376b4a7a6d72dc8f8beee8c081c2a667a6ed9e08d7a28aa620c91d9491108bf93fe46d83d77957f6b07ff0e00b67bfd17e5ee08694783ac157d571b99e1bdd656cf174754be72e0432397cc6436767cb6640f6798632e54a5c1a8ecfccbaae7779b2251200c26c3b0fb684e437dfed4f57da0ac0f712b7864a3065a75a2178173d4cec83984df0f6d9c35c9f77f442738e8398e268395efb63275032cd1d6abbf540d6b2724741ac73283a637de57fa6ce0273b94c324b42ee2f4aba8168c76dc8873ab06401c11f329fc9df8e81606e41047cb7ce60db4d015d3731b3e4bbdad4a38be5ec9c8fa4836badbdfdf97fbbff674991932884fe315777c8e3b52953a97120d6608ac258367b3c70ad0ceca69f0553d941b7f94a3fc53d0f70f018d0796e0656e5f438c0706ce77ecc75147ea4c0f0d91cb218b2e40cfdc0866669974283fcaae021882fc6b5c786d079488933b0cf90cc153aeae59094d9cc6f1513e6abe2ef0736a0d282a90fb49ed2f1094b76430c8a73f91271062359d704bcc4d656611b044d10d137abe82f12bd6f39b89f98b19efdb55ff4101dbe3b6216cde412d441a42820caa0c32bbf35d480df738ec9b7043b4d62af350c49763fdefb302742c5e1cc0f04a3a09e0d96051dee89df82cd6c80c446ec67f59c79c4d54e545fdeed4ffc1b9bd610539865158326a0edd70efccc9c792a6e14d6bb7a42e3b564927238435c535bf654267a0d917a3167fba3d5acdcd6041204919e009080dc1ea767ed9a50d7a1e64104123472f9604dbf3041719b0dfe9dd3817f19069a88f3a5aa3e4bf93d4c79a6006078365a541d7dd1d19abfea2e56010529154957692fac1d7160f00e71dab29ef586d0b347b2221dceee57a8ab4cf615679d696d4c0aba22c221de3723cc61cc35ceef5417a655882e04815d5e14b25552bd4a844a15fffa4b94194a3b96d38225511fabb1bad570a3f1e121d81d5cb27f09c88ae43e620ac12ea6eb89a523ab642fb358425fb84171452c953f5f750ffa3249f4d34999f657ec77b81557c457356fafcd74fca0b82d081a8b8cea7963cecedafea2945da44b98a70710ddc062183620700dbf09e99093cfa12d84c70dd43c7eab791f8ef8241caadd1016ed82a07c6897f08ca37bf569236a005c0d7f4ce565f8999b8b4960c951b40fec64caf026709bb1e373d61f929f984f452597df82c67e890f45cfe3faffdbf90df92391f719096da4c5b69c24325f13c944567f5a3a90cb1ca4a87e97d27047a4427020767156342b3bd82d220b458a0506b893dec7362209738bdbb58ed84815f8fcbb923a9d9765a584200f10f8601ccf11a80ebe377294af3e8294d7428fe32fb6a29890ed7a3e84264ce2fbc67eac541e6be10103132e356",
+ "findings": [
+  {
+   "id": "Editor:DocumentConverted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The auxiliary is missing, so the message is a fragment ('The document converted to...') instead of a statement.",
+   "was": "El documento convertido a {{title}} para permitir su edición",
+   "s": "El documento se ha convertido a {{title}} para permitir su edición"
+  },
+  {
+   "id": "EmptyView:CreateFormSpaceDescriptionOption",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Inicie el espacio de trabajo' is a calque that reads as launching the workspace; the meaning is to start using it.",
+   "was": "Inicie el espacio de trabajo creando un espacio de formularios",
+   "s": "Empiece a usar el espacio de trabajo creando un espacio de formularios"
+  },
+  {
+   "id": "EmptyView:CreateRoomDescriotionOption",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Inicie el espacio de trabajo' is a calque that reads as launching the workspace; the meaning is to start using it.",
+   "was": "Inicie el espacio de trabajo creando una sala",
+   "s": "Empiece a usar el espacio de trabajo creando una sala"
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox label is written as an instruction to the user; labels use the infinitive.",
+   "was": "Cree una nueva carpeta en el almacenamiento",
+   "s": "Crear una nueva carpeta en el almacenamiento"
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'vizualización' is a misspelling of 'visualización'.",
+   "was": "Sus archivos y carpetas personales en la sección {{sectionName}} se <1>eliminarán</1> ya que los Invitados no tienen acceso a esta sección. Los archivos seguirán disponibles para su vizualización y descarga durante <1>30 días</1>.",
+   "s": "Sus archivos y carpetas personales en la sección {{sectionName}} se <1>eliminarán</1>, ya que los invitados no tienen acceso a esta sección. Los archivos seguirán disponibles para su visualización y descarga <1>durante 30 días</1>."
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Eliminado de reciente' uses a bare singular adjective; the section is called 'Archivos recientes'.",
+   "was": "Eliminado de reciente",
+   "s": "Eliminado de archivos recientes"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The gaps in the numbering are called 'espacios', which in this product means form spaces, and 'en orden con desplazamiento' is an unclear calque.",
+   "was": "La acción Reordenar eliminará los espacios en los índices. Los archivos se volverán a indexar en orden con desplazamiento para rellenar los índices que falten.",
+   "s": "La acción Reordenar eliminará los huecos en los índices. Los archivos se volverán a indexar en orden, desplazándose para rellenar los índices que falten."
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date stands where the subject belongs, so it reads as if the date itself will be moved.",
+   "was": "{{date}} se moverá a {{sectionName}}",
+   "s": "Se moverá a {{sectionName}} el {{date}}"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date stands where the subject belongs, so it reads as if the date itself will be deleted.",
+   "was": "{{date}} se eliminará permanentemente",
+   "s": "Se eliminará permanentemente el {{date}}"
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroupsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Vuelva a habilitar' lacks its object, and enable is 'activar' in the interface.",
+   "was": "Los grupos se guardarán pero estarán ocultos. Vuelva a habilitar en Perfil, Gestión de archivos.",
+   "s": "Los grupos se guardarán, pero estarán ocultos. Vuelva a activarlos en Perfil, Gestión de archivos."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysActions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Tomar medidas' means to take measures against something; the heading is about actions on the selected items.",
+   "was": "Tomando medidas sobre los elementos seleccionados",
+   "s": "Acciones con los elementos seleccionados"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreatingObjects",
+   "type": "style",
+   "sev": "minor",
+   "d": "A gerund as a section heading is a calque and reads as an operation in progress.",
+   "was": "Creando elementos",
+   "s": "Creación de elementos"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Mover' means to move an object; this section is about navigating between items.",
+   "was": "Mover entre elementos",
+   "s": "Desplazarse entre elementos"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveDown",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Mover' reads as moving the item; the hotkey only moves the focus.",
+   "was": "Mover hacia abajo sin cambiar la selección",
+   "s": "Desplazarse hacia abajo sin cambiar la selección"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Mover' reads as moving the item; the hotkey only moves the focus.",
+   "was": "Mover hacia la izquierda sin cambiar la selección",
+   "s": "Desplazarse hacia la izquierda sin cambiar la selección"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveRight",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Mover' reads as moving the item; the hotkey only moves the focus.",
+   "was": "Mover hacia la derecha sin cambiar la selección",
+   "s": "Desplazarse hacia la derecha sin cambiar la selección"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Mover' reads as moving the item; the hotkey only moves the focus.",
+   "was": "Mover hacia arriba sin cambiar la selección",
+   "s": "Desplazarse hacia arriba sin cambiar la selección"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelection",
+   "type": "style",
+   "sev": "minor",
+   "d": "A gerund as a section heading is a calque and reads as an operation in progress.",
+   "was": "Seleccionando elementos",
+   "s": "Selección de elementos"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUploadingObjects",
+   "type": "style",
+   "sev": "minor",
+   "d": "A gerund as a section heading is a calque and reads as an upload in progress.",
+   "was": "Cargando elementos",
+   "s": "Carga de elementos"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysZoomIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Zoom out is 'Alejar', so its pair must be 'Acercar'; 'Ampliar' is used in the same panel for extending the selection.",
+   "was": "Ampliar",
+   "s": "Acercar"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the rest of the interface, 'habilite' here.",
+   "was": "Pida al <1>superadministrador</1> que conecte y habilite un proveedor de IA en la configuración del espacio de trabajo para analizar los datos de los formularios con \"Ask AI\", crear gráficos y descubrir información.",
+   "s": "Pida al <1>superadministrador</1> que conecte y active un proveedor de IA en la configuración del espacio de trabajo para analizar los datos de los formularios con \"Ask AI\", crear gráficos y descubrir información."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English, but the folder is called 'Completado' in the interface.",
+   "was": "Las respuestas del formulario se guardan automáticamente en la carpeta Complete como una hoja de cálculo.",
+   "s": "Las respuestas del formulario se guardan automáticamente en la carpeta Completado como una hoja de cálculo."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The folder name is left in English, but the folder is called 'Completado' in the interface.",
+   "was": "Ir a la carpeta Complete",
+   "s": "Ir a la carpeta Completado"
+  },
+  {
+   "id": "InfoPanel:GuestsEmptyScreenText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling placeholders address the user with 'Vea', this one uses the infinitive 'Ver' like a button.",
+   "was": "Ver detalles de los invitados aquí",
+   "s": "Vea los detalles de los invitados aquí"
+  },
+  {
+   "id": "InviteDialog:InviteViaLinkDescriptionAccounts",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Self-' is lost: the link lets people join by themselves, while the translation speaks of authorization in general.",
+   "was": "Cree un enlace universal para la autorización en el espacio de trabajo",
+   "s": "Cree un enlace universal para que los usuarios se autoricen por sí mismos en el espacio de trabajo"
+  },
+  {
+   "id": "JavascriptSdk:AllowedFileTypes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the upload commands use 'Cargar'.",
+   "was": "Seleccione los tipos de archivo que los usuarios pueden subir.",
+   "s": "Seleccione los tipos de archivo que los usuarios pueden cargar."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateBuildStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the upload commands use 'Cargar'.",
+   "was": "Cree flujos de trabajo que creen salas, suban archivos y compartan enlaces automáticamente.",
+   "s": "Cree flujos de trabajo que creen salas, carguen archivos y compartan enlaces automáticamente."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorCustomizeStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The tool is called 'SDK de incrustación' in the settings, but 'Embed SDK' is left in English here.",
+   "was": "Ajuste la interfaz incrustada con el Embed SDK, o utilice el código fuente del conector como punto de partida para su propia integración.",
+   "s": "Ajuste la interfaz incrustada con el SDK de incrustación, o utilice el código fuente del conector como punto de partida para su propia integración."
+  },
+  {
+   "id": "JavascriptSdk:ElementCalledAfterClicking",
+   "type": "style",
+   "sev": "minor",
+   "d": "'El elemento será llamado' is a literal calque, and the final period is wrong because the text is shown inside parentheses in a label.",
+   "was": "El elemento será llamado después de hacer clic.",
+   "s": "El elemento se abrirá al hacer clic"
+  },
+  {
+   "id": "JavascriptSdk:EnterCount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The neighbouring placeholders say 'Introducir', this one 'Especificar', and 'recuento' is the act of counting, not a quantity.",
+   "was": "Especificar recuento",
+   "s": "Introducir cantidad"
+  },
+  {
+   "id": "JavascriptSdk:EnterId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is written 'id' here and 'ID' in the neighbouring labels.",
+   "was": "Introducir id",
+   "s": "Introducir ID"
+  },
+  {
+   "id": "JavascriptSdk:EnterWidth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired height placeholder says 'Introducir altura', this one 'Especificar ancho'.",
+   "was": "Especificar ancho",
+   "s": "Introducir ancho"
+  },
+  {
+   "id": "JavascriptSdk:FrameId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is written 'Id' here and 'ID' in the neighbouring labels.",
+   "was": "Id del marco",
+   "s": "ID del marco"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The parameter can be 'contraseña' or 'restricción...', both feminine, which gives 'un contraseña'.",
+   "was": "Este enlace está protegido con un {{parameter}}. Para configurar el enlace,",
+   "s": "Este enlace está protegido: {{parameter}}. Para configurar el enlace,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The parameters can be feminine ('contraseña', 'restricción...'), which gives 'un contraseña', and the verb and pronoun must be plural.",
+   "was": "Se establece un {{parameter1}} y un {{parameter2}} para este enlace. Para configurarlo,",
+   "s": "Este enlace tiene los siguientes ajustes: {{parameter1}} y {{parameter2}}. Para configurarlos,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The parameters can be feminine ('contraseña', 'restricción...'), which gives 'un contraseña', and the verb and pronoun must be plural.",
+   "was": "Se establece un {{parameter1}}, {{parameter2}} y {{parameter3}} para este enlace. Para configurarlo,",
+   "s": "Este enlace tiene los siguientes ajustes: {{parameter1}}, {{parameter2}} y {{parameter3}}. Para configurarlos,"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The description of the limit is translated as an error saying that a particular file is too large.",
+   "was": "El archivo es más grande que este tamaño y no se puede subir.",
+   "s": "Un archivo que supere este tamaño no se cargará."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizePerFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "'de archivo por archivo' is redundant and reads as 'file by file'; the sibling says 'Tamaño máximo por carpeta'.",
+   "was": "Tamaño máximo de archivo por archivo",
+   "s": "Tamaño máximo por archivo"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the upload commands use 'Cargar'.",
+   "was": "Las carpetas que superan este tamaño no se podrán subir.",
+   "s": "Las carpetas que superen este tamaño no se podrán cargar."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFoldersSizeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the same text about files says 'cargar'.",
+   "was": "Las carpetas con un tamaño superior a este no se podrán subir.",
+   "s": "Las carpetas con un tamaño superior a este no se podrán cargar."
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subidos' and 'subida' here while the setting itself is called 'Tamaño total máximo de carga'.",
+   "was": "Limita el tamaño total de todos los archivos subidos a la vez. Si el total excede el límite, la subida no comenzará.",
+   "s": "Limita el tamaño total de todos los archivos cargados a la vez. Si el total excede el límite, la carga no comenzará."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the upload commands use 'Cargar'.",
+   "was": "Los usuarios pueden subir varios archivos en una sola acción.",
+   "s": "Los usuarios pueden cargar varios archivos en una sola acción."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the upload commands use 'Cargar'.",
+   "was": "Los usuarios pueden subir varias carpetas en una sola acción.",
+   "s": "Los usuarios pueden cargar varias carpetas en una sola acción."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'a insértelo' is a typo for 'e insértelo', and the id taken from the configuration is unclear.",
+   "was": "Cree un elemento HTML con id a partir de la configuración a insértelo dentro del cuerpo del documento para colocar el marco SDK:",
+   "s": "Cree un elemento HTML con el id de la configuración e insértelo dentro del cuerpo del documento para colocar el marco del SDK:"
+  },
+  {
+   "id": "JavascriptSdk:SDKDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The link that follows reads 'la biblioteca de API', which gives 'consulte el la biblioteca'; the tool is also called 'SDK de incrustación' in the settings.",
+   "was": "Embed SDK le permite incrustar todo el espacio de trabajo o parte de él en su interfaz web. Seleccione modos listos para usar con parámetros predefinidos o uno personalizado para configurarlo manualmente. Para obtener más información sobre el SDK, consulte el ",
+   "s": "El SDK de incrustación le permite incrustar todo el espacio de trabajo o parte de él en su interfaz web. Seleccione un modo listo para usar con parámetros predefinidos o el personalizado para configurarlos manualmente. Para obtener más información sobre el SDK, consulte "
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The label for the text of the Select button is translated as a command to select the text of a button.",
+   "was": "Seleccionar texto del botón",
+   "s": "Texto del botón Seleccionar"
+  },
+  {
+   "id": "JavascriptSdk:SelectDestinationFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uploaded is 'subido' here while the upload commands use 'Cargar'.",
+   "was": "Seleccione la carpeta donde se almacenará el contenido subido.",
+   "s": "Seleccione la carpeta donde se almacenará el contenido cargado."
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Seleccionar al espacio de trabajo' is ungrammatical and has the wrong direction: the button selects items from the workspace.",
+   "was": "Seleccionar al espacio de trabajo",
+   "s": "Seleccionar del espacio de trabajo"
+  },
+  {
+   "id": "JavascriptSdk:SingleFileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the upload commands use 'Cargar'.",
+   "was": "Solo se puede subir un archivo a la vez.",
+   "s": "Solo se puede cargar un archivo a la vez."
+  },
+  {
+   "id": "JavascriptSdk:SingleFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the upload commands use 'Cargar'.",
+   "was": "Solo se puede subir una carpeta a la vez.",
+   "s": "Solo se puede cargar una carpeta a la vez."
+  },
+  {
+   "id": "JavascriptSdk:SourceType",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The accent is missing in 'conexión'.",
+   "was": "Tipo de conexion",
+   "s": "Tipo de conexión"
+  },
+  {
+   "id": "JavascriptSdk:UploadFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the setting it explains is called 'Cargar archivos'.",
+   "was": "Los usuarios pueden subir archivos individuales.",
+   "s": "Los usuarios pueden cargar archivos individuales."
+  },
+  {
+   "id": "JavascriptSdk:UploadFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the upload commands use 'Cargar'.",
+   "was": "Los usuarios pueden subir carpetas completas con su estructura.",
+   "s": "Los usuarios pueden cargar carpetas completas con su estructura."
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling descriptions say 'Incruste', this one 'Integrar'; upload is 'subir' instead of 'cargar'.",
+   "was": "Integrar un cargador para permitir a los usuarios subir archivos a la carpeta seleccionada.",
+   "s": "Incruste un cargador para permitir a los usuarios cargar archivos en la carpeta seleccionada."
+  },
+  {
+   "id": "JavascriptSdk:UploaderPresetInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here and 'carga' in the next sentence.",
+   "was": "Incruste el cargador para que los usuarios puedan subir documentos a su espacio de trabajo sin registro. Elija los tipos de archivo permitidos para la carga.",
+   "s": "Incruste el cargador para que los usuarios puedan cargar documentos en su espacio de trabajo sin registrarse. Elija los tipos de archivo permitidos para la carga."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: says that syncing brings in all workspace data when settings change, while it brings user data from the LDAP server.",
+   "was": "La sincronización trae todos los datos de su espacio de trabajo y los mantiene actualizados cada vez que cambia la configuración; ejecútela siempre que tenga nuevos datos de usuarios que incorporar.",
+   "s": "La sincronización importa los datos de los usuarios desde su servidor LDAP y los mantiene actualizados en el espacio de trabajo; ejecútela siempre que tenga nuevos datos de usuarios que incorporar."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is now called 'Contactos', not accounts, and enable is 'activar' in the rest of the interface.",
+   "was": "Habilite esta opción si desea añadir grupos desde el servidor LDAP a las cuentas del espacio de trabajo. Por favor, tenga en cuenta que solo se añadirán los usuarios que pertenecen a estos grupos.",
+   "s": "Active esta opción si desea añadir grupos desde el servidor LDAP a los Contactos del espacio de trabajo. Por favor, tenga en cuenta que solo se añadirán los usuarios que pertenecen a estos grupos."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: the subtitle of the LDAP settings describes branding, which misleads the user.",
+   "was": "Utilice esta opción para brindar una experiencia de marca a sus usuarios. Esta configuración será efectiva para todos sus espacios de trabajo.",
+   "s": "Conecte su servidor LDAP para importar usuarios y grupos y permitir que los usuarios inicien sesión con sus credenciales de LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the English mistake: the subtitle of the LDAP synchronization item describes company information, which misleads the user.",
+   "was": "Especifique la información de su empresa, añada enlaces a recursos externos y direcciones de correo electrónico que se muestran en la interfaz de la oficina online.",
+   "s": "Sincronice los usuarios y grupos con su servidor LDAP manualmente o configure la sincronización automática."
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Administración de almacenamiento' in the settings and in the other messages, and the article is missing.",
+   "was": "Para poder utilizar este atributo, active la cuota de usuarios en <0>Configuración de la gestión de almacenamiento</0>.",
+   "s": "Para poder utilizar este atributo, active la cuota de usuarios en la <0>Configuración de administración de almacenamiento</0>"
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Segundo nombre' is a middle name; the field maps the surname, which is 'Apellido' in the interface.",
+   "was": "Segundo nombre",
+   "s": "Apellido"
+  },
+  {
+   "id": "Login:ChangePasswordSuccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing before 'contraseña'.",
+   "was": "Contraseña se ha cambiado con éxito",
+   "s": "La contraseña se ha cambiado correctamente"
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'a la página de el espacio de trabajo' lacks the contraction and adds a page that is not in the source.",
+   "was": "Dentro de 10 segundos se le redirigirá a la página de <1>el espacio de trabajo</1>",
+   "s": "Dentro de 10 segundos se le redirigirá al <1>espacio de trabajo</1>"
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sends the user to 'Ajustes', but the section is called 'Configuración'.",
+   "was": "La duración de la sesión por defecto es de 20 minutos. Marque esta opción para establecerla en 1 año. Para establecer su propio valor, vaya a Ajustes.",
+   "s": "La duración de la sesión por defecto es de 20 minutos. Marque esta opción para establecerla en 1 año. Para establecer su propio valor, vaya a Configuración."
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the same text for admins says 'cargar'.",
+   "was": "Para subir y crear nuevos archivos y carpetas, libere espacio en disco o póngase en contacto con el superadministrador para aumentar la cuota de almacenamiento.",
+   "s": "Para cargar y crear nuevos archivos y carpetas, libere espacio en disco o póngase en contacto con el superadministrador para aumentar la cuota de almacenamiento."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The number is lost: 'Las salas están a punto de excederse' says that the rooms themselves are about to go too far.",
+   "was": "Las salas están a punto de excederse: {{currentValue}} / {{maxValue}}",
+   "s": "El límite del número de salas está a punto de superarse: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A period is added after the numbers, unlike in the source and the sibling headers.",
+   "was": "El número de administradores está a punto de excederse: {{currentValue}} / {{maxValue}}.",
+   "s": "El número de administradores está a punto de excederse: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Management:ChangeDomainDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'volver a configurar las siguientes configuraciones' is a clumsy repetition, 'fallas' is regional, and Jabber is a proper name.",
+   "was": "Cambiar el nombre de dominio puede causar algunas fallas del sistema. Después de cambiar el nombre de dominio, deberá volver a configurar las siguientes configuraciones: correo, cuenta, parámetros de jabber.",
+   "s": "Cambiar el nombre de dominio puede provocar fallos en algunos sistemas. Después de cambiar el nombre de dominio, deberá volver a configurar los siguientes ajustes: correo, cuenta, parámetros de Jabber."
+  },
+  {
+   "id": "Management:ConfigurationDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'cree un nombre del espacio de trabajo' has the wrong preposition and loses the possessive.",
+   "was": "Debe conectar su dominio a su IP actual para cambiar la configuración de la dirección. Asegúrese de tener acceso a la configuración del dominio para poder hacerlo. Después de conectar el dominio, cree un nombre del espacio de trabajo. Puede cambiar el nombre creado más adelante utilizando la configuración del espacio de trabajo.",
+   "s": "Debe conectar su dominio a su IP actual para cambiar la configuración de la dirección. Asegúrese de tener acceso a la configuración del dominio para poder hacerlo. Después de conectar el dominio, cree un nombre para su espacio de trabajo. Puede cambiar el nombre creado más adelante utilizando la configuración del espacio de trabajo."
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'el nombre futuro de espacio de trabajo' lacks the article and has unnatural word order.",
+   "was": "Ha conectado correctamente su dominio a su dirección IP. Para editar la configuración de la dirección del espacio de trabajo, debe establecer el nombre futuro de espacio de trabajo",
+   "s": "Ha conectado correctamente su dominio a su dirección IP. Para editar la configuración de la dirección del espacio de trabajo, debe establecer el futuro nombre del espacio de trabajo"
+  }
+ ]
+}

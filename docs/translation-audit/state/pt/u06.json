@@ -1,0 +1,688 @@
+{
+ "lang": "pt",
+ "unit": "u06",
+ "at": "2026-12-24T14:42:13.500Z",
+ "hashes": "14af99ba0435bfdb835633cf2fb3d953361b5cdd8652e99e62f0c6148091738653f29d995d45d15915479971cc0845a1d34bfb6d3e953e45ad9cb105ec95f8de2d5d2aec4ae7f5e6e31c7ef5e8cdcc9349f1cee60e5d5e897115752bc8e1a33e1d34c85a940d2571f289f0db640401ff65d2f346218f72047a7ab995a3ab24b164cb6a3d9e1de1d824759b59443d609027f9b07b222555a89bdd265a4eab1763bff0206d9bc84dc6cdda25db92aa2e033b6c95851ee2dde958945087a08f1f7520f1a2e8d7456f564adb8ba779026442db37abde3c92db9a946942e57d0f3685ad5dfd23a41466ab7276c5ffc37ed8c7a0e3ddd1580153a0b4e62558706235edaecd18fdc33715065999220b6e6d0d90c7671f4fafd63f84bb2a4aaa9d7d99de28a7ff4ea7bab001ab5ae8aa5e5dff29ef3771d399f80293dcd089b4731f84aba1c4de6ba20ca889712df6463f06ef80450ace51427765ba32e8f569bafff7713be0fd007497c0b56f6d2be046927ea19458ea2bca3bc39437339b5852147407d666be8941625f9dd47a61dcd21556f10614b643bf0d4d5d7a16a4eee69e175dda0fe5e3c76f51cb2f57f84f502f13aadaaa1e5578131d5b42684dd5e210740f25c146ef42daefcc22ce1a38482b47907e3baa5c3ba8f845272e3b9223238324df12dfa782d4a9d9605eea8075c32a41130a7ba624580b3106990890cc6e726f1cd28908628680ed1b8bec2f4211576ace193da9287ba008ccded1207f0e704c350f0dc23b8d7953bebd11f2d561c9332ae8878dbe8e514c18bb95e314c3d219b2b222c10a0da3aed66b4420fbbf3ce199bca5bd2dc21837a93e129c15fcc1382c49f713ee7ea53a570694eec9846ef52698f78e7e6a18cd4349a2ba1d5ba70d6253ca8ce492e2337b068adfe5958dac4396e33d0facec7554a731bb2393681621213a7bba8a64e80554c3ee2da8fa39404e56f48939887d7e28c49b68302b7e7e5de0c3afb2f87594511079e0eb031412b2eb25947f6a933ca7b35da4e0e01c36ebedb8ce5387d56a7d56aaecf81124bf9c0c414a9015b57b81116db675bfd17ceb049df16d4075460baf5cf5fbafc083c0fa8e849b9cb42b7864f1bc3a4d2b681fbfa80e35b1b765357903e87f7925a266c24ea8ff230dfd6c9f5ed6f44d9994bfae358391d281cb40f0023c808bfe51725cadb7f47dd560c4bc0259a20dfc53c763f910130639dd86bd8bd2b223fd807b4aa93a4c7137654eb001e7826ba854fcba38053038cde891bbb1770888af1244b5b9191f1f60431b4f28d904e084efe0f96bf7418b666e172aae6448346836c1cb8cdcc93b1874954f01e8cdfd14e7350a14701edf5f5d1b68f26d35753ab861e4318308d1f534ad18b1fd1efd345f26f9ae3b0f3f9ed211863ed316d0b131798de7d8ea9fd560a9c1972b973472327efbde114e76832fa51ee79094282f0f6756b1b88bd8245563bcb3d97305931c92613dfedc9e5307d58c972b610a53887c874651efaa22a827daaf6b5e67e1559e5430daf94fb90525bf4aa58deda477cf919445d1cc84553bd211fa800f42d9c4f5864135d013262331292b123d932f5ce334b93f99e6746fed8aed8efe7e651aea2e34789d6cdb0ecf48dc46d3d939435753d05d08b256cbb1d76279d2c0b50f505a9bb517a6a7e2552924f304a5b283106c129d65416339dc2ea309989892399345782882e52c29339937b0d1e7aa1269077a2c3a85197b845f505730687c86a1201668aa0083b374b0bc349a05c5d646cac65ca673cbb7e6a2cd16372a01afffc1ca30e3e7fca60b6ea126ab96b6d8c93aeecd79d90816cffcc2e282c7e99a2fb01d26c41455b93a726767a2ebee1ae391527b8ea87557e279d13690a721675477604c84da4d8af3ebde84063a7009cb862d6b87d792f6aa5e766dd63e6906d96b2cdfbaafaa850f6c195e020317fe58c0bc63ac3ebf5650e10443f072e9986dd133694116234f46936e0ba2972a255b06c492fb9fba7e6d946f89cf8c9941ca22567bd02c433dcb002319cad381c1df5d693eabd51347613075518389e8cdb14c783bfaf1ab66caa0f23c0606aaacf636793e022bdeac31c0b4dd20b4e5b44813b12c61a34807576736353d2de36558cb5289e5f63bf4223668dc227f9e30254bbc1a3b815997177a044c7f5b3f80b8a26e1a62f57967402f48b25e332851e4ec629e975a822d2c2f2b66dcc03613621ec6028d4e7c661b6c167a5a38c898bd7845db8344a608eb3e4b3bee5df0261d065730d4c3406a8489ac8ae66f52325dc7594d41400445874d3fd553cc18c71a49491e7fa2d0dcc9b942909f5e49ed7433ea06517730dbe3888beebbfaa4a2fa8eacf34116ec83638c3b994835b704a15b66e858cb20dc1c7b90c922dbea78162dcbfc1239f1e8a8764aa4ca7b3f8c1eb916c2c61e95ee6f4f28102765264f764212f2538d84a0d6fa8aa0501918af358d86e5aee18a2bf22b5d165cd8d3b505444455b1d0591dc2130c4b47c461c89b8211a11b01350b222a6c676abcf1de31db",
+ "findings": [
+  {
+   "id": "Notifications:SuccessConnected",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian 'Você agora receberá' clashes with the European Portuguese register of the interface.",
+   "was": "{{serviceName}} foi conectado com sucesso como um canal de notificação. Você agora receberá atualizações lá.",
+   "s": "{{serviceName}} foi conectado com sucesso como um canal de notificação. Passará a receber atualizações lá."
+  },
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The label 'Note' is left in English, and articles are missing before PKCE.",
+   "was": "PKCE não é uma forma de autenticação de cliente, e PKCE não é um substituto para um segredo de cliente ou outro tipo de autenticação de cliente. PKCE é recomendado mesmo se um cliente estiver usando um segredo de cliente ou outra forma de autenticação de cliente como private_key_jwt.<br/> <strong>Note</strong>: Como o PKCE não substitui a autenticação de cliente, ele não permite tratar um cliente público como confidencial.",
+   "s": "O PKCE não é uma forma de autenticação de cliente nem um substituto para um segredo de cliente ou outro tipo de autenticação de cliente. O PKCE é recomendado mesmo que um cliente esteja a usar um segredo de cliente ou outra forma de autenticação de cliente, como private_key_jwt.<br/> <strong>Nota</strong>: Como o PKCE não substitui a autenticação de cliente, não permite tratar um cliente público como confidencial."
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label names the authorization link shown in the text area, but the translation is a command 'to authorize a link'.",
+   "was": "Autorizar link",
+   "s": "Link de autorização"
+  },
+  {
+   "id": "OAuth:ClientSecretResetSuccessfully",
+   "type": "style",
+   "sev": "minor",
+   "d": "Unnatural noun phrase for a success toast; all sibling toasts use a participle.",
+   "was": "Redefinição do segredo do cliente com êxito",
+   "s": "Segredo do cliente redefinido com êxito"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'espaço do documento' is a meaningless literal copy of an outdated name of the workspace, and the text uses Brazilian 'você', 'excluir', 'aplicativo', 'tela'.",
+   "was": "Se você excluir este aplicativo, todos os consentimentos ativos e autorizações serão revogados. Se um utilizador tentar abrir a tela de consentimento para este aplicativo, ocorrerá um erro no espaço do documento e o utilizador será redirecionado para a URL de redirecionamento especificada.",
+   "s": "Se eliminar esta aplicação, todos os consentimentos ativos e autorizações serão revogados. Se um utilizador tentar abrir o ecrã de consentimento para esta aplicação, ocorrerá um erro no espaço de trabalho e o utilizador será redirecionado para o URL de redirecionamento especificado."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'espaço do documento' should be the workspace, the second sentence speaks of one application while several are deleted, and the wording is Brazilian.",
+   "was": "Se você excluir esses aplicativos, todos os consentimentos ativos e autorizações serão revogados. Se um utilizador tentar abrir a tela de consentimento para este aplicativo, ocorrerá um erro no espaço do documento e o utilizador será redirecionado para a URL de redirecionamento especificada.",
+   "s": "Se eliminar estas aplicações, todos os consentimentos ativos e autorizações serão revogados. Se um utilizador tentar abrir o ecrã de consentimento para qualquer uma destas aplicações, ocorrerá um erro no espaço de trabalho e o utilizador será redirecionado para o URL de redirecionamento especificado."
+  },
+  {
+   "id": "OAuth:GenerateTokenNote",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian 'Se você gerar' and 'não será mais válido' in a European Portuguese interface.",
+   "was": "<strong>Nota:</strong> Se você gerar um novo token, o anterior não será mais válido.",
+   "s": "<strong>Nota:</strong> Se gerar um novo token, o anterior deixará de ser válido."
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field label is a noun (redirect URLs), but the translation is a verb: 'it redirects URLs'.",
+   "was": "Redireciona URLs",
+   "s": "URLs de redirecionamento"
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'precisa usar novo segredo' lacks the preposition and the article, and the text uses Brazilian 'você' and 'tela'.",
+   "was": "Se você redefinir o segredo do cliente, todos os consentimentos ativos e autorizações serão revogados. Para aplicar o próximo consentimento precisa usar novo segredo do cliente. Observe que todos os utilizadors serão novamente obrigados a preencher a tela de consentimento.",
+   "s": "Se redefinir o segredo do cliente, todos os consentimentos ativos e autorizações serão revogados. Para aplicar o próximo consentimento, precisa de usar um novo segredo do cliente. Tenha em atenção que todos os utilizadores terão de preencher novamente o ecrã de consentimento."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uses 'login' instead of the settled 'iniciar sessão' and lacks prepositions and articles around the product name.",
+   "was": "Depois de revogar o consentimento para usar os dados de autenticação {{organizationName}} {{productName}} no serviço {{name}}, {{organizationName}} {{productName}} interromperá automaticamente o login em {{name}}. A sua conta em {{name}} não será eliminada.",
+   "s": "Depois de revogar o consentimento para usar os dados de autenticação do {{organizationName}} {{productName}} no serviço {{name}}, o {{organizationName}} {{productName}} deixará automaticamente de iniciar sessão em {{name}}. A sua conta em {{name}} não será eliminada."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'interromperá automaticamente o registro' says that recording or registration stops, while the source means signing in to the services.",
+   "was": "Depois de revogar o consentimento para usar os dados de autenticação {{organizationName}} {{productName}} nos serviços, {{organizationName}} {{productName}} interromperá automaticamente o registro. As suas contas não serão eliminadas.",
+   "s": "Depois de revogar o consentimento para usar os dados de autenticação do {{organizationName}} {{productName}} nos serviços, o {{organizationName}} {{productName}} deixará automaticamente de iniciar sessão nesses serviços. As suas contas não serão eliminadas."
+  },
+  {
+   "id": "OAuth:RevokeConsentLoginGroup",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian 'você' and the calque 'será solicitado a conceder', plus 'login' instead of 'início de sessão' as in the sibling string RevokeConsentLogin.",
+   "was": "Se você quiser renovar um login automático usando {{organizationName}} {{productName}}, você será solicitado a conceder acesso aos dados da sua conta {{productName}}.",
+   "s": "Se pretender renovar um início de sessão automático utilizando {{organizationName}} {{productName}}, ser-lhe-á pedido que conceda acesso aos dados da sua conta {{productName}}."
+  },
+  {
+   "id": "OAuth:Scopes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "OAuth scopes are 'âmbitos' elsewhere; 'âmbitos de aplicação' means areas of applicability.",
+   "was": "Âmbitos de aplicação",
+   "s": "Âmbitos"
+  },
+  {
+   "id": "OAuth:ScopesHelp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The verb 'precisar' lacks its preposition 'de', and 'escopos', 'aplicativo', 'você' are Brazilian.",
+   "was": "Os escopos são usados para limitar o acesso do seu aplicativo a todos os dados relacionados ao utilizador e permitem que você especifique exatamente que tipo de acesso você precisa.",
+   "s": "Os âmbitos são usados para limitar o acesso da sua aplicação a todos os dados relacionados com o utilizador e permitem especificar exatamente de que tipo de acesso precisa."
+  },
+  {
+   "id": "OAuth:Token",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The access token is translated as 'symbol'; every other string says 'token'.",
+   "was": "Símbolo",
+   "s": "Token"
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description2",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The pronoun 'lo' does not agree with the submissions it refers to, and 'você' and 'coletando' are Brazilian.",
+   "was": "Você pode retomá-lo mais tarde para continuar coletando respostas.",
+   "s": "Pode retomá-las mais tarde para continuar a recolher respostas."
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural 'eles estão envolvidos' refers to a single user.",
+   "was": "Está prestes a retirar um utilizador da sala. Tenha em atenção que este utilizador está a participar ativamente no preenchimento do formulário. Se prosseguir, todos os formulários em que eles estão envolvidos serão interrompidos na sua etapa.",
+   "s": "Está prestes a remover um utilizador da sala. Tenha em atenção que este utilizador está a participar ativamente no preenchimento de formulários. Se prosseguir, todos os formulários em que ele está envolvido serão interrompidos na sua etapa."
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "European Portuguese requires 'precisar de' before an infinitive, and 'usuário' and 'desabilitar' are Brazilian.",
+   "was": "Esta conta de usuário é carregada do LDAP. Se precisar alterar o nome de usuário e o endereço de e-mail ou desabilitar um usuário, consulte o diretório LDAP.",
+   "s": "Esta conta de utilizador é carregada do LDAP. Se precisar de alterar o nome de utilizador e o endereço de e-mail ou de desativar um utilizador, consulte o diretório LDAP."
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "European Portuguese requires 'precisar de' before an infinitive, and 'usuários' is Brazilian.",
+   "was": "Este grupo é carregado do LDAP. Se precisar renomeá-lo, adicionar ou remover usuários, consulte o diretório LDAP.",
+   "s": "Este grupo é carregado do LDAP. Se precisar de mudar o seu nome ou de adicionar ou remover utilizadores, consulte o diretório LDAP."
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian 'você' in a European Portuguese interface.",
+   "was": "O convidado <strong>{{userName}}</strong> será removido de todas as salas para as quais você o convidou. Esta ação não pode ser desfeita.",
+   "s": "O convidado <strong>{{userName}}</strong> será removido de todas as salas para as quais o convidou. Esta ação não pode ser desfeita."
+  },
+  {
+   "id": "PeopleTranslations:SSOAccountTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "European Portuguese requires 'precisar de' before an infinitive, and 'usuário' is Brazilian.",
+   "was": "Esta conta de usuário é carregada do SSO. Se precisar alterar o nome de usuário e o endereço de e-mail, consulte o servidor SSO.",
+   "s": "Esta conta de utilizador é carregada do SSO. Se precisar de alterar o nome de utilizador e o endereço de e-mail, consulte o servidor SSO."
+  },
+  {
+   "id": "Profile:EmailChangeSuccess",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article required before a possessive in European Portuguese is missing.",
+   "was": "Seu e-mail foi alterado com sucesso.",
+   "s": "O seu e-mail foi alterado com sucesso."
+  },
+  {
+   "id": "Profile:LogoutFrom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The feminine 'na' does not agree with platform names such as Windows or Android; a neutral preposition is needed.",
+   "was": "Terminar a sessão na {{platform}} {{browser}}?",
+   "s": "Terminar a sessão em {{platform}} {{browser}}?"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "style",
+   "sev": "major",
+   "d": "Brazilian 'você', a missing reflexive pronoun in 'desconectar desta conta' and the brand Telegram in lower case.",
+   "was": "Sua conta @{{username}} está conectada para notificações do telegram. Você pode desconectar desta conta. Nesse caso, você não receberá notificações.",
+   "s": "A sua conta @{{username}} está conectada para notificações do Telegram. Pode desconectar esta conta. Nesse caso, não receberá notificações."
+  },
+  {
+   "id": "Profile:TerminateAllSessions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action label is in the polite imperative and uses 'encerrar', while sessions are ended with 'terminar' everywhere else.",
+   "was": "Encerre todas as sessões, exceto a atual",
+   "s": "Terminar todas as sessões, exceto a atual"
+  },
+  {
+   "id": "SMTPSettings:AuthViaNTLM",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Odd abbreviation 'Auten.' followed by a capitalised 'Via' looks broken.",
+   "was": "Auten. Via NTLM",
+   "s": "Autenticação via NTLM"
+  },
+  {
+   "id": "SMTPSettings:SendTestMail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling is 'e-mail'.",
+   "was": "Enviar email de teste",
+   "s": "Enviar e-mail de teste"
+  },
+  {
+   "id": "Settings:APIGuide",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb of the link is lost, unlike the sibling 'Ler o guia do OAuth 2.0'.",
+   "was": "Guia da API",
+   "s": "Ler o guia da API"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The scope is wrong (it says only 'in all editors of' both products instead of across the product and the editors), and the singular 'o' does not agree with the plural service name.",
+   "was": "Ative ou desative os agentes e ferramentas de IA em todos os editores do {{productName}} e {{organizationName}}. Quando desativados, a secção {{aiSettings}} fica oculta, os agentes de IA ficam indisponíveis para todos os utilizadores e os {{organizationName}} {{aiServices}} pagos já não são acessíveis. O seu histórico de interações é mantido em segurança e totalmente restaurado se reativar o {{aiServices}}.",
+   "s": "Ative ou desative os agentes e ferramentas de IA no {{productName}} e nos editores {{organizationName}}. Quando desativados, a secção {{aiSettings}} fica oculta, os agentes de IA ficam indisponíveis para todos os utilizadores e os {{aiServices}} pagos da {{organizationName}} deixam de estar acessíveis. O seu histórico de interações é mantido em segurança e totalmente restaurado se reativar os {{aiServices}}."
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The unquoted option name makes 'apenas com o tipo apenas utilizadores' unreadable, and the opening clause dangles.",
+   "was": "Ao proibir a criação de links em {{myDocuments}}, os novos links serão criados apenas com o tipo apenas utilizadores do espaço de trabalho.",
+   "s": "Se proibir a criação de links em {{myDocuments}}, os novos links só serão criados com o tipo \"Apenas utilizadores do espaço de trabalho\"."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The unquoted option name makes 'apenas com o tipo apenas utilizadores' unreadable, and the opening clause dangles.",
+   "was": "Ao proibir a criação de links em {{rooms}}, os novos links serão criados apenas com o tipo apenas utilizadores do espaço de trabalho.",
+   "s": "Se proibir a criação de links em {{rooms}}, os novos links só serão criados com o tipo \"Apenas utilizadores do espaço de trabalho\"."
+  },
+  {
+   "id": "Settings:AuditTrailNav",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Trilha de Auditoria' is the Brazilian term; European Portuguese says 'registo de auditoria'.",
+   "was": "Trilha de Auditoria",
+   "s": "Registo de auditoria"
+  },
+  {
+   "id": "Settings:CheckUnsupportedFiles",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The link label must be an infinitive and match the name quoted in UnsupportedFilesDescription; 'arquivos' is also Brazilian.",
+   "was": "Verifique os arquivos não suportados",
+   "s": "Verificar ficheiros não suportados"
+  },
+  {
+   "id": "Settings:CreateNewSecretKey",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label should be in the infinitive like the sibling 'Criar chave'.",
+   "was": "Crie uma nova chave secreta",
+   "s": "Criar nova chave secreta"
+  },
+  {
+   "id": "Settings:Customization",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Customização' is a Brazilian anglicism; the rest of the interface uses 'personalizar' and 'personalização'.",
+   "was": "Customização",
+   "s": "Personalização"
+  },
+  {
+   "id": "Settings:DNSSettingsHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Digite' is Brazilian; the interface uses 'Introduza'.",
+   "was": "Digite o nome de domínio assim:",
+   "s": "Introduza o nome de domínio assim:"
+  },
+  {
+   "id": "Settings:DNSSettingsNavDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "URL is masculine in European Portuguese and in the neighbouring strings.",
+   "was": "As definições de DNS são uma forma de definir uma URL alternativa para o seu espaço de trabalho.",
+   "s": "As definições de DNS são uma forma de definir um URL alternativo para o seu espaço de trabalho."
+  },
+  {
+   "id": "Settings:DetailedHelpCenter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The masculine 'nosso' does not agree with 'Central', and the Help Center is called 'Centro de Ajuda' elsewhere.",
+   "was": "Instruções detalhadas em nosso <1>Central de Ajuda</1>",
+   "s": "Instruções detalhadas no nosso <1>Centro de Ajuda</1>"
+  },
+  {
+   "id": "Settings:DisableAiServicesConfirm",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian 'Você pode' and 'Tem certeza' instead of the European Portuguese wording used in other confirmations.",
+   "was": "Você pode reativar {{aiServices}} a qualquer momento. Tem certeza de que deseja continuar?",
+   "s": "Pode reativar {{aiServices}} a qualquer momento. Tem a certeza de que quer continuar?"
+  },
+  {
+   "id": "Settings:DisableEmailDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is called 'e-mail' everywhere else, not 'correio eletrónico'.",
+   "was": "Se esta caixa estiver marcada, os utilizadores {{sectionName}} não terão de verificar o seu endereço de correio eletrónico após a primeira autorização no espaço de trabalho.",
+   "s": "Se esta caixa estiver marcada, os utilizadores {{sectionName}} não terão de verificar o seu e-mail após a primeira autorização no espaço de trabalho."
+  },
+  {
+   "id": "Settings:DocumentServiceDisableCertificat",
+   "type": "style",
+   "sev": "minor",
+   "d": "The checkbox label should be in the infinitive, not in the imperative.",
+   "was": "Desative a verificação do certificado (inseguro)",
+   "s": "Desativar a verificação do certificado (inseguro)"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'internal' is lost, and Document Service is left in English although it is called 'Serviço de documentos'.",
+   "was": "Endereço do Document Service para solicitações do espaço de trabalho",
+   "s": "Endereço do Serviço de documentos para pedidos internos do espaço de trabalho"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlPortal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Document Service is left in English although the section is called 'Serviço de documentos'.",
+   "was": "Endereço do espaço de trabalho para solicitações internas do Document Service",
+   "s": "Endereço do espaço de trabalho para pedidos internos do Serviço de documentos"
+  },
+  {
+   "id": "Settings:EnterTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes a duration in seconds, but 'hora' asks for a time of day.",
+   "was": "Insira a hora",
+   "s": "Introduza o tempo"
+  },
+  {
+   "id": "Settings:ImportFromPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Workspace' is part of the product name here, not the generic workspace; the other import strings keep it.",
+   "was": "Importar do espaço de trabalho {{organizationName}}",
+   "s": "Importar do {{organizationName}} Workspace"
+  },
+  {
+   "id": "Settings:InviteViaContacts",
+   "type": "style",
+   "sev": "minor",
+   "d": "The setting label should be in the infinitive like the sibling 'Convidar convidados'.",
+   "was": "Convide membros via {{sectionName}}",
+   "s": "Convidar membros através de {{sectionName}}"
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The words are put side by side without any link between them, so the label does not read as Portuguese.",
+   "was": "Limite de licença Administradores:",
+   "s": "Limite de administradores da licença:"
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'redefinir ... em seu estado padrão' uses a wrong preposition, and 'Tem certeza' and 'Você' are Brazilian.",
+   "was": "Tem certeza de que deseja redefinir o estado atual do modelo em seu estado padrão?\nVocê não poderá desfazer esta ação.",
+   "s": "Tem a certeza de que quer repor o estado atual do modelo para o estado predefinido?\nNão poderá anular esta ação."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check' means tick the checkbox, but 'Verifique' and 'não são verificados' speak of verifying the users; the wording is also Brazilian.",
+   "was": "Verifique os usuários da lista para importar para o {{organizationName}} {{productName}}. Os usuários do Google Workspace serão importados sem Nome/Sobrenome, e seu nome de e-mail será usado em seu lugar. Os nomes dos usuários podem ser alterados após a importação. Os usuários já existentes no {{organizationName}} {{productName}} são destacados em verde e não são verificados por padrão.",
+   "s": "Selecione os utilizadores da lista para importar para o {{organizationName}} {{productName}}. Os utilizadores do Google Workspace serão importados sem Nome/Apelido, e o respetivo nome de e-mail será usado em seu lugar. Os nomes dos utilizadores podem ser alterados após a importação. Os utilizadores já existentes no {{organizationName}} {{productName}} são destacados em verde e não estão selecionados por predefinição."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check' means tick the checkbox, but 'Verifique' asks to verify the users; the wording is also Brazilian.",
+   "was": "Verifique os usuários da lista para importar para o {{organizationName}} {{productName}}. Somente usuários com e-mails podem ser selecionados. Os usuários já existentes no {{organizationName}} {{productName}} são destacados em verde e não estão selecionados por padrão.",
+   "s": "Selecione os utilizadores da lista para importar para o {{organizationName}} {{productName}}. Só podem ser selecionados utilizadores com e-mail. Os utilizadores já existentes no {{organizationName}} {{productName}} são destacados em verde e não estão selecionados por predefinição."
+  },
+  {
+   "id": "Settings:SelectedUsersCounter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The singular participle does not agree with the plural users, and 'usuários' is Brazilian.",
+   "was": "Selecionado: {{selectedUsers}}/{{totalUsers}} usuários",
+   "s": "Selecionados: {{selectedUsers}}/{{totalUsers}} utilizadores"
+  },
+  {
+   "id": "Settings:StoragePeriod",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite article makes the label unnatural.",
+   "was": "Período do armazenamento",
+   "s": "Período de armazenamento"
+  },
+  {
+   "id": "Settings:ThirdPartyAuthorization",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'para Terceiros' means authorization granted to third parties; the settled term is 'de terceiros'.",
+   "was": "Autorização para Terceiros",
+   "s": "Autorização de terceiros"
+  },
+  {
+   "id": "Settings:TrustedMail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled spelling is 'e-mail'.",
+   "was": "Domínios de email confiáveis",
+   "s": "Domínios de e-mail confiáveis"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The section is no longer called 'Contas' but Contacts, so the user is sent to a section that does not exist.",
+   "was": "A correspondência dos atributos de Single Sign-On com as entradas da seção 'Contas'.",
+   "s": "A correspondência dos atributos de Single Sign-On com as entradas da secção 'Contactos'."
+  },
+  {
+   "id": "SingleSignOn:CertificateExist",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'acção' is the spelling from before the orthographic agreement; the interface writes 'ação'.",
+   "was": "Já existe um certificado com o mesmo tipo de acção",
+   "s": "Já existe um certificado com o mesmo tipo de ação"
+  },
+  {
+   "id": "SingleSignOn:idpSignExitRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The signature is translated as 'signal' and the action of verifying it is lost.",
+   "was": "Sinal para verificar pedidos de término de sessão",
+   "s": "Verificar assinatura de pedidos de término de sessão"
+  },
+  {
+   "id": "SingleSignOn:idpSignResponseRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The signature is translated as 'signal' and the action of verifying it is lost.",
+   "was": "Sinal para verificar as respostas de término de sessão",
+   "s": "Verificar assinatura de respostas de término de sessão"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ContinueToProduct",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label should be in the infinitive like other buttons.",
+   "was": "Continue para o espaço de trabalho",
+   "s": "Continuar para o espaço de trabalho"
+  },
+  {
+   "id": "TenantList:MorePortals",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The masculine 'um deles' does not agree with 'conta', and 'Você' is Brazilian.",
+   "was": "Você tem mais de uma conta. Por favor, escolha um deles",
+   "s": "Tem mais de uma conta. Por favor, escolha uma delas"
+  },
+  {
+   "id": "Translations:FolderTitleBoxNet",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The brand name Box is translated as the common noun 'caixa'.",
+   "was": "Diretório da Caixa",
+   "s": "Diretório Box"
+  },
+  {
+   "id": "Translations:TrashItemsDeleteSuccess",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, and deletion is called 'eliminar' in the interface.",
+   "was": "Elementos selecionados foram removidos com sucesso de {{sectionName}}",
+   "s": "Os elementos selecionados foram eliminados com sucesso de {{sectionName}}"
+  },
+  {
+   "id": "UploadPanel:HideInput",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Hide' is 'Ocultar' everywhere else in the interface.",
+   "was": "Esconder",
+   "s": "Ocultar"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before 'Plugin SDK' is missing.",
+   "was": "Expanda a funcionalidade usando Plugin SDK",
+   "s": "Expanda a funcionalidade usando o Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:GoToRepo",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label should be in the infinitive like other buttons.",
+   "was": "Vá para o repositório",
+   "s": "Ir para o repositório"
+  },
+  {
+   "id": "WebPlugins:NeedSettings",
+   "type": "grammar",
+   "sev": "major",
+   "d": "European Portuguese requires 'precisar de' before an infinitive, and settings are called 'definições'.",
+   "was": "Precisa inserir configurações",
+   "s": "É necessário introduzir definições"
+  },
+  {
+   "id": "Webhooks:DeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field shows the moment of delivery, but 'tempo de entrega' means how long the delivery takes.",
+   "was": "Tempo de entrega",
+   "s": "Hora de entrega"
+  },
+  {
+   "id": "Webhooks:EventTime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Horário' means a schedule in European Portuguese; the moment of an event is 'hora'.",
+   "was": "Horário do evento",
+   "s": "Hora do evento"
+  },
+  {
+   "id": "Webhooks:FolderMoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled verb is 'mover', as in the sibling 'Ficheiro movido'.",
+   "was": "Pasta deslocada",
+   "s": "Pasta movida"
+  },
+  {
+   "id": "Webhooks:FormSubmit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for submitting is 'submeter' / 'submissão'; 'enviado' means sent.",
+   "was": "Formulário Enviado",
+   "s": "Formulário submetido"
+  },
+  {
+   "id": "Webhooks:ReadMore",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Consulte Mais informação' is broken: a stray capital and an unnatural phrase for a link.",
+   "was": "Consulte Mais informação",
+   "s": "Ler mais"
+  },
+  {
+   "id": "Webhooks:Request",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The tab label is a noun (the request sent), but the translation is the verb 'to request'.",
+   "was": "Solicitar",
+   "s": "Solicitação"
+  },
+  {
+   "id": "Webhooks:SSLHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'payloads' is left in English although it is 'carga útil' in the other webhook strings, and 'Por padrão' is Brazilian.",
+   "was": "Por padrão, verificamos os certificados SSL ao entregar payloads.",
+   "s": "Por predefinição, verificamos os certificados SSL ao entregar cargas úteis."
+  },
+  {
+   "id": "Webhooks:SelectDeliveryTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'prazo de entrega' is a delivery deadline, but the control selects the time of delivery.",
+   "was": "Selecione o prazo de entrega",
+   "s": "Selecionar hora de entrega"
+  },
+  {
+   "id": "Webhooks:SendEverything",
+   "type": "style",
+   "sev": "minor",
+   "d": "The option label should be in the infinitive, not in the imperative.",
+   "was": "Envie tudo",
+   "s": "Enviar tudo"
+  },
+  {
+   "id": "Webhooks:TargetId",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The label is left in English while the placeholder of the same field says 'ID do alvo'.",
+   "was": "Target ID",
+   "s": "ID do alvo"
+  },
+  {
+   "id": "Webhooks:UnselectAll",
+   "type": "style",
+   "sev": "minor",
+   "d": "The button should be in the infinitive and match 'Selecionar tudo'.",
+   "was": "Desmarque todos",
+   "s": "Desmarcar tudo"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The call to read the guide to learn more is lost.",
+   "was": "Guia de webhooks",
+   "s": "Leia o guia de webhooks para saber mais."
+  },
+  {
+   "id": "Wizard:ErrorInstanceId",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "ID is masculine in the rest of the interface, so the feminine 'inválida' does not agree.",
+   "was": "ID de instância inválida",
+   "s": "ID de instância inválido"
+  },
+  {
+   "id": "Wizard:ErrorLicenseBody",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Certificar-se' requires the preposition 'de'.",
+   "was": "A licença não é válida. Certifique-se que escolheu o ficheiro correto.",
+   "s": "A licença não é válida. Certifique-se de que selecionou o ficheiro correto."
+  },
+  {
+   "id": "login/Errors:ErrorExpiredActivationLink",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before the subject is missing.",
+   "was": "Link expirou",
+   "s": "O link expirou"
+  },
+  {
+   "id": "login/Errors:ErrorUserNotFound",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'utilizadore'.",
+   "was": "O utilizadore não pôde ser encontrado",
+   "s": "O utilizador não foi encontrado"
+  },
+  {
+   "id": "login/Errors:LoginWithBruteForceCaptcha",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian 'você' in a European Portuguese interface.",
+   "was": "Confirme que você não é um robô",
+   "s": "Confirme que não é um robô"
+  },
+  {
+   "id": "login/Errors:SsoAttributesNotFound",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray capital in 'Autenticação' in the middle of the sentence.",
+   "was": "A Autenticação falhou (atributos de asserção não encontrados)",
+   "s": "A autenticação falhou (atributos de asserção não encontrados)"
+  },
+  {
+   "id": "login/Errors:SsoAuthFailed",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Stray capital in 'Autenticação' in the middle of the sentence.",
+   "was": "A Autenticação falhou",
+   "s": "A autenticação falhou"
+  }
+ ]
+}

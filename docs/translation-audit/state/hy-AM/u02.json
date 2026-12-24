@@ -1,0 +1,1680 @@
+{
+ "lang": "hy-AM",
+ "unit": "u02",
+ "at": "2026-12-24T14:00:11.163Z",
+ "hashes": "cc98395f2f346726cc381d5ed19e69f2f3d2f3f5857e64b75f2781339a1c42afbd106d091f15f5fd3f871feba2a73378f7789e0fc7a9e49eea3d40f87c3bfca74a7f010009563940899a8f5679ff50a4fdb1263f8c2e215649d4c528d844fb9c0e7d0de308a5ae62d25722f68e8fa1ec6a554ef244c6a8568e023be6cd5a3850fc2daaccebe234e99ebad6744ebf0218738e59cc35828cea6b3dcc0d2b719bb81279758902d01075e8393c85384a5ddaa57e20659078458017a4086b93f90d59873c637f13141f013ae4cd7ea7863bfbade85c3815339b6847b82ac3f7d8b9e4db0b91112965ce1c619a2806baff05aad82298041dd95e5077672c1ea71917706feafdc6b261873abfd5ae77b0b39f651e1a306230629edc91fd0694befbaacc50d42831d1a5aaaaf81660078e7137a080f4148f011e898d3e572095731c66ab5e808f0f700010d282a726e089375672d9b8665d85c2cdd55efb8127d5ad64b27d862807d4ecb0d8bda2c9fd34747fd7f2c570b3380b083fdbd7153a82997ccac7e35b88e922087c98881faa8e648aeba689ca48c8f56244679d647ea4525912e0abc6870170167cfbe3a23235a5d4d8828b6c87a43398f621d361bca244063e1a3569e0ff14bc26e34a740947c985a9c0bc9a348224cd296fcfcc4872608a9f8b55c08112f499a40a7de5c7a9d44234ffbdb5590cc528a7563e9e2f32303626d828612130a2c034b1788396206245c6563eedb7d5be103e0e2511cb62b1833740f843542a34ea402bc9371651496cde31ea37ab427dd19b8f08430fed3269a637463d195a2d0e5956be17a7d19b4eceb905b013062315e6e62aae10b6964b7f44366ac740f974245356223d5820dbb70eacfa957e242cd7ff1f2d41f99d71770ee7111ccf09b633e5fbeb9a87c3bb9cac50f923f9ba266952a23e8633add571c51354d4ce02c977fc4c5218274537c9b1858cda98e6ad8b3c64343d61373a1bb3f0db48e362b5fd2e2e404e4aba415dfb6a219f73de1bdfbb0fe941dc7617ccb8d0e77f8462cf1e6e42c5d991f417279e6e41235fec8a50ff92b8e7ab182e8bc20a017bd12ef45603cba281dfbb7b7e20f6f47c26ddc34d3c2dc4dca18138a0159b90071b29af09c0f66d2cbe7b288e5d1ec158685462db5c8eb9d0d58d0f2f27795d7b8bf0ddb4d17a9d02a9f2439a4dc3adc775caf88beefa4a9659bdec52e764b9bdb85c492fb41b087295e5cced6a033d6f3f9516492de1f8bcf4d6a8cdd4af84a50e0a026ec6b64058c550b2a2ae0b8acb128f91b0c0171a39a43771e73ffbb29d6348793598e97bf479986aaf5282d7437770bd000c13b8c87c89c576dcb142bc23cf84ab2f1602d6b2bf3b6bd57f4ca744e2a69d17313bb1c8ee48d5a62487fa27dae0add399899d2af2e018471d841afbbf622b201796e0df8cfc93a35d923d6b178e4a3a895dbf2b469a3f290ed633fe73d21e3d85b9e844da1d3d365556fe6d1d80b6974b07f4a65f34cb9007ee59a761a7de755a50fd440c320e7c1d5322c97d06bd61bea4104076b8b58196f020bb2a9a02981bf2b59c7deded276f3c68da0b0a2c8b8262f035010a1c0510bb713aa13014fd89d901283c8e37f2d50eb35e7505c0e4383ac85085b044488cf17b63642ecf146e9263e5af3f16c1abc20fa281a52f2e4486dc7903c8455328c9cbafe11a225bd3adfab33550c4fea2b5dfeb64121955e391aaf8fc685126a24c4f45b0bea2b7a1bf3a7ed4131f58139e3a8bdf5c3a532fc98e6721bdf657030a7781b22686daf7954be9e1651921cad5e87c2e3c5ce2a6d5bc0162668456138dc0f37d376ae7760a277b79af0eb55e98468c6ac937f590d3d1aadf48700724eecc68e068f917048b1df282d5972676c42c7c7768e67aa4f282eebc59c84490264ed94ad1260f2cbdd07113b5952550c3eed16ad6b3feb3f4e3dcd3534762c2572c9651050e283e17a4dc1d81115ee93fd5becfe56c38a10155196a211d0a28c80a9f820ff6bd2bc88437bc11be0669e577ccbc1003dcda07df10d0e28b00c31fdf792f170d30c6c0a2be17db41801ad74053f3aff3869737cfe13f30fe9882990f971f8615b863bf5fd8f251bb2a91998288f8bb3448214a1d8471ad4685cd791f3d8f14cda1b33bf54b4f8a082732556e9635096cb4ae7a95bd0417b879efd5466b877de4a3cccf182d695c0a16998a2533b8d0dd48b6745a5d2b6359a55cb702bad285ef7ad38e18042f913b22c6ddff826dc41bfc6b63cc723b1773fdba2d5e9a376fc8f63177bc1013441fc8e3293a6c09a3b0c30897d11c585eaa83baf7c76efb5560be3e001035960010f4800010dbcb3b2f053e15fc16ebafd9be66e99d4258a07d67e2201b6435b5692d58455154fffc5ed19736d353d99852234c5c1c45cf53c51b577deb3705126a41dd9b9fc8727b947c95cf6680b09647dfe65c9f249a6dd9641cac9826bc0e5c38eb0bb86485e752346e078ad4b6c566e9bbac1da964ab330c8800005e6df622de8da96a5d598c2397a57fc48cf8755caa5b8839c1f522f465b7dda93e3e257e7c851eb1d103c092b21223b08b041811cdfd8229c1545d8e2b7760d457b6d86a4f87d1580d3d206441613274c0d19df2b9b4ebf86495e47a5fa4b1bc2727c71e52ea23c336237d76a66a4c59d0107d95565a1f98f3d3e85b9e159823222ccadafe2aaf3cd823d8a19a700fc4ae2292ef1d68c982dc4ef626b8915d5290efabbbeee75c5cee29f007545554aa85dd9e01b8198d6912f67386faa25ed22ef8",
+ "findings": [
+  {
+   "id": "Common:BackupsAvailable",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"արգակումներ\" is not a word for backups (nonsense); the term is պահուստ.",
+   "was": "Հասանելի արգակումներ — {{currency}} յուրաքանչյուր արգակման համար",
+   "s": "Հասանելի են պահուստներ — {{currency}} մեկ պահուստի համար"
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Հեշթեվերները\" and \"պորտֆելիոյը\" are nonsense words; backups and wallet are meant.",
+   "was": "Հեշթեվերները հասանելի չեն՝ լիցքավորեք պորտֆելիոյը",
+   "s": "Պահուստները հասանելի չեն — լիցքավորեք դրամապանակը"
+  },
+  {
+   "id": "Common:BadgeAlertDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the forms are unavailable \"for filling in this type of rooms\" (rooms get filled in), and uses ձևաթուղթ next to ձև.",
+   "was": "Այս ձևում նշված են մի քանի դերեր: Այս տեսակի սենյակները լրացնելու համար բազմաթիվ դերերով ձևաթղթերը հասանելի չեն",
+   "s": "Այս ձևում նշված են մի քանի դերեր: Մի քանի դերով ձևերը հնարավոր չէ լրացնել այս տեսակի սենյակում"
+  },
+  {
+   "id": "Common:BadgeCompletedTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for form is ձև, not ձևաթուղթ.",
+   "was": "Բոլոր անդամներն ամբողջությամբ լրացրել են ձևաթուղթը",
+   "s": "Բոլոր անդամներն ամբողջությամբ լրացրել են ձևը"
+  },
+  {
+   "id": "Common:BadgeDraftTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"լրացնելու սկսելու համար\" is an ungrammatical chain of two infinitives.",
+   "was": "Նշանակեք օգտատերերին դերեր՝ ձևը լրացնելու սկսելու համար",
+   "s": "Օգտատերերին դերեր նշանակեք՝ ձևի լրացումը սկսելու համար"
+  },
+  {
+   "id": "Common:BadgeStoppedTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for form is ձև, not ձևաթուղթ, and the infinitive as a subject is clumsy.",
+   "was": "Ձևաթուղթը լրացնելը հարկադրաբար դադարեցվեց",
+   "s": "Ձևի լրացումը հարկադրաբար դադարեցվեց"
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"խմբագիրների\" means people who edit; the editor apps are խմբագրիչներ.",
+   "was": "Խնդրում ենք նկատի ունենալ՝ դուք կարող եք միացնել RTL լեզուները աշխատանքային տարածքի ինտերֆեյսի համար beta ռեժիմում: Շուտով RTL-ը հասանելի կլինի խմբագիրների համար:",
+   "s": "Խնդրում ենք նկատի ունենալ՝ դուք կարող եք միացնել RTL լեզուները աշխատանքային տարածքի ինտերֆեյսի համար beta ռեժիմում: Շուտով RTL-ը հասանելի կլինի նաև խմբագրիչների համար:"
+  },
+  {
+   "id": "Common:BetaBadgeFeedback",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The common noun \"forum\" is left in English and the space before the link is missing.",
+   "was": "Եթե սխալ եք գտել, խնդրում ենք ներկայացնել այն<1>forum-ի միջոցով</1> կամ կապվեք մեզ հետ <3>{{supportEmail}}</3>.",
+   "s": "Եթե սխալ եք գտել, խնդրում ենք ներկայացնել այն <1>ֆորումի</1> միջոցով կամ կապվել մեզ հետ՝ <3>{{supportEmail}}</3>:"
+  },
+  {
+   "id": "Common:BilledByProviderGeneric",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Provider is մատակարար in the interface, not the loanword պրովայդեր.",
+   "was": "Գանձվել է պրովայդերի կողմից",
+   "s": "Գանձվել է մատակարարի կողմից"
+  },
+  {
+   "id": "Common:BillingWalletCardDesc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Top-up is լիցքավորում in the interface, not համալրում.",
+   "was": "Հաշվեկշիռ, համալրում և գործարքների պատմություն",
+   "s": "Հաշվեկշիռ, լիցքավորում և գործարքների պատմություն"
+  },
+  {
+   "id": "Common:BlockFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A context menu action is given as the noun \"blocking\" instead of a verb.",
+   "was": "Արգելափակում",
+   "s": "Արգելափակել"
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "\"Up to\" is lost: the label reads \"Return the credit\", although it names the target balance.",
+   "was": "Վերադարձրեք կրեդիտը",
+   "s": "Լիցքավորել կրեդիտը մինչև"
+  },
+  {
+   "id": "Common:BuildWithProductDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugins are translated as հավելումներ, which is the term for paid add-ons; developer tools are մշակողի գործիքներ.",
+   "was": "Ընդլայնեք ձեր լուծումը ծրագրավորողի գործիքներով, API-ներով և հավելումներով:",
+   "s": "Ընդլայնեք ձեր լուծումը մշակողի գործիքներով, API-ներով և փլագիններով:"
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The page name \"Services\" is left in English though the page is called Ծառայություններ, and the text claims the disabled service is already activated.",
+   "was": "Ներկառուցված ԱԲ ծառայություն՝ ակտիվացված <1>Services</1> էջում",
+   "s": "Ներկառուցված ԱԲ ծառայություն (կարելի է միացնել <1>Ծառայություններ</1> էջում)"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Ավելի շատ {{peopleNumber}} ադմինների հետ\" is broken: the \"more than\" relation is lost.",
+   "was": "Ավելի շատ {{peopleNumber}} ադմինների հետ սակագնային պլանները հասանելի են միայն ըստ պահանջի:",
+   "s": "{{peopleNumber}}-ից ավելի ադմիններով սակագնային պլանները հասանելի են միայն ըստ պահանջի:"
+  },
+  {
+   "id": "Common:BusinessUpdated",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is translated as ծրագիր (program) while the interface uses պլան.",
+   "was": "{{planName}} ծրագիրը թարմացվել է",
+   "s": "{{planName}} պլանը թարմացվել է"
+  },
+  {
+   "id": "Common:ByokKeyTooltipTitleGeneric",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Provider is մատակարար in the interface, and the word order is awkward.",
+   "was": "Պրովայդերի ձեր բանալին",
+   "s": "Ձեր մատակարարի բանալին"
+  },
+  {
+   "id": "Common:CancelUploadingProcess",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uploading is վերբեռնում; բեռնում means loading.",
+   "was": "Ցանկանու՞մ եք չեղարկել բեռնումը",
+   "s": "Ցանկանու՞մ եք չեղարկել վերբեռնումը"
+  },
+  {
+   "id": "Common:CannotRemoveMemberWhileUploads",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"քանի մինչ\" is a broken conjunction, and \"խմբաքանակի\" is a goods-lot term.",
+   "was": "Հնարավոր չէ հեռացնել անդամին, քանի մինչ վերբեռնումները ընթացքի մեջ են ({{count}}): Սպասեք խմբաքանակի ավարտին, ապա կրկին փորձեք:",
+   "s": "Հնարավոր չէ հեռացնել անդամին, քանի դեռ վերբեռնումներն ընթացքի մեջ են ({{count}}): Սպասեք, մինչև բոլոր ֆայլերը վերբեռնվեն, ապա կրկին փորձեք:"
+  },
+  {
+   "id": "Common:ChangePricingPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pricing plan is called գնային պլան elsewhere, not փաթեթ.",
+   "was": "Փոխել գնային փաթեթը",
+   "s": "Փոխել գնային պլանը"
+  },
+  {
+   "id": "Common:ChangeTheRoomOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog title uses the imperative Փոխեք while the menu item and all sibling titles use Փոխել.",
+   "was": "Փոխեք սենյակի սեփականատիրոջը",
+   "s": "Փոխել սենյակի սեփականատիրոջը"
+  },
+  {
+   "id": "Common:ChangeUserPermissions",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Change user's permissions to the invited people\" is ungrammatical, and the final mark is a Latin period.",
+   "was": "Փոխեք օգտատիրոջ թույլտվությունները հրավիրված մարդկանց կամ <1>թարմացրեք ձեր սակագնային պլանը</1>.",
+   "s": "Փոխեք հրավիրված մարդկանց թույլտվությունները կամ <1>բարելավեք ձեր սակագնային պլանը</1>։"
+  },
+  {
+   "id": "Common:ChangeUserPermissionsOnly",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Change user's permissions to the invited people\" is ungrammatical, and the final mark is a Latin period.",
+   "was": "Փոխեք օգտատիրոջ թույլտվությունները հրավիրված մարդկանց.",
+   "s": "Փոխեք հրավիրված մարդկանց թույլտվությունները։"
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tag is պիտակ in the interface, not թեգ.",
+   "was": "Այս թեգի փոփոխությունները կազդեն բոլոր սենյակների վրա, որտեղ այն օգտագործվում է։",
+   "s": "Այս պիտակի փոփոխությունները կազդեն բոլոր սենյակների վրա, որտեղ այն օգտագործվում է։"
+  },
+  {
+   "id": "Common:ChatHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says \"message history\"; chat is զրույց everywhere else.",
+   "was": "Հաղորդագրությունների պատմություն",
+   "s": "Զրույցի պատմություն"
+  },
+  {
+   "id": "Common:ChatMessageNotAllowedInFormRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The space is called Ձևերի լրացման տարածք and form is ձև, not ձևաթուղթ.",
+   "was": "Զրույցի հաղորդագրությունը հնարավոր չէ պահպանել «Ձևաթղթերի լրացման» տարածքում, քանի որ այս տարածքի տիպը կարող է պարունակել միայն PDF ձևաթղթեր։",
+   "s": "Զրույցի հաղորդագրությունը հնարավոր չէ պահպանել «Ձևերի լրացման» տարածքում, քանի որ այս տարածքի տիպը կարող է պարունակել միայն PDF ձևեր։"
+  },
+  {
+   "id": "Common:ChooseAIAgentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"the agent with whom you want to chat with AI\" doubles the companion and does not parse.",
+   "was": "Ընտրեք այն գործակալին, որի հետ ցանկանում եք զրուցել ԱԲ-ի հետ ընտրված ֆայլի վերաբերյալ: Կարող եք ընտրել առկա գործակալը:",
+   "s": "Ընտրեք գործակալը, որտեղ ցանկանում եք զրուցել ԱԲ-ի հետ ընտրված ֆայլի վերաբերյալ: Կարող եք ընտրել առկա գործակալ:"
+  },
+  {
+   "id": "Common:ChooseExpirationDate",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"limit the period by setting a period\": the expiration date is lost.",
+   "was": "Սահմանափակեք այս հղման հասանելիության ժամկետը՝ ժամկետ սահմանելով:",
+   "s": "Սահմանափակեք այս հղման հասանելիության ժամանակահատվածը՝ սահմանելով գործողության ավարտի ամսաթիվ:"
+  },
+  {
+   "id": "Common:ChooseYourCountry",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A heading ends with a full stop that the source does not have.",
+   "was": "Ընտրեք ձեր երկիրը։",
+   "s": "Ընտրեք ձեր երկիրը"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"select a language\" and \"format samples\" instead of a country and form templates.",
+   "was": "Լեզու ընտրեք ձեզ հասանելի ձևաչափի նմուշներ դիտելու համար:",
+   "s": "Ընտրեք երկիր՝ հասանելի ձևանմուշները դիտելու համար"
+  },
+  {
+   "id": "Common:CodeSuccessfullyCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ծածկագիրը\" means a cipher or passcode and the phrase does not name the code to insert, which is կոդ in the sibling label.",
+   "was": "Տեղադրելու համար ծածկագիրը հաջողությամբ պատճենվեց սեղմատախտակում։",
+   "s": "Տեղադրելու կոդը հաջողությամբ պատճենվեց սեղմատախտակին"
+  },
+  {
+   "id": "Common:CollectResultsInXlsx",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A toggle label ends with a full stop that the source does not have.",
+   "was": "Հավաքել արդյունքները XLSX ֆայլում։",
+   "s": "Հավաքել արդյունքները XLSX ֆայլում"
+  },
+  {
+   "id": "Common:Complete",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The string is a status of a finished process, but the translation is the command \"to finish\".",
+   "was": "Ավարտել",
+   "s": "Ավարտված է"
+  },
+  {
+   "id": "Common:ConnectFolderTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is թղթապանակ, not պանակ.",
+   "was": "Պանակի անվանում",
+   "s": "Թղթապանակի անվանում"
+  },
+  {
+   "id": "Common:ConnectMCPServersCardDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Chat is զրույց in the interface, not չատ.",
+   "was": "Միացրեք MCP սերվերներ ձեր թիմի օգտագործած հավելվածներից: ԱԲ գործակալները կարող են կարդալ տվյալներ և գործողություններ կատարել ձեր ողջ գործիքակազմում՝ մեկ չատից:",
+   "s": "Միացրեք MCP սերվերներ ձեր թիմի օգտագործած հավելվածներից: ԱԲ գործակալները կարող են կարդալ տվյալներ և գործողություններ կատարել ձեր ողջ գործիքակազմում՝ մեկ զրույցից:"
+  },
+  {
+   "id": "Common:Connected",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Հետ կապված\" means \"related to/with\" and is meaningless as a connection status.",
+   "was": "Հետ կապված",
+   "s": "Միացված է"
+  },
+  {
+   "id": "Common:ContactAdminToActivateAI",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The infinitive \"Կապվել\" is used as an instruction in running text instead of an imperative.",
+   "was": "<1>ԱԲ գործակալներն ու գործիքները ակտիվ չեն։</1> Կապվել գերադմինիստրատորի հետ ԱԲ գործակալներն ու գործիքները ակտիվացնելու և նոր ԱԲ գործակալներ ստեղծելու համար։",
+   "s": "<1>ԱԲ գործակալներն ու գործիքները ակտիվ չեն։</1> Դիմեք գերադմինիստրատորին՝ ԱԲ գործակալներն ու գործիքները ակտիվացնելու և նոր ԱԲ գործակալներ ստեղծելու համար։"
+  },
+  {
+   "id": "Common:ContinueWith",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Continue by variant\" makes no sense as the title of a list of login methods.",
+   "was": "Շարունակել տարբերակով",
+   "s": "Շարունակել հետևյալի միջոցով"
+  },
+  {
+   "id": "Common:ConvertMessage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Invisible zero-width characters are left before \"ընտրեք\".",
+   "was": "Եթե ​​ընտրեք ֆայլը փոխարկել բնօրինակից տարբերվող ձևաչափի, որոշ տվյալներ կարող են կորչել:",
+   "s": "Եթե ընտրեք ֆայլը փոխարկել բնօրինակից տարբերվող ձևաչափի, որոշ տվյալներ կարող են կորչել:"
+  },
+  {
+   "id": "Common:CopyItem",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The case ending is glued to the variable without a hyphen and the subject lacks its article.",
+   "was": "<2>{{title}}</2> հաջողությամբ պատճենվեց <1>{{folderName}}</1>ում",
+   "s": "<2>{{title}}</2>-ը հաջողությամբ պատճենվեց <1>{{folderName}}</1>-ում"
+  },
+  {
+   "id": "Common:CopyItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After a number the noun must be singular without an article, and the case ending lacks a hyphen.",
+   "was": "<2>{{qty}} տարրերը</2> հաջողությամբ պատճենվեցին <1>{{folderName}}</1>ում",
+   "s": "<2>{{qty}} տարր</2> հաջողությամբ պատճենվեց <1>{{folderName}}</1>-ում"
+  },
+  {
+   "id": "Common:CountPerPage",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"for each one page\" is a clumsy calque nobody would write in a page size selector.",
+   "was": "{{count}} ամեն մի էջի համար",
+   "s": "{{count}} մեկ էջում"
+  },
+  {
+   "id": "Common:CreateAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Գործակալ\" is capitalized in mid-phrase, unlike all sibling titles.",
+   "was": "Ստեղծել Գործակալ",
+   "s": "Ստեղծել գործակալ"
+  },
+  {
+   "id": "Common:CreateChat",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Chat is զրույց in the interface, not չատ.",
+   "was": "Ստեղծել չատ",
+   "s": "Ստեղծել զրույց"
+  },
+  {
+   "id": "Common:CreateChatDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Reads \"To receive the tab.\": the instruction to go to the tab to get started is lost.",
+   "was": "«{{aiChat}}» ներդիրը ստանալու համար։",
+   "s": "Սկսելու համար անցեք «{{aiChat}}» ներդիր։"
+  },
+  {
+   "id": "Common:CreateDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is թղթապանակ, not պանակ.",
+   "was": "Պանակում կլինեն երկու տարբեր ֆայլեր:",
+   "s": "Թղթապանակում կլինեն երկու տարբեր ֆայլեր:"
+  },
+  {
+   "id": "Common:CreateFormFillingRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The space type is called Ձևերի լրացման տարածք elsewhere; form is ձև.",
+   "was": "Ստեղծել ձևաթղթերի լրացման տարածք",
+   "s": "Ստեղծել ձևերի լրացման տարածք"
+  },
+  {
+   "id": "Common:CreateMasterFormFromFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button uses the imperative Ստեղծեք while all sibling create buttons use Ստեղծել.",
+   "was": "Ստեղծեք PDF ձև ֆայլից",
+   "s": "Ստեղծել PDF ձև ֆայլից"
+  },
+  {
+   "id": "Common:CreateRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button uses the imperative Ստեղծեք while all sibling create buttons use Ստեղծել.",
+   "was": "Ստեղծեք սենյակ",
+   "s": "Ստեղծել սենյակ"
+  },
+  {
+   "id": "Common:CreateTag",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tag is պիտակ in the interface (also in the identical CreateTagOption), not թեգ.",
+   "was": "Ստեղծել թեգ",
+   "s": "Ստեղծել պիտակ"
+  },
+  {
+   "id": "Common:CreatedBy",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Is created by the side of\" is a broken fragment as a column header.",
+   "was": "Ստեղծված է կողմից",
+   "s": "Ստեղծող"
+  },
+  {
+   "id": "Common:CustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Custom filter feature is called Հատուկ ֆիլտր in all related strings.",
+   "was": "Հարմարեցրած զտիչ",
+   "s": "Հատուկ ֆիլտր"
+  },
+  {
+   "id": "Common:CustomFilterDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Custom filter feature is called Հատուկ ֆիլտր, not անհատական.",
+   "was": "Ընտրված ֆայլի անհատական ֆիլտրն անջատված է",
+   "s": "Հատուկ ֆիլտրն ընտրված ֆայլի համար անջատված է"
+  },
+  {
+   "id": "Common:CustomFormat",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Ընտելական\" does not mean custom, and ձեւաչափ uses a different spelling from ձևաչափ.",
+   "was": "Ընտելական ձեւաչափ",
+   "s": "Հատուկ ձևաչափ"
+  },
+  {
+   "id": "Common:CustomQuota",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The word \"Custom\" is left in English.",
+   "was": "Custom քվոտա",
+   "s": "Հատուկ քվոտա"
+  },
+  {
+   "id": "Common:CustomRoomDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final full stop is missing.",
+   "was": "Կիրառեք ձեր սեփական կարգավորումները՝ այս սենյակը ցանկացած նպատակով օգտագործելու համար",
+   "s": "Կիրառեք ձեր սեփական կարգավորումները՝ այս սենյակը ցանկացած նպատակով օգտագործելու համար։"
+  },
+  {
+   "id": "Common:DarkTheme",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Theme is թեմա in the interface, not ոճ (style).",
+   "was": "Մուգ ոճ",
+   "s": "Մուգ թեմա"
+  },
+  {
+   "id": "Common:DashboardAIArbiterDescription",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "Most of the text is unreadable Latin transliteration, partly inside Armenian words.",
+   "was": "Ստուգեք փաստաթղthereeri tarberakannery, hartseq hakasutyughnnery ev t'uylatreq ԱԲ-in nakhagtsalou hamar — amene mek tegham:",
+   "s": "Ստուգեք փաստաթղթերի տարբերակները, հայտնաբերեք հակասությունները և թույլ տվեք ԱԲ-ին առաջարկել լավագույն լուծումը — ամեն ինչ մեկ տեղում:"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallBulletAIDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ձայնարկությամբ\" is a wrong word (vocalization); majority vote is meant.",
+   "was": "Արբիտրը գնահատում է յուրաքանչյուր փորձագետի պատասխանը հիմնավորման որակի հիման վրա — ոչ թե մեծամասնության ձայնարկությամբ — և ներկայացնում է մեկ վստահելի եզրակացություն:",
+   "s": "Արբիտրը գնահատում է յուրաքանչյուր փորձագետի պատասխանը հիմնավորման որակի հիման վրա — ոչ թե ձայների մեծամասնությամբ — և ներկայացնում է մեկ վստահելի եզրակացություն:"
+  },
+  {
+   "id": "Common:DashboardFormsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for form is ձև, not ձևաթուղթ.",
+   "was": "Ստեղծեք ձևաթղթեր, հավաքեք պատասխաններ և վերլուծեք կառուցվածքային տվյալներ։",
+   "s": "Ստեղծեք ձևեր, հավաքեք պատասխաններ և վերլուծեք կառուցվածքային տվյալներ։"
+  },
+  {
+   "id": "Common:DashboardInstallBulletCreateRoomDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"ավելի չի կարիք\" is broken Armenian for \"no more need\", and ձևաթուղթ is used instead of ձև.",
+   "was": "Յուրաքանչյուր ուղարկված ձևաթուղթ հայտնվում է մեկ ակնարկի մեջ — ավելի չի կարիք էլ.-փոստի կցանյութ որոնելու:",
+   "s": "Յուրաքանչյուր ուղարկված ձև հայտնվում է մեկ ընդհանուր ցանկում — այլևս կարիք չկա էլփոստի կցորդներ որոնելու:"
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says \"Invite your team\" while the English says the module is ready for the whole team and no invites are needed.",
+   "was": "Հրավիրեք ձեր թիմը",
+   "s": "Պատրաստ է ամբողջ թիմի համար"
+  },
+  {
+   "id": "Common:DashboardInstallBulletInviteDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for form is ձև, not ձևաթուղթ.",
+   "was": "Ձեր աշխատանքային տարածքի բոլոր անդամները կարող են անմիջապես լրացնել ձևաթղթեր — լրացուցիչ հրավերների կարիք չկա:",
+   "s": "Ձեր աշխատանքային տարածքի բոլոր անդամները կարող են անմիջապես լրացնել ձևեր — լրացուցիչ հրավերների կարիք չկա:"
+  },
+  {
+   "id": "Common:DashboardInstallConfirmIntro",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"կիսեք դրանք\" means split them in half; sharing is կիսվեք դրանցով, and form is ձև.",
+   "was": "Ստեղծեք ձևաթղթեր, կիսեք դրանք ձեր թիմի հետ և տեսեք բոլոր պատասխանները մեկ տեղում: Մի պահ — մենք ամեն ինչ կպատրաստենք ձեզ համար:",
+   "s": "Ստեղծեք ձևեր, կիսվեք դրանցով ձեր թիմի հետ և տեսեք բոլոր պատասխանները մեկ տեղում: Մի պահ — մենք ամեն ինչ կպատրաստենք ձեզ համար:"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Only \"Leave this window open\" remains; the condition and the warning about starting over are lost.",
+   "was": "Թողեք այս պատուհանը բաց",
+   "s": "Խնդրում ենք չփակել այս պատուհանը, մինչև կարգավորումն ավարտվի — եթե չեղարկեք, ստիպված կլինեք նորից սկսել:"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says \"Create a blank form\" as a command instead of the progress step \"Adding your first form\".",
+   "was": "Ստեղծեք դատարկ ձևաթուղթ",
+   "s": "Ձեր առաջին ձևի ավելացում"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankFormDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for form is ձև, not ձևաթուղթ.",
+   "was": "Դատարկ PDF ձևաթուղթ, որպեսզի կարողանաք անմիջապես սկսել",
+   "s": "Դատարկ PDF ձև, որպեսզի կարողանաք անմիջապես սկսել"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says \"Create a room\" as a command instead of the progress step \"Setting things up\".",
+   "was": "Ստեղծեք սենյակ",
+   "s": "Կարգավորում"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoomDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for form is ձև, not ձևաթուղթ.",
+   "was": "Ձեր ձևաթղթերի համար աշխատանքային տարածքի նախապատրաստում",
+   "s": "Ձեր ձևերի համար աշխատանքային տարածքի նախապատրաստում"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says \"Invite everyone\" as a command instead of the progress step \"Inviting your team\".",
+   "was": "Հրավիրեք բոլորին",
+   "s": "Ձեր թիմի հրավիրում"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryoneDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for form is ձև, not ձևաթուղթ.",
+   "was": "Ձեր աշխատանքային տարածքի բոլոր անդամները կկարողանան լրացնել ձևաթղթեր",
+   "s": "Ձեր աշխատանքային տարածքի բոլոր անդամները կկարողանան լրացնել ձևեր"
+  },
+  {
+   "id": "Common:DataBackup",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Backup is պահուստավորում in the interface; կրկնօրինակում is used for duplicating.",
+   "was": "Տվյալների կրկնօրինակում",
+   "s": "Տվյալների պահուստավորում"
+  },
+  {
+   "id": "Common:DatabaseHost",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Հյուրընկալող\" is a person who receives guests; a server host is հոսթ, as in the SMTP settings.",
+   "was": "Հյուրընկալող",
+   "s": "Հոսթ"
+  },
+  {
+   "id": "Common:Debit",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An adjective is used as a standalone transaction type while its pair is the noun Կրեդիտ.",
+   "was": "Դեբետային",
+   "s": "Դեբետ"
+  },
+  {
+   "id": "Common:DecryptionPortalTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Decryption is վերծանում in the interface, not ապակոդավորում.",
+   "was": "Ապակոդավորման գործընթացը կատարվում է",
+   "s": "Վերծանման գործընթացը կատարվում է"
+  },
+  {
+   "id": "Common:DefaultAIAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term ԱԲ գործակալ is written without a hyphen.",
+   "was": "Լռելյայն ԱԲ-գործակալ",
+   "s": "Լռելյայն ԱԲ գործակալ"
+  },
+  {
+   "id": "Common:DefaultFolderDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Mixes an infinitive (Քաշել) and an imperative (ստեղծեք) in one instruction.",
+   "was": "Քաշել ֆայլերն այստեղ կամ ստեղծեք նորերը:",
+   "s": "Քաշեք ֆայլերն այստեղ կամ ստեղծեք նորերը:"
+  },
+  {
+   "id": "Common:DefaultQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Default is լռելյայն in the interface, not կանխադրված.",
+   "was": "Կանխադրված քվոտա",
+   "s": "Լռելյայն քվոտա"
+  },
+  {
+   "id": "Common:DeleteAIAgentDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that \"training materials\" will be removed instead of user access being lost; the noun also lacks its article.",
+   "was": "Գործակալ <1>«{{agentName}}»</1>-ը կջնջվի մշտապես: Բոլոր տվյալները և ուսուցման նյութերը կհեռացվեն:",
+   "s": "Գործակալը <1>«{{agentName}}»</1> կջնջվի մշտապես: Բոլոր տվյալները և օգտատերերի մուտքի իրավունքները կկորչեն:"
+  },
+  {
+   "id": "Common:DeleteAgent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case: an AI agent is inanimate and takes the accusative գործակալը, as in the sibling strings.",
+   "was": "Ջնջել գործակալին",
+   "s": "Ջնջել գործակալը"
+  },
+  {
+   "id": "Common:DeleteItemForever",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Հաստատե՞լ եք\" means \"Have you confirmed?\" instead of \"Are you sure?\".",
+   "was": "Այս տարրը մշտականորեն ջնջվելու է։ Հաստատե՞լ եք։",
+   "s": "Այս տարրը մշտապես կջնջվի։ Վստա՞հ եք։"
+  },
+  {
+   "id": "Common:DeleteItemsForever",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Հաստատե՞լ եք\" means \"Have you confirmed?\", and the noun after a number must be singular.",
+   "was": "Այս {{itemCount}} տարրերը մշտականորեն ջնջվելու են։ Հաստատե՞լ եք։",
+   "s": "Այս {{itemCount}} տարրը մշտապես կջնջվի։ Վստա՞հ եք։"
+  },
+  {
+   "id": "Common:DeleteNamedTagConfirmation",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tag is պիտակ in the interface, not թեգ.",
+   "was": "<1>{{tagName}}</1> թեգը ջնջելը կհեռացնի այն բոլոր սենյակներից, որտեղ այն օգտագործվում է։",
+   "s": "<1>{{tagName}}</1> պիտակը ջնջելը կհեռացնի այն բոլոր սենյակներից, որտեղ այն օգտագործվում է։"
+  },
+  {
+   "id": "Common:DeleteTag",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"թագը\" means \"the crown\"; tag is պիտակ.",
+   "was": "Ջնջել թագը",
+   "s": "Ջնջել պիտակը"
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tag is պիտակ in the interface, not թեգ.",
+   "was": "Այս թեգը ջնջելը կհեռացնի այն բոլոր սենյակներից, որտեղ այն օգտագործվում է։",
+   "s": "Այս պիտակը ջնջելը կհեռացնի այն բոլոր սենյակներից, որտեղ այն օգտագործվում է։"
+  },
+  {
+   "id": "Common:Deny",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A button is given as the noun \"denial\" instead of a verb.",
+   "was": "Մերժում",
+   "s": "Մերժել"
+  },
+  {
+   "id": "Common:DenyAccess",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Access is մուտք in the interface, also in this option's own description, not մատչում.",
+   "was": "Մերժել մատչումը",
+   "s": "Մերժել մուտքը"
+  },
+  {
+   "id": "Common:DisableStorageQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Quota is քվոտա; սահմանաչափ is used for limit.",
+   "was": "Անջատել պահեստի սահմանաչափը",
+   "s": "Անջատել պահեստի քվոտան"
+  },
+  {
+   "id": "Common:DiscoverAppsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plan is պլան in the interface, not փաթեթ.",
+   "was": "Ձեր {{planName}} փաթեթը ներառում է հավելվածներ փաստաթղթերի պահպանման, կառավարման և ավտոմատացման համար: Տեսեք, թե ինչ է անում յուրաքանչյուր հավելված, կամ անմիջապես անցեք գործի:",
+   "s": "Ձեր {{planName}} պլանը ներառում է հավելվածներ փաստաթղթերի պահպանման, կառավարման և ավտոմատացման համար: Տեսեք, թե ինչ է անում յուրաքանչյուր հավելված, կամ անմիջապես անցեք գործի:"
+  },
+  {
+   "id": "Common:DocsConnectCallbackProcessingHint",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Topping up is լիցքավորում in the interface, not համալրում.",
+   "was": "Ձեր դրամապանակի համալրում և Docs Connect-ի ակտիվացում: Սա սովորաբար պահանջում է մի քանի վայրկյան:",
+   "s": "Ձեր դրամապանակի լիցքավորում և Docs Connect-ի ակտիվացում: Սա սովորաբար պահանջում է մի քանի վայրկյան:"
+  },
+  {
+   "id": "Common:DocumentAgentModelHint",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Long tasks are expensive\" loses the comparison \"cost more\".",
+   "was": "Մոդելը, որով կատարվում է փաստաթղթերի գործակալի յուրաքանչյուր առաջադրանք։ Երկար առաջադրանքները թանկ են, ուստի զրույցի մոդելից ավելի էժան մոդելը կարող է հարմար լինել։",
+   "s": "Մոդելը, որով կատարվում է փաստաթղթերի գործակալի յուրաքանչյուր առաջադրանք։ Երկար առաջադրանքներն ավելի թանկ են, ուստի զրույցի մոդելից ավելի էժան մոդելը կարող է հարմար լինել։"
+  },
+  {
+   "id": "Common:DocumentAgentTaskLogCustomFolder",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is թղթապանակ, not պանակ.",
+   "was": "Ձեր ընտրած պանակում",
+   "s": "Ձեր ընտրած թղթապանակում"
+  },
+  {
+   "id": "Common:DomainAlreadyAdded",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Domain is տիրույթ in the interface, not դոմեյն.",
+   "was": "Այս դոմեյնն արդեն ավելացվել է",
+   "s": "Այս տիրույթն արդեն ավելացվել է"
+  },
+  {
+   "id": "Common:DownloadApps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button uses the imperative Ներբեռնեք while sibling buttons use Ներբեռնել.",
+   "was": "Ներբեռնեք հավելվածները",
+   "s": "Ներբեռնել հավելվածները"
+  },
+  {
+   "id": "Common:DownloadAs",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item uses the imperative and an extra ՝ mark, unlike the sibling download items.",
+   "was": "Ներբեռնեք որպես՝",
+   "s": "Ներբեռնել որպես"
+  },
+  {
+   "id": "Common:DownloadEncryptedCopy",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encrypted is կոդավորված in the interface, not գաղտնագրված.",
+   "was": "Գաղտնագրված պատճեն",
+   "s": "Կոդավորված պատճեն"
+  },
+  {
+   "id": "Common:DownloadOriginalFormat",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"ձեւաչափով\" is spelled differently from ձևաչափ used in the rest of the interface.",
+   "was": "Բնօրինակ ձեւաչափով",
+   "s": "Բնօրինակ ձևաչափով"
+  },
+  {
+   "id": "Common:DownloadReportBtnText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Report is հաշվետվություն in the interface, not զեկույց.",
+   "was": "Ներբեռնել զեկույցը",
+   "s": "Ներբեռնել հաշվետվությունը"
+  },
+  {
+   "id": "Common:DownloadWithoutDecryption",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encrypted is կոդավորված in the interface, not գաղտնագրված.",
+   "was": "Ներբեռնել գաղտնագրված պատճենը",
+   "s": "Ներբեռնել կոդավորված պատճենը"
+  },
+  {
+   "id": "Common:DropzoneFolderArea",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is թղթապանակ, not պանակ.",
+   "was": "Պանակի վերբեռնման տարածք",
+   "s": "Թղթապանակի վերբեռնման տարածք"
+  },
+  {
+   "id": "Common:DropzoneFolderInput",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is թղթապանակ, not պանակ.",
+   "was": "Պանակի ընտրության դաշտ",
+   "s": "Թղթապանակի ընտրության դաշտ"
+  },
+  {
+   "id": "Common:DropzoneTitleSecondary",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses the infinitive \"to leave the file here\" while the sibling hints say գցեք.",
+   "was": "կամ թողնել ֆայլը այստեղ",
+   "s": "կամ գցեք ֆայլը այստեղ"
+  },
+  {
+   "id": "Common:DueToday",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"The deadline is today\" while the heading names the amount payable today.",
+   "was": "Վերջնաժամկետն այսօր է",
+   "s": "Վճարման ենթակա է այսօր"
+  },
+  {
+   "id": "Common:DuplicateFolderItem",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is թղթապանակ, not պանակ.",
+   "was": "Պանակը <2>{{title}}</2> հաջողությամբ կրկնօրինակված է",
+   "s": "Թղթապանակը <2>{{title}}</2> հաջողությամբ կրկնօրինակված է"
+  },
+  {
+   "id": "Common:DuplicateItem",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The article is glued to the variable without a hyphen.",
+   "was": "<2>{{title}}</2>ը հաջողությամբ կրկնօրինակված է",
+   "s": "<2>{{title}}</2>-ը հաջողությամբ կրկնօրինակված է"
+  },
+  {
+   "id": "Common:EditExternalUserCount",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After a number the noun must be singular.",
+   "was": "{{externalCount}} արտաքին օգտատերեր",
+   "s": "{{externalCount}} արտաքին օգտատեր"
+  },
+  {
+   "id": "Common:EditUserCount",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order reads \"user of {{count}} workspaces\"; the number must stand before the users.",
+   "was": "{{count}} աշխատանքային տարածքի օգտատեր",
+   "s": "Աշխատանքային տարածքի {{count}} օգտատեր"
+  },
+  {
+   "id": "Common:EditUserStatistics",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo \"Օգատիրոջ\"; the statistics also cover all users.",
+   "was": "Օգատիրոջ վիճակագրություն",
+   "s": "Օգտատերերի վիճակագրություն"
+  },
+  {
+   "id": "Common:EditingDescriptionPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses infinitives while the same access descriptions for documents use nouns.",
+   "was": "Դիտել, խմբագրել, լրացնել, մեկնաբանել:",
+   "s": "Դիտում, խմբագրում, լրացում, մեկնաբանություն։"
+  },
+  {
+   "id": "Common:EditingDescriptionSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses infinitives while the same access descriptions for documents use nouns.",
+   "was": "Դիտել, խմբագրել, մեկնաբանել:",
+   "s": "Դիտում, խմբագրում, մեկնաբանություն։"
+  },
+  {
+   "id": "Common:Email",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A field label and table header starts with a lowercase letter, unlike all other labels.",
+   "was": "էլ. հասցե",
+   "s": "Էլ. հասցե"
+  },
+  {
+   "id": "Common:EmailErrorMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to edit the letter (նամակը) instead of the email address.",
+   "was": "Էլփոստի հասցեն վավեր չէ: Դուք կարող եք խմբագրել նամակը՝ կրկնակի սեղմելով դրա վրա:",
+   "s": "Էլփոստի հասցեն վավեր չէ: Դուք կարող եք խմբագրել հասցեն՝ կրկնակի սեղմելով դրա վրա:"
+  },
+  {
+   "id": "Common:EmailErrorMessageUserNotFound",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to edit the email letter (նամակը) instead of the address.",
+   "was": "Օգտատերը չի գտնվել: Կարող եք խմբագրել էլ. նամակը՝ կրկնակի սեղմելով դրա վրա:",
+   "s": "Օգտատերը չի գտնվել: Կարող եք խմբագրել էլ. հասցեն՝ կրկնակի սեղմելով դրա վրա:"
+  },
+  {
+   "id": "Common:Embed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Embedding is ներկառուցում in the related settings strings; Ներդրել reads as invest or implement.",
+   "was": "Ներդրել",
+   "s": "Ներկառուցել"
+  },
+  {
+   "id": "Common:EmbeddingBarAllowList",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"<1>to allow in the list</1>\" is a word-for-word calque of \"allow list\"; the final stop is missing.",
+   "was": "Ավելացնել վեբկայքի URL-ը ներկառուցման համար <1>թույլատրել ցանկում</1>",
+   "s": "Ավելացրեք ներկառուցման համար նախատեսված վեբկայքի URL-ը <1>թույլատրվածների ցանկում</1>:"
+  },
+  {
+   "id": "Common:EmbeddingBarDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive ending is missing in \"գերադմինիստրատոր կողմից\".",
+   "was": "Ներկառուցումը կաշխատի միայն JavaScript SDK-ի կարգավորումներում գերադմինիստրատոր կողմից նշված URL-ների համար:",
+   "s": "Ներկառուցումը կաշխատի միայն JavaScript SDK-ի կարգավորումներում գերադմինիստրատորի կողմից նշված URL-ների համար:"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Workspace settings are աշխատանքային տարածքի կարգավորումներ, not \"տարածության կարգաբերումներ\".",
+   "was": "ԱԲ գործակալներ ստեղծելու և օգտագործելու համար կապեք ձեր դրամապանակը և ակտիվացրեք ԱԲ գործակալների և գործիքների ծառայությունը աշխատանքային տարածության կարգաբերումներում։ Դրանից հետո կկարողանաք աշխատել ԱԲ գործակալների հետ և համատեղ աշխատել ձեր թիմի հետ։",
+   "s": "ԱԲ գործակալներ ստեղծելու և օգտագործելու համար կապեք ձեր դրամապանակը և ակտիվացրեք ԱԲ գործակալների և գործիքների ծառայությունը աշխատանքային տարածքի կարգավորումներում։ Դրանից հետո կկարողանաք աշխատել ԱԲ գործակալների հետ և համագործակցել ձեր թիմի հետ։"
+  },
+  {
+   "id": "Common:EmptyAIDisabledContactAdminDesc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The infinitive \"Կապվել\" is used as an instruction instead of an imperative.",
+   "was": "Կապվել գերադմինիստրատորի հետ ԱԲ գործակալներն ու գործիքները ակտիվացնելու և սեփական գիտելիքների բազայով գործակալներ ստեղծելու, ձեր թիմի հետ կիսելու և թույլ տալու, որ նրանք առաջադրանքներ կատարեն ձեր հավելվածներում։",
+   "s": "Դիմեք գերադմինիստրատորին՝ ԱԲ գործակալներն ու գործիքները ակտիվացնելու և սեփական գիտելիքների բազայով գործակալներ ստեղծելու, դրանցով ձեր թիմի հետ կիսվելու և թույլ տալու, որ նրանք առաջադրանքներ կատարեն ձեր հավելվածներում։"
+  },
+  {
+   "id": "Common:EmptyBackupList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The space between the sentences is missing and backups are named by two different words.",
+   "was": "Պահուստային պատճեններ դեռ չեն ստեղծվել:Ստեղծեք մեկ կամ մի քանի կրկնօրինակներ, որպեսզի դրանք հայտնվեն այս ցանկում։",
+   "s": "Պահուստներ դեռ չեն ստեղծվել: Ստեղծեք մեկ կամ մի քանի պահուստ, որպեսզի դրանք հայտնվեն այս ցանկում։"
+  },
+  {
+   "id": "Common:EmptyFavoritesAgentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled term ԱԲ գործակալ is written without a hyphen.",
+   "was": "Նշեք ԱԲ-գործակալների զրույցներում ստեղծված ֆայլերը, որպեսզի դրանք միշտ ձեռքի տակ լինեն։",
+   "s": "Նշեք ԱԲ գործակալների զրույցներում ստեղծված ֆայլերը, որպեսզի դրանք միշտ ձեռքի տակ լինեն։"
+  },
+  {
+   "id": "Common:EmptyFilterAIAgentsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Filter is զտիչ in the interface; ֆիլտր is kept only for the Custom filter feature.",
+   "was": "Այս ֆիլտրին համապատասխանող գործակալներ չկան: Փորձեք մեկ այլ ֆիլտր կամ հեռացրեք այն՝ բոլոր գործակալներին դիտելու համար:",
+   "s": "Այս զտիչին համապատասխանող գործակալներ չկան: Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր գործակալներին դիտելու համար:"
+  },
+  {
+   "id": "Common:EmptyFilterDescriptionText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"մեկ այլը\" is ungrammatical, and folder is պանակ instead of թղթապանակ.",
+   "was": "Ոչ մի ֆայլ կամ պանակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլը կամ ջնջեք զտիչը՝ բոլոր ֆայլերը դիտելու համար:",
+   "s": "Ոչ մի ֆայլ կամ թղթապանակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ զտիչ կամ մաքրեք զտիչը՝ բոլոր ֆայլերը դիտելու համար:"
+  },
+  {
+   "id": "Common:EmptyFilterFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same filter is called ֆիլտր and զտիչ within one message.",
+   "was": "Ոչ մի ֆայլ կամ թղթապանակ չի համապատասխանում այս ֆիլտրին: Փորձեք մեկ այլ կամ հեռացրեք զտիչը՝ բոլոր ֆայլերը դիտելու համար:",
+   "s": "Ոչ մի ֆայլ կամ թղթապանակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր ֆայլերը դիտելու համար:"
+  },
+  {
+   "id": "Common:EmptyFilterKnowledgeBasesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Filter is զտիչ in the interface; ֆիլտր is kept only for the Custom filter feature.",
+   "was": "Այս ֆիլտրին համապատասխանող գիտելիքների բազաներ չկան։ Փորձեք մեկ այլ ֆիլտր կամ հեռացրեք այն՝ բոլոր գիտելիքների բազաները դիտելու համար։",
+   "s": "Այս զտիչին համապատասխանող գիտելիքների բազաներ չկան։ Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր գիտելիքների բազաները դիտելու համար։"
+  },
+  {
+   "id": "Common:EmptyFilterKnowledgeFilesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Filter is զտիչ in the interface; ֆիլտր is kept only for the Custom filter feature.",
+   "was": "Այս ֆիլտրին համապատասխանող ֆայլեր չկան։ Փորձեք մեկ այլ ֆիլտր կամ հեռացրեք այն՝ բոլոր ֆայլերը դիտելու համար։",
+   "s": "Այս զտիչին համապատասխանող ֆայլեր չկան։ Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր ֆայլերը դիտելու համար։"
+  },
+  {
+   "id": "Common:EmptyFilterRoomsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads \"reset all rooms to view\": the filter is no longer the object of reset; ֆիլտր and զտիչ are also mixed.",
+   "was": "Ոչ մի սենյակ չի համապատասխանում այս ֆիլտրին: Փորձեք մեկ այլ զտիչ կամ վերակայեք բոլոր սենյակները դիտելու համար:",
+   "s": "Ոչ մի սենյակ չի համապատասխանում այս զտիչին: Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր սենյակները դիտելու համար:"
+  },
+  {
+   "id": "Common:EmptyFilterSkillSetsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Filter is զտիչ in the interface; ֆիլտր is kept only for the Custom filter feature.",
+   "was": "Այս ֆիլտրին համապատասխանող հմտությունների հավաքածուներ չկան։ Փորձեք մեկ այլ ֆիլտր կամ հեռացրեք այն՝ բոլոր հմտությունների հավաքածուները դիտելու համար։",
+   "s": "Այս զտիչին համապատասխանող հմտությունների հավաքածուներ չկան։ Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր հմտությունների հավաքածուները դիտելու համար։"
+  },
+  {
+   "id": "Common:EmptyFilterSkillsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Filter is զտիչ in the interface; ֆիլտր is kept only for the Custom filter feature.",
+   "was": "Այս ֆիլտրին համապատասխանող հմտություններ չկան։ Փորձեք մեկ այլ ֆիլտր կամ հեռացրեք այն՝ բոլոր հմտությունները դիտելու համար։",
+   "s": "Այս զտիչին համապատասխանող հմտություններ չկան։ Փորձեք մեկ այլ զտիչ կամ հեռացրեք այն՝ բոլոր հմտությունները դիտելու համար։"
+  },
+  {
+   "id": "Common:EmptyKnowledgeTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"վերամշակվել\" means processed or recycled, not uploaded.",
+   "was": "Դեռևս ոչ մի ֆայլ չի վերամշակվել",
+   "s": "Դեռևս ոչ մի ֆայլ չի վերբեռնվել"
+  },
+  {
+   "id": "Common:EmptyMyForms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Դուք դեռ ձեր ձևաթղթեր չունեք\" is ungrammatical, and form is ձև.",
+   "was": "Դուք դեռ ձեր ձևաթղթեր չունեք։ Սկսելու համար ստեղծեք կամ վերբեռնեք ձևաթուղթ։",
+   "s": "Դուք դեռ ձևեր չունեք։ Սկսելու համար ստեղծեք կամ վերբեռնեք ձև։"
+  },
+  {
+   "id": "Common:Enable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Թույլատրել\" means allow; enable is միացնել, the pair of Անջատել.",
+   "was": "Թույլատրել",
+   "s": "Միացնել"
+  },
+  {
+   "id": "Common:EnableAISearchDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI chats are ԱԲ զրույցներ in the interface; here AI is spelled out and chat is չատ.",
+   "was": "Օգտագործեք ԱԲ որոնման համակարգ՝ արհեստական բանականության չաթերը ինտերնետից իրական ժամանակի տեղեկություններով հարստացնելու համար",
+   "s": "Օգտագործեք ԱԲ որոնման համակարգ՝ ԱԲ զրույցները ինտերնետից իրական ժամանակի տեղեկություններով հարստացնելու համար"
+  },
+  {
+   "id": "Common:EnableAiRoomsDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Access rights are մուտքի իրավունքներ, not մատչման.",
+   "was": "Հարմարեցվող աշխատանքային տարածքներ՝ ֆայլերը կազմակերպելու և թիմերի կամ հաճախորդների հետ համագործակցելու համար։ Սահմանեք յուրաքանչյուր նախագծի համար հարմարեցված մատչման իրավունքներ և միջավայրեր։",
+   "s": "Հարմարեցվող աշխատանքային տարածքներ՝ ֆայլերը կազմակերպելու և թիմերի կամ հաճախորդների հետ համագործակցելու համար։ Սահմանեք յուրաքանչյուր նախագծի համար հարմարեցված մուտքի իրավունքներ և միջավայրեր։"
+  },
+  {
+   "id": "Common:EnableAutomaticBackup",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Backup is պահուստավորում in the interface, also in this option's own description.",
+   "was": "Միացնել ավտոմատ կրկնօրինակումը:",
+   "s": "Միացնել ավտոմատ պահուստավորումը"
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerKeyMismatch",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"կրկնակի փորձեք\" means \"try doubly\"; try again is կրկին փորձեք.",
+   "was": "Հնարավոր չէ փոխանցել սեփականությունը {{user}}-ին. նրա կոդավորման բանալին փոխվել է և հավաստված չի եղել: Կրկին ստուգեք բանալին և կրկնակի փորձեք:",
+   "s": "Հնարավոր չէ փոխանցել սեփականությունը {{user}}-ին. նրա կոդավորման բանալին փոխվել է և հավաստված չի եղել: Վերստին ստուգեք բանալին և կրկին փորձեք:"
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerNoKeys",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"կրկնակի փորձեք\" means \"try doubly\"; try again is կրկին փորձեք.",
+   "was": "Հնարավոր չէ փոխանցել սեփականությունը {{user}}-ին. նա դեռ չի կարգավորել կոդավորման բանալիները: Խնդրեք նրան ստեղծել բանալիներ իր պրոֆիլում, ապա կրկնակի փորձեք:",
+   "s": "Հնարավոր չէ փոխանցել սեփականությունը {{user}}-ին. նա դեռ չի կարգավորել կոդավորման բանալիները: Խնդրեք նրան ստեղծել բանալիներ իր պրոֆիլում, ապա կրկին փորձեք:"
+  },
+  {
+   "id": "Common:EncryptedDownloadPartial",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Decrypt is վերծանել in the interface, not ապակոդավորել.",
+   "was": "Հետևյալ ֆայլերը հնարավոր չեղավ ապակոդավորել, և դրանք չներառվեցին արխիվում՝ {{fileNames}}",
+   "s": "Հետևյալ ֆայլերը հնարավոր չեղավ վերծանել, և դրանք չներառվեցին արխիվում՝ {{fileNames}}"
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplaced",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption is կոդավորում in the interface, not ծածկագրում.",
+   "was": "Այս ֆայլը ծածկագրվել է ծածկագրման այն բանալու համար, որն այլևս չունեք։ Ձեր ընթացիկ բանալին չի կարող բացել այն։",
+   "s": "Այս ֆայլը կոդավորվել է կոդավորման այն բանալու համար, որն այլևս չունեք։ Ձեր ընթացիկ բանալին չի կարող բացել այն։"
+  },
+  {
+   "id": "Common:EncryptedFileKeyReplacedHint",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption is կոդավորում in the interface, not ծածկագրում.",
+   "was": "Այն ծածկագրվել է ծածկագրման այն բանալու համար, որն այլևս չունեք։ Ձեր ընթացիկ բանալին չի կարող բացել այն։",
+   "s": "Այն կոդավորվել է կոդավորման այն բանալու համար, որն այլևս չունեք։ Ձեր ընթացիկ բանալին չի կարող բացել այն։"
+  },
+  {
+   "id": "Common:EncryptedFileUnlockToOpen",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption key is կոդավորման բանալի in the interface, not ծածկագրման.",
+   "was": "Ապակողպեք ձեր ծածկագրման բանալին՝ այս ֆայլը բացելու համար։",
+   "s": "Ապակողպեք ձեր կոդավորման բանալին՝ այս ֆայլը բացելու համար։"
+  },
+  {
+   "id": "Common:EncryptedOperationFailed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encrypted is կոդավորված in the interface, not գաղտնագրված.",
+   "was": "Գաղտնագրված ֆայլի հետ գործողությունը ձախողվեց։ Կրկին փորձեք։",
+   "s": "Կոդավորված ֆայլի հետ գործողությունը ձախողվեց։ Կրկին փորձեք։"
+  },
+  {
+   "id": "Common:EncryptedReencryptFailed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"կիսել ֆայլերը\" means to split the files (sharing is կիսվել ֆայլերով), and \"կրկնակի\" means doubly, not again.",
+   "was": "Չհաջողվեց կիսել գոյություն ունեցող կոդավորված ֆայլերը նոր անդամների հետ: Կրկնակի փորձեք Անդամների վահանակից:",
+   "s": "Չհաջողվեց կիսվել գոյություն ունեցող կոդավորված ֆայլերով նոր անդամների հետ: Կրկին փորձեք Անդամների վահանակից:"
+  },
+  {
+   "id": "Common:EncryptedTransferBannerDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Decrypted is վերծանված in the interface, not ապակոդավորված.",
+   "was": "Եթե կոդավորված ֆայլերը տեղափոխեք կամ պատճենեք այս կոդավորված սենյակից դուրս, դրանք կպահվեն ապակոդավորված տեսքով:",
+   "s": "Եթե կոդավորված ֆայլերը տեղափոխեք կամ պատճենեք այս կոդավորված սենյակից դուրս, դրանք կպահվեն վերծանված տեսքով:"
+  },
+  {
+   "id": "Common:EncryptedUploadShareFailed",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Կրկնակի փորձեք\" means \"try doubly\"; retry is կրկին փորձեք.",
+   "was": "Չի կիսվել սենյակի մյուս անդամների հետ. {{names}}: Կրկնակի փորձեք Անդամների վահանակից:",
+   "s": "Չի կիսվել սենյակի մյուս անդամների հետ. {{names}}: Կրկին փորձեք Անդամների վահանակից:"
+  },
+  {
+   "id": "Common:EncryptionDownloadFailed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encrypted is կոդավորված in the interface, not գաղտնագրված.",
+   "was": "Չհաջողվեց ներբեռնել գաղտնագրված ֆայլը։",
+   "s": "Չհաջողվեց ներբեռնել կոդավորված ֆայլը։"
+  },
+  {
+   "id": "Common:EncryptionFilePreparing",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption is կոդավորում in the interface, not գաղտնագրում.",
+   "was": "Ֆայլի պատրաստում գաղտնագրման համար",
+   "s": "Ֆայլի պատրաստում կոդավորման համար"
+  },
+  {
+   "id": "Common:EncryptionKeysReload",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption keys are կոդավորման բանալիներ in the interface, not գաղտնագրման.",
+   "was": "Գաղտնագրման բանալիները պետք է նորից մուտքագրվեն",
+   "s": "Կոդավորման բանալիները պետք է նորից մուտքագրվեն"
+  },
+  {
+   "id": "Common:EncryptionKeysRequiredForPrivateRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Profile page is named Անձնական էջ in the interface, so the user cannot find \"Պրոֆիլ\".",
+   "was": "Կոդավորված սենյակ ստեղծելուց առաջ կարգավորեք ձեր կոդավորման բանալիները Պրոֆիլում:",
+   "s": "Կոդավորված սենյակ ստեղծելուց առաջ կարգավորեք ձեր կոդավորման բանալիները Անձնական էջում:"
+  },
+  {
+   "id": "Common:EncryptionKeysRequiredForUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Profile page is named Անձնական էջ in the interface, so the user cannot find \"Պրոֆիլ\".",
+   "was": "Կոդավորված սենյակ ֆայլեր վերբեռնելուց առաջ կարգավորեք ձեր կոդավորման բանալիները Պրոֆիլում:",
+   "s": "Կոդավորված սենյակ ֆայլեր վերբեռնելուց առաջ կարգավորեք ձեր կոդավորման բանալիները Անձնական էջում:"
+  },
+  {
+   "id": "Common:EncryptionLockedCopy",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption key is կոդավորման բանալի in the interface, not ծածկագրման.",
+   "was": "Ոչինչ չի պատճենվել կամ տեղափոխվել, քանի որ ձեր ծածկագրման բանալին կողպված է։ Բացեք այն և կրկին փորձեք։",
+   "s": "Ոչինչ չի պատճենվել կամ տեղափոխվել, քանի որ ձեր կոդավորման բանալին կողպված է։ Բացեք այն և կրկին փորձեք։"
+  },
+  {
+   "id": "Common:EncryptionLockedUpload",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption key is կոդավորման բանալի in the interface, not ծածկագրման.",
+   "was": "Ֆայլը չի վերբեռնվել, քանի որ ձեր ծածկագրման բանալին կողպված է։ Բացեք այն և կրկին փորձեք։",
+   "s": "Ֆայլը չի վերբեռնվել, քանի որ ձեր կոդավորման բանալին կողպված է։ Բացեք այն և կրկին փորձեք։"
+  },
+  {
+   "id": "Common:EncryptionPortalTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption is կոդավորում in the interface, not գաղտնագրում.",
+   "was": "Կատարվում է գաղտնագրման գործընթաց",
+   "s": "Կատարվում է կոդավորման գործընթաց"
+  },
+  {
+   "id": "Common:EncryptionPrepareFailed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encrypt is կոդավորել in the interface, not գաղտնագրել.",
+   "was": "Չհաջողվեց գաղտնագրել ֆայլը վերբեռնելուց առաջ։ Ֆայլը չի ուղարկվել։ Կրկին փորձեք կամ դիմեք աջակցության ծառայությանը։",
+   "s": "Չհաջողվեց կոդավորել ֆայլը վերբեռնելուց առաջ։ Ֆայլը չի ուղարկվել։ Կրկին փորձեք կամ դիմեք աջակցության ծառայությանը։"
+  },
+  {
+   "id": "Common:EncryptionUnlockRequired",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption is կոդավորում in the interface, not գաղտնագրում.",
+   "was": "Պահանջվում է գաղտնագրման ապակողպում",
+   "s": "Պահանջվում է կոդավորման ապակողպում"
+  },
+  {
+   "id": "Common:EncryptionUploadCancelled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption key is կոդավորման բանալի in the interface, not գաղտնագրման.",
+   "was": "Վերբեռնումը չեղարկվեց. գաղտնագրման բանալին չապակողպվեց։ Ֆայլը չուղարկվեց։",
+   "s": "Վերբեռնումը չեղարկվեց. կոդավորման բանալին չապակողպվեց։ Ֆայլը չուղարկվեց։"
+  },
+  {
+   "id": "Common:EncryptionUploadNotKept",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption is կոդավորում in the interface, not գաղտնագրում.",
+   "was": "Ֆայլը չի պահվել․ չհաջողվեց ավարտել դրա գաղտնագրումը։ Կրկին վերբեռնեք այն։",
+   "s": "Ֆայլը չի պահվել․ չհաջողվեց ավարտել դրա կոդավորումը։ Կրկին վերբեռնեք այն։"
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Encryption is կոդավորում in the interface, not գաղտնագրում.",
+   "was": "Վերբեռնված ֆայլի գաղտնագրման ավարտը ձախողվեց։ Հնարավոր է՝ այն չբացվի։ Հեռացրեք այն և կրկին վերբեռնեք։",
+   "s": "Չհաջողվեց ավարտել վերբեռնված ֆայլի կոդավորումը։ Հնարավոր է՝ այն չբացվի։ Հեռացրեք այն և կրկին վերբեռնեք։"
+  },
+  {
+   "id": "Common:EnterEmail",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The placeholder is cut off after the abbreviation \"էլ\"; the word address is missing.",
+   "was": "Մուտքագրեք էլ",
+   "s": "Մուտքագրեք էլ. հասցեն"
+  },
+  {
+   "id": "Common:Error401Text",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The sentence ends with a Latin period instead of the Armenian full stop used in the sibling error.",
+   "was": "Ներողություն, ռեսուրսը ներկայումս հասանելի չէ.",
+   "s": "Ներողություն, ռեսուրսը ներկայումս հասանելի չէ:"
+  },
+  {
+   "id": "Common:Error403Text",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Access is մուտք in the interface, not մատչում, and the sentence ends with a Latin period.",
+   "was": "Ներողություն, մատչումն արգելված է.",
+   "s": "Ներողություն, մուտքն արգելված է:"
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"կապվեք վաճառքի բաժին\" has the wrong case; the verb needs բաժնի հետ.",
+   "was": "Չհաջողվեց թարմացնել սակագնային պլանը: Փորձեք ավելի ուշ կամ կապվեք վաճառքի բաժին:",
+   "s": "Չհաջողվեց թարմացնել սակագնային պլանը: Փորձեք ավելի ուշ կամ կապվեք վաճառքի բաժնի հետ:"
+  },
+  {
+   "id": "Common:ErrorReport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same error report is called հաշվետվություն in the sibling strings, not հաղորդում.",
+   "was": "Սխալի մասին հաղորդում",
+   "s": "Սխալի մասին հաշվետվություն"
+  },
+  {
+   "id": "Common:ErrorReportDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"անվճար ձևով\" means free of charge instead of free-form; user is also օգտատեր, not օգտվող.",
+   "was": "Բացեք ստորև ներկայացված հաշվետվությունը՝ տեսնելու, թե ինչ տվյալներ են ներառված: Սխալների հաշվետվությունները չեն պարունակում օգտվողների անձնական տվյալներ: Որպեսզի օգնեք մեր թիմին ավելի լավ հասկանալ խնդիրը, նկարագրեք այն անվճար ձևով՝ օգտագործելով մեկնաբանությունների դաշտը:",
+   "s": "Բացեք ստորև ներկայացված հաշվետվությունը՝ տեսնելու, թե ինչ տվյալներ են ներառված: Սխալների հաշվետվությունները չեն պարունակում օգտատերերի անձնական տվյալներ: Որպեսզի օգնեք մեր թիմին ավելի լավ հասկանալ խնդիրը, նկարագրեք այն ազատ ձևով՝ օգտագործելով մեկնաբանությունների դաշտը:"
+  },
+  {
+   "id": "Common:ExportResultsToDatabase",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"in the base system\" does not name the database, which is տվյալների բազա everywhere else.",
+   "was": "Արդյունքները արտահանել բազային համակարգում",
+   "s": "Արտահանել արդյունքները տվյալների բազա"
+  },
+  {
+   "id": "Common:FileCurrentlyEditedBy",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Says \"Document is being edited\" and the passive does not connect to the list of users that follows.",
+   "was": "Փաստաթուղթը ներկայումս խմբագրվում է՝",
+   "s": "Ֆայլը ներկայումս խմբագրում են՝"
+  },
+  {
+   "id": "Common:FileExportDestination",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite article is missing on the subject \"ֆայլ\".",
+   "was": "<1>{{fileName}}</1> ֆայլ արտահանվել է {{sectionName}}",
+   "s": "<1>{{fileName}}</1> ֆայլն արտահանվել է {{sectionName}}"
+  },
+  {
+   "id": "Common:FileFormatNotAllowed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Format is ձևաչափ in the interface, not ֆորմատ.",
+   "was": "Այս ֆայլը չի կարող վերբեռնվել, քանի որ դրա ֆորմատը թույլատրված չէ։",
+   "s": "Այս ֆայլը չի կարող վերբեռնվել, քանի որ դրա ձևաչափը թույլատրված չէ։"
+  },
+  {
+   "id": "Common:FileName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A field label starts with a lowercase letter, unlike all other labels.",
+   "was": "ֆայլի անուն",
+   "s": "Ֆայլի անուն"
+  },
+  {
+   "id": "Common:FileProtectionMessage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Original format is բնօրինակ ձևաչափ in this same dialog, not օրիգինալ ֆորմատ.",
+   "was": "Այս ֆայլերը պաշտպանված են: Խնդրում ենք մուտքագրել գաղտնաբառը բոլոր ֆայլերի համար: Եթե չեք հիշում գաղտնաբառը, բայց ձեզ անհրաժեշտ են այս ֆայլերը, կարող եք ներբեռնել դրանք օրիգինալ ֆորմատով կամ պարզապես հեռացնել ցանկից: Այնուհետև կարող եք ներբեռնել մնացած ֆայլերը:",
+   "s": "Այս ֆայլերը պաշտպանված են: Խնդրում ենք մուտքագրել գաղտնաբառը բոլոր ֆայլերի համար: Եթե չեք հիշում գաղտնաբառը, բայց ձեզ անհրաժեշտ են այս ֆայլերը, կարող եք ներբեռնել դրանք բնօրինակ ձևաչափով կամ պարզապես հեռացնել ցանկից: Այնուհետև կարող եք ներբեռնել մնացած ֆայլերը:"
+  },
+  {
+   "id": "Common:FileVersionRemoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"տեսակը\" means type, so it says the file type was deleted; version is տարբերակ.",
+   "was": "Ֆայլի տեսակը ջնջված է՝ V.{{version}}.",
+   "s": "Ֆայլի տարբերակը ջնջված է՝ V.{{version}}."
+  },
+  {
+   "id": "Common:FilesRejectedDueToFormat",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Opposite meaning: says files were rejected due to a supported format; the noun after a number must also be singular.",
+   "was": "{{count}} ֆայլերը մերժվել են աջակցվող ձևաչափի պատճառով։",
+   "s": "{{count}} ֆայլ մերժվել է չաջակցվող ձևաչափի պատճառով։"
+  },
+  {
+   "id": "Common:FillOutTheForm",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo \"ձևաթղթը\" (correct ձևաթուղթը), and the settled term is ձև.",
+   "was": "Լրացրեք ձևաթղթը",
+   "s": "Լրացրեք ձևը"
+  },
+  {
+   "id": "Common:FilledOutForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says what the user did, but the translation is the noun phrase \"A completed form\".",
+   "was": "Լրացված ձև։",
+   "s": "Լրացրել է ձևը։"
+  },
+  {
+   "id": "Common:FillingDescriptionPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses infinitives while the same access descriptions for documents use nouns.",
+   "was": "Դիտել, լրացնել:",
+   "s": "Դիտում, լրացում։"
+  },
+  {
+   "id": "Common:FillingFormRooms",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads \"room of forms of filling\"; the type is called Ձևերի լրացման տարածք.",
+   "was": "Լրացման ձևերի սենյակ",
+   "s": "Ձևերի լրացում"
+  },
+  {
+   "id": "Common:Folder",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is թղթապանակ, not պանակ.",
+   "was": "Պանակ",
+   "s": "Թղթապանակ"
+  },
+  {
+   "id": "Common:FolderNotAvailable",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A title ends with a full stop, unlike the source and the parallel file title.",
+   "was": "Թղթապանակը հասանելի չէ:",
+   "s": "Թղթապանակը հասանելի չէ"
+  },
+  {
+   "id": "Common:FolderSizeExceedsLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is թղթապանակ, not պանակ.",
+   "was": "Պանակը չափազանց մեծ է։ Առավելագույն չափը {{maxSize}} է։",
+   "s": "Թղթապանակը չափազանց մեծ է։ Առավելագույն չափը {{maxSize}} է։"
+  },
+  {
+   "id": "Common:Folders",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is թղթապանակ, not պանակ.",
+   "was": "Պանակներ",
+   "s": "Թղթապանակներ"
+  },
+  {
+   "id": "Common:FormAdminsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ձևաչափը\" means format, not form; user is also օգտատեր, not օգտվող.",
+   "was": "Օգտվողները, ովքեր ունեն լիարժեք մուտք՝ կառավարելու այս ձևաչափը և դրա կարգավորումները։",
+   "s": "Օգտատերեր, ովքեր ունեն լիարժեք մուտք՝ կառավարելու այս ձևը և դրա կարգավորումները։"
+  },
+  {
+   "id": "Common:FormCompletelyFilled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says what the user did, but the translation is the noun phrase \"A completely filled out form\".",
+   "was": "Ամբողջապես լրացված ձևաթուղթ։",
+   "s": "Ամբողջությամբ լրացրել է ձևը։"
+  },
+  {
+   "id": "Common:FormEditor",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"խմբագիր\" is a person; the editor app is խմբագրիչ, and form is ձև.",
+   "was": "Ձևաթղթի խմբագիր",
+   "s": "Ձևերի խմբագրիչ"
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for form is ձև, not ձևաթուղթ.",
+   "was": "Օգտատերերը, ովքեր կարող են դիտել և կառավարել ձևաթղթերի ներկայացումները։",
+   "s": "Օգտատերեր, ովքեր կարող են դիտել և կառավարել ձևերի ներկայացումները։"
+  },
+  {
+   "id": "Common:FormPartiallyFilled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The history entry says what the user did, but the translation is the noun phrase \"The filled segment of the form\".",
+   "was": "Ձևաթղթի լրացված հատված։",
+   "s": "Լրացրել է ձևի մի մասը։"
+  },
+  {
+   "id": "Common:FormSetDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for form is ձև, not ձևաթուղթ.",
+   "was": "Ստեղծեք, խմբագրեք կամ վերբեռնեք PDF ձևաթղթեր։ Հրավիրեք անդամներին և հյուրերին լրացնելու դրանք, վերանայեք լրացված պատճենները և վերլուծեք պատասխանները աղյուսակում։",
+   "s": "Ստեղծեք, խմբագրեք կամ վերբեռնեք PDF ձևեր։ Հրավիրեք անդամներին և հյուրերին լրացնելու դրանք, վերանայեք լրացված պատճենները և վերլուծեք պատասխանները աղյուսակում։"
+  },
+  {
+   "id": "Common:FormStoppedNotify",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: \"Ջևաթուղթը\" starts with the wrong letter; the settled term is ձև.",
+   "was": "Ջևաթուղթը դադարեցված է։",
+   "s": "Ձևը դադարեցված է։"
+  },
+  {
+   "id": "Common:FormTemplates",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Ձեւանմուշներ\" is spelled differently from ձևանմուշ used in the rest of the interface.",
+   "was": "Ձեւանմուշներ",
+   "s": "Ձևանմուշներ"
+  },
+  {
+   "id": "Common:FreeDaysLeft",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After a number the noun and the verb must be singular, as in the sibling trial string.",
+   "was": "Մնացել են {{count}} անվճար օրեր",
+   "s": "Մնացել է {{count}} անվճար օր"
+  },
+  {
+   "id": "Common:FullAccessDescriptionOther",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses infinitives while the same access description for documents uses nouns.",
+   "was": "Կիսվել և վերանվանել։",
+   "s": "Կիսում և վերանվանում։"
+  },
+  {
+   "id": "Common:FullAccessDescriptionPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses infinitives while the same access description for documents uses nouns.",
+   "was": "Կիսվել, խմբագրել, լրացնել, մեկնաբանել և վերանվանել։",
+   "s": "Կիսում, խմբագրում, լրացում, մեկնաբանություն և վերանվանում։"
+  },
+  {
+   "id": "Common:FullAccessDescriptionSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses infinitives while the same access description for documents uses nouns.",
+   "was": "Կիսվել, խմբագրել, մեկնաբանել և վերանվանել։",
+   "s": "Կիսում, խմբագրում, մեկնաբանություն և վերանվանում։"
+  },
+  {
+   "id": "Common:GeneratePassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button uses the imperative Ստեղծեք while sibling buttons use Ստեղծել.",
+   "was": "Ստեղծեք գաղտնաբառ",
+   "s": "Ստեղծել գաղտնաբառ"
+  },
+  {
+   "id": "Common:GoToMyRooms",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Still says \"Go to My rooms\" while the English says \"Go to rooms\".",
+   "was": "Գնալ Իմ սենյակները",
+   "s": "Անցնել սենյակներ"
+  },
+  {
+   "id": "Common:GoToSection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button uses the imperative Անցեք while the sibling \"Go to\" buttons use Անցնել.",
+   "was": "Անցեք {{sectionName}}",
+   "s": "Անցնել {{sectionName}}"
+  },
+  {
+   "id": "Common:GoToTariffPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tariff plan is սակագնային պլան in the interface, not տարիֆային.",
+   "was": "Գնալ տարիֆային պլանին",
+   "s": "Անցնել սակագնային պլանին"
+  },
+  {
+   "id": "Common:GracePeriodActivatedInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"արդյունավետ է\" means efficient, not in effect; \"to\" is lost and the punctuation is Latin.",
+   "was": "Արտոնյալ ժամանակահատվածը արդյունավետ է <1>{{fromDate}}-ից {{byDate}}</1> (մնացած օրեր: {{delayDaysCount}}).",
+   "s": "Արտոնյալ ժամանակահատվածը գործում է <1>{{fromDate}}-ից մինչև {{byDate}}</1> (մնացած օրեր՝ {{delayDaysCount}})։"
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is called արտոնյալ ժամանակահատված elsewhere; \"Անցման ժամկետ\" is a transition period.",
+   "was": "Անցման ժամկետը գործում է <1>{{fromDate}}-ից մինչև {{byDate}}</1> (մնացած օրերը՝ {{delayDaysCount}}).",
+   "s": "Արտոնյալ ժամանակահատվածը գործում է <1>{{fromDate}}-ից մինչև {{byDate}}</1> (մնացած օրեր՝ {{delayDaysCount}})։"
+  },
+  {
+   "id": "Common:GroupMaxAvailableRoleWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says groups can be added to a room where the maximum is the role, instead of the highest role a group can get; invisible characters are also left in.",
+   "was": "Խմբերը կարող են ավելացվել սենյակում, որտեղ առավելագույնը {{roleName}} դերն է: Այնուամենայնիվ, դուք կարող եք փոխել առանձին օգտատերերի դերը խմբում այն ​​հաջողությամբ ավելացնելուց հետո:",
+   "s": "Խմբերը կարող են ավելացվել սենյակ առավելագույնը {{roleName}} դերով: Այնուամենայնիվ, խումբը հաջողությամբ ավելացնելուց հետո դուք կարող եք փոխել դրա առանձին օգտատերերի դերը:"
+  },
+  {
+   "id": "Common:GuestAgentMaxAvailableRoleWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "User is օգտատեր in the interface, not օգտագործող.",
+   "was": "Հյուրերին չի կարելի նշանակել որպես Բովանդակության ստեղծող։\nԱյս դերի համար հարմար են միայն սենյակի ադմինները, գերադմինիստրատորները և օգտագործողները։",
+   "s": "Հյուրերին չի կարելի նշանակել որպես Բովանդակության ստեղծող։\nԱյս դերը կարող են ստանալ միայն սենյակի ադմինները, գերադմինիստրատորները և օգտատերերը։"
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The option is labelled Էջագլուխ, but its description calls it վերնագիր (title); mobile is բջջային.",
+   "was": "Դուք կարող եք անջատել վերնագիրը շարժական տարբերակում՝ աշխատանքային տարածքի բաժինների մուտքը սահմանափակելու համար (ինչպես աշխատասեղանի տարբերակում ձախ ընտրացանկն անջատելը):",
+   "s": "Դուք կարող եք անջատել էջագլուխը բջջային տարբերակում՝ աշխատանքային տարածքի բաժինների մուտքը սահմանափակելու համար (ինչպես աշխատասեղանի տարբերակում ձախ ընտրացանկն անջատելը):"
+  },
+  {
+   "id": "Common:HistoryRoomCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Reads as the noun phrase \"a created room\" instead of the statement that the room was created.",
+   "was": "<1>«{{roomTitle}}»</1> ստեղծված սենյակ",
+   "s": "<1>«{{roomTitle}}»</1> սենյակը ստեղծված է"
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural \"they submitted\" is used for one user's action, and form is ձև.",
+   "was": "Ներկայացրել են իրենց մասը։ Ձևաթուղթն ուղարկվել է հաջորդ ստացողին։",
+   "s": "Ներկայացրել է իր մասը։ Ձևն ուղարկվել է հաջորդ ստացողին։"
+  },
+  {
+   "id": "Common:Hotkeys",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Short presses of the keyboard\" is a calque that does not mean hotkeys; the hotkeys panel calls them թեժ ստեղներ.",
+   "was": "Ստեղնաշարի կարճ սեղմումներ",
+   "s": "Թեժ ստեղներ"
+  },
+  {
+   "id": "Common:InstructionsRoomNoFolders",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is թղթապանակ, not պանակ.",
+   "was": "Հրահանգների սենյակ հնարավոր չէ պանակներ ավելացնել՝ այն պարունակում է միայն Markdown ֆայլեր։",
+   "s": "Հրահանգների սենյակ հնարավոր չէ թղթապանակներ ավելացնել՝ այն պարունակում է միայն Markdown ֆայլեր։"
+  },
+  {
+   "id": "Common:IntegrationConfigureMoodleStep",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugin is փլագին in the interface, not հավելույթ.",
+   "was": "Կարգավորեք ինտեգրումը։ Անցեք Moodle հավելույթի կարգավորումներ (կամ Plugins overview → {{organizationName}} document → Settings)՝ {{organizationName}} Document Server-ը միացնելու և փաստաթղթերի խմբագրումը միացնելու համար։",
+   "s": "Կարգավորեք ինտեգրումը։ Անցեք Moodle փլագինի կարգավորումներ (կամ Plugins overview → {{organizationName}} document → Settings)՝ {{organizationName}} Document Server-ը միացնելու և փաստաթղթերի խմբագրումը միացնելու համար։"
+  },
+  {
+   "id": "Common:IntegrationInstallMoodleStep",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Plugin is փլագին and folder is թղթապանակ in the interface, not հավելույթ and պանակ.",
+   "was": "Տեղադրեք {{organizationName}} հավելույթը Moodle-ի համար {{moduleName}} պանակում՝ հետևելով Moodle-ի հավելույթների ստանդարտ տեղադրման քայլերին։",
+   "s": "Տեղադրեք {{organizationName}} փլագինը Moodle-ի համար {{moduleName}} թղթապանակում՝ հետևելով Moodle-ի փլագինների ստանդարտ տեղադրման քայլերին։"
+  },
+  {
+   "id": "Common:InterfaceTheme",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Interface is ինտերֆեյս and theme is թեմա in the interface, not միջերես and ոճ.",
+   "was": "Միջերեսի ոճ",
+   "s": "Ինտերֆեյսի թեմա"
+  },
+  {
+   "id": "Common:InvitationToPortal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"միանալու աշխատանքային տարածք {{spaceAddress}}-ին\" has the case ending on the address instead of the noun, and \"document\" is singular.",
+   "was": "<1>{{displayName}}</1>-ը հրավիրում է ձեզ միանալու աշխատանքային տարածք <1>{{spaceAddress}}</1>-ին՝ փաստաթղթի անվտանգ համագործակցության համար:",
+   "s": "<1>{{displayName}}</1>-ը հրավիրում է ձեզ միանալ <1>{{spaceAddress}}</1> աշխատանքային տարածքին՝ փաստաթղթերի անվտանգ համագործակցության համար:"
+  },
+  {
+   "id": "Common:InvitationToRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The room name must stand before the declined noun, as in the parallel agent invitation.",
+   "was": "<1>{{displayName}}</1>-ը հրավիրում է ձեզ միանալ սենյակին <1>{{roomName}}</1>՝ փաստաթղթերի անվտանգ համագործակցության համար:",
+   "s": "<1>{{displayName}}</1>-ը հրավիրում է ձեզ միանալ <1>{{roomName}}</1> սենյակին՝ փաստաթղթերի անվտանգ համագործակցության համար:"
+  }
+ ]
+}

@@ -1,0 +1,488 @@
+{
+ "lang": "es",
+ "unit": "u01",
+ "at": "2026-12-24T13:29:41.698Z",
+ "hashes": "305727aebeb1d6ad2196cff4fa940fa2ceee46e2e75a156ec5e2ae8c19fccb63222e44d7f2204c35397168c9dc5f7ef4ab1d7f626e38d60bd3519e07b06dd4c761eeec9493f544652de3536c291f537a0093a0f26e0228f2df0dba58f4b1a013273dd5aec8f7baededf9948b835c317735ad7a6e41787539c384f819721a2d5c51139a4f9e246f98af921c9b54ab8f550698637e84cdf69674e2b1214f0beeec2816159da328d10acd6e3b290fe854ca7dc2fa7a0179a8716e0270daccfadc17c18cf8625606327f8a4943ff82bea73e1236cf736543dd32d523a95ca328d10aac3580c9cd6e3b29e79c724d3c500aea9b252250a78b49835c2f3cbb08991ce6e6cd8524cbda492ec46c4f5b3d8dea85b169b405b679a975be3928af0961d11ba15ff97720bcda0d069874939d88ca602816b16a7474284199a0a2c3d94beaad652084473e54149cc844d3431cc85de88c41d1decae289366d32c53dfd08dca2e05bb80b975f59450806d412463f0e027e3594d39052cd4da2547b46c74776cb61a513e59d40cbe60829d0f95563d3e7e3824dffd11849e6e36df2e3a6066b1c5cc1747750e4e9b12736dafc30a50203f51e4d78f8c5c991a57c566f26ee181c6a9eb3edae838909b44aa2b3542cea02e75f982f1bbf0b5fbe39094b8b0b3ebea15f2d0ac4abd142e73993bc9d885a0225d9e0cce6f13ff119c7f442e38cc6dd864679d932dac5db1422646cda8d0cbb553de5e0256f858a98395ccf9faf7a56d1aa19e89c72e2be74e21592072c45694f252ae5531fa4df7868efab733e6850ead42af31548b3cd1ad5661759124ddc93952dd749a19e5408cd935049147b617b2e484f8c41d80874f6315b7822033b000e38dd87a9eac013d4685de06eb678869848a742e368a2efe218214d609f772e8eb68b7baf1e9da67880dc88bfd49466c7b2ed3fac19cabeff6f63fd6d62dd8d717572cdcd96397fe3b34cd8adfdf9ad80cf100b0d596ca31360c9a7e6abcd8d410aa04686411f455fa214e9bddcc1252c42c61d1483ed1371e6b9b63ed85ccf3b10639760d0c5a0865510fea6311d39838534ed672ea330abf0bcd3009db7f8f1e8082b6718c33cd4d6548522012eba8dff6734cd78c1be76d8661b4f2793e8114abe1430f4495a6c2dfdd485e6d4db3a2197c10006593efc4f6a8271b3af149ca5766023b1429c78826ad38cf972e0780764dbcc21d310f8e79d6c380b69a248296d948aeadcfb155eaf6e66b4df9e04e1873b7b50bc1a4845d8a08e2ebcc0f583e6d79c77b1f6245cd0d8351545cdc861137c051139c9ac0a66df27b96af229946b95353a901db436d22029fc15d7099c6c078665d0a8ac8fbefe8fdc120fde153a8d5ff2d9bb98ded906efbaf9e15050cbe9d2ed12024e78a0b5eaa2a7ea8e6207ea4b8f56d833cc9547484e2afe0086b9c5dcae5231dbbeee3a0f9f53b43ce67a847b340066899f00ea3f074d9ad9af02d12941354aeb50ac2540c594405937bbde8c742c069e6686ba77f65c7b42aeabffea3cf6af1b0d27d13efce81bf3fb126c7c191f01e1018ec27a4c57fa087e581882938021c2b204571a1c37b33e13581fe71e30032fbda61bba1bfb9a1e7cc7f0fddd7b24a5bef063ef4f8beb0fa24105f8a1b568feeebbf6262dcde5189943d53630d3bbbca602b35a699a58f64f464381a3c6957fd94b389f0011dd4eb834e717dd82694060131af746dffb9642f6e8e05b5eff1610cec467b52b7052c6db1f7e34441191790bec82881dcccbabff7f1a8f3696c868fe922076886cba1246c501af2c52b2e23504a564ac95b622e579591a787e0af17b84c82725a3094d21e7965750454d6bc4a2bcdf2b180cf10ac4c5469c8009b9624a61b43f1aa08e9bd5da36a2c6745132814f8a0bb5648eefc8d1251471b28064b077f7b89196311b66c66bff2ff6b24300a651346180cffcd0a0bbc5176ff1c98c1048d845de985e3144526f6328192ec699ae8f307d7e61662778e5243ec8cbef72c16488d2da4c8de54a69b483f7ec3bd073154f7af376fe1765a7f4aa",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderOrganizeThisFolderPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+   "was": "Proponga una estructura de carpetas clara para la carpeta actual y muestre el plan de movimientos antes de aplicar cualquier cambio. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y una confirmación antes de mover nada.",
+   "s": "Proponga una estructura de carpetas clara para la carpeta actual y muestre el plan de movimientos antes de aplicar cualquier cambio. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y pídame confirmación antes de mover nada."
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Cambie el nombre de la carpeta dentro de la carpeta actual y muestre el cambio propuesto antes de aplicarlo. Si no se proporciona esta información, pregúnteme por el nuevo nombre.",
+   "s": "Cambie el nombre de la carpeta actual y muestre el cambio propuesto antes de aplicarlo. Si no se proporciona esta información, pregúnteme por el nuevo nombre."
+  },
+  {
+   "id": "AiSuggestions:FilesOrganizeFilesIntoFoldersPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+   "was": "Organice los archivos en carpetas dentro de la sección Archivos; proponga un plan claro antes de realizar cambios. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y una confirmación antes de mover nada.",
+   "s": "Organice los archivos en carpetas dentro de la sección Archivos; proponga un plan claro antes de realizar cambios. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y pídame confirmación antes de mover nada."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+   "was": "Proponga cómo organizar en carpetas los archivos de la lista de Recientes actual, sin mover nada todavía. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y una confirmación antes de mover nada.",
+   "s": "Proponga cómo organizar en carpetas los archivos de la lista de Recientes actual, sin mover nada todavía. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y pídame confirmación antes de mover nada."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrashPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+   "was": "Elimine de forma permanente todos los elementos de la papelera solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y una confirmación antes de cualquier acción destructiva.",
+   "s": "Elimine de forma permanente todos los elementos de la papelera solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y pídame confirmación antes de cualquier acción destructiva."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque, and 'parecen seguros de eliminar' is not idiomatic Spanish.",
+   "was": "Revise los elementos de la papelera e identifique cuáles parecen seguros de eliminar permanentemente, sin eliminar nada todavía. Si no se proporciona esta información, pregúnteme por los elementos exactos y una confirmación antes de cualquier acción destructiva.",
+   "s": "Revise los elementos de la papelera e identifique cuáles parece seguro eliminar permanentemente, sin eliminar nada todavía. Si no se proporciona esta información, pregúnteme por los elementos exactos y pídame confirmación antes de cualquier acción destructiva."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceOrganizeFormsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+   "was": "Proponga una forma clara de organizar los formularios del espacio de formularios actual antes de aplicar cualquier cambio. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y una confirmación antes de mover nada.",
+   "s": "Proponga una forma clara de organizar los formularios del espacio de formularios actual antes de aplicar cualquier cambio. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y pídame confirmación antes de mover nada."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Guarde el elemento como plantilla entre las plantillas disponibles' copies the garbled English and does not say that the form is what is saved.",
+   "was": "Guarde el elemento como plantilla entre las plantillas de formulario disponibles, con una estructura clara y reutilizable. Si no se proporciona esta información, pregúnteme por el nombre de la plantilla, el caso de uso previsto y los cambios que hay que aplicar.",
+   "s": "Guarde el formulario actual como plantilla, con una estructura clara y reutilizable. Si no se proporciona esta información, pregúnteme por el nombre de la plantilla, el caso de uso previsto y los cambios que hay que aplicar."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashDeletePermanentlyPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+   "was": "Elimine permanentemente los elementos de la papelera de formularios solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y una confirmación antes de cualquier acción destructiva.",
+   "s": "Elimine permanentemente los elementos de la papelera de formularios solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y pídame confirmación antes de cualquier acción destructiva."
+  },
+  {
+   "id": "AiSuggestions:InsideRoomOrganizeContentPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+   "was": "Proponga una estructura de carpetas clara para la sala actual y muestre el plan de movimientos antes de aplicar los cambios. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y una confirmación antes de mover nada.",
+   "s": "Proponga una estructura de carpetas clara para la sala actual y muestre el plan de movimientos antes de aplicar los cambios. Si no se proporciona esta información, pregúnteme por las reglas de agrupación preferidas y pídame confirmación antes de mover nada."
+  },
+  {
+   "id": "AiSuggestions:RoomsArchiveDeleteAnArchivedRoomPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+   "was": "Elimine una sala archivada del archivo de salas solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y una confirmación antes de cualquier acción destructiva.",
+   "s": "Elimine una sala archivada del archivo de salas solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y pídame confirmación antes de cualquier acción destructiva."
+  },
+  {
+   "id": "AiSuggestions:RoomsFavoritesArchiveSelectedRoomsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+   "was": "Archive las salas seleccionadas entre mis salas favoritas solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y una confirmación antes de cualquier acción destructiva.",
+   "s": "Archive las salas seleccionadas entre mis salas favoritas solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y pídame confirmación antes de cualquier acción destructiva."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentArchiveInactiveRoomsPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque, and 'las salas inactivas entre las salas recientes' reads as garbled.",
+   "was": "Archive las salas inactivas entre las salas recientes solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y una confirmación antes de cualquier acción destructiva.",
+   "s": "Archive las salas inactivas de la lista de salas recientes solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y pídame confirmación antes de cualquier acción destructiva."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Guarde el elemento como plantilla entre las plantillas disponibles' copies the garbled English and does not say that the room is what is saved.",
+   "was": "Guarde el elemento como plantilla entre las plantillas de sala disponibles, con una estructura clara y reutilizable. Si no se proporciona esta información, pregúnteme por el nombre de la plantilla, el caso de uso previsto y los cambios que hay que aplicar.",
+   "s": "Guarde la sala actual como plantilla, con una estructura clara y reutilizable. Si no se proporciona esta información, pregúnteme por el nombre de la plantilla, el caso de uso previsto y los cambios que hay que aplicar."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Actualice la plantilla entre las plantillas de sala disponibles' makes no sense in Spanish; the selected template is updated.",
+   "was": "Actualice la plantilla entre las plantillas de sala disponibles y muestre el cambio propuesto antes de aplicarlo. Si no se proporciona esta información, pregúnteme por el nombre de la plantilla, el caso de uso previsto y los cambios que hay que aplicar.",
+   "s": "Actualice la plantilla de sala seleccionada y muestre el cambio propuesto antes de aplicarlo. Si no se proporciona esta información, pregúnteme por el nombre de la plantilla, el caso de uso previsto y los cambios que hay que aplicar."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashDeletePermanentlyPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pregúnteme por ... una confirmación' is a calque that means asking about a confirmation; Spanish says 'pídame confirmación'.",
+   "was": "Elimine permanentemente los elementos de la papelera de salas solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y una confirmación antes de cualquier acción destructiva.",
+   "s": "Elimine permanentemente los elementos de la papelera de salas solo después de mostrar las consecuencias y pedir confirmación. Si no se proporciona esta información, pregúnteme por los elementos exactos y pídame confirmación antes de cualquier acción destructiva."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The instruction refers to a future situation, so 'cuando' needs the subjunctive, and 'usted' is redundant.",
+   "was": "Utilice códigos de copia de seguridad para iniciar sesión cuando usted no tiene acceso a su teléfono.",
+   "s": "Utilice códigos de copia de seguridad para iniciar sesión cuando no tenga acceso a su teléfono."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that only one code, the latest, is valid, while the whole most recently generated set is valid.",
+   "was": "Cada código puede utilizarse solo una vez. Puede obtener nuevos códigos en cualquier momento. Solo es válido el código generado más recientemente.",
+   "s": "Cada código puede utilizarse solo una vez. Puede obtener nuevos códigos en cualquier momento. Solo son válidos los códigos generados más recientemente."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The button requests new codes (plural), but the adjective is singular.",
+   "was": "Solicitar nuevo",
+   "s": "Solicitar nuevos"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The personal 'a' is missing before a person as direct object, unlike the sibling user strings.",
+   "was": "Si desactiva este invitado, este no podrá iniciar sesión en el espacio de trabajo.",
+   "s": "Si desactiva a este invitado, no podrá iniciar sesión en el espacio de trabajo."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The personal 'a' is missing before persons as direct object, unlike the sibling strings.",
+   "was": "Si desactiva estos invitados, no podrán iniciar sesión en el espacio de trabajo.",
+   "s": "Si desactiva a estos invitados, no podrán iniciar sesión en el espacio de trabajo."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsGeneralDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The personal 'a' is missing before persons as direct object, unlike the sibling user string.",
+   "was": "Si es necesario, más tarde puede eliminar o activar los invitados desactivados.",
+   "s": "Si es necesario, más tarde puede eliminar o activar a los invitados desactivados."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The personal 'a' is missing before a person as direct object, unlike the plural sibling string.",
+   "was": "Si activa este invitado, este podrá volver a iniciar sesión en el espacio de trabajo.",
+   "s": "Si activa a este invitado, podrá volver a iniciar sesión en el espacio de trabajo."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "punctuation",
+   "sev": "major",
+   "d": "The space before the <strong> tag is missing, so 'tipo' is glued to the quoted type.",
+   "was": "Los invitados seleccionados se moverán a la sección {{membersSection}} y se les asignará el tipo<strong>'{{ secondType }}'</strong>. Los administradores de sala pueden crear y gestionar las salas asignadas, invitar a nuevos usuarios y asignar roles de administrador de sala y roles inferiores. Los administradores de sala tienen acceso a la sección {{documentsSection}}.",
+   "s": "Los invitados seleccionados se moverán a la sección {{membersSection}} y se les asignará el tipo <strong>'{{ secondType }}'</strong>. Los administradores de sala pueden crear y gestionar las salas asignadas, invitar a nuevos usuarios y asignar roles de administrador de sala y roles inferiores. Los administradores de sala tienen acceso a la sección {{documentsSection}}."
+  },
+  {
+   "id": "Common:AIChatInAnyAppDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is 'chat de IA' here, while the settled term is 'chat con IA'.",
+   "was": "Un chat de IA integrado en cada editor y en todas las aplicaciones. Pregunte sobre el documento en el que está trabajando, redacte texto u obtenga explicaciones, sin cambiar de pestaña.",
+   "s": "Un chat con IA integrado en cada editor y en todas las aplicaciones. Pregunte sobre el documento en el que está trabajando, redacte texto u obtenga explicaciones, sin cambiar de pestaña."
+  },
+  {
+   "id": "Common:AIFeatureFormInsights",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Encontrar perspectivas' is a calque of 'find insights'; 'perspectivas' means points of view or prospects.",
+   "was": "Encontrar perspectivas en los datos de formularios",
+   "s": "Extraer conclusiones de los datos de formularios"
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The role is 'administrador de sala'; 'administrador de la sala' points to the admin of one particular room, which does not exist here.",
+   "was": "El nuevo propietario debe ser un superadministrador o un administrador de la sala. Los usuarios y los invitados no pueden ser propietarios de un agente.",
+   "s": "El nuevo propietario debe ser un superadministrador o un administrador de sala. Los usuarios y los invitados no pueden ser propietarios de un agente."
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerLeaveInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The role is 'administrador de sala'; 'administrador de la sala' points to the admin of one particular room, which does not exist here.",
+   "was": "El nuevo propietario debe ser un superadministrador o un administrador de la sala. Los usuarios y los invitados no pueden ser propietarios de un agente. Si también abandona el agente, sus conversaciones con él, incluidos los archivos que contienen, se eliminarán de forma permanente.",
+   "s": "El nuevo propietario debe ser un superadministrador o un administrador de sala. Los usuarios y los invitados no pueden ser propietarios de un agente. Si también abandona el agente, sus conversaciones con él, incluidos los archivos que contienen, se eliminarán de forma permanente."
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 'agente' everywhere in the interface; the button still says 'proyecto'.",
+   "was": "Editar proyecto",
+   "s": "Editar agente"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Calls the agent 'proyecto' and sends the user to project settings that do not exist under that name.",
+   "was": "El modelo de este proyecto ya no está disponible. Elija otro modelo en la configuración del proyecto para seguir chateando.",
+   "s": "El modelo de este agente ya no está disponible. Elija otro modelo en la configuración del agente para seguir chateando."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses 'proyecto' and 'gestor de proyecto' for what the interface calls 'agente' and 'gestor de agentes'.",
+   "was": "El modelo de este proyecto ya no está disponible. Pida a un gestor de proyecto que elija otro modelo.",
+   "s": "El modelo de este agente ya no está disponible. Pida a un gestor de agentes que elija otro modelo."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 'agente' everywhere in the interface, not 'proyecto de IA'.",
+   "was": "Este proyecto de IA ya no está disponible",
+   "s": "Este agente ya no está disponible"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names project, Instructions rooms and Knowledge rooms instead of 'agente', 'conjuntos de habilidades' and 'bases de conocimientos'.",
+   "was": "Un proyecto que reúne un modelo, salas de instrucciones y salas de conocimiento para los chats de sus miembros.",
+   "s": "Un agente que reúne un modelo, conjuntos de habilidades y bases de conocimientos para los chats de sus miembros."
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Mixes informal 'elijas' with formal 'Utilícelo' and 'sus' in one text.",
+   "was": "Un chat versátil basado en el modelo de texto que elijas. Utilícelo para resolver tareas cotidianas y colaborar en documentos de texto, hojas de cálculo y presentaciones. Todos los archivos añadidos a la sala se utilizan automáticamente como contexto durante sus conversaciones con el chat.",
+   "s": "Un chat versátil basado en el modelo de texto que elija. Utilícelo para resolver tareas cotidianas y colaborar en documentos de texto, hojas de cálculo y presentaciones. Todos los archivos añadidos a la sala se utilizan automáticamente como contexto durante sus conversaciones con el chat."
+  },
+  {
+   "id": "Common:AISearchSpendMonth",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The caption names the month in which the money was spent; 'Para octubre' means intended for or by October.",
+   "was": "Para {{month}}",
+   "s": "En {{month}}"
+  },
+  {
+   "id": "Common:AIServiceToppedUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the rest of the interface, not 'habilitar'.",
+   "was": "Servicio de IA de {{organizationName}} habilitado con éxito.",
+   "s": "Servicio de IA de {{organizationName}} activado correctamente."
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the rest of the interface, not 'habilitar'.",
+   "was": "Servicio de herramientas de IA habilitado correctamente.",
+   "s": "Servicio de herramientas de IA activado correctamente."
+  },
+  {
+   "id": "Common:ActivateAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chats are 'chats de IA' here, while the settled term is 'chat con IA'.",
+   "was": "Active la búsqueda web para incorporar información en tiempo real de internet a los chats de IA.",
+   "s": "Active la búsqueda web para incorporar información en tiempo real de internet a los chats con IA."
+  },
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This banner title addresses the user, and its twin for AI agents & tools says 'Active ... para comenzar', not the infinitive.",
+   "was": "Activar la búsqueda con IA para comenzar",
+   "s": "Active la búsqueda con IA para comenzar"
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Términos de renovación personal' attaches 'personal' to the renewal, and 'gerente dedicado' is a calque of 'dedicated manager'.",
+   "was": "Para obtener sus términos de renovación personal, contacte a su gerente dedicado o escríbanos a <1>{{email}}</1>",
+   "s": "Para obtener sus condiciones de renovación personalizadas, póngase en contacto con su gestor personal o escríbanos a <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'activar' in the rest of the interface, not 'habilitar'.",
+   "was": "Al añadir créditos, se habilitará automáticamente {{organizationName}} IA y los modelos estarán disponibles para todos los usuarios. ¿Continuar?",
+   "s": "Al añadir créditos, se activará automáticamente {{organizationName}} IA y los modelos estarán disponibles para todos los usuarios. ¿Continuar?"
+  },
+  {
+   "id": "Common:AddTag",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative 'Añade' in an interface that addresses the user as 'usted'.",
+   "was": "Añade una etiqueta",
+   "s": "Añada una etiqueta"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing: it is the menu of the workspace, 'del espacio de trabajo'.",
+   "was": "Elija si desea mostrar enlaces a recursos adicionales en el menú de espacio de trabajo.",
+   "s": "Elija si desea mostrar enlaces a recursos adicionales en el menú del espacio de trabajo."
+  },
+  {
+   "id": "Common:AdditionalStorage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: in Spanish the adjective follows the amount and agrees with it.",
+   "was": "Adicional {{amount}}",
+   "s": "{{amount}} adicionales"
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'De por vida' is a calque for a spending limit that never resets, and the limit settings call this period 'en total'.",
+   "was": "Límite de gasto de por vida.",
+   "s": "Límite de gasto total."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'De por vida' is a calque for a spending limit that never resets, and the limit settings call this period 'en total'.",
+   "was": "Límite de por vida por usuario: {{amount}}. El gasto por usuario está en <1>Contactos</1>.",
+   "s": "Límite por usuario: {{amount}} en total. El gasto por usuario está en <1>Contactos</1>."
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Chat con IA'; the message still uses the old name 'salas de IA'.",
+   "was": "La IA se ha desactivado. Las salas de IA no estarán disponibles hasta que el superadministrador la vuelva a activar.",
+   "s": "La IA se ha desactivado. El Chat con IA no estará disponible hasta que el superadministrador la vuelva a activar."
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says the endpoint of a different service instead of a different service endpoint.",
+   "was": "Esta propiedad es opcional; cámbiela solo si desea probar el punto de conexión de un servicio diferente.",
+   "s": "Esta propiedad es opcional; cámbiela solo si desea probar un punto de conexión de servicio diferente."
+  },
+  {
+   "id": "Common:Amount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is a sum of money in billing tables and the top-up form, which other billing strings call 'importe'; 'cantidad' reads as quantity.",
+   "was": "Cantidad",
+   "s": "Importe"
+  },
+  {
+   "id": "Common:AmountSelection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This is the choice of a top-up sum, which other billing strings call 'importe'; 'cantidad' reads as quantity.",
+   "was": "Selección de cantidad",
+   "s": "Selección del importe"
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Monto' is a sum of money, but the field takes a quantity of storage.",
+   "was": "Monto ({{storageUnit}})",
+   "s": "Cantidad ({{storageUnit}})"
+  },
+  {
+   "id": "Common:ArbiterEmptyHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enter is 'introducir' in the rest of the interface; 'ingresar' is a Latin American variant.",
+   "was": "Ingrese una pregunta arriba y haga clic en Ejecutar.",
+   "s": "Introduzca una pregunta arriba y haga clic en Ejecutar."
+  },
+  {
+   "id": "Common:ArbiterOpenAiArbiter",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The feature name is left in English, while all other strings call it 'árbitro de IA'.",
+   "was": "Abrir AI Arbiter",
+   "s": "Abrir el árbitro de IA"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Su 1 agente experto y árbitro' is unnatural and reads as one agent that is both expert and arbiter.",
+   "was": "Esto eliminará su {{count}} agente experto y árbitro, y luego iniciará una nueva conversación de configuración. El asistente de configuración en sí se conservará. Esta acción no se puede deshacer.",
+   "s": "Esto eliminará {{count}} agente experto y el árbitro, y luego iniciará una nueva conversación de configuración. El asistente de configuración en sí se conservará. Esta acción no se puede deshacer."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural 'sus' cannot also govern the singular 'árbitro', which needs its own determiner.",
+   "was": "Esto eliminará sus {{count}} agentes expertos y árbitro, y luego iniciará una nueva conversación de configuración. El asistente de configuración en sí se conservará. Esta acción no se puede deshacer.",
+   "s": "Esto eliminará sus {{count}} agentes expertos y el árbitro, y luego iniciará una nueva conversación de configuración. El asistente de configuración en sí se conservará. Esta acción no se puede deshacer."
+  },
+  {
+   "id": "Common:Archives",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The filter for archive files (ZIP and similar) reads 'Archivos', which is the word for all files.",
+   "was": "Archivos",
+   "s": "Archivos comprimidos"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Haz', 'describe' and 'necesitas' in an interface that uses 'usted', plus a final period that English does not have.",
+   "was": "Haz cualquier pregunta o describe lo que necesitas.",
+   "s": "Haga cualquier pregunta o describa lo que necesita"
+  },
+  {
+   "id": "Common:AvailableMCPServers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order in a heading: the adjective must follow the noun.",
+   "was": "Disponibles {{mcpServers}}",
+   "s": "{{mcpServers}} disponibles"
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The sentence addresses the user ('sus datos') but starts with an infinitive, unlike the sibling descriptions with an imperative.",
+   "was": "Crear archivos de copia de seguridad para proteger sus datos. Las copias de seguridad se pueden crear manualmente o automáticamente.",
+   "s": "Cree archivos de copia de seguridad para proteger sus datos. Las copias de seguridad se pueden crear manualmente o automáticamente."
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Artículo' is a shop item or an article, and 'cancelar' means to cancel, not to undo.",
+   "was": "Si elimina cualquier artículo de la lista, también se eliminarán los archivos correspondientes. No se puede cancelar esta acción. Para eliminar todos los archivos use el enlace:",
+   "s": "Si elimina cualquier elemento de la lista, también se eliminarán los archivos correspondientes. Esta acción no se puede deshacer. Para eliminar todos los archivos, use el enlace:"
+  }
+ ]
+}

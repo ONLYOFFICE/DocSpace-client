@@ -1,0 +1,760 @@
+{
+ "lang": "sl",
+ "unit": "u03",
+ "at": "2026-12-24T15:38:19.360Z",
+ "hashes": "37622bbc8ce55a68167ab7d4d504dfbb89891dff138a364401f36e103bbe0b95368181b57b8abf7c89e5244bf4da55db97bc9eeecf85c6a98f45469db9a64b1c7174f09b942a1140073b83e38f091fd000f6c14bceb73f6c7d6296ff244a19337a889f791dda1fa235d5fb9c2f18bf7e9f2f2867412fe76bd5b5a1010594e95fc1ce6e77c4366d6d841b2cc70791d9f163807b9af24f64484973e4239ebf19330cba1048b090a9f0df6b94a27487a492a0abe7f9837c39463cd82b1fc5b562cbb23569c0b0ce278b560e6bc9329694b1bb89a3d162031183d5e298e363b80cb0f8de496869c6182aed5b46b172943a9eb798265325666da5ff5662e00547ceb61f5e79f4ec806a37b54a9a43a8bb5116e071889aa042801e76d51941e7668390d615b3cf576d8e6a1132a1ddb846ea139a6a869f4d771f59779ac963947069adc3cfb72e04eec7e4aad4638752426e48167710bb01148cadea0df34ec2148b8a2834ed9666c9a4d81d1e059b6bfc27d08f05a24e46d8da8ac5f16a4ceaa04c062994a9d620abdf45c1d2ce7f1120382139cbb05fb49cbf181846115e0e161fc3e5d7a678bd19210b7c0c64257e4295434dc9084afd9e458f15760e6b370ec8b435d17cb0897533ac5d86e4593e3ce3f98700369fcc730e3c0d2e44491d5aec9d8998bc1e145920c24f56ec9d5b8fa918a406da7616be36f56438474bef6bcf2c2d84cbec803aa01b9134376cf04ff01830323cb48e6d079289d859cac0ddf4cbc20a4baf9cd9979b4caa6747b186d78a0a914df6343219d6930ab0ed5b75e041bd6ddff9c4249693a9c05b2f25aa7691e0898ed900ee010ef71fe81d6d55832a12af68770b1cf84d8093f02bd2e9afc27b8b0c8713872886509fc242c50e91fb726cf549999de585609c74b53240c2a369c89100a2135a7c80d27c9c0440c5b52869b8a3f2c5a950c4d511703c12adc183bd4a671ae3574fe46f57f8cb56dd96ff4672e852e40c2da09ad1dc2ecb95b700abcbf3915b6c03eaaadcb4dd18561e35073c8c199a439ffb48e93eea91a2131ec1f6f2106668c2b7ea253acf1a76d07800b4a065e0ba9c81e1500841f602aab073288a7ef707394015104bc7289b592faa6cc79ee0cf7eb898b67d2587c02f509bafdb45a4ab9f9c6b4bde12ff2df790d354df13544855c727c219c0678a5e7bd19361664b333b4e6d6c8c6c3022a05f6b6919f99d8c9dbf358e92335e11974e833a2d9b59a402dfa51e83cfd04b8847f468ba91fc219b8b939a63d36ec7540465782042e4d8b6ca58a603f8e744db44db96fcd3d7a5cacd85c8666def1dd9ee913b6a24c2f2d185f53c38fcf29cd4833750fe677f8802a57f6fca9474783886147c86adbad4e75c38e7c7c2c7ae52857f9b31660ab5fe319f667b196286142d87e465b21d4a1f25bec74dc1bc4e3d678153de4ad8ffafc65ac988493a135754d58cd9ae8cee0e2c86e39e38071559c0178db9034e1fd95a67174dfd3aff4bb04ae287b8419e1a445e2d3ae2dcbf843d01e47de17f45cd036272899f9cf628a9280615b717d6fe8ff12f1c39ad036ef9397474cdcb289077abe26025d86ea54ad387b2458b792729b967cff185ab88d83aa9da10a3c55e06b41a7112cce093c2a011dfd0c68cecab7836f1523b65afef15bf60511e8367dbd626633242ad28436cc67e59aa23fd6f8606786580dd14544db29f58a66defd97fe7e8b671ec5ba7df1bbebcb5ec006d8e944edfd31a1262ac4c65f51644e65fb600f734b5b5f17f74d7dff73dd7a9b4b45f63a4d4e5b29ca9b2fcdf6b4ce0ace9c736afbe4ba3fd5703f04eae9ed54411d60761f97d75943347aeca864acb930c32d89a247962ba6c6919e107e242baeca7759bbdd4928c7b7650a9a3b7c2c634e3386adc49463d11c710d683da81dd3e84c998f00d51ff195d848ed9e475652ec99ba15eebc68b793ee88883b084e7a00597e6afdc8cce5413d16a12905e390cadd8007081305970cf4e8834491c72b41d184f013cbbfb18371606536b47699cb7a1401169c29b0949aac06254d56981dc67e6800ecf49b24549878f4638ca0d04870b5c2a7e3c722e8135187d19efba65e559f62199c5d2ce8b86fe324a7d310b5cba62e7b1ebd24de6e77c5801b03947b6e4ce47782ffcec55dd67cb2e2d7128698f5bfe5abe2b99ae5a1e7939e7becb5b6540b9439075b1c27291e64631b5f0ccc8ca7abefdf7f42a42acdd9b9849018422cdb1ffa9312928f72f465538e3dae42f19bea13ea390e84d0bf477e85e7b20924fc6b42c668527f3e5916c32878276a01fab1f2eda0d0070e89255441cef36c0863ae5d877460edf63797c911753aae51acab6e6d701d01d69cd55661e5694d0368445a4852a3fb5f1198a66f6c1ed15837d042998f756c3c16c07f21f48a256dd0fd0033ae148bf4d49732045d8241184a676068f0a6f3b36c6ef3a45b8ad48ad92d9bd1116c54542a7a1522cc87e2d32140c8f9a23237be92a1a0a9914a29373a6b6e54ff76dd6a988714278a7984ec1e67912779823d473d4b22ff864e4bfeb1f6b04f32252932c7dc832eb6c0d599acf6713b49f4453c8b11a07246f4e6e4fadebe6761da92be662b87a3a3d70fa2792ceb96e01bd1c515482a06dbf358f8faaf5aac7e358a39ea5e93c61109a08accba474f6fdc4039f2afce3a1f2b7c7ad88a13dc5791e2335b1f9708c67549128",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomAddPlaceholder",
+   "type": "style",
+   "sev": "minor",
+   "d": "A field placeholder that prompts the user is written as a noun phrase ('Adding people') with a full stop, unlike the sibling 'Išči in povabi po imenu ali e-pošti'.",
+   "was": "Dodajanje ljudi po imenu ali e-pošti.",
+   "s": "Dodaj osebe po imenu ali e-pošti"
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says that a Guests list will be added to the new users instead of the users being added to the list, and the sentence starting with 'Ali' reads as a question.",
+   "was": "Dodajte obstoječe kontakte delovnega prostora. Ali povabite nove uporabnike osebno preko e-pošte. Novim uporabnikom bo dodan seznam Gostov.",
+   "s": "Dodajte obstoječe stike delovnega prostora ali osebno povabite nove uporabnike po e-pošti. Novi uporabniki bodo dodani na vaš seznam gostov."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Samopoveriljenje' is not a word, so the user cannot tell that the link lets people join as guests.",
+   "was": "Ustvarite splošno povezavo za samopoveriljenje v agentu kot gost.",
+   "s": "Ustvarite univerzalno povezavo, prek katere se lahko osebe pridružijo agentu kot gostje."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Samopoveritev' is an invented word that does not explain that the link lets members join the agent.",
+   "was": "Ustvarite univerzalno povezavo za člane za samopoveritev v agentu.",
+   "s": "Ustvarite univerzalno povezavo, prek katere se lahko člani pridružijo agentu."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Samopoveriljenje' is not a word, so the user cannot tell that the link lets people join as guests.",
+   "was": "Ustvarite splošno povezavo za samopoveriljenje v prostoru kot gost.",
+   "s": "Ustvarite univerzalno povezavo, prek katere se lahko osebe pridružijo prostoru kot gostje."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Samopoveriljenje' is not a word, so the user cannot tell that the link lets people join as guests.",
+   "was": "Ustvarite splošno povezavo za samopoveriljenje v sobi kot gost.",
+   "s": "Ustvarite univerzalno povezavo, prek katere se lahko osebe pridružijo sobi kot gostje."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Samopoveritev' is an invented word that does not explain that the link lets members join the room.",
+   "was": "Ustvarite univerzalno povezavo za člane za samopoveritev v sobi.",
+   "s": "Ustvarite univerzalno povezavo, prek katere se lahko člani pridružijo sobi."
+  },
+  {
+   "id": "Common:KeyChangedDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural verb 'ustvarijo' refers to the singular 'uporabnik'.",
+   "was": "Šifrirni ključ uporabnika {{user}} se je spremenil od zadnjič, ko ste ga videli. To se lahko zgodi, ko ustvarijo nov ključ (npr. po izgubi dostopa do starega) — a je lahko tudi znak ponarejanja identitete.",
+   "s": "Šifrirni ključ uporabnika {{user}} se je spremenil od zadnjič, ko ste ga videli. To se lahko zgodi, ko uporabnik ustvari nov ključ (npr. po izgubi dostopa do starega) — lahko pa je tudi znak lažnega predstavljanja."
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label starts with a lowercase letter, unlike its sibling 'Prvič opažen'.",
+   "was": "nazadnje opažen: {{date}}",
+   "s": "Nazadnje opažen: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedReasonReset",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Po pozabljeni gesli' uses a wrong gender and case: 'geslo' is neuter.",
+   "was": "Uporabnik je ponastavil šifrirne ključe po pozabljeni gesli.",
+   "s": "Uporabnik je ponastavil šifrirne ključe, ker je pozabil geslo."
+  },
+  {
+   "id": "Common:KeyChangedWhyIntro",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Zakonita' means lawful; here 'legitimate' means that the change is genuine, and 'ali pa je napad' is an awkward calque.",
+   "was": "Sprememba ključa je lahko zakonita ali pa je napad. Pogosti razlogi:",
+   "s": "Sprememba ključa je lahko upravičena ali pa gre za napad. Pogosti razlogi:"
+  },
+  {
+   "id": "Common:KeySetupIntro",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Nastavitev traja dva koraka' is a calque: 'trajati' is used for time, not for steps.",
+   "was": "Šifrirane sobe so zaščitene s šifriranjem od konca do konca: vaš ključ šifrira datoteke v vaši napravi, strežnik pa jih hrani samo v šifrirani obliki. Nastavitev traja dva koraka.",
+   "s": "Šifrirane sobe so zaščitene s šifriranjem od konca do konca: vaš ključ šifrira datoteke v vaši napravi, strežnik pa jih hrani samo v šifrirani obliki. Nastavitev poteka v dveh korakih."
+  },
+  {
+   "id": "Common:KeySetupNotStored",
+   "type": "grammar",
+   "sev": "major",
+   "d": "With a neuter and a feminine subject the dual participle must be 'shranjena', not 'shranjeni'.",
+   "was": "Niti vaše geslo niti vaša obnovitvena fraza nista shranjeni na strežniku. Nihče, vključno s skrbniki, vam ju ne more obnoviti.",
+   "s": "Niti vaše geslo niti vaša obnovitvena fraza nista shranjena na strežniku. Nihče, vključno s skrbniki, vam ju ne more obnoviti."
+  },
+  {
+   "id": "Common:LearnHowItIsCounted",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Naučite se' (study) is a calque of 'learn'; Slovenian uses 'izvedite', like the sibling 'Izvedi več'.",
+   "was": "Naučite se, kako se šteje",
+   "s": "Izvedite, kako se šteje"
+  },
+  {
+   "id": "Common:LeaveAgentDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "No comma is allowed after the phrase 'Kot trenutni lastnik'.",
+   "was": "Kot trenutni lastnik, morate lastništvo prenesti na drugega uporabnika, preden zapustite tega agenta.",
+   "s": "Kot trenutni lastnik morate lastništvo prenesti na drugega uporabnika, preden zapustite tega agenta."
+  },
+  {
+   "id": "Common:Library",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Library section is called 'knjižnica' in the other strings, while 'zbirka' means collection and is used for knowledge bases.",
+   "was": "Zbirka",
+   "s": "Knjižnica"
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Napolnite' means to fill a container; a form or template is filled in with 'izpolnite'.",
+   "was": "Izberite predlogo, uredite jo in napolnite, nato zberite in analizirajte odgovore z AI agenti",
+   "s": "Izberite predlogo, jo uredite in izpolnite, nato pa zberite in analizirajte odgovore z AI agenti"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After a large number the noun must be in the genitive plural 'predlog', not 'predloge'.",
+   "was": "Prebrskajte {{count}} predloge, dostopne v jeziku {{language}}",
+   "s": "Prebrskajte {{count}} predlog, ki so na voljo v jeziku {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep3Desc",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Dobrite' is not a word, and 'vneseni obrazci' means entered rather than filled forms.",
+   "was": "Dobrite rezultate iz vnesenih obrazcev in uporabite AI agente za obdelavo podatkov",
+   "s": "Pridobite rezultate iz izpolnjenih obrazcev in uporabite AI agente za obdelavo podatkov"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button name differs from the real button 'Uporabite predlogo', and the masculine 'ga' and 'izpolnjen' refer to the feminine 'kopija'.",
+   "was": "Kliknite »Uporabi predlogo«, da dodate kopijo v »Moji obrazci«. Od tam lahko urejate polja obrazca, nastavite potek izpolnjevanja in ga delite s prejemniki. Ko je izpolnjen, se rezultati samodejno zberejo.",
+   "s": "Kliknite »Uporabite predlogo«, da dodate kopijo med »Moji obrazci«. Tam lahko uredite polja obrazca, nastavite potek izpolnjevanja in obrazec delite s prejemniki. Ko je obrazec izpolnjen, se rezultati samodejno zberejo."
+  },
+  {
+   "id": "Common:LicenseExpiredRestriction",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Nisem mogoče' ('I am not possible') is broken; it must be 'Ni mogoče'.",
+   "was": "Nisem mogoče dodajati novih uporabnikov in ustvarjati novih sob. Licenca je potekla.",
+   "s": "Ni mogoče dodajati novih uporabnikov in ustvarjati novih sob. Licenca je potekla."
+  },
+  {
+   "id": "Common:LicenseExpiresOn",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The date stands between the subject and the verb, which is unnatural word order, and licenses elsewhere 'potečejo'.",
+   "was": "Licenca {{date}} izteče",
+   "s": "Licenca poteče {{date}}"
+  },
+  {
+   "id": "Common:LinkAccessFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable holds a button label such as 'ogled' or 'samo za branje', which cannot follow 'lahko'.",
+   "was": "<1>{{accessType}}</1> lahko <3>{{accessRights}}</3>.",
+   "s": "<1>{{accessType}}</1>: <3>{{accessRights}}</3>."
+  },
+  {
+   "id": "Common:LinkLifetimeExpired",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Zugotnost' is not a word, 'cykel' is misspelled, and the sentence is unreadable.",
+   "was": "Zugotnost preko te povezave ni več dostopna, saj je njen življenjski cykel minil.",
+   "s": "Dostop prek te povezave ni več mogoč, ker je njena veljavnost potekla."
+  },
+  {
+   "id": "Common:LinkSettingsExpired",
+   "type": "style",
+   "sev": "major",
+   "d": "'Življenjski ciklus minil' is a non-Slovenian calque; a link has a validity that expires.",
+   "was": "Registracija preko te povezave ni več na voljo, saj je njen življenjski ciklus minil.",
+   "s": "Registracija prek te povezave ni več na voljo, ker je njena veljavnost potekla."
+  },
+  {
+   "id": "Common:LinkSettingsExpiredToastDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Povežite' means link or connect instead of extend, and 'veljavni obdobje' does not agree.",
+   "was": "Povežite veljavni obdobje v nastavitvah ali ustvarite novo povezavo za omogočanje novih registracij uporabnikov.",
+   "s": "Podaljšajte obdobje veljavnosti v nastavitvah ali ustvarite novo povezavo, da omogočite nove registracije uporabnikov."
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToastDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Pravičite se, da ste limit v nastavitvah' is nonsense instead of 'Adjust the limit in settings'.",
+   "was": "Pravičite se, da ste limit v nastavitvah, ali ustvarite novo povezavo za omogočanje novih registracij uporabnikov.",
+   "s": "Prilagodite omejitev v nastavitvah ali ustvarite novo povezavo, da omogočite nove registracije uporabnikov."
+  },
+  {
+   "id": "Common:LoadingIsComplete",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The percentage hangs at the end of the sentence, copying the broken English word order.",
+   "was": "Nalaganje je zaključeno 100%",
+   "s": "Nalaganje je 100 % končano"
+  },
+  {
+   "id": "Common:LowCreditsBalance",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Krediti se nižajo' (are getting lower in height) is a calque nobody would write for credits running out.",
+   "was": "Vaši krediti se nižajo. Dodajte več kreditov, da se izognete prekinitvi delovanja AI agentov in orodij.",
+   "s": "Zmanjkuje vam kreditov. Dodajte več kreditov, da se izognete prekinitvam delovanja AI agentov in orodij."
+  },
+  {
+   "id": "Common:ManyEmails",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'E-mailov' is not the settled term; the text is about email addresses.",
+   "was": "Razčlenjeno je preveč e-mailov",
+   "s": "Razčlenjenih je preveč e-poštnih naslovov"
+  },
+  {
+   "id": "Common:MigrateBannerSubtitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Tukaj je, kaj se zgodi' is a word-for-word calque of 'Here's what happens'.",
+   "was": "Tukaj je, kaj se zgodi, ko potrdite",
+   "s": "Ko potrdite, se zgodi naslednje"
+  },
+  {
+   "id": "Common:MigrateDueOnCard",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Bremenjeno na vaši kartici' is ungrammatical (a card is charged, nothing is charged on it) and reads as already done.",
+   "was": "Danes bremenjeno na vaši kartici",
+   "s": "Danes za plačilo s kartico"
+  },
+  {
+   "id": "Common:MobileIos",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Prenesi na App Store' reads as transferring documents to the App Store; the app is downloaded from it.",
+   "was": "Prenesi {{organizationName}} dokumente na App Store",
+   "s": "Prenesi {{organizationName}} Documents iz trgovine App Store"
+  },
+  {
+   "id": "Common:MobileAndroid",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The app name Documents is translated as ordinary documents, so the button seems to offer the organization's documents.",
+   "was": "Pridobite dokumente {{organizationName}} na Google Play",
+   "s": "Prenesi {{organizationName}} Documents iz trgovine Google Play"
+  },
+  {
+   "id": "Common:MobileStartFillingPdfNotAvailableInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the action failed instead of that it is unsupported; the sibling string has 'Nepodprto dejanje'.",
+   "was": "Neuspešna izvedba dejanja. Za izpolnjevanje obrazcev PDF preklopite na namizni način.",
+   "s": "Nepodprto dejanje. Za izpolnjevanje obrazcev PDF preklopite v namizni način."
+  },
+  {
+   "id": "Common:MoveHere",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A verb of movement needs the direction adverb 'sem' (to here), not the place adverb 'tukaj'.",
+   "was": "Premakni tukaj",
+   "s": "Premakni sem"
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Mesečna račun' and 'veljavna' have the wrong gender: 'račun' is masculine; a bill is also not 'valid'.",
+   "was": "Vaša naslednja mesečna račun bo {{currency}} in bo veljavna od {{date}}",
+   "s": "Vaš naslednji mesečni račun bo od {{date}} znašal {{currency}}"
+  },
+  {
+   "id": "Common:NoAIAgentsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A comma is missing before the postposed adjective phrase 'pripravljenih za'.",
+   "was": "Zdi se, da trenutno ni agentov pripravljenih za nadaljevanje klepeta. Ustvarite novega agenta, da prevzame pogovor tam, kjer je ostal.",
+   "s": "Zdi se, da trenutno ni agentov, pripravljenih za nadaljevanje tega klepeta. Ustvarite novega agenta, da nadaljuje pogovor tam, kjer se je ustavil."
+  },
+  {
+   "id": "Common:NoFindingsFound2",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Ugotovitve' are conclusions of research; the message says that a filter returned no results.",
+   "was": "Nobenih ugotovitev ni bilo najdenih.",
+   "s": "Ni rezultatov"
+  },
+  {
+   "id": "Common:NoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'način plačila' in the rest of billing, not 'metoda plačila'.",
+   "was": "Ni povezane metode plačila",
+   "s": "Noben način plačila ni povezan"
+  },
+  {
+   "id": "Common:NoTransactionsFilter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject is in the wrong case: 'Nobene transakcije ne ustreza' must be 'Nobena transakcija ne ustreza'.",
+   "was": "Nobene transakcije ne ustreza temu filtru. Poskusite z drugim ali odstranite filter, da si ogledate vse transakcije.",
+   "s": "Nobena transakcija ne ustreza temu filtru. Poskusite z drugim ali odstranite filter, da si ogledate vse transakcije."
+  },
+  {
+   "id": "Common:NotFoundGuests",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order; the sibling empty states say 'Še ni ...'.",
+   "was": "Ni še gostov",
+   "s": "Še ni gostov"
+  },
+  {
+   "id": "Common:NotFoundGuestsDescriptionAgent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong preposition: 'povabiti na agenta' must be 'povabiti k agentu', as in the other strings.",
+   "was": "Novi gostje bodo dodani tukaj, ko jih povabite na agenta.",
+   "s": "Novi gostje bodo dodani sem, ko jih povabite k agentu."
+  },
+  {
+   "id": "Common:NotFoundLanguage",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses informal address while the interface addresses the user formally, and the sentence structure breaks at 'in prejmi nagrade'.",
+   "was": "Ne najdeš svojega jezika? Kontaktiraj nas na <1>{{supportEmail}}</1> za sodelovanje pri prevodu in prejmi nagrade.",
+   "s": "Ne najdete svojega jezika? Pišite nam na <1>{{supportEmail}}</1>, sodelujte v programu prevajanja in prejmite nagrade."
+  },
+  {
+   "id": "Common:NotFoundTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Ničesar ni najdeno' puts the subject of a passive sentence in the genitive.",
+   "was": "Ničesar ni najdeno",
+   "s": "Nič ni bilo najdeno"
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'current' is lost and a full stop is added to a short label.",
+   "was": "Ni vključeno v vaš načrt.",
+   "s": "Ni vključeno v vaš trenutni načrt"
+  },
+  {
+   "id": "Common:OAuthAccountsReadDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Oglej' needs the reflexive 'si', and the sibling permissions use 'Poglej'.",
+   "was": "Oglej vse kontakte",
+   "s": "Poglej vse kontakte"
+  },
+  {
+   "id": "Common:OAuthAccountsWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Manage' is translated as 'urejaj' (edit) while all sibling permissions say 'upravljaj'.",
+   "was": "Poglej in urejaj vse kontakte",
+   "s": "Poglej in upravljaj vse kontakte"
+  },
+  {
+   "id": "Common:OAuthFilesName",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The ampersand is not used for 'and' in Slovenian running labels, and the second noun should be lowercase.",
+   "was": "Datoteke & Mape",
+   "s": "Datoteke in mape"
+  },
+  {
+   "id": "Common:OnlyServiceFeeCharged",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Bremeniti iz' is a wrong construction: a wallet is debited, a fee is not debited from it.",
+   "was": "Iz denarnice se bremeni le provizija za storitev.",
+   "s": "Denarnica se bremeni samo za provizijo za storitev."
+  },
+  {
+   "id": "Common:OrSelectFromAvailableMatches",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Garbled 'iz na seznamu', and matches are translated as 'oglasi' (advertisements).",
+   "was": "Ali pa izberite iz na seznamu dostopnih oglasov",
+   "s": "Ali izberite med razpoložljivimi zadetki"
+  },
+  {
+   "id": "Common:PartialPaymentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Naprej, bo' is a calque of 'Moving forward' with a wrong comma, and 'na rednem datumu' has the wrong case.",
+   "was": "Naprej, bo celotni znesek zaračunan enkrat na obračunsko obdobje na vašem rednem datumu zaračunavanja.",
+   "s": "Odslej bo celotni znesek zaračunan enkrat na obračunsko obdobje na vaš redni datum zaračunavanja."
+  },
+  {
+   "id": "Common:PassphraseTooShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Passphrase is 'geslo' in every other string, not 'geselna fraza'.",
+   "was": "Geselna fraza mora vsebovati vsaj {{length}} znakov",
+   "s": "Geslo mora vsebovati vsaj {{length}} znakov"
+  },
+  {
+   "id": "Common:PasswordLimitSpecialSymbols",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Special characters are 'posebni znaki' in the password settings; 'specialni' is a calque.",
+   "was": "specialni znaki",
+   "s": "posebni znaki"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFolder",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word 'mapi' is cut off to 'map', and the password is not mentioned as the protection.",
+   "was": "Mapa <1>{{folderName}}</1> se nahaja v zaščiteni map. Vnesite geslo za mapo.",
+   "s": "Mapa <1>{{folderName}}</1> se nahaja v mapi, zaščiteni z geslom. Vnesite geslo za to mapo."
+  },
+  {
+   "id": "Common:PayAsYouGoFromWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Denarnice' is capitalized mid-sentence, unlike all other strings.",
+   "was": "Sprotno plačevanje, obračunano iz vaše Denarnice",
+   "s": "Sprotno plačevanje, obračunano iz vaše denarnice"
+  },
+  {
+   "id": "Common:PaymentMethodLinked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'način plačila' in the rest of billing, not 'plačilna metoda'.",
+   "was": "Plačilna metoda je povezana",
+   "s": "Način plačila je povezan"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'način plačila' elsewhere, and 'odklopljena' is said of devices, not of a payment method.",
+   "was": "Plačilna metoda je odklopljena",
+   "s": "Način plačila ni več povezan"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'način plačila' elsewhere, and 'odklopljena' is said of devices, not of a payment method.",
+   "was": "<1>Plačilna metoda je odklopljena.</1> Za dodajanje sledite tej povezavi. <2>Dodaj plačilno metodo</2>",
+   "s": "<1>Način plačila ni več povezan.</1> Če ga želite dodati, sledite tej povezavi. <2>Dodaj način plačila</2>"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'način plačila' elsewhere, and 'odklopljena' is said of devices, not of a payment method.",
+   "was": "<1>Plačilna metoda je odklopljena.</1> Za dodajanje se obrnite na plačnika <2>{{email}}</2>",
+   "s": "<1>Način plačila ni več povezan.</1> Če ga želite dodati, se obrnite na plačnika <2>{{email}}</2>"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'Your current used storage' became 'your current space', so the user cannot tell that the number is the space already used.",
+   "was": "Nova tarifna omejitev je <1>{{storageValue}}</1> prostora za shranjevanje in vaš trenutni prostor je <1>{{currentStorageValue}}</1>.",
+   "s": "Omejitev prostora za shranjevanje v novem načrtu je <1>{{storageValue}}</1>, trenutno pa uporabljate <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Znižati nivo ekipe na skrbnikov' is a calque; the text is about reducing the number of admins.",
+   "was": "Želite znižati nivo ekipe na <1>{{usersCount}}</1> skrbnikov in trenutno število teh uporabnikov v delovnem prostoru je <1>{{currentUsersCount}}</1>.",
+   "s": "Ekipo želite zmanjšati na <1>{{usersCount}}</1> skrbnikov, trenutno število skrbnikov v delovnem prostoru pa je <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:PlusMore",
+   "type": "style",
+   "sev": "minor",
+   "d": "'+5 več' is a word-for-word calque; Slovenian says 'še 5'.",
+   "was": "+{{count}} več",
+   "s": "in še {{count}}"
+  },
+  {
+   "id": "Common:PreparingBackup",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'preparation for a backup' instead of that the backup is being prepared.",
+   "was": "Priprava za varnostno kopijo",
+   "s": "Priprava varnostne kopije"
+  },
+  {
+   "id": "Common:PreparingForAI",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Priprave na umetno inteligenco' reads as getting ready for the arrival of AI, not as preparing the file for use by AI.",
+   "was": "Priprave na umetno inteligenco",
+   "s": "Priprava za AI"
+  },
+  {
+   "id": "Common:PreventDownloadFilesAndFolders",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses informal address while the two sibling strings use the formal one.",
+   "was": "Omogoči to nastavitev, če želiš onemogočiti prenose datotek in map iz te sobe v skupni rabi prek povezave",
+   "s": "Omogočite to nastavitev, da onemogočite prenos datotek in map iz te sobe, ki jo delite prek povezave"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Vaš delovnega prostora' is in the wrong case; the subject must be 'vaš delovni prostor'.",
+   "was": "Šifriranje poteka v celoti v vašem brskalniku, zato lahko datoteke berejo samo osebe, ki jih povabite. Zanašate se na kodo, ki jo ponuja vaš delovnega prostora — sejo zaklenite, ko je ne uporabljate.",
+   "s": "Šifriranje poteka v celoti v vašem brskalniku, zato lahko datoteke berejo samo osebe, ki jih povabite. Zanašate se na kodo, ki jo ponuja vaš delovni prostor — sejo zaklenite, ko je ne uporabljate."
+  },
+  {
+   "id": "Common:ProvideBrandedExperience",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Znamčarska izkušnja' means a brand expert's experience; branding is 'blagovna znamka' in the interface.",
+   "was": "Zagotovite znamčarsko izkušnjo za svoje končne uporabnike",
+   "s": "Zagotovite končnim uporabnikom izkušnjo z lastno blagovno znamko"
+  },
+  {
+   "id": "Common:ReactivateLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An infinitive on a button instead of the imperative, and the sense of activating again is lost.",
+   "was": "Aktivirati povezavo",
+   "s": "Znova aktiviraj povezavo"
+  },
+  {
+   "id": "Common:ReadInstructions",
+   "type": "style",
+   "sev": "minor",
+   "d": "The imperfective 'Beri' sounds like an order to keep reading; a link needs the perfective 'Preberi'.",
+   "was": "Beri navodila",
+   "s": "Preberi navodila"
+  },
+  {
+   "id": "Common:RecipientBasedFilling",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The roles are lost, and 'prejemniško usmerjeno' is an invented phrase.",
+   "was": "Prejemniško usmerjeno izpolnjevanje",
+   "s": "Izpolnjevanje po vlogah prejemnikov"
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order with the name in front leaves it unconnected to the rest of the phrase.",
+   "was": "{{recipientName}} polja za prejemnika",
+   "s": "Polja prejemnika {{recipientName}}"
+  },
+  {
+   "id": "Common:RecoverTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'access for restoring' instead of recovery of access.",
+   "was": "Dostop za obnovo",
+   "s": "Obnovitev dostopa"
+  },
+  {
+   "id": "Common:RegularUpdatesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Prejemajte eno celo leto dostopa' is a calque that is ungrammatical in Slovenian.",
+   "was": "Prejemajte eno celo leto dostopa do vseh funkcionalnih izboljšav in varnostnih posodobitev",
+   "s": "Celo leto imejte dostop do vseh funkcionalnih izboljšav in varnostnih posodobitev"
+  },
+  {
+   "id": "Common:RemainingPeriod",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Period' is not the Slovenian word for a time span; the interface uses 'obdobje'.",
+   "was": "Preostali period",
+   "s": "Preostalo obdobje"
+  },
+  {
+   "id": "Common:RemoveFromList",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: something is removed 's seznama', as the sibling strings say.",
+   "was": "Odstrani iz seznama",
+   "s": "Odstrani s seznama"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order puts the tag name before the noun; in Slovenian it follows it.",
+   "was": "<1>{{tag}}</1> oznaka je odstranjena.",
+   "s": "Oznaka <1>{{tag}}</1> je odstranjena."
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "One user is referred to in the plural ('njihov', 'ne morejo', 'jim'), and the question starts with a bare infinitive.",
+   "was": "Odstraniti tega uporabnika iz šifrirane sobe? Njihov ovit ključ bo odstranjen iz vsake obstoječe datoteke, zato ne morejo več prenašati novih kopij. Vse, kar so že dešifrirali na svoji napravi, pa jim je morda še vedno dostopno.",
+   "s": "Želite odstraniti tega uporabnika iz šifrirane sobe? Njegov ovit ključ bo odstranjen iz vseh obstoječih datotek, zato ne bo mogel več prenašati novih kopij. Vse, kar je že dešifriral v svoji napravi, pa mu bo morda še vedno dostopno."
+  },
+  {
+   "id": "Common:RequestDetails",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses informal address while the interface addresses the user formally.",
+   "was": "Tukaj opiši podrobnosti svoje zahteve.",
+   "s": "Tukaj opišite podrobnosti svoje zahteve."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Prevrniti' means to tip over; an action is undone with 'razveljaviti'.",
+   "was": "Če vaš račun ni vključen v varnostno kopijo, boste izgubili dostop. Prosimo, preverite, da obnovite pravilno varnostno kopijo, saj tega dejanja ni mogoče prevrniti.",
+   "s": "Če vaš račun ni vključen v varnostno kopijo, boste izgubili dostop. Preverite, ali obnavljate pravo varnostno kopijo, saj tega dejanja ni mogoče razveljaviti."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmBoldText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Na želite obnoviti' is a broken sentence start.",
+   "was": "Na želite obnoviti delovni prostor iz varnostne kopije.",
+   "s": "Delovni prostor boste obnovili iz varnostne kopije."
+  },
+  {
+   "id": "Common:RestrictionDownloadCopyRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Prisiljena' means that the setting itself is forced to do something; an enforced setting is 'uveljavljena'.",
+   "was": "Prepovedi prenosa in kopiranja podatkov ni mogoče onemogočiti, saj je ta nastavitev prisiljena na ravni sobe za vse datoteke.",
+   "s": "Omejitve prenosa in kopiranja podatkov ni mogoče onemogočiti, ker je ta nastavitev uveljavljena na ravni sobe za vse datoteke."
+  },
+  {
+   "id": "Common:RoleEditorDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Delovanje' means functioning; the sibling roles say 'Operacije z obstoječimi datotekami'.",
+   "was": "Delovanje z obstoječimi datotekami: ogledovanje, urejanje, izpolnjevanje obrazcev, pregledovanje, komentiranje.",
+   "s": "Operacije z obstoječimi datotekami: ogledovanje, urejanje, izpolnjevanje obrazcev, pregledovanje, komentiranje."
+  },
+  {
+   "id": "Common:RoleFormFillerDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Delovanje' means functioning; the sibling roles say 'Operacije z obstoječimi datotekami'.",
+   "was": "Delovanje z obstoječimi datotekami: ogledovanje, izpolnjevanje obrazcev, pregledovanje, komentiranje.",
+   "s": "Operacije z obstoječimi datotekami: ogledovanje, izpolnjevanje obrazcev, pregledovanje, komentiranje."
+  },
+  {
+   "id": "Common:RoomDenyDownloadDisabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The neuter singular 'neomejeno' does not agree with the two masculine and neuter nouns and reads as an adverb.",
+   "was": "Prenos in kopiranje neomejeno",
+   "s": "Prenos in kopiranje nista omejena"
+  },
+  {
+   "id": "Common:RoomDenyDownloadEnabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The neuter singular 'omejeno' does not agree with the two nouns, which need the dual.",
+   "was": "Prenos in kopiranje omejeno",
+   "s": "Prenos in kopiranje sta omejena"
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pridobljena' means acquired; the room was restored, and the nominative section name cannot follow 'iz'.",
+   "was": "Soba pridobljena iz {{sectionName}}",
+   "s": "Soba obnovljena iz razdelka {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Presegla je meja' says that the limit exceeded something; the passive 'presežena' is needed, as in the knowledge base sibling.",
+   "was": "Presegla je meja shranjevanja v sobi (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Presežena je meja shranjevanja v sobi (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The phrase follows a user name in the nominative, so 'je bila dodeljena vloga' (which needs a dative) gives a broken sentence.",
+   "was": "je bila dodeljena vloga",
+   "s": "ima dodeljeno vlogo"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'backing up of rooms', but the option means the room where the backup is saved.",
+   "was": "Varnostno kopiranje sob",
+   "s": "Soba za varnostne kopije"
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Odpni' in a message to a user who is addressed formally elsewhere.",
+   "was": "Na vrhu ni mogoče pripeti več kot 10 sob. Odpni nekatere izmed teh, ki so trenutno pripete.",
+   "s": "Na vrh ni mogoče pripeti več kot 10 sob. Odpnite nekatere od trenutno pripetih."
+  },
+  {
+   "id": "Common:SalesDepartmentRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the request comes from the sales department, while the user sends it to them.",
+   "was": "Zahteva prodajnega oddelka",
+   "s": "Povpraševanje za prodajni oddelek"
+  },
+  {
+   "id": "Common:SameEmail",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'E-mail naslova' is English spelling; the settled term is 'e-poštni naslov'.",
+   "was": "Ne morete uporabljati istega e-mail naslova",
+   "s": "Ne morete uporabiti istega e-poštnega naslova"
+  },
+  {
+   "id": "Common:SearchBlock",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as the command 'search for a block' instead of the name of the block with search.",
+   "was": "Išči blok",
+   "s": "Iskalni blok"
+  }
+ ]
+}

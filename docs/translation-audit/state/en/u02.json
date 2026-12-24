@@ -1,0 +1,712 @@
+{
+ "lang": "en",
+ "unit": "u02",
+ "at": "2026-12-24T13:08:22.501Z",
+ "hashes": "491febd5f1376ca95779e6f62bc746468f57ad902313a2419b1fb5541afbe0693a2ab4cd199cc9730d21a3009e28009e1fd7970f2e320ce734c607fb26a99ab8a4d870c7e932cc618667e24299776811454d03d0e495a13560f839d360e364070e7d5ff92a0c36d6b088cc1c2c45311b4b09e62c298002b456b27458ca6f45b2d2f6f8c15c61c2b23264bac63baf384daccd111b70fe0a47e76f91185e648299f55e1e00ccc2b6d466e5af42e13f5d730879f05b9d383dac91601c8f713edf60f0447791e81667830447cec76d9a8d6bab8a46ea91376095eb913c167efb5945631f0fd48a1fd24497abfc355a5cdc216d98d0adb3155d424cc24d72e08ea45f6f500394ecf9871bb53c80335ce9ce7bdfa55a795a79fd3053d90839384c250f8b66ad4bb3bcc56311717b2b58cce763f34e6a496f1c32b5182d85ad7dc34fdd7497e12d279760f7fbdcb4ee9ddf51ec8ff1066122af46cafa6233e000564b21cc55366b1a9b2cf2906265f9e01920e35592d36860a16d1602e361be139a7092e97f17da9a3af7c603b19434949aba71177b9d0627b6e210c80f422543e623da1fb2f1d4921234f207520302ca349681c461f34a1cfc7cf5f31c92f92ece7fdb86db936f0350f1f9d59e868f0fc5c69daf55cc10e63de182b031b031ccc6c27a450706a357d21c3cff235b49f487ebef9ace2f9aaafba3daba97a262df4677ce0b0619c5b04bdd42849c267f49b90e02ba97130c97c809e4b51ce468c57692386bf21935371b33daf3ddace3dc424583691419a098fe23351ff33c0612bd51d228cdc6308ac3ec3dc001dbd023355f5f953ba9d99c26c9deca753c873295c94ec0ca1e7c1ae14730cc8334a1df926ae251f1d3b4a0e58193fc55bbb38d35d3b63eba2bdad399c9c737dec41be5c872f59bc271a6a51ab125d1afc407a67b3e9477ac6ea6d6e97a91d18ea95b4cd45b451273ba021cf53641fd9b86a5c70fada63b16245f7f13abccb2dfdd4dcbbb9d3e4ccaf2b8f395dac7406b8e773ecbe9b71b4e0c2c1621f7929da8b5a5ae3cbae70d5c412336cbf3e5d9a23683d26c5f58a3c5984b5f3cbac21ecc299d991a6c201626bf543043c04fcdc6b913ac15b377cc429007fc7d7aa4d39a288dc41e18b1ece9566686ca2eb0e581ff51a4d7686a831cc69d527297c56baff31898cf8268aad34017d5dca0843a205e6cdb3a8ae09e39169552069cbdcd8d5a7cb4f5228f93a2e5f7788717e187a254442eb3641ab3dcf2d9f416d9eb737da8bbe60fa8d9da3adae3dc4c77bd1f17d6d6cdf69dda8d29417f1f409a12d8337aedceef9d1f0ff450086cc00768d8a2f5c59b73abb4bc822d9e9052d90ee8adf06893aadb8bc6089f3e34dbbac9b4ec12353342f148329b5bd7a41e7602eae19b6a3b25853c3aefe7a83b757e7e7564e024c69ec538dcee5795e098492fadfbaee22c5a73493ff4f6a9f347ea52b321dad3ee3943f2443bed46823247045ad2f61c82b5560dd73c59b4e4cd883c0d6c0fe0b802e11ccdf6f8d852638a527f37f15901b9b8578e9dff42ff7d6097e04de08366e21a1ac21d3f87568d1e9c854543e6bef4b4c06e11123d0326388668b3495ff630914a6c2273301f8b627be8e75fee88bba243db6ff239dfb7372b9edbfabdb4d95e494faa0a0e2107a54797e0253d0eb7794b7ea3232dc4e7363de0b7c1a0193cf7b1f86217e1e543d7b29f6c69960d28213b9f98c642ba2c4a9460defa2539458c41fac2b01bc3a369f80e307fbc8a18956f801feed9bf7071c0a48d68b68430c2ccd150afbceef752de7978eb82fa64125ad1f524094b9189961522e8f83b593c6f7c1c0c62c5019fc29c835cea2d46fbb1757e75ef249d6a6ac8af3970cb0967152dbe5cb1be557df4ddaef28248771a0309cbf1c0a7aeb7b402937110b522e2c9016f6910f913a6def0bea70c18eaee258cc4613fa9ab9ab663bd4e2688cf0789cf425cabe3e31ffc83fc2bf2ae4326c60c7f14b86b071d896aa8a86f6c9632d6589cf2bd51c3e31a27d5aaeabb9f2a71f0d5072b04891a1c82383e7463729187f7d959a9e7c1fc8599a7cf1501489d4a2b699527d59494e894148c47908dbffd50c4a77c920c576c453ef44b63fde99c51cefcaef35174d71c1ff0e524743959c71dbe941af273dd1b2ddc40bf0cacd1e3c1a220e0c9e96fb709560bac2ce1014cfcae46586bb3ed37de752229956b97b22d1c4adce0496b966d4153f8c545bc99714fd587f293ca02e07eb4caaa23c08ad5687684d789f61f76459504bb69e8cf50bf17e886de8f96d618517e67b7513c09916ea4e6ba59b10f28ba6f3e28bade5d28ba95ba988d8498c430a5167d93c036e5819754a0790d156108d03c5a8a60e917342729454af4a3663e11cb3d7ad791bc1d7ac19777c871c3b8e5a3f25d636621060a00b21467e96389d28e792d0081f634202b5b55b9183c6408c0b20e823d501fd4ac430c7164c46776ff572078c58f331dc29159dce174a07967cbee3b046919cdb8185374c115239285ff4cacb438e0ecc179b845be676be2cc2dd325b1b0c15daa1169c6c48da18b465d45f9f9d9fe00490f46b88cc9daab4560a8157eacb72e9a613ae7e28bbbf8f9081248731a964f9ff98f2c68981734a0984b5225308adda56448f3038a1a9e296b00f33b7f4d38791094f72796983e86fa881f2254a66b388cdac4c5182bccd840898174024eb8b2382dbb39da331f32a00335cfcd28c8b88016426444c92c1ac8516259c5b6475611d02f9ceff9786b",
+ "findings": [
+  {
+   "id": "Common:BadgeAlertDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Not available for filling in this type of room\" is ungrammatical and reads as \"filling in\"; the interface says \"fill out\".",
+   "was": "Several roles are specified in this form. Forms with multiple roles are not available for filling in this type of room",
+   "s": "Several roles are specified in this form. Forms with multiple roles cannot be filled out in this type of room"
+  },
+  {
+   "id": "Common:BadgeDraftTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before \"form\".",
+   "was": "Assign users to roles to begin filling out form",
+   "s": "Assign users to roles to begin filling out the form"
+  },
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Keep follow up of form\" is broken English and \"your completion is recorded\" is unclear.",
+   "was": "Your completion is recorded, keep follow up of form.",
+   "s": "Your part has been recorded. Follow the progress of the form."
+  },
+  {
+   "id": "Common:BarMaintenanceDisclaimer",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "No comma after \"Please\" before an imperative; \"all the changes\" and \"during this day\" are also unidiomatic.",
+   "was": "Please, make sure that all the changes are successfully saved during this day.",
+   "s": "Please make sure that all changes are successfully saved on this day."
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"In the beta mode\" should have no article.",
+   "was": "Please note: you can enable RTL languages for the workspace interface in the beta mode. RTL support for the editors will be available soon.",
+   "s": "Please note: you can enable RTL languages for the workspace interface in beta mode. RTL support for the editors will be available soon."
+  },
+  {
+   "id": "Common:BrandNameSubtitleMobile",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A comma is missing before the non-restrictive \"which\" clause.",
+   "was": "Enter your company or brand name which will be displayed in notifications, exported spreadsheets, and other resources.",
+   "s": "Enter your company or brand name, which will be displayed in notifications, exported spreadsheets, and other resources."
+  },
+  {
+   "id": "Common:BrandingSubtitleMobile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before \"on-brand experience\".",
+   "was": "Upload your logo or generate it from text to provide on-brand experience to your users. These settings will affect all of your workspaces.",
+   "s": "Upload your logo or generate it from text to provide an on-brand experience to your users. These settings will affect all of your workspaces."
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "source_error",
+   "sev": "major",
+   "d": "The string is shown when the built-in AI service is disabled, but it reads as if the service were already enabled on the Services page.",
+   "was": "Built-in AI service, enabled on the <1>Services</1> page",
+   "s": "Built-in AI service, can be enabled on the <1>Services</1> page"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Than\" is missing after \"more\", so the sentence is broken.",
+   "was": "The pricing plans with more {{peopleNumber}} admins are available upon request only.",
+   "s": "Pricing plans with more than {{peopleNumber}} admins are available upon request only."
+  },
+  {
+   "id": "Common:BusinessTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before the plan name.",
+   "was": "You are using {{planName}} plan",
+   "s": "You are using the {{planName}} plan"
+  },
+  {
+   "id": "Common:ByServices",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling tab is \"By month\" in the singular; grouping labels take the singular.",
+   "was": "By services",
+   "s": "By service"
+  },
+  {
+   "id": "Common:BillingOverview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while navigation labels in the interface use sentence case (\"System overview\", \"Data backup\").",
+   "was": "Billing Overview",
+   "s": "Billing overview"
+  },
+  {
+   "id": "Common:ChangeLogoButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while sibling buttons use sentence case (\"Change quota\", \"Change room owner\").",
+   "was": "Change Logo",
+   "s": "Change logo"
+  },
+  {
+   "id": "Common:ChangeUserPermissions",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong preposition: permissions are changed for people, not \"to\" them.",
+   "was": "Change user permissions to the invited people or <1>upgrade your tariff plan</1>.",
+   "s": "Change user permissions for the invited people or <1>upgrade your tariff plan</1>."
+  },
+  {
+   "id": "Common:ChangeUserPermissionsOnly",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong preposition: permissions are changed for people, not \"to\" them.",
+   "was": "Change user permissions to the invited people.",
+   "s": "Change user permissions for the invited people."
+  },
+  {
+   "id": "Common:ChooseExpirationDate",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before \"availability period\".",
+   "was": "Limit availability period for this link by setting an expiration date.",
+   "s": "Limit the availability period for this link by setting an expiration date."
+  },
+  {
+   "id": "Common:Clean",
+   "type": "source_error",
+   "sev": "major",
+   "d": "The link empties the password field, which is \"Clear\"; \"Clean\" means to remove dirt.",
+   "was": "Clean",
+   "s": "Clear"
+  },
+  {
+   "id": "Common:CollaborationRoomTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room type names are mostly in title case (Encrypted Room, Virtual Data Room, Instructions Room), this one is not.",
+   "was": "Collaboration room",
+   "s": "Collaboration Room"
+  },
+  {
+   "id": "Common:Commentator",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same role is called \"Commenter\" in Common:RoleCommentator; \"commentator\" is a broadcaster or pundit.",
+   "was": "Commentator",
+   "s": "Commenter"
+  },
+  {
+   "id": "Common:ConfirmPayment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while other buttons use sentence case.",
+   "was": "Confirm Payment",
+   "s": "Confirm payment"
+  },
+  {
+   "id": "Common:ConvertToZip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong article: no particular archive was mentioned before, so \"a .zip file\" is needed.",
+   "was": "Files will be compressed into the <strong>.zip file</strong>",
+   "s": "Files will be compressed into a <strong>.zip file</strong>"
+  },
+  {
+   "id": "Common:CopyFolderItem",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "With the article \"The folder\" this is a full sentence and lacks the auxiliary verb.",
+   "was": "The folder <2>{{title}}</2> successfully copied to <1>{{folderName}}</1>",
+   "s": "The folder <2>{{title}}</2> was successfully copied to <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:CreateFolderDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, while the parallel file string (CreateDescription) has it.",
+   "was": "There will be two different folders in the destination",
+   "s": "There will be two different folders in the destination."
+  },
+  {
+   "id": "Common:CreateFormFillingRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same space type is written \"Form Filling space\" in messages and \"Form filling space\" here.",
+   "was": "Create Form filling space",
+   "s": "Create Form Filling space"
+  },
+  {
+   "id": "Common:CurrentDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while other option labels use sentence case.",
+   "was": "Current Date",
+   "s": "Current date"
+  },
+  {
+   "id": "Common:CustomFilterEnableDiscription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The file is a spreadsheet, not a \"table\"; the tense in \"users who opened\" is also wrong for a general rule.",
+   "was": "Custom filter is enabled for this table. Users who opened the file will be able to personalize the data display in the table.",
+   "s": "Custom filter is enabled for this spreadsheet. Users who open the file will be able to personalize the data display in the spreadsheet."
+  },
+  {
+   "id": "Common:CustomRoomTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room type names are mostly in title case (Encrypted Room, Virtual Data Room, Instructions Room), this one is not.",
+   "was": "Custom room",
+   "s": "Custom Room"
+  },
+  {
+   "id": "Common:DashboardInstallCancelled",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "British spelling; American English and the other strings use \"canceled\".",
+   "was": "Installation cancelled",
+   "s": "Installation canceled"
+  },
+  {
+   "id": "Common:DashboardInstallDoneTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Installed\" is capitalized in the middle of the phrase, unlike the sibling status titles.",
+   "was": "{{module}} Installed",
+   "s": "{{module}} installed"
+  },
+  {
+   "id": "Common:DecryptionPortalTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb \"is\" is missing.",
+   "was": "The decryption process in progress",
+   "s": "The decryption process is in progress"
+  },
+  {
+   "id": "Common:DeleteAIAgentDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Access\" is uncountable; the plural sibling already says \"user access\".",
+   "was": "The agent <1>\"{{agentName}}\"</1> will be permanently deleted. All data and user accesses will be lost.",
+   "s": "The agent <1>\"{{agentName}}\"</1> will be permanently deleted. All data and user access will be lost."
+  },
+  {
+   "id": "Common:DeleteFormSpaceConfirm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Access\" is uncountable; sibling strings say \"user access\".",
+   "was": "The space <strong>\"{{roomName}}\"</strong> will be permanently deleted. All data and user accesses will be lost.",
+   "s": "The space <strong>\"{{roomName}}\"</strong> will be permanently deleted. All data and user access will be lost."
+  },
+  {
+   "id": "Common:DeleteKnowledgeBaseConfirm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Access\" is uncountable; the plural sibling already says \"user access\".",
+   "was": "The knowledge base <1>\"{{name}}\"</1> will be permanently deleted. All data and user accesses will be lost.",
+   "s": "The knowledge base <1>\"{{name}}\"</1> will be permanently deleted. All data and user access will be lost."
+  },
+  {
+   "id": "Common:DeleteRoomConfirm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Access\" is uncountable; the plural sibling already says \"user access\".",
+   "was": "The room <strong>\"{{roomName}}\"</strong> will be permanently deleted. All data and user accesses will be lost.",
+   "s": "The room <strong>\"{{roomName}}\"</strong> will be permanently deleted. All data and user access will be lost."
+  },
+  {
+   "id": "Common:DeleteSkillSetConfirm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Access\" is uncountable; the plural sibling already says \"user access\".",
+   "was": "The skill set <1>\"{{name}}\"</1> will be permanently deleted. All data and user accesses will be lost.",
+   "s": "The skill set <1>\"{{name}}\"</1> will be permanently deleted. All data and user access will be lost."
+  },
+  {
+   "id": "Common:DeleteVersionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"It will be no possible\" is ungrammatical.",
+   "was": "You are about to delete a file version. It will be no possible to see or restore it anymore. Are you sure you want to continue?",
+   "s": "You are about to delete a file version. It will no longer be possible to view or restore it. Are you sure you want to continue?"
+  },
+  {
+   "id": "Common:DisableDownload",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"File content copy, file download\" is ungrammatical and differs from ContentRestricted, which names the same restriction \"content copying, file downloading and printing\".",
+   "was": "Restrict file content copy, file download and printing",
+   "s": "Restrict content copying, file downloading and printing"
+  },
+  {
+   "id": "Common:DocsConnectTrialDaysLeft",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Free\" is capitalized in the middle of the phrase.",
+   "was": "{{count}} Free days left",
+   "s": "{{count}} free days left"
+  },
+  {
+   "id": "Common:DontAskAgain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A toggle label should not end with a period; the neighboring toggle \"Display the file extension next to the file name\" does not.",
+   "was": "Don't ask for the file name again when creating a file.",
+   "s": "Don't ask for the file name again when creating a file"
+  },
+  {
+   "id": "Common:DownloadOperationTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"File downloading in progress\" is unidiomatic; the noun \"download\" is needed.",
+   "was": "File downloading in progress",
+   "s": "File download in progress"
+  },
+  {
+   "id": "Common:DueTodayProrationTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Amount\" is used with a countable noun; it must be \"number of admins\".",
+   "was": "Today, you're only paying for the selected amount of admins for the remaining days until your billing date. Moving forward, the full amount will be charged once per billing cycle on your regular billing date.",
+   "s": "Today, you're only paying for the selected number of admins for the remaining days until your billing date. Moving forward, the full amount will be charged once per billing cycle on your regular billing date."
+  },
+  {
+   "id": "Common:DuplicateFolderItem",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "With the article \"The folder\" this is a full sentence and lacks the auxiliary verb.",
+   "was": "The folder <2>{{title}}</2> successfully duplicated",
+   "s": "The folder <2>{{title}}</2> was successfully duplicated"
+  },
+  {
+   "id": "Common:EditAccessInfo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Unnatural calque (\"We specified how many users can have access to editing docs\") that does not explain the figures below it.",
+   "was": "We specified how many users can have access to editing docs.",
+   "s": "Here you can see how many users can edit documents."
+  },
+  {
+   "id": "Common:EmptyAIAgentsNotActiveYetDescriptionLine2",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, while the first line of the same description ends with one.",
+   "was": "AI usage is billed from your wallet balance",
+   "s": "AI usage is billed from your wallet balance."
+  },
+  {
+   "id": "Common:EmptyFilterDescriptionText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before \"filter\".",
+   "was": "No files or folders match this filter. Try a different one or clear filter to view all files.",
+   "s": "No files or folders match this filter. Try a different one or clear the filter to view all files."
+  },
+  {
+   "id": "Common:EmptyFilterRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Missing article before \"filter\", and the wording differs from all sibling strings (\"No agents match... remove the filter\").",
+   "was": "No room matches this filter. Try another or reset filter to view all rooms.",
+   "s": "No rooms match this filter. Try another or remove the filter to view all rooms."
+  },
+  {
+   "id": "Common:EnableAiRoomsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog enables AI Rooms (its body describes them), but the title names an \"AI Workspace\" that appears nowhere else.",
+   "was": "Enable AI Workspace?",
+   "s": "Enable AI Rooms?"
+  },
+  {
+   "id": "Common:EnableAutomaticBackup",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A toggle label should not end with a period; its explanation is a separate string.",
+   "was": "Enable automatic backup.",
+   "s": "Enable automatic backup"
+  },
+  {
+   "id": "Common:EncryptionPortalTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb \"is\" is missing.",
+   "was": "The encryption process in progress",
+   "s": "The encryption process is in progress"
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Encryption sealing\" is internal jargon and \"openable\" is awkward for a user-facing message.",
+   "was": "Encryption sealing failed for the uploaded file. It may not be openable; please remove it and re-upload.",
+   "s": "Could not finish encrypting the uploaded file. It may not open; please remove it and upload it again."
+  },
+  {
+   "id": "Common:ErrorReportDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong articles: \"personal data of the users\" and \"in the free form\".",
+   "was": "Open the report below to see what data is included. Error reports do not contain any personal data of the users. To help our team better understand the problem, describe it in the free form using the comment field.",
+   "s": "Open the report below to see what data is included. Error reports do not contain any personal user data. To help our team better understand the problem, describe it in your own words in the comment field."
+  },
+  {
+   "id": "Common:FileActionRequired",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other dialogs use straight double quotes.",
+   "was": "The destination already contains a file named «<1>{{fileName}}</1>».",
+   "s": "The destination already contains a file named \"<1>{{fileName}}</1>\"."
+  },
+  {
+   "id": "Common:FileCopiedTo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other strings use straight double quotes.",
+   "was": "Files copied to «{{folderTitle}}»",
+   "s": "Files copied to \"{{folderTitle}}\""
+  },
+  {
+   "id": "Common:FileCurrentlyEditedBy",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The passive progressive lacks \"being\"; the sibling EditingBy has it.",
+   "was": "File is currently edited by:",
+   "s": "File is currently being edited by:"
+  },
+  {
+   "id": "Common:FileMovedTo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other strings use straight double quotes.",
+   "was": "File moved to «{{folderTitle}}»",
+   "s": "File moved to \"{{folderTitle}}\""
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a calendar date, so the preposition \"on\" is missing.",
+   "was": "The file will be deleted permanently {{date}}",
+   "s": "The file will be permanently deleted on {{date}}"
+  },
+  {
+   "id": "Common:FilesAndFolderWillNotBeCopied",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Folder\" must be plural: the message covers the selected files and folders.",
+   "was": "Files and folder will not be copied",
+   "s": "Files and folders will not be copied"
+  },
+  {
+   "id": "Common:FilledOutForm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article in the history entry.",
+   "was": "Filled out form.",
+   "s": "Filled out the form."
+  },
+  {
+   "id": "Common:FillingFormRooms",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The room type label has reversed word order; the type is called \"Form filling\" everywhere else.",
+   "was": "Filling form",
+   "s": "Form filling"
+  },
+  {
+   "id": "Common:FirstAddPaymentMethod",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A comma is missing after the introductory \"First\".",
+   "was": "First you need to add a payment method",
+   "s": "First, you need to add a payment method"
+  },
+  {
+   "id": "Common:FolderActionRequired",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other dialogs use straight double quotes.",
+   "was": "The destination already contains a folder named «<1>{{folderName}}</1>».",
+   "s": "The destination already contains a folder named \"<1>{{folderName}}</1>\"."
+  },
+  {
+   "id": "Common:FoldersAndFilesWillBeCopied",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong preposition: items are copied \"to\" a destination.",
+   "was": "Folders and files will be copied in the destination",
+   "s": "Folders and files will be copied to the destination"
+  },
+  {
+   "id": "Common:ForLast12Months",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article: \"the last 12 months\".",
+   "was": "For last 12 months <1>({{startDate}} — {{endDate}})</1>",
+   "s": "For the last 12 months <1>({{startDate}} — {{endDate}})</1>"
+  },
+  {
+   "id": "Common:ForLast3Months",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article: \"the last 3 months\".",
+   "was": "For last 3 months <1>({{startDate}} — {{endDate}})</1>",
+   "s": "For the last 3 months <1>({{startDate}} — {{endDate}})</1>"
+  },
+  {
+   "id": "Common:ForLast6Months",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article: \"the last 6 months\".",
+   "was": "For last 6 months <1>({{startDate}} — {{endDate}})</1>",
+   "s": "For the last 6 months <1>({{startDate}} — {{endDate}})</1>"
+  },
+  {
+   "id": "Common:FormCompletelyFilled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article in the history entry.",
+   "was": "Completely filled out form.",
+   "s": "Completely filled out the form."
+  },
+  {
+   "id": "Common:FormPartiallyFilled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article in the history entry.",
+   "was": "Filled out part of form.",
+   "s": "Filled out part of the form."
+  },
+  {
+   "id": "Common:FormStartedToFill",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Started to fill\" is incomplete: the object is missing and the verb should be \"fill out\".",
+   "was": "Started to fill.",
+   "s": "Started filling out the form."
+  },
+  {
+   "id": "Common:FreeBackupsPerMonthWithPrice",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Per current month\" and \"per 1 backup\" are unidiomatic, and the second sentence lacks a colon or verb.",
+   "was": "Free backups: {{value}}/{{maxValue}} per current month. Additional backups {{currency}} per 1 backup. <1>Details</1>.",
+   "s": "Free backups: {{value}}/{{maxValue}} this month. Additional backups: {{currency}} per backup. <1>Details</1>."
+  },
+  {
+   "id": "Common:FreeDaysLeft",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Free\" is capitalized in the middle of the phrase.",
+   "was": "{{count}} Free days left",
+   "s": "{{count}} free days left"
+  },
+  {
+   "id": "Common:FromTo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"To\" is capitalized in the middle of the phrase.",
+   "was": "From <1>{{fromDate}}</1> To <2>{{toDate}}</2>",
+   "s": "From <1>{{fromDate}}</1> to <2>{{toDate}}</2>"
+  },
+  {
+   "id": "Common:GoToStripe",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The company name Stripe takes no article.",
+   "was": "Go to the Stripe",
+   "s": "Go to Stripe"
+  },
+  {
+   "id": "Common:GroupMaxAvailableRoleWarning",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"With the ... role as maximum\" is ungrammatical and hard to understand.",
+   "was": "Groups can be added to a room with the {{roleName}} role as maximum. However, you can change the role of individual users in the group after it has been successfully added.",
+   "s": "The highest role a group can have when added to a room is {{roleName}}. However, you can change the role of individual users in the group after it has been successfully added."
+  },
+  {
+   "id": "Common:GuestAgentMaxAvailableRoleWarning",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Plural \"Guests\" does not agree with \"assigned as Content creator\"; a role is assigned to someone.",
+   "was": "Guests cannot be assigned as Content creator.\nOnly Room admins, Full admins and Users are eligible for this role.",
+   "s": "Guests cannot be assigned the Content creator role.\nOnly Room admins, Full admins and Users are eligible for this role."
+  },
+  {
+   "id": "Common:GuestInvitation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order and article: \"wants to share with you the contact of the guest\".",
+   "was": "<1>{{displayName}}</1> wants to share with you the contact of the guest.",
+   "s": "<1>{{displayName}}</1> wants to share a guest's contact with you."
+  },
+  {
+   "id": "Common:HasFullAccess",
+   "type": "source_error",
+   "sev": "major",
+   "d": "The tooltip is shown for any owner or admin, but calls every user \"He\".",
+   "was": "He has full access to the room",
+   "s": "This user has full access to the room"
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before \"header\".",
+   "was": "You can disable header in the mobile version to limit access to the workspace sections (just like disabling the left menu in the desktop version).",
+   "s": "You can disable the header in the mobile version to limit access to the workspace sections (just like disabling the left menu in the desktop version)."
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other strings use straight double quotes.",
+   "was": "<1>«{{roomTitle}}»</1> agent created",
+   "s": "<1>\"{{roomTitle}}\"</1> agent created"
+  },
+  {
+   "id": "Common:HistoryFormSpaceCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other strings use straight double quotes.",
+   "was": "<1>«{{roomTitle}}»</1> space created",
+   "s": "<1>\"{{roomTitle}}\"</1> space created"
+  },
+  {
+   "id": "Common:HistoryKnowledgeBaseCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other strings use straight double quotes.",
+   "was": "<1>«{{roomTitle}}»</1> knowledge base copied",
+   "s": "<1>\"{{roomTitle}}\"</1> knowledge base copied"
+  },
+  {
+   "id": "Common:HistoryKnowledgeBaseCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other strings use straight double quotes.",
+   "was": "<1>«{{roomTitle}}»</1> knowledge base created",
+   "s": "<1>\"{{roomTitle}}\"</1> knowledge base created"
+  },
+  {
+   "id": "Common:HistoryRoomCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other strings use straight double quotes.",
+   "was": "<1>«{{roomTitle}}»</1> room copied",
+   "s": "<1>\"{{roomTitle}}\"</1> room copied"
+  },
+  {
+   "id": "Common:HistoryRoomCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other strings use straight double quotes.",
+   "was": "<1>«{{roomTitle}}»</1> room created",
+   "s": "<1>\"{{roomTitle}}\"</1> room created"
+  },
+  {
+   "id": "Common:HistorySkillSetCopied",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other strings use straight double quotes.",
+   "was": "<1>«{{roomTitle}}»</1> skill set copied",
+   "s": "<1>\"{{roomTitle}}\"</1> skill set copied"
+  },
+  {
+   "id": "Common:HistorySkillSetCreated",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Guillemets are not used in American English, and other strings use straight double quotes.",
+   "was": "<1>«{{roomTitle}}»</1> skill set created",
+   "s": "<1>\"{{roomTitle}}\"</1> skill set created"
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product calls it a \"workspace\", not a \"portal\", and \"portal blocking\" is unidiomatic.",
+   "was": "Insufficient credits. Top up {{amount}} today to avoid portal blocking after {{date}}.",
+   "s": "Insufficient credits. Top up {{amount}} today to avoid your workspace being blocked after {{date}}."
+  },
+  {
+   "id": "Common:InsufficientFundsWithContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is written \"Payer\" in the sibling messages about insufficient funds, but \"payer\" here.",
+   "was": "Your wallet has insufficient funds. Please reach out to the payer (<1>{{email}}</1>) to top it up and try the purchase again.",
+   "s": "Your wallet has insufficient funds. Please reach out to the Payer (<1>{{email}}</1>) to top it up and try the purchase again."
+  },
+  {
+   "id": "Common:IntegrationCreateStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before the instance; the service name is always Docs Connect.",
+   "was": "Create {{serviceName}} instance. Add {{devPack}} if you need branding options.",
+   "s": "Create a {{serviceName}} instance. Add {{devPack}} if you need branding options."
+  }
+ ]
+}

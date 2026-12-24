@@ -1,0 +1,2709 @@
+{
+ "lang": "ja-JP",
+ "unit": "terms",
+ "at": "2026-12-24T13:55:01.717Z",
+ "terms": {
+  "room": "ルーム",
+  "folder": "フォルダ",
+  "file": "ファイル",
+  "form": "フォーム",
+  "form space": "フォームスペース",
+  "template": "テンプレート",
+  "workspace": "ワークスペース",
+  "member": "メンバー",
+  "guest": "ゲスト",
+  "user": "ユーザー",
+  "group": "グループ",
+  "owner": "所有者",
+  "room admin": "ルーム管理者",
+  "room manager": "ルームマネージャー",
+  "agent manager": "エージェントマネージャー",
+  "form manager": "フォームマネージャー",
+  "administrator": "管理者",
+  "full admin": "スーパー管理者",
+  "payer": "支払人",
+  "role": "役割",
+  "recipient": "受信者",
+  "editor": "エディタ (app), 編集者 (person)",
+  "viewer": "閲覧者 (role), ビューア (app)",
+  "reviewer": "レビュアー",
+  "commenter": "コメンテーター",
+  "form filler": "フォーム入力者",
+  "content creator": "コンテンツ作成者",
+  "quota": "容量制限",
+  "storage": "ストレージ",
+  "backup": "バックアップ",
+  "restore": "復元",
+  "plugin": "プラグイン",
+  "add-on": "アドオン",
+  "subscription": "サブスクリプション",
+  "plan": "プラン",
+  "payment": "支払い",
+  "wallet": "ウォレット",
+  "top up": "チャージ",
+  "credit": "クレジット",
+  "invoice": "請求書",
+  "billing": "請求",
+  "link": "リンク",
+  "public link": "公開リンク",
+  "public room": "パブリックルーム",
+  "share": "共有",
+  "access rights": "アクセス権",
+  "invite": "招待",
+  "archive": "アーカイブ",
+  "trash": "ゴミ箱",
+  "tag": "タグ",
+  "logo": "ロゴ",
+  "branding": "ブランディング",
+  "webhook": "ウェブフック",
+  "API key": "APIキー",
+  "third-party": "サードパーティ",
+  "domain": "ドメイン",
+  "sign in": "サインイン",
+  "log out": "ログアウト",
+  "password": "パスワード",
+  "two-factor": "二要素認証",
+  "backup code": "バックアップコード",
+  "encryption": "暗号化",
+  "decryption": "復号",
+  "watermark": "透かし",
+  "vectorization": "ベクトル化",
+  "knowledge base": "ナレッジベース",
+  "skill": "スキル",
+  "AI agent": "AIエージェント",
+  "AI agents & tools": "AIエージェントとツール",
+  "AI search": "AI検索",
+  "MCP server": "MCPサーバー",
+  "AI provider": "AIプロバイダー",
+  "chat": "チャット",
+  "tool": "ツール",
+  "submission": "送信 (action), 回答 (result)",
+  "fill out": "記入する",
+  "version history": "バージョン履歴",
+  "notification": "通知",
+  "activity": "アクティビティ",
+  "session": "セッション",
+  "device": "デバイス",
+  "theme": "テーマ",
+  "language": "言語",
+  "integration": "統合",
+  "email": "メールアドレス",
+  "browser": "ブラウザ",
+  "filter": "フィルター",
+  "upload": "アップロード",
+  "download": "ダウンロード",
+  "copy": "コピー",
+  "move": "移動",
+  "rename": "名前の変更",
+  "delete": "削除",
+  "remove": "削除",
+  "disable": "無効にする",
+  "enable": "有効にする",
+  "save": "保存",
+  "apply": "適用",
+  "cancel": "キャンセル",
+  "settings": "設定"
+ },
+ "findings": [
+  {
+   "id": "Common:AboutCompanyEmailTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 「メールアドレス」 in the interface, not 「Eメール」",
+   "was": "Eメール",
+   "s": "メールアドレス"
+  },
+  {
+   "id": "Common:AgentManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role description and the other manager roles say 「マネージャー」, the label says 「管理者」",
+   "was": "エージェント管理者",
+   "s": "エージェントマネージャー"
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「AIチャット」 is written without a space elsewhere",
+   "was": "AI チャット",
+   "s": "AIチャット"
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「AIチャット」 is written without a space elsewhere",
+   "was": "AI チャット",
+   "s": "AIチャット"
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product says 「ワークスペース」, not 「ポータル」, and the Payer label is 「支払人」",
+   "was": "ポータルのウォレットの残高が不足しています。支払い担当者に連絡してチャージしてください",
+   "s": "ワークスペースのウォレットの残高が不足しています。支払人に連絡してチャージしてください"
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room admin is 「ルーム管理者」 in other strings",
+   "was": "新しい所有者はスーパー管理者またはルームの管理者である必要があります。ユーザーとゲストはエージェントを所有できません。",
+   "s": "新しい所有者はスーパー管理者またはルーム管理者である必要があります。ユーザーとゲストはエージェントを所有できません。"
+  },
+  {
+   "id": "Common:AIProjectChangeOwnerLeaveInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room admin is 「ルーム管理者」 in other strings",
+   "was": "新しい所有者はスーパー管理者またはルームの管理者である必要があります。ユーザーとゲストはエージェントを所有できません。エージェントからも退出すると、このエージェントとの会話（会話内のファイルを含む）は完全に削除されます。",
+   "s": "新しい所有者はスーパー管理者またはルーム管理者である必要があります。ユーザーとゲストはエージェントを所有できません。エージェントからも退出すると、このエージェントとの会話（会話内のファイルを含む）は完全に削除されます。"
+  },
+  {
+   "id": "Common:AIProjectInviteSourcesAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Role is 「役割」 in the interface, not 「ロール」",
+   "was": "このエージェントに招待されたユーザーは全員、エージェントのすべてのスキルセットとナレッジベースで閲覧者のロールを得ます。",
+   "s": "このエージェントに招待されたユーザーは全員、エージェントのすべてのスキルセットとナレッジベースで閲覧者の役割を得ます。"
+  },
+  {
+   "id": "Common:AIProjectReadOnly",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Agent manager is 「エージェントマネージャー」 in the role description",
+   "was": "このエージェントはあなたには読み取り専用です。チャットはできますが、設定を変更できるのはエージェント管理者のみです。",
+   "s": "このエージェントはあなたには読み取り専用です。チャットはできますが、設定を変更できるのはエージェントマネージャーのみです。"
+  },
+  {
+   "id": "Common:AllRooms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 「ルーム」 everywhere else; 「全室」 reads like hotel rooms",
+   "was": "全室",
+   "s": "すべてのルーム"
+  },
+  {
+   "id": "Common:ArbiterOpenAiArbiter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI Arbiter is 「AIアービター」 everywhere else",
+   "was": "AI Arbiter を開く",
+   "s": "AIアービターを開く"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Role is 「役割」 in the interface, not 「ロール」",
+   "was": "フォームは{{roomName}}に正常に送信されました。選択したユーザーに受信者ロールを割り当てて、フォームへの入力が可能です。今すぐ続行しますか、後で戻りますか？",
+   "s": "フォームは{{roomName}}に正常に送信されました。選択したユーザーに受信者の役割を割り当てて、フォームへの入力が可能です。今すぐ続行しますか、後で戻りますか？"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product says 「ワークスペース」, not 「ポータル」",
+   "was": "お支払いを待っています。資金がウォレットに入金されたら、ポータルのブロックを回避するため、{{date}}までにプランの料金をお支払いください。",
+   "s": "お支払いを待っています。資金がウォレットに入金されたら、ワークスペースのブロックを回避するため、{{date}}までにプランの料金をお支払いください。"
+  },
+  {
+   "id": "Common:BillingPaymentMethodCardDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role label is 「支払人」, not 「支払者」",
+   "was": "連携されたカードと支払者の詳細",
+   "s": "連携されたカードと支払人の詳細"
+  },
+  {
+   "id": "Common:CannotTransferFolderFromPrivateRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーを暗号化ルームの外に移動またはコピーすることはできません。",
+   "s": "フォルダを暗号化ルームの外に移動またはコピーすることはできません。"
+  },
+  {
+   "id": "Common:ChangeRoomOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "部屋の所有者を変更",
+   "s": "ルームの所有者を変更"
+  },
+  {
+   "id": "Common:ChangeShedule",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Status label reads as a past action by the user",
+   "was": "変更の予定を立てました",
+   "s": "変更が予定されています"
+  },
+  {
+   "id": "Common:Connected",
+   "type": "style",
+   "sev": "major",
+   "d": "Status badge should be 「接続済み」; 「つながっている」 is colloquial",
+   "was": "つながっている",
+   "s": "接続済み"
+  },
+  {
+   "id": "Common:CopyFolderItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダー<2>{{title}}</2>が<1>{{folderName}}</1>に正常にコピーされました",
+   "s": "フォルダ<2>{{title}}</2>が<1>{{folderName}}</1>に正常にコピーされました"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallBulletAIDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The AI experts are 「エキスパート」 elsewhere, not 「専門家」",
+   "was": "アービターは多数決ではなく、推論の質によって各専門家の回答を評価し、単一の信頼できる結論を提供します。",
+   "s": "アービターは多数決ではなく、推論の質によって各エキスパートの回答を評価し、単一の信頼できる結論を提供します。"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallConfirmIntro",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The AI experts are 「エキスパート」 elsewhere, not 「専門家」",
+   "was": "複数のAI専門家に同じ質問をして、アービターに回答を評価させてください — そして単一のよく推論された評決を得ます。すぐにすべてをセットアップします。",
+   "s": "複数のAIエキスパートに同じ質問をして、アービターに回答を評価させてください — そして単一のよく推論された評決を得ます。すぐにすべてをセットアップします。"
+  },
+  {
+   "id": "Common:DatabasePort",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "「港」 is a sea port, not a network port",
+   "was": "港",
+   "s": "ポート"
+  },
+  {
+   "id": "Common:DeleteForeverNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Permanent deletion is 「完全に」 or 「永久に」 elsewhere, not 「永遠に」",
+   "was": "{{sectionName}}セクションのすべてのアイテムは永遠に削除されます。復元することはできません。",
+   "s": "{{sectionName}}セクションのすべてのアイテムは完全に削除されます。復元することはできません。"
+  },
+  {
+   "id": "Common:DenyAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "ファイルやフォルダーを閲覧、編集、または管理するアクセス権がありません。",
+   "s": "ファイルやフォルダを閲覧、編集、または管理するアクセス権がありません。"
+  },
+  {
+   "id": "Common:DisableNotifications",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing 「に」 in 「オフにする」",
+   "was": "通知をオフする",
+   "s": "通知をオフにする"
+  },
+  {
+   "id": "Common:DocumentAgentTaskLogCustomFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "任意のフォルダー",
+   "s": "任意のフォルダ"
+  },
+  {
+   "id": "Common:DownloadAs",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Menu item starts with a dangling particle",
+   "was": "としてダウンロード",
+   "s": "形式を指定してダウンロード"
+  },
+  {
+   "id": "Common:DownloadDecryptedCopy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 「復号」 in most strings, not 「復号化」",
+   "was": "復号化されたコピー",
+   "s": "復号されたコピー"
+  },
+  {
+   "id": "Common:DownloadReportBtnText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Button reads as a report about downloads; the same English is 「レポートをダウンロード」 elsewhere",
+   "was": "ダウンロードのレポート",
+   "s": "レポートをダウンロード"
+  },
+  {
+   "id": "Common:DuplicateFolderItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダー <2>{{title}}</2> が正常に複製されました",
+   "s": "フォルダ <2>{{title}}</2> が正常に複製されました"
+  },
+  {
+   "id": "Common:EditLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Edit is 「編集」 in the sibling link commands, not 「変更」",
+   "was": "リンクの変更",
+   "s": "リンクの編集"
+  },
+  {
+   "id": "Common:EmbeddingBarDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is written with a doubled word 「スーパー管理者管理者」",
+   "was": "埋め込みは、JavaScript SDKの設定でスーパー管理者管理者が指定したURLに対してのみ機能します。",
+   "s": "埋め込みは、JavaScript SDKの設定でスーパー管理者が指定したURLに対してのみ機能します。"
+  },
+  {
+   "id": "Common:EmptyAIAgentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 「ナレッジベース」 in the interface, not 「知識ベース」",
+   "was": "知識ベースを追加し、最適なモデルを選択し、{{mcpServer}}を接続することで、チーム向けのパーソナライズされたアシスタントを設定します。同僚を招待して共同作業し、エージェントのチャット機能を最大限に活用してください。",
+   "s": "ナレッジベースを追加し、最適なモデルを選択し、{{mcpServer}}を接続することで、チーム向けのパーソナライズされたアシスタントを設定します。同僚を招待して共同作業し、エージェントのチャット機能を最大限に活用してください。"
+  },
+  {
+   "id": "Common:EmptyDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Room is 「ルーム」; 「別室」 means another physical room",
+   "was": "以前にワークスペースや別室に招待したユーザーのリストがここに表示されます。これらのユーザーをいつでもコラボレーションのために招待することができるようになります。",
+   "s": "以前にワークスペースや個別のルームに招待したユーザーのリストがここに表示されます。これらのユーザーをいつでもコラボレーションのために招待することができるようになります。"
+  },
+  {
+   "id": "Common:EmptyFilterDescriptionText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes 「フィルター」 with 「フィルタ」, and folder is mostly spelled 「フォルダ」",
+   "was": "このフィルターに一致するファイルやフォルダーはありません。別のフィルタを試すか、フィルタを解除してすべてのファイルを表示してください。",
+   "s": "このフィルターに一致するファイルやフォルダはありません。別のフィルターを試すか、フィルターを解除してすべてのファイルを表示してください。"
+  },
+  {
+   "id": "Common:EmptyFilterFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filter is spelled 「フィルター」 elsewhere, not 「フィルタ」",
+   "was": "このフィルタに一致するファイルやフォルダはありません。別のフィルタを適用するか、フィルタを解除してすべてのファイルを表示してください。",
+   "s": "このフィルターに一致するファイルやフォルダはありません。別のフィルターを適用するか、フィルターを解除してすべてのファイルを表示してください。"
+  },
+  {
+   "id": "Common:EmptyFilterRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filter is spelled 「フィルター」 elsewhere, not 「フィルタ」",
+   "was": "この条件に一致するルームはありません。別の条件で検索するか、フィルタをリセットしてすべてのルームを表示してください。",
+   "s": "この条件に一致するルームはありません。別の条件で検索するか、フィルターをリセットしてすべてのルームを表示してください。"
+  },
+  {
+   "id": "Common:EmptyShareDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "ここでは、他のワークスペースのメンバーがあなたと共有したファイルやフォルダーを見つけることができます。あなた自身のファイルやルームの内容はここには表示されません。",
+   "s": "ここでは、他のワークスペースのメンバーがあなたと共有したファイルやフォルダを見つけることができます。あなた自身のファイルやルームの内容はここには表示されません。"
+  },
+  {
+   "id": "Common:EmptyTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "ごみ箱を空にする",
+   "s": "ゴミ箱を空にする"
+  },
+  {
+   "id": "Common:EnableAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「AIチャット」 is written without a space elsewhere",
+   "was": "AI検索エンジンを使用して、インターネットからのリアルタイム情報でAI チャットを強化します",
+   "s": "AI検索エンジンを使用して、インターネットからのリアルタイム情報でAIチャットを強化します"
+  },
+  {
+   "id": "Common:EncryptedNameCheckFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "保存先フォルダー内の名前を確認できなかったため、ファイルはアップロードされませんでした。もう一度お試しください。",
+   "s": "保存先フォルダ内の名前を確認できなかったため、ファイルはアップロードされませんでした。もう一度お試しください。"
+  },
+  {
+   "id": "Common:FileAvailableViaParentFolderLinkDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "このファイルは親フォルダーからの共有リンクを介してアクセスできますが、特定の権限を持つカスタム外部リンクを作成することができます。",
+   "s": "このファイルは親フォルダからの共有リンクを介してアクセスできますが、特定の権限を持つカスタム外部リンクを作成することができます。"
+  },
+  {
+   "id": "Common:FileAvailableViaParentFolderLinkTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "親フォルダーリンクを介して利用可能なファイル",
+   "s": "親フォルダリンクを介して利用可能なファイル"
+  },
+  {
+   "id": "Common:FillFormButton",
+   "type": "style",
+   "sev": "minor",
+   "d": "Noun phrase on a button; the other fill commands are verbs with 「記入」",
+   "was": "フォームへの入力",
+   "s": "フォームに記入"
+  },
+  {
+   "id": "Common:FillOutTheForm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing particle after 「フォーム」",
+   "was": "フォーム記入する",
+   "s": "フォームに記入する"
+  },
+  {
+   "id": "Common:FixInSkillEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is mostly spelled 「エディタ」",
+   "was": "スキルエディターで修正",
+   "s": "スキルエディタで修正"
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "このフォルダーは親フォルダーからの共有リンクを介してアクセス可能ですが、特定の権限を持つカスタム外部リンクを作成することができます。",
+   "s": "このフォルダは親フォルダからの共有リンクを介してアクセス可能ですが、特定の権限を持つカスタム外部リンクを作成することができます。"
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "親フォルダーリンクを介して利用可能なフォルダー",
+   "s": "親フォルダリンクを介して利用可能なフォルダ"
+  },
+  {
+   "id": "Common:Folders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The singular label is 「フォルダ」, the plural 「フォルダー」",
+   "was": "フォルダー",
+   "s": "フォルダ"
+  },
+  {
+   "id": "Common:FolderUploadNotSupportedInPrivateRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーは暗号化ルームにアップロードできないため、スキップされました。",
+   "s": "フォルダは暗号化ルームにアップロードできないため、スキップされました。"
+  },
+  {
+   "id": "Common:FormEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is mostly spelled 「エディタ」",
+   "was": "フォームエディター",
+   "s": "フォームエディタ"
+  },
+  {
+   "id": "Common:FormStoppedNotify",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Toast is a noun phrase; the webhook event says 「フォームが停止しました」",
+   "was": "中止されているフォーム。",
+   "s": "フォームが停止しました。"
+  },
+  {
+   "id": "Common:FromTemplateRoomInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "テンプレートに基づいてルームを作成します。すべての設定、ユーザー、フォルダー、およびファイルは、選択されたルームのテンプレートから取得されます。",
+   "s": "テンプレートに基づいてルームを作成します。すべての設定、ユーザー、フォルダ、およびファイルは、選択されたルームのテンプレートから取得されます。"
+  },
+  {
+   "id": "Common:FullAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "ファイルとフォルダーに関する操作：共有、作成、アップロード、編集、レビュー、移動、および削除。",
+   "s": "ファイルとフォルダに関する操作：共有、作成、アップロード、編集、レビュー、移動、および削除。"
+  },
+  {
+   "id": "Common:GroupMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "グループは{{roleName}}役割を最大として、ルームに追加することができます。ただし、グループの追加に成功した後、グループ内の個々のユーザの役割を変更することができます。",
+   "s": "グループは{{roleName}}役割を最大として、ルームに追加することができます。ただし、グループの追加に成功した後、グループ内の個々のユーザーの役割を変更することができます。"
+  },
+  {
+   "id": "Common:InsufficientCreditsContactPayer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role label is 「支払人」, not 「支払い担当者」",
+   "was": "選択したストレージ容量に対してクレジットが不足しています。支払い担当者（<1>{{payerContact}}</1>）に連絡してウォレットにチャージするか、より少ない容量を選択してください。",
+   "s": "選択したストレージ容量に対してクレジットが不足しています。支払人（<1>{{payerContact}}</1>）に連絡してウォレットにチャージするか、より少ない容量を選択してください。"
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product says 「ワークスペース」, not 「ポータル」",
+   "was": "クレジットが不足しています。{{date}}以降のポータルのブロックを回避するため、本日中に{{amount}}をチャージしてください。",
+   "s": "クレジットが不足しています。{{date}}以降のワークスペースのブロックを回避するため、本日中に{{amount}}をチャージしてください。"
+  },
+  {
+   "id": "Common:InsufficientFundsContactPayerShort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role label is 「支払人」, not 「支払い担当者」",
+   "was": "支払い担当者に連絡してウォレットにチャージしてください",
+   "s": "支払人に連絡してウォレットにチャージしてください"
+  },
+  {
+   "id": "Common:InsufficientFundsWithContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payer is 「支払人」 and top up is 「チャージ」 in the interface",
+   "was": "あなたのウォレットの残高が不足しています。支払い担当者（<1>{{email}}</1>）に連絡して残高を追加した後、再度購入を試みてください。",
+   "s": "あなたのウォレットの残高が不足しています。支払人（<1>{{email}}</1>）に連絡してチャージした後、再度購入を試みてください。"
+  },
+  {
+   "id": "Common:IntegrationInstallOwnStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is mostly spelled 「エディタ」",
+   "was": "アプリケーションに{{organizationName}} {{productName}} APIを実装します。ドキュメントURL、コールバックURL、キーを含むエディター構成を生成し、ページ上にエディターを読み込み、編集済みドキュメントをストレージに保存し直すためにコールバックを処理します。",
+   "s": "アプリケーションに{{organizationName}} {{productName}} APIを実装します。ドキュメントURL、コールバックURL、キーを含むエディタ構成を生成し、ページ上にエディタを読み込み、編集済みドキュメントをストレージに保存し直すためにコールバックを処理します。"
+  },
+  {
+   "id": "Common:KeyLockBrowserNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Browser is mostly spelled 「ブラウザ」",
+   "was": "これらの設定はこのブラウザーにのみ適用されます。",
+   "s": "これらの設定はこのブラウザにのみ適用されます。"
+  },
+  {
+   "id": "Common:KnowledgeDisabledSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 「ナレッジベース」 in the interface, not 「知識ベース」",
+   "was": "知識ベースが正常に無効化されました",
+   "s": "ナレッジベースが正常に無効化されました"
+  },
+  {
+   "id": "Common:KnowledgeEnabledSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 「ナレッジベース」 in the interface, not 「知識ベース」",
+   "was": "知識ベースが正常に有効化されました",
+   "s": "ナレッジベースが正常に有効化されました"
+  },
+  {
+   "id": "Common:KnowledgeKeyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 「ナレッジベース」 in the interface, not 「知識ベース」",
+   "was": "知識ベースプロバイダーから取得したAPIキーを入力してください",
+   "s": "ナレッジベースプロバイダーから取得したAPIキーを入力してください"
+  },
+  {
+   "id": "Common:KnowledgeUnavailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 「ナレッジベース」 in the interface, not 「知識ベース」",
+   "was": "知識ベースをご利用いただけません",
+   "s": "ナレッジベースをご利用いただけません"
+  },
+  {
+   "id": "Common:LeaveAgentConversationsWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Agent manager is 「エージェントマネージャー」 in the role description",
+   "was": "このエージェントから本当に退出しますか？このエージェントとの会話（会話内のファイルを含む）は完全に削除されます。エージェント管理者からの新しい招待で再度参加できますが、会話は復元されません。",
+   "s": "このエージェントから本当に退出しますか？このエージェントとの会話（会話内のファイルを含む）は完全に削除されます。エージェントマネージャーからの新しい招待で再度参加できますが、会話は復元されません。"
+  },
+  {
+   "id": "Common:LeftAndAppointNewOwner",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing particle after 「あなた」",
+   "was": "あなた退室し、新しい所有者を任命しました。",
+   "s": "ルームから退室し、新しい所有者を任命しました"
+  },
+  {
+   "id": "Common:LogoAbout",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is 「ロゴ」 in the interface, not 「ロゴマーク」",
+   "was": "「詳細情報」ページ用のロゴマーク",
+   "s": "「詳細情報」ページ用のロゴ"
+  },
+  {
+   "id": "Common:LogoCompact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Logo is 「ロゴ」 in the interface, not 「ロゴマーク」",
+   "was": "左側のコンパクトメニュー用のロゴマーク",
+   "s": "左側のコンパクトメニュー用のロゴ"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「エディターズヘッダー」 is a transliteration; editor is 「エディタ」",
+   "was": "エディターズヘッダーのロゴ",
+   "s": "エディタのヘッダー用のロゴ"
+  },
+  {
+   "id": "Common:LogoutButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The command is 「ログアウト」 in the other strings, not 「サインアウト」",
+   "was": "サインアウト",
+   "s": "ログアウト"
+  },
+  {
+   "id": "Common:ManageGroupRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "部屋グループの管理",
+   "s": "ルームグループの管理"
+  },
+  {
+   "id": "Common:ManageSources",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "作業フォルダーを管理...",
+   "s": "作業フォルダを管理..."
+  },
+  {
+   "id": "Common:MaximumNumberOfExternalLinksCreated",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Should say that the maximum has been reached; reads as a label for the maximum number",
+   "was": "作成される外部リンクの最大数",
+   "s": "外部リンクの作成数が上限に達しました"
+  },
+  {
+   "id": "Common:MoveFolderItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダー <2>{{title}}</2> が <1>{{folderName}}</1> に正常に移動されました",
+   "s": "フォルダ <2>{{title}}</2> が <1>{{folderName}}</1> に正常に移動されました"
+  },
+  {
+   "id": "Common:MoveTo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Selector title starts with a dangling particle; its sibling Restore to is 「復元先」",
+   "was": "に移動します",
+   "s": "移動先"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is 「チャージ」 everywhere else, not 「入金」",
+   "was": "ウォレットの残高が不足しています。ウォレットへの入金をお願いします。",
+   "s": "ウォレットの残高が不足しています。ウォレットにチャージしてください。"
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken particles 「支払者はのみ」; the Payer label is 「支払人」",
+   "was": "支払者はのみこのセクションを管理できます。<1>詳細はこちら</1>",
+   "s": "支払人のみがこのセクションを管理できます。<1>詳細はこちら</1>"
+  },
+  {
+   "id": "Common:OwnerChange",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Owner is 「所有者」 in the interface, not 「オーナー」",
+   "was": "オーナー変更",
+   "s": "所有者を変更"
+  },
+  {
+   "id": "Common:PasswordProtectedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダー <1>{{folderName}}</1> はパスワードで保護されています。パスワードを入力してください",
+   "s": "フォルダ <1>{{folderName}}</1> はパスワードで保護されています。パスワードを入力してください"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "ファイル <1>{{fileName}}</1> はパスワードで保護されたフォルダーにあります。フォルダーのパスワードを入力してください",
+   "s": "ファイル <1>{{fileName}}</1> はパスワードで保護されたフォルダにあります。フォルダのパスワードを入力してください"
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダー <1>{{folderName}}</1> はパスワード保護されたフォルダーにあります。フォルダーのパスワードを入力してください。",
+   "s": "フォルダ <1>{{folderName}}</1> はパスワード保護されたフォルダにあります。フォルダのパスワードを入力してください。"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダー <1>{{folderName}}</1> はパスワード保護されたルームにあります。ルームのパスワードを入力してください",
+   "s": "フォルダ <1>{{folderName}}</1> はパスワード保護されたルームにあります。ルームのパスワードを入力してください"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role label is 「支払人」, not 「支払者」",
+   "was": "<1>支払い方法の連携が解除されました。</1> 追加するには、支払者 <2>{{email}}</2> にご連絡ください",
+   "s": "<1>支払い方法の連携が解除されました。</1> 追加するには、支払人 <2>{{email}}</2> にご連絡ください"
+  },
+  {
+   "id": "Common:PluginDisabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "Toast is a bare noun phrase that does not say the plugin was just disabled",
+   "was": "プラグイン無効",
+   "s": "プラグインが無効になりました"
+  },
+  {
+   "id": "Common:PluginEnabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "Toast is a bare noun phrase that does not say the plugin was just enabled",
+   "was": "プラグイン有効",
+   "s": "プラグインが有効になりました"
+  },
+  {
+   "id": "Common:PortalQuotaLimitWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "ワークスペースのクォータ制限に近づいています。",
+   "s": "ワークスペースの容量制限に近づいています。"
+  },
+  {
+   "id": "Common:PortalQuotaReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "ワークスペースのクォータ制限に達しました。",
+   "s": "ワークスペースの容量制限に達しました。"
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 「ナレッジベース」 in the interface, not 「知識ベース」",
+   "was": "このファイルは、知識ベースの一部としてAIが利用できるよう分析・処理中です。準備が完了次第、検索、要約、その他のAI機能で利用可能になります。",
+   "s": "このファイルは、ナレッジベースの一部としてAIが利用できるよう分析・処理中です。準備が完了次第、検索、要約、その他のAI機能で利用可能になります。"
+  },
+  {
+   "id": "Common:PreventDownloadFilesAndFolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "この設定を有効にした後、リンク経由で共有されたこの部屋からのファイルとフォルダのダウンロードが無効になります",
+   "s": "この設定を有効にした後、リンク経由で共有されたこのルームからのファイルとフォルダのダウンロードが無効になります"
+  },
+  {
+   "id": "Common:PrivateLinkAddressUnavailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room manager is rendered with the name of another role, Room admin 「ルーム管理者」",
+   "was": "現在の暗号化キーではリンクのアドレスを開けません。別のルーム管理者にリンクのコピーを依頼するか、新しいリンクを作成してください。",
+   "s": "現在の暗号化キーではリンクのアドレスを開けません。別のルームマネージャーにリンクのコピーを依頼するか、新しいリンクを作成してください。"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureBody",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Browser is mostly spelled 「ブラウザ」",
+   "was": "暗号化はすべてお使いのブラウザー内で実行されるため、ファイルを読めるのは招待した相手だけです。お使いの ワークスペース が配信するコードを信頼することになります。使用していないときはセッションをロックしてください。",
+   "s": "暗号化はすべてお使いのブラウザ内で実行されるため、ファイルを読めるのは招待した相手だけです。お使いの ワークスペース が配信するコードを信頼することになります。使用していないときはセッションをロックしてください。"
+  },
+  {
+   "id": "Common:PrivateRoomDisclosureTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Browser is mostly spelled 「ブラウザ」",
+   "was": "ブラウザー上のエンドツーエンド暗号化",
+   "s": "ブラウザ上のエンドツーエンド暗号化"
+  },
+  {
+   "id": "Common:PrivateRoomDocServiceNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is mostly spelled 「エディタ」",
+   "was": "暗号化ルームを作成できません: このワークスペースに接続されているエディターは暗号化されたファイルを扱えません。",
+   "s": "暗号化ルームを作成できません: このワークスペースに接続されているエディタは暗号化されたファイルを扱えません。"
+  },
+  {
+   "id": "Common:PrivateRoomEditorNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is mostly spelled 「エディタ」",
+   "was": "暗号化されたファイルはこのエディターでは開けません。",
+   "s": "暗号化されたファイルはこのエディタでは開けません。"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyCreateFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "ファイルやフォルダーを作成して、ルームでの作業を始めましょう",
+   "s": "ファイルやフォルダを作成して、ルームでの作業を始めましょう"
+  },
+  {
+   "id": "Common:PrivateRoomFolderDownloadNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "暗号化ルーム内ではフォルダーのダウンロードはサポートされていません。",
+   "s": "暗号化ルーム内ではフォルダのダウンロードはサポートされていません。"
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product says 「ワークスペース」, not 「ポータル」",
+   "was": "ポータルにカードが保存されると、プロモーションコードを利用できます。料金は発生しません。カードはアカウントに保存されるだけです。",
+   "s": "ワークスペースにカードが保存されると、プロモーションコードを利用できます。料金は発生しません。カードはアカウントに保存されるだけです。"
+  },
+  {
+   "id": "Common:QuickSharing",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sharing is 「共有」 in the interface, not 「シェア」",
+   "was": "クイックシェア",
+   "s": "クイック共有"
+  },
+  {
+   "id": "Common:RecoveryKitStorageText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "この文書を印刷して安全な場所に保管するか、暗号化された保管場所に保存してください。ダウンロードフォルダーや暗号化されていないクラウドストレージに放置しないでください。",
+   "s": "この文書を印刷して安全な場所に保管するか、暗号化された保管場所に保存してください。ダウンロードフォルダや暗号化されていないクラウドストレージに放置しないでください。"
+  },
+  {
+   "id": "Common:RecoveryPhraseWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 「復号」 in most strings, not 「復号化」",
+   "was": "このフレーズを持つ人は誰でもファイルを復号化できます。絶対に共有しないでください。弊社では復元できません。",
+   "s": "このフレーズを持つ人は誰でもファイルを復号できます。絶対に共有しないでください。弊社では復元できません。"
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 「復号」 in most strings, not 「復号化」",
+   "was": "このユーザーを暗号化ルームから削除しますか？ユーザーのラップされたキーはすべての既存ファイルから削除されるため、新しいコピーをダウンロードできなくなります。ただし、デバイス上ですでに復号化されたものには引き続きアクセスできる可能性があります。",
+   "s": "このユーザーを暗号化ルームから削除しますか？ユーザーのラップされたキーはすべての既存ファイルから削除されるため、新しいコピーをダウンロードできなくなります。ただし、デバイス上ですでに復号されたものには引き続きアクセスできる可能性があります。"
+  },
+  {
+   "id": "Common:Restore",
+   "type": "terminology",
+   "sev": "major",
+   "d": "「元に戻す」 is the word for Undo; restoring an item is 「復元」 in the other strings",
+   "was": "元に戻す",
+   "s": "復元"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmReplaceText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 「所有者」 in the interface, not 「オーナー」",
+   "was": "このプロセスは、オーナー、ユーザー、設定を含む、すべての現在のデータを完全に置き換えます。",
+   "s": "このプロセスは、所有者、ユーザー、設定を含む、すべての現在のデータを完全に置き換えます。"
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is 「ナレッジベース」 in the interface, not 「知識ベース」",
+   "was": "コンテンツ作成者はチャットを使用したり、結果ストレージ内のファイルを操作したりできます。\n知識ベースにファイルをアップロードすることはできますが、ユーザーの管理やエージェントの設定へのアクセスはできません。",
+   "s": "コンテンツ作成者はチャットを使用したり、結果ストレージ内のファイルを操作したりできます。\nナレッジベースにファイルをアップロードすることはできますが、ユーザーの管理やエージェントの設定へのアクセスはできません。"
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Result storage is 「結果ストレージ」 in the sibling role descriptions, and role is 「役割」",
+   "was": "エージェントマネージャーは、割り当てられたAIエージェントの管理、新規ユーザーの招待、および自身のレベル以下のロールの割り当てを行うことができます。\nチャットの使用、ナレッジファイルのアップロード、Resultストレージでの作業、およびチャット設定の管理が可能です。",
+   "s": "エージェントマネージャーは、割り当てられたAIエージェントの管理、新規ユーザーの招待、および自身のレベル以下の役割の割り当てを行うことができます。\nチャットの使用、ナレッジファイルのアップロード、結果ストレージでの作業、およびチャット設定の管理が可能です。"
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form filler is 「フォーム入力者」 and the folders are named 「完了」 and 「進行中」; other names are used here",
+   "was": "フォーム記入者は、フォームに記入し、「完成」および「処理中」フォルダ内の入力済み/開始済みフォームのみを表示することができます。",
+   "s": "フォーム入力者は、フォームに記入し、「完了」および「進行中」フォルダ内の入力済み/開始済みフォームのみを表示することができます。"
+  },
+  {
+   "id": "Common:RoleGuestDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Role is 「役割」 in the interface, not 「ロール」",
+   "was": "招待されたルームと共有ファイルにアクセスし、そのロールが割り当てられていれば文書を作成・編集し、AIエージェントが出した共有結果を閲覧します。",
+   "s": "招待されたルームと共有ファイルにアクセスし、その役割が割り当てられていれば文書を作成・編集し、AIエージェントが出した共有結果を閲覧します。"
+  },
+  {
+   "id": "Common:RolePortalAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Role is 「役割」 in the interface, not 「ロール」",
+   "was": "ワークスペースを管理します。ルームの作成とアーカイブ、ユーザーの招待、AIエージェントの設定、下位ロールの割り当てが可能です。{{sectionName}}へのフルアクセス権があります。",
+   "s": "ワークスペースを管理します。ルームの作成とアーカイブ、ユーザーの招待、AIエージェントの設定、下位の役割の割り当てが可能です。{{sectionName}}へのフルアクセス権があります。"
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The In progress folder is named 「進行中」, not 「処理中」",
+   "was": "ユーザーはフォームをスペースにアップロードでき、[完了] フォルダと [処理中] フォルダに完全なアクセス権限があります。",
+   "s": "ユーザーはフォームをスペースにアップロードでき、「完了」フォルダと「進行中」フォルダへのフルアクセス権があります。"
+  },
+  {
+   "id": "Common:RoleRoomAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Role is 「役割」 in the interface, not 「ロール」",
+   "was": "割り当てられたルームを管理し、ユーザーを招待し、AIエージェントを作成・管理し、下位ロールを割り当てます。{{sectionName}}へのフルアクセス権があります。",
+   "s": "割り当てられたルームを管理し、ユーザーを招待し、AIエージェントを作成・管理し、下位の役割を割り当てます。{{sectionName}}へのフルアクセス権があります。"
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The folders are named 「完了」 and 「進行中」, not 「完成」 and 「処理中」",
+   "was": "ルーム管理者は、ルームを作成、管理し、新規ユーザーを招待し、ルーム管理者以下の役割を割り当てることができます。ルーム管理者は、スペースにフォームをアップロードし、「完成」および「処理中」フォルダに完全にアクセスできます。",
+   "s": "ルーム管理者は、ルームを作成、管理し、新規ユーザーを招待し、ルーム管理者以下の役割を割り当てることができます。ルーム管理者は、スペースにフォームをアップロードし、「完了」および「進行中」フォルダに完全にアクセスできます。"
+  },
+  {
+   "id": "Common:RoleRoomManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Role is 「役割」 in the interface, not 「ロール」",
+   "was": "ルームマネージャーは、割り当てられたルームの管理、新規ユーザーの招待、自分より下のレベルのロールの割り当てを行うことができます。",
+   "s": "ルームマネージャーは、割り当てられたルームの管理、新規ユーザーの招待、自分より下のレベルの役割の割り当てを行うことができます。"
+  },
+  {
+   "id": "Common:RoomAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room admin is 「ルーム管理者」 in other strings",
+   "was": "ルームの管理者",
+   "s": "ルーム管理者"
+  },
+  {
+   "id": "Common:RoomChangeOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 「所有者」 in the interface, not 「オーナー」",
+   "was": "ルームのオーナーが変更されました。",
+   "s": "ルームの所有者が変更されました。"
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restoring a room is 「復元」 elsewhere, not 「回復」",
+   "was": "{{sectionName}}から回復したルーム",
+   "s": "{{sectionName}}から復元されたルーム"
+  },
+  {
+   "id": "Common:RoomManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room manager gets the name of a different role, Room admin 「ルーム管理者」; its own description says 「ルームマネージャー」",
+   "was": "ルーム管理者",
+   "s": "ルームマネージャー"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "ルームのクォータ制限に近づいています。",
+   "s": "ルームの容量制限に近づいています。"
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "ルームのクォータ制限に達しました。",
+   "s": "ルームの容量制限に達しました。"
+  },
+  {
+   "id": "Common:RoomsQuotaAlmostExhausted",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The quota is the number of rooms in the plan, not storage space",
+   "was": "ルームのストレージ容量が残りわずかです。",
+   "s": "ルーム数の上限にまもなく達します。"
+  },
+  {
+   "id": "Common:SearchFilterAndSort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filter is spelled 「フィルター」 elsewhere, not 「フィルタ」",
+   "was": "検索、フィルタ、並び替え",
+   "s": "検索、フィルター、並び替え"
+  },
+  {
+   "id": "Common:SelectFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーを選択する",
+   "s": "フォルダを選択する"
+  },
+  {
+   "id": "Common:ServiceLimitsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product says 「ワークスペース」, not 「ポータル」",
+   "was": "ポータル全体およびユーザーごとの支出上限を設定します。<1>1つの上限がAIエージェントとツールとAI検索の両方に適用されます。</1>",
+   "s": "ワークスペース全体およびユーザーごとの支出上限を設定します。<1>1つの上限がAIエージェントとツールとAI検索の両方に適用されます。</1>"
+  },
+  {
+   "id": "Common:Share",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Share is 「共有」 in all other strings, only the main command says 「シェア」",
+   "was": "シェア",
+   "s": "共有"
+  },
+  {
+   "id": "Common:SharedWithMe",
+   "type": "style",
+   "sev": "major",
+   "d": "「私と共有された」 is an unnatural calque for the section name",
+   "was": "私と共有された",
+   "s": "自分と共有"
+  },
+  {
+   "id": "Common:ShareFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "このフォルダーを共有する",
+   "s": "このフォルダを共有する"
+  },
+  {
+   "id": "Common:ShareFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーへのアクセスを提供し、権限レベルを設定します。",
+   "s": "フォルダへのアクセスを提供し、権限レベルを設定します。"
+  },
+  {
+   "id": "Common:ShareTheFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダー",
+   "s": "フォルダ"
+  },
+  {
+   "id": "Common:ShareToFillOut",
+   "type": "style",
+   "sev": "minor",
+   "d": "Noun phrase where the dialog title names an action",
+   "was": "記入用の共有",
+   "s": "共有して記入を依頼"
+  },
+  {
+   "id": "Common:StartFillingBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Recipient is 「受信者」 and role is 「役割」 in the interface",
+   "was": "このフォームの各受取人ロールで誰が項目を記入するかを選択します。受取人ロールを選択し、スペースメンバーに割り当てます。",
+   "s": "このフォームの各受信者の役割で誰が項目を記入するかを選択します。受信者の役割を選択し、スペースメンバーに割り当てます。"
+  },
+  {
+   "id": "Common:SuccessfulConnectionOfAThirdParty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is spelled 「サードパーティ」 in most strings",
+   "was": "サードパーティーのサービスが正常に接続されました。",
+   "s": "サードパーティのサービスが正常に接続されました。"
+  },
+  {
+   "id": "Common:ThirdPartyResource",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is spelled 「サードパーティ」 in most strings",
+   "was": "サードパーティーリソース",
+   "s": "サードパーティリソース"
+  },
+  {
+   "id": "Common:ThirdPartyStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Third-party is 「サードパーティ」 in the interface, not 「第三者」",
+   "was": "第三者ストレージ",
+   "s": "サードパーティストレージ"
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Subscription is 「サブスクリプション」, top up is 「チャージ」, and the Services name is left in English",
+   "was": "購読を再開するには、Servicesを通じてウォレットにチャージアップしてください。お支払いが完了すると、追加ストレージが再度利用可能になります。",
+   "s": "サブスクリプションを再開するには、「サービス」からウォレットにチャージしてください。お支払いが完了すると、追加ストレージが再度利用可能になります。"
+  },
+  {
+   "id": "Common:TurnOffDiskSpaceLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disk space is 「ディスク容量」 elsewhere, not 「ディスクスペース」",
+   "was": "このワークスペースのディスクスペース制限をオフにする",
+   "s": "このワークスペースのディスク容量制限をオフにする"
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role label is 「支払人」, not 「支払者」",
+   "was": "Stripeのメールアドレスに一致する連絡先が見つかりませんでした。新しい支払者を選択するため、ワークスペースの所有者にご連絡することをお勧めします。",
+   "s": "Stripeのメールアドレスに一致する連絡先が見つかりませんでした。新しい支払人を選択するため、ワークスペースの所有者にご連絡することをお勧めします。"
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role label is 「支払人」, not 「支払者」",
+   "was": "Stripeのメールアドレスに一致する連絡先が見つかりませんでした。請求およびアドオンは引き続き機能しますが、新しい支払者を割り当てるため、ワークスペースの所有者にご連絡することをお勧めします。",
+   "s": "Stripeのメールアドレスに一致する連絡先が見つかりませんでした。請求およびアドオンは引き続き機能しますが、新しい支払人を割り当てるため、ワークスペースの所有者にご連絡することをお勧めします。"
+  },
+  {
+   "id": "Common:UnlockAIDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is mostly spelled 「エディタ」",
+   "was": "AIとチャットし、エージェントを実行し、外部ツールを接続するためにAIエージェントとツールをオンにしましょう — エディターとアプリ全体で。OpenRouterを利用。",
+   "s": "AIとチャットし、エージェントを実行し、外部ツールを接続するためにAIエージェントとツールをオンにしましょう — エディタとアプリ全体で。OpenRouterを利用。"
+  },
+  {
+   "id": "Common:UserAgentMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Agent manager is 「エージェントマネージャー」 in the role description",
+   "was": "ゲストとユーザーをエージェント管理者に割り当てることはできません。指定された役割に適しているのは、ルーム管理者とスーパー管理者のみです。",
+   "s": "ゲストとユーザーをエージェントマネージャーに割り当てることはできません。指定された役割に適しているのは、ルーム管理者とスーパー管理者のみです。"
+  },
+  {
+   "id": "Common:UserMaxAvailableRoleWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room manager and Room admin are both 「ルーム管理者」, so the sentence contradicts itself",
+   "was": "ゲストとユーザーをルーム管理者に割り当てることはできません。指定された役割に適しているのは、ルーム管理者とスーパー管理者のみです。",
+   "s": "ゲストとユーザーをルームマネージャーに割り当てることはできません。指定された役割に適しているのは、ルーム管理者とスーパー管理者のみです。"
+  },
+  {
+   "id": "Common:UserQuotaLimitWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "ユーザーのクォータ制限に近づいています。",
+   "s": "ユーザーの容量制限に近づいています。"
+  },
+  {
+   "id": "Common:UserQuotaReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「割り当て制限」",
+   "was": "ユーザーの割り当て制限に達しました。",
+   "s": "ユーザーの容量制限に達しました。"
+  },
+  {
+   "id": "Common:ViewOnlyRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "View-only is 「閲覧のみ」 elsewhere",
+   "was": "読み取り専用",
+   "s": "閲覧のみ"
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Shared link is 「共有リンク」, not 「外部リンク」",
+   "was": "このルームの全ての外部リンクは有効になり、その内容はリンクを持つ全ての人が利用できるようになります。このルームを復元しますか？",
+   "s": "このルームの全ての共有リンクは有効になり、その内容はリンクを持つ全ての人が利用できるようになります。このルームを復元しますか？"
+  },
+  {
+   "id": "Common:WebSearchAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Web search is 「ウェブ検索」 in the other strings",
+   "was": "Web検索",
+   "s": "ウェブ検索"
+  },
+  {
+   "id": "Common:WithSubfolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "サブフォルダーあり",
+   "s": "サブフォルダあり"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "ごみ箱を空にする",
+   "s": "ゴミ箱を空にする"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashEmptyTrashPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "影響を示して確認を求めた後にのみ、ごみ箱内のすべての項目を完全に削除してください。この情報が指定されていない場合は、対象の項目と、取り消せない操作の前の確認について私に尋ねてください。",
+   "s": "影響を示して確認を求めた後にのみ、ゴミ箱内のすべての項目を完全に削除してください。この情報が指定されていない場合は、対象の項目と、取り消せない操作の前の確認について私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashFindADeletedFilePrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "ごみ箱から削除されたファイルを探し、関連性の高い結果を返してください。この情報が指定されていない場合は、検索語と所有者・日付・種類・状態などの役立つ絞り込み条件を私に尋ねてください。",
+   "s": "ゴミ箱から削除されたファイルを探し、関連性の高い結果を返してください。この情報が指定されていない場合は、検索語と所有者・日付・種類・状態などの役立つ絞り込み条件を私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "ごみ箱で選択した項目を復元し、操作を実行する前に復元される内容を示してください。この情報が指定されていない場合は、復元する具体的な項目と、必要に応じて復元先を私に尋ねてください。",
+   "s": "ゴミ箱で選択した項目を復元し、操作を実行する前に復元される内容を示してください。この情報が指定されていない場合は、復元する具体的な項目と、必要に応じて復元先を私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "ごみ箱の項目を確認し、完全に削除しても問題なさそうなものを特定してください。まだ何も削除しないでください。この情報が指定されていない場合は、対象の項目と、取り消せない操作の前の確認について私に尋ねてください。",
+   "s": "ゴミ箱の項目を確認し、完全に削除しても問題なさそうなものを特定してください。まだ何も削除しないでください。この情報が指定されていない場合は、対象の項目と、取り消せない操作の前の確認について私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatSInTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "ごみ箱の中身",
+   "s": "ゴミ箱の中身"
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatSInTrashPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "現在ごみ箱にあるファイルとフォルダを、種類、元の場所、分かる場合は削除日とともに表示してください。この情報が指定されていない場合は、一覧を絞り込むための所有者、種類、期間を私に尋ねてください。",
+   "s": "現在ゴミ箱にあるファイルとフォルダを、種類、元の場所、分かる場合は削除日とともに表示してください。この情報が指定されていない場合は、一覧を絞り込むための所有者、種類、期間を私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:FormsTrashDeletePermanentlyPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "影響を示して確認を求めた後にのみ、フォームのごみ箱の項目を完全に削除してください。この情報が指定されていない場合は、対象の項目と、取り消せない操作の前の確認について私に尋ねてください。",
+   "s": "影響を示して確認を求めた後にのみ、フォームのゴミ箱の項目を完全に削除してください。この情報が指定されていない場合は、対象の項目と、取り消せない操作の前の確認について私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:FormsTrashFindADeletedFormPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "フォームのごみ箱から削除されたフォームを探し、関連性の高い結果を返してください。この情報が指定されていない場合は、検索語と所有者・日付・種類・状態などの役立つ絞り込み条件を私に尋ねてください。",
+   "s": "フォームのゴミ箱から削除されたフォームを探し、関連性の高い結果を返してください。この情報が指定されていない場合は、検索語と所有者・日付・種類・状態などの役立つ絞り込み条件を私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "フォームのごみ箱で選択した項目を復元し、操作を実行する前に復元される内容を示してください。この情報が指定されていない場合は、復元する具体的な項目と、必要に応じて復元先を私に尋ねてください。",
+   "s": "フォームのゴミ箱で選択した項目を復元し、操作を実行する前に復元される内容を示してください。この情報が指定されていない場合は、復元する具体的な項目と、必要に応じて復元先を私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:FormsTrashWhatSDeletedPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "現在ごみ箱にあるフォームとフォームスペースを、種類と、分かる場合は削除日とともに表示してください。この情報が指定されていない場合は、一覧を絞り込むための所有者、種類、期間を私に尋ねてください。",
+   "s": "現在ゴミ箱にあるフォームとフォームスペースを、種類と、分かる場合は削除日とともに表示してください。この情報が指定されていない場合は、一覧を絞り込むための所有者、種類、期間を私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashDeletePermanentlyPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "影響を示して確認を求めた後にのみ、ルームのごみ箱の項目を完全に削除してください。この情報が指定されていない場合は、対象の項目と、取り消せない操作の前の確認について私に尋ねてください。",
+   "s": "影響を示して確認を求めた後にのみ、ルームのゴミ箱の項目を完全に削除してください。この情報が指定されていない場合は、対象の項目と、取り消せない操作の前の確認について私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashFindADeletedFileOrFolderPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "ごみ箱から削除されたファイルまたはフォルダを探してください。名前、種類、元の場所、おおよその削除日を尋ねてください。",
+   "s": "ゴミ箱から削除されたファイルまたはフォルダを探してください。名前、種類、元の場所、おおよその削除日を尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "ルームのごみ箱にあるルームを復元し、操作を実行する前に復元される内容を示してください。この情報が指定されていない場合は、復元する具体的な項目と、必要に応じて復元先を私に尋ねてください。",
+   "s": "ルームのゴミ箱にあるルームを復元し、操作を実行する前に復元される内容を示してください。この情報が指定されていない場合は、復元する具体的な項目と、必要に応じて復元先を私に尋ねてください。"
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashWhatSDeletedPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Trash section is named 「ゴミ箱」, not 「ごみ箱」",
+   "was": "現在ごみ箱にあるルームを、種類、所有者、分かる場合は削除日とともに表示してください。この情報が指定されていない場合は、一覧を絞り込むための所有者、種類、期間を私に尋ねてください。",
+   "s": "現在ゴミ箱にあるルームを、種類、所有者、分かる場合は削除日とともに表示してください。この情報が指定されていない場合は、一覧を絞り込むための所有者、種類、期間を私に尋ねてください。"
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneEraseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email address is 「メールアドレス」 in the interface",
+   "was": "ユーザーの携帯電話番号を変更する方法は、ユーザーのEメールアドレスに送られます。",
+   "s": "ユーザーの携帯電話番号を変更する方法は、ユーザーのメールアドレスに送られます。"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 「所有者」 in the interface, not 「オーナー」",
+   "was": "必要に応じて、無効にしたユーザーを削除したり、有効にしたりすることができます。オーナーや自分自身などのユーザーを無効にすることはできません。",
+   "s": "必要に応じて、無効にしたユーザーを削除したり、有効にしたりすることができます。所有者や自分自身などのユーザーを無効にすることはできません。"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUser",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "Romanian text is glued to the Japanese label",
+   "was": "ユーザーを有効にするActivare utilizator",
+   "s": "ユーザーを有効にする"
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses both 「ルーム」 and 「部屋」 for the same rooms",
+   "was": "このユーザーが作成したルームは自動的にあなたに割り当てられます。部屋を別の人に再割り当てするには、下の対応するリンクをクリックしてください。",
+   "s": "このユーザーが作成したルームは自動的にあなたに割り当てられます。ルームを別の人に再割り当てするには、下の対応するリンクをクリックしてください。"
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "この連絡先の{{sectionName}}セクション内のすべてのファイルとフォルダーは、<1>30日後に永久に削除されます</1>。",
+   "s": "この連絡先の{{sectionName}}セクション内のすべてのファイルとフォルダは、<1>30日後に永久に削除されます</1>。"
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocuments",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Broken noun phrase; the same English is a verb phrase with 「ドキュメント」 elsewhere",
+   "was": "文書に透かしの追加",
+   "s": "ドキュメントに透かしを追加する"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "このエージェントのクォータを無効にする",
+   "s": "このエージェントの容量制限を無効にする"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "このナレッジベースのクォータを無効にする",
+   "s": "このナレッジベースの容量制限を無効にする"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "このスキルセットのクォータを無効にする",
+   "s": "このスキルセットの容量制限を無効にする"
+  },
+  {
+   "id": "CreateEditRoomDialog:GoToIntegrations",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings section is named 「統合」, not 「インテグレーション」",
+   "was": "インテグレーションへ移動",
+   "s": "統合へ移動"
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrationsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 「ウェブフック」 in the interface",
+   "was": "Webhookを使用してデータを独自のシステムに送信するか、Zapier経由で数千のサービスにフォームを接続します。",
+   "s": "ウェブフックを使用してデータを独自のシステムに送信するか、Zapier経由で数千のサービスにフォームを接続します。"
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomSystemFoldersDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The folders are named 「進行中」 and 「完了」, not 「入力中」 and 「記入済み」",
+   "was": "システムフォルダには、さまざまな完成段階にあるフォームのコピーが保存されます。入力中のフォームは「入力中」フォルダーに、完成したフォームは「記入済み」フォルダーに保存されます。",
+   "s": "システムフォルダには、さまざまな完成段階にあるフォームのコピーが保存されます。入力中のフォームは「進行中」フォルダに、完成したフォームは「完了」フォルダに保存されます。"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "エージェントごとに設定されたストレージクォータです。この値を変更するか、ストレージ制限を無効にすることができます。",
+   "s": "エージェントごとに設定されたストレージ容量制限です。この値を変更するか、ストレージ制限を無効にすることができます。"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "ナレッジベースごとに設定されたストレージクォータです。この値を変更するか、ストレージ制限を無効にすることができます。",
+   "s": "ナレッジベースごとに設定されたストレージ容量制限です。この値を変更するか、ストレージ制限を無効にすることができます。"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "スキルセットごとに設定されたストレージクォータです。この値を変更するか、ストレージ制限を無効にすることができます。",
+   "s": "スキルセットごとに設定されたストレージ容量制限です。この値を変更するか、ストレージ制限を無効にすることができます。"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "ファイルは、{{thirdpartyTitle}} サードパーティのストレージの「\"{{thirdpartyFolderName}}\"」フォルダーに保存されています。\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "ファイルは、{{thirdpartyTitle}} サードパーティのストレージの「\"{{thirdpartyFolderName}}\"」フォルダに保存されています。\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "CreateEditRoomDialog:UserEmail",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Email is left in English; it is 「メールアドレス」 elsewhere",
+   "was": "ユーザーのEmail",
+   "s": "ユーザーのメールアドレス"
+  },
+  {
+   "id": "DashboardTour:DashboardDevTools",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 「ウェブフック」 in the interface",
+   "was": "ここは開発者向けのハブです。API、SDK、プラグイン、Webhookなど、さまざまなツールが揃っています。カードをクリックすると、詳細を確認したり、すぐに使い始めたりできます。",
+   "s": "ここは開発者向けのハブです。API、SDK、プラグイン、ウェブフックなど、さまざまなツールが揃っています。カードをクリックすると、詳細を確認したり、すぐに使い始めたりできます。"
+  },
+  {
+   "id": "DashboardTour:DashboardIntegrations",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is mostly spelled 「エディタ」",
+   "was": "すでに別のプラットフォームを使っていますか？すぐに使える連携を選んで、チームが使っているツールにエディターやアプリを導入しましょう。カードを開くと設定手順を確認できます。",
+   "s": "すでに別のプラットフォームを使っていますか？すぐに使える連携を選んで、チームが使っているツールにエディタやアプリを導入しましょう。カードを開くと設定手順を確認できます。"
+  },
+  {
+   "id": "DataReassignmentDialog:ReassigningDataToAnother",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "ユーザ<0>{{fromUser}}</0>からユーザ<1>{{toUser}}</1>へのデータ再割り当て処理が開始されました。時間がかかる場合があります。",
+   "s": "ユーザー<0>{{fromUser}}</0>からユーザー<1>{{toUser}}</1>へのデータ再割り当て処理が開始されました。時間がかかる場合があります。"
+  },
+  {
+   "id": "DataReassignmentDialog:ReassigningDataToItself",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "ユーザ<0>{{fromUser}}</0>からユーザ<1>{{toUser}}</1> <2>{{you}}</2>へのデータ再割り当て処理が開始されました。時間がかかる場合があります。",
+   "s": "ユーザー<0>{{fromUser}}</0>からユーザー<1>{{toUser}}</1> <2>{{you}}</2>へのデータ再割り当て処理が開始されました。時間がかかる場合があります。"
+  },
+  {
+   "id": "DataReassignmentDialog:RoomsOnlyReassignment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Contact is 「連絡先」 in the sibling string, not 「コンタクト」",
+   "was": "コンタクトによって作成されたルームを移転します。",
+   "s": "連絡先によって作成されたルームを移転します。"
+  },
+  {
+   "id": "DeleteDialog:DeleteFoldersForever",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "<strong>{{foldersCount}}個のフォルダー</strong>を永遠に削除しようとしています。",
+   "s": "<strong>{{foldersCount}}個のフォルダ</strong>を永遠に削除しようとしています。"
+  },
+  {
+   "id": "DeleteDialog:FolderPermanentlyDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーは{{trashSection}}から永久に削除されます。",
+   "s": "フォルダは{{trashSection}}から永久に削除されます。"
+  },
+  {
+   "id": "DeleteDialog:FoldersPermanentlyDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーは{{trashSection}}から永久に削除されます。",
+   "s": "フォルダは{{trashSection}}から永久に削除されます。"
+  },
+  {
+   "id": "DeleteDialog:MoveFilesAndFoldersToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "<1>ファイル ({{filesCount}})</1>と<1>フォルダー ({{foldersCount}})</1>はゴミ箱に移動されます。30日間は復元できますが、その後は完全に削除されます。",
+   "s": "<1>ファイル ({{filesCount}})</1>と<1>フォルダ ({{foldersCount}})</1>はゴミ箱に移動されます。30日間は復元できますが、その後は完全に削除されます。"
+  },
+  {
+   "id": "DeleteDialog:MoveFoldersToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "<1>フォルダー ({{foldersCount}})</1>はゴミ箱に移動されます。30日間は復元できますが、その後は完全に削除されます。",
+   "s": "<1>フォルダ ({{foldersCount}})</1>はゴミ箱に移動されます。30日間は復元できますが、その後は完全に削除されます。"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 「所有者」 in the interface, not 「オーナー」",
+   "was": "招待されたすべてのルームから、{{userCaption}}が削除されます。この{{userCaption}}がルームで作成したドキュメントは、自動的にルームオーナーに再割り当てされます。",
+   "s": "招待されたすべてのルームから、{{userCaption}}が削除されます。この{{userCaption}}がルームで作成したドキュメントは、自動的にルーム所有者に再割り当てされます。"
+  },
+  {
+   "id": "DocsConnect:InsufficientCreditsForSubscription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Payer role label is 「支払人」, not 「支払い担当者」",
+   "was": "選択した {{service}} サブスクリプションに対してクレジットが不足しています。支払い担当者（<1>{{payerContact}}</1>）に連絡してウォレットにチャージするか、ユーザー数を減らしてください。",
+   "s": "選択した {{service}} サブスクリプションに対してクレジットが不足しています。支払人（<1>{{payerContact}}</1>）に連絡してウォレットにチャージするか、ユーザー数を減らしてください。"
+  },
+  {
+   "id": "EmptyView:InviteNewUsers",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong particle: 「招待する」 needs its object with 「を」",
+   "was": "新規ユーザーの招待する",
+   "s": "新規ユーザーを招待する"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The title repeats the description about external links instead of saying Share the room",
+   "was": "他のユーザーへの外部リンクへのアクセスを許可します。",
+   "s": "すべてのユーザーとルームを共有"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Permanently is lost",
+   "was": "ファイルは削除されます。",
+   "s": "その後、ファイルは完全に削除されます。"
+  },
+  {
+   "id": "Files:ClientSearchPartialResults",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーが大きすぎます。検索結果が不完全な場合があります。",
+   "s": "フォルダが大きすぎます。検索結果が不完全な場合があります。"
+  },
+  {
+   "id": "Files:DecryptAllFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 「復号」 in most strings, not 「復号化」",
+   "was": "選択したすべてのファイルの復号化に失敗しました",
+   "s": "選択したすべてのファイルの復号に失敗しました"
+  },
+  {
+   "id": "Files:Decrypting",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 「復号」 in most strings, not 「復号化」",
+   "was": "復号化中",
+   "s": "復号中"
+  },
+  {
+   "id": "Files:DecryptPartialFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 「復号」 in most strings, not 「復号化」",
+   "was": "復号化に失敗しました：{{fileNames}}",
+   "s": "復号に失敗しました：{{fileNames}}"
+  },
+  {
+   "id": "Files:FinalizeVersion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Menu action read as the noun final version",
+   "was": "最終版",
+   "s": "バージョンを確定"
+  },
+  {
+   "id": "Files:FormRoomCreationLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "このタイプのスペースでは、複数のファイルやフォルダーに基づく作成は利用できません。そのようなスペースを作成するには、{{sectionName}}セクションに移動するか、PDFフォームのいずれかを使用してください。",
+   "s": "このタイプのスペースでは、複数のファイルやフォルダに基づく作成は利用できません。そのようなスペースを作成するには、{{sectionName}}セクションに移動するか、PDFフォームのいずれかを使用してください。"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product says 「ワークスペース」, not 「ポータル」",
+   "was": "ナレッジベース用のファイルの準備は、ポータルの他のAI機能と同様に有料です。",
+   "s": "ナレッジベース用のファイルの準備は、ワークスペースの他のAI機能と同様に有料です。"
+  },
+  {
+   "id": "Files:SearchInOpenFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "このフォルダー内を検索",
+   "s": "このフォルダ内を検索"
+  },
+  {
+   "id": "Files:ShareFolderAction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Action read as a noun: 「共有フォルダ」 means shared folder",
+   "was": "共有フォルダ",
+   "s": "フォルダを共有"
+  },
+  {
+   "id": "Files:ShareRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Button verb read as a noun: 「共有ルーム」 means shared room",
+   "was": "共有ルーム",
+   "s": "ルームを共有"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken sentence: after the first submission is not expressed",
+   "was": "最初の送信 {{count}}のテーブルが作成されます",
+   "s": "最初のフォームが送信されると、{{count}}件のテーブルが作成されます"
+  },
+  {
+   "id": "FilesSettings:GroupByRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "部屋ごとにグループ化",
+   "s": "ルームごとにグループ化"
+  },
+  {
+   "id": "FilesTour:TourCreateAnything",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder and browser are mostly spelled 「フォルダ」 and 「ブラウザ」",
+   "was": "「新しい」を選ぶと、ドキュメント、スプレッドシート、プレゼンテーション、PDFフォーム、フォルダーをブラウザー上で直接作成できます。追加のソフトウェアは必要ありません。",
+   "s": "「新しい」を選ぶと、ドキュメント、スプレッドシート、プレゼンテーション、PDFフォーム、フォルダをブラウザ上で直接作成できます。追加のソフトウェアは必要ありません。"
+  },
+  {
+   "id": "FilesTour:TourFilesOverview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Browser is mostly spelled 「ブラウザ」",
+   "was": "「ファイル」は、ドキュメントを作成、アップロード、整理するための場所です。ファイルを開いてブラウザーで作業したり、他の人がアクセスする必要があるときに共有したりできます。",
+   "s": "「ファイル」は、ドキュメントを作成、アップロード、整理するための場所です。ファイルを開いてブラウザで作業したり、他の人がアクセスする必要があるときに共有したりできます。"
+  },
+  {
+   "id": "FilesTour:TourPlacesShared",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "{{sectionName}} — 他のユーザーがあなたと共有したファイルとフォルダー。",
+   "s": "{{sectionName}} — 他のユーザーがあなたと共有したファイルとフォルダ。"
+  },
+  {
+   "id": "FilesTour:TourShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Names the command 「シェア」 while sharing is 「共有」 everywhere else; folder is mostly 「フォルダ」",
+   "was": "ファイルやフォルダーにカーソルを合わせると、クイックアクションが表示されます。「シェア」でアクセスできるユーザーとその操作を選ぶか、外部共有が利用可能な場合は外部リンクを作成します。",
+   "s": "ファイルやフォルダにカーソルを合わせると、クイックアクションが表示されます。「共有」でアクセスできるユーザーとその操作を選ぶか、外部共有が利用可能な場合は外部リンクを作成します。"
+  },
+  {
+   "id": "FilesTour:TourSharedEmpty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "まだ何も共有されていません。誰かがアクセス権を付与すると、ファイルやフォルダーがここに表示されます。",
+   "s": "まだ何も共有されていません。誰かがアクセス権を付与すると、ファイルやフォルダがここに表示されます。"
+  },
+  {
+   "id": "FilesTour:TourSharedList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder and browser are mostly spelled 「フォルダ」 and 「ブラウザ」",
+   "was": "他のユーザーがあなたと共有したファイルとフォルダーは{{sectionName}}に表示されます。ファイルを開いてブラウザーで作業できます — 元のファイルはそのままの場所にあるため、全員が同じ共有ファイルで作業します。",
+   "s": "他のユーザーがあなたと共有したファイルとフォルダは{{sectionName}}に表示されます。ファイルを開いてブラウザで作業できます — 元のファイルはそのままの場所にあるため、全員が同じ共有ファイルで作業します。"
+  },
+  {
+   "id": "FillPDFDialog:FillOutDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is mostly spelled 「エディタ」",
+   "was": "エディターウィンドウで元のフォームのフィールドに入力できます。",
+   "s": "エディタウィンドウで元のフォームのフィールドに入力できます。"
+  },
+  {
+   "id": "FormsTour:FormsFillYourself",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quotes the Fill button, which should be 「フォームに記入」",
+   "was": "自分でフォームに記入しますか？フォームの記入が開始されたら、「フォームへの入力」を選ぶかフォームを開いて、自分のコピーに記入します。下書きは送信するまで{{inProgress}}に保存されます。",
+   "s": "自分でフォームに記入しますか？フォームの記入が開始されたら、「フォームに記入」を選ぶかフォームを開いて、自分のコピーに記入します。下書きは送信するまで{{inProgress}}に保存されます。"
+  },
+  {
+   "id": "FormsTour:FormsTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "同じフォームを何度も収集しますか？スペースをテンプレートとして保存すると、そのフォーム、フォルダー、設定を再利用できます。そこから次のスペースを作成し、回答を収集する前にアクセスできるユーザーを確認しましょう。",
+   "s": "同じフォームを何度も収集しますか？スペースをテンプレートとして保存すると、そのフォーム、フォルダ、設定を再利用できます。そこから次のスペースを作成し、回答を収集する前にアクセスできるユーザーを確認しましょう。"
+  },
+  {
+   "id": "GroupingRooms:AddRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "部屋を追加",
+   "s": "ルームを追加"
+  },
+  {
+   "id": "GroupingRooms:EmptyGroupRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "ここに部屋はありません。部屋を追加するか、このグループを削除してみてください。",
+   "s": "ここにルームはありません。ルームを追加するか、このグループを削除してみてください。"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "部屋のグループを削除します。続行してもよろしいですか？",
+   "s": "ルームのグループを削除します。続行してもよろしいですか？"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "グループに含まれる部屋は、<strong>すべての部屋</strong>セクションに表示されます。",
+   "s": "グループに含まれるルームは、<strong>すべてのルーム</strong>セクションに表示されます。"
+  },
+  {
+   "id": "GroupingRooms:RoomAddedToGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "選択された部屋が<1>{{groupName}}</1>に追加されました。",
+   "s": "選択されたルームが<1>{{groupName}}</1>に追加されました。"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "部屋をフォルダにグループ化し、簡単に切り替えることができます。",
+   "s": "ルームをフォルダにグループ化し、簡単に切り替えることができます。"
+  },
+  {
+   "id": "GroupingRooms:RoomRemovedFromGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "選択された部屋が<1>{{groupName}}</1>から削除されました。",
+   "s": "選択されたルームが<1>{{groupName}}</1>から削除されました。"
+  },
+  {
+   "id": "GroupingRooms:RoomsAddedToGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "選択された部屋が<1>{{groupName}}</1>に追加されました。",
+   "s": "選択されたルームが<1>{{groupName}}</1>に追加されました。"
+  },
+  {
+   "id": "GroupingRooms:RoomsRemovedFromGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is 「ルーム」 everywhere else, not 「部屋」",
+   "was": "選択された部屋は<1>{{groupName}}</1>から削除されました。",
+   "s": "選択されたルームは<1>{{groupName}}</1>から削除されました。"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーを作成する",
+   "s": "フォルダを作成する"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Word-for-word 「もっと」 is wrong; the same English is 「あと…件」 elsewhere",
+   "was": "と、<1>{{count}}もっと</1>",
+   "s": "あと<1>{{count}}件</1>"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The folder name is left in English and 「スプレッドシート」 has a typo",
+   "was": "フォームの回答は、スプレシートとしてCompleteフォルダに自動的に保存されます。",
+   "s": "フォームの回答は、スプレッドシートとして「完了」フォルダに自動的に保存されます。"
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings section is named 「統合」, not 「インテグレーション」",
+   "was": "フォームデータを「Ask AI」で分析し、グラフを作成してインサイトを発見するには、「インテグレーション」でデータベースを接続してください。",
+   "s": "フォームデータを「Ask AI」で分析し、グラフを作成してインサイトを発見するには、「統合」でデータベースを接続してください。"
+  },
+  {
+   "id": "InfoPanel:FormRoomResultsFolderNote",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Broken sentence: submission is missing and the results folder is lost",
+   "was": "フォーム最初にした後に、結果が表示されます。",
+   "s": "最初のフォームが送信されると、結果フォルダが表示されます。"
+  },
+  {
+   "id": "InfoPanel:LifetimeEnds",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label for the expiry date says the lifetime is about to end",
+   "was": "有効期限が近づいています",
+   "s": "有効期限"
+  },
+  {
+   "id": "JavascriptSdk:DestinationFolderId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "宛先フォルダーID",
+   "s": "宛先フォルダID"
+  },
+  {
+   "id": "JavascriptSdk:EmbedCodeSuccessfullyCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says get the code to insert instead of confirming that it was copied",
+   "was": "挿入するコードを取得する",
+   "s": "埋め込みコードがクリップボードにコピーされました"
+  },
+  {
+   "id": "JavascriptSdk:MediaViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "メディアビューアを埋め込み、選択したルームまたはフォルダーの画像、動画、音声をユーザーが閲覧できるようにします。",
+   "s": "メディアビューアを埋め込み、選択したルームまたはフォルダの画像、動画、音声をユーザーが閲覧できるようにします。"
+  },
+  {
+   "id": "JavascriptSdk:MultipleFolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "複数のフォルダー",
+   "s": "複数のフォルダ"
+  },
+  {
+   "id": "JavascriptSdk:MultipleFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "ユーザーは一度に複数のフォルダーをアップロードできます。",
+   "s": "ユーザーは一度に複数のフォルダをアップロードできます。"
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is 「パブリックルーム」, not 「公開ルーム」",
+   "was": "公開ルームを埋め込み、ユーザーが登録せずに、そこに保存されているすべてのドキュメントの閲覧、編集、コメント、レビューを行うことを許可する",
+   "s": "パブリックルームを埋め込み、ユーザーが登録せずに、そこに保存されているすべてのドキュメントの閲覧、編集、コメント、レビューを行うことを許可する"
+  },
+  {
+   "id": "JavascriptSdk:SearchByNameEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 「メールアドレス」 in the interface",
+   "was": "名前または電子メールによる検索",
+   "s": "名前またはメールアドレスで検索"
+  },
+  {
+   "id": "JavascriptSdk:SelectDestinationFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "アップロードされたコンテンツを保存するフォルダーを選択してください。",
+   "s": "アップロードされたコンテンツを保存するフォルダを選択してください。"
+  },
+  {
+   "id": "JavascriptSdk:SingleFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "単一のフォルダー",
+   "s": "単一のフォルダ"
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "選択したフォルダーにファイルをアップロードできるようにアップローダーを埋め込みます。",
+   "s": "選択したフォルダにファイルをアップロードできるようにアップローダーを埋め込みます。"
+  },
+  {
+   "id": "Ldap:LdapGroupFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filter is spelled 「フィルター」 elsewhere, not 「フィルタ」",
+   "was": "グループフィルタ",
+   "s": "グループフィルター"
+  },
+  {
+   "id": "Ldap:LdapGroupFilterTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filter is spelled 「フィルター」 elsewhere, not 「フィルタ」",
+   "was": "検索LDAPフィルタを使用して、インポートするグループを選択します。これらのグループのユーザーのみが追加されることに注意してください。",
+   "s": "検索LDAPフィルターを使用して、インポートするグループを選択します。これらのグループのユーザーのみが追加されることに注意してください。"
+  },
+  {
+   "id": "Ldap:LdapGroupUserAttributeTooltip",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Stray space inside 「ユーザ」; user and member are 「ユーザー」 and 「メンバー」 elsewhere",
+   "was": "このユーザがグループのメンバであるかどうかを判断するために使用されるユー ザオブジェクト属性を入力してください。",
+   "s": "このユーザーがグループのメンバーであるかどうかを判断するために使用されるユーザーオブジェクト属性を入力してください。"
+  },
+  {
+   "id": "Ldap:LdapQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface; this names a storage amount",
+   "was": "ユーザーのストレージ容量",
+   "s": "ユーザーの容量制限"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetterTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "チェックした場合、すべての新規ユーザにウェルカムレターが送信されます。メール属性がLDAPにマッピングされている場合のみ有効です。",
+   "s": "チェックした場合、すべての新規ユーザーにウェルカムレターが送信されます。メール属性がLDAPにマッピングされている場合のみ有効です。"
+  },
+  {
+   "id": "Ldap:LdapServer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「サーバ」 differs from 「サーバー」 used everywhere else",
+   "was": "サーバ",
+   "s": "サーバー"
+  },
+  {
+   "id": "Ldap:LdapSyncCronTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "ここでLDAPユーザを自動同期する頻度を設定できます",
+   "s": "ここでLDAPユーザーを自動同期する頻度を設定できます"
+  },
+  {
+   "id": "Ldap:LdapSyncDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「サーバ」 differs from 「サーバー」 used everywhere else",
+   "was": "LDAPデータの同期は、ワークスペースとLDAPサーバ間のデータ変更を同期する方法です。「自動同期」オプションを有効にし、自動的に情報を更新する期間を設定します。",
+   "s": "LDAPデータの同期は、ワークスペースとLDAPサーバー間のデータ変更を同期する方法です。「自動同期」オプションを有効にし、自動的に情報を更新する期間を設定します。"
+  },
+  {
+   "id": "Ldap:LdapToggleDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes 「ユーザ」 and 「サーバ」 with 「ユーザー」 and 「サーバー」",
+   "was": "LDAPサーバーからワークスペースにユーザーを自動的に追加する場合、このオプションを有効にします。追加されたユーザーは LDAP サーバー 認証情報を使用して認証できます。ワークスペースはユーザのパスワードをローカルに保存せず、LDAPサーバにログイン名とパスワードを送信するユーザを認証します。",
+   "s": "LDAPサーバーからワークスペースにユーザーを自動的に追加する場合、このオプションを有効にします。追加されたユーザーは LDAP サーバー 認証情報を使用して認証できます。ワークスペースはユーザーのパスワードをローカルに保存せず、LDAPサーバーにログイン名とパスワードを送信するユーザーを認証します。"
+  },
+  {
+   "id": "Ldap:LdapUserAttribute",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "ユーザ属性",
+   "s": "ユーザー属性"
+  },
+  {
+   "id": "Ldap:LdapUserDN",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "ユーザDN",
+   "s": "ユーザーDN"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "追加するユーザを含むディレクトリの識別名を入力してください。",
+   "s": "追加するユーザーを含むディレクトリの識別名を入力してください。"
+  },
+  {
+   "id": "Ldap:LdapUserFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filter is spelled 「フィルター」 elsewhere, not 「フィルタ」",
+   "was": "ユーザーフィルタ",
+   "s": "ユーザーフィルター"
+  },
+  {
+   "id": "Ldap:LdapUserFilterTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filter is spelled 「フィルター」 elsewhere, not 「フィルタ」",
+   "was": "検索LDAPフィルタを使用して、インポートするユーザーを選択してください。",
+   "s": "検索LDAPフィルターを使用して、インポートするユーザーを選択してください。"
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disk space is 「ディスク容量」 elsewhere, not 「ディスク領域」",
+   "was": "新しいファイルやフォルダをアップロードしたり作成したりするには、<1>ストレージ管理設定</1>でディスク領域を解放するか、ユーザーごとに容量制限を管理してください。",
+   "s": "新しいファイルやフォルダをアップロードしたり作成したりするには、<1>ストレージ管理設定</1>でディスク容量を解放するか、ユーザーごとに容量制限を管理してください。"
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」; folder is mostly 「フォルダ」",
+   "was": "新しいファイルやフォルダーをアップロード・作成するには、ディスク容量を空けるか、スーパー管理者に連絡してストレージクォータを増やしてください。",
+   "s": "新しいファイルやフォルダをアップロード・作成するには、ディスク容量を空けるか、スーパー管理者に連絡してストレージ容量制限を引き上げてください。"
+  },
+  {
+   "id": "MainBar:RemoveFilesOrContactToUpgradeQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "不要なファイルを削除するか、スーパー管理者に連絡してストレージクォータを増やしてください。",
+   "s": "不要なファイルを削除するか、スーパー管理者に連絡してストレージ容量制限を引き上げてください。"
+  },
+  {
+   "id": "Notifications:RoomsActivityDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "新しく共有されたファイルやフォルダー、および {{files}}、{{rooms}}、{{forms}}、AIエージェントのアクティビティに関するメール通知をすぐに受け取れます。",
+   "s": "新しく共有されたファイルやフォルダ、および {{files}}、{{rooms}}、{{forms}}、AIエージェントのアクティビティに関するメール通知をすぐに受け取れます。"
+  },
+  {
+   "id": "OAuth:EditApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Edit is 「編集」 in the interface, not 「変更」",
+   "was": "アプリを変更する",
+   "s": "アプリを編集する"
+  },
+  {
+   "id": "OAuth:RevokeConsent",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Consent is 「同意」 in the OAuth strings, not 「承認」",
+   "was": "承認の取り消し",
+   "s": "同意の取り消し"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Logging in is translated as writing logs",
+   "was": "サービスにおける{{organizationName}} {{productName}}の認証データの使用に対する同意を取り消すと、{{organizationName}} {{productName}}は自動的にログの記録を停止します。お客様のアカウントは削除されません。",
+   "s": "サービスにおける{{organizationName}} {{productName}}の認証データの使用に対する同意を取り消すと、{{organizationName}} {{productName}}は自動的にログインを停止します。お客様のアカウントは削除されません。"
+  },
+  {
+   "id": "Payments:UsersQuotaAlmostExhausted",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The quota is the number of paid users, not storage space",
+   "was": "有料ユーザーのストレージ容量が残りわずかです。",
+   "s": "有料ユーザー数の上限にまもなく達します。"
+  },
+  {
+   "id": "People:MessageEmailActivationInstuctionsSentOnEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 「メール」 in the interface, and the sentence misses that the email address is what gets activated",
+   "was": "電子メールによるアクティベーションの指示は、<1>{{email}}</1>のメールアドレスに送信されています。",
+   "s": "メールアドレスの有効化手順が<1>{{email}}</1>に送信されました。"
+  },
+  {
+   "id": "PeopleTranslations:DisabledEmployeeStatus",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Status Disabled is 「無効」 elsewhere; 「無効化」 names the action",
+   "was": "無効化",
+   "s": "無効"
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email address is 「メールアドレス」 in the interface",
+   "was": "このユーザーアカウントはLDAPから読み込まれます。ユーザー名と電子メールアドレスの変更、またはユーザーの無効化が必要な場合は、 LDAP ディレクトリを参照してください。",
+   "s": "このユーザーアカウントはLDAPから読み込まれます。ユーザー名とメールアドレスの変更、またはユーザーの無効化が必要な場合は、 LDAP ディレクトリを参照してください。"
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyConnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is mostly spelled 「プロバイダー」",
+   "was": "プロバイダが正常に接続されました",
+   "s": "プロバイダーが正常に接続されました"
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyDisconnected",
+   "type": "style",
+   "sev": "minor",
+   "d": "Toast in plain form while its Connected sibling is polite; provider is mostly 「プロバイダー」",
+   "was": "プロバイダが正常に切断された",
+   "s": "プロバイダーが正常に切断されました"
+  },
+  {
+   "id": "RoomsTour:RoomsMembers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Role is 「役割」 in the interface, not 「ロール」",
+   "was": "インフォメーションパネルでルームのメンバーとそのロールを確認できます。メンバーを管理できる場合は、ユーザーを招待し、それぞれに必要なアクセス権を選択してください。",
+   "s": "インフォメーションパネルでルームのメンバーとその役割を確認できます。メンバーを管理できる場合は、ユーザーを招待し、それぞれに必要なアクセス権を選択してください。"
+  },
+  {
+   "id": "RoomsTour:RoomsOverview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Role is 「役割」 in the interface, not 「ロール」",
+   "was": "ルームは、プロジェクトやタスクを中心にファイルと人をまとめます。ルームの種類とメンバーのロールによって、各自がファイルをどのように扱えるかが決まります。",
+   "s": "ルームは、プロジェクトやタスクを中心にファイルと人をまとめます。ルームの種類とメンバーの役割によって、各自がファイルをどのように扱えるかが決まります。"
+  },
+  {
+   "id": "RoomsTour:RoomsTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "ルームをテンプレートとして保存すると、その設定、フォルダー、ファイルを再利用できます。そこから新しいルームを作成し、作業を始める前にメンバーとアクセス権を確認しましょう。",
+   "s": "ルームをテンプレートとして保存すると、その設定、フォルダ、ファイルを再利用できます。そこから新しいルームを作成し、作業を始める前にメンバーとアクセス権を確認しましょう。"
+  },
+  {
+   "id": "SMTPSettings:SenderEmailAddress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email address is 「メールアドレス」 in the interface",
+   "was": "送信者の電子メールアドレス",
+   "s": "送信者のメールアドレス"
+  },
+  {
+   "id": "Settings:AddEmail",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Email is left in English; it is 「メールアドレス」 elsewhere",
+   "was": "Emailの追加",
+   "s": "メールアドレスを追加"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editor is mostly spelled 「エディタ」",
+   "was": "{{productName}}および{{organizationName}}のすべてのエディターでAIエージェントとツールのオン/オフを切り替えます。無効にすると、{{aiSettings}}セクションが非表示になり、AIエージェントはすべてのユーザーが利用できなくなり、有料の{{organizationName}} {{aiServices}}にはアクセスできなくなります。{{aiServices}}を再度オンにすると、インタラクション履歴は安全に保存され、完全に復元されます。",
+   "s": "{{productName}}および{{organizationName}}のすべてのエディタでAIエージェントとツールのオン/オフを切り替えます。無効にすると、{{aiSettings}}セクションが非表示になり、AIエージェントはすべてのユーザーが利用できなくなり、有料の{{organizationName}} {{aiServices}}にはアクセスできなくなります。{{aiServices}}を再度オンにすると、インタラクション履歴は安全に保存され、完全に復元されます。"
+  },
+  {
+   "id": "Settings:ApiKeysDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 「所有者」 in the interface, not 「オーナー」",
+   "was": "オーナー/管理者として、あなたはこのワークスペース内のすべての API キーを表示および管理できます。",
+   "s": "所有者/管理者として、あなたはこのワークスペース内のすべての API キーを表示および管理できます。"
+  },
+  {
+   "id": "Settings:AppliesToDocuments",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "{{myDocuments}}（{{myDocuments}}からの共有フォルダー/ファイルを含む）",
+   "s": "{{myDocuments}}（{{myDocuments}}からの共有フォルダ/ファイルを含む）"
+  },
+  {
+   "id": "Settings:AppliesToRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "{{rooms}}（ルームからの共有フォルダー/ファイルを含む）",
+   "s": "{{rooms}}（ルームからの共有フォルダ/ファイルを含む）"
+  },
+  {
+   "id": "Settings:BruteForceProtectionDescriptionMobile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "ブルートフォース攻撃からワークスペースを保護するために、ユーザが失敗したログイン試行の制限を設定することができます。",
+   "s": "ブルートフォース攻撃からワークスペースを保護するために、ユーザーが失敗したログイン試行の制限を設定することができます。"
+  },
+  {
+   "id": "Settings:CustomTitlesSettingsNavDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 「メール」 in the interface, not 「電子メール」",
+   "was": "ウェルカムページ設定は、ワークスペースのウェルカムページに表示されるデフォルトのワークスペース名を変更する方法です。同じ名前は、ワークスペースの電子メール通知の差出人フィールドにも使用されます。",
+   "s": "ウェルカムページ設定は、ワークスペースのウェルカムページに表示されるデフォルトのワークスペース名を変更する方法です。同じ名前は、ワークスペースのメール通知の差出人フィールドにも使用されます。"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin must be 「スーパー管理者」 per the glossary, and owner is 「所有者」",
+   "was": "すべてのユーザー（ゲストを除く）に「開発者ツール」セクションを表示するか、「無効」を選択してオーナーとフル管理者のみに制限するかを選択します。",
+   "s": "すべてのユーザー（ゲストを除く）に「開発者ツール」セクションを表示するか、「無効」を選択して所有者とスーパー管理者のみに制限するかを選択します。"
+  },
+  {
+   "id": "Settings:DownloadLog",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Button verb read as a noun: 「ダウンロードログ」 means a log of downloads",
+   "was": "ダウンロードログ",
+   "s": "ログをダウンロード"
+  },
+  {
+   "id": "Settings:EmbedSDK",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product name Embed SDK stays in English in the other strings",
+   "was": "埋め込みSDK",
+   "s": "Embed SDK"
+  },
+  {
+   "id": "Settings:ExternalSharingLinksDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public link is 「公開リンク」 in the interface",
+   "was": "ユーザーがパブリックリンクを作成できるかどうかを制御します。",
+   "s": "ユーザーが公開リンクを作成できるかどうかを制御します。"
+  },
+  {
+   "id": "Settings:LinkStopWorking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public link is 「公開リンク」 in the interface",
+   "was": "以前に作成されたパブリックリンクは使用できなくなります。",
+   "s": "以前に作成された公開リンクは使用できなくなります。"
+  },
+  {
+   "id": "Settings:NoEmail",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Left in English",
+   "was": "NO EMAIL",
+   "s": "メールアドレスなし"
+  },
+  {
+   "id": "Settings:NoUsersInBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "ユーザが見つかりません。再試行するか、他のバックアップファイルをアップロードしてください。",
+   "s": "ユーザーが見つかりません。再試行するか、他のバックアップファイルをアップロードしてください。"
+  },
+  {
+   "id": "Settings:PrivateRoomLinksDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 「所有者」 in the interface, not 「オーナー」; folder is mostly 「フォルダ」",
+   "was": "ルームのオーナーとルームマネージャーが、暗号化ルームとそのファイル、フォルダーへの外部リンクを作成できるようにします。この設定をオフにすると、既存のリンクは、再びオンにするまで機能しなくなります。",
+   "s": "ルームの所有者とルームマネージャーが、暗号化ルームとそのファイル、フォルダへの外部リンクを作成できるようにします。この設定をオフにすると、既存のリンクは、再びオンにするまで機能しなくなります。"
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes 「ユーザ」 with 「ユーザー」",
+   "was": "リストから{{organizationName}} {{productName}}にインポートするユーザーをチェックしてください。Google Workspaceからのユーザは姓名なしでインポートされ、代わりにメール名が使用されます。ユーザーの名前はインポート後に変更することができます。すでに{{organizationName}} {{productName}}に存在するユーザは緑色でハイライトされ、デフォルトではチェックされていません。",
+   "s": "リストから{{organizationName}} {{productName}}にインポートするユーザーをチェックしてください。Google Workspaceからのユーザーは姓名なしでインポートされ、代わりにメール名が使用されます。ユーザーの名前はインポート後に変更することができます。すでに{{organizationName}} {{productName}}に存在するユーザーは緑色でハイライトされ、デフォルトではチェックされていません。"
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes 「ユーザ」 with 「ユーザー」",
+   "was": "リストから{{organizationName}} {{productName}}にインポートするユーザーをチェックしてください。選択できるのはメールアドレスを持つユーザーのみです。すでに{{organizationName}} {{productName}}に存在するユーザは緑色でハイライトされ、デフォルトではチェックされていません。",
+   "s": "リストから{{organizationName}} {{productName}}にインポートするユーザーをチェックしてください。選択できるのはメールアドレスを持つユーザーのみです。すでに{{organizationName}} {{productName}}に存在するユーザーは緑色でハイライトされ、デフォルトではチェックされていません。"
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Mixes 「ユーザ」 with 「ユーザー」",
+   "was": "リストから{{organizationName}} {{productName}}にインポートするユーザーをチェックしてください。すでに{{organizationName}} {{productName}}に存在するユーザは緑色でハイライトされ、デフォルトではチェックされていません。",
+   "s": "リストから{{organizationName}} {{productName}}にインポートするユーザーをチェックしてください。すでに{{organizationName}} {{productName}}に存在するユーザーは緑色でハイライトされ、デフォルトではチェックされていません。"
+  },
+  {
+   "id": "Settings:SessionLifetimeMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is named 「セッションの有効期間」, not 「セッションライフタイム」",
+   "was": "セッションライフタイムでは、ワークスペースのユーザーがワークスペースにアクセスするために、再度ワークスペースの認証情報を入力するまでの時間（分）を設定できます。",
+   "s": "「セッションの有効期間」では、ワークスペースのユーザーがワークスペースにアクセスするために、再度ワークスペースの認証情報を入力するまでの時間（分）を設定できます。"
+  },
+  {
+   "id": "Settings:SharedFilesAndFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "他のユーザーが共有しているファイルとフォルダーは、<1>{{sectionName}}</1> にインポートされます。<br><1>ご注意：</1>インポート中に一部のアクセス権が失われる可能性があります。",
+   "s": "他のユーザーが共有しているファイルとフォルダは、<1>{{sectionName}}</1> にインポートされます。<br><1>ご注意：</1>インポート中に一部のアクセス権が失われる可能性があります。"
+  },
+  {
+   "id": "Settings:StoragePeriod",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It is how long history is kept; 「ストレージ期間」 is a calque with the disk storage term",
+   "was": "ストレージ期間",
+   "s": "保存期間"
+  },
+  {
+   "id": "Settings:TenantQuotaLimit",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "「ワークスペースごとに」 means per workspace; it is the limit of this one workspace",
+   "was": "ワークスペースごとに{{tenantQuotaLimit}}",
+   "s": "ワークスペースの制限: {{tenantQuotaLimit}}"
+  },
+  {
+   "id": "Settings:ThirdPartyAuthorization",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Authorization is 「認証」 in the other interface strings, not 「認可」",
+   "was": "サードパーティによる認可",
+   "s": "サードパーティ認証"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 and 「サーバ」 differ from 「ユーザー」 and 「サーバー」 used everywhere else",
+   "was": "信頼できるマールドメインの設定は、ユーザの自己登録に使用するメールサーバを指定する方法です。",
+   "s": "信頼できるマールドメインの設定は、ユーザーの自己登録に使用するメールサーバーを指定する方法です。"
+  },
+  {
+   "id": "Settings:TwoFactorAuth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two-factor authentication is 「二要素認証」 in all other strings",
+   "was": "2ファクタ認証",
+   "s": "二要素認証"
+  },
+  {
+   "id": "Settings:UserDefaultQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 「容量制限」 in the interface, not 「クォータ」",
+   "was": "このワークスペースのユーザー向けにストレージクォータを設定します。ユーザークォータは、各ユーザーの {{sectionName}} フォルダのストレージ制限に影響します。",
+   "s": "ユーザーのストレージ容量制限を設定します。各ユーザーの{{sectionName}}フォルダで使用できる容量が制限されます。"
+  },
+  {
+   "id": "Settings:UsersAreRegistered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Role is 「役割」 in the interface, not 「ロール」",
+   "was": "選択したユーザーはワークスペースに登録されており、ロールが既に設定されています。次のステップに進むか、戻ってさらにユーザーを選択してください。",
+   "s": "選択したユーザーはワークスペースに登録されており、役割が既に設定されています。次のステップに進むか、戻ってさらにユーザーを選択してください。"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Service provider is 「サービスプロバイダ」 on this page, not 「サービス提供者」",
+   "was": "サービス提供者側でシングルログアウトに使用するURL",
+   "s": "サービスプロバイダ側でシングルログアウトに使用するURL"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Identity provider is 「ID プロバイダ」 on this page, here half in English, and the sentence has a wrong particle",
+   "was": "サービスプロバイダは、Identity プロバイダからアサーションを受信し処理する URL アドレス",
+   "s": "サービスプロバイダがID プロバイダからアサーションを受信し、処理するURLアドレス"
+  },
+  {
+   "id": "SingleSignOn:spDecryptStatements",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 「復号」 in most strings, not 「復号化」",
+   "was": "アサーションの復号化",
+   "s": "アサーションの復号"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Identity provider is 「ID プロバイダ」 on this page, here half in English",
+   "was": "Identityプロバイダ側でシングルログアウトに使用するURL",
+   "s": "ID プロバイダ側でシングルログアウトに使用するURL"
+  },
+  {
+   "id": "SingleSignOn:StandardDecryptionAlgorithm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Decryption is 「復号」 in most strings, not 「復号化」",
+   "was": "デフォルトの復号化アルゴリズム",
+   "s": "デフォルトの復号アルゴリズム"
+  },
+  {
+   "id": "Translations:ThirdPartyInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Third-party is 「サードパーティ」; 「第三者機関」 means an independent organization",
+   "was": "第三者機関情報の変更",
+   "s": "サードパーティ情報の変更"
+  },
+  {
+   "id": "UploadPanel:HideInput",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Hide is 「非表示にする」 elsewhere",
+   "was": "隠す",
+   "s": "非表示にする"
+  },
+  {
+   "id": "WebPlugins:PluginSDK",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product name Plugin SDK stays in English in the descriptions on the same page",
+   "was": "プラグインSDK",
+   "s": "Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses both Plugin SDK and 「プラグインSDK」 for the same product",
+   "was": "Plugin SDKを使用して、新しい機能の追加、サードパーティサービスの接続、既存のエクスペリエンスの向上を行えます。以下のサンプルプラグインをご覧ください。ソースコードは{{github}}で公開されています。ワークスペースで有効にするには、開発者ツールの<1>プラグインSDK</1>に移動してください。",
+   "s": "Plugin SDKを使用して、新しい機能の追加、サードパーティサービスの接続、既存のエクスペリエンスの向上を行えます。以下のサンプルプラグインをご覧ください。ソースコードは{{github}}で公開されています。ワークスペースで有効にするには、開発者ツールの<1>Plugin SDK</1>に移動してください。"
+  },
+  {
+   "id": "Webhooks:DeleteWebhookForeverQuestion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 「ウェブフック」 in the interface",
+   "was": "Webhookを永久に削除しますか？",
+   "s": "ウェブフックを永久に削除しますか？"
+  },
+  {
+   "id": "Webhooks:FolderCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーが作成されました",
+   "s": "フォルダが作成されました"
+  },
+  {
+   "id": "Webhooks:FolderDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーが削除されました",
+   "s": "フォルダが削除されました"
+  },
+  {
+   "id": "Webhooks:FolderMoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーが移動されました",
+   "s": "フォルダが移動されました"
+  },
+  {
+   "id": "Webhooks:FolderTrashed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーがゴミ箱に移動されました",
+   "s": "フォルダがゴミ箱に移動されました"
+  },
+  {
+   "id": "Webhooks:FolderUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Folder is mostly spelled 「フォルダ」",
+   "was": "フォルダーが更新されました",
+   "s": "フォルダが更新されました"
+  },
+  {
+   "id": "login/Errors:InvalidUsernameOrPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else, and the message is in plain form",
+   "was": "ユーザ名またはパスワードが無効である。",
+   "s": "ユーザー名またはパスワードが無効です"
+  },
+  {
+   "id": "login/Errors:SsoSettingsCantCreateUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "「ユーザ」 differs from 「ユーザー」 used everywhere else",
+   "was": "その認証トークンでユーザを作成できません",
+   "s": "その認証トークンでユーザーを作成できません"
+  },
+  {
+   "id": "Webhooks:NoResultsMatched",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Filter is spelled 「フィルター」 elsewhere, not 「フィルタ」",
+   "was": "このフィルターに一致する結果はありません。別のフィルタを試すか、フィルタをクリアしてすべてのアイテムを表示します。",
+   "s": "このフィルターに一致する結果はありません。別のフィルターを試すか、フィルターをクリアしてすべてのアイテムを表示します。"
+  },
+  {
+   "id": "Webhooks:WebhookDisabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "Toast is a bare noun phrase; the sibling toast says 「作成されました」",
+   "was": "ウェブフック無効",
+   "s": "ウェブフックが無効になりました"
+  },
+  {
+   "id": "Webhooks:WebhookEnabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "Toast is a bare noun phrase; the sibling toast says 「作成されました」",
+   "was": "ウェブフック有効",
+   "s": "ウェブフックが有効になりました"
+  },
+  {
+   "id": "Webhooks:WebhookRemoved",
+   "type": "style",
+   "sev": "minor",
+   "d": "Toast is a bare noun phrase; the sibling toast says 「作成されました」",
+   "was": "ウェブフック削除",
+   "s": "ウェブフックが削除されました"
+  },
+  {
+   "id": "Webhooks:WebhookWasDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 「ウェブフック」 in the interface",
+   "was": "このWebhookは削除されました",
+   "s": "このウェブフックは削除されました"
+  },
+  {
+   "id": "CompletedForm:DescriptionForAnonymous",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is 「所有者」 in the interface, not 「オーナー」",
+   "was": "ご提出いただいたPDFフォームには固有のフォーム番号が割り当てられています。状況を確認するには、フォームのオーナーまでご連絡ください。",
+   "s": "ご提出いただいたPDFフォームには固有のフォーム番号が割り当てられています。状況を確認するには、フォームの所有者までご連絡ください。"
+  },
+  {
+   "id": "CompletedForm:DescriptionForRegisteredUser",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Complete folder is named 「完了」, not 「完成」",
+   "was": "ご提出いただいたPDFフォームは、「完成」フォルダでご確認いただけます。",
+   "s": "ご提出いただいたPDFフォームは、「完了」フォルダでご確認いただけます。"
+  },
+  {
+   "id": "Confirm:EnterEmailHeader",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Email is left in English; the same English is 「メールアドレスを入力」 elsewhere",
+   "was": "Emailを入力してください",
+   "s": "メールアドレスを入力"
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is named 「セッションの有効期間」, not 「セッションライフタイム」",
+   "was": "デフォルトのセッションライフタイムは20分です。このオプションをチェックすると、1年間に設定されます。独自の値を設定するには、「設定」で設定します。",
+   "s": "デフォルトのセッションの有効期間は20分です。このオプションをチェックすると、1年間に設定されます。独自の値を設定するには、「設定」で設定します。"
+  },
+  {
+   "id": "login/Errors:LoginWithBruteForce",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Authorization here is signing in; 「承認」 means approval",
+   "was": "承認は一時的にブロックされました。",
+   "s": "認証は一時的にブロックされました。"
+  },
+  {
+   "id": "Wizard:ErrorEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email address is 「メールアドレス」 in the interface",
+   "was": "無効なEメールアドレス",
+   "s": "無効なメールアドレス"
+  }
+ ]
+}

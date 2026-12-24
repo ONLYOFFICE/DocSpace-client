@@ -1,0 +1,560 @@
+{
+ "lang": "sk",
+ "unit": "u01",
+ "at": "2026-12-24T15:32:33.497Z",
+ "hashes": "3ede142935acdbd0a2b73c3012c07173803c33a09106e94571c0f21580c23407166f61bdb87966b46b54f5a520c36179183f2f17fcac38e598ba902f61e8fe5e6f54af5b45c251038eb00632cea1b04f1030072b10347e614e367227b45a09996b7fd96ba96bf59bd13ec74acd959882022342407d81108320cf7a1fad487982597c21fd6df8b66e1e68ef8fcb29919a87f4b020ef21cacbe797a0f06a670b33e3297979085dd8d90833d8bda91f929dc57a8013a93e4c8b1034b1a9d911151e23a9bf52f7ab03e2bbb17732a8b60836f9249e50254676527bdf69cc085dd8d947e689640833d8bd8c3552c0317e402bdfc97b3ce4882f0519f3819bf5693d44b84a561c4ab9d3deb44af1748d331bf477ce2ef62be9316a5b253781097a4283566a9ebd7eee547d87f45a8237e5dbe7e329f41f06ca2db7da3cead43a5467b8bc7f61f03521ca10c82a00a70981ddcf8b939ea800bb8ebc290bab798c5da47c926861b2a34a7289ede2ae2c22b731de356a6df75c61c4c8fe8b50fd8f44bc8c7b717e8cad308b14eb4c4f4604412d05fc2da56a988c32be38ee19f5c3b33985f4fd04d412945a6c55e93ef75614c768d0c29c3ba607c4f91cdc0d572055c2132cf346d1d68d2ac2a7c9ad3a924d67a8a37e214245a88f665b2527b355cbfb88566ac5becd51b9d12039ca7c37e5353b6721de651f1b83b627c8c4352ed646624fd1b7f1cb5417d7f2761bb125397a8647cf394549668ec54b69db7c63fa7c63703e45a2791e50abd9aa2096096f34ce2c5a8bf78b266477f7cc5c9e2b1e0261cc149ea4e936c4dfe31e593333f265f055f6d753d933b04123cf40c7e8d97837c0639d471518884e881e349f3c38e31f7b0e6551e4e182558a22a67c1b5777b61696c63897a28fc428a1a032e4c4778feda77283d35260411e9980dc74db1e1091537cd5962a74db6e822938f11542ba0d307a559cc91333b6d1f6e2338e9b2cd07fea8b02d286b3db1657d7d446ad7f8d1b63154e3f9f3b7596752da679343136c958d69bca867a70d63c5817fa68c5942d8eee39b53e096dcce941bc8ec95f9f2577a7537f72bbb6cb67a6d69a3a8b022cd07d62f20b41e9a2984d4746625af46bff67dfe51c315ac73cf9ee3cbe58f5dcf8afb9d8ac58e27ee8c16e1568102ee8c8d42362927b6d09299919efd2469850174cdb64a8c238eb50f49ccec2c27d4f4623a59eae7e0b0c5bd3e23066e1325aff06ebcb612df2b25eaf93b44debed73a5904b159e1d2aa1ad28dbeff5c77df3a22c3b782a0c5321bb130bad60daa93dd1e794064d24eba9e18e781ee64466f6eb3b82787def8a74e1d6e79f12f6dd8a1b9eaeab0d4337f4e9972b1f6d18f22e6c9f8862d25e927880d025764c52bb8819f2ccfb0f49a026ceb3d5e1c07a2391e9545e6eae0dfc8111d13e9ca000b812b641e636d3213036b1a651510c3c0f86018d230f0957cde11672f6e6f8df12630002dbc86c9b22d4606397884a883bea9a5afbafbd5fa761099ff3aa124e3217241769b45c14707d21341e6364893b38c4b6ec7df99d5519be2a202bb3e37a456dd64f46ea80de2e20ee705608fd3499256818459e2ec3e0f5dfb39028ab86c10a2b11856c13743077ed28e0bb9f9bcbb52aebea82f9a39281d1d6d8170db500abedcba8f9d13fe8ebad48f207f6058bdb9bc66dabfcb74cff6ad56e2f38707597ab67a6235e0cc6bad987d4fd1a349ba2417b9c0ae5971f2417a8faceb6b8e7740082ef6f5c44ed896b90a432fcaab718bd1dfa3f8fd382193d4c7c745d4bac95a109685d1cff66c8593f18a6e5940f59dab89717433023d62971fcc3a58682b4f79c88e86b4dc6f62a7585d9b0c0d3943c38099e750be7a21a6830d8eabe29b2b2ed0fabb674e7b5ad814f9ff1461a97205ea79123c414461df9abfbd2cca0f7f617e9aeffeb2cb2437c1520f1cf08f4f0aef20482b65aafb7ebf36ff3a950abd129f90011dbb3e532d360a1fa1e9bb688149908b3807820b42757524c587ed399992ce2cfa7dc9dcef6a3dddea2b2bcfdb31358b6215f",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The prompt asks to rename a folder inside the current folder, while the action renames the current folder itself.",
+   "was": "Premenujte priečinok v aktuálnom priečinku a pred vykonaním zobrazte navrhovanú zmenu. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na nový názov.",
+   "s": "Premenujte aktuálny priečinok a pred vykonaním zobrazte navrhovanú zmenu. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na nový názov."
+  },
+  {
+   "id": "AiSuggestions:FilesMultipleCreateACombinedSummary",
+   "type": "style",
+   "sev": "minor",
+   "d": "'súhrnné zhrnutie' is a tautology (summary summary).",
+   "was": "Vytvoriť súhrnné zhrnutie",
+   "s": "Vytvoriť spoločné zhrnutie"
+  },
+  {
+   "id": "AiSuggestions:FilesRecentOrganizeRecentFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'yet' is rendered as 'už' (already), and 'zoznamu nedávnych' has no noun.",
+   "was": "Navrhnite, ako usporiadať súbory z aktuálneho zoznamu nedávnych do priečinkov, bez toho, aby ste už čokoľvek presúvali. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na preferované pravidlá zoskupovania a na potvrdenie pred akýmkoľvek presunom.",
+   "s": "Navrhnite, ako usporiadať súbory z aktuálneho zoznamu nedávnych súborov do priečinkov, ale zatiaľ nič nepresúvajte. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na preferované pravidlá zoskupovania a na potvrdenie pred akýmkoľvek presunom."
+  },
+  {
+   "id": "AiSuggestions:FilesRecentSummarizeRecentFilesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'zoznamu nedávnych' is an adjective without its noun.",
+   "was": "Zhrňte súbory z aktuálneho zoznamu nedávnych a zdôraznite ich hlavné témy, rozhodnutia, úlohy a termíny. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na požadovaný rozsah, zameranie a dĺžku zhrnutia.",
+   "s": "Zhrňte súbory z aktuálneho zoznamu nedávnych súborov a zdôraznite ich hlavné témy, rozhodnutia, úlohy a termíny. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na požadovaný rozsah, zameranie a dĺžku zhrnutia."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashWhatCanBeDeletedPermanentlyPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'yet' is rendered as 'už' (already), and 'zdá sa byť bezpečné odstrániť' is a calque.",
+   "was": "Prejdite položky v koši a určte, čo sa zdá byť bezpečné odstrániť natrvalo, bez toho, aby ste už čokoľvek odstránili. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na konkrétne položky a na potvrdenie pred každou nezvratnou akciou.",
+   "s": "Prejdite položky v koši a určte, čo možno zrejme bezpečne odstrániť natrvalo, ale zatiaľ nič neodstraňujte. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na konkrétne položky a na potvrdenie pred každou nezvratnou akciou."
+  },
+  {
+   "id": "AiSuggestions:OverviewPrepareADocumentForPDFPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pripravte dokument pripravený' repeats the same word clumsily.",
+   "was": "Pripravte dokument pripravený pre PDF. Spýtajte sa ma na účel, obsah, formát strany a vizuálne požiadavky, potom vytvorte zdrojový dokument v Súboroch a pripravte ho na export do PDF.",
+   "s": "Vytvorte dokument vhodný na export do PDF. Spýtajte sa ma na účel, obsah, formát strany a vizuálne požiadavky, potom vytvorte zdrojový dokument v Súboroch a pripravte ho na export do PDF."
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateExplainTemplateStructurePrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural of 'rola' is 'roly', as in the room and user type strings; 'role' is a Czech form.",
+   "was": "Vysvetlite jednoduchým jazykom priečinky, súbory, role a zamýšľaný pracovný postup otvorenej šablóny miestnosti. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na účel použitia alebo konkrétnu časť šablóny, na ktorú sa mám zamerať.",
+   "s": "Vysvetlite jednoduchým jazykom priečinky, súbory, roly a zamýšľaný pracovný postup otvorenej šablóny miestnosti. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na účel použitia alebo konkrétnu časť šablóny, na ktorú sa mám zamerať."
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateShowTemplateRoles",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural of 'rola' is 'roly', as in the room and user type strings; 'role' is a Czech form.",
+   "was": "Zobraziť role v šablóne",
+   "s": "Zobraziť roly v šablóne"
+  },
+  {
+   "id": "AiSuggestions:RoomTemplateShowTemplateRolesPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural of 'rola' is 'roly', as in the room and user type strings; 'role' is a Czech form.",
+   "was": "Zobrazte role a nastavenia prístupu, ktoré určuje otvorená šablóna miestnosti. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na účel použitia alebo konkrétnu časť šablóny, na ktorú sa mám zamerať.",
+   "s": "Zobrazte roly a nastavenia prístupu, ktoré určuje otvorená šablóna miestnosti. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na účel použitia alebo konkrétnu časť šablóny, na ktorú sa mám zamerať."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentReviewAccessInRecentRoomsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural of 'rola' is 'roly', as in the room and user type strings; 'role' is a Czech form.",
+   "was": "Prejdite účastníkov a role v nedávnych miestnostiach a označte externý, nadmerný alebo nekonzistentný prístup. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na zamýšľaných používateľov, role a pravidlá prístupu.",
+   "s": "Prejdite účastníkov a roly v nedávnych miestnostiach a označte externý, nadmerný alebo nekonzistentný prístup. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na zamýšľaných používateľov, roly a pravidlá prístupu."
+  },
+  {
+   "id": "AiSuggestions:VdrRoomFindSensitiveDataPrompt",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'compliance' is left in the text.",
+   "was": "Prehľadajte vybrané dokumenty virtuálnej dátovej miestnosti a nájdite osobné, finančné, dôverné alebo inak citlivé informácie, potom nahláste zistenia bez toho, aby ste zmenili súbory. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na kategórie údajov alebo pravidlá compliance, ktoré mám skontrolovať.",
+   "s": "Prehľadajte vybrané dokumenty virtuálnej dátovej miestnosti a nájdite osobné, finančné, dôverné alebo inak citlivé informácie, potom nahláste zistenia bez toho, aby ste zmenili súbory. Ak tieto údaje nie sú k dispozícii, spýtajte sa ma na kategórie údajov alebo pravidlá súladu s predpismi, ktoré mám skontrolovať."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesSecondDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that only one code, the last generated, is valid, while the whole most recent set is valid.",
+   "was": "Každý kód môže byť použitý iba raz. Nové kódy môžete získať kedykoľvek. Platný je iba naposledy vygenerovaný kód.",
+   "s": "Každý kód môže byť použitý iba raz. Nové kódy môžete získať kedykoľvek. Platné sú iba naposledy vygenerované kódy."
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The label follows a number (e.g. 5), so the genitive plural is needed.",
+   "was": "záložné kódy:",
+   "s": "záložných kódov:"
+  },
+  {
+   "id": "ChangePortalOwner:AppointAdmin",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An item of the list 'The owner can:' is an imperative instead of an infinitive, and 'priradiť' does not mean appoint.",
+   "was": "Priraďte administrátorov",
+   "s": "Vymenovať administrátorov"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An item of the list 'The owner can:' is an imperative instead of an infinitive.",
+   "was": "Robte to, čo robia administrátori",
+   "s": "Robiť to isté čo administrátori"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'používateľov, ako je Vlastník a vy sami' does not agree and reads as a clumsy calque.",
+   "was": "Deaktivovaných používateľov môžete neskôr v prípade potreby odstrániť alebo znovu aktivovať. Pozor, nemôžete deaktivovať používateľov, ako je Vlastník a vy sami.",
+   "s": "Deaktivovaných používateľov môžete neskôr v prípade potreby odstrániť alebo znovu aktivovať. Upozorňujeme, že nemôžete deaktivovať vlastníka ani seba."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "missing_variable",
+   "sev": "critical",
+   "d": "{{membersSection}} stands where the User type should be, so guests are said to get the type named after the section, and the section name is hardcoded.",
+   "was": "Vybraní hostia budú presunutí do sekcie Ľudia a bude im priradený typ {{membersSection}}. Používatelia majú vlastnú sekciu {{documentsSection}}, môžu vytvárať a upravovať súbory, ale nemôžu vytvárať miestnosti.",
+   "s": "Vybraní hostia budú presunutí do sekcie {{membersSection}} a bude im priradený typ Používateľ. Používatelia majú vlastnú sekciu {{documentsSection}}, môžu vytvárať a upravovať súbory, ale nemôžu vytvárať miestnosti."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'zadávať roly' (enter roles) is the wrong verb for assigning roles.",
+   "was": "Hosť <strong>{{userName}}</strong> bude premiestnený do časti {{membersSection}} a bude mu priradený typ <strong>'{{ secondType }}'</strong>. Administrátori miestností môžu vytvárať a spravovať pridelené miestnosti, pozývať nových používateľov a zadávať roly administrátora miestnosti a nižšie. Administrátori miestností majú prístup do časti {{documentsSection}}.",
+   "s": "Hosť <strong>{{userName}}</strong> bude premiestnený do časti {{membersSection}} a bude mu priradený typ <strong>'{{ secondType }}'</strong>. Administrátori miestností môžu vytvárať a spravovať pridelené miestnosti, pozývať nových používateľov a prideľovať rolu administrátora miestnosti a nižšie roly. Administrátori miestností majú prístup do časti {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular 'mu' refers to several guests, and 'zadávať roly' is the wrong verb for assigning roles.",
+   "was": "Vybraní hostia budú premiestnení do časti {{membersSection}} a bude mu priradený typ <strong>'{{ secondType }}'</strong>. Administrátori miestností môžu vytvárať a spravovať pridelené miestnosti, pozývať nových používateľov a zadávať roly administrátora miestnosti a nižšie. Administrátori miestností majú prístup do časti {{documentsSection}}.",
+   "s": "Vybraní hostia budú premiestnení do časti {{membersSection}} a bude im priradený typ <strong>'{{ secondType }}'</strong>. Administrátori miestností môžu vytvárať a spravovať pridelené miestnosti, pozývať nových používateľov a prideľovať rolu administrátora miestnosti a nižšie roly. Administrátori miestností majú prístup do časti {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'do 30 dní' means at any time within 30 days, while the files are reassigned after 30 days.",
+   "was": "Všetky zdieľané súbory vytvorené týmto kontaktom budú <1>do 30 dní automaticky pridelené vám</1>. Ak chcete miestnosti/zdieľané súbory prideliť inej osobe, kliknite na príslušný odkaz nižšie.",
+   "s": "Všetky zdieľané súbory vytvorené týmto kontaktom budú <1>o 30 dní automaticky pridelené vám</1>. Ak chcete miestnosti/zdieľané súbory prideliť inej osobe, kliknite na príslušný odkaz nižšie."
+  },
+  {
+   "id": "ChangeUserTypeDialog:PersonalDataDeletion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'do 30 dní' means at any time within 30 days, while the files are deleted after 30 days.",
+   "was": "Všetky súbory a priečinky v časti {{sectionName}} tohto kontaktu budú <1>natrvalo vymazané do 30 dní</1>.",
+   "s": "Všetky súbory a priečinky v časti {{sectionName}} tohto kontaktu budú <1>o 30 dní natrvalo odstránené</1>."
+  },
+  {
+   "id": "Common:AIApiKeysDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The API key is called 'kľúč API' on the same page and in the API keys section.",
+   "was": "Pripojte vlastný API kľúč poskytovateľa, aby ste na ňom mohli spúšťať model. Váš kľúč má prednosť: požiadavky na tento model idú priamo k poskytovateľovi, nie cez OpenRouter. Poskytovateľ vám účtuje použité tokeny a z vašej peňaženky sa strháva iba servisný poplatok {{percent}}% z tejto sumy.",
+   "s": "Pripojte vlastný kľúč API poskytovateľa, aby ste na ňom mohli spúšťať model. Váš kľúč má prednosť: požiadavky na tento model idú priamo k poskytovateľovi, nie cez OpenRouter. Poskytovateľ vám účtuje použité tokeny a z vašej peňaženky sa strháva iba servisný poplatok {{percent}}% z tejto sumy."
+  },
+  {
+   "id": "Common:AIApiKeysDescriptionNoPercent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The API key is called 'kľúč API' on the same page and in the API keys section.",
+   "was": "Pripojte vlastný API kľúč poskytovateľa, aby ste na ňom mohli spúšťať model. Váš kľúč má prednosť: požiadavky na tento model idú priamo k poskytovateľovi, nie cez OpenRouter. Poskytovateľ vám účtuje použité tokeny a z vašej peňaženky sa strháva iba servisný poplatok z tejto sumy.",
+   "s": "Pripojte vlastný kľúč API poskytovateľa, aby ste na ňom mohli spúšťať model. Váš kľúč má prednosť: požiadavky na tento model idú priamo k poskytovateľovi, nie cez OpenRouter. Poskytovateľ vám účtuje použité tokeny a z vašej peňaženky sa strháva iba servisný poplatok z tejto sumy."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Aktivujte AI na chat..., prístup... a umožnenie spúšťania' is a noun-chain calque, and it no longer says that the agents run the tasks.",
+   "was": "Aktivujte AI na chat s agentmi, prístup k ich znalostnej báze a umožnenie spúšťania úloh vo vašich aplikáciách. Využívanie AI sa účtuje zo zostatku vašej peňaženky.",
+   "s": "Aktivujte AI, aby ste mohli chatovať so svojimi agentmi, pristupovať k ich znalostnej báze a nechať ich vykonávať úlohy vo vašich aplikáciách. Využívanie AI sa účtuje zo zostatku vašej peňaženky."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'aktivoval AI na chat..., prístup... a umožnenie spúšťania' is a noun-chain calque, and it no longer says that the agents run the tasks.",
+   "was": "Kontaktujte supersprávcu, aby aktivoval AI na chat s agentmi, prístup k ich znalostnej báze a umožnenie spúšťania úloh vo vašich aplikáciách.",
+   "s": "Kontaktujte supersprávcu, aby aktivoval AI, a potom môžete chatovať so svojimi agentmi, pristupovať k ich znalostnej báze a nechať ich vykonávať úlohy vo vašich aplikáciách."
+  },
+  {
+   "id": "Common:AIFeatureFormInsights",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other tags of this feature list are nouns, this one is an imperative.",
+   "was": "Nájdite poznatky v údajoch formulárov",
+   "s": "Hľadanie poznatkov v údajoch formulárov"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The button opens the agent settings, and nothing in the interface is called 'projekt'.",
+   "was": "Upraviť projekt",
+   "s": "Upraviť agenta"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 'agent' everywhere, so the user cannot find the 'project settings'.",
+   "was": "Model tohto projektu už nie je dostupný. Ak chcete pokračovať v chate, vyberte v nastaveniach projektu iný model.",
+   "s": "Model tohto agenta už nie je dostupný. Ak chcete pokračovať v chate, vyberte v nastaveniach agenta iný model."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The entity is called 'agent' and the role is 'Manažér agenta'; there is no 'manažér projektu' to ask.",
+   "was": "Model tohto projektu už nie je dostupný. Požiadajte manažéra projektu, aby vybral iný model.",
+   "s": "Model tohto agenta už nie je dostupný. Požiadajte manažéra agenta, aby vybral iný model."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The entity is called 'agent' everywhere else, not 'AI projekt'.",
+   "was": "Tento AI projekt už nie je dostupný",
+   "s": "Tento agent už nie je dostupný"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Uses the old names project, Instructions rooms and Knowledge rooms; the interface says agent, sady zručností and znalostné bázy.",
+   "was": "Projekt, ktorý pre chaty svojich členov prepája model, inštrukčné miestnosti a znalostné miestnosti.",
+   "s": "Agent, ktorý pre chaty svojich členov prepája model, sady zručností a znalostné bázy."
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The service is called 'Vyhľadávanie AI' in its label and all other strings.",
+   "was": "AI vyhľadávanie vyžaduje AI agentov a nástroje.",
+   "s": "Vyhľadávanie AI vyžaduje AI agentov a nástroje."
+  },
+  {
+   "id": "Common:AIServiceToppedUp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: the brand name cannot stand before the noun it modifies in Slovak.",
+   "was": "{{organizationName}} služba AI bola úspešne zapnutá.",
+   "s": "Služba AI {{organizationName}} bola úspešne zapnutá."
+  },
+  {
+   "id": "Common:APIKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settled form in the interface is 'Kľúč API'.",
+   "was": "API kľúč",
+   "s": "Kľúč API"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The success toast reads as the noun phrase 'changed access rights' instead of saying that they were changed.",
+   "was": "Zmenené prístupové práva",
+   "s": "Prístupové práva boli zmenené"
+  },
+  {
+   "id": "Common:ActionCannotBeUndone",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Prosím, upozorňujeme:' is not a Slovak phrase (the other strings have 'Upozornenie:'), and 'vrátiť' needs 'späť'.",
+   "was": "<1>Prosím, upozorňujeme:</1> túto akciu nie je možné vrátiť.",
+   "s": "<1>Upozornenie:</1> túto akciu nie je možné vrátiť späť."
+  },
+  {
+   "id": "Common:ActionRequired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Požadované opatrenia' means required measures; the dialog title says that the user has to act.",
+   "was": "Požadované opatrenia",
+   "s": "Vyžaduje sa akcia"
+  },
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The infinitive banner title differs from the parallel 'Aktivujte AI agentov a nástroje, aby ste mohli začať'.",
+   "was": "Aktivovať vyhľadávanie AI a začať",
+   "s": "Aktivujte vyhľadávanie AI, aby ste mohli začať"
+  },
+  {
+   "id": "Common:AddonActivationFailedHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Topping up the wallet is 'doplniť' in the interface, not 'dobiť'.",
+   "was": "Vaša karta bola uložená a peňaženka bola úspešne dobitá. Skúste prosím vybraný doplnok aktivovať znova.",
+   "s": "Vaša karta bola uložená a peňaženka bola úspešne doplnená. Skúste prosím vybraný doplnok aktivovať znova."
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Doživotný' means for the rest of one's life (as of a sentence); the limit is a total one that never resets.",
+   "was": "Doživotný limit výdavkov.",
+   "s": "Celkový limit výdavkov."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Doživotný' means for the rest of one's life (as of a sentence); the limit is a total one that never resets.",
+   "was": "Doživotný limit na používateľa: {{amount}}. Výdavky jednotlivých používateľov nájdete v sekcii <1>Kontakty</1>.",
+   "s": "Celkový limit na používateľa: {{amount}}. Výdavky jednotlivých používateľov nájdete v sekcii <1>Kontakty</1>."
+  },
+  {
+   "id": "Common:AdminAccessRequired",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Admin is 'administrátor' in most of the interface, not 'správca'.",
+   "was": "Vyžaduje sa prístup správcu",
+   "s": "Vyžaduje sa prístup administrátora"
+  },
+  {
+   "id": "Common:AdminAdjustment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as editing the administrators, while the row shows a change in their number.",
+   "was": "Úprava administrátorov",
+   "s": "Zmena počtu administrátorov"
+  },
+  {
+   "id": "Common:AdminOnlyFeature",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Admin is 'administrátor' in most of the interface, not 'správca'.",
+   "was": "Táto funkcia je dostupná iba správcom.",
+   "s": "Táto funkcia je dostupná iba administrátorom."
+  },
+  {
+   "id": "Common:AgentCover",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Krytie pre agenta' means a cover identity or protection for a secret agent, not the cover image.",
+   "was": "Krytie pre agenta",
+   "s": "Obrázok pozadia agenta"
+  },
+  {
+   "id": "Common:AgentName",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Zámeno' is a pronoun; the field asks for the name of the agent.",
+   "was": "Zámeno agenta",
+   "s": "Názov agenta"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "grammar",
+   "sev": "major",
+   "d": "AI is feminine in all other strings but neuter here ('bolo vypnuté', 'ho'), and the section is now called AI Chat.",
+   "was": "AI bolo vypnuté. AI miestnosti nebudú dostupné, kým ho supersprávca znova nezapne.",
+   "s": "AI bola vypnutá. AI Chat nebude dostupný, kým ju supersprávca znova nezapne."
+  },
+  {
+   "id": "Common:AllowedCharacters",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Characters are 'znaky', not 'symboly'; letters and digits are allowed too.",
+   "was": "Povolené symboly",
+   "s": "Povolené znaky"
+  },
+  {
+   "id": "Common:AmazonForcePathStyleTip",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'path-štýle adresovanie' is a broken mix of English and Slovak.",
+   "was": "Pri nastavení na hodnotu true budú požiadavky vždy používať path-štýle adresovanie.",
+   "s": "Pri nastavení na hodnotu true budú požiadavky vždy používať adresovanie v štýle cesty (path-style)."
+  },
+  {
+   "id": "Common:AmazonServiceTip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The pronoun 'to' does not agree with the feminine 'vlastnosť'.",
+   "was": "Toto je voliteľná vlastnosť; zmeňte to iba vtedy, ak chcete vyskúšať iný koncový bod služby.",
+   "s": "Toto je voliteľná vlastnosť; zmeňte ju iba vtedy, ak chcete vyskúšať iný koncový bod služby."
+  },
+  {
+   "id": "Common:Amount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Výška' on its own reads as height; the column and field show a sum of money.",
+   "was": "Výška",
+   "s": "Suma"
+  },
+  {
+   "id": "Common:ArbiterComposingArbiter",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovak nominative is 'arbiter'; 'arbitr' is Czech.",
+   "was": "Zostavuje sa arbitr...",
+   "s": "Zostavuje sa arbiter..."
+  },
+  {
+   "id": "Common:ArbiterIntroDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovak nominative is 'arbiter'; 'arbitr' is Czech.",
+   "was": "Viac AI expertov odpovedá na vašu otázku paralelne; arbitr syntetizuje ich odpovede do jedinej váženej odpovede.",
+   "s": "Viac AI expertov odpovedá na vašu otázku paralelne; arbiter syntetizuje ich odpovede do jedinej váženej odpovede."
+  },
+  {
+   "id": "Common:ArbiterLabel",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovak nominative is 'arbiter'; 'arbitr' is Czech.",
+   "was": "ARBITR:",
+   "s": "ARBITER:"
+  },
+  {
+   "id": "Common:ArbiterNonAdminDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovak nominative is 'arbiter' ('arbitr' is Czech), and admin is 'administrátor' in most of the interface.",
+   "was": "AI Arbitr je dostupný len pre správcov. Požiadajte supersprávcu, aby ho nastavil.",
+   "s": "AI Arbiter je dostupný len pre administrátorov. Požiadajte supersprávcu, aby ho nastavil."
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'nechajte arbitra ich zvážiť pre jediný zdôvodnený verdikt' is a word-for-word calque.",
+   "was": "Položte otázku, získajte nezávislé odpovede od viacerých AI expertov a nechajte arbitra ich zvážiť pre jediný zdôvodnený verdikt.",
+   "s": "Položte otázku, získajte nezávislé odpovede od viacerých AI expertov a nechajte arbitra, aby ich zvážil a vyniesol jediný odôvodnený verdikt."
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The domain here is a field of expertise, while 'doména' in this interface is an internet domain.",
+   "was": "Vytvorím {{count}} agenta-experta a 1 arbitra pre doménu",
+   "s": "Vytvorím {{count}} agenta-experta a 1 arbitra pre oblasť"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The domain here is a field of expertise, while 'doména' in this interface is an internet domain.",
+   "was": "Vytvorím {{count}} agentov-expertov a 1 arbitra pre doménu",
+   "s": "Vytvorím {{count}} agentov-expertov a 1 arbitra pre oblasť"
+  },
+  {
+   "id": "Common:ArbiterReadyTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovak nominative is 'arbiter'; 'arbitr' is Czech.",
+   "was": "AI Arbitr je pripravený",
+   "s": "AI Arbiter je pripravený"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_one",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovak nominative is 'arbiter' ('arbitr' is Czech), and 'vrátiť' needs 'späť'.",
+   "was": "Tým sa odstráni váš {{count}} agent-expert a arbitr a potom sa spustí nový rozhovor o nastavení. Samotný sprievodca nastavením bude zachovaný. Túto akciu nemožno vrátiť.",
+   "s": "Tým sa odstráni váš {{count}} agent-expert a arbiter a potom sa spustí nový rozhovor o nastavení. Samotný sprievodca nastavením bude zachovaný. Túto akciu nemožno vrátiť späť."
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'vaši {{count}} agenti-experti' is wrong for 5 and more, and the Slovak nominative is 'arbiter', not the Czech 'arbitr'.",
+   "was": "Tým sa odstránia vaši {{count}} agenti-experti a arbitr a potom sa spustí nový rozhovor o nastavení. Samotný sprievodca nastavením bude zachovaný. Túto akciu nemožno vrátiť.",
+   "s": "Tým sa odstránia vaši agenti-experti ({{count}}) a arbiter a potom sa spustí nový rozhovor o nastavení. Samotný sprievodca nastavením bude zachovaný. Túto akciu nemožno vrátiť späť."
+  },
+  {
+   "id": "Common:ArbiterRunning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Spúšťa sa' means starting, while the status says that the arbiter is already working.",
+   "was": "Spúšťa sa...",
+   "s": "Prebieha..."
+  },
+  {
+   "id": "Common:ArbiterSectionTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The Slovak nominative is 'arbiter'; 'arbitr' is Czech.",
+   "was": "Arbitr",
+   "s": "Arbiter"
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The input placeholder has a full stop that English and other placeholders do not have.",
+   "was": "Zadajte akúkoľvek otázku alebo popíšte, čo potrebujete.",
+   "s": "Zadajte akúkoľvek otázku alebo popíšte, čo potrebujete"
+  },
+  {
+   "id": "Common:Assign",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button label is a noun ('assignment') instead of a verb.",
+   "was": "Priradenie",
+   "s": "Prideliť"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The plural of 'rola' is 'roly', and form filling is 'vypĺňanie' in the name of the space.",
+   "was": "Úspešne ste odoslali formulár do {{roomName}}. Priraďte používateľom, ktorých ste vybrali, role príjemcu, aby ste umožnili vyplňovanie formulára. Chcete teraz pokračovať alebo sa k nemu vrátiť neskôr?",
+   "s": "Úspešne ste odoslali formulár do {{roomName}}. Priraďte používateľom, ktorých ste vybrali, roly príjemcov, aby ste umožnili vypĺňanie formulára. Chcete pokračovať teraz alebo sa k tomu vrátiť neskôr?"
+  },
+  {
+   "id": "Common:BackupCreatedSuccess",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Kópia zálohy' is a copy of a backup, not a backup copy.",
+   "was": "Kópia zálohy bola úspešne vytvorená.",
+   "s": "Záložná kópia bola úspešne vytvorená."
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The space is called 'priestor na vypĺňanie formulárov' in its title and most strings.",
+   "was": "Záložný súbor nie je možné uložiť do priestoru na vyplňovanie formulárov, pretože tento typ priestoru môže obsahovať len PDF formuláre.",
+   "s": "Záložný súbor nie je možné uložiť do priestoru na vypĺňanie formulárov, pretože tento typ priestoru môže obsahovať len PDF formuláre."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Topping up the wallet is 'doplniť' in the interface, not 'dobiť'.",
+   "was": "Dobíjame vašu peňaženku a aktivujeme ďalšie zálohy. Zvyčajne to trvá niekoľko sekúnd.",
+   "s": "Dopĺňame vašu peňaženku a aktivujeme ďalšie zálohy. Zvyčajne to trvá niekoľko sekúnd."
+  }
+ ]
+}

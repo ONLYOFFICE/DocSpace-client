@@ -1,0 +1,656 @@
+{
+ "lang": "bg",
+ "unit": "u01",
+ "at": "2026-12-24T15:02:10.153Z",
+ "hashes": "1983b53e145d3c6ef31b72d020ebc785c7e974b2373d1c9a0b3373cbd995090f5fcf0876309576bd80b143819464f29e61f8c3538969cb96f40c23d5560def768de25b34e73cadef27601867aaa8de65c1de2e25066ffecaf644654ad1473315937bc538ac72fd8954132b3dcbe78ede2fcc352e119d433612deb7a4b5d9275b772ee6bd23c8b737729687d87c209f6d43989b9570c41fce02b04a75df46b5c7f6b678a4a65a73a089529cd00b0a5024c78e51737f9a7374066f56d6209ada5d283c41fab0ff784655db40a7ff18f72ac6b0c39166a62d80faae7974a65a73a000763c4189529cd0171a88c3f0f8892135e74e1488b6ac1eb08df0694fb9d5a6335c3e5eab76b4ad7bdb3927f05c9825cd51e748f0f206b72419d18e3c373efa77ed00fe62f97db94398c0909adbd520f6b6f3a811510656844bb0336ce9e972855a5cddb28bec47f8c53d62ea6cf70c07015a271775fe359f3c945f8637cb25eea9b36aaf55238056669ebc6bcabf9255c18e0cf5c36b07d9baa4b328b30634779f5b175a001cf484d65bd81c512c0783f2417bde076431687cbd894f6d822d7ddca3bec185b05401be697b785fece93890c9b5aeefb6d60986a07be1808865bd29e8ed4d94496d17114e3a03da510284482729475505e8241974385257f39777edebec1099be0b2466edab9adba246effdaea74c9aa5104c1d26edd227f2146f27e0924e6a09a4132b94fbee3abb2231ba61a82c943832e629c1dc99c15aeb69d40f210b6813e2edf07d691c4f1d6e289af8e8fdd850f0592b94c05db3005fcba882b1d392604a0dc23f005a65f00403ca332850311ad9107c26dd46100bfb45fe753731911a51adc0364831df731d1748a0278dcba464b8dc8eeabf821e5f2d64cfd470d25aa8b39480dc86053501cf3bc00d3e8c2bb4019080dcfff15a032f0093d4cacafff1ff4bec4cbb65941ab7991e96f901f9ae8fedba337b4f3a4db39c400bc8685a8d287cad2d5cd0267ae6a19777ef48f437e794636a121ecc34f18eb237fbf86ecbf43dff1bb6c6653264d7fc8d395705a878cab42cabd46da0ed2620fa9ff4eeac057073a0318309724cc757c4209bb96192793cdbf795602a5852ff673d7709966b55dd268a9ee5b7c0655cf69dc538ad77329f665dc719b3e73b9bc419e1eacf02af489a0fba54864df5e2669210a928c08945744f73eca8748b49fd648a642ea8fec481f7019632f993ceb438a0ce9c9c635eaf2817de8a6c95220bee9e36512e9b269765408b1338e3d2af65309d16e8816b11c31f2bf0f2556be3a8c641819b6683630a2353b3577ee63abce783d297233e75150899f863a0fb53c2959669b603486d6b627ded3eb5f87abc0d2a1584875a12f3b917fdffe2e69e412d6e59a06eddc3136fe4878fbfd66e403fee030015e3c30e1f9fddb3686dcfe840f8355b42e5243ec4db67ddfe87bf4cadfe4deea5026699618f7707ece932eb66f3d014bc8764ae87f9edb54d30b438cc6e72b605edf9bc5604588a791bc54a4187281430b9bb32e702f51f8243db486386d0ed19759e9af55988c3cb796a54819153b731bcaa67f67a8714a2b0b867d405d80f152f73b695fc36c7d6f428cfe97810698808c318c1ba18a1837459110f12b606625d77aa09dd00804f3cdd7e70c77826ff1906be2175c2ecfcefe611f098f9351f7c71c6ff7bdeb479a3f8b7bb9f8a669eedaedbadd38b313240b8919fe1f57f3d52061322fb1829c0e9be5c9d3999555fc73fa99bd8a3cd05709c65ff62a050ce3c4f45b36db34abb6caffbf50b7e3a6c9afbff68efcc2148023661e196fa1b5472ef273ed07f40d0340503b3d2cddcf1a03e32a2beec499d968b9831e07a7a5ba0f575c5deaa9662690eed5db6686248d57c814fd7693c85c09cd62abf8aeead3515a5fc4189ce35ebf884f08a9d820c8857a9f723a7c2ee8495879ef3da67c830c1df83eb1fb02ae64d9d046e71d749108a3133fce7503f78231e21905edc57bfd85eacd825da2e1d280ee82a092b333cea7d4d57cefbc237d76ccc549bd5e2",
+ "findings": [
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'rename the folder in the current folder', which points to a subfolder, while the action renames the current folder.",
+   "was": "Преименувайте папката в текущата папка и покажете предложената промяна, преди да я приложите. Ако тази информация не е посочена, попитайте ме за новото име.",
+   "s": "Преименувайте текущата папка и покажете предложената промяна, преди да я приложите. Ако тази информация не е посочена, попитайте ме за новото име."
+  },
+  {
+   "id": "AiSuggestions:FilesTrashRestoreSelectedItemsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: 'възстановете в кошчето' reads as restoring into the trash instead of from it.",
+   "was": "Възстановете избраните елементи в кошчето и покажете какво ще бъде възстановено, преди да изпълните действието. Ако тази информация не е посочена, попитайте ме кои точно елементи да бъдат възстановени и къде, ако това е приложимо.",
+   "s": "Възстановете избраните елементи от кошчето и покажете какво ще бъде възстановено, преди да изпълните действието. Ако тази информация не е посочена, попитайте ме кои точно елементи да бъдат възстановени и къде, ако това е приложимо."
+  },
+  {
+   "id": "AiSuggestions:FormsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the garbled English: saves an unnamed 'element' as a template 'among the available templates' instead of saving the current form as a template.",
+   "was": "Запазете елемента като шаблон сред наличните шаблони на формуляри в ясна структура, подходяща за повторна употреба. Ако тази информация не е посочена, попитайте ме за името на шаблона, предвидения случай на употреба и промените, които трябва да бъдат приложени.",
+   "s": "Запазете текущия формуляр като шаблон с ясна структура, подходяща за повторна употреба. Ако тази информация не е посочена, попитайте ме за името на шаблона, предвидения случай на употреба и промените, които трябва да бъдат приложени."
+  },
+  {
+   "id": "AiSuggestions:FormsTrashRestoreSelectedItemsPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: 'възстановете в кошчето' reads as restoring into the trash instead of from it.",
+   "was": "Възстановете избраните елементи в кошчето за формуляри и покажете какво ще бъде възстановено, преди да изпълните действието. Ако тази информация не е посочена, попитайте ме кои точно елементи да бъдат възстановени и къде, ако това е приложимо.",
+   "s": "Възстановете избраните елементи от кошчето за формуляри и покажете какво ще бъде възстановено, преди да изпълните действието. Ако тази информация не е посочена, попитайте ме кои точно елементи да бъдат възстановени и къде, ако това е приложимо."
+  },
+  {
+   "id": "AiSuggestions:RoomsShowRoomsWithExternalAccessPrompt",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A public link is 'публичен линк' in the interface, not 'публична връзка'.",
+   "was": "Покажете стаите, достъпни за гости, външни потребители или чрез публични връзки. Попитайте дали искам всички стаи или определен тип стая.",
+   "s": "Покажете стаите, достъпни за гости, външни потребители или чрез публични линкове. Попитайте дали искам всички стаи или определен тип стая."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesSaveAsTemplatePrompt",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the garbled English: saves an unnamed 'element' as a template 'among the available templates' instead of saving the current room as a template.",
+   "was": "Запазете елемента като шаблон сред наличните шаблони на стаи в ясна структура, подходяща за повторна употреба. Ако тази информация не е посочена, попитайте ме за името на шаблона, предвидения случай на употреба и промените, които трябва да бъдат приложени.",
+   "s": "Запазете текущата стая като шаблон с ясна структура, подходяща за повторна употреба. Ако тази информация не е посочена, попитайте ме за името на шаблона, предвидения случай на употреба и промените, които трябва да бъдат приложени."
+  },
+  {
+   "id": "AiSuggestions:RoomsTemplatesUpdateTemplatePrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Обновете шаблона сред наличните шаблони' is as garbled as the English; one selected room template is updated.",
+   "was": "Обновете шаблона сред наличните шаблони на стаи и покажете предложената промяна, преди да я приложите. Ако тази информация не е посочена, попитайте ме за името на шаблона, предвидения случай на употреба и промените, които трябва да бъдат приложени.",
+   "s": "Обновете избрания шаблон на стая и покажете предложената промяна, преди да я приложите. Ако тази информация не е посочена, попитайте ме за името на шаблона, предвидения случай на употреба и промените, които трябва да бъдат приложени."
+  },
+  {
+   "id": "AiSuggestions:RoomsTrashRestoreARoomPrompt",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: 'възстановете стая в кошчето' reads as restoring into the trash instead of from it.",
+   "was": "Възстановете стая в кошчето за стаи и покажете какво ще бъде възстановено, преди да изпълните действието. Ако тази информация не е посочена, попитайте ме кои точно елементи да бъдат възстановени и къде, ако това е приложимо.",
+   "s": "Възстановете стая от кошчето за стаи и покажете какво ще бъде възстановено, преди да изпълните действието. Ако тази информация не е посочена, попитайте ме кои точно елементи да бъдат възстановени и къде, ако това е приложимо."
+  },
+  {
+   "id": "BackupCodesDialog:RequestNewButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button requests a new set of backup codes, so the adjective must be plural, not masculine singular.",
+   "was": "Заяви нов",
+   "s": "Заяви нови"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Промените ли правата' is not a valid Bulgarian question, 'до попълване' is the wrong preposition, and link is 'линк' in the interface.",
+   "was": "Връзката към този файл вече съществува с разрешение за редактиране. Промените ли правата за достъп до попълване?",
+   "s": "Вече съществува линк към този файл с разрешение за редактиране. Искате ли да промените правата за достъп на попълване?"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is 'линк' in the interface, and the noun lacks its article and preposition.",
+   "was": "Промени тип връзка",
+   "s": "Промени типа на линка"
+  },
+  {
+   "id": "ChangePhoneDialog:MobilePhoneEraseDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Смените потребителски мобилен телефон' lacks the article and reads as a type of phone; it is the user's number and the user's email address.",
+   "was": "Инструкциите за това как да смените потребителски мобилен телефон ще бъдат изпратени на потребителския имейл адрес.",
+   "s": "Инструкциите за смяна на мобилния номер на потребителя ще бъдат изпратени на имейл адреса на потребителя."
+  },
+  {
+   "id": "ChangePortalOwner:ChangeUser",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The link selects a different user; 'промяна на потребителя' reads as editing the user.",
+   "was": "Промяна на потребителя",
+   "s": "Смяна на потребителя"
+  },
+  {
+   "id": "ChangePortalOwner:DoTheSame",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An item in the list 'The owner can:' is written as an imperative addressed to the reader, unlike the neighbouring noun phrases.",
+   "was": "Изпълнявайте същата дейност като администраторите",
+   "s": "Извършване на същите действия като администраторите"
+  },
+  {
+   "id": "ChangePortalOwner:SetAccessRights",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An item in the list 'The owner can:' is written as an imperative addressed to the reader, unlike the neighbouring noun phrases.",
+   "was": "Задайте права за достъп",
+   "s": "Задаване на права за достъп"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Потребители като Собственика и себе си' is clumsy, needs 'или' after the negation and capitalizes the owner mid-sentence.",
+   "was": "По-късно можете да изтриете или да активирате деактивираните потребители, ако е нужно. Имайте предвид, че не можете да деактивирате потребители като Собственика и себе си.",
+   "s": "По-късно можете да изтриете или да активирате деактивираните потребители, ако е нужно. Имайте предвид, че не можете да деактивирате собственика или себе си."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuests",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button disables several guests, but the translation is singular.",
+   "was": "Деактивирай гост",
+   "s": "Деактивирай гости"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUserDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The verb 'Деактивирате' is capitalized in the middle of the sentence.",
+   "was": "Ако Деактивирате този потребител, той няма да може да влезе в работното пространство, същевременно документите и данните му ще останат непокътнати.",
+   "s": "Ако деактивирате този потребител, той няма да може да влезе в работното пространство, но документите и данните му ще останат непокътнати."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableUsersDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The verb 'Деактивирате' is capitalized in the middle of the sentence.",
+   "was": "Ако Деактивирате тези потребители, те няма да могат да влязат в работното пространство, но техните документи и данни ще останат непокътнати.",
+   "s": "Ако деактивирате тези потребители, те няма да могат да влязат в работното пространство, но техните документи и данни ще останат непокътнати."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same string calls a section both 'секция' and 'раздел'; the sibling strings say 'раздел'.",
+   "was": "Гост <strong>{{userName}}</strong> ще бъде преместен в секцията {{membersSection}} и ще му бъде назначен тип потребител. Потребителите имат свой собствен раздел {{documentsSection}} и могат да създават и редактират файлове, но не могат да създават стаи.",
+   "s": "Гост <strong>{{userName}}</strong> ще бъде преместен в раздел {{membersSection}} и ще му бъде назначен тип потребител. Потребителите имат свой собствен раздел {{documentsSection}} и могат да създават и редактират файлове, но не могат да създават стаи."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Администраторите на стаята' refers to one particular room, while the text is about room admins in general; other strings say 'администраторите на стаи'.",
+   "was": "Гост <strong>{{userName}}</strong> ще бъде преместен в раздел {{membersSection}} и ще му бъде назначен тип <strong>'{{ secondType }}'</strong>. Администраторите на стаята могат да създават и управляват назначените стаи, да канят нови потребители и да назначават роли на администратор на стаята и по-ниски. Администраторите на стаята имат достъп до раздел {{documentsSection}}.",
+   "s": "Гост <strong>{{userName}}</strong> ще бъде преместен в раздел {{membersSection}} и ще му бъде назначен тип <strong>'{{ secondType }}'</strong>. Администраторите на стаи могат да създават и управляват назначените стаи, да канят нови потребители и да назначават роли на администратор на стаята и по-ниски. Администраторите на стаи имат достъп до раздел {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Администраторите на стаята' refers to one particular room, while the text is about room admins in general; other strings say 'администраторите на стаи'.",
+   "was": "Избраните гости ще бъдат преместени в раздел {{membersSection}} и ще им бъде назначен тип <strong>'{{ secondType }}'</strong>. Администраторите на стаята могат да създават и управляват назначените стаи, да канят нови потребители и да назначават роли на администратор на стаята и по-ниски. Администраторите на стаята имат достъп до раздел {{documentsSection}}.",
+   "s": "Избраните гости ще бъдат преместени в раздел {{membersSection}} и ще им бъде назначен тип <strong>'{{ secondType }}'</strong>. Администраторите на стаи могат да създават и управляват назначените стаи, да канят нови потребители и да назначават роли на администратор на стаята и по-ниски. Администраторите на стаи имат достъп до раздел {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The parallel string DataReassignmentInfo says 'назначени', 'друг човек' and 'линк'; this one uses 'присвоени на вас', 'лице' and 'връзка'.",
+   "was": "Всички споделени файлове, създадени от този контакт, ще бъдат <1>автоматично присвоени на вас след 30 дни</1>. За да преназначите стаите/споделените файлове на друго лице, щракнете върху съответната връзка по-долу.",
+   "s": "Всички споделени файлове, създадени от този контакт, ще ви бъдат <1>автоматично назначени след 30 дни</1>. За да преназначите стаите/споделените файлове на друг човек, кликнете върху съответния линк по-долу."
+  },
+  {
+   "id": "ChangeUserTypeDialog:SuccessChangeGuestType",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'the kind of the guests' in plural, while one guest's type was changed; the type is 'тип' elsewhere in the dialog.",
+   "was": "Видът на гостите бе променен успешно",
+   "s": "Типът на госта беше променен успешно"
+  },
+  {
+   "id": "Common:AIAgentAccessRedirectNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A named section is 'раздел {{sectionName}}' in the rest of the interface, not 'секция'.",
+   "was": "Ще бъдете автоматично пренасочени към секция {{sectionName}} след 5 секунди.",
+   "s": "Ще бъдете автоматично пренасочени към раздел {{sectionName}} след 5 секунди."
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'chatbots with artificial intelligence', while these are AI chats; all other strings say 'ИИ чатове'.",
+   "was": "Чатботове с изкуствен интелект",
+   "s": "ИИ чатове"
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the user activates AI after contacting the admin, while the Full admin has to do it.",
+   "was": "Свържете се със суперадминистратора, за да активирате ИИ и да чатите с агентите си, да получавате достъп до тяхната база знания и да им позволявате да изпълняват задачи в приложенията ви.",
+   "s": "Свържете се със суперадминистратора, за да активира ИИ, така че да можете да чатите с агентите си, да получавате достъп до тяхната база знания и да им позволявате да изпълняват задачи в приложенията ви."
+  },
+  {
+   "id": "Common:AIExaPricingNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Ценообразуване' means price formation; the parallel OpenRouter note correctly says 'Цените на'.",
+   "was": "<1>Ценообразуване на Exa</1>, плюс {{percent}}% такса за услугата",
+   "s": "<1>Цените на Exa</1>, плюс {{percent}}% такса за услугата"
+  },
+  {
+   "id": "Common:AIFeatureFormInsights",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Прозрения' is a calque that means revelations; for data analysis Bulgarian says 'изводи'.",
+   "was": "Откриване на прозрения в данните от формуляри",
+   "s": "Извличане на изводи от данните във формулярите"
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The path names the section 'Плащане', but it is called 'Плащания'.",
+   "was": "Подробна история на транзакциите, статистика за използването и управление на услугата са достъпни в Плащане > Добавки > ИИ агенти и инструменти.",
+   "s": "Подробна история на транзакциите, статистика за използването и управление на услугата са достъпни в Плащания > Добавки > ИИ агенти и инструменти."
+  },
+  {
+   "id": "Common:AIInstructions",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI is 'ИИ' in the interface; the full form is a leftover.",
+   "was": "Инструкции за изкуствен интелект",
+   "s": "ИИ инструкции"
+  },
+  {
+   "id": "Common:AILimitReset",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Зададен по подразбиране' means that it was set by default, while the limit was returned to its default value.",
+   "was": "Лимитът за разходи за ИИ е успешно зададен по подразбиране.",
+   "s": "Лимитът за разходи за ИИ е успешно върнат към стойността по подразбиране."
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the user enables the models, while the admin has to do it, and the possessive 'your Full admin' is lost.",
+   "was": "Всички ИИ модели в това работно пространство са деактивирани. Свържете се със суперадминистратора, за да ги активирате.",
+   "s": "Всички ИИ модели в това работно пространство са деактивирани. Свържете се с вашия суперадминистратор, за да ги активира."
+  },
+  {
+   "id": "Common:AIPausedWalletEmptyContactPayer",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The role is 'платец', not 'плащащия', and the interface says 'работно пространство', not 'портал'.",
+   "was": "В портфейла на портала няма достатъчно средства. Свържете се с плащащия, за да го зареди",
+   "s": "В портфейла на работното пространство няма достатъчно средства. Свържете се с вашия платец, за да го попълни"
+  },
+  {
+   "id": "Common:AIProjectEdit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The button calls the agent by its old name 'проект', which exists nowhere else in the interface.",
+   "was": "Редактирай проекта",
+   "s": "Редактирай агента"
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name 'проект' for an agent, so the user cannot find the 'project settings'.",
+   "was": "Моделът на този проект вече не е наличен. Изберете друг модел в настройките на проекта, за да продължите разговора.",
+   "s": "Моделът на този агент вече не е наличен. Изберете друг модел в настройките на агента, за да продължите разговора."
+  },
+  {
+   "id": "Common:AIProjectModelUnavailableMember",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names 'проект' and 'мениджър на проекта'; the role is called 'Мениджър на агенти'.",
+   "was": "Моделът на този проект вече не е наличен. Помолете мениджър на проекта да избере друг модел.",
+   "s": "Моделът на този агент вече не е наличен. Помолете мениджър на агенти да избере друг модел."
+  },
+  {
+   "id": "Common:AIProjectNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old name 'ИИ проект' for what the interface calls an agent.",
+   "was": "Този ИИ проект вече не е наличен",
+   "s": "Този агент вече не е наличен"
+  },
+  {
+   "id": "Common:AIProjectRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Uses the old names 'проект', 'стаи с инструкции' and 'стаи със знания' instead of agent, skill sets and knowledge bases.",
+   "was": "Проект, който обединява модел, стаи с инструкции и стаи със знания за чатовете на своите членове.",
+   "s": "Агент, който обединява модел, набори от умения и бази знания за чатовете на своите членове."
+  },
+  {
+   "id": "Common:AIProvider",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo: 'Поставчик' means a coaster or stand; the word is 'Доставчик'.",
+   "was": "Поставчик на ИИ",
+   "s": "Доставчик на ИИ"
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The path names the section 'Плащане', but it is called 'Плащания'.",
+   "was": "Подробна история на транзакциите, статистика за използването и управление на услугата са достъпни в Плащане > Добавки > ИИ търсене.",
+   "s": "Подробна история на транзакциите, статистика за използването и управление на услугата са достъпни в Плащания > Добавки > ИИ търсене."
+  },
+  {
+   "id": "Common:AIServices",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI is 'ИИ' in the interface, and 'услуги на изкуствен интелект' reads as services rendered by an AI.",
+   "was": "Услуги на изкуствен интелект",
+   "s": "ИИ услуги"
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI tools are 'ИИ инструменти' in the interface, and the sentence has no verb.",
+   "was": "Успешно активирана услуга за инструменти с изкуствен интелект.",
+   "s": "Услугата ИИ инструменти е активирана успешно."
+  },
+  {
+   "id": "Common:AboutCompanyEmailTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The field label starts with a lower-case letter, unlike the labels next to it.",
+   "was": "имейл",
+   "s": "Имейл"
+  },
+  {
+   "id": "Common:AboutCompanyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item says 'За тази програма', but the dialog it opens is titled 'Относно тази програма'.",
+   "was": "За тази програма",
+   "s": "Относно тази програма"
+  },
+  {
+   "id": "Common:AccessDenied",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The verb 'е' is missing after the definite noun.",
+   "was": "Достъпът отказан",
+   "s": "Достъпът е отказан"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The success toast reads as a heading 'Changed access rights' rather than a message that they were changed.",
+   "was": "Променени права за достъп",
+   "s": "Правата за достъп са променени"
+  },
+  {
+   "id": "Common:Accesses",
+   "type": "style",
+   "sev": "minor",
+   "d": "The plural 'Достъпи' is a calque; the word is used only in the singular in this sense.",
+   "was": "Достъпи",
+   "s": "Достъп"
+  },
+  {
+   "id": "Common:ActionCannotBeUndone",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Акция' means a promotion, a share or a police operation; an action is 'действие'.",
+   "was": "<1>Моля, обърнете внимание:</1> тази акция не може да бъде отменена.",
+   "s": "<1>Моля, обърнете внимание:</1> това действие не може да бъде отменено."
+  },
+  {
+   "id": "Common:Activate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button says 'you activate' (indicative) instead of naming the action; other strings refer to it as the button 'Активиране'.",
+   "was": "Активирате",
+   "s": "Активиране"
+  },
+  {
+   "id": "Common:ActivateRenewDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Специализиран мениджър' means a specialist manager, while it is the manager assigned to the customer.",
+   "was": "За да получите вашите лични условия за подновяване, свържете се с вашия специализиран мениджър или ни пишете на <1>{{email}}</1>",
+   "s": "За да получите индивидуалните си условия за подновяване, свържете се с вашия персонален мениджър или ни пишете на <1>{{email}}</1>"
+  },
+  {
+   "id": "Common:AddPaymentMethod",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'начин на плащане', not 'метод на плащане'.",
+   "was": "Добавяне на метод на плащане",
+   "s": "Добавяне на начин на плащане"
+  },
+  {
+   "id": "Common:AddedRoomTags",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Tag is 'етикет' in the interface, not 'таг', and the toast should state that the tags were added.",
+   "was": "Добавени тагове.",
+   "s": "Етикетите са добавени."
+  },
+  {
+   "id": "Common:AdditionalDiskStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Съхранение' is the act of storing; the storage space is 'хранилище'.",
+   "was": "Допълнително диско съхранение",
+   "s": "Допълнително дисково хранилище"
+  },
+  {
+   "id": "Common:AdditionalResourcesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order: 'в работното пространство менюто' instead of 'in the workspace menu'.",
+   "was": "Изберете дали искате да показвате линкове към допълнителни ресурси в работното пространство менюто.",
+   "s": "Изберете дали искате да показвате линкове към допълнителни ресурси в менюто на работното пространство."
+  },
+  {
+   "id": "Common:AdditionalStorageInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Съхранение' is the act of storing; the storage space is 'хранилище'.",
+   "was": "Допълнително съхранение",
+   "s": "Допълнително хранилище"
+  },
+  {
+   "id": "Common:AddonActivationFailedHint",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Захранен' (powered, fed) is not used for topping up the wallet; the settled verb is 'попълвам'.",
+   "was": "Картата ви беше запазена и портфейлът ви беше успешно захранен. Моля, опитайте да активирате избраната добавка отново.",
+   "s": "Картата ви беше запазена и портфейлът ви беше успешно попълнен. Моля, опитайте да активирате избраната добавка отново."
+  },
+  {
+   "id": "Common:AddonLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Доживотен' means for a person's lifetime; the limit period itself is called 'за цялото време' in the AI limit settings.",
+   "was": "Доживотен лимит на разходите.",
+   "s": "Лимит на разходите за цялото време."
+  },
+  {
+   "id": "Common:AddonPerUserLimitLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Доживотен' means for a person's lifetime; the limit period itself is called 'за цялото време' in the AI limit settings.",
+   "was": "Доживотен лимит на потребител: {{amount}}. Разходите на всеки потребител са в <1>Контакти</1>.",
+   "s": "Лимит на потребител: {{amount}} за цялото време. Разходите на всеки потребител са в <1>Контакти</1>."
+  },
+  {
+   "id": "Common:AdjustStorageToExactAmount",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Съхранение' is the act of storing; the storage space is 'хранилище', and the word order is clumsy.",
+   "was": "Настройте съхранението на точния необходим ви обем",
+   "s": "Настройте хранилището до точния обем, който ви е необходим"
+  },
+  {
+   "id": "Common:AdminAdjustment",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'settings of administrators', while the row shows the change in the number of administrators.",
+   "was": "Настройка на администратори",
+   "s": "Промяна в броя на администраторите"
+  },
+  {
+   "id": "Common:AgentCover",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Ковър' means a carpet; a cover image is 'корица'.",
+   "was": "Ковър на агент",
+   "s": "Корица на агент"
+  },
+  {
+   "id": "Common:AgentsRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The success toast reads as a heading 'Removed agents', unlike the singular 'Агентът е премахнат'.",
+   "was": "Премахнати агенти",
+   "s": "Агентите са премахнати"
+  },
+  {
+   "id": "Common:AiRoomsTurnedOff",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uses the old section name 'ИИ стаи'; the section is called 'ИИ Чат'.",
+   "was": "ИИ е изключен. ИИ стаите няма да са налични, докато суперадминистраторът не го включи отново.",
+   "s": "ИИ е изключен. ИИ Чат няма да е наличен, докато суперадминистраторът не включи ИИ отново."
+  },
+  {
+   "id": "Common:AmazonBucketTip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The storage term is translated literally as 'кофа' (a pail), while the neighbouring region tip keeps 'Amazon bucket'.",
+   "was": "Въведете уникалното име на Amazon S3 кофата, където искате да съхранявате резервните си копия.",
+   "s": "Въведете уникалното име на Amazon S3 bucket, в който искате да съхранявате резервните си копия."
+  },
+  {
+   "id": "Common:AmazonSSE",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The set expression is 'от страна на', without an article, as in the client-side encryption label.",
+   "was": "Криптиране от страната на сървъра",
+   "s": "Криптиране от страна на сървъра"
+  },
+  {
+   "id": "Common:AmazonSSETip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The set expression is 'от страна на', without an article, as in the client-side encryption label.",
+   "was": "Алгоритъмът за криптиране от страната на сървъра, използван при съхраняване на този обект в S3.",
+   "s": "Алгоритъмът за криптиране от страна на сървъра, използван при съхраняване на този обект в S3."
+  },
+  {
+   "id": "Common:AmoutWithStorageUnit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Сумма' is a Russian spelling and means a sum of money, while this is an amount of storage.",
+   "was": "Сумма ({{storageUnit}})",
+   "s": "Количество ({{storageUnit}})"
+  },
+  {
+   "id": "Common:AnyFiles",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'some files', while the uploader accepts files of any type.",
+   "was": "Някои файлове",
+   "s": "Всякакви файлове"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_one",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Домейн' is an internet domain; here a field of expertise follows the text.",
+   "was": "Ще създам {{count}} агент-експерт и 1 арбитър за домейна",
+   "s": "Ще създам {{count}} агент-експерт и 1 арбитър за областта"
+  },
+  {
+   "id": "Common:ArbiterPreviewIntro_other",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Домейн' is an internet domain, while a field of expertise follows, and the count form 'агента' is needed after a numeral.",
+   "was": "Ще създам {{count}} агенти-експерти и 1 арбитър за домейна",
+   "s": "Ще създам {{count}} експертни агента и 1 арбитър за областта"
+  },
+  {
+   "id": "Common:ArbiterResetMessage_other",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After a numeral the count form 'агента' is needed, as in the other strings about agents.",
+   "was": "Това ще изтрие вашите {{count}} агенти-експерти и арбитъра, след което ще стартира нов разговор за настройка. Самият съветник за настройка ще бъде запазен. Това не може да бъде отменено.",
+   "s": "Това ще изтрие вашите {{count}} експертни агента и арбитъра, след което ще стартира нов разговор за настройка. Самият съветник за настройка ще бъде запазен. Това не може да бъде отменено."
+  },
+  {
+   "id": "Common:ArchiveEmptyScreen",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Перманентно' is a calque; permanent deletion is 'окончателно' in the interface.",
+   "was": "Можете да архивирате стаи, които не използвате, и да ги възстановите в работното пространство по всяко време или да ги изтриете перманентно. Тези стаи ще се появят тук.",
+   "s": "Можете да архивирате стаи, които не използвате, и да ги възстановите в работното пространство по всяко време или да ги изтриете окончателно. Тези стаи ще се появят тук."
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The input placeholder ends with a full stop that the English does not have.",
+   "was": "Задайте какъвто и да е въпрос или опишете какво ви е необходимо.",
+   "s": "Задайте какъвто и да е въпрос или опишете какво ви е необходимо"
+  },
+  {
+   "id": "Common:AssignOwner",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The common noun 'Собственик' is capitalized in the middle of the label.",
+   "was": "Назначете Собственик",
+   "s": "Назначете собственик"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "A form to fill in is 'формуляр' in the interface; 'форма' means a shape.",
+   "was": "Формата беше успешно изпратена към {{roomName}}. Присвоете роли на получатели на избраните потребители, за да позволите попълване на формата. Искате ли да продължите сега или да се върнете по-късно?",
+   "s": "Формулярът беше успешно изпратен към {{roomName}}. Присвоете роли на получатели на избраните потребители, за да позволите попълване на формуляра. Искате ли да продължите сега или да се върнете по-късно?"
+  },
+  {
+   "id": "Common:Authentication",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term is 'удостоверяване', not 'автентикация'.",
+   "was": "Автентикация",
+   "s": "Удостоверяване"
+  },
+  {
+   "id": "Common:AutoTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same feature is called 'Автоматично попълване' in the banner and in the invoice history.",
+   "was": "Автоматично зареждане",
+   "s": "Автоматично попълване"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The interface says 'работно пространство', not 'портал', and 'Ви' is capitalized unlike the neighbouring billing strings.",
+   "was": "Очаква се плащане. След като средствата постъпят в портфейла Ви, платете плана преди {{date}}, за да избегнете блокиране на портала.",
+   "s": "Очаква се плащане. След като средствата постъпят в портфейла ви, платете плана преди {{date}}, за да избегнете блокиране на работното пространство."
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A backup file is 'архивен файл'; 'резервен файл' means a spare file.",
+   "was": "Създайте резервни файлове, за да защитите данните си. Резервните копия могат да се създават ръчно или автоматично.",
+   "s": "Създайте архивни файлове, за да защитите данните си. Резервните копия могат да се създават ръчно или автоматично."
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Link is 'линк' in the interface, not 'връзка'.",
+   "was": "Ако изтриете някой от елементите от списъка, съответните им файлове също ще бъдат изтрити. Това действие не може да бъде отменено. За да изтриете всички файлове, използвайте връзката:",
+   "s": "Ако изтриете някой от елементите от списъка, съответните им файлове също ще бъдат изтрити. Това действие не може да бъде отменено. За да изтриете всички файлове, използвайте линка:"
+  }
+ ]
+}

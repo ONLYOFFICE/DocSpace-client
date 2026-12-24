@@ -1,0 +1,904 @@
+{
+ "lang": "ko-KR",
+ "unit": "u04",
+ "at": "2026-12-24T14:50:58.647Z",
+ "hashes": "40d765bfa05a600f8c47af78a9056268ff4019df43d41144ef223ece1338a0695e13f907d8ad59d7fdd17d4fbed0b7542ce3602375a8aa9ab790c8960a1de3e6b608ca394f71a451eb42deab55ab02f9c67961fedf7ee6b9d49aa691d8d256a46e321fa636099248be70f14ad5d1c828738be0b94fd1634fc1b930a4291663475a0d61c5c5215673053c95187b4d02b5e4d963bd00ecfac8b0278bd896bce4a76c38bcebfaf425cbcfef67b463c69861a8283109029a5dd9d79785a2ee9230ead5fcbc347a04c6c56f4b4b4a45ccf94c8b105138ab282007c349d7f70acd58f69e444af2d6b64a57b3ef6c2bc04f66d5f3a23a8dc27d1a4ce706b26512f05a32424e365951e9aa623659f67601cab9457b223c9b92cac13a4f1a877ada1ce75f9b23074ddabe437fbd592e8e1bf79ed980019ac240c68141c11523c87e9f68fdb420235392804838853f55f27879cef275650577f17d5d26d40998c41e3ee77e1eb92df0c331c602e23dd0ab4f55f1fb407157d6c11d11504164a08b3640998905034ba2e4d29b08aa61c6b91735a5d9cb3a00c1f72b9539ca95933907d5c2169405f3c4a3ece8e72a44ca0b1d0ef5248e68cbeb00529c6cd4c6249906906762b109d645378d3bb6669438c8233305ae0ea537dd363fb90ae0ed6f26c0cc83ed5645237b18cab05141d1c8c3e6585cfb08039b3da8cee87d1a17370a137c405c79e301ada5b2c832af7843cf036e8fc01ee9c69225e7aacdd3d7cff1cff84fdb9bf06f9f8a48527572fc2e1240261512e05fcc8838c022b7b7506a46f3db3d8c52f9a400bcffaf18b42508bd4f2adf32ef6adf9ce5129d7b5b90436581b3892c88d62367229404df2f0d8353f332588c6e1390d1d69e502e660ab52246e0f85c3ee14683856207eea42d84eb2aa150ca1225f9b53114ca2e9161e2bc98d7f7805860a94fe62e55960f7bde5b564510d65f9e1e340095facd99ee6be5d67c3d04e409e42c13d5b361cd684250c0c8052e77aa46a6a35a9a3afdb74934fe4b0dde13e6ea6d1907021be8c9b3a92aff4b051ed0312ee3297b5ccc75f9683080bd943701e3cd695bfb070b3ed9029db0596ffb59f2bd6e728c7b26102f5c5d4a34e3e2c895c2ef7da896006f6a30799a3f9f46ddd8839fd757927f3d4a069e124db94dea6654ecae9b17a500ca1900a0c74e8a13b8a974ab837496cf08306cd3b46e3749841f237bd93fcc7d15de07693a8842ea935bbf14f247206a8612ee3a7a2e255b0618c387e7d2026827501e260d9041e940f24f14af899e681f7693f17c3431d65ac166aba99407d505b0ff8eb4ffce91d87f72d42faf66768c66852e6d250b3968c99e25b066c7ff37db91e917107ec24f2e75ec1e9f85dc775dcb2c8556fb9302964aa9890feca5b6df1db708fa1f1807ab5db762f8d3e8cd461efca5eadf05bf378666d113ccba367bf83107093d8b509ed131ed0b3a4d3dc46e707ce9f1b7402fc7c630ca14139a4c0cb03384733246f26a49c3801ca012b54b5048fa4f4d7db44adde214ec45ce8f6c07784d8ea4e8e758620340245967e089ced9ff824961923a728bd12bf1b5e38b8e8a8f580d1cb22f0464a20818db2b4c140845cb976664c401529bbfbd2a4b609f05aded8c3cbf5e0d309f70795d58aa0a33916707a6ea295eb1d967d6160a64ac2fe75dffd75653ac74be7125420b363565c4d8124f9e5a7791341ee3bc2c7943b096f25b28dc0044ce13a64f230acdcf08788cd73ad46707b1f88fdca77b37a90bddb9b89d07d86c30781fd310d509224d3506ac873978a20f910095b05f6a5a9c301f094c289bec93dfad0e1d09f75131bc2477603d12735fb4dcfe85bffa28f912507008234923801c1dd4d41b8726e05135c6a2d8cd070f821e10edf6ae5af0fecefe95f74b034cf793db84c391e02796db75ae52ce0cde1a1a302c579241a355694b6907c7e3015053a58937579f3a66db69b0d2e2b1032ea36190e1f307b7d40b6bb1a1fd8d8d6655de6c3f83fb81ed57d0cae548ee31ee93d89ae2da69ce8fab398230db9a2ae708a8788645beae7f2f999dcef5f1de3cd322e442b2cd22bf1b0d488d46cbd15ff58fb294a9d4f654a93cba8545e474bd0a341446e831ac764cee790fe0db1953c6ed00918776d032752751e7bb93c3bf92785ac45afa2204ff42a8a6a3f1db4be2b5137f5be2d28bc6b83491c4a85f36fbb231f45b35675d9183c058ba018a22d43ec003d37e41930cc02fb211993d6827ba1a469a20c870c70fc1dfa84fda16ce1d3728d64e8010108ff58f10d6c6dc38f5d6799aedd887742d9dbb7d2b4cdd2a459587f8c46bbe9339ba9b99e273a09066b1050b8a91e540e3f17d4c0f6f6567a2e98bf0a67c015b3a7646ce7931b40d06e8d0e75519758b8dcf03b9d8234510c0eeafed117108cf97b9cd51408f4057c5dc4aae976dc15ccf72dbb436c7e682f67a5d43822fea64dd0468f2d0b22cd5655eb26d29f814653b98289badad7d97a69eecf25f6d2cf501525c6b9bead258f65e42ee139b893e73969c1250d35daf6befa789c9bf8c968f4aff2dfa1f09926593dff6be38c06a224759d475297de8e340831f967b368da11f3d8ed8c828c5d49939dfd94446262656812bd28217d94a",
+ "findings": [
+  {
+   "id": "Common:SectionMoveNotification",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The particle 으로 is attached to the date instead of the section, so the sentence says the file is moved to a date.",
+   "was": "파일은 {{sectionName}} {{date}}으로 이동됩니다.",
+   "s": "파일은 {{date}}에 {{sectionName}}(으)로 이동됩니다."
+  },
+  {
+   "id": "Common:SelectFolder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The label ends in an object particle with no verb form, unlike its siblings '파일 선택' and '방 선택'.",
+   "was": "폴더를 선택",
+   "s": "폴더 선택"
+  },
+  {
+   "id": "Common:SelectorInfoBarTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, not 룸.",
+   "was": "작성을 위해 룸으로 전송",
+   "s": "작성을 위해 방으로 전송"
+  },
+  {
+   "id": "Common:SelectorVDREmptyScreenDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room participants' uses 룸 instead of the settled 방 (compare the sibling SelectorInfoBarOfVDRDescription).",
+   "was": "양식을 공유하고 양식 작성을 위해 룸 참여자에게 역할을 할당하려면 가상 데이터 룸을 생성하세요.",
+   "s": "양식을 공유하고 양식 작성을 위해 방 참가자에게 역할을 할당하려면 가상 데이터 룸을 생성하세요."
+  },
+  {
+   "id": "Common:ServiceLimitsNoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Payment method' is 결제 수단 in almost all billing strings, not 결제 방법.",
+   "was": "지출 한도를 설정하려면 결제 방법이 필요합니다. AI 에이전트 및 도구 또는 AI 검색을 활성화하기 전에 설정할 수 있습니다.",
+   "s": "지출 한도를 설정하려면 결제 수단이 필요합니다. AI 에이전트 및 도구 또는 AI 검색을 활성화하기 전에 설정할 수 있습니다."
+  },
+  {
+   "id": "Common:ShareInTheRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, not 룸.",
+   "was": "룸에서 공유",
+   "s": "방에서 공유"
+  },
+  {
+   "id": "Common:SharePermissionsEntityAccessScope",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Fixed particles 은 and 을 are wrong for the inserted words, e.g. '콘텐츠을'.",
+   "was": "<1>{{accessType}}</1>은 {{shareParent}}의 {{shareContents}}을 <3>{{accessRights}}</3> 할 수 있습니다.",
+   "s": "<1>{{accessType}}</1>은(는) {{shareParent}}의 {{shareContents}}을(를) <3>{{accessRights}}</3> 할 수 있습니다."
+  },
+  {
+   "id": "Common:Shared",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The label marks an item as already shared, but 공유 reads as the action 'share'.",
+   "was": "공유",
+   "s": "공유됨"
+  },
+  {
+   "id": "Common:SharedBy",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The column names the person who shared the item, but the translation says only 'shared'.",
+   "was": "공유됨",
+   "s": "공유한 사람"
+  },
+  {
+   "id": "Common:ShowAboutWindow",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'약 정보' reads as 'medicine information'; the About window is meant.",
+   "was": "약 정보 창 표시",
+   "s": "프로그램 소개 창 표시"
+  },
+  {
+   "id": "Common:SignUpWithNextcloud",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling sign-up buttons end in 가입, this one in 가입하기.",
+   "was": "Nextcloud로 가입하기",
+   "s": "Nextcloud로 가입"
+  },
+  {
+   "id": "Common:SignUpWithWechat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All sibling sign-up buttons end in 가입, this one in 가입하기.",
+   "was": "위챗으로 가입하기",
+   "s": "위챗으로 가입"
+  },
+  {
+   "id": "Common:SkillSetOwnerSelectorInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room admin' is 방 관리자, not 룸 관리자.",
+   "was": "룸 관리자 또는 슈퍼 관리자만 스킬 세트의 소유자가 될 수 있습니다",
+   "s": "방 관리자 또는 슈퍼 관리자만 스킬 세트의 소유자가 될 수 있습니다"
+  },
+  {
+   "id": "Common:SoftwareLicense",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The standard spelling is 라이선스, as in the other license strings, not 라이센스.",
+   "was": "소프트웨어 라이센스",
+   "s": "소프트웨어 라이선스"
+  },
+  {
+   "id": "Common:StartFillingBarDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Member' is 멤버 in this language, not 구성원.",
+   "was": "이 양식의 각 수신자 역할에 대한 필드를 누가 작성할지 선택하세요. 수신자 역할을 선택하고 공간 구성원에게 할당하세요.",
+   "s": "이 양식의 각 수신자 역할에 대한 필드를 누가 작성할지 선택하세요. 수신자 역할을 선택하고 공간 멤버에게 할당하세요."
+  },
+  {
+   "id": "Common:StorageUponRequest",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The particle 을 is wrong after storage units such as GB or TB.",
+   "was": "요청 시 {{amount}}을 초과하는 추가 저장 공간을 제공받으실 수 있습니다.",
+   "s": "요청 시 {{amount}}을(를) 초과하는 추가 저장 공간을 제공받으실 수 있습니다."
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'{{amount}}만큼 전체 액세스는' is ungrammatical and does not say that access to the full amount is kept.",
+   "was": "{{amount}}만큼 전체 액세스는 유료 청구 기간이 끝날 때까지 유지됩니다. 다음 기간 시작 시 저장 공간이 새 제한을 초과하면, 가장 가까운 {{storageUnit}} 단위로 반올림하여 실제 사용량에 따라 요금이 부과됩니다.",
+   "s": "{{amount}} 전체에 대한 액세스는 유료 청구 기간이 끝날 때까지 유지됩니다. 다음 기간 시작 시 저장 공간이 새 제한을 초과하면, 가장 가까운 {{storageUnit}} 단위로 반올림하여 실제 사용량에 따라 요금이 부과됩니다."
+  },
+  {
+   "id": "Common:SuccessDeleteThirdParty",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Third-party' is 타사 in this language, not 제3자.",
+   "was": "제3자 {{service}} 서비스가 삭제되었습니다",
+   "s": "타사 {{service}} 서비스가 삭제되었습니다"
+  },
+  {
+   "id": "Common:SuccessfulConnectionOfAThirdParty",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Third-party' is 타사 in this language, not 제3자.",
+   "was": "제3자 서비스가 성공적으로 연결되었습니다.",
+   "s": "타사 서비스가 성공적으로 연결되었습니다."
+  },
+  {
+   "id": "Common:SwitchPlan",
+   "type": "missing_tag",
+   "sev": "minor",
+   "d": "The bold tag wraps the verb and the period instead of only the plan name.",
+   "was": "이제 <1>{{planName}} 요금제로 전환됩니다.</1>",
+   "s": "이제 <1>{{planName}} 요금제</1>로 전환됩니다."
+  },
+  {
+   "id": "Common:TemporaryStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Storage' is 스토리지 in this language, not 저장소.",
+   "was": "임시 저장소",
+   "s": "임시 스토리지"
+  },
+  {
+   "id": "Common:ThirdPartyStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Storage' is 스토리지 in this language; other strings say 타사 스토리지.",
+   "was": "타사 저장소",
+   "s": "타사 스토리지"
+  },
+  {
+   "id": "Common:ThirdPartyStorageDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Third-party' is 타사 in this language, not 제3자.",
+   "was": "이 방의 데이터 스토리지로 제3자 서비스를 사용합니다. 연결된 스토리지에서 새 폴더를 생성하거나 기존 폴더를 선택할 수 있습니다.",
+   "s": "이 방의 데이터 스토리지로 타사 서비스를 사용합니다. 연결된 스토리지에서 새 폴더를 생성하거나 기존 폴더를 선택할 수 있습니다."
+  },
+  {
+   "id": "Common:TitleShowActions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Actions' is 작업 everywhere else, including the paired tooltip for folders, not 동작.",
+   "was": "파일 동작 표시",
+   "s": "파일 작업 표시"
+  },
+  {
+   "id": "Common:ToUseAddProvider",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'At least one' is lost, and the fixed particle 를 is wrong after the inserted word 지식.",
+   "was": "{{value}}를 사용하려면 먼저 {{aiProvider}}에 연결해야 합니다.",
+   "s": "{{value}}을(를) 사용하려면 먼저 {{aiProvider}}을(를) 하나 이상 연결해야 합니다."
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling buttons join the two actions with 및, this one keeps '&'.",
+   "was": "충전 & 업그레이드",
+   "s": "충전 및 업그레이드"
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The particle 이 is wrong after a dollar amount; the sibling hint uses 이(가).",
+   "was": "지갑에 <1>{{currency}}</1>이 충전되고 선택한 스토리지가 자동으로 구매됩니다. 충전 금액은 다음 정수 달러로 올림됩니다.",
+   "s": "지갑에 <1>{{currency}}</1>이(가) 충전되고 선택한 스토리지가 자동으로 구매됩니다. 충전 금액은 다음 정수 달러로 올림됩니다."
+  },
+  {
+   "id": "Common:TopUpBeforeNextPayment",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The particle 을 is wrong after a dollar amount.",
+   "was": "다음 결제를 충당하려면 {{date}}까지 {{amount}}을 충전하세요.",
+   "s": "다음 결제를 충당하려면 {{date}}까지 {{amount}}을(를) 충전하세요."
+  },
+  {
+   "id": "Common:TopUpDeclined",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Payment method' is 결제 수단 in the sibling strings, not 결제 방법.",
+   "was": "결제가 거부되어 지갑이 충전되지 않았습니다. 결제 방법을 확인하고 다시 시도하세요.",
+   "s": "결제가 거부되어 지갑이 충전되지 않았습니다. 결제 수단을 확인하고 다시 시도하세요."
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The page name 'Services' is left in English although the menu item is 서비스.",
+   "was": "구독을 다시 활성화하려면 Services를 통해 지갑에 충전해주세요. 결제가 완료되면 추가 저장 공간이 다시 사용 가능하게 됩니다.",
+   "s": "구독을 다시 활성화하려면 서비스에서 지갑을 충전해 주세요. 결제가 완료되면 추가 저장 공간을 다시 사용할 수 있습니다."
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Form' is 양식 and 'form space' is 양식 공간; the text uses 폼 throughout.",
+   "was": "이 폼 공간에 접근할 수 있는 사용자를 관리합니다. 권한을 제어하려면 폼 관리자 및 폼 매니저를 추가하세요.",
+   "s": "이 양식 공간에 접근할 수 있는 사용자를 관리합니다. 권한을 제어하려면 양식 관리자 및 양식 매니저를 추가하세요."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Form space' is 양식 공간 and 'plan' is 요금제, not 폼 공간 and 플랜.",
+   "was": "이 폼 공간의 구독 플랜 및 결제 정보를 관리하세요.",
+   "s": "이 양식 공간의 구독 요금제 및 결제 정보를 관리하세요."
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The button name 'AI Chat' is left in English although the button is labelled AI 채팅.",
+   "was": "완료된 파일은 번호, 제출자 이름, 그리고 제출 날짜로 이름이 지정됩니다. 제출물에 대한 질문을 하거나 요약을 얻으려면 AI Chat 버튼을 사용하십시오.",
+   "s": "완료된 파일은 번호, 제출자 이름, 그리고 제출 날짜로 이름이 지정됩니다. 제출물에 대한 질문을 하거나 요약을 얻으려면 AI 채팅 버튼을 사용하세요."
+  },
+  {
+   "id": "Common:TrashMoveConfirmation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Items' is 항목 in all other Trash strings, not 아이템.",
+   "was": "{{sectionName}}으로 아이템을 이동할 때 알림 표시",
+   "s": "{{sectionName}}으로 항목을 이동할 때 알림 표시"
+  },
+  {
+   "id": "Common:TrialDaysLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label shows the days remaining, but the translation reads as a trial that lasts {{count}} days.",
+   "was": "{{count}}일 평가판",
+   "s": "평가판 {{count}}일 남음"
+  },
+  {
+   "id": "Common:TryAgain",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label is written as a full sentence with a period.",
+   "was": "다시 시도해 보세요.",
+   "s": "다시 시도"
+  },
+  {
+   "id": "Common:TryBusiness",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan name is kept as 'Business' elsewhere; 비즈니스 reads as the common noun 'business'.",
+   "was": "비즈니스를 이용해 보세요",
+   "s": "Business 이용해 보기"
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Payer' is 지불자 in this language, not 결제 담당자.",
+   "was": "Stripe 이메일과 일치하는 연락처를 찾을 수 없습니다. 새 결제 담당자를 선택하려면 워크스페이스 소유자에게 문의하는 것을 권장합니다.",
+   "s": "Stripe 이메일과 일치하는 연락처를 찾을 수 없습니다. 새 지불자를 선택하려면 워크스페이스 소유자에게 문의하는 것을 권장합니다."
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Payer' is 지불자 in this language, not 결제 담당자.",
+   "was": "Stripe 이메일과 일치하는 연락처를 찾을 수 없습니다. 청구 및 애드온은 계속 작동하지만, 새 결제 담당자를 지정하려면 워크스페이스 소유자에게 문의하는 것을 권장합니다.",
+   "s": "Stripe 이메일과 일치하는 연락처를 찾을 수 없습니다. 청구 및 애드온은 계속 작동하지만, 새 지불자를 지정하려면 워크스페이스 소유자에게 문의하는 것을 권장합니다."
+  },
+  {
+   "id": "Common:UpgradeToProBannerHeader",
+   "type": "style",
+   "sev": "minor",
+   "d": "'엔터프라이즈-레디' is a letter-by-letter transliteration that is not used in Korean.",
+   "was": "30일 동안 엔터프라이즈-레디 오피스 제품군을 무료로 이용하세요",
+   "s": "30일 동안 기업용 오피스 제품군을 무료로 이용하세요"
+  },
+  {
+   "id": "Common:UploadFromDevice",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Device' is 기기 in this language, not 장치.",
+   "was": "장치에서 파일 추가",
+   "s": "기기에서 파일 추가"
+  },
+  {
+   "id": "Common:Usage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "사용법 means 'how to use'; the tab shows consumption and spending.",
+   "was": "사용법",
+   "s": "사용량"
+  },
+  {
+   "id": "Common:UseCustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Custom filter' is 사용자 지정 필터 in all other strings, not 사용자 정의 필터.",
+   "was": "사용자 정의 필터 사용",
+   "s": "사용자 지정 필터 사용"
+  },
+  {
+   "id": "Common:UseTemplate",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label is written as a full request sentence instead of a short action.",
+   "was": "이 템플릿을 사용하세요",
+   "s": "이 템플릿 사용"
+  },
+  {
+   "id": "Common:UserAgentMaxAvailableRoleWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room admin' is 방 관리자, not 룸 관리자.",
+   "was": "게스트와 사용자는 에이전트 관리자로 지정할 수 없습니다. 지정된 역할에는 룸 관리자와 슈퍼 관리자만 적합합니다.",
+   "s": "게스트와 사용자는 에이전트 관리자로 지정할 수 없습니다. 지정된 역할에는 방 관리자와 슈퍼 관리자만 적합합니다."
+  },
+  {
+   "id": "Common:UserMaxAvailableRoleWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, not 룸.",
+   "was": "게스트와 사용자는 룸 관리자로 지정할 수 없습니다. 지정된 역할에는 룸 관리자와 슈퍼 관리자만 적합합니다.",
+   "s": "게스트와 사용자는 방 관리자로 지정할 수 없습니다. 지정된 역할에는 방 관리자와 슈퍼 관리자만 적합합니다."
+  },
+  {
+   "id": "Common:ViewTiles",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "제목 means 'title'; the button switches to the tile view.",
+   "was": "제목",
+   "s": "타일"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The second sentence makes the agent manager the one who rejoins, and '초대장을 통해' has no inviter.",
+   "was": "정말 이 에이전트를 떠나고 싶으신가요? 에이전트 관리자가 새로운 초대장을 통해 다시 참여하실 수 있습니다.",
+   "s": "정말로 이 에이전트에서 나가시겠습니까? 에이전트 관리자의 새로운 초대를 통해 다시 참여할 수 있습니다."
+  },
+  {
+   "id": "Common:WantToContinue",
+   "type": "style",
+   "sev": "minor",
+   "d": "The informal-polite 하시겠어요 breaks the formal register of all other confirmations.",
+   "was": "정말로 계속하시겠어요?",
+   "s": "정말로 계속하시겠습니까?"
+  },
+  {
+   "id": "Common:WhoHasAccess",
+   "type": "style",
+   "sev": "minor",
+   "d": "A section title is written as a conversational question.",
+   "was": "누가 접근 권한이 있나요?",
+   "s": "액세스 권한이 있는 사용자"
+  },
+  {
+   "id": "Common:WorkInProgress",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The toast says a feature is not implemented yet, but 진행 중 tells the user that an operation is running.",
+   "was": "진행 중",
+   "s": "개발 중입니다"
+  },
+  {
+   "id": "Common:You",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "사용자 means 'user', so the mark for the current user next to a name says '(User)'.",
+   "was": "사용자",
+   "s": "나"
+  },
+  {
+   "id": "Common:YourName",
+   "type": "style",
+   "sev": "minor",
+   "d": "당신의 is a calque that sounds rude in a Korean interface; the field label is simply 이름.",
+   "was": "당신의 이름",
+   "s": "이름"
+  },
+  {
+   "id": "CompletedForm:CheckReadyForms",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button opens the completed forms, but 준비된 양식 means forms that are prepared for filling.",
+   "was": "준비된 양식 확인",
+   "s": "완료된 양식 확인"
+  },
+  {
+   "id": "CompletedForm:DescriptionForAnonymous",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sentence is garbled and says that the form owner provides the assigned number.",
+   "was": "고유 번호가 할당된, 작성한 PDF 양식을 제출했습니다. 상태를 확인하려면 할당된 번호를 제공하는 양식 소유자에게 문의하세요.",
+   "s": "제출하신 PDF 양식에 고유 양식 번호가 할당되었습니다. 상태를 확인하려면 양식 소유자에게 문의하세요."
+  },
+  {
+   "id": "CompletedForm:FormVDRConfirmationOfStartTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, and '작성될 준비가 되었습니다' is a calque.",
+   "was": "양식이 룸에서 작성될 준비가 되었습니다",
+   "s": "방에서 양식을 작성할 준비가 되었습니다"
+  },
+  {
+   "id": "CompletedForm:FormVDRFinalizedDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'현재 최종되었습니다' is not a Korean verb form.",
+   "was": "모든 수신자가 양식을 완전히 완료했으며 현재 최종되었습니다. 보기 전용 모드로 제공됩니다.",
+   "s": "모든 수신자가 양식 작성을 완료하여 양식이 최종 확정되었습니다. 보기 전용 모드로 제공됩니다."
+  },
+  {
+   "id": "CompletedForm:FormVDRSectionCompletedDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, not 룸.",
+   "was": "PDF 양식의 할당된 부분이 성공적으로 완료되었습니다. 양식의 작성 상태는 룸과 작성 상태 패널에서 모니터링할 수 있습니다. 양식이 완전히 완료되면 이메일 알림이 전송됩니다.",
+   "s": "PDF 양식의 할당된 부분이 성공적으로 완료되었습니다. 양식의 작성 상태는 방과 작성 상태 패널에서 모니터링할 수 있습니다. 양식이 완전히 완료되면 이메일 알림이 전송됩니다."
+  },
+  {
+   "id": "CompletedForm:FormVDRYouFirstRecepientDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "수혜자 means 'beneficiary', the role is 수신자, and 로써 is a misspelling of 로서.",
+   "was": "귀하는 첫 번째 수혜자로써 양식을 작성해야 합니다. 이메일로 알림이 발송되었습니다. 지금 양식 작성을 시작하거나, 작성 링크를 복사하여 나중에 다시 방문할 수 있습니다.",
+   "s": "귀하는 첫 번째 수신자로서 양식을 작성하도록 지정되었습니다. 이메일로 알림이 발송되었습니다. 지금 양식 작성을 시작하거나, 작성 링크를 복사하여 나중에 다시 방문할 수 있습니다."
+  },
+  {
+   "id": "CompletedForm:LinkToViewOnlyForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'View-only' is 보기 전용 in the rest of the interface, including this page, not 읽기 전용.",
+   "was": "읽기 전용 양식 링크:",
+   "s": "보기 전용 양식 링크:"
+  },
+  {
+   "id": "Confirm:ConnectAppDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Secret key' is 시크릿 키 in this language, not 비밀 키.",
+   "was": "제공된 QR 코드를 인증 앱으로 스캔하세요. 또는, 주어진 비밀 키를 수동으로 앱에 입력하세요: <1>{{ secretKey }}</1>.",
+   "s": "제공된 QR 코드를 인증 앱으로 스캔하세요. 또는, 주어진 시크릿 키를 수동으로 앱에 입력하세요: <1>{{ secretKey }}</1>."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, not deleted, and 주목해주세요 is a literal calque of 'Attention'.",
+   "was": "주목해주세요! 고객님께서는 계정을 삭제하려고 하십니다.",
+   "s": "주의! 계정을 비활성화하려고 합니다."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The quoted button is named '내 계정 비활성화', not '내 계정 삭제', and '에동의함' lacks a space.",
+   "was": "\"내 계정 삭제\"를 클릭하는 것은 당사의 <1>개인 정보 보호 정책</1> 에동의함을 의미합니다.",
+   "s": "\"내 계정 비활성화\"를 클릭하면 당사의 <1>개인 정보 보호 정책</1>에 동의하는 것으로 간주됩니다."
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The message says that the account was deleted, but it was only disabled.",
+   "was": "계정이 성공적으로 삭제되었습니다.",
+   "s": "계정이 비활성화되었습니다"
+  },
+  {
+   "id": "Confirm:EnterPhone",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The title ends in '번호를 입력', a cut-off phrase with an object particle.",
+   "was": "휴대 전화 번호를 입력",
+   "s": "휴대폰 번호 입력"
+  },
+  {
+   "id": "Confirm:GetSuitableApp",
+   "type": "style",
+   "sev": "minor",
+   "d": "'앱을 구하세요' is a calque of 'get an app' that nobody writes, with a period in a label.",
+   "was": "적절한 앱을 구하세요.",
+   "s": "적합한 앱 설치"
+  },
+  {
+   "id": "Confirm:SuccessDeactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The page confirms deactivation of the workspace, but the text says that the user's account was deactivated.",
+   "was": "계정이 성공적으로 비활성화되었습니다. 10초 후에 <1>사이트</1>로 리디렉션됩니다.",
+   "s": "워크스페이스가 성공적으로 비활성화되었습니다. 10초 후에 <1>사이트</1>로 리디렉션됩니다."
+  },
+  {
+   "id": "Confirm:SuccessReactivate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The page confirms reactivation of the workspace, but the text says that the user's account was reactivated.",
+   "was": "계정이 성공적으로 재활성화되었습니다. 10초 후에 <1>워크스페이스</1>로 리디렉션됩니다.",
+   "s": "워크스페이스가 성공적으로 다시 활성화되었습니다. 10초 후에 <1>워크스페이스</1>로 리디렉션됩니다."
+  },
+  {
+   "id": "Confirm:SuccessRemoved",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The page confirms deletion of the whole workspace, but the text says that the user's account was removed.",
+   "was": "고객님의 계정이 성공적으로 제거되었습니다. 10초 후에 <1>사이트</1>로 리디렉션됩니다.",
+   "s": "워크스페이스가 성공적으로 삭제되었습니다. 10초 후에 <1>사이트</1>로 리디렉션됩니다."
+  },
+  {
+   "id": "Confirm:TermsAndConditions",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'계속 하는 것은 … 동의하는 것으로 간주됩니다' is badly built and 계속하다 is split by a space.",
+   "was": "계속 하는 것은 당사의 <1>이용 약관</1> 및 <2>개인 정보 처리 방침</2>을 이해하고 동의하는 것으로 간주됩니다.",
+   "s": "계속하면 당사의 <1>이용 약관</1> 및 <2>개인 정보 처리 방침</2>을 이해하고 이에 동의하는 것으로 간주됩니다."
+  },
+  {
+   "id": "Confirm:TfaTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Two-factor authentication' is 이중 인증 in this language, not 2단계 인증.",
+   "was": "2단계 인증이 안전한 접근을 위해 활성화되었습니다.",
+   "s": "안전한 액세스를 위해 이중 인증이 활성화되었습니다"
+  },
+  {
+   "id": "ConvertDialog:ConvertedFileDestination",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'파일 복사' is the act of copying, not the copy, and the final period is missing.",
+   "was": "파일 복사가 <strong>{{folderTitle}}</strong> 폴더에 생성됩니다",
+   "s": "파일 사본이 <strong>{{folderTitle}}</strong> 폴더에 생성됩니다."
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "It still names the old OFORM format, and it asks for the password to be saved.",
+   "was": "OFORM으로 저장할 비밀번호를 입력하세요",
+   "s": "PDF 양식으로 저장하려면 비밀번호를 입력하세요"
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomConfirmation",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Third-party' is 타사 in this language, not 제3자.",
+   "was": "스토리지를 연결하지 않고 계속하시겠습니까?\n아직 연결되지 않은 제3자 스토리지 옵션을 선택했습니다. 서비스에 연결하지 않은 상태에서 진행하면 이 옵션이 추가되지 않을 것입니다.",
+   "s": "스토리지를 연결하지 않고 계속하시겠습니까?\n아직 연결되지 않은 타사 스토리지 옵션을 선택했습니다. 서비스를 연결하지 않고 진행하면 이 옵션은 추가되지 않습니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomWatermarksConfirmation",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, and 계속하다 is split by a space.",
+   "was": "이 룸의 문서에 적용할 워터마크를 설정하지 않았습니다. 룸 편집 설정에서 언제든지 워터마크를 추가할 수 있습니다. 워터마크 없이 계속 하시겠습니까?",
+   "s": "이 방의 문서에 적용할 워터마크를 설정하지 않았습니다. 방 편집 설정에서 언제든지 워터마크를 추가할 수 있습니다. 워터마크 없이 계속하시겠습니까?"
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetimeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, not 룸.",
+   "was": "정해진 기간 후에 이 룸의 파일을 자동으로 삭제하도록 파일 수명을 설정하세요. 수명은 파일을 업로드/생성한 날짜부터 시작됩니다.",
+   "s": "정해진 기간 후에 이 방의 파일을 자동으로 삭제하도록 파일 수명을 설정하세요. 수명은 파일을 업로드/생성한 날짜부터 시작됩니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomBarDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, not 룸.",
+   "was": "이 룸은 링크를 가진 누구나 사용할 수 있습니다. 외부 사용자에 대한 액세스는 선택한 액세스 권한 유형에 따라 제공됩니다.",
+   "s": "이 방은 링크를 가진 누구나 사용할 수 있습니다. 외부 사용자에 대한 액세스는 선택한 액세스 권한 유형에 따라 제공됩니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:RoomEditing",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The dialog title names the action, but '편집 중' reads as a status 'being edited'.",
+   "was": "방 편집 중",
+   "s": "방 편집"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Storage quota' is 스토리지 할당량, as in the sibling text for rooms, not 저장 용량 제한.",
+   "was": "에이전트별 저장 용량 제한을 설정했습니다. 이 값을 변경하거나 저장 제한을 끄실 수 있습니다.",
+   "s": "에이전트당 스토리지 할당량이 설정되었습니다. 이 값을 변경하거나 스토리지 제한을 비활성화할 수 있습니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Storage quota' is 스토리지 할당량, as in the sibling text for rooms, not 저장 용량 제한.",
+   "was": "지식 기반별 저장 용량 제한을 설정했습니다. 이 값을 변경하거나 저장 제한을 끄실 수 있습니다.",
+   "s": "지식 기반당 스토리지 할당량이 설정되었습니다. 이 값을 변경하거나 스토리지 제한을 비활성화할 수 있습니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Storage quota' is 스토리지 할당량, as in the sibling text for rooms, not 저장 용량 제한.",
+   "was": "스킬 세트별 저장 용량 제한을 설정했습니다. 이 값을 변경하거나 저장 제한을 끄실 수 있습니다.",
+   "s": "스킬 세트당 스토리지 할당량이 설정되었습니다. 이 값을 변경하거나 스토리지 제한을 비활성화할 수 있습니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageNoStorageAlert",
+   "type": "style",
+   "sev": "minor",
+   "d": "The alert opens with '그 전에' (before that), which refers to nothing; 'first' is meant.",
+   "was": "그 전에 \"통합\" 섹션에서 해당 서비스를 연결해야 합니다. 그렇지 않으면 연결이 불가능합니다.",
+   "s": "먼저 \"통합\" 섹션에서 해당 서비스를 연결해야 합니다. 그렇지 않으면 연결이 불가능합니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Third-party' is 타사 in this language, not 제3자.",
+   "was": "파일은 \"{{thirdpartyFolderName}}\" 폴더의 제3자 {{thirdpartyTitle}} 스토리지에 저장됩니다.\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "파일은 타사 {{thirdpartyTitle}} 스토리지의 \"{{thirdpartyFolderName}}\" 폴더에 저장됩니다.\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageRoomAdminNoStorageAlert",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Storage' is 스토리지 in this language and in this dialog, not 저장소.",
+   "was": "타사 저장소를 연결하려면 워크스페이스 설정의 통합 섹션에서 해당 서비스를 추가해야 합니다. 통합을 활성화하려면 소유자 또는 슈퍼 관리자에게 문의하세요.",
+   "s": "타사 스토리지를 연결하려면 워크스페이스 설정의 통합 섹션에서 해당 서비스를 추가해야 합니다. 통합을 활성화하려면 소유자 또는 슈퍼 관리자에게 문의하세요."
+  },
+  {
+   "id": "DataReassignmentDialog:AbortTransfer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog hands data over to another owner (이전), as its other strings say; 전송 means sending.",
+   "was": "전송 중단",
+   "s": "이전 중단"
+  },
+  {
+   "id": "DataReassignmentDialog:AllDataTransferred",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog hands data over to another owner (이전), as its other strings say; 전송 means sending.",
+   "was": "모든 데이터가 전송되었습니다",
+   "s": "모든 데이터가 이전되었습니다"
+  },
+  {
+   "id": "DataReassignmentDialog:Interrupted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "전송 (sending) is used for the handover that the dialog calls 이전, and two sentences are joined by a comma.",
+   "was": "중단되었습니다, 일부 데이터를 전송할 수 없습니다",
+   "s": "중단되었습니다. 일부 데이터를 이전할 수 없습니다"
+  },
+  {
+   "id": "DataReassignmentDialog:MoreAboutDataTransfer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "전송 (sending) is used for the handover that the dialog calls 이전, and '더 보기' means 'show more', not 'learn more'.",
+   "was": "데이터 전송에 대해 더 보기",
+   "s": "데이터 이전에 대해 자세히 알아보기"
+  },
+  {
+   "id": "DataReassignmentDialog:ReassigningDataToItself",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The '(you)' mark is cut off from the name by '사용자,' and reads as a second recipient.",
+   "was": "<0>{{fromUser}}</0> 사용자에서 <1>{{toUser}}</1> 사용자, <2>{{you}}</2>로의 데이터 재할당 프로세스가 시작되었습니다. 상당한 시간이 소요될 수 있으니 주의하시기 바랍니다.",
+   "s": "<0>{{fromUser}}</0> 사용자에서 <1>{{toUser}}</1> <2>{{you}}</2> 사용자로의 데이터 재할당 프로세스가 시작되었습니다. 상당한 시간이 소요될 수 있으니 주의하시기 바랍니다."
+  },
+  {
+   "id": "DataReassignmentDialog:RoomsOnlyReassignment",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language and in the sibling text, not 룸.",
+   "was": "연락처가 생성한 룸이 이전될 예정입니다.",
+   "s": "연락처가 생성한 방을 이전하겠습니다."
+  },
+  {
+   "id": "DataReassignmentDialog:StartTransferAgain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog hands data over to another owner (이전), as its other strings say; 전송 means sending.",
+   "was": "전송 다시 시작",
+   "s": "이전 다시 시작"
+  },
+  {
+   "id": "DeepLink:RememberChoice",
+   "type": "style",
+   "sev": "minor",
+   "d": "The checkbox label is worded as an order to the user to remember the choice.",
+   "was": "다음에 문서를 열 때 선택 사항을 기억하세요",
+   "s": "다음에 문서를 열 때 선택 사항 기억"
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The counter is glued to a bracketed number, '(3)개', and the bold tag no longer holds the word 'files'.",
+   "was": "삭제하시려는 파일은 <strong>({{filesCount}})</strong>개입니다.",
+   "s": "<strong>파일({{filesCount}})</strong>을 삭제하려고 합니다."
+  },
+  {
+   "id": "DeleteDialog:DeleteItemsSharedNote",
+   "type": "style",
+   "sev": "minor",
+   "d": "The reason comes first without a subject, so it is unclear what becomes unavailable and to whom.",
+   "was": "사용할 수 없게 되므로, 다른 사람과 공유한 경우 주의하시기 바랍니다.",
+   "s": "다른 사람과 공유한 경우 해당 항목을 더 이상 사용할 수 없게 되니 주의하시기 바랍니다."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, not 룸.",
+   "was": "정말로 <1>«{{templateName}}»</1> 룸 템플릿을 삭제하시겠습니까? 템플릿을 삭제하면 복원할 수 없습니다.",
+   "s": "정말로 <1>«{{templateName}}»</1> 방 템플릿을 삭제하시겠습니까? 템플릿을 삭제하면 복원할 수 없습니다."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplates",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, not 룸.",
+   "was": "정말로 선택한 룸 템플릿을 삭제하시겠습니까? 삭제하면 복원할 수 없습니다.",
+   "s": "정말로 선택한 방 템플릿을 삭제하시겠습니까? 삭제하면 복원할 수 없습니다."
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The fixed particle 을 is wrong after titles that end in a vowel.",
+   "was": "목록에서 <1>{{title}}</1>을 삭제하려고 합니다. 계속 진행하시겠습니까?",
+   "s": "목록에서 <1>{{title}}</1>을(를) 삭제하려고 합니다. 계속 진행하시겠습니까?"
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescriptionPlural",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The counter 개 stands before the noun with no number, '개 항목(3)', which is broken Korean.",
+   "was": "목록에서 <1>개 항목({{count}})</1>을 삭제하려고 합니다. 계속 진행하시겠습니까?",
+   "s": "목록에서 <1>항목({{count}})</1>을 삭제하려고 합니다. 계속 진행하시겠습니까?"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Room' is 방 in this language, not 룸.",
+   "was": "{{userCaption}}이/가 초대된 모든 룸에서 삭제됩니다. 룸에서 이 {{userCaption}}이/가 만든 문서는 자동으로 룸 소유자에게 재할당됩니다.",
+   "s": "{{userCaption}}이/가 초대된 모든 방에서 삭제됩니다. 방에서 이 {{userCaption}}이/가 만든 문서는 자동으로 방 소유자에게 재할당됩니다."
+  },
+  {
+   "id": "DeleteProfileEverDialog:PersonalDataDeletionInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Rooms' became 채팅방 (chat rooms), and both footnote asterisks are lost.",
+   "was": "개인 데이터, 선택한 사용자의 {{sectionNameFirst}} 및 {{sectionNameSecond}} 섹션에 있는 모든 개인 파일 및 폴더가 영구적으로 삭제됩니다. 채팅방과 같은 공용 섹션에 저장된 선택한 사용자의 파일 및 폴더는 워크스페이스에 남아 있습니다.",
+   "s": "개인 데이터와 선택한 사용자의 {{sectionNameFirst}} 및 {{sectionNameSecond}} 섹션*에 있는 모든 개인 파일 및 폴더가 영구적으로 삭제됩니다. 방과 같은 공용 섹션*에 저장된 선택한 사용자의 파일 및 폴더는 워크스페이스에 남아 있습니다."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The account is disabled, not deleted.",
+   "was": "이 워크스페이스 소유자로서 계정을 삭제하기 전에 반드시 다른 사용자에게 소유권을 이전해야 합니다. 계속하려면 새 소유자를 선택하세요.",
+   "s": "이 워크스페이스의 소유자는 계정을 비활성화하기 전에 반드시 다른 사용자에게 소유권을 이전해야 합니다. 계속하려면 새 소유자를 선택하세요."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "It promises instructions for deleting the profile, but the account is only disabled.",
+   "was": "해당 이메일 주소로 프로필 삭제 방법을 전송합니다",
+   "s": "해당 이메일 주소로 계정 비활성화 방법을 전송합니다"
+  },
+  {
+   "id": "DocsConnect:CardDescription",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "It follows an older English text: 'online editing engine', 'infrastructure' and scaling are missing, and API keys are added.",
+   "was": "{{productName}} 편집기(문서, 스프레드시트, 프레젠테이션, 양식, PDF)를 자체 플랫폼에 임베드하세요. API 키로 클라우드 인스턴스를 생성하고, 유연한 구독을 통해 사용자가 실시간으로 공동 편집할 수 있도록 하세요.",
+   "s": "문서, 스프레드시트, 프레젠테이션, 양식, PDF를 위한 온라인 편집 엔진인 {{productName}}을(를) 자체 인프라에 임베드하세요. 클라우드 인스턴스를 생성하고, 사용자를 위한 실시간 공동 편집을 활성화하고, 유연한 구독으로 서비스를 확장하세요."
+  },
+  {
+   "id": "DocsConnect:ChipAutomationApi",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'Automation API' in the other Docs Connect strings.",
+   "was": "자동화 API(Dev Pack)",
+   "s": "Automation API(Dev Pack)"
+  },
+  {
+   "id": "DocsConnect:CopySecretKey",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Secret key' is 시크릿 키 in this language, not 비밀 키.",
+   "was": "비밀 키 복사",
+   "s": "시크릿 키 복사"
+  },
+  {
+   "id": "DocsConnect:EditorPreviewFailed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Secret key' is 시크릿 키 in this language, not 비밀 키.",
+   "was": "편집기 미리보기를 불러오지 못했습니다. 인스턴스 주소와 비밀 키를 확인하세요.",
+   "s": "편집기 미리보기를 불러오지 못했습니다. 인스턴스 주소와 시크릿 키를 확인하세요."
+  },
+  {
+   "id": "DocsConnect:OfDays",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text follows the number of days left, so '5 30일 중' has the reverse of Korean word order.",
+   "was": "{{count}}일 중",
+   "s": "/ {{count}}일"
+  },
+  {
+   "id": "DocsConnect:Plus",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The divider introduces further features ('plus'), but 플러스 reads as the name of a plan.",
+   "was": "플러스",
+   "s": "추가 기능"
+  },
+  {
+   "id": "DocsConnect:ResetAccessRulesTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Reset' is 재설정 in this language, not 초기화.",
+   "was": "액세스 규칙 초기화",
+   "s": "액세스 규칙 재설정"
+  },
+  {
+   "id": "DocsConnect:SecretKeyLabel",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Secret key' is 시크릿 키 in this language, not 비밀 키.",
+   "was": "비밀 키",
+   "s": "시크릿 키"
+  },
+  {
+   "id": "DocsConnect:TopUpHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "반올림 means rounding to the nearest value, but the amount is always rounded up (올림).",
+   "was": "지갑이 <1>{{amount}}</1>만큼 충전되며 선택한 구독이 자동으로 구매됩니다. 충전 금액은 다음 1달러 단위로 반올림됩니다.",
+   "s": "지갑에 <1>{{amount}}</1>이(가) 충전되고 선택한 구독이 자동으로 구매됩니다. 충전 금액은 다음 정수 달러로 올림됩니다."
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "It says '1 month' instead of 30 days and omits that Dev Pack is included.",
+   "was": "1개월 무료 체험을 이용할 수 있습니다. 신용카드가 필요하지 않습니다.",
+   "s": "Dev Pack이 포함된 30일 무료 체험을 이용할 수 있습니다. 신용카드가 필요하지 않습니다."
+  }
+ ]
+}

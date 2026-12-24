@@ -1,0 +1,1208 @@
+{
+ "lang": "ro",
+ "unit": "u05",
+ "at": "2026-12-24T13:57:54.766Z",
+ "hashes": "dd49847b8221cf222adc05c55c78a730bf5581f43ac3530d508657b202d1e2094e4e7f069668b8e3995b4a36e03eace96ff1891c95fd4032cfacc69f7a30407f067ccf2a1f29902d0194267b4155058d1db501a7518e04315923dadb7a740b436ff140eaf23c0a5979448697171ab32ec11157ae10a993e5d75f06c6b4dc9d800a2995d8612d23235a9adfc1ff77463672d51bd4987fe5c00aa8cbaacd9e7e8776177ce1497d9a767ba1835ef41cc730e7eda818452705a7115c68e1f73d5fc09b42ec5bf593aadd3d18fd0177854a350990aea3f574573b882ae7b35d8de8093fff7743d1aea3cad32c572f8efd32e4a5c0e06f4c6129a40e77f2c657e8d6d911e83a2aadda1e8148967a53e0572c456a04d73862ffb8e4e75d1cf3a3cf1bbf25f936cc29ba2dbc94ab7614f498b0d5a1f0cb80c3b5488bcfae8af0c296dc8f5c303f48cc7f62ea857df3ab10537d890ac80c463895a250ad93f3c6128509c324eaba43b2d428a381891031e3fd0f06a1cfc98f0c379e1e91001c9c3392ecb47850c6ac83f5a2df9d7fefa6d330065767a89826f6fd71502b3183f2559b99f898fcc64afd67ad4e8d921f8e473cec363b26bf06401e6d25feb7808b76433916d97c276d1728c5c304538fee03480bdf9bb087ade51e44f449f36d2462b1e4deacd73267a58aae6986a5be4b376f03b99c2f39d3c6993318c202471ec00d88737d23af1a86b2daf0de4af1d750feb55feef0372006381e9ad63a6c88e7cd762b01ab25abd8d870a52ac4b61612efed2b2a068e5b6422ac700f783116c0ac0f43055f607f2984c2bebbcc3b04425344b6c1385e67b32715db03d99f4ba750f1d19ccfd5f511d0adecc3b92bfed415327bf53ab6df34538121dce02966a329c8d26f861e330eb89ddf3a60e8923ad0be859427340f86f42f3eec8ac3b940f90643efb4312e148e4c96ed9e742949832dc325c99f4bb7ebb81942d35ebe3aeb33bf64d96f0cc5d5e282f77dc1db9d8f6ff0bdcd86e3787be47b25c419c3a19179a313dbce147522364553fe6018eeedd6ef44c037b96a14c72d239e9dba35a82e550c72b8067abe103dc9166e4959b513fd1dfa04ed619c05bbb245dd4fb63fc1b2080e501e96c745e27cc2d16f40d9151f59454085afbdf4c50a34b9edd2936f1d3ed38943532e7c98d4d6ee9b754f72a088ba66a5e9748d4da64b337c647d96e418a50a379c5310860c653e8723d46b1eb093194a1a2740e5d5366617a2f473778353f6c7e903629083ac6360f70ba1809cd82c1cdaf2613300260ddaf0f831c5ad9ff33c6d9bd2cddae020827f0fb227d5daad1af28e8a0d019d88a22158968da6e285ce35a4089040e7ccbb38533f5bc45d7a8ef2143004f53627b586d670ed5bb6046c3ba138c07d1ab4d432ea19e47d81193ec8b987ddfbfc4eb9ebf3a12db6fe6b98dd71e5a324b401925627d9603b58af39c9365df7f2b177000acdea41d2c21f40f08004a719d109e1bc36fda7c35f30e993f14fea81d9770648b51e983475a6905a63cb28703526bead0b9bb447942d74172bc50ca137b8f04f77564f4e961b0904c2e623d9d8c3e050c41a32a2567c13fb195b3f9849c5d38d7cd9a758eeff41a8055ce0bc14b4091d5777fe827695d1c3c443348908dea21bf845c1f0c9d5c9165018d32453409f887ede5991f160f302c913b0913e321f425a45cdd35e7c723b0b87bee59bfb844f8538a315569d932b138b8b4f7b9fd210cac39452aad28187e996597da68f8ee24521844014c8d3d21b2a9dceaa20989ce60674efb99c5cf046b80a4ba9a28a7b306c46e62c06849f7f677367962dd96c3b01fdad7f050caef5d6c88f496ec68af83b40d148435048fcc4339b10fcb13e13ae0b1efc276c5e5eafb49eb7b88aff9b7d452ab18853e6d53f795d695eeeb89df3d25a65a065a8f82706e62f1df82049e9b09d00d9bf26e5aef19f8089e05e5681cc404972109217329f28aa59e5d3df7a6a257c71b4ec5978ec8633d4e3faf251290e91d94b2eb78d5776e55218ba3bd8fca2953fbb9ed6289c6e73585a5e7140ea97a07422ae05ddd5f69419b7533f4fc7c333f726e0715d7dc5d7d2d99188fc095b5dbec2e6b593ed3cea24792211b9d072be1213e0b3f3539ed3c52f8f9091cf1258ed12a8b8440924329274ba7a5dca380a67ebf3f80f4c1f8382c4701f69c195986140bb318b4226e8cd8065f5f0e6b225ce765dcf9788dbd023ce7be9654afa7ad07694235ab0fa3dffbb174862f0bfff8057498685a0ce19930e5757225af0abfbe288026d5a0667542e7779a250b86bacec262830c152078ecf3986aa6acf3c2bbe27d8506470d5c7fe09e70b999114059b68f00365af1f1254570f9b6e162864798287f35149d31fdd2f89cc5f81fe898bbf0a919eedaaf863ac60b06c711096da56d577d81f37bb464de1f3e4f25f0014a22a5fd30252a631b47a58c89a1a8fcce77ce37faa1f3a4c5f9df1df2ce8b1449fe68bec29dbabf0f5e96ec0d8c9e8fa0d6e838c5a32050a960673f01fdee36aee19b371aaabfaf30b24464dd62189e1c4145e861b9c3a78c428634a7ce584a93651",
+ "findings": [
+  {
+   "id": "Editor:FileLocation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Deschidere locația' joins a verbal noun with an articled accusative, which is ungrammatical.",
+   "was": "Deschidere locația fișierului",
+   "s": "Deschidere locație fișier"
+  },
+  {
+   "id": "Editor:UsersWithoutAccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After 'la' the unmodified noun takes no article: 'la sală'; the diacritics also use the cedilla forms.",
+   "was": "Unii utilizatori pe care doriţi să îi menţionaţi nu au acces la sala: {{users}}",
+   "s": "Unii utilizatori pe care doriți să îi menționați nu au acces la sală: {{users}}"
+  },
+  {
+   "id": "EmptyView:CollaboratorEmptyTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Vidă' is the wrong register for an empty room; the interface says 'gol/goală' elsewhere.",
+   "was": "Această sală este vidă.",
+   "s": "Sala este goală."
+  },
+  {
+   "id": "EmptyView:CreatePresentationDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'tu' form while all sibling descriptions address the user formally.",
+   "was": "Impresionează-ți publicul cu slide-uri uimitoare.",
+   "s": "Impresionați-vă publicul cu diapozitive uimitoare."
+  },
+  {
+   "id": "EmptyView:EmptyGroupAddedUserOptionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'membrii de grup' mixes the definite form with 'de'; it should be 'membri în grup' or 'membrii grupului'.",
+   "was": "Adăugați membrii de grup și desemnați șeful",
+   "s": "Adăugați membri în grup și desemnați șeful"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The section is called 'Săli', not 'Sală', and the string loses that the template is created from a room.",
+   "was": "Puteți crea șablonul de sală în secțiunea Sală",
+   "s": "Puteți crea un șablon dintr-o sală în secțiunea Săli"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultUserDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'de administratorul' is ungrammatical and singular; the English says 'administrators'.",
+   "was": "Formularele încărcate de administratorul vor fi afișate aici.",
+   "s": "Formularele încărcate de administratori vor apărea aici."
+  },
+  {
+   "id": "EmptyView:FormFromGalleryOptionDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'formular PDF gata' is a calque of 'ready form'; Romanian says 'gata făcut', as in Common:FromTemplateGalleryDescription.",
+   "was": "Selectați un formular PDF gata în galeria de șabloane și adăugați-l în spațiu.",
+   "s": "Selectați un formular PDF gata făcut din galeria de șabloane și adăugați-l în spațiu."
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'toți utilizatori' lacks the definite article: 'toți utilizatorii'.",
+   "was": "Partajați sala cu toți utilizatori",
+   "s": "Partajați sala cu toți utilizatorii"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its full stop.",
+   "was": "Încărcați orice tip de fișier de pe dispozitivul dvs personal",
+   "s": "Încărcați orice tip de fișier de pe dispozitivul dvs. personal"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The unmodified noun after 'de pe' takes no article: 'de pe dispozitiv'.",
+   "was": "Încărcare de pe dispozitivul",
+   "s": "Încărcare de pe dispozitiv"
+  },
+  {
+   "id": "EmptyView:UploadDevicePDFFormOptionDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'formular PDF gata' is a calque of 'ready form'; Romanian says 'gata făcut'.",
+   "was": "Încărcați în spațiu un formular PDF gata de pe dispozitivul dvs.",
+   "s": "Încărcați în spațiu un formular PDF gata făcut de pe dispozitivul dvs."
+  },
+  {
+   "id": "EmptyView:UploadPDFFormOptionDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'formular PDF gata disponibil' is a calque that reads as broken; Romanian says 'gata făcut'.",
+   "was": "Selectați un formular PDF gata disponibil în spațiul de lucru și încărcați-l în spațiu.",
+   "s": "Selectați un formular PDF gata făcut, disponibil în spațiul de lucru, și încărcați-l în spațiu."
+  },
+  {
+   "id": "EmptyView:VirtualDataRoomEmptyTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The definite form is needed after 'în' with a modifier: 'în Sala virtuală', as in the sibling welcome titles.",
+   "was": "Bun venit în Sală virtuală de date",
+   "s": "Bun venit în Sala virtuală de date"
+  },
+  {
+   "id": "Errors:ErrorEmptyResponse",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Răspunsul necompletat' means a response that was not filled in, while the error is about an empty server response.",
+   "was": "Răspunsul necompletat",
+   "s": "Răspuns gol"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The role is 'administrator de sală'; 'administratorii sălii' means the admins of one particular room.",
+   "was": "Aici sunt afișați doar <1>superadministratorii</1> și <1>administratorii sălii</1>",
+   "s": "Aici sunt afișați doar <1>superadministratorii</1> și <1>administratorii de săli</1>"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfoGroups",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The role is 'administrator de sală'; 'administratorii sălii' means the admins of one particular room.",
+   "was": "Numai <1>superadministratorii</1> și <1>administratorii sălii</1> din grupurile selectate pot crea săli cu ajutorul acestui șablon.",
+   "s": "Numai <1>superadministratorii</1> și <1>administratorii de săli</1> din grupurile selectate vor putea crea săli cu ajutorul acestui șablon."
+  },
+  {
+   "id": "Files:AddedToClipboard",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition and tense: other strings say 'în clipboard', and a completed action needs 'au fost adăugate'.",
+   "was": "Elementele sunt adăugate la clipboard",
+   "s": "Elementele au fost adăugate în clipboard"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'After that' is lost, so after the sentence about file lifetime it reads as if files are deleted regardless; the sibling FilesMovedToTrashNotice keeps it.",
+   "was": "Fișierele vor fi şterse definitiv.",
+   "s": "Fișierele vor fi șterse ulterior definitiv."
+  },
+  {
+   "id": "Files:AllLinksAreDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Toate link-uri' lacks the definite article: 'toate linkurile'.",
+   "was": "Toate link-uri sunt dezactivate",
+   "s": "Toate linkurile sunt dezactivate"
+  },
+  {
+   "id": "Files:CopyLinkPassword",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Copiere parola' joins a verbal noun with an articled accusative, which is ungrammatical.",
+   "was": "Copiere parola linkului",
+   "s": "Copiere parolă link"
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'în stocarea' is ungrammatical and names the process; the place is 'spațiul de stocare'.",
+   "was": "Crearea unui folder nou în stocarea",
+   "s": "Crearea unui folder nou în spațiul de stocare"
+  },
+  {
+   "id": "Files:EmptyFormFolderDoneDescriptionText",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Shown in an empty folder, but the translation says that the section contains the forms now instead of 'will display'.",
+   "was": "Această secțiune conține toate formularele completate.",
+   "s": "Această secțiune va afișa toate formularele completate."
+  },
+  {
+   "id": "Files:EmptyFormFolderProgressDescriptionText",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Shown in an empty folder, but the translation says that the section contains the forms now instead of 'will display'.",
+   "was": "Această secțiune conține formulare în curs de completare.",
+   "s": "Această secțiune va afișa formularele în curs de completare."
+  },
+  {
+   "id": "Files:EmptyFormSubFolderDoneDescriptionText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A comma wrongly separates the restrictive clause 'care au fost completate' from its noun.",
+   "was": "Aici veți găsi formulare, care au fost completate și finalizate de alți utilizatori.",
+   "s": "Aici veți găsi formularele care au fost completate integral de alți utilizatori."
+  },
+  {
+   "id": "Files:ErrorCopyItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'la copiere a' is ungrammatical; the noun needs the article: 'la copierea'.",
+   "was": "Eroare la copiere a <2>{{title}}</2> în <1>{{folderName}}</1>",
+   "s": "Eroare la copierea <2>{{title}}</2> în <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorCopyItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'la copiere a' is ungrammatical; the noun needs the article: 'la copierea a'.",
+   "was": "Eroare la copiere a <2>{{qty}} elemente</2> în <1>{{folderName}}</1>",
+   "s": "Eroare la copierea a <2>{{qty}} elemente</2> în <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorDuplicateItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'la duplicare a' is ungrammatical; the noun needs the article: 'la duplicarea'.",
+   "was": "Eroare la duplicare a <2>{{title}}</2>",
+   "s": "Eroare la duplicarea <2>{{title}}</2>"
+  },
+  {
+   "id": "Files:ErrorMoveItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'la deplasare a' is ungrammatical; the noun needs the article: 'la deplasarea'.",
+   "was": "Eroare la deplasare a <2>{{title}}</2> în <1>{{folderName}}</1>",
+   "s": "Eroare la deplasarea <2>{{title}}</2> în <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorMoveItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'la deplasare a' is ungrammatical; the noun needs the article: 'la deplasarea a'.",
+   "was": "Eroare la deplasare a <2>{{qty}} elemente</2> în <1>{{folderName}}</1>",
+   "s": "Eroare la deplasarea a <2>{{qty}} elemente</2> în <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ExitWithoutSavingDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'în indexul' is ungrammatical, 'validate' is the wrong word for 'applied', and 'dvs' lacks its full stop.",
+   "was": "Dvs ați operat modificări în indexul. Dacă continuați fără salvare, modificările dvs nu vor fi validate.",
+   "s": "Ați făcut modificări în index. Dacă continuați fără salvare, aceste modificări nu vor fi aplicate."
+  },
+  {
+   "id": "Files:LifetimeDialogDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Opposite meaning: it says that files whose lifetime is shorter than the proposed one will be deleted; 'a unor fișierelor' is also ungrammatical.",
+   "was": "Numărătoarea inversă pentru durată de viață va începe la data creării fișierului. Durata de viață a unor fișierelor este mai mică decât durata de viață propusă, astfel aceste fișiere vor fi șterse după activarea acestei setări.",
+   "s": "Durata de viață se calculează de la data creării fișierului. Unele fișiere din această sală depășesc durata de viață propusă și vor fi șterse după activarea acestei setări."
+  },
+  {
+   "id": "Files:LifetimeDialogDescriptionHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After 'a căror' the noun takes no article: 'a căror durată'.",
+   "was": "Fișierele mai vechi a căror durata de viață este depășită vor fi șterse",
+   "s": "Fișierele mai vechi a căror durată de viață este depășită vor fi șterse"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The progress label for marking files as read says 'The marking was read'.",
+   "was": "Marcajul a fost citit",
+   "s": "Marcare ca citit"
+  },
+  {
+   "id": "Files:MeAndGroups",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The groups are definite here, as 'membrii' is in the sibling string: 'grupurile'.",
+   "was": "Eu și grupuri ({{ groupsCount }})",
+   "s": "Eu și grupurile ({{ groupsCount }})"
+  },
+  {
+   "id": "Files:MeAndMembersAndGroups",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The list mixes a definite 'membrii' with an indefinite 'grupuri'.",
+   "was": "Eu, membrii ({{ membersCount }}) și grupuri ({{ groupsCount }})",
+   "s": "Eu, membrii ({{ membersCount }}) și grupurile ({{ groupsCount }})"
+  },
+  {
+   "id": "Files:NewInRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The unmodified noun after 'în' takes no article: 'în sală'.",
+   "was": "Nou în sala",
+   "s": "Nou în sală"
+  },
+  {
+   "id": "Files:NoAccessSectionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product speaks as 'I' here, while the sibling NoAccessRoomTitle says 'Ne pare rău'.",
+   "was": "Îmi pare rău, nu aveți acces la această secțiune",
+   "s": "Ne pare rău, nu aveți acces la această secțiune"
+  },
+  {
+   "id": "Files:OpenedViaLink",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'access' is left in English, and the preposition should be 'prin'.",
+   "was": "Deschis cu link: access <strong>\"{{access}}\"</strong>.",
+   "s": "Deschis prin link: acces <strong>\"{{access}}\"</strong>."
+  },
+  {
+   "id": "Files:PersonalFolderErasureWarning",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Tipul de utilizator al dvs' is ungrammatical; the sibling string says 'Tipul dvs. de utilizator a fost schimbat'.",
+   "was": "Tipul de utilizator al dvs s-a schimbat în Invitat. Fişierele personale vor fi şterse după 30 de zile.",
+   "s": "Tipul dvs. de utilizator a fost schimbat în Invitat. Fișierele personale vor fi șterse după 30 de zile."
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'din recent' reads as an adverb and does not name the list, which is called 'Fișiere recente'.",
+   "was": "Eliminat din recent",
+   "s": "Eliminat din Fișiere recente"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Articles are missing ('Fișiere vor fi', 'indexuri care lipsesc'), and 'spații' hides that gaps in the numbering are meant.",
+   "was": "Operaţiunea de Reordonare va elimina spații în indexuri. Fișiere vor fi reindexate în ordine cu deplasare pentru a completa indexuri care lipsesc.",
+   "s": "Acțiunea Reordonare va elimina golurile din indexuri. Fișierele vor fi reindexate în ordine, cu deplasare, pentru a completa indexurile lipsă."
+  },
+  {
+   "id": "Files:RoomAvailableViaExternalLink",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: access is 'prin link', not 'pe link'.",
+   "was": "Sala este disponibilă pe link extern",
+   "s": "Sala este disponibilă prin link extern"
+  },
+  {
+   "id": "Files:RoomAvailableViaSharedLink",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: access is 'prin link', not 'pe link'.",
+   "was": "Spațiul este disponibil pe link partajat",
+   "s": "Spațiul este disponibil prin link partajat"
+  },
+  {
+   "id": "Files:RoomTagsTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Etichete sunt aplicate la sala' lacks the article and uses the wrong construction; the future tense is lost too.",
+   "was": "Etichete sunt aplicate la sala care va fi creată cu ajutorul acestui șablon.",
+   "s": "Etichetele vor fi aplicate sălii care va fi creată pe baza acestui șablon."
+  },
+  {
+   "id": "Files:RoomTemplateDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'a sălii noi' refers to a known room; the English means any new room.",
+   "was": "Folosiți acest șablon pentru crearea rapidă a sălii noi.",
+   "s": "Folosiți acest șablon pentru a crea rapid o sală nouă."
+  },
+  {
+   "id": "Files:SaveAsTemplateToast",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject of a full sentence needs the article: 'Șablonul de sală'.",
+   "was": "Șablon de sală <1>«{{title}}»</1> a fost salvat",
+   "s": "Șablonul de sală <1>«{{title}}»</1> a fost salvat"
+  },
+  {
+   "id": "Files:TemplateAvailableDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The role is 'administrator de sală'; 'administratorii sălii' means the admins of one particular room.",
+   "was": "Toți superadministratorii și administratorii sălii vor putea crea săli folosind acest șablon.",
+   "s": "Toți superadministratorii și administratorii de săli vor putea crea săli folosind acest șablon."
+  },
+  {
+   "id": "Files:TemplateRemoved",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The definite article is missing: 'Șabloanele de sală selectate'.",
+   "was": "Șabloane de sală selectate au fost șterse",
+   "s": "Șabloanele de sală selectate au fost șterse"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is a count, so 'elemente 5' has the wrong word order.",
+   "was": "Copiere elemente {{element}}",
+   "s": "Copiere {{element}} elemente"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The variable is a count, so 'elemente 5' has the wrong word order.",
+   "was": "Mutare elemente {{element}}",
+   "s": "Mutare {{element}} elemente"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The date reads as the thing that will be deleted; it should be the time of deletion, as in the sibling ScheduledTrashMove.",
+   "was": "{{date}} va fi şters definitiv",
+   "s": "La data de {{date}} va fi șters definitiv"
+  },
+  {
+   "id": "FillPDFDialog:FillOutTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'de sine stătător' means 'standalone' and is not used for doing something yourself.",
+   "was": "Completați formularul de sine stătător",
+   "s": "Completați formularul personal"
+  },
+  {
+   "id": "GroupingRooms:ChangesApplied",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "It says that some modifications were made instead of confirming that the user's changes were applied.",
+   "was": "Au fost efectuate modificări",
+   "s": "Modificările au fost aplicate"
+  },
+  {
+   "id": "GroupingRooms:GroupIcon",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Icon is 'pictogramă' in the rest of the interface, not 'iconă'.",
+   "was": "Iconă de grup",
+   "s": "Pictogramă de grup"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says 'create a blank document from a template', while the hotkey creates a blank form template.",
+   "was": "Creează un document necompletat dintr-un șablon",
+   "s": "Creează un șablon de formular necompletat"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFormFromFile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The preposition is missing: 'șablon de formular'.",
+   "was": "Creează un șablon formular dintr-un fișier",
+   "s": "Creează un șablon de formular dintr-un fișier"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreatingObjects",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This section header is a verb command, while the sibling headers are nouns ('Selectarea elementelor').",
+   "was": "Creează elemente",
+   "s": "Crearea elementelor"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMove",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Deplasează' is transitive and lacks an object; moving between items is 'Deplasare'.",
+   "was": "Deplasează între elemente",
+   "s": "Deplasare între elemente"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveDown",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Deplasează' is transitive and lacks an object, so it reads as moving something down.",
+   "was": "Deplasează în jos fără a schimba selecția",
+   "s": "Deplasare în jos fără a schimba selecția"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveLeft",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Deplasează' is transitive and lacks an object, so it reads as moving something left.",
+   "was": "Deplasează la stânga fără a schimba selecția",
+   "s": "Deplasare la stânga fără a schimba selecția"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveRight",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Deplasează' is transitive and lacks an object, so it reads as moving something right.",
+   "was": "Deplasează la dreapta fără a schimba selecția",
+   "s": "Deplasare la dreapta fără a schimba selecția"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveUp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Deplasează' is transitive and lacks an object, so it reads as moving something up.",
+   "was": "Deplasează în sus fără a schimba selecția",
+   "s": "Deplasare în sus fără a schimba selecția"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysPasteSelected",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says 'paste into the clipboard' instead of 'from the clipboard'.",
+   "was": "Lipire elemente selectate în clipboard",
+   "s": "Lipire elemente selectate din clipboard"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'5 mai multe' is a word-for-word calque that is not Romanian; it should be 'încă 5'.",
+   "was": "și <1>{{count}} mai multe</1>",
+   "s": "și <1>încă {{count}}</1>"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIAnalyzeTitle",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The text is garbled ('Anal răspunsurilor cuul IA') and embarrassing.",
+   "was": "Anal răspunsurilor cuul IA",
+   "s": "Analizați răspunsurile cu IA"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Întreba IA să exploreze' is a broken verb form and the wrong verb for a request.",
+   "was": "Întreba IA să exploreze răspunsurile din acest formular, să genereze perspective și să vizualizeze datele.",
+   "s": "Cereți IA să exploreze răspunsurile din acest formular, să genereze perspective și să vizualizeze datele."
+  },
+  {
+   "id": "InfoPanel:GalleryEmptyScreenText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'formular șablon' has the wrong word order and no link between the nouns.",
+   "was": "Detalii despre formular șablon aici",
+   "s": "Detalii despre șablonul de formular aici"
+  },
+  {
+   "id": "InfoPanel:GuestsEmptyScreenText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'detalii invitaților' is ungrammatical; the siblings say 'Detaliile grupurilor aici'.",
+   "was": "Afișare detalii invitaților aici",
+   "s": "Detaliile invitaților aici"
+  },
+  {
+   "id": "InfoPanel:LifetimeEnds",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject needs the article: 'Durata de viață'.",
+   "was": "Durată de viață se încheie",
+   "s": "Durata de viață se încheie"
+  },
+  {
+   "id": "InfoPanel:SelectedGroups",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A group of users is 'grup' (plural 'grupuri'), not 'grupă'.",
+   "was": "Grupele selectate",
+   "s": "Grupuri selectate"
+  },
+  {
+   "id": "InviteDialog:InvitationLanguage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label reads 'The invitation in the language' instead of 'Invitation language'.",
+   "was": "Invitația în limba",
+   "s": "Limba invitației"
+  },
+  {
+   "id": "InviteDialog:InviteMembersManuallyDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'spațiul de lucru personal' means 'personal workspace', while 'personally' describes the way of inviting.",
+   "was": "Invitaţi membrii noi în spațiul de lucru personal prin email",
+   "s": "Invitați personal membri noi în spațiul de lucru prin email"
+  },
+  {
+   "id": "JavascriptSdk:ActionButtonDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing: 'butoanele Acțiune și +'.",
+   "was": "Puteți dezactiva butoane Acțiune și + în antetul acestei secțiuni pentru a limita posibilitatea de a crea fișiere, foldere și săli.",
+   "s": "Puteți dezactiva butoanele Acțiune și + din antetul secțiunii actuale pentru a limita crearea de fișiere, foldere și săli."
+  },
+  {
+   "id": "JavascriptSdk:AllTypesSupportedByEditor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label became a false statement 'All types are supported by editors' and lacks the articles.",
+   "was": "Toate tipuri sunt acceptate de editori {{organizationName}}",
+   "s": "Toate tipurile acceptate de editoarele {{organizationName}}"
+  },
+  {
+   "id": "JavascriptSdk:CSPHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite form is needed: 'domeniile permise'.",
+   "was": "Adăugaţi domenii permise pentru acest spațiu de lucru",
+   "s": "Adăugați domeniile permise pentru acest spațiu de lucru"
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'mecanizm', and 'Descărcare de la adresa care... este blocată' lacks the article and speaks of an address instead of resources.",
+   "was": "Această setare reprezintă un mecanizm de securitate, care poate fi utilizat pentru a se proteja împortiva atacurilor prin injectare de conținut. CSP descrie sursele de descărcare securizată. Descărcare de la adresa care nu este inclusă în lista albă este blocată. Indicați domeniile (inclusiv protocolul) cu care va interacționa.",
+   "s": "Această setare reprezintă un mecanism de securitate care poate fi utilizat pentru protecția împotriva atacurilor prin injectare de conținut. CSP descrie sursele sigure de descărcare a resurselor. Descărcarea de la resurse care nu sunt incluse în lista albă este blocată. Indicați domeniile (inclusiv protocolul) cu care va funcționa."
+  },
+  {
+   "id": "JavascriptSdk:CSPInputPlaceholder",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The colon before the example URL is missing.",
+   "was": "Introduceți URL-ul în felul următor https://example.com",
+   "s": "Introduceți URL-ul în felul următor: https://example.com"
+  },
+  {
+   "id": "JavascriptSdk:CSPUrlHelp",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "It says 'without URL addresses' instead of 'without URL paths'.",
+   "was": "Vă rugăm să introduceţi numai nume de domeniu fără adrese URL sau caractere suplimentare.",
+   "s": "Vă rugăm să introduceți numai numele de domeniu, fără căi URL sau caractere suplimentare."
+  },
+  {
+   "id": "JavascriptSdk:CopyWindowCode",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Copiere codul' is ungrammatical and 'al' does not agree with 'încorporare'.",
+   "was": "Copiere codul de încorporare al ferestrei",
+   "s": "Copierea codului de încorporare a ferestrei"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleUploader",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "'Uploader' is left in English as a bare label, while the sibling presets (Selector, Vizualizator) are translated.",
+   "was": "Încercați o încorporare Uploader",
+   "s": "Încercați o încorporare Încărcător de fișiere"
+  },
+  {
+   "id": "JavascriptSdk:DefaultColumnsOption",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Mărimea' means size; the number of columns depends on the screen width.",
+   "was": "Implicit (Mărimea depinde de lățimea ecranului)",
+   "s": "Implicit (Numărul depinde de lățimea ecranului)"
+  },
+  {
+   "id": "JavascriptSdk:EditorPresetDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Incorporează' should be 'Încorporați': wrong letter and informal form; the article is missing before 'editor'.",
+   "was": "Incorporează editor pentru a permite utilizatorilor să editeze fișierul dintr-o anumită sală.",
+   "s": "Încorporați un editor pentru a permite utilizatorilor să editeze un fișier din sala corespunzătoare."
+  },
+  {
+   "id": "JavascriptSdk:ElementCalledAfterClicking",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'chemat' is used for calling people; a programmatic call is 'apelat'.",
+   "was": "Elementul va fi chemat după ce faceți clic",
+   "s": "Elementul va fi apelat după ce faceți clic"
+  },
+  {
+   "id": "JavascriptSdk:FileSelectorDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Incorporează' should be 'Încorporați': wrong letter and informal form; the article is missing before 'selector'.",
+   "was": "Incorporează selector de fișiere pentru a permite utilizatorilor să acceseze orice fișier din lista fișierelor disponibile.",
+   "s": "Încorporați un selector de fișiere pentru a permite utilizatorilor să acceseze orice fișier din lista fișierelor disponibile."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'On one page' is lost, so the setting looks like a total number of items.",
+   "was": "Număr de elemente",
+   "s": "Număr de elemente pe pagină"
+  },
+  {
+   "id": "JavascriptSdk:ItemsCountDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The end 'număr de pagină de început afișaj' is a heap of words, not a sentence.",
+   "was": "Puteți indica numărul fișierelor / folderelor pe o pagină, precum și număr de pagină de început afișaj.",
+   "s": "Puteți indica numărul de fișiere / foldere afișate pe o pagină, precum și pagina de la care să înceapă afișarea."
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Parametrii' is masculine, so it must be 'setați', and 'a configura' lacks its object.",
+   "was": "Parametrii {{parameter1}} și {{parameter2}} sunt setate pentru acest link. Pentru a configura,",
+   "s": "Parametrii {{parameter1}} și {{parameter2}} sunt setați pentru acest link. Pentru a-i configura,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Parametrii' is masculine, so it must be 'setați', and 'a configura' lacks its object.",
+   "was": "Parametrii {{parameter1}}, {{parameter2}} și {{parameter3}} sunt setate pentru acest link. Pentru a configura,",
+   "s": "Parametrii {{parameter1}}, {{parameter2}} și {{parameter3}} sunt setați pentru acest link. Pentru a-i configura,"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The hint about the limit became an error message: 'The file is larger than this space and cannot be uploaded'.",
+   "was": "Fișierul este mai mare decât acest spațiu și nu va putea fi încărcat.",
+   "s": "Fișierele mai mari decât această dimensiune nu vor fi încărcate."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizePerFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "'a fișierului pe fișier' repeats the noun and uses 'pe' for 'per'.",
+   "was": "Dimensiunea maximă a fișierului pe fișier",
+   "s": "Dimensiunea maximă per fișier"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSize",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'a foldere' is not a genitive; it should be 'a folderului'.",
+   "was": "Dimensiunea maximă a foldere",
+   "s": "Dimensiunea maximă a folderului"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizePerFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'folderei' is not a word form, and 'per folder' is lost.",
+   "was": "Dimensiunea maximă a folderei",
+   "s": "Dimensiunea maximă per folder"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'odată' means 'once upon a time / as soon as'; 'at once' is 'simultan'.",
+   "was": "Limitează dimensiunea totală a tuturor fișierelor încărcate odată. Dacă totalul depășește limita, încărcarea nu va începe.",
+   "s": "Limitează dimensiunea totală a tuturor fișierelor încărcate simultan. Dacă totalul depășește limita, încărcarea nu va începe."
+  },
+  {
+   "id": "JavascriptSdk:Menu",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Left' is lost, although the checkbox controls the left menu, as its description says.",
+   "was": "Meniu",
+   "s": "Meniul din stânga"
+  },
+  {
+   "id": "JavascriptSdk:MultipleFolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Multe foldere' means 'many folders'; the sibling option says 'Fișiere multiple'.",
+   "was": "Multe foldere",
+   "s": "Foldere multiple"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeConfigStep",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'parametre necesare' is a wrong plural and gender; it should be 'parametrii necesari'.",
+   "was": "Creați un obiect de configurare cu parametre necesare:",
+   "s": "Creați un obiect de configurare cu parametrii necesari:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'din configurarea' is ungrammatical, and 'elementul' should be indefinite.",
+   "was": "Creați elementul HTML cu id-ul din configurarea și introduceți-l în corpul documentului pentru a plasa cadrul SDK:",
+   "s": "Creați un element HTML cu id-ul din configurație și inserați-l în corpul documentului pentru a plasa cadrul SDK:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeImportStep",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its full stop.",
+   "was": "Importați pachetul în proiectul dvs:",
+   "s": "Importați pachetul în proiectul dvs.:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeUsageStep",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The init method is 'inițializare', as in the sibling 'Inițializați SDK'; 'inițiere' means introduction or starting.",
+   "was": "Utilizați metoda de inițiere SDK pentru a crea cadrul SDK:",
+   "s": "Utilizați metoda de inițializare SDK pentru a crea cadrul SDK:"
+  },
+  {
+   "id": "JavascriptSdk:PortalDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Incorporează' should be 'Încorporați': wrong letter and informal form.",
+   "was": "Incorporează întregul spațiu de lucru pentru a permite utilizatorilor să interacționeze cu toate sălile, fișierele și setările.",
+   "s": "Încorporați întregul spațiu de lucru pentru a permite utilizatorilor să interacționeze cu toate sălile, fișierele și setările."
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Incorporează' should be 'Încorporați': wrong letter and informal form; the article is missing before 'sală publică'.",
+   "was": "Incorporează sală publică pentru a permite utilizatorilor să afișeze, să editeze, să comenteze sau să revizuiască toate documentele disponibile fără înregistrare.",
+   "s": "Încorporați o sală publică pentru a permite utilizatorilor să vizualizeze, să editeze, să comenteze sau să revizuiască toate documentele stocate acolo fără înregistrare"
+  },
+  {
+   "id": "JavascriptSdk:RoomSelectorDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Incorporează' should be 'Încorporați': wrong letter and informal form; the article is missing before 'selector'.",
+   "was": "Incorporează selector de sală pentru a permite utilizatorilor să acceseze orice sală din lista sălilor disponibile.",
+   "s": "Încorporați un selector de sală pentru a permite utilizatorilor să acceseze orice sală din lista sălilor disponibile."
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says that the latest version is required instead of always used; also the typo 'necesara'.",
+   "was": "Pentru conectare ca pachet este întotdeauna necesara versiunea cea mai recentă",
+   "s": "La conectarea ca pachet se utilizează întotdeauna cea mai recentă versiune"
+  },
+  {
+   "id": "JavascriptSdk:SeeAllConnectors",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'toți conectori' lacks the definite article: 'toți conectorii'.",
+   "was": "Afișează toți conectori",
+   "s": "Afișează toți conectorii"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says 'selecting button text' instead of naming the text of the Select button.",
+   "was": "Selectare text buton",
+   "s": "Textul butonului de selectare"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The sample button opens a selector of items from the workspace, but the text says 'selection for the workspace'.",
+   "was": "Selectare pentru spațiul de lucru",
+   "s": "Selectare din spațiul de lucru"
+  },
+  {
+   "id": "JavascriptSdk:SetUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Setare Start' means 'the Start setting', not 'start setting up'.",
+   "was": "Setare Start",
+   "s": "Începeți configurarea"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumnsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A comma wrongly cuts off the restrictive clause, and 'în vizualizare listă' lacks the article.",
+   "was": "Puteți dezactiva posibilitatea utilizatorilor de a gestiona și de a personaliza coloanele, care conțin informații despre fișiere în vizualizare listă.",
+   "s": "Puteți dezactiva posibilitatea utilizatorilor de a gestiona și de a personaliza coloanele cu informații despre fișiere în vizualizarea listă."
+  },
+  {
+   "id": "JavascriptSdk:SingleFolderDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'doar un singur' is a pleonasm; the sibling file string says 'un singur'.",
+   "was": "Se poate încărca doar un singur folder la un moment dat.",
+   "s": "Se poate încărca un singur folder la un moment dat."
+  },
+  {
+   "id": "JavascriptSdk:SubtitleDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'repertoriul' is a theatre or address repertoire, not a folder, and 'descrierea suplimentară' does not agree with the plural.",
+   "was": "Subtitlu cu comentarii sau descrierea suplimentară pentru repertoriul actual.",
+   "s": "Subtitlu cu comentarii sau descrieri suplimentare pentru folderul curent."
+  },
+  {
+   "id": "JavascriptSdk:ViewerDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Incorporează' should be 'Încorporați': wrong letter and informal form; the article is missing before 'vizualizator'.",
+   "was": "Incorporează vizualizator pentru a permite utilizatorilor să deschide fișierul în vizualizare dintr-o anumită sală.",
+   "s": "Încorporați un vizualizator pentru a permite utilizatorilor să deschidă pentru vizualizare un fișier din sala corespunzătoare."
+  },
+  {
+   "id": "Ldap:LdapAdvancedSettingsTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'pe care le doriți să sincronizați' has the pronoun in the wrong clause; 'dvs' lacks its full stop.",
+   "was": "Alegeți atribute de utilizator pe care le doriți să sincronizați cu serverul dvs LDAP.",
+   "s": "Alegeți atributele de utilizator pe care doriți să le sincronizați cu serverul dvs. LDAP."
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'repertoarul' means an artistic repertoire, not a directory; the pronoun in 'pe care le doriți să adăugați' is misplaced.",
+   "was": "Introduceți un nume distinct în repertoarul care conține grupurile pe care le doriți să adăugați.",
+   "s": "Introduceți numele distinct al directorului care conține grupurile pe care doriți să le adăugați."
+  },
+  {
+   "id": "Ldap:LdapGroupFilterTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Folosiți filtru' and 'pentru importul' have the articles the wrong way round.",
+   "was": "Folosiți filtru de căutare LDAP pentru a selecta grupuri pentru importul. Vă rugăm să rețineți că vor fi adăugate numai utilizatorii din aceste grupuri.",
+   "s": "Folosiți filtrul de căutare LDAP pentru a selecta grupurile care vor fi importate. Vă rugăm să rețineți că vor fi adăugați numai utilizatorii din aceste grupuri."
+  },
+  {
+   "id": "Ldap:LdapGroupMembership",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The toggle for group membership is named 'Group members'.",
+   "was": "Membrii grupului",
+   "s": "Apartenență la grup"
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'aceată', the wrong agreements 'ale' and 'adăugate', and the section is now called 'Contacte', not 'Conturi'.",
+   "was": "Activați aceată opțiune dacă doriți să adăugați grupuri de pe un server LDAP la secțiunea Conturi ale spațiului de lucru. Vă rugăm să rețineți că vor fi adăugate numai utilizatorii din aceste grupuri.",
+   "s": "Activați această opțiune dacă doriți să adăugați grupuri de pe serverul LDAP în secțiunea Contacte a spațiului de lucru. Vă rugăm să rețineți că vor fi adăugați numai utilizatorii din aceste grupuri."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'experiență de creștere a implicării și de conștientizare a mărcii' is invented marketing wording, and 'dvs' lacks its full stop; Common:BrandingSubtitleMobile has the plain wording.",
+   "was": "Utilizaţi această opţiune pentru a oferi utilizatorilor dvs o experienţă de creştere a implicării şi de conştientizare a mărcii. Aceste setări vor fi valabile pentru toate spațiile dvs. de lucru.",
+   "s": "Utilizați această opțiune pentru a oferi utilizatorilor dvs. o experiență în conformitate cu identitatea mărcii. Aceste setări vor fi valabile pentru toate spațiile dvs. de lucru."
+  },
+  {
+   "id": "Ldap:LdapPortNumberTooltip",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its full stop.",
+   "was": "Introduceți numărul de port pentru serverul dvs LDAP.",
+   "s": "Introduceți numărul de port pentru serverul dvs. LDAP."
+  },
+  {
+   "id": "Ldap:LdapQuota",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Cotă de utilizatori' means a limit on the number of users; the field is the storage quota of a user.",
+   "was": "Cotă de utilizatori",
+   "s": "Cotă per utilizator"
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing: 'activați cota de stocare'.",
+   "was": "Pentru a putea folosi acest atribut, activați cotă de stocare pentru utilizatori în secțiunea <0>Setările de gestionare a spațiului de stocare</0>",
+   "s": "Pentru a putea folosi acest atribut, activați cota de stocare pentru utilizatori în secțiunea <0>Setările de gestionare a spațiului de stocare</0>"
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Al doilea nume' means a middle name, while the field maps the surname, called 'Nume de familie' elsewhere.",
+   "was": "Al doilea nume",
+   "s": "Nume de familie"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertCnNoMatch",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Both nouns lack the article: 'Numele certificatului', 'numele gazdei'.",
+   "was": "Nume de certificat nu se potrivește cu nume de gazdă",
+   "s": "Numele certificatului nu corespunde cu numele gazdei"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertIssuerChaining",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'certifacare'.",
+   "was": "Lanțul de certifacare al emitentului de certificat nu a fost furnizat",
+   "s": "Lanțul de certificare al emitentului certificatului nu a fost furnizat"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedCa",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'nu are încredere' says that the authority does not trust, instead of being not trusted.",
+   "was": "Autoritatea de certificare care a emis certificatul nu are încredere",
+   "s": "Autoritatea de certificare care a emis certificatul nu este de încredere"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedRoot",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'nu are încredere' says that the authority does not trust, instead of being not trusted.",
+   "was": "Autoritatea de certificare rădăcină care a emis certificatul nu are încredere",
+   "s": "Autoritatea de certificare rădăcină care a emis certificatul nu este de încredere"
+  },
+  {
+   "id": "Ldap:LdapSyncCronTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'sincronizarea utilizator LDAP' lacks the genitive plural: 'utilizatorilor LDAP'.",
+   "was": "Aici puteți seta cât de des doriți să se realizeze automat sincronizarea utilizator LDAP",
+   "s": "Aici puteți seta cât de des doriți să se realizeze automat sincronizarea utilizatorilor LDAP"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'repertoarul' means an artistic repertoire, not a directory; the pronoun in 'pe care le doriți să adăugați' is misplaced and has the wrong gender.",
+   "was": "Introduceți un nume distinct în repertoarul care conține utilizatorii pe care le doriți să adăugați.",
+   "s": "Introduceți numele distinct al directorului care conține utilizatorii pe care doriți să îi adăugați."
+  },
+  {
+   "id": "Ldap:LdapUserFilterTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Folosiți filtru' and 'pentru importul' have the articles the wrong way round.",
+   "was": "Folosiți filtru de căutare LDAP pentru a selecta utilizatorii pentru importul.",
+   "s": "Folosiți filtrul de căutare LDAP pentru a selecta utilizatorii care trebuie importați."
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'repertoarul LDAP' means an artistic repertoire, not a directory, and 'acest utilizator' refers to a user nobody mentioned.",
+   "was": "Pentru stabilirea cotei de stocare pentru acest utilizator, adăugați atributul în repertoarul LDAP (de exemplu, UsersQuotaLimit) și introduceți o valoare întreagă pentru acest atribut. Cota va fi afișată în octeți. Aici, indicați numai numele atributului. Acest atribut va fi aplicat numai la prima configurare și poate fi modificat manual mai târziu în secțiunea {{contactsName}}.",
+   "s": "Pentru a stabili o cotă de stocare pentru un utilizator, adăugați un atribut în directorul LDAP (de exemplu, UsersQuotaLimit) și introduceți o valoare întreagă pentru acest atribut. Cota va fi afișată în octeți. Aici, indicați numai numele atributului. Acest atribut va fi aplicat numai la prima configurare și poate fi modificat manual mai târziu în secțiunea {{contactsName}}."
+  },
+  {
+   "id": "Login:ConfirmEmailChangeText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'folosind informații de conectare curente' lacks the article.",
+   "was": "Ați solicitat schimbarea adresei de e-mail pentru contul dvs. {{organizationName}} {{productName}}. Pentru a continua, vă rugăm să vă autentificați folosind informații de conectare curente.",
+   "s": "Ați solicitat schimbarea adresei de e-mail pentru contul dvs. {{organizationName}} {{productName}}. Pentru a continua, vă rugăm să vă autentificați folosind informațiile de conectare curente."
+  },
+  {
+   "id": "Login:MessageEmailConfirmed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The auxiliary is missing: 'a fost activată'.",
+   "was": "Adresa dvs. de e-mail activată cu succes.",
+   "s": "Adresa dvs. de e-mail a fost activată cu succes."
+  },
+  {
+   "id": "Login:MessageSendPasswordRecoveryInstructionsOnEmail",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Introduceți email cu care ai creat' lacks the article and mixes formal and informal address.",
+   "was": "Introduceți email cu care ai creat contul. Instrucțiunile pentru recuperarea parolei vor fi trimise pe adresa dvs. de email.",
+   "s": "Introduceți adresa de email cu care ați creat contul. Instrucțiunile pentru recuperarea parolei vor fi trimise la această adresă."
+  },
+  {
+   "id": "Login:RecoverTextBody",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its full stop.",
+   "was": "Dacă nu puteți să vă conectați la contul dvs curent sau doriți să vă înregistrați din nou, contactați superadministratorul.",
+   "s": "Dacă nu puteți să vă conectați la contul dvs. curent sau doriți să vă înregistrați ca utilizator nou, contactați superadministratorul."
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Durata sesiunii implicită' does not agree in case; the duration is the default one: 'Durata implicită a sesiunii'.",
+   "was": "Durata sesiunii implicită este de 20 de minute. Bifați caseta de selectare pentru a prelungi durata până la un an. Pentru stabilirea perioadei personalizate, accesați Setările.",
+   "s": "Durata implicită a sesiunii este de 20 de minute. Bifați această opțiune pentru a o seta la 1 an. Pentru a stabili o valoare proprie, accesați Setări."
+  },
+  {
+   "id": "Login:UserIsAlreadyRegistered",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation 'dvs.' lacks its full stop, and the clauses are run together with a comma.",
+   "was": "Utilizatorul <1>{{email}}</1> este deja înregistrat în acest spațiu de lucru, introduceţi parola dvs sau reveniți pentru a continua cu un alt e-mail.",
+   "s": "Utilizatorul <1>{{email}}</1> este deja înregistrat în acest spațiu de lucru. Introduceți parola dvs. sau reveniți pentru a continua cu un alt e-mail."
+  },
+  {
+   "id": "MainBar:ClickToUpgradeTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'schimba' loses the upgrade that sibling strings call 'a face upgrade la planul tarifar', and 'dvs' lacks its full stop.",
+   "was": "<1>Apăsați aici</1> pentru a schimba planul dvs tarifar.",
+   "s": "<1>Apăsați aici</1> pentru a face upgrade la planul dvs. tarifar."
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says that the quota exceeded the limit, while the quota itself was exceeded; 'dvs' lacks its full stop.",
+   "was": "Cota dvs de stocare personală a depășit limita permisă",
+   "s": "Cota dvs. personală de stocare a fost depășită"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeaderForAdmins",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says that the quota exceeded the limit, while the quota itself was exceeded.",
+   "was": "Cota spațiului de stocare per utilizator a depășit limita permisă",
+   "s": "Cota de stocare per utilizator a fost depășită"
+  },
+  {
+   "id": "MainBar:RemoveFilesOrClickToUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'schimba' loses the upgrade that sibling strings call 'a face upgrade la planul tarifar', and 'dvs' lacks its full stop.",
+   "was": "Eliminați fișierele inutile sau <1>apăsați aici</1> pentru a schimba planul dvs tarifar.",
+   "s": "Eliminați fișierele inutile sau <1>apăsați aici</1> pentru a face upgrade la planul dvs. tarifar."
+  },
+  {
+   "id": "MainBar:StorageAndRoomHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Limita' is feminine, so the participle must be 'depășită'.",
+   "was": "Limita maximă permisă de stocare și de săli este pe punctul de a fi depăşit",
+   "s": "Limita maximă permisă de stocare și de săli este pe punctul de a fi depășită"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It speaks of storage limits for admins instead of the limits for storage and for the number of admins; 'Limite ... depășiti' is also ungrammatical.",
+   "was": "Limite de stocare pentru administratori sunt pe punctul de a fi depăşiti.",
+   "s": "Limita maximă permisă de stocare și de administratori este pe punctul de a fi depășită"
+  },
+  {
+   "id": "MainBar:TenantCustomQuotaDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article is missing in 'modifica cotă', and the string ends with two full stops.",
+   "was": "Puteţi elimina fişierele inutile sau modifica cotă de stocare din secțiunea <1>Setările de gestionare a spațiului de stocare.</1>.",
+   "s": "Puteți elimina fișierele inutile sau modifica cota de stocare din secțiunea <1>Setările de gestionare a spațiului de stocare.</1>"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A full stop replaces the colon before the numbers, and another one follows them, unlike all sibling headers.",
+   "was": "Numărul maxim de administratori este pe punctul de a fi depăşit. {{currentValue}} / {{maxValue}}.",
+   "s": "Numărul maxim de administratori este pe punctul de a fi depășit: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Management:ChangeDomainDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "It warns that the whole system will fail, while the English speaks of some systems.",
+   "was": "Schimbarea numelui de domeniu poate provoca eșecul sistemei. După schimbarea numelui de domeniu trebuie să reconfigurați următoarele setări: mail, cont, parametrii jabber.",
+   "s": "Schimbarea numelui de domeniu poate provoca defectarea unor sisteme. După schimbarea numelui de domeniu, trebuie să reconfigurați următoarele setări: mail, cont, parametrii Jabber."
+  },
+  {
+   "id": "Management:ConfigurationDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'aveți accesul la' wrongly takes the article, and 'dvs.' lacks its full stop twice.",
+   "was": "Domeniul dvs trebuie conectat la adresa dvs IP actuală pentru a schimba parametrii de adresă. Verificați dacă aveți accesul la setările domeniului ca să le puteți schimba. După conectarea domeniului, creați un nume pentru spațiul de lucru. Puteți să schimbați numele mai târziu utilizând setările spațiului de lucru.",
+   "s": "Domeniul dvs. trebuie conectat la adresa dvs. IP actuală pentru a schimba setările adresei. Asigurați-vă că aveți acces la setările domeniului pentru a putea face acest lucru. După conectarea domeniului, creați un nume pentru spațiul de lucru. Puteți schimba numele mai târziu utilizând setările spațiului de lucru."
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'numele spațiului viitor spațiului de lucru' is a broken, doubled phrase; 'dvs' lacks its full stop.",
+   "was": "Domeniul dvs a fost conectat cu succes la adresa dvs IP. Pentru a modifica setările pentru adresa spațiului, trebuie să indicați numele spațiului viitor spațiului de lucru.",
+   "s": "Domeniul dvs. a fost conectat cu succes la adresa dvs. IP. Pentru a modifica setările adresei spațiului de lucru, trebuie să indicați numele viitorului spațiu de lucru"
+  },
+  {
+   "id": "Management:EncryptDataDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'din stocarea' is ungrammatical and names the process; the place is 'spațiul de stocare'.",
+   "was": "{{organizationName}} folosește criptarea AES-256 pentru protejarea datelor inactive din stocarea.",
+   "s": "{{organizationName}} folosește criptarea AES-256 pentru protejarea datelor inactive din spațiul de stocare."
+  },
+  {
+   "id": "Management:MoreDetails",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'intreruperea' lacks its diacritic: 'întreruperea'.",
+   "was": "Pentru informaţii suplimentare despre intreruperea serviciilor, consultaţi <1>{{link}}</1>.",
+   "s": "Pentru informații suplimentare despre oprirea serviciilor, consultați <1>{{link}}</1>."
+  },
+  {
+   "id": "Management:StorageEncrypted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject needs the article: 'Spațiul de stocare este criptat'.",
+   "was": "Spațiu de stocare este criptat",
+   "s": "Spațiul de stocare este criptat"
+  }
+ ]
+}

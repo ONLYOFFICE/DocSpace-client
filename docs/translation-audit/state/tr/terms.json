@@ -1,0 +1,1943 @@
+{
+ "lang": "tr",
+ "unit": "terms",
+ "at": "2026-12-24T14:35:33.676Z",
+ "terms": {
+  "room": "oda",
+  "public room": "herkese açık oda",
+  "folder": "klasör",
+  "file": "dosya",
+  "document": "belge",
+  "form": "form",
+  "form space": "form alanı",
+  "template": "şablon",
+  "workspace": "çalışma alanı",
+  "member": "üye",
+  "guest": "konuk",
+  "user": "kullanıcı",
+  "group": "grup",
+  "owner": "sahip",
+  "full admin": "süper yönetici",
+  "room admin": "oda yöneticisi",
+  "room manager": "oda sorumlusu",
+  "agent manager": "ajan sorumlusu",
+  "form manager": "form sorumlusu",
+  "administrator": "yönetici",
+  "editor (role)": "Editör",
+  "editor (software)": "düzenleyici",
+  "viewer": "görüntüleyici",
+  "reviewer": "inceleyen",
+  "commenter": "yorumcu",
+  "form filler": "form doldurucu",
+  "content creator": "içerik oluşturucu",
+  "AI": "AI",
+  "AI agent": "AI ajanı",
+  "AI agents & tools": "AI ajanları ve araçları",
+  "AI chat": "AI sohbeti",
+  "AI provider": "AI sağlayıcısı",
+  "AI Arbiter": "AI Hakemi",
+  "skill set": "beceri seti",
+  "knowledge base": "bilgi tabanı",
+  "vectorization": "vektörleştirme",
+  "MCP server": "MCP sunucusu",
+  "quota": "kota",
+  "storage": "depolama",
+  "backup": "yedekleme",
+  "restore": "geri yükle",
+  "plugin": "eklenti",
+  "add-on": "ek hizmet",
+  "subscription": "abonelik",
+  "plan": "plan",
+  "payment": "ödeme",
+  "payer": "ödeyen",
+  "wallet": "cüzdan",
+  "top up": "para yükle / yükleme",
+  "credit": "kredi",
+  "invoice": "fatura",
+  "billing": "faturalandırma",
+  "grace period": "ödemesiz dönem",
+  "link": "bağlantı",
+  "public link": "genel bağlantı",
+  "external link": "harici bağlantı",
+  "share": "paylaş",
+  "access rights": "erişim hakları",
+  "invite": "davet et",
+  "archive": "arşiv",
+  "trash": "çöp kutusu",
+  "tag": "etiket",
+  "branding": "markalama",
+  "webhook": "webhook",
+  "API key": "API anahtarı",
+  "third-party": "üçüncü taraf",
+  "domain": "alan adı",
+  "port": "bağlantı noktası",
+  "sign in": "oturum aç",
+  "single sign-on": "tek oturum açma",
+  "password": "şifre",
+  "passphrase": "parola",
+  "two-factor authentication": "iki faktörlü kimlik doğrulama",
+  "encryption": "şifreleme",
+  "watermark": "filigran",
+  "metadata": "meta veri",
+  "submission": "gönderim",
+  "version": "sürüm",
+  "version history": "sürüm geçmişi",
+  "notification": "bildirim",
+  "activity": "etkinlik",
+  "session": "oturum",
+  "delete": "sil",
+  "remove": "kaldır",
+  "disable": "devre dışı bırak",
+  "enable": "etkinleştir"
+ },
+ "findings": [
+  {
+   "id": "Common:RoomDenyDownloadDisabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Opposite meaning: the history entry says downloading is restricted when the restriction was removed.",
+   "was": "İndirme ve kopyalama sınırlandırılmıştır",
+   "s": "İndirme ve kopyalama kısıtlaması kaldırıldı"
+  },
+  {
+   "id": "Common:RoomDenyDownloadEnabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Opposite meaning: the history entry says downloading is not restricted when it was restricted.",
+   "was": "İndirme ve kopyalama sınırlandırılmamıştır",
+   "s": "İndirme ve kopyalama kısıtlandı"
+  },
+  {
+   "id": "Common:RoomRemoveUser",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Icon changed' instead of 'User removed'.",
+   "was": "Simge değişti",
+   "s": "Kullanıcı kaldırıldı."
+  },
+  {
+   "id": "Common:UpgradePlan",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The button reads as the noun 'an upgrade plan'; it must be the action of upgrading the plan.",
+   "was": "Yükseltme planı",
+   "s": "Planı yükselt"
+  },
+  {
+   "id": "Settings:DownloadLog",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button reads as the noun 'log of downloads'; it must say to download the log.",
+   "was": "İndirme günlüğü",
+   "s": "Günlüğü indir"
+  },
+  {
+   "id": "Common:ConfirmPayment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label is a noun ('payment confirmation') while action buttons use verbs.",
+   "was": "Ödeme Onayı",
+   "s": "Ödemeyi onayla"
+  },
+  {
+   "id": "EmptyView:CreatePresentation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Button label is a verbal noun; create buttons use the imperative.",
+   "was": "Yeni bir sunum oluşturma",
+   "s": "Yeni bir sunum oluştur"
+  },
+  {
+   "id": "Files:AnalyzeResponses",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The object lacks the plural accusative ending, so the phrase is ungrammatical.",
+   "was": "Yanıt analiz et",
+   "s": "Yanıtları analiz et"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This labels the field for the text of the 'Select' button, but the translation says 'select the button text'.",
+   "was": "Buton metnini seç",
+   "s": "\"Seç\" butonu metni"
+  },
+  {
+   "id": "Common:AccessSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section title 'Access' is a plural 'accesses' here and singular everywhere else.",
+   "was": "Erişimler",
+   "s": "Erişim"
+  },
+  {
+   "id": "Common:RestoreAll",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is 'geri yükle' in all other menu items; this one uses another phrase.",
+   "was": "Her şeyi eski haline getir",
+   "s": "Tümünü geri yükle"
+  },
+  {
+   "id": "Common:WantToRestoreTheRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Restore etmek' means renovating a building; the term is 'geri yüklemek', and shared links are called external links.",
+   "was": "Bu odadaki tüm harici bağlantılar etkin hale gelecek ve içeriği, bağlantıya sahip olan herkesin kullanımına açık olacaktır. Odayı restore etmek istiyor musunuz?",
+   "s": "Bu odadaki tüm paylaşılan bağlantılar etkin hale gelecek ve içeriği, bağlantıya sahip olan herkesin kullanımına açık olacaktır. Odayı geri yüklemek istiyor musunuz?"
+  },
+  {
+   "id": "Common:WantToRestoreTheRooms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Restore etmek' means renovating a building; the term is 'geri yüklemek', and shared links are called outer links.",
+   "was": "Geri yüklenen odalardaki tüm dış bağlantılar aktif hale gelecek ve içerikleri, oda bağlantılarına sahip olan herkesin kullanımına açık olacaktır. Odaları restore etmek istiyor musunuz?",
+   "s": "Geri yüklenen odalardaki tüm paylaşılan bağlantılar etkin hale gelecek ve içerikleri, oda bağlantılarına sahip olan herkesin kullanımına açık olacaktır. Odaları geri yüklemek istiyor musunuz?"
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is 'süper yönetici' in every other string, not 'süperadministratör'.",
+   "was": "Bu çalışma alanındaki tüm AI modelleri devre dışı bırakıldı. Etkinleştirmek için süperadministratörünüzle iletişime geçin.",
+   "s": "Bu çalışma alanındaki tüm AI modelleri devre dışı bırakıldı. Etkinleştirmek için süper yöneticinizle iletişime geçin."
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form managers and Form admins have the same translation on one settings page; manager is 'sorumlu' as in 'Oda sorumlusu'.",
+   "was": "Form yöneticileri",
+   "s": "Form sorumluları"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form Managers are called 'form editors', a different role.",
+   "was": "Bu form alanına kimlerin erişebileceğini yönetin. İzinleri kontrol etmek için Form Yöneticilerini ve Form Düzenleyicilerini ekleyin.",
+   "s": "Bu form alanına kimlerin erişebileceğini yönetin. İzinleri kontrol etmek için Form Yöneticilerini ve Form Sorumlularını ekleyin."
+  },
+  {
+   "id": "Common:AgentManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The manager role is 'sorumlu' for rooms, while 'yönetici' is the word for admin.",
+   "was": "Ajan yöneticisi",
+   "s": "Ajan sorumlusu"
+  },
+  {
+   "id": "Common:AIProjectReadOnly",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The manager role is 'sorumlu' for rooms, while 'yönetici' is the word for admin.",
+   "was": "Bu ajan sizin için salt okunurdur: onunla sohbet edebilirsiniz, ancak ayarlarını yalnızca ajan yöneticileri değiştirebilir.",
+   "s": "Bu ajan sizin için salt okunurdur: onunla sohbet edebilirsiniz, ancak ayarlarını yalnızca ajan sorumluları değiştirebilir."
+  },
+  {
+   "id": "Common:UserAgentMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Manager and admin are both 'yönetici' in one message; the manager role is 'sorumlu' as for rooms.",
+   "was": "Konuklar ve Kullanıcılar Ajan yöneticisi olarak atanamaz. Belirtilen rol için yalnızca oda ve süper yöneticiler uygundur.",
+   "s": "Konuklar ve Kullanıcılar Ajan sorumlusu olarak atanamaz. Belirtilen rol için yalnızca oda ve süper yöneticiler uygundur."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'Result' is left in the text (elsewhere 'Sonuç depolaması'), and the manager role should be 'sorumlu' as for rooms.",
+   "was": "Ajan yöneticileri, atanan AI ajanını yönetebilir, yeni kullanıcılar davet edebilir ve seviyelerinin altındaki rolleri atayabilir.\nSohbeti kullanabilir, bilgi dosyaları yükleyebilir, Result depolama alanı ile çalışabilir ve sohbet ayarlarını yönetebilirler.",
+   "s": "Ajan sorumluları, atanan AI ajanını yönetebilir, yeni kullanıcılar davet edebilir ve seviyelerinin altındaki rolleri atayabilir.\nSohbeti kullanabilir, bilgi dosyaları yükleyebilir, Sonuç depolaması ile çalışabilir ve sohbet ayarlarını yönetebilirler."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The role is named 'Görüntüleyici', but its description says 'İzleyiciler'; the second sentence is also ungrammatical.",
+   "was": "İzleyiciler, yalnızca başkaları tarafından oluşturulan çıktılara sahip Sonuç depolamasındaki dosyalara erişebilirler.\nOnların sohbet veya bilgi tabanına erişimleri yoktur.",
+   "s": "Görüntüleyiciler, Sonuç depolamasında yalnızca başkaları tarafından oluşturulan çıktıların bulunduğu dosyaları görüntüleyebilir.\nSohbete veya bilgi tabanına erişimleri yoktur."
+  },
+  {
+   "id": "Common:ExternalLinksDisabledForGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Harici bağlantılar yöneticiniz tarafından devre dışı bırakıldığından misafirler bu odaya erişemez.",
+   "s": "Harici bağlantılar yöneticiniz tarafından devre dışı bırakıldığından konuklar bu odaya erişemez."
+  },
+  {
+   "id": "Common:FormSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "PDF formları oluşturun, düzenleyin veya yükleyin. Üyeleri ve misafirleri doldurmaya davet edin, tamamlanmış kopyaları inceleyin ve yanıtları bir elektronik tabloda analiz edin.",
+   "s": "PDF formları oluşturun, düzenleyin veya yükleyin. Üyeleri ve konukları doldurmaya davet edin, tamamlanmış kopyaları inceleyin ve yanıtları bir elektronik tabloda analiz edin."
+  },
+  {
+   "id": "Common:GuestApprovalNote",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Names the list 'Misafirler', but the section is called 'Konuklar'.",
+   "was": "Onaylandıktan sonra, paylaşılan misafir {{sectionName}} bölümündeki Misafirler listenize eklenecektir.",
+   "s": "Onaylandıktan sonra, paylaşılan konuk {{sectionName}} bölümündeki Konuklar listenize eklenecektir."
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Names the list 'Misafirler', but the section is called 'Konuklar'.",
+   "was": "Mevcut çalışma alanı kişilerini ekleyin. Veya yeni kullanıcıları e-posta yoluyla bireysel olarak davet edin. Yeni kullanıcılar Misafirler listenize eklenecektir.",
+   "s": "Mevcut çalışma alanı kişilerini ekleyin. Veya yeni kullanıcıları e-posta yoluyla bireysel olarak davet edin. Yeni kullanıcılar Konuklar listenize eklenecektir."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Ajanda misafir olarak kendi kendine yetkilendirme için evrensel bir bağlantı oluşturun.",
+   "s": "Ajanda konuk olarak kendi kendine yetkilendirme için evrensel bir bağlantı oluşturun."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Alan içinde misafir olarak kendi yetkilendirmesi için evrensel bir bağlantı oluşturun.",
+   "s": "Alanda konuk olarak kendi kendine yetkilendirme için evrensel bir bağlantı oluşturun."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Oda içinde misafir olarak kendi yetkilendirmesi için evrensel bir bağlantı oluşturun.",
+   "s": "Odada konuk olarak kendi kendine yetkilendirme için evrensel bir bağlantı oluşturun."
+  },
+  {
+   "id": "Common:NotFoundGuestsDescriptionAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Yeni misafirler, onları ajana davet ettiğinizde buraya eklenecektir.",
+   "s": "Yeni konuklar, onları ajana davet ettiğinizde buraya eklenecektir."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Misafirler haricindeki tüm kullanıcıların Geliştirici Araçları bölümünü görüp göremeyeceğini seçin veya Devre Dışı seçeneğini seçerek bunu yalnızca sahip ve süper yöneticilerle sınırlandırın.",
+   "s": "Konuklar haricindeki tüm kullanıcıların Geliştirici Araçları bölümünü görüp göremeyeceğini seçin veya Devre Dışı seçeneğini seçerek bunu yalnızca sahip ve süper yöneticilerle sınırlandırın."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Bu ayar, Geliştirici Araçları bölümünü misafirler haricindeki tüm kullanıcılara görünür hale getirmenizi sağlar.",
+   "s": "Bu ayar, Geliştirici Araçları bölümünü konuklar haricindeki tüm kullanıcılara görünür hale getirmenizi sağlar."
+  },
+  {
+   "id": "Settings:InvitationSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Çalışma alanınıza yeni üyelerin ve misafirlerin nasıl davet edilebileceğini denetleyin.",
+   "s": "Çalışma alanınıza yeni üyelerin ve konukların nasıl davet edilebileceğini denetleyin."
+  },
+  {
+   "id": "Settings:InvitationSettingsGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Misafir davet et",
+   "s": "Konuk davet et"
+  },
+  {
+   "id": "Settings:InvitationSettingsGuestsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Tüm üyelerin odalara harici misafirler davet etmesine izin vermek için bunu açın.",
+   "s": "Tüm üyelerin odalara harici konuklar davet etmesine izin vermek için bunu açın."
+  },
+  {
+   "id": "Settings:InvitationSettingsMobile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Guest is 'konuk' in the interface, not 'misafir'.",
+   "was": "Çalışma alanınızın iç üyeleri ve dış misafirleri için davet seçeneklerini yapılandırın.",
+   "s": "Çalışma alanınızın iç üyeleri ve dış konukları için davet seçeneklerini yapılandırın."
+  },
+  {
+   "id": "Common:PublicRoomCreationDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is called 'Herkese açık oda', not 'genel oda'.",
+   "was": "Harici paylaşım devre dışı bırakıldığından genel odalar oluşturulamaz.",
+   "s": "Harici paylaşım devre dışı bırakıldığından herkese açık odalar oluşturulamaz."
+  },
+  {
+   "id": "EmptyView:PublicRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is called 'Herkese açık oda', not 'genel oda'.",
+   "was": "Genel odaya hoş geldiniz",
+   "s": "Herkese açık odaya hoş geldiniz"
+  },
+  {
+   "id": "InfoPanel:HistoryThirdParty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is called 'Herkese açık oda', not 'genel oda'.",
+   "was": "Geçmiş ekranı, bağlı üçüncü taraf depoları olan genel odalar için kullanılamaz",
+   "s": "Geçmiş ekranı, bağlı üçüncü taraf depoları olan herkese açık odalar için kullanılamaz"
+  },
+  {
+   "id": "JavascriptSdk:CreateSamplePublicRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is called 'Herkese açık oda', not 'genel oda'.",
+   "was": "Bir Genel oda yerleştirmesini deneyin",
+   "s": "Bir Herkese açık oda yerleştirmesini deneyin"
+  },
+  {
+   "id": "Settings:LinksKeepWorking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired option on the same page and the rest of the interface call public links 'genel bağlantılar'.",
+   "was": "Daha önce oluşturulan herkese açık bağlantılar kaldırılana kadar çalışmaya devam eder.",
+   "s": "Daha önce oluşturulan genel bağlantılar kaldırılana kadar çalışmaya devam eder."
+  },
+  {
+   "id": "Common:Addons",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Paid billing add-ons and uploadable plugins are both 'Eklentiler', so two different sections have one name.",
+   "was": "Eklentiler",
+   "s": "Ek hizmetler"
+  },
+  {
+   "id": "Common:ActiveAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Etkin eklentiler",
+   "s": "Etkin ek hizmetler"
+  },
+  {
+   "id": "Common:NoActiveAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Etkin eklenti yok",
+   "s": "Etkin ek hizmet yok"
+  },
+  {
+   "id": "Common:NoActiveAddonsDesc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Etkinleştirdiğiniz her eklenti için kullanım limitleri burada görünecek",
+   "s": "Etkinleştirdiğiniz her ek hizmet için kullanım limitleri burada görünecek"
+  },
+  {
+   "id": "Common:GoToAddon",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Eklentiye git",
+   "s": "Ek hizmete git"
+  },
+  {
+   "id": "Common:TryAgainInAddon",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Eklentide yeniden dene",
+   "s": "Ek hizmette yeniden dene"
+  },
+  {
+   "id": "Common:AddonActivationFailed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Eklenti etkinleştirme başarısız oldu",
+   "s": "Ek hizmet etkinleştirilemedi"
+  },
+  {
+   "id": "Common:AddonActivationFailedHint",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Kartınız kaydedildi ve cüzdanınıza başarıyla yükleme yapıldı. Lütfen seçilen eklentiyi yeniden etkinleştirmeyi deneyin.",
+   "s": "Kartınız kaydedildi ve cüzdanınıza başarıyla yükleme yapıldı. Lütfen seçilen ek hizmeti yeniden etkinleştirmeyi deneyin."
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; the path must name the add-ons section.",
+   "was": "Ayrıntılı işlem geçmişi, kullanım istatistikleri ve hizmet yönetimi Faturalandırma > Eklentiler > AI ajanları ve araçları bölümünde mevcuttur.",
+   "s": "Ayrıntılı işlem geçmişi, kullanım istatistikleri ve hizmet yönetimi Faturalandırma > Ek hizmetler > AI ajanları ve araçları bölümünde mevcuttur."
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; the path must name the add-ons section.",
+   "was": "Ayrıntılı işlem geçmişi, kullanım istatistikleri ve hizmet yönetimi Faturalandırma > Eklentiler > AI araması bölümünde mevcuttur.",
+   "s": "Ayrıntılı işlem geçmişi, kullanım istatistikleri ve hizmet yönetimi Faturalandırma > Ek hizmetler > AI araması bölümünde mevcuttur."
+  },
+  {
+   "id": "Common:BillingOverviewDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Cüzdanınızın, aboneliğinizin, eklentilerinizin ve yaklaşan ücretlerinizin özeti. Tüm ayrıntılar için soldaki bir bölümü açın.",
+   "s": "Cüzdanınızın, aboneliğinizin, ek hizmetlerinizin ve yaklaşan ücretlerinizin özeti. Tüm ayrıntılar için soldaki bir bölümü açın."
+  },
+  {
+   "id": "Common:ConnectAndConfigureAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Bu bölüm, eklentileri bağlamak ve yapılandırmak için kullanılır.",
+   "s": "Bu bölüm, ek hizmetleri bağlamak ve yapılandırmak için kullanılır."
+  },
+  {
+   "id": "Common:NeedMoreGoToAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; the link must name the add-ons section.",
+   "was": "Daha fazlası mı lazım? <1>Eklentiler</1> bölümüne gidin",
+   "s": "Daha fazlası mı lazım? <1>Ek hizmetler</1> bölümüne gidin"
+  },
+  {
+   "id": "Common:ServiceManagementUnavailable",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin, and the grace period is 'ödemesiz dönem' in the other billing messages.",
+   "was": "Eklenti yönetimi ek süre boyunca kullanılamaz ve bu süre zarfında eklentiler için herhangi bir ücret uygulanmaz. Tam işlevselliği geri kazanmak için lütfen {{planName}} planına yükseltin.",
+   "s": "Ek hizmet yönetimi ödemesiz dönem boyunca kullanılamaz ve bu süre zarfında ek hizmetler için herhangi bir ücret uygulanmaz. Tam işlevselliği geri kazanmak için lütfen {{planName}} planına yükseltin."
+  },
+  {
+   "id": "Common:SubscriptionsEmptyDesc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Tarife planı ve eklenti abonelikleri burada görünecek",
+   "s": "Tarife planı ve ek hizmet abonelikleri burada görünecek"
+  },
+  {
+   "id": "Common:UpgradeAndAddAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "{{planName}} planına yükseltin ve eklentiler ekleyin.",
+   "s": "{{planName}} planına yükseltin ve ek hizmetler ekleyin."
+  },
+  {
+   "id": "Common:WalletSectionDescriptionAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Cüzdan, depolama, AI araçları ve yedeklemeler gibi eklentileri kolayca satın almanıza olanak tanır. Kredi ekleyin ve başlamak için ihtiyacınız olan <1>eklentileri</1> seçin.",
+   "s": "Cüzdan, depolama, AI araçları ve yedeklemeler gibi ek hizmetleri kolayca satın almanıza olanak tanır. Kredi ekleyin ve başlamak için ihtiyacınız olan <1>ek hizmetleri</1> seçin."
+  },
+  {
+   "id": "Common:UnknownPayerForOwner",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "Plan, cüzdan ve eklentiler çalışmaya devam ediyor. Birinin cüzdana bakiye yükleyebilmesi ve planı değiştirebilmesi için Stripe'taki müşteri e-postasını bir süper yöneticinin e-postasıyla değiştirin.",
+   "s": "Plan, cüzdan ve ek hizmetler çalışmaya devam ediyor. Birinin cüzdana bakiye yükleyebilmesi ve planı değiştirebilmesi için Stripe'taki müşteri e-postasını bir süper yöneticinin e-postasıyla değiştirin."
+  },
+  {
+   "id": "DocsConnect:OptionalAddOn",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Eklenti' is the word for plugin; paid add-ons need their own term.",
+   "was": "İsteğe bağlı eklenti",
+   "s": "İsteğe bağlı ek hizmet"
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The payer role is 'Ödeyen', not 'Ödeme Yapan', and 'eklenti' is the word for plugin, not for paid add-ons.",
+   "was": "Stripe e-postasıyla eşleşen bir kişi bulamadık. Faturalandırma ve eklentiler çalışmaya devam edecek, ancak yeni bir Ödeme Yapan atamak için çalışma alanı sahibiyle iletişime geçmenizi öneririz.",
+   "s": "Stripe e-postasıyla eşleşen bir kişi bulamadık. Faturalandırma ve ek hizmetler çalışmaya devam edecek, ancak yeni bir Ödeyen atamak için çalışma alanı sahibiyle iletişime geçmenizi öneririz."
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The payer role is called 'Ödeyen' in the interface, not 'Ödeme Yapan'.",
+   "was": "Stripe e-postasıyla eşleşen bir kişi bulamadık. Yeni bir Ödeme Yapan seçmek için çalışma alanı sahibiyle iletişime geçmenizi öneririz.",
+   "s": "Stripe e-postasıyla eşleşen bir kişi bulamadık. Yeni bir Ödeyen seçmek için çalışma alanı sahibiyle iletişime geçmenizi öneririz."
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The role name 'Payer' is left in English; it is 'Ödeyen' elsewhere.",
+   "was": "Bu bölümü yalnızca Payer yönetebilir. <1>Daha fazla bilgi edinin</1>",
+   "s": "Bu bölümü yalnızca Ödeyen yönetebilir. <1>Daha fazla bilgi edinin</1>"
+  },
+  {
+   "id": "Common:SubscriptionAutoCancellation",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The word 'Subscription' is left in English.",
+   "was": "Subscription, {{finalDate}} tarihinde otomatik olarak iptal edilecektir.",
+   "s": "Abonelik, {{finalDate}} tarihinde otomatik olarak iptal edilecektir."
+  },
+  {
+   "id": "Common:Billing",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Billing section is called 'Fatura' (invoice), which clashes with 'Faturalar' and with paths that say 'Faturalandırma'.",
+   "was": "Fatura",
+   "s": "Faturalandırma"
+  },
+  {
+   "id": "Common:BackToBilling",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Reads 'return to the invoice'; the section is 'Faturalandırma'.",
+   "was": "Faturaya dön",
+   "s": "Faturalandırmaya dön"
+  },
+  {
+   "id": "Common:RemainingDays",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing cycle is 'faturalandırma döngüsü' in all other strings.",
+   "was": "Fatura döngüsünün kalan günleri: {{count}}",
+   "s": "Faturalandırma döngüsünün kalan günleri: {{count}}"
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'ödemesiz dönem' in the other billing messages, and fixed suffixes on date variables are often wrong.",
+   "was": "Geçiş süresi aktif <1>{{fromDate}}'dan {{byDate}}'a kadar</1> (kalan gün sayısı: {{delayDaysCount}}).",
+   "s": "Ödemesiz dönem <1>{{fromDate}} ile {{byDate}}</1> arasında geçerlidir (kalan gün sayısı: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The grace period is 'ödemesiz dönem' in the sibling message, and the first sentence has no predicate.",
+   "was": "Geçiş süresi <1>{{fromDate}}'den {{byDate}}'e kadar</1> (kalan gün sayısı: <2>{{delayDaysCount}}</2>). Bu süre zarfında, yöneticiler yeni odalar oluşturamaz veya yeni kullanıcı ekleyemez. Geçiş süresi sona erdiğinde, yeni bir lisans etkinleştirilene kadar çalışma alanı kullanılamaz olacaktır.",
+   "s": "Ödemesiz dönem <1>{{fromDate}} ile {{byDate}}</1> arasında geçerlidir (kalan gün sayısı: <2>{{delayDaysCount}}</2>). Bu süre zarfında, yöneticiler yeni odalar oluşturamaz veya yeni kullanıcı ekleyemez. Ödemesiz dönem sona erdiğinde, yeni bir lisans etkinleştirilene kadar çalışma alanı kullanılamaz olacaktır."
+  },
+  {
+   "id": "Common:LicenseHasExpiredGracePeriodStartedOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'ödemesiz dönem' in the message shown with it, not 'geçiş dönemi'.",
+   "was": "Lisans süresi doldu. Geçiş dönemi <1>{{date}}</1> tarihinde başladı.",
+   "s": "Lisans süresi doldu. Ödemesiz dönem <1>{{date}}</1> tarihinde başladı."
+  },
+  {
+   "id": "Common:AdditionalBackupsNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Cüzdanı yükle' means 'upload the wallet'; money is loaded into the wallet.",
+   "was": "Ek yedeklemeler kullanılamıyor — cüzdanı yükle",
+   "s": "Ek yedeklemeler kullanılamıyor — cüzdana para yükleyin"
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Cüzdanı yükle' means 'upload the wallet'; money is loaded into the wallet.",
+   "was": "Yedeklemeler kullanılamıyor — cüzdanı yükle",
+   "s": "Yedeklemeler kullanılamıyor — cüzdana para yükleyin"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Cüzdanınızı yükleyin' means 'upload your wallet'; money is loaded into the wallet.",
+   "was": "Cüzdanınızda yeterli bakiye bulunmamaktadır. Lütfen cüzdanınızı yükleyin.",
+   "s": "Cüzdanınızda yeterli bakiye bulunmamaktadır. Lütfen cüzdanınıza para yükleyin."
+  },
+  {
+   "id": "Common:InsufficientFundsWithTopUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Şarj edin' (charge a battery) is used only here; top up is 'para yükle'.",
+   "was": "Cüzdanınızda yetersiz bakiye bulunmaktadır. Lütfen <1>cüzdanınızı şarj edin</1> ve tekrar satın almayı deneyin.",
+   "s": "Cüzdanınızda yetersiz bakiye bulunmaktadır. Lütfen <1>cüzdanınıza para yükleyin</1> ve tekrar satın almayı deneyin."
+  },
+  {
+   "id": "Common:WouldYouLikeToEnableAutoTopUps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Automatic top-up is 'otomatik yükleme' everywhere else, not 'dolum'.",
+   "was": "Bakiyeniz hiç bitmesin diye otomatik dolumları etkinleştirmek ister misiniz?",
+   "s": "Bakiyeniz hiç bitmesin diye otomatik yüklemeleri etkinleştirmek ister misiniz?"
+  },
+  {
+   "id": "DocsConnect:TopUpHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Cüzdanınız yüklenecek' says that the wallet itself is loaded; the amount is loaded into the wallet.",
+   "was": "Cüzdanınız <1>{{amount}}</1> kadar yüklenecek ve seçilen abonelik otomatik olarak satın alınacaktır. Yükleme tutarları bir sonraki tam dolara yukarı yuvarlanır.",
+   "s": "Cüzdanınıza <1>{{amount}}</1> yüklenecek ve seçilen abonelik otomatik olarak satın alınacaktır. Yükleme tutarları bir sonraki tam dolara yukarı yuvarlanır."
+  },
+  {
+   "id": "Common:DocsConnectCallbackProcessingHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Cüzdanınız yükleniyor' reads as 'your wallet is loading'; money is being added to it.",
+   "was": "Cüzdanınız yükleniyor ve Docs Connect etkinleştiriliyor. Bu genellikle birkaç saniye sürer.",
+   "s": "Cüzdanınıza para yükleniyor ve Docs Connect etkinleştiriliyor. Bu genellikle birkaç saniye sürer."
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb is active without a subject; the passive is needed, as in the user quota message.",
+   "was": "Oda kotası limitine ulaşmak üzere.",
+   "s": "Oda kota limitine ulaşılmak üzere."
+  },
+  {
+   "id": "Common:PortalQuotaLimitWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Says the limit is about to approach; it also uses 'sınır' where the sibling quota messages use 'limit'.",
+   "was": "Çalışma alanı kota sınırı yaklaşmak üzere.",
+   "s": "Çalışma alanı kota limitine ulaşılmak üzere."
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The license limit is 'lisans limiti' in the description on the same page.",
+   "was": "Lisans sınırı Yöneticiler:",
+   "s": "Lisans limiti Yöneticiler:"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken case ending: 'çalışma alanında’de'.",
+   "was": "Lisans limiti sayacı, çalışma alanında’de zaten var olan hesaplar ve içe aktarmak istediğiniz yeni kullanıcılardan oluşur. Zaten bir çalışma alanında hesabı olan kullanıcıları içe aktarırsanız, bunlar sayaçta tekrar sayılmayacaktır. {{organizationName}} {{productName}} lisansınız en fazla {{maxLimit}} kullanıcıya sahip olmanıza izin verir.",
+   "s": "Lisans limiti sayacı, çalışma alanında zaten var olan hesaplar ve içe aktarmak istediğiniz yeni kullanıcılardan oluşur. Zaten bir çalışma alanında hesabı olan kullanıcıları içe aktarırsanız, bunlar sayaçta tekrar sayılmayacaktır. {{organizationName}} {{productName}} lisansınız en fazla {{maxLimit}} kullanıcıya sahip olmanıza izin verir."
+  },
+  {
+   "id": "Settings:DisableEmailDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken case after the workspace term: 'çalışma alanında içinde'.",
+   "was": "Bu kutu işaretlenirse, {{sectionName}} kullanıcılarının çalışma alanında içinde ilk yetkilendirmeden sonra e-posta doğrulaması yapması gerekmez.",
+   "s": "Bu kutu işaretlenirse, {{sectionName}} kullanıcılarının çalışma alanındaki ilk yetkilendirmeden sonra e-posta doğrulaması yapması gerekmez."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken case after the workspace term: 'çalışma alanına üzerinde'.",
+   "was": "Bu konuğu devre dışı bırakırsanız, çalışma alanına üzerinde oturum açamazlar.",
+   "s": "Bu konuğu devre dışı bırakırsanız, çalışma alanında oturum açamaz."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken case after the workspace term: 'çalışma alanına üzerinde'.",
+   "was": "Bu konukları devre dışı bırakırsanız, çalışma alanına üzerinde oturum açamazlar.",
+   "s": "Bu konukları devre dışı bırakırsanız, çalışma alanında oturum açamazlar."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken case after the workspace term: 'çalışma alanına üzerinden'.",
+   "was": "Bu konuğu etkinleştirirseniz, çalışma alanına üzerinden tekrar giriş yapabilirler.",
+   "s": "Bu konuğu etkinleştirirseniz, çalışma alanında tekrar oturum açabilir."
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableGuestsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken case after the workspace term: 'çalışma alanına üzerinde'.",
+   "was": "Bu konukları etkinleştirirseniz, çalışma alanına üzerinde tekrar oturum açabileceklerdir.",
+   "s": "Bu konukları etkinleştirirseniz, çalışma alanında tekrar oturum açabileceklerdir."
+  },
+  {
+   "id": "Common:TrashSection",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The section is named 'Çöp' (garbage), while messages call it 'Çöp Kutusu', the standard term.",
+   "was": "Çöp",
+   "s": "Çöp Kutusu"
+  },
+  {
+   "id": "Common:EmptyTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is 'Çöp kutusunu boşalt' elsewhere.",
+   "was": "Çöpü boşalt",
+   "s": "Çöp kutusunu boşalt"
+  },
+  {
+   "id": "Common:TrashFunctionalityDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Suffixes fixed to the variable do not match the Trash section name ('Çöp'deki').",
+   "was": "{{appName}} içinden silinen tüm öğeler buraya taşınır. Yanlışlıkla silinen öğeleri geri yükleyebilir veya kalıcı olarak silebilirsiniz. {{sectionName}}'deki öğeler 30 gün sonra otomatik olarak silinir. {{sectionName}}'den silinen öğelerin geri yüklenemeyeceğini lütfen unutmayın.",
+   "s": "{{appName}} içinden silinen tüm öğeler buraya taşınır. Yanlışlıkla silinen öğeleri geri yükleyebilir veya kalıcı olarak silebilirsiniz. {{sectionName}} bölümündeki öğeler 30 gün sonra otomatik olarak silinir. {{sectionName}} bölümünden silinen öğelerin geri yüklenemeyeceğini lütfen unutmayın."
+  },
+  {
+   "id": "DeleteDialog:FilePermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix 'dan' does not match the Trash section name inserted in the variable.",
+   "was": "Dosya, {{trashSection}}'dan kalıcı olarak silinecektir.",
+   "s": "Dosya, {{trashSection}} bölümünden kalıcı olarak silinecektir."
+  },
+  {
+   "id": "DeleteDialog:FilesPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix 'dan' does not match the Trash section name inserted in the variable.",
+   "was": "Dosyalar, {{trashSection}}'dan kalıcı olarak silinecektir.",
+   "s": "Dosyalar, {{trashSection}} bölümünden kalıcı olarak silinecektir."
+  },
+  {
+   "id": "DeleteDialog:FolderPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix 'dan' does not match the Trash section name inserted in the variable.",
+   "was": "Klasör, {{trashSection}}'dan kalıcı olarak silinecektir.",
+   "s": "Klasör, {{trashSection}} bölümünden kalıcı olarak silinecektir."
+  },
+  {
+   "id": "DeleteDialog:FoldersPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix 'dan' does not match the Trash section name inserted in the variable.",
+   "was": "Klasörler, {{trashSection}}'dan kalıcı olarak silinecektir.",
+   "s": "Klasörler, {{trashSection}} bölümünden kalıcı olarak silinecektir."
+  },
+  {
+   "id": "DeleteDialog:ItemsPermanentlyDeleted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The suffix 'dan' does not match the Trash section name inserted in the variable.",
+   "was": "Bu öğeler {{trashSection}}'dan kalıcı olarak kaldırılacaktır.",
+   "s": "Bu öğeler {{trashSection}} bölümünden kalıcı olarak silinecektir."
+  },
+  {
+   "id": "DeleteDialog:MoveFilesAndFoldersToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is 'Çöp Kutusu' in the other move messages, not 'Çöp bölümü'.",
+   "was": "<1>Dosyalar ({{filesCount}})</1> ve <1>klasörler ({{foldersCount}})</1> Çöp bölümüne taşınacak; burada 30 gün boyunca geri yükleyebilirsiniz. Bu sürenin sonunda kalıcı olarak silinir.",
+   "s": "<1>Dosyalar ({{filesCount}})</1> ve <1>klasörler ({{foldersCount}})</1> Çöp Kutusu'na taşınacak; burada 30 gün boyunca geri yükleyebilirsiniz. Bu sürenin sonunda kalıcı olarak silinir."
+  },
+  {
+   "id": "DeleteDialog:MoveFilesToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is 'Çöp Kutusu' in the other move messages, not 'Çöp bölümü'.",
+   "was": "<1>Dosyalar ({{filesCount}})</1> Çöp bölümüne taşınacak; burada 30 gün boyunca geri yükleyebilirsiniz. Bu sürenin sonunda kalıcı olarak silinir.",
+   "s": "<1>Dosyalar ({{filesCount}})</1> Çöp Kutusu'na taşınacak; burada 30 gün boyunca geri yükleyebilirsiniz. Bu sürenin sonunda kalıcı olarak silinir."
+  },
+  {
+   "id": "DeleteDialog:MoveFoldersToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is 'Çöp Kutusu' in the other move messages, not 'Çöp bölümü'.",
+   "was": "<1>Klasörler ({{foldersCount}})</1> Çöp bölümüne taşınacak; burada 30 gün boyunca geri yükleyebilirsiniz. Bu sürenin sonunda kalıcı olarak silinir.",
+   "s": "<1>Klasörler ({{foldersCount}})</1> Çöp Kutusu'na taşınacak; burada 30 gün boyunca geri yükleyebilirsiniz. Bu sürenin sonunda kalıcı olarak silinir."
+  },
+  {
+   "id": "DeleteDialog:MoveItemToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is 'Çöp Kutusu' in the other move messages, not 'Çöp bölümü'.",
+   "was": "<1>{{name}}</1> Çöp bölümüne taşınacak; burada 30 gün boyunca geri yükleyebilirsiniz. Bu sürenin sonunda kalıcı olarak silinir.",
+   "s": "<1>{{name}}</1> Çöp Kutusu'na taşınacak; burada 30 gün boyunca geri yükleyebilirsiniz. Bu sürenin sonunda kalıcı olarak silinir."
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesAndFoldersForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Klasör' is misspelled as 'klör', and the sentence says the files are about to delete.",
+   "was": "Silmek üzere olan <strong>dosyalar ({{filesCount}})</strong> ve <strong>klörler ({{foldersCount}})</strong>.",
+   "s": "<strong>Dosyaları ({{filesCount}})</strong> ve <strong>klasörleri ({{foldersCount}})</strong> silmek üzeresiniz."
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the item will be deleted, while it is only removed from the list; the list is not mentioned.",
+   "was": "Silmek üzere olduğunuz öğe <1>{{title}}</1>. Devam etmek istediğinizden emin misiniz?",
+   "s": "<1>{{title}}</1> öğesini listeden kaldırmak üzeresiniz. Devam etmek istediğinizden emin misiniz?"
+  },
+  {
+   "id": "DeleteDialog:removeFromListDescriptionPlural",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Uses 'delete' for removing from the list, and the case ending of the object is missing.",
+   "was": "listeden <1> öğe({{count}})</1> silmek üzeresiniz. Devam etmek istediğinizden emin misiniz?",
+   "s": "<1>Öğeleri ({{count}})</1> listeden kaldırmak üzeresiniz. Devam etmek istediğinizden emin misiniz?"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says the account is deleted, while it is only disabled.",
+   "was": "Bu çalışma alanı sahibi olarak, hesabınızı silebilmek için sahipliği başka bir kullanıcıya devretmeniz gerekmektedir. Devam etmek için lütfen yeni bir sahip seçin.",
+   "s": "Bu çalışma alanının sahibi olarak, hesabınızı devre dışı bırakabilmek için sahipliği başka bir kullanıcıya devretmeniz gerekmektedir. Devam etmek için lütfen yeni bir sahip seçin."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says instructions for deleting the profile, while the account is only disabled.",
+   "was": "Profil silme yönergelerini e-posta adresine gönderin",
+   "s": "Hesabı devre dışı bırakma talimatlarını e-posta adresine gönderin"
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Warns about deleting the account, while the action disables it.",
+   "was": "Dikkat! Hesabınızı silmek üzeresiniz.",
+   "s": "Dikkat! Hesabınızı devre dışı bırakmak üzeresiniz."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Quotes the button as 'Delete my account', but the button reads 'Hesabımı devre dışı bırak'; the tag also covers more than the policy name.",
+   "was": "\"Hesabımı sil\"e tıklayarak <1>Gizlilik politikamızı kabul etmiş olursunuz.</1>",
+   "s": "\"Hesabımı devre dışı bırak\" düğmesine tıklayarak <1>Gizlilik politikamızı</1> kabul etmiş olursunuz."
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "stale_translation",
+   "sev": "critical",
+   "d": "Says the account was deleted, while it was only disabled.",
+   "was": "Hesabınız başarıyla silindi.",
+   "s": "Hesabınız devre dışı bırakıldı"
+  },
+  {
+   "id": "login/Errors:SsoSettingsUserTerminated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled user is 'devre dışı' everywhere else; 'etkisiz kılınmış' sounds like neutralised.",
+   "was": "Bu kullanıcı etkisiz kılınmış",
+   "s": "Bu kullanıcı devre dışı bırakılmış"
+  },
+  {
+   "id": "login/Errors:SsoSettingsCantCreateUser",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Authentication token is rendered as 'smart key'.",
+   "was": "Bu akıllı anahtarla kullanıcı oluşturulamadı",
+   "s": "Bu kimlik doğrulama belirteciyle kullanıcı oluşturulamadı"
+  },
+  {
+   "id": "login/Errors:SsoSettingsEmptyToken",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Authentication token is rendered as 'password generator'.",
+   "was": "Şifre üretici bulunamadı",
+   "s": "Kimlik doğrulama belirteci bulunamadı"
+  },
+  {
+   "id": "login/Errors:SsoSettingsNotValidToken",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Authentication token is rendered as 'password generator'.",
+   "was": "Geçersiz şifre üreteci",
+   "s": "Geçersiz kimlik doğrulama belirteci"
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is 'tek oturum açma', not 'tek giriş'.",
+   "was": "Tek giriş devre dışı bırakıldı",
+   "s": "Tek oturum açma devre dışı bırakıldı"
+  },
+  {
+   "id": "Settings:SingleSignOn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means 'one-time login'; the term is 'tek oturum açma'.",
+   "was": "Tek Seferlik Giriş",
+   "s": "Tek Oturum Açma"
+  },
+  {
+   "id": "SingleSignOn:TurnOnSSO",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is written both 'tek' and 'tekli oturum açma'.",
+   "was": "Tekli oturum açma kimlik doğrulamasını etkinleştir",
+   "s": "Tek oturum açma kimlik doğrulamasını etkinleştir"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrl",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is written both 'tek' and 'tekli oturum açma'.",
+   "was": "Kimlik sağlayıcı tekli oturum açma uç noktası URL'si",
+   "s": "Kimlik sağlayıcı tek oturum açma uç noktası URL'si"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single sign-on is written both 'tek' and 'tekli oturum açma'.",
+   "was": "Kimlik sağlayıcı tarafında tekli oturum açma için kullanılan URL",
+   "s": "Kimlik sağlayıcı tarafında tek oturum açma için kullanılan URL"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'Tekli Oturum Açma' and is a sentence about attributes instead of naming the correspondence.",
+   "was": "Tekli Oturum Açma öznitelikleri 'Hesaplar' bölümündeki girişlere karşılık gelir.",
+   "s": "Tek Oturum Açma özniteliklerinin 'Hesaplar' bölümündeki girişlerle eşleşmesi."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatching",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Attribute is 'öznitelik' in the tooltip of this very title, and mapping is 'eşleme' in LDAP settings.",
+   "was": "Nitelik haritalama",
+   "s": "Öznitelik eşleme"
+  },
+  {
+   "id": "SingleSignOn:MetadataLoadError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Metadata is 'meta veri' in all other strings, and 'transfer edilmedi' is a loan where 'aktarılmadı' is used.",
+   "was": "Metadata dosyası transfer edilmedi",
+   "s": "Meta veri dosyası aktarılmadı"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Stop logging' is translated as writing a log; it means logging in to the services.",
+   "was": "Hizmetlerde {{organizationName}} {{productName}} kimlik doğrulama verilerini kullanma iznini iptal ettiğinizde, {{organizationName}} {{productName}} otomatik olarak günlük kaydını durduracaktır. Hesaplarınız silinmeyecektir.",
+   "s": "Hizmetlerde {{organizationName}} {{productName}} kimlik doğrulama verilerini kullanma iznini iptal ettiğinizde, {{organizationName}} {{productName}} otomatik olarak oturum açmayı durduracaktır. Hesaplarınız silinmeyecektir."
+  },
+  {
+   "id": "Ldap:LdapLoginAttributeTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "User login (the login name) is translated as the user session.",
+   "was": "Kullanıcı oturumuna karşılık gelen nesne özelliğini girin.",
+   "s": "Kullanıcı oturum açma adına karşılık gelen nesne özelliğini girin."
+  },
+  {
+   "id": "Confirm:PhoneSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two-factor authentication is 'iki faktörlü kimlik doğrulama' in all other strings.",
+   "was": "İki aşamalı doğrulama ekstra güvenliği sağlamak için etkinleştirilmiştir. Çalışma alanında çalışmaya devam etmek için mobil telefon numaranızı giriniz. Mobil telefon numarası ülke koduyla girilmelidir.",
+   "s": "İki faktörlü kimlik doğrulama, ekstra güvenlik sağlamak için etkinleştirilmiştir. Çalışma alanında çalışmaya devam etmek için mobil telefon numaranızı girin. Mobil telefon numarası, ülke koduyla uluslararası biçimde girilmelidir."
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is 'üçüncü taraf' everywhere else, not 'üçüncü parti'.",
+   "was": "İlişkili üçüncü parti hesap bulunamıyor. Sosyal ağ hesabınızı profil düzenleme sayfasında bağlamanız gerekiyor.",
+   "s": "İlişkili üçüncü taraf hesap bulunamıyor. Önce profil düzenleme sayfasında sosyal ağ hesabınızı bağlamanız gerekiyor."
+  },
+  {
+   "id": "OAuth:RevokeDialogHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The OAuth pages call it 'token', this dialog 'belirteç'.",
+   "was": "Belirteci iptal et",
+   "s": "Token'ı iptal et"
+  },
+  {
+   "id": "OAuth:RevokeDialogEnterToken",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The OAuth pages call it 'token', this dialog 'belirteç'.",
+   "was": "İptali onaylamak için belirteci girin:",
+   "s": "İptali onaylamak için token'ı girin:"
+  },
+  {
+   "id": "OAuth:RevokeDialogDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The OAuth pages call it 'token', this dialog 'belirteç'.",
+   "was": "Bu belirteci kullanan entegrasyonlar artık API'ye erişemeyecek. Bu işlemi geri alamazsınız.",
+   "s": "Bu token'ı kullanan entegrasyonlar artık API'ye erişemeyecek. Bu işlemi geri alamazsınız."
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One message calls the same thing both 'token' and 'belirteç'.",
+   "was": "Bu token, API çağrıları aracılığıyla hesabınıza (<1>{{supportEmail}}</1>) erişmek için kullanılabilir. Bunu kimseyle paylaşmayın. Bu belirteci bir daha görmeyeceğiniz için şimdi kopyaladığınızdan emin olun.",
+   "s": "Bu token, API çağrıları aracılığıyla hesabınıza (<1>{{supportEmail}}</1>) erişmek için kullanılabilir. Bunu kimseyle paylaşmayın. Bu token'ı bir daha görmeyeceğiniz için şimdi kopyaladığınızdan emin olun."
+  },
+  {
+   "id": "OAuth:GenerateTokenDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One message calls the same thing both 'token' and 'belirteç'.",
+   "was": "Bir geliştirici erişim belirteci oluşturarak, hesabınız için yetkilendirme olmadan API çağrıları yapabileceksiniz. Diğer kullanıcılar için erişim tokenleri almak için standart OAuth akışını uygulayın.",
+   "s": "Bir geliştirici erişim token'ı oluşturarak, hesabınız için yetkilendirme olmadan API çağrıları yapabileceksiniz. Diğer kullanıcılar için erişim token'ları almak üzere standart OAuth akışını uygulayın."
+  },
+  {
+   "id": "Common:EnterPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is 'şifre' in the interface; 'parola' is used for the encryption passphrase.",
+   "was": "Parola giriniz",
+   "s": "Şifre girin"
+  },
+  {
+   "id": "Common:PasswordEntered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is 'şifre' in the interface; 'parola' is used for the encryption passphrase.",
+   "was": "Parola girildi",
+   "s": "Şifre girildi"
+  },
+  {
+   "id": "Common:AccessPasswordMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is 'şifre' in the interface; 'parola' is used for the encryption passphrase.",
+   "was": "Bu dosya korumalıdır. Lütfen dosyaya erişmek veya orijinal formatta indirmek için parolayı girin.",
+   "s": "Bu dosya korumalıdır. Lütfen dosyaya erişmek için şifreyi girin veya dosyayı orijinal formatta indirin."
+  },
+  {
+   "id": "Common:FileProtectionMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is 'şifre' in the interface; 'parola' is used for the encryption passphrase.",
+   "was": "Bu dosyalar korumalıdır. Lütfen tüm dosyalar için parolayı girmeyi deneyin. Parolayı hatırlamıyorsanız fakat bu dosyalara ihtiyacınız varsa, orijinal formatlarında indirebilir ya da listeden kaldırabilirsiniz. Daha sonra kalan dosyaları indirebilirsiniz.",
+   "s": "Bu dosyalar korumalıdır. Lütfen tüm dosyalar için şifreyi girmeyi deneyin. Şifreyi hatırlamıyorsanız fakat bu dosyalara ihtiyacınız varsa, orijinal formatlarında indirebilir ya da listeden kaldırabilirsiniz. Daha sonra kalan dosyaları indirebilirsiniz."
+  },
+  {
+   "id": "Common:PrivateLinkCarriesKey",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The link password is called 'parola', the word for the encryption passphrase in the same feature.",
+   "was": "Bağlantı adresi, dosyalarının anahtarını içerir: tam adrese ve varsa parolaya sahip olan herkes bunları açabilir. Anahtar sunucuya gönderilmez.",
+   "s": "Bağlantı adresi, dosyalarının anahtarını içerir: tam adrese ve varsa şifreye sahip olan herkes bunları açabilir. Anahtar sunucuya gönderilmez."
+  },
+  {
+   "id": "Common:PrivateLinkNeedsEndDate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The link password is called 'parola', the word for the encryption passphrase in the same feature.",
+   "was": "Parolası olmayan bir bağlantının bitiş tarihi olmalıdır.",
+   "s": "Şifresi olmayan bir bağlantının bitiş tarihi olmalıdır."
+  },
+  {
+   "id": "Common:PrivateLinkPasswordFixed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The link password is called 'parola', the word for the encryption passphrase in the same feature.",
+   "was": "Bağlantının parolası bağlantı oluşturulurken belirlenir ve gösterilemez veya değiştirilemez. Başka bir parola kullanmak için yeni bir bağlantı oluşturun.",
+   "s": "Bağlantının şifresi bağlantı oluşturulurken belirlenir ve gösterilemez veya değiştirilemez. Başka bir şifre kullanmak için yeni bir bağlantı oluşturun."
+  },
+  {
+   "id": "Common:PrivateLinkWrongPasswordOrAddress",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The link password is called 'parola', the word for the encryption passphrase in the same feature.",
+   "was": "Parola yanlış veya bağlantı eksik kopyalanmış. Parolayı ve # işaretinden sonraki kısım dahil adresin tamamını kontrol edin.",
+   "s": "Şifre yanlış veya bağlantı eksik kopyalanmış. Şifreyi ve # işaretinden sonraki kısım dahil adresin tamamını kontrol edin."
+  },
+  {
+   "id": "Ldap:LdapPasswordTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is 'şifre' in the interface, not 'parola'.",
+   "was": "LDAP sunucusu veri okuma erişim haklarına sahip kullanıcı için parolayı girin.",
+   "s": "LDAP sunucusundan veri okuma erişim haklarına sahip kullanıcının şifresini girin."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is 'şifre' in the interface, not 'parola'.",
+   "was": "Parola Gücü Ayarları, bir parolanın tahmin etme ve brute force saldırılarına karşı direncini belirlemenin bir yoludur.",
+   "s": "Şifre Gücü Ayarları, bir şifrenin tahmin etme ve brute force saldırılarına karşı direncini belirlemenin bir yoludur."
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ChangeData",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is 'şifre' in the same dialog, not 'parola'.",
+   "was": "Verileri ve parolayı değiştir",
+   "s": "Verileri ve şifreyi değiştir"
+  },
+  {
+   "id": "Translations:FileProtected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is 'şifre' in the interface, not 'parola'.",
+   "was": "Dosya parola korumalıdır",
+   "s": "Dosya şifre korumalıdır"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Alan' means field or space, which is a different object here; domain is 'alan adı', and the colon is not in the source.",
+   "was": "Alan:",
+   "s": "Alan adı"
+  },
+  {
+   "id": "Common:DomainAlreadyAdded",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Alan' is the word for space; domain is 'alan adı'.",
+   "was": "Bu alan zaten eklenmiş.",
+   "s": "Bu alan adı zaten eklenmiş"
+  },
+  {
+   "id": "Common:YourCurrentDomain",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Alan' is the word for space; domain is 'alan adı'.",
+   "was": "Mevcut alanınız",
+   "s": "Mevcut alan adınız"
+  },
+  {
+   "id": "Common:IncorrectDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The English 'domain' is left; the term is 'alan adı'.",
+   "was": "Yanlış domain",
+   "s": "Yanlış alan adı"
+  },
+  {
+   "id": "Common:LocalDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The English 'domain' is left; the term is 'alan adı'.",
+   "was": "Yerel domainler desteklenmemektedir",
+   "s": "Yerel alan adları desteklenmez"
+  },
+  {
+   "id": "Common:PunycodeDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The English 'domain' is left; the term is 'alan adı'.",
+   "was": "Punycode domainler desteklenmemektedir",
+   "s": "Punycode alan adları desteklenmez"
+  },
+  {
+   "id": "Management:DomainName",
+   "type": "style",
+   "sev": "minor",
+   "d": "The English word is put in brackets inside the term 'alan adı'.",
+   "was": "Alan(Domain) adı",
+   "s": "Alan adı"
+  },
+  {
+   "id": "Management:DomainSettings",
+   "type": "style",
+   "sev": "minor",
+   "d": "The English word is put in brackets inside the term 'alan adı'.",
+   "was": "Alan(Domain) ayarları",
+   "s": "Alan adı ayarları"
+  },
+  {
+   "id": "Management:EnterDomainName",
+   "type": "style",
+   "sev": "minor",
+   "d": "The English word is put in brackets inside the term 'alan adı'.",
+   "was": "Alan(Domain) adını girin",
+   "s": "Alan adını girin"
+  },
+  {
+   "id": "Settings:DNSSettingsHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "The English word is put in brackets inside the term 'alan adı'.",
+   "was": "Alan(domain) adını bu şekilde girin:",
+   "s": "Alan adını şu şekilde girin:"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is called 'Güvenilir e-posta alan adları'; 'Posta Alanı' names it differently.",
+   "was": "Güvenilen Posta Alanı Ayarları, kullanıcının kendi kendine kaydı için kullanılan posta sunucularını belirtmenin bir yoludur.",
+   "s": "Güvenilir E-posta Alan Adı Ayarları, kullanıcının kendi kendine kaydı için kullanılan posta sunucularını belirtmenin bir yoludur."
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is 'alan adı' in the field this tooltip explains, not 'etki alanı'.",
+   "was": "Bu ayar, içerik yerleştirme saldırılarına karşı koruma sağlamak adına kullanılabilecek bir güvenlik mekanizmasıdır. CSP, güvenli kaynak indirme kaynaklarını niteler. 'Beyaz listede' yer almayan kaynaklardan indirme engellenmiştir. Çalışacağı etki alanlarını (protokol ile) belirtin.",
+   "s": "Bu ayar, içerik yerleştirme saldırılarına karşı koruma sağlamak adına kullanılabilecek bir güvenlik mekanizmasıdır. CSP, güvenli kaynak indirme kaynaklarını niteler. 'Beyaz listede' yer almayan kaynaklardan indirme engellenir. Çalışacağı alan adlarını (protokol ile) belirtin."
+  },
+  {
+   "id": "Common:DatabasePort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Port is 'bağlantı noktası' in the SMTP and LDAP settings.",
+   "was": "Port",
+   "s": "Bağlantı noktası"
+  },
+  {
+   "id": "Ldap:LdapPortNumber",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The tooltip of this field says 'bağlantı noktası numarası'.",
+   "was": "Port Numarası",
+   "s": "Bağlantı Noktası Numarası"
+  },
+  {
+   "id": "Ldap:LdapServerTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Port is 'bağlantı noktası' in the neighbouring tooltip.",
+   "was": "Port numarası olmadan LDAP sunucusunu girin.",
+   "s": "LDAP sunucusunu bağlantı noktası numarası olmadan girin."
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrationsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook stays 'webhook' in all other strings; 'web kancaları' names it differently.",
+   "was": "Web kancaları kullanarak verileri kendi sisteminize gönderebilir veya Zapier aracılığıyla binlerce hizmete formu bağlayabilirsiniz.",
+   "s": "Verileri kendi sisteminize göndermek için webhook'ları kullanın veya formları Zapier aracılığıyla binlerce hizmete bağlayın."
+  },
+  {
+   "id": "Files:VersionHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Version is 'sürüm' in the interface ('Sürüm geçmişini göster'), not 'versiyon'.",
+   "was": "Versiyon Geçmişi",
+   "s": "Sürüm Geçmişi"
+  },
+  {
+   "id": "Files:FinalizeVersion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Version is 'sürüm' in the interface, not 'versiyon'.",
+   "was": "Versiyonu sonlandır",
+   "s": "Sürümü sonlandır"
+  },
+  {
+   "id": "Common:OverwriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Version is 'sürüm' in the interface, not 'versiyon'.",
+   "was": "Yeni dosya, mevcut olanın yerine yeni bir versiyon olarak geçecektir.",
+   "s": "Yeni dosya, mevcut olanın yerine yeni bir sürüm olarak geçecektir."
+  },
+  {
+   "id": "Common:OverwriteSameNameDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date is not connected to the sentence, and version is 'sürüm' in the interface.",
+   "was": "Yeni dosya, mevcut olanın yerine yeni bir versiyon olarak geçecektir. Burada bu ada sahip birkaç dosya var: versiyon ilk oluşturulana, «{{fileName}}», {{date}} eklenecek.",
+   "s": "Yeni dosya, mevcut olanın yerine yeni bir sürüm olarak geçecektir. Burada bu ada sahip birkaç dosya var: sürüm, ilk oluşturulan dosyaya («{{fileName}}», {{date}}) eklenecek."
+  },
+  {
+   "id": "Common:LastActivityDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Activity is 'etkinlik' everywhere else, not 'faaliyet'.",
+   "was": "Son faaliyet tarihi",
+   "s": "Son etkinlik tarihi"
+  },
+  {
+   "id": "Common:Branding",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Markalaşma' means becoming a brand; branding settings are 'markalama', as in the other strings.",
+   "was": "Markalaşma",
+   "s": "Markalama"
+  },
+  {
+   "id": "Common:UpgradeAutomationApiTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Automation API stays in English as a product name in the other strings.",
+   "was": "Otomasyon API'si",
+   "s": "Automation API"
+  },
+  {
+   "id": "Common:EmptyScreenFolder",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Döküman' is a misspelling, and document is 'belge' in the interface.",
+   "was": "Henüz burada döküman yok",
+   "s": "Henüz burada belge yok"
+  },
+  {
+   "id": "Editor:DocumentsFileType",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Döküman' is a misspelling, and document is 'belge' in the interface.",
+   "was": "dökümanlar",
+   "s": "belgeler"
+  },
+  {
+   "id": "SmartBanner:SmartBannerAppName",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Döküman' is a misspelling, and the app is called 'Belgeler' in the store links.",
+   "was": "{{organizationName}} dökümanları",
+   "s": "{{organizationName}} Belgeler"
+  },
+  {
+   "id": "Common:UpgradeAIToolsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Document is both 'doküman' and 'belge' in one sentence, and sheets are translated as pages.",
+   "was": "Dokümanlarınıza, sayfalarınıza, slaytlarınıza ve PDF'lerinize yerleşik akıllı yazma yardımıyla belgeleri özetleyin, metin oluşturup iyileştirin ve içerik çevirin.",
+   "s": "Belgelerinize, e-tablolarınıza, slaytlarınıza ve PDF'lerinize yerleşik akıllı yazma yardımıyla belgeleri özetleyin, metin oluşturup iyileştirin ve içerik çevirin."
+  },
+  {
+   "id": "Common:UpgradeAutomationApiDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Sheets (spreadsheets) are translated as pages, and document is 'belge' in the interface.",
+   "was": "Dokümanlar, sayfalar, slaytlar ve formlarla dışarıdan etkileşim kurun.",
+   "s": "Belgeler, e-tablolar, slaytlar ve formlarla dışarıdan etkileşim kurun."
+  },
+  {
+   "id": "Common:UpgradeMobileEditingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Sheets (spreadsheets) are translated as pages, and document is 'belge' in the interface.",
+   "was": "Dokümanları, sayfaları, slaytları ve PDF'leri uygulama gerekmeden doğrudan mobil tarayıcınızdan düzenleyin.",
+   "s": "Belgeleri, e-tabloları, slaytları ve PDF'leri uygulama gerekmeden doğrudan mobil tarayıcınızdan düzenleyin."
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemMobileDescr",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Sheets (spreadsheets) are translated as pages, and document is 'belge' in the interface.",
+   "was": "Dokümanları, sayfaları ve slaytları mobil tarayıcılarda düzenleyin.",
+   "s": "Belgeleri, e-tabloları ve slaytları mobil tarayıcılarda düzenleyin."
+  },
+  {
+   "id": "InfoPanel:FormRoomNoSubmissionsYet",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Broken text: 'Hen gönder yok'; submission is 'gönderim'.",
+   "was": "Hen gönder yok.",
+   "s": "Henüz gönderim yok."
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks to pause submissions in order to edit 'pauses'; the form is what is edited.",
+   "was": "Duruşları düzenlemek için gönderimleri duraklat?",
+   "s": "Düzenlemek için gönderimler duraklatılsın mı?"
+  },
+  {
+   "id": "Common:AIChatInAnyAppDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Her editörde ve uygulamalar arasında yerleşik bir AI sohbeti. Üzerinde çalıştığınız belge hakkında soru sorun, metin taslağı oluşturun veya açıklamalar alın — sekme değiştirmeden.",
+   "s": "Her düzenleyicide ve uygulamalar arasında yerleşik bir AI sohbeti. Üzerinde çalıştığınız belge hakkında soru sorun, metin taslağı oluşturun veya açıklamalar alın — sekme değiştirmeden."
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Lütfen unutmayın: Beta modunda çalışma alanı arayüzü için RTL dillerini etkinleştirebilirsiniz. Editörler için RTL desteği yakında sunulacak.",
+   "s": "Lütfen unutmayın: Beta modunda çalışma alanı arayüzü için RTL dillerini etkinleştirebilirsiniz. Düzenleyiciler için RTL desteği yakında sunulacak."
+  },
+  {
+   "id": "Common:FixInSkillEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An editing tool is 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Beceri editöründe düzelt",
+   "s": "Beceri düzenleyicisinde düzelt"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Editörler başlığı için logo",
+   "s": "Düzenleyicilerin başlığı için logo"
+  },
+  {
+   "id": "Common:LogoForEditors",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "{{editorName}} editörü için logo",
+   "s": "{{editorName}} düzenleyicisi için logo"
+  },
+  {
+   "id": "Common:PrivateRoomDocServiceNotSupported",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Şifreli odalar oluşturulamaz: bu çalışma alanına bağlı editörler şifrelenmiş dosyalarla çalışamaz.",
+   "s": "Şifreli odalar oluşturulamaz: bu çalışma alanına bağlı düzenleyiciler şifrelenmiş dosyalarla çalışamaz."
+  },
+  {
+   "id": "Common:UnlockAIDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Editörler ve uygulamalar genelinde AI ile sohbet etmek, ajanları çalıştırmak ve harici araçları bağlamak için AI ajanlarını ve araçlarını açın. OpenRouter tarafından desteklenmektedir.",
+   "s": "Düzenleyiciler ve uygulamalar genelinde AI ile sohbet etmek, ajanları çalıştırmak ve harici araçları bağlamak için AI ajanlarını ve araçlarını açın. OpenRouter tarafından desteklenmektedir."
+  },
+  {
+   "id": "Common:UpgradeApiIntegrationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Editörleri doğrudan kendi ürününüze veya iş akışınıza yerleştirin.",
+   "s": "Düzenleyicileri doğrudan kendi ürününüze veya iş akışınıza yerleştirin."
+  },
+  {
+   "id": "Common:UpgradeDeveloperDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Editörleri özelleştirmek ve kendi ürünlerine yerleştirmek isteyen işletmeler için",
+   "s": "Düzenleyicileri özelleştirmek ve kendi ürünlerine yerleştirmek isteyen işletmeler için"
+  },
+  {
+   "id": "Common:UpgradeEditorsUnavailableNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Yükseltme sırasında editörlerin kullanılamayacağını lütfen unutmayın.",
+   "s": "Yükseltme sırasında düzenleyicilerin kullanılamayacağını lütfen unutmayın."
+  },
+  {
+   "id": "Common:UpgradeEnterpriseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Editörleri kullandıkları platforma yerleştirmek isteyen işletmeler için",
+   "s": "Düzenleyicileri kullandıkları platforma yerleştirmek isteyen işletmeler için"
+  },
+  {
+   "id": "Common:UpgradeWhiteLabelingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "Editörleri ürününüze uyacak şekilde kendi markanızla özelleştirin.",
+   "s": "Düzenleyicileri ürününüze uyacak şekilde kendi markanızla özelleştirin."
+  },
+  {
+   "id": "JavascriptSdk:AllTypesSupportedByEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "{{organizationName}} editörleri tarafından desteklenen tüm türler",
+   "s": "{{organizationName}} düzenleyicileri tarafından desteklenen tüm türler"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The embedded editor is 'düzenleyici' in the preset description of the same section; 'Editör' is a role.",
+   "was": "Bir Editör yerleştirmesini deneyin",
+   "s": "Bir Düzenleyici yerleştirmesini deneyin"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The document editors are 'düzenleyici' in most strings; 'Editör' is the name of the user role.",
+   "was": "AI ajanlarını ve araçlarını tüm {{productName}} ve {{organizationName}} editörlerinde açın veya kapatın. Devre dışı bırakıldığında {{aiSettings}} bölümü gizlenir, AI ajanları tüm kullanıcılar için kullanılamaz hale gelir ve ücretli {{organizationName}} {{aiServices}}’e artık erişilemez. {{aiServices}}’i yeniden açarsanız etkileşim geçmişiniz güvende tutulur ve tamamen geri yüklenir.",
+   "s": "AI ajanlarını ve araçlarını tüm {{productName}} ve {{organizationName}} düzenleyicilerinde açın veya kapatın. Devre dışı bırakıldığında {{aiSettings}} bölümü gizlenir, AI ajanları tüm kullanıcılar için kullanılamaz hale gelir ve ücretli {{organizationName}} {{aiServices}}’e artık erişilemez. {{aiServices}}’i yeniden açarsanız etkileşim geçmişiniz güvende tutulur ve tamamen geri yüklenir."
+  },
+  {
+   "id": "Common:AIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings ('AI sohbeti', 'AI ajanları'), not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Sohbeti",
+   "s": "AI Sohbeti"
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings ('AI sohbeti', 'AI ajanları'), not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Sohbeti",
+   "s": "AI Sohbeti"
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings ('AI sohbeti', 'AI ajanları'), not 'Yapay Zeka'.",
+   "was": "Yapay zeka sohbetleri",
+   "s": "AI sohbetleri"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Names the button 'AI Chat' in English, but the button is translated.",
+   "was": "Her tamamlanmış dosya, bir numara, gönderenin adı ve gönderim tarihi ile adlandırılır. Gönderimlerle ilgili sorular sormak veya özet almak için AI Chat düğmesini kullanın.",
+   "s": "Her tamamlanmış dosya, bir numara, gönderenin adı ve gönderim tarihi ile adlandırılır. Gönderimlerle ilgili sorular sormak veya özet almak için AI Sohbeti düğmesini kullanın."
+  },
+  {
+   "id": "Common:AIProvider",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same thing is 'AI sağlayıcısı' in the messages about it.",
+   "was": "Yapay Zeka Sağlayıcısı",
+   "s": "AI sağlayıcısı"
+  },
+  {
+   "id": "Common:AIServices",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Hizmetleri",
+   "s": "AI hizmetleri"
+  },
+  {
+   "id": "Common:AIServiceToppedUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "{{organizationName}} Yapay Zeka hizmeti başarıyla etkinleştirildi.",
+   "s": "{{organizationName}} AI hizmeti başarıyla etkinleştirildi."
+  },
+  {
+   "id": "Common:BuiltInAIService",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yerleşik Yapay Zeka hizmeti",
+   "s": "Yerleşik AI hizmeti"
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Yerleşik yapay zeka hizmeti, <1>Hizmetler</1> sayfasından etkinleştirilebilir",
+   "s": "Yerleşik AI hizmeti, <1>Hizmetler</1> sayfasından etkinleştirilebilir"
+  },
+  {
+   "id": "Common:AIRoomTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Odası",
+   "s": "AI Odası"
+  },
+  {
+   "id": "Common:AgentProfileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI models are 'AI modelleri' in other strings, not 'yapay zeka modeli'.",
+   "was": "Bu ajanın sohbetlerinde kullanılacak yapay zeka modelini seçin.",
+   "s": "Bu ajanın sohbetlerinde kullanılacak AI modelini seçin."
+  },
+  {
+   "id": "Common:AIChatBenefitsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI models are 'AI modelleri' in other strings, not 'yapay zeka modelleri'.",
+   "was": "OpenRouter entegrasyonu sayesinde çok çeşitli yapay zeka modellerine erişin:",
+   "s": "OpenRouter entegrasyonu sayesinde çok çeşitli AI modellerine erişin:"
+  },
+  {
+   "id": "Common:ArbiterNoModels",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI models are 'AI modelleri' in other strings, not 'yapay zeka modeli'.",
+   "was": "Bu çalışma alanı için yapılandırılmış bir yapay zeka modeli bulunmuyor.",
+   "s": "Bu çalışma alanı için yapılandırılmış bir AI modeli bulunmuyor."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms, and 'chat' is translated as 'communicate' instead of 'sohbet'.",
+   "was": "Yapay zekayı etkinleştirmek ve ajanlarla iletişim kurmak, ajanların bilgi tabanına erişmek ve uygulamalarınızda görevleri gerçekleştirmek için süper yöneticinizle iletişime geçin.",
+   "s": "AI'ı etkinleştirmek ve ajanlarınızla sohbet etmek, bilgi tabanlarına erişmek ve uygulamalarınızda görevler yürütmelerini sağlamak için süper yöneticiyle iletişime geçin."
+  },
+  {
+   "id": "Common:ArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Hakemi",
+   "s": "AI Hakemi"
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Hakemi",
+   "s": "AI Hakemi"
+  },
+  {
+   "id": "Common:ArbiterOpenAiArbiter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Hakemini aç",
+   "s": "AI Hakemini aç"
+  },
+  {
+   "id": "Common:ArbiterPanelReady",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Hakemi paneliniz hazır.",
+   "s": "AI Hakemi paneliniz hazır."
+  },
+  {
+   "id": "Common:ArbiterReadyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Hakemi hazır",
+   "s": "AI Hakemi hazır"
+  },
+  {
+   "id": "Common:ArbiterResetConfigurationTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Hakemi yapılandırmasını sıfırla",
+   "s": "AI Hakemi yapılandırmasını sıfırla"
+  },
+  {
+   "id": "Common:ArbiterSetupTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms, and the object lacks the accusative ending.",
+   "was": "Yapay Zeka Hakemi Kur",
+   "s": "AI Hakemini kur"
+  },
+  {
+   "id": "Common:ArbiterNonAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Hakemi yalnızca yöneticiler için kullanılabilir. Kurmak için süper yöneticiye başvurun.",
+   "s": "AI Hakemi yalnızca yöneticiler için kullanılabilir. Kurmak için süper yöneticiye başvurun."
+  },
+  {
+   "id": "Common:ArbiterDesigningExperts",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Yapay zeka uzmanlarınız tasarlanıyor",
+   "s": "AI uzmanlarınız tasarlanıyor"
+  },
+  {
+   "id": "Common:ArbiterIntroDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Birden fazla yapay zeka uzmanı sorunuza paralel olarak yanıt verir; hakem, yanıtlarını tek bir ağırlıklı yanıtta sentezler.",
+   "s": "Birden fazla AI uzmanı sorunuza paralel olarak yanıt verir; hakem, yanıtlarını tek bir ağırlıklı yanıtta sentezler."
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Bir soru sorun, birden fazla yapay zeka uzmanından bağımsız yanıtlar alın ve hakemin bunları tek bir gerekçeli karara dönüştürmesine izin verin.",
+   "s": "Bir soru sorun, birden fazla AI uzmanından bağımsız yanıtlar alın ve hakemin bunları tek bir gerekçeli karara dönüştürmesine izin verin."
+  },
+  {
+   "id": "Common:DashboardAIArbiterDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Belge sürümlerini inceleyin, çakışmaları tespit edin ve Yapay Zekanın kazanan çözümü önermesine izin verin — hepsi tek bir yerde.",
+   "s": "Belge sürümlerini inceleyin, çakışmaları tespit edin ve AI'ın kazanan çözümü önermesine izin verin — hepsi tek bir yerde."
+  },
+  {
+   "id": "Common:BillingAICardDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Yapay zeka kredileri, model ayarları ve kullanım",
+   "s": "AI kredileri, model ayarları ve kullanım"
+  },
+  {
+   "id": "Common:ChooseAIAgentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Seçtiğiniz dosya hakkında yapay zeka ile sohbet etmek istediğiniz ajanı seçin. Mevcut bir ajanı seçebilirsiniz.",
+   "s": "Seçtiğiniz dosya hakkında AI ile sohbet etmek istediğiniz ajanı seçin. Mevcut bir ajanı seçebilirsiniz."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI agents are called both 'AI ajanları' and 'yapay zeka ajanları' in one message.",
+   "was": "AI ajanları oluşturmak ve kullanmak için cüzdanınızı bağlayın ve çalışma alanı ayarlarında AI ajanları ve araçları hizmetini etkinleştirin. Bu yapıldıktan sonra yapay zeka ajanlarıyla çalışabilir ve ekibinizle iş birliği yapabilirsiniz.",
+   "s": "AI ajanları oluşturmak ve kullanmak için cüzdanınızı bağlayın ve çalışma alanı ayarlarında AI ajanları ve araçları hizmetini etkinleştirin. Bu yapıldıktan sonra AI ajanlarıyla çalışabilir ve ekibinizle iş birliği yapabilirsiniz."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledStandaloneAdminDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken phrase 'çalışma alanında içinde', and AI is 'AI' in the settled terms.",
+   "was": "Kendi yapay zeka hizmetinizi çalışma alanında içinde gelişmiş özelliklerin kilidini açmak için bağlayın. Eklendikten sonra, tüm kullanıcılar için {{aiChats}} içinde erişilebilir olacaktır.",
+   "s": "Çalışma alanında gelişmiş özelliklerin kilidini açmak için kendi AI hizmetinizi bağlayın. Eklendikten sonra tüm kullanıcılar {{aiChats}} içinde bu hizmete erişebilecektir."
+  },
+  {
+   "id": "Common:EmptyAIChatNotAvailableYetAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Çalışma alanında {{aiChat}} kullanmaya başlamak için kendi yapay zeka hizmetinizi bağlayın. Bağlandıktan sonra {{aiChat}} tüm kullanıcılar tarafından kullanılabilir olacak.",
+   "s": "Çalışma alanında {{aiChat}} kullanmaya başlamak için kendi AI hizmetinizi bağlayın. Bağlandıktan sonra {{aiChat}} tüm kullanıcılar tarafından kullanılabilir olacak."
+  },
+  {
+   "id": "Common:EmptyAIChatNotAvailableYetUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Bu çalışma alanı için bir yapay zeka hizmeti bağlamak üzere süper yöneticinize başvurun. Bağlandıktan sonra {{aiChat}} tüm kullanıcılar tarafından kullanılabilir olacak.",
+   "s": "Bu çalışma alanı için bir AI hizmeti bağlamak üzere süper yöneticinize başvurun. Bağlandıktan sonra {{aiChat}} tüm kullanıcılar tarafından kullanılabilir olacak."
+  },
+  {
+   "id": "Common:EnableAiRoomsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Çalışma Alanı etkinleştirilsin mi?",
+   "s": "AI Çalışma Alanı etkinleştirilsin mi?"
+  },
+  {
+   "id": "Common:GenerateWithAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka ile oluştur",
+   "s": "AI ile oluştur"
+  },
+  {
+   "id": "Common:InstructionsDescriptionAgentExample",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Örnek: \"Basın bültenleri yazıp düzenlemeye yardımcı olan bir yapay zeka PR asistanısınız. Profesyonel, kendinden emin ve medyaya uygun bir ton koruyun. Ana mesajları açıkça vurgulayın, jargon kullanmaktan kaçının ve metni öz ve ilgi çekici tutun.\"",
+   "s": "Örnek: \"Basın bültenleri yazıp düzenlemeye yardımcı olan bir AI PR asistanısınız. Profesyonel, kendinden emin ve medyaya uygun bir ton koruyun. Ana mesajları açıkça vurgulayın, jargon kullanmaktan kaçının ve metni öz ve ilgi çekici tutun.\""
+  },
+  {
+   "id": "Common:LibraryStatsSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka destekli veri toplama içeren profesyonel şablonlar",
+   "s": "AI destekli veri toplama içeren profesyonel şablonlar"
+  },
+  {
+   "id": "Common:OrganizationAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "{{organizationName}} Yapay Zeka",
+   "s": "{{organizationName}} AI"
+  },
+  {
+   "id": "Common:PreparingForAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka İçin Hazırlık",
+   "s": "AI için hazırlanıyor"
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Bu dosyayı, yapay zeka tarafından bilgi tabanı içinde kullanılabilmesi için analiz ediyor ve işliyoruz. Hazırlık tamamlandığında, dosya arama, özetleme ve diğer yapay zeka destekli özellikler için kullanılabilir hale gelecektir.",
+   "s": "Bu dosyayı, AI tarafından bilgi tabanı içinde kullanılabilmesi için analiz ediyor ve işliyoruz. Hazırlık tamamlandığında, dosya arama, özetleme ve diğer AI destekli özellikler için kullanılabilir hale gelecektir."
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomPaidNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'yapay zeka'.",
+   "was": "Bilgi tabanı için dosyaların hazırlanması, portaldaki diğer yapay zeka özellikleri gibi ücretlidir.",
+   "s": "Bilgi tabanı için dosyaların hazırlanması, portaldaki diğer AI özellikleri gibi ücretlidir."
+  },
+  {
+   "id": "Settings:AIChatQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Sohbeti kotası başarıyla devre dışı bırakıldı.",
+   "s": "AI Sohbeti kotası başarıyla devre dışı bırakıldı."
+  },
+  {
+   "id": "Settings:AIChatQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Sohbeti kotası başarıyla etkinleştirildi.",
+   "s": "AI Sohbeti kotası başarıyla etkinleştirildi."
+  },
+  {
+   "id": "Settings:DefineQuotaPerAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Sohbeti başına kota tanımla",
+   "s": "AI Sohbeti başına kota tanımla"
+  },
+  {
+   "id": "Settings:QuotaPerAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Sohbeti başına kota",
+   "s": "AI Sohbeti başına kota"
+  },
+  {
+   "id": "Settings:QuotasDescriptionWithAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Kullanıcılar, odalar ve Yapay Zeka Sohbeti için depolama kotası ayarlayın.",
+   "s": "Kullanıcılar, odalar ve AI Sohbeti için depolama kotası ayarlayın."
+  },
+  {
+   "id": "Settings:SetDefaultAIChatQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'AI' in the settled terms and most strings, not 'Yapay Zeka'.",
+   "was": "Yapay Zeka Sohbeti'ndeki ajanlar, beceri setleri ve bilgi tabanları için varsayılan bir depolama kotası ayarlayın - bu kota daha sonra her biri için ayrı ayrı değiştirilebilir.",
+   "s": "AI Sohbeti'ndeki ajanlar, beceri setleri ve bilgi tabanları için varsayılan bir depolama kotası ayarlayın - bu kota daha sonra her biri için ayrı ayrı değiştirilebilir."
+  }
+ ]
+}

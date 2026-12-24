@@ -1,0 +1,1008 @@
+{
+ "lang": "sl",
+ "unit": "u06",
+ "at": "2026-12-24T15:40:16.974Z",
+ "hashes": "d3cec50d4bfb40c02d5d7d788c2de07b3fe7e6203ac263afcc5def074c41ea4622a92dcec4fa3010f68fd1cd2d415633fe2c1a6cfb51cb26c5f5103f26df57e77a337ddbe854e92602bd944e193de545556d793e4d4e121a84f79b94d6b0ff9986700d906c54549860fc6a0e53702fbac46c7d3ece75088f5be14f7ee0b16e9e63d84f3bbf3769b30bf67b714acd780a7ad244273ca26d5562ef9325368582f74f8fb35384eead33cbe173e592aa9d9eabcfd86a32d5498658948eff2687c96bcca0b932180769de501d5ea4f5195f0a5d5ee971cea83952c85e64d84f0886bb1421cc5ff111ee360b69c4911796f4c4a08f818ba5581abd3c98d1e2c791e09bff9c29c6e2a5f8744b70804e8caaa17eb5d3dbe2106533747415c0c590b51f6b53c8b853402049aafd42d4df9463ab4e1c1af07dfc75c9618297ada302133a9309e940fd8965801be616007f2e5ae31439bb5ed577b6e716475a9bb76f5d4799723fff7546af76993d7087221206e885f7a3100eb09ef140003d6041f90acc5f61772ffae17fa90bcb9f5fa0e8ba99d9b840f27dff12355ecd14cc866e6f6a0b02c0cd6da86e8a4d8d9f872e1cb6f06fbed9399160f2d85af69b3ebada9fb91cf240dabed18dd1c61383789fa5b8657d6b1a38e16ed9ad2ed3d884008d12c00e46bb20e3381a7f0830691c5bc9defbad2263e1c27683503072f8ba6dea6c90e33982b3a609c8854f3f353188a6093809353e1bd32a1ad993a0984536259b1f046d6656a5fca90efce5953eacb1adc933e0b9eca6ee993f8deeb97470de30eec140cc51fb888cb7ae4e3cd050e7401931194293e2c4aad06aee0888430dd3b2bd8b5c632ebf5432b743df29ebedf2c512459210521a916456b590698932061dba0e5e89a26c84c56eb55c2dbad4c59fbc9cc7e67a649fb825fe9e6921492dea652121f60ff73c5a1f823751b6c18cbaf7181914ba71f05f4e3a3a389181a6c922f8e581b27e839aaf471d7e9d89b81d8ae9e46ce9e531726232b27913be52d4403929f0600a150a3e433d4be70ae877f608a4d2a6816f014518ca5c202d74e42d67ba3edb78b444b6e57e64139b9f0af01b2270ab0f0a9544e08dce55747b2ba986818e7d2a74ee5b0caabee73674dbc8d8bf2da9d2fc1ceb513e33fb2d37834c8def6b6ecbb098df695b3775327df1f9cc02b0e2844e0c265f85010524054cced340df602f6b741a4951631d38516febc892adc79d69b3d129972bf7849375f26748329a6714dde11d79e0a6055884023a384019c277dcb4a23c9e8a0517d332efc4c26c5c79531171c5654a83534e704187816cb939e9209af97017193d350aa93e6ad07beba1486a2d6d03732aaaa44ae5e98ae3ea15c82aac8f9c08f5abed358805978730d6e69326653ae1c64bfbf1f4e44a909f045daa25b98c7a420ae4155fdfc3cbea7f79e6cfe69ef042898b74af7fefd99aeaf3e1f5a0fa879e4eb6041e594e7b2a7a1e58263da49717afc5e1f8a6ba54797ca2e97965ffd9a31a1bbc66d2a5420e2c8b332bfc1b723ed6e75cba53ca61bb61ecf7102a621ea2e9ff650eda161f6c5c28b0348044eb1adafcd36d21599a3c89d67d8b6dd39a974d701ff7063387c5b53bce50052b665bccef68e66deb38443d1bfa4a9d5894746d8e3cbb1987d434a87caf396c8fba7a6c46cbcd01e031327c19ffddc41ce76bf4c71fbd6ca1e65f2f3da0591ae9a7d85658f6d9a0fb165e7da4be5af317356c6ab6cbaab33c58a3722d46ad54f7d642679c92ce61fa9e998962b5d09d04f6172da712deeeaa8242bf24c8bf1140023b78aa01d2417d8cafe8116bd7e1815fe4d5d2b0c02ca42f9a8638946c8b537646084ee75e76504bd10c58be735033830b585ad22c94110d0f63d08b276e12f387f484ac93533abc169113b922a70118e231d4a398f36c504b56f6ab64203ca436e57e8db4167bdcb6e64fda3ba1ec1013840cfcd3d791391d4934160dd4d609b419d6cd989612bd7a9ffc92765eef2175ca7f210c3a805ec6150d6d904e93e9e7541d7589839cc6d249f5cb392e06f034a2c3193d37e645680c3c55f9074d160a9a7853062f8f00fb5f57727a61a46079547e9691ad3a23a67355de7548ff255754a344baf98c4458ff65a2540a765767904eb213401401d9df6b16509d613a2e3a0d36ec8eb20c41cd3a7ac33a485e955a97bacfa747a22ccd2ce20f0c553d8f3ad4611f1e98a611febf0c1d7a8cc958253c1e5a6898a669b7eef4cdfceaca5d4a24807dd2f9ee13feb042cfd81c7443c888d114457d41d80dee24b956489f60ccb08c1dc007ed8fa46c72be56b3bb31f38faeaabfd626729eaefcb91e972e4ecf53137a70abc96676a93377e157f8dda5907b9eaad7d4c9f98c29d01c7b5e593d883001adac4f54d496bd06bed77eaec3fed382fafd9ee3ecf20be98e1c0684fd5f310004e4bca538e03cb45454c366e47658e564207f1dbcb558b7f45b00044d90cfa21aecf79e02bf0fd5cd7be77d93a7247d651259a18b84c40ae42197084ffb017b65ae",
+ "findings": [
+  {
+   "id": "Notifications:LdapEmailTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'e-poštna naslov ni bila navedena' breaks gender agreement: 'naslov' is masculine.",
+   "was": "Ta uporabniški račun je naložen iz LDAP. Uporabnikova e-poštna naslov ni bila navedena in trenutna je bila ustvarjena samodejno ter je ni mogoče uporabiti za pošiljanje obvestil.",
+   "s": "Ta uporabniški račun je naložen iz LDAP. Uporabnikov e-poštni naslov ni bil naveden, trenutni pa je bil ustvarjen samodejno in ga ni mogoče uporabiti za pošiljanje obvestil."
+  },
+  {
+   "id": "Notifications:RoomUpdateNotify",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Section names are inserted in the nominative directly after 'v', which needs the locative; a carrier noun is required.",
+   "was": "Dejavnost v {{files}}, {{rooms}}, {{forms}} in AI agentih",
+   "s": "Dejavnost v razdelkih {{files}}, {{rooms}}, {{forms}} in AI agenti"
+  },
+  {
+   "id": "Notifications:RoomsActivityDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Section names are inserted in the nominative directly after 'v', which needs the locative; a carrier noun is required.",
+   "was": "Prejemajte takojšnja e-poštna obvestila o novih deljenih datotekah in mapah ter o dejavnosti v {{files}}, {{rooms}}, {{forms}} in AI agentih.",
+   "s": "Prejemajte takojšnja e-poštna obvestila o novih deljenih datotekah in mapah ter o dejavnosti v razdelkih {{files}}, {{rooms}}, {{forms}} in AI agenti."
+  },
+  {
+   "id": "Notifications:SuccessDisconnected",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'kanal za obveščanja. Obveščanja ne bodo poslana' uses the act of notifying instead of notifications, and 'izklopljen' does not pair with 'povezan'.",
+   "was": "{{serviceName}} je bil uspešno izklopljen kot kanal za obveščanja. Obveščanja ne bodo več poslana tja.",
+   "s": "{{serviceName}} je bil uspešno odklopljen kot kanal za obveščanje. Obvestila ne bodo več poslana tja."
+  },
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The last sentence says PKCE does not allow 'confidential processing of public clients' instead of treating a public client as a confidential one; authentication is also named in two ways.",
+   "was": "PKCE ni oblika avtentikacije odjemalca in PKCE ni nadomestilo za skrivnost odjemalca ali drugo vrsto avtentikacije odjemalca. PKCE je priporočljiv tudi, če odjemalec uporablja skrivnost odjemalca ali drugo obliko preverjanja pristnosti odjemalca, kot je private_key_jwt.<br/> <strong>Opomba</strong>: Ker PKCE ni nadomestilo za preverjanje pristnosti odjemalca, ne dovoljuje zaupne obdelave javnih odjemalcev.",
+   "s": "PKCE ni oblika avtentikacije odjemalca in ni nadomestilo za skrivnost odjemalca ali drugo vrsto avtentikacije odjemalca. PKCE je priporočljiv tudi, če odjemalec uporablja skrivnost odjemalca ali drugo obliko avtentikacije odjemalca, kot je private_key_jwt.<br/> <strong>Opomba</strong>: Ker PKCE ni nadomestilo za avtentikacijo odjemalca, ne omogoča, da bi javnega odjemalca obravnavali kot zaupnega."
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label names the authorization link, but the translation is a command to authorize a link.",
+   "was": "Avtoriziraj povezavo",
+   "s": "Povezava za avtorizacijo"
+  },
+  {
+   "id": "OAuth:ClientHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'vključno z ... preusmeritveni URI' is not in the instrumental, and 'za uporabo OAuth 2.0 za vaš način' does not say 'as your authentication type'.",
+   "was": "Poverilnice za uporabo OAuth 2.0 za vaš način preverjanja pristnosti.<br/> <strong>Opomba:</strong> Vsak skrbnik podjetja, ki pozna ID odjemalca aplikacije, bo lahko pridobil informacije o aplikaciji, vključno z imenom aplikacije, vrsto preverjanja pristnosti, obsegom aplikacije in preusmeritveni URI.",
+   "s": "Poverilnice za uporabo OAuth 2.0 kot vaše vrste avtentikacije.<br/> <strong>Opomba:</strong> Vsak skrbnik podjetja, ki pozna ID odjemalca aplikacije, bo lahko pridobil informacije o aplikaciji, vključno z imenom aplikacije, vrsto avtentikacije, obsegi aplikacije in preusmeritvenim URI-jem."
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'v prostoru dokumenta' (in the space of the document) is meaningless; the workspace is meant.",
+   "was": "Če izbrišete to aplikacijo, bodo vsa aktivna soglasja in pooblastila preklicana. Če uporabnik poskuša odpreti zaslon za soglasje za to aplikacijo, se bo v prostoru dokumenta pojavila napaka in uporabnik bo preusmerjen na podani preusmeritveni URL.",
+   "s": "Če izbrišete to aplikacijo, bodo vsa aktivna soglasja in pooblastila preklicana. Če uporabnik poskuša odpreti zaslon za soglasje za to aplikacijo, se bo v delovnem prostoru pojavila napaka in uporabnik bo preusmerjen na podani preusmeritveni URL."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'v prostoru dokumenta' is meaningless (the workspace is meant), and the text switches from several applications to one.",
+   "was": "Če izbrišete te aplikacije, bodo vsa aktivna soglasja in pooblastila preklicana. Če uporabnik poskuša odpreti zaslon za soglasje za to aplikacijo, se bo v prostoru dokumenta pojavila napaka in uporabnik bo preusmerjen na podani preusmeritveni URL.",
+   "s": "Če izbrišete te aplikacije, bodo vsa aktivna soglasja in pooblastila preklicana. Če uporabnik poskuša odpreti zaslon za soglasje za katero od teh aplikacij, se bo v delovnem prostoru pojavila napaka in uporabnik bo preusmerjen na podani preusmeritveni URL."
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The second sentence speaks of one application although several are being disabled.",
+   "was": "Če onemogočite te aplikacije, bodo vsa aktivna soglasja in pooblastila preklicana. Po želji lahko onemogočeno aplikacijo omogočite pozneje.",
+   "s": "Če onemogočite te aplikacije, bodo vsa aktivna soglasja in pooblastila preklicana. Po potrebi lahko onemogočene aplikacije pozneje znova omogočite."
+  },
+  {
+   "id": "OAuth:GenerateTokenScope",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'aplikacije v okvirju' (apps in a frame) does not convey apps with a limited scope.",
+   "was": "Za aplikacije v okvirju bo imel žeton enak okvir kot aplikacija.",
+   "s": "Pri aplikacijah z omejenim obsegom bo imel žeton enak obseg kot aplikacija."
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'lasneje' instead of 'pozneje'.",
+   "was": "Ta žeton je mogoče uporabiti za dostop do vašega računa (<1>{{supportEmail}}</1>) prek klicev API-ja. Ne delite ga z nikomer. Ne pozabite takoj kopirati tega žetona, saj ga lasneje ne boste več videli.",
+   "s": "Ta žeton je mogoče uporabiti za dostop do vašega računa (<1>{{supportEmail}}</1>) prek klicev API-ja. Ne delite ga z nikomer. Ne pozabite takoj kopirati tega žetona, saj ga pozneje ne boste več videli."
+  },
+  {
+   "id": "OAuth:InvalidToken",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Napačen' means wrong; an invalid token is 'neveljaven'.",
+   "was": "Napačen žeton",
+   "s": "Neveljaven žeton"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows an older English text: 'to access the API for authorization and further actions ... etc.' instead of authorizing access to the API.",
+   "was": "Uporabite OAuth 2.0 za dostop do API-ja {{organizationName}} {{productName}} za avtorizacijo in nadaljnja dejanja, kot je dostop do datotek itd. Tukaj lahko registrirate novo aplikacijo, upravljate ustvarjene aplikacije na seznamu, jih onemogočite ali omogočite.",
+   "s": "Uporabite OAuth 2.0 za avtorizacijo dostopa do API-ja {{organizationName}} {{productName}} in izvajanje dejanj, kot je dostop do datotek. Tukaj registrirajte nove aplikacije ter jih na seznamu upravljajte, omogočite ali onemogočite."
+  },
+  {
+   "id": "OAuth:Read",
+   "type": "style",
+   "sev": "minor",
+   "d": "The label names a permission, but the translation is an informal command 'read!'.",
+   "was": "Beri",
+   "s": "Branje"
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'prenehala beležiti' says the product stops recording events; it stops signing the user in, as in RevokeConsentDescription. The gender is wrong too.",
+   "was": "Ko prekličete soglasje za uporabo podatkov v avtorizaciji {{organizationName}} {{productName}} v storitvah, bo {{organizationName}} {{productName}} samodejno prenehala beležiti. Vaši računi ne bodo izbrisani.",
+   "s": "Ko prekličete soglasje za uporabo podatkov o avtorizaciji {{organizationName}} {{productName}} v storitvah, vas bo {{organizationName}} {{productName}} samodejno prenehal prijavljati vanje. Vaši računi ne bodo izbrisani."
+  },
+  {
+   "id": "OAuth:ScopesHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The header 'Access scopes' is a noun phrase; the translation commands the user to access frames.",
+   "was": "Dostopaj do okvirjev",
+   "s": "Obsegi dostopa"
+  },
+  {
+   "id": "OAuth:SupportAndLegalInfo",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Ampersand and mid-phrase capital are copied from English; Slovenian uses 'in' and lower case.",
+   "was": "Podpora & Pravne informacije",
+   "s": "Podpora in pravne informacije"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "style",
+   "sev": "minor",
+   "d": "The label names a permission, but the translation is an informal command 'write!'.",
+   "was": "Piši",
+   "s": "Pisanje"
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description2",
+   "type": "style",
+   "sev": "minor",
+   "d": "Clumsy repetition 'nadaljujete, da boste nadaljevali', and it is unclear what is being continued.",
+   "was": "Lahko ga pozneje nadaljujete, da boste nadaljevali z zbiranjem odgovorov.",
+   "s": "Oddajanje lahko pozneje znova zaženete in nadaljujete zbiranje odgovorov."
+  },
+  {
+   "id": "People:MessageEmailActivationInstuctionsSentOnEmail",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "English 'e-mail' and 'email' are used, in two spellings, instead of 'e-poštni naslov'.",
+   "was": "Navodila za aktivacijo e-mail naslova so bila poslana na <1>{{email}}</1> email naslov.",
+   "s": "Navodila za aktivacijo e-poštnega naslova so bila poslana na e-poštni naslov <1>{{email}}</1>."
+  },
+  {
+   "id": "PeopleTranslations:LDAPAccountTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'odpri' in a text that addresses the user formally elsewhere, and an extra comma.",
+   "was": "Ta uporabniški račun je naložen iz LDAP. Za spremembo uporabniškega imena in e-poštnega naslova ali onemogočitev uporabnika, odpri imenik LDAP.",
+   "s": "Ta uporabniški račun je naložen iz LDAP. Če želite spremeniti uporabniško ime in e-poštni naslov ali onemogočiti uporabnika, uporabite imenik LDAP."
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'odpri' in a text that addresses the user formally elsewhere, and mismatched 'dodajanje ali odstranitev'.",
+   "was": "Ta skupina je naložena iz LDAP. Za preimenovanje, dodajanje ali odstranitev uporabnikov odpri imenik LDAP.",
+   "s": "Ta skupina je naložena iz LDAP. Če jo želite preimenovati ali dodati oziroma odstraniti uporabnike, uporabite imenik LDAP."
+  },
+  {
+   "id": "PeopleTranslations:SSOAccountTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'se obrni' in a text that addresses the user formally elsewhere.",
+   "was": "Ta uporabniški račun je naložen iz SSO. Za spremembo uporabniškega imena in e-poštnega naslova se obrni na strežnik SSO.",
+   "s": "Ta uporabniški račun je naložen iz SSO. Če želite spremeniti uporabniško ime in e-poštni naslov, uporabite strežnik SSO."
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The name Telegram is written in lower case ('preko telegrama'), and the account name stands before its noun.",
+   "was": "Vaš @{{username}} račun je povezan za obvestila preko telegrama. Lahko se odklopite od tega računa. V tem primeru ne boste prejemali obvestil.",
+   "s": "Vaš račun @{{username}} je povezan za obvestila prek Telegrama. Ta račun lahko odklopite. V tem primeru ne boste prejemali obvestil."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The generic authenticator app is presented as an app named 'Avtentikator'; the button calls it 'aplikacija za preverjanje pristnosti'.",
+   "was": "Konfiguracija aplikacije Avtentikator bo ponastavljena.",
+   "s": "Konfiguracija aplikacije za preverjanje pristnosti bo ponastavljena."
+  },
+  {
+   "id": "SMTPSettings:EnterLogin",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'uporabniški stevilo' is broken text ('user number') instead of the user name.",
+   "was": "Vnesi uporabniški stevilo",
+   "s": "Vnesi uporabniško ime"
+  },
+  {
+   "id": "SMTPSettings:EnterPort",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A network port is 'vrata' in the LDAP settings, and the neighbouring placeholders use 'Vnesi'.",
+   "was": "Vnesite port",
+   "s": "Vnesi vrata"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field takes the login name for the server, but 'Prijava gostitelja' means the host signing in; the Host field is called 'Strežnik'.",
+   "was": "Prijava gostitelja",
+   "s": "Uporabniško ime za strežnik"
+  },
+  {
+   "id": "SMTPSettings:HostPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Host is 'Strežnik' in the field above but 'gostitelj' here.",
+   "was": "Geslo gostitelja",
+   "s": "Geslo za strežnik"
+  },
+  {
+   "id": "SMTPSettings:Port",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A network port is called 'vrata' in the LDAP settings.",
+   "was": "Port",
+   "s": "Vrata"
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialogMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The status label in the interface is 'Aktiven', not 'Aktivno'.",
+   "was": "Ko uporabniki sprejmejo povabilo, se njihov status spremeni v 'Aktivno'.",
+   "s": "Ko uporabniki sprejmejo povabilo, se njihov status spremeni v 'Aktiven'."
+  },
+  {
+   "id": "Settings:AccessRightsChangeOwnerConfirmText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'e-mail' is used instead of 'e-pošta', and 'po' is repeated.",
+   "was": "Spremembe bodo uporabljene po potrditvi po e-mailu.",
+   "s": "Spremembe bodo uveljavljene po potrditvi prek e-pošte."
+  },
+  {
+   "id": "Settings:AccountsUsersWithoutEmails",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition 'Na naslednjem koraku'; Slovenian says 'V naslednjem koraku'.",
+   "was": "Odkrili smo <1>{{users}} uporabnikov</1> brez e-pošte. Na naslednjem koraku lahko dodate potrebne podatke v njihove račune.",
+   "s": "Našli smo <1>{{users}} uporabnikov</1> brez e-poštnega naslova. V naslednjem koraku lahko njihovim računom dodate potrebne podatke."
+  },
+  {
+   "id": "Settings:AddEmail",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'e-mail' is used instead of 'e-poštni naslov'.",
+   "was": "Dodaj e-mail",
+   "s": "Dodaj e-poštni naslov"
+  },
+  {
+   "id": "Settings:AddEmails",
+   "type": "style",
+   "sev": "minor",
+   "d": "The plural 'e-pošt' is not used for email addresses.",
+   "was": "Dodajanje e-pošt nepopolnim računom",
+   "s": "Dodajanje e-poštnih naslovov nepopolnim računom"
+  },
+  {
+   "id": "Settings:AddEmailsWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'z e-maili' is used instead of 'z e-poštnimi naslovi'.",
+   "was": "Nimate uporabnikov z e-maili. Nadaljujte z naslednjim korakom, da jih dodate.",
+   "s": "Nimate uporabnikov z e-poštnimi naslovi. Nadaljujte z naslednjim korakom, da jih dodate."
+  },
+  {
+   "id": "Settings:ApiKeysCardDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'za vašo' is feminine while the product name is masculine elsewhere; the term is 'ključi API'.",
+   "was": "Ustvarjajte in upravljajte vse API ključe za vašo {{organizationName}} {{productName}}.",
+   "s": "Ustvarjajte in upravljajte vse ključe API za svoj {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Settings:AppliesToDocuments",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name stays in the nominative after 'iz'; a carrier noun is required.",
+   "was": "{{myDocuments}} (Vključno s skupnimi mapami/datotekami iz {{myDocuments}})",
+   "s": "{{myDocuments}} (Vključno s skupnimi mapami/datotekami iz razdelka {{myDocuments}})"
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "style",
+   "sev": "major",
+   "d": "'samo z vrsto samo za uporabnike delovnega prostora' is unreadable because the option name is not marked, and the section name is uninflected after 'v'.",
+   "was": "S prepovedjo ustvarjanja povezav v {{myDocuments}} bodo nove povezave ustvarjene samo z vrsto samo za uporabnike delovnega prostora.",
+   "s": "Če prepoveste ustvarjanje povezav v razdelku {{myDocuments}}, bodo nove povezave lahko ustvarjene le z vrsto »Samo za uporabnike delovnega prostora«."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "style",
+   "sev": "major",
+   "d": "'samo z vrsto samo za uporabnike delovnega prostora' is unreadable because the option name is not marked, and the section name is uninflected after 'v'.",
+   "was": "S prepovedjo ustvarjanja povezav v {{rooms}} bodo nove povezave ustvarjene samo z vrsto samo za uporabnike delovnega prostora.",
+   "s": "Če prepoveste ustvarjanje povezav v razdelku {{rooms}}, bodo nove povezave lahko ustvarjene le z vrsto »Samo za uporabnike delovnega prostora«."
+  },
+  {
+   "id": "Settings:AppsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'ki do njih dostopajo' means users who are accessing the apps, not users who have access to them.",
+   "was": "Upravljajte, katere aplikacije so na voljo v vašem delovnem prostoru. Omogočene aplikacije bodo vidne v glavnem meniju za uporabnike, ki do njih dostopajo.",
+   "s": "Upravljajte, katere aplikacije so na voljo v vašem delovnem prostoru. Omogočene aplikacije bodo prikazane v glavnem meniju uporabnikom, ki imajo dostop do njih."
+  },
+  {
+   "id": "Settings:BruteForceProtection",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "English 'brute force' is left in the text.",
+   "was": "Zaščita pred brute force napadi",
+   "s": "Zaščita pred napadi z grobo silo"
+  },
+  {
+   "id": "Settings:BruteForceProtectionDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "English 'brute force' is left in the text.",
+   "was": "Nastavite omejitev neuspešnih poskusov prijave, da zaščitite delovni prostor pred brute force napadi. Ko je omejitev dosežena, je povezan naslov IP začasno blokiran ali pa se, če je omogočeno, prikaže CAPTCHA.",
+   "s": "Nastavite omejitev neuspešnih poskusov prijave, da zaščitite delovni prostor pred napadi z grobo silo. Ko je omejitev dosežena, je povezani naslov IP začasno blokiran ali pa se, če je omogočeno, prikaže CAPTCHA."
+  },
+  {
+   "id": "Settings:BruteForceProtectionDescriptionMobile",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'napadi z vdorom' (break-in attacks) is not the brute-force attack and differs from the section title.",
+   "was": "Za zaščito delovnega prostora pred napadi z vdorom lahko nastavite omejitve uporabnikovih neuspešnih poskusov prijave.",
+   "s": "Za zaščito delovnega prostora pred napadi z grobo silo lahko nastavite omejitve uporabnikovih neuspešnih poskusov prijave."
+  },
+  {
+   "id": "Settings:BySms",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation SMS must be in capitals.",
+   "was": "Preko sms",
+   "s": "Prek SMS"
+  },
+  {
+   "id": "Settings:ConfirmEmailSended",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'e-mail' is used instead of 'e-poštno sporočilo', and 'na' does not fit a person's name.",
+   "was": "Potrditveni e-mail je bil poslan na {{ownerName}}",
+   "s": "Potrditveno e-poštno sporočilo je bilo poslano uporabniku {{ownerName}}"
+  },
+  {
+   "id": "Settings:CreateKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button uses 'Ustvarite', while create buttons, including 'Ustvari nov skrivni ključ', use 'Ustvari'.",
+   "was": "Ustvarite ključ",
+   "s": "Ustvari ključ"
+  },
+  {
+   "id": "Settings:DNSSettingsMobile",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Pošlji' in a sentence that should address the user formally; 'our' and 'you' are lost.",
+   "was": "Pošlji zahtevo naši skupini za podporo in strokovnjaki bodo pomagali pri nastavitvah.",
+   "s": "Pošljite zahtevo naši ekipi za podporo in naši strokovnjaki vam bodo pomagali pri nastavitvah."
+  },
+  {
+   "id": "Settings:DataImportAdminLimitExceeded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Presegajoča se meja' is ungrammatical and does not say that the limit is exceeded; the comma after the opening phrase is wrong.",
+   "was": "Presegajoča se meja za skrbnike. Za nadaljevanje, prosim prilagodite število skrbnikov ali povečajte mejo za skrbnike.",
+   "s": "Omejitev števila skrbnikov je presežena. Za nadaljevanje prilagodite število skrbnikov ali povečajte omejitev."
+  },
+  {
+   "id": "Settings:DefaultTemplateRestored",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case and gender: 'Privzeto predlogo je bilo obnovljeno'.",
+   "was": "Privzeto predlogo je bilo obnovljeno.",
+   "s": "Privzeta predloga je bila obnovljena."
+  },
+  {
+   "id": "Settings:DefineQuotaPerUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling toggles are called 'Določitev kvote na ...', and this one uses a command with a plural noun.",
+   "was": "Določite kvote na uporabnika",
+   "s": "Določitev kvote na uporabnika"
+  },
+  {
+   "id": "Settings:DeleteThemeForever",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A question cannot be formed with the imperative 'Izbrišite'; other dialogs use the infinitive.",
+   "was": "Izbrišite temo za vedno?",
+   "s": "Izbrisati temo za vedno?"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Razvijalska orodja' in the interface.",
+   "was": "Vidnost orodij za razvijalce",
+   "s": "Vidnost razvijalskih orodij"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Razvijalska orodja' in the interface.",
+   "was": "Ta nastavitev vam omogoča, da razdelek z orodji za razvijalce postane viden vsem uporabnikom razen gostom.",
+   "s": "Ta nastavitev vam omogoča, da razdelek Razvijalska orodja prikažete vsem uporabnikom razen gostom."
+  },
+  {
+   "id": "Settings:DisableAiServicesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Z onemogočenjem' is not a normal Slovenian noun, and 'bodo v veljavi' does not say that the changes take effect.",
+   "was": "Z onemogočenjem AI za {{organizationName}} bodo v veljavi naslednje spremembe:",
+   "s": "Če onemogočite AI {{organizationName}}, bodo začele veljati naslednje spremembe:"
+  },
+  {
+   "id": "Settings:DisableAiServicesServicesDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Feminine 'Plačane ... deaktivirane' does not agree with the inserted name 'AI agenti in orodja'.",
+   "was": "Plačane {{aiServices}} bodo deaktivirane.",
+   "s": "Plačljiva storitev {{aiServices}} bo deaktivirana."
+  },
+  {
+   "id": "Settings:DocumentService",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Document Service is singular in the fields of the same page ('storitev za dokumente').",
+   "was": "Storitve za dokumente",
+   "s": "Storitev za dokumente"
+  },
+  {
+   "id": "Settings:DocumentServiceAuthHeader",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'Header' is left in; the hint under the field calls it 'glava'.",
+   "was": "Header avtorizacije",
+   "s": "Glava avtorizacije"
+  },
+  {
+   "id": "Settings:IPSecurityWarningHelper",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition 'iz katerega koli naslova' (should be 's'), and 'vaš' is used where 'svoj' is required.",
+   "was": "Najprej morate specificirati vaš trenutni IP ali obseg IP naslovov, ki mu pripada vaš trenutni naslov IP, sicer bo vaš dostop do delovnega prostora blokiran takoj, ko boste shranili nastavitve. Lastnik delovnega prostora bo imel dostop do delovnega prostora iz katerega koli naslova IP.",
+   "s": "Najprej morate navesti svoj trenutni naslov IP ali obseg naslovov IP, ki mu pripada vaš trenutni naslov IP, sicer bo vaš dostop do delovnega prostora blokiran takoj, ko boste shranili nastavitve. Lastnik bo imel dostop do delovnega prostora s katerega koli naslova IP."
+  },
+  {
+   "id": "Settings:ImportSectionDisabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The comma after the opening phrase is wrong, and the section name is uninflected after 'Za uvoz'.",
+   "was": "Za uvoz {{importSectionName}}, najprej omogočite možnost \"<1>{{sectionName}}</1>\".",
+   "s": "Če želite uvoziti razdelek {{importSectionName}}, najprej omogočite možnost \"<1>{{sectionName}}</1>\"."
+  },
+  {
+   "id": "Settings:IncludedInBusiness",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is named 'Business' in the interface; 'poslovni načrt' reads as a business plan document.",
+   "was": "Vključeno v poslovni načrt",
+   "s": "Vključeno v načrt Business"
+  },
+  {
+   "id": "Settings:LicenseLimitDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition 'v' is missing in 'imajo račun delovnem prostoru'.",
+   "was": "Števec omejitev licenc sestavljajo: že obstoječi računi v delovnem prostoru in novi uporabniki, ki jih želite uvoziti. Če uvozite uporabnike, ki že imajo račun delovnem prostoru, ne bodo ponovno šteti v števcu. Vaša licenca {{organizationName}} {{productName}} vam omogoča, da imate največ {{maxLimit}} uporabnikov.",
+   "s": "Števec omejitve licence sestavljajo: že obstoječi računi v delovnem prostoru in novi uporabniki, ki jih želite uvoziti. Če uvozite uporabnike, ki že imajo račun v delovnem prostoru, ne bodo ponovno šteti v števcu. Vaša licenca {{organizationName}} {{productName}} vam omogoča, da imate največ {{maxLimit}} uporabnikov."
+  },
+  {
+   "id": "Settings:LoginSubheaderTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'ter razlogi' is in the nominative although it is the object of 'Spremljajte'.",
+   "was": "Spremljajte nedavno dejavnost prijav, vključno z uspešnimi prijavami in neuspelimi poskusi, ter razlogi za vsak neuspeh.",
+   "s": "Spremljajte nedavno dejavnost prijav, vključno z uspešnimi prijavami in neuspelimi poskusi, ter razloge za vsak neuspeh."
+  },
+  {
+   "id": "Settings:ManagementCategoryDataManagement",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Urejanje' means editing the data; the category is about managing it.",
+   "was": "Urejanje podatkov",
+   "s": "Upravljanje podatkov"
+  },
+  {
+   "id": "Settings:NoEmail",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'E-MAILA' is used instead of 'e-pošta'.",
+   "was": "NI E-MAILA",
+   "s": "NI E-POŠTE"
+  },
+  {
+   "id": "Settings:OAuthDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'kot so dostop do datotek in več' is a word-for-word calque with a broken ending.",
+   "was": "Uporabite API {{organizationName}} {{productName}} za avtorizacijo in dejanja, kot so dostop do datotek in več.",
+   "s": "Uporabite API {{organizationName}} {{productName}} za avtorizacijo in dejanja, kot je dostop do datotek, ter drugo."
+  },
+  {
+   "id": "Settings:PortalCreatedDate",
+   "type": "style",
+   "sev": "minor",
+   "d": "'izdelava' means manufacturing; a workspace is 'ustvarjen'.",
+   "was": "Datum izdelave delovnega prostora: {{date}}",
+   "s": "Datum ustvarjanja delovnega prostora: {{date}}"
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'privzerno', 'stanje praznega' has no noun for the template, and 'To dejanje ne boste mogli preklicati' is in the wrong case.",
+   "was": "Ali ste prepričani, da želite resetirati trenutno stanje praznega na njegovo privzerno stanje?\nTo dejanje ne boste mogli preklicati.",
+   "s": "Ali ste prepričani, da želite ponastaviti trenutno stanje predloge na privzeto stanje?\n Tega dejanja ne boste mogli razveljaviti."
+  },
+  {
+   "id": "Settings:SMTPSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button 'Pošlji testno sporočilo' does not exist; its label is 'Pošlji poskusno e-pošto'.",
+   "was": "Nastavite SMTP, da boste obvestila pošiljali iz svojega e-poštnega računa namesto privzetega strežnika, ki ga uporablja {{organizationName}}. Izpolnite spodnja polja in kliknite gumb 'Shrani'. Z gumbom 'Pošlji testno sporočilo' lahko preverite, ali vse deluje pravilno.",
+   "s": "Nastavite SMTP, da boste obvestila pošiljali iz svojega e-poštnega računa namesto prek privzetega strežnika, ki ga uporablja {{organizationName}}. Izpolnite spodnja polja in kliknite gumb »Shrani«. Z gumbom »Pošlji poskusno e-pošto« lahko preverite, ali vse deluje pravilno."
+  },
+  {
+   "id": "Settings:SaveToApply",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Klikni ... uveljaviš', while the settings pages address the user formally.",
+   "was": "Klikni gumb <strong>Shrani</strong> na dnu, da uveljaviš spremembe.",
+   "s": "Kliknite gumb <strong>Shrani</strong> na dnu, da uveljavite spremembe."
+  },
+  {
+   "id": "Settings:SelectUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other step titles of the same wizard use the formal 'Izberite'.",
+   "was": "Izberi uporabnike",
+   "s": "Izberite uporabnike"
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check' means tick, not verify ('Preverite'), and the last sentence contradicts itself: users 'are marked' and 'are not marked'.",
+   "was": "Preverite uporabnike s seznama za uvoz v {{organizationName}} {{productName}}. Uporabniki iz Google Workspace bodo uvoženi brez imena/priimka, namesto tega bo uporabljeno njihovo e-mail ime. Imena uporabnikov lahko po uvozu spremenite. Uporabniki, ki že obstajajo v {{organizationName}} {{productName}}, so označeni z zeleno barvo in privzeto niso označeni.",
+   "s": "Na seznamu izberite uporabnike, ki jih želite uvoziti v {{organizationName}} {{productName}}. Uporabniki iz Google Workspace bodo uvoženi brez imena/priimka, namesto tega bo uporabljeno ime iz njihovega e-poštnega naslova. Imena uporabnikov lahko po uvozu spremenite. Uporabniki, ki že obstajajo v {{organizationName}} {{productName}}, so obarvani zeleno in privzeto niso izbrani."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check' means tick, not verify ('Preverite'), and the last sentence contradicts itself: users 'are marked' and 'are not marked'.",
+   "was": "Preverite uporabnike s seznama za uvoz v {{organizationName}} {{productName}}. Izbrani so lahko samo uporabniki z e-mail naslovi. Uporabniki, ki že obstajajo v {{organizationName}} {{productName}}, so označeni z zeleno barvo in privzeto niso označeni.",
+   "s": "Na seznamu izberite uporabnike, ki jih želite uvoziti v {{organizationName}} {{productName}}. Izbrati je mogoče samo uporabnike z e-poštnimi naslovi. Uporabniki, ki že obstajajo v {{organizationName}} {{productName}}, so obarvani zeleno in privzeto niso izbrani."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check' means tick, not verify ('Preverite'), and the last sentence contradicts itself: users 'are marked' and 'are not marked'.",
+   "was": "Preverite uporabnike s seznama za uvoz v {{organizationName}} {{productName}}. Uporabniki, ki že obstajajo v {{organizationName}} {{productName}}, so označeni z zeleno barvo in privzeto niso označeni.",
+   "s": "Na seznamu izberite uporabnike, ki jih želite uvoziti v {{organizationName}} {{productName}}. Uporabniki, ki že obstajajo v {{organizationName}} {{productName}}, so obarvani zeleno in privzeto niso izbrani."
+  },
+  {
+   "id": "Settings:SelectUsersWithEmail",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Uninflected 'z e-mail' is used instead of 'z e-poštnim naslovom'.",
+   "was": "Izberite uporabnike z e-mail",
+   "s": "Izberite uporabnike z e-poštnim naslovom"
+  },
+  {
+   "id": "Settings:Services",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The tab label 'Storitev/i' is a malformed singular/plural hybrid.",
+   "was": "Storitev/i",
+   "s": "Storitve"
+  },
+  {
+   "id": "Settings:SettingPasswordDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'jih bo težje vdreti' is ungrammatical: 'vdreti' needs 'v' with the accusative.",
+   "was": "Nastavite zahteve za geslo, da bodo računi varnejši in jih bo težje vdreti.",
+   "s": "Nastavite zahteve za geslo, da bodo računi varnejši in bo vanje težje vdreti."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Brute-force attacks are reduced to 'vdor' (break-in), and 'učinkovitost pred' does not express resistance.",
+   "was": "Nastavitve moči gesla so način za ugotavljanje učinkovitosti gesla pred ugibanjem in vdorom.",
+   "s": "Nastavitve moči gesla so način za ugotavljanje odpornosti gesla proti ugibanju in napadom z grobo silo."
+  },
+  {
+   "id": "Settings:SharedFilesAndFoldersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'med uvoženjem je morda izgubljenih nekaj pravic' uses a wrong noun and says that the rights are perhaps already lost.",
+   "was": "Datoteke in mape, ki jih delijo drugi uporabniki, bodo uvožene v <1>{{sectionName}}</1>.<br><1>Prosimo, upoštevajte:</1> med uvoženjem je morda izgubljenih nekaj pravic dostopa.",
+   "s": "Datoteke in mape, ki jih delijo drugi uporabniki, bodo uvožene v <1>{{sectionName}}</1>.<br><1>Upoštevajte:</1> med uvozom se lahko nekatere pravice dostopa izgubijo."
+  },
+  {
+   "id": "Settings:StartEmbedding",
+   "type": "style",
+   "sev": "minor",
+   "d": "The button uses the infinitive 'Začeti' instead of the imperative used on all buttons.",
+   "was": "Začeti vgradnjo",
+   "s": "Začni vgradnjo"
+  },
+  {
+   "id": "Settings:SuccessfullySaveGreetingSettingsMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Welcome page is called 'Pozdravna stran' everywhere else.",
+   "was": "Nastavitve strani dobrodošlice so bile uspešno shranjene",
+   "s": "Nastavitve pozdravne strani so bile uspešno shranjene"
+  },
+  {
+   "id": "Settings:ThirdPartyAuthorization",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pooblastilo tretje osebe' reads as a power of attorney of a third person; the page connects third-party services.",
+   "was": "Pooblastilo tretje osebe",
+   "s": "Avtorizacija storitev tretjih oseb"
+  },
+  {
+   "id": "Settings:TwoFactorAuthSave",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Klikni ... uporabiš', while the settings pages address the user formally.",
+   "was": "Klikni gumb <strong>Shrani</strong> spodaj, da uporabiš spremembe.",
+   "s": "Kliknite gumb <strong>Shrani</strong> spodaj, da uveljavite spremembe."
+  },
+  {
+   "id": "Settings:UsersAreRegistered",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Nadaljuj ... se vrni' instead of the formal address used in the rest of the wizard, and a clumsy 'na izbor več uporabnikov'.",
+   "was": "Izbrani so uporabniki, registrirani v vašem delovnem prostoru, z že nastavljenimi vlogami. Nadaljuj z naslednjim korakom ali se vrni nazaj na izbor več uporabnikov.",
+   "s": "Izbrali ste uporabnike, ki so registrirani v vašem delovnem prostoru in že imajo nastavljene vloge. Nadaljujte z naslednjim korakom ali se vrnite in izberite več uporabnikov."
+  },
+  {
+   "id": "Settings:WithoutEmailHint",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'e-maila' is used instead of 'e-poštni naslov'.",
+   "was": "Nimate uporabnikov brez e-maila. Nadaljujte z naslednjim korakom.",
+   "s": "Nimate uporabnikov brez e-poštnega naslova. Nadaljujte z naslednjim korakom."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "There is no 'Računi' section; it is called 'Kontakti' in the interface.",
+   "was": "Ujemanje atributov enotne prijave z vnosi v razdelku 'Računi'.",
+   "s": "Ujemanje atributov enotne prijave z vnosi v razdelku 'Kontakti'."
+  },
+  {
+   "id": "SingleSignOn:GenerateCertificate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The action uses 'Ustvarite', while actions in the interface use the form 'Ustvari'.",
+   "was": "Ustvarite nov samopodpisni certifikat",
+   "s": "Ustvari nov samopodpisani certifikat"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrl",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Končna točka URL' reverses the relation: the field holds the URL of the endpoint.",
+   "was": "Končna točka URL ponudnika identitete za enotno odjavo",
+   "s": "URL končne točke ponudnika identitete za enotno odjavo"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single logout is 'enotna odjava' in the field label but 'enkratna odjava' (one-time) here.",
+   "was": "URL, uporabljen za enkratno odjavo na strani ponudnika storitev",
+   "s": "URL, uporabljen za enotno odjavo na strani ponudnika storitev"
+  },
+  {
+   "id": "SingleSignOn:ProviderURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Entity ID is 'ID entitete' in the field this tooltip explains, but 'ID subjekta' here.",
+   "was": "ID subjekta ponudnika identitete (URL izdajatelja)",
+   "s": "ID entitete ponudnika identitete (URL izdajatelja)"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The SAML binding name Redirect is translated as 'preusmeritve', while the sibling field keeps 'POST in Redirect'.",
+   "was": "URL ponudnika storitev za enotno odjavo (podpira vezavo POST in preusmeritve):",
+   "s": "URL ponudnika storitev za enotno odjavo (podpira vezavi POST in Redirect):"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single logout is 'enotna odjava' in the field label but 'enkratna odjava' (one-time) here.",
+   "was": "URL, uporabljen za enkratno odjavo na strani ponudnika identitete",
+   "s": "URL, uporabljen za enotno odjavo na strani ponudnika identitete"
+  },
+  {
+   "id": "SingleSignOn:ServiceProviderSettings",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: the brand name cannot stand uninflected before the noun in Slovenian.",
+   "was": "{{organizationName}} nastavitve ponudnika storitev",
+   "s": "Nastavitve ponudnika storitev {{organizationName}}"
+  },
+  {
+   "id": "SingleSignOn:ServiceProviderSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Certificates are 'certifikati' on the whole page but 'potrdila' here.",
+   "was": "Konfigurirajte nastavitve ponudnika storitev in dodajte potrdila ponudnika storitev za enotno prijavo.",
+   "s": "Konfigurirajte nastavitve ponudnika storitev in dodajte certifikate ponudnika storitev za enotno prijavo."
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrl",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Končna točka URL' reverses the relation: the field holds the URL of the endpoint.",
+   "was": "Končna točka URL ponudnika identitete za enotno prijavo",
+   "s": "URL končne točke ponudnika identitete za enotno prijavo"
+  },
+  {
+   "id": "SingleSignOn:SpMetadata",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: the brand name cannot stand uninflected before the noun in Slovenian.",
+   "was": "{{organizationName}} metapodatki ponudnika storitev",
+   "s": "Metapodatki ponudnika storitev {{organizationName}}"
+  },
+  {
+   "id": "SingleSignOn:StandardDecryptionAlgorithm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Privzeto algoritmo' is not Slovenian; the noun is masculine 'algoritem'.",
+   "was": "Privzeto algoritmo za dešifriranje",
+   "s": "Privzeti algoritem za dešifriranje"
+  },
+  {
+   "id": "SingleSignOn:idpSignExitRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'verify and sign logout requests', but the option only verifies their signatures.",
+   "was": "Preveri in podpiši zahteve za odjavo",
+   "s": "Preveri podpise zahtev za odjavo"
+  },
+  {
+   "id": "SingleSignOn:idpSignResponseRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'verify responses about the signature at logout' instead of verifying the signatures of logout responses.",
+   "was": "Preveri odzive o podpisu ob odjavi",
+   "s": "Preveri podpise odzivov za odjavo"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "These are authentication requests, not authorization ones; the sibling option says 'avtentikacija'.",
+   "was": "Podpis zahtev za avtorizacijo",
+   "s": "Podpis zahtev za avtentikacijo"
+  },
+  {
+   "id": "SingleSignOn:spSignExitRequest",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Sign' is translated as signing in ('Prijava zahtev') instead of digitally signing the requests.",
+   "was": "Prijava zahtev za odjavo",
+   "s": "Podpis zahtev za odjavo"
+  },
+  {
+   "id": "TenantList:ChoosePortal",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Izberi' in the page title, while the text under it says 'izberite'.",
+   "was": "Izberi svoj delovni prostor",
+   "s": "Izberite svoj delovni prostor"
+  },
+  {
+   "id": "Translations:TrashItemsDeleteSuccess",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section name stays in the nominative after 'iz'; a carrier noun is required.",
+   "was": "Izbrani elementi so bili uspešno izbrisani iz {{sectionName}}",
+   "s": "Izbrani elementi so bili uspešno izbrisani iz razdelka {{sectionName}}"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'vtičnika SDK' means a plugin named SDK; the development kit is called Plugin SDK in the other texts.",
+   "was": "Razširite funkcionalnost z uporabo vtičnika SDK",
+   "s": "Razširite funkcionalnost s Plugin SDK"
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The same text names the kit both 'Plugin SDK' and 'Vtičnik SDK' (a plugin named SDK).",
+   "was": "Uporabite Plugin SDK za dodajanje novih funkcij, povezovanje storitev tretjih oseb ali izboljšanje obstoječe izkušnje. Prebrskajte spodnje vzorčne vtičnike, katerih izvorna koda je na voljo na {{github}}. Pojdite na <1>Vtičnik SDK</1> v Razvijalskih orodjih, da jih omogočite za svoj delovni prostor.",
+   "s": "Uporabite Plugin SDK za dodajanje novih funkcij, povezovanje storitev tretjih oseb ali izboljšanje obstoječe izkušnje. Prebrskajte spodnje vzorčne vtičnike, katerih izvorna koda je na voljo na {{github}}. Pojdite na <1>Plugin SDK</1> v Razvijalskih orodjih, da jih omogočite za svoj delovni prostor."
+  },
+  {
+   "id": "Webhooks:DeleteWebhookForeverQuestion",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A question cannot be formed with the imperative 'Izbriši'; other dialogs use the infinitive.",
+   "was": "Izbriši webhook trajno?",
+   "s": "Izbrisati webhook za vedno?"
+  },
+  {
+   "id": "Webhooks:EnterWebhookName",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'webhook' is not in the genitive.",
+   "was": "Vnesi ime webhook",
+   "s": "Vnesi ime webhooka"
+  },
+  {
+   "id": "Webhooks:FolderDownloaded",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Typo 'Prenesana', and the word order differs from the other events in the list.",
+   "was": "Prenesana mapa",
+   "s": "Mapa prenesena"
+  },
+  {
+   "id": "Webhooks:RequestHeaderCopied",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Zaglavje' is Croatian/Serbian; the Slovenian word used in the sibling message is 'glava'.",
+   "was": "Zaglavje POST zahteve je bilo uspešno kopirano v odložišče",
+   "s": "Glava zahteve POST je bila uspešno kopirana v odložišče"
+  },
+  {
+   "id": "Webhooks:RequestPostBody",
+   "type": "style",
+   "sev": "minor",
+   "d": "English word order; the copy message calls it 'Telo zahteve POST'.",
+   "was": "POST telo zahteve",
+   "s": "Telo zahteve POST"
+  },
+  {
+   "id": "Webhooks:RequestPostHeader",
+   "type": "style",
+   "sev": "minor",
+   "d": "English word order; Slovenian puts the method after the noun, as in the copy messages.",
+   "was": "POST glava zahteve",
+   "s": "Glava zahteve POST"
+  },
+  {
+   "id": "Webhooks:ResponsePostBody",
+   "type": "style",
+   "sev": "minor",
+   "d": "English word order; the copy message calls it 'Telo odgovora POST'.",
+   "was": "POST telo odgovora",
+   "s": "Telo odgovora POST"
+  },
+  {
+   "id": "Webhooks:ResponsePostHeader",
+   "type": "style",
+   "sev": "minor",
+   "d": "English word order; the copy message calls it 'Glava odgovora POST'.",
+   "was": "POST glava odgovora",
+   "s": "Glava odgovora POST"
+  },
+  {
+   "id": "Webhooks:SSLVerification",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The option under this label calls the same thing 'preverjanje SSL', not 'verifikacija'.",
+   "was": "SSL verifikacija",
+   "s": "Preverjanje SSL"
+  },
+  {
+   "id": "Webhooks:SecretKeyHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'webhook' is not in the genitive.",
+   "was": "Če nastavite skrivnost webhook, lahko preverite zahteve, poslane na URL uporabnih podatkov.",
+   "s": "Če nastavite skrivnost webhooka, lahko preverite zahteve, poslane na URL uporabnih podatkov."
+  },
+  {
+   "id": "Webhooks:SendEverything",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The radio button label ends with a period that English and the sibling option do not have, and it uses 'Pošljite' instead of 'Pošlji'.",
+   "was": "Pošljite vse.",
+   "s": "Pošlji vse"
+  },
+  {
+   "id": "Webhooks:SettingsWebhook",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order with an uninflected 'Webhook' before the noun.",
+   "was": "Webhook nastavitve",
+   "s": "Nastavitve webhooka"
+  },
+  {
+   "id": "Webhooks:ViewRawPayload",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'rådno' is not a word and contains a letter foreign to Slovenian; the meaning 'raw' is lost.",
+   "was": "Poglejte rådno vsebino",
+   "s": "Prikaži neobdelane podatke"
+  },
+  {
+   "id": "Webhooks:WebhookEditedSuccessfully",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Webhook' is capitalized and not in the genitive.",
+   "was": "Konfiguracija Webhook je bila uspešno urejena",
+   "s": "Konfiguracija webhooka je bila uspešno urejena"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The sentence is cut to 'Instructions for Webhook'; the invitation to read the guide to learn more is lost.",
+   "was": "Navodila za Webhook",
+   "s": "Za več informacij preberite vodnik za webhooke."
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for the plan is 'tarifni načrt', not 'cenovni načrt'.",
+   "was": "Vaš cenovni načrt ne podpira te možnosti",
+   "s": "Vaš tarifni načrt ne podpira te možnosti"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'tujega računa' means a foreign or someone else's account, not a third-party one, and 'z računom povezati svoje socialne račune' is confusing.",
+   "was": "Ne morem najti povezanega tujega računa. Najprej morate na strani urejanja profila z računom povezati svoje socialne račune.",
+   "s": "Povezanega računa tretje osebe ni mogoče najti. Najprej morate na strani za urejanje profila povezati svoj račun družbenega omrežja."
+  },
+  {
+   "id": "login/Errors:OAuthClientEmpty",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'stranka' is a customer; an OAuth client is 'odjemalec' in the rest of the interface.",
+   "was": "ID-ja stranke ni bilo mogoče najti",
+   "s": "ID-ja odjemalca ni bilo mogoče najti"
+  },
+  {
+   "id": "login/Errors:SsoSettingsCantCreateUser",
+   "type": "style",
+   "sev": "minor",
+   "d": "The error speaks in the first person ('ne morem ustvariti'), unlike the other login errors.",
+   "was": "S tem žetonom za preverjanje pristnosti ne morem ustvariti uporabnika",
+   "s": "S tem žetonom za preverjanje pristnosti ni bilo mogoče ustvariti uporabnika"
+  }
+ ]
+}

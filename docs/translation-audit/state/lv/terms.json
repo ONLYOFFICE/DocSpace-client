@@ -1,0 +1,3359 @@
+{
+ "lang": "lv",
+ "unit": "terms",
+ "at": "2026-12-24T15:48:07.218Z",
+ "terms": {
+  "room": "telpa",
+  "folder": "mape",
+  "file": "fails",
+  "form": "veidlapa",
+  "form space": "veidlapu telpa",
+  "template": "veidne",
+  "workspace": "darbvieta",
+  "member": "dalībnieks",
+  "guest": "viesis",
+  "user": "lietotājs",
+  "group": "grupa",
+  "owner": "īpašnieks",
+  "room manager": "telpas pārvaldnieks",
+  "agent manager": "aģenta vadītājs",
+  "room admin": "telpas administrators",
+  "full admin": "superadministrators",
+  "payer": "maksātājs",
+  "editor": "redaktors",
+  "viewer": "skatītājs",
+  "form filler": "veidlapas aizpildītājs",
+  "content creator": "satura veidotājs",
+  "quota": "kvota",
+  "storage": "krātuve",
+  "backup": "dublējumkopija (the copy; short form dublējums), dublēšana (the process)",
+  "backup code": "rezerves kods",
+  "restore": "atjaunot",
+  "plugin": "spraudnis",
+  "add-on": "papildinājums",
+  "subscription": "abonements",
+  "plan": "plāns",
+  "payment": "maksājums",
+  "payment method": "maksājuma veids",
+  "billing": "norēķini",
+  "wallet": "maks",
+  "top up": "papildināt",
+  "credit": "kredīts",
+  "invoice": "rēķins",
+  "link": "saite",
+  "share": "kopīgot",
+  "access rights": "piekļuves tiesības",
+  "invite": "uzaicināt",
+  "invitation": "uzaicinājums",
+  "archive": "arhīvs",
+  "trash": "miskaste",
+  "tag": "atzīme",
+  "webhook": "tīmekļa aizķere",
+  "API key": "API atslēga",
+  "secret key": "slepenā atslēga",
+  "private key": "privātā atslēga",
+  "sign in": "pierakstīties (buttons), pieteikties (running text)",
+  "log out": "izrakstīties",
+  "privacy policy": "konfidencialitātes politika",
+  "encryption": "šifrēšana",
+  "watermark": "ūdenszīme",
+  "knowledge base": "zināšanu bāze",
+  "skill": "prasme",
+  "skill set": "prasmju kopa",
+  "MCP server": "MCP serveris",
+  "AI provider": "MI pakalpojumu sniedzējs",
+  "AI agent": "MI aģents",
+  "AI agents & tools": "MI aģenti un rīki",
+  "AI Arbiter": "MI Arbitrs",
+  "chat": "čats (the AI chat feature or one chat), tērzēšana (chatting)",
+  "submission": "iesniegums",
+  "response": "atbilde",
+  "report": "pārskats",
+  "application (OAuth)": "lietojumprogramma",
+  "app": "lietotne",
+  "theme": "dizains",
+  "version history": "versiju vēsture",
+  "rename": "pārdēvēt",
+  "delete": "dzēst",
+  "remove": "noņemt",
+  "enable": "iespējot",
+  "disable": "atspējot",
+  "cancel": "atcelt",
+  "select": "atlasīt",
+  "settings": "iestatījumi"
+ },
+ "findings": [
+  {
+   "id": "Common:AIRoomTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa' everywhere else; 'istaba' is a room in a flat.",
+   "was": "MI Istaba",
+   "s": "MI telpa"
+  },
+  {
+   "id": "Common:ChangeRoomOwner",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Mainīt istabas īpašnieku",
+   "s": "Mainīt telpas īpašnieku"
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and tag is 'atzīme' in most strings.",
+   "was": "Izdarītās izmaiņas šajā tagā ietekmēs visas istabas, kurās tas tiek izmantots.",
+   "s": "Šīs atzīmes izmaiņas ietekmēs visas telpas, kurās tā tiek izmantota."
+  },
+  {
+   "id": "Common:DeleteNamedTagConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Dzēšot atzīmi <1>{{tagName}}</1>, tā tiks noņemta no visām istabām, kur tā tiek izmantota.",
+   "s": "Dzēšot atzīmi <1>{{tagName}}</1>, tā tiks noņemta no visām telpām, kurās tā tiek izmantota."
+  },
+  {
+   "id": "Common:DeleteRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Dzēst istabu",
+   "s": "Dzēst telpu"
+  },
+  {
+   "id": "Common:DeleteRoomConfirm",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Istaba <strong>\"{{roomName}}\"</strong> tiks izdzēsta pavisam. Visi dati un lietotāju piekļuves tiks zaudēti.",
+   "s": "Telpa <strong>\"{{roomName}}\"</strong> tiks neatgriezeniski izdzēsta. Visi dati un lietotāju piekļuves tiks zaudētas."
+  },
+  {
+   "id": "Common:DeleteRoomsTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Dzēst šīs istabas?",
+   "s": "Dzēst šīs telpas?"
+  },
+  {
+   "id": "Common:DeleteRoomTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Dzēst šo istabu?",
+   "s": "Dzēst šo telpu?"
+  },
+  {
+   "id": "Common:DeleteRoomWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Es saprotu sekmes un vēlos dzēst istabu.",
+   "s": "Es saprotu sekas un vēlos dzēst telpu"
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and 'Dzīrojot' is a non-existent word for 'Dzēšot'.",
+   "was": "Dzīrojot šo atzīmi, tā tiks noņemta no visām istabām, kur tā ir izmantota.",
+   "s": "Dzēšot šo atzīmi, tā tiks noņemta no visām telpām, kurās tā tiek izmantota."
+  },
+  {
+   "id": "Common:LicenseExpiredRestriction",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and 'expirējušusi' is not a Latvian word.",
+   "was": "Nav iespējams pievienot jaunos lietotājus un izveidot jaunas istabas. Licence ir expirējušusi.",
+   "s": "Nevar pievienot jaunus lietotājus un izveidot jaunas telpas. Licences derīguma termiņš ir beidzies."
+  },
+  {
+   "id": "Common:ManageGroupRooms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Vadīt istabu grupu",
+   "s": "Pārvaldīt telpu grupu"
+  },
+  {
+   "id": "Common:PublicRoomInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Kopīgojiet dokumentus skatīšanai, rediģēšanai, komentēšanai vai pārskatīšanai bez reģistrācijas. Šo istabu var arī ievietot jebkurā tīmekļa saskarnē.",
+   "s": "Kopīgojiet dokumentus skatīšanai, rediģēšanai, komentēšanai vai pārskatīšanai bez reģistrācijas. Šo telpu var arī iegult jebkurā tīmekļa saskarnē."
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Istaba atgūta no {{sectionName}}",
+   "s": "Telpa atjaunota no {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Istabas kvotas ierobežojums ir gandrīz sasniegts.",
+   "s": "Telpas kvotas ierobežojums ir gandrīz sasniegts."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Istabas kvotas ierobežojums ir sasniegts.",
+   "s": "Telpas kvotas ierobežojums ir sasniegts."
+  },
+  {
+   "id": "Common:RoomRemoveUserConfirmationText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the user will be deleted (izdzēst) instead of removed from the room, calls forms 'formulas' and uses 'istaba' for room.",
+   "was": "Jūs gatavojaties izdzēst lietotāju no istabas. Lūdzu, ņemiet vērā, ka šis lietotājs aktīvi piedalās formulu aizpildīšanā. Ja turpināt, visas formulas, kurās viņš iesaistīts, tiks apturētas pie viņa soļa.",
+   "s": "Jūs gatavojaties noņemt lietotāju no telpas. Lūdzu, ņemiet vērā, ka šis lietotājs aktīvi piedalās veidlapu aizpildīšanā. Ja turpināsiet, visas veidlapas, kurās viņš ir iesaistīts, tiks apturētas viņa posmā."
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the user will be deleted (izdzēst) instead of removed from the room, calls forms 'formulas' and uses 'istaba' for room.",
+   "was": "Jūs gatavojaties izdzēst lietotāju no istabas. Lūdzu, ņemiet vērā, ka šis lietotājs aktīvi piedalās formulu aizpildīšanā. Ja turpināt, visas formulas, kurās viņš iesaistīts, tiks apturētas pie viņa soļa.",
+   "s": "Jūs gatavojaties noņemt lietotāju no telpas. Lūdzu, ņemiet vērā, ka šis lietotājs aktīvi piedalās veidlapu aizpildīšanā. Ja turpināsiet, visas veidlapas, kurās viņš ir iesaistīts, tiks apturētas viņa posmā."
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and tag is 'atzīme', not 'zīme'.",
+   "was": "<bold>{{roomName}}</bold> istabas zīmes",
+   "s": "<bold>{{roomName}}</bold> telpas atzīmes"
+  },
+  {
+   "id": "Common:RoomToArchiveMove",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Istaba pārvietota uz {{sectionName}}",
+   "s": "Telpa pārvietota uz {{sectionName}}"
+  },
+  {
+   "id": "Common:ShareTheRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', and the fragment is inserted after the preposition 'no', so it needs the genitive.",
+   "was": "istaba",
+   "s": "telpas"
+  },
+  {
+   "id": "Common:ShareTheFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The fragment is inserted after the preposition 'no' and needs the genitive, not the nominative.",
+   "was": "mape",
+   "s": "mapes"
+  },
+  {
+   "id": "Common:ShareContents",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The fragment is the object of 'varēs rediģēt/skatīt' and needs the accusative.",
+   "was": "saturs",
+   "s": "saturu"
+  },
+  {
+   "id": "Common:ShareForm",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and the fragment is the object of a verb, so it needs the accusative.",
+   "was": "forma",
+   "s": "veidlapu"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and the text says the reassignment happens when the admin deletes instead of to the admin performing the deletion.",
+   "was": "{{warningMessageMyDocuments}} Visi kopīgie faili kā arī istabas, kuras radījis šis kontakts, tiks automātiski pārdalīti administratoram, veicot dzēšanu: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Pārdaliet datus manuāli, lai izvēlētos citu galamērķa lietotāju pārdalei.",
+   "s": "{{warningMessageMyDocuments}} Visi šīs kontaktpersonas izveidotie kopīgotie faili un telpas tiks automātiski piešķirti administratoram, kurš veic dzēšanu: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Pārdaliet datus manuāli, lai izvēlētos citu lietotāju, kuram tos piešķirt."
+  },
+  {
+   "id": "GroupingRooms:AddRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Pievienot istabu",
+   "s": "Pievienot telpu"
+  },
+  {
+   "id": "GroupingRooms:EditRoomGroups",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'; the filter calls these 'Telpu grupas'.",
+   "was": "Rediģēt istabas grupas",
+   "s": "Rediģēt telpu grupas"
+  },
+  {
+   "id": "GroupingRooms:EmptyGroupRoomsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and the case after 'nav' is wrong.",
+   "was": "Šeit nav istabām. Mēģiniet pievienot istabu vai dzēst šo grupu.",
+   "s": "Šeit nav nevienas telpas. Mēģiniet pievienot telpu vai noņemiet šo grupu."
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and the sentence is ungrammatical.",
+   "was": "Jūs esat parasti grupu istabu dzēst. Vai vēlaties turpināt?",
+   "s": "Jūs gatavojaties dzēst telpu grupu. Vai tiešām vēlaties turpināt?"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and 'Nogrupējošie' does not say that the rooms are included in the group.",
+   "was": "Nogrupējošie istabas tiks rādītas sadaļā <strong>Visas istabas</strong>.",
+   "s": "Grupā iekļautās telpas tiks rādītas sadaļā <strong>Visas telpas</strong>."
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Unreadable: says 'worry rooms in baskets' instead of grouping rooms into folders.",
+   "was": "Jūs varat rūpēt istabas grozīs un viegli pāriet starp tām.",
+   "s": "Varat grupēt telpas mapēs un viegli pārslēgties starp tām."
+  },
+  {
+   "id": "GroupingRooms:RoomRemovedFromGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and the gender does not agree.",
+   "was": "Izvēlētais istaba ir noņemts no <1>{{groupName}}</1>.",
+   "s": "Atlasītā telpa ir noņemta no <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomsAddedToGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and the gender does not agree.",
+   "was": "Izvēlētie istabas ir pievienoti <1>{{groupName}}</1>.",
+   "s": "Atlasītās telpas ir pievienotas <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomsRemovedFromGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba', and the gender does not agree.",
+   "was": "Izvēlētie istabas ir noņemti no <1>{{groupName}}</1>.",
+   "s": "Atlasītās telpas ir noņemtas no <1>{{groupName}}</1>."
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is 'telpa', not 'istaba'.",
+   "was": "Ievietojiet publisku istabu, lai lietotāji bez reģistrācijas varētu skatīt, rediģēt, komentēt vai pārskatīt visus tajā saglabātos dokumentus",
+   "s": "Ieguliet publisku telpu, lai lietotāji bez reģistrācijas varētu skatīt, rediģēt, komentēt vai pārskatīt visus tajā saglabātos dokumentus"
+  },
+  {
+   "id": "Common:RoomMembersAvailableViaExternalLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Numurs' is a hotel room or a number; the product term is 'telpa'.",
+   "was": "Numurs ir pieejams, izmantojot ārējo saiti",
+   "s": "Telpa ir pieejama, izmantojot ārējo saiti"
+  },
+  {
+   "id": "Files:RoomAvailableViaExternalLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Numurs' is a hotel room or a number; the product term is 'telpa'.",
+   "was": "Numurs ir pieejams, izmantojot ārējo saiti",
+   "s": "Telpa ir pieejama, izmantojot ārējo saiti"
+  },
+  {
+   "id": "Settings:RoomQuotaDisabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Numuru kvota' means a quota of numbers or hotel rooms; the enabled counterpart says 'Telpas kvota'.",
+   "was": "Numuru kvota ir veiksmīgi atspējota.",
+   "s": "Telpas kvota ir veiksmīgi atspējota."
+  },
+  {
+   "id": "Settings:UserQuotaEnabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the room quota was enabled, but the message is about the user quota.",
+   "was": "Telpas kvota ir veiksmīgi iespējota.",
+   "s": "Lietotāja kvota ir veiksmīgi iespējota."
+  },
+  {
+   "id": "GroupingRooms:RoomGrouping",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Neluokļu' is not a word; the sibling string says 'Telpu grupēšana'.",
+   "was": "Neluokļu grupa",
+   "s": "Telpu grupēšana"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Tomu grupināšana' is meaningless; the setting is 'Telpu grupēšana'.",
+   "was": "Tomu grupināšana ir atspējota",
+   "s": "Telpu grupēšana ir atspējota"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Pastāru grupināšana' is meaningless; the setting is 'Telpu grupēšana'.",
+   "was": "Pastāru grupināšana ir iespējota",
+   "s": "Telpu grupēšana ir iespējota"
+  },
+  {
+   "id": "GroupingRooms:DeleteGroup",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'Dzīrēt' is not a word; the button must say 'Dzēst'.",
+   "was": "Dzīrēt grupu",
+   "s": "Dzēst grupu"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Remove is 'noņemt' in all other buttons; 'izņemt' means take out.",
+   "was": "Izņemt grupu",
+   "s": "Noņemt grupu"
+  },
+  {
+   "id": "GroupingRooms:GroupIcon",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Gruppas' is misspelled.",
+   "was": "Gruppas ikona",
+   "s": "Grupas ikona"
+  },
+  {
+   "id": "Common:AssignRecipientsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma', and recipient roles became access rights.",
+   "was": "Forma ir veiksmīgi iesniegta {{roomName}}. Piešķiriet lietotājiem atbilstošās piekļuves tiesības, lai iespējotu formas aizpildīšanu. Vai vēlaties turpināt tūlīt vai atgriezties pie tā vēlāk?",
+   "s": "Veidlapa ir veiksmīgi iesniegta telpā {{roomName}}. Piešķiriet izvēlētajiem lietotājiem saņēmēju lomas, lai iespējotu veidlapas aizpildīšanu. Vai vēlaties turpināt tūlīt vai atgriezties pie tā vēlāk?"
+  },
+  {
+   "id": "Common:CollectResultsInXlsxDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', not 'forma', and the text has misspelled words ('izvekotas', 'mappē').",
+   "was": "Formu atbildes tiek automātiski saglabātas tabulās. Tabulas tiek izvekotas tajā pašā mappē, kur saglabātas pildītas formas kopijas. Katrai formai tiek ģenerēts atsevišķs XLSX fails. Katra rinda apraksta vienu pildītu formu, un kolonnas atspoguļo formu laukus.",
+   "s": "Veidlapu atbildes tiek automātiski saglabātas izklājlapās. Izklājlapas tiek izveidotas tajā pašā mapē, kurā tiek glabātas aizpildīto veidlapu kopijas. Katrai veidlapai tiek ģenerēts atsevišķs XLSX fails. Katra rinda atbilst vienai aizpildītai veidlapai, un kolonnas atbilst veidlapas laukiem."
+  },
+  {
+   "id": "Common:EmptyCompletedForms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and completed forms are 'aizpildītas', not 'piepildītas'.",
+   "was": "Nav piepildītu formu vēl.",
+   "s": "Vēl nav nevienas aizpildītas veidlapas."
+  },
+  {
+   "id": "Common:EmptyInProgressForms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Pašlaik nav darba procesā esošu formu.",
+   "s": "Pašlaik neviena veidlapa netiek aizpildīta."
+  },
+  {
+   "id": "Common:EmptyMyForms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and 'vēl navietojuši formu' is not a readable phrase.",
+   "was": "Jūs vēl navietojuši formu. Izveidojiet vai augšupielādējiet formu, lai sāktu.",
+   "s": "Jums vēl nav nevienas veidlapas. Izveidojiet vai augšupielādējiet veidlapu, lai sāktu."
+  },
+  {
+   "id": "Common:EmptyMyFormsNoAccess",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'velapas' is a broken word for 'veidlapas'.",
+   "was": "Nav pieejamas nekādas velapas.",
+   "s": "Vēl nav pieejama neviena veidlapa."
+  },
+  {
+   "id": "Common:FormAdmins",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and the word order is wrong.",
+   "was": "Administratori formu",
+   "s": "Veidlapu administratori"
+  },
+  {
+   "id": "Common:FormAdminsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Lietotāji, kuriem ir pilna piekļuve pārvaldīt šo formu un tās iestatījumus.",
+   "s": "Lietotāji, kuriem ir pilna piekļuve šīs veidlapas un tās iestatījumu pārvaldībai."
+  },
+  {
+   "id": "Common:FormDataCollection",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Formu datu savākšana",
+   "s": "Veidlapu datu vākšana"
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and the manager role is 'pārvaldnieks' as in 'Telpas pārvaldnieks'.",
+   "was": "Formu vadītāji",
+   "s": "Veidlapu pārvaldnieki"
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'anketei iesniegumi' is ungrammatical and form is 'veidlapa', not 'anketa'.",
+   "was": "Lietotāji, kas var apskatīt un pārvaldīt anketei iesniegumi.",
+   "s": "Lietotāji, kuri var skatīt un pārvaldīt veidlapu iesniegumus."
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and 'Iesnieca' is misspelled.",
+   "was": "Iesnieca savu daļu. Forma tika nosūtīta nākamajam saņēmējam.",
+   "s": "Iesniedza savu daļu. Veidlapa tika nosūtīta nākamajam saņēmējam."
+  },
+  {
+   "id": "Common:LibraryStep3Desc",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Saņemiet rezultātus no aizpildītajām formām un izmantojiet MI aģentus, lai apstrādātu datus",
+   "s": "Saņemiet rezultātus no aizpildītajām veidlapām un izmantojiet MI aģentus, lai apstrādātu datus"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'Create form' instead of 'Save as PDF form', and form is 'veidlapa'.",
+   "was": "Izveidot formu",
+   "s": "Saglabāt kā PDF veidlapu"
+  },
+  {
+   "id": "Common:RecipientsFromTheForm",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Saņēmēji no formas",
+   "s": "Saņēmēji no veidlapas"
+  },
+  {
+   "id": "Common:ShareWithPortalUsersDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Izvēlieties konkrētus lietotājus no darbvietas un aiciniet viņus aizpildīt sākotnējo formu.",
+   "s": "Atlasiet konkrētus darbvietas lietotājus un uzaiciniet viņus aizpildīt sākotnējo veidlapu."
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The role names are left in English, and form is 'veidlapa', not 'forma'.",
+   "was": "Vadiet, kurš var piekļūt šai formu telpai. Pievienojiet Form Admins un Form Managers, lai kontrolētu atļaujas.",
+   "s": "Pārvaldiet, kurš var piekļūt šai veidlapu telpai. Pievienojiet veidlapu administratorus un veidlapu pārvaldniekus, lai kontrolētu atļaujas."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and 'Vadītojiet' is not a correct verb form.",
+   "was": "Vadītojiet savu abonementa plānu un maksājumu detaļas šai formu telpai.",
+   "s": "Pārvaldiet šīs veidlapu telpas abonementa plānu un maksājumu informāciju."
+  },
+  {
+   "id": "Common:TourCollectData",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'anketa'.",
+   "was": "Iestatiet automātisku datu savākšanu no pabeigtajām anketām. Eksportējiet rezultātus uz XLSX vai savienojiet ar MySQL datubāzi.",
+   "s": "Iestatiet automātisku datu vākšanu no aizpildītajām veidlapām. Eksportējiet rezultātus uz XLSX vai pievienojiet MySQL datubāzi."
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and 'Katrā mape' has the wrong case.",
+   "was": "Katrā mape ir saglabātas visas iesniegtās konkrētas formas kopijas, organizētas pēc iesniegšanas.",
+   "s": "Katrā mapē ir visas konkrētas veidlapas iesniegtās kopijas, sakārtotas pēc iesniegumiem."
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and the sentence has wrong cases ('no cilvēkiem, kuri', 'projektā').",
+   "was": "Katrai mapei atbilst konkrēta forma un tā satur projektā saglabātos failus no cilvēkiem, kuri sākuši aizpildīt, bet vēl nav tos iesnieguši.",
+   "s": "Katra mape atbilst konkrētai veidlapai un satur to cilvēku melnraksta failus, kuri ir sākuši aizpildīšanu, bet vēl nav iesnieguši veidlapu."
+  },
+  {
+   "id": "Common:TourLibrary",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' and template is 'veidne' in the interface.",
+   "was": "Pārlūkojiet gatavus formu šablonus. Izvēlieties šablonu, lai ātri izveidotu jaunu formu, ne sākot no nulles.",
+   "s": "Pārlūkojiet gatavas veidlapu veidnes. Izvēlieties veidni, lai ātri izveidotu jaunu veidlapu, nesākot no nulles."
+  },
+  {
+   "id": "Common:TourMyForms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Šī ir Jūsu galvenā darbvieta. Visas Jūsu PDF formas ir saglabātas šeit. Augšupielādējiet jaunas formas vai izveidojiet tās no nulles.",
+   "s": "Šī ir jūsu galvenā darbvieta. Šeit tiek glabātas visas jūsu PDF veidlapas. Augšupielādējiet jaunas veidlapas vai izveidojiet tās no nulles."
+  },
+  {
+   "id": "Common:TourPlusButton",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Izmantojiet šo pogu, lai augšupielādētu esošas PDF formas vai izveidotu jaunas no nulles.",
+   "s": "Izmantojiet šo pogu, lai augšupielādētu esošas PDF veidlapas vai izveidotu jaunas no nulles."
+  },
+  {
+   "id": "Common:TourPlusButtonTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Pievienot formas",
+   "s": "Pievienot veidlapas"
+  },
+  {
+   "id": "Common:WelcomeFeature1",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' and template is 'veidne' in the interface.",
+   "was": "Izveidot PDF formas no šabloniem vai no nulles",
+   "s": "Izveidojiet PDF veidlapas no veidnēm vai no nulles"
+  },
+  {
+   "id": "Common:WelcomeFeature1Title",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and it is the creation that is smart, not the form.",
+   "was": "Viedas formas izveide",
+   "s": "Vieda veidlapu izveide"
+  },
+  {
+   "id": "Common:WelcomeToAIForms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and 'Laipni šeit' is not a Latvian greeting.",
+   "was": "Laipni šeit MI Formās",
+   "s": "Laipni lūdzam MI Veidlapās"
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrationsDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'savienojiet ekrānbalstīšos formu' is meaningless, and 'webhooks' and form have settled Latvian terms.",
+   "was": "Izmantojiet webhooks, lai nosūtītu datus savā sistēmā, vai savienojiet ekrānbalstīšos formu ar tūkstošiem dienestiem caur Zapier.",
+   "s": "Izmantojiet tīmekļa aizķeres, lai nosūtītu datus uz savu sistēmu, vai savienojiet veidlapas ar tūkstošiem pakalpojumu, izmantojot Zapier."
+  },
+  {
+   "id": "Files:FormRoomCreationLimit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Izveidošana balstoties uz vairākiem failiem un mapēm nav pieejama šāda tipa telpai. Lai izveidotu šādu telpu, dodieties uz {{sectionName}} sadaļu vai izmantojiet vienu no PDF formām.",
+   "s": "Izveide, pamatojoties uz vairākiem failiem un mapēm, šāda veida telpai nav pieejama. Lai izveidotu šādu telpu, dodieties uz sadaļu {{sectionName}} vai izmantojiet vienu no PDF veidlapām."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFile",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and 'Lūkojiet MI' does not mean ask AI.",
+   "was": "Lūkojiet MI, lai izpētītu šīs formas atbildes, izveidotu secinājumus un vizualizētu datus.",
+   "s": "Lūdziet MI izpētīt šīs veidlapas atbildes, sagatavot secinājumus un vizualizēt datus."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and 'izklātes tabula' is a wrong term for spreadsheet ('izklājlapa').",
+   "was": "Formas atbildes automātiski tiek saglabātas \"Complete\" mapē kā izklātes tabula.",
+   "s": "Veidlapu atbildes tiek automātiski saglabātas mapē \"Complete\" kā izklājlapa."
+  },
+  {
+   "id": "InfoPanel:FormRoomResultsFolderNote",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The sentence is garbled ('Rezultā mapeādīsies') and cannot be read.",
+   "was": "Rezultā mapeādīsies pēc pirmā veiktās formas iesnieg.",
+   "s": "Rezultātu mape parādīsies pēc pirmās veidlapas iesniegšanas."
+  },
+  {
+   "id": "InfoPanel:FormRoomNoSubmissionsYet",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'iesniegums' is masculine, so 'nevienas iesnieguma' does not agree.",
+   "was": "Vēl nav nevienas iesnieguma.",
+   "s": "Vēl nav neviena iesnieguma."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and the role is 'Veidlapas aizpildītājs'.",
+   "was": "Rediģēšana apturēs iesniegumus un paslēps formu no Formas aizpildītājiem.",
+   "s": "Rediģēšana apturēs iesniegšanu un paslēps veidlapu no veidlapu aizpildītājiem."
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'implement a pause for editing submissions' instead of pausing submissions in order to edit the form.",
+   "was": "Īstenot pauzi iesniegumu rediģēšanai?",
+   "s": "Vai apturēt iesniegšanu, lai rediģētu?"
+  },
+  {
+   "id": "Settings:BlankForm",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Tukša {{organizationName}} PDF forma",
+   "s": "Tukša {{organizationName}} PDF veidlapa"
+  },
+  {
+   "id": "Webhooks:FormFilledOut",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Forma aizpildīta",
+   "s": "Veidlapa aizpildīta"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface; the same event elsewhere is 'Veidlapa apturēta'.",
+   "was": "Forma pārtraukta",
+   "s": "Veidlapa apturēta"
+  },
+  {
+   "id": "Webhooks:FormSubmit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Forma iesniegta",
+   "s": "Veidlapa iesniegta"
+  },
+  {
+   "id": "CompletedForm:FormVDRFinalizedDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and 'visu saņēmēju puses' lacks the preposition 'no'.",
+   "was": "Forma ir pilnībā aizpildīta visu saņēmēju puses un tagad ir pabeigta. Tā ir pieejama tikai skatīšanai.",
+   "s": "Visi saņēmēji ir pilnībā aizpildījuši veidlapu, un tā tagad ir pabeigta. Tā ir pieejama tikai skatīšanai."
+  },
+  {
+   "id": "CompletedForm:FormVDRNextRecepientDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa', and 'dalīties ar saiti dalībniekiem' has a wrong construction.",
+   "was": "Paziņojums jau ir nosūtīts lietotājam, kas norādīts kā pirmais saņēmējs, mudinot viņu aizpildīt formu. Jūs varat pāriet uz telpu vai dalīties ar aizpildīšanas saiti dalībniekiem.",
+   "s": "Paziņojums jau ir nosūtīts lietotājam, kas norādīts kā pirmais saņēmējs, aicinot viņu aizpildīt veidlapu. Varat pāriet uz telpu vai kopīgot aizpildīšanas saiti ar dalībniekiem."
+  },
+  {
+   "id": "CompletedForm:FormVDRYouFirstRecepientDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' in the interface, not 'forma'.",
+   "was": "Jums ir uzdots aizpildīt formu kā pirmajam saņēmējam. Jūsu e-pastā ir nosūtīts paziņojums. Jūs varat sākt aizpildīt to tūlīt vai kopēt aizpildīšanas saiti un atgriezties vēlāk.",
+   "s": "Jums ir uzdots aizpildīt veidlapu kā pirmajam saņēmējam. Uz jūsu e-pastu ir nosūtīts paziņojums. Varat sākt to aizpildīt tūlīt vai nokopēt aizpildīšanas saiti un atgriezties vēlāk."
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to select a language instead of a country, and 'form templates' became 'template samples'.",
+   "was": "Izvēlieties valodu, lai apskatītu pieejamos veidņu paraugus.",
+   "s": "Atlasiet valsti, lai pārlūkotu pieejamās veidlapu veidnes"
+  },
+  {
+   "id": "Common:FillOutTheForm",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'veršlas' is not a word; form is 'veidlapa'.",
+   "was": "Aizpild veršlas",
+   "s": "Aizpildīt veidlapu"
+  },
+  {
+   "id": "Common:FormEditor",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Left in English.",
+   "was": "Form Editor",
+   "s": "Veidlapu redaktors"
+  },
+  {
+   "id": "Common:SelectorInfoBarOfVDRDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Form is translated as 'veidne' (template), and 'Kopīvojiet' is misspelled.",
+   "was": "Kopīvojiet savu veidni, izmantojot Virtuālo datu telpu. Piešķiriet dalībniekiem atbilstošas lomas telpā, lai viņi varētu aizpildīt veidni atbilstoši. Izvēlieties esošu telpu vai izveidojiet jaunu.",
+   "s": "Kopīgojiet savu veidlapu, izmantojot virtuālo datu telpu. Piešķiriet telpas dalībniekiem saņēmēju lomas, lai viņi varētu atbilstoši aizpildīt veidlapu. Atlasiet esošu telpu vai izveidojiet jaunu."
+  },
+  {
+   "id": "Common:StartFillingBarDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form is 'veidlapa' and member is 'dalībnieks', not 'loceklis'.",
+   "was": "Izvēlieties, kas aizpildīs laukus katram saņēmēja lomai šajā formā. Izvēlieties saņēmēja lomu un piešķiriet to telpas loceklim.",
+   "s": "Atlasiet, kas aizpildīs laukus katrai saņēmēja lomai šajā veidlapā. Atlasiet saņēmēja lomu un piešķiriet to telpas dalībniekam"
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still names the old 'oform' format instead of the PDF form.",
+   "was": "Ievadiet paroli, lai saglabātu kā oform",
+   "s": "Ievadiet paroli, lai saglabātu kā PDF veidlapu"
+  },
+  {
+   "id": "Files:SyncWithDatabasePending",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'velaplnotaūtīšanas' is not a word and hides the meaning 'form submission'.",
+   "was": "{{count}} tabulas tiks izveidotas pēc pirmā velaplnotaūtīšanas",
+   "s": "{{count}} tabulas tiks izveidotas pēc pirmās veidlapas iesniegšanas"
+  },
+  {
+   "id": "Files:SyncWithDatabaseSuccess",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'veklas' is a broken word for 'veidlapas', and the gender does not agree.",
+   "was": "Visas veklas būs sinhronizēti ar ārējo datubāzi fona režīmā",
+   "s": "Visas veidlapas tiks sinhronizētas ar ārējo datubāzi fonā"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFolder",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'Formulāras' and 'venaklā' are not words; form is 'veidlapa'.",
+   "was": "Formulāras atbildes tiek glabātas šeit, savienotā datubāzē. Lai analizētu datus ar MI, atveriet konkrētu venaklā un noklikšķiniet uz \"Ask AI\".",
+   "s": "Veidlapu atbildes tiek glabātas šeit, pievienotajā datubāzē. Lai analizētu datus ar MI, atveriet konkrētu veidlapu un noklikšķiniet uz \"Ask AI\"."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionRoom",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'vematu' is not a word; form is 'veidlapa', and 'Analizēj' is a broken form.",
+   "was": "Analizēj datus ar \"Ask AI\", izveidojiet diagrammas un atklājiet ieskatus. Izvēlieties vematu un noklikšķiniet uz \"Ask AI\", lai sāktu.",
+   "s": "Analizējiet datus ar \"Ask AI\", veidojiet diagrammas un atklājiet ieskatus. Atlasiet veidlapu un noklikšķiniet uz \"Ask AI\", lai sāktu."
+  },
+  {
+   "id": "Common:EmptyLibrary",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Nav pieejami šabloni šajā bibliotēkā.",
+   "s": "Šajā bibliotēkā nav pieejamu veidņu."
+  },
+  {
+   "id": "Common:FromTemplateGallery",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "No šablonu galerijas",
+   "s": "No veidņu galerijas"
+  },
+  {
+   "id": "Common:FromTemplateGalleryDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Izveidojiet telpu ar gatavu veidlapu no šablonu galerijas. Varat rediģēt veidlapu un uzaicināt dalībniekus to aizpildīt.",
+   "s": "Izveidojiet telpu ar gatavu veidlapu no veidņu galerijas. Varat rediģēt veidlapu un uzaicināt dalībniekus to aizpildīt."
+  },
+  {
+   "id": "Common:LibraryHeroDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Template is 'veidne' in most of the interface, and 'rediējiet' is misspelled.",
+   "was": "Izvēlieties šablonu, rediējiet un aizpildiet to, pēc tam savāciet un analizējiet atbildes ar MI aģentiem",
+   "s": "Izvēlieties veidni, rediģējiet un aizpildiet to, pēc tam apkopojiet un analizējiet atbildes ar MI aģentiem"
+  },
+  {
+   "id": "Common:LibraryHeroTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Izveidot dokumentus no gataviem šabloniem",
+   "s": "Izveidojiet dokumentus no gatavām veidnēm"
+  },
+  {
+   "id": "Common:LibrarySampleDocuments",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Izvēlieties šablonu, lai aizpildītu",
+   "s": "Izvēlieties veidni, ko aizpildīt"
+  },
+  {
+   "id": "Common:LibraryStatsSubtitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The phrase is ungrammatical ('Profesionālie šablonu ar MI-darbību'), and template is 'veidne'.",
+   "was": "Profesionālie šablonu ar MI-darbību datu savākšanu",
+   "s": "Profesionālas veidnes ar MI atbalstītu datu vākšanu"
+  },
+  {
+   "id": "Common:LibraryStatsTemplates",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "{{count}} šablonu pieejami valodā {{language}}",
+   "s": "{{count}} veidnes pieejamas valodā: {{language}}"
+  },
+  {
+   "id": "Common:LibraryStatsTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Iespējoti šablonu vienā klikšķījumā' is ungrammatical and says enabled instead of ready-made.",
+   "was": "Iespējoti šablonu vienā klikšķījumā",
+   "s": "Gatavas veidnes vienmēr pa rokai"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne', and the informal 'Pārlūko' breaks the formal register.",
+   "was": "Pārlūko {{count}} šablonus, kas pieejami {{language}}",
+   "s": "Pārlūkojiet {{count}} veidnes, kas pieejamas valodā: {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep1DescShort",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Pārlūkojiet pieejamos šablonus bibliotēkā",
+   "s": "Pārlūkojiet bibliotēkā pieejamās veidnes"
+  },
+  {
+   "id": "Common:LibraryStep1Title",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Izvēlēties šablonu",
+   "s": "Izvēlieties veidni"
+  },
+  {
+   "id": "Common:LibraryStep2Desc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Personalizējiet šablonu un kopīgojiet to aizpildīšanai",
+   "s": "Pielāgojiet veidni un kopīgojiet to aizpildīšanai"
+  },
+  {
+   "id": "Common:LibraryTemplateAbout",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Par šablonu",
+   "s": "Par šo veidni"
+  },
+  {
+   "id": "Common:LibraryTemplateHowTo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Kā izmantot šablonu",
+   "s": "Kā izmantot šo veidni"
+  },
+  {
+   "id": "Common:TemplateGallery",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Šablonu galerija",
+   "s": "Veidņu galerija"
+  },
+  {
+   "id": "Common:UseTemplate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Izmantojiet šablonu",
+   "s": "Izmantot šo veidni"
+  },
+  {
+   "id": "EmptyView:FormFromGalleryOptionDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Atlasiet gatavu PDF veidlapu šablonu galerijā un pievienojiet to telpai.",
+   "s": "Atlasiet gatavu PDF veidlapu veidņu galerijā un pievienojiet to telpai."
+  },
+  {
+   "id": "Settings:DefaultTemplateApplied",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Template is 'veidne', and 'Iemprogrammētais defaulta' is not Latvian for new default.",
+   "was": "Iemprogrammētais defaulta šablons ir piemērots.",
+   "s": "Jaunā noklusējuma veidne ir piemērota."
+  },
+  {
+   "id": "Settings:DefaultTemplateRestored",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' and default is 'noklusējuma' in the interface.",
+   "was": "Standarta šablons ir atjaunots.",
+   "s": "Noklusējuma veidne ir atjaunota."
+  },
+  {
+   "id": "Settings:DefaultTemplatesDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' and default is 'noklusējuma' in the interface.",
+   "was": "Iestatiet standarta šablonus DOCX, XLSX, PPTX un PDF veidlapām. Šie šabloni tiek piemēroti automātiski, kad lietotāji izveido jaunus dokumentus, pamatojoties uz viņu valodu un reģionu. Augšupielādējiet jaunus šablonus vai atiestatiet tos uz noklusējuma vērtību.",
+   "s": "Iestatiet noklusējuma veidnes DOCX, XLSX, PPTX failiem un PDF veidlapām. Šīs veidnes tiek piemērotas automātiski, kad lietotāji izveido jaunus dokumentus, pamatojoties uz viņu valodu un reģionu. Augšupielādējiet jaunas veidnes vai atiestatiet tās uz noklusējuma vērtību."
+  },
+  {
+   "id": "Settings:DocumentTemplates",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Template is 'veidne' in most of the interface, not 'šablons'.",
+   "was": "Dokumentu šabloni",
+   "s": "Dokumentu veidnes"
+  },
+  {
+   "id": "Common:AddTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'atzīme' in most strings; the same English is translated 'Pievienot atzīmi' elsewhere.",
+   "was": "Pievienojiet tagu",
+   "s": "Pievienot atzīmi"
+  },
+  {
+   "id": "Common:CreateTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'atzīme' in most strings, not 'tags'.",
+   "was": "Izveidot tagu",
+   "s": "Izveidot atzīmi"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'atzīme' in most strings, not 'birka'.",
+   "was": "Izveidot birku",
+   "s": "Izveidot atzīmi"
+  },
+  {
+   "id": "Common:DeleteTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'atzīme' in most strings, not 'tags'.",
+   "was": "Dzēst tagu",
+   "s": "Dzēst atzīmi"
+  },
+  {
+   "id": "Common:EditTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'atzīme' in most strings, not 'tags'.",
+   "was": "Rediģēt tagu",
+   "s": "Rediģēt atzīmi"
+  },
+  {
+   "id": "Common:NoTags",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'zīme' means sign; tag is 'atzīme'.",
+   "was": "Nav zīmju",
+   "s": "Nav atzīmju"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English word 'tag' is left in the text; tag is 'atzīme'.",
+   "was": "<1>{{tag}}</1> tag noņemts.",
+   "s": "Atzīme <1>{{tag}}</1> noņemta."
+  },
+  {
+   "id": "Files:RoomTagsTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Tag is 'atzīme' in most strings, not 'birka'.",
+   "was": "Birkas tiks piemērotas telpai, kas tiks izveidota, pamatojoties uz šo veidni.",
+   "s": "Atzīmes tiks piemērotas telpai, kas tiks izveidota, pamatojoties uz šo veidni."
+  },
+  {
+   "id": "Common:MoveToTrashItems",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Papirkokšus' is a broken word; the section is called 'Miskaste'.",
+   "was": "Šie {{itemCount}} elementi tiks pārvietoti uz Papirkokšus.",
+   "s": "Šie {{itemCount}} vienumi tiks pārvietoti uz Miskasti."
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Miskaste', not 'atkritne'.",
+   "was": "Pārvieto uz atkritni",
+   "s": "Pārvieto uz miskasti"
+  },
+  {
+   "id": "Webhooks:FileTrashed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Miskaste', not 'atkritne'.",
+   "was": "Fails pārvietots uz atkritni",
+   "s": "Fails pārvietots uz miskasti"
+  },
+  {
+   "id": "Webhooks:FolderTrashed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Miskaste', not 'atkritne'.",
+   "was": "Mape pārvietota uz atkritni",
+   "s": "Mape pārvietota uz miskasti"
+  },
+  {
+   "id": "DeleteDialog:FilePermanentlyDeleted",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "A stray word 'atkritums' (waste) stands after 'Fails'.",
+   "was": "Fails atkritums tiks pastāvīgi izdzēsts no {{trashSection}}.",
+   "s": "Fails tiks neatgriezeniski izdzēsts no {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:FolderPermanentlyDeleted",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the file will be deleted, but the dialog is about a folder.",
+   "was": "Šis fails tiks neatgriežami izdzēsts no {{trashSection}}.",
+   "s": "Mape tiks neatgriezeniski izdzēsta no {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:ItemsPermanentlyDeleted",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'priekšmeti' are physical objects; interface items are 'vienumi'.",
+   "was": "Šie priekšmeti tiks pastāvīgi izņemti no {{trashSection}}.",
+   "s": "Šie vienumi tiks neatgriezeniski izdzēsti no {{trashSection}}."
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesForever",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'files' is lost and there is an extra closing brace.",
+   "was": "Jūs gatavojaties dzēst <strong>{{filesCount}}}</strong>.",
+   "s": "Jūs gatavojaties dzēst <strong>failus ({{filesCount}})</strong>."
+  },
+  {
+   "id": "WebPlugins:DeletePluginTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugin is 'spraudnis' in the interface, not 'pieliknis'.",
+   "was": "Vai izdzēst pielikni?",
+   "s": "Vai izdzēst spraudni?"
+  },
+  {
+   "id": "WebPlugins:ExpandFunctionality",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugin is 'spraudnis' in the interface, not 'pielikne'.",
+   "was": "Izvērst funkcionalitāti, izmantojot pieliknes SDK",
+   "s": "Paplašiniet funkcionalitāti, izmantojot spraudņu SDK"
+  },
+  {
+   "id": "WebPlugins:PluginLoadedSuccessfully",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Papildinājums' is the term for a paid add-on; plugin is 'spraudnis'.",
+   "was": "Papildinājums ielādēts veiksmīgi",
+   "s": "Spraudnis veiksmīgi ielādēts"
+  },
+  {
+   "id": "WebPlugins:PluginSDK",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Plugin is 'spraudnis' in the interface, not 'pievienotājprogramma'.",
+   "was": "Pievienotājprogrammas SDK",
+   "s": "Spraudņu SDK"
+  },
+  {
+   "id": "Common:PluginEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'iespējot' in the interface, and 'aktivēts' is not the standard form.",
+   "was": "Spraudnis aktivēts",
+   "s": "Spraudnis iespējots"
+  },
+  {
+   "id": "Common:PluginDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'atspējot' in the interface, and 'deaktivēts' is not the standard form.",
+   "was": "Spraudnis deaktivēts",
+   "s": "Spraudnis atspējots"
+  },
+  {
+   "id": "Common:FolderSizeExceedsLimit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Pasta' does not mean folder; the term is 'mape'.",
+   "was": "Pasta ir pārāk liela. Maksimālais izmērs ir {{maxSize}}.",
+   "s": "Mape ir pārāk liela. Maksimālais lielums ir {{maxSize}}."
+  },
+  {
+   "id": "Common:FoldersSizeExceedsLimit",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Pasta katloši' is meaningless; folders are 'mapes'.",
+   "was": "Pasta katloši ir pārāk lielas. Maksimālais izmērs ir {{maxSize}}.",
+   "s": "Mapes ir pārāk lielas. Maksimālais lielums ir {{maxSize}}."
+  },
+  {
+   "id": "Common:SelectFolder",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Folder is 'mape' in the interface, not 'direktorija'.",
+   "was": "Izvēlēties direktoriju",
+   "s": "Atlasīt mapi"
+  },
+  {
+   "id": "Common:CreateDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Māpē' is misspelled.",
+   "was": "Māpē būs divi dažādi faili.",
+   "s": "Mapē būs divi dažādi faili."
+  },
+  {
+   "id": "Common:SkipDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the original location instead of the destination folder, and 'Failam netiks veikta kopēšana' is clumsy.",
+   "was": "Failam netiks veikta kopēšana. Oriģinālais fails tiks saglabāts sākotnējā vietā.",
+   "s": "Neviens fails netiks kopēts. Oriģinālais fails tiks saglabāts mērķa mapē."
+  },
+  {
+   "id": "CreateEditRoomDialog:RootFolderLabel",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "Left in English.",
+   "was": "Root Folder",
+   "s": "Saknes mape"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSize",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'karplašu' is not a word for folder; the term is 'mape'.",
+   "was": "Maksimālo karplašu izmērs",
+   "s": "Maksimālais mapes lielums"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Kaugas' is not a word for folder; the term is 'mape'.",
+   "was": "Kaugas, kas ir lielāks par šo izmēru, nebūs augšupielādēts.",
+   "s": "Mape, kas ir lielāka par šo lielumu, netiks augšupielādēta."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizePerFolder",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'karplaumes' is not a word for folder; the term is 'mape'.",
+   "was": "Maksimālo karplaumes izmērs katrai karplaumei",
+   "s": "Maksimālais lielums katrai mapei"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFoldersSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Kaļnieki' and 'augslodīti' are not words for folders and uploaded.",
+   "was": "Kaļnieki lielāks par šo izmēru netiks augslodīti.",
+   "s": "Mapes, kas ir lielākas par šo lielumu, netiks augšupielādētas."
+  },
+  {
+   "id": "JavascriptSdk:MultipleFolders",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'karaktēju' is not a word for folders; the term is 'mapes'.",
+   "was": "Daudzi karaktēju",
+   "s": "Vairākas mapes"
+  },
+  {
+   "id": "JavascriptSdk:MultipleFoldersDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'karaktēras' is not a word for folders; the term is 'mapes'.",
+   "was": "Lietotāji var augšupielādēt vairākas karaktēras vienā darbībā.",
+   "s": "Lietotāji var augšupielādēt vairākas mapes vienā darbībā."
+  },
+  {
+   "id": "JavascriptSdk:SelectDestinationFolder",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'aplokātu' and 'augslainots' are not words for folder and uploaded.",
+   "was": "Izvēliet aplokātu, kur saglabās augslainots saturs.",
+   "s": "Atlasiet mapi, kurā tiks glabāts augšupielādētais saturs."
+  },
+  {
+   "id": "JavascriptSdk:SingleFolder",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Vieruplašā karosta' is meaningless; it must say one folder.",
+   "was": "Vieruplašā karosta",
+   "s": "Viena mape"
+  },
+  {
+   "id": "JavascriptSdk:SingleFolderDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'vāciņu' means a cover, not a folder, and the sentence is broken.",
+   "was": "Tikslā var augšupielādēt vāciņu vienā laikā.",
+   "s": "Vienlaikus var augšupielādēt tikai vienu mapi."
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'auglātāju', 'auglāt' and 'karaktērijā' are not words for uploader, upload and folder.",
+   "was": "Iekļaujiet auglātāju, lai ļautu lietotājiem auglāt failus izvēlētajā karaktērijā.",
+   "s": "Ieguliet augšupielādētāju, lai ļautu lietotājiem augšupielādēt failus atlasītajā mapē."
+  },
+  {
+   "id": "JavascriptSdk:UploadFoldersDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'karaktāru' is not a word for folders; the term is 'mapes'.",
+   "was": "Lietotāji var augšupielādēt pilnas karaktāru ar savu struktūru.",
+   "s": "Lietotāji var augšupielādēt veselas mapes ar to struktūru."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'auglādēts' is not a word for uploaded, and the sentence is ungrammatical.",
+   "was": "Failu izmērs ir lielāks par šo un nevar tikti auglādēts.",
+   "s": "Fails, kas ir lielāks par šo lielumu, netiks augšupielādēts."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFilesSizeDescription",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'augsloņoti' is not a word for uploaded.",
+   "was": "Faili, kas ir lielāki par šo izmēru, nevar tikti augsloņoti.",
+   "s": "Faili, kas ir lielāki par šo lielumu, netiks augšupielādēti."
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSize",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'auglādes' is not a word; upload is 'augšupielāde'.",
+   "was": "Maksimālais kopējais auglādes apjoms",
+   "s": "Maksimālais kopējais augšupielādes apjoms"
+  },
+  {
+   "id": "JavascriptSdk:TotalSizeMustBeGreater",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'Ikkumotā auglādes' is meaningless; upload is 'augšupielāde'.",
+   "was": "Ikkumotā auglādes izmērs ir jābūt lielākam par vai vienāds ar katra faila izmēra ierobežojumu.",
+   "s": "Kopējam augšupielādes apjomam jābūt lielākam par viena faila lieluma ierobežojumu vai vienādam ar to."
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The first sentence is garbled ('Ziroma totalā izmēra') and 'neturēsies' does not mean will not start.",
+   "was": "Ziroma totalā izmēra, kas tiek augšupielādēts vienā reiz. Ja kopējais izmērs pārsniedz šo ierobežojumu, augšupielāde neturēsies.",
+   "s": "Ierobežo visu vienlaikus augšupielādēto failu kopējo lielumu. Ja kopējais lielums pārsniedz ierobežojumu, augšupielāde netiks sākta."
+  },
+  {
+   "id": "JavascriptSdk:FileFilter",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'New filter' instead of 'File filter'.",
+   "was": "Jauns filtrs",
+   "s": "Failu filtrs"
+  },
+  {
+   "id": "Common:FileInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "File is 'fails', not 'dokuments'.",
+   "was": "Dokumenta informācija",
+   "s": "Faila informācija"
+  },
+  {
+   "id": "Common:Rename",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'Pārnamedot' is not a word; the interface verb is 'pārdēvēt'.",
+   "was": "Pārnamedot",
+   "s": "Pārdēvēt"
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Rename is 'pārdēvēt' elsewhere in the interface.",
+   "was": "Pārsaukt mapi",
+   "s": "Pārdēvēt mapi"
+  },
+  {
+   "id": "AiSuggestions:FilesFolderRenameFolderPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Rename is 'pārdēvēt' elsewhere in the interface.",
+   "was": "Pārsauciet mapi pašreizējā mapē un pirms izmaiņu veikšanas parādiet ierosināto izmaiņu. Ja šī informācija nav norādīta, pajautājiet man jauno nosaukumu.",
+   "s": "Pārdēvējiet mapi pašreizējā mapē un pirms izmaiņu veikšanas parādiet ierosināto izmaiņu. Ja šī informācija nav norādīta, pajautājiet man jauno nosaukumu."
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the folder was moved, but it was renamed.",
+   "was": "Mape '{{folderTitle}}' ir pārvietota uz '{{newFoldedTitle}}'",
+   "s": "Mape '{{folderTitle}}' ir pārdēvēta par '{{newFoldedTitle}}'"
+  },
+  {
+   "id": "Common:Member",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Member is 'dalībnieks' everywhere else, including the plural 'Dalībnieki'.",
+   "was": "Loceklis (-e)",
+   "s": "Dalībnieks"
+  },
+  {
+   "id": "Files:MeAndMembers",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The text is in Dutch.",
+   "was": "Ik en leden ({{ membersCount }})",
+   "s": "Es un dalībnieki ({{ membersCount }})"
+  },
+  {
+   "id": "Settings:InvitationSettingsMobile",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Member is 'dalībnieks', not 'loceklis'.",
+   "was": "Konfigurējiet uzaicinājuma opcijas jūsu darbvietas iekšējiem locekļiem un ārējiem viesiem.",
+   "s": "Konfigurējiet uzaicinājumu opcijas jūsu darbvietas iekšējiem dalībniekiem un ārējiem viesiem."
+  },
+  {
+   "id": "Settings:InviteViaContacts",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Member is 'dalībnieks', not 'biedrs', and invite is 'uzaicināt'.",
+   "was": "Aicināt biedrus, izmantojot {{sectionName}}",
+   "s": "Uzaicināt dalībniekus, izmantojot {{sectionName}}"
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guests list is called 'Viesi', not 'Ielūgti lietotāji' (invited users).",
+   "was": "Pievienojiet esošos darbvietas kontaktus. Vai aiciniet jaunus lietotājus personīgi pa e-pastu. Jaunie lietotāji tiks pievienoti jūsu Ielūgti lietotāji sarakstā.",
+   "s": "Pievienojiet esošās darbvietas kontaktpersonas. Vai uzaiciniet jaunus lietotājus personīgi pa e-pastu. Jaunie lietotāji tiks pievienoti jūsu sarakstam Viesi."
+  },
+  {
+   "id": "Common:RoleRoomManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is named 'Telpas pārvaldnieks', not 'vadītājs'.",
+   "was": "Telpas vadītāji var pārvaldīt piešķirtās telpas, uzaicināt jaunus lietotājus un piešķirt lomas zem viņu līmeņa.",
+   "s": "Telpas pārvaldnieki var pārvaldīt piešķirtās telpas, uzaicināt jaunus lietotājus un piešķirt lomas, kas ir zem viņu līmeņa."
+  },
+  {
+   "id": "Common:UserMaxAvailableRoleWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'telpas un superadministratori' reads as 'rooms and super admins'; the role is 'telpas administrators'.",
+   "was": "Viesiem un lietotājiem nevar piešķirt Telpas pārvaldnieka lomu. Norādītajai lomai ir piemēroti tikai telpas un superadministratori.",
+   "s": "Viesiem un lietotājiem nevar piešķirt telpas pārvaldnieka lomu. Norādītajai lomai ir piemēroti tikai telpas administratori un superadministratori."
+  },
+  {
+   "id": "Common:UserAgentMaxAvailableRoleWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'telpas un superadministratori' reads as 'rooms and super admins'; the role is 'telpas administrators'.",
+   "was": "Viesiem un lietotājiem nevar piešķirt Aģenta vadītāja lomu. Norādītajai lomai ir piemēroti tikai telpas un superadministratori.",
+   "s": "Viesiem un lietotājiem nevar piešķirt aģenta vadītāja lomu. Norādītajai lomai ir piemēroti tikai telpas administratori un superadministratori."
+  },
+  {
+   "id": "Common:KnowledgeBaseOwnerSelectorInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'telpas vai superadministrators' reads as 'rooms or a super admin'; the role is 'telpas administrators'.",
+   "was": "Tikai telpas vai superadministrators var kļūt par zināšanu bāzes īpašnieku",
+   "s": "Tikai telpas administrators vai superadministrators var kļūt par zināšanu bāzes īpašnieku"
+  },
+  {
+   "id": "Common:PeopleSelectorInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'telpas vai superadministrators' reads as 'rooms or a super admin'; the role is 'telpas administrators'.",
+   "was": "Tikai telpas vai superadministrators var kļūt par telpas īpašnieku",
+   "s": "Tikai telpas administrators vai superadministrators var kļūt par telpas īpašnieku"
+  },
+  {
+   "id": "Common:SkillSetOwnerSelectorInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'telpas vai superadministrators' reads as 'rooms or a super admin'; the role is 'telpas administrators'.",
+   "was": "Tikai telpas vai superadministrators var kļūt par prasmju kopas īpašnieku",
+   "s": "Tikai telpas administrators vai superadministrators var kļūt par prasmju kopas īpašnieku"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Full admin is 'superadministrators', not 'pilntiesīgs administrators'.",
+   "was": "Izvēlieties, vai sadaļu Izstrādātāja rīki var redzēt visi lietotāji (izņemot viesus), vai ierobežojiet to tikai īpašniekam un pilntiesīgiem administratoriem, atlasot Atspējots.",
+   "s": "Izvēlieties, vai sadaļu Izstrādātāja rīki var redzēt visi lietotāji (izņemot viesus), vai ierobežojiet to tikai īpašniekam un superadministratoriem, atlasot Atspējots."
+  },
+  {
+   "id": "Common:Storage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Uzglabāšana' is the act of storing; the storage space is 'krātuve' in the interface.",
+   "was": "Uzglabāšana",
+   "s": "Krātuve"
+  },
+  {
+   "id": "Common:BuyStorage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Uzglabāšana' is the act of storing; storage is 'krātuve'.",
+   "was": "Iegādāties uzglabāšanu",
+   "s": "Iegādāties krātuvi"
+  },
+  {
+   "id": "Common:StorageAndQuota",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Uzglabāšana' is the act of storing; storage is 'krātuve'.",
+   "was": "Uzglabāšana / kvota",
+   "s": "Krātuve / kvota"
+  },
+  {
+   "id": "Common:TemporaryStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Uzglabāšana' is the act of storing; storage is 'krātuve'.",
+   "was": "Pagaidu uzglabāšana",
+   "s": "Pagaidu krātuve"
+  },
+  {
+   "id": "Common:ReducedStorage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Samkurāts' is a broken word, and storage is 'krātuve'.",
+   "was": "Samkurāts saglabāšanas telpa",
+   "s": "Samazināta krātuve"
+  },
+  {
+   "id": "Common:AdditionalStorageInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Papildu atdevumu' means additional return, not additional storage.",
+   "was": "Papildu atdevumu",
+   "s": "Papildu krātuve"
+  },
+  {
+   "id": "Common:AdjustStorageToExactAmount",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Pamaņojiet' is not a word, and storage is 'krātuve'.",
+   "was": "Pamaņojiet uzglabāšanu tieši tā apjoma, kas jums ir nepieciešams",
+   "s": "Pielāgojiet krātuvi tieši jums nepieciešamajam apjomam"
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Izmaiņot plānojumu' is broken for 'change scheduled', and storage adjustment is 'Krātuves pielāgošana'.",
+   "was": "Izmaiņot plānojumu: Uzglabāšanas korekcija, {{fromSize}} → {{toSize}}",
+   "s": "Ieplānotas izmaiņas: krātuves pielāgošana, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:NewTotalStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'saglabāšanas apjoms' is the amount of saving; storage is 'krātuve'.",
+   "was": "Jauns kopējais saglabāšanas apjoms ({{storageUnit}})",
+   "s": "Jaunais kopējais krātuves apjoms ({{storageUnit}})"
+  },
+  {
+   "id": "Common:StorageCapacityUpdated",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Atmiņas tilpums' is memory capacity, and storage is 'krātuve'.",
+   "was": "Atmiņas tilpums ir atjaunots",
+   "s": "Krātuves apjoms ir atjaunināts"
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling strings for agents, knowledge bases and skill sets say 'krātuves ierobežojums'.",
+   "was": "Uzglabāšanas ierobežojums telpā pārsniegts (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Telpas krātuves ierobežojums pārsniegts (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage quota is 'krātuves kvota' everywhere else.",
+   "was": "Uzglabāšanas kvota ir iestatīta katram aģentam. Jūs varat mainīt šo vērtību vai izslēgt uzglabāšanas limitu.",
+   "s": "Krātuves kvota ir iestatīta katram aģentam. Varat mainīt šo vērtību vai izslēgt krātuves ierobežojumu."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'puases' and 'krāvnē' are misspelled for 'puses' and 'krātuvē'.",
+   "was": "Faili tiek glabāti trešās puases {{thirdpartyTitle}} krāvnē mapē \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "Faili tiek glabāti trešās puses {{thirdpartyTitle}} krātuvē, mapē \"{{thirdpartyFolderName}}\".\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "MainBar:StorageAndRoomHeader",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage space is 'krātuves vieta', and the plural 'vietu' is wrong here.",
+   "was": "Uzglabāšanas vietu un telpu skaita ierobežojums drīzumā tiks pārsniegts",
+   "s": "Drīzumā tiks pārsniegts krātuves vietas un telpu skaita ierobežojums"
+  },
+  {
+   "id": "MainBar:StorageAndRoomLimitHeader",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Storage space is 'krātuves vieta' in the interface.",
+   "was": "Ir sasniegts uzglabāšanas vietas un telpu skaita ierobežojums",
+   "s": "Ir sasniegts krātuves vietas un telpu skaita ierobežojums"
+  },
+  {
+   "id": "Common:StorageQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'atspējot' in all other quota messages.",
+   "was": "Krātuves kvota ir atslēgta.",
+   "s": "Krātuves kvota ir atspējota."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'glabvietu' is not a word; Result storage is 'rezultātu krātuve' in the sibling role descriptions.",
+   "was": "Aģentu vadītāji var pārvaldīt piešķirto MI aģentu, uzaicināt jaunus lietotājus un piešķirt lomas, kas ir zem viņu līmeņa.\nViņi var izmantot čatu, augšupielādēt zināšanu failus, strādāt ar Rezultātu glabvietu un pārvaldīt čata iestatījumus.",
+   "s": "Aģentu vadītāji var pārvaldīt piešķirto MI aģentu, uzaicināt jaunus lietotājus un piešķirt lomas, kas ir zem viņu līmeņa.\nViņi var izmantot čatu, augšupielādēt zināšanu failus, strādāt ar rezultātu krātuvi un pārvaldīt čata iestatījumus."
+  },
+  {
+   "id": "Common:AdditionalBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same service is 'dublējumkopija' in the sibling strings, not 'atsargkopija'.",
+   "was": "Papildu atsargkopija",
+   "s": "Papildu dublējumkopija"
+  },
+  {
+   "id": "Common:AdditionalBackups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same service is 'dublējumkopijas' in the sibling strings, not 'atsargkopijas'.",
+   "was": "Papildu atsargkopijas",
+   "s": "Papildu dublējumkopijas"
+  },
+  {
+   "id": "Common:AdditionalBackupsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same service is 'dublējumkopijas' in the sibling strings, not 'atsargkopijas'.",
+   "was": "Papildu atsargkopijas atspējotas",
+   "s": "Papildu dublējumkopijas atspējotas"
+  },
+  {
+   "id": "Common:AdditionalBackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same service is 'dublējumkopijas' in the sibling strings, not 'atsargkopijas'.",
+   "was": "Papildu atsargkopijas nav pieejamas — papildiet maku",
+   "s": "Papildu dublējumkopijas nav pieejamas — papildiniet maku"
+  },
+  {
+   "id": "Common:AdditionalBackupsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same service is 'dublējumkopijas' in the sibling strings, not 'atsargkopijas'.",
+   "was": "<1>Papildu atsargkopijas</1> ({{currency}} par 1 atsargkopiju)",
+   "s": "<1>Papildu dublējumkopijas</1> ({{currency}} par 1 dublējumkopiju)"
+  },
+  {
+   "id": "Common:AutoBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The process is 'dublēšana' in the interface, for example 'automātiskā dublēšana'.",
+   "was": "Automātiskā rezerves kopēšana",
+   "s": "Automātiskā dublēšana"
+  },
+  {
+   "id": "Common:AvailableBackups",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'atsargokopie' is a broken word and does not agree with 'Pieejami'.",
+   "was": "Pieejami atsargokopie",
+   "s": "Pieejamās dublējumkopijas"
+  },
+  {
+   "id": "Common:BackupCreatedSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'rezerves kopija'.",
+   "was": "Rezerves kopija veiksmīgi izveidota.",
+   "s": "Dublējumkopija veiksmīgi izveidota."
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Izveidoiet' and 'var tikt izveidot' are broken forms, and backup is 'dublējumkopija'.",
+   "was": "Izveidoiet atsargkopijas, lai aizsargātu savus datus. Atsargkopijas var tikt izveidot manuāli vai automātiski.",
+   "s": "Izveidojiet dublējuma failus, lai aizsargātu savus datus. Dublējumkopijas var izveidot manuāli vai automātiski."
+  },
+  {
+   "id": "Common:BackupList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'rezerves kopija'.",
+   "was": "Rezerves kopiju saraksts",
+   "s": "Dublējumkopiju saraksts"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup file is 'dublējuma fails' in the interface.",
+   "was": "Rezerves kopijas failu nevar saglabāt Veidlapu aizpildīšanas telpā, jo šajā telpas tipā var saglabāt tikai PDF veidlapas.",
+   "s": "Dublējuma failu nevar saglabāt veidlapu aizpildīšanas telpā, jo šāda veida telpā var būt tikai PDF veidlapas."
+  },
+  {
+   "id": "Common:Backups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'atsargkopija'.",
+   "was": "Atsargkopijas",
+   "s": "Dublējumkopijas"
+  },
+  {
+   "id": "Common:BackupsAvailable",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Ieglabāšanas kopijas' is not a term; backups are 'dublējumkopijas'.",
+   "was": "Ieglabāšanas kopijas pieejamas — {{currency}} par kopiju",
+   "s": "Dublējumkopijas pieejamas — {{currency}} par dublējumkopiju"
+  },
+  {
+   "id": "Common:BackupServiceEnabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Rezerves pakalpojums' means a spare service; the service is 'Dublēšanas pakalpojums'.",
+   "was": "Rezerves pakalpojums veiksmīgi aktivēts.",
+   "s": "Dublēšanas pakalpojums veiksmīgi iespējots."
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The text is nonsense about paying for housing instead of backups and topping up the wallet.",
+   "was": "Pagaidu nepieejami — papildiet makdienas mājokļa apmaksinājumu",
+   "s": "Dublējumkopijas nav pieejamas — papildiniet maku"
+  },
+  {
+   "id": "Common:BilledBackups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'atsargkopija'.",
+   "was": "Apmaksātās atsargkopijas: {{count}}",
+   "s": "Apmaksātās dublējumkopijas: {{count}}"
+  },
+  {
+   "id": "Common:BilledBackupsLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'atsargkopija'.",
+   "was": "Apmaksātās atsargkopijas",
+   "s": "Apmaksātās dublējumkopijas"
+  },
+  {
+   "id": "Common:EmptyBackupList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'rezerves kopija'.",
+   "was": "Vēl nav izveidotas rezerves kopijas. Izveidojiet vismaz vienu rezerves kopiju, lai tā parādītos šajā sarakstā.",
+   "s": "Vēl nav izveidota neviena dublējumkopija. Izveidojiet vismaz vienu dublējumkopiju, lai tā parādītos šajā sarakstā."
+  },
+  {
+   "id": "Common:FeeAppliesToEachBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', and 'rezerveskopiju' is misspelled.",
+   "was": "Lūdzu, ņemiet vērā: par katru rezerveskopiju tiek iekasēta maksa.",
+   "s": "Lūdzu, ņemiet vērā: par katru dublējumkopiju tiek iekasēta maksa."
+  },
+  {
+   "id": "Common:FreeBackups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling string says 'Bezmaksas dublējumkopijas'.",
+   "was": "Bezmaksas atsargkopijas: {{count}}",
+   "s": "Bezmaksas dublējumkopijas: {{count}}"
+  },
+  {
+   "id": "Common:MaxCopies",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'rezerves dublējumu' is a tautology; the term is 'dublējumkopija'.",
+   "was": "Maksimālais rezerves dublējumu skaits: {{copiesCount}}",
+   "s": "Maksimālais dublējumkopiju skaits: {{copiesCount}}"
+  },
+  {
+   "id": "Common:NoBackupsUsedInMonth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'atsargkopija'.",
+   "was": "{{month}} nav izmantota neviena atsargkopija",
+   "s": "{{month}} nav izmantota neviena dublējumkopija"
+  },
+  {
+   "id": "Common:PayAsYouGoEmptyDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'atsargkopija'.",
+   "was": "Atsargkopijas un MI lietojums tiks parādīti šeit",
+   "s": "Dublējumkopijas un MI lietojums tiks parādīti šeit"
+  },
+  {
+   "id": "Common:PerBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'rezerves kopija'.",
+   "was": "{{currency}} par 1 rezerves kopiju",
+   "s": "{{currency}} par 1 dublējumkopiju"
+  },
+  {
+   "id": "Common:PreparingBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'rezerves kopija'.",
+   "was": "Sagatavo rezerves kopiju",
+   "s": "Sagatavo dublējumkopiju"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'saglabāšanas fails' is a save file, not a backup file, and 'atgrenojat' is not a word.",
+   "was": "Ja jūsu konts nav iekļauts saglabāšanas failā, jūs zaudēsiet piekļuvi. Lūdzu, pārliecinieties, ka atgrenojat pareizo saglabāšanas failu, jo šo darbību nevar atgriezties.",
+   "s": "Ja jūsu konts nav iekļauts dublējuma failā, jūs zaudēsiet piekļuvi. Lūdzu, pārliecinieties, ka atjaunojat no pareizā dublējuma faila, jo šo darbību nevar atsaukt."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmBoldText",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'kopumācijas faila' is not a word; the backup file is 'dublējuma fails'.",
+   "was": "Jūs drīz atjaunosiet darbvietu no kopumācijas faila.",
+   "s": "Jūs gatavojaties atjaunot darbvietu no dublējuma faila."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'kopiju' is any copy; the backup is 'dublējumkopija'.",
+   "was": "Atjaunot kopiju",
+   "s": "Atjaunot no dublējumkopijas"
+  },
+  {
+   "id": "Common:RestoreBackupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup file is 'dublējuma fails'; 'rezerves fails' is a spare file.",
+   "was": "Atjaunojiet savu darbvietu no iepriekš saglabāta rezerves faila.",
+   "s": "Atjaunojiet savu darbvietu no iepriekš saglabāta dublējuma faila."
+  },
+  {
+   "id": "Common:WalletSectionDescriptionAddons",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The add-on is 'dublējumkopijas' in the interface, not 'atsargkopijas'.",
+   "was": "Maks ļauj jums viegli iegādāties papildinājumus, piemēram, krātuvi, MI rīkus un atsargkopijas. Pievienojiet kredītus un atlasiet nepieciešamos <1>papildinājumus</1>, lai sāktu.",
+   "s": "Maks ļauj jums viegli iegādāties papildinājumus, piemēram, krātuvi, MI rīkus un dublējumkopijas. Pievienojiet kredītus un atlasiet nepieciešamos <1>papildinājumus</1>, lai sāktu."
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup copy is 'dublējumkopija', not 'rezerves kopija'.",
+   "was": "Krātuves šifrēšana var aizņemt laiku. Šī procesa laikā darbvietas nebūs pieejamas. Pārliecinieties, ka jums ir pietiekami daudz vietas krātuvē un ka ir izveidotas datu rezerves kopijas. Neaizmirstiet atspējot automātisko dublēšanu un pārtraukt jebkādu notiekošu dublēšanu. Pretējā gadījumā tas tiks izdarīts automātiski.",
+   "s": "Krātuves šifrēšana var aizņemt laiku. Šī procesa laikā darbvietas nebūs pieejamas. Pārliecinieties, ka jums ir pietiekami daudz vietas krātuvē un ka ir izveidotas datu dublējumkopijas. Neaizmirstiet atspējot automātisko dublēšanu un pārtraukt jebkādu notiekošu dublēšanu. Pretējā gadījumā tas tiks izdarīts automātiski."
+  },
+  {
+   "id": "Common:PaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method has four translations; the action next to it says 'maksājuma veids'.",
+   "was": "Apmaksas veids",
+   "s": "Maksājuma veids"
+  },
+  {
+   "id": "Common:LinkPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+   "was": "Piesaistīt maksāšanas metodi",
+   "s": "Piesaistīt maksājuma veidu"
+  },
+  {
+   "id": "Common:NoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksājumu metode'.",
+   "was": "Nav saistīta maksājumu metode",
+   "s": "Nav piesaistīts neviens maksājuma veids"
+  },
+  {
+   "id": "Common:NoPaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', and 'iecelts' does not agree with 'Persona'.",
+   "was": "Lai piekļūtu maksas pakalpojumiem, lūdzu, pievienojiet apmaksas veidu. Persona, kas to pievienos, automātiski tiks iecelts par šī konta maksātāju.",
+   "s": "Lai piekļūtu maksas pakalpojumiem, lūdzu, piesaistiet maksājuma veidu. Persona, kas to pievienos, automātiski tiks iecelta par šī konta maksātāju."
+  },
+  {
+   "id": "Common:PaymentMethodLinked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+   "was": "Maksāšanas metode piesaistīta",
+   "s": "Maksājuma veids piesaistīts"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+   "was": "Maksāšanas metode atsaistīta",
+   "s": "Maksājuma veids atsaistīts"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+   "was": "<1>Maksāšanas metode atsaistīta.</1> Lai to pievienotu, lūdzu, sekojiet šai saitei. <2>Pievienot maksāšanas metodi</2>",
+   "s": "<1>Maksājuma veids atsaistīts.</1> Lai to pievienotu, lūdzu, izmantojiet šo saiti. <2>Pievienot maksājuma veidu</2>"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+   "was": "<1>Maksāšanas metode atsaistīta.</1> Lai to pievienotu, lūdzu, sazinieties ar maksātāju <2>{{email}}</2>",
+   "s": "<1>Maksājuma veids atsaistīts.</1> Lai to pievienotu, lūdzu, sazinieties ar maksātāju <2>{{email}}</2>"
+  },
+  {
+   "id": "Common:PromoCodeNeedsCard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+   "was": "Vispirms piesaistiet maksāšanas metodi.",
+   "s": "Vispirms piesaistiet maksājuma veidu."
+  },
+  {
+   "id": "Common:ReachedOutPayerForPayment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'apmaksas veids'.",
+   "was": "Lai pievienotu jaunu apmaksas veidu, lūdzu, sazinieties ar maksātāju",
+   "s": "Lai piesaistītu jaunu maksājuma veidu, lūdzu, sazinieties ar maksātāju"
+  },
+  {
+   "id": "Common:ServiceLimitsNoPaymentMethod",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'apmaksas veids'.",
+   "was": "Izdevumu limitiem nepieciešams apmaksas veids. Varat tos iestatīt pirms MI aģentu un rīku vai MI meklēšanas aktivizēšanas.",
+   "s": "Izdevumu limitiem nepieciešams maksājuma veids. Varat tos iestatīt pirms MI aģentu un rīku vai MI meklēšanas aktivizēšanas."
+  },
+  {
+   "id": "Common:TopUpCoverOverdueDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+   "was": "Pievienojiet kredītus, lai segtu nokavēto maksājumu. Nākamajā solī jūs droši pievienosiet maksāšanas metodi, izmantojot Stripe.",
+   "s": "Pievienojiet kredītus, lai segtu nokavēto maksājumu. Nākamajā solī jūs droši pievienosiet maksājuma veidu, izmantojot Stripe."
+  },
+  {
+   "id": "Common:TopUpCoverOverdueHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+   "was": "Minimālā summa, kas nepieciešama nokavētā maksājuma segšanai, ir <1>{{price}}</1>. Ievadītā summa tiks iekasēta pēc maksāšanas metodes pievienošanas.",
+   "s": "Minimālā summa, kas nepieciešama nokavētā maksājuma segšanai, ir <1>{{price}}</1>. Ievadītā summa tiks iekasēta pēc maksājuma veida pievienošanas."
+  },
+  {
+   "id": "Common:TopUpCreditsChargeHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+   "was": "Ievadītā summa tiks ieturēta pēc maksāšanas metodes pievienošanas",
+   "s": "Ievadītā summa tiks iekasēta pēc maksājuma veida pievienošanas"
+  },
+  {
+   "id": "Common:TopUpCreditsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksāšanas metode'.",
+   "was": "Ievadiet summu, ko vēlaties pievienot kredītu bilancei. Nākamajā solī jums tiks lūgts droši pievienot maksāšanas metodi, izmantojot Stripe.",
+   "s": "Ievadiet summu, ko vēlaties pievienot kredītu bilancei. Nākamajā solī jums būs droši jāpievieno maksājuma veids, izmantojot Stripe."
+  },
+  {
+   "id": "Common:WalletTopUpStepCardSaved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Payment method is 'maksājuma veids', not 'maksājuma metode'.",
+   "was": "Maksājuma metode saglabāta",
+   "s": "Maksājuma veids saglabāts"
+  },
+  {
+   "id": "Common:Billing",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Maksājumi' is the translation of Payments; other strings send the user to the section 'Norēķini'.",
+   "was": "Maksājumi",
+   "s": "Norēķini"
+  },
+  {
+   "id": "Common:BackToBilling",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Maksājumi' is the translation of Payments; the Billing section is 'Norēķini' in other strings.",
+   "was": "Atpakaļ uz maksājumiem",
+   "s": "Atpakaļ uz norēķiniem"
+  },
+  {
+   "id": "Common:BillingPortalNotice",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Billing is 'norēķini'; 'rēķini' are invoices.",
+   "was": "Pilnīgai rēķinu un abonementu pārvaldībai, lūdzu, apmeklējiet darbvietu.",
+   "s": "Pilnīgai norēķinu un abonementu pārvaldībai, lūdzu, apmeklējiet darbvietu."
+  },
+  {
+   "id": "Common:MigrateAgree",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing is 'norēķini' in the interface; 'fakturēšana' is issuing invoices.",
+   "was": "Es saprotu un piekrītu pārslēgt savu fakturēšanu uz {{organizationName}} maku",
+   "s": "Es saprotu un piekrītu pārslēgt savus norēķinus uz {{organizationName}} maku"
+  },
+  {
+   "id": "Common:MigrateDialogTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing is 'norēķini' in the interface; 'fakturēšana' is issuing invoices.",
+   "was": "Pārslēgties uz maka fakturēšanu",
+   "s": "Pārslēgties uz norēķiniem no maka"
+  },
+  {
+   "id": "Common:MigrateStep1Title",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing is 'norēķini' in the interface; 'fakturēšana' is issuing invoices.",
+   "was": "Fakturēšana caur Stripe beidzas šodien",
+   "s": "Norēķini, izmantojot Stripe, beidzas šodien"
+  },
+  {
+   "id": "Common:DueTodayProrationTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing date and cycle are 'norēķinu datums' and 'norēķinu cikls' in the sibling strings.",
+   "was": "Šodien jūs maksājat tikai par izvēlēto administratoru skaitu atlikušajām dienām līdz jūsu rēķina datumam. Turpmāk pilna summa tiks iekasēta vienu reizi rēķina ciklā jūsu parastajā rēķina datumā.",
+   "s": "Šodien jūs maksājat tikai par izvēlēto administratoru skaitu par atlikušajām dienām līdz jūsu norēķinu datumam. Turpmāk pilna summa tiks iekasēta vienreiz norēķinu ciklā jūsu ierastajā norēķinu datumā."
+  },
+  {
+   "id": "Common:PartialPaymentNoDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'atlikušajiem dienām' does not agree, and billing date is 'norēķinu datums'.",
+   "was": "Šodien jūs maksājat tikai par izvēlēto {{storageUnit}} daudzumu atlikušajiem dienām līdz rēķina datumam.",
+   "s": "Šodien jūs maksājat tikai par izvēlēto {{storageUnit}} daudzumu par atlikušajām dienām līdz norēķinu datumam."
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'atlikušajiem dienām' does not agree, and billing date is 'norēķinu datums'.",
+   "was": "Šodien jūs maksājat tikai par izvēlēto {{storageUnit}} daudzumu atlikušajiem dienām līdz rēķina datumam ({{startDate}} līdz {{endDate}}).",
+   "s": "Šodien jūs maksājat tikai par izvēlēto {{storageUnit}} daudzumu par atlikušajām dienām līdz norēķinu datumam (no {{startDate}} līdz {{endDate}})."
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing period is 'norēķinu periods' in the interface, not 'rēķina periods'.",
+   "was": "Jūs saglabāsiet pilnu {{amount}} piekļuvi līdz jūsu apmaksātā rēķina perioda beigām. Ja jūsu krātuves apjoms pārsniegs jauno limitu nākamā perioda sākumā, jums tiks izrēķināta maksa par faktisko lietojumu, noapaļotu līdz tuvākajam {{storageUnit}}.",
+   "s": "Jūs saglabāsiet pilnu {{amount}} piekļuvi līdz apmaksātā norēķinu perioda beigām. Ja jūsu krātuves apjoms nākamā perioda sākumā pārsniegs jauno limitu, no jums tiks iekasēta maksa par faktisko lietojumu, noapaļotu līdz tuvākajam {{storageUnit}}."
+  },
+  {
+   "id": "Common:TariffAdminAdjustmentWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Billing period is 'norēķinu periods' in the interface, not 'rēķina periods'.",
+   "was": "Jūsu pašreizējais {{admins}} administratoru limits paliek spēkā līdz jūsu rēķina perioda beigām. Ja pārsniegsiet jauno limitu, maksa tiks aprēķināta, pamatojoties uz jūsu piešķirtajiem administratoriem.",
+   "s": "Jūsu pašreizējais {{admins}} administratoru limits paliek spēkā līdz norēķinu perioda beigām. Ja pārsniegsiet jauno limitu, maksa tiks aprēķināta, pamatojoties uz jūsu piešķirtajiem administratoriem."
+  },
+  {
+   "id": "Common:RemainingDays",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Atlikušie dienu skaits' does not agree.",
+   "was": "Atlikušie dienu skaits norēķinu periodā: {{count}}",
+   "s": "Atlikušo dienu skaits norēķinu ciklā: {{count}}"
+  },
+  {
+   "id": "Common:CancelSubscription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Atstāt' means leave or keep, so the button says the opposite of cancel.",
+   "was": "Atstāt abonementu",
+   "s": "Atcelt abonementu"
+  },
+  {
+   "id": "Common:CancelChange",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Atcel' is third person, not the infinitive used on buttons.",
+   "was": "Atcel izmaiņu",
+   "s": "Atcelt izmaiņu"
+  },
+  {
+   "id": "Common:CancellationScheduled",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Mainīgota grafiks' and 'Abonamenta' are broken words.",
+   "was": "Mainīgota grafiks: Abonamenta atcelšana, {{fromSize}} → {{toSize}}",
+   "s": "Ieplānotas izmaiņas: abonementa atcelšana, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:CurrentSubscription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Pašējā' is a broken word, and subscription is 'abonements'.",
+   "was": "Pašējā abonēšana",
+   "s": "Pašreizējais abonements"
+  },
+  {
+   "id": "Common:NoActiveSubscription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Subscription is 'abonements'; 'abonēšana' is the act of subscribing.",
+   "was": "Nav aktīvas abonēšanas",
+   "s": "Nav aktīva abonementa"
+  },
+  {
+   "id": "Common:NoSpendingActivityDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Subscription is 'abonements'; 'abonēšana' is the act of subscribing.",
+   "was": "Lietošanas un abonēšanas maksas šeit parādīsies automātiski",
+   "s": "Lietošanas un abonementu maksas šeit parādīsies automātiski"
+  },
+  {
+   "id": "Common:NoUpcomingPaymentsDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'abonemetu' is misspelled.",
+   "was": "Vēl nav aktīvo abonemetu vai ieplānoto maksājumu.",
+   "s": "Vēl nav aktīvu abonementu vai ieplānotu maksājumu"
+  },
+  {
+   "id": "Common:SubscriptionDeactivated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Subscription is 'abonements', and 'neapmaksīšana' is not a word.",
+   "was": "Abonēšana deaktivizēta – neapmaksīšana",
+   "s": "Abonements deaktivizēts — nav veikts maksājums"
+  },
+  {
+   "id": "Common:SubscriptionDeactivatedNonPayment",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'neapmaksīšana' is not a word.",
+   "was": "Abonements deaktivizēts – neapmaksīšana",
+   "s": "Abonements deaktivizēts — nav veikts maksājums"
+  },
+  {
+   "id": "Common:SubscriptionWillBeAutomaticallyRenewed",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Abonējums' is not a word; subscription is 'abonements'.",
+   "was": "Abonējums tiks automātiski atjaunots <1>datā {{finalDate}}</1>",
+   "s": "Abonements tiks automātiski atjaunots <1>{{finalDate}}</1>"
+  },
+  {
+   "id": "Common:UsageDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Subscription is 'abonements'; 'abonēšana' is the act of subscribing.",
+   "was": "Pārskatiet savus izdevumus pēc pakalpojuma. Uz lietošanu balstīti pakalpojumi rāda faktiskās izmaksas; abonēšana rāda mēneša maksu par izvēlēto periodu.",
+   "s": "Pārskatiet savus izdevumus pa pakalpojumiem. Uz lietojumu balstītiem pakalpojumiem tiek rādītas faktiskās izmaksas; abonementiem tiek rādīta mēneša maksa par izvēlēto periodu."
+  },
+  {
+   "id": "Common:GoToTariffPlan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Atbrauciet uz tarifu planu' means come by vehicle and 'planu' lacks the diacritic.",
+   "was": "Atbrauciet uz tarifu planu",
+   "s": "Doties uz tarifa plānu"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'maketu' means a mock-up; wallet is 'maks'.",
+   "was": "Jūsu maketu fondi ir nepietiski. Lūdzu, papildiet savu maketu.",
+   "s": "Jūsu makā nav pietiekami daudz līdzekļu. Lūdzu, papildiniet maku."
+  },
+  {
+   "id": "Common:Wallet",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Maka' is the genitive; the section name must be in the nominative.",
+   "was": "Maka",
+   "s": "Maks"
+  },
+  {
+   "id": "Common:TopUpWallet",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Papildīt' is wrong; all other strings use 'Papildināt'.",
+   "was": "Papildīt maku",
+   "s": "Papildināt maku"
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'credits' is left in English and 'ienštiks' is not a word.",
+   "was": "Pievienot credits automātiski ienštiks {{organizationName}} MI un padara modeļus pieejamus visiem lietotājiem. Turpināt?",
+   "s": "Kredītu pievienošana automātiski iespējos {{organizationName}} MI un padarīs modeļus pieejamus visiem lietotājiem. Vai turpināt?"
+  },
+  {
+   "id": "Common:MigrateWalletCurrencyNote",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Credits are 'kredīti'; 'krediti' lacks the diacritic.",
+   "was": "Maka krediti tiek glabāti un izmantoti valūtā {{currency}}",
+   "s": "Maka kredīti tiek glabāti un izmantoti valūtā {{currency}}"
+  },
+  {
+   "id": "Common:AboutPrivacyPolicy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Privacy policy is 'konfidencialitātes politika' in all other strings.",
+   "was": "Privātuma politika",
+   "s": "Konfidencialitātes politika"
+  },
+  {
+   "id": "DocsConnect:CopySecretKey",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+   "was": "Kopēt privāto atslēgu",
+   "s": "Kopēt slepeno atslēgu"
+  },
+  {
+   "id": "DocsConnect:EditorPreviewFailed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+   "was": "Neizdevās ielādēt redaktora priekšskatījumu. Pārbaudiet instances adresi un privāto atslēgu.",
+   "s": "Neizdevās ielādēt redaktora priekšskatījumu. Pārbaudiet instances adresi un slepeno atslēgu."
+  },
+  {
+   "id": "DocsConnect:SecretKeyLabel",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+   "was": "Privātā atslēga",
+   "s": "Slepenā atslēga"
+  },
+  {
+   "id": "Settings:ApiKeyLifetime",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+   "was": "<1>Lietderīgās lietošanas laiks ir iestatīts.</1> Privātā atslēga tiks deaktivizēta pēc: {{days}} dienām",
+   "s": "<1>Derīguma laiks ir iestatīts.</1> Slepenā atslēga tiks deaktivizēta pēc: {{days}} dienām"
+  },
+  {
+   "id": "Settings:CreateNewSecretKey",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+   "was": "Izveidot jaunu privāto atslēgu",
+   "s": "Izveidot jaunu slepeno atslēgu"
+  },
+  {
+   "id": "Settings:DeleteSecretKey",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+   "was": "Dzēst privāto atslēgu",
+   "s": "Dzēst slepeno atslēgu"
+  },
+  {
+   "id": "Settings:DeleteSecretKeyDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the success message already says 'Slepenā atslēga'.",
+   "was": "Privātā atslēga tiks neatgriezeniski dzēsta. Šo darbību nevarēsiet atcelt.",
+   "s": "Slepenā atslēga tiks neatgriezeniski dzēsta. Šo darbību nevarēsiet atsaukt."
+  },
+  {
+   "id": "Settings:DocumentServiceSecretKey",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+   "was": "Privātā atslēga",
+   "s": "Slepenā atslēga"
+  },
+  {
+   "id": "Settings:EditSecretKey",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the success message already says 'Slepenā atslēga'.",
+   "was": "Rediģēt privāto atslēgu",
+   "s": "Rediģēt slepeno atslēgu"
+  },
+  {
+   "id": "Settings:KeyLifetimeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+   "was": "Iestatiet lietderīgās lietošanas laiku, lai automātiski deaktivizētu privāto atslēgu pēc noteikta perioda. Lietderīgās lietošanas laiks sākas no atslēgas izveides brīža.",
+   "s": "Iestatiet derīguma laiku, lai automātiski deaktivizētu slepeno atslēgu pēc noteikta perioda, skaitot no tās izveides brīža"
+  },
+  {
+   "id": "Settings:NewSecretKey",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the secret key is 'slepenā atslēga'.",
+   "was": "Jauna privātā atslēga",
+   "s": "Jauna slepenā atslēga"
+  },
+  {
+   "id": "Settings:SecretKeyCreated",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Privātā atslēga' is a private key; the sibling messages say 'Slepenā atslēga'.",
+   "was": "Privātā atslēga ir veiksmīgi izveidota",
+   "s": "Slepenā atslēga ir veiksmīgi izveidota"
+  },
+  {
+   "id": "Settings:DeleteTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Theme is 'dizains' in the interface, also in the title of the same dialog.",
+   "was": "Izdzēst tēmu",
+   "s": "Izdzēst dizainu"
+  },
+  {
+   "id": "Settings:DeleteThemeNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Theme is 'dizains' in the interface, also in the title of the same dialog.",
+   "was": "Tēma tiks neatgriezeniski izdzēsta. Šo darbību nevarēs atsaukt.",
+   "s": "Dizains tiks neatgriezeniski izdzēsts. Šo darbību nevarēs atsaukt."
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Theme is translated both 'dizains' and 'tēma' in one sentence.",
+   "was": "Automātiski pārslēdzieties starp gaišiem un tumšiem dizainiem atkarībā no pašreizējās darbvirsmas redaktoru tēmas.",
+   "s": "Automātiski pārslēdziet gaišo un tumšo dizainu atkarībā no darbvirsmas redaktoru pašreizējā dizaina."
+  },
+  {
+   "id": "Common:WhiteLabelLogoSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The light and dark themes are called 'Gaišs dizains' and 'Tumšs dizains'.",
+   "was": "Augšupielādējiet savu logotipu ar caurspīdīgu fonu (PNG, SVG vai JPG) gan gaišajai, gan tumšajai tēmai, vai vienkārši ievadiet tekstu zemāk, un mēs izveidosim to jūsu vietā.",
+   "s": "Augšupielādējiet savu logotipu ar caurspīdīgu fonu (PNG, SVG vai JPG) gan gaišajam, gan tumšajam dizainam vai vienkārši ievadiet tekstu zemāk, un mēs izveidosim to jūsu vietā."
+  },
+  {
+   "id": "Common:AIChat",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hyphen and the capital letter are wrong; the plural is written 'MI čati'.",
+   "was": "MI-Čats",
+   "s": "MI čats"
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Čat' lacks the Latvian ending.",
+   "was": "MI Čat",
+   "s": "MI čats"
+  },
+  {
+   "id": "Common:CreateChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One chat is 'čats' in 'Jauns čats' and 'Visi čati'.",
+   "was": "Izveidot tērzēšanu",
+   "s": "Izveidot čatu"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'MI Čat pogu' lacks the ending; the button is 'MI čats'.",
+   "was": "Katrs pabeigts fails tiek nosaukts ar numuru, iesniegēja vārdu un iesniegšanas datumu. Izmantojiet MI Čat pogu, lai uzdotu jautājumus vai saņemtu kopsavilkumus par iesniegumiem.",
+   "s": "Katra aizpildītā faila nosaukumā ir numurs, iesniedzēja vārds un iesniegšanas datums. Izmantojiet pogu MI čats, lai uzdotu jautājumus vai saņemtu kopsavilkumus par iesniegumiem."
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Completed form copies are 'aizpildīti'; 'Pabeigti iesniegumi' reads as finished applications.",
+   "was": "Pabeigti iesniegumi",
+   "s": "Aizpildītie iesniegumi"
+  },
+  {
+   "id": "Settings:AIChatQuotaDisabled",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hyphen and the capital letter in 'MI-Čata' are wrong.",
+   "was": "MI-Čata kvota ir veiksmīgi atspējota.",
+   "s": "MI čata kvota ir veiksmīgi atspējota."
+  },
+  {
+   "id": "Settings:AIChatQuotaEnabled",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hyphen and the capital letter in 'MI-Čata' are wrong.",
+   "was": "MI-Čata kvota ir veiksmīgi iespējota.",
+   "s": "MI čata kvota ir veiksmīgi iespējota."
+  },
+  {
+   "id": "Settings:DefineQuotaPerAIChat",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hyphen and the capital letter in 'MI-Čatam' are wrong.",
+   "was": "Definējiet kvotu MI-Čatam",
+   "s": "Definējiet kvotu MI čatam"
+  },
+  {
+   "id": "Settings:QuotaPerAIChat",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hyphen and the capital letter in 'MI-Čatam' are wrong.",
+   "was": "Kvota MI-Čatam",
+   "s": "Kvota MI čatam"
+  },
+  {
+   "id": "Settings:QuotasDescriptionWithAIChat",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hyphen and the capital letter in 'MI-Čatam' are wrong.",
+   "was": "Iestatiet krātuves ierobežojumus lietotājiem, telpām un MI-Čatam.",
+   "s": "Iestatiet krātuves ierobežojumus lietotājiem, telpām un MI čatam."
+  },
+  {
+   "id": "Settings:SetDefaultAIChatQuota",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The hyphen and the capital letter in 'MI-Čatā' are wrong.",
+   "was": "Iestatiet noklusējuma krātuves kvotu aģentiem, prasmju kopām un zināšanu bāzēm MI-Čatā. Vēlāk to var pielāgot katram no tiem atsevišķi.",
+   "s": "Iestatiet noklusējuma krātuves kvotu aģentiem, prasmju kopām un zināšanu bāzēm MI čatā. Vēlāk to var pielāgot katram no tiem atsevišķi."
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'tērzētājs' is a person who chats and 'darina' does not mean powered; chat is 'čats'.",
+   "was": "Dažāds un elastīgs tērzētājs, ko darina jūsu izvēlētā teksta modelis. Izmantojiet to, lai risinātu ikdienas uzdevumus un sadarbotos pie teksta dokumentiem, izklājlapām un prezentācijām. Visi faili, kas pievienoti telpai, tiek automātiski izmantoti kā konteksts jūsu sarunās ar tērzētāju.",
+   "s": "Daudzpusīgs čats, kura pamatā ir jūsu izvēlētais teksta modelis. Izmantojiet to, lai risinātu ikdienas uzdevumus un sadarbotos darbā ar teksta dokumentiem, izklājlapām un prezentācijām. Visi telpai pievienotie faili tiek automātiski izmantoti kā konteksts jūsu sarunās čatā."
+  },
+  {
+   "id": "Common:AIChatInAnyAppDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'tērzētājs' is a person who chats; chat is 'čats'.",
+   "was": "Iebūvēts MI tērzētājs katrā redaktorā un visās lietotnēs. Uzdodiet jautājumus par dokumentu, ar ko strādājat, veidojiet teksta melnrakstus vai saņemiet skaidrojumus — bez cilņu pārslēgšanas.",
+   "s": "Iebūvēts MI čats katrā redaktorā un visās lietotnēs. Uzdodiet jautājumus par dokumentu, ar ko strādājat, veidojiet teksta melnrakstus vai saņemiet skaidrojumus — bez cilņu pārslēgšanas."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is 'MI' in Latvian, also in the first sentence of this text.",
+   "was": "Aktivizējiet MI, lai tērzētu ar saviem aģentiem, piekļūtu viņu zināšanu bāzei un ļautu tiem veikt uzdevumus jūsu lietotnēs. AI izmantošana tiek iekasēta no jūsu maka atlikuma.",
+   "s": "Aktivizējiet MI, lai tērzētu ar saviem aģentiem, piekļūtu viņu zināšanu bāzei un ļautu tiem veikt uzdevumus jūsu lietotnēs. Maksa par MI izmantošanu tiek iekasēta no jūsu maka atlikuma."
+  },
+  {
+   "id": "Common:ChooseAIAgentDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'saņemt MI sarunu' means receive an AI conversation instead of chatting with AI.",
+   "was": "Izvēlieties aģentu, kurā vēlaties saņemt MI sarunu par atlasīto failu. Jūs varat izvēlēties esošu aģentu.",
+   "s": "Atlasiet aģentu, kurā vēlaties tērzēt ar MI par atlasīto failu. Varat izvēlēties esošu aģentu."
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called 'MI Arbitrs' everywhere else.",
+   "was": "MI šķīrējtiesnesis",
+   "s": "MI Arbitrs"
+  },
+  {
+   "id": "Common:DashboardArbiterInstallBulletAIDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The arbiter is 'arbitrs' everywhere else, not 'šķīrējs'.",
+   "was": "Šķīrējs novērtē katra eksperta atbildi pēc argumentācijas kvalitātes — ne ar balsu vairākumu — un sniedz vienu uzticamu secinājumu.",
+   "s": "Arbitrs novērtē katra eksperta atbildi pēc argumentācijas kvalitātes — ne ar balsu vairākumu — un sniedz vienu uzticamu secinājumu."
+  },
+  {
+   "id": "Common:DashboardArbiterInstallConfirmIntro",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The arbiter is 'arbitrs' everywhere else, not 'šķīrējs'.",
+   "was": "Uzdodiet to pašu jautājumu vairākiem MI ekspertiem un ļaujiet šķīrējam izvērtēt viņu atbildes — pēc tam saņemiet vienu labi pamatotu spriedumu. Mēs visu iestatīsim pēc brīža.",
+   "s": "Uzdodiet vienu un to pašu jautājumu vairākiem MI ekspertiem un ļaujiet arbitram izvērtēt viņu atbildes — pēc tam saņemiet vienu labi pamatotu spriedumu. Mēs visu iestatīsim pēc brīža."
+  },
+  {
+   "id": "Common:AIProvider",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Provider is 'pakalpojumu sniedzējs' in the API key, model and error texts.",
+   "was": "MI nodrošinātājs",
+   "s": "MI pakalpojumu sniedzējs"
+  },
+  {
+   "id": "Common:AiChatAIOffStandaloneAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI provider is 'MI pakalpojumu sniedzējs' in the sibling texts.",
+   "was": "Pievienojiet MI nodrošinātāju, lai izveidotu aģentus ar savām prasmju kopām un zināšanu bāzēm un kopīgotu tos ar savu komandu.",
+   "s": "Pievienojiet MI pakalpojumu sniedzēju, lai izveidotu aģentus ar savām prasmju kopām un zināšanu bāzēm un kopīgotu tos ar savu komandu."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Lūdziet' takes the accusative, and AI provider is 'MI pakalpojumu sniedzējs' in the sibling text.",
+   "was": "Lūdziet <1>superadministratoram</1> savienot un iespējot MI nodrošinātāju darbvietas iestatījumos, lai analizētu veidlapu datus ar \"Ask AI\", izveidotu diagrammas un atklātu ieskatus.",
+   "s": "Lūdziet <1>superadministratoru</1> pievienot un iespējot MI pakalpojumu sniedzēju darbvietas iestatījumos, lai analizētu veidlapu datus ar \"Ask AI\", izveidotu diagrammas un atklātu ieskatus."
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Left in English; the plural is 'MCP serveri'.",
+   "was": "MCP server",
+   "s": "MCP serveris"
+  },
+  {
+   "id": "Common:MCPSettingTitle",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "Left in English; the same phrase is 'MCP serveri' elsewhere.",
+   "was": "MCP servers",
+   "s": "MCP serveri"
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The page name is left in English, and service is 'pakalpojums'.",
+   "was": "Iebūvēts MI dienests, kas ir aktivizēts <1>Services</1> lapā",
+   "s": "Iebūvētais MI pakalpojums, kas iespējots lapā <1>Pakalpojumi</1>"
+  },
+  {
+   "id": "Common:KnowledgeDisabledSuccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pamatņu bāze' is not the knowledge base; the term is 'zināšanu bāze'.",
+   "was": "Pamatņu bāze veiksmīgi atspējota",
+   "s": "Zināšanu bāze veiksmīgi atspējota"
+  },
+  {
+   "id": "Common:KnowledgeUnavailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Zinu bāze' is not correct; the term is 'zināšanu bāze'.",
+   "was": "Zinu bāze nav pieejama",
+   "s": "Zināšanu bāze nav pieejama"
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled is 'atspējota', and embeddings are 'iegulumi' in the sibling strings.",
+   "was": "Zināšanu bāze pašlaik ir deaktivizēta. Lai aktivizētu semantisko meklēšanu un dokumentu apstrādi jūsu MI aģentiem, lūdzu, konfigurējiet iegulšanas nodrošinātāju darbvietas iestatījumos.",
+   "s": "Zināšanu bāze pašlaik ir atspējota. Lai aktivizētu semantisko meklēšanu un dokumentu apstrādi jūsu MI aģentiem, lūdzu, konfigurējiet iegulumu nodrošinātāju darbvietas iestatījumos."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled is 'atspējota', and embeddings are 'iegulumi' in the sibling strings.",
+   "was": "Zināšanu bāze pašlaik ir deaktivizēta. Lai aktivizētu semantisko meklēšanu un dokumentu apstrādi MI aģentiem, lūdzu, sazinieties ar superadministratoru, lai konfigurētu iegulšanas nodrošinātāju.",
+   "s": "Zināšanu bāze pašlaik ir atspējota. Lai aktivizētu semantisko meklēšanu un dokumentu apstrādi MI aģentiem, lūdzu, sazinieties ar superadministratoru, lai konfigurētu iegulumu nodrošinātāju."
+  },
+  {
+   "id": "Common:ResetKnowledgeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Šis rīcības veids' is a calque, the second sentence is broken, and disable is 'atspējot'.",
+   "was": "Šis rīcības veids izdzēsīs konfigurēto API atslēgu un atslēgs dokumentu indeksēšanu zināšanu bāzei. Pievienojot jaunus dokumentus zināšanu bāzei un strādājot ar tiem, nebūs iespējams, līdz netiks sniegta jauna atslēga.",
+   "s": "Šī darbība noņems konfigurēto API atslēgu un atspējos zināšanu bāzes dokumentu indeksēšanu. Jaunu dokumentu pievienošana zināšanu bāzei un darbs ar tiem nebūs pieejams, līdz tiks norādīta jauna atslēga."
+  },
+  {
+   "id": "OAuth:Apps",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Izmantošanas veidi' means ways of use; the section lists applications.",
+   "was": "Izmantošanas veidi",
+   "s": "Lietojumprogrammas"
+  },
+  {
+   "id": "OAuth:ApplicationDeletedSuccessfully",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pieteikums' is an application form or request; here it is a software application.",
+   "was": "Pieteikums ir veiksmīgi izdzēsts",
+   "s": "Lietojumprogramma ir veiksmīgi izdzēsta"
+  },
+  {
+   "id": "OAuth:ApplicationsDeletedSuccessfully",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pieteikumi' are requests; here they are software applications.",
+   "was": "Pieteikumi ir veiksmīgi izdzēsti",
+   "s": "Lietojumprogrammas ir veiksmīgi izdzēstas"
+  },
+  {
+   "id": "OAuth:DeleteApplication",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pieteikums' is a request; here it is a software application.",
+   "was": "Izdzēst pieteikumu",
+   "s": "Izdzēst lietojumprogrammu"
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pieteikums' is a request; here it is a software application.",
+   "was": "Ja izdzēsīsiet šo pieteikumu, visas aktīvās piekrišanas un autorizācija tiks atsauktas. Ja lietotājs mēģinās atvērt šīs lietotnes piekrišanas ekrānu, dokumentu telpā radīsies kļūda un lietotājs tiks novirzīts uz norādīto novirzīšanas vietrādi URL.",
+   "s": "Ja izdzēsīsiet šo lietojumprogrammu, visas aktīvās piekrišanas un autorizācija tiks atsauktas. Ja lietotājs mēģinās atvērt šīs lietojumprogrammas piekrišanas ekrānu, dokumentu telpā radīsies kļūda un lietotājs tiks novirzīts uz norādīto novirzīšanas vietrādi URL."
+  },
+  {
+   "id": "OAuth:DeleteApplications",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pieteikumi' are requests; here they are software applications.",
+   "was": "Dzēst pieteikumus",
+   "s": "Dzēst lietojumprogrammas"
+  },
+  {
+   "id": "OAuth:DisableApplication",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pieteikums' is a request; here it is a software application.",
+   "was": "Atspējot pieteikumu",
+   "s": "Atspējot lietojumprogrammu"
+  },
+  {
+   "id": "OAuth:DisableApplicationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pieteikums' is a request; the second sentence already says 'lietojumprogramma'.",
+   "was": "Ja atspējosiet šo pieteikumu, visas aktīvās piekrišanas un autorizācija tiks atsauktas. Ja nepieciešams, atspējoto lietojumprogrammu varat iespējot vēlāk.",
+   "s": "Ja atspējosiet šo lietojumprogrammu, visas aktīvās piekrišanas un autorizācija tiks atsauktas. Ja nepieciešams, atspējoto lietojumprogrammu varat iespējot vēlāk."
+  },
+  {
+   "id": "OAuth:DisableApplications",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pieteikumi' are requests; here they are software applications.",
+   "was": "Atspējot pieteikumus",
+   "s": "Atspējot lietojumprogrammas"
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pieteikumi' are requests, and the second sentence speaks of one application instead of several.",
+   "was": "Ja atspējosiet šos pieteikumus, visas aktīvās piekrišanas un autorizācija tiks atsauktas. Ja nepieciešams, atspējoto lietojumprogrammu varat iespējot vēlāk.",
+   "s": "Ja atspējosiet šīs lietojumprogrammas, visas aktīvās piekrišanas un autorizācija tiks atsauktas. Ja nepieciešams, atspējotās lietojumprogrammas varat iespējot vēlāk."
+  },
+  {
+   "id": "OAuth:RegisterNewApp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pieteikums' is a request, so the button says register a new request.",
+   "was": "Reģistrēt jaunu pieteikumu",
+   "s": "Reģistrēt jaunu lietojumprogrammu"
+  },
+  {
+   "id": "Settings:WebhooksDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'lietotājprogrammā' is wrong for 'lietojumprogrammā'.",
+   "was": "Veiciet pielāgotas darbības jebkurā lietotājprogrammā vai vietnē, ko jūs izmantojat, pamatojoties uz dažādiem notikumiem {{organizationName}} {{productName}}.",
+   "s": "Veiciet pielāgotas darbības jebkurā lietojumprogrammā vai vietnē, ko izmantojat, pamatojoties uz dažādiem notikumiem {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Webhooks:EventToTriggerThisWebhook",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 'tīmekļa aizķere' in this section, not 'tīmekļa āķis'.",
+   "was": "Notikums, kas aktivizēs šo tīmekļa āķi",
+   "s": "Notikums, kas aktivizēs šo tīmekļa aizķeri"
+  },
+  {
+   "id": "Webhooks:WebhookRedilivered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is 'tīmekļa aizķere' in this section; here it is left in English.",
+   "was": "Webhook ir atkārtoti piegādāts",
+   "s": "Tīmekļa aizķere ir atkārtoti piegādāta"
+  },
+  {
+   "id": "Webhooks:FileUpdated",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Failes' is misspelled.",
+   "was": "Failes atjaunināts",
+   "s": "Fails atjaunināts"
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuestsGeneralDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'viesus ar invaliditāti' means guests with a disability instead of disabled guest accounts.",
+   "was": "Ja nepieciešams, vēlāk varat izdzēst vai iespējot viesus ar invaliditāti.",
+   "s": "Ja nepieciešams, vēlāk varat izdzēst vai iespējot atspējotos viesus."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuests",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural title uses the singular 'viesi' (accusative of one guest).",
+   "was": "Atspējot viesi",
+   "s": "Atspējot viesus"
+  },
+  {
+   "id": "DeleteProfileEverDialog:ActionCannotBeUndoneGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled is 'atspējots' in all user and guest dialogs.",
+   "was": "Atlasītie deaktivizētie viesi tiks noņemti no darbvietas. Šo darbību nevarēs atsaukt.",
+   "s": "Atlasītie atspējotie viesi tiks noņemti no darbvietas. Šo darbību nevarēs atsaukt."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of deleting the account, but the dialog disables it.",
+   "was": "Lai varētu izdzēst savu kontu, jums kā šī darbvietas īpašniekam (-cei) ir jānodod īpašumtiesības citam lietotājam (-i). Lai turpinātu, lūdzu, izvēlieties jaunu īpašnieku (-ci).",
+   "s": "Lai varētu atspējot savu kontu, jums kā šīs darbvietas īpašniekam (-cei) ir jānodod īpašumtiesības citam lietotājam (-ai). Lai turpinātu, lūdzu, izvēlieties jaunu īpašnieku (-ci)."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'atspējot' in the interface, and 'deaktivēt' is not the standard form.",
+   "was": "Deaktivēt kontu",
+   "s": "Atspējot kontu"
+  },
+  {
+   "id": "PeopleTranslations:DeleteSelfProfile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'atspējot' in the interface, and 'deaktivēt' is not the standard form.",
+   "was": "Deaktivēt kontu",
+   "s": "Atspējot kontu"
+  },
+  {
+   "id": "Confirm:DeleteProfileBtn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'atspējot' in the interface, and 'deaktivēt' is not the standard form.",
+   "was": "Deaktivēt manu kontu",
+   "s": "Atspējot manu kontu"
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the account will be deleted, but it is only disabled.",
+   "was": "Uzmanību! Jūs gatavojaties izdzēst savu kontu.",
+   "s": "Uzmanību! Jūs gatavojaties atspējot savu kontu."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Quotes the button as 'Delete my account', but the button disables the account.",
+   "was": "Noklikšķinot uz \"Dzēst manu kontu\", jūs piekrītat mūsu <1>konfidencialitātes politikai.</1>",
+   "s": "Noklikšķinot uz \"Atspējot manu kontu\", jūs piekrītat mūsu <1>konfidencialitātes politikai.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the account was deleted, but it was only disabled.",
+   "was": "Jūsu konts ir veiksmīgi izdzēsts.",
+   "s": "Jūsu konts ir atspējots"
+  },
+  {
+   "id": "Common:EnableNotifications",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired action is 'Atspējot paziņojumus', so enable must be 'Iespējot'.",
+   "was": "Aktivizēt paziņojumus",
+   "s": "Iespējot paziņojumus"
+  },
+  {
+   "id": "Common:RoomNotificationsEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired message is 'Telpas paziņojumi ir atspējoti'; enabled is 'iespējoti'.",
+   "was": "Telpas paziņojumi ir aktīvi",
+   "s": "Telpas paziņojumi ir iespējoti"
+  },
+  {
+   "id": "Common:CustomFilterDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'atspējot' in the interface, and 'deaktivēts' is not the standard form.",
+   "was": "Pielāgotais filtrs atlasītajam failam ir deaktivēts",
+   "s": "Pielāgotais filtrs atlasītajam failam ir atspējots"
+  },
+  {
+   "id": "Common:CustomFilterEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item is 'Iespējot pielāgoto filtru', and 'aktivēts' is not the standard form.",
+   "was": "Pielāgotais filtrs atlasītajam failam ir aktivēts",
+   "s": "Pielāgotais filtrs atlasītajam failam ir iespējots"
+  },
+  {
+   "id": "Common:FileCustomFilterDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'atspējot' in the interface, and 'deaktivēts' is not the standard form.",
+   "was": "Pielāgotais filtrs deaktivēts.",
+   "s": "Pielāgotais filtrs atspējots."
+  },
+  {
+   "id": "Common:FileCustomFilterEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enable is 'iespējot' in the interface, and 'aktivēts' is not the standard form.",
+   "was": "Pielāgotais filtrs aktivēts.",
+   "s": "Pielāgotais filtrs iespējots."
+  },
+  {
+   "id": "Settings:DisableAiServices",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disable is 'atspējot' on all other buttons.",
+   "was": "Atslēgt {{aiServices}}",
+   "s": "Atspējot {{aiServices}}"
+  },
+  {
+   "id": "Common:LoginButton",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Ielogoties' is jargon; all other sign-in buttons say 'Pierakstīties'.",
+   "was": "Ielogoties",
+   "s": "Pierakstīties"
+  },
+  {
+   "id": "Common:Login",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The noun Login (tab and field label) is translated as the command 'sign in'.",
+   "was": "Piesakieties",
+   "s": "Pieteikšanās"
+  },
+  {
+   "id": "PeopleTranslations:StandardLogin",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'pierakšanās' is a broken word.",
+   "was": "Standarta pierakšanās",
+   "s": "Standarta pieteikšanās"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'logins' is jargon; the sibling field says 'pieteikšanās vārds'.",
+   "was": "Hosta logins",
+   "s": "Hosta pieteikšanās vārds"
+  },
+  {
+   "id": "Confirm:InviteQuotaErrorCustomizedBody",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Pieejšanās' is not a word; the login page is 'Pieteikšanās' lapa.",
+   "was": "Jūs tiksiet novirzīts uz <1>Pieejšanās</1> lapu 10 sekundēs.",
+   "s": "Pēc 10 sekundēm jūs tiksiet novirzīts uz <1>pieteikšanās</1> lapu"
+  },
+  {
+   "id": "TenantList:BackToSignIn",
+   "type": "grammar",
+   "sev": "major",
+   "d": "An infinitive is used as an attribute ('pierakstīties lapu').",
+   "was": "Atpakaļ uz pierakstīties lapu",
+   "s": "Atpakaļ uz pierakstīšanos"
+  },
+  {
+   "id": "Settings:SessionLifetimeSettingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'atteikti' means refused and 'izlogoti' is jargon; log out is 'izrakstīt'.",
+   "was": "Iestatiet, cik ilgi lietotāji paliek pieteikušies, pirms tiek automātiski atteikti. Pēc saglabāšanas visi lietotāji tiks izlogoti.",
+   "s": "Iestatiet, cik ilgi lietotāji paliek pierakstījušies, pirms tiek automātiski izrakstīti. Pēc saglabāšanas visi lietotāji tiks izrakstīti."
+  },
+  {
+   "id": "SingleSignOn:idpSignExitRequest",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'atteikšanās' reads as refusal; log out is 'izrakstīšanās'.",
+   "was": "Verificēt atteikšanās pieprasījumu parakstīšanos",
+   "s": "Pārbaudīt izrakstīšanās pieprasījumu parakstu"
+  },
+  {
+   "id": "SingleSignOn:idpSignResponseRequest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'iziešanas parakstīto atbildi' is garbled; log out is 'izrakstīšanās'.",
+   "was": "Pārbaudīt iziešanas parakstīto atbildi",
+   "s": "Pārbaudīt izrakstīšanās atbilžu parakstu"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrl",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'vienas atteikšanās' reads as one refusal; single logout is 'vienotā izrakstīšanās'.",
+   "was": "Identitātes nodrošinātāja vienas atteikšanās galapunkta vietrādis URL",
+   "s": "Identitātes nodrošinātāja vienotās izrakstīšanās galapunkta vietrādis URL"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrlTooltip",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'atteikšanās' reads as refusal; log out is 'izrakstīšanās'.",
+   "was": "Vienotās atteikšanās vietrādis URL pakalpojuma sniedzēja pusē",
+   "s": "Vietrādis URL, ko izmanto vienotajai izrakstīšanai pakalpojuma sniedzēja pusē"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'vienas atteikšanās' reads as one refusal; single logout is 'vienotā izrakstīšanās'.",
+   "was": "Pakalpojumu sniedzēja vienas atteikšanās vietrādis URL (atbalsta POST un novirzīšanas saistīšanu):",
+   "s": "Pakalpojumu sniedzēja vienotās izrakstīšanās vietrādis URL (atbalsta POST un novirzīšanas saistīšanu):"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURLTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'vienotajai iziet no sistēmas (logout) procedūrai' is ungrammatical; log out is 'izrakstīšanās'.",
+   "was": "URL, kas tiek izmantots vienotajai iziet no sistēmas (logout) procedūrai identitātes nodrošinātāja pusē",
+   "s": "Vietrādis URL, ko izmanto vienotajai izrakstīšanai identitātes nodrošinātāja pusē"
+  },
+  {
+   "id": "Common:InvitationMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Ielādes ziņojums' means loading message.",
+   "was": "Ielādes ziņojums",
+   "s": "Uzaicinājuma ziņojums"
+  },
+  {
+   "id": "Common:SendInvitation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Invitation is 'uzaicinājums' in most strings, not 'ielūgums'.",
+   "was": "Sūtīt ielūgumu",
+   "s": "Sūtīt uzaicinājumu"
+  },
+  {
+   "id": "Common:WantLeaveKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Invitation is 'uzaicinājums', and the action on the button is 'pamest'; 'atstāt' also means keep.",
+   "was": "Vai tiešām vēlaties atstāt šo zināšanu bāzi? Jūs varēsiet tai atkal pievienoties, izmantojot jaunu ielūgumu.",
+   "s": "Vai tiešām vēlaties pamest šo zināšanu bāzi? Jūs varēsiet tai atkal pievienoties, izmantojot jaunu uzaicinājumu."
+  },
+  {
+   "id": "Common:WantLeaveRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Invitation is 'uzaicinājums' in most strings, not 'ielūgums'.",
+   "was": "Vai tiešām vēlaties atstāt šo telpu? Jūs varēsiet tai atkal pievienoties, izmantojot jaunu telpas administratora ielūgumu.",
+   "s": "Vai tiešām vēlaties pamest šo telpu? Jūs varēsiet tai atkal pievienoties, izmantojot jaunu telpas administratora uzaicinājumu."
+  },
+  {
+   "id": "Common:WantLeaveSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Invitation is 'uzaicinājums' in most strings, not 'ielūgums'.",
+   "was": "Vai tiešām vēlaties atstāt šo prasmju kopu? Jūs varēsiet tai atkal pievienoties, izmantojot jaunu ielūgumu.",
+   "s": "Vai tiešām vēlaties pamest šo prasmju kopu? Jūs varēsiet tai atkal pievienoties, izmantojot jaunu uzaicinājumu."
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Invitation is 'uzaicinājums' in most strings, not 'aicinājums'.",
+   "was": "Vai tiešām vēlaties atstāt šo aģentu? Jūs varēsiet pievienoties tam atkal, saņemot jaunu aicinājumu no aģenta administratora.",
+   "s": "Vai tiešām vēlaties pamest šo aģentu? Jūs varēsiet tam atkal pievienoties, saņemot jaunu uzaicinājumu no aģenta administratora."
+  },
+  {
+   "id": "Common:LeaveAgentConversationsWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Invitation is 'uzaicinājums' in most strings, not 'aicinājums'.",
+   "was": "Vai tiešām vēlaties atstāt šo aģentu? Jūsu sarunas ar to, ieskaitot tajās esošos failus, tiks neatgriezeniski dzēstas. Jūs varēsiet pievienoties atkal, saņemot jaunu aicinājumu no aģenta vadītāja, taču jūsu sarunas netiks atjaunotas.",
+   "s": "Vai tiešām vēlaties pamest šo aģentu? Jūsu sarunas ar to, ieskaitot tajās esošos failus, tiks neatgriezeniski dzēstas. Jūs varēsiet pievienoties atkal, saņemot jaunu uzaicinājumu no aģenta vadītāja, taču jūsu sarunas netiks atjaunotas."
+  },
+  {
+   "id": "PeopleTranslations:SendInviteAgain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Invitation is 'uzaicinājums' in most strings, not 'ielūgums'.",
+   "was": "Nosūtiet ielūgumu vēlreiz",
+   "s": "Nosūtīt uzaicinājumu vēlreiz"
+  },
+  {
+   "id": "Settings:InvitationSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Invitation is 'uzaicinājums' in most strings, not 'ielūgums'.",
+   "was": "Ielūgumi",
+   "s": "Uzaicinājumi"
+  },
+  {
+   "id": "Common:UserLimitDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'italošu saiti' is not a word for invite link.",
+   "was": "Definējiet lietotāju skaitu, kas var pievienoties ar šo italošu saiti.",
+   "s": "Definējiet lietotāju skaitu, kas var pievienoties, izmantojot šo uzaicinājuma saiti."
+  },
+  {
+   "id": "EmptyView:ShareOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The share action is 'Kopīgot' on all other buttons.",
+   "was": "Koplietot telpu",
+   "s": "Kopīgot telpu"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The share action is 'Kopīgot' on all other buttons.",
+   "was": "Koplietot telpu ar visiem lietotājiem",
+   "s": "Kopīgot telpu ar visiem lietotājiem"
+  },
+  {
+   "id": "Files:SharePDFFormModalTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Nosūtīt' means send; the action is share, 'Kopīgot'.",
+   "was": "Nosūtīt PDF veidlapu",
+   "s": "Kopīgot PDF veidlapu"
+  },
+  {
+   "id": "Common:ShareDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The share action is 'Kopīgot' on all other buttons.",
+   "was": "Dalīties ar šo dokumentu",
+   "s": "Kopīgot šo dokumentu"
+  },
+  {
+   "id": "Common:ShareWithPortalUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sharing is 'kopīgošana' in the interface, not 'dalīšanās'.",
+   "was": "Dalīšanās ar darbvietas lietotājiem",
+   "s": "Kopīgošana ar darbvietas lietotājiem"
+  },
+  {
+   "id": "Common:SharingSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sharing is 'kopīgošana', and 'Iestatījumi par dalīšanos' is a clumsy calque.",
+   "was": "Iestatījumi par dalīšanos",
+   "s": "Kopīgošanas iestatījumi"
+  },
+  {
+   "id": "Common:ShareForUsers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lietotāji koplietošanai' reads as users for shared use.",
+   "was": "Lietotāji koplietošanai",
+   "s": "Kopīgot ar lietotājiem"
+  },
+  {
+   "id": "PeopleTranslations:ShareGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as sharing something with the guest, but the action shares the guest's contact.",
+   "was": "Dalīties ar viesi",
+   "s": "Kopīgot viesa kontaktinformāciju"
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'kopīmots saites' is garbled; shared is 'kopīgots'.",
+   "was": "Faila, kas kopīmots saites, derīguma termiņš beigsies <1>{{date}}</1>",
+   "s": "Ar saiti kopīgotā faila derīguma termiņš beigsies <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:PreventDownloadFile",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'kopīrots saites formātā' is garbled; it must say shared via a link.",
+   "was": "Iespējojiet šo iestatījumu, lai bloķētu šī faila lejupielādi, kas kopīrots saites formātā.",
+   "s": "Iespējojiet šo iestatījumu, lai atspējotu šī ar saiti kopīgotā faila lejupielādi."
+  },
+  {
+   "id": "Common:PreventDownloadFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'šī mapes' does not agree, and 'saites formātā' does not mean via a link.",
+   "was": "Iespējojiet šo iestatījumu, lai bloķētu failu un mapju lejupielādi no šī mapes, kas tiek kopīgota saites formātā.",
+   "s": "Iespējojiet šo iestatījumu, lai atspējotu failu un mapju lejupielādi no šīs ar saiti kopīgotās mapes"
+  },
+  {
+   "id": "DocsConnect:DownloadReport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Report is 'pārskats' in most strings, not 'atskaite'.",
+   "was": "Lejupielādēt atskaiti",
+   "s": "Lejupielādēt pārskatu"
+  },
+  {
+   "id": "DocsConnect:ReportGenerationHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Report is 'pārskats' in most strings, not 'atskaite'.",
+   "was": "Atskaites sagatavošana var aizņemt zināmu laiku. Kad tā būs gatava, tā tiks saglabāta sadaļā {{sectionName}}.",
+   "s": "Pārskata sagatavošana var aizņemt zināmu laiku. Kad tas būs gatavs, tas tiks saglabāts sadaļā {{sectionName}}."
+  },
+  {
+   "id": "Common:ReportSaveLocation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Report is 'pārskats' in most strings, not 'atskaite'.",
+   "was": "Atskaite tiks saglabāta {{sectionName}}",
+   "s": "Pārskats tiks saglabāts sadaļā {{sectionName}}"
+  },
+  {
+   "id": "Settings:ReportFormatDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Report is 'pārskats' in most strings, not 'atskaite'.",
+   "was": "Ja notikumu ir pārāk daudz, XLSX atskaitē tiek saglabāti tikai jaunākie no tiem. Izvēlieties CSV, lai eksportētu visus notikumus.",
+   "s": "Ja notikumu ir pārāk daudz, XLSX pārskatā tiek saglabāti tikai jaunākie no tiem. Izvēlieties CSV, lai eksportētu visus notikumus."
+  },
+  {
+   "id": "Files:VersionHistory",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other strings say 'versiju vēsture'; 'Versijas vēsture' is the history of one version.",
+   "was": "Versijas vēsture",
+   "s": "Versiju vēsture"
+  },
+  {
+   "id": "Consent:DenyButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A noun 'Atteikšanās' stands on a button that needs a verb.",
+   "was": "Atteikšanās",
+   "s": "Noraidīt"
+  },
+  {
+   "id": "Common:Reset",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A noun stands on a button that needs a verb.",
+   "was": "Atiestatīšana",
+   "s": "Atiestatīt"
+  },
+  {
+   "id": "Common:ResetSettings",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Atiestatnēt' is misspelled.",
+   "was": "Atiestatnēt iestatījumus",
+   "s": "Atiestatīt iestatījumus"
+  },
+  {
+   "id": "Settings:ResetToDefault",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The French 'par défaut' is left in the text.",
+   "was": "Atgriezties par défaut",
+   "s": "Atiestatīt uz noklusējumu"
+  },
+  {
+   "id": "Settings:DefaultSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Settings are 'iestatījumi' everywhere else, not 'uzstādījumi'.",
+   "was": "Noklusējuma uzstādījumi",
+   "s": "Noklusējuma iestatījumi"
+  },
+  {
+   "id": "Common:SelectAction",
+   "type": "style",
+   "sev": "minor",
+   "d": "The confirm button is an instruction ('please choose') instead of the action; other selectors say 'Atlasīt'.",
+   "was": "Izvēlieties",
+   "s": "Atlasīt"
+  },
+  {
+   "id": "Common:MainHeaderSelectAll",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Select all is 'Atlasīt visu' elsewhere.",
+   "was": "Izvēlēties visu",
+   "s": "Atlasīt visu"
+  },
+  {
+   "id": "Common:AccessSettings",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The section title Access is in the plural; elsewhere it is 'Piekļuve'.",
+   "was": "Piekļuves",
+   "s": "Piekļuve"
+  },
+  {
+   "id": "Common:PasswordAccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Piekļuve parolei' means access to the password instead of access by password.",
+   "was": "Piekļuve parolei",
+   "s": "Piekļuve ar paroli"
+  },
+  {
+   "id": "Common:LimitByTimePeriod",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The heading says 'limited' (participle); the same phrase elsewhere uses the noun.",
+   "was": "Ierobežots pēc laika perioda",
+   "s": "Ierobežojums pēc laika perioda"
+  },
+  {
+   "id": "Common:LinkSettingsLimitExceeded",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'atpildīts ierobežojums' is garbled for limit exceeded.",
+   "was": "Reģistrācija caur saiti vairs nav pieejama, jo atpildīts ierobežojums.",
+   "s": "Reģistrācija, izmantojot saiti, vairs nav pieejama, jo ir pārsniegts limits."
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToast",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'jo atgriežoties robeža' is meaningless; it must say that the limit was exceeded.",
+   "was": "Reģistrācija caur saiti vairs nav pieejama, jo atgriežoties robeža.",
+   "s": "Reģistrācija, izmantojot saiti, vairs nav pieejama, jo ir pārsniegts limits."
+  },
+  {
+   "id": "Common:Duplicate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The noun 'Dublikāts' (a duplicate) stands on a menu action that creates a copy and needs a verb.",
+   "was": "Dublikāts",
+   "s": "Dublēt"
+  },
+  {
+   "id": "Settings:DuplicateNoun",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The Latvian word is 'dublikāts'; 'duplikāts' is misspelled.",
+   "was": "Duplikāts",
+   "s": "Dublikāts"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An extra colon stands at the end of the label.",
+   "was": "Domēns:",
+   "s": "Domēns"
+  },
+  {
+   "id": "Settings:CustomDomains",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Pielāgota' does not agree with the plural 'domēni'.",
+   "was": "Pielāgota domēni",
+   "s": "Pielāgoti domēni"
+  },
+  {
+   "id": "Common:EnterURL",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An extra colon stands at the end of the text.",
+   "was": "Ievadiet vietrādi URL:",
+   "s": "Ievadiet vietrādi URL"
+  }
+ ]
+}

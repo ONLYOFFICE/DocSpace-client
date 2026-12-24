@@ -1,0 +1,704 @@
+{
+ "lang": "pt-BR",
+ "unit": "u05",
+ "at": "2026-12-24T13:45:19.863Z",
+ "hashes": "a1e4b7908d10b48ebfd676145ac086d955a8d49f9a013b9b826b34e26bcfe2098a834ad8d04e24f86b0d6c3ab5121775269ab78248f892ff49fad079469ac3d92781c220df5e95359d00d659bd06d8d8df9bafceef8507c7f7b4326574072b34ec1a085e904bf24122dc59ac091a592aafdeae06b443c4aa99550eb46b2c2f9492d401a30c19fcedc2f2252b714220e981438579b75fae2a024183a28fc4af21599e2864a384717171937ead05659d6dbbd8d69d866e6bfdc6f6f924edb3b46430bd6c4534cf9a3bd3d9ef52a2ee1b1425b8f9d800be8435073ee5bece520da3c4abc3aed67220e41989f385bab7ad6ac619fcd6373a506fa32a58d0061228f6c057404da28665d10b00d9271fdcf416b53ca47d57452a8f8bf42f9083fb1549b0c3c9b473b590dd1302702c5bd48dafa806f0ae67974b5fe429b165838f8e8b8e65beae2a638d8b5ad93965b7dc12d77f672228fd1b3af4b3669c279c503dce409c070f4a49f4ad87e4a0bcb10fa85362f0a965388fe4a660672c9227f0430db6524a80c5d04caa3ba723bc6dc91701d27e287025bb461b41f1b2c95f73f2724cdb86e93ca10d0dce4944c9b929c23f8d1ea9b066ba224b8916c989ad41129b8ada48807ab24f76529d7e5474a90630ad1167947ebac3fd84993b1ea680b2994b8585d103c53bdaa333f38940de23eebdabbe09a741cb08ff78a623f3a700667681e4050b64de55f4ef39e909fba30ffb15060e061cef8f12cebd1fcf337032e7c354cddd6283421a47046ca6896c76299fff648fcbf6b4393daef761f4d551a106e3a00be5d743357532106fef98b0544b7bf80d428facf294f7e05c49e28573c6ff3932fedb88dc240e569d7ee46ae182f6bb2038555aa261089d400d468a0974e8e892268181e2ae29a76e151269402dc7d11d5b82ef7a45dc240b2c3f867f246147632ac2e67103cb89882018d461c9f7e0602a2e8f4559444025777e3bf0c1dc0c9eea73dfbec8ec232b8e971cdb79afacf1598147cff265076c0be162043988ce8e7af5d20b810cb29d93acb6d2d0f5f7c2c8b2ab916132eacc04ed66f03ea8783ee83e3ba6193beaf5c4b722b7bb983c5df25c60b2bc30eae25b088880e3b7e6318859609638cceb8ba6cc107e81edb9909ca2973a5e7bea1dfcb0d177e65cffcab81b157e82665ecb093a5d5c0b8247150d66789f8b1708da6da193a2469db3d126c6bc086a1fef04a98bd7992fcbadef6127117d79bd4e9a2e81abd74a0669c3cba02e83ac8fd5f443f2dd0b160581a3461de6ee94ae549568f2a393f62934b10c89efa9ca32e3da70843fb075e6b78ad52381a6e9728fb9440ae091e7120471bb24dd1bb76e2ca9502d160ca93f89fe56c9da979d48ad4aa384e8d8ef760c0416b2eb6a9cae29d2732cd188255a6d4a313d90a41836dff3c7b8ff345b76fabb364be2ba392ee2decec95141df7a485ee4eb13331c2a11ddbec8090d7e57efe5e07a31c78012e94dce6314e5b2ca3a4def79cc02b94836633415827b15d8cffc5262375337925d1d3d2f249740bfc7f8954db49019bd5364c893222a17f44cc3c61f03944eecec53a598926bca0120009b7c92d91540957735ecc718f205c220a9824c45f46d8836bb8ddb4d776e0373a6d2bd9c4be7418bf811b8b8812e1bc3c143be46a3f444969f8156f151283e00d49ba9e1846e93ac5113d03286b7006a2f6ed017211a276235b3cc4bcc812eb5283a83ca1449ace6344f2f5bd867cdd82cb2d0819c77f451199072f0bbd47066fd06b692051c66e473f90991c73c1348ffe677786097daec4dde78408e55dd32f7190c04a5ff8f4412235451dee89d10ebd6c8746f6ec613afa7513d35e5455611c7d35b61bd61cba0b724bf7905c42461e16c990d00b03c6a094a6b6be87149617ad0fcf53952fdf7c8d5ab11cb0fd4867a3fcdcd8bde2049e8617c5b37f52a6068d3096e5fc55aee2211f9059604fa5001fb236e32444c41bc86b3af795a9b2a95bbeb45613d35a072aad1eff6ce99a2b4e65c8f4e2eaa73494064f05a15f473b3e378a25c4cc70262bf770f7ecff893dceea059c844dad3f72093f69f3f31c95221561ff96a378db0479638f28cf96032ced33bb73861fc72bc5e5b54521d0cfe680e4a5f613ab101d56e2ebf4c6ecc50fde1cbca08ccf20f5974fc161dc3aa42437a868320e7297e1d2bd9cef1d3cac6c3715ea7865a9b302e580230982007451b552b2acb13d10cd4cf7508316968eb72cba42b1d7c7fe49f995975f26767e17adb783613cee338dc67a2763282f13f10483a43c0ede18fb499ec47a36f0bc9c0f119894fddc22a07b37367a23afb874c8001e935c326f4cefc7a3ae2b1b75d86b530a48e0b4fc925e95870d968096386c78cd4753c583fd82c67340e472472fcba21cdc7565a50ae5cb696dacf91aacc12dc9bfc944567f5428afd8ed8b9ae8e2bea0e914b6ad7776715634229c3b01e6f043785d43eb2c894836220331bbdbb58ed8481594ad3827b1162b2c49f683d1594a8e79cefa7d4e55883e5aec207010980715bb17d79e3aa6c79ec68c3ffdfa2b8ff69c54191f6d2054c4ce356",
+ "findings": [
+  {
+   "id": "Editor:FileLocation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The button is an action ('Open the file location'), but the translation reads as a noun phrase 'location of the open file'.",
+   "was": "Local do arquivo aberto",
+   "s": "Abrir local do arquivo"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Salas' in the interface, not 'Sala'.",
+   "was": "Você pode criar um modelo de uma sala na seção Sala",
+   "s": "Você pode criar um modelo a partir de uma sala na seção Salas"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Faça upload do espaço de trabalho' reads as uploading the workspace itself; the object (the forms) is missing.",
+   "was": "Solte os formulários em PDF aqui ou faça upload do espaço de trabalho ou do dispositivo.",
+   "s": "Solte os formulários em PDF aqui ou carregue-os do espaço de trabalho ou do dispositivo."
+  },
+  {
+   "id": "EmptyView:SendInvitationLetter",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Carta-convite' is a paper letter and the infinitive differs from the sibling descriptions; the same action elsewhere is 'Envie um convite'.",
+   "was": "Enviar uma carta-convite para adicionar novos membros ao espaço de trabalho",
+   "s": "Envie um convite para adicionar novos membros ao espaço de trabalho"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says 'access to external links' while the option gives other users access to the room via an external link.",
+   "was": "Habilite o acesso a links externos para outros usuários.",
+   "s": "Ative o acesso por link externo para outros usuários."
+  },
+  {
+   "id": "EmptyView:UploadDevicePDFFormOptionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order makes it read as 'the space of your device'.",
+   "was": "Carregue um formulário PDF pronto para o espaço do seu dispositivo.",
+   "s": "Carregue um formulário PDF pronto do seu dispositivo para o espaço."
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfoGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Administradores de sala' is capitalised mid-sentence while 'superadministradores' and the sibling string use lower case.",
+   "was": "Apenas <1>superadministradores</1> e <1>Administradores de sala</1> dos grupos selecionados poderão criar salas usando este modelo.",
+   "s": "Apenas <1>superadministradores</1> e <1>administradores de sala</1> dos grupos selecionados poderão criar salas usando este modelo."
+  },
+  {
+   "id": "Files:AddedToClipboard",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The toast about items added to the clipboard says 'Create new link', the text of another string.",
+   "was": "Criar novo link",
+   "s": "Itens adicionados à área de transferência"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'After' means 'after that period', but the translation says 'the later files will be deleted'.",
+   "was": "Os arquivos posteriores serão excluídos permanentemente.",
+   "s": "Depois disso, os arquivos serão excluídos permanentemente."
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox label must be an infinitive, not an imperative addressed to the user.",
+   "was": "Crie uma nova pasta no armazenamento",
+   "s": "Criar uma nova pasta no armazenamento"
+  },
+  {
+   "id": "Files:FileRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A completed action is given in the present passive ('é renomeado'), and a final period absent from the source is added.",
+   "was": "O documento '{{oldTitle}}' é renomeado para '{{newTitle}}'.",
+   "s": "O documento '{{oldTitle}}' foi renomeado para '{{newTitle}}'"
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A completed action is given in the present passive ('é renomeada'), and a final period absent from the source is added.",
+   "was": "A pasta '{{folderTitle}}' é renomeada para '{{newFoldedTitle}}'.",
+   "s": "A pasta '{{folderTitle}}' foi renomeada para '{{newFoldedTitle}}'"
+  },
+  {
+   "id": "Files:FormRoomCreationLimit",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Such a space' lost 'such', so the instruction seems to apply to any space.",
+   "was": "A criação com base em vários arquivos e pastas não está disponível para este tipo de espaço. Para criar um espaço, acesse a seção {{sectionName}} ou use um dos formulários em PDF.",
+   "s": "A criação com base em vários arquivos e pastas não está disponível para este tipo de espaço. Para criar um espaço desse tipo, acesse a seção {{sectionName}} ou use um dos formulários em PDF."
+  },
+  {
+   "id": "Files:LifetimeDialogDescriptionHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The body of the same dialog and the setting name say 'vida útil', the header says 'tempo de vida'.",
+   "was": "Os arquivos mais antigos com tempo de vida excedido serão excluídos",
+   "s": "Os arquivos mais antigos com vida útil excedida serão excluídos"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The progress label should say 'Marking as read' but reads 'The marking is read'.",
+   "was": "A marcação é lida",
+   "s": "Marcando como lido"
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before the list name; the parallel toast says 'Removido dos favoritos'.",
+   "was": "Removido de recentes",
+   "s": "Removido dos recentes"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Spaces' here are gaps in the numbering, but 'espaços' reads as blanks or form spaces; 're-indexados' is also misspelled (reindexados).",
+   "was": "A ação Reordenar removerá os espaços nos índices. Os arquivos serão re-indexados em ordem com deslocamento para preencher os índices ausentes.",
+   "s": "A ação Reordenar removerá as lacunas nos índices. Os arquivos serão reindexados em ordem, com deslocamento para preencher os índices ausentes."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Arquivos de sala' lacks the article: it is the files of this room, as in the public room version.",
+   "was": "Os links para todos os arquivos da sala serão excluídos. Os links anteriores para arquivos de sala e documentos incorporados ficarão indisponíveis.",
+   "s": "Os links para todos os arquivos da sala serão excluídos. Os links anteriores para os arquivos da sala e os documentos incorporados ficarão indisponíveis."
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The date became the subject, so the text says that the date will be moved to Trash.",
+   "was": "{{date}} será movido para {{sectionName}}",
+   "s": "Será movido para {{sectionName}} em {{date}}"
+  },
+  {
+   "id": "Files:SyncWithDatabaseStatus",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word is cut to 'Sincron' and the space after the variable is missing.",
+   "was": "Sincron: {{success}}de {{total}}",
+   "s": "Sincronizado: {{success}} de {{total}}"
+  },
+  {
+   "id": "Files:TemplateRoomCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Criado' does not agree with the feminine 'Sala'.",
+   "was": "Sala baseada no modelo <1>«{{title}}»</1> criado.",
+   "s": "Sala baseada no modelo <1>«{{title}}»</1> criada."
+  },
+  {
+   "id": "Files:TooltipElementCopyMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The verb 'Copy' is translated as the noun 'Cópia'; the parallel move tooltip says 'Mover'.",
+   "was": "Cópia {{element}}",
+   "s": "Copiar {{element}}"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The verb 'Copy' is translated as the noun 'Cópia', giving an ungrammatical phrase; the parallel move tooltip says 'Mover'.",
+   "was": "Cópia {{element}} elementos",
+   "s": "Copiar {{element}} elementos"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The date became the subject, so the text says that the date will be deleted.",
+   "was": "{{date}} será excluído permanentemente",
+   "s": "Será excluído permanentemente em {{date}}"
+  },
+  {
+   "id": "FilesTour:TourPlacesRecent",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Trabalhar' in this sense requires the preposition 'em', which is missing.",
+   "was": "{{sectionName}} — o que você trabalhou recentemente.",
+   "s": "{{sectionName}} — aquilo em que você trabalhou recentemente."
+  },
+  {
+   "id": "FillPDFDialog:FillOutButtonLabel",
+   "type": "style",
+   "sev": "minor",
+   "d": "Buttons use the infinitive in the interface ('Preencher'), not the imperative.",
+   "was": "Preencha",
+   "s": "Preencher"
+  },
+  {
+   "id": "FillPDFDialog:FillPDFDialogTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Dialog titles for actions use the infinitive in the interface, not the imperative.",
+   "was": "Preencha como",
+   "s": "Preencher como"
+  },
+  {
+   "id": "FormsTour:FormsFillYourself",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item is called 'Preencher', not 'Preencher o formulário', so the user looks for a missing item.",
+   "was": "Vai preencher um formulário você mesmo? Depois que o formulário for iniciado, escolha Preencher o formulário ou abra-o para preencher sua própria cópia. Seu rascunho fica em {{inProgress}} até você enviá-lo.",
+   "s": "Vai preencher um formulário você mesmo? Depois que o formulário for iniciado, escolha Preencher ou abra-o para preencher sua própria cópia. Seu rascunho fica em {{inProgress}} até você enviá-lo."
+  },
+  {
+   "id": "FormsTour:FormsShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The menu item is called 'Preencher', not 'Preencher o formulário', so the user looks for a missing item.",
+   "was": "Escolha Começar a preencher no menu do formulário para iniciá-lo. Depois, compartilhe o link dele ou convide pessoas para o espaço como {{formFiller}}. Elas podem escolher Preencher o formulário ou abri-lo para completar a própria cópia.",
+   "s": "Escolha Começar a preencher no menu do formulário para iniciá-lo. Depois, compartilhe o link dele ou convide pessoas para o espaço como {{formFiller}}. Elas podem escolher Preencher ou abrir o formulário para completar a própria cópia."
+  },
+  {
+   "id": "GroupingRooms:ChangesApplied",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The full sentence lacks the definite article.",
+   "was": "Alterações foram aplicadas",
+   "s": "As alterações foram aplicadas"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The noun is capitalised, unlike 'Criar pasta' in the same list.",
+   "was": "Criar Documento",
+   "s": "Criar documento"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Blank' is translated as the colour white; an empty form is 'em branco'.",
+   "was": "Criar modelo de formulário branco",
+   "s": "Criar modelo de formulário em branco"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreatePresentation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The noun is capitalised, unlike 'Criar pasta' in the same list.",
+   "was": "Criar Apresentação",
+   "s": "Criar apresentação"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The noun is capitalised, unlike 'Criar pasta' in the same list.",
+   "was": "Criar Planilha",
+   "s": "Criar planilha"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveUp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Move' is the third person form; the sibling hotkeys use the infinitive 'Mover'.",
+   "was": "Move para cima sem alterar a seleção",
+   "s": "Mover para cima sem alterar a seleção"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysPasteSelected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Hotkey descriptions use the infinitive ('Copiar', 'Cortar'), this one is an imperative.",
+   "was": "Cole os itens selecionados da área de transferência",
+   "s": "Colar itens selecionados da área de transferência"
+  },
+  {
+   "id": "InfoPanel:FormRoomAINotConnectedDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Database sync' is synchronisation with the database, not of the database, and 'análise de IA' means analysis of AI rather than with AI.",
+   "was": "Armazene respostas como dados estruturados. Ative a sincronização do banco de dados nas configurações do espaço para desbloquear a análise de IA com \"Ask AI\".",
+   "s": "Armazene respostas como dados estruturados. Ative a sincronização com o banco de dados nas configurações do espaço para desbloquear a análise com IA usando \"Ask AI\"."
+  },
+  {
+   "id": "JavascriptSdk:ButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The words are reversed: it says 'text button', while the field sets the text of the button.",
+   "was": "Botão de texto",
+   "s": "Texto do botão"
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The list is called 'lista de permissões' in the related embedding message, and 'com os quais irá funcionar' has no clear subject.",
+   "was": "Essa configuração é um mecanismo de segurança que pode ser usado para proteção contra ataques de injeção de conteúdo. O CSP descreve fontes seguras de download de recursos. O download de recursos não incluídos na lista branca é bloqueado. Especifique os domínios (juntamente com o protocolo) com os quais irá funcionar.",
+   "s": "Essa configuração é um mecanismo de segurança que pode ser usado para proteção contra ataques de injeção de conteúdo. O CSP descreve as fontes seguras de download de recursos. O download de recursos não incluídos na lista de permissões é bloqueado. Especifique os domínios (juntamente com o protocolo) que devem ser permitidos."
+  },
+  {
+   "id": "JavascriptSdk:DisplayColumns",
+   "type": "style",
+   "sev": "minor",
+   "d": "The setting label is a calque with the English gerund; Portuguese labels use a noun.",
+   "was": "Exibindo colunas em uma linha de arquivo",
+   "s": "Exibição de colunas em uma linha de arquivo"
+  },
+  {
+   "id": "JavascriptSdk:EnterId",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation is written 'ID' everywhere else.",
+   "was": "Digite o id",
+   "s": "Digite o ID"
+  },
+  {
+   "id": "JavascriptSdk:GetCodeToInsert",
+   "type": "style",
+   "sev": "minor",
+   "d": "Button labels use the infinitive in the interface, not the imperative.",
+   "was": "Obtenha o código para inserir",
+   "s": "Obter código para inserir"
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The noun 'count' is translated as a verb: 'The items count on one page'.",
+   "was": "Os itens contam em uma página",
+   "s": "Número de itens por página"
+  },
+  {
+   "id": "JavascriptSdk:ItemsCountDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Especificar qual página começar a exibir' lacks the sense 'from which page' and is ungrammatical.",
+   "was": "Você pode especificar o número de arquivos/pastas exibidos em uma página, bem como especificar qual página começar a exibir",
+   "s": "Você pode especificar o número de arquivos/pastas exibidos em uma página, bem como a partir de qual página começar a exibição"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is 'senha', 'restrição...' or 'limite...', so 'um {{parameter}}' gives 'um senha'; the wording must not depend on gender.",
+   "was": "Este link é protegido com um {{parameter}}. Para configurar o link,",
+   "s": "Este link é protegido com: {{parameter}}. Para configurar o link,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The masculine article before the variable gives 'Um senha', and the singular 'configurá-lo' does not agree with two parameters.",
+   "was": "Um {{parameter1}} e {{parameter2}} são definidos para este link. Para configurá-lo,",
+   "s": "Definidos para este link: {{parameter1}} e {{parameter2}}. Para configurá-los,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The masculine article before the variable gives 'Um senha', and the singular 'configurá-lo' does not agree with three parameters.",
+   "was": "Um {{parameter1}}, {{parameter2}} e {{parameter3}} são definidos para este link. Para configurá-lo,",
+   "s": "Definidos para este link: {{parameter1}}, {{parameter2}} e {{parameter3}}. Para configurá-los,"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The rule became a statement that the file already exceeds the size and cannot be uploaded.",
+   "was": "O arquivo é maior que este tamanho e não poderá ser enviado.",
+   "s": "Um arquivo maior que este tamanho não será carregado."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizePerFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Do arquivo por arquivo' is a redundant calque.",
+   "was": "Tamanho máximo do arquivo por arquivo",
+   "s": "Tamanho máximo por arquivo"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizePerFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Da pasta por pasta' is a redundant calque.",
+   "was": "Tamanho máximo da pasta por pasta",
+   "s": "Tamanho máximo por pasta"
+  },
+  {
+   "id": "JavascriptSdk:Page",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The verb 'Display' is translated as a noun modifier ('display page'); the field sets which page to show.",
+   "was": "Página de exibição (número)",
+   "s": "Exibir página (número)"
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling preset descriptions use the imperative 'Incorpore', this one the infinitive.",
+   "was": "Incorporar uma sala pública para permitir que os usuários visualizem, editem, comentem ou revisem todos os documentos armazenados nela sem registro",
+   "s": "Incorpore uma sala pública para permitir que os usuários visualizem, editem, comentem ou revisem todos os documentos armazenados nela sem registro"
+  },
+  {
+   "id": "JavascriptSdk:SDKDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text is followed by the link 'biblioteca de APIs' (feminine), so 'consulte o' is wrong; 'configurá-lo' does not agree with 'parâmetros', and 'pré-definidos' is spelled 'predefinidos'.",
+   "was": "O SDK de Incorporação permite que você incorpore todo o espaço de trabalho ou parte dele em sua interface web. Selecione modos prontos para uso com parâmetros pré-definidos ou um modo personalizado para configurá-lo manualmente. Para saber mais sobre o SDK, consulte o ",
+   "s": "O SDK de Incorporação permite que você incorpore todo o espaço de trabalho ou parte dele em sua interface web. Selecione modos prontos para uso com parâmetros predefinidos ou um modo personalizado para configurá-los manualmente. Para saber mais sobre o SDK, consulte a "
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is a word-for-word copy of broken English and cannot be understood.",
+   "was": "Para conectar como pacote a versão sempre mais recente",
+   "s": "Ao conectar como pacote, a versão mais recente é sempre usada"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Selecione para o espaço de trabalho' makes no sense; the sample button text means selecting from the workspace.",
+   "was": "Selecione para o espaço de trabalho",
+   "s": "Selecionar do espaço de trabalho"
+  },
+  {
+   "id": "JavascriptSdk:SetItUp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The option refers to the columns, so the masculine singular pronoun in 'Configurá-lo' has nothing to agree with.",
+   "was": "Configurá-lo",
+   "s": "Configurar"
+  },
+  {
+   "id": "JavascriptSdk:SetUp",
+   "type": "style",
+   "sev": "minor",
+   "d": "Button labels use the infinitive in the interface, not the imperative.",
+   "was": "Comece a configurar",
+   "s": "Começar a configurar"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumns",
+   "type": "style",
+   "sev": "minor",
+   "d": "The label is a calque with the English gerund and has a stray capital in 'Colunas'.",
+   "was": "Configurando Colunas",
+   "s": "Configuração de colunas"
+  },
+  {
+   "id": "JavascriptSdk:Subtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Legenda' is a caption or film subtitle; the field is a secondary heading.",
+   "was": "Legenda",
+   "s": "Subtítulo"
+  },
+  {
+   "id": "JavascriptSdk:SubtitleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Legenda' is a caption or film subtitle; the field is a secondary heading.",
+   "was": "Legenda com comentários ou descrições adicionais para o diretório atual.",
+   "s": "Subtítulo com comentários ou descrições adicionais para o diretório atual."
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling preset descriptions use the imperative 'Incorpore', this one the infinitive.",
+   "was": "Incorporar um uploader para permitir que os usuários enviem arquivos para a pasta selecionada.",
+   "s": "Incorpore um uploader para permitir que os usuários enviem arquivos para a pasta selecionada."
+  },
+  {
+   "id": "Ldap:LdapAddCertificateToStoreConfirmation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'User import' is the import of users in general, not of one particular user.",
+   "was": "Deseja adicionar este certificado ao armazenamento de certificados e continuar com a importação do usuário?",
+   "s": "Deseja adicionar este certificado ao armazenamento de certificados e continuar com a importação de usuários?"
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Synchronisation brings user data from the LDAP server, but the text says that it brings all the workspace data; a hyphen also replaces the dash.",
+   "was": "A sincronização traz todos os dados do seu espaço de trabalho e os mantém atualizados sempre que as configurações mudam - execute-a sempre que tiver novos dados de usuários para importar.",
+   "s": "A sincronização traz os dados de usuários do seu servidor LDAP e os mantém atualizados no espaço de trabalho — execute-a sempre que tiver novos dados de usuários para importar."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Contatos' in the interface, not 'contas'.",
+   "was": "Ative esta opção se desejar adicionar grupos do servidor LDAP às contas do espaço de trabalho. Observe que apenas usuários que pertencem a esses grupos serão adicionados.",
+   "s": "Ative esta opção se desejar adicionar grupos do servidor LDAP aos Contatos do espaço de trabalho. Observe que apenas usuários que pertencem a esses grupos serão adicionados."
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Usuário de login' is a calque, and rights to read the server need 'ao servidor', not 'do servidor'.",
+   "was": "Especifique o usuário de login que possui direitos de acesso de leitura do servidor LDAP.",
+   "s": "Especifique o login de um usuário com direitos de acesso de leitura ao servidor LDAP."
+  },
+  {
+   "id": "Ldap:LdapMail",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Correspondência' means postal mail or a match; the field maps the email address.",
+   "was": "Correspondência",
+   "s": "E-mail"
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subtitle of the LDAP settings item speaks about branding, copying a misplaced English text, so the user is misled about what the item opens.",
+   "was": "Use esta opção para fornecer experiência de marca aos seus usuários. Essas configurações serão efetivas para todos os seus espaços de trabalho.",
+   "s": "Conecte seu servidor LDAP para importar usuários e grupos e permitir que os usuários façam login com suas credenciais LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subtitle of the LDAP synchronisation item speaks about company information, copying a misplaced English text, so the user is misled about what the item opens.",
+   "was": "Especifique as informações da sua empresa, adicione links para recursos externos e endereços de e-mail exibidos na interface do escritório online.",
+   "s": "Sincronize usuários e grupos com seu servidor LDAP manualmente ou configure a sincronização automática."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Segundo nome' is a middle name in Portuguese; the field maps the surname, called 'Sobrenome' elsewhere.",
+   "was": "Segundo nome",
+   "s": "Sobrenome"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetter",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Carta' is a paper letter; the option sends a welcome email.",
+   "was": "Enviar carta de boas-vindas",
+   "s": "Enviar e-mail de boas-vindas"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetterTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same attribute is called 'Atributo de e-mail' in the note on the same page, and 'carta' is a paper letter while an email is sent.",
+   "was": "Se marcado, todos os novos usuários receberão uma carta de boas-vindas. Disponível somente quando o Atributo de Correio estiver mapeado para LDAP.",
+   "s": "Se marcado, todos os novos usuários receberão um e-mail de boas-vindas. Disponível somente quando o Atributo de e-mail estiver mapeado para o LDAP."
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Later' is lost: the attribute can be changed manually after the first setup.",
+   "was": "Para definir uma cota de armazenamento para o usuário, adicione um atributo no diretório LDAP (por exemplo, UsersQuotaLimit) e insira um valor inteiro para esse atributo. Ele exibirá o valor da cota em bytes. Aqui, especifique apenas o nome do atributo. Esse atributo será aplicado apenas durante a primeira configuração e pode ser alterado manualmente na seção {{contactsName}}.",
+   "s": "Para definir uma cota de armazenamento para um usuário, adicione um atributo no diretório LDAP (por exemplo, UsersQuotaLimit) e insira um valor inteiro para esse atributo. Ele exibirá o valor da cota em bytes. Aqui, especifique apenas o nome do atributo. Esse atributo será aplicado apenas durante a primeira configuração e poderá ser alterado manualmente mais tarde na seção {{contactsName}}."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine article 'a' does not agree with the masculine 'espaço'.",
+   "was": "Em 10 segundos, você será redirecionado para a <1>espaço de trabalho</1>",
+   "s": "Em 10 segundos, você será redirecionado para o <1>espaço de trabalho</1>"
+  },
+  {
+   "id": "Login:Register",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button is a verb ('Register'), but the translation is the noun 'record, registration'.",
+   "was": "Registro",
+   "s": "Registrar-se"
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period of the last sentence is missing.",
+   "was": "A duração padrão da sessão é de 20 minutos. Marque esta opção para defini-la como 1 ano. Para definir seu próprio valor, vá para Configurações",
+   "s": "A duração padrão da sessão é de 20 minutos. Marque esta opção para defini-la como 1 ano. Para definir seu próprio valor, vá para Configurações."
+  },
+  {
+   "id": "MainBar:ConfirmEmailHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Features' as functions is 'recursos'; 'características' means characteristics, and 'Favor ativar' is bureaucratic.",
+   "was": "Favor ativar seu e-mail ({{ email }}) para ter acesso às características do espaço de trabalho.",
+   "s": "Ative seu e-mail ({{ email }}) para ter acesso aos recursos do espaço de trabalho."
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The verb is missing: 'Sua cota ... excedida' is a broken sentence.",
+   "was": "Sua cota de armazenamento pessoal excedida",
+   "s": "Sua cota de armazenamento pessoal foi excedida"
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "After 'Você pode arquivar ... ou' an infinitive is needed, not the imperative 'clique'.",
+   "was": "Você pode arquivar as salas desnecessárias ou <1>clique aqui</1> para encontrar um plano de preços mais adequado para o espaço de trabalho.",
+   "s": "Você pode arquivar as salas desnecessárias ou <1>clicar aqui</1> para encontrar um plano de preços mais adequado para o espaço de trabalho."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Excedidos' does not agree with 'salas', and it is the limit on the number of rooms that is exceeded, not the rooms.",
+   "was": "As salas estão prestes a ser excedidos: {{currentValue}} / {{maxValue}}",
+   "s": "O limite do número de salas está prestes a ser excedido: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndRoomHeader",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The limit applies to both items, so 'o número' must be 'do número'; otherwise the singular verb does not agree with two subjects.",
+   "was": "O limite de espaço de armazenamento e o número de salas está prestes a ser excedido",
+   "s": "O limite de espaço de armazenamento e do número de salas está prestes a ser excedido"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Limites de administradores' loses 'number of', and the wording and final period differ from the parallel headers.",
+   "was": "Os limites de armazenamento e administradores estão prestes a ser excedidos.",
+   "s": "O limite de espaço de armazenamento e do número de administradores está prestes a ser excedido"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The header ends with a period that is absent from the source and from the parallel headers.",
+   "was": "O número de administradores está prestes a ser excedido: {{currentValue}} / {{maxValue}}.",
+   "s": "O limite do número de administradores está prestes a ser excedido: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserTariffLimitHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The present 'é atingido' is unnatural here; all parallel headers say 'foi atingido'.",
+   "was": "O limite é atingido para o número de administradores: {{currentValue}} / {{maxValue}}",
+   "s": "O limite foi atingido para o número de administradores: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Management:ChangeDomainDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The interface spells 'e-mail', 'reconfigurar as seguintes configurações' is a tautology, and the name Jabber is not capitalised.",
+   "was": "Alterar o nome de domínio pode causar algumas falhas no sistema. Depois de alterar o nome de domínio, você precisará reconfigurar as seguintes configurações: email, conta, parâmetros jabber.",
+   "s": "Alterar o nome de domínio pode causar falhas em alguns sistemas. Depois de alterar o nome de domínio, você precisará ajustar novamente as seguintes configurações: e-mail, conta, parâmetros do Jabber."
+  },
+  {
+   "id": "Management:NotifyUsers",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Notificar' someone of something requires 'de que', and the article before 'usuários' is missing.",
+   "was": "Notificar usuários que o espaço de trabalho estará indisponível",
+   "s": "Notificar os usuários de que o espaço de trabalho estará indisponível"
+  },
+  {
+   "id": "Management:SettingsDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The text says that the second workspace is applied to all workspaces, while it is the settings that are applied.",
+   "was": "Essas configurações estarão disponíveis assim que o segundo espaço de trabalho for criado e aplicado a todos os seus espaços de trabalho.",
+   "s": "Essas configurações estarão disponíveis assim que um segundo espaço de trabalho for criado e serão aplicadas a todos os seus espaços de trabalho."
+  },
+  {
+   "id": "Management:VisitSpace",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox label must be an infinitive, and 'depois de criar' is left without an object.",
+   "was": "Visite este espaço de trabalho depois de criar",
+   "s": "Visitar este espaço de trabalho após a criação"
+  }
+ ]
+}

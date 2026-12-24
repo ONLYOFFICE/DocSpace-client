@@ -1,0 +1,2888 @@
+{
+ "lang": "lo-LA",
+ "unit": "u05",
+ "at": "2026-12-24T16:22:32.072Z",
+ "hashes": "2c362e4fb57a98a5b29b9409030155e21a8e7ea1fc96a58d3ffe33adc9b9e2093d44ead9cf1e270e8a523be683bb1638b455708f3c8f9a2babb742bf6a24788a91090e3b8546852b672d6048b1c9976201b09de73756d99432119699495a1c92bd5de59a5a4f395affcff38cd87652042bd614b4b5dbf1f3a9cef929a9a2c70045aad1b72634fcbc7872378879664157afa197ff9c6c058dc297229ea24885d3e0394f33ca611d9197dc63e64a32fb4f097f0b40b8a7ce6ba7a3c50975cb65e4639ba384f40dab6c8f60885eb067ed9f2c4893ee7384e4023c5ffbe38d88bbe4848c233a779602919691d18c905b942795527ec5b7c599a651a6b37c50a7bda3bd535b8eab7f33ec5eede868f8e0b957ed4e15e8a7c404db7a0a48b36fbacc82682a5d8d5280e7ba0c30701b34f44f1334011b59ecd8061bbb69423cd48201208ba2e8a286672f3b9ef9deb418dfb6595ef0841ce2c840793dcd625aaa1bb37a42e8819316bdb5b43345d1971379caed1e9746ce2b435221374a85904b42fe8d89a463d991851989d2a4bbd0bc322862c148e564fd9b33d2f4cd5457e4f60d8451ea73f6fef42d97ff420d17de7c4083203129024d3d93d4ee41b85011bd81c5db3ec9331a4d3719cc9a50c8846cd8546df7724abc11495f65963846fa45e7c3816fdb758cf2e146fa3077fdfdad5fa0d20f00d05699a36a60dd6533857215c989d818fdec669bca36226233e2a00b6ad961367ab28207c7779c9974c0f432b8eee6602006c94f42c8d71e81cd42cbb0842efc08706c2152a6c7254d5cf17419cd2e7dadac822a8bc6ebc9cec0dd78356ff549ce6f5f20334aa034a154af6e63068ae334e8adb7522ffbb92b3ab291f2d50bb83c992476d6e1905bcb879ca35e2570011c3949ce4dd68a7d4fb2bcd62d2bf8df5f7090fe6f85592ffb7355af7fa09c0491c62f9c578690ddf0fc903cb994ef34a19a6730217877892f2ed0686d3836a5c67675e081fb5f5b808dc3e6b571c163059bb88a58b159e394c5dfd32f6198e7f63d0b0955389f1102f5e26773b94aee0c0ae272283dadde368fb302ae7f9ad891fe8bedd3e65a46c8dc041c7f5a963a1ed50710a464a32e3258a244d43d8c74b0edef85163d091b92c197679a62a6aa0bec0a2f51b15ae4357f3700b26426ca4170f1cbd410ac3b2407715e5448af59c7556c967258206de91978d40473f966c53e6d6d68d6290dc5308c22d2e78103dd8ec6b1b16f7d84aab7f9d1952b1cf089fab9af5944531039efa0e60de0a85101d9927b70da63a8d73ad51aa985bc5c222aa409531abc640c8642cdd845d0c215f995fa6c4c821d72df58854f7f823b9037aadf61bd75b523aeea9e8c9bb05a5a2c75cfce2149d53397c6ee51753f4d42d9db0c9a4042972c6d673bc0ce5f986515fd0197613c380f0030d0736252df79ad709d021b62f740465fc800f74f7a90d6e3f0bf3045b12fb3ab1f0cb5dd753a5066f4c4c18f4d0a2ec298bda9bd4226c821984d323cf7057a347614d059804cdf6dfd1f627ff8793136dd0da0fd0e5c39ce083a9dc0fe128c7ea799a056552082f21dc05bea31ee38125e8039c377a01c60a9e57780f651701602928113be23d20212a2285b3209f4fee282c0537b80dc805a1f83d2c08864469df1b3d8dde023f71bc9ff8b6a6d4de2ef3eceb164c9f1c9423a42f44752fcbe25dabc437375f8d6fdadc238478f3a2387f4c1eafbc41f0c8ac18b99e1fb6ac69cc2d6880849a3dd7f55e535815ad69cb4b7cadcee3e1d3f490ed05a7a66ecbe0e10dce2b5edb916d1327908fd865a07be7644a08faaf1cbb85600f7e38877d81d7656f5af796e77d6c81e716ec6100c30fa115ab56b0cb6349fdc17bb6e9ff56f940d382dbc4bdc53330aff9bd1cd70e5648d4ac736e908e2992dbb5bed136555842852f044f4e4906698d54df720496243e7eb377bbd87a54c945c63349e672593ca07eb51a608fabfb442d6b6e54274a656c7a478c773b103eb0492fd933527c9e398068cbd751315428c41f532fc750ffe1fcd6dfc2344f8fe76fc61b67e3cd5c3999e3a0285fb9eee1d0e6b3d5582f44ebd32c315b35edd16e749554e0a0419f0e8d322d86866a119c47a54631ddb5fe0c6025b0bda74167326c7a2ce14376e912b048537abe296437d9b55b8d247b5a84fb3229ad7b69e27ea055841d6daa754f0404a0e69b1cb43871e9460180105c8e1b0e1c56031e48de1c15b5e3f166db5e7b6954071a5dc32fcf4b27137bfd91e366d4b5667b4295c4c709abf1a39f4c1ccb995ccd2a7aca48fc528da660b4e8e951976e8ca9ac1e75d38f462c14787dffe556b315129724fab981cda57f52b1bd5875622fabff5ebf39b5be52e1669a226668e5605f6ce3c2475139e249d17007a6e0e36c0dfaf7dad42f324e1fe7192fd96daa15a10259fd9dd0a36463bb2f00532adc8f304d60011fe4aed35e556b0ec6e401d49b14de36b78d0514eb9d82ad166e13f9cca4284ec6d4f2bf8568c7057dbc5fc49276581bcb53a1b1d6649eb987c6cf7ed481afa29514c1810056a0dcca6f55dbec5e6263cd3cf8e19e965d5b690ec3b3d",
+ "findings": [
+  {
+   "id": "Editor:MailMergeFileType",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"ເລືືອກ\" has a doubled vowel sign.",
+   "was": "ກະລຸນາເລືືອກໄຟລ໌ເປັນ .XLSX",
+   "s": "ກະລຸນາເລືອກໄຟລ໌ .XLSX"
+  },
+  {
+   "id": "EmptyView:CollaboratorEmptyTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says \"that room\" although the user is inside this room.",
+   "was": "ຫ້ອງນັ້ນຫວ່າງເປົ່າ.",
+   "s": "ຫ້ອງນີ້ຫວ່າງເປົ່າ."
+  },
+  {
+   "id": "EmptyView:CreateDocumentDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Word processing\" is rendered as \"mixing word sounds\" and the rest is unreadable.",
+   "was": "ໃຊ້ປະໂຫຍດຈາກຟັງຊັນການປະສົມສຽງຄໍາທີ່ມີຂອບເຂດວັດຂື້ນ.",
+   "s": "ໃຊ້ປະໂຫຍດຈາກຟັງຊັນການປະມວນຜົນຄຳທີ່ຫຼາກຫຼາຍ."
+  },
+  {
+   "id": "EmptyView:CreateFormDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"ເຕົ້າໂຮນ\" is a misspelling of \"ເຕົ້າໂຮມ\".",
+   "was": "ເຕົ້າໂຮນສຽງ, ຮັບເອົາຄວາມຄິດເຫັນ ແລະ ເກັບຮັກສາຂໍ້ມູນໂດຍໃຊ້ແບບຟອມ PDF",
+   "s": "ເຕົ້າໂຮມຄະແນນສຽງ, ຮັບເອົາຄວາມຄິດເຫັນ ແລະ ເກັບຮັກສາຂໍ້ມູນໂດຍໃຊ້ແບບຟອມ PDF"
+  },
+  {
+   "id": "EmptyView:CreatePresentation",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ສະລ້າຍການ\" is not a word; other strings call a presentation ການນຳສະເໜີ.",
+   "was": "ສ້າງສະລ້າຍການນຳສະເໜີໃໝ່",
+   "s": "ສ້າງການນຳສະເໜີໃໝ່"
+  },
+  {
+   "id": "EmptyView:CreateSpreadsheet",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"ແຜ່ນກົດໃບ\" is meaningless and does not mean a spreadsheet; it also holds an invisible character.",
+   "was": "ສ້າງແຜ່ນກົດໃບ​ໃໝ່",
+   "s": "ສ້າງຕາຕະລາງໃໝ່"
+  },
+  {
+   "id": "EmptyView:CustomRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The room type is a garbled transliteration of \"custom\" with a stray exclamation mark, while the interface names it ຫ້ອງກຳນົດເອງ.",
+   "was": "ຍິນດີຕ້ອນຮັບສູ່ຫ້ອງຄຸສຕຳ້!",
+   "s": "ຍິນດີຕ້ອນຮັບສູ່ຫ້ອງກຳນົດເອງ"
+  },
+  {
+   "id": "EmptyView:EmptyFormTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Section\" is translated with the word for \"space/area\" instead of ພາກສ່ວນ.",
+   "was": "ທ່ານສາມາດສ້າງແມ່ແບບຈາກສະເປສແບບຟອມໃນພື້ນທີ່ສະເປສແບບຟອມໄດ້",
+   "s": "ທ່ານສາມາດສ້າງແມ່ແບບຈາກສະເປສແບບຟອມໃນພາກສ່ວນສະເປສແບບຟອມໄດ້"
+  },
+  {
+   "id": "EmptyView:EmptyRootRoomUserDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Shared room\" is translated as a shared lodging room.",
+   "was": "ຫ້ອງພັກຮ່ວມຈະປະກົດຢູ່ທີ່ນີ້.",
+   "s": "ຫ້ອງທີ່ແບ່ງປັນຈະປະກົດຢູ່ທີ່ນີ້."
+  },
+  {
+   "id": "EmptyView:EmptyRootRoomUserTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Starts with a meaningless \"how much this\", misspells ບໍ່ and contains invisible characters.",
+   "was": "ເທົ່າ​ໃດ​ນີ້​ຍັງ​ບໍ​ມີ​ຫ້ອງ",
+   "s": "ຍັງບໍ່ມີຫ້ອງຢູ່ທີ່ນີ້"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Section\" is translated with the word for \"space/area\" instead of ພາກສ່ວນ.",
+   "was": "ທ່ານສາມາດສ້າງແມ່ແບບຈາກຫ້ອງໃນພື້ນທີ່ຫ້ອງໄດ້",
+   "s": "ທ່ານສາມາດສ້າງແມ່ແບບຈາກຫ້ອງໃນພາກສ່ວນຫ້ອງໄດ້"
+  },
+  {
+   "id": "EmptyView:EmptyViewDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ການກະດຳ\" is not a word; it must be the word for action.",
+   "was": "ເລີ່ມຕົ້ນດ້ວຍການກະດຳທີ່ດ່ວນ:",
+   "s": "ເລີ່ມຕົ້ນດ້ວຍການດຳເນີນການດ່ວນ:"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultUserTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order at the start, misspelled ບໍ່ and invisible characters.",
+   "was": "ເທື່ອ​ຍັງ​ບໍ​ມີ​ແບບຟອມ​ໃດໆ​ໃນ​ໂຟນເດີ​ນີ້",
+   "s": "ຍັງບໍ່ມີແບບຟອມໃນໂຟນເດີນີ້"
+  },
+  {
+   "id": "EmptyView:FormRoomEmptyTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for a form filling space is ສະເປສຕື່ມແບບຟອມ.",
+   "was": "ຍິນດີຕ້ອນຮັບສູ່ສະເປສຕື່ມຂໍ້ມູນແບບຟອມ",
+   "s": "ຍິນດີຕ້ອນຮັບສູ່ສະເປສຕື່ມແບບຟອມ"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"ແບ່ງ\" alone means to divide the room; the term for share is ແບ່ງປັນ.",
+   "was": "ແບ່ງຫ້ອງກັບຜູ້ໃຊ້ທຸກຄົນ",
+   "s": "ແບ່ງປັນຫ້ອງກັບຜູ້ໃຊ້ທຸກຄົນ"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Device\" is translated as \"tool\".",
+   "was": "ອັບໂຫຼດຈາກເຄື່ອງມື",
+   "s": "ອັບໂຫຼດຈາກອຸປະກອນ"
+  },
+  {
+   "id": "EmptyView:VirtualDataRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Says \"digital data room\" while the room type is named ຫ້ອງຂໍ້ມູນເສມືອນ (virtual).",
+   "was": "ຍິນດີຕ້ອນຮັບສູ່ຫ້ອງຂໍ້ມູນດິຈິຕອນ",
+   "s": "ຍິນດີຕ້ອນຮັບສູ່ຫ້ອງຂໍ້ມູນເສມືອນ"
+  },
+  {
+   "id": "Files:AccessSettingsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is ການເຂົ້າເຖິງ everywhere else, not ການເຂົ້າໃຊ້.",
+   "was": "ການຕັ້ງຄ່າການເຂົ້າໃຊ້",
+   "s": "ການຕັ້ງຄ່າການເຂົ້າເຖິງ"
+  },
+  {
+   "id": "Files:ActionCannotUndone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The full stop between the two sentences is missing.",
+   "was": "ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້ ແນ່ໃຈບໍວ່າທ່ານຕ້ອງການດຳເນີນຕໍ່ໄປ?",
+   "s": "ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້. ແນ່ໃຈບໍວ່າທ່ານຕ້ອງການດຳເນີນຕໍ່ໄປ?"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as an unfinished clause \"after files are deleted permanently\"; it must say that files will be deleted after that.",
+   "was": "ຫຼັງຈາກ​ໄຟລ໌​ຖືກ​ລົບ​ອອກ​ຢ່າງ​ຖາວອນ.",
+   "s": "ຫຼັງຈາກນັ້ນ, ໄຟລ໌ຈະຖືກລຶບອອກຢ່າງຖາວອນ."
+  },
+  {
+   "id": "Files:Conversion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means \"change\" in general, not file format conversion.",
+   "was": "ການປ່ຽນແປງ",
+   "s": "ການປ່ຽນຮູບແບບ"
+  },
+  {
+   "id": "Files:Converting",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A progress status reads as a command, unlike the sibling statuses with ກຳລັງ, and contains invisible characters.",
+   "was": "ປ່ຽນ​ຮູບ​ແບບ",
+   "s": "ກຳລັງປ່ຽນຮູບແບບ"
+  },
+  {
+   "id": "Files:Downloading",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A progress status reads as the command \"Download\".",
+   "was": "ດາວໂຫຼດ",
+   "s": "ກຳລັງດາວໂຫຼດ"
+  },
+  {
+   "id": "Files:EmptyFormFolderDoneHeaderText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ສໍາເລັດຮູບ\" means ready-made (prefabricated) forms, not forms that were completed.",
+   "was": "ບໍ່ມີແບບຟອມສໍາເລັດຮູບເທື່ອ",
+   "s": "ຍັງບໍ່ມີແບບຟອມທີ່ຕື່ມສຳເລັດແລ້ວ"
+  },
+  {
+   "id": "Files:EmptyFormSubFolderDoneDescriptionText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the informal \"ເຈົ້າ\" while the interface addresses the user as ທ່ານ.",
+   "was": "ທີ່ນີ້ເຈົ້າຈະພົບເຫັນແບບຟອມທີ່ຖືກຕື່ມເຕັມໂດຍຜູ້ໃຊ້ອື່ນໆ.",
+   "s": "ທີ່ນີ້ທ່ານຈະພົບເຫັນແບບຟອມທີ່ຜູ້ໃຊ້ອື່ນໆຕື່ມສຳເລັດໝົດແລ້ວ."
+  },
+  {
+   "id": "Files:EmptyFormSubFolderProgressDescriptionText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"i.e.\" is translated as \"such as\", \"in progress\" is a word-for-word calque, and the informal \"ເຈົ້າ\" is used.",
+   "was": "ທີ່ນີ້ເຈົ້າຈະພົບເຫັນແບບຟອມຢູ່ໃນຄວາມຄືບຫນ້າ, ເຊັ່ນແບບຟອມທີ່ຜູ້ໃຊ້ໄດ້ເລີ່ມຕື່ມຂໍ້ມູນໃສ່ແຕ່ຍັງບໍ່ໄດ້ສໍາເລັດ.",
+   "s": "ທີ່ນີ້ທ່ານຈະພົບເຫັນແບບຟອມທີ່ກຳລັງດຳເນີນຢູ່, ນັ້ນກໍຄືແບບຟອມທີ່ຜູ້ໃຊ້ໄດ້ເລີ່ມຕື່ມແລ້ວແຕ່ຍັງບໍ່ສຳເລັດ."
+  },
+  {
+   "id": "Files:ErrorChangeIndex",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Three broken words: \"ຫຼດ\", \"ໜ້າເວຄນ\" and \"ອເຕີເນັດ\".",
+   "was": "ເກີດຂໍ້ຜິດພາດໃນການປ່ຽນດັດຊະນີ. ບັນຫານີ້ອາດເກີດຂຶ້ນຈາກທາງຝັ່ງເຊີບເວີ. ກະລຸນາຫຼດໜ້າເວຄນໃໝ່ ຫຼື ກວດສອບການຕັ້ງຄ່າການເຊື່ອມຕໍ່ອເຕີເນັດຂອງທ່ານ.",
+   "s": "ເກີດຂໍ້ຜິດພາດໃນການປ່ຽນດັດຊະນີ. ບັນຫານີ້ອາດເກີດຂຶ້ນຈາກທາງຝັ່ງເຊີບເວີ. ກະລຸນາໂຫຼດໜ້າເວັບຄືນໃໝ່ ຫຼື ກວດສອບການຕັ້ງຄ່າການເຊື່ອມຕໍ່ອິນເຕີເນັດຂອງທ່ານ."
+  },
+  {
+   "id": "Files:ErrorCopyItem",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The words for \"Error\" are gibberish.",
+   "was": "ຜົນບົດບົກປະສູດໃນການສໍາເນົາ <2>{{title}}</2> ໄປສູ່ <1>{{folderName}}</1>",
+   "s": "ເກີດຂໍ້ຜິດພາດໃນການສຳເນົາ <2>{{title}}</2> ໄປຍັງ <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorCopyItems",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The words for \"Error\" are gibberish containing the word \"disease\".",
+   "was": "ຜົນບົດບົກພະຍາດໃນການສໍາເນົາ <2>{{qty}} ຢ່າງ</2> ໄປສູ່ <1>{{folderName}}</1>",
+   "s": "ເກີດຂໍ້ຜິດພາດໃນການສຳເນົາ <2>{{qty}} ລາຍການ</2> ໄປຍັງ <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorMoveItem",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Error\" is rendered with a nonsensical phrase \"defective result\".",
+   "was": "ຜົນບົກຜ່ອງໃນການຍ້າຍ <2>{{title}}</2> ໄປສູ່ <1>{{folderName}}</1>",
+   "s": "ເກີດຂໍ້ຜິດພາດໃນການຍ້າຍ <2>{{title}}</2> ໄປຍັງ <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorMoveItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Starts with a bare \"wrong in moving\" instead of an error phrase and contains invisible characters.",
+   "was": "ຜິດ​ໃນ​ການ​ຍ້າຍ <2>{{qty}} ຢ່າງ</2> ໄປ​ສູ່ <1>{{folderName}}</1>",
+   "s": "ເກີດຂໍ້ຜິດພາດໃນການຍ້າຍ <2>{{qty}} ລາຍການ</2> ໄປຍັງ <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ExitWithoutSaving",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"ອອກຈາກໂດຍ\" has a dangling preposition \"from\" with no object.",
+   "was": "ອອກຈາກໂດຍບໍ່ບັນທຶກບໍ?",
+   "s": "ອອກໂດຍບໍ່ບັນທຶກບໍ?"
+  },
+  {
+   "id": "Files:ExitWithoutSavingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Index\" is translated as \"indicator\" instead of ດັດຊະນີ.",
+   "was": "ທ່ານໄດ້ສ້າງການປ່ຽນແປງໃນຕົວຊີ້ບອກແລ້ວ. ຖ້າທ່ານດໍາເນີນການຕໍ່ໄປໂດຍບໍ່ບັນທຶກ, ການປ່ຽນແປງເຫຼົ່ານັ້ນຈະບໍ່ຖືກນໍາໃຊ້.",
+   "s": "ທ່ານໄດ້ປ່ຽນແປງດັດຊະນີແລ້ວ. ຖ້າທ່ານດຳເນີນການຕໍ່ໄປໂດຍບໍ່ບັນທຶກ, ການປ່ຽນແປງເຫຼົ່ານັ້ນຈະບໍ່ຖືກນຳໃຊ້."
+  },
+  {
+   "id": "Files:ExportRoomIndex",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Index\" is translated with a meaningless \"overlapping word\".",
+   "was": "ນໍາອອກຄໍາຊ້ອນຫ້ອງ",
+   "s": "ສົ່ງອອກດັດຊະນີຫ້ອງ"
+  },
+  {
+   "id": "Files:ExportRoomIndexAlreadyInProgressError",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Index\" is translated as \"indicator\", the word ກຳລັງ is split by spaces and the sentence break is missing.",
+   "was": "ການສົ່ງອອກຕົວຊີ້ບອກຫ້ອງ ກຳ ລັງດຳເນີນຢູ່ແລ້ວ ກະລຸນາລໍຖ້າຈົນກວ່າການສົ່ງອອກປັດຈຸບັນ ສຳເລັດແລ້ວກ່ອນທີ່ຈະເລີ່ມຕົ້ນການສົ່ງອອກໃໝ່.",
+   "s": "ການສົ່ງອອກດັດຊະນີຫ້ອງກຳລັງດຳເນີນຢູ່ແລ້ວ. ກະລຸນາລໍຖ້າໃຫ້ການສົ່ງອອກປັດຈຸບັນສຳເລັດກ່ອນເລີ່ມການສົ່ງອອກໃໝ່."
+  },
+  {
+   "id": "Files:ExportingIndex",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Index\" is translated with an unreadable phrase and the status does not read as ongoing.",
+   "was": "ການສົ່ງອອກຄຳຊີ້ນຳສະູດ",
+   "s": "ກຳລັງສົ່ງອອກດັດຊະນີ"
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as an unfinished clause \"after files will be moved\"; it must say that files will be moved after that.",
+   "was": "ຫຼັງຈາກໄຟລ໌ຈະຖືກຍ້າຍໄປ {{sectionName}}.",
+   "s": "ຫຼັງຈາກນັ້ນ, ໄຟລ໌ຈະຖືກຍ້າຍໄປ {{sectionName}}."
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Says that the folder was turned into another one; the word for \"name\" is lost, unlike in the sibling FileRenamed.",
+   "was": "ໂຟນເດີ '{{folderTitle}}' ຖືກປ່ຽນເປັນ '{{newFoldedTitle}}'",
+   "s": "ໂຟນເດີ '{{folderTitle}}' ຖືກປ່ຽນຊື່ເປັນ '{{newFoldedTitle}}'"
+  },
+  {
+   "id": "Files:FolderSuccessfullyCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order makes the folder the one that did the creating.",
+   "was": "ໂຟນເດີ <1>{{folderTitle}}</1> ສ້າງແລ້ວ",
+   "s": "ສ້າງໂຟນເດີ <1>{{folderTitle}}</1> ແລ້ວ"
+  },
+  {
+   "id": "Files:Index",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"ດຶກສັນ\" is not a word; index is ດັດຊະນີ.",
+   "was": "ດຶກສັນ",
+   "s": "ດັດຊະນີ"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"the inspection is read\"; the status means that items are being marked as read.",
+   "was": "ການກວດກາຖືກອ່ານ",
+   "s": "ກຳລັງໝາຍວ່າອ່ານແລ້ວ"
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A progress status reads as the command \"Move to trash\".",
+   "was": "ຍ້າຍໄປຖັງຂີ້ເຫຍື້ອ",
+   "s": "ກຳລັງຍ້າຍໄປຖັງຂີ້ເຫຍື້ອ"
+  },
+  {
+   "id": "Files:OtherProcesses",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means \"other work sectors\", not processes, and is misspelled.",
+   "was": "ຂະແນງງານອື່ນໆ",
+   "s": "ຂະບວນການອື່ນໆ"
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the informal \"ເຈົ້າ\", calls files documents and misspells \"download\" and \"delete\".",
+   "was": "ເອກະສານ ແລະ ໂຟນເດີ ຂອງເຈົ້າໃນພາກສ່ວນ {{sectionName}} ຈະຖືກ <1>ລົບອອກ</1> ເນື່ອງຈາກວ່າ ແຂກບໍ່ມີສິດເຂົ້າເຖິງພາກສ່ວນນີ້. ເອກະສານຍັງຄົງສາມາດເບິ່ງ ແລະ ດາວໂລດໄດ້ <1>ເປັນເວລາ 30 ມື້</1>.",
+   "s": "ໄຟລ໌ ແລະ ໂຟນເດີສ່ວນຕົວຂອງທ່ານໃນພາກສ່ວນ {{sectionName}} ຈະຖືກ <1>ລຶບອອກ</1> ເນື່ອງຈາກແຂກບໍ່ມີສິດເຂົ້າເຖິງພາກສ່ວນນີ້. ໄຟລ໌ຍັງຄົງສາມາດເບິ່ງ ແລະ ດາວໂຫຼດໄດ້ <1>ເປັນເວລາ 30 ມື້</1>."
+  },
+  {
+   "id": "Files:PersonalFolderErasureWarning",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Guest\" is left in English although the role is named ແຂກ, and the sentence break is missing.",
+   "was": "ປະເພດຜູ້ໃຊ້ຂອງທ່ານໄດ້ຖືກປ່ຽນເປັນ Guest ແລ້ວ ໄຟລ໌ສ່ວນຕົວຈະຖືກລົບອອກໃນ 30 ມື້.",
+   "s": "ປະເພດຜູ້ໃຊ້ຂອງທ່ານໄດ້ຖືກປ່ຽນເປັນແຂກແລ້ວ. ໄຟລ໌ສ່ວນຕົວຈະຖືກລຶບອອກໃນ 30 ມື້."
+  },
+  {
+   "id": "Files:RecentlyOpenedTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Opened\" is translated as \"launched (a product)\" and \"recently\" is misspelled.",
+   "was": "ເປີດຕົວບໍ່ດົນີ້ຜ່ານລິ້ງ",
+   "s": "ເປີດຜ່ານລິ້ງເມື່ອບໍ່ດົນມານີ້"
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"removed from new\"; the Recent section is named ໄຟລ໌ຫຼ້າສຸດ.",
+   "was": "ຖືກລຶບອອກຈາກໃໝ່",
+   "s": "ລຶບອອກຈາກໄຟລ໌ຫຼ້າສຸດແລ້ວ"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The action name is left in English although the button is ຈັດລຽງຄືນ, and the second sentence says \"with compensation\" and misspells the index.",
+   "was": "ຄຳສັ່ງ Reorder ຈະລຶບຊ່ອງຫວ່າງໃນດັດຊະນີ. ໄຟລ໌ຈະຖືກດັດສະນີຄືນໃຫມ່ຕາມລໍາດັບທີ່ມີການຊົດເຊີຍເພື່ອຕື່ມຂໍ້ມູນໃສ່ໃນດັດຊະນີທີ່ຂາດຫາຍໄປ.",
+   "s": "ຄຳສັ່ງ ຈັດລຽງຄືນ ຈະລຶບຊ່ອງຫວ່າງໃນດັດຊະນີ. ໄຟລ໌ຈະຖືກຈັດດັດຊະນີຄືນໃໝ່ຕາມລຳດັບ ໂດຍເລື່ອນເລກເພື່ອຕື່ມດັດຊະນີທີ່ຂາດຫາຍໄປ."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Files are called documents although the sentence distinguishes files from embedded documents.",
+   "was": "ລິ້ງໄປສູ່ເອກະສານທັງໝົດໃນຫ້ອງຈະຖືກລົບອອກ. ລິ້ງທີ່ເຄີຍມີໄປສູ່ເອກະສານຂອງຫ້ອງ ແລະເອກະສານທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້ອີກ.",
+   "s": "ລິ້ງໄປສູ່ໄຟລ໌ທັງໝົດໃນຫ້ອງຈະຖືກລຶບອອກ. ລິ້ງທີ່ເຄີຍມີໄປສູ່ໄຟລ໌ຂອງຫ້ອງ ແລະ ເອກະສານທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້ອີກ."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionFormRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"All forms\" is translated as \"all formats\".",
+   "was": "ລິ້ງໄປຫາທຸກຮູບແບບໃນສະເປສຈະຖືກສ້າງໃໝ່. ລິ້ງກ່ອນໜ້ານີ້ໄປຫາແບບຟອມສະເປສ ແລະແບບຟອມທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້.",
+   "s": "ລິ້ງໄປຫາແບບຟອມທັງໝົດໃນສະເປສຈະຖືກສ້າງໃໝ່. ລິ້ງກ່ອນໜ້ານີ້ໄປຫາແບບຟອມຂອງສະເປສ ແລະ ແບບຟອມທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionPublicRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Files are called documents, and \"links to room files\" became \"links in room documents\".",
+   "was": "ລິ້ງໄປສູ່ເອກະສານທັງໝົດໃນຫ້ອງຈະຖືກສ້າງໃໝ່ອີກຄັ້ງ. ລິ້ງທີ່ເຄີຍໃຊ້ໄດ້ໃນເອກະສານຂອງຫ້ອງ ແລະເອກະສານທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້ອີກ.",
+   "s": "ລິ້ງໄປສູ່ໄຟລ໌ທັງໝົດໃນຫ້ອງຈະຖືກສ້າງໃໝ່. ລິ້ງກ່ອນໜ້ານີ້ໄປສູ່ໄຟລ໌ຂອງຫ້ອງ ແລະ ເອກະສານທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້ອີກ."
+  },
+  {
+   "id": "Files:RoomAvailableViaSharedLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that there is a vacant space, not that this space can be opened via the link.",
+   "was": "ມີສະເປສຫວ່າງຜ່ານທາງລິ້ງທີ່ແບ່ງປັນ",
+   "s": "ສະເປສສາມາດເຂົ້າເຖິງໄດ້ຜ່ານລິ້ງທີ່ແບ່ງປັນ"
+  },
+  {
+   "id": "Files:ShareFolderRoomDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says to cooperate with the files instead of on them, and uses another word for copy than the settled ສຳເນົາ.",
+   "was": "ຫ້ອງໃຫມ່ຈະຖືກສ້າງຂື້ນແລະເນື້ອຫາທັງຫມົດຂອງໂຟນເດີທີ່ເລືອກຈະຖືກຄັດລອກຢູ່ທີ່ນັ້ນ. ຫຼັງຈາກນັ້ນ, ທ່ານສາມາດເຊື້ອເຊີນຜູ້ໃຊ້ອື່ນໆໃຫ້ຮ່ວມມືກັບໄຟລ໌ພາຍໃນຫ້ອງ.",
+   "s": "ຫ້ອງໃໝ່ຈະຖືກສ້າງຂຶ້ນ ແລະ ເນື້ອຫາທັງໝົດຂອງໂຟນເດີທີ່ເລືອກຈະຖືກສຳເນົາໄປທີ່ນັ້ນ. ຫຼັງຈາກນັ້ນ, ທ່ານສາມາດເຊີນຜູ້ໃຊ້ອື່ນໆມາເຮັດວຽກຮ່ວມກັນກັບໄຟລ໌ພາຍໃນຫ້ອງໄດ້."
+  },
+  {
+   "id": "Files:SyncWithDatabase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses a garbled transliteration of \"synchronize\" while the interface says ຊິງຄ໌.",
+   "was": "ການຊິງໂຄຣໄນສ໌ກັບຖານຂໍ້ມູນ",
+   "s": "ການຊິງຄ໌ກັບຖານຂໍ້ມູນ"
+  },
+  {
+   "id": "Files:SyncWithDatabaseError",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ລ້ມຫຼວ\" and \"ຊິງໂຄຣນ\" are misspelled, and \"with\" is lost.",
+   "was": "ການຊິງໂຄຣນຖານຂໍ້ມູນລ້ມຫຼວ",
+   "s": "ການຊິງຄ໌ກັບຖານຂໍ້ມູນລົ້ມເຫຼວ"
+  },
+  {
+   "id": "Files:SyncWithDatabaseStatus",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Out of\" is translated as \"exit from\", and the word for synchronized is garbled.",
+   "was": "ຊິງໂຄຣໄນສ໌ແລ້ວ: {{success}} ອອກຈາກ {{total}}",
+   "s": "ຊິງຄ໌ແລ້ວ: {{success}} ຈາກທັງໝົດ {{total}}"
+  },
+  {
+   "id": "Files:TooltipElementCopyMessage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for copy is ສຳເນົາ.",
+   "was": "ຄັດລອກ {{element}}",
+   "s": "ສຳເນົາ {{element}}"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for copy is ສຳເນົາ, and files and folders are called components.",
+   "was": "ຄັດລອກ {{element}} ອົງປະກອບ",
+   "s": "ສຳເນົາ {{element}} ລາຍການ"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Files and folders are called components; elsewhere they are ລາຍການ.",
+   "was": "ຍ້າຍ {{element}} ອົງປະກອບ",
+   "s": "ຍ້າຍ {{element}} ລາຍການ"
+  },
+  {
+   "id": "Files:UploadingProgress",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says \"loading\" instead of \"uploading\".",
+   "was": "ການໂຫຼດ: {{progress}}%",
+   "s": "ກຳລັງອັບໂຫຼດ: {{progress}}%"
+  },
+  {
+   "id": "Files:WaitOperation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order is broken: \"wait complete the current operation\".",
+   "was": "ລໍຖ້າສໍາເລັດການດໍາເນີນງານໃນປັດຈຸບັນ",
+   "s": "ລໍຖ້າໃຫ້ການດຳເນີນງານປັດຈຸບັນສຳເລັດ"
+  },
+  {
+   "id": "Files:WarningMoveToFormRoomServal",
+   "type": "style",
+   "sev": "major",
+   "d": "Files are counted with the classifier for fruit, \"not supported\" is a calque, the sentence break is missing and \"one form at a time\" is clumsy.",
+   "was": "ການເຄື່ອນໄຟລ໌ຫຼາຍໆລູກເຂົ້າສະເປສຕື່ມແບບຟອມບໍ່ຖືກສະຫນັບສະຫນູນ ໃຫ້ເຄື່ອນແບບຟອມ PDF {{ organizationName }} ຫນຶ່ງຢ່າງຄັ້ງລະຫນຶ່ງ.",
+   "s": "ບໍ່ຮອງຮັບການຍ້າຍຫຼາຍໄຟລ໌ເຂົ້າໃນສະເປສຕື່ມແບບຟອມ. ໃຫ້ຍ້າຍແບບຟອມ PDF ຂອງ {{ organizationName }} ເທື່ອລະໜຶ່ງແບບຟອມ."
+  },
+  {
+   "id": "FilesSettings:ConfigureFileOpeningDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for browser is ຕົວທ່ອງເວັບ.",
+   "was": "ເລືອກວິທີທີ່ທ່ານຕ້ອງການເປີດໄຟລ໌ຫ້ອງການ ເມື່ອໃຊ້ງານໃນບຣາວເຊີມືຖື.",
+   "s": "ເລືອກວິທີທີ່ທ່ານຕ້ອງການເປີດໄຟລ໌ຫ້ອງການ ເມື່ອໃຊ້ງານໃນຕົວທ່ອງເວັບມືຖື."
+  },
+  {
+   "id": "FilesTour:TourCreateAnything",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for browser is ຕົວທ່ອງເວັບ.",
+   "was": "ເລືອກ ໃໝ່ ເພື່ອສ້າງເອກະສານ, ແຜ່ນຕາຕະລາງ, ການນຳສະເໜີ, ແບບຟອມ PDF ຫຼື ໂຟນເດີ ໄດ້ໂດຍກົງໃນໂປຣແກຣມທ່ອງເວັບຂອງທ່ານ — ບໍ່ຈຳເປັນຕ້ອງມີຊອບແວເພີ່ມເຕີມ.",
+   "s": "ເລືອກ ໃໝ່ ເພື່ອສ້າງເອກະສານ, ແຜ່ນຕາຕະລາງ, ການນຳສະເໜີ, ແບບຟອມ PDF ຫຼື ໂຟນເດີ ໄດ້ໂດຍກົງໃນຕົວທ່ອງເວັບຂອງທ່ານ — ບໍ່ຈຳເປັນຕ້ອງມີຊອບແວເພີ່ມເຕີມ."
+  },
+  {
+   "id": "FilesTour:TourDemoPreview",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Tour\" is translated as \"viewpoint\".",
+   "was": "ການທັດສະນະນີ້ໃຊ້ໄຟລ໌ຕົວຢ່າງເພື່ອສະແດງວິທີການເຮັດວຽກຂອງພາກສ່ວນນີ້. ຕົວຢ່າງເຫຼົ່ານີ້ແຍກຕ່າງຫາກຈາກໄຟລ໌ຂອງທ່ານເອງ.",
+   "s": "ການແນະນຳການນຳໃຊ້ນີ້ໃຊ້ໄຟລ໌ຕົວຢ່າງເພື່ອສະແດງວິທີການເຮັດວຽກຂອງພາກສ່ວນນີ້. ຕົວຢ່າງເຫຼົ່ານີ້ແຍກຕ່າງຫາກຈາກໄຟລ໌ຂອງທ່ານເອງ."
+  },
+  {
+   "id": "FilesTour:TourFilesOverview",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for browser is ຕົວທ່ອງເວັບ.",
+   "was": "ໄຟລ໌ ແມ່ນບ່ອນສຳລັບສ້າງ, ອັບໂຫລດ ແລະ ຈັດລຽງເອກະສານຂອງທ່ານ. ເປີດໄຟລ໌ເພື່ອເຮັດວຽກກັບມັນໃນໂປຣແກຣມທ່ອງເວັບຂອງທ່ານ, ຫຼື ແບ່ງປັນມັນເມື່ອຄົນອື່ນຕ້ອງການສິດເຂົ້າເຖິງ.",
+   "s": "ໄຟລ໌ ແມ່ນບ່ອນສຳລັບສ້າງ, ອັບໂຫຼດ ແລະ ຈັດລຽງເອກະສານຂອງທ່ານ. ເປີດໄຟລ໌ເພື່ອເຮັດວຽກກັບມັນໃນຕົວທ່ອງເວັບຂອງທ່ານ, ຫຼື ແບ່ງປັນມັນເມື່ອຄົນອື່ນຕ້ອງການສິດເຂົ້າເຖິງ."
+  },
+  {
+   "id": "FilesTour:TourSharedList",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for browser is ຕົວທ່ອງເວັບ.",
+   "was": "ໄຟລ໌ ແລະ ໂຟນເດີທີ່ຄົນອື່ນແບ່ງປັນກັບທ່ານຈະປາກົດຢູ່ໃນ {{sectionName}}. ເປີດໄຟລ໌ເພື່ອເຮັດວຽກກັບມັນໃນໂປຣແກຣມທ່ອງເວັບຂອງທ່ານ — ຕົ້ນສະບັບຍັງຢູ່ບ່ອນເດີມ, ສະນັ້ນທຸກຄົນຈຶ່ງເຮັດວຽກກັບໄຟລ໌ທີ່ແບ່ງປັນດຽວກັນ.",
+   "s": "ໄຟລ໌ ແລະ ໂຟນເດີທີ່ຄົນອື່ນແບ່ງປັນກັບທ່ານຈະປາກົດຢູ່ໃນ {{sectionName}}. ເປີດໄຟລ໌ເພື່ອເຮັດວຽກກັບມັນໃນຕົວທ່ອງເວັບຂອງທ່ານ — ຕົ້ນສະບັບຍັງຢູ່ບ່ອນເດີມ, ສະນັ້ນທຸກຄົນຈຶ່ງເຮັດວຽກກັບໄຟລ໌ທີ່ແບ່ງປັນດຽວກັນ."
+  },
+  {
+   "id": "FillPDFDialog:FillOutDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Fields\" and \"in the editor window\" are rendered with meaningless words.",
+   "was": "ຕື່ມຂໍ້ມູນເຂົ້າສູ່ຟອກແບບຟອມຕົ້ນສະບັບໃນຊ້ອນຂໍ້ມູນ.",
+   "s": "ຕື່ມຂໍ້ມູນໃສ່ຊ່ອງຂໍ້ມູນຂອງແບບຟອມຕົ້ນສະບັບໃນໜ້າຕ່າງຕົວແກ້ໄຂ."
+  },
+  {
+   "id": "FormGallery:ErrorViewHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"picture gallery\"; this is the template gallery, which is called ແກລໍຣີ elsewhere.",
+   "was": "ຄັງຮູບພາບບໍ່ສາມາດໃຊ້ໄດ້ຊົ່ວຄາວ",
+   "s": "ແກລໍຣີບໍ່ສາມາດໃຊ້ໄດ້ຊົ່ວຄາວ"
+  },
+  {
+   "id": "FormsTour:FormsDemoPreview",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Tour\" is translated as \"viewpoint\".",
+   "was": "ການທັດສະນະນີ້ໃຊ້ສະເປສແບບຟອມຕົວຢ່າງເພື່ອສະແດງແບບຟອມ ແລະ ບ່ອນທີ່ສະບັບຮ່າງ ແລະ ສຳເນົາທີ່ສົ່ງແລ້ວໄປຢູ່. ຕົວຢ່າງນີ້ແຍກຕ່າງຫາກຈາກສະເປສຂອງທ່ານເອງ.",
+   "s": "ການແນະນຳການນຳໃຊ້ນີ້ໃຊ້ສະເປສແບບຟອມຕົວຢ່າງເພື່ອສະແດງແບບຟອມ ແລະ ບ່ອນທີ່ສະບັບຮ່າງ ແລະ ສຳເນົາທີ່ສົ່ງແລ້ວໄປຢູ່. ຕົວຢ່າງນີ້ແຍກຕ່າງຫາກຈາກສະເປສຂອງທ່ານເອງ."
+  },
+  {
+   "id": "FormsTour:FormsEmpty",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Tour\" is translated as \"viewpoint\".",
+   "was": "ສະເປສໃນການທັດສະນະນີ້ເປັນພຽງຕົວຢ່າງ. ເມື່ອມີຄົນເຊີນທ່ານເຂົ້າສະເປສ, ມັນຈະປາກົດຢູ່ໃນລາຍການນີ້. ເປີດມັນເພື່ອຊອກຫາແບບຟອມທີ່ທ່ານສາມາດຕື່ມຂໍ້ມູນໄດ້.",
+   "s": "ສະເປສໃນການແນະນຳການນຳໃຊ້ນີ້ເປັນພຽງຕົວຢ່າງ. ເມື່ອມີຄົນເຊີນທ່ານເຂົ້າສະເປສ, ມັນຈະປາກົດຢູ່ໃນລາຍການນີ້. ເປີດມັນເພື່ອຊອກຫາແບບຟອມທີ່ທ່ານສາມາດຕື່ມຂໍ້ມູນໄດ້."
+  },
+  {
+   "id": "GroupingRooms:EmptyGroupRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Remove this group\" is translated as \"cancel\"; the sibling string and the button say ລຶບ.",
+   "was": "ບໍ່ມີຫ້ອງຢູ່ທີ່ນີ້. ລອງເພີ່ມຫ້ອງ ຫຼື ຍົກເລີກກຸ່ມນີ້.",
+   "s": "ບໍ່ມີຫ້ອງຢູ່ທີ່ນີ້. ລອງເພີ່ມຫ້ອງ ຫຼື ລຶບກຸ່ມນີ້ອອກ."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysActions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"execute the selected items\" instead of performing actions on them.",
+   "was": "ປະຕິບັດລາຍການທີ່ເລືອກ",
+   "s": "ການດຳເນີນການກັບລາຍການທີ່ເລືອກ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysApplicationActions",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Application\" is translated as a job application instead of the app.",
+   "was": "ການປະຕິບັດຄໍາຮ້ອງສະຫມັກ",
+   "s": "ການດຳເນີນການຂອງແອັບ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysChangeView",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word \"view\" is attached to the list only and reads as \"list to look at\".",
+   "was": "ສະຫຼັບລະຫວ່າງຕາຂ່າຍແລະລາຍການເບິ່ງ",
+   "s": "ສະຫຼັບລະຫວ່າງມຸມມອງຕາຂ່າຍ ແລະ ມຸມມອງລາຍການ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionRight",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Right\" is translated as \"correct\" instead of the direction.",
+   "was": "ຂະຫຍາຍການເລືອກທີ່ຖືກຕ້ອງ",
+   "s": "ຂະຫຍາຍການເລືອກໄປທາງຂວາ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionUp",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The direction \"up\" is lost.",
+   "was": "ຂະຫຍາຍການເລືອກ",
+   "s": "ຂະຫຍາຍການເລືອກຂຶ້ນ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysRedoLastUndoneAction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Undone\" is translated as \"not done\" instead of \"cancelled\".",
+   "was": "ເຮັດຄືນການກະທຳທີ່ບໍ່ໄດ້ເຮັດຄັ້ງສຸດທ້າຍ",
+   "s": "ເຮັດຊ້ຳການກະທຳທີ່ຍົກເລີກຫຼ້າສຸດ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectRight",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The syllable ໄປ is repeated, unlike in the sibling string for the left direction.",
+   "was": "ເລືອກລາຍການຕໍ່ໄປໄປທາງຂວາ",
+   "s": "ເລືອກລາຍການຕໍ່ໄປທາງຂວາ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectUp",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The direction \"up\" is lost.",
+   "was": "ເລືອກລາຍການຕໍ່ໄປ",
+   "s": "ເລືອກລາຍການຕໍ່ໄປທາງເທິງ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysShortcuts",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"list of keyboard keyboards\"; the word for hotkeys is lost.",
+   "was": "ສະແດງລາຍການຄີບອດແປ້ນພິມ",
+   "s": "ສະແດງລາຍການປຸ່ມລັດຂອງແປ້ນພິມ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUndoLastAction",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word ການກະທຳ is split by spaces.",
+   "was": "ຍົກເລີກການກະ ທຳ ສຸດທ້າຍ",
+   "s": "ຍົກເລີກການກະທຳສຸດທ້າຍ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysZoomIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says \"expand inwards\" while the paired string uses ຊູມອອກ; it also contains invisible characters.",
+   "was": "ຂະ​ຫຍາຍ​ເຂົ້າ",
+   "s": "ຊູມເຂົ້າ"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word for \"additional\" is misplaced after the number.",
+   "was": "ແລະ <1>{{count}} ເພີ່ມເຕີມ</1>",
+   "s": "ແລະ <1>ອີກ {{count}}</1>"
+  },
+  {
+   "id": "InfoPanel:FormRoomAINotConnectedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called \"reactions\" while the same panel says ຄຳຕອບ.",
+   "was": "ເກັບຮັກສາການຕອບສະໜອງເປັນຂໍ້ມູນທີ່ມີໂຄງສ້າງ. ເປີດໃຊ້ການຊິງຄ໌ຖານຂໍ້ມູນໃນການຕັ້ງຄ່າສະເປສເພື່ອປົດລັອກການວິເຄາະດ້ວຍ AI ຜ່ານ «Ask AI».",
+   "s": "ເກັບຮັກສາຄຳຕອບເປັນຂໍ້ມູນທີ່ມີໂຄງສ້າງ. ເປີດໃຊ້ການຊິງຄ໌ຖານຂໍ້ມູນໃນການຕັ້ງຄ່າສະເປສເພື່ອປົດລັອກການວິເຄາະດ້ວຍ AI ຜ່ານ «Ask AI»."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnected",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Charts\" is translated as \"tables\"; the sibling string says ແຜນວາດ.",
+   "was": "ເຊື່ອມຕໍ່ຜູ້ໃຫ້ບໍລິການ AI ໃນການຕັ້ງຄ່າພື້ນທີ່ເຮັດວຽກເພື່ອວິເຄາະຂໍ້ມູນແບບຟອມດ້ວຍ «Ask AI», ສ້າງຕາຕະລາງ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈ.",
+   "s": "ເຊື່ອມຕໍ່ຜູ້ໃຫ້ບໍລິການ AI ໃນການຕັ້ງຄ່າພື້ນທີ່ເຮັດວຽກເພື່ອວິເຄາະຂໍ້ມູນແບບຟອມດ້ວຍ «Ask AI», ສ້າງແຜນວາດ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈໃໝ່."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called \"reactions\" while the same panel says ຄຳຕອບ.",
+   "was": "ການຕອບສະໜອງຈາກແບບຟອມຖືກເກັບຮັກສາໄວ້ທີ່ນີ້ໃນຖານຂໍ້ມູນທີ່ເຊື່ອມຕໍ່ແລ້ວ. ເພື່ອວິເຄາະຂໍ້ມູນດ້ວຍ AI, ເປີດແບບຟອມສະເພາະ ແລະ ຄລິກ «Ask AI».",
+   "s": "ຄຳຕອບຈາກແບບຟອມຖືກເກັບຮັກສາໄວ້ທີ່ນີ້ໃນຖານຂໍ້ມູນທີ່ເຊື່ອມຕໍ່ແລ້ວ. ເພື່ອວິເຄາະຂໍ້ມູນດ້ວຍ AI, ໃຫ້ເປີດແບບຟອມສະເພາະ ແລະ ຄລິກ «Ask AI»."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Charts\" is translated as \"tables\"; the sibling string says ແຜນວາດ.",
+   "was": "ວິເຄາະຂໍ້ມູນດ້ວຍ «Ask AI», ສ້າງຕາຕະລາງ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈ. ເລືອກແບບຟອມ ແລະ ຄລິກ «Ask AI» ເພື່ອເລີ່ມຕົ້ນ.",
+   "s": "ວິເຄາະຂໍ້ມູນດ້ວຍ «Ask AI», ສ້າງແຜນວາດ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈໃໝ່. ເລືອກແບບຟອມ ແລະ ຄລິກ «Ask AI» ເພື່ອເລີ່ມຕົ້ນ."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIUnlockTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ລ໋ອກ\" is misspelled; unlock is ປົດລັອກ.",
+   "was": "ປົດລ໋ອກພະລັງ AI",
+   "s": "ປົດລັອກພະລັງຂອງ AI"
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabase",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Charts\" is translated as \"tables\", and the Integrations section has another name in the interface (ການເຊື່ອມໂຍງ).",
+   "was": "ເຊື່ອມຕໍ່ຖານຂໍ້ມູນໃນ «ການລວມເຂົ້າກັນ» ເພື່ອວິເຄາະຂໍ້ມູນແບບຟອມດ້ວຍ «Ask AI», ສ້າງຕາຕະລາງ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈ.",
+   "s": "ເຊື່ອມຕໍ່ຖານຂໍ້ມູນໃນ «ການເຊື່ອມໂຍງ» ເພື່ອວິເຄາະຂໍ້ມູນແບບຟອມດ້ວຍ «Ask AI», ສ້າງແຜນວາດ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈໃໝ່."
+  },
+  {
+   "id": "InfoPanel:HistoryThirdParty",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"the history of displaying data\" instead of \"displaying the history\".",
+   "was": "ປະຫວັດການສະແດງຂໍ້ມູນບໍ່ສາມາດໃຊ້ໄດ້ສໍາລັບຫ້ອງສາທາລະນະທີ່ມີການເຊື່ອມຕໍ່ກັບບ່ອນເກັບຂໍ້ມູນຂອງພາກສ່ວນທີສາມ",
+   "s": "ການສະແດງປະຫວັດບໍ່ສາມາດໃຊ້ໄດ້ສຳລັບຫ້ອງສາທາລະນະທີ່ເຊື່ອມຕໍ່ກັບບ່ອນເກັບຂໍ້ມູນຂອງພາກສ່ວນທີສາມ"
+  },
+  {
+   "id": "InfoPanel:LifetimeEnds",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"life is over\", as of a person; file lifetime is ອາຍຸການນຳໃຊ້.",
+   "was": "ຊີວິດສິ້ນສຸດ",
+   "s": "ອາຍຸການນຳໃຊ້ສິ້ນສຸດ"
+  },
+  {
+   "id": "InfoPanel:SelectedGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"ຄັດເລືອກ\" means recruited or shortlisted; the sibling string says ທີ່ເລືອກ.",
+   "was": "ກຸ່ມທີ່ຄັດເລືອກ",
+   "s": "ກຸ່ມທີ່ເລືອກ"
+  },
+  {
+   "id": "InfoPanel:StorageType",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Names the act of storing; the settled term for storage is ບ່ອນເກັບຂໍ້ມູນ.",
+   "was": "ປະເພດການເກັບຮັກສາ",
+   "s": "ປະເພດບ່ອນເກັບຂໍ້ມູນ"
+  },
+  {
+   "id": "JavascriptSdk:Ascending",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"set steep upwards\", which does not describe a sort order.",
+   "was": "ຕັ້ງຊັນຂຶ້ນ",
+   "s": "ຈາກນ້ອຍຫາໃຫຍ່"
+  },
+  {
+   "id": "JavascriptSdk:ButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reversed word order: says \"text button\" instead of \"button text\".",
+   "was": "ປຸ່ມຂໍ້ຄວາມ",
+   "s": "ຂໍ້ຄວາມປຸ່ມ"
+  },
+  {
+   "id": "JavascriptSdk:CSPDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"ບ່ອນຢູ່\" is a place of residence; an address is ທີ່ຢູ່ in the rest of the interface.",
+   "was": "ໃສ່ບ່ອນຢູ່ຂອງບໍລິການທີ່ທ່ານຕ້ອງການຝັງ ຫຼືເຊື່ອມຕໍ່ພື້ນທີ່ເຮັດວຽກ.",
+   "s": "ໃສ່ທີ່ຢູ່ຂອງບໍລິການທີ່ທ່ານຕ້ອງການຝັງ ຫຼືເຊື່ອມຕໍ່ພື້ນທີ່ເຮັດວຽກ."
+  },
+  {
+   "id": "JavascriptSdk:CSPInfoBarHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Says \"HTTPS wants\" instead of \"HTTPS is required\".",
+   "was": "HTTPS ຕ້ອງການ",
+   "s": "ຈຳເປັນຕ້ອງໃຊ້ HTTPS"
+  },
+  {
+   "id": "JavascriptSdk:CSPUrlHelp",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Asks for a \"domain company\" instead of the domain name.",
+   "was": "ກະລຸນາໃຫ້ບໍລິສັດໂດເມນເທົ່ານັ້ນ, ບໍ່ໃຫ້ມີເສັ້ນທາງ URL ຫຼືຕົວອັກສອນເພີ່ມເຕີມ.",
+   "s": "ກະລຸນາໃສ່ສະເພາະຊື່ໂດເມນເທົ່ານັ້ນ, ໂດຍບໍ່ມີເສັ້ນທາງ URL ຫຼືຕົວອັກສອນເພີ່ມເຕີມ."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateCredentialsStep",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"ບ່ອນຢູ່\" is a place of residence instead of ທີ່ຢູ່, and API key is ຄີ API.",
+   "was": "ສ້າງຂໍ້ມູນຮັບຮອງດ້ວຍບ່ອນຢູ່ພື້ນທີ່ເຮັດວຽກຂອງທ່ານ ແລະ ກະແຈ API ເພື່ອອະນຸຍາດການເຊື່ອມຕໍ່.",
+   "s": "ສ້າງຂໍ້ມູນຮັບຮອງດ້ວຍທີ່ຢູ່ພື້ນທີ່ເຮັດວຽກຂອງທ່ານ ແລະ ຄີ API ເພື່ອອະນຸຍາດການເຊື່ອມຕໍ່."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateSubtitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective \"automatic\" is used as the verb \"automate\".",
+   "was": "ອັດຕະໂນມັດຂັ້ນຕອນການເຮັດວຽກເອກະສານລະຫວ່າງ {{organizationName}} {{productName}} ແລະ {{serviceName}}",
+   "s": "ເຮັດໃຫ້ຂັ້ນຕອນການເຮັດວຽກກັບເອກະສານລະຫວ່າງ {{organizationName}} {{productName}} ແລະ {{serviceName}} ເປັນອັດຕະໂນມັດ"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorConnectStep",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"ບ່ອນຢູ່\" is a place of residence; an address is ທີ່ຢູ່.",
+   "was": "ເຊື່ອມຕໍ່ມັນກັບພື້ນທີ່ເຮັດວຽກຂອງທ່ານ: ໃສ່ບ່ອນຢູ່ພື້ນທີ່ເຮັດວຽກຂອງທ່ານ ແລະ ເຂົ້າສູ່ລະບົບເພື່ອອະນຸຍາດແອັບ.",
+   "s": "ເຊື່ອມຕໍ່ມັນກັບພື້ນທີ່ເຮັດວຽກຂອງທ່ານ: ໃສ່ທີ່ຢູ່ພື້ນທີ່ເຮັດວຽກຂອງທ່ານ ແລະ ເຂົ້າສູ່ລະບົບເພື່ອອະນຸຍາດແອັບ."
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleUploader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The uploader is called a machine here and ຕົວອັບໂຫຼດ in UploaderPresetInfo and like the other embeds (ຕົວ...).",
+   "was": "ລອງໃຊ້ເຄື່ອງອັບໂຫຼດແບບຝັງ",
+   "s": "ລອງໃຊ້ຕົວອັບໂຫຼດແບບຝັງ"
+  },
+  {
+   "id": "JavascriptSdk:Descending",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"come down\", which does not describe a sort order.",
+   "was": "ລົງມາ",
+   "s": "ຈາກໃຫຍ່ຫານ້ອຍ"
+  },
+  {
+   "id": "JavascriptSdk:DisplayColumns",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A setting label is translated as an ongoing process \"now displaying\".",
+   "was": "ກຳລັງສະແດງຖັນໃນແຖວໄຟລ໌",
+   "s": "ການສະແດງຖັນໃນແຖວໄຟລ໌"
+  },
+  {
+   "id": "JavascriptSdk:ElementItself",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says \"its own element\" instead of \"the element itself\".",
+   "was": "ອົງປະກອບຂອງມັນເອງ",
+   "s": "ຕົວອົງປະກອບເອງ"
+  },
+  {
+   "id": "JavascriptSdk:EnterCount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"go in and count\" instead of \"enter the count\".",
+   "was": "ເຂົ້ານັບ",
+   "s": "ໃສ່ຈຳນວນ"
+  },
+  {
+   "id": "JavascriptSdk:EnterId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"ID\" is written in lower case, unlike in all sibling labels.",
+   "was": "ໃສ່ id",
+   "s": "ໃສ່ ID"
+  },
+  {
+   "id": "JavascriptSdk:EnterPage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reversed word order in \"page number\".",
+   "was": "ໃສ່ໜ້າເລກ",
+   "s": "ໃສ່ເລກໜ້າ"
+  },
+  {
+   "id": "JavascriptSdk:InLeftPanel",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Says \"on the left-hand side\"; the panel is lost.",
+   "was": "ທາງຊ້າຍມື",
+   "s": "ໃນແຖບດ້ານຊ້າຍ"
+  },
+  {
+   "id": "JavascriptSdk:HtmlCodeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for copy is ສຳເນົາ.",
+   "was": "ຝັງພື້ນທີ່ເຮັດວຽກ ຫຼື ສ່ວນໃດໜຶ່ງຂອງມັນໂດຍໃຊ້ແທັກ <script>. ຄັດລອກລະຫັດ HTML ດ້ານລຸ່ມນີ້ ແລະ ວາງລົງໃນໄຟລ໌ HTML ຂອງທ່ານ.",
+   "s": "ຝັງພື້ນທີ່ເຮັດວຽກ ຫຼື ສ່ວນໃດໜຶ່ງຂອງມັນໂດຍໃຊ້ແທັກ <script>. ສຳເນົາລະຫັດ HTML ດ້ານລຸ່ມນີ້ ແລະ ວາງລົງໃນໄຟລ໌ HTML ຂອງທ່ານ."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "\"On one page\" is lost, so the label reads as the total number of items.",
+   "was": "ຈໍານວນລາຍການ",
+   "s": "ຈຳນວນລາຍການຕໍ່ໜ້າ"
+  },
+  {
+   "id": "JavascriptSdk:JavaScriptCodeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for copy is ສຳເນົາ.",
+   "was": "ການຝັງພື້ນທີ່ເຮັດວຽກ ຫຼື ສ່ວນໜຶ່ງຂອງມັນໂດຍໃຊ້ JavaScript. ຄັດລອກລະຫັດ JavaScript ດ້ານລຸ່ມນີ້.",
+   "s": "ຝັງພື້ນທີ່ເຮັດວຽກ ຫຼື ສ່ວນໃດໜຶ່ງຂອງມັນໂດຍໃຊ້ JavaScript. ສຳເນົາລະຫັດ JavaScript ດ້ານລຸ່ມນີ້."
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The second \"link\" is translated as \"connection\".",
+   "was": "ລິ້ງນີ້ຖືກປົກປ້ອງດ້ວຍ {{parameter}}. ເພື່ອຕັ້ງຄ່າການເຊື່ອມຕໍ່,",
+   "s": "ລິ້ງນີ້ຖືກປົກປ້ອງດ້ວຍ {{parameter}}. ເພື່ອຕັ້ງຄ່າລິ້ງ,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English article \"A\" is left at the start; there are also invisible characters.",
+   "was": "A {{parameter1}} ແລະ {{parameter2}} ຖືກຕັ້ງໄວ້ສຳລັບລິ້ງນີ້. ເພື່ອ​ຕັ້ງ​ຄ່າ​ມັນ​,",
+   "s": "{{parameter1}} ແລະ {{parameter2}} ຖືກຕັ້ງໄວ້ສຳລັບລິ້ງນີ້. ເພື່ອຕັ້ງຄ່າພວກມັນ,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English article \"A\" is left at the start; there are also invisible characters.",
+   "was": "A {{parameter1}}, {{parameter2}}, ແລະ {{parameter3}} ຖືກຕັ້ງໄວ້ສຳລັບລິ້ງນີ້. ເພື່ອ​ຕັ້ງ​ຄ່າ​ມັນ​,",
+   "s": "{{parameter1}}, {{parameter2}} ແລະ {{parameter3}} ຖືກຕັ້ງໄວ້ສຳລັບລິ້ງນີ້. ເພື່ອຕັ້ງຄ່າພວກມັນ,"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The first sentence has a broken possessive chain \"of all of files\".",
+   "was": "ຈຳກັດຂະໜາດລວມຂອງທັງໝົດຂອງໄຟລ໌ທີ່ອັບໂຫຼດໃນຄັ້ງດຽວ. ຖ້າຂະໜາດລວມເກີນຂີດຈຳກັດ, ການອັບໂຫຼດຈະບໍ່ເລີ່ມຕົ້ນ.",
+   "s": "ຈຳກັດຂະໜາດລວມຂອງໄຟລ໌ທັງໝົດທີ່ອັບໂຫຼດໃນຄັ້ງດຽວ. ຖ້າຂະໜາດລວມເກີນຂີດຈຳກັດ, ການອັບໂຫຼດຈະບໍ່ເລີ່ມຕົ້ນ."
+  },
+  {
+   "id": "JavascriptSdk:Menu",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "\"Left\" is lost, the label says only \"Menu\".",
+   "was": "ເມນູ",
+   "s": "ເມນູຊ້າຍ"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeConfigStep",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"create a settings editor with a settings assistant\" instead of a config object with parameters.",
+   "was": "ສ້າງຕົວແກ້ໄຂການຕັ້ງຄ່າດ້ວຍຕົວຊ່ວຍການຕັ້ງຄ່າທີ່ຕ້ອງການ:",
+   "s": "ສ້າງອອບເຈັກ config ດ້ວຍພາລາມິເຕີທີ່ຈຳເປັນ:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"HTML element\" is translated as \"HTML organization\", and frame is ກອບ in the sibling steps.",
+   "was": "ສ້າງ ອງກ໌ການ HTML ທີ່ມີ id ຈາກ config ແລະ ໃສ່ມັນເຂົ້າໄປໃນຕົວເນື້ອຂອງເອກະສານເພື່ອ ວາງ ເຟມ SDK:",
+   "s": "ສ້າງອົງປະກອບ HTML ທີ່ມີ id ຈາກ config ແລະ ໃສ່ມັນເຂົ້າໃນ body ຂອງເອກະສານເພື່ອວາງກອບ SDK:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Package\" is translated as \"program\"; the install step says ແພັກເກັດ.",
+   "was": "ຄໍາອະທິບາຍຂອງໂປຣແກຣມ NPM",
+   "s": "ຄຳອະທິບາຍແພັກເກັດ NPM"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeImportStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The package is called a set here and ແພັກເກັດ in the install step.",
+   "was": "ນໍາເຂົ້າຊຸດໃນໂຄງການຂອງທ່ານ:",
+   "s": "ນຳເຂົ້າແພັກເກັດໃນໂຄງການຂອງທ່ານ:"
+  },
+  {
+   "id": "JavascriptSdk:NoEventsYet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Events are called activities although the section title says ບັນທຶກເຫດການ.",
+   "was": "ຍັງບໍ່ມີກິດຈະກໍາໃດໆ.",
+   "s": "ຍັງບໍ່ມີເຫດການໃດໆ."
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A word-for-word rendering of broken English that cannot be understood; it must say that the latest version is always used.",
+   "was": "ເພື່ອເຊື່ອມຕໍ່ເປັນລຸ້ນໂປຣແກຣມ ໃໝ່ສຸດທຸກຄັ້ງ",
+   "s": "ເມື່ອເຊື່ອມຕໍ່ເປັນແພັກເກັດ, ຈະໃຊ້ເວີຊັນຫຼ້າສຸດສະເໝີ"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the broken English \"select to the workspace\"; the button selects items from the workspace.",
+   "was": "ເລືອກໄປທີ່ພື້ນທີ່ເຮັດວຽກ",
+   "s": "ເລືອກຈາກພື້ນທີ່ເຮັດວຽກ"
+  },
+  {
+   "id": "JavascriptSdk:SetItUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"put it upright\" instead of configuring the columns.",
+   "was": "ຕັ້ງມັນຂຶ້ນ",
+   "s": "ຕັ້ງຄ່າເອງ"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumnsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Columns have another name than in the checkbox label (ຖັນ), \"disable the working ability\" is clumsy, and there are invisible characters.",
+   "was": "ທ່ານ​ສາ​ມາດ​ປິດ​ການ​ທໍາ​ງານ​ຄວາມ​ສາ​ມາດ​ສໍາ​ລັບ​ຜູ້​ໃຊ້​ໃນ​ການ​ຄຸ້ມ​ຄອງ​ແລະ​ປັບ​ຄໍ​ລໍາ​ຂໍ້​ມູນ​ໄຟລ​໌​ໃນ​ການ​ເບິ່ງ​ລາຍ​ການ​.",
+   "s": "ທ່ານສາມາດປິດຄວາມສາມາດຂອງຜູ້ໃຊ້ໃນການຈັດການ ແລະ ປັບແຕ່ງຖັນຂໍ້ມູນໄຟລ໌ໃນມຸມມອງລາຍການ."
+  },
+  {
+   "id": "JavascriptSdk:Subtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says \"caption/narration\" while its description calls it ຫົວຂໍ້ຍ່ອຍ.",
+   "was": "ຄຳບັນຍາຍ",
+   "s": "ຫົວຂໍ້ຍ່ອຍ"
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The uploader is called a machine here and ຕົວອັບໂຫຼດ in UploaderPresetInfo.",
+   "was": "ຝັງເຄື່ອງອັບໂຫຼດເພື່ອອະນຸຍາດໃຫ້ຜູ້ໃຊ້ສາມາດອັບໂຫຼດໄຟລ໌ໄປຍັງໂຟນເດີທີ່ເລືອກ.",
+   "s": "ຝັງຕົວອັບໂຫຼດເພື່ອໃຫ້ຜູ້ໃຊ້ສາມາດອັບໂຫຼດໄຟລ໌ໄປຍັງໂຟນເດີທີ່ເລືອກ."
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"ບໍມີ\" is misspelled, and the settled term for server is ເຊີບເວີ.",
+   "was": "ເປີດຕົວເລືອກນີ້ຖ້າຜູ້ໃຊ້ປັດຈຸບັນບໍມີສິດອ່ານຈາກເຄື່ອງແມ່ຂ່າຍ LDAP ແລະໃສ່ຂໍ້ມູນການເຂົ້າສູ່ລະບົບຂອງຜູ້ໃຊ້ອື່ນທີ່ມີສິດອ່ານ.",
+   "s": "ເປີດຕົວເລືອກນີ້ຖ້າຜູ້ໃຊ້ປັດຈຸບັນບໍ່ມີສິດອ່ານຈາກເຊີບເວີ LDAP ແລະ ໃສ່ຂໍ້ມູນການເຂົ້າສູ່ລະບົບຂອງຜູ້ໃຊ້ອື່ນທີ່ມີສິດອ່ານ."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Reversed word order and a truncated transliteration of \"sync\".",
+   "was": "ອັດຕະໂນມັດຊິງໂຄນ",
+   "s": "ຊິງຄ໌ອັດຕະໂນມັດ"
+  },
+  {
+   "id": "Ldap:LdapCertificateConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The certificate has another name than in the dialog text (ໃບຢັ້ງຢືນ), and \"confirm\" is rendered as \"inspect and certify\".",
+   "was": "ກວດຢັ້ງຢືນໃບຮັບຮອງ",
+   "s": "ຢືນຢັນໃບຢັ້ງຢືນ"
+  },
+  {
+   "id": "Ldap:LdapGroupDN",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: reads as \"the group DN\" named so, not the DN of the group.",
+   "was": "ກຸ່ມ DN",
+   "s": "DN ຂອງກຸ່ມ"
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to put an \"outstanding name\" into a folder instead of entering the DN of the directory.",
+   "was": "ໃສ່ຊື່ທີ່ໂດດເດັ່ນເຂົ້າໃນໂຟນເດີທີ່ມີກຸ່ມທີ່ທ່ານຕ້ອງການເພີ່ມ.",
+   "s": "ໃສ່ຊື່ຈຳແນກ (DN) ຂອງໄດເລກທໍຣີທີ່ມີກຸ່ມທີ່ທ່ານຕ້ອງການເພີ່ມ."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the informal \"ເຈົ້າ\" next to ທ່ານ, a stray \"also\" and another word for server than the settled ເຊີບເວີ.",
+   "was": "ເປີດຕົວເລືອກນີ້ຖ້າທ່ານຕ້ອງການເພີ່ມກຸ່ມຈາກເຄື່ອງແມ່ຂ່າຍ LDAP ໃສ່ບັນຊີ ພື້ນທີ່ເຮັດວຽກ ຂອງເຈົ້າດ້ວຍ. ກະລຸນາສັງເກດວ່າຜູ້ໃຊ້ທີ່ຢູ່ໃນກຸ່ມເຫລົ່ານີ້ເທົ່ານັ້ນທີ່ຈະຖືກເພີ່ມເຂົ້າ.",
+   "s": "ເປີດຕົວເລືອກນີ້ຖ້າທ່ານຕ້ອງການເພີ່ມກຸ່ມຈາກເຊີບເວີ LDAP ໃສ່ລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງພື້ນທີ່ເຮັດວຽກ. ກະລຸນາສັງເກດວ່າສະເພາະຜູ້ໃຊ້ທີ່ຢູ່ໃນກຸ່ມເຫຼົ່ານີ້ເທົ່ານັ້ນທີ່ຈະຖືກເພີ່ມ."
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttribute",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Reversed word order (\"name of the property group\") and another word for attribute than in the sibling labels.",
+   "was": "ຊື່ກຸ່ມຄຸນນະສົມບັດ",
+   "s": "ຄຸນລັກສະນະຊື່ກຸ່ມ"
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttributeTooltip",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Attribute\" and \"object\" are left in English although the sibling tooltips translate them.",
+   "was": "ກະລຸນາລະບຸ attribute ຂອງ object ທີ່ກົງກັບຊື່ກຸ່ມ.",
+   "s": "ກະລຸນາລະບຸຄຸນລັກສະນະຂອງວັດຖຸທີ່ກົງກັບຊື່ກຸ່ມ."
+  },
+  {
+   "id": "Ldap:LdapGroupUserAttributeTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"User object\" is translated as \"user editor\".",
+   "was": "ໃສ່ຄຸນລັກສະນະຂອງຕົວແກ້ໄຂຜູ້ໃຊ້ທີ່ໃຊ້ກຳນົດວ່າຜູ້ໃຊ້ນີ້ເປັນສະມາຊິກຂອງກຸ່ມຫຼືບໍ່.",
+   "s": "ໃສ່ຄຸນລັກສະນະຂອງວັດຖຸຜູ້ໃຊ້ທີ່ໃຊ້ກຳນົດວ່າຜູ້ໃຊ້ນີ້ເປັນສະມາຊິກຂອງກຸ່ມຫຼືບໍ່."
+  },
+  {
+   "id": "Ldap:LdapLoginAttribute",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Attribute is ຄຸນລັກສະນະ in the sibling labels, not ຄຸນນະສົມບັດ (feature).",
+   "was": "ຄຸນນະສົມບັດເຂົ້າສູ່ລະບົບ",
+   "s": "ຄຸນລັກສະນະການເຂົ້າສູ່ລະບົບ"
+  },
+  {
+   "id": "Ldap:LdapMail",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The word is meaningless; the field is the email address.",
+   "was": "ບົດຕິ໋ງ",
+   "s": "ອີເມວ"
+  },
+  {
+   "id": "Ldap:LdapNextSync",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"ການເຊື່ອມໂອ້ານ\" is not a word and does not mean synchronization.",
+   "was": "ການເຊື່ອມໂອ້ານຕໍ່ໄປ",
+   "s": "ການຊິງຄ໌ຄັ້ງຕໍ່ໄປ"
+  },
+  {
+   "id": "Ldap:LdapPortNumber",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"door number\"; a network port is ພອດ.",
+   "was": "ເລກປະຕູ",
+   "s": "ໝາຍເລກພອດ"
+  },
+  {
+   "id": "Ldap:LdapPortNumberTooltip",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"Port number\" is an unreadable broken phrase, and server is not the settled ເຊີບເວີ.",
+   "was": "ໃສ່ເລກີບອກຈຸດຂອງເຄື່ອງແມ່ຂ່າຍ LDAP ຂອງທ່ານ.",
+   "s": "ໃສ່ໝາຍເລກພອດຂອງເຊີບເວີ LDAP ຂອງທ່ານ."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"the second name\"; the field is the surname, called ນາມສະກຸນ elsewhere.",
+   "was": "ຊື່ທີສອງ",
+   "s": "ນາມສະກຸນ"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetter",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ຈົດໝຶ່ນ\" is a misspelling of \"ຈົດໝາຍ\" (letter).",
+   "was": "ສົ່ງຈົດໝຶ່ນຕ້ອນຮັບ",
+   "s": "ສົ່ງຈົດໝາຍຕ້ອນຮັບ"
+  },
+  {
+   "id": "Ldap:LdapServerTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Server\" is rendered as \"name of the data conservator\" and port number as \"address number of the port\".",
+   "was": "ໃສ່ຊື່ອານຸລັກຂໍ້ມູນ LDAP ໂດຍບໍ່ຕ້ອງໃສ່ເລກທີ່ຢູ່ຂອງພອດ.",
+   "s": "ໃສ່ເຊີບເວີ LDAP ໂດຍບໍ່ຕ້ອງໃສ່ໝາຍເລກພອດ."
+  },
+  {
+   "id": "Ldap:LdapSettingsCertCnNoMatch",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ບໍ່ຕົັ້ງກັນ\" is a broken word for \"does not match\", and hostname is translated as server name.",
+   "was": "ຊື່ໃບຢັ້ງຢືນບໍ່ຕົັ້ງກັນກັບຊື່ເຄື່ອງແມ່ຂ່າຍ",
+   "s": "ຊື່ໃບຢັ້ງຢືນບໍ່ກົງກັບຊື່ໂຮສ"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertExpired",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"ໃບປະກາດ\" is a diploma or notice, not a security certificate.",
+   "was": "ໃບປະກາດໝົດອາຍຸ",
+   "s": "ໃບຢັ້ງຢືນໝົດອາຍຸແລ້ວ"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertIssuerChaining",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "\"Certificate issuer\" is said twice.",
+   "was": "ບໍ່ໄດ້ໃຫ້ຕ່ອງໂສ້ຜູ້ອອກໃບຮັບຮອງ ຂອງຜູ້ອອກໃບຮັບຮອງ",
+   "s": "ບໍ່ໄດ້ລະບຸຕ່ອງໂສ້ຜູ້ອອກໃບຢັ້ງຢືນ"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertMalformed",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ໃບປະກາສັ່ງ\" is not a word; it must be the certificate.",
+   "was": "ໃບປະກາສັ່ງບໍ່ຖືກຕ້ອງ",
+   "s": "ຮູບແບບໃບຢັ້ງຢືນບໍ່ຖືກຕ້ອງ"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUnrecognizedError",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Uses the adjective \"wrong\" where the noun \"error\" is needed.",
+   "was": "ຜິດພາດທີ່ບໍ່ສາມາດຮັບຮູ້ໄດ້",
+   "s": "ຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ຈັກ"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedCa",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The certificate has another name than the prevailing ໃບຢັ້ງຢືນ, and \"trusted\" is misspelled.",
+   "was": "ໜ່ວຍງານອອກໃບຮັບຮອງຄວາມຖືກຕ້ອງ (Certificate Authority) ທີ່ອອກໃບຮັບຮອງນີ້ ບໍ່ໄດ້ຮັບຄວາມໄວ້ເນື້ອເຊື່ອຖື",
+   "s": "ໜ່ວຍງານອອກໃບຢັ້ງຢືນ (Certificate Authority) ທີ່ອອກໃບຢັ້ງຢືນນີ້ ບໍ່ໄດ້ຮັບຄວາມເຊື່ອຖື"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedRoot",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Root\" is lost and the authority is said to \"secretly sign\" certificates.",
+   "was": "ໜ່ວຍງານຮັບຮອງລັກເຊັນໃບຮັບຮອງ (Root Certificate Authority) ທີ່ອອກໃບຮັບຮອງນີ້ ບໍ່ໄດ້ຮັບຄວາມໄວ້ເນື້ອເຊື່ອຖື",
+   "s": "ໜ່ວຍງານອອກໃບຢັ້ງຢືນຮາກ (Root Certificate Authority) ທີ່ອອກໃບຢັ້ງຢືນນີ້ ບໍ່ໄດ້ຮັບຄວາມເຊື່ອຖື"
+  },
+  {
+   "id": "Ldap:LdapSettingsIssuerName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"designer name\" instead of the certificate issuer.",
+   "was": "ຊື່ຜູ້ອອກແບບ",
+   "s": "ຊື່ຜູ້ອອກໃບຢັ້ງຢືນ"
+  },
+  {
+   "id": "Ldap:LdapSettingsSubjectName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Subject\" is translated as a topic heading; in a certificate it is the entity the certificate is issued to.",
+   "was": "ຊື່ຫົວຂໍ້",
+   "s": "ຊື່ເຈົ້າຂອງໃບຢັ້ງຢືນ"
+  },
+  {
+   "id": "Ldap:LdapSettingsUniqueHash",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Hash\" is translated as \"report correction value\".",
+   "was": "ຄ່າແກ້ໄຂລາຍງານສະເພາະ",
+   "s": "ຄ່າແຮຊສະເພາະ"
+  },
+  {
+   "id": "Ldap:LdapSettingsValidFrom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"already usable\" instead of introducing the start date.",
+   "was": "ໃຊ້ໄດ້ແລ້ວ",
+   "s": "ໃຊ້ໄດ້ຕັ້ງແຕ່"
+  },
+  {
+   "id": "Ldap:LdapSettingsValidUntil",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "Starts with a stray word \"number\".",
+   "was": "ຫມາຍເລກໃຊ້ໄດ້ເຖິງ",
+   "s": "ໃຊ້ໄດ້ເຖິງ"
+  },
+  {
+   "id": "Ldap:LdapSyncDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The name of the Auto sync switch is left in English although the switch itself is translated.",
+   "was": "ຮັກສາຂໍ້ມູນຂອງທ່ານໃຫ້ທັນສະໄໝດ້ວຍການປ່ຽນແປງຈາກເຊີບເວີ LDAP ຂອງທ່ານ. ເປີດໃຊ້ 'Auto sync' ແລະ ກຳນົດຕາຕະລາງເພື່ອອັບເດດຂໍ້ມູນໂດຍອັດຕະໂນມັດ.",
+   "s": "ຮັກສາຂໍ້ມູນຂອງທ່ານໃຫ້ທັນສະໄໝດ້ວຍການປ່ຽນແປງຈາກເຊີບເວີ LDAP ຂອງທ່ານ. ເປີດໃຊ້ 'ຊິງຄ໌ອັດຕະໂນມັດ' ແລະ ກຳນົດຕາຕະລາງເພື່ອອັບເດດຂໍ້ມູນໂດຍອັດຕະໂນມັດ."
+  },
+  {
+   "id": "Ldap:LdapToggleDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for server is ເຊີບເວີ.",
+   "was": "ເປີດໃຊ້ຕົວເລືອກນີ້ເພື່ອເພີ່ມຜູ້ໃຊ້ຈາກເຄື່ອງແມ່ຂ່າຍ LDAP ເຂົ້າສູ່ພື້ນທີ່ເຮັດວຽກໂດຍອັດຕະໂນມັດ. ພວກເຂົາຈະສາມາດເຂົ້າສູ່ລະບົບໄດ້ໂດຍໃຊ້ຂໍ້ມູນຮັບຮອງ LDAP ຂອງເຂົາເຈົ້າ: ລະຫັດຜ່ານຈະບໍ່ຖືກເກັບໄວ້ໃນທ້ອງຖິ່ນ, ແລະການເຂົ້າສູ່ລະບົບຈະຖືກກວດສອບໂດຍກົງກັບເຄື່ອງແມ່ຂ່າຍ LDAP.",
+   "s": "ເປີດໃຊ້ຕົວເລືອກນີ້ເພື່ອເພີ່ມຜູ້ໃຊ້ຈາກເຊີບເວີ LDAP ຂອງທ່ານເຂົ້າສູ່ພື້ນທີ່ເຮັດວຽກໂດຍອັດຕະໂນມັດ. ພວກເຂົາຈະສາມາດເຂົ້າສູ່ລະບົບໄດ້ໂດຍໃຊ້ຂໍ້ມູນຮັບຮອງ LDAP ຂອງເຂົາເຈົ້າ: ລະຫັດຜ່ານຈະບໍ່ຖືກເກັບໄວ້ໃນເຄື່ອງ, ແລະ ການເຂົ້າສູ່ລະບົບຈະຖືກກວດສອບໂດຍກົງກັບເຊີບເວີ LDAP."
+  },
+  {
+   "id": "Ldap:LdapUserDN",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: reads as a user called DN, not the DN of the user.",
+   "was": "ຜູ້ໃຊ້ DN",
+   "s": "DN ຂອງຜູ້ໃຊ້"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to put an \"outstanding name\" into a folder instead of entering the DN of the directory.",
+   "was": "ໃສ່ຊື່ທີ່ໂດດເດັ່ນເຂົ້າໃນໂຟນເດີທີ່ມີຜູ້ໃຊ້ທີ່ທ່ານຕ້ອງການເພີ່ມ.",
+   "s": "ໃສ່ຊື່ຈຳແນກ (DN) ຂອງໄດເລກທໍຣີທີ່ມີຜູ້ໃຊ້ທີ່ທ່ານຕ້ອງການເພີ່ມ."
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Attribute\", \"directory\" and \"bytes\" are left in English although the sibling tooltips translate them.",
+   "was": "ເພື່ອຕັ້ງໂຄຕ້າການເກັບຮັກສາສຳລັບຜູ້ໃຊ້, ໃຫ້ເພີ່ມ attribute ໃນ LDAP directory (ຕົວຢ່າງ, UsersQuotaLimit) ແລະ ປ້ອນຄ່າເປັນຈຳນວນເຕັມສຳລັບ attribute ນີ້. ມັນຈະສະແດງຄ່າໂຄຕ້າເປັນ bytes. ຢູ່ບ່ອນນີ້, ໃຫ້ລະບຸພຽງແຕ່ຊື່ attribute ເທົ່ານັ້ນ. Attribute ນີ້ຈະຖືກນຳໃຊ້ໃນລະຫວ່າງການຕັ້ງຄ່າຄັ້ງທຳອິດເທົ່ານັ້ນ ແລະ ສາມາດປ່ຽນແປງດ້ວຍຕົນເອງໃນພາຍຫຼັງໄດ້ໃນສ່ວນ {{contactsName}}.",
+   "s": "ເພື່ອຕັ້ງໂຄຕ້າບ່ອນເກັບຂໍ້ມູນສຳລັບຜູ້ໃຊ້, ໃຫ້ເພີ່ມຄຸນລັກສະນະໃນໄດເລກທໍຣີ LDAP (ຕົວຢ່າງ, UsersQuotaLimit) ແລະ ປ້ອນຄ່າເປັນຈຳນວນເຕັມສຳລັບຄຸນລັກສະນະນີ້. ມັນຈະສະແດງຄ່າໂຄຕ້າເປັນໄບຕ໌. ຢູ່ບ່ອນນີ້, ໃຫ້ລະບຸພຽງແຕ່ຊື່ຄຸນລັກສະນະເທົ່ານັ້ນ. ຄຸນລັກສະນະນີ້ຈະຖືກນຳໃຊ້ໃນລະຫວ່າງການຕັ້ງຄ່າຄັ້ງທຳອິດເທົ່ານັ້ນ ແລະ ສາມາດປ່ຽນແປງດ້ວຍຕົນເອງໃນພາຍຫຼັງໄດ້ໃນພາກສ່ວນ {{contactsName}}."
+  },
+  {
+   "id": "Ldap:LdapUsersType",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"use printing\" instead of \"user type\".",
+   "was": "ນຳໃຊ້ພິມ",
+   "s": "ປະເພດຜູ້ໃຊ້"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"To register\" is translated as a bare noun, the last sentence says \"the asking link will send to you\", link is misspelled and the final full stop is missing.",
+   "was": "ການລົງທະບຽນ, ໃຫ້ທ່ານປ້ອນອີເມວຂອງທ່ານແລ້ວກົດສົ່ງຄຳຮ້ອງຂໍ. ລີງຂໍເປີດໃຊ້ງານຈະສົ່ງຫາທ່ານຜ່ານທາງອີເມວ",
+   "s": "ເພື່ອລົງທະບຽນ, ໃຫ້ປ້ອນທີ່ຢູ່ອີເມວຂອງທ່ານແລ້ວກົດ ສົ່ງຄຳຮ້ອງຂໍ. ຂໍ້ຄວາມທີ່ມີລິ້ງເປີດໃຊ້ງານບັນຊີຂອງທ່ານຈະຖືກສົ່ງໄປຫາທີ່ຢູ່ທີ່ລະບຸ."
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"market of use\" for session lifetime, \"enter the option\" for checking it, and \"set your old settings\" for setting your own value; one word also has a doubled vowel sign.",
+   "was": "ຄ່າຕັ້ງຕົ້ນຂອງຕະຫຼອດການນຳໃຊ້ແມ່ນ 20 ນາທີ. ເຂົ້າໄປຕົວເລືອກເພື່ອກໍານົົດ 1 ປີ. ເຊັດການຕັ້ງຄ່າເກົ່າຂອງທ່ານ ເຂົ້າໄປທີ່ການຕັ້ງຄ່າ.",
+   "s": "ໄລຍະເວລາເຊດຊັນເລີ່ມຕົ້ນແມ່ນ 20 ນາທີ. ໝາຍຕິກຕົວເລືອກນີ້ເພື່ອຕັ້ງເປັນ 1 ປີ. ເພື່ອຕັ້ງຄ່າຂອງທ່ານເອງ, ໃຫ້ໄປທີ່ການຕັ້ງຄ່າ."
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"ດິສ\" is a truncated spelling of disk, and storage is not the settled ບ່ອນເກັບຂໍ້ມູນ.",
+   "was": "ເພື່ອອັບໂຫລດ ແລະ ສ້າງໄຟລ໌ ແລະ ໂຟນເດີໃໝ່, ກະລຸນາເພີ່ມພື້ນທີ່ວ່າງໃນດິສ ຫຼື ຕິດຕໍ່ຜູ້ດູແລລະບົບສູງສຸດເພື່ອເພີ່ມໂຄຕ້າພື້ນທີ່ຈັດເກັບ.",
+   "s": "ເພື່ອອັບໂຫຼດ ແລະ ສ້າງໄຟລ໌ ແລະ ໂຟນເດີໃໝ່, ກະລຸນາເພີ່ມພື້ນທີ່ຫວ່າງໃນດິສກ໌ ຫຼື ຕິດຕໍ່ຜູ້ດູແລລະບົບສູງສຸດເພື່ອເພີ່ມໂຄຕ້າບ່ອນເກັບຂໍ້ມູນ."
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for archiving a room is ຈັດເກັບ, not \"tidy away\".",
+   "was": "ທ່ານສາມາດເກັບມ້ຽນຫ້ອງທີ່ບໍ່ຈຳເປັນໄດ້ ຫຼື <1>ກົດບ່ອນນີ້</1> ເພື່ອຊອກຫາແຜນລາຄາທີ່ເໝາະສົມກວ່າສຳລັບພື້ນທີ່ເຮັດວຽກ.",
+   "s": "ທ່ານສາມາດຈັດເກັບຫ້ອງທີ່ບໍ່ຈຳເປັນໄດ້ ຫຼື <1>ກົດບ່ອນນີ້</1> ເພື່ອຊອກຫາແຜນລາຄາທີ່ເໝາະສົມກວ່າສຳລັບພື້ນທີ່ເຮັດວຽກ."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"The number of\" is lost, so the text says that the room itself is about to exceed.",
+   "was": "ຫ້ອງກຳລັງຈະເກີນ: {{currentValue}} / {{maxValue}}",
+   "s": "ຈຳນວນຫ້ອງກຳລັງຈະເກີນ: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndRoomHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Says \"the limit is about to exceed the limit already\", mixing a future and a completed state.",
+   "was": "ຂີດຈຳກັດສຳລັບເນື້ອທີ່ເກັບຮັກສາ ແລະ ຈຳນວນຫ້ອງກຳລັງຈະເກີນຂີດຈຳກັດໄວ້ແລ້ວ",
+   "s": "ຂີດຈຳກັດສຳລັບພື້ນທີ່ເກັບຂໍ້ມູນ ແລະ ຈຳນວນຫ້ອງກຳລັງຈະເກີນ"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"User\" and \"(admins)\" are left in English although the sibling strings translate them.",
+   "was": "ເມື່ອຮອດຂີດຈຳກັດ, ຜູ້ໃຊ້ທັງໝົດຈະຖືກເພີ່ມດ້ວຍສິດ User ເທົ່ານັ້ນ. ເພື່ອໃຫ້ສາມາດເພີ່ມຜູ້ດູແລລະບົບ (admins) ໄດ້ຕື່ມ, <1>ຄລິກທີ່ນີ້</1> ເພື່ອອັບເກຣດແຜນລາຄາຂອງທ່ານ.",
+   "s": "ເມື່ອຮອດຂີດຈຳກັດແລ້ວ, ຜູ້ໃຊ້ທັງໝົດຈະຖືກເພີ່ມດ້ວຍສິດຜູ້ໃຊ້ເທົ່ານັ້ນ. ເພື່ອໃຫ້ສາມາດເພີ່ມຜູ້ດູແລລະບົບໄດ້ຕື່ມ, <1>ກົດບ່ອນນີ້</1> ເພື່ອຍົກລະດັບແຜນລາຄາຂອງທ່ານ."
+  },
+  {
+   "id": "MainBar:WalletLowBalanceContactPayer",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Interruptions\" is translated as \"obstructing\" the services.",
+   "was": "ຕິດຕໍ່ຜູ້ຈ່າຍເງິນ (<1>{{payerContact}}</1>) ເພື່ອເຕີມເງິນເຂົ້າກະເປົ໋າເງິນ ແລະ ຫຼີກລ່ຽງການຂັດຂວາງການບໍລິການທີ່ຕ້ອງຊໍາລະ.",
+   "s": "ຕິດຕໍ່ຜູ້ຈ່າຍເງິນ (<1>{{payerContact}}</1>) ເພື່ອເຕີມເງິນເຂົ້າກະເປົ໋າເງິນ ແລະ ຫຼີກລ່ຽງການຢຸດຊະງັກຂອງບໍລິການທີ່ຕ້ອງຊຳລະເງິນ."
+  },
+  {
+   "id": "MainBar:WalletLowBalanceDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Top up link says \"top up the account\" instead of the settled ເຕີມເງິນ, and \"interruptions\" is translated as \"obstructing\".",
+   "was": "ເຕີມເງິນເຂົ້າກະເປົ໋າເງິນຂອງທ່ານ ເພື່ອຫຼີກລ່ຽງການຂັດຂວາງການບໍລິການທີ່ຕ້ອງຊໍາລະ. <1>ເຕີມບັນຊີ</1>",
+   "s": "ເຕີມເງິນເຂົ້າກະເປົ໋າເງິນຂອງທ່ານ ເພື່ອຫຼີກລ່ຽງການຢຸດຊະງັກຂອງບໍລິການທີ່ຕ້ອງຊຳລະເງິນ. <1>ເຕີມເງິນ</1>"
+  },
+  {
+   "id": "Management:ChangeDomainDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Reconfigure\" and \"mail\" are left in English, and there are invisible characters.",
+   "was": "ການປ່ຽນຊື່ໂດເມນອາດຈະເຮັດໃຫ້ລະບົບບາງຢ່າງລົ້ມເຫລວ. ຫຼັງ​ຈາກ​ການ​ປ່ຽນ​ແປງ​ຊື່​ໂດ​ເມນ​ທີ່​ທ່ານ​ຈະ​ຈໍາ​ເປັນ​ຕ້ອງ reconfigure ການ​ຕັ້ງ​ຄ່າ​ດັ່ງ​ຕໍ່​ໄປ​ນີ້​: mail​, ບັນ​ຊີ​, ຕົວ​ກໍາ​ນົດ​ການ jabber​.",
+   "s": "ການປ່ຽນຊື່ໂດເມນອາດຈະເຮັດໃຫ້ລະບົບບາງຢ່າງລົ້ມເຫຼວ. ຫຼັງຈາກປ່ຽນຊື່ໂດເມນແລ້ວ, ທ່ານຈະຕ້ອງຕັ້ງຄ່າລາຍການຕໍ່ໄປນີ້ຄືນໃໝ່: ອີເມວ, ບັນຊີ, ພາລາມິເຕີ Jabber."
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the user has to set the workspace name in the future, instead of setting the name of the future workspace.",
+   "was": "ທ່ານໄດ້ເຊື່ອມຕໍ່ໂດເມນຂອງທ່ານກັບທີ່ຢູ່ IP ຂອງທ່ານຢ່າງສຳເລັດຜົນ. ເພື່ອແກ້ໄຂການຕັ້ງຄ່າທີ່ຢູ່ພື້ນທີ່ເຮັດວຽກ, ທ່ານຕ້ອງຕັ້ງຊື່ ພື້ນທີ່ເຮັດວຽກ ໃນອະນາຄົດ",
+   "s": "ທ່ານໄດ້ເຊື່ອມຕໍ່ໂດເມນຂອງທ່ານກັບທີ່ຢູ່ IP ຂອງທ່ານສຳເລັດແລ້ວ. ເພື່ອແກ້ໄຂການຕັ້ງຄ່າທີ່ຢູ່ພື້ນທີ່ເຮັດວຽກ, ທ່ານຕ້ອງຕັ້ງຊື່ໃຫ້ພື້ນທີ່ເຮັດວຽກທີ່ຈະສ້າງ"
+  },
+  {
+   "id": "Management:DeleteEmptyPortalText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final full stop is missing after two full sentences.",
+   "was": "ທ່ານກຳລັງຈະລຶບພື້ນທີ່ເຮັດວຽກ <1>{{domain}}</1> ອອກຢ່າງຖາວອນ. ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້",
+   "s": "ທ່ານກຳລັງຈະລຶບພື້ນທີ່ເຮັດວຽກ <1>{{domain}}</1> ອອກຢ່າງຖາວອນ. ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້."
+  },
+  {
+   "id": "Management:DeleteSetupPortalText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order says \"the owner of the email address\" instead of the owner's email address.",
+   "was": "ທ່ານກຳລັງຈະລຶບພື້ນທີ່ເຮັດວຽກ <1>{{domain}}</1> ພ້ອມກັບຂໍ້ມູນແລະບັນຊີທັງໝົດຢ່າງຖາວອນ. ຄຳຮ້ອງຂໍລຶບ <1>{{domain}}</1> ຈະຖືກສົ່ງໄປຫາເຈົ້າຂອງທີ່ຢູ່ອີເມວ <1>{{email}}</1>.",
+   "s": "ທ່ານກຳລັງຈະລຶບພື້ນທີ່ເຮັດວຽກ <1>{{domain}}</1> ພ້ອມກັບຂໍ້ມູນ ແລະ ບັນຊີທັງໝົດຢ່າງຖາວອນ. ຄຳຮ້ອງຂໍລຶບ <1>{{domain}}</1> ຈະຖືກສົ່ງໄປຫາທີ່ຢູ່ອີເມວຂອງເຈົ້າຂອງ <1>{{email}}</1>."
+  },
+  {
+   "id": "Management:EncryptDataDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Data at rest\" is a calque nobody would write; the checkbox above says ຂໍ້ມູນທີ່ເກັບໄວ້.",
+   "was": "{{organizationName}} ນໍາໃຊ້ລະບົບການເຂົ້າລະຫັດ AES-256 ເພື່ອປົກປ້ອງຂໍ້ມູນທີ່ຢູ່ກັບຄົງໃນບ່ອນເກັບຂໍ້ມູນ.",
+   "s": "{{organizationName}} ນຳໃຊ້ການເຂົ້າລະຫັດ AES-256 ເພື່ອປົກປ້ອງຂໍ້ມູນທີ່ເກັບໄວ້ໃນບ່ອນເກັບຂໍ້ມູນ."
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the user to stop all running operations instead of the running backups, and uses another word for storage than ບ່ອນເກັບຂໍ້ມູນ.",
+   "was": "ການເຂົ້າລະຫັດການເກັບມ້ຽນອາດໃຊ້ເວລາ. ພື້ນທີ່ເຮັດວຽກຈະບໍ່ສາມາດໃຊ້ໄດ້ໃນລະຫວ່າງການດຳເນີນງານ. ກວດໃຫ້ແນ່ໃຈວ່າທ່ານມີພື້ນທີ່ເກັບມ້ຽນຢ່າງພຽງພໍ ແລະ ຂໍ້ມູນຂອງທ່ານຖືກສຳຮອງໄວ້. ຢ່າລືມປິດການສຳຮອງແບບອັດຕະໂນມັດ ແລະ ຢຸດການດຳເນີນງານທີ່ກຳລັງດຳເນີນຢູ່ທັງໝົດ. ຖ້າບໍ່ດັ່ງນັ້ນມັນຈະຖືກດຳເນີນໂດຍອັດຕະໂນມັດ.",
+   "s": "ການເຂົ້າລະຫັດບ່ອນເກັບຂໍ້ມູນອາດໃຊ້ເວລາ. ພື້ນທີ່ເຮັດວຽກຈະບໍ່ສາມາດໃຊ້ໄດ້ໃນລະຫວ່າງການດຳເນີນງານ. ກວດໃຫ້ແນ່ໃຈວ່າທ່ານມີພື້ນທີ່ເກັບຂໍ້ມູນຢ່າງພຽງພໍ ແລະ ຂໍ້ມູນຂອງທ່ານຖືກສຳຮອງໄວ້ແລ້ວ. ຢ່າລືມປິດການສຳຮອງຂໍ້ມູນອັດຕະໂນມັດ ແລະ ຢຸດການສຳຮອງຂໍ້ມູນທີ່ກຳລັງດຳເນີນຢູ່ທັງໝົດ. ຖ້າບໍ່ດັ່ງນັ້ນ, ມັນຈະຖືກເຮັດໂດຍອັດຕະໂນມັດ."
+  },
+  {
+   "id": "Management:MoreDetails",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Services\" is rendered with a meaningless word containing \"pension\", and the sentence starts with a stray \"moreover\".",
+   "was": "ຍິ່ງໄປກວ່ານັ້ນ, ຖ້າທ່ານຕ້ອງການຂໍ້ມູນເພີ່ມເຕີມກ່ຽວກັບວິທີຢຸດການບໍານານຸການ, ກະລຸນາເບິ່ງ <1>{{link}}</1>.",
+   "s": "ສຳລັບລາຍລະອຽດເພີ່ມເຕີມກ່ຽວກັບວິທີຢຸດບໍລິການ, ກະລຸນາເບິ່ງ <1>{{link}}</1> ຂອງພວກເຮົາ."
+  },
+  {
+   "id": "Editor:MailMergeFileType",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"ເລືືອກ\" has a doubled vowel sign.",
+   "was": "ກະລຸນາເລືືອກໄຟລ໌ເປັນ .XLSX",
+   "s": "ກະລຸນາເລືອກໄຟລ໌ .XLSX"
+  },
+  {
+   "id": "EmptyView:CollaboratorEmptyTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says \"that room\" although the user is inside this room.",
+   "was": "ຫ້ອງນັ້ນຫວ່າງເປົ່າ.",
+   "s": "ຫ້ອງນີ້ຫວ່າງເປົ່າ."
+  },
+  {
+   "id": "EmptyView:CreateDocumentDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Word processing\" is rendered as \"mixing word sounds\" and the rest is unreadable.",
+   "was": "ໃຊ້ປະໂຫຍດຈາກຟັງຊັນການປະສົມສຽງຄໍາທີ່ມີຂອບເຂດວັດຂື້ນ.",
+   "s": "ໃຊ້ປະໂຫຍດຈາກຟັງຊັນການປະມວນຜົນຄຳທີ່ຫຼາກຫຼາຍ."
+  },
+  {
+   "id": "EmptyView:CreateFormDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"ເຕົ້າໂຮນ\" is a misspelling of \"ເຕົ້າໂຮມ\".",
+   "was": "ເຕົ້າໂຮນສຽງ, ຮັບເອົາຄວາມຄິດເຫັນ ແລະ ເກັບຮັກສາຂໍ້ມູນໂດຍໃຊ້ແບບຟອມ PDF",
+   "s": "ເຕົ້າໂຮມຄະແນນສຽງ, ຮັບເອົາຄວາມຄິດເຫັນ ແລະ ເກັບຮັກສາຂໍ້ມູນໂດຍໃຊ້ແບບຟອມ PDF"
+  },
+  {
+   "id": "EmptyView:CreatePresentation",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ສະລ້າຍການ\" is not a word; other strings call a presentation ການນຳສະເໜີ.",
+   "was": "ສ້າງສະລ້າຍການນຳສະເໜີໃໝ່",
+   "s": "ສ້າງການນຳສະເໜີໃໝ່"
+  },
+  {
+   "id": "EmptyView:CreateSpreadsheet",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"ແຜ່ນກົດໃບ\" is meaningless and does not mean a spreadsheet; it also holds an invisible character.",
+   "was": "ສ້າງແຜ່ນກົດໃບ​ໃໝ່",
+   "s": "ສ້າງຕາຕະລາງໃໝ່"
+  },
+  {
+   "id": "EmptyView:CustomRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The room type is a garbled transliteration of \"custom\" with a stray exclamation mark, while the interface names it ຫ້ອງກຳນົດເອງ.",
+   "was": "ຍິນດີຕ້ອນຮັບສູ່ຫ້ອງຄຸສຕຳ້!",
+   "s": "ຍິນດີຕ້ອນຮັບສູ່ຫ້ອງກຳນົດເອງ"
+  },
+  {
+   "id": "EmptyView:EmptyFormTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Section\" is translated with the word for \"space/area\" instead of ພາກສ່ວນ.",
+   "was": "ທ່ານສາມາດສ້າງແມ່ແບບຈາກສະເປສແບບຟອມໃນພື້ນທີ່ສະເປສແບບຟອມໄດ້",
+   "s": "ທ່ານສາມາດສ້າງແມ່ແບບຈາກສະເປສແບບຟອມໃນພາກສ່ວນສະເປສແບບຟອມໄດ້"
+  },
+  {
+   "id": "EmptyView:EmptyRootRoomUserDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Shared room\" is translated as a shared lodging room.",
+   "was": "ຫ້ອງພັກຮ່ວມຈະປະກົດຢູ່ທີ່ນີ້.",
+   "s": "ຫ້ອງທີ່ແບ່ງປັນຈະປະກົດຢູ່ທີ່ນີ້."
+  },
+  {
+   "id": "EmptyView:EmptyRootRoomUserTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Starts with a meaningless \"how much this\", misspells ບໍ່ and contains invisible characters.",
+   "was": "ເທົ່າ​ໃດ​ນີ້​ຍັງ​ບໍ​ມີ​ຫ້ອງ",
+   "s": "ຍັງບໍ່ມີຫ້ອງຢູ່ທີ່ນີ້"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Section\" is translated with the word for \"space/area\" instead of ພາກສ່ວນ.",
+   "was": "ທ່ານສາມາດສ້າງແມ່ແບບຈາກຫ້ອງໃນພື້ນທີ່ຫ້ອງໄດ້",
+   "s": "ທ່ານສາມາດສ້າງແມ່ແບບຈາກຫ້ອງໃນພາກສ່ວນຫ້ອງໄດ້"
+  },
+  {
+   "id": "EmptyView:EmptyViewDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ການກະດຳ\" is not a word; it must be the word for action.",
+   "was": "ເລີ່ມຕົ້ນດ້ວຍການກະດຳທີ່ດ່ວນ:",
+   "s": "ເລີ່ມຕົ້ນດ້ວຍການດຳເນີນການດ່ວນ:"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultUserTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order at the start, misspelled ບໍ່ and invisible characters.",
+   "was": "ເທື່ອ​ຍັງ​ບໍ​ມີ​ແບບຟອມ​ໃດໆ​ໃນ​ໂຟນເດີ​ນີ້",
+   "s": "ຍັງບໍ່ມີແບບຟອມໃນໂຟນເດີນີ້"
+  },
+  {
+   "id": "EmptyView:FormRoomEmptyTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for a form filling space is ສະເປສຕື່ມແບບຟອມ.",
+   "was": "ຍິນດີຕ້ອນຮັບສູ່ສະເປສຕື່ມຂໍ້ມູນແບບຟອມ",
+   "s": "ຍິນດີຕ້ອນຮັບສູ່ສະເປສຕື່ມແບບຟອມ"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionTitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"ແບ່ງ\" alone means to divide the room; the term for share is ແບ່ງປັນ.",
+   "was": "ແບ່ງຫ້ອງກັບຜູ້ໃຊ້ທຸກຄົນ",
+   "s": "ແບ່ງປັນຫ້ອງກັບຜູ້ໃຊ້ທຸກຄົນ"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Device\" is translated as \"tool\".",
+   "was": "ອັບໂຫຼດຈາກເຄື່ອງມື",
+   "s": "ອັບໂຫຼດຈາກອຸປະກອນ"
+  },
+  {
+   "id": "EmptyView:VirtualDataRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Says \"digital data room\" instead of \"virtual\" (ເສມືອນ); the room type name in Common:VirtualDataRoom uses this word too, but misspells it as ເສືອນ.",
+   "was": "ຍິນດີຕ້ອນຮັບສູ່ຫ້ອງຂໍ້ມູນດິຈິຕອນ",
+   "s": "ຍິນດີຕ້ອນຮັບສູ່ຫ້ອງຂໍ້ມູນເສມືອນ"
+  },
+  {
+   "id": "Files:AccessSettingsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access is ການເຂົ້າເຖິງ everywhere else, not ການເຂົ້າໃຊ້.",
+   "was": "ການຕັ້ງຄ່າການເຂົ້າໃຊ້",
+   "s": "ການຕັ້ງຄ່າການເຂົ້າເຖິງ"
+  },
+  {
+   "id": "Files:ActionCannotUndone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The full stop between the two sentences is missing.",
+   "was": "ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້ ແນ່ໃຈບໍວ່າທ່ານຕ້ອງການດຳເນີນຕໍ່ໄປ?",
+   "s": "ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້. ແນ່ໃຈບໍວ່າທ່ານຕ້ອງການດຳເນີນຕໍ່ໄປ?"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as an unfinished clause \"after files are deleted permanently\"; it must say that files will be deleted after that.",
+   "was": "ຫຼັງຈາກ​ໄຟລ໌​ຖືກ​ລົບ​ອອກ​ຢ່າງ​ຖາວອນ.",
+   "s": "ຫຼັງຈາກນັ້ນ, ໄຟລ໌ຈະຖືກລຶບອອກຢ່າງຖາວອນ."
+  },
+  {
+   "id": "Files:Conversion",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means \"change\" in general, not file format conversion.",
+   "was": "ການປ່ຽນແປງ",
+   "s": "ການປ່ຽນຮູບແບບ"
+  },
+  {
+   "id": "Files:Converting",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A progress status reads as a command, unlike the sibling statuses with ກຳລັງ, and contains invisible characters.",
+   "was": "ປ່ຽນ​ຮູບ​ແບບ",
+   "s": "ກຳລັງປ່ຽນຮູບແບບ"
+  },
+  {
+   "id": "Files:Downloading",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A progress status reads as the command \"Download\".",
+   "was": "ດາວໂຫຼດ",
+   "s": "ກຳລັງດາວໂຫຼດ"
+  },
+  {
+   "id": "Files:EmptyFormFolderDoneHeaderText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"ສໍາເລັດຮູບ\" means ready-made (prefabricated) forms, not forms that were completed.",
+   "was": "ບໍ່ມີແບບຟອມສໍາເລັດຮູບເທື່ອ",
+   "s": "ຍັງບໍ່ມີແບບຟອມທີ່ຕື່ມສຳເລັດແລ້ວ"
+  },
+  {
+   "id": "Files:EmptyFormSubFolderDoneDescriptionText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the informal \"ເຈົ້າ\" while the interface addresses the user as ທ່ານ.",
+   "was": "ທີ່ນີ້ເຈົ້າຈະພົບເຫັນແບບຟອມທີ່ຖືກຕື່ມເຕັມໂດຍຜູ້ໃຊ້ອື່ນໆ.",
+   "s": "ທີ່ນີ້ທ່ານຈະພົບເຫັນແບບຟອມທີ່ຜູ້ໃຊ້ອື່ນໆຕື່ມສຳເລັດໝົດແລ້ວ."
+  },
+  {
+   "id": "Files:EmptyFormSubFolderProgressDescriptionText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"i.e.\" is translated as \"such as\", \"in progress\" is a word-for-word calque, and the informal \"ເຈົ້າ\" is used.",
+   "was": "ທີ່ນີ້ເຈົ້າຈະພົບເຫັນແບບຟອມຢູ່ໃນຄວາມຄືບຫນ້າ, ເຊັ່ນແບບຟອມທີ່ຜູ້ໃຊ້ໄດ້ເລີ່ມຕື່ມຂໍ້ມູນໃສ່ແຕ່ຍັງບໍ່ໄດ້ສໍາເລັດ.",
+   "s": "ທີ່ນີ້ທ່ານຈະພົບເຫັນແບບຟອມທີ່ກຳລັງດຳເນີນຢູ່, ນັ້ນກໍຄືແບບຟອມທີ່ຜູ້ໃຊ້ໄດ້ເລີ່ມຕື່ມແລ້ວແຕ່ຍັງບໍ່ສຳເລັດ."
+  },
+  {
+   "id": "Files:ErrorChangeIndex",
+   "type": "spelling",
+   "sev": "major",
+   "d": "Three broken words: \"ຫຼດ\", \"ໜ້າເວຄນ\" and \"ອເຕີເນັດ\".",
+   "was": "ເກີດຂໍ້ຜິດພາດໃນການປ່ຽນດັດຊະນີ. ບັນຫານີ້ອາດເກີດຂຶ້ນຈາກທາງຝັ່ງເຊີບເວີ. ກະລຸນາຫຼດໜ້າເວຄນໃໝ່ ຫຼື ກວດສອບການຕັ້ງຄ່າການເຊື່ອມຕໍ່ອເຕີເນັດຂອງທ່ານ.",
+   "s": "ເກີດຂໍ້ຜິດພາດໃນການປ່ຽນດັດຊະນີ. ບັນຫານີ້ອາດເກີດຂຶ້ນຈາກທາງຝັ່ງເຊີບເວີ. ກະລຸນາໂຫຼດໜ້າເວັບຄືນໃໝ່ ຫຼື ກວດສອບການຕັ້ງຄ່າການເຊື່ອມຕໍ່ອິນເຕີເນັດຂອງທ່ານ."
+  },
+  {
+   "id": "Files:ErrorCopyItem",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The words for \"Error\" are gibberish.",
+   "was": "ຜົນບົດບົກປະສູດໃນການສໍາເນົາ <2>{{title}}</2> ໄປສູ່ <1>{{folderName}}</1>",
+   "s": "ເກີດຂໍ້ຜິດພາດໃນການສຳເນົາ <2>{{title}}</2> ໄປຍັງ <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorCopyItems",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The words for \"Error\" are gibberish containing the word \"disease\".",
+   "was": "ຜົນບົດບົກພະຍາດໃນການສໍາເນົາ <2>{{qty}} ຢ່າງ</2> ໄປສູ່ <1>{{folderName}}</1>",
+   "s": "ເກີດຂໍ້ຜິດພາດໃນການສຳເນົາ <2>{{qty}} ລາຍການ</2> ໄປຍັງ <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorMoveItem",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Error\" is rendered with a nonsensical phrase \"defective result\".",
+   "was": "ຜົນບົກຜ່ອງໃນການຍ້າຍ <2>{{title}}</2> ໄປສູ່ <1>{{folderName}}</1>",
+   "s": "ເກີດຂໍ້ຜິດພາດໃນການຍ້າຍ <2>{{title}}</2> ໄປຍັງ <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ErrorMoveItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Starts with a bare \"wrong in moving\" instead of an error phrase and contains invisible characters.",
+   "was": "ຜິດ​ໃນ​ການ​ຍ້າຍ <2>{{qty}} ຢ່າງ</2> ໄປ​ສູ່ <1>{{folderName}}</1>",
+   "s": "ເກີດຂໍ້ຜິດພາດໃນການຍ້າຍ <2>{{qty}} ລາຍການ</2> ໄປຍັງ <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Files:ExitWithoutSaving",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"ອອກຈາກໂດຍ\" has a dangling preposition \"from\" with no object.",
+   "was": "ອອກຈາກໂດຍບໍ່ບັນທຶກບໍ?",
+   "s": "ອອກໂດຍບໍ່ບັນທຶກບໍ?"
+  },
+  {
+   "id": "Files:ExitWithoutSavingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Index\" is translated as \"indicator\" instead of ດັດຊະນີ.",
+   "was": "ທ່ານໄດ້ສ້າງການປ່ຽນແປງໃນຕົວຊີ້ບອກແລ້ວ. ຖ້າທ່ານດໍາເນີນການຕໍ່ໄປໂດຍບໍ່ບັນທຶກ, ການປ່ຽນແປງເຫຼົ່ານັ້ນຈະບໍ່ຖືກນໍາໃຊ້.",
+   "s": "ທ່ານໄດ້ປ່ຽນແປງດັດຊະນີແລ້ວ. ຖ້າທ່ານດຳເນີນການຕໍ່ໄປໂດຍບໍ່ບັນທຶກ, ການປ່ຽນແປງເຫຼົ່ານັ້ນຈະບໍ່ຖືກນຳໃຊ້."
+  },
+  {
+   "id": "Files:ExportRoomIndex",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Index\" is translated with a meaningless \"overlapping word\".",
+   "was": "ນໍາອອກຄໍາຊ້ອນຫ້ອງ",
+   "s": "ສົ່ງອອກດັດຊະນີຫ້ອງ"
+  },
+  {
+   "id": "Files:ExportRoomIndexAlreadyInProgressError",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Index\" is translated as \"indicator\", the word ກຳລັງ is split by spaces and the sentence break is missing.",
+   "was": "ການສົ່ງອອກຕົວຊີ້ບອກຫ້ອງ ກຳ ລັງດຳເນີນຢູ່ແລ້ວ ກະລຸນາລໍຖ້າຈົນກວ່າການສົ່ງອອກປັດຈຸບັນ ສຳເລັດແລ້ວກ່ອນທີ່ຈະເລີ່ມຕົ້ນການສົ່ງອອກໃໝ່.",
+   "s": "ການສົ່ງອອກດັດຊະນີຫ້ອງກຳລັງດຳເນີນຢູ່ແລ້ວ. ກະລຸນາລໍຖ້າໃຫ້ການສົ່ງອອກປັດຈຸບັນສຳເລັດກ່ອນເລີ່ມການສົ່ງອອກໃໝ່."
+  },
+  {
+   "id": "Files:ExportingIndex",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Index\" is translated with an unreadable phrase and the status does not read as ongoing.",
+   "was": "ການສົ່ງອອກຄຳຊີ້ນຳສະູດ",
+   "s": "ກຳລັງສົ່ງອອກດັດຊະນີ"
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as an unfinished clause \"after files will be moved\"; it must say that files will be moved after that.",
+   "was": "ຫຼັງຈາກໄຟລ໌ຈະຖືກຍ້າຍໄປ {{sectionName}}.",
+   "s": "ຫຼັງຈາກນັ້ນ, ໄຟລ໌ຈະຖືກຍ້າຍໄປ {{sectionName}}."
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Says that the folder was turned into another one; the word for \"name\" is lost, unlike in the sibling FileRenamed.",
+   "was": "ໂຟນເດີ '{{folderTitle}}' ຖືກປ່ຽນເປັນ '{{newFoldedTitle}}'",
+   "s": "ໂຟນເດີ '{{folderTitle}}' ຖືກປ່ຽນຊື່ເປັນ '{{newFoldedTitle}}'"
+  },
+  {
+   "id": "Files:FolderSuccessfullyCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order makes the folder the one that did the creating.",
+   "was": "ໂຟນເດີ <1>{{folderTitle}}</1> ສ້າງແລ້ວ",
+   "s": "ສ້າງໂຟນເດີ <1>{{folderTitle}}</1> ແລ້ວ"
+  },
+  {
+   "id": "Files:Index",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"ດຶກສັນ\" is not a word; index is ດັດຊະນີ.",
+   "was": "ດຶກສັນ",
+   "s": "ດັດຊະນີ"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"the inspection is read\"; the status means that items are being marked as read.",
+   "was": "ການກວດກາຖືກອ່ານ",
+   "s": "ກຳລັງໝາຍວ່າອ່ານແລ້ວ"
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A progress status reads as the command \"Move to trash\".",
+   "was": "ຍ້າຍໄປຖັງຂີ້ເຫຍື້ອ",
+   "s": "ກຳລັງຍ້າຍໄປຖັງຂີ້ເຫຍື້ອ"
+  },
+  {
+   "id": "Files:OtherProcesses",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Means \"other work sectors\", not processes, and is misspelled.",
+   "was": "ຂະແນງງານອື່ນໆ",
+   "s": "ຂະບວນການອື່ນໆ"
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the informal \"ເຈົ້າ\", calls files documents and misspells \"download\" and \"delete\".",
+   "was": "ເອກະສານ ແລະ ໂຟນເດີ ຂອງເຈົ້າໃນພາກສ່ວນ {{sectionName}} ຈະຖືກ <1>ລົບອອກ</1> ເນື່ອງຈາກວ່າ ແຂກບໍ່ມີສິດເຂົ້າເຖິງພາກສ່ວນນີ້. ເອກະສານຍັງຄົງສາມາດເບິ່ງ ແລະ ດາວໂລດໄດ້ <1>ເປັນເວລາ 30 ມື້</1>.",
+   "s": "ໄຟລ໌ ແລະ ໂຟນເດີສ່ວນຕົວຂອງທ່ານໃນພາກສ່ວນ {{sectionName}} ຈະຖືກ <1>ລຶບອອກ</1> ເນື່ອງຈາກແຂກບໍ່ມີສິດເຂົ້າເຖິງພາກສ່ວນນີ້. ໄຟລ໌ຍັງຄົງສາມາດເບິ່ງ ແລະ ດາວໂຫຼດໄດ້ <1>ເປັນເວລາ 30 ມື້</1>."
+  },
+  {
+   "id": "Files:PersonalFolderErasureWarning",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Guest\" is left in English although the role is named ແຂກ, and the sentence break is missing.",
+   "was": "ປະເພດຜູ້ໃຊ້ຂອງທ່ານໄດ້ຖືກປ່ຽນເປັນ Guest ແລ້ວ ໄຟລ໌ສ່ວນຕົວຈະຖືກລົບອອກໃນ 30 ມື້.",
+   "s": "ປະເພດຜູ້ໃຊ້ຂອງທ່ານໄດ້ຖືກປ່ຽນເປັນແຂກແລ້ວ. ໄຟລ໌ສ່ວນຕົວຈະຖືກລຶບອອກໃນ 30 ມື້."
+  },
+  {
+   "id": "Files:RecentlyOpenedTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Opened\" is translated as \"launched (a product)\" and \"recently\" is misspelled.",
+   "was": "ເປີດຕົວບໍ່ດົນີ້ຜ່ານລິ້ງ",
+   "s": "ເປີດຜ່ານລິ້ງເມື່ອບໍ່ດົນມານີ້"
+  },
+  {
+   "id": "Files:RemovedFromRecent",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"removed from new\"; the Recent section is named ໄຟລ໌ຫຼ້າສຸດ.",
+   "was": "ຖືກລຶບອອກຈາກໃໝ່",
+   "s": "ລຶບອອກຈາກໄຟລ໌ຫຼ້າສຸດແລ້ວ"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The action name is left in English although the button is ຈັດລຽງຄືນ, and the second sentence says \"with compensation\" and misspells the index.",
+   "was": "ຄຳສັ່ງ Reorder ຈະລຶບຊ່ອງຫວ່າງໃນດັດຊະນີ. ໄຟລ໌ຈະຖືກດັດສະນີຄືນໃຫມ່ຕາມລໍາດັບທີ່ມີການຊົດເຊີຍເພື່ອຕື່ມຂໍ້ມູນໃສ່ໃນດັດຊະນີທີ່ຂາດຫາຍໄປ.",
+   "s": "ຄຳສັ່ງ ຈັດລຽງຄືນ ຈະລຶບຊ່ອງຫວ່າງໃນດັດຊະນີ. ໄຟລ໌ຈະຖືກຈັດດັດຊະນີຄືນໃໝ່ຕາມລຳດັບ ໂດຍເລື່ອນເລກເພື່ອຕື່ມດັດຊະນີທີ່ຂາດຫາຍໄປ."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Files are called documents although the sentence distinguishes files from embedded documents.",
+   "was": "ລິ້ງໄປສູ່ເອກະສານທັງໝົດໃນຫ້ອງຈະຖືກລົບອອກ. ລິ້ງທີ່ເຄີຍມີໄປສູ່ເອກະສານຂອງຫ້ອງ ແລະເອກະສານທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້ອີກ.",
+   "s": "ລິ້ງໄປສູ່ໄຟລ໌ທັງໝົດໃນຫ້ອງຈະຖືກລຶບອອກ. ລິ້ງທີ່ເຄີຍມີໄປສູ່ໄຟລ໌ຂອງຫ້ອງ ແລະ ເອກະສານທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້ອີກ."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionFormRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"All forms\" is translated as \"all formats\".",
+   "was": "ລິ້ງໄປຫາທຸກຮູບແບບໃນສະເປສຈະຖືກສ້າງໃໝ່. ລິ້ງກ່ອນໜ້ານີ້ໄປຫາແບບຟອມສະເປສ ແລະແບບຟອມທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້.",
+   "s": "ລິ້ງໄປຫາແບບຟອມທັງໝົດໃນສະເປສຈະຖືກສ້າງໃໝ່. ລິ້ງກ່ອນໜ້ານີ້ໄປຫາແບບຟອມຂອງສະເປສ ແລະ ແບບຟອມທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionPublicRoom",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Files are called documents, and \"links to room files\" became \"links in room documents\".",
+   "was": "ລິ້ງໄປສູ່ເອກະສານທັງໝົດໃນຫ້ອງຈະຖືກສ້າງໃໝ່ອີກຄັ້ງ. ລິ້ງທີ່ເຄີຍໃຊ້ໄດ້ໃນເອກະສານຂອງຫ້ອງ ແລະເອກະສານທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້ອີກ.",
+   "s": "ລິ້ງໄປສູ່ໄຟລ໌ທັງໝົດໃນຫ້ອງຈະຖືກສ້າງໃໝ່. ລິ້ງກ່ອນໜ້ານີ້ໄປສູ່ໄຟລ໌ຂອງຫ້ອງ ແລະ ເອກະສານທີ່ຝັງໄວ້ຈະບໍ່ສາມາດໃຊ້ໄດ້ອີກ."
+  },
+  {
+   "id": "Files:RoomAvailableViaSharedLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that there is a vacant space, not that this space can be opened via the link.",
+   "was": "ມີສະເປສຫວ່າງຜ່ານທາງລິ້ງທີ່ແບ່ງປັນ",
+   "s": "ສະເປສສາມາດເຂົ້າເຖິງໄດ້ຜ່ານລິ້ງທີ່ແບ່ງປັນ"
+  },
+  {
+   "id": "Files:ShareFolderRoomDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says to cooperate with the files instead of on them, and uses another word for copy than the settled ສຳເນົາ.",
+   "was": "ຫ້ອງໃຫມ່ຈະຖືກສ້າງຂື້ນແລະເນື້ອຫາທັງຫມົດຂອງໂຟນເດີທີ່ເລືອກຈະຖືກຄັດລອກຢູ່ທີ່ນັ້ນ. ຫຼັງຈາກນັ້ນ, ທ່ານສາມາດເຊື້ອເຊີນຜູ້ໃຊ້ອື່ນໆໃຫ້ຮ່ວມມືກັບໄຟລ໌ພາຍໃນຫ້ອງ.",
+   "s": "ຫ້ອງໃໝ່ຈະຖືກສ້າງຂຶ້ນ ແລະ ເນື້ອຫາທັງໝົດຂອງໂຟນເດີທີ່ເລືອກຈະຖືກສຳເນົາໄປທີ່ນັ້ນ. ຫຼັງຈາກນັ້ນ, ທ່ານສາມາດເຊີນຜູ້ໃຊ້ອື່ນໆມາເຮັດວຽກຮ່ວມກັນກັບໄຟລ໌ພາຍໃນຫ້ອງໄດ້."
+  },
+  {
+   "id": "Files:SyncWithDatabase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses a garbled transliteration of \"synchronize\" while the interface says ຊິງຄ໌.",
+   "was": "ການຊິງໂຄຣໄນສ໌ກັບຖານຂໍ້ມູນ",
+   "s": "ການຊິງຄ໌ກັບຖານຂໍ້ມູນ"
+  },
+  {
+   "id": "Files:SyncWithDatabaseError",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ລ້ມຫຼວ\" and \"ຊິງໂຄຣນ\" are misspelled, and \"with\" is lost.",
+   "was": "ການຊິງໂຄຣນຖານຂໍ້ມູນລ້ມຫຼວ",
+   "s": "ການຊິງຄ໌ກັບຖານຂໍ້ມູນລົ້ມເຫຼວ"
+  },
+  {
+   "id": "Files:SyncWithDatabaseStatus",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Out of\" is translated as \"exit from\", and the word for synchronized is garbled.",
+   "was": "ຊິງໂຄຣໄນສ໌ແລ້ວ: {{success}} ອອກຈາກ {{total}}",
+   "s": "ຊິງຄ໌ແລ້ວ: {{success}} ຈາກທັງໝົດ {{total}}"
+  },
+  {
+   "id": "Files:TooltipElementCopyMessage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for copy is ສຳເນົາ.",
+   "was": "ຄັດລອກ {{element}}",
+   "s": "ສຳເນົາ {{element}}"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for copy is ສຳເນົາ, and files and folders are called components.",
+   "was": "ຄັດລອກ {{element}} ອົງປະກອບ",
+   "s": "ສຳເນົາ {{element}} ລາຍການ"
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Files and folders are called components; elsewhere they are ລາຍການ.",
+   "was": "ຍ້າຍ {{element}} ອົງປະກອບ",
+   "s": "ຍ້າຍ {{element}} ລາຍການ"
+  },
+  {
+   "id": "Files:UploadingProgress",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says \"loading\" instead of \"uploading\".",
+   "was": "ການໂຫຼດ: {{progress}}%",
+   "s": "ກຳລັງອັບໂຫຼດ: {{progress}}%"
+  },
+  {
+   "id": "Files:WaitOperation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order is broken: \"wait complete the current operation\".",
+   "was": "ລໍຖ້າສໍາເລັດການດໍາເນີນງານໃນປັດຈຸບັນ",
+   "s": "ລໍຖ້າໃຫ້ການດຳເນີນງານປັດຈຸບັນສຳເລັດ"
+  },
+  {
+   "id": "Files:WarningMoveToFormRoomServal",
+   "type": "style",
+   "sev": "major",
+   "d": "Files are counted with the classifier for fruit, \"not supported\" is a calque, the sentence break is missing and \"one form at a time\" is clumsy.",
+   "was": "ການເຄື່ອນໄຟລ໌ຫຼາຍໆລູກເຂົ້າສະເປສຕື່ມແບບຟອມບໍ່ຖືກສະຫນັບສະຫນູນ ໃຫ້ເຄື່ອນແບບຟອມ PDF {{ organizationName }} ຫນຶ່ງຢ່າງຄັ້ງລະຫນຶ່ງ.",
+   "s": "ບໍ່ຮອງຮັບການຍ້າຍຫຼາຍໄຟລ໌ເຂົ້າໃນສະເປສຕື່ມແບບຟອມ. ໃຫ້ຍ້າຍແບບຟອມ PDF ຂອງ {{ organizationName }} ເທື່ອລະໜຶ່ງແບບຟອມ."
+  },
+  {
+   "id": "FilesSettings:ConfigureFileOpeningDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for browser is ຕົວທ່ອງເວັບ.",
+   "was": "ເລືອກວິທີທີ່ທ່ານຕ້ອງການເປີດໄຟລ໌ຫ້ອງການ ເມື່ອໃຊ້ງານໃນບຣາວເຊີມືຖື.",
+   "s": "ເລືອກວິທີທີ່ທ່ານຕ້ອງການເປີດໄຟລ໌ຫ້ອງການ ເມື່ອໃຊ້ງານໃນຕົວທ່ອງເວັບມືຖື."
+  },
+  {
+   "id": "FilesTour:TourCreateAnything",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for browser is ຕົວທ່ອງເວັບ.",
+   "was": "ເລືອກ ໃໝ່ ເພື່ອສ້າງເອກະສານ, ແຜ່ນຕາຕະລາງ, ການນຳສະເໜີ, ແບບຟອມ PDF ຫຼື ໂຟນເດີ ໄດ້ໂດຍກົງໃນໂປຣແກຣມທ່ອງເວັບຂອງທ່ານ — ບໍ່ຈຳເປັນຕ້ອງມີຊອບແວເພີ່ມເຕີມ.",
+   "s": "ເລືອກ ໃໝ່ ເພື່ອສ້າງເອກະສານ, ແຜ່ນຕາຕະລາງ, ການນຳສະເໜີ, ແບບຟອມ PDF ຫຼື ໂຟນເດີ ໄດ້ໂດຍກົງໃນຕົວທ່ອງເວັບຂອງທ່ານ — ບໍ່ຈຳເປັນຕ້ອງມີຊອບແວເພີ່ມເຕີມ."
+  },
+  {
+   "id": "FilesTour:TourDemoPreview",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Tour\" is translated as \"viewpoint\".",
+   "was": "ການທັດສະນະນີ້ໃຊ້ໄຟລ໌ຕົວຢ່າງເພື່ອສະແດງວິທີການເຮັດວຽກຂອງພາກສ່ວນນີ້. ຕົວຢ່າງເຫຼົ່ານີ້ແຍກຕ່າງຫາກຈາກໄຟລ໌ຂອງທ່ານເອງ.",
+   "s": "ການແນະນຳການນຳໃຊ້ນີ້ໃຊ້ໄຟລ໌ຕົວຢ່າງເພື່ອສະແດງວິທີການເຮັດວຽກຂອງພາກສ່ວນນີ້. ຕົວຢ່າງເຫຼົ່ານີ້ແຍກຕ່າງຫາກຈາກໄຟລ໌ຂອງທ່ານເອງ."
+  },
+  {
+   "id": "FilesTour:TourFilesOverview",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for browser is ຕົວທ່ອງເວັບ.",
+   "was": "ໄຟລ໌ ແມ່ນບ່ອນສຳລັບສ້າງ, ອັບໂຫລດ ແລະ ຈັດລຽງເອກະສານຂອງທ່ານ. ເປີດໄຟລ໌ເພື່ອເຮັດວຽກກັບມັນໃນໂປຣແກຣມທ່ອງເວັບຂອງທ່ານ, ຫຼື ແບ່ງປັນມັນເມື່ອຄົນອື່ນຕ້ອງການສິດເຂົ້າເຖິງ.",
+   "s": "ໄຟລ໌ ແມ່ນບ່ອນສຳລັບສ້າງ, ອັບໂຫຼດ ແລະ ຈັດລຽງເອກະສານຂອງທ່ານ. ເປີດໄຟລ໌ເພື່ອເຮັດວຽກກັບມັນໃນຕົວທ່ອງເວັບຂອງທ່ານ, ຫຼື ແບ່ງປັນມັນເມື່ອຄົນອື່ນຕ້ອງການສິດເຂົ້າເຖິງ."
+  },
+  {
+   "id": "FilesTour:TourSharedList",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for browser is ຕົວທ່ອງເວັບ.",
+   "was": "ໄຟລ໌ ແລະ ໂຟນເດີທີ່ຄົນອື່ນແບ່ງປັນກັບທ່ານຈະປາກົດຢູ່ໃນ {{sectionName}}. ເປີດໄຟລ໌ເພື່ອເຮັດວຽກກັບມັນໃນໂປຣແກຣມທ່ອງເວັບຂອງທ່ານ — ຕົ້ນສະບັບຍັງຢູ່ບ່ອນເດີມ, ສະນັ້ນທຸກຄົນຈຶ່ງເຮັດວຽກກັບໄຟລ໌ທີ່ແບ່ງປັນດຽວກັນ.",
+   "s": "ໄຟລ໌ ແລະ ໂຟນເດີທີ່ຄົນອື່ນແບ່ງປັນກັບທ່ານຈະປາກົດຢູ່ໃນ {{sectionName}}. ເປີດໄຟລ໌ເພື່ອເຮັດວຽກກັບມັນໃນຕົວທ່ອງເວັບຂອງທ່ານ — ຕົ້ນສະບັບຍັງຢູ່ບ່ອນເດີມ, ສະນັ້ນທຸກຄົນຈຶ່ງເຮັດວຽກກັບໄຟລ໌ທີ່ແບ່ງປັນດຽວກັນ."
+  },
+  {
+   "id": "FillPDFDialog:FillOutDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Fields\" and \"in the editor window\" are rendered with meaningless words.",
+   "was": "ຕື່ມຂໍ້ມູນເຂົ້າສູ່ຟອກແບບຟອມຕົ້ນສະບັບໃນຊ້ອນຂໍ້ມູນ.",
+   "s": "ຕື່ມຂໍ້ມູນໃສ່ຊ່ອງຂໍ້ມູນຂອງແບບຟອມຕົ້ນສະບັບໃນໜ້າຕ່າງຕົວແກ້ໄຂ."
+  },
+  {
+   "id": "FormGallery:ErrorViewHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"picture gallery\"; this is the template gallery, which is called ແກລໍຣີ elsewhere.",
+   "was": "ຄັງຮູບພາບບໍ່ສາມາດໃຊ້ໄດ້ຊົ່ວຄາວ",
+   "s": "ແກລໍຣີບໍ່ສາມາດໃຊ້ໄດ້ຊົ່ວຄາວ"
+  },
+  {
+   "id": "FormsTour:FormsDemoPreview",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Tour\" is translated as \"viewpoint\".",
+   "was": "ການທັດສະນະນີ້ໃຊ້ສະເປສແບບຟອມຕົວຢ່າງເພື່ອສະແດງແບບຟອມ ແລະ ບ່ອນທີ່ສະບັບຮ່າງ ແລະ ສຳເນົາທີ່ສົ່ງແລ້ວໄປຢູ່. ຕົວຢ່າງນີ້ແຍກຕ່າງຫາກຈາກສະເປສຂອງທ່ານເອງ.",
+   "s": "ການແນະນຳການນຳໃຊ້ນີ້ໃຊ້ສະເປສແບບຟອມຕົວຢ່າງເພື່ອສະແດງແບບຟອມ ແລະ ບ່ອນທີ່ສະບັບຮ່າງ ແລະ ສຳເນົາທີ່ສົ່ງແລ້ວໄປຢູ່. ຕົວຢ່າງນີ້ແຍກຕ່າງຫາກຈາກສະເປສຂອງທ່ານເອງ."
+  },
+  {
+   "id": "FormsTour:FormsEmpty",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Tour\" is translated as \"viewpoint\".",
+   "was": "ສະເປສໃນການທັດສະນະນີ້ເປັນພຽງຕົວຢ່າງ. ເມື່ອມີຄົນເຊີນທ່ານເຂົ້າສະເປສ, ມັນຈະປາກົດຢູ່ໃນລາຍການນີ້. ເປີດມັນເພື່ອຊອກຫາແບບຟອມທີ່ທ່ານສາມາດຕື່ມຂໍ້ມູນໄດ້.",
+   "s": "ສະເປສໃນການແນະນຳການນຳໃຊ້ນີ້ເປັນພຽງຕົວຢ່າງ. ເມື່ອມີຄົນເຊີນທ່ານເຂົ້າສະເປສ, ມັນຈະປາກົດຢູ່ໃນລາຍການນີ້. ເປີດມັນເພື່ອຊອກຫາແບບຟອມທີ່ທ່ານສາມາດຕື່ມຂໍ້ມູນໄດ້."
+  },
+  {
+   "id": "GroupingRooms:EmptyGroupRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Remove this group\" is translated as \"cancel\"; the sibling string and the button say ລຶບ.",
+   "was": "ບໍ່ມີຫ້ອງຢູ່ທີ່ນີ້. ລອງເພີ່ມຫ້ອງ ຫຼື ຍົກເລີກກຸ່ມນີ້.",
+   "s": "ບໍ່ມີຫ້ອງຢູ່ທີ່ນີ້. ລອງເພີ່ມຫ້ອງ ຫຼື ລຶບກຸ່ມນີ້ອອກ."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysActions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"execute the selected items\" instead of performing actions on them.",
+   "was": "ປະຕິບັດລາຍການທີ່ເລືອກ",
+   "s": "ການດຳເນີນການກັບລາຍການທີ່ເລືອກ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysApplicationActions",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Application\" is translated as a job application instead of the app.",
+   "was": "ການປະຕິບັດຄໍາຮ້ອງສະຫມັກ",
+   "s": "ການດຳເນີນການຂອງແອັບ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysChangeView",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word \"view\" is attached to the list only and reads as \"list to look at\".",
+   "was": "ສະຫຼັບລະຫວ່າງຕາຂ່າຍແລະລາຍການເບິ່ງ",
+   "s": "ສະຫຼັບລະຫວ່າງມຸມມອງຕາຂ່າຍ ແລະ ມຸມມອງລາຍການ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionRight",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Right\" is translated as \"correct\" instead of the direction.",
+   "was": "ຂະຫຍາຍການເລືອກທີ່ຖືກຕ້ອງ",
+   "s": "ຂະຫຍາຍການເລືອກໄປທາງຂວາ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysExtendSelectionUp",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The direction \"up\" is lost.",
+   "was": "ຂະຫຍາຍການເລືອກ",
+   "s": "ຂະຫຍາຍການເລືອກຂຶ້ນ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysRedoLastUndoneAction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Undone\" is translated as \"not done\" instead of \"cancelled\".",
+   "was": "ເຮັດຄືນການກະທຳທີ່ບໍ່ໄດ້ເຮັດຄັ້ງສຸດທ້າຍ",
+   "s": "ເຮັດຊ້ຳການກະທຳທີ່ຍົກເລີກຫຼ້າສຸດ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectRight",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The syllable ໄປ is repeated, unlike in the sibling string for the left direction.",
+   "was": "ເລືອກລາຍການຕໍ່ໄປໄປທາງຂວາ",
+   "s": "ເລືອກລາຍການຕໍ່ໄປທາງຂວາ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelectUp",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The direction \"up\" is lost.",
+   "was": "ເລືອກລາຍການຕໍ່ໄປ",
+   "s": "ເລືອກລາຍການຕໍ່ໄປທາງເທິງ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysShortcuts",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"list of keyboard keyboards\"; the word for hotkeys is lost.",
+   "was": "ສະແດງລາຍການຄີບອດແປ້ນພິມ",
+   "s": "ສະແດງລາຍການປຸ່ມລັດຂອງແປ້ນພິມ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUndoLastAction",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The word ການກະທຳ is split by spaces.",
+   "was": "ຍົກເລີກການກະ ທຳ ສຸດທ້າຍ",
+   "s": "ຍົກເລີກການກະທຳສຸດທ້າຍ"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysZoomIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says \"expand inwards\" while the paired string uses ຊູມອອກ; it also contains invisible characters.",
+   "was": "ຂະ​ຫຍາຍ​ເຂົ້າ",
+   "s": "ຊູມເຂົ້າ"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word for \"additional\" is misplaced after the number.",
+   "was": "ແລະ <1>{{count}} ເພີ່ມເຕີມ</1>",
+   "s": "ແລະ <1>ອີກ {{count}}</1>"
+  },
+  {
+   "id": "InfoPanel:FormRoomAINotConnectedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called \"reactions\" while the same panel says ຄຳຕອບ.",
+   "was": "ເກັບຮັກສາການຕອບສະໜອງເປັນຂໍ້ມູນທີ່ມີໂຄງສ້າງ. ເປີດໃຊ້ການຊິງຄ໌ຖານຂໍ້ມູນໃນການຕັ້ງຄ່າສະເປສເພື່ອປົດລັອກການວິເຄາະດ້ວຍ AI ຜ່ານ «Ask AI».",
+   "s": "ເກັບຮັກສາຄຳຕອບເປັນຂໍ້ມູນທີ່ມີໂຄງສ້າງ. ເປີດໃຊ້ການຊິງຄ໌ຖານຂໍ້ມູນໃນການຕັ້ງຄ່າສະເປສເພື່ອປົດລັອກການວິເຄາະດ້ວຍ AI ຜ່ານ «Ask AI»."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnected",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Charts\" is translated as \"tables\"; the sibling string says ແຜນວາດ.",
+   "was": "ເຊື່ອມຕໍ່ຜູ້ໃຫ້ບໍລິການ AI ໃນການຕັ້ງຄ່າພື້ນທີ່ເຮັດວຽກເພື່ອວິເຄາະຂໍ້ມູນແບບຟອມດ້ວຍ «Ask AI», ສ້າງຕາຕະລາງ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈ.",
+   "s": "ເຊື່ອມຕໍ່ຜູ້ໃຫ້ບໍລິການ AI ໃນການຕັ້ງຄ່າພື້ນທີ່ເຮັດວຽກເພື່ອວິເຄາະຂໍ້ມູນແບບຟອມດ້ວຍ «Ask AI», ສ້າງແຜນວາດ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈໃໝ່."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Form responses are called \"reactions\" while the same panel says ຄຳຕອບ.",
+   "was": "ການຕອບສະໜອງຈາກແບບຟອມຖືກເກັບຮັກສາໄວ້ທີ່ນີ້ໃນຖານຂໍ້ມູນທີ່ເຊື່ອມຕໍ່ແລ້ວ. ເພື່ອວິເຄາະຂໍ້ມູນດ້ວຍ AI, ເປີດແບບຟອມສະເພາະ ແລະ ຄລິກ «Ask AI».",
+   "s": "ຄຳຕອບຈາກແບບຟອມຖືກເກັບຮັກສາໄວ້ທີ່ນີ້ໃນຖານຂໍ້ມູນທີ່ເຊື່ອມຕໍ່ແລ້ວ. ເພື່ອວິເຄາະຂໍ້ມູນດ້ວຍ AI, ໃຫ້ເປີດແບບຟອມສະເພາະ ແລະ ຄລິກ «Ask AI»."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionRoom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Charts\" is translated as \"tables\"; the sibling string says ແຜນວາດ.",
+   "was": "ວິເຄາະຂໍ້ມູນດ້ວຍ «Ask AI», ສ້າງຕາຕະລາງ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈ. ເລືອກແບບຟອມ ແລະ ຄລິກ «Ask AI» ເພື່ອເລີ່ມຕົ້ນ.",
+   "s": "ວິເຄາະຂໍ້ມູນດ້ວຍ «Ask AI», ສ້າງແຜນວາດ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈໃໝ່. ເລືອກແບບຟອມ ແລະ ຄລິກ «Ask AI» ເພື່ອເລີ່ມຕົ້ນ."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIUnlockTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ລ໋ອກ\" is misspelled; unlock is ປົດລັອກ.",
+   "was": "ປົດລ໋ອກພະລັງ AI",
+   "s": "ປົດລັອກພະລັງຂອງ AI"
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabase",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Charts\" is translated as \"tables\", and the Integrations section has another name in the interface (ການເຊື່ອມໂຍງ).",
+   "was": "ເຊື່ອມຕໍ່ຖານຂໍ້ມູນໃນ «ການລວມເຂົ້າກັນ» ເພື່ອວິເຄາະຂໍ້ມູນແບບຟອມດ້ວຍ «Ask AI», ສ້າງຕາຕະລາງ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈ.",
+   "s": "ເຊື່ອມຕໍ່ຖານຂໍ້ມູນໃນ «ການເຊື່ອມໂຍງ» ເພື່ອວິເຄາະຂໍ້ມູນແບບຟອມດ້ວຍ «Ask AI», ສ້າງແຜນວາດ ແລະ ຄົ້ນພົບຄວາມເຂົ້າໃຈໃໝ່."
+  },
+  {
+   "id": "InfoPanel:HistoryThirdParty",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"the history of displaying data\" instead of \"displaying the history\".",
+   "was": "ປະຫວັດການສະແດງຂໍ້ມູນບໍ່ສາມາດໃຊ້ໄດ້ສໍາລັບຫ້ອງສາທາລະນະທີ່ມີການເຊື່ອມຕໍ່ກັບບ່ອນເກັບຂໍ້ມູນຂອງພາກສ່ວນທີສາມ",
+   "s": "ການສະແດງປະຫວັດບໍ່ສາມາດໃຊ້ໄດ້ສຳລັບຫ້ອງສາທາລະນະທີ່ເຊື່ອມຕໍ່ກັບບ່ອນເກັບຂໍ້ມູນຂອງພາກສ່ວນທີສາມ"
+  },
+  {
+   "id": "InfoPanel:LifetimeEnds",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"life is over\", as of a person; file lifetime is ອາຍຸການນຳໃຊ້.",
+   "was": "ຊີວິດສິ້ນສຸດ",
+   "s": "ອາຍຸການນຳໃຊ້ສິ້ນສຸດ"
+  },
+  {
+   "id": "InfoPanel:SelectedGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"ຄັດເລືອກ\" means recruited or shortlisted; the sibling string says ທີ່ເລືອກ.",
+   "was": "ກຸ່ມທີ່ຄັດເລືອກ",
+   "s": "ກຸ່ມທີ່ເລືອກ"
+  },
+  {
+   "id": "InfoPanel:StorageType",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Names the act of storing; the settled term for storage is ບ່ອນເກັບຂໍ້ມູນ.",
+   "was": "ປະເພດການເກັບຮັກສາ",
+   "s": "ປະເພດບ່ອນເກັບຂໍ້ມູນ"
+  },
+  {
+   "id": "JavascriptSdk:Ascending",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"set steep upwards\", which does not describe a sort order.",
+   "was": "ຕັ້ງຊັນຂຶ້ນ",
+   "s": "ຈາກນ້ອຍຫາໃຫຍ່"
+  },
+  {
+   "id": "JavascriptSdk:ButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reversed word order: says \"text button\" instead of \"button text\".",
+   "was": "ປຸ່ມຂໍ້ຄວາມ",
+   "s": "ຂໍ້ຄວາມປຸ່ມ"
+  },
+  {
+   "id": "JavascriptSdk:CSPDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"ບ່ອນຢູ່\" is a place of residence; an address is ທີ່ຢູ່ in the rest of the interface.",
+   "was": "ໃສ່ບ່ອນຢູ່ຂອງບໍລິການທີ່ທ່ານຕ້ອງການຝັງ ຫຼືເຊື່ອມຕໍ່ພື້ນທີ່ເຮັດວຽກ.",
+   "s": "ໃສ່ທີ່ຢູ່ຂອງບໍລິການທີ່ທ່ານຕ້ອງການຝັງ ຫຼືເຊື່ອມຕໍ່ພື້ນທີ່ເຮັດວຽກ."
+  },
+  {
+   "id": "JavascriptSdk:CSPInfoBarHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Says \"HTTPS wants\" instead of \"HTTPS is required\".",
+   "was": "HTTPS ຕ້ອງການ",
+   "s": "ຈຳເປັນຕ້ອງໃຊ້ HTTPS"
+  },
+  {
+   "id": "JavascriptSdk:CSPUrlHelp",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Asks for a \"domain company\" instead of the domain name.",
+   "was": "ກະລຸນາໃຫ້ບໍລິສັດໂດເມນເທົ່ານັ້ນ, ບໍ່ໃຫ້ມີເສັ້ນທາງ URL ຫຼືຕົວອັກສອນເພີ່ມເຕີມ.",
+   "s": "ກະລຸນາໃສ່ສະເພາະຊື່ໂດເມນເທົ່ານັ້ນ, ໂດຍບໍ່ມີເສັ້ນທາງ URL ຫຼືຕົວອັກສອນເພີ່ມເຕີມ."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateCredentialsStep",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"ບ່ອນຢູ່\" is a place of residence instead of ທີ່ຢູ່, and API key is ຄີ API.",
+   "was": "ສ້າງຂໍ້ມູນຮັບຮອງດ້ວຍບ່ອນຢູ່ພື້ນທີ່ເຮັດວຽກຂອງທ່ານ ແລະ ກະແຈ API ເພື່ອອະນຸຍາດການເຊື່ອມຕໍ່.",
+   "s": "ສ້າງຂໍ້ມູນຮັບຮອງດ້ວຍທີ່ຢູ່ພື້ນທີ່ເຮັດວຽກຂອງທ່ານ ແລະ ຄີ API ເພື່ອອະນຸຍາດການເຊື່ອມຕໍ່."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateSubtitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective \"automatic\" is used as the verb \"automate\".",
+   "was": "ອັດຕະໂນມັດຂັ້ນຕອນການເຮັດວຽກເອກະສານລະຫວ່າງ {{organizationName}} {{productName}} ແລະ {{serviceName}}",
+   "s": "ເຮັດໃຫ້ຂັ້ນຕອນການເຮັດວຽກກັບເອກະສານລະຫວ່າງ {{organizationName}} {{productName}} ແລະ {{serviceName}} ເປັນອັດຕະໂນມັດ"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorConnectStep",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"ບ່ອນຢູ່\" is a place of residence; an address is ທີ່ຢູ່.",
+   "was": "ເຊື່ອມຕໍ່ມັນກັບພື້ນທີ່ເຮັດວຽກຂອງທ່ານ: ໃສ່ບ່ອນຢູ່ພື້ນທີ່ເຮັດວຽກຂອງທ່ານ ແລະ ເຂົ້າສູ່ລະບົບເພື່ອອະນຸຍາດແອັບ.",
+   "s": "ເຊື່ອມຕໍ່ມັນກັບພື້ນທີ່ເຮັດວຽກຂອງທ່ານ: ໃສ່ທີ່ຢູ່ພື້ນທີ່ເຮັດວຽກຂອງທ່ານ ແລະ ເຂົ້າສູ່ລະບົບເພື່ອອະນຸຍາດແອັບ."
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleUploader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The uploader is called a machine here and ຕົວອັບໂຫຼດ in UploaderPresetInfo and like the other embeds (ຕົວ...).",
+   "was": "ລອງໃຊ້ເຄື່ອງອັບໂຫຼດແບບຝັງ",
+   "s": "ລອງໃຊ້ຕົວອັບໂຫຼດແບບຝັງ"
+  },
+  {
+   "id": "JavascriptSdk:Descending",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"come down\", which does not describe a sort order.",
+   "was": "ລົງມາ",
+   "s": "ຈາກໃຫຍ່ຫານ້ອຍ"
+  },
+  {
+   "id": "JavascriptSdk:DisplayColumns",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A setting label is translated as an ongoing process \"now displaying\".",
+   "was": "ກຳລັງສະແດງຖັນໃນແຖວໄຟລ໌",
+   "s": "ການສະແດງຖັນໃນແຖວໄຟລ໌"
+  },
+  {
+   "id": "JavascriptSdk:ElementItself",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says \"its own element\" instead of \"the element itself\".",
+   "was": "ອົງປະກອບຂອງມັນເອງ",
+   "s": "ຕົວອົງປະກອບເອງ"
+  },
+  {
+   "id": "JavascriptSdk:EnterCount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"go in and count\" instead of \"enter the count\".",
+   "was": "ເຂົ້ານັບ",
+   "s": "ໃສ່ຈຳນວນ"
+  },
+  {
+   "id": "JavascriptSdk:EnterId",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"ID\" is written in lower case, unlike in all sibling labels.",
+   "was": "ໃສ່ id",
+   "s": "ໃສ່ ID"
+  },
+  {
+   "id": "JavascriptSdk:EnterPage",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reversed word order in \"page number\".",
+   "was": "ໃສ່ໜ້າເລກ",
+   "s": "ໃສ່ເລກໜ້າ"
+  },
+  {
+   "id": "JavascriptSdk:InLeftPanel",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Says \"on the left-hand side\"; the panel is lost.",
+   "was": "ທາງຊ້າຍມື",
+   "s": "ໃນແຖບດ້ານຊ້າຍ"
+  },
+  {
+   "id": "JavascriptSdk:HtmlCodeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for copy is ສຳເນົາ.",
+   "was": "ຝັງພື້ນທີ່ເຮັດວຽກ ຫຼື ສ່ວນໃດໜຶ່ງຂອງມັນໂດຍໃຊ້ແທັກ <script>. ຄັດລອກລະຫັດ HTML ດ້ານລຸ່ມນີ້ ແລະ ວາງລົງໃນໄຟລ໌ HTML ຂອງທ່ານ.",
+   "s": "ຝັງພື້ນທີ່ເຮັດວຽກ ຫຼື ສ່ວນໃດໜຶ່ງຂອງມັນໂດຍໃຊ້ແທັກ <script>. ສຳເນົາລະຫັດ HTML ດ້ານລຸ່ມນີ້ ແລະ ວາງລົງໃນໄຟລ໌ HTML ຂອງທ່ານ."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "\"On one page\" is lost, so the label reads as the total number of items.",
+   "was": "ຈໍານວນລາຍການ",
+   "s": "ຈຳນວນລາຍການຕໍ່ໜ້າ"
+  },
+  {
+   "id": "JavascriptSdk:JavaScriptCodeDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for copy is ສຳເນົາ.",
+   "was": "ການຝັງພື້ນທີ່ເຮັດວຽກ ຫຼື ສ່ວນໜຶ່ງຂອງມັນໂດຍໃຊ້ JavaScript. ຄັດລອກລະຫັດ JavaScript ດ້ານລຸ່ມນີ້.",
+   "s": "ຝັງພື້ນທີ່ເຮັດວຽກ ຫຼື ສ່ວນໃດໜຶ່ງຂອງມັນໂດຍໃຊ້ JavaScript. ສຳເນົາລະຫັດ JavaScript ດ້ານລຸ່ມນີ້."
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The second \"link\" is translated as \"connection\".",
+   "was": "ລິ້ງນີ້ຖືກປົກປ້ອງດ້ວຍ {{parameter}}. ເພື່ອຕັ້ງຄ່າການເຊື່ອມຕໍ່,",
+   "s": "ລິ້ງນີ້ຖືກປົກປ້ອງດ້ວຍ {{parameter}}. ເພື່ອຕັ້ງຄ່າລິ້ງ,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English article \"A\" is left at the start; there are also invisible characters.",
+   "was": "A {{parameter1}} ແລະ {{parameter2}} ຖືກຕັ້ງໄວ້ສຳລັບລິ້ງນີ້. ເພື່ອ​ຕັ້ງ​ຄ່າ​ມັນ​,",
+   "s": "{{parameter1}} ແລະ {{parameter2}} ຖືກຕັ້ງໄວ້ສຳລັບລິ້ງນີ້. ເພື່ອຕັ້ງຄ່າພວກມັນ,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English article \"A\" is left at the start; there are also invisible characters.",
+   "was": "A {{parameter1}}, {{parameter2}}, ແລະ {{parameter3}} ຖືກຕັ້ງໄວ້ສຳລັບລິ້ງນີ້. ເພື່ອ​ຕັ້ງ​ຄ່າ​ມັນ​,",
+   "s": "{{parameter1}}, {{parameter2}} ແລະ {{parameter3}} ຖືກຕັ້ງໄວ້ສຳລັບລິ້ງນີ້. ເພື່ອຕັ້ງຄ່າພວກມັນ,"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The first sentence has a broken possessive chain \"of all of files\".",
+   "was": "ຈຳກັດຂະໜາດລວມຂອງທັງໝົດຂອງໄຟລ໌ທີ່ອັບໂຫຼດໃນຄັ້ງດຽວ. ຖ້າຂະໜາດລວມເກີນຂີດຈຳກັດ, ການອັບໂຫຼດຈະບໍ່ເລີ່ມຕົ້ນ.",
+   "s": "ຈຳກັດຂະໜາດລວມຂອງໄຟລ໌ທັງໝົດທີ່ອັບໂຫຼດໃນຄັ້ງດຽວ. ຖ້າຂະໜາດລວມເກີນຂີດຈຳກັດ, ການອັບໂຫຼດຈະບໍ່ເລີ່ມຕົ້ນ."
+  },
+  {
+   "id": "JavascriptSdk:Menu",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "\"Left\" is lost, the label says only \"Menu\".",
+   "was": "ເມນູ",
+   "s": "ເມນູຊ້າຍ"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeConfigStep",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"create a settings editor with a settings assistant\" instead of a config object with parameters.",
+   "was": "ສ້າງຕົວແກ້ໄຂການຕັ້ງຄ່າດ້ວຍຕົວຊ່ວຍການຕັ້ງຄ່າທີ່ຕ້ອງການ:",
+   "s": "ສ້າງອອບເຈັກ config ດ້ວຍພາລາມິເຕີທີ່ຈຳເປັນ:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"HTML element\" is translated as \"HTML organization\", and frame is ກອບ in the sibling steps.",
+   "was": "ສ້າງ ອງກ໌ການ HTML ທີ່ມີ id ຈາກ config ແລະ ໃສ່ມັນເຂົ້າໄປໃນຕົວເນື້ອຂອງເອກະສານເພື່ອ ວາງ ເຟມ SDK:",
+   "s": "ສ້າງອົງປະກອບ HTML ທີ່ມີ id ຈາກ config ແລະ ໃສ່ມັນເຂົ້າໃນ body ຂອງເອກະສານເພື່ອວາງກອບ SDK:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Package\" is translated as \"program\"; the install step says ແພັກເກັດ.",
+   "was": "ຄໍາອະທິບາຍຂອງໂປຣແກຣມ NPM",
+   "s": "ຄຳອະທິບາຍແພັກເກັດ NPM"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeImportStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The package is called a set here and ແພັກເກັດ in the install step.",
+   "was": "ນໍາເຂົ້າຊຸດໃນໂຄງການຂອງທ່ານ:",
+   "s": "ນຳເຂົ້າແພັກເກັດໃນໂຄງການຂອງທ່ານ:"
+  },
+  {
+   "id": "JavascriptSdk:NoEventsYet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Events are called activities although the section title says ບັນທຶກເຫດການ.",
+   "was": "ຍັງບໍ່ມີກິດຈະກໍາໃດໆ.",
+   "s": "ຍັງບໍ່ມີເຫດການໃດໆ."
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A word-for-word rendering of broken English that cannot be understood; it must say that the latest version is always used.",
+   "was": "ເພື່ອເຊື່ອມຕໍ່ເປັນລຸ້ນໂປຣແກຣມ ໃໝ່ສຸດທຸກຄັ້ງ",
+   "s": "ເມື່ອເຊື່ອມຕໍ່ເປັນແພັກເກັດ, ຈະໃຊ້ເວີຊັນຫຼ້າສຸດສະເໝີ"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the broken English \"select to the workspace\"; the button selects items from the workspace.",
+   "was": "ເລືອກໄປທີ່ພື້ນທີ່ເຮັດວຽກ",
+   "s": "ເລືອກຈາກພື້ນທີ່ເຮັດວຽກ"
+  },
+  {
+   "id": "JavascriptSdk:SetItUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"put it upright\" instead of configuring the columns.",
+   "was": "ຕັ້ງມັນຂຶ້ນ",
+   "s": "ຕັ້ງຄ່າເອງ"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumnsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Columns have another name than in the checkbox label (ຖັນ), \"disable the working ability\" is clumsy, and there are invisible characters.",
+   "was": "ທ່ານ​ສາ​ມາດ​ປິດ​ການ​ທໍາ​ງານ​ຄວາມ​ສາ​ມາດ​ສໍາ​ລັບ​ຜູ້​ໃຊ້​ໃນ​ການ​ຄຸ້ມ​ຄອງ​ແລະ​ປັບ​ຄໍ​ລໍາ​ຂໍ້​ມູນ​ໄຟລ​໌​ໃນ​ການ​ເບິ່ງ​ລາຍ​ການ​.",
+   "s": "ທ່ານສາມາດປິດຄວາມສາມາດຂອງຜູ້ໃຊ້ໃນການຈັດການ ແລະ ປັບແຕ່ງຖັນຂໍ້ມູນໄຟລ໌ໃນມຸມມອງລາຍການ."
+  },
+  {
+   "id": "JavascriptSdk:Subtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says \"caption/narration\" while its description calls it ຫົວຂໍ້ຍ່ອຍ.",
+   "was": "ຄຳບັນຍາຍ",
+   "s": "ຫົວຂໍ້ຍ່ອຍ"
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The uploader is called a machine here and ຕົວອັບໂຫຼດ in UploaderPresetInfo.",
+   "was": "ຝັງເຄື່ອງອັບໂຫຼດເພື່ອອະນຸຍາດໃຫ້ຜູ້ໃຊ້ສາມາດອັບໂຫຼດໄຟລ໌ໄປຍັງໂຟນເດີທີ່ເລືອກ.",
+   "s": "ຝັງຕົວອັບໂຫຼດເພື່ອໃຫ້ຜູ້ໃຊ້ສາມາດອັບໂຫຼດໄຟລ໌ໄປຍັງໂຟນເດີທີ່ເລືອກ."
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"ບໍມີ\" is misspelled, and the settled term for server is ເຊີບເວີ.",
+   "was": "ເປີດຕົວເລືອກນີ້ຖ້າຜູ້ໃຊ້ປັດຈຸບັນບໍມີສິດອ່ານຈາກເຄື່ອງແມ່ຂ່າຍ LDAP ແລະໃສ່ຂໍ້ມູນການເຂົ້າສູ່ລະບົບຂອງຜູ້ໃຊ້ອື່ນທີ່ມີສິດອ່ານ.",
+   "s": "ເປີດຕົວເລືອກນີ້ຖ້າຜູ້ໃຊ້ປັດຈຸບັນບໍ່ມີສິດອ່ານຈາກເຊີບເວີ LDAP ແລະ ໃສ່ຂໍ້ມູນການເຂົ້າສູ່ລະບົບຂອງຜູ້ໃຊ້ອື່ນທີ່ມີສິດອ່ານ."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Reversed word order and a truncated transliteration of \"sync\".",
+   "was": "ອັດຕະໂນມັດຊິງໂຄນ",
+   "s": "ຊິງຄ໌ອັດຕະໂນມັດ"
+  },
+  {
+   "id": "Ldap:LdapCertificateConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The certificate has another name than in the dialog text (ໃບຢັ້ງຢືນ), and \"confirm\" is rendered as \"inspect and certify\".",
+   "was": "ກວດຢັ້ງຢືນໃບຮັບຮອງ",
+   "s": "ຢືນຢັນໃບຢັ້ງຢືນ"
+  },
+  {
+   "id": "Ldap:LdapGroupDN",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: reads as \"the group DN\" named so, not the DN of the group.",
+   "was": "ກຸ່ມ DN",
+   "s": "DN ຂອງກຸ່ມ"
+  },
+  {
+   "id": "Ldap:LdapGroupDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to put an \"outstanding name\" into a folder instead of entering the DN of the directory.",
+   "was": "ໃສ່ຊື່ທີ່ໂດດເດັ່ນເຂົ້າໃນໂຟນເດີທີ່ມີກຸ່ມທີ່ທ່ານຕ້ອງການເພີ່ມ.",
+   "s": "ໃສ່ຊື່ຈຳແນກ (DN) ຂອງໄດເລກທໍຣີທີ່ມີກຸ່ມທີ່ທ່ານຕ້ອງການເພີ່ມ."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "Uses the informal \"ເຈົ້າ\" next to ທ່ານ, a stray \"also\" and another word for server than the settled ເຊີບເວີ.",
+   "was": "ເປີດຕົວເລືອກນີ້ຖ້າທ່ານຕ້ອງການເພີ່ມກຸ່ມຈາກເຄື່ອງແມ່ຂ່າຍ LDAP ໃສ່ບັນຊີ ພື້ນທີ່ເຮັດວຽກ ຂອງເຈົ້າດ້ວຍ. ກະລຸນາສັງເກດວ່າຜູ້ໃຊ້ທີ່ຢູ່ໃນກຸ່ມເຫລົ່ານີ້ເທົ່ານັ້ນທີ່ຈະຖືກເພີ່ມເຂົ້າ.",
+   "s": "ເປີດຕົວເລືອກນີ້ຖ້າທ່ານຕ້ອງການເພີ່ມກຸ່ມຈາກເຊີບເວີ LDAP ໃສ່ລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງພື້ນທີ່ເຮັດວຽກ. ກະລຸນາສັງເກດວ່າສະເພາະຜູ້ໃຊ້ທີ່ຢູ່ໃນກຸ່ມເຫຼົ່ານີ້ເທົ່ານັ້ນທີ່ຈະຖືກເພີ່ມ."
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttribute",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Reversed word order (\"name of the property group\") and another word for attribute than in the sibling labels.",
+   "was": "ຊື່ກຸ່ມຄຸນນະສົມບັດ",
+   "s": "ຄຸນລັກສະນະຊື່ກຸ່ມ"
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttributeTooltip",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Attribute\" and \"object\" are left in English although the sibling tooltips translate them.",
+   "was": "ກະລຸນາລະບຸ attribute ຂອງ object ທີ່ກົງກັບຊື່ກຸ່ມ.",
+   "s": "ກະລຸນາລະບຸຄຸນລັກສະນະຂອງວັດຖຸທີ່ກົງກັບຊື່ກຸ່ມ."
+  },
+  {
+   "id": "Ldap:LdapGroupUserAttributeTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"User object\" is translated as \"user editor\".",
+   "was": "ໃສ່ຄຸນລັກສະນະຂອງຕົວແກ້ໄຂຜູ້ໃຊ້ທີ່ໃຊ້ກຳນົດວ່າຜູ້ໃຊ້ນີ້ເປັນສະມາຊິກຂອງກຸ່ມຫຼືບໍ່.",
+   "s": "ໃສ່ຄຸນລັກສະນະຂອງວັດຖຸຜູ້ໃຊ້ທີ່ໃຊ້ກຳນົດວ່າຜູ້ໃຊ້ນີ້ເປັນສະມາຊິກຂອງກຸ່ມຫຼືບໍ່."
+  },
+  {
+   "id": "Ldap:LdapLoginAttribute",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Attribute is ຄຸນລັກສະນະ in the sibling labels, not ຄຸນນະສົມບັດ (feature).",
+   "was": "ຄຸນນະສົມບັດເຂົ້າສູ່ລະບົບ",
+   "s": "ຄຸນລັກສະນະການເຂົ້າສູ່ລະບົບ"
+  },
+  {
+   "id": "Ldap:LdapMail",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The word is meaningless; the field is the email address.",
+   "was": "ບົດຕິ໋ງ",
+   "s": "ອີເມວ"
+  },
+  {
+   "id": "Ldap:LdapNextSync",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"ການເຊື່ອມໂອ້ານ\" is not a word and does not mean synchronization.",
+   "was": "ການເຊື່ອມໂອ້ານຕໍ່ໄປ",
+   "s": "ການຊິງຄ໌ຄັ້ງຕໍ່ໄປ"
+  },
+  {
+   "id": "Ldap:LdapPortNumber",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"door number\"; a network port is ພອດ.",
+   "was": "ເລກປະຕູ",
+   "s": "ໝາຍເລກພອດ"
+  },
+  {
+   "id": "Ldap:LdapPortNumberTooltip",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "\"Port number\" is an unreadable broken phrase, and server is not the settled ເຊີບເວີ.",
+   "was": "ໃສ່ເລກີບອກຈຸດຂອງເຄື່ອງແມ່ຂ່າຍ LDAP ຂອງທ່ານ.",
+   "s": "ໃສ່ໝາຍເລກພອດຂອງເຊີບເວີ LDAP ຂອງທ່ານ."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"the second name\"; the field is the surname, called ນາມສະກຸນ elsewhere.",
+   "was": "ຊື່ທີສອງ",
+   "s": "ນາມສະກຸນ"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetter",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ຈົດໝຶ່ນ\" is a misspelling of \"ຈົດໝາຍ\" (letter).",
+   "was": "ສົ່ງຈົດໝຶ່ນຕ້ອນຮັບ",
+   "s": "ສົ່ງຈົດໝາຍຕ້ອນຮັບ"
+  },
+  {
+   "id": "Ldap:LdapServerTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Server\" is rendered as \"name of the data conservator\" and port number as \"address number of the port\".",
+   "was": "ໃສ່ຊື່ອານຸລັກຂໍ້ມູນ LDAP ໂດຍບໍ່ຕ້ອງໃສ່ເລກທີ່ຢູ່ຂອງພອດ.",
+   "s": "ໃສ່ເຊີບເວີ LDAP ໂດຍບໍ່ຕ້ອງໃສ່ໝາຍເລກພອດ."
+  },
+  {
+   "id": "Ldap:LdapSettingsCertCnNoMatch",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ບໍ່ຕົັ້ງກັນ\" is a broken word for \"does not match\", and hostname is translated as server name.",
+   "was": "ຊື່ໃບຢັ້ງຢືນບໍ່ຕົັ້ງກັນກັບຊື່ເຄື່ອງແມ່ຂ່າຍ",
+   "s": "ຊື່ໃບຢັ້ງຢືນບໍ່ກົງກັບຊື່ໂຮສ"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertExpired",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"ໃບປະກາດ\" is a diploma or notice, not a security certificate.",
+   "was": "ໃບປະກາດໝົດອາຍຸ",
+   "s": "ໃບຢັ້ງຢືນໝົດອາຍຸແລ້ວ"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertIssuerChaining",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "\"Certificate issuer\" is said twice.",
+   "was": "ບໍ່ໄດ້ໃຫ້ຕ່ອງໂສ້ຜູ້ອອກໃບຮັບຮອງ ຂອງຜູ້ອອກໃບຮັບຮອງ",
+   "s": "ບໍ່ໄດ້ລະບຸຕ່ອງໂສ້ຜູ້ອອກໃບຢັ້ງຢືນ"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertMalformed",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ໃບປະກາສັ່ງ\" is not a word; it must be the certificate.",
+   "was": "ໃບປະກາສັ່ງບໍ່ຖືກຕ້ອງ",
+   "s": "ຮູບແບບໃບຢັ້ງຢືນບໍ່ຖືກຕ້ອງ"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUnrecognizedError",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Uses the adjective \"wrong\" where the noun \"error\" is needed.",
+   "was": "ຜິດພາດທີ່ບໍ່ສາມາດຮັບຮູ້ໄດ້",
+   "s": "ຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ຈັກ"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedCa",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The certificate has another name than the prevailing ໃບຢັ້ງຢືນ, and \"trusted\" is misspelled.",
+   "was": "ໜ່ວຍງານອອກໃບຮັບຮອງຄວາມຖືກຕ້ອງ (Certificate Authority) ທີ່ອອກໃບຮັບຮອງນີ້ ບໍ່ໄດ້ຮັບຄວາມໄວ້ເນື້ອເຊື່ອຖື",
+   "s": "ໜ່ວຍງານອອກໃບຢັ້ງຢືນ (Certificate Authority) ທີ່ອອກໃບຢັ້ງຢືນນີ້ ບໍ່ໄດ້ຮັບຄວາມເຊື່ອຖື"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedRoot",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Root\" is lost and the authority is said to \"secretly sign\" certificates.",
+   "was": "ໜ່ວຍງານຮັບຮອງລັກເຊັນໃບຮັບຮອງ (Root Certificate Authority) ທີ່ອອກໃບຮັບຮອງນີ້ ບໍ່ໄດ້ຮັບຄວາມໄວ້ເນື້ອເຊື່ອຖື",
+   "s": "ໜ່ວຍງານອອກໃບຢັ້ງຢືນຮາກ (Root Certificate Authority) ທີ່ອອກໃບຢັ້ງຢືນນີ້ ບໍ່ໄດ້ຮັບຄວາມເຊື່ອຖື"
+  },
+  {
+   "id": "Ldap:LdapSettingsIssuerName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"designer name\" instead of the certificate issuer.",
+   "was": "ຊື່ຜູ້ອອກແບບ",
+   "s": "ຊື່ຜູ້ອອກໃບຢັ້ງຢືນ"
+  },
+  {
+   "id": "Ldap:LdapSettingsSubjectName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Subject\" is translated as a topic heading; in a certificate it is the entity the certificate is issued to.",
+   "was": "ຊື່ຫົວຂໍ້",
+   "s": "ຊື່ເຈົ້າຂອງໃບຢັ້ງຢືນ"
+  },
+  {
+   "id": "Ldap:LdapSettingsUniqueHash",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Hash\" is translated as \"report correction value\".",
+   "was": "ຄ່າແກ້ໄຂລາຍງານສະເພາະ",
+   "s": "ຄ່າແຮຊສະເພາະ"
+  },
+  {
+   "id": "Ldap:LdapSettingsValidFrom",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"already usable\" instead of introducing the start date.",
+   "was": "ໃຊ້ໄດ້ແລ້ວ",
+   "s": "ໃຊ້ໄດ້ຕັ້ງແຕ່"
+  },
+  {
+   "id": "Ldap:LdapSettingsValidUntil",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "Starts with a stray word \"number\".",
+   "was": "ຫມາຍເລກໃຊ້ໄດ້ເຖິງ",
+   "s": "ໃຊ້ໄດ້ເຖິງ"
+  },
+  {
+   "id": "Ldap:LdapSyncDescription",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The name of the Auto sync switch is left in English although the switch itself is translated.",
+   "was": "ຮັກສາຂໍ້ມູນຂອງທ່ານໃຫ້ທັນສະໄໝດ້ວຍການປ່ຽນແປງຈາກເຊີບເວີ LDAP ຂອງທ່ານ. ເປີດໃຊ້ 'Auto sync' ແລະ ກຳນົດຕາຕະລາງເພື່ອອັບເດດຂໍ້ມູນໂດຍອັດຕະໂນມັດ.",
+   "s": "ຮັກສາຂໍ້ມູນຂອງທ່ານໃຫ້ທັນສະໄໝດ້ວຍການປ່ຽນແປງຈາກເຊີບເວີ LDAP ຂອງທ່ານ. ເປີດໃຊ້ 'ຊິງຄ໌ອັດຕະໂນມັດ' ແລະ ກຳນົດຕາຕະລາງເພື່ອອັບເດດຂໍ້ມູນໂດຍອັດຕະໂນມັດ."
+  },
+  {
+   "id": "Ldap:LdapToggleDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for server is ເຊີບເວີ.",
+   "was": "ເປີດໃຊ້ຕົວເລືອກນີ້ເພື່ອເພີ່ມຜູ້ໃຊ້ຈາກເຄື່ອງແມ່ຂ່າຍ LDAP ເຂົ້າສູ່ພື້ນທີ່ເຮັດວຽກໂດຍອັດຕະໂນມັດ. ພວກເຂົາຈະສາມາດເຂົ້າສູ່ລະບົບໄດ້ໂດຍໃຊ້ຂໍ້ມູນຮັບຮອງ LDAP ຂອງເຂົາເຈົ້າ: ລະຫັດຜ່ານຈະບໍ່ຖືກເກັບໄວ້ໃນທ້ອງຖິ່ນ, ແລະການເຂົ້າສູ່ລະບົບຈະຖືກກວດສອບໂດຍກົງກັບເຄື່ອງແມ່ຂ່າຍ LDAP.",
+   "s": "ເປີດໃຊ້ຕົວເລືອກນີ້ເພື່ອເພີ່ມຜູ້ໃຊ້ຈາກເຊີບເວີ LDAP ຂອງທ່ານເຂົ້າສູ່ພື້ນທີ່ເຮັດວຽກໂດຍອັດຕະໂນມັດ. ພວກເຂົາຈະສາມາດເຂົ້າສູ່ລະບົບໄດ້ໂດຍໃຊ້ຂໍ້ມູນຮັບຮອງ LDAP ຂອງເຂົາເຈົ້າ: ລະຫັດຜ່ານຈະບໍ່ຖືກເກັບໄວ້ໃນເຄື່ອງ, ແລະ ການເຂົ້າສູ່ລະບົບຈະຖືກກວດສອບໂດຍກົງກັບເຊີບເວີ LDAP."
+  },
+  {
+   "id": "Ldap:LdapUserDN",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order: reads as a user called DN, not the DN of the user.",
+   "was": "ຜູ້ໃຊ້ DN",
+   "s": "DN ຂອງຜູ້ໃຊ້"
+  },
+  {
+   "id": "Ldap:LdapUserDNTooltip",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to put an \"outstanding name\" into a folder instead of entering the DN of the directory.",
+   "was": "ໃສ່ຊື່ທີ່ໂດດເດັ່ນເຂົ້າໃນໂຟນເດີທີ່ມີຜູ້ໃຊ້ທີ່ທ່ານຕ້ອງການເພີ່ມ.",
+   "s": "ໃສ່ຊື່ຈຳແນກ (DN) ຂອງໄດເລກທໍຣີທີ່ມີຜູ້ໃຊ້ທີ່ທ່ານຕ້ອງການເພີ່ມ."
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Attribute\", \"directory\" and \"bytes\" are left in English although the sibling tooltips translate them.",
+   "was": "ເພື່ອຕັ້ງໂຄຕ້າການເກັບຮັກສາສຳລັບຜູ້ໃຊ້, ໃຫ້ເພີ່ມ attribute ໃນ LDAP directory (ຕົວຢ່າງ, UsersQuotaLimit) ແລະ ປ້ອນຄ່າເປັນຈຳນວນເຕັມສຳລັບ attribute ນີ້. ມັນຈະສະແດງຄ່າໂຄຕ້າເປັນ bytes. ຢູ່ບ່ອນນີ້, ໃຫ້ລະບຸພຽງແຕ່ຊື່ attribute ເທົ່ານັ້ນ. Attribute ນີ້ຈະຖືກນຳໃຊ້ໃນລະຫວ່າງການຕັ້ງຄ່າຄັ້ງທຳອິດເທົ່ານັ້ນ ແລະ ສາມາດປ່ຽນແປງດ້ວຍຕົນເອງໃນພາຍຫຼັງໄດ້ໃນສ່ວນ {{contactsName}}.",
+   "s": "ເພື່ອຕັ້ງໂຄຕ້າບ່ອນເກັບຂໍ້ມູນສຳລັບຜູ້ໃຊ້, ໃຫ້ເພີ່ມຄຸນລັກສະນະໃນໄດເລກທໍຣີ LDAP (ຕົວຢ່າງ, UsersQuotaLimit) ແລະ ປ້ອນຄ່າເປັນຈຳນວນເຕັມສຳລັບຄຸນລັກສະນະນີ້. ມັນຈະສະແດງຄ່າໂຄຕ້າເປັນໄບຕ໌. ຢູ່ບ່ອນນີ້, ໃຫ້ລະບຸພຽງແຕ່ຊື່ຄຸນລັກສະນະເທົ່ານັ້ນ. ຄຸນລັກສະນະນີ້ຈະຖືກນຳໃຊ້ໃນລະຫວ່າງການຕັ້ງຄ່າຄັ້ງທຳອິດເທົ່ານັ້ນ ແລະ ສາມາດປ່ຽນແປງດ້ວຍຕົນເອງໃນພາຍຫຼັງໄດ້ໃນພາກສ່ວນ {{contactsName}}."
+  },
+  {
+   "id": "Ldap:LdapUsersType",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"use printing\" instead of \"user type\".",
+   "was": "ນຳໃຊ້ພິມ",
+   "s": "ປະເພດຜູ້ໃຊ້"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"To register\" is translated as a bare noun, the last sentence says \"the asking link will send to you\", link is misspelled and the final full stop is missing.",
+   "was": "ການລົງທະບຽນ, ໃຫ້ທ່ານປ້ອນອີເມວຂອງທ່ານແລ້ວກົດສົ່ງຄຳຮ້ອງຂໍ. ລີງຂໍເປີດໃຊ້ງານຈະສົ່ງຫາທ່ານຜ່ານທາງອີເມວ",
+   "s": "ເພື່ອລົງທະບຽນ, ໃຫ້ປ້ອນທີ່ຢູ່ອີເມວຂອງທ່ານແລ້ວກົດ ສົ່ງຄຳຮ້ອງຂໍ. ຂໍ້ຄວາມທີ່ມີລິ້ງເປີດໃຊ້ງານບັນຊີຂອງທ່ານຈະຖືກສົ່ງໄປຫາທີ່ຢູ່ທີ່ລະບຸ."
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says \"market of use\" for session lifetime, \"enter the option\" for checking it, and \"set your old settings\" for setting your own value; one word also has a doubled vowel sign.",
+   "was": "ຄ່າຕັ້ງຕົ້ນຂອງຕະຫຼອດການນຳໃຊ້ແມ່ນ 20 ນາທີ. ເຂົ້າໄປຕົວເລືອກເພື່ອກໍານົົດ 1 ປີ. ເຊັດການຕັ້ງຄ່າເກົ່າຂອງທ່ານ ເຂົ້າໄປທີ່ການຕັ້ງຄ່າ.",
+   "s": "ໄລຍະເວລາເຊດຊັນເລີ່ມຕົ້ນແມ່ນ 20 ນາທີ. ໝາຍຕິກຕົວເລືອກນີ້ເພື່ອຕັ້ງເປັນ 1 ປີ. ເພື່ອຕັ້ງຄ່າຂອງທ່ານເອງ, ໃຫ້ໄປທີ່ການຕັ້ງຄ່າ."
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"ດິສ\" is a truncated spelling of disk, and storage is not the settled ບ່ອນເກັບຂໍ້ມູນ.",
+   "was": "ເພື່ອອັບໂຫລດ ແລະ ສ້າງໄຟລ໌ ແລະ ໂຟນເດີໃໝ່, ກະລຸນາເພີ່ມພື້ນທີ່ວ່າງໃນດິສ ຫຼື ຕິດຕໍ່ຜູ້ດູແລລະບົບສູງສຸດເພື່ອເພີ່ມໂຄຕ້າພື້ນທີ່ຈັດເກັບ.",
+   "s": "ເພື່ອອັບໂຫຼດ ແລະ ສ້າງໄຟລ໌ ແລະ ໂຟນເດີໃໝ່, ກະລຸນາເພີ່ມພື້ນທີ່ຫວ່າງໃນດິສກ໌ ຫຼື ຕິດຕໍ່ຜູ້ດູແລລະບົບສູງສຸດເພື່ອເພີ່ມໂຄຕ້າບ່ອນເກັບຂໍ້ມູນ."
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled term for archiving a room is ຈັດເກັບ, not \"tidy away\".",
+   "was": "ທ່ານສາມາດເກັບມ້ຽນຫ້ອງທີ່ບໍ່ຈຳເປັນໄດ້ ຫຼື <1>ກົດບ່ອນນີ້</1> ເພື່ອຊອກຫາແຜນລາຄາທີ່ເໝາະສົມກວ່າສຳລັບພື້ນທີ່ເຮັດວຽກ.",
+   "s": "ທ່ານສາມາດຈັດເກັບຫ້ອງທີ່ບໍ່ຈຳເປັນໄດ້ ຫຼື <1>ກົດບ່ອນນີ້</1> ເພື່ອຊອກຫາແຜນລາຄາທີ່ເໝາະສົມກວ່າສຳລັບພື້ນທີ່ເຮັດວຽກ."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"The number of\" is lost, so the text says that the room itself is about to exceed.",
+   "was": "ຫ້ອງກຳລັງຈະເກີນ: {{currentValue}} / {{maxValue}}",
+   "s": "ຈຳນວນຫ້ອງກຳລັງຈະເກີນ: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndRoomHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Says \"the limit is about to exceed the limit already\", mixing a future and a completed state.",
+   "was": "ຂີດຈຳກັດສຳລັບເນື້ອທີ່ເກັບຮັກສາ ແລະ ຈຳນວນຫ້ອງກຳລັງຈະເກີນຂີດຈຳກັດໄວ້ແລ້ວ",
+   "s": "ຂີດຈຳກັດສຳລັບພື້ນທີ່ເກັບຂໍ້ມູນ ແລະ ຈຳນວນຫ້ອງກຳລັງຈະເກີນ"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"User\" and \"(admins)\" are left in English although the sibling strings translate them.",
+   "was": "ເມື່ອຮອດຂີດຈຳກັດ, ຜູ້ໃຊ້ທັງໝົດຈະຖືກເພີ່ມດ້ວຍສິດ User ເທົ່ານັ້ນ. ເພື່ອໃຫ້ສາມາດເພີ່ມຜູ້ດູແລລະບົບ (admins) ໄດ້ຕື່ມ, <1>ຄລິກທີ່ນີ້</1> ເພື່ອອັບເກຣດແຜນລາຄາຂອງທ່ານ.",
+   "s": "ເມື່ອຮອດຂີດຈຳກັດແລ້ວ, ຜູ້ໃຊ້ທັງໝົດຈະຖືກເພີ່ມດ້ວຍສິດຜູ້ໃຊ້ເທົ່ານັ້ນ. ເພື່ອໃຫ້ສາມາດເພີ່ມຜູ້ດູແລລະບົບໄດ້ຕື່ມ, <1>ກົດບ່ອນນີ້</1> ເພື່ອຍົກລະດັບແຜນລາຄາຂອງທ່ານ."
+  },
+  {
+   "id": "MainBar:WalletLowBalanceContactPayer",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"Interruptions\" is translated as \"obstructing\" the services.",
+   "was": "ຕິດຕໍ່ຜູ້ຈ່າຍເງິນ (<1>{{payerContact}}</1>) ເພື່ອເຕີມເງິນເຂົ້າກະເປົ໋າເງິນ ແລະ ຫຼີກລ່ຽງການຂັດຂວາງການບໍລິການທີ່ຕ້ອງຊໍາລະ.",
+   "s": "ຕິດຕໍ່ຜູ້ຈ່າຍເງິນ (<1>{{payerContact}}</1>) ເພື່ອເຕີມເງິນເຂົ້າກະເປົ໋າເງິນ ແລະ ຫຼີກລ່ຽງການຢຸດຊະງັກຂອງບໍລິການທີ່ຕ້ອງຊຳລະເງິນ."
+  },
+  {
+   "id": "MainBar:WalletLowBalanceDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Top up link says \"top up the account\" instead of the settled ເຕີມເງິນ, and \"interruptions\" is translated as \"obstructing\".",
+   "was": "ເຕີມເງິນເຂົ້າກະເປົ໋າເງິນຂອງທ່ານ ເພື່ອຫຼີກລ່ຽງການຂັດຂວາງການບໍລິການທີ່ຕ້ອງຊໍາລະ. <1>ເຕີມບັນຊີ</1>",
+   "s": "ເຕີມເງິນເຂົ້າກະເປົ໋າເງິນຂອງທ່ານ ເພື່ອຫຼີກລ່ຽງການຢຸດຊະງັກຂອງບໍລິການທີ່ຕ້ອງຊຳລະເງິນ. <1>ເຕີມເງິນ</1>"
+  },
+  {
+   "id": "Management:ChangeDomainDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Reconfigure\" and \"mail\" are left in English, and there are invisible characters.",
+   "was": "ການປ່ຽນຊື່ໂດເມນອາດຈະເຮັດໃຫ້ລະບົບບາງຢ່າງລົ້ມເຫລວ. ຫຼັງ​ຈາກ​ການ​ປ່ຽນ​ແປງ​ຊື່​ໂດ​ເມນ​ທີ່​ທ່ານ​ຈະ​ຈໍາ​ເປັນ​ຕ້ອງ reconfigure ການ​ຕັ້ງ​ຄ່າ​ດັ່ງ​ຕໍ່​ໄປ​ນີ້​: mail​, ບັນ​ຊີ​, ຕົວ​ກໍາ​ນົດ​ການ jabber​.",
+   "s": "ການປ່ຽນຊື່ໂດເມນອາດຈະເຮັດໃຫ້ລະບົບບາງຢ່າງລົ້ມເຫຼວ. ຫຼັງຈາກປ່ຽນຊື່ໂດເມນແລ້ວ, ທ່ານຈະຕ້ອງຕັ້ງຄ່າລາຍການຕໍ່ໄປນີ້ຄືນໃໝ່: ອີເມວ, ບັນຊີ, ພາລາມິເຕີ Jabber."
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the user has to set the workspace name in the future, instead of setting the name of the future workspace.",
+   "was": "ທ່ານໄດ້ເຊື່ອມຕໍ່ໂດເມນຂອງທ່ານກັບທີ່ຢູ່ IP ຂອງທ່ານຢ່າງສຳເລັດຜົນ. ເພື່ອແກ້ໄຂການຕັ້ງຄ່າທີ່ຢູ່ພື້ນທີ່ເຮັດວຽກ, ທ່ານຕ້ອງຕັ້ງຊື່ ພື້ນທີ່ເຮັດວຽກ ໃນອະນາຄົດ",
+   "s": "ທ່ານໄດ້ເຊື່ອມຕໍ່ໂດເມນຂອງທ່ານກັບທີ່ຢູ່ IP ຂອງທ່ານສຳເລັດແລ້ວ. ເພື່ອແກ້ໄຂການຕັ້ງຄ່າທີ່ຢູ່ພື້ນທີ່ເຮັດວຽກ, ທ່ານຕ້ອງຕັ້ງຊື່ໃຫ້ພື້ນທີ່ເຮັດວຽກທີ່ຈະສ້າງ"
+  },
+  {
+   "id": "Management:DeleteEmptyPortalText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final full stop is missing after two full sentences.",
+   "was": "ທ່ານກຳລັງຈະລຶບພື້ນທີ່ເຮັດວຽກ <1>{{domain}}</1> ອອກຢ່າງຖາວອນ. ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້",
+   "s": "ທ່ານກຳລັງຈະລຶບພື້ນທີ່ເຮັດວຽກ <1>{{domain}}</1> ອອກຢ່າງຖາວອນ. ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້."
+  },
+  {
+   "id": "Management:DeleteSetupPortalText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The word order says \"the owner of the email address\" instead of the owner's email address.",
+   "was": "ທ່ານກຳລັງຈະລຶບພື້ນທີ່ເຮັດວຽກ <1>{{domain}}</1> ພ້ອມກັບຂໍ້ມູນແລະບັນຊີທັງໝົດຢ່າງຖາວອນ. ຄຳຮ້ອງຂໍລຶບ <1>{{domain}}</1> ຈະຖືກສົ່ງໄປຫາເຈົ້າຂອງທີ່ຢູ່ອີເມວ <1>{{email}}</1>.",
+   "s": "ທ່ານກຳລັງຈະລຶບພື້ນທີ່ເຮັດວຽກ <1>{{domain}}</1> ພ້ອມກັບຂໍ້ມູນ ແລະ ບັນຊີທັງໝົດຢ່າງຖາວອນ. ຄຳຮ້ອງຂໍລຶບ <1>{{domain}}</1> ຈະຖືກສົ່ງໄປຫາທີ່ຢູ່ອີເມວຂອງເຈົ້າຂອງ <1>{{email}}</1>."
+  },
+  {
+   "id": "Management:EncryptDataDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Data at rest\" is a calque nobody would write; the checkbox above says ຂໍ້ມູນທີ່ເກັບໄວ້.",
+   "was": "{{organizationName}} ນໍາໃຊ້ລະບົບການເຂົ້າລະຫັດ AES-256 ເພື່ອປົກປ້ອງຂໍ້ມູນທີ່ຢູ່ກັບຄົງໃນບ່ອນເກັບຂໍ້ມູນ.",
+   "s": "{{organizationName}} ນຳໃຊ້ການເຂົ້າລະຫັດ AES-256 ເພື່ອປົກປ້ອງຂໍ້ມູນທີ່ເກັບໄວ້ໃນບ່ອນເກັບຂໍ້ມູນ."
+  },
+  {
+   "id": "Management:EncryptDataWarningDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Tells the user to stop all running operations instead of the running backups, and uses another word for storage than ບ່ອນເກັບຂໍ້ມູນ.",
+   "was": "ການເຂົ້າລະຫັດການເກັບມ້ຽນອາດໃຊ້ເວລາ. ພື້ນທີ່ເຮັດວຽກຈະບໍ່ສາມາດໃຊ້ໄດ້ໃນລະຫວ່າງການດຳເນີນງານ. ກວດໃຫ້ແນ່ໃຈວ່າທ່ານມີພື້ນທີ່ເກັບມ້ຽນຢ່າງພຽງພໍ ແລະ ຂໍ້ມູນຂອງທ່ານຖືກສຳຮອງໄວ້. ຢ່າລືມປິດການສຳຮອງແບບອັດຕະໂນມັດ ແລະ ຢຸດການດຳເນີນງານທີ່ກຳລັງດຳເນີນຢູ່ທັງໝົດ. ຖ້າບໍ່ດັ່ງນັ້ນມັນຈະຖືກດຳເນີນໂດຍອັດຕະໂນມັດ.",
+   "s": "ການເຂົ້າລະຫັດບ່ອນເກັບຂໍ້ມູນອາດໃຊ້ເວລາ. ພື້ນທີ່ເຮັດວຽກຈະບໍ່ສາມາດໃຊ້ໄດ້ໃນລະຫວ່າງການດຳເນີນງານ. ກວດໃຫ້ແນ່ໃຈວ່າທ່ານມີພື້ນທີ່ເກັບຂໍ້ມູນຢ່າງພຽງພໍ ແລະ ຂໍ້ມູນຂອງທ່ານຖືກສຳຮອງໄວ້ແລ້ວ. ຢ່າລືມປິດການສຳຮອງຂໍ້ມູນອັດຕະໂນມັດ ແລະ ຢຸດການສຳຮອງຂໍ້ມູນທີ່ກຳລັງດຳເນີນຢູ່ທັງໝົດ. ຖ້າບໍ່ດັ່ງນັ້ນ, ມັນຈະຖືກເຮັດໂດຍອັດຕະໂນມັດ."
+  },
+  {
+   "id": "Management:MoreDetails",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Services\" is rendered with a meaningless word containing \"pension\", and the sentence starts with a stray \"moreover\".",
+   "was": "ຍິ່ງໄປກວ່ານັ້ນ, ຖ້າທ່ານຕ້ອງການຂໍ້ມູນເພີ່ມເຕີມກ່ຽວກັບວິທີຢຸດການບໍານານຸການ, ກະລຸນາເບິ່ງ <1>{{link}}</1>.",
+   "s": "ສຳລັບລາຍລະອຽດເພີ່ມເຕີມກ່ຽວກັບວິທີຢຸດບໍລິການ, ກະລຸນາເບິ່ງ <1>{{link}}</1> ຂອງພວກເຮົາ."
+  }
+ ]
+}

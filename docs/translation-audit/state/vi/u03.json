@@ -1,0 +1,560 @@
+{
+ "lang": "vi",
+ "unit": "u03",
+ "at": "2026-12-24T15:00:18.552Z",
+ "hashes": "d667df0afa98c962a8699b00a6eea52727bdd94e6cf97c22c5127bd8664beac7430817dddd2e0aa652369b1412393971723bc18c25883bd5a4d1b53ae7598d7e6f58c79a445cfec0966495ea2b82255ded5e74344402845ab8e4a2bf14afeb9ef10cd16579f96b8735742ed04442670b3f9b94e7cc70b5d3f378c87dc2c4e95f9430c72b61f93153ce93f9bb79add410727a4a3b62e3fce9af233fa636745f4ca51c78e4076d7c69a210a5d1dccc6e47c08a121547e036e71cc370edb8352338653f6fb540d55e94ca9a3c6f1ac6f43a9fe43aab05576849dc5380cd696f1f182ea0110e9c8e5890bc46930495167a7f44c4367828a47aeb69fe95d521ad5d55a3f1be1c5f52c2c4400a79d246ef9796ca48127771546545ddecdc9df3b5edeeaee4c22a6a2f44606dd815809e705bc200a548d999c1f11420030e0632b1e51f37f34a4d99c93a76d8afd54f91eb08d9db0658a4d1abdac3e49795965e137f9d1288a77e2b6a8f5826b590c1d59abcf7caae14c9c9d0e1d71c4b31d2d1ef3f7882329b9ceb2188bcc1e4ef4ec8a72b6b2b6bfae79e53066e55879b6ae802b1b8d4ac820420ef94ef30c59b3ac76dc25d0791764ba13e78ab8d81d0dc3eb5f52ad69e7cb0d575c8b748c9138226dfcfc446fc67bccc73122e122e41c0a7b8973d154d5452be17a76f49b0973de4892442af53b0584e17a9a96e860f965b5d4fed89ef7bc852b2e0e336ebd7f43db8b5bb08907b4a1b427f3adcc83bef4195a56cea31cd93d74f4bf74caa4884a2afc1309c0f45ac57bdb91874546226e7b8495176a60f015a6e832c3e504dc30e1ffda207e47bd55397538a595ac7d6f6a424c560f282ddc3dadeb5d70aa64309f0d479ccbd6f324b48506fb4da15026ef26b5a1fd7881f608db84fd31e5c247ff32ec23c911d78bbe61a94b8a085f89371b83586e61683b4b9cc97d0908e5cbd0848fa52b2c8244d4781d0c43d32e867f049c766ba70a003884008a9a2ce8169b68dc58ed807db58d68c36280103b739b3dc13918ba0257d6e8be618537a9a5a22322219b0b2104cfd6f9ecb5acb079338554ecc0e386f43a123f0fe6ff2c7a868c87b75dae82e0be971c0a4952c89f49ba2610588cc2a718187ee698f1d807dcd3dffaf8d27d95ccc3c951d0b7026ded0fb0ed8e38a4290edd0ebf85989fb40e4a11cdd939361be8f1ddb77afd9b584c222a03a73773b501b7537a3542864db76183e10151ab5930a4f49202af06a269ba7b27a7d1944bf487b9e40af914d2d2fb9ac9e60dd08bf9e7129ca5802bc2d6648c748c7e7fecf125bc89d26ee6ca2f9eb14ba87f5a24a2a118708c533c7302f21866283dbf328e9f23b1962e579badd01019feeda4a83e9a45f9c7f8d3788993cda938be8cd1f563fcc7c75634393a06bcfa73eb51a13481c89ebbde399b11480308c28a8fbc7877a7e101add9be8ec6cb7e8b8697ac977df9d7e5b31d0277dbe7d1a62af598d02de3880a95a9ba0cbd8d88a6ea2938219281724804f27d1d1e6b5a3678134b20689da93aec2d8ecfb9ba2cd365e3eb4b7d6fe4a73843cb84a84022d23199b85774b312feba53725595ebcfecbbb1b458bb2bb5050d868085f13cbc74e572ec364af3df09df2771a002d56ee9470c384c44200960d7e7f729a6aede6004126b557768780f20fbc0fc3fde12c055affc1fd769bdd53a1ee2cde54441ebc65e06524da2c75c85a0fd0b6a597f4b39f65368403c8bc8979eee4b7e5a09ad0609d901f2c4b8da6df3249316b35d2afde843456c558c346ea2c82f378af8818dc1b4ee85c5fca1f2c6deeccf7d1b2f8c82ef7ee5a60b5dcfc6e080c31fb1b77d68b6d4bf9b01575adaa88af82243375773b69800c3bbb1911021f4449ccc02c9dd80762c4cc22ba6043dfd24a082bb6a02a6d90aa1747a7e8181a7659e8b62e207919b9a29a9423834e3ba73c71a2b68659263fe0374c8ce4d876eaaaeaf2f0b7486da5a6f88aa165ad59e0e3ccaca28e7a4da048ad1c64fbc92ecf3df41f265163ffbd136f748e112c34c5abd584904d12b01b0390de45e4fbb1a197cf0ee8ad816f773a36a78501ce71b84421d1692ff8ed1b417460164baa95a23eefb8a27d36f345e36305c471b85ff58308cd527e3d51ca9b389e273b33bda2e71d6236ed4d229f2f6120c7912deda25e24290921eba10148d987846cbf86bafecead3a59dfbbcbdadc268e6ffde522a8ba8c6daadf1190a73910bcb38fb06b5a2dac36c6a976b1b2f87081dae40d08629c809c965d896aaf7dfd17cc2cbda3fcb55c7f9e7858279323ee716c9e16f1cb6176d923809607d4cc11d9954407aef1891f9f9dc8fd7e5a23c13575e46bcb70a42c65b474e33fa5db2ae420ef2c85d142949929a83c2056990dbcf4041c1037c3f77a82df38e14bc99b48d2d29349d92b54acf8747aa6ca77c31ae0416c21994da5e8421cd071e6b7f4b79448b6acecccb7d24dd32fb8b628575438ca2c956dd1d3329e20492b6b33c3224cc364246ae90d63d10e0fa66fffdc53755708f7a1bd9ee0204480389113934861a0be46cbeeb09a99b79fc881042bbfc88960541b9bc163821d5235b030d9a506852267f4e6000510e9104ae09fe42f765240e1804422d550a9151b8ade0732a35408536dc0003c0bb5b0a3d2c755cf11ac45e71e7803c2a1309498929941260c21c9a814a78dc15df70e000663e33cc38dc3d8",
+ "findings": [
+  {
+   "id": "Common:InviteToRoomAddPlaceholder",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An input placeholder must not end with a full stop; English and the sibling placeholder have none.",
+   "was": "Thêm người theo tên hoặc địa chỉ email.",
+   "s": "Thêm người theo tên hoặc địa chỉ email"
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'mời một cách cá nhân' is a word-for-word calque and the second sentence is a fragment.",
+   "was": "Thêm liên hệ hiện có trong không gian làm việc. Hoặc mời người dùng mới một cách cá nhân qua email. Người dùng mới sẽ được thêm vào danh sách Khách của bạn.",
+   "s": "Thêm liên hệ hiện có trong không gian làm việc hoặc mời riêng từng người dùng mới qua email. Người dùng mới sẽ được thêm vào danh sách Khách của bạn."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'tự phê duyệt' means self-approval; the link lets people join the agent as guests by themselves.",
+   "was": "Tạo một liên kết phổ quát để tự phê duyệt trong tác nhân với vai trò khách.",
+   "s": "Tạo một liên kết chung để mọi người tự tham gia tác nhân với tư cách khách."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'tự thực hiện ủy quyền' means delegating authority to oneself; the link lets members join the agent.",
+   "was": "Tạo một liên kết phổ quát cho các thành viên để tự thực hiện ủy quyền trong tác nhân.",
+   "s": "Tạo một liên kết chung để các thành viên tự tham gia tác nhân."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'tự xác thực trong không gian' (self-authenticate) does not convey that the link lets people join the space as guests.",
+   "was": "Tạo một liên kết phổ quát để tự xác thực trong không gian với tư cách là khách.",
+   "s": "Tạo một liên kết chung để mọi người tự tham gia không gian với tư cách khách."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'tự xác thực trong phòng' (self-authenticate) does not convey that the link lets people join the room as guests.",
+   "was": "Tạo một liên kết phổ quát để tự xác thực trong phòng với tư cách là khách.",
+   "s": "Tạo một liên kết chung để mọi người tự tham gia phòng với tư cách khách."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'tự thực hiện ủy quyền' means delegating authority to oneself; the link lets members join the room.",
+   "was": "Tạo một liên kết phổ quát cho các thành viên để tự thực hiện ủy quyền trong phòng.",
+   "s": "Tạo một liên kết chung để các thành viên tự tham gia phòng."
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Starts with a lowercase letter while the paired line 'Lần đầu thấy' is capitalised.",
+   "was": "lần cuối thấy: {{date}}",
+   "s": "Lần cuối thấy: {{date}}"
+  },
+  {
+   "id": "Common:LearnHowItIsCounted",
+   "type": "style",
+   "sev": "minor",
+   "d": "'cách thức nó được đếm' is a word-for-word calque.",
+   "was": "Tìm hiểu cách thức nó được đếm",
+   "s": "Tìm hiểu cách tính"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: templates are available 'bằng' a language, not 'trong' it, as in LibraryStatsTemplates.",
+   "was": "Duyệt qua {{count}} mẫu có sẵn trong {{language}}",
+   "s": "Duyệt qua {{count}} mẫu có sẵn bằng {{language}}"
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted button is labelled 'Sử dụng mẫu này' (Common:UseTemplate), not 'Sử dụng mẫu'.",
+   "was": "Nhấp vào \"Sử dụng mẫu\" để thêm bản sao vào \"Biểu mẫu của tôi\". Từ đó bạn có thể chỉnh sửa các trường biểu mẫu, thiết lập luồng điền và chia sẻ với người nhận. Sau khi được điền, kết quả sẽ được thu thập tự động.",
+   "s": "Nhấp vào \"Sử dụng mẫu này\" để thêm bản sao vào \"Biểu mẫu của tôi\". Từ đó bạn có thể chỉnh sửa các trường biểu mẫu, thiết lập luồng điền và chia sẻ với người nhận. Sau khi được điền, kết quả sẽ được thu thập tự động."
+  },
+  {
+   "id": "Common:LimitLifetime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'toàn thời gian' means full-time (as in a job); a lifetime limit is 'trọn đời' in the other limit strings.",
+   "was": "toàn thời gian",
+   "s": "trọn đời"
+  },
+  {
+   "id": "Common:LinkCopySuccessWithCustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Clipboard is 'bộ nhớ tạm' in the interface, not 'bảng tạm'.",
+   "was": "Đã sao chép liên kết đến tệp có <strong>Bộ lọc tùy chỉnh</strong> được bật vào bảng tạm.",
+   "s": "Đã sao chép liên kết đến tệp có <strong>Bộ lọc tùy chỉnh</strong> được bật vào bộ nhớ tạm."
+  },
+  {
+   "id": "Common:LinkHasExpired",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'theo dõi' means to monitor or subscribe to; the user opened the link.",
+   "was": "Liên kết bạn theo dõi đã hết hạn.",
+   "s": "Liên kết bạn vừa mở đã hết hạn."
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "grammar",
+   "sev": "major",
+   "d": "With the only value 'không giới hạn' the phrase reads 'hợp lệ trong không giới hạn', which lacks the noun 'thời gian'.",
+   "was": "Liên kết hợp lệ trong <1>{{date}} </1>",
+   "s": "Liên kết này có hiệu lực trong thời gian <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkNoExpiration",
+   "type": "missing_tag",
+   "sev": "minor",
+   "d": "The tag wraps only 'ngày hết hạn', so the emphasis loses the word 'no'.",
+   "was": "Liên kết này không có <1>ngày hết hạn</1>",
+   "s": "Liên kết này <1>không có ngày hết hạn</1>"
+  },
+  {
+   "id": "Common:ListAccounts",
+   "type": "style",
+   "sev": "minor",
+   "d": "A panel title needs a noun phrase; 'Liệt kê' is a command to list accounts.",
+   "was": "Liệt kê tài khoản",
+   "s": "Danh sách tài khoản"
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A dialog title needs a noun phrase instead of the command 'Liệt kê', and Contacts is 'Liên lạc' in the interface, not 'danh bạ'.",
+   "was": "Liệt kê danh bạ",
+   "s": "Danh sách liên lạc"
+  },
+  {
+   "id": "Common:MaxNumber",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'number' is lost, so the field label is just 'Maximum'.",
+   "was": "Tối đa <1>(lên đến {{usersCount}} người dùng)</1>",
+   "s": "Số lượng tối đa <1>(lên đến {{usersCount}} người dùng)</1>"
+  },
+  {
+   "id": "Common:MobileAndroid",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Nhận' (receive) is a calque of 'Get'; an app is downloaded, as in the sibling MobileIos.",
+   "was": "Nhận {{organizationName}} Documents trên Google Play",
+   "s": "Tải xuống {{organizationName}} Documents trên Google Play"
+  },
+  {
+   "id": "Common:MobileStartFillingPdfNotAvailableInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English 'desktop' is left in, while the sibling message says 'chế độ máy tính'.",
+   "was": "Hành động không được hỗ trợ. Vui lòng chuyển sang chế độ desktop để điền vào các biểu mẫu PDF.",
+   "s": "Hành động không được hỗ trợ. Vui lòng chuyển sang chế độ máy tính để điền vào các biểu mẫu PDF."
+  },
+  {
+   "id": "Common:MoveToTrashItems",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Những' before a number means 'as many as'; a counted noun takes no plural marker.",
+   "was": "Những {{itemCount}} mục này sẽ được chuyển vào Thùng rác.",
+   "s": "{{itemCount}} mục này sẽ được chuyển vào Thùng rác."
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The wallet is 'ví' everywhere else; 'Ví tiền' names a physical purse.",
+   "was": "Ví tiền của bạn không đủ tiền. Vui lòng nạp tiền vào ví.",
+   "s": "Ví của bạn không đủ tiền. Vui lòng nạp tiền vào ví."
+  },
+  {
+   "id": "Common:NoFindingsFound2",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Extra full stop that neither English nor the sibling title NoFindingsFound has.",
+   "was": "Không tìm thấy kết quả nào.",
+   "s": "Không tìm thấy kết quả nào"
+  },
+  {
+   "id": "Common:NoSpendingActivityDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Subscription is 'gói đăng ký'; bare 'đăng ký' reads as registration.",
+   "was": "Các khoản phí sử dụng và đăng ký sẽ tự động xuất hiện ở đây",
+   "s": "Các khoản phí sử dụng và phí gói đăng ký sẽ tự động xuất hiện ở đây"
+  },
+  {
+   "id": "Common:NoWalletTransaction",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An empty-state title must not end with a full stop, and the sibling titles have no 'cả'.",
+   "was": "Chưa có giao dịch nào cả.",
+   "s": "Chưa có giao dịch nào"
+  },
+  {
+   "id": "Common:NotFoundFilterGuestsDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says no guests match the search results instead of the search.",
+   "was": "Không có khách nào khớp với kết quả tìm kiếm của bạn. Vui lòng điều chỉnh tham số tìm kiếm hoặc xóa trường tìm kiếm để xem toàn bộ danh sách khách.",
+   "s": "Không có khách nào phù hợp với tìm kiếm của bạn. Vui lòng điều chỉnh tham số tìm kiếm hoặc xóa trường tìm kiếm để xem toàn bộ danh sách khách."
+  },
+  {
+   "id": "Common:NotFoundLanguage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'phiên dịch' is oral interpreting and the word 'program' is lost.",
+   "was": "Không thể tìm thấy ngôn ngữ của bạn? Hãy liên hệ với chúng tôi tại <1>{{supportEmail}}</1> để tham gia phiên dịch và nhận phần thưởng.",
+   "s": "Không thể tìm thấy ngôn ngữ của bạn? Hãy liên hệ với chúng tôi tại <1>{{supportEmail}}</1> để tham gia chương trình dịch thuật và nhận phần thưởng."
+  },
+  {
+   "id": "Common:OriginalFormat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The original format is 'định dạng gốc' in all the other download strings.",
+   "was": "Định dạng ban đầu",
+   "s": "Định dạng gốc"
+  },
+  {
+   "id": "Common:OverwriteTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ghi đè bằng cập nhật phiên bản' is a calque that says to overwrite by means of an update.",
+   "was": "Ghi đè bằng cập nhật phiên bản",
+   "s": "Ghi đè và cập nhật phiên bản"
+  },
+  {
+   "id": "Common:Paid",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The badge marks a feature or user type that costs money, while 'Đã thanh toán' says the payment has been made.",
+   "was": "Đã thanh toán",
+   "s": "Trả phí"
+  },
+  {
+   "id": "Common:PartialPaymentNoDate",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'amount' is lost, leaving 'pay for the selected Gigabyte', with 'cho' repeated three times.",
+   "was": "Hôm nay, bạn chỉ thanh toán cho {{storageUnit}} đã chọn cho số ngày còn lại cho đến ngày thanh toán của bạn.",
+   "s": "Hôm nay, bạn chỉ thanh toán cho số {{storageUnit}} đã chọn trong những ngày còn lại đến ngày thanh toán của bạn."
+  },
+  {
+   "id": "Common:PartialPaymentWithDate",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'amount' is lost, leaving 'pay for the selected Gigabyte', with 'cho' repeated three times.",
+   "was": "Hôm nay, bạn chỉ thanh toán cho {{storageUnit}} đã chọn cho số ngày còn lại cho đến ngày thanh toán của bạn ({{startDate}} đến {{endDate}}).",
+   "s": "Hôm nay, bạn chỉ thanh toán cho số {{storageUnit}} đã chọn trong những ngày còn lại đến ngày thanh toán của bạn (từ {{startDate}} đến {{endDate}})."
+  },
+  {
+   "id": "Common:PassphraseMustBeDifferent",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'mật khẩu hiện tại' names the account password; the passphrase is 'mật khẩu bảo vệ'.",
+   "was": "Mật khẩu bảo vệ mới phải khác mật khẩu hiện tại",
+   "s": "Mật khẩu bảo vệ mới phải khác mật khẩu bảo vệ hiện tại"
+  },
+  {
+   "id": "Common:PasswordMinimumLength",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The length of a text is 'độ dài', as in the other length rules; 'chiều dài' is a physical dimension.",
+   "was": "Chiều dài tối thiểu",
+   "s": "Độ dài tối thiểu"
+  },
+  {
+   "id": "Common:PaymentDelayActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "This state is called 'thời gian ân hạn' everywhere else; the text sounds as if the user switched on a delay.",
+   "was": "Đã kích hoạt trì hoãn thanh toán",
+   "s": "Đang trong thời gian ân hạn"
+  },
+  {
+   "id": "Common:People",
+   "type": "style",
+   "sev": "minor",
+   "d": "A bare 'Người' means 'human' and does not work as a label for the imported users.",
+   "was": "Người",
+   "s": "Người dùng"
+  },
+  {
+   "id": "Common:PinToTop",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'lên đầu trang' means the top of the page, but the item is pinned to the top of the list.",
+   "was": "Ghim lên đầu trang",
+   "s": "Ghim lên đầu danh sách"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'mức phí mới' means a new fee rate, while the text is about the new plan ('gói cước').",
+   "was": "Giới hạn của mức phí mới là <1>{{storageValue}}</1> dung lượng lưu trữ và dung lượng lưu trữ đã sử dụng hiện tại của bạn là <1>{{currentStorageValue}} </1>.",
+   "s": "Giới hạn dung lượng lưu trữ của gói cước mới là <1>{{storageValue}}</1>, còn dung lượng bạn đang sử dụng là <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The second number is the current number of admins, but the translation calls it the number of users.",
+   "was": "Bạn muốn hạ cấp nhóm xuống <1>{{usersCount}}</1> quản trị viên và số lượng người dùng hiện tại trong không gian làm việc là <1>{{currentUsersCount}}</1>.",
+   "s": "Bạn muốn giảm nhóm xuống còn <1>{{usersCount}}</1> quản trị viên, trong khi số quản trị viên hiện tại trong không gian làm việc là <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:Plugins",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The English plural '-s' is kept, while the settled term is 'plugin'.",
+   "was": "Plugins",
+   "s": "Plugin"
+  },
+  {
+   "id": "Common:PlusMore",
+   "type": "style",
+   "sev": "minor",
+   "d": "'+5 thêm' is a word-for-word calque; the interface says '... khác' for remaining items.",
+   "was": "+{{count}} thêm",
+   "s": "+{{count}} mục khác"
+  },
+  {
+   "id": "Common:PortalQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Hạn mức quota' says quota twice, once in English.",
+   "was": "Hạn mức quota của không gian làm việc sắp đạt đến giới hạn.",
+   "s": "Không gian làm việc sắp đạt đến giới hạn hạn mức."
+  },
+  {
+   "id": "Common:Preparing",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The badge shows an ongoing state and needs 'Đang'; without it the text reads as a command.",
+   "was": "Chuẩn bị",
+   "s": "Đang chuẩn bị"
+  },
+  {
+   "id": "Common:PreparingForAI",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The tooltip title shows an ongoing state and needs 'Đang', as in PreparingBackup.",
+   "was": "Chuẩn bị cho AI",
+   "s": "Đang chuẩn bị cho AI"
+  },
+  {
+   "id": "Common:PreventDownloadFolder",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'này' is attached to the link instead of the folder: it says 'a folder shared via this link'.",
+   "was": "Bật cài đặt này để tắt việc tải xuống các tệp và thư mục từ thư mục được chia sẻ qua liên kết này.",
+   "s": "Bật cài đặt này để tắt việc tải xuống các tệp và thư mục từ thư mục này được chia sẻ qua liên kết"
+  },
+  {
+   "id": "Common:PriceCalculation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Tính phí của bạn' reads as 'charge your fee' rather than 'calculate your price'.",
+   "was": "Tính phí của bạn",
+   "s": "Tính giá của bạn"
+  },
+  {
+   "id": "Common:PrivateRoomsBackupWarningTitle",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Copies the English mistake and misleads: the rooms are in the backup, only their files cannot be opened after a restore.",
+   "was": "Phòng mã hoá không được sao lưu",
+   "s": "Không thể mở tệp trong phòng mã hoá sau khi khôi phục"
+  },
+  {
+   "id": "Common:PrivateRoomsKeptWithAccount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'không ai có thể tiếp nhận chúng có khoá mã hoá' stacks two verbs and reads as 'nobody can take them'.",
+   "was": "Dữ liệu đã được chuyển giao, nhưng một số phòng mã hoá vẫn thuộc về tài khoản này: không ai có thể tiếp nhận chúng có khoá mã hoá. Siêu quản trị viên là thành viên của phòng như vậy có thể thay đổi chủ sở hữu của phòng.",
+   "s": "Dữ liệu đã được chuyển giao, nhưng một số phòng mã hoá vẫn thuộc về tài khoản này: những người có thể tiếp nhận các phòng đó đều chưa có khoá mã hoá. Siêu quản trị viên là thành viên của phòng như vậy có thể thay đổi chủ sở hữu của phòng."
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The user is asked to sign in, not to 'xác thực' something, and 'Căn phòng' is a physical room.",
+   "was": "Căn phòng này đang mở ở chế độ <1>{{roomMode}}</1>. Nếu bạn có tài khoản trong không gian làm việc này, vui lòng xác thực.",
+   "s": "Phòng này đang mở ở chế độ <1>{{roomMode}}</1>. Nếu bạn có tài khoản trong không gian làm việc này, vui lòng đăng nhập."
+  },
+  {
+   "id": "Common:PublicRoomInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The reviewing right is 'đánh giá'; 'xem lại' means to view again.",
+   "was": "Chia sẻ tài liệu để xem, chỉnh sửa, nhận xét hoặc xem lại mà không cần đăng ký. Bạn cũng có thể nhúng phòng này vào bất kỳ giao diện web nào.",
+   "s": "Chia sẻ tài liệu để xem, chỉnh sửa, nhận xét hoặc đánh giá mà không cần đăng ký. Bạn cũng có thể nhúng phòng này vào bất kỳ giao diện web nào."
+  },
+  {
+   "id": "Common:PublicRoomLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is 'Phòng công cộng', so its short label must be 'Công cộng'.",
+   "was": "Công khai",
+   "s": "Công cộng"
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept, so the role name stands before the noun phrase and does not connect with it.",
+   "was": "{{recipientName}} các trường thông tin người nhận",
+   "s": "Các trường của người nhận {{recipientName}}"
+  },
+  {
+   "id": "Common:ReconnectStorage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'bộ nhớ' is computer memory; a connected third-party storage is 'kho lưu trữ'.",
+   "was": "Kết nối lại bộ nhớ",
+   "s": "Kết nối lại kho lưu trữ"
+  },
+  {
+   "id": "Common:RecoveryPhraseSectionText",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'mật khẩu mới' names the account password; the words set a new passphrase.",
+   "was": "Quên mật khẩu bảo vệ? Dùng 24 từ của bạn để đặt mật khẩu mới và giữ nguyên khoá.",
+   "s": "Quên mật khẩu bảo vệ? Dùng 24 từ của bạn để đặt mật khẩu bảo vệ mới và giữ nguyên khoá."
+  },
+  {
+   "id": "Common:RemainingDays",
+   "type": "style",
+   "sev": "minor",
+   "d": "The value is a number of days, so the label must be 'Số ngày còn lại', not 'Những ngày'.",
+   "was": "Những ngày còn lại của chu kỳ thanh toán: {{count}}",
+   "s": "Số ngày còn lại của chu kỳ thanh toán: {{count}}"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept: the tag name must follow the noun 'thẻ'.",
+   "was": "<1>{{tag}}</1> thẻ đã bị xóa.",
+   "s": "Đã xóa thẻ <1>{{tag}}</1>."
+  },
+  {
+   "id": "Common:RenewSubscription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Subscription is 'gói đăng ký'; bare 'đăng ký' reads as registration.",
+   "was": "Gia hạn đăng ký",
+   "s": "Gia hạn gói đăng ký"
+  },
+  {
+   "id": "Common:RepeatInvitation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Lặp lại' is a calque; the button resends the invitation, 'gửi lại' in the rest of the interface.",
+   "was": "Lặp lại lời mời",
+   "s": "Gửi lại lời mời"
+  },
+  {
+   "id": "Common:ReviewDescriptionDocument",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The settled terms are 'đánh giá' for reviewing and 'nhận xét' for commenting; 'Xem, xem xét' is also clumsy.",
+   "was": "Xem, xem xét, bình luận.",
+   "s": "Xem, đánh giá, nhận xét."
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Complete folder is called 'Hoàn thành' in the sibling role descriptions, not 'Đã hoàn thành'.",
+   "was": "Người dùng có thể tải biểu mẫu lên không gian và có quyền truy cập đầy đủ vào các thư mục Đã hoàn thành và Đang xử lý.",
+   "s": "Người dùng có thể tải biểu mẫu lên không gian và có quyền truy cập đầy đủ vào các thư mục Hoàn thành và Đang xử lý."
+  },
+  {
+   "id": "Common:RoomAdministration",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Quản lý' is the manager role or the verb 'manage'; the heading is for the list of administrators.",
+   "was": "Quản lý",
+   "s": "Quản trị"
+  },
+  {
+   "id": "Common:RoomCopyLinkPassword",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'copy the password link', but the button copies the password of the link.",
+   "was": "Sao chép liên kết mật khẩu",
+   "s": "Sao chép mật khẩu liên kết"
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restoring is 'khôi phục' everywhere else, not 'phục hồi'.",
+   "was": "Phòng được phục hồi từ {{sectionName}}",
+   "s": "Đã khôi phục phòng từ {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'lưu xuất' puts two verbs together; the exported file needs a noun.",
+   "was": "Đã lưu xuất chỉ mục phòng vào {{sectionName}}",
+   "s": "Đã lưu bản xuất chỉ mục phòng vào {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Says the limit itself has exceeded something, and the word 'room' is lost.",
+   "was": "Giới hạn lưu trữ đã vượt quá (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Đã vượt quá giới hạn lưu trữ của phòng (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept: the room name must follow 'Thẻ của phòng'.",
+   "was": "<bold>{{roomName}}</bold> Thẻ phòng",
+   "s": "Thẻ của phòng <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:SalesDepartmentRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sales department is 'bộ phận kinh doanh' elsewhere; 'phòng' also means a room here, so the title reads as requesting a business room.",
+   "was": "Yêu cầu phòng kinh doanh",
+   "s": "Yêu cầu gửi bộ phận kinh doanh"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "style",
+   "sev": "minor",
+   "d": "'loại bỏ sự không phù hợp trong tham số xung đột' is a calque that does not tell the user what to do.",
+   "was": "Xin vui lòng loại bỏ sự không phù hợp trong tham số xung đột để tiếp tục hoặc duy trì gói dịch vụ có phí hiện tại của bạn.",
+   "s": "Để tiếp tục, vui lòng điều chỉnh thông số vượt quá giới hạn của gói mới hoặc giữ nguyên gói dịch vụ hiện tại của bạn."
+  }
+ ]
+}

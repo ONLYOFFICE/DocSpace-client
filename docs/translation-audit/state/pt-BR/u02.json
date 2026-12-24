@@ -1,0 +1,744 @@
+{
+ "lang": "pt-BR",
+ "unit": "u02",
+ "at": "2026-12-24T13:44:06.666Z",
+ "hashes": "262febd5a2aa76b1fa9c87e8774bea7f11875607fd522bb3d6e71a434e141833edf8f332832e5fb39ce33dbfff1cf5a050287ebf2a100bec360e37c1f1a36bcb5bcf619cda5e1c2f221d2b53b842f963026e502c0609de4e69503c0749392c6e0e7d3d2016186376d102179fcd9578d839f9e10bf9bc287801c2e739ec2b8de03d99a7415c61275ece23139b3c5b7c87d412a25ddcd7a3c999c45c4f45c9c53416cec19804564e3833ca656b7dea314407dc11c4b33adadef9582a7017a61b201b3da178c02068a6f2245e2d4249f26521dd3e5c873fb34218722f828a983edafca81e3c99a0f2d10e291e0362db8fbb88caa22da1f9eb702d74e93c6ee41489cf59d94ef69288c30e7e6cb281a5cde0f1b44b5e4b5e4c192780e487d27143965517c3964da277390be3d523aca73a1e4860d6490e22bad168301fcd694673fdbfdec2952bc9ce81d333d047a56e63d74e33ddff9c673427cc531135becc2b47c1e21ecba6a2ecd3a7dec26ee01960dba526ca9b194273e85d5fba41a6734fe41fa46c0c5272cf4f524b09fd4b434ac9d2af51e367cce6c8f140aecc4e6d4302d7e3694da50785003c6a75b0e404ba3558b9eb97a6e36e6b9429f728be55081a3bfbc9ac6011f1d99de6b67b0920b0e83901dc6ea75033f494329432382fbcc8b4a6ac4f454a078dcf1c744f36b678acecb193aa9eef0c2410aa67fc1b8754486a0bcc4a9304d869b6c12e1298ecf05d49c8ebccb42aec907045436b06b271798a0153005100f84d53c1063bafff2d028d0943aeeae7e125146ad2c362121ae2adf0d086003c11de9ac04cdbe125ed0a12a7a9d92b4f75c3f51b781a644ae95ff026ea0b52b796718bbedd922e40af7d9e2a98b5aca7b215ceb536b9eaf9dbe2d985b4d53bfc0955158e291b5f41ffd8001c4423ef42de4dd934db93c1d50dbfa06d01c44c96d0f415eb75b3798832af1294c9a55c31b75a22248662b1fbae33b0f52ba1e1f466be4dce820aa5d483ec3e17e17c586d3e702cd6519d0eb215af5a00e5b7a8f8e9680bd546526905881753d696901db9273d880bf6b43cb0e249e8aad1a6838119cb752e1abfa492724c5ca785a953cffd8d0443020eb1c2e56b4e0fe6298896faa636be9ae4f3856216b48fa4fd7da3a66c645fd666ec4ebf7a685b93dcc3755160e9d8de14dbdb3797bf1ab7f1d28f1aebe46c4bd189fcda60ef1786e6dc8584dc6a9bea08fb626ee58ba4ff1ed2af33797866e904ac3ee70c7e26ead6f8e929f9a2f77942eb5576e137c0f55d45fe8a04b355a772871ce12ce34a7f1087e8e1d34129f1598036b4c58322a417e89310895f0394dbb2c302ed3c3ec272dac375d9dd19991839dad26d07fa534c37ee403015b134884180e7a3f1fcdd890fc0a0ae9136d5a22e39d0977398b398cf3181680a0ae02477877655dceeb6cda0ad29e87350d407925d7317fdee23519cafb0723dbe6aff10289d9a2aecdca0c497954d7fec8e213199ef11499fafded5ba27f79f5e0e7f0d44c5e6a8f2ae7bfaf1f2a14176a893e888ca672567ab3634943ce1806947573cef5da789073afbf28e3e89439d6bb6f77806534b7acb32760078ffb6472ab422a24ff7bdb1c1f4c1554db22439209faefe2c970da030053d61527406f321f6ec7f9887e89e4c33817da0ee3213192ee689e042aa7c51f3134a476a46c8dbfd7706a8132f8f3d41942e5b9e0b3c031ded1b0c4c29460266bf2b2a0fcd66c873f053cf04736c3f7062c025e3d4981549b0c32cf2bed4d5bff7f249a507b390390e929611749d9372b721e9cbf3f4778096a58ed9a09a115e9263aac1c7602b38e7f52110ef35b8f47d93562f01eb7b25c7617d02ecda50d1b05abe4b424011ab0095e4d0ed219e0341b7001fc386f28200e4c88df1adf762982a265bcd9fb0e5210a436a1512754f3b3d037a6f9f8bc8a0dec8a2cf05d10e68f10fae02d19a1e88cf693e097e49cccdf8f434da2ac8ecc6c742a471c937f31d4a3cb728a3426883a95f6a9e17cdf907c110b27ce1a59d85395662dfa538cbe1a1c041ed54840a7a8b8163674a789bf8ef8eee63acb145f865f7daa7844aa00058164d186631641b0a4b5861ed17ba59c56a3a0077f0122514a4314b004910d93754fac7d5eff2a026e11cc3b872143c6b052f822840148a13a8dc4ce756884adfd7a494925d5f16c6760dc96b32bee69155911bcc03ebb2abacdd58348f6257720abe6c35ee3be9f900dea2288d3b2cb9aa710ea34f0fc4d727391f1ea38e48009a4c4348b9af8cb7008ab508621489531084bd7bdab2383775380e2927cb6321c59d55db4355a13e435574ff435523e1e3c03f4fdb028d5ede914d7f6d5d3469ee67b59f961091e0e9c2e421f5735065f7dd967eec5dec96fe38d10a59f59e7c265d1d06f6f4e5959192e88a1ecebcc3b2147eb9d4efa32040e78e2247cd12b42a9f25a0d183d030da69beee97d58ab620a89c65f9cdcee0ccad11a8b17aba0cf138ee76b93daf6f0ef74a84c1d51e80460b1505ab5620dbe110f111baf87a124889badbb4b4f4286eb31d8875575e9d95db2f9decba84e19e86008eb7f79638c095d2988c89676989326892e3f79044ca6bab23b8c645facd8f76367b7d023cb54921bf0d6e7ac112e53812ddf29827cb68a3f6d9381a968063b790faca86722bc2082f5f35bcd3da97258890df75acef72a66a6c76599b5a1ab32ce789f626fdc6c1a10456489bb8d66063681f56ed1b6ac898fba35c17b527340599063dd1774d22ac555582cd",
+ "findings": [
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "style",
+   "sev": "minor",
+   "d": "The bare infinitive after the dash does not read as advice to the user; the imperative with an article is needed.",
+   "was": "Backups indisponíveis — recarregar carteira",
+   "s": "Backups indisponíveis — recarregue a carteira"
+  },
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "style",
+   "sev": "major",
+   "d": "Word-for-word calque of broken English that does not tell the user that their part is recorded and they can follow the progress.",
+   "was": "Sua conclusão é registrada, mantenha o acompanhamento do formulário.",
+   "s": "Sua parte foi registrada. Acompanhe o andamento do formulário."
+  },
+  {
+   "id": "Common:BadgeYourTurnTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Requer sua conclusão' is a calque; the badge means that the form is waiting for the user to fill it out.",
+   "was": "Este formulário requer sua conclusão",
+   "s": "Este formulário aguarda o seu preenchimento"
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition 'do' is missing between 'interface' and 'espaço de trabalho'.",
+   "was": "Observação: você pode ativar idiomas RTL para a interface espaço de trabalho no modo beta. O suporte RTL para os editores estará disponível em breve.",
+   "s": "Observação: você pode ativar idiomas RTL para a interface do espaço de trabalho no modo beta. O suporte RTL para os editores estará disponível em breve."
+  },
+  {
+   "id": "Common:BrandingSubtitleMobile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before 'experiência' is missing and 'experiência de marca' is a calque of 'on-brand experience'.",
+   "was": "Carregue seu logotipo ou gere-o a partir de texto para fornecer experiência de marca aos seus usuários. Essas configurações afetarão todos os seus espaços de trabalho.",
+   "s": "Carregue seu logotipo ou gere-o a partir de texto para oferecer aos seus usuários uma experiência alinhada à sua marca. Essas configurações afetarão todos os seus espaços de trabalho."
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Mais {{peopleNumber}} administradores' means that many additional admins; 'mais de' (more than) is meant.",
+   "was": "Os planos de preços com mais {{peopleNumber}} administradores estão disponíveis apenas mediante solicitação.",
+   "s": "Os planos de preços com mais de {{peopleNumber}} administradores estão disponíveis apenas mediante solicitação."
+  },
+  {
+   "id": "Common:ByErasure",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label of a date column and sorting option is translated as the command 'Erase'; a noun is needed.",
+   "was": "Apagar",
+   "s": "Exclusão"
+  },
+  {
+   "id": "Common:ByServices",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A grouping label takes the singular, as in the sibling tab 'Por mês'.",
+   "was": "Por serviços",
+   "s": "Por serviço"
+  },
+  {
+   "id": "Common:CancellationScheduled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All the other 'Change scheduled' strings say 'Alteração agendada' with a lowercase word after the colon.",
+   "was": "Alteração programada: Cancelamento de assinatura, {{fromSize}} → {{toSize}}",
+   "s": "Alteração agendada: cancelamento de assinatura, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:ChangePassphraseHint",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The prefix 're-' is written without a hyphen before a consonant: 'recriptografada'.",
+   "was": "Digite sua senha de acesso atual e crie uma nova. Sua chave de criptografia será re-criptografada com a nova senha de acesso.",
+   "s": "Digite sua senha de acesso atual e crie uma nova. Sua chave de criptografia será recriptografada com a nova senha de acesso."
+  },
+  {
+   "id": "Common:ChooseFromList",
+   "type": "style",
+   "sev": "minor",
+   "d": "The button reads as the noun phrase 'choice of the list'; buttons use the infinitive.",
+   "was": "Escolha da lista",
+   "s": "Escolher da lista"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The text tells the user to select a language ('idioma') instead of a country.",
+   "was": "Selecione um idioma para visualizar os modelos de formulário disponíveis",
+   "s": "Selecione um país para visualizar os modelos de formulário disponíveis"
+  },
+  {
+   "id": "Common:CollectResultsInXlsx",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The toggle label is in the imperative while the other toggles and buttons use the infinitive.",
+   "was": "Colete os resultados em XLSX",
+   "s": "Coletar os resultados em XLSX"
+  },
+  {
+   "id": "Common:CommentDescriptionDocument",
+   "type": "style",
+   "sev": "minor",
+   "d": "The gerund says the user is viewing right now; sibling permission descriptions use the infinitive.",
+   "was": "Visualizando, comentando.",
+   "s": "Visualizar, comentar."
+  },
+  {
+   "id": "Common:CommentDescriptionSpreadsheet",
+   "type": "style",
+   "sev": "minor",
+   "d": "The gerund says the user is viewing right now; sibling permission descriptions use the infinitive.",
+   "was": "Visualizando, comentando.",
+   "s": "Visualizar, comentar."
+  },
+  {
+   "id": "Common:CompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The empty state of this same section says 'formulários concluídos', and the folder is called 'Concluído'.",
+   "was": "Formulários preenchidos",
+   "s": "Formulários concluídos"
+  },
+  {
+   "id": "Common:ConnectDatabase",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition is missing in 'banco de dados'.",
+   "was": "Conectar um banco dados",
+   "s": "Conectar um banco de dados"
+  },
+  {
+   "id": "Common:ConnectionUrl",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation URL must be in capitals, as everywhere else.",
+   "was": "Url de conexão",
+   "s": "URL de conexão"
+  },
+  {
+   "id": "Common:ContinueButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Buttons use the infinitive, and the related buttons say 'Continuar para...'; 'Continue' also looks like untranslated English.",
+   "was": "Continue",
+   "s": "Continuar"
+  },
+  {
+   "id": "Common:ContinueWith",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The related strings use the infinitive 'Continuar'.",
+   "was": "Continue com",
+   "s": "Continuar com"
+  },
+  {
+   "id": "Common:CreateDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Haver' meaning 'there will be' is impersonal and stays in the singular: 'Haverá'.",
+   "was": "Haverão dois arquivos diferentes na pasta.",
+   "s": "Haverá dois arquivos diferentes na pasta."
+  },
+  {
+   "id": "Common:CreateMasterFormFromFile",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Formulário PDF do arquivo' reads as 'the file's PDF form'; 'from a file' is 'a partir de um arquivo'.",
+   "was": "Criar formulário PDF do arquivo",
+   "s": "Criar formulário PDF a partir de um arquivo"
+  },
+  {
+   "id": "Common:CustomFilterDisabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "With 'desativado' at the end it reads as if the selected file were disabled.",
+   "was": "Filtro personalizado para o arquivo selecionado desativado",
+   "s": "Filtro personalizado desativado para o arquivo selecionado"
+  },
+  {
+   "id": "Common:CustomFilterEnableDiscription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The object is a spreadsheet file, which the interface calls 'planilha', not 'tabela'.",
+   "was": "O filtro personalizado está ativado para essa tabela. Os usuários que abriram o arquivo poderão personalizar a exibição de dados na tabela.",
+   "s": "O filtro personalizado está ativado para esta planilha. Os usuários que abrirem o arquivo poderão personalizar a exibição de dados na planilha."
+  },
+  {
+   "id": "Common:CustomFilterEnabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "With 'ativado' at the end it reads as if the selected file were enabled.",
+   "was": "Filtro personalizado para o arquivo selecionado ativado",
+   "s": "Filtro personalizado ativado para o arquivo selecionado"
+  },
+  {
+   "id": "Common:CustomFormat",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The name of a format option is translated as the command 'Customize format'.",
+   "was": "Personalizar formato",
+   "s": "Formato personalizado"
+  },
+  {
+   "id": "Common:DashboardInstallBulletCreateRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Sem mais procurar' is a calque of 'no more chasing' that is not said in Portuguese.",
+   "was": "Cada formulário enviado vai para uma visão geral única — sem mais procurar anexos de e-mail.",
+   "s": "Todos os formulários enviados ficam reunidos em uma única visão geral — chega de procurar anexos de e-mail."
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "It still says 'Invite your team', while the English says that the module is ready for the whole team.",
+   "was": "Convidar sua equipe",
+   "s": "Pronto para toda a equipe"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "It only says 'Keep this window open'; the warning that canceling means starting over is lost.",
+   "was": "Manter esta janela aberta",
+   "s": "Não feche esta janela até que a configuração seja concluída — se você cancelar, precisará começar de novo."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "It says 'Create a blank form', while the English progress step is 'Adding your first form'.",
+   "was": "Criar um formulário em branco",
+   "s": "Adicionando seu primeiro formulário"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "It says 'Create a room', while the English progress step is 'Setting things up'.",
+   "was": "Criar uma sala",
+   "s": "Configurando tudo"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "It says 'Invite everyone' as a command, while the English progress step is 'Inviting your team'.",
+   "was": "Convidar todos",
+   "s": "Convidando sua equipe"
+  },
+  {
+   "id": "Common:DeleteForeverButton",
+   "type": "style",
+   "sev": "minor",
+   "d": "The first word is in capitals for no reason, and the dialog text says 'para sempre'.",
+   "was": "EXCLUIR definitivamente",
+   "s": "Excluir para sempre"
+  },
+  {
+   "id": "Common:DeleteVersionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The pronouns are masculine although they refer to the feminine 'versão'.",
+   "was": "Você está prestes a excluir uma versão do arquivo. Não será mais possível vê-lo ou restaurá-lo. Tem certeza de que deseja continuar?",
+   "s": "Você está prestes a excluir uma versão do arquivo. Não será mais possível vê-la ou restaurá-la. Tem certeza de que deseja continuar?"
+  },
+  {
+   "id": "Common:DeviceUnlockRememberedUntil",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ficará lembrado' is not idiomatic; the passive is 'será lembrado'.",
+   "was": "Este dispositivo ficará lembrado até {{date}}.",
+   "s": "Este dispositivo será lembrado até {{date}}."
+  },
+  {
+   "id": "Common:DisconnectCloudTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Dialog titles and buttons use the infinitive ('Desconectar').",
+   "was": "Desconecte a nuvem",
+   "s": "Desconectar a nuvem"
+  },
+  {
+   "id": "Common:DisplaySettings",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Visor' is a hardware display or viewfinder; elsewhere display settings are 'configurações de exibição'.",
+   "was": "Configurações do visor",
+   "s": "Configurações de exibição"
+  },
+  {
+   "id": "Common:DocsConnectCallbackErrorHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The product name takes the article, as in the neighbouring 'ativando o Docs Connect'.",
+   "was": "Seu cartão foi salvo, mas não conseguimos concluir a compra. Você pode tentar novamente em Docs Connect.",
+   "s": "Seu cartão foi salvo, mas não conseguimos concluir a compra. Você pode tentar novamente no Docs Connect."
+  },
+  {
+   "id": "Common:DocsConnectCallbackGoTo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The product name takes the article, as in the neighbouring 'Ativando o Docs Connect'.",
+   "was": "Ir para Docs Connect",
+   "s": "Ir para o Docs Connect"
+  },
+  {
+   "id": "Common:DomainIpAddress",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The number does not agree: 'domínios' needs the plural 'endereços IP'.",
+   "was": "Os domínios como endereço IP não são suportados",
+   "s": "Domínios como endereços IP não são suportados"
+  },
+  {
+   "id": "Common:DontAskAgain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The toggle label uses the imperative while neighbouring toggles use the infinitive ('Exibir a extensão do arquivo').",
+   "was": "Não peça o nome do arquivo novamente ao criar um arquivo.",
+   "s": "Não pedir o nome do arquivo novamente ao criar um arquivo."
+  },
+  {
+   "id": "Common:DontShowAgain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The checkbox label uses the imperative while the sibling checkbox says 'Não mostrar esta mensagem novamente'.",
+   "was": "Não mostre novamente",
+   "s": "Não mostrar novamente"
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "All the other 'Change scheduled' strings say 'Alteração agendada' with a lowercase word after the colon.",
+   "was": "Alteração programada: Ajuste de armazenamento, {{fromSize}} → {{toSize}}",
+   "s": "Alteração agendada: ajuste de armazenamento, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:DownloadAndOpenReport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button uses the imperative while the other download buttons use the infinitive.",
+   "was": "Baixe e abra o relatório",
+   "s": "Baixar e abrir o relatório"
+  },
+  {
+   "id": "Common:DropToLocation",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Soltar' takes 'em', not 'para'.",
+   "was": "Soltar para: {{folderName}}",
+   "s": "Soltar em: {{folderName}}"
+  },
+  {
+   "id": "Common:DueToday",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Vencido' means overdue; the heading introduces the amount that has to be paid today.",
+   "was": "Vencido hoje",
+   "s": "A pagar hoje"
+  },
+  {
+   "id": "Common:EditUserCount",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order is broken: 'usuários' stands after 'do espaço de trabalho'.",
+   "was": "{{count}} do espaço de trabalho usuários",
+   "s": "{{count}} usuários do espaço de trabalho"
+  },
+  {
+   "id": "Common:EditUserStatistics",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The singular 'do usuário' means the statistics of one user, but the dialog counts all users.",
+   "was": "Estatísticas do usuário",
+   "s": "Estatísticas de usuários"
+  },
+  {
+   "id": "Common:EditingDescriptionPDFForm",
+   "type": "style",
+   "sev": "minor",
+   "d": "The gerund says the user is doing it right now; sibling permission descriptions use the infinitive.",
+   "was": "Visualizando, editando, preenchendo, comentando.",
+   "s": "Visualizar, editar, preencher, comentar."
+  },
+  {
+   "id": "Common:EditingDescriptionSpreadsheet",
+   "type": "style",
+   "sev": "minor",
+   "d": "The gerund says the user is doing it right now; the same description for documents uses the infinitive.",
+   "was": "Visualizando, editando, comentando.",
+   "s": "Visualizar, editar, comentar."
+  },
+  {
+   "id": "Common:EditingUnavailable",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The definite article before 'Edição' is missing.",
+   "was": "Edição está atualmente indisponível para este arquivo.",
+   "s": "A edição está indisponível no momento para este arquivo."
+  },
+  {
+   "id": "Common:EnableAiRoomsTitle",
+   "type": "source_error",
+   "sev": "minor",
+   "d": "The translation copies 'AI Workspace', a name that exists nowhere else; the enabled section is called 'Chat de IA', and 'espaço de trabalho' means the whole portal.",
+   "was": "Ativar o espaço de trabalho de IA?",
+   "s": "Ativar o Chat de IA?"
+  },
+  {
+   "id": "Common:EnableThirdPartyIntegration",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word 'do' is duplicated.",
+   "was": "Peça ao proprietário ou ao superadministrador para ativar o serviço correspondente na seção Integração das configurações do do espaço de trabalho.",
+   "s": "Peça ao proprietário ou ao superadministrador para ativar o serviço correspondente na seção Integração das configurações do espaço de trabalho."
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerKeyMismatch",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Não foi confiada' is a wrong passive of 'confiar em', and 'deles' is plural for a single user.",
+   "was": "Não é possível transferir a propriedade para {{user}}: a chave de criptografia deles mudou e não foi confiada. Verifique novamente a chave e tente de novo.",
+   "s": "Não é possível transferir a propriedade para {{user}}: a chave de criptografia dessa pessoa mudou e não foi marcada como confiável. Verifique novamente a chave e tente de novo."
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerNoKeys",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural 'eles' is used for one user.",
+   "was": "Não é possível transferir a propriedade para {{user}}: eles ainda não configuraram chaves de criptografia. Peça a eles para gerar chaves no perfil e tente novamente.",
+   "s": "Não é possível transferir a propriedade para {{user}}: essa pessoa ainda não configurou chaves de criptografia. Peça a ela para gerar chaves no perfil e tente novamente."
+  },
+  {
+   "id": "Common:EncryptedSkippedKeyMismatch",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Não foi confiada' is a wrong passive of 'confiar em', and 'Ignorado' does not agree with the list of users.",
+   "was": "Ignorado {{users}}: a chave de criptografia deles mudou e não foi confiada. Verifique a nova chave com eles e tente novamente.",
+   "s": "Usuários ignorados: {{users}}. A chave de criptografia deles mudou e não foi marcada como confiável. Verifique a nova chave com eles e tente novamente."
+  },
+  {
+   "id": "Common:EncryptedUploadNotSharedWith",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Não foi confiada' is a wrong passive of 'confiar em'.",
+   "was": "Não compartilhado com {{names}}: a chave de criptografia deles mudou e não foi confiada.",
+   "s": "Não compartilhado com {{names}}: a chave de criptografia deles mudou e não foi marcada como confiável."
+  },
+  {
+   "id": "Common:EncryptionPortalTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The verb is missing; the sibling decryption title says 'está em andamento'.",
+   "was": "O processo de criptografia em andamento",
+   "s": "O processo de criptografia está em andamento"
+  },
+  {
+   "id": "Common:EnterName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sibling placeholders use the imperative with an article ('Insira a descrição', 'Insira a chave').",
+   "was": "Inserir nome",
+   "s": "Insira o nome"
+  },
+  {
+   "id": "Common:ErrorInternalServer",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The adjective is attached to the wrong noun: the error is internal, not the server.",
+   "was": "Erro do servidor interno. Tente novamente depois.",
+   "s": "Erro interno do servidor. Tente novamente mais tarde."
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "It does not say whom to contact: 'the sales department' is lost.",
+   "was": "Falha ao atualizar plano tarifário. Tente novamente mais tarde ou entre em contato.",
+   "s": "Falha ao atualizar o plano tarifário. Tente novamente mais tarde ou entre em contato com o departamento de vendas."
+  },
+  {
+   "id": "Common:ExpiredLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Everywhere else an expired link is 'expirado' or 'expirou', not 'vencido'.",
+   "was": "Link vencido",
+   "s": "Link expirado"
+  },
+  {
+   "id": "Common:FileExportDestination",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order copies English; 'arquivo' must stand before the file name.",
+   "was": "<1>{{fileName}}</1> arquivo exportado para {{sectionName}}",
+   "s": "Arquivo <1>{{fileName}}</1> exportado para {{sectionName}}"
+  },
+  {
+   "id": "Common:FileName",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing and the capital letter is out of place in this field label.",
+   "was": "Nome de Arquivo",
+   "s": "Nome do arquivo"
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a calendar date and needs the preposition 'em'.",
+   "was": "O arquivo será excluído permanentemente {{date}}",
+   "s": "O arquivo será excluído permanentemente em {{date}}"
+  },
+  {
+   "id": "Common:FilesSizeExceedsLimit",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Size is expressed with 'ser', as in the singular string 'O arquivo é muito grande'.",
+   "was": "Os arquivos estão muito grandes. O tamanho máximo é {{maxSize}}.",
+   "s": "Os arquivos são muito grandes. O tamanho máximo é {{maxSize}}."
+  },
+  {
+   "id": "Common:FillingDescriptionPDFForm",
+   "type": "style",
+   "sev": "minor",
+   "d": "The gerund says the user is doing it right now; sibling permission descriptions use the infinitive.",
+   "was": "Visualizando, preenchendo.",
+   "s": "Visualizar, preencher."
+  },
+  {
+   "id": "Common:FoldersAndFilesWillBeCopied",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Items are copied 'para o destino'; 'no destino' says where the copying happens.",
+   "was": "Pastas e arquivos serão copiados no destino",
+   "s": "Pastas e arquivos serão copiados para o destino"
+  },
+  {
+   "id": "Common:FoldersSizeExceedsLimit",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Size is expressed with 'ser', as in the singular string 'A pasta é muito grande'.",
+   "was": "As pastas estão muito grandes. O tamanho máximo é {{maxSize}}.",
+   "s": "As pastas são muito grandes. O tamanho máximo é {{maxSize}}."
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Para dias: 5' is a word-for-word calque that makes no sense in Portuguese.",
+   "was": "para dias: {{count}}",
+   "s": "dias: {{count}}"
+  },
+  {
+   "id": "Common:ForPeriod",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The caption names the month in which the money was spent, which takes 'em', as in the siblings 'Nos últimos 3 meses'.",
+   "was": "Para {{period}}",
+   "s": "Em {{period}}"
+  },
+  {
+   "id": "Common:FormPartiallyFilled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The history entry is about another user's action but is written in the first person ('I filled').",
+   "was": "Preenchi parte do formulário.",
+   "s": "Preencheu parte do formulário."
+  },
+  {
+   "id": "Common:FormStartedToFill",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Encher' means to fill a container; the entry says that a user started filling out the form.",
+   "was": "Começou a encher.",
+   "s": "Começou a preencher o formulário."
+  },
+  {
+   "id": "Common:FormStoppedNotify",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Stopping a form is 'interromper' in the other strings; 'parado' describes something standing still.",
+   "was": "Formulário parado.",
+   "s": "Formulário interrompido."
+  },
+  {
+   "id": "Common:FullAccessDescriptionOther",
+   "type": "style",
+   "sev": "minor",
+   "d": "The gerund says the user is doing it right now; the same description for documents uses the infinitive.",
+   "was": "Compartilhando e renomeando.",
+   "s": "Compartilhar e renomear."
+  },
+  {
+   "id": "Common:FullAccessDescriptionPDFForm",
+   "type": "style",
+   "sev": "minor",
+   "d": "The gerund says the user is doing it right now; the same description for documents uses the infinitive.",
+   "was": "Compartilhando, editando, preenchendo, comentando e renomeando.",
+   "s": "Compartilhar, editar, preencher, comentar e renomear."
+  },
+  {
+   "id": "Common:FullAccessDescriptionSpreadsheet",
+   "type": "style",
+   "sev": "minor",
+   "d": "The gerund says the user is doing it right now; the same description for documents uses the infinitive.",
+   "was": "Compartilhando, editando, comentando e renomeando.",
+   "s": "Compartilhar, editar, comentar e renomear."
+  },
+  {
+   "id": "Common:GoToMyRooms",
+   "type": "extra_content",
+   "sev": "minor",
+   "d": "The word 'minhas' (my) is not in the English: the button leads to the Rooms section.",
+   "was": "Ir para minhas salas",
+   "s": "Ir para as salas"
+  },
+  {
+   "id": "Common:GoToSection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The other 'Go to' buttons say 'Ir para'.",
+   "was": "Vá para {{sectionName}}",
+   "s": "Ir para {{sectionName}}"
+  },
+  {
+   "id": "Common:HideMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The checkbox label uses the imperative while the sibling checkbox says 'Não mostrar esta mensagem novamente'.",
+   "was": "Não mostre esta mensagem novamente",
+   "s": "Não mostrar esta mensagem novamente"
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order copies English; the noun must stand before the name, as in 'Base de conhecimento «...» criada'.",
+   "was": "<1>«{{roomTitle}}»</1> agente criado",
+   "s": "Agente <1>«{{roomTitle}}»</1> criado"
+  },
+  {
+   "id": "Common:HistoryFormSpaceCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order copies English; the noun must stand before the name, as in 'Base de conhecimento «...» criada'.",
+   "was": "<1>«{{roomTitle}}»</1> espaço criado",
+   "s": "Espaço <1>«{{roomTitle}}»</1> criado"
+  },
+  {
+   "id": "Common:HistoryRoomCopied",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order copies English; the noun must stand before the name, as in 'Base de conhecimento «...» copiada'.",
+   "was": "<1>«{{roomTitle}}»</1> sala copiada",
+   "s": "Sala <1>«{{roomTitle}}»</1> copiada"
+  },
+  {
+   "id": "Common:HistoryRoomCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order copies English; the noun must stand before the name, as in 'Base de conhecimento «...» criada'.",
+   "was": "<1>«{{roomTitle}}»</1> sala criada",
+   "s": "Sala <1>«{{roomTitle}}»</1> criada"
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb is plural although the entry is about one user.",
+   "was": "Enviaram sua parte. O formulário foi enviado para o próximo destinatário.",
+   "s": "Enviou sua parte. O formulário foi enviado para o próximo destinatário."
+  },
+  {
+   "id": "Common:Hotkeys",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Keyboard shortcuts are 'teclas de atalho'; 'teclas de acesso' are the underlined menu access keys.",
+   "was": "Teclas de acesso",
+   "s": "Teclas de atalho"
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product calls it 'espaço de trabalho', not 'portal'.",
+   "was": "Créditos insuficientes. Recarregue {{amount}} hoje para evitar o bloqueio do portal após {{date}}.",
+   "s": "Créditos insuficientes. Recarregue {{amount}} hoje para evitar o bloqueio do espaço de trabalho após {{date}}."
+  },
+  {
+   "id": "Common:IntegrationConfigureAlfrescoStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Vá no' is colloquial, and the settled word for 'enable' is 'ativar'.",
+   "was": "Configure a integração. Vá no Alfresco Administration Console → configurações do {{organizationName}} para conectar o {{organizationName}} Document Server e habilitar a edição de documentos.",
+   "s": "Configure a integração. Acesse Alfresco Administration Console → configurações do {{organizationName}} para conectar o {{organizationName}} Document Server e ativar a edição de documentos."
+  },
+  {
+   "id": "Common:IntegrationConfigureConfluenceStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Vá em' is colloquial, and the settled word for 'enable' is 'ativar'.",
+   "was": "Configure a integração. Vá em Confluence Administration → Manage add-ons → {{organizationName}} Connector → Configure para conectar o {{organizationName}} Document Server e habilitar a edição de documentos.",
+   "s": "Configure a integração. Acesse Confluence Administration → Manage add-ons → {{organizationName}} Connector → Configure para conectar o {{organizationName}} Document Server e ativar a edição de documentos."
+  },
+  {
+   "id": "Common:IntegrationConfigureMoodleStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Vá nas' is colloquial, and the settled word for 'enable' is 'ativar'.",
+   "was": "Configure a integração. Vá nas configurações do plugin do Moodle (ou Plugins overview → {{organizationName}} document → Settings) para conectar o {{organizationName}} Document Server e habilitar a edição de documentos.",
+   "s": "Configure a integração. Acesse as configurações do plugin do Moodle (ou Plugins overview → {{organizationName}} document → Settings) para conectar o {{organizationName}} Document Server e ativar a edição de documentos."
+  },
+  {
+   "id": "Common:IntegrationConfigureNextcloudStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Vá em' is colloquial, and the settled word for 'enable' is 'ativar'.",
+   "was": "Configure a integração. Vá em Nextcloud Settings → Administration → {{organizationName}} para habilitar a edição de documentos.",
+   "s": "Configure a integração. Acesse Nextcloud Settings → Administration → {{organizationName}} para ativar a edição de documentos."
+  },
+  {
+   "id": "Common:IntegrationConfigureOwnCloudStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Vá em' is colloquial, and the settled word for 'enable' is 'ativar'.",
+   "was": "Configure a integração. Vá em ownCloud Settings → Administration → Additional → {{organizationName}} para habilitar a edição de documentos.",
+   "s": "Configure a integração. Acesse ownCloud Settings → Administration → Additional → {{organizationName}} para ativar a edição de documentos."
+  }
+ ]
+}

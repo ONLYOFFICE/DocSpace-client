@@ -1,0 +1,632 @@
+{
+ "lang": "en",
+ "unit": "u06",
+ "at": "2026-12-24T13:08:15.488Z",
+ "hashes": "baad7ca91be4424150107f2b1c2558108deb32af9a4f7f9a44ba176e9673a546cc5bb7bff110b81e3dc37c3959949610e002ec33dbaa036dd9bcc5d88ceab1e8f8bc682c02baf00d5275826fd19b49df8bae69d3bb49779db29cf9f8a01aac69198e3c569ff45923ccac417fec6721b3eab24fea18f25c4fa4398f1078992b871746f046c1eb7870a5a5787077d42c16f89737a467b7d1722977ba3b29e8a4475743b3873565401336f44c2292aa36d68ab9a7c0926124a95894efa05f3f602cfa4da133c96838f615f9194543d2c947cf2192a17b004c69df90852197a807e142b71d5edc7c6897efaf149da2cd90d8f28e88e2bf67a219dc9565e3aa505a59427baca622b080d7f75d731d5095e476ac40833ee935096bf261cd34ef26351ab01bb853e115994263e9a3c5162603b41d91a243952afe5db789b0f29f889420327552398ef822bd16072ebdf0b90bc355628b65698f4e205ffab88da606c9133579917a12886d074e58c4b3d88e48b5014a7968eb138e8023f9b7b2fe018989380ea139bae6a73684361fdecf9b343866d2a33be9719cae9ee97eb5a96b82d963dbfed13e44861c4136bbba135be0a0d95979089b977a74693963ed86e2078a9d1bc837757e7b16cd403ca334b05b7e00dd711543f1afa0dd9e52c9a2bfd972eaca1a72fd9ba9d9fea59aafc9de82aac7b66557b6bac8ece7e62e2bd3f193491fea0f07f26acc5e145145a51203935a762702832974b103262d0b779364345c3a69b7cedf3dc9d68ab3d3015e07c9330da3a8e79bb0c3a647a4b59c0b56310a7880019522f97001a2983679c5f881dbd2a66ee2b073d31f4a9e2654eabbeef53e9d939b42510b088d92e3a645ff35cb726eaa9bb32ca904d265f83dc6bc6f9ee3dc8c8ea8b968af8bfc4e26e5a3c64b852bce408997a6e33da2984bae1582d72121995e807b745a49168af90e06b76b4d87825352c20349bcb99eb59b61517bc01e316e8b8b5182943e9fab6f508501c2db692d44485f8bfbaefd12f92dd72a34e51ea07a46b91c7522d742d95a0f9878c1c1755cf17f95313a87d19a5ac0a63cee084a29ce91731853e89e4caf8f3a2e6702bfdf92dda4cc4b8018d8a251785372eef33f675622db6990e2188e0af591880ee57a1bf40b1551e35f87fbafcc5fd84b0df4811a4331654c88af9f412e8c2b0ed956b591893f5d8c197ffdb2c8bb5927da25d7d10054bf251d1c225ac1c37e4eaf8c611b0a4ba6deaa47099255559c8128adbad6f4980916a6f201066d3007be1ab05edb4e0efaedbce8407f2ac2c738066640272de755f4e12febd0edfd381bde677af0f858351876d19b09c181b0186f6225347c1057701f833b127ea05df7a04db0642bf859a07995fbe75b0713b12e75b649e862fcbd469d476d114b6bbb3f8f736ea3cc4bb98cbd2e6265f1596a4c6f63a54422c2fcd2fb865f9a9fe418d794849a9b9b58056d80ec0dc8204a9f109c5819af9bed46d34109513883eb28e7e3cc40e85783af2cb968278b4295552c6e25d82c453c64a5076405ac5851adf26cf0538ac73ce61aa88c050a4133c480ee189056fa936711e8235afd47442fa007b196945bd46235e468c3646b5a1c5e0479b8fc27f186d4f5bae6364fb481144405dab1d405d3d2e77432c183b3a046c964fd2fa92f9543ab89edf40decdc4111456357a82c85099e65af8ecc6146ffb1cd5c8b94003c30a7d820dbb9791c7659d5de64481814d6dfd3d240a3432e22b73a77495a7596fca8b1c9fa8074106fe30e48b840f37bf5aeb445a642843d8487a4733f11c483418fe2f1c6b8e3114eb2b3363af0a91fa834d1e8b7bab2f9eb908130eafd551eba5341b7c6e4fbb061c2be42720d88d3c1e3c3e5a3e48ad6e045ec47f1c266188de1f95b78df532f57454a71ca4bacd2ca28d391e2f7086f6da7e7fd6c762be036fc1c18535d946d62d76a2eb3679de6e680146cb17d90fc35f1b6678ef4311ab16742e4c592b174f9f5f2827fee6233d8b0fcbbcb1dde284f9d648ea4826639cb8c396afee82046934cef105602c9f6a46efd6a4bd19b8fe98bdbbcddf6fc5d1dec977cacfdb6ba60295bc6b85de4cdbb0019b1b8a4c37c64f429aece16fb5e36595e68978dda3b831d6c42242e6090de51c55e5664a8bd79c6f903c6fca440eb607bc00082d14ddd644c5b1eb51addae4255f6b227b4caa2a4a8241fbf0de707c0a84db60c78c2e95307c1144b4b140dfae10b483cf4020dfc2278e7eb12954b4c426d08c0cac8716d0c545f3ce33ab9a2fdf544d5bf016577a2962f6317e6c498e2b3ef8ff0437ce9438a3c3b5d9fbdd5882d92bda981a3a0ab133b2af46c947ea9c90d392302bf6be5a1440cd581ca577bccd859620c7b5ff13b8320dc1c7bcb34f9cf55b3a4019717c0e78089bc565447f1686e1e599b52046c096e3cd14d281056607b4396048b4f1d6ac9924ebc87a821c95c42b8afac793ed27b70320b5fda9a9928406fadef0d68510426adb1d8000ccad78e7e313f217938dc20df5909ea046fabb685d5",
+ "findings": [
+  {
+   "id": "OAuth:AllowPKCEHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article in 'treating a public client as confidential one'.",
+   "was": "PKCE is not a form of client authentication, and PKCE is not a replacement for a client secret or another client authentication type. PKCE is recommended even if a client is using a client secret or another form of client authentication like private_key_jwt.<br/> <strong>Note</strong>: Since PKCE is not a replacement for client authentication, it does not allow treating a public client as confidential one.",
+   "s": "PKCE is not a form of client authentication, and PKCE is not a replacement for a client secret or another client authentication type. PKCE is recommended even if a client is using a client secret or another form of client authentication like private_key_jwt.<br/> <strong>Note</strong>: Since PKCE is not a replacement for client authentication, it does not allow treating a public client as a confidential one."
+  },
+  {
+   "id": "OAuth:DeleteApplicationDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'all active consents and authorization' mixes plural and singular (ResetDescription says 'authorizations'), and 'document space' is an outdated name for the workspace.",
+   "was": "If you delete this application, all active consents and authorization will be revoked. If a user tries to open the consent screen for this app, an error will occur in the document space and the user will be redirected to the specified redirect URL.",
+   "s": "If you delete this application, all active consents and authorizations will be revoked. If a user tries to open the consent screen for this app, an error will occur in the workspace and the user will be redirected to the specified redirect URL."
+  },
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "source_error",
+   "sev": "major",
+   "d": "Shown when several applications are deleted, but the text speaks of one application; it is a copy of the singular string, unlike DisableApplicationsDescription. It also uses 'authorization' in the singular and the outdated 'document space'.",
+   "was": "If you delete this application, all active consents and authorization will be revoked. If a user tries to open the consent screen for this app, an error will occur in the document space and the user will be redirected to the specified redirect URL.",
+   "s": "If you delete these applications, all active consents and authorizations will be revoked. If a user tries to open the consent screen for any of these apps, an error will occur in the workspace and the user will be redirected to the specified redirect URL."
+  },
+  {
+   "id": "OAuth:DisableApplicationDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'all active consents and authorization' should be plural, as in ResetDescription.",
+   "was": "If you disable this application, all active consents and authorization will be revoked. If necessary, you can enable the disabled application later.",
+   "s": "If you disable this application, all active consents and authorizations will be revoked. If necessary, you can enable the disabled application later."
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'all active consents and authorization' should be plural, as in ResetDescription.",
+   "was": "If you disable these applications, all active consents and authorization will be revoked. If necessary, you can enable the disabled applications later.",
+   "s": "If you disable these applications, all active consents and authorizations will be revoked. If necessary, you can enable the disabled applications later."
+  },
+  {
+   "id": "OAuth:ErrorName",
+   "type": "style",
+   "sev": "minor",
+   "d": "The lower limit of a length is 'minimum', not 'minimal' (which means very small).",
+   "was": "Minimal name length:",
+   "s": "Minimum name length:"
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURLHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Agreement error: 'that must comply ... and that make clear' has a singular subject, and the relative clause is broken.",
+   "was": "Provide a URL link to your Privacy Policy that must comply with applicable laws and regulations and that make clear how you collect, use, share, retain and otherwise process personal information.",
+   "s": "Provide a link to your Privacy Policy. It must comply with applicable laws and regulations and make clear how you collect, use, share, retain and otherwise process personal information."
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong plural 'Redirects URLs'; the term is 'Redirect URLs'.",
+   "was": "Redirects URLs",
+   "s": "Redirect URLs"
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before 'client secret'.",
+   "was": "If you reset client secret, all active consents and authorizations will be revoked. To apply the next consent, you need to use a new client secret. Note that all users will again be required to complete the consent screen.",
+   "s": "If you reset the client secret, all active consents and authorizations will be revoked. To apply the next consent, you need to use a new client secret. Note that all users will again be required to complete the consent screen."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The product does not log in itself, it logs the user in: 'stop logging into {{name}}' lacks the object.",
+   "was": "Once you revoke the consent to use the {{organizationName}} {{productName}} auth data in the service {{name}}, {{organizationName}} {{productName}} will automatically stop logging into {{name}}. Your account in {{name}} will not be deleted.",
+   "s": "Once you revoke the consent to use the {{organizationName}} {{productName}} auth data in the service {{name}}, {{organizationName}} {{productName}} will automatically stop logging you in to {{name}}. Your account in {{name}} will not be deleted."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "'will automatically stop logging' is cut off: it reads as if event logging stops, not signing in to the services.",
+   "was": "Once you revoke the consent to use the {{organizationName}} {{productName}} auth data in the services, {{organizationName}} {{productName}} will automatically stop logging. Your accounts will not be deleted.",
+   "s": "Once you revoke the consent to use the {{organizationName}} {{productName}} auth data in the services, {{organizationName}} {{productName}} will automatically stop logging you in to them. Your accounts will not be deleted."
+  },
+  {
+   "id": "OAuth:SupportAndLegalInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Legal' is capitalized mid-phrase, unlike the sibling section headers 'Basic info' and 'Access scopes'.",
+   "was": "Support & Legal info",
+   "s": "Support & legal info"
+  },
+  {
+   "id": "PDFFormDialog:PDFFormSuccessfullyCreatedDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before 'public link', unhyphenated 'form filling' and a stray capital in 'Invite' mid-sentence.",
+   "was": "Your PDF form is ready to be filled out. Copy public link to start the form filling process or Invite other users to this space.",
+   "s": "Your PDF form is ready to be filled out. Copy the public link to start the form-filling process or invite other users to this space."
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product is called 'Desktop Editors' everywhere else, including the description under this option.",
+   "was": "Sync with Desktop Editor settings",
+   "s": "Sync with Desktop Editors settings"
+  },
+  {
+   "id": "Profile:LogoutDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "'Note.' as a separate sentence is wrong; a colon is used in all other notes.",
+   "was": "Note. All active sessions except the current one will be terminated. The current session will remain active.",
+   "s": "Note: All active sessions except the current one will be terminated. The current session will remain active."
+  },
+  {
+   "id": "Profile:TelegramAccountDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: 'notifications of your account' should be 'notifications from your account'.",
+   "was": "To receive notifications of your account in Telegram, follow the link below or click Connect.",
+   "s": "To receive notifications from your account in Telegram, follow the link below or click Connect."
+  },
+  {
+   "id": "Settings:AboutDataImport",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong preposition: files are stored 'on' servers, not 'in' servers.",
+   "was": "Data import includes several steps: data upload, parsing, import configuration, and import. Your backup file will be stored in {{organizationName}} {{productName}} servers for 24 hours, and then it will be automatically deleted.",
+   "s": "Data import includes several steps: data upload, parsing, import configuration, and import. Your backup file will be stored on {{organizationName}} {{productName}} servers for 24 hours, and then it will be automatically deleted."
+  },
+  {
+   "id": "Settings:AccountsUsersWithoutEmails",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before 'necessary data' and wrong preposition in 'on the next step'.",
+   "was": "We found <1>{{users}} users</1> without emails. You can add necessary data to their accounts on the next step.",
+   "s": "We found <1>{{users}} users</1> without emails. You can add the necessary data to their accounts in the next step."
+  },
+  {
+   "id": "Settings:AccountsWithoutEmails",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'fill their emails' is wrong; the verb is 'fill in'.",
+   "was": "We found <1>{{users}} users</1> without emails. You can fill their emails or continue without this action.",
+   "s": "We found <1>{{users}} users</1> without emails. You can fill in their emails or continue without this action."
+  },
+  {
+   "id": "Settings:AddEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'e-mail' is spelled 'email' almost everywhere else in the interface.",
+   "was": "Add e-mail",
+   "s": "Add email"
+  },
+  {
+   "id": "Settings:AddEmailsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before 'list'.",
+   "was": "Check list of unimported users to import into {{organizationName}} {{productName}}.",
+   "s": "Check the list of unimported users to import into {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Settings:AdminsMessageSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is written 'Full admin' with a capital letter in the rest of the interface.",
+   "was": "Show a form on the Sign In page that lets people contact your full admins.",
+   "s": "Show a form on the Sign In page that lets people contact your Full admins."
+  },
+  {
+   "id": "Settings:AppliesToDocumentsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dangling 'By prohibiting ..., new links will' and an unquoted option name make the sentence hard to parse.",
+   "was": "By prohibiting link creation in {{myDocuments}}, new links will only be created with the type workspace users only.",
+   "s": "If you prohibit link creation in {{myDocuments}}, new links will only be created with the \"Workspace users only\" type."
+  },
+  {
+   "id": "Settings:AppliesToRoomsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dangling 'By prohibiting ..., new links will' and an unquoted option name make the sentence hard to parse.",
+   "was": "By prohibiting link creation in {{rooms}}, new links will only be created with the type workspace users only.",
+   "s": "If you prohibit link creation in {{rooms}}, new links will only be created with the \"Workspace users only\" type."
+  },
+  {
+   "id": "Settings:BruteForceProtection",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The compound modifier needs a hyphen, as in the description under this title ('brute-force attacks').",
+   "was": "Brute force protection",
+   "s": "Brute-force protection"
+  },
+  {
+   "id": "Settings:BySms",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation SMS must be in capitals.",
+   "was": "By sms",
+   "s": "By SMS"
+  },
+  {
+   "id": "Settings:ConfigureFileOpeningPortalDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'users can choose (or be defaulted) how they prefer to open files' is ungrammatical and does not make clear that the admin can set one option for everyone.",
+   "was": "When handling office files in a mobile browser, users can choose (or be defaulted) how they prefer to open files.",
+   "s": "Let users choose how to open office files in a mobile browser, or set a default option for everyone."
+  },
+  {
+   "id": "Settings:ConfirmEmailSended",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'e-mail' is spelled 'email' almost everywhere else in the interface.",
+   "was": "Confirmation e-mail has been sent to {{ownerName}}",
+   "s": "Confirmation email has been sent to {{ownerName}}"
+  },
+  {
+   "id": "Settings:DataImportProcessing",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Processing of data import' is a calque; a step title needs a natural phrase.",
+   "was": "Processing of data import",
+   "s": "Processing data import"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is written 'Full admin' with a capital letter in the rest of the interface.",
+   "was": "Choose whether all users (except guests) can see the Developer Tools section, or restrict it to just the owner and full admins by selecting Disabled.",
+   "s": "Choose whether all users (except guests) can see the Developer Tools section, or restrict it to just the owner and Full admins by selecting Disabled."
+  },
+  {
+   "id": "Settings:DisableAiServicesAgentsDisabled",
+   "type": "style",
+   "sev": "minor",
+   "d": "'will remain preserved' is redundant.",
+   "was": "AI agents will be hidden for all users (interaction history will remain preserved).",
+   "s": "AI agents will be hidden for all users (interaction history will be preserved)."
+  },
+  {
+   "id": "Settings:DisableAiServicesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Dangling participle: the changes do not disable AI, the user does.",
+   "was": "By disabling {{organizationName}} AI, the following changes will take effect:",
+   "s": "If you disable {{organizationName}} AI, the following changes will take effect:"
+  },
+  {
+   "id": "Settings:DocsConnectReadyDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The second sentence lacks its final period while the first one has it.",
+   "was": "Connect them to this {{organizationName}} {{editorsName}} in one click. All required settings will be filled in and saved automatically",
+   "s": "Connect them to this {{organizationName}} {{editorsName}} in one click. All required settings will be filled in and saved automatically."
+  },
+  {
+   "id": "Settings:DocumentServiceLocationHeaderHelp",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The format is called 'Office Open XML', as in all other strings, and the article is missing.",
+   "was": "Check the settings of the Docs service used by default in your cloud workspace to edit and convert files into OfficeOpen XML format.",
+   "s": "Check the settings of the Docs service used by default in your cloud workspace to edit and convert files into the Office Open XML format."
+  },
+  {
+   "id": "Settings:EmbedSDKDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'the whole workspace or its part' is a calque; English says 'or part of it'.",
+   "was": "Embed the whole workspace or its part into your web interface.",
+   "s": "Embed the whole workspace or part of it into your web interface."
+  },
+  {
+   "id": "Settings:ErrorMessageBruteForceProtection",
+   "type": "style",
+   "sev": "minor",
+   "d": "Raw developer exception text ('Specified argument was out of the range') is shown to an admin who typed a number in a field.",
+   "was": "Specified argument was out of the range of valid values.",
+   "s": "The specified value is out of the valid range."
+  },
+  {
+   "id": "Settings:GoogleDriveFiles",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Unnatural possessive and stray capital in 'Google Drive's Files'.",
+   "was": "Google Drive's Files",
+   "s": "Google Drive files"
+  },
+  {
+   "id": "Settings:GroupsSectionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Users which' is wrong for people.",
+   "was": "Users which you selected in the previous step will be imported into groups created in {{serviceName}}. Groups will appear in the <1>{{sectionName}}</1> section.",
+   "s": "Users you selected in the previous step will be imported into groups created in {{serviceName}}. Groups will appear in the <1>{{sectionName}}</1> section."
+  },
+  {
+   "id": "Settings:IPSecurityWarningHelper",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'will have the workspace access' has a wrong article, and 'otherwise' joins two sentences with a comma.",
+   "was": "First, you need to specify your current IP or the IP range your current IP address belongs to, otherwise your workspace access will be blocked right after you save the settings. The owner will have the workspace access from any IP address.",
+   "s": "First, you need to specify your current IP or the IP range your current IP address belongs to. Otherwise, your workspace access will be blocked right after you save the settings. The owner will have access to the workspace from any IP address."
+  },
+  {
+   "id": "Settings:InviteLetterTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong article 'a invite'; the noun is 'invitation'.",
+   "was": "If checked, all new users will receive a invite letter with authorization details.",
+   "s": "If checked, all new users will receive an invitation letter with authorization details."
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order: 'License limit Admins:' does not read as a label.",
+   "was": "License limit Admins:",
+   "s": "Admin license limit:"
+  },
+  {
+   "id": "Settings:PasswordMinLenght",
+   "type": "style",
+   "sev": "minor",
+   "d": "The lower limit of a length is 'minimum', not 'minimal'.",
+   "was": "Minimal password length",
+   "s": "Minimum password length"
+  },
+  {
+   "id": "Settings:PortalCreatedDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'The workspace created date' is ungrammatical.",
+   "was": "The workspace created date: {{date}}",
+   "s": "Workspace creation date: {{date}}"
+  },
+  {
+   "id": "Settings:PortalDeactivationHelper",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Missing comma before 'so' joining two clauses.",
+   "was": "Click Deactivate to block access to your workspace and its data for a set period. A confirmation link will be sent to the owner's email.\nTo reactivate the workspace later, you'll need the second link in that same email so keep it somewhere safe.",
+   "s": "Click Deactivate to block access to your workspace and its data for a set period. A confirmation link will be sent to the owner's email.\nTo reactivate the workspace later, you'll need the second link in that same email, so keep it somewhere safe."
+  },
+  {
+   "id": "Settings:ProjectsDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The last sentence lacks its final period while the first one has it.",
+   "was": "Each project is imported as a room, which will contain all the documents and users of this project. The project manager will become the owner of the room",
+   "s": "Each project is imported as a room, which will contain all the documents and users of this project. The project manager will become the owner of the room."
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'the blank' is not a noun for a document template in English; the page calls it a template.",
+   "was": "Are you sure you want to reset the current state of the blank to its default state?\n You will not be able to undo this action.",
+   "s": "Are you sure you want to reset the current state of the template to its default state?\n You will not be able to undo this action."
+  },
+  {
+   "id": "Settings:RolesAreSet",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The sentence lacks the verb 'are'.",
+   "was": "Roles already set for the selected users.",
+   "s": "Roles are already set for the selected users."
+  },
+  {
+   "id": "Settings:SMTPSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labeled 'Send test mail', but the text quotes it as 'Send Test Mail'.",
+   "was": "Set up SMTP to send notifications from your own email account instead of {{organizationName}}'s default server. Fill in the fields below and click \"Save.\" You can use \"Send Test Mail\" to check that everything's working correctly.",
+   "s": "Set up SMTP to send notifications from your own email account instead of {{organizationName}}'s default server. Fill in the fields below and click \"Save.\" You can use \"Send test mail\" to check that everything's working correctly."
+  },
+  {
+   "id": "Settings:SelectUserTypesDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing article before 'User role'.",
+   "was": "Select workspace roles for the imported users: <1>Full admin</1>, <1>Room admin</1> or <1>User</1>. By default, User role is selected for each user. You can manage the roles after the import.",
+   "s": "Select workspace roles for the imported users: <1>Full admin</1>, <1>Room admin</1> or <1>User</1>. By default, the User role is selected for each user. You can manage the roles after the import."
+  },
+  {
+   "id": "Settings:SelectUsersWithEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'e-mail' is spelled 'email' almost everywhere else, including the description of this step.",
+   "was": "Select users with e-mail",
+   "s": "Select users with email"
+  },
+  {
+   "id": "Settings:SessionLifetimeMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'allows to set time' is ungrammatical: 'allow' needs an object.",
+   "was": "Session Lifetime allows to set time (in minutes) before workspace users will need to enter their credentials again in order to access the workspace.",
+   "s": "Session Lifetime allows you to set the time (in minutes) before workspace users will need to enter their credentials again in order to access the workspace."
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting takes email domains, as its title and the sibling TrustedMailSettingDescription say, not mail servers.",
+   "was": "Trusted Mail Domain Settings is a way to specify the mail servers used for user self-registration.",
+   "s": "Trusted Mail Domain Settings is a way to specify the email domains allowed for user self-registration."
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'the SMS received to the mobile phone with the number which was specified' is ungrammatical and hard to read.",
+   "was": "Two-factor authentication is a more secure way for the users to enter the workspace. After the credentials are entered, the user will have to enter the code from the SMS received to the mobile phone with the number which was specified at the first workspace login or the code from an authentication application.",
+   "s": "Two-factor authentication is a more secure way for users to access the workspace. After entering the credentials, the user will have to enter the code from the SMS sent to the phone number specified at the first workspace login or the code from an authenticator app."
+  },
+  {
+   "id": "Settings:UnsupportedFilesDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The last sentence lacks its final period, and 'the unsupported items' has an unneeded article.",
+   "was": "Some of the backup files are not supported. Click \"Check unsupported files\" to download the list of the unsupported items",
+   "s": "Some of the backup files are not supported. Click \"Check unsupported files\" to download the list of unsupported items."
+  },
+  {
+   "id": "Settings:WebhooksDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'on the side of any application' is a calque nobody would write.",
+   "was": "Perform custom actions on the side of any application or website you are using based on various events in {{organizationName}} {{productName}}.",
+   "s": "Perform custom actions in any application or website you are using based on various events in {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "There is no 'Accounts' section any more; it is called 'Contacts' in the interface.",
+   "was": "The correspondence of the Single Sign-On attributes to the entries of the 'Accounts' section.",
+   "s": "The correspondence of the Single Sign-On attributes to the entries of the 'Contacts' section."
+  },
+  {
+   "id": "SingleSignOn:CertificateExist",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Missing articles.",
+   "was": "Certificate with same action type already exists",
+   "s": "A certificate with the same action type already exists"
+  },
+  {
+   "id": "SingleSignOn:CustomEntryTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'used to login into' uses the noun 'login' as a verb.",
+   "was": "The caption for the button used to login into the workspace with the Single Sign-On service",
+   "s": "The caption for the button used to log in to the workspace with the Single Sign-On service"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'support POST and Redirect binding' lacks agreement: the URL supports two bindings.",
+   "was": "Service provider assertion consumer URL (support POST and Redirect binding)",
+   "s": "Service provider assertion consumer URL (supports POST and Redirect bindings)"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'support POST and Redirect binding' lacks agreement, and the trailing colon is absent from the sibling field labels.",
+   "was": "Service provider single logout URL (support POST and Redirect binding):",
+   "s": "Service provider single logout URL (supports POST and Redirect bindings)"
+  },
+  {
+   "id": "SingleSignOn:StandardDecryptionAlgorithm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb 'decrypt' is used instead of the noun 'decryption'.",
+   "was": "Default decrypt algorithm",
+   "s": "Default decryption algorithm"
+  },
+  {
+   "id": "SingleSignOn:idpAuthRequest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Verify auth responses sign' uses 'sign' for 'signature'.",
+   "was": "Verify auth responses sign",
+   "s": "Verify auth response signatures"
+  },
+  {
+   "id": "SingleSignOn:idpSignExitRequest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Verify logout requests sign' uses 'sign' for 'signature'.",
+   "was": "Verify logout requests sign",
+   "s": "Verify logout request signatures"
+  },
+  {
+   "id": "SingleSignOn:idpSignResponseRequest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Verify logout responses sign' uses 'sign' for 'signature'.",
+   "was": "Verify logout responses sign",
+   "s": "Verify logout response signatures"
+  },
+  {
+   "id": "SingleSignOn:idpSigningAlgorithm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'sign verifying algorithm' uses 'sign' for 'signature'.",
+   "was": "Default sign verifying algorithm",
+   "s": "Default signature verification algorithm"
+  },
+  {
+   "id": "SmartBanner:GooglePlay",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: English says 'on Google Play', as in the sibling 'On the App Store'.",
+   "was": "In Google Play",
+   "s": "On Google Play"
+  },
+  {
+   "id": "TenantList:MorePortals",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'more than one accounts' must be singular, and the last sentence lacks its period.",
+   "was": "You have more than one accounts. Please choose one of them",
+   "s": "You have more than one account. Please choose one of them."
+  },
+  {
+   "id": "Translations:FolderTitleWebDav",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Directory' is capitalized, unlike the sibling names 'Box directory', 'Dropbox directory', 'OneDrive directory'.",
+   "was": "WebDAV Directory",
+   "s": "WebDAV directory"
+  },
+  {
+   "id": "Translations:FolderTitleYandex",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Directory' is capitalized, unlike the sibling names 'Box directory', 'Dropbox directory', 'OneDrive directory'.",
+   "was": "Yandex Directory",
+   "s": "Yandex directory"
+  },
+  {
+   "id": "WebPlugins:NeedSettings",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Need enter settings' lacks 'to'.",
+   "was": "Need enter settings",
+   "s": "Need to enter settings"
+  },
+  {
+   "id": "Webhooks:DeleteWebhookForeverQuestion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Webhook' is capitalized mid-sentence, unlike 'Delete webhook' and 'Delete theme forever?'.",
+   "was": "Delete Webhook forever?",
+   "s": "Delete webhook forever?"
+  },
+  {
+   "id": "Webhooks:FormFilledOut",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while all other webhook events in the same list use sentence case ('File created').",
+   "was": "Form Filled Out",
+   "s": "Form filled out"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while all other webhook events in the same list use sentence case ('File created').",
+   "was": "Form Stopped",
+   "s": "Form stopped"
+  },
+  {
+   "id": "Webhooks:FormSubmit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Title case, while all other webhook events in the same list use sentence case ('File created').",
+   "was": "Form Submitted",
+   "s": "Form submitted"
+  },
+  {
+   "id": "Webhooks:SelectDeliveryTime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Delivery' is capitalized mid-phrase, unlike 'Delivery time' and other labels in sentence case.",
+   "was": "Select Delivery time",
+   "s": "Select delivery time"
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The rest of the interface writes 'Time zone' in two words.",
+   "was": "Timezone",
+   "s": "Time zone"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Missing article before 'associated' and wrong preposition in 'at the profile editing page'.",
+   "was": "Can't find associated third-party account. You need to connect your social networking account at the profile editing page first.",
+   "s": "Can't find an associated third-party account. You need to connect your social networking account on the profile editing page first."
+  },
+  {
+   "id": "login/Errors:RecaptchaInvalid",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The product name is spelled 'reCAPTCHA'.",
+   "was": "Invalid Recaptcha",
+   "s": "Invalid reCAPTCHA"
+  }
+ ]
+}

@@ -1,0 +1,2550 @@
+{
+ "lang": "el-GR",
+ "unit": "terms",
+ "at": "2026-12-24T15:29:59.434Z",
+ "terms": {
+  "room": "δωμάτιο",
+  "virtual data room": "εικονικό δωμάτιο δεδομένων",
+  "form space": "χώρος φορμών",
+  "folder": "φάκελος",
+  "file": "αρχείο",
+  "form": "φόρμα",
+  "template": "πρότυπο",
+  "workspace": "χώρος εργασίας",
+  "member": "μέλος",
+  "guest": "επισκέπτης",
+  "user": "χρήστης",
+  "group": "ομάδα",
+  "owner": "κάτοχος",
+  "Full admin": "υπερδιαχειριστής",
+  "room admin": "διαχειριστής δωματίου",
+  "room manager": "υπεύθυνος δωματίου",
+  "administrator": "διαχειριστής",
+  "editor": "επεξεργαστής",
+  "viewer": "θεατής",
+  "form filler": "συμπληρωτής φόρμας",
+  "content creator": "δημιουργός περιεχομένου",
+  "quota": "ποσόστωση",
+  "storage": "αποθηκευτικός χώρος",
+  "backup": "αντίγραφο ασφαλείας",
+  "backup codes": "εφεδρικοί κωδικοί",
+  "plugin": "πρόσθετο",
+  "add-on": "επέκταση",
+  "subscription": "συνδρομή",
+  "plan": "πρόγραμμα",
+  "tariff plan": "πρόγραμμα τιμολόγησης",
+  "wallet": "πορτοφόλι",
+  "top up": "φόρτιση / φορτίζω",
+  "credits": "πιστώσεις",
+  "invoice": "τιμολόγιο",
+  "billing": "χρεώσεις",
+  "link": "σύνδεσμος",
+  "share": "κοινή χρήση / κοινοποίηση",
+  "trash": "Κάδος απορριμμάτων",
+  "archive": "αρχείο",
+  "domain": "τομέας",
+  "session": "συνεδρία",
+  "single sign-on": "ενιαία σύνδεση",
+  "password": "κωδικός πρόσβασης",
+  "AI agent": "AI πράκτορας",
+  "AI agents & tools": "AI πράκτορες και εργαλεία",
+  "AI search": "αναζήτηση AI",
+  "AI chat": "συνομιλία AI",
+  "knowledge base": "βάση γνώσης",
+  "skill set": "σύνολο δεξιοτήτων",
+  "MCP server": "διακομιστής MCP",
+  "upload": "μεταφόρτωση",
+  "download": "λήψη",
+  "delete permanently": "οριστική διαγραφή"
+ },
+ "findings": [
+  {
+   "id": "Files:CreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The button says 'Copy password' instead of 'Create new link'.",
+   "was": "Αντιγραφή κωδικού πρόσβασης",
+   "s": "Δημιουργία νέου συνδέσμου"
+  },
+  {
+   "id": "Common:RoomCreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The button says 'Copy password' instead of 'Create new link'.",
+   "was": "Αντιγραφή κωδικού πρόσβασης",
+   "s": "Δημιουργία νέου συνδέσμου"
+  },
+  {
+   "id": "Common:KnowledgeUnavailable",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the knowledge base is available, the opposite of the English; also uses γνώσεων instead of the settled γνώσης.",
+   "was": "Βάση Γνώσεων διαθέσιμη.",
+   "s": "Η βάση γνώσης δεν είναι διαθέσιμη"
+  },
+  {
+   "id": "Common:ResetKnowledgeDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says adding documents 'will be available until' a new key is provided, the opposite of the English; also γνώσεων instead of γνώσης.",
+   "was": "Αυτή η ενέργεια θα αφαιρέσει το διαμορφωμένο κλειδί API και θα απενεργοποιήσει την ευρετηρίαση εγγράφων για τη βάση γνώσεων. Η προσθήκη νέων εγγράφων στη βάση γνώσεων και η εργασία με αυτά θα είναι διαθέσιμη μέχρι να παρασχεθεί ένα νέο κλειδί.",
+   "s": "Αυτή η ενέργεια θα αφαιρέσει το διαμορφωμένο κλειδί API και θα απενεργοποιήσει την ευρετηρίαση εγγράφων για τη βάση γνώσης. Η προσθήκη νέων εγγράφων στη βάση γνώσης και η εργασία με αυτά δεν θα είναι διαθέσιμες μέχρι να παρασχεθεί ένα νέο κλειδί."
+  },
+  {
+   "id": "Common:UnarchivedRoomAction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The success toast says the room 'has not been archived' instead of that it was taken out of the archive.",
+   "was": "Το δωμάτιο '{{name}}' δεν έχει αρχειοθετηθεί.",
+   "s": "Το δωμάτιο '{{name}}' επαναφέρθηκε από το αρχείο."
+  },
+  {
+   "id": "Common:UnarchivedRoomsAction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The success toast says the rooms 'have not been archived' instead of that they were taken out of the archive.",
+   "was": "Τα δωμάτια δεν έχουν αρχειοθετηθεί.",
+   "s": "Τα δωμάτια επαναφέρθηκαν από το αρχείο."
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Αναβάλετε means 'postpone'; the field sets the amount the credits are topped up to.",
+   "was": "Αναβάλετε το πιστωτικό υπόλοιπο στο",
+   "s": "Επαναφορά των πιστώσεων έως"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmAccessText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "αρχείο καταγραφής means 'log file', not 'backup file', and ανακαταστήσατε is the wrong tense and verb.",
+   "was": "Εάν ο λογαριασμός σας δεν περιλαμβάνεται στο αρχείο καταγραφής, θα χάσετε πρόσβαση. Παρακαλούμε να διασφαλίσετε ότι ανακαταστήσατε το σωστό αρχείο καταγραφής, καθώς αυτή η ενέργεια δεν μπορεί να αντιστραφεί.",
+   "s": "Εάν ο λογαριασμός σας δεν περιλαμβάνεται στο αρχείο αντιγράφου ασφαλείας, θα χάσετε την πρόσβαση. Βεβαιωθείτε ότι επαναφέρετε το σωστό αρχείο αντιγράφου ασφαλείας, καθώς αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
+  },
+  {
+   "id": "InfoPanel:FormRoomNoSubmissionsYet",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The text is corrupted and unreadable.",
+   "was": "Ακό δενουν υποβολές.",
+   "s": "Δεν υπάρχουν ακόμη υποβολές."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "The text is corrupted and unreadable, and the folder name is left in English.",
+   "was": "Μεβαση φλο Complete",
+   "s": "Μετάβαση στον φάκελο «Ολοκληρωμένα»"
+  },
+  {
+   "id": "InfoPanel:FormRoomResultsFolderNote",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The verb is cut off (εμφανισ).",
+   "was": "Ο φάκελος αποτελεσμάτων θα εμφανισ μετά την πρώτη υποβολή φόρμας.",
+   "s": "Ο φάκελος αποτελεσμάτων θα εμφανιστεί μετά την πρώτη υποβολή φόρμας."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizeDescription",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "A Turkish stem with a Greek ending (yüklηθεί) stands in place of the verb, and the sentence does not say that larger files are the ones rejected.",
+   "was": "Το αρχείο είναι μεγαλύτερο από αυτό το μέγεθος και δεν μπορεί να yüklηθεί.",
+   "s": "Αρχείο μεγαλύτερο από αυτό το μέγεθος δεν θα μεταφορτωθεί."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "A Turkish stem with a Greek ending (yükliseθεί) stands in place of the verb.",
+   "was": "Ο φάκελος μεγαλύτερος από αυτόν τον όγκο δεν θα yükliseθεί.",
+   "s": "Φάκελος μεγαλύτερος από αυτό το μέγεθος δεν θα μεταφορτωθεί."
+  },
+  {
+   "id": "JavascriptSdk:SingleFileDescription",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "A Turkish stem with a Greek ending (yüklηθεί) stands in place of the verb.",
+   "was": "Μπορεί να yüklηθεί μόνο ένα αρχείο ταυτόχρονα.",
+   "s": "Μπορεί να μεταφορτωθεί μόνο ένα αρχείο κάθε φορά."
+  },
+  {
+   "id": "JavascriptSdk:SingleFolderDescription",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "A Turkish stem with a Greek ending (yüklηθεί) stands in place of the verb.",
+   "was": "Μπορεί να yüklηθεί μόνο ένας φάκελος ταυτόχρονα.",
+   "s": "Μπορεί να μεταφορτωθεί μόνο ένας φάκελος κάθε φορά."
+  },
+  {
+   "id": "JavascriptSdk:CodeTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "κωδικός means a password or code number, not source code, and its first letter is a Latin k.",
+   "was": "kωδικός",
+   "s": "κώδικας"
+  },
+  {
+   "id": "Common:ChangeRoomOwner",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Κτομίας is not a Greek word; it must be 'room', and owner is κάτοχος.",
+   "was": "Αλλαγή Ιδιοκτήτη Κτομίας",
+   "s": "Αλλαγή κατόχου δωματίου"
+  },
+  {
+   "id": "Common:LicenseExpiredRestriction",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Rooms are translated as αποστάσεων ('distances').",
+   "was": "Δεν είναι δυνατή η προσθήκη νέων χρηστών και η δημιουργία νέων αποστάσεων. Η άδεια έχει λήξει.",
+   "s": "Δεν είναι δυνατή η προσθήκη νέων χρηστών και η δημιουργία νέων δωματίων. Η άδεια έχει λήξει."
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is translated as περιοχή ('area') instead of δωμάτιο.",
+   "was": "Το όριο αποθήκευσης της περιοχής ξεπεράστηκε (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Το όριο αποθήκευσης του δωματίου ξεπεράστηκε (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:AIRoomTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα here but δωμάτιο everywhere else; AI stays AI in the interface.",
+   "was": "Αίθουσα Τεχνητής Νοημοσύνης",
+   "s": "Δωμάτιο AI"
+  },
+  {
+   "id": "Common:AIRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο, and chat is συνομιλητής ('interlocutor') instead of συνομιλία.",
+   "was": "Ένας ευέλικτος συνομιλητής που υποστηρίζεται από το κειμενικό μοντέλο της επιλογής σας. Χρησιμοποιήστε τον για να επιλύσετε καθημερινές εργασίες και να συνεργαστείτε σε έγγραφα κειμένου, υπολογιστικά φύλλα και παρουσιάσεις. Όλα τα αρχεία που προστίθενται στην αίθουσα χρησιμοποιούνται αυτόματα ως πλαίσιο κατά τη διάρκεια των συνομιλιών σας με τον συνομιλητή.",
+   "s": "Μια ευέλικτη συνομιλία που υποστηρίζεται από το μοντέλο κειμένου της επιλογής σας. Χρησιμοποιήστε την για να επιλύσετε καθημερινές εργασίες και να συνεργαστείτε σε έγγραφα κειμένου, υπολογιστικά φύλλα και παρουσιάσεις. Όλα τα αρχεία που προστίθενται στο δωμάτιο χρησιμοποιούνται αυτόματα ως πλαίσιο κατά τη διάρκεια των συνομιλιών σας."
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are called χώροι, the word for form spaces and workspaces, instead of δωμάτια.",
+   "was": "Οι αλλαγές σε αυτή την ετικέτα θα επηρεάσουν όλους τους χώρους όπου χρησιμοποιείται.",
+   "s": "Οι αλλαγές σε αυτή την ετικέτα θα επηρεάσουν όλα τα δωμάτια όπου χρησιμοποιείται."
+  },
+  {
+   "id": "Common:DeleteNamedTagConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are called χώροι instead of δωμάτια.",
+   "was": "Η διαγραφή της ετικέτας <1>{{tagName}}</1> θα την αφαιρέσει από όλους τους χώρους όπου χρησιμοποιείται.",
+   "s": "Η διαγραφή της ετικέτας <1>{{tagName}}</1> θα την αφαιρέσει από όλα τα δωμάτια όπου χρησιμοποιείται."
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are called χώροι instead of δωμάτια.",
+   "was": "Η διαγραφή αυτής της ετικέτας θα την αφαιρέσει από όλους τους χώρους όπου χρησιμοποιείται.",
+   "s": "Η διαγραφή αυτής της ετικέτας θα την αφαιρέσει από όλα τα δωμάτια όπου χρησιμοποιείται."
+  },
+  {
+   "id": "Common:CreateVirtualDataRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The room type is named Εικονικό Δωμάτιο Δεδομένων elsewhere, not χώρος.",
+   "was": "Δημιουργία εικονικού χώρου δεδομένων",
+   "s": "Δημιουργία εικονικού δωματίου δεδομένων"
+  },
+  {
+   "id": "Common:RecipientBasedFillingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "VDR is αίθουσα here but Εικονικό Δωμάτιο Δεδομένων elsewhere.",
+   "was": "Συμπληρώστε την αρχική φόρμα με άλλους παραλήπτες σε μια εικονική αίθουσα δεδομένων (VDR).",
+   "s": "Συμπληρώστε την αρχική φόρμα με άλλους παραλήπτες σε ένα εικονικό δωμάτιο δεδομένων (VDR)."
+  },
+  {
+   "id": "Common:SelectorInfoBarOfVDRDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room and VDR are called χώρος instead of δωμάτιο, and Ανάθετε is not a correct imperative.",
+   "was": "Μοιραστείτε την φόρμα σας μέσω ενός Εικονικού Χώρου Δεδομένων. Ανάθετε ρόλους παραληπτών στους συμμετέχοντες του χώρου, ώστε να συμπληρώσουν τη φόρμα ανάλογα. Επιλέξτε έναν υπάρχοντα χώρο ή δημιουργήστε έναν νέο.",
+   "s": "Μοιραστείτε τη φόρμα σας μέσω ενός Εικονικού Δωματίου Δεδομένων. Αναθέστε ρόλους παραληπτών στους συμμετέχοντες του δωματίου, ώστε να συμπληρώσουν τη φόρμα ανάλογα. Επιλέξτε ένα υπάρχον δωμάτιο ή δημιουργήστε ένα νέο."
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoMembers",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο.",
+   "was": "Προσθήκη των υπαρχόντων μελών στην αίθουσα.",
+   "s": "Προσθήκη των υπαρχόντων μελών στο δωμάτιο."
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are called χώροι instead of δωμάτια, next to 'χώρος εργασίας' in the same text.",
+   "was": "Η περίοδος χάριτος είναι ενεργή <1>από {{fromDate}} έως {{byDate}}</1> (ημέρες που απομένουν: <2>{{delayDaysCount}}</2>). Κατά τη διάρκεια αυτής της περιόδου, οι διαχειριστές δεν μπορούν να δημιουργήσουν νέους χώρους ή να προσθέσουν νέους χρήστες. Μόλις τελειώσει η περίοδος χάριτος, ο χώρος εργασίας θα γίνει μη διαθέσιμος μέχρι να ενεργοποιηθεί μια νέα άδεια.",
+   "s": "Η περίοδος χάριτος είναι ενεργή <1>από {{fromDate}} έως {{byDate}}</1> (ημέρες που απομένουν: <2>{{delayDaysCount}}</2>). Κατά τη διάρκεια αυτής της περιόδου, οι διαχειριστές δεν μπορούν να δημιουργήσουν νέα δωμάτια ή να προσθέσουν νέους χρήστες. Μόλις τελειώσει η περίοδος χάριτος, ο χώρος εργασίας θα γίνει μη διαθέσιμος μέχρι να ενεργοποιηθεί μια νέα άδεια."
+  },
+  {
+   "id": "Common:LicenseGracePeriodInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are called χώροι instead of δωμάτια, next to 'χώρος εργασίας' in the same text.",
+   "was": "Κατά τη διάρκεια αυτής της περιόδου, οι διαχειριστές δεν μπορούν να δημιουργήσουν νέους χώρους ή να προσθέσουν νέους χρήστες. Μόλις λήξει η περίοδος χάριτος, ο χώρος εργασίας θα γίνει μη διαθέσιμος μέχρι να ενεργοποιηθεί μια νέα άδεια χρήσης.",
+   "s": "Κατά τη διάρκεια αυτής της περιόδου, οι διαχειριστές δεν μπορούν να δημιουργήσουν νέα δωμάτια ή να προσθέσουν νέους χρήστες. Μόλις λήξει η περίοδος χάριτος, ο χώρος εργασίας θα γίνει μη διαθέσιμος μέχρι να ενεργοποιηθεί μια νέα άδεια χρήσης."
+  },
+  {
+   "id": "Common:NeedPassword",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο.",
+   "was": "Χρειάζεστε κωδικό πρόσβασης για να αποκτήσετε πρόσβαση στην αίθουσα",
+   "s": "Χρειάζεστε κωδικό πρόσβασης για να αποκτήσετε πρόσβαση στο δωμάτιο"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFile",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο, and the article before Αρχείο is missing.",
+   "was": "Αρχείο <1>{{fileName}}</1> βρίσκεται στην προστατευόμενη με κωδικό πρόσβασης αίθουσα. Παρακαλώ εισάγετε έναν κωδικό πρόσβασης για την αίθουσα.",
+   "s": "Το αρχείο <1>{{fileName}}</1> βρίσκεται σε δωμάτιο που προστατεύεται με κωδικό πρόσβασης. Εισαγάγετε τον κωδικό πρόσβασης για το δωμάτιο"
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFolder",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο, and the article before Φάκελος is missing.",
+   "was": "Φάκελος <1>{{folderName}}</1> βρίσκεται στην προστατευόμενη με κωδικό πρόσβασης αίθουσα. Παρακαλώ εισάγετε έναν κωδικό πρόσβασης για την αίθουσα.",
+   "s": "Ο φάκελος <1>{{folderName}}</1> βρίσκεται σε δωμάτιο που προστατεύεται με κωδικό πρόσβασης. Εισαγάγετε τον κωδικό πρόσβασης για το δωμάτιο"
+  },
+  {
+   "id": "Common:PlanLimits",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are αίθουσες instead of δωμάτια.",
+   "was": "{{admins}} διαχειριστές | {{rooms}} αίθουσες | {{storage}}",
+   "s": "{{admins}} διαχειριστές | {{rooms}} δωμάτια | {{storage}}"
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is called χώρος, the same word as workspace in the next sentence, and εξουσιοδοτήστε ('grant authorization') does not mean 'sign in'.",
+   "was": "Αυτός ο χώρος ανοίγει στην λειτουργία <1>{{roomMode}}</1>. Εάν έχετε λογαριασμό σε αυτόν τον χώρο εργασίας, παρακαλώ εξουσιοδοτήστε.",
+   "s": "Αυτό το δωμάτιο είναι ανοιχτό στη λειτουργία <1>{{roomMode}}</1>. Εάν έχετε λογαριασμό σε αυτόν τον χώρο εργασίας, συνδεθείτε."
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is called χώρος instead of δωμάτιο, without an article, and restore is επαναφορά elsewhere.",
+   "was": "Χώρος αποκαταστάθηκε από το {{sectionName}}",
+   "s": "Το δωμάτιο επαναφέρθηκε από: {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is called χώρος instead of δωμάτιο, and quota is ποσόστωση.",
+   "was": "Το όριο χωρητικότητας του χώρου πλησιάζει.",
+   "s": "Το όριο ποσόστωσης του δωματίου πρόκειται να εξαντληθεί."
+  },
+  {
+   "id": "Common:RoomRemoveUserConfirmationText",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο.",
+   "was": "Πρόκειται να αφαιρέσετε έναν χρήστη από την αίθουσα. Λάβετε υπόψη ότι ο χρήστης αυτός συμμετέχει ενεργά στη συμπλήρωση της φόρμας. Αν προχωρήσετε, όλες οι φόρμες στις οποίες συμμετέχει θα σταματήσουν.",
+   "s": "Πρόκειται να αφαιρέσετε έναν χρήστη από το δωμάτιο. Λάβετε υπόψη ότι ο χρήστης αυτός συμμετέχει ενεργά στη συμπλήρωση της φόρμας. Αν προχωρήσετε, όλες οι φόρμες στις οποίες συμμετέχει θα σταματήσουν στο βήμα του."
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο.",
+   "was": "Πρόκειται να αφαιρέσετε έναν χρήστη από την αίθουσα. Λάβετε υπόψη ότι ο χρήστης αυτός συμμετέχει ενεργά στη συμπλήρωση της φόρμας. Αν προχωρήσετε, όλες οι φόρμες στις οποίες συμμετέχει θα σταματήσουν.",
+   "s": "Πρόκειται να αφαιρέσετε έναν χρήστη από το δωμάτιο. Λάβετε υπόψη ότι ο χρήστης αυτός συμμετέχει ενεργά στη συμπλήρωση της φόρμας. Αν προχωρήσετε, όλες οι φόρμες στις οποίες συμμετέχει θα σταματήσουν στο βήμα του."
+  },
+  {
+   "id": "Common:FromTemplateRoomInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα in the first sentence and δωμάτιο in the second.",
+   "was": "Δημιουργήστε μια αίθουσα με βάση ένα πρότυπο. Όλες οι ρυθμίσεις, οι χρήστες, οι φάκελοι και τα αρχεία θα ληφθούν από το επιλεγμένο πρότυπο δωματίου.",
+   "s": "Δημιουργήστε ένα δωμάτιο με βάση ένα πρότυπο. Όλες οι ρυθμίσεις, οι χρήστες, οι φάκελοι και τα αρχεία θα ληφθούν από το επιλεγμένο πρότυπο δωματίου."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReassignDescriptionUser",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are αίθουσες instead of δωμάτια.",
+   "was": "{{warningMessageMyDocuments}} Όλα τα κοινόχρηστα αρχεία καθώς και οι αίθουσες που δημιουργήθηκαν από αυτόν τον χρήστη θα ανατεθούν αυτόματα σε έναν διαχειριστή που εκτελεί τη διαγραφή: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Αναθέστε τα δεδομένα χειροκίνητα για να επιλέξετε έναν άλλο προορισμό χρήστη για την ανακατανομή.",
+   "s": "{{warningMessageMyDocuments}} Όλα τα κοινόχρηστα αρχεία καθώς και τα δωμάτια που δημιουργήθηκαν από αυτόν τον χρήστη θα ανατεθούν αυτόματα στον διαχειριστή που εκτελεί τη διαγραφή: <1>{{userPerformedDeletion}} ({{userYou}})</1>. Αναθέστε τα δεδομένα χειροκίνητα για να επιλέξετε άλλον χρήστη για την ανακατανομή."
+  },
+  {
+   "id": "GroupingRooms:AddRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο.",
+   "was": "Προσθήκη αίθουσας",
+   "s": "Προσθήκη δωματίου"
+  },
+  {
+   "id": "GroupingRooms:RoomAddedToGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο.",
+   "was": "Η επιλεγμένη αίθουσα έχει προστεθεί στο <1>{{groupName}}</1>.",
+   "s": "Το επιλεγμένο δωμάτιο έχει προστεθεί στην ομάδα <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomRemovedFromGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο.",
+   "was": "Η επιλεγμένη αίθουσα αφαιρέθηκε από <1>{{groupName}}</1>.",
+   "s": "Το επιλεγμένο δωμάτιο αφαιρέθηκε από την ομάδα <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomsAddedToGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are αίθουσες instead of δωμάτια.",
+   "was": "Οι επιλεγμένες αίθουσες έχουν προστεθεί στο <1>{{groupName}}</1>.",
+   "s": "Τα επιλεγμένα δωμάτια έχουν προστεθεί στην ομάδα <1>{{groupName}}</1>."
+  },
+  {
+   "id": "GroupingRooms:RoomsRemovedFromGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Rooms are αίθουσες instead of δωμάτια.",
+   "was": "Οι επιλεγμένες αίθουσες αφαιρέθηκαν από <1>{{groupName}}</1>.",
+   "s": "Τα επιλεγμένα δωμάτια αφαιρέθηκαν από την ομάδα <1>{{groupName}}</1>."
+  },
+  {
+   "id": "CompletedForm:FormVDRNextRecepientDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is αίθουσα instead of δωμάτιο.",
+   "was": "Έχει ήδη αποσταλεί μια ειδοποίηση στον χρήστη που έχει οριστεί ως πρώτος παραλήπτης, καλώντας τον να συμπληρώσει τη φόρμα. Μπορείτε να μεταβείτε στην αίθουσα ή να μοιραστείτε τον σύνδεσμο συμπλήρωσης με τους συμμετέχοντες.",
+   "s": "Έχει ήδη αποσταλεί μια ειδοποίηση στον χρήστη που έχει οριστεί ως πρώτος παραλήπτης, καλώντας τον να συμπληρώσει τη φόρμα. Μπορείτε να μεταβείτε στο δωμάτιο ή να μοιραστείτε τον σύνδεσμο συμπλήρωσης με τους συμμετέχοντες."
+  },
+  {
+   "id": "Common:RoomManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room manager gets the same name as the different role Room admin (Διαχειριστής δωματίου).",
+   "was": "Διαχειριστής δωματίου",
+   "s": "Υπεύθυνος δωματίου"
+  },
+  {
+   "id": "Common:RoleRoomManagerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room managers are named exactly like Room admins, a different role.",
+   "was": "Οι διαχειριστές δωματίων μπορούν να διαχειρίζονται τα εκχωρημένα δωμάτια, να προσκαλούν νέους χρήστες και να αναθέτουν ρόλους κάτω από το επίπεδό τους.",
+   "s": "Οι υπεύθυνοι δωματίων μπορούν να διαχειρίζονται τα εκχωρημένα δωμάτια, να προσκαλούν νέους χρήστες και να αναθέτουν ρόλους κάτω από το επίπεδό τους."
+  },
+  {
+   "id": "Common:UserMaxAvailableRoleWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room managers and Room admins have the same name, so the text says only room admins can be room admins.",
+   "was": "Οι επισκέπτες και οι χρήστες δεν μπορούν να οριστούν ως Διαχειριστές δωματίων. Μόνο οι διαχειριστές δωματίων και υπερδιαχειριστές είναι κατάλληλοι για τον συγκεκριμένο ρόλο.",
+   "s": "Οι επισκέπτες και οι χρήστες δεν μπορούν να οριστούν ως Υπεύθυνοι δωματίων. Μόνο οι διαχειριστές δωματίων και οι υπερδιαχειριστές είναι κατάλληλοι για τον συγκεκριμένο ρόλο."
+  },
+  {
+   "id": "Common:PrivateLinkAddressUnavailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room manager is named like the different role Room admin.",
+   "was": "Η διεύθυνση του συνδέσμου δεν μπορεί να ανοίξει με το τρέχον κλειδί κρυπτογράφησής σας. Ζητήστε από άλλον διαχειριστή δωματίου να αντιγράψει τον σύνδεσμο ή δημιουργήστε έναν νέο.",
+   "s": "Η διεύθυνση του συνδέσμου δεν μπορεί να ανοίξει με το τρέχον κλειδί κρυπτογράφησής σας. Ζητήστε από άλλον υπεύθυνο δωματίου να αντιγράψει τον σύνδεσμο ή δημιουργήστε έναν νέο."
+  },
+  {
+   "id": "Settings:PrivateRoomLinksDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room managers are named like Room admins, a different role, and owner is κάτοχος.",
+   "was": "Επιτρέψτε στους ιδιοκτήτες και τους διαχειριστές δωματίων να δημιουργούν εξωτερικούς συνδέσμους προς κρυπτογραφημένα δωμάτια και τα αρχεία και τους φακέλους τους. Όταν αυτή η ρύθμιση είναι απενεργοποιημένη, οι υπάρχοντες σύνδεσμοι σταματούν να λειτουργούν μέχρι να ενεργοποιηθεί ξανά.",
+   "s": "Επιτρέψτε στους κατόχους και τους υπεύθυνους δωματίων να δημιουργούν εξωτερικούς συνδέσμους προς κρυπτογραφημένα δωμάτια και τα αρχεία και τους φακέλους τους. Όταν αυτή η ρύθμιση είναι απενεργοποιημένη, οι υπάρχοντες σύνδεσμοι σταματούν να λειτουργούν μέχρι να ενεργοποιηθεί ξανά."
+  },
+  {
+   "id": "Common:AgentManager",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The manager role needs a word of its own (υπεύθυνος), since διαχειριστής is used for admin roles.",
+   "was": "Διαχειριστής πράκτορα",
+   "s": "Υπεύθυνος πράκτορα"
+  },
+  {
+   "id": "Common:AIProjectReadOnly",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Agent managers should be υπεύθυνοι, since διαχειριστής is used for admin roles.",
+   "was": "Αυτός ο πράκτορας είναι μόνο για ανάγνωση για εσάς: μπορείτε να συνομιλείτε μαζί του, αλλά μόνο οι διαχειριστές πράκτορα μπορούν να αλλάξουν τις ρυθμίσεις του.",
+   "s": "Αυτός ο πράκτορας είναι μόνο για ανάγνωση για εσάς: μπορείτε να συνομιλείτε μαζί του, αλλά μόνο οι υπεύθυνοι πράκτορα μπορούν να αλλάξουν τις ρυθμίσεις του."
+  },
+  {
+   "id": "Common:LeaveAgentConversationsWarning",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Agent manager should be υπεύθυνος, since διαχειριστής is used for admin roles.",
+   "was": "Θέλετε πραγματικά να αποχωρήσετε από αυτόν τον πράκτορα; Οι συνομιλίες σας με αυτόν, μαζί με τα αρχεία τους, θα διαγραφούν οριστικά. Μπορείτε να συμμετάσχετε ξανά μέσω νέας πρόσκλησης από έναν διαχειριστή πράκτορα, αλλά οι συνομιλίες σας δεν θα επαναφερθούν.",
+   "s": "Θέλετε πραγματικά να αποχωρήσετε από αυτόν τον πράκτορα; Οι συνομιλίες σας με αυτόν, μαζί με τα αρχεία τους, θα διαγραφούν οριστικά. Μπορείτε να συμμετάσχετε ξανά μέσω νέας πρόσκλησης από έναν υπεύθυνο πράκτορα, αλλά οι συνομιλίες σας δεν θα επαναφερθούν."
+  },
+  {
+   "id": "Common:UserAgentMaxAvailableRoleWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Agent managers and room admins share the word διαχειριστές, which blurs the two roles.",
+   "was": "Οι επισκέπτες και οι χρήστες δεν μπορούν να οριστούν ως Διαχειριστές πρακτόρων. Μόνο οι διαχειριστές δωματίων και υπερδιαχειριστές είναι κατάλληλοι για τον συγκεκριμένο ρόλο.",
+   "s": "Οι επισκέπτες και οι χρήστες δεν μπορούν να οριστούν ως Υπεύθυνοι πρακτόρων. Μόνο οι διαχειριστές δωματίων και οι υπερδιαχειριστές είναι κατάλληλοι για τον συγκεκριμένο ρόλο."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "τεχνητό πράκτορα means 'artificial agent', managers are named like admins, and 'chat' and 'Result storage' are left in English.",
+   "was": "Οι διαχειριστές πρακτόρων μπορούν να διαχειριστούν τον εκχωρημένο τεχνητό πράκτορα, να προσκαλέσουν νέους χρήστες και να εκχωρήσουν ρόλους κάτω από το επίπεδό τους.\nΜπορούν να χρησιμοποιήσουν το chat, να ανεβάζουν αρχεία γνώσης, να εργαστούν με το Result storage και να διαχειριστούν τις ρυθμίσεις συνομιλίας.",
+   "s": "Οι υπεύθυνοι πρακτόρων μπορούν να διαχειρίζονται τον εκχωρημένο AI πράκτορα, να προσκαλούν νέους χρήστες και να εκχωρούν ρόλους κάτω από το επίπεδό τους.\nΜπορούν να χρησιμοποιούν τη συνομιλία, να μεταφορτώνουν αρχεία γνώσης, να εργάζονται με τον χώρο αποθήκευσης αποτελεσμάτων και να διαχειρίζονται τις ρυθμίσεις συνομιλίας."
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form managers are Υπεύθυνοι Φορμών in the tour text, where Διαχειριστές Φορμών means Form Admins.",
+   "was": "Διαχειριστές Φορμών",
+   "s": "Υπεύθυνοι φορμών"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The form space is χώρος φορμών everywhere else, not δωμάτιο φορμών.",
+   "was": "Διαχειριστείτε το ποιος έχει πρόσβαση σε αυτό το δωμάτιο φορμών. Προσθέστε Διαχειριστές Φορμών και Υπεύθυνους Φορμών για τον έλεγχο των δικαιωμάτων.",
+   "s": "Διαχειριστείτε ποιος έχει πρόσβαση σε αυτόν τον χώρο φορμών. Προσθέστε Διαχειριστές Φορμών και Υπεύθυνους Φορμών για τον έλεγχο των δικαιωμάτων."
+  },
+  {
+   "id": "Common:Owners",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is Κάτοχος in the singular (Common:Owner), and the label should have no article.",
+   "was": "Οι Ιδιοκτήτες",
+   "s": "Κάτοχοι"
+  },
+  {
+   "id": "Common:RoomOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list and in the other owner labels.",
+   "was": "Ιδιοκτήτης δωματίου",
+   "s": "Κάτοχος δωματίου"
+  },
+  {
+   "id": "Common:AgentOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list and in the agent owner texts.",
+   "was": "Ιδιοκτήτης πράκτορα",
+   "s": "Κάτοχος πράκτορα"
+  },
+  {
+   "id": "Common:AIProjectChangeOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The dialog text says κάτοχος, the title ιδιοκτήτης.",
+   "was": "Αλλαγή ιδιοκτήτη πράκτορα",
+   "s": "Αλλαγή κατόχου πράκτορα"
+  },
+  {
+   "id": "Common:AppointNewOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Έχετε ορίσει νέο ιδιοκτήτη.",
+   "s": "Έχετε ορίσει νέο κάτοχο."
+  },
+  {
+   "id": "Common:AssignOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Ανάθεση ιδιοκτήτη",
+   "s": "Ανάθεση κατόχου"
+  },
+  {
+   "id": "Common:ChangeFormSpaceOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The generic action is Αλλαγή κατόχου.",
+   "was": "Αλλαγή ιδιοκτήτη χώρου",
+   "s": "Αλλαγή κατόχου χώρου"
+  },
+  {
+   "id": "Common:ChangeKnowledgeBaseOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The generic action is Αλλαγή κατόχου.",
+   "was": "Αλλαγή ιδιοκτήτη βάσης γνώσης",
+   "s": "Αλλαγή κατόχου βάσης γνώσης"
+  },
+  {
+   "id": "Common:ChangeSkillSetOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The generic action is Αλλαγή κατόχου.",
+   "was": "Αλλαγή ιδιοκτήτη συνόλου δεξιοτήτων",
+   "s": "Αλλαγή κατόχου συνόλου δεξιοτήτων"
+  },
+  {
+   "id": "Common:ChangeTheRoomOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The generic action is Αλλαγή κατόχου.",
+   "was": "Αλλαγή του ιδιοκτήτη δωματίου",
+   "s": "Αλλαγή του κατόχου του δωματίου"
+  },
+  {
+   "id": "Common:KnowledgeBaseOwnerSelectorInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same sentence about a room says κάτοχος.",
+   "was": "Μόνο ένας διαχειριστής δωματίου ή υπερδιαχειριστής μπορεί να γίνει ιδιοκτήτης της βάσης γνώσης",
+   "s": "Μόνο ένας διαχειριστής δωματίου ή υπερδιαχειριστής μπορεί να γίνει κάτοχος της βάσης γνώσης"
+  },
+  {
+   "id": "Common:SkillSetOwnerSelectorInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same sentence about a room says κάτοχος.",
+   "was": "Μόνο ένας διαχειριστής δωματίου ή υπερδιαχειριστής μπορεί να γίνει ιδιοκτήτης του συνόλου δεξιοτήτων",
+   "s": "Μόνο ένας διαχειριστής δωματίου ή υπερδιαχειριστής μπορεί να γίνει κάτοχος του συνόλου δεξιοτήτων"
+  },
+  {
+   "id": "Common:LeaveKnowledgeBaseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Είστε ο ιδιοκτήτης αυτής της βάσης γνώσης. Πριν φύγετε από αυτήν, πρέπει να μεταβιβάσετε τον ρόλο του ιδιοκτήτη σε άλλον χρήστη.",
+   "s": "Είστε ο κάτοχος αυτής της βάσης γνώσης. Πριν φύγετε από αυτήν, πρέπει να μεταβιβάσετε τον ρόλο του κατόχου σε άλλον χρήστη."
+  },
+  {
+   "id": "Common:LeaveRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Είστε ο ιδιοκτήτης αυτού του δωματίου. Πριν φύγετε από το δωμάτιο, πρέπει να μεταβιβάσετε τον ρόλο του ιδιοκτήτη σε άλλον χρήστη.",
+   "s": "Είστε ο κάτοχος αυτού του δωματίου. Πριν φύγετε από το δωμάτιο, πρέπει να μεταβιβάσετε τον ρόλο του κατόχου σε άλλον χρήστη."
+  },
+  {
+   "id": "Common:LeaveSkillSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Είστε ο ιδιοκτήτης αυτού του συνόλου δεξιοτήτων. Πριν φύγετε από αυτό, πρέπει να μεταβιβάσετε τον ρόλο του ιδιοκτήτη σε άλλον χρήστη.",
+   "s": "Είστε ο κάτοχος αυτού του συνόλου δεξιοτήτων. Πριν φύγετε από αυτό, πρέπει να μεταβιβάσετε τον ρόλο του κατόχου σε άλλον χρήστη."
+  },
+  {
+   "id": "Common:LeftAndAppointNewOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Αποχωρήσατε από το δωμάτιο και ορίσατε νέο ιδιοκτήτη",
+   "s": "Αποχωρήσατε από το δωμάτιο και ορίσατε νέο κάτοχο"
+  },
+  {
+   "id": "Common:PrivateOwnerEncryptionHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Ιδιοκτήτες μπορούν να γίνουν μόνο χρήστες που είναι ήδη μέλη αυτού του δωματίου και έχουν ρυθμίσει την κρυπτογράφηση.",
+   "s": "Κάτοχοι μπορούν να γίνουν μόνο χρήστες που είναι ήδη μέλη αυτού του δωματίου και έχουν ρυθμίσει την κρυπτογράφηση."
+  },
+  {
+   "id": "Common:PrivateRoomOwnerCannotBeDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Δεν απενεργοποιήθηκε: ένας λογαριασμός που είναι ιδιοκτήτης κρυπτογραφημένου δωματίου δεν μπορεί να απενεργοποιηθεί. Αλλάξτε πρώτα τον ιδιοκτήτη κάθε κρυπτογραφημένου δωματίου του.",
+   "s": "Δεν απενεργοποιήθηκε: ένας λογαριασμός που είναι κάτοχος κρυπτογραφημένου δωματίου δεν μπορεί να απενεργοποιηθεί. Αλλάξτε πρώτα τον κάτοχο κάθε κρυπτογραφημένου δωματίου του."
+  },
+  {
+   "id": "Common:PrivateRoomsKeptWithAccount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Τα δεδομένα ανατέθηκαν εκ νέου, αλλά ορισμένα κρυπτογραφημένα δωμάτια παρέμειναν σε αυτόν τον λογαριασμό: κανείς από όσους θα μπορούσαν να τα αναλάβουν δεν έχει κλειδί κρυπτογράφησης. Ένας υπερδιαχειριστής που είναι μέλος ενός τέτοιου δωματίου μπορεί να αλλάξει τον ιδιοκτήτη του.",
+   "s": "Τα δεδομένα ανατέθηκαν εκ νέου, αλλά ορισμένα κρυπτογραφημένα δωμάτια παρέμειναν σε αυτόν τον λογαριασμό: κανείς από όσους θα μπορούσαν να τα αναλάβουν δεν έχει κλειδί κρυπτογράφησης. Ένας υπερδιαχειριστής που είναι μέλος ενός τέτοιου δωματίου μπορεί να αλλάξει τον κάτοχό του."
+  },
+  {
+   "id": "Common:ResetEncryptionKeysWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Αυτό αφαιρεί κάθε κλειδί κρυπτογράφησης που έχει καταχωρηθεί στον λογαριασμό σας. Θα χάσετε την πρόσβαση σε όλα τα υπάρχοντα κρυπτογραφημένα αρχεία. Οι ιδιοκτήτες δωματίων μπορούν να μοιραστούν ξανά αρχεία με το νέο σας κλειδί, αλλά ό,τι δεν κοινοποιηθεί ξανά δεν μπορεί να ανακτηθεί. Αυτή η ενέργεια επηρεάζει κάθε συσκευή στην οποία είστε συνδεδεμένοι, όχι μόνο αυτή.",
+   "s": "Αυτό αφαιρεί κάθε κλειδί κρυπτογράφησης που έχει καταχωρηθεί στον λογαριασμό σας. Θα χάσετε την πρόσβαση σε όλα τα υπάρχοντα κρυπτογραφημένα αρχεία. Οι κάτοχοι δωματίων μπορούν να μοιραστούν ξανά αρχεία με το νέο σας κλειδί, αλλά ό,τι δεν κοινοποιηθεί ξανά δεν μπορεί να ανακτηθεί. Αυτή η ενέργεια επηρεάζει κάθε συσκευή στην οποία είστε συνδεδεμένοι, όχι μόνο αυτή."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmReplaceText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace owner is κάτοχος elsewhere.",
+   "was": "Αυτή η διαδικασία θα αντικαταστήσει πλήρως όλα τα τρέχοντα δεδομένα, συμπεριλαμβανομένου του ιδιοκτήτη, των χρηστών και των ρυθμίσεων.",
+   "s": "Αυτή η διαδικασία θα αντικαταστήσει πλήρως όλα τα τρέχοντα δεδομένα, συμπεριλαμβανομένων του κατόχου, των χρηστών και των ρυθμίσεων."
+  },
+  {
+   "id": "Common:RoomChangeOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Ο ιδιοκτήτης του δωματίου άλλαξε.",
+   "s": "Ο κάτοχος του δωματίου άλλαξε."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace owner is κάτοχος elsewhere.",
+   "was": "Μπορείτε αργότερα να διαγράψετε ή να ενεργοποιήσετε τους απενεργοποιημένους χρήστες, αν χρειαστεί. Σημειώστε ότι δεν μπορείτε να απενεργοποιήσετε χρήστες όπως ο Ιδιοκτήτης και ο εαυτός σας.",
+   "s": "Μπορείτε αργότερα να διαγράψετε ή να ενεργοποιήσετε τους απενεργοποιημένους χρήστες, αν χρειαστεί. Σημειώστε ότι δεν μπορείτε να απενεργοποιήσετε χρήστες όπως ο κάτοχος και ο εαυτός σας."
+  },
+  {
+   "id": "DataReassignmentDialog:NewDataOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος elsewhere.",
+   "was": "Νέος ιδιοκτήτης δεδομένων",
+   "s": "Νέος κάτοχος δεδομένων"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος elsewhere, and the article before the second {{userCaption}} does not agree with the first.",
+   "was": "Ο {{userCaption}} θα διαγραφεί από όλα τα δωμάτια στα οποία είχε προσκληθεί. Τα έγγραφα που δημιουργήθηκαν από αυτό το {{userCaption}} σε δωμάτια θα ανατεθούν αυτόματα στους ιδιοκτήτες του δωματίου.",
+   "s": "Ο {{userCaption}} θα διαγραφεί από όλα τα δωμάτια στα οποία είχε προσκληθεί. Τα έγγραφα που δημιουργήθηκαν από αυτόν τον {{userCaption}} σε δωμάτια θα ανατεθούν αυτόματα στους κατόχους των δωματίων."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of deleting the account while the action disables it; owner should be κάτοχος as elsewhere.",
+   "was": "Όντας ιδιοκτήτης αυτού του χώρου εργασίας, πρέπει να μεταβιβάσετε την ιδιοκτησία σε άλλον χρήστη πριν προβείτε σε διαγραφή του λογαριασμού σας. Επιλέξτε έναν νέο ιδιοκτήτη για να συνεχίσετε.",
+   "s": "Ως κάτοχος αυτού του χώρου εργασίας, πρέπει να μεταβιβάσετε την ιδιοκτησία σε άλλον χρήστη πριν απενεργοποιήσετε τον λογαριασμό σας. Επιλέξτε έναν νέο κάτοχο για να συνεχίσετε."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace owner is κάτοχος elsewhere.",
+   "was": "Επιλέξτε αν όλοι οι χρήστες (εκτός από τους επισκέπτες) μπορούν να βλέπουν την ενότητα Εργαλεία προγραμματιστή, ή περιορίστε την πρόσβαση μόνο στον ιδιοκτήτη και τους υπερδιαχειριστές επιλέγοντας «Απενεργοποιημένο».",
+   "s": "Επιλέξτε αν όλοι οι χρήστες (εκτός από τους επισκέπτες) μπορούν να βλέπουν την ενότητα Εργαλεία προγραμματιστή, ή περιορίστε την πρόσβαση μόνο στον κάτοχο και τους υπερδιαχειριστές επιλέγοντας «Απενεργοποιημένο»."
+  },
+  {
+   "id": "Settings:IPSecuritySettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace owner is κάτοχος elsewhere.",
+   "was": "Περιορίστε την πρόσβαση σύνδεσης σε συγκεκριμένες διευθύνσεις IP. Μπορείτε να εισαγάγετε ακριβείς διευθύνσεις IPv4, εύρη IP ή σημειογραφία CIDR. Σημείωση: οι ιδιοκτήτες μπορούν πάντα να έχουν πρόσβαση στον χώρο εργασίας από οποιαδήποτε διεύθυνση IP, ανεξάρτητα από αυτούς τους περιορισμούς.",
+   "s": "Περιορίστε την πρόσβαση σύνδεσης σε συγκεκριμένες διευθύνσεις IP. Μπορείτε να εισαγάγετε ακριβείς διευθύνσεις IPv4, εύρη IP ή σημειογραφία CIDR. Σημείωση: οι κάτοχοι μπορούν πάντα να έχουν πρόσβαση στον χώρο εργασίας από οποιαδήποτε διεύθυνση IP, ανεξάρτητα από αυτούς τους περιορισμούς."
+  },
+  {
+   "id": "Settings:IPSecurityWarningHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace owner is κάτοχος elsewhere.",
+   "was": "Αρχικά, πρέπει να καθορίσετε την τρέχουσα IP σας ή την περιοχή IP στην οποία ανήκει η τρέχουσα διεύθυνση IP σας, διαφορετικά η πρόσβαση στον χώρο εργασίας θα μπλοκαριστεί αμέσως μετά την αποθήκευση των ρυθμίσεων. Ο ιδιοκτήτης του χώρου εργασίας θα έχει πρόσβαση στον χώρο εργασίας από οποιαδήποτε διεύθυνση IP.",
+   "s": "Αρχικά, πρέπει να καθορίσετε την τρέχουσα IP σας ή την περιοχή IP στην οποία ανήκει η τρέχουσα διεύθυνση IP σας, διαφορετικά η πρόσβαση στον χώρο εργασίας θα μπλοκαριστεί αμέσως μετά την αποθήκευση των ρυθμίσεων. Ο κάτοχος του χώρου εργασίας θα έχει πρόσβαση στον χώρο εργασίας από οποιαδήποτε διεύθυνση IP."
+  },
+  {
+   "id": "Settings:PortalDeactivationHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace owner is κάτοχος elsewhere.",
+   "was": "Κάντε κλικ στο «Απενεργοποίηση» για να μπλοκάρετε την πρόσβαση στον χώρο εργασίας σας και τα δεδομένα του για ένα καθορισμένο χρονικό διάστημα. Ένας σύνδεσμος επιβεβαίωσης θα σταλεί στο email του ιδιοκτήτη.\nΓια να επανενεργοποιήσετε τον χώρο εργασίας αργότερα, θα χρειαστείτε τον δεύτερο σύνδεσμο στο ίδιο email, γι' αυτό φυλάξτε το σε ασφαλές μέρος.",
+   "s": "Κάντε κλικ στο «Απενεργοποίηση» για να μπλοκάρετε την πρόσβαση στον χώρο εργασίας σας και τα δεδομένα του για ένα καθορισμένο χρονικό διάστημα. Ένας σύνδεσμος επιβεβαίωσης θα σταλεί στο email του κατόχου.\nΓια να επανενεργοποιήσετε τον χώρο εργασίας αργότερα, θα χρειαστείτε τον δεύτερο σύνδεσμο στο ίδιο email, γι' αυτό φυλάξτε το σε ασφαλές μέρος."
+  },
+  {
+   "id": "Settings:PortalDeletionEmailSended",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace owner is κάτοχος elsewhere.",
+   "was": "Ένας σύνδεσμος για την επιβεβαίωση της λειτουργίας έχει σταλεί στο {{ownerEmail}} (η διεύθυνση ηλεκτρονικού ταχυδρομείου του ιδιοκτήτη του χώρου εργασίας).",
+   "s": "Ένας σύνδεσμος για την επιβεβαίωση της λειτουργίας έχει σταλεί στο {{ownerEmail}} (η διεύθυνση email του κατόχου)."
+  },
+  {
+   "id": "Settings:ProjectsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος elsewhere.",
+   "was": "Κάθε έργο εισάγεται ως δωμάτιο, το οποίο θα περιέχει όλα τα έγγραφα και τους χρήστες αυτού του έργου. Ο διαχειριστής του έργου θα γίνει ο ιδιοκτήτης του δωματίου",
+   "s": "Κάθε έργο εισάγεται ως δωμάτιο, το οποίο θα περιέχει όλα τα έγγραφα και τους χρήστες αυτού του έργου. Ο διαχειριστής του έργου θα γίνει ο κάτοχος του δωματίου"
+  },
+  {
+   "id": "Translations:SearchByOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Owner is κάτοχος in the role list.",
+   "was": "Αναζήτηση με βάση τους ιδιοκτήτες",
+   "s": "Αναζήτηση με βάση τους κατόχους"
+  },
+  {
+   "id": "Common:GuestInvitation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος ('invitee').",
+   "was": "Ο/Η <1>{{displayName}}</1> θέλει να μοιραστεί μαζί σας την επαφή του καλεσμένου.",
+   "s": "Ο/Η <1>{{displayName}}</1> θέλει να μοιραστεί μαζί σας την επαφή του επισκέπτη."
+  },
+  {
+   "id": "Common:InviteAsGuest",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+   "was": "πρόσκληση ως καλεσμένος",
+   "s": "πρόσκληση ως επισκέπτης"
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The section is called Επισκέπτες, so the user will not find a list named Καλεσμένοι.",
+   "was": "Προσθέστε τις υπάρχουσες επαφές του χώρου εργασίας. Ή προσκαλέστε νέους χρήστες προσωπικά μέσω email. Οι νέοι χρήστες θα προστεθούν στη λίστα σας \"Καλεσμένοι\".",
+   "s": "Προσθέστε υπάρχουσες επαφές του χώρου εργασίας. Ή προσκαλέστε νέους χρήστες προσωπικά μέσω email. Οι νέοι χρήστες θα προστεθούν στη λίστα σας «Επισκέπτες»."
+  },
+  {
+   "id": "Common:NotFoundGuestsDescriptionAgent",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+   "was": "Νέοι καλεσμένοι θα προστεθούν εδώ μόλις τους προσκαλέσετε στον πράκτορα.",
+   "s": "Νέοι επισκέπτες θα προστεθούν εδώ μόλις τους προσκαλέσετε στον πράκτορα."
+  },
+  {
+   "id": "Common:NotFoundGuestsFilter",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+   "was": "Δεν βρέθηκαν καλεσμένοι",
+   "s": "Δεν βρέθηκαν επισκέπτες"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+   "was": "Ο καλεσμένος <strong>{{userName}}</strong> θα μετακινηθεί στην ενότητα {{membersSection}} και θα του ανατεθεί ο τύπος <strong>'{{ secondType }}'</strong>. Οι διαχειριστές δωματίων μπορούν να δημιουργούν και να διαχειρίζονται τα εκχωρημένα δωμάτια, να προσκαλούν νέους χρήστες και να αναθέτουν ρόλους διαχειριστή δωματίου και κατώτερους. Οι διαχειριστές δωματίων έχουν πρόσβαση στην ενότητα {{documentsSection}}.",
+   "s": "Ο επισκέπτης <strong>{{userName}}</strong> θα μετακινηθεί στην ενότητα {{membersSection}} και θα του ανατεθεί ο τύπος <strong>'{{ secondType }}'</strong>. Οι διαχειριστές δωματίων μπορούν να δημιουργούν και να διαχειρίζονται τα εκχωρημένα δωμάτια, να προσκαλούν νέους χρήστες και να αναθέτουν ρόλους διαχειριστή δωματίου και κατώτερους. Οι διαχειριστές δωματίων έχουν πρόσβαση στην ενότητα {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+   "was": "Οι επιλεγμένοι καλεσμένοι θα μεταφερθούν στην ενότητα {{membersSection}} και θα τους ανατεθεί ο τύπος <strong>'{{ secondType }}'</strong>. Οι διαχειριστές δωματίων μπορούν να δημιουργούν και να διαχειρίζονται τα εκχωρημένα δωμάτια, να προσκαλούν νέους χρήστες και να αναθέτουν ρόλους διαχειριστή δωματίου και κατώτερους. Οι διαχειριστές δωματίων έχουν πρόσβαση στην ενότητα {{documentsSection}}.",
+   "s": "Οι επιλεγμένοι επισκέπτες θα μετακινηθούν στην ενότητα {{membersSection}} και θα τους ανατεθεί ο τύπος <strong>'{{ secondType }}'</strong>. Οι διαχειριστές δωματίων μπορούν να δημιουργούν και να διαχειρίζονται τα εκχωρημένα δωμάτια, να προσκαλούν νέους χρήστες και να αναθέτουν ρόλους διαχειριστή δωματίου και κατώτερους. Οι διαχειριστές δωματίων έχουν πρόσβαση στην ενότητα {{documentsSection}}."
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+   "was": "Τα προσωπικά σας αρχεία και οι φάκελοι στην ενότητα {{sectionName}} θα <1>διαγραφούν</1> εφόσον οι Καλεσμένοι δεν έχουν πρόσβαση σε αυτήν την ενότητα. Τα αρχεία παραμένουν διαθέσιμα για προβολή και λήψη <1>για 30 ημέρες</1>.",
+   "s": "Τα προσωπικά σας αρχεία και οι φάκελοι στην ενότητα {{sectionName}} θα <1>διαγραφούν</1> εφόσον οι Επισκέπτες δεν έχουν πρόσβαση σε αυτήν την ενότητα. Τα αρχεία παραμένουν διαθέσιμα για προβολή και λήψη <1>για 30 ημέρες</1>."
+  },
+  {
+   "id": "Settings:InvitationSettingsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+   "was": "Ελέγξτε τον τρόπο με τον οποίο προσκαλούνται νέα μέλη και καλεσμένοι στον χώρο εργασίας σας.",
+   "s": "Ελέγξτε τον τρόπο με τον οποίο προσκαλούνται νέα μέλη και επισκέπτες στον χώρο εργασίας σας."
+  },
+  {
+   "id": "Settings:InvitationSettingsGuests",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+   "was": "Πρόσκληση καλεσμένων",
+   "s": "Πρόσκληση επισκεπτών"
+  },
+  {
+   "id": "Settings:InvitationSettingsGuestsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+   "was": "Ενεργοποιήστε αυτήν την επιλογή για να επιτρέψετε σε όλα τα μέλη να προσκαλούν εξωτερικούς καλεσμένους σε δωμάτια.",
+   "s": "Ενεργοποιήστε αυτήν την επιλογή για να επιτρέψετε σε όλα τα μέλη να προσκαλούν εξωτερικούς επισκέπτες σε δωμάτια."
+  },
+  {
+   "id": "Settings:InvitationSettingsMobile",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Guest user type is Επισκέπτης, not καλεσμένος.",
+   "was": "Διαμορφώστε τις επιλογές πρόσκλησης για τα εσωτερικά μέλη και τους εξωτερικούς καλεσμένους του χώρου εργασίας σας.",
+   "s": "Διαμορφώστε τις επιλογές πρόσκλησης για τα εσωτερικά μέλη και τους εξωτερικούς επισκέπτες του χώρου εργασίας σας."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGuests",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural action is translated in the singular.",
+   "was": "Απενεργοποίηση επισκέπτη",
+   "s": "Απενεργοποίηση επισκεπτών"
+  },
+  {
+   "id": "Common:Editor",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The access role of a person is translated as 'editing program' (software).",
+   "was": "Πρόγραμμα επεξεργασίας",
+   "s": "Επεξεργαστής"
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The editors are the applications, but συντάκτες means people who write.",
+   "was": "Σημείωση: μπορείτε να ενεργοποιήσετε τις γλώσσες RTL για τη διεπαφή χώρου εργασίας σε λειτουργία beta. Η υποστήριξη RTL για τους συντάκτες θα είναι διαθέσιμη σύντομα.",
+   "s": "Σημείωση: μπορείτε να ενεργοποιήσετε τις γλώσσες RTL για τη διεπαφή του χώρου εργασίας σε λειτουργία beta. Η υποστήριξη RTL για τους επεξεργαστές εγγράφων θα είναι διαθέσιμη σύντομα."
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The phrase is ungrammatical ('του εφαρμογής επιτραπέζιου επεξεργαστή').",
+   "was": "Συγχρονισμός με τις ρυθμίσεις του εφαρμογής επιτραπέζιου επεξεργαστή",
+   "s": "Συγχρονισμός με τις ρυθμίσεις των επεξεργαστών για υπολογιστές"
+  },
+  {
+   "id": "Ldap:LdapQuota",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Ποσοστό means 'percentage', not 'quota'.",
+   "was": "Ποσοστό χρήστη",
+   "s": "Ποσόστωση χρήστη"
+  },
+  {
+   "id": "Common:UserQuotaLimitWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "ποσότητα means 'quantity', not 'quota'.",
+   "was": "Το όριο της ποσότητας του χρήστη πρόκειται να εξαντληθεί.",
+   "s": "Το όριο ποσόστωσης του χρήστη πρόκειται να εξαντληθεί."
+  },
+  {
+   "id": "Common:UserQuotaReached",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "ποσότητα means 'quantity', not 'quota', and the sentence is ungrammatical.",
+   "was": "Έχει φτάσει το όριο της ποσότας του χρήστη.",
+   "s": "Το όριο ποσόστωσης του χρήστη έχει εξαντληθεί."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is ποσόστωση in the matching workspace message; here it is dropped.",
+   "was": "Το όριο του δωματίου έχει συμπληρωθεί.",
+   "s": "Το όριο ποσόστωσης του δωματίου έχει εξαντληθεί."
+  },
+  {
+   "id": "Settings:Quotas",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is ποσόστωση in the controls of the same page, while όριο is the word for limit.",
+   "was": "Όρια",
+   "s": "Ποσοστώσεις"
+  },
+  {
+   "id": "Settings:QuotaPerRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The option next to it says Καθορισμός ποσόστωσης ανά δωμάτιο.",
+   "was": "Όριο ανά δωμάτιο",
+   "s": "Ποσόστωση ανά δωμάτιο"
+  },
+  {
+   "id": "Settings:QuotaPerUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The option next to it says Καθορισμός ποσόστωσης ανά χρήστη.",
+   "was": "Όριο ανά χρήστη",
+   "s": "Ποσόστωση ανά χρήστη"
+  },
+  {
+   "id": "Settings:QuotaPerAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The option next to it says Καθορισμός ποσόστωσης ανά Συνομιλία AI.",
+   "was": "Όριο ανά Συνομιλία AI",
+   "s": "Ποσόστωση ανά Συνομιλία AI"
+  },
+  {
+   "id": "Settings:WantToContinueQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is ποσόστωση in the warning shown in the same place.",
+   "was": "Θέλετε να συνεχίσετε ή να αλλάξετε το όριο αποθήκευσης των χρηστών;",
+   "s": "Θέλετε να συνεχίσετε ή να αλλάξετε την ποσόστωση αποθήκευσης των χρηστών;"
+  },
+  {
+   "id": "Common:StorageQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The actions for this setting say ποσόστωση αποθ. χώρου.",
+   "was": "Όριο αποθηκευτικού χώρου",
+   "s": "Ποσόστωση αποθηκευτικού χώρου"
+  },
+  {
+   "id": "Common:StorageQuotaSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The matching 'disabled' message says ποσόστωση.",
+   "was": "Το όριο αποθηκευτικού χώρου ορίστηκε επιτυχώς.",
+   "s": "Η ποσόστωση αποθηκευτικού χώρου ορίστηκε επιτυχώς."
+  },
+  {
+   "id": "Common:StorageQuotaReset",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The matching 'disabled' message says ποσόστωση.",
+   "was": "Το όριο αποθηκευτικού χώρου ορίστηκε επιτυχώς στην προεπιλεγμένη τιμή.",
+   "s": "Η ποσόστωση αποθηκευτικού χώρου επαναφέρθηκε επιτυχώς στην προεπιλεγμένη τιμή."
+  },
+  {
+   "id": "Common:StorageAndQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is ποσόστωση in the menu of the same column.",
+   "was": "Αποθ. χώρος / Όριο",
+   "s": "Αποθ. χώρος / Ποσόστωση"
+  },
+  {
+   "id": "Common:RetryAfterQuotaUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is ποσόστωση elsewhere.",
+   "was": "Επανάληψη μετά την αναβάθμιση του ορίου",
+   "s": "Επανάληψη μετά την αναβάθμιση της ποσόστωσης"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same option for a room and a space says ποσόστωσης.",
+   "was": "Απενεργοποίηση του ορίου για αυτόν τον πράκτορα",
+   "s": "Απενεργοποίηση της ποσόστωσης για αυτόν τον πράκτορα"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same option for a room and a space says ποσόστωσης.",
+   "was": "Απενεργοποίηση του ορίου για αυτήν τη βάση γνώσης",
+   "s": "Απενεργοποίηση της ποσόστωσης για αυτήν τη βάση γνώσης"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same option for a room and a space says ποσόστωσης.",
+   "was": "Απενεργοποίηση του ορίου για αυτό το σύνολο δεξιοτήτων",
+   "s": "Απενεργοποίηση της ποσόστωσης για αυτό το σύνολο δεξιοτήτων"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word quota is lost: it says storage space is set per agent.",
+   "was": "Χώρος αποθήκευσης καθορισμένος ανά πράκτορα. Μπορείτε να αλλάξετε αυτήν την τιμή ή να απενεργοποιήσετε το όριο αποθήκευσης.",
+   "s": "Ορίζεται ποσόστωση αποθηκευτικού χώρου ανά πράκτορα. Μπορείτε να αλλάξετε αυτήν την τιμή ή να απενεργοποιήσετε το όριο αποθήκευσης."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionKnowledgeBase",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word quota is lost: it says storage space is set per knowledge base.",
+   "was": "Χώρος αποθήκευσης καθορισμένος ανά βάση γνώσης. Μπορείτε να αλλάξετε αυτήν την τιμή ή να απενεργοποιήσετε το όριο αποθήκευσης.",
+   "s": "Ορίζεται ποσόστωση αποθηκευτικού χώρου ανά βάση γνώσης. Μπορείτε να αλλάξετε αυτήν την τιμή ή να απενεργοποιήσετε το όριο αποθήκευσης."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionSkillSet",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word quota is lost: it says storage space is set per skill set.",
+   "was": "Χώρος αποθήκευσης καθορισμένος ανά σύνολο δεξιοτήτων. Μπορείτε να αλλάξετε αυτήν την τιμή ή να απενεργοποιήσετε το όριο αποθήκευσης.",
+   "s": "Ορίζεται ποσόστωση αποθηκευτικού χώρου ανά σύνολο δεξιοτήτων. Μπορείτε να αλλάξετε αυτήν την τιμή ή να απενεργοποιήσετε το όριο αποθήκευσης."
+  },
+  {
+   "id": "Common:BuyStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "αποθήκευση is the act of saving; storage as space is αποθηκευτικός χώρος.",
+   "was": "Αγορά αποθήκευσης",
+   "s": "Αγορά αποθηκευτικού χώρου"
+  },
+  {
+   "id": "Common:ReducedStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "αποθήκευση is the act of saving; storage as space is αποθηκευτικός χώρος.",
+   "was": "Μειωμένη αποθήκευση",
+   "s": "Μειωμένος αποθηκευτικός χώρος"
+  },
+  {
+   "id": "Common:ThirdPartyStorage",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "αποθήκευση is the act of saving; the same thing is called αποθηκευτικός χώρος τρίτου μέρους elsewhere.",
+   "was": "Αποθήκευση τρίτων",
+   "s": "Αποθηκευτικός χώρος τρίτου μέρους"
+  },
+  {
+   "id": "Common:Addons",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Paid add-ons and workspace plugins are both called Πρόσθετα, so two different sections share one name; DocsConnect already uses επέκταση for add-on.",
+   "was": "Πρόσθετα",
+   "s": "Επεκτάσεις"
+  },
+  {
+   "id": "Common:ActiveAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+   "was": "Ενεργά πρόσθετα",
+   "s": "Ενεργές επεκτάσεις"
+  },
+  {
+   "id": "Common:NoActiveAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+   "was": "Δεν υπάρχουν ενεργά πρόσθετα",
+   "s": "Δεν υπάρχουν ενεργές επεκτάσεις"
+  },
+  {
+   "id": "Common:NoActiveAddonsDesc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετο is the word for plugin; add-on is επέκταση.",
+   "was": "Τα όρια χρήσης για κάθε πρόσθετο που ενεργοποιείτε θα εμφανίζονται εδώ",
+   "s": "Τα όρια χρήσης για κάθε επέκταση που ενεργοποιείτε θα εμφανίζονται εδώ"
+  },
+  {
+   "id": "Common:GoToAddon",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετο is the word for plugin; add-on is επέκταση.",
+   "was": "Μετάβαση στο πρόσθετο",
+   "s": "Μετάβαση στην επέκταση"
+  },
+  {
+   "id": "Common:TryAgainInAddon",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετο is the word for plugin; add-on is επέκταση.",
+   "was": "Δοκιμάστε ξανά στο πρόσθετο",
+   "s": "Δοκιμάστε ξανά στην επέκταση"
+  },
+  {
+   "id": "Common:AddonActivationFailed",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετο is the word for plugin; add-on is επέκταση.",
+   "was": "Η ενεργοποίηση του πρόσθετου απέτυχε",
+   "s": "Η ενεργοποίηση της επέκτασης απέτυχε"
+  },
+  {
+   "id": "Common:AddonActivationFailedHint",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετο is the word for plugin; add-on is επέκταση.",
+   "was": "Η κάρτα σας αποθηκεύτηκε και το πορτοφόλι σας φορτίστηκε με επιτυχία. Δοκιμάστε να ενεργοποιήσετε ξανά το επιλεγμένο πρόσθετο.",
+   "s": "Η κάρτα σας αποθηκεύτηκε και το πορτοφόλι σας φορτίστηκε με επιτυχία. Δοκιμάστε να ενεργοποιήσετε ξανά την επιλεγμένη επέκταση."
+  },
+  {
+   "id": "Common:AIFeaturesEnabledDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The path must match the menu: Billing is Χρεώσεις, and add-ons need a word other than the one for plugins.",
+   "was": "Το λεπτομερές ιστορικό συναλλαγών, τα στατιστικά χρήσης και η διαχείριση υπηρεσιών είναι διαθέσιμα στο Χρέωση > Πρόσθετα > AI πράκτορες και εργαλεία.",
+   "s": "Το λεπτομερές ιστορικό συναλλαγών, τα στατιστικά χρήσης και η διαχείριση υπηρεσιών είναι διαθέσιμα στο Χρεώσεις > Επεκτάσεις > AI πράκτορες και εργαλεία."
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The path must match the menu: Billing is Χρεώσεις, and add-ons need a word other than the one for plugins.",
+   "was": "Το λεπτομερές ιστορικό συναλλαγών, τα στατιστικά χρήσης και η διαχείριση υπηρεσιών είναι διαθέσιμα στο Χρέωση > Πρόσθετα > Αναζήτηση AI.",
+   "s": "Το λεπτομερές ιστορικό συναλλαγών, τα στατιστικά χρήσης και η διαχείριση υπηρεσιών είναι διαθέσιμα στο Χρεώσεις > Επεκτάσεις > Αναζήτηση AI."
+  },
+  {
+   "id": "Common:BillingOverviewDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+   "was": "Μια συνοπτική εικόνα του πορτοφολιού, της συνδρομής, των πρόσθετων και των επερχόμενων χρεώσεών σας. Ανοίξτε μια ενότητα στα αριστερά για όλες τις λεπτομέρειες.",
+   "s": "Μια συνοπτική εικόνα του πορτοφολιού, της συνδρομής, των επεκτάσεων και των επερχόμενων χρεώσεών σας. Ανοίξτε μια ενότητα στα αριστερά για όλες τις λεπτομέρειες."
+  },
+  {
+   "id": "Common:ConnectAndConfigureAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+   "was": "Αυτή η ενότητα χρησιμοποιείται για τη σύνδεση και τη ρύθμιση των πρόσθετων.",
+   "s": "Αυτή η ενότητα χρησιμοποιείται για τη σύνδεση και τη ρύθμιση των επεκτάσεων."
+  },
+  {
+   "id": "Common:NeedMoreGoToAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+   "was": "Χρειάζεστε περισσότερα; Μεταβείτε στα <1>Πρόσθετα</1>",
+   "s": "Χρειάζεστε περισσότερα; Μεταβείτε στις <1>Επεκτάσεις</1>"
+  },
+  {
+   "id": "Common:ServiceManagementUnavailable",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+   "was": "Η διαχείριση των πρόσθετων δεν είναι διαθέσιμη κατά τη διάρκεια της περιόδου χάριτος και δεν θα επιβληθούν χρεώσεις για τα πρόσθετα κατά τη διάρκειά της. Για να αποκτήσετε ξανά πλήρη λειτουργικότητα, παρακαλούμε αναβαθμίστε σε ένα πρόγραμμα {{planName}}.",
+   "s": "Η διαχείριση των επεκτάσεων δεν είναι διαθέσιμη κατά τη διάρκεια της περιόδου χάριτος και δεν θα επιβληθούν χρεώσεις για τις επεκτάσεις κατά τη διάρκειά της. Για να αποκτήσετε ξανά πλήρη λειτουργικότητα, παρακαλούμε αναβαθμίστε σε ένα πρόγραμμα {{planName}}."
+  },
+  {
+   "id": "Common:SubscriptionsEmptyDesc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins, and the tariff plan is πρόγραμμα τιμολόγησης.",
+   "was": "Οι συνδρομές του προγράμματος χρέωσης και των πρόσθετων θα εμφανίζονται εδώ",
+   "s": "Οι συνδρομές του προγράμματος τιμολόγησης και των επεκτάσεων θα εμφανίζονται εδώ"
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins, and Payer is πληρωτής elsewhere.",
+   "was": "Δεν βρήκαμε επαφή που να ταιριάζει με το email της Stripe. Η χρέωση και τα πρόσθετα θα συνεχίσουν να λειτουργούν, αλλά συνιστούμε να επικοινωνήσετε με τον κάτοχο του χώρου εργασίας για να εκχωρήσει νέο Payer.",
+   "s": "Δεν βρήκαμε επαφή που να ταιριάζει με το email της Stripe. Η χρέωση και οι επεκτάσεις θα συνεχίσουν να λειτουργούν, αλλά συνιστούμε να επικοινωνήσετε με τον κάτοχο του χώρου εργασίας για να ορίσει νέο πληρωτή."
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Payer is left in English but is πληρωτής elsewhere.",
+   "was": "Δεν βρήκαμε επαφή που να ταιριάζει με το email της Stripe. Συνιστούμε να επικοινωνήσετε με τον κάτοχο του χώρου εργασίας για να επιλέξει νέο Payer.",
+   "s": "Δεν βρήκαμε επαφή που να ταιριάζει με το email της Stripe. Συνιστούμε να επικοινωνήσετε με τον κάτοχο του χώρου εργασίας για να επιλέξει νέο πληρωτή."
+  },
+  {
+   "id": "Common:UnknownPayerForOwner",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+   "was": "Το πρόγραμμα, το πορτοφόλι και τα πρόσθετα συνεχίζουν να λειτουργούν. Για να μπορεί κάποιος να φορτώνει το πορτοφόλι και να αλλάζει το πρόγραμμα, αλλάξτε το email πελάτη στη Stripe στο email ενός υπερδιαχειριστή.",
+   "s": "Το πρόγραμμα, το πορτοφόλι και οι επεκτάσεις συνεχίζουν να λειτουργούν. Για να μπορεί κάποιος να φορτίζει το πορτοφόλι και να αλλάζει το πρόγραμμα, αλλάξτε το email πελάτη στη Stripe στο email ενός υπερδιαχειριστή."
+  },
+  {
+   "id": "Common:UpgradeAndAddAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+   "was": "Αναβαθμίστε στο {{planName}} και προσθέστε πρόσθετα.",
+   "s": "Αναβαθμίστε στο {{planName}} και προσθέστε επεκτάσεις."
+  },
+  {
+   "id": "Common:WalletSectionDescriptionAddons",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "πρόσθετα is the word for plugins; add-on is επέκταση.",
+   "was": "Το Πορτοφόλι σάς επιτρέπει να αγοράζετε εύκολα πρόσθετα όπως χώρο αποθήκευσης, εργαλεία AI και αντίγραφα ασφαλείας. Προσθέστε πιστώσεις και επιλέξτε τα <1>πρόσθετα</1> που χρειάζεστε για να ξεκινήσετε.",
+   "s": "Το Πορτοφόλι σάς επιτρέπει να αγοράζετε εύκολα επεκτάσεις όπως αποθηκευτικό χώρο, εργαλεία AI και αντίγραφα ασφαλείας. Προσθέστε πιστώσεις και επιλέξτε τις <1>επεκτάσεις</1> που χρειάζεστε για να ξεκινήσετε."
+  },
+  {
+   "id": "WebPlugins:PluginIsNotCompatible",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plugin is πρόσθετο on this page.",
+   "was": "Η έκδοση του SDK του plugin δεν ταιριάζει με την έκδοση του {{organizationName}} {{productName}}. Παρακαλώ ενημερώστε σε μια συμβατή έκδοση.",
+   "s": "Η έκδοση του SDK του πρόσθετου δεν ταιριάζει με την έκδοση του {{organizationName}} {{productName}}. Ενημερώστε σε μια συμβατή έκδοση."
+  },
+  {
+   "id": "Common:EditSubscription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "εγγραφή means 'registration'; subscription is συνδρομή.",
+   "was": "Επεξεργασία εγγραφής",
+   "s": "Επεξεργασία συνδρομής"
+  },
+  {
+   "id": "Common:CancelSubscription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Cancel is ακύρωση in the messages about the same action, not διακοπή.",
+   "was": "Διακοπή Συνδρομής",
+   "s": "Ακύρωση συνδρομής"
+  },
+  {
+   "id": "Common:BusinessUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is πρόγραμμα elsewhere, not πλάνο.",
+   "was": "Το πλάνο {{planName}} ενημερώθηκε",
+   "s": "Το πρόγραμμα {{planName}} ενημερώθηκε"
+  },
+  {
+   "id": "Common:GoToTariffPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The tariff plan is πρόγραμμα τιμολόγησης elsewhere, not σχέδιο.",
+   "was": "Μεταβείτε στο σχέδιο τιμολόγησης",
+   "s": "Μετάβαση στο πρόγραμμα τιμολόγησης"
+  },
+  {
+   "id": "Common:PlanPaymentOverdue",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is πρόγραμμα elsewhere, not πακέτο.",
+   "was": "Δεν μπορείτε να προσθέσετε νέους χρήστες ή να δημιουργήσετε νέα δωμάτια, κρυπτογραφημένα δωμάτια ή πράκτορες AI. Η πληρωμή του πακέτου {{planName}} έχει καθυστερήσει.",
+   "s": "Δεν μπορείτε να προσθέσετε νέους χρήστες ή να δημιουργήσετε νέα δωμάτια, κρυπτογραφημένα δωμάτια ή AI πράκτορες. Η πληρωμή του προγράμματος {{planName}} έχει καθυστερήσει."
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is πρόγραμμα elsewhere, not σχέδιο.",
+   "was": "Αναβάθμιση σχεδίου",
+   "s": "Αναβάθμιση προγράμματος"
+  },
+  {
+   "id": "Common:PreviousPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is πρόγραμμα elsewhere, not σχέδιο.",
+   "was": "<1>Προηγούμενο σχέδιο:</1> {{amount}} <2>({{price}}/μήνα)</2>",
+   "s": "<1>Προηγούμενο πρόγραμμα:</1> {{amount}} <2>({{price}}/μήνα)</2>"
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Plan is πρόγραμμα elsewhere, not σχέδιο, and the form space is χώρος φορμών.",
+   "was": "Διαχειριστείτε το σχέδιο συνδρομής και τα στοιχεία πληρωμής για αυτόν τον χώρο φόρμας.",
+   "s": "Διαχειριστείτε το πρόγραμμα συνδρομής και τα στοιχεία πληρωμής για αυτόν τον χώρο φορμών."
+  },
+  {
+   "id": "Settings:IncludedInBusiness",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "The word plan is left in English.",
+   "was": "Περιλαμβάνεται στο Business plan",
+   "s": "Περιλαμβάνεται στο πρόγραμμα Business"
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is πρόγραμμα τιμολόγησης elsewhere, not πλάνο.",
+   "was": "Το πλάνο τιμολόγησής σας δεν υποστηρίζει αυτήν την επιλογή",
+   "s": "Το πρόγραμμα τιμολόγησής σας δεν υποστηρίζει αυτήν την επιλογή"
+  },
+  {
+   "id": "Common:MigrateCurrentTariff",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "τιμολόγιο is the word for invoice in this section, so it reads 'Current invoice'.",
+   "was": "Τρέχον τιμολόγιο",
+   "s": "Τρέχον πρόγραμμα τιμολόγησης"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "τιμολόγιο is the word for invoice in this section; the tariff is πρόγραμμα τιμολόγησης.",
+   "was": "Ο περιορισμός του νέου τιμολογίου είναι <1>{{storageValue}}</1> του αποθηκευτικού χώρου και ο τρέχων χρησιμοποιούμενος αποθηκευτικός χώρος σας είναι <1>{{currentStorageValue}}</1>.",
+   "s": "Το όριο του νέου προγράμματος τιμολόγησης είναι <1>{{storageValue}}</1> αποθηκευτικού χώρου, ενώ χρησιμοποιείτε ήδη <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "τιμολόγιο is the word for invoice in this section, so it reads 'invoice charges'.",
+   "was": "Οι χρεώσεις τιμολογίου μεταφέρονται από το Stripe στο πορτοφόλι σας.",
+   "s": "Οι χρεώσεις του προγράμματος τιμολόγησης μεταφέρονται από το Stripe στο πορτοφόλι σας."
+  },
+  {
+   "id": "Common:OpenPortalBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Billing section is called Χρεώσεις.",
+   "was": "Μετάβαση στην τιμολόγηση του χώρου εργασίας",
+   "s": "Μετάβαση στις χρεώσεις του χώρου εργασίας"
+  },
+  {
+   "id": "Common:AutoTopUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "ανανέωση means 'renewal', the word used for subscriptions; top-up is φόρτιση.",
+   "was": "Αυτόματη ανανέωση",
+   "s": "Αυτόματη φόρτιση"
+  },
+  {
+   "id": "Common:PromoCreditsFootnote",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "ανανέωση means 'renewal'; auto top-up is αυτόματη φόρτιση.",
+   "was": "Οι πιστώσεις προσφοράς χρησιμοποιούνται πρώτες και δεν επιστρέφονται. Η αυτόματη ανανέωση λαμβάνει υπόψη μόνο τις αγορασμένες πιστώσεις.",
+   "s": "Οι πιστώσεις προσφοράς χρησιμοποιούνται πρώτες και δεν επιστρέφονται. Η αυτόματη φόρτιση λαμβάνει υπόψη μόνο τις αγορασμένες πιστώσεις."
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The button says 'Renew & Upgrade' instead of 'Top up & Upgrade'.",
+   "was": "Ανανέωση & Αναβάθμιση",
+   "s": "Φόρτιση & αναβάθμιση"
+  },
+  {
+   "id": "Common:TopUpAndUpgradeHint",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Top-up amounts are called 'renewal amounts', and rounding up is lost.",
+   "was": "Το πορτοφόλι σας θα συμπληρωθεί με <1>{{currency}}</1> και ο επιλεγμένος χώρος αποθήκευσης θα αγοραστεί αυτόματα. Τα ποσά ανανέωσης στρογγυλοποιούνται στο επόμενο ακέραιο δολάριο.",
+   "s": "Το πορτοφόλι σας θα φορτιστεί με <1>{{currency}}</1> και ο επιλεγμένος αποθηκευτικός χώρος θα αγοραστεί αυτόματα. Τα ποσά φόρτισης στρογγυλοποιούνται προς τα επάνω στο επόμενο ακέραιο δολάριο."
+  },
+  {
+   "id": "Common:TopUpDeclined",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "ανανεώθηκε means 'was renewed/refreshed', not 'was topped up'.",
+   "was": "Η πληρωμή σας απορρίφθηκε και το πορτοφόλι δεν ανανεώθηκε. Ελέγξτε τον τρόπο πληρωμής και δοκιμάστε ξανά.",
+   "s": "Η πληρωμή σας απορρίφθηκε και το πορτοφόλι δεν φορτίστηκε. Ελέγξτε τον τρόπο πληρωμής και δοκιμάστε ξανά."
+  },
+  {
+   "id": "Common:TopUpDeclinedTopUpAgain",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "ανανεώνω means 'renew/refresh', not 'top up'.",
+   "was": "Η πληρωμή σας απορρίφθηκε, επομένως το πορτοφόλι δεν ανανεώθηκε. Δοκιμάστε ξανά να το ανανεώσετε ή χρησιμοποιήστε άλλον τρόπο πληρωμής.",
+   "s": "Η πληρωμή σας απορρίφθηκε, επομένως το πορτοφόλι δεν φορτίστηκε. Δοκιμάστε να το φορτίσετε ξανά ή χρησιμοποιήστε άλλον τρόπο πληρωμής."
+  },
+  {
+   "id": "Common:TopUpUnconfirmed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "ανανεώσετε means 'renew/refresh', not 'top up'.",
+   "was": "Δεν ήταν δυνατή η επιβεβαίωση της πληρωμής σας. Ελέγξτε το υπόλοιπο του πορτοφολιού πριν το ανανεώσετε ξανά.",
+   "s": "Δεν ήταν δυνατή η επιβεβαίωση της πληρωμής σας. Ελέγξτε το υπόλοιπο του πορτοφολιού πριν το φορτίσετε ξανά."
+  },
+  {
+   "id": "Common:WalletTopUpSuccessTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "ανανεώθηκε means 'was renewed', not 'was topped up', and the article is missing.",
+   "was": "Πορτοφόλι ανανεώθηκε",
+   "s": "Το πορτοφόλι φορτίστηκε"
+  },
+  {
+   "id": "Common:ToppedUpWallet",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Wallet is translated as λογαριασμός ('account').",
+   "was": "Έχετε προσθέσει επιτυχώς χρήματα στον λογαριασμό σας.",
+   "s": "Το πορτοφόλι σας φορτίστηκε με επιτυχία."
+  },
+  {
+   "id": "Common:TopUpWallet",
+   "type": "style",
+   "sev": "major",
+   "d": "Addresses the user informally in the singular, and top up is φόρτιση.",
+   "was": "Συμπλήρωσε το πορτοφόλι σου",
+   "s": "Φόρτιση πορτοφολιού"
+  },
+  {
+   "id": "Common:AdditionalBackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is φόρτιση/φορτίζω, not συμπληρώνω ('fill in').",
+   "was": "Πρόσθετα αντίγραφα ασφαλείας μη διαθέσιμα — συμπληρώστε το πορτοφόλι",
+   "s": "Πρόσθετα αντίγραφα ασφαλείας μη διαθέσιμα — φορτίστε το πορτοφόλι"
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is φόρτιση/φορτίζω, not συμπληρώνω ('fill in').",
+   "was": "Τα αντίγραφα ασφαλείας δεν είναι διαθέσιμα — συμπληρώστε το πορτοφόλι",
+   "s": "Τα αντίγραφα ασφαλείας δεν είναι διαθέσιμα — φορτίστε το πορτοφόλι"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is φόρτιση/φορτίζω, not συμπληρώνω ('fill in').",
+   "was": "Το πορτοφόλι σας έχει ανεπαρκή υπόλοιπο. Παρακαλούμε συμπληρώστε το πορτοφόλι σας.",
+   "s": "Το πορτοφόλι σας έχει ανεπαρκές υπόλοιπο. Φορτίστε το πορτοφόλι σας."
+  },
+  {
+   "id": "Common:BillingWalletCardDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top-up is φόρτιση on the wallet page.",
+   "was": "Υπόλοιπο, αναπλήρωση και ιστορικό συναλλαγών",
+   "s": "Υπόλοιπο, φόρτιση και ιστορικό συναλλαγών"
+  },
+  {
+   "id": "Common:PaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top-ups are φορτίσεις, not φορτώσεις ('loadings').",
+   "was": "Πληρώνει το πρόγραμμα και τις φορτώσεις του πορτοφολιού.",
+   "s": "Πληρώνει το πρόγραμμα και τις φορτίσεις του πορτοφολιού."
+  },
+  {
+   "id": "Common:RecommendedTopUpAmount",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "An amount of money is ποσό, not ποσότητα, and top-up is φόρτιση.",
+   "was": "Συνιστώμενη ποσότητα αναπλήρωσης: {{amount}}",
+   "s": "Συνιστώμενο ποσό φόρτισης: {{amount}}"
+  },
+  {
+   "id": "Common:TopUpAndPay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Top up button and its other variants say Φόρτιση.",
+   "was": "Επαναφόρτιση & Πληρωμή",
+   "s": "Φόρτιση & πληρωμή"
+  },
+  {
+   "id": "Common:TopUpAndRenew",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Top up button and its other variants say Φόρτιση.",
+   "was": "Επαναφόρτιση & Ανανέωση",
+   "s": "Φόρτιση & ανανέωση"
+  },
+  {
+   "id": "DocsConnect:TopUpAndBuy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Top up button and its other variants say Φόρτιση.",
+   "was": "Επαναφόρτιση & Αγορά",
+   "s": "Φόρτιση & αγορά"
+  },
+  {
+   "id": "DocsConnect:TopUpHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is φόρτιση/φορτίζω elsewhere, and rounding up is lost.",
+   "was": "Το πορτοφόλι σας θα συμπληρωθεί με <1>{{amount}}</1> και η επιλεγμένη συνδρομή θα αγοραστεί αυτόματα. Τα ποσά επαναφόρτισης στρογγυλοποιούνται στο επόμενο ακέραιο δολάριο.",
+   "s": "Το πορτοφόλι σας θα φορτιστεί με <1>{{amount}}</1> και η επιλεγμένη συνδρομή θα αγοραστεί αυτόματα. Τα ποσά φόρτισης στρογγυλοποιούνται προς τα επάνω στο επόμενο ακέραιο δολάριο."
+  },
+  {
+   "id": "Common:TopUpCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is φόρτιση elsewhere.",
+   "was": "Επαναφόρτιση Πιστώσεων",
+   "s": "Φόρτιση πιστώσεων"
+  },
+  {
+   "id": "Common:TopUpInProgress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is φόρτιση elsewhere.",
+   "was": "Αναπλήρωση σε εξέλιξη",
+   "s": "Φόρτιση σε εξέλιξη"
+  },
+  {
+   "id": "Common:TopUpTakeSomeTimeToComplete",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top-up is φόρτιση elsewhere.",
+   "was": "Η επαναφόρτιση ενδέχεται να χρειαστεί κάποιο χρόνο για να ολοκληρωθεί.",
+   "s": "Η φόρτιση ενδέχεται να χρειαστεί κάποιο χρόνο για να ολοκληρωθεί"
+  },
+  {
+   "id": "Common:WalletRefilled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The wallet is topped up with φορτίζω elsewhere, not συμπληρώνω ('fill in').",
+   "was": "Το πορτοφόλι συμπληρώθηκε",
+   "s": "Το πορτοφόλι φορτίστηκε"
+  },
+  {
+   "id": "Common:WalletToppedUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is φορτίζω elsewhere.",
+   "was": "Το πορτοφόλι έχει επαναφορτιστεί με επιτυχία",
+   "s": "Το πορτοφόλι φορτίστηκε με επιτυχία"
+  },
+  {
+   "id": "Common:WalletTopUpRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Top up is φόρτιση, not συμπλήρωση ('filling in').",
+   "was": "Απαιτείται συμπλήρωση: {{currency}}",
+   "s": "Απαιτείται φόρτιση: {{currency}}"
+  },
+  {
+   "id": "Common:WouldYouLikeToEnableAutoTopUps",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is called Αυτόματες φορτίσεις.",
+   "was": "Θα θέλατε να ενεργοποιήσετε τις αυτόματες επαναφορτίσεις για να μην εξαντλείται ποτέ το υπόλοιπό σας;",
+   "s": "Θα θέλατε να ενεργοποιήσετε τις αυτόματες φορτίσεις για να μην εξαντλείται ποτέ το υπόλοιπό σας;"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackProcessingTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Credits are called πόντοι ('points') instead of πιστώσεις.",
+   "was": "Προσθήκη πόντων στο πορτοφόλι σας",
+   "s": "Προσθήκη πιστώσεων στο πορτοφόλι σας"
+  },
+  {
+   "id": "Common:AvailableCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Credits are πιστώσεις elsewhere, not πιστώματα.",
+   "was": "Διαθέσιμα πιστώματα",
+   "s": "Διαθέσιμες πιστώσεις"
+  },
+  {
+   "id": "Common:AIProviderOutOfCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Credits are πιστώσεις elsewhere, not μονάδες ('units').",
+   "was": "Οι μονάδες στον πάροχο AI εξαντλήθηκαν",
+   "s": "Οι πιστώσεις στον πάροχο AI εξαντλήθηκαν"
+  },
+  {
+   "id": "Common:BackupList",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'spare list' instead of 'list of backups'.",
+   "was": "Εφεδρική λίστα",
+   "s": "Λίστα αντιγράφων ασφαλείας"
+  },
+  {
+   "id": "Common:BackupNotAllowedInFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The backup file is αρχείο αντιγράφου ασφαλείας elsewhere.",
+   "was": "Το εφεδρικό αρχείο δεν μπορεί να αποθηκευτεί στον χώρο Συμπλήρωσης Φορμών, καθώς αυτός ο τύπος χώρου μπορεί να περιέχει μόνο φόρμες PDF.",
+   "s": "Το αρχείο αντιγράφου ασφαλείας δεν μπορεί να αποθηκευτεί στον χώρο Συμπλήρωσης Φορμών, καθώς αυτός ο τύπος χώρου μπορεί να περιέχει μόνο φόρμες PDF."
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive is missing after Δωμάτιο.",
+   "was": "Δωμάτιο αντίγραφα ασφαλείας",
+   "s": "Δωμάτιο αντιγράφων ασφαλείας"
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads 'codes of the backup copies'; these are spare sign-in codes, εφεδρικοί κωδικοί in the rest of the dialog.",
+   "was": "Κωδικοί αντιγράφων ασφαλείας",
+   "s": "Εφεδρικοί κωδικοί"
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Says 'security codes', while the text of the same dialog says εφεδρικοί κωδικοί.",
+   "was": "κωδικοί ασφαλείας:",
+   "s": "εφεδρικοί κωδικοί:"
+  },
+  {
+   "id": "Files:ShareFolderAction",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The dialog title for an action reads 'Shared folder' (a thing); the matching room and space titles use Κοινή χρήση.",
+   "was": "Φάκελος κοινής χρήσης",
+   "s": "Κοινή χρήση φακέλου"
+  },
+  {
+   "id": "Common:ShareFolder",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Μοιράστε means 'distribute/split'; the matching document title says Κοινή χρήση.",
+   "was": "Μοιράστε αυτόν τον φάκελο",
+   "s": "Κοινή χρήση αυτού του φακέλου"
+  },
+  {
+   "id": "Common:BlockFile",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Μπλοκ is a noun ('block, pad') and does not pair with its counterpart Ξεκλείδωμα; the action locks the file.",
+   "was": "Μπλοκ",
+   "s": "Κλείδωμα"
+  },
+  {
+   "id": "Common:Archives",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The filter for compressed files reads 'acts of archiving'.",
+   "was": "Αρχειοθετήσεις",
+   "s": "Συμπιεσμένα αρχεία"
+  },
+  {
+   "id": "Common:AccessSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is Πρόσβαση in the singular elsewhere.",
+   "was": "Προσβάσεις",
+   "s": "Πρόσβαση"
+  },
+  {
+   "id": "Consent:DenyButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button label stands in the genitive ('of denial').",
+   "was": "Άρνησης",
+   "s": "Άρνηση"
+  },
+  {
+   "id": "Common:DeletePermanently",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A noun is combined with an adverb; the same action is Οριστική διαγραφή elsewhere.",
+   "was": "Διαγραφή μόνιμα",
+   "s": "Οριστική διαγραφή"
+  },
+  {
+   "id": "Common:AndMore",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads 'even more' instead of a count of further items.",
+   "was": "και <1>{{count}} ακόμα περισσότερα</1>",
+   "s": "και <1>{{count}} ακόμη</1>"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "περισσότερα is a comparative and does not work after a number of further items.",
+   "was": "και <1>{{count}} περισσότερα</1>",
+   "s": "και <1>{{count}} ακόμη</1>"
+  },
+  {
+   "id": "Common:TrashSection",
+   "type": "spelling",
+   "sev": "major",
+   "d": "απορριμμάτων is spelled with a double μ.",
+   "was": "Κάδος απορριμάτων",
+   "s": "Κάδος απορριμμάτων"
+  },
+  {
+   "id": "DeleteDialog:MoveFilesAndFoldersToTrash",
+   "type": "spelling",
+   "sev": "major",
+   "d": "απορριμμάτων is spelled with a double μ.",
+   "was": "Τα <1>αρχεία ({{filesCount}})</1> και οι <1>φάκελοι ({{foldersCount}})</1> θα μετακινηθούν στον Κάδο απορριμάτων, όπου μπορείτε να τα επαναφέρετε για 30 ημέρες. Μετά από αυτό, θα διαγραφούν οριστικά.",
+   "s": "Τα <1>αρχεία ({{filesCount}})</1> και οι <1>φάκελοι ({{foldersCount}})</1> θα μετακινηθούν στον Κάδο απορριμμάτων, όπου μπορείτε να τα επαναφέρετε για 30 ημέρες. Μετά από αυτό, θα διαγραφούν οριστικά."
+  },
+  {
+   "id": "DeleteDialog:MoveFilesToTrash",
+   "type": "spelling",
+   "sev": "major",
+   "d": "απορριμμάτων is spelled with a double μ.",
+   "was": "Τα <1>αρχεία ({{filesCount}})</1> θα μετακινηθούν στον Κάδο απορριμάτων, όπου μπορείτε να τα επαναφέρετε για 30 ημέρες. Μετά από αυτό, θα διαγραφούν οριστικά.",
+   "s": "Τα <1>αρχεία ({{filesCount}})</1> θα μετακινηθούν στον Κάδο απορριμμάτων, όπου μπορείτε να τα επαναφέρετε για 30 ημέρες. Μετά από αυτό, θα διαγραφούν οριστικά."
+  },
+  {
+   "id": "DeleteDialog:MoveFoldersToTrash",
+   "type": "spelling",
+   "sev": "major",
+   "d": "απορριμμάτων is spelled with a double μ.",
+   "was": "Οι <1>φάκελοι ({{foldersCount}})</1> θα μετακινηθούν στον Κάδο απορριμάτων, όπου μπορείτε να τους επαναφέρετε για 30 ημέρες. Μετά από αυτό, θα διαγραφούν οριστικά.",
+   "s": "Οι <1>φάκελοι ({{foldersCount}})</1> θα μετακινηθούν στον Κάδο απορριμμάτων, όπου μπορείτε να τους επαναφέρετε για 30 ημέρες. Μετά από αυτό, θα διαγραφούν οριστικά."
+  },
+  {
+   "id": "DeleteDialog:MoveItemToTrash",
+   "type": "spelling",
+   "sev": "major",
+   "d": "απορριμμάτων is spelled with a double μ.",
+   "was": "Το στοιχείο <1>{{name}}</1> θα μετακινηθεί στον Κάδο απορριμάτων, όπου μπορείτε να το επαναφέρετε για 30 ημέρες. Μετά από αυτό, θα διαγραφεί οριστικά.",
+   "s": "Το στοιχείο <1>{{name}}</1> θα μετακινηθεί στον Κάδο απορριμμάτων, όπου μπορείτε να το επαναφέρετε για 30 ημέρες. Μετά από αυτό, θα διαγραφεί οριστικά."
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is Κάδος απορριμμάτων, not the colloquial σκουπίδια.",
+   "was": "Γίνεται μετακίνηση στα σκουπίδια",
+   "s": "Γίνεται μετακίνηση στον Κάδο απορριμμάτων"
+  },
+  {
+   "id": "Webhooks:FileTrashed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is Κάδος απορριμμάτων, not the colloquial σκουπίδια.",
+   "was": "Το αρχείο μεταφέρθηκε στα σκουπίδια",
+   "s": "Το αρχείο μεταφέρθηκε στον Κάδο απορριμμάτων"
+  },
+  {
+   "id": "Webhooks:FolderTrashed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Trash is Κάδος απορριμμάτων, not the colloquial σκουπίδια.",
+   "was": "Ο φάκελος μεταφέρθηκε στα σκουπίδια",
+   "s": "Ο φάκελος μεταφέρθηκε στον Κάδο απορριμμάτων"
+  },
+  {
+   "id": "Common:IncorrectDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is τομέας elsewhere, not left in English.",
+   "was": "Λανθασμένο domain",
+   "s": "Λανθασμένος τομέας"
+  },
+  {
+   "id": "Settings:AddTrustedDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is τομέας elsewhere, not left in English.",
+   "was": "Προσθήκη αξιόπιστου domain",
+   "s": "Προσθήκη αξιόπιστου τομέα"
+  },
+  {
+   "id": "Settings:AllDomains",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is τομέας elsewhere, not left in English.",
+   "was": "Οποιοιδήποτε domain",
+   "s": "Οποιοιδήποτε τομείς"
+  },
+  {
+   "id": "Settings:CustomDomains",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Domain is τομέας elsewhere, not left in English.",
+   "was": "Προσαρμοσμένα domain",
+   "s": "Προσαρμοσμένοι τομείς"
+  },
+  {
+   "id": "Settings:SingleSignOn",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "εγγραφή means 'registration'; single sign-on is ενιαία σύνδεση elsewhere.",
+   "was": "Ενιαία εγγραφή",
+   "s": "Ενιαία σύνδεση"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatching",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Χαρτογράφηση is a literal calque of 'mapping'; the LDAP page says Αντιστοίχιση.",
+   "was": "Χαρτογράφηση χαρακτηριστικών",
+   "s": "Αντιστοίχιση χαρακτηριστικών"
+  },
+  {
+   "id": "Profile:AutoDeleteTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sessions are συνεδρίες on the same page.",
+   "was": "Όλες οι περίοδοι λειτουργίας που είναι παλαιότερες από 60 ημέρες θα διαγραφούν αυτόματα.",
+   "s": "Όλες οι συνεδρίες που είναι παλαιότερες από 60 ημέρες θα διαγραφούν αυτόματα."
+  },
+  {
+   "id": "Settings:SessionLifetimeMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting it refers to is named Διάρκεια ζωής συνεδρίας.",
+   "was": "Η επιλογή Διάρκεια περιόδου λειτουργίας επιτρέπει τον καθορισμό του χρόνου (σε λεπτά) πριν οι χρήστες του χώρου εργασίας χρειαστεί να εισάγουν ξανά τα διαπιστευτήρια του χώρου εργασίας για να έχουν πρόσβαση σε αυτόν.",
+   "s": "Η ρύθμιση «Διάρκεια ζωής συνεδρίας» επιτρέπει τον καθορισμό του χρόνου (σε λεπτά) πριν οι χρήστες του χώρου εργασίας χρειαστεί να εισαγάγουν ξανά τα διαπιστευτήριά τους για να έχουν πρόσβαση σε αυτόν."
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Session is συνεδρία in the settings it refers to.",
+   "was": "Η προεπιλεγμένη διάρκεια περιόδου λειτουργίας είναι 20 λεπτά. Ενεργοποιήστε αυτή την επιλογή για να την ορίσετε σε 1 έτος. Για να ορίσετε τη δική σας τιμή, μεταβείτε στις Ρυθμίσεις.",
+   "s": "Η προεπιλεγμένη διάρκεια ζωής συνεδρίας είναι 20 λεπτά. Ενεργοποιήστε αυτή την επιλογή για να την ορίσετε σε 1 έτος. Για να ορίσετε τη δική σας τιμή, μεταβείτε στις Ρυθμίσεις."
+  },
+  {
+   "id": "Settings:PasswordMinLenght",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is κωδικός πρόσβασης elsewhere, not συνθηματικό.",
+   "was": "Ελάχιστο μήκος συνθηματικού",
+   "s": "Ελάχιστο μήκος κωδικού πρόσβασης"
+  },
+  {
+   "id": "Common:DeleteKey",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'encryption' is lost, though API keys are also deleted in the interface.",
+   "was": "Διαγραφή κλειδιού",
+   "s": "Διαγραφή κλειδιού κρυπτογράφησης"
+  },
+  {
+   "id": "Common:CompletedForms",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form is φόρμα elsewhere, not έντυπο.",
+   "was": "Ολοκληρωμένα έντυπα",
+   "s": "Ολοκληρωμένες φόρμες"
+  },
+  {
+   "id": "Common:EmptyMyForms",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form is φόρμα elsewhere, not έντυπο.",
+   "was": "Δεν έχετε ακόμη κανένα έντυπο. Δημιουργήστε ή ανεβάστε ένα έντυπο για να ξεκινήσετε.",
+   "s": "Δεν έχετε ακόμη καμία φόρμα. Δημιουργήστε ή μεταφορτώστε μια φόρμα για να ξεκινήσετε."
+  },
+  {
+   "id": "Common:TourInProgress",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Form is φόρμα elsewhere, not έντυπο.",
+   "was": "Κάθε φάκελος αντιστοιχεί σε ένα συγκεκριμένο έντυπο και περιέχει αρχεία προσχεδίου από άτομα που ξεκίνησαν να συμπληρώνουν αλλά δεν έχουν υποβάλει ακόμα.",
+   "s": "Κάθε φάκελος αντιστοιχεί σε μια συγκεκριμένη φόρμα και περιέχει πρόχειρα αρχεία από άτομα που ξεκίνησαν να συμπληρώνουν αλλά δεν έχουν υποβάλει ακόμα."
+  },
+  {
+   "id": "Common:TourCollectData",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Completed forms are translated as 'completed details', and the article τη needs a final ν.",
+   "was": "Ρυθμίστε τη αυτόματη συλλογή δεδομένων από συμπληρωμένα στοιχεία. Εξάγετε τα αποτελέσματα σε XLSX ή συνδέστε μια βάση δεδομένων MySQL.",
+   "s": "Ρυθμίστε την αυτόματη συλλογή δεδομένων από συμπληρωμένες φόρμες. Εξαγάγετε τα αποτελέσματα σε XLSX ή συνδέστε μια βάση δεδομένων MySQL."
+  },
+  {
+   "id": "ConvertPasswordDialog:ConversionPasswordMasterFormCaption",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still names the old oform format instead of PDF form.",
+   "was": "Εισαγάγετε έναν κωδικό πρόσβασης για να αποθηκεύσετε ως oform",
+   "s": "Εισαγάγετε έναν κωδικό πρόσβασης για να αποθηκεύσετε ως φόρμα PDF"
+  },
+  {
+   "id": "Common:ItemsSuccessfullyUploaded",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Ανεβλημένα means 'postponed', not 'uploaded'.",
+   "was": "Ανεβλημένα στοιχεία: {{count}}",
+   "s": "Μεταφορτωμένα στοιχεία: {{count}}"
+  },
+  {
+   "id": "Common:FileFormatNotAllowed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "υποβληθεί means 'submitted' (used for forms), not 'uploaded'.",
+   "was": "Αυτό το αρχείο δεν μπορεί να υποβληθεί επειδή η μορφή του δεν είναι επιτρεπτή.",
+   "s": "Αυτό το αρχείο δεν μπορεί να μεταφορτωθεί επειδή η μορφή του δεν επιτρέπεται."
+  },
+  {
+   "id": "JavascriptSdk:UploadMode",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The noun stands in the nominative after Λειτουργία, and upload is μεταφόρτωση in labels.",
+   "was": "Λειτουργία Ανέβασμα",
+   "s": "Λειτουργία μεταφόρτωσης"
+  },
+  {
+   "id": "JavascriptSdk:UploadLimits",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Ανέβασμας is not a Greek form; upload is μεταφόρτωση in labels.",
+   "was": "Όρια Ανέβασμας",
+   "s": "Όρια μεταφόρτωσης"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSize",
+   "type": "grammar",
+   "sev": "major",
+   "d": "ανέβασμας is not a Greek form; upload is μεταφόρτωση in labels.",
+   "was": "Μέγιστο συνολικό μέγεθος ανέβασμας",
+   "s": "Μέγιστο συνολικό μέγεθος μεταφόρτωσης"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The neuter noun ανέβασμα has a feminine article; upload is μεταφόρτωση.",
+   "was": "Περιορίζει το συνολικό μέγεθος όλων των αρχείων που ανεβάζονται ταυτόχρονα. Εάν το σύνολο υπερβεί το όριο, η ανέβασμα δεν θα ξεκινήσει.",
+   "s": "Περιορίζει το συνολικό μέγεθος όλων των αρχείων που μεταφορτώνονται ταυτόχρονα. Εάν το σύνολο υπερβεί το όριο, η μεταφόρτωση δεν θα ξεκινήσει."
+  },
+  {
+   "id": "JavascriptSdk:TotalSizeMustBeGreater",
+   "type": "grammar",
+   "sev": "major",
+   "d": "ανέβασμας is not a Greek form and ίσος is misspelled as ίνος.",
+   "was": "Ο συνολικός όγκος ανέβασμας πρέπει να είναι μεγαλύτερος ή ίνος από το όριο μεγέθους ανά αρχείο.",
+   "s": "Το συνολικό μέγεθος μεταφόρτωσης πρέπει να είναι μεγαλύτερο ή ίσο με το όριο μεγέθους ανά αρχείο."
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleUploader",
+   "type": "style",
+   "sev": "minor",
+   "d": "Ανεβαστής is an invented word that nobody uses for an uploader.",
+   "was": "Δοκιμάστε μια ενσωμάτωση Ανεβαστή",
+   "s": "Δοκιμάστε μια ενσωμάτωση Εργαλείου μεταφόρτωσης"
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "ανεβαστής is an invented word that nobody uses for an uploader.",
+   "was": "Ενσωματώστε έναν ανεβαστή για να επιτρέψετε στους χρήστες να ανεβάζουν αρχεία στον επιλεγμένο φάκελο.",
+   "s": "Ενσωματώστε ένα εργαλείο μεταφόρτωσης για να επιτρέψετε στους χρήστες να μεταφορτώνουν αρχεία στον επιλεγμένο φάκελο."
+  },
+  {
+   "id": "JavascriptSdk:UploaderPresetInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "uploader is left in English.",
+   "was": "Ενσωματώστε τον uploader έτσι ώστε οι χρήστες να μπορούν να ανεβάζουν έγγραφα στον χώρο εργασίας σας χωρίς εγγραφή. Επιλέξτε τους επιτρεπόμενους τύπους αρχείων για ανέβασμα.",
+   "s": "Ενσωματώστε το εργαλείο μεταφόρτωσης ώστε οι χρήστες να μπορούν να μεταφορτώνουν έγγραφα στον χώρο εργασίας σας χωρίς εγγραφή. Επιλέξτε τους επιτρεπόμενους τύπους αρχείων για μεταφόρτωση."
+  },
+  {
+   "id": "ConvertDialog:FileUploadTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload as a noun is μεταφόρτωση in the other labels.",
+   "was": "Ανέβασμα αρχείου",
+   "s": "Μεταφόρτωση αρχείου"
+  },
+  {
+   "id": "Common:UploadLicenseFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload as a noun is μεταφόρτωση in the other labels.",
+   "was": "Ανέβασμα αρχείου άδειας χρήσης",
+   "s": "Μεταφόρτωση αρχείου άδειας χρήσης"
+  },
+  {
+   "id": "Common:AIAgent",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads 'artificial agent'; the settled term is AI πράκτορας.",
+   "was": "Τεχνητός πράκτορας",
+   "s": "AI πράκτορας"
+  },
+  {
+   "id": "Common:ChooseAIAgent",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads 'artificial agent'; the settled term is AI πράκτορας.",
+   "was": "Επιλέξτε έναν τεχνητό πράκτορα",
+   "s": "Επιλέξτε έναν AI πράκτορα"
+  },
+  {
+   "id": "Common:CreateAIAgent",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads 'artificial agent'; the settled term is AI πράκτορας.",
+   "was": "Δημιουργία τεχνητού πράκτορα",
+   "s": "Δημιουργία AI πράκτορα"
+  },
+  {
+   "id": "Common:CreateAIAgentDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads 'artificial agent'; the settled term is AI πράκτορας.",
+   "was": "Ξεκινήστε να δημιουργείτε τον πρώτο σας τεχνητό πράκτορα",
+   "s": "Ξεκινήστε να δημιουργείτε τον πρώτο σας AI πράκτορα"
+  },
+  {
+   "id": "Common:InvitationToAgent",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads 'artificial agent'; the settled term is AI πράκτορας.",
+   "was": "<1>{{displayName}}</1> σας καλεί να συμμετάσχετε στον τεχνητό πράκτορα <1>{{agentName}}</1>.",
+   "s": "<1>{{displayName}}</1> σας προσκαλεί να συμμετάσχετε στον AI πράκτορα <1>{{agentName}}</1>."
+  },
+  {
+   "id": "Common:NoMCPServersDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Reads 'artificial agent'; the settled term is AI πράκτορας.",
+   "was": "Μεταβείτε στις Ρυθμίσεις >> Ρυθμίσεις AI >> {{mcpServers}} για να συνδέσετε διακομιστές για αυτόν τον τεχνητό πράκτορα.",
+   "s": "Μεταβείτε στις Ρυθμίσεις >> Ρυθμίσεις AI >> {{mcpServers}} για να συνδέσετε διακομιστές για αυτόν τον AI πράκτορα."
+  },
+  {
+   "id": "Common:AIAgents",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες, as in the name of the paid service.",
+   "was": "Πράκτορες Τεχνητής Νοημοσύνης",
+   "s": "AI πράκτορες"
+  },
+  {
+   "id": "Common:AIAgentsEmptyScreenTent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Δείτε τις λεπτομέρειες των πρακτόρων Τεχνητής Νοημοσύνης εδώ",
+   "s": "Δείτε τις λεπτομέρειες των AI πρακτόρων εδώ"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two names for AI agents in one text; the glossary term is AI πράκτορες.",
+   "was": "Αυτή η ενότητα επιτρέπει στους χρήστες να εργάζονται με πράκτορες Τεχνητής Νοημοσύνης — έξυπνους βοηθούς για τη διαχείριση εγγράφων και άλλων εργασιών.\nΓια να αρχίσετε να τους χρησιμοποιείτε, η υπηρεσία AI πρακτόρων και εργαλείων πρέπει να ενεργοποιηθεί από τον υπερδιαχειριστή.",
+   "s": "Αυτή η ενότητα επιτρέπει στους χρήστες να εργάζονται με AI πράκτορες — έξυπνους βοηθούς για τη διαχείριση εγγράφων και άλλων εργασιών.\nΓια να αρχίσετε να τους χρησιμοποιείτε, η υπηρεσία AI πρακτόρων και εργαλείων πρέπει να ενεργοποιηθεί από τον υπερδιαχειριστή."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two names for AI agents in one text; the glossary term is AI πράκτορες.",
+   "was": "Για να δημιουργήσετε και να χρησιμοποιήσετε πράκτορες Τεχνητής Νοημοσύνης, συνδέστε το πορτοφόλι σας και ενεργοποιήστε την υπηρεσία AI πρακτόρων και εργαλείων στις ρυθμίσεις του χώρου εργασίας. Μόλις γίνει αυτό, θα μπορείτε να εργάζεστε με πράκτορες Τεχνητής Νοημοσύνης και να συνεργάζεστε με την ομάδα σας.",
+   "s": "Για να δημιουργήσετε και να χρησιμοποιήσετε AI πράκτορες, συνδέστε το πορτοφόλι σας και ενεργοποιήστε την υπηρεσία AI πρακτόρων και εργαλείων στις ρυθμίσεις του χώρου εργασίας. Μόλις γίνει αυτό, θα μπορείτε να εργάζεστε με AI πράκτορες και να συνεργάζεστε με την ομάδα σας."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledUserTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Οι πράκτορες Τεχνητής Νοημοσύνης δεν είναι ακόμα διαθέσιμοι",
+   "s": "Οι AI πράκτορες δεν είναι ακόμα διαθέσιμοι"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIEnabledUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Μόλις η ομάδα σας σας προσκαλέσει να συνεργαστείτε, οι πράκτορες Τεχνητής Νοημοσύνης θα εμφανιστούν εδώ, έτοιμοι να βοηθήσουν με έγγραφα, διαχείριση γνώσης και καθημερινές εργασίες.",
+   "s": "Μόλις η ομάδα σας σάς προσκαλέσει να συνεργαστείτε, οι AI πράκτορες θα εμφανιστούν εδώ, έτοιμοι να βοηθήσουν με έγγραφα, διαχείριση γνώσης και καθημερινές εργασίες."
+  },
+  {
+   "id": "Common:EmptyAIAgentsUserTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Δεν υπάρχουν ακόμα διαθέσιμοι πράκτορες Τεχνητής Νοημοσύνης",
+   "s": "Δεν υπάρχουν ακόμα διαθέσιμοι AI πράκτορες"
+  },
+  {
+   "id": "Common:EmptyFavoritesAgentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Προσθέστε αστέρι στα αρχεία που δημιουργήθηκαν σε συνομιλίες με πράκτορες Τεχνητής Νοημοσύνης για να τα έχετε πάντα κοντά σας.",
+   "s": "Προσθέστε αστέρι στα αρχεία που δημιουργήθηκαν σε συνομιλίες με AI πράκτορες για να τα έχετε πάντα κοντά σας."
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες, and 'παγκόσμια ανάλυση' is a calque that reads 'worldwide analysis'.",
+   "was": "Ενεργοποιήστε μια βάση γνώσης για τους πράκτορες Τεχνητής Νοημοσύνης. Το σύστημα θα καταχωρίσει τα έγγραφά σας χρησιμοποιώντας το μοντέλο {{modelName}} για να υποστηρίξει την αναζήτηση βάσει ερωτήσεων στα δεδομένα σας. Αυτό το χαρακτηριστικό εστιάζει στην εύρεση σχετικών πληροφοριών, αλλά δεν δημιουργεί περίληψη ή εκτελεί παγκόσμια ανάλυση.",
+   "s": "Ενεργοποιήστε μια βάση γνώσης για τους AI πράκτορες. Το σύστημα θα ευρετηριάσει τα έγγραφά σας χρησιμοποιώντας το μοντέλο {{modelName}} για να υποστηρίξει την αναζήτηση βάσει ερωτήσεων στα δεδομένα σας. Αυτή η λειτουργία εστιάζει στην εύρεση σχετικών πληροφοριών, αλλά δεν δημιουργεί περιλήψεις ούτε εκτελεί συνολική ανάλυση."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Η Βάση Γνώσης είναι επί του παρόντος απενεργοποιημένη. Για να ενεργοποιήσετε τη σημασιολογική αναζήτηση και την επεξεργασία εγγράφων για τους πράκτορες Τεχνητής Νοημοσύνης σας, παρακαλούμε να ρυθμίσετε τον πάροχο embeddings στις ρυθμίσεις του χώρου εργασίας.",
+   "s": "Η Βάση Γνώσης είναι επί του παρόντος απενεργοποιημένη. Για να ενεργοποιήσετε τη σημασιολογική αναζήτηση και την επεξεργασία εγγράφων για τους AI πράκτορές σας, παρακαλούμε να ρυθμίσετε τον πάροχο embeddings στις ρυθμίσεις του χώρου εργασίας."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Η Βάση Γνώσης είναι επί του παρόντος απενεργοποιημένη. Για να ενεργοποιήσετε τη σημασιολογική αναζήτηση και την επεξεργασία εγγράφων για τους πράκτορες Τεχνητής Νοημοσύνης, επικοινωνήστε με τον υπερδιαχειριστή για να ρυθμίσει τον πάροχο embeddings.",
+   "s": "Η Βάση Γνώσης είναι επί του παρόντος απενεργοποιημένη. Για να ενεργοποιήσετε τη σημασιολογική αναζήτηση και την επεξεργασία εγγράφων για τους AI πράκτορες, επικοινωνήστε με τον υπερδιαχειριστή για να ρυθμίσει τον πάροχο embeddings."
+  },
+  {
+   "id": "Common:NoAIAgents",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Δεν υπάρχουν διαθέσιμοι πράκτορες Τεχνητής Νοημοσύνης",
+   "s": "Δεν υπάρχουν διαθέσιμοι AI πράκτορες"
+  },
+  {
+   "id": "Common:NoAIAgentsSearch",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Δεν βρέθηκαν πράκτορες Τεχνητής Νοημοσύνης",
+   "s": "Δεν βρέθηκαν AI πράκτορες"
+  },
+  {
+   "id": "Common:RoleGuestDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορας.",
+   "was": "Έχει πρόσβαση στα δωμάτια στα οποία προσκαλείται και στα κοινόχρηστα αρχεία, δημιουργεί και επεξεργάζεται έγγραφα εάν του έχει εκχωρηθεί αυτός ο ρόλος και βλέπει τα κοινόχρηστα αποτελέσματα που παράγει ο πράκτορας τεχνητής νοημοσύνης.",
+   "s": "Έχει πρόσβαση στα δωμάτια στα οποία προσκαλείται και στα κοινόχρηστα αρχεία, δημιουργεί και επεξεργάζεται έγγραφα εάν του έχει εκχωρηθεί αυτός ο ρόλος και βλέπει τα κοινόχρηστα αποτελέσματα των AI πρακτόρων."
+  },
+  {
+   "id": "Common:RoleNewUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορας.",
+   "was": "Μπαίνει μόνο στα δωμάτια στα οποία προσκαλείται, βλέπει τα αποτελέσματα που παράγει ο πράκτορας τεχνητής νοημοσύνης και τις κοινόχρηστες συνομιλίες. Δεν μπορεί να δημιουργήσει δωμάτια ούτε πράκτορες τεχνητής νοημοσύνης. Πλήρης πρόσβαση στην ενότητα {{sectionName}}.",
+   "s": "Μπαίνει μόνο στα δωμάτια στα οποία προσκαλείται, βλέπει τα αποτελέσματα των AI πρακτόρων και τις κοινόχρηστες συνομιλίες. Δεν μπορεί να δημιουργήσει δωμάτια ούτε AI πράκτορες. Πλήρης πρόσβαση στην ενότητα {{sectionName}}."
+  },
+  {
+   "id": "Common:RolePortalAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Διαχειρίζεται τον χώρο εργασίας: δημιουργεί και αρχειοθετεί δωμάτια, προσκαλεί χρήστες, ρυθμίζει πράκτορες τεχνητής νοημοσύνης και εκχωρεί κατώτερους ρόλους. Πλήρης πρόσβαση στην ενότητα {{sectionName}}.",
+   "s": "Διαχειρίζεται τον χώρο εργασίας: δημιουργεί και αρχειοθετεί δωμάτια, προσκαλεί χρήστες, ρυθμίζει AI πράκτορες και εκχωρεί κατώτερους ρόλους. Πλήρης πρόσβαση στην ενότητα {{sectionName}}."
+  },
+  {
+   "id": "Common:RoleRoomAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Διαχειρίζεται τα δωμάτια που του έχουν ανατεθεί, προσκαλεί χρήστες, δημιουργεί και διαχειρίζεται πράκτορες τεχνητής νοημοσύνης και εκχωρεί κατώτερους ρόλους. Πλήρης πρόσβαση στην ενότητα {{sectionName}}.",
+   "s": "Διαχειρίζεται τα δωμάτια που του έχουν ανατεθεί, προσκαλεί χρήστες, δημιουργεί και διαχειρίζεται AI πράκτορες και εκχωρεί κατώτερους ρόλους. Πλήρης πρόσβαση στην ενότητα {{sectionName}}."
+  },
+  {
+   "id": "Common:UploadFilesPortal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Προσθέστε αρχεία από {{files}}, {{rooms}}, {{forms}} ή από άλλους πράκτορες Τεχνητής Νοημοσύνης",
+   "s": "Προσθέστε αρχεία από {{files}}, {{rooms}}, {{forms}} ή από άλλους AI πράκτορες"
+  },
+  {
+   "id": "Notifications:ActionsWithFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Τα εμβλήματα επισημαίνουν τις δραστηριότητες αρχείων, όπως μεταφορτώσεις, επεξεργασίες και κοινοποιήσεις, στις εφαρμογές {{files}}, {{rooms}}, {{forms}} και Πράκτορες Τεχνητής Νοημοσύνης.",
+   "s": "Τα εμβλήματα επισημαίνουν τις δραστηριότητες αρχείων, όπως μεταφορτώσεις, επεξεργασίες και κοινοποιήσεις, στις εφαρμογές {{files}}, {{rooms}}, {{forms}} και AI πράκτορες."
+  },
+  {
+   "id": "Notifications:RoomsActivityDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Λάβετε άμεσες ειδοποιήσεις μέσω email για νέα κοινόχρηστα αρχεία και φακέλους και για τη δραστηριότητα σε {{files}}, {{rooms}}, {{forms}} και Πράκτορες Τεχνητής Νοημοσύνης.",
+   "s": "Λάβετε άμεσες ειδοποιήσεις μέσω email για νέα κοινόχρηστα αρχεία και φακέλους και για τη δραστηριότητα σε {{files}}, {{rooms}}, {{forms}} και AI πράκτορες."
+  },
+  {
+   "id": "Notifications:RoomUpdateNotify",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Δραστηριότητα σε {{files}}, {{rooms}}, {{forms}} και Πράκτορες Τεχνητής Νοημοσύνης",
+   "s": "Δραστηριότητα σε {{files}}, {{rooms}}, {{forms}} και AI πράκτορες"
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two names for AI agents in one text; the glossary term is AI πράκτορες, and πληρωτέα means 'payable', not 'paid'.",
+   "was": "Ενεργοποιήστε ή απενεργοποιήστε τους AI πράκτορες και εργαλεία σε όλους τους επεξεργαστές {{productName}} και {{organizationName}}. Όταν απενεργοποιηθούν, η ενότητα {{aiSettings}} αποκρύπτεται, οι πράκτορες Τεχνητής Νοημοσύνης καθίστανται μη διαθέσιμοι για όλους τους χρήστες και τα πληρωτέα {{organizationName}} {{aiServices}} δεν είναι πλέον προσβάσιμα. Το ιστορικό αλληλεπιδράσεών σας διατηρείται ασφαλές και αποκαθίσταται πλήρως εάν ενεργοποιήσετε ξανά το {{aiServices}}.",
+   "s": "Ενεργοποιήστε ή απενεργοποιήστε τους AI πράκτορες και εργαλεία σε όλους τους επεξεργαστές {{productName}} και {{organizationName}}. Όταν απενεργοποιηθούν, η ενότητα {{aiSettings}} αποκρύπτεται, οι AI πράκτορες καθίστανται μη διαθέσιμοι για όλους τους χρήστες και η πρόσβαση στα επί πληρωμή {{organizationName}} {{aiServices}} δεν είναι πλέον δυνατή. Το ιστορικό αλληλεπιδράσεών σας διατηρείται ασφαλές και αποκαθίσταται πλήρως εάν ενεργοποιήσετε ξανά τα {{aiServices}}."
+  },
+  {
+   "id": "Settings:DisableAiServicesAgentsDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The glossary term is AI πράκτορες.",
+   "was": "Οι πράκτορες Τεχνητής Νοημοσύνης θα είναι κρυμμένοι για όλους τους χρήστες (το ιστορικό αλληλεπίδρασης θα παραμείνει διατηρημένο).",
+   "s": "Οι AI πράκτορες θα είναι κρυμμένοι για όλους τους χρήστες (το ιστορικό αλληλεπίδρασης θα διατηρηθεί)."
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same panel is called Συνομιλία AI elsewhere.",
+   "was": "Συνομιλία με Τεχνητή Νοημοσύνη",
+   "s": "Συνομιλία AI"
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is Συνομιλία AI elsewhere.",
+   "was": "Συνομιλίες τεχνητής νοημοσύνης",
+   "s": "Συνομιλίες AI"
+  },
+  {
+   "id": "Common:EnableAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is συνομιλία AI elsewhere.",
+   "was": "Χρησιμοποιήστε μια μηχανή αναζήτησης AI για να εμπλουτίσετε τις συνομιλίες τεχνητής νοημοσύνης με πληροφορίες σε πραγματικό χρόνο από το διαδίκτυο",
+   "s": "Χρησιμοποιήστε μια μηχανή αναζήτησης AI για να εμπλουτίσετε τις συνομιλίες AI με πληροφορίες σε πραγματικό χρόνο από το διαδίκτυο"
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI tools are εργαλεία AI elsewhere.",
+   "was": "Επιτυχής ενεργοποίηση υπηρεσίας εργαλείων τεχνητής νοημοσύνης.",
+   "s": "Η υπηρεσία εργαλείων AI ενεργοποιήθηκε με επιτυχία."
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The page name Services is left in English, and AI is spelled out unlike the rest of the AI settings.",
+   "was": "Ενσωματωμένη υπηρεσία Τεχνητής Νοημοσύνης, ενεργοποιείται στη σελίδα <1>Services</1>",
+   "s": "Ενσωματωμένη υπηρεσία AI, ενεργοποιείται στη σελίδα <1>Υπηρεσίες</1>"
+  },
+  {
+   "id": "Common:BuiltInAIService",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI service is υπηρεσία AI elsewhere.",
+   "was": "Ενσωματωμένη υπηρεσία Τεχνητής Νοημοσύνης",
+   "s": "Ενσωματωμένη υπηρεσία AI"
+  },
+  {
+   "id": "AiSuggestions:FormsCreateAFormWithAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Δημιουργία φόρμας με ΤΝ",
+   "s": "Δημιουργία φόρμας με AI"
+  },
+  {
+   "id": "AiSuggestions:FormSpaceCreateAFormWithAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Δημιουργία φόρμας με ΤΝ",
+   "s": "Δημιουργία φόρμας με AI"
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The app has two names: AI Διαιτητής and Διαιτητής ΤΝ; use one.",
+   "was": "AI Διαιτητής",
+   "s": "Διαιτητής AI"
+  },
+  {
+   "id": "Common:ArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Διαιτητής ΤΝ",
+   "s": "Διαιτητής AI"
+  },
+  {
+   "id": "Common:ArbiterDesigningExperts",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Σχεδιασμός των ειδικών ΤΝ σας",
+   "s": "Σχεδιασμός των ειδικών AI σας"
+  },
+  {
+   "id": "Common:ArbiterIntroDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Πολλοί ειδικοί ΤΝ απαντούν στην ερώτησή σας παράλληλα· ένας διαιτητής συνθέτει τις απαντήσεις τους σε μία σταθμισμένη απάντηση.",
+   "s": "Πολλοί ειδικοί AI απαντούν στην ερώτησή σας παράλληλα· ένας διαιτητής συνθέτει τις απαντήσεις τους σε μία σταθμισμένη απάντηση."
+  },
+  {
+   "id": "Common:ArbiterNoModels",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Δεν έχει ρυθμιστεί κανένα μοντέλο ΤΝ για αυτόν τον χώρο εργασίας.",
+   "s": "Δεν έχει ρυθμιστεί κανένα μοντέλο AI για αυτόν τον χώρο εργασίας."
+  },
+  {
+   "id": "Common:ArbiterNonAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Ο Διαιτητής ΤΝ είναι διαθέσιμος μόνο για διαχειριστές. Ζητήστε από έναν υπερδιαχειριστή να τον ρυθμίσει.",
+   "s": "Ο Διαιτητής AI είναι διαθέσιμος μόνο για διαχειριστές. Ζητήστε από τον υπερδιαχειριστή να τον ρυθμίσει."
+  },
+  {
+   "id": "Common:ArbiterOpenAiArbiter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Άνοιγμα Διαιτητή ΤΝ",
+   "s": "Άνοιγμα Διαιτητή AI"
+  },
+  {
+   "id": "Common:ArbiterPageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Υποβάλετε μια ερώτηση, λάβετε ανεξάρτητες απαντήσεις από πολλούς ειδικούς ΤΝ και αφήστε τον διαιτητή να τις σταθμίσει σε μια μοναδική αιτιολογημένη απόφαση.",
+   "s": "Υποβάλετε μια ερώτηση, λάβετε ανεξάρτητες απαντήσεις από πολλούς ειδικούς AI και αφήστε τον διαιτητή να τις σταθμίσει σε μια μοναδική αιτιολογημένη απόφαση."
+  },
+  {
+   "id": "Common:ArbiterPanelReady",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Το πάνελ του Διαιτητή ΤΝ σας είναι έτοιμο.",
+   "s": "Το πάνελ του Διαιτητή AI σας είναι έτοιμο."
+  },
+  {
+   "id": "Common:ArbiterReadyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Ο Διαιτητής ΤΝ είναι έτοιμος",
+   "s": "Ο Διαιτητής AI είναι έτοιμος"
+  },
+  {
+   "id": "Common:ArbiterResetConfigurationTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Επαναφορά ρύθμισης Διαιτητή ΤΝ",
+   "s": "Επαναφορά ρύθμισης Διαιτητή AI"
+  },
+  {
+   "id": "Common:ArbiterSetupTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The abbreviation is AI in the interface, not ΤΝ.",
+   "was": "Ρύθμιση Διαιτητή ΤΝ",
+   "s": "Ρύθμιση Διαιτητή AI"
+  },
+  {
+   "id": "Common:EmptyAIAgentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+   "was": "Ρυθμίστε έναν εξατομικευμένο βοηθό για την ομάδα σας προσθέτοντας μια βάση γνώσεων, επιλέγοντας το ιδανικό μοντέλο και συνδέοντας έναν {{mcpServer}}. Προσκαλέστε τους συναδέλφους σας να συνεργαστούν και αξιοποιήστε στο έπακρο τις δυνατότητες συνομιλίας του πράκτορα.",
+   "s": "Ρυθμίστε έναν εξατομικευμένο βοηθό για την ομάδα σας προσθέτοντας μια βάση γνώσης, επιλέγοντας το ιδανικό μοντέλο και συνδέοντας έναν {{mcpServer}}. Προσκαλέστε τους συναδέλφους σας να συνεργαστούν και αξιοποιήστε στο έπακρο τις δυνατότητες συνομιλίας του πράκτορα."
+  },
+  {
+   "id": "Common:EmptyAIAgentsNotActiveYetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+   "was": "Ενεργοποιήστε τους AI πράκτορες και εργαλεία για να δημιουργείτε πράκτορες με τη δική τους βάση γνώσεων, να τους μοιράζεστε με την ομάδα σας και να τους αφήνετε να εκτελούν εργασίες στις εφαρμογές σας.",
+   "s": "Ενεργοποιήστε τους AI πράκτορες και εργαλεία για να δημιουργείτε πράκτορες με τη δική τους βάση γνώσης, να τους μοιράζεστε με την ομάδα σας και να τους αφήνετε να εκτελούν εργασίες στις εφαρμογές σας."
+  },
+  {
+   "id": "Common:EmptyAIDisabledContactAdminDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+   "was": "Επικοινωνήστε με τον υπερδιαχειριστή για να ενεργοποιήσετε τους AI πράκτορες και εργαλεία και να δημιουργείτε πράκτορες με τη δική τους βάση γνώσεων, να τους μοιράζεστε με την ομάδα σας και να τους αφήνετε να εκτελούν εργασίες στις εφαρμογές σας.",
+   "s": "Επικοινωνήστε με τον υπερδιαχειριστή για να ενεργοποιήσετε τους AI πράκτορες και εργαλεία και να δημιουργείτε πράκτορες με τη δική τους βάση γνώσης, να τους μοιράζεστε με την ομάδα σας και να τους αφήνετε να εκτελούν εργασίες στις εφαρμογές σας."
+  },
+  {
+   "id": "Common:GetAccessToAIModels",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+   "was": "Αποκτήστε πρόσβαση σε ένα ευρύ φάσμα μοντέλων AI, αναζήτηση στο Web και εργαλεία βάσης γνώσεων μέσω των ενσωματώσεων OpenRouter και Exa.",
+   "s": "Αποκτήστε πρόσβαση σε ένα ευρύ φάσμα μοντέλων AI, αναζήτηση στο Web και εργαλεία βάσης γνώσης μέσω των ενσωματώσεων OpenRouter και Exa."
+  },
+  {
+   "id": "Common:KnowledgeBaseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+   "was": "Δώστε στους πράκτορες AI πρόσβαση σε μια βάση γνώσεων. Τα έγγραφά σας ευρετηριάζονται χρησιμοποιώντας το μοντέλο text-embedding-3-small, ώστε οι πράκτορες να μπορούν να αναζητούν και να απαντούν σε ερωτήσεις με βάση τα δεδομένα σας. Αυτή η λειτουργία είναι σχεδιασμένη για την εύρεση σχετικών πληροφοριών, δεν δημιουργεί περιλήψεις ούτε εκτελεί ευρύτερη ανάλυση.",
+   "s": "Δώστε στους AI πράκτορες πρόσβαση σε μια βάση γνώσης. Τα έγγραφά σας ευρετηριάζονται χρησιμοποιώντας το μοντέλο text-embedding-3-small, ώστε οι πράκτορες να μπορούν να αναζητούν και να απαντούν σε ερωτήσεις με βάση τα δεδομένα σας. Αυτή η λειτουργία είναι σχεδιασμένη για την εύρεση σχετικών πληροφοριών, δεν δημιουργεί περιλήψεις ούτε εκτελεί ευρύτερη ανάλυση."
+  },
+  {
+   "id": "Common:KnowledgeDisabledSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+   "was": "Η βάση γνώσεων απενεργοποιήθηκε με επιτυχία",
+   "s": "Η βάση γνώσης απενεργοποιήθηκε με επιτυχία"
+  },
+  {
+   "id": "Common:KnowledgeEnabledSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+   "was": "Η βάση γνώσεων ενεργοποιήθηκε με επιτυχία",
+   "s": "Η βάση γνώσης ενεργοποιήθηκε με επιτυχία"
+  },
+  {
+   "id": "Common:KnowledgeKeyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+   "was": "Εισάγετε το κλειδί API που αποκτήσατε από τον πάροχο της βάσης γνώσεών σας.",
+   "s": "Εισαγάγετε το κλειδί API που αποκτήσατε από τον πάροχο της βάσης γνώσης σας"
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+   "was": "Αναλύουμε και επεξεργαζόμαστε αυτό το αρχείο ώστε να μπορεί να χρησιμοποιηθεί από την τεχνητή νοημοσύνη ως μέρος της βάσης γνώσεων. Μόλις ολοκληρωθεί η προετοιμασία, το αρχείο θα είναι διαθέσιμο για αναζήτηση, περιλήψεις και άλλες λειτουργίες που υποστηρίζονται από την τεχνητή νοημοσύνη.",
+   "s": "Αναλύουμε και επεξεργαζόμαστε αυτό το αρχείο ώστε να μπορεί να χρησιμοποιηθεί από την τεχνητή νοημοσύνη ως μέρος της βάσης γνώσης. Μόλις ολοκληρωθεί η προετοιμασία, το αρχείο θα είναι διαθέσιμο για αναζήτηση, περιλήψεις και άλλες λειτουργίες που υποστηρίζονται από την τεχνητή νοημοσύνη."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is βάση γνώσης elsewhere, not γνώσεων.",
+   "was": "Οι δημιουργοί περιεχομένου μπορούν να χρησιμοποιήσουν τη συνομιλία και να εργαστούν με αρχεία στον χώρο αποθήκευσης αποτελεσμάτων.\nΜπορούν να ανεβάσουν αρχεία στη βάση γνώσεων, αλλά δεν μπορούν να διαχειριστούν χρήστες ή να έχουν πρόσβαση στις ρυθμίσεις του πράκτορα.",
+   "s": "Οι δημιουργοί περιεχομένου μπορούν να χρησιμοποιήσουν τη συνομιλία και να εργαστούν με αρχεία στον χώρο αποθήκευσης αποτελεσμάτων.\nΜπορούν να ανεβάσουν αρχεία στη βάση γνώσης, αλλά δεν μπορούν να διαχειριστούν χρήστες ή να έχουν πρόσβαση στις ρυθμίσεις του πράκτορα."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "chat is left in English though it is συνομιλία elsewhere, and knowledge base is βάση γνώσης.",
+   "was": "Οι θεατές μπορούν να προβάλουν μόνο αρχεία στον χώρο αποθήκευσης αποτελεσμάτων με εξόδους που δημιουργούνται από άλλους.\nΔεν έχουν πρόσβαση στο chat ή τη βάση γνώσεων.",
+   "s": "Οι θεατές μπορούν μόνο να προβάλουν αρχεία στον χώρο αποθήκευσης αποτελεσμάτων με αποτελέσματα που δημιούργησαν άλλοι.\nΔεν έχουν πρόσβαση στη συνομιλία ή στη βάση γνώσης."
+  },
+  {
+   "id": "Common:MCPServers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The singular and the other strings say Διακομιστής MCP; the reversed order is an English calque.",
+   "was": "MCP διακομιστές",
+   "s": "Διακομιστές MCP"
+  },
+  {
+   "id": "Common:MCPSettingTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The singular and the other strings say Διακομιστής MCP; the reversed order is an English calque.",
+   "was": "MCP διακομιστές",
+   "s": "Διακομιστές MCP"
+  },
+  {
+   "id": "Settings:SMTPSettings",
+   "type": "style",
+   "sev": "minor",
+   "d": "The word order copies English; the LDAP page says Ρυθμίσεις LDAP.",
+   "was": "SMTP Ρυθμίσεις",
+   "s": "Ρυθμίσεις SMTP"
+  },
+  {
+   "id": "Settings:ApiKeysCardDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "API keys is left in English; the page title says Κλειδιά API.",
+   "was": "Δημιουργήστε και διαχειριστείτε όλες τις API keys για το {{organizationName}} {{productName}} σας.",
+   "s": "Δημιουργήστε και διαχειριστείτε όλα τα κλειδιά API για το {{organizationName}} {{productName}} σας."
+  },
+  {
+   "id": "Common:UpgradeAutomationApiTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature name stays Automation API in the other strings.",
+   "was": "API αυτοματοποίησης",
+   "s": "Automation API"
+  }
+ ]
+}

@@ -1,0 +1,2461 @@
+{
+ "lang": "ko-KR",
+ "unit": "terms",
+ "at": "2026-12-24T14:47:23.192Z",
+ "terms": {
+  "room": "방",
+  "Virtual Data Room": "가상 데이터 룸",
+  "Public room": "공개 방",
+  "Custom room": "사용자 지정 방",
+  "Collaboration room": "공동 작업실",
+  "form space": "양식 공간",
+  "folder": "폴더",
+  "file": "파일",
+  "form": "양식",
+  "template": "템플릿",
+  "workspace": "워크스페이스",
+  "member": "멤버",
+  "guest": "게스트",
+  "user": "사용자",
+  "group": "그룹",
+  "owner": "소유자",
+  "Full admin": "슈퍼 관리자",
+  "Room admin": "방 관리자",
+  "Form filler": "양식 작성자",
+  "Content creator": "콘텐츠 작성자",
+  "Viewer": "뷰어",
+  "Reviewer": "검토자",
+  "Commenter": "댓글 작성자",
+  "editor (application)": "편집기",
+  "editor (person)": "편집자",
+  "payer": "지불자",
+  "AI agent": "AI 에이전트",
+  "AI agents & tools": "AI 에이전트 및 도구",
+  "AI chat": "AI 채팅",
+  "AI provider": "AI 제공업체",
+  "identity provider": "ID 공급자",
+  "knowledge base": "지식 기반",
+  "skill": "스킬",
+  "quota": "할당량",
+  "storage": "스토리지",
+  "additional storage (add-on)": "추가 저장 공간",
+  "third-party": "타사",
+  "plan": "요금제",
+  "subscription": "구독",
+  "add-on": "애드온",
+  "plugin": "플러그인",
+  "billing": "청구",
+  "payment": "결제",
+  "wallet": "지갑",
+  "top up": "충전",
+  "credits": "크레딧",
+  "invoice": "청구서",
+  "access rights": "액세스 권한",
+  "archive": "아카이브",
+  "trash": "휴지통",
+  "restore": "복원",
+  "reset": "재설정",
+  "duplicate": "복제",
+  "device": "기기",
+  "password": "비밀번호",
+  "secret key": "시크릿 키",
+  "two-factor authentication": "이중 인증",
+  "webhook": "웹훅",
+  "encryption": "암호화",
+  "notification": "알림"
+ },
+ "findings": [
+  {
+   "id": "GroupingRooms:RoomsAddedToGroup",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'객실' is a hotel room; the singular string and the interface use '방'.",
+   "was": "선택한 객실이 <1>{{groupName}}</1>에 추가되었습니다.",
+   "s": "선택한 방이 <1>{{groupName}}</1>에 추가되었습니다."
+  },
+  {
+   "id": "GroupingRooms:RoomsRemovedFromGroup",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'객실' is a hotel room; the singular string and the interface use '방'.",
+   "was": "선택한 객실이 <1>{{groupName}}</1>에서 제거되었습니다.",
+   "s": "선택한 방이 <1>{{groupName}}</1>에서 제거되었습니다."
+  },
+  {
+   "id": "Common:ChangesToTag",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'공간' is the term for form spaces; the string is about rooms ('방').",
+   "was": "이 태그의 변경 사항은 사용되는 모든 공간에 영향을 미칩니다.",
+   "s": "이 태그의 변경 사항은 사용되는 모든 방에 영향을 미칩니다."
+  },
+  {
+   "id": "Common:DeleteNamedTagConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'공간' is the term for form spaces; the string is about rooms ('방').",
+   "was": "<1>{{tagName}}</1> 태그를 삭제하면 사용된 모든 공간에서 제거됩니다.",
+   "s": "<1>{{tagName}}</1> 태그를 삭제하면 사용된 모든 방에서 제거됩니다."
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'공간' is the term for form spaces; the string is about rooms ('방').",
+   "was": "이 태그를 삭제하면 사용된 모든 공간에서 제거됩니다.",
+   "s": "이 태그를 삭제하면 사용된 모든 방에서 제거됩니다."
+  },
+  {
+   "id": "Common:ManageGroupRooms",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'공간 그룹' is the term for space groups; this one is about room groups.",
+   "was": "공간 그룹 관리",
+   "s": "방 그룹 관리"
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'공간 할당량' reads as disk space or form space quota; the string is about the room quota.",
+   "was": "공간 할당량 제한에 도달했습니다.",
+   "s": "방 할당량 제한에 도달했습니다."
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The room is not mentioned, while the sibling strings name the agent, skill set and knowledge base.",
+   "was": "저장 공간 제한을 초과했습니다 (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "방 저장 공간 제한을 초과했습니다 (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'폼' and '매니저' are used where the interface says '양식' and '관리자'.",
+   "was": "이 폼 공간에 접근할 수 있는 사용자를 관리합니다. 권한을 제어하려면 폼 관리자 및 폼 매니저를 추가하세요.",
+   "s": "이 양식 공간에 액세스할 수 있는 사용자를 관리합니다. 권한을 제어하려면 양식 공간 관리자 및 양식 관리자를 추가하세요."
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'폼' and '플랜' are used where the interface says '양식' and '요금제'.",
+   "was": "이 폼 공간의 구독 플랜 및 결제 정보를 관리하세요.",
+   "s": "이 양식 공간의 구독 요금제 및 결제 정보를 관리하세요."
+  },
+  {
+   "id": "Common:FormAdmins",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'폼' is used where the interface says '양식'; it must also differ from 'Form managers'.",
+   "was": "폼 관리자",
+   "s": "양식 공간 관리자"
+  },
+  {
+   "id": "Common:FormManagers",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'form management' instead of the people who manage forms.",
+   "was": "양식 관리",
+   "s": "양식 관리자"
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'폼' is used where the interface says '양식'.",
+   "was": "폼 제출물을 조회하고 관리할 수 있는 사용자.",
+   "s": "양식 제출물을 조회하고 관리할 수 있는 사용자."
+  },
+  {
+   "id": "Common:AIFeatureFormInsights",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'폼' is used where the interface says '양식'.",
+   "was": "폼 데이터에서 인사이트 찾기",
+   "s": "양식 데이터에서 인사이트 찾기"
+  },
+  {
+   "id": "Common:RoleFormFiller",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'작성기' is a tool that fills forms, not a person; other strings call the role '양식 작성자'.",
+   "was": "양식 작성기",
+   "s": "양식 작성자"
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Form Filler role is called '응답자' here but '양식 작성자' elsewhere.",
+   "was": "편집하면 제출이 일시 중지되고 양식이 응답자에게 숨겨집니다.",
+   "s": "편집하면 제출이 일시 중지되고 양식이 양식 작성자에게 숨겨집니다."
+  },
+  {
+   "id": "Common:RoleCommentator",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'주석자' means an annotator of texts and does not match '댓글 달기' used for commenting.",
+   "was": "주석자",
+   "s": "댓글 작성자"
+  },
+  {
+   "id": "Common:Commentator",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The same commenting role has another name than in the role list, and commenting is '댓글' elsewhere.",
+   "was": "주석 추가자",
+   "s": "댓글 작성자"
+  },
+  {
+   "id": "Common:Commenting",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Commenting is '댓글 달기' in the access descriptions, here it is '주석 추가'.",
+   "was": "주석 추가",
+   "s": "댓글 달기"
+  },
+  {
+   "id": "Common:RoleCommentatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Commenting is '댓글 달기' in the other access descriptions.",
+   "was": "기존 파일 작업: 보기, 주석 달기.",
+   "s": "기존 파일 작업: 보기, 댓글 달기."
+  },
+  {
+   "id": "Common:RoleEditorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Commenting is '댓글 달기' in the other access descriptions.",
+   "was": "기존 파일 작업: 보기, 편집, 양식 채우기, 검토, 주석 달기.",
+   "s": "기존 파일 작업: 보기, 편집, 양식 채우기, 검토, 댓글 달기."
+  },
+  {
+   "id": "Common:RoleFormFillerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Commenting is '댓글 달기' in the other access descriptions.",
+   "was": "기존 파일 작업: 보기, 양식 채우기, 검토, 주석 달기.",
+   "s": "기존 파일 작업: 보기, 양식 채우기, 검토, 댓글 달기."
+  },
+  {
+   "id": "Common:RoleReviewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Commenting is '댓글 달기' in the other access descriptions.",
+   "was": "기존 파일 작업: 보기, 검토, 주석 달기.",
+   "s": "기존 파일 작업: 보기, 검토, 댓글 달기."
+  },
+  {
+   "id": "Common:EditorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Commenting is '댓글 달기' in the other access descriptions, here '의견 작성'.",
+   "was": "기존 파일 작업: 보기, 편집, 검토, 의견 작성.",
+   "s": "기존 파일 작업: 보기, 편집, 검토, 댓글 달기."
+  },
+  {
+   "id": "Common:Duplicate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'중복' means a redundant duplicate; the menu action that makes a copy is '복제'.",
+   "was": "중복",
+   "s": "복제"
+  },
+  {
+   "id": "Common:Credit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'신용' is creditworthiness; the label is the transaction type for money coming in.",
+   "was": "신용",
+   "s": "입금"
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'raise the credit score'; the field sets the balance up to which credits are topped up.",
+   "was": "신용 점수를 올려",
+   "s": "크레딧 자동 충전 목표 금액"
+  },
+  {
+   "id": "Common:CancelChange",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'change the cancellation' instead of 'cancel the change' on an action link.",
+   "was": "취소 변경",
+   "s": "변경 취소"
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'cancel the button text' instead of 'text of the Cancel button'.",
+   "was": "버튼 텍스트 취소",
+   "s": "취소 버튼 텍스트"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'{{count}} 이상' means '{{count}} or more', not '{{count}} additional items'.",
+   "was": "및 <1>{{count}} 이상</1>",
+   "s": "및 <1>추가 {{count}}개</1>"
+  },
+  {
+   "id": "Common:AccessRights",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'권리' is a legal right; access rights are '액세스 권한' everywhere else.",
+   "was": "액세스 권리",
+   "s": "액세스 권한"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights are '액세스 권한' in the interface, not '접근 권한'.",
+   "was": "접근 권한이 변경되었습니다.",
+   "s": "액세스 권한이 변경되었습니다."
+  },
+  {
+   "id": "Settings:SharedFilesAndFoldersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Access rights are '액세스 권한' in the interface; also the files are shared by other users, not with them.",
+   "was": "다른 사용자와 공유된 파일 및 폴더는 <1>{{sectionName}}</1>으로 가져오게 됩니다.<br><1>참고:</1> 가져오는 동안 일부 접근 권한이 손실될 수 있습니다.",
+   "s": "다른 사용자가 공유한 파일 및 폴더를 <1>{{sectionName}}</1>(으)로 가져옵니다.<br><1>참고:</1> 가져오는 동안 일부 액세스 권한이 손실될 수 있습니다."
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'편집자' is a person; the RTL support is for the editor applications ('편집기').",
+   "was": "참고: 베타 모드에서는 워크스페이스 인터페이스에 대해 RTL 언어를 활성화할 수 있습니다. 편집자를 위한 RTL 지원이 곧 제공될 예정입니다.",
+   "s": "참고: 베타 모드에서는 워크스페이스 인터페이스에 대해 RTL 언어를 활성화할 수 있습니다. 편집기의 RTL 지원이 곧 제공될 예정입니다."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The Viewer role is '뷰어', not '시청자' (TV audience); knowledge base is '지식 기반'; the first sentence is garbled.",
+   "was": "시청자는 다른 사람이 생성한 출력 결과 저장소의 파일만 볼 수 있습니다.\n그들은 채팅이나 지식 베이스에 접근할 수 없습니다.",
+   "s": "뷰어는 결과 저장소에서 다른 사람이 생성한 출력 파일만 볼 수 있습니다.\n채팅이나 지식 기반에는 액세스할 수 없습니다."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Content creator role is '콘텐츠 작성자' elsewhere, not '콘텐츠 제작자'.",
+   "was": "콘텐츠 제작자는 채팅을 사용하고 결과 저장소에서 파일을 작업할 수 있습니다.\n그들은 지식 기반에 파일을 업로드할 수 있지만 사용자 관리나 에이전트 설정에 접근할 수는 없습니다.",
+   "s": "콘텐츠 작성자는 채팅을 사용하고 결과 저장소에서 파일을 작업할 수 있습니다.\n지식 기반에 파일을 업로드할 수 있지만 사용자를 관리하거나 에이전트 설정에 액세스할 수는 없습니다."
+  },
+  {
+   "id": "Common:LeaveAgentDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The owner is '소유자' everywhere else, not '소유주'.",
+   "was": "현재 소유주로서, 이 에이전트를 떠나기 전에 다른 사용자에게 소유권을 이전해야 합니다.",
+   "s": "현재 소유자로서, 이 에이전트를 나가기 전에 다른 사용자에게 소유권을 이전해야 합니다."
+  },
+  {
+   "id": "Common:RestoreAll",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Restore is '복원' and 'all' in actions is '모두' elsewhere.",
+   "was": "전부 복구",
+   "s": "모두 복원"
+  },
+  {
+   "id": "Common:AIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Written with a hyphen here but 'AI 채팅' in the other strings.",
+   "was": "AI-채팅",
+   "s": "AI 채팅"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button is labelled 'AI 채팅', the text calls it 'AI Chat'.",
+   "was": "완료된 파일은 번호, 제출자 이름, 그리고 제출 날짜로 이름이 지정됩니다. 제출물에 대한 질문을 하거나 요약을 얻으려면 AI Chat 버튼을 사용하십시오.",
+   "s": "완료된 파일은 번호, 제출자 이름, 그리고 제출 날짜로 이름이 지정됩니다. 제출물에 대한 질문을 하거나 요약을 얻으려면 AI 채팅 버튼을 사용하세요."
+  },
+  {
+   "id": "OAuth:PrivacyPolicy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Privacy policy is '개인정보 처리방침' on the About page, which is the standard Korean term.",
+   "was": "개인 정보 보호 정책",
+   "s": "개인정보 처리방침"
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Privacy policy is '개인정보 처리방침' on the About page, which is the standard Korean term.",
+   "was": "개인 정보 보호 정책 URL",
+   "s": "개인정보 처리방침 URL"
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURLHelpButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Privacy policy is '개인정보 처리방침' on the About page, which is the standard Korean term.",
+   "was": "적용 법률 및 규정을 준수하고 개인 정보를 수집, 사용, 공유, 보관 및 처리하는 방법을 명확히 하는 개인 정보 보호 정책의 URL 링크를 제공하세요.",
+   "s": "적용 법률 및 규정을 준수하고 개인정보를 수집, 사용, 공유, 보관 및 처리하는 방법을 명확히 하는 개인정보 처리방침의 URL 링크를 제공하세요."
+  },
+  {
+   "id": "SingleSignOn:idpCertificates",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'공인 인증서' is the Korean state-accredited certificate, not a public certificate.",
+   "was": "ID 공급자 공인 인증서",
+   "s": "ID 공급자 공개 인증서"
+  },
+  {
+   "id": "SingleSignOn:OpenCertificate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'공인 인증서' is the Korean state-accredited certificate, not a public certificate.",
+   "was": "공인 인증서",
+   "s": "공개 인증서"
+  },
+  {
+   "id": "SingleSignOn:idpCertificatesTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public certificate is named differently from the label, and decryption is '복호화' elsewhere.",
+   "was": "ID 공급자의 요청 및 응답의 확인 또는 암호 해독(또는 둘 다)에 사용되는 ID 공급자 공용 인증서.",
+   "s": "ID 공급자의 요청 및 응답의 확인 또는 복호화(또는 둘 다)에 사용되는 ID 공급자 공개 인증서."
+  },
+  {
+   "id": "SingleSignOn:ProviderURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Identity provider is 'ID 공급자' on the rest of the page, not 'ID 제공자'.",
+   "was": "ID 제공자 엔터티 ID(발급자 URL)",
+   "s": "ID 공급자 엔터티 ID(발급자 URL)"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Identity provider is 'ID 공급자' on the rest of the page, not 'ID 제공자'.",
+   "was": "ID 제공자 측의 싱글 사인온에 사용되는 URL",
+   "s": "ID 공급자 측의 싱글 사인온에 사용되는 URL"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Providers are '공급자' on the rest of the page, not '제공자'.",
+   "was": "ID 제공자로부터 어설션을 수신하고 처리하는 서비스 제공자 URL 주소",
+   "s": "ID 공급자로부터 어설션을 수신하고 처리하는 서비스 공급자 URL 주소"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Identity provider is 'ID 공급자' on the rest of the page, not 'ID 제공자'.",
+   "was": "ID 제공자 측의 싱글 로그아웃에 사용되는 URL",
+   "s": "ID 공급자 측의 싱글 로그아웃에 사용되는 URL"
+  },
+  {
+   "id": "Metadata:AIBusy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI provider is labelled 'AI 제공업체' in the settings.",
+   "was": "AI 공급자가 사용 중입니다. 1분 후에 다시 시도하세요.",
+   "s": "AI 제공업체가 사용 중입니다. 1분 후에 다시 시도하세요."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI provider is labelled 'AI 제공업체' in the settings; the particle after 'Ask AI' is also wrong.",
+   "was": "양식 데이터를 \"Ask AI\"으로 분석하고, 차트를 만들고, 인사이트를 발견하려면 워크스페이스 설정에서 AI 공급자를 연결하세요.",
+   "s": "양식 데이터를 \"Ask AI\"로 분석하고, 차트를 만들고, 인사이트를 발견하려면 워크스페이스 설정에서 AI 제공업체를 연결하세요."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI provider is labelled 'AI 제공업체' in the settings.",
+   "was": "\"Ask AI\"로 양식 데이터를 분석하고 차트를 만들고 인사이트를 발견하려면 <1>슈퍼 관리자</1>에게 워크스페이스 설정에서 AI 공급자를 연결하고 활성화하도록 요청하세요.",
+   "s": "\"Ask AI\"로 양식 데이터를 분석하고 차트를 만들고 인사이트를 발견하려면 <1>슈퍼 관리자</1>에게 워크스페이스 설정에서 AI 제공업체를 연결하고 활성화하도록 요청하세요."
+  },
+  {
+   "id": "Common:Member",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'회원' is a registered customer; a member of an agent or room is '멤버' elsewhere.",
+   "was": "회원",
+   "s": "멤버"
+  },
+  {
+   "id": "PeopleTranslations:MembersCount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Member is '멤버' in the interface, not '구성원'.",
+   "was": "구성원: {{count}}",
+   "s": "멤버: {{count}}"
+  },
+  {
+   "id": "Common:BadgeCompletedTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Member is '멤버' in the interface, not '구성원'.",
+   "was": "모든 구성원이 양식 작성을 완료했습니다",
+   "s": "모든 멤버가 양식 작성을 완료했습니다"
+  },
+  {
+   "id": "Common:StartFillingBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Member is '멤버' in the interface, not '구성원'.",
+   "was": "이 양식의 각 수신자 역할에 대한 필드를 누가 작성할지 선택하세요. 수신자 역할을 선택하고 공간 구성원에게 할당하세요.",
+   "s": "이 양식의 각 수신자 역할에 대한 필드를 누가 작성할지 선택하세요. 수신자 역할을 선택하고 공간 멤버에게 할당하세요."
+  },
+  {
+   "id": "EmptyView:EmptyGroupAddedUserOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Group members are '그룹 멤버' elsewhere, not '그룹 구성원'.",
+   "was": "그룹 구성원을 추가하고 책임자를 할당하세요",
+   "s": "그룹 멤버를 추가하고 책임자를 할당하세요"
+  },
+  {
+   "id": "EmptyView:InviteRootRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Member is '멤버' in the interface, not '구성원'.",
+   "was": "워크스페이스에 새 구성원을 추가하기 위해 초대장을 보내세요",
+   "s": "워크스페이스에 새 멤버를 추가하기 위해 초대장을 보내세요"
+  },
+  {
+   "id": "Files:MeAndMembers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Member is '멤버' in the interface, not '구성원'.",
+   "was": "나와 구성원({{ membersCount }})",
+   "s": "나와 멤버({{ membersCount }})"
+  },
+  {
+   "id": "Files:MeAndMembersAndGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Member is '멤버' in the interface, not '구성원'.",
+   "was": "나와 구성원({{ membersCount }}) 그리고 그룹({{ groupsCount }})",
+   "s": "나와 멤버({{ membersCount }}) 그리고 그룹({{ groupsCount }})"
+  },
+  {
+   "id": "Ldap:LdapIntegrationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Member is '멤버' in the interface, not '구성원'.",
+   "was": "LDAP를 통해 사용자와 그룹을 가져오고, 사용자가 LDAP 자격 증명으로 로그인할 수 있도록 합니다. 사용자는 이 설정을 저장하는 즉시 가져오며, 이후에 추가된 사용자는 처음 로그인할 때 가져옵니다. LDAP 로그인만 허용하려면 {{sectionName}}을 통한 신규 구성원 초대를 비활성화하세요: <1>{{link}}</1>",
+   "s": "LDAP를 통해 사용자와 그룹을 가져오고, 사용자가 LDAP 자격 증명으로 로그인할 수 있도록 합니다. 사용자는 이 설정을 저장하는 즉시 가져오며, 이후에 추가된 사용자는 처음 로그인할 때 가져옵니다. LDAP 로그인만 허용하려면 {{sectionName}}을 통한 신규 멤버 초대를 비활성화하세요: <1>{{link}}</1>"
+  },
+  {
+   "id": "Settings:InvitationSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Member is '멤버' in the interface, not '구성원'.",
+   "was": "워크스페이스에 새 구성원과 게스트를 초대하는 방법을 관리하세요.",
+   "s": "워크스페이스에 새 멤버와 게스트를 초대하는 방법을 관리하세요."
+  },
+  {
+   "id": "Settings:InvitationSettingsMobile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Member is '멤버' in the interface, not '구성원'.",
+   "was": "워크스페이스의 내부 구성원 및 외부 게스트를 위한 초대 옵션을 구성하세요.",
+   "s": "워크스페이스의 내부 멤버 및 외부 게스트를 위한 초대 옵션을 구성하세요."
+  },
+  {
+   "id": "Common:FromDevice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is '기기' in most strings, not '장치'.",
+   "was": "장치에서",
+   "s": "기기에서"
+  },
+  {
+   "id": "Common:UploadFromDevice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is '기기' in most strings, not '장치'.",
+   "was": "장치에서 파일 추가",
+   "s": "기기에서 파일 추가"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is '기기' in most strings, not '장치'.",
+   "was": "PDF 양식을 여기에 드롭하거나 워크스페이스 또는 장치에서 업로드하세요.",
+   "s": "PDF 양식을 여기에 드롭하거나 워크스페이스 또는 기기에서 업로드하세요."
+  },
+  {
+   "id": "EmptyView:KnowledgeBaseUploadDeviceDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is '기기' in most strings, not '장치'.",
+   "was": "내 장치에서 파일 업로드",
+   "s": "내 기기에서 파일 업로드"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is '기기' in most strings, not '장치'.",
+   "was": "개인 장치에서 모든 유형의 파일 업로드",
+   "s": "개인 기기에서 모든 유형의 파일 업로드"
+  },
+  {
+   "id": "EmptyView:UploadDeviceOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is '기기' in most strings, not '장치'.",
+   "was": "장치에서 업로드",
+   "s": "기기에서 업로드"
+  },
+  {
+   "id": "JavascriptSdk:MobileOnly",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Device is '기기' in most strings, not '장치'.",
+   "was": "모바일 장치만",
+   "s": "모바일 기기만"
+  },
+  {
+   "id": "DocsConnect:CopySecretKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Secret key is '시크릿 키' in most of the interface, not '비밀 키'.",
+   "was": "비밀 키 복사",
+   "s": "시크릿 키 복사"
+  },
+  {
+   "id": "DocsConnect:EditorPreviewFailed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Secret key is '시크릿 키' in most of the interface, not '비밀 키'.",
+   "was": "편집기 미리보기를 불러오지 못했습니다. 인스턴스 주소와 비밀 키를 확인하세요.",
+   "s": "편집기 미리보기를 불러오지 못했습니다. 인스턴스 주소와 시크릿 키를 확인하세요."
+  },
+  {
+   "id": "DocsConnect:SecretKeyLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Secret key is '시크릿 키' in most of the interface, not '비밀 키'.",
+   "was": "비밀 키",
+   "s": "시크릿 키"
+  },
+  {
+   "id": "Settings:SecretKeyDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same page calls it '시크릿 키', and the created message has a full sentence.",
+   "was": "비밀 키가 성공적으로 삭제됨",
+   "s": "시크릿 키가 삭제되었습니다"
+  },
+  {
+   "id": "Settings:SecretKeyEdited",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same page calls it '시크릿 키', and the created message has a full sentence.",
+   "was": "비밀 키가 성공적으로 수정됨",
+   "s": "시크릿 키가 수정되었습니다"
+  },
+  {
+   "id": "Confirm:ConnectAppDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Secret key is '시크릿 키' in most of the interface, not '비밀 키'.",
+   "was": "제공된 QR 코드를 인증 앱으로 스캔하세요. 또는, 주어진 비밀 키를 수동으로 앱에 입력하세요: <1>{{ secretKey }}</1>.",
+   "s": "제공된 QR 코드를 인증 앱으로 스캔하세요. 또는, 주어진 시크릿 키를 수동으로 앱에 입력하세요: <1>{{ secretKey }}</1>."
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is named '이중 인증', not '2단계 인증'.",
+   "was": "2단계 인증을 활성화하여 워크스페이스를 보호하세요",
+   "s": "이중 인증을 활성화하여 워크스페이스를 보호하세요"
+  },
+  {
+   "id": "Confirm:TfaTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The setting is named '이중 인증', not '2단계 인증'.",
+   "was": "2단계 인증이 안전한 접근을 위해 활성화되었습니다.",
+   "s": "안전한 액세스를 위해 이중 인증이 활성화되었습니다"
+  },
+  {
+   "id": "Webhooks:WebhookEditedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Webhook is '웹훅' everywhere else, not '웹후크'.",
+   "was": "웹후크 설정이 성공적으로 수정되었습니다.",
+   "s": "웹훅 설정이 성공적으로 수정되었습니다."
+  },
+  {
+   "id": "Common:SuccessDeleteThirdParty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is '타사' in most strings, not '제3자'.",
+   "was": "제3자 {{service}} 서비스가 삭제되었습니다",
+   "s": "타사 {{service}} 서비스가 삭제되었습니다"
+  },
+  {
+   "id": "Common:SuccessfulConnectionOfAThirdParty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is '타사' in most strings, not '제3자'.",
+   "was": "제3자 서비스가 성공적으로 연결되었습니다.",
+   "s": "타사 서비스가 성공적으로 연결되었습니다."
+  },
+  {
+   "id": "Common:ThirdPartyStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is '타사' in most strings, not '제3자'.",
+   "was": "이 방의 데이터 스토리지로 제3자 서비스를 사용합니다. 연결된 스토리지에서 새 폴더를 생성하거나 기존 폴더를 선택할 수 있습니다.",
+   "s": "이 방의 데이터 스토리지로 타사 서비스를 사용합니다. 연결된 스토리지에서 새 폴더를 생성하거나 기존 폴더를 선택할 수 있습니다."
+  },
+  {
+   "id": "Common:ThirdPartyStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage is '스토리지' in the text under this title and in the room dialog, not '저장소'.",
+   "was": "타사 저장소",
+   "s": "타사 스토리지"
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStorageRoomAdminNoStorageAlert",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same dialog calls the third-party storage '스토리지', not '저장소'.",
+   "was": "타사 저장소를 연결하려면 워크스페이스 설정의 통합 섹션에서 해당 서비스를 추가해야 합니다. 통합을 활성화하려면 소유자 또는 슈퍼 관리자에게 문의하세요.",
+   "s": "타사 스토리지를 연결하려면 워크스페이스 설정의 통합 섹션에서 해당 서비스를 추가해야 합니다. 통합을 활성화하려면 소유자 또는 슈퍼 관리자에게 문의하세요."
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomConfirmation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is '타사' in most strings, not '제3자'.",
+   "was": "스토리지를 연결하지 않고 계속하시겠습니까?\n아직 연결되지 않은 제3자 스토리지 옵션을 선택했습니다. 서비스에 연결하지 않은 상태에서 진행하면 이 옵션이 추가되지 않을 것입니다.",
+   "s": "스토리지를 연결하지 않고 계속하시겠습니까?\n아직 연결되지 않은 타사 스토리지 옵션을 선택했습니다. 서비스에 연결하지 않은 상태에서 진행하면 이 옵션이 추가되지 않습니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is '타사' in most strings, not '제3자'.",
+   "was": "파일은 \"{{thirdpartyFolderName}}\" 폴더의 제3자 {{thirdpartyTitle}} 스토리지에 저장됩니다.\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "파일은 \"{{thirdpartyFolderName}}\" 폴더의 타사 {{thirdpartyTitle}} 스토리지에 저장됩니다.\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "Settings:DataImportDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is '타사' in most strings, not '제3자'.",
+   "was": "제3자 서비스의 데이터를 {{organizationName}} {{productName}}로 가져옵니다. 데이터 가져오기를 통해 모든 사용자와 그들의 개인 및 공유 문서와 같은 데이터를 전송할 수 있습니다.",
+   "s": "타사 서비스의 데이터를 {{organizationName}} {{productName}}로 가져옵니다. 데이터 가져오기를 통해 모든 사용자와 그들의 개인 및 공유 문서와 같은 데이터를 전송할 수 있습니다."
+  },
+  {
+   "id": "Settings:ThirdPartyAuthorization",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is '타사' in most strings, not '제3자'.",
+   "was": "제3자 인증",
+   "s": "타사 인증"
+  },
+  {
+   "id": "SingleSignOn:SsoIntro",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is '타사' in most strings, not '제3자'.",
+   "was": "SAML을 통해 제3자 인증을 활성화하여 사용자가 더 빠르고 쉽고 안전하게 워크스페이스에 액세스할 수 있도록 하세요.",
+   "s": "SAML을 통해 타사 인증을 활성화하여 사용자가 더 빠르고 쉽고 안전하게 워크스페이스에 액세스할 수 있도록 하세요."
+  },
+  {
+   "id": "Translations:ThirdPartyInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party is '타사' in most strings, not '제3자'.",
+   "was": "제3자 정보 변경",
+   "s": "타사 정보 변경"
+  },
+  {
+   "id": "Translations:ThirdPartyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Third-party services are '타사 서비스' in the strings that point to this section.",
+   "was": "제3자 서비스",
+   "s": "타사 서비스"
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Payer role is labelled '지불자', not '지급자'.",
+   "was": "지급자만 이 섹션을 관리할 수 있습니다. <1>더 알아보기</1>",
+   "s": "지불자만 이 섹션을 관리할 수 있습니다. <1>더 알아보기</1>"
+  },
+  {
+   "id": "Common:BillingPaymentMethodCardDesc",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Payer role is labelled '지불자', not '결제자'.",
+   "was": "연결된 카드 및 결제자 정보",
+   "s": "연결된 카드 및 지불자 정보"
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedEmailBanner",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Payer role is labelled '지불자', not '결제자'.",
+   "was": "<1>결제 수단 연결 해제됨.</1> 추가하려면 결제자 <2>{{email}}</2>에게 문의하세요",
+   "s": "<1>결제 수단 연결 해제됨.</1> 추가하려면 지불자 <2>{{email}}</2>에게 문의하세요"
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Payer role is labelled '지불자', not '결제 담당자'.",
+   "was": "Stripe 이메일과 일치하는 연락처를 찾을 수 없습니다. 새 결제 담당자를 선택하려면 워크스페이스 소유자에게 문의하는 것을 권장합니다.",
+   "s": "Stripe 이메일과 일치하는 연락처를 찾을 수 없습니다. 새 지불자를 선택하려면 워크스페이스 소유자에게 문의하는 것을 권장합니다."
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The Payer role is labelled '지불자', not '결제 담당자'.",
+   "was": "Stripe 이메일과 일치하는 연락처를 찾을 수 없습니다. 청구 및 애드온은 계속 작동하지만, 새 결제 담당자를 지정하려면 워크스페이스 소유자에게 문의하는 것을 권장합니다.",
+   "s": "Stripe 이메일과 일치하는 연락처를 찾을 수 없습니다. 청구 및 애드온은 계속 작동하지만, 새 지불자를 지정하려면 워크스페이스 소유자에게 문의하는 것을 권장합니다."
+  },
+  {
+   "id": "Common:BillingOverview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Billing section is '청구', while '결제' is Payments.",
+   "was": "결제 개요",
+   "s": "청구 개요"
+  },
+  {
+   "id": "Common:OpenPortalBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Billing section is '청구', while '결제' is Payments.",
+   "was": "워크스페이스 결제로 이동",
+   "s": "워크스페이스 청구로 이동"
+  },
+  {
+   "id": "Common:BillingPortalNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Billing section is '청구', while '결제' is Payments.",
+   "was": "전체 결제 및 구독 관리를 위해 워크스페이스를 방문해 주세요.",
+   "s": "전체 청구 및 구독 관리를 위해 워크스페이스를 방문해 주세요."
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The navigation path names the section '결제', but it is labelled '청구'.",
+   "was": "자세한 거래 내역, 사용 통계 및 서비스 관리는 결제 > 애드온 > AI 검색에서 확인할 수 있습니다.",
+   "s": "자세한 거래 내역, 사용 통계 및 서비스 관리는 청구 > 애드온 > AI 검색에서 확인할 수 있습니다."
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'계획' is a plan of action; the pricing plan is '요금제'.",
+   "was": "계획 업그레이드",
+   "s": "요금제 업그레이드"
+  },
+  {
+   "id": "Common:PreviousPlan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'계획' is a plan of action; the pricing plan is '요금제'.",
+   "was": "<1>이전 계획:</1> {{amount}} <2>({{price}}/월)</2>",
+   "s": "<1>이전 요금제:</1> {{amount}} <2>({{price}}/월)</2>"
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'가격 계획' is a calque for the pricing plan ('요금제'), and a space is missing after '은'.",
+   "was": "귀하의 가격 계획은이 옵션을 지원하지 않습니다",
+   "s": "현재 요금제는 이 옵션을 지원하지 않습니다"
+  },
+  {
+   "id": "Common:GoToTariffPlan",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'요금제 플랜' says 'plan' twice.",
+   "was": "요금제 플랜으로 이동",
+   "s": "요금제로 이동"
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is '요금제' in the interface, not '플랜'.",
+   "was": "결제 대기 중입니다. 지갑에 자금이 입금되면 포털이 차단되지 않도록 {{date}} 전에 플랜 요금을 결제하세요.",
+   "s": "결제 대기 중입니다. 지갑에 자금이 입금되면 포털이 차단되지 않도록 {{date}} 전에 요금제를 결제하세요."
+  },
+  {
+   "id": "Common:GracePeriodAwaitingPaymentNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is '요금제' in the interface, not '플랜'.",
+   "was": "<1>유예 기간: {{fromDate}} – {{byDate}} (남은 일수: {{delayDaysCount}}).</1> 결제 대기 중입니다. 지갑에 자금이 입금되면 플랜을 갱신하기 위해 요금을 결제하세요. {{byDate}}까지 모든 기능을 계속 사용할 수 있습니다.",
+   "s": "<1>유예 기간: {{fromDate}} – {{byDate}} (남은 일수: {{delayDaysCount}}).</1> 결제 대기 중입니다. 지갑에 자금이 입금되면 요금제를 결제하여 갱신하세요. {{byDate}}까지 모든 기능을 계속 사용할 수 있습니다."
+  },
+  {
+   "id": "Common:CustomizeYourPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is '요금제' in the interface, not '플랜'.",
+   "was": "{{plan}} 플랜 맞춤 설정",
+   "s": "{{plan}} 요금제 맞춤 설정"
+  },
+  {
+   "id": "Common:DiscoverAppsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is '요금제' in the interface, not '플랜'.",
+   "was": "{{planName}} 플랜에는 문서 저장, 관리 및 자동화를 위한 애플리케이션이 포함되어 있습니다. 각 애플리케이션의 기능을 확인하거나 바로 시작하세요.",
+   "s": "{{planName}} 요금제에는 문서 저장, 관리 및 자동화를 위한 애플리케이션이 포함되어 있습니다. 각 애플리케이션의 기능을 확인하거나 바로 시작하세요."
+  },
+  {
+   "id": "Common:NotIncludedInYourCurrentPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is '요금제' in the interface, not '플랜'.",
+   "was": "현재 플랜에 포함되지 않았습니다.",
+   "s": "현재 요금제에 포함되지 않음"
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is '요금제' and the storage quota is '스토리지 할당량' elsewhere.",
+   "was": "저장 공간 할당량을 초과했습니다. 공간을 확보하거나 플랜을 업그레이드한 후 다시 시도하세요.",
+   "s": "스토리지 할당량을 초과했습니다. 공간을 확보하거나 요금제를 업그레이드한 후 다시 시도하세요."
+  },
+  {
+   "id": "UploadPanel:NotEnoughStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The pricing plan is '요금제' in the interface, not '플랜'.",
+   "was": "공간을 확보하거나 플랜을 업그레이드한 후 다시 시도하세요.",
+   "s": "공간을 확보하거나 요금제를 업그레이드한 후 다시 시도하세요."
+  },
+  {
+   "id": "UploadPanel:QuotaExceededDuringUpload",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The storage quota is '스토리지 할당량' elsewhere.",
+   "was": "<0>{{total}} 중 {{uploaded}}</0> 업로드됨. 저장 공간 할당량 초과 — <1>자세히 보기</1>.",
+   "s": "<0>{{total}} 중 {{uploaded}}</0> 업로드됨. 스토리지 할당량 초과 — <1>자세히 보기</1>."
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The storage quota is '스토리지 할당량' elsewhere.",
+   "was": "새 파일과 폴더를 업로드하고 만들려면 디스크 공간을 확보하거나 슈퍼 관리자에게 문의하여 저장 공간 할당량을 늘리세요.",
+   "s": "새 파일과 폴더를 업로드하고 만들려면 디스크 공간을 확보하거나 슈퍼 관리자에게 문의하여 스토리지 할당량을 늘리세요."
+  },
+  {
+   "id": "MainBar:RemoveFilesOrContactToUpgradeQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The storage quota is '스토리지 할당량' elsewhere.",
+   "was": "불필요한 파일을 삭제하거나 슈퍼 관리자에게 문의하여 저장 공간 할당량을 늘리세요.",
+   "s": "불필요한 파일을 삭제하거나 슈퍼 관리자에게 문의하여 스토리지 할당량을 늘리세요."
+  },
+  {
+   "id": "Settings:UserDefaultQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The storage quota is '스토리지 할당량' elsewhere.",
+   "was": "이 워크스페이스 사용자에 대한 저장 공간 할당량을 설정하세요. 사용자 할당량은 각 사용자의 {{sectionName}} 폴더 저장 제한에 영향을 줍니다.",
+   "s": "사용자에 대한 스토리지 할당량을 설정하세요. 이 할당량은 각 사용자의 {{sectionName}} 폴더가 사용할 수 있는 공간을 제한합니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The storage quota is '스토리지 할당량' elsewhere, here '저장 용량 제한'.",
+   "was": "에이전트별 저장 용량 제한을 설정했습니다. 이 값을 변경하거나 저장 제한을 끄실 수 있습니다.",
+   "s": "에이전트별 스토리지 할당량이 설정되어 있습니다. 이 값을 변경하거나 스토리지 제한을 끌 수 있습니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The storage quota is '스토리지 할당량' elsewhere, here '저장 용량 제한'.",
+   "was": "지식 기반별 저장 용량 제한을 설정했습니다. 이 값을 변경하거나 저장 제한을 끄실 수 있습니다.",
+   "s": "지식 기반별 스토리지 할당량이 설정되어 있습니다. 이 값을 변경하거나 스토리지 제한을 끌 수 있습니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The storage quota is '스토리지 할당량' elsewhere, here '저장 용량 제한'.",
+   "was": "스킬 세트별 저장 용량 제한을 설정했습니다. 이 값을 변경하거나 저장 제한을 끄실 수 있습니다.",
+   "s": "스킬 세트별 스토리지 할당량이 설정되어 있습니다. 이 값을 변경하거나 스토리지 제한을 끌 수 있습니다."
+  },
+  {
+   "id": "Common:PasswordProtectedFile",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the file is encrypted, which is another feature; it is password-protected, and password is '비밀번호'.",
+   "was": "파일 <1>{{fileName}}</1>은 암호화되어 있습니다. 암호를 입력해주세요.",
+   "s": "파일 <1>{{fileName}}</1>은 비밀번호로 보호되어 있습니다. 비밀번호를 입력해주세요."
+  },
+  {
+   "id": "Common:PasswordProtectedFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is '암호' and '비밀번호' in the same string; the interface uses '비밀번호'.",
+   "was": "폴더 <1>{{folderName}}</1>은 암호로 보호되어 있습니다. 비밀번호를 입력해주세요.",
+   "s": "폴더 <1>{{folderName}}</1>은 비밀번호로 보호되어 있습니다. 비밀번호를 입력해주세요."
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is '비밀번호' in the interface, not '암호'.",
+   "was": "파일 <1>{{fileName}}</1>은 암호로 보호된 폴더에 있습니다. 폴더의 암호를 입력해주세요.",
+   "s": "파일 <1>{{fileName}}</1>은 비밀번호로 보호된 폴더에 있습니다. 폴더의 비밀번호를 입력해주세요."
+  },
+  {
+   "id": "Common:PasswordProtectedFolderFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is '비밀번호' in the interface, not '암호'.",
+   "was": "폴더 <1>{{folderName}}</1>은 암호로 보호된 폴더에 있습니다. 폴더의 암호를 입력해주세요.",
+   "s": "폴더 <1>{{folderName}}</1>은 비밀번호로 보호된 폴더에 있습니다. 폴더의 비밀번호를 입력해주세요."
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is '비밀번호' in the interface, not '암호'.",
+   "was": "파일 <1>{{fileName}}</1>은 암호로 잠긴 방에 있습니다. 방의 암호를 입력해주세요.",
+   "s": "파일 <1>{{fileName}}</1>은 비밀번호로 보호된 방에 있습니다. 방의 비밀번호를 입력해주세요."
+  },
+  {
+   "id": "Common:PasswordProtectedRoomFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Password is '비밀번호' in the interface, not '암호'.",
+   "was": "폴더 <1>{{folderName}}</1>은 암호로 보호된 방에 위치하고 있습니다. 방의 암호를 입력해주세요.",
+   "s": "폴더 <1>{{folderName}}</1>은 비밀번호로 보호된 방에 있습니다. 방의 비밀번호를 입력해주세요."
+  },
+  {
+   "id": "Common:AIModelsDisabledAgentAdminDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Workspace is '워크스페이스', not '작업 공간'.",
+   "was": "이 작업 공간의 모든 AI 모델이 비활성화되어 있습니다. 계속하려면 AI 설정에서 이 에이전트의 모델을 활성화하세요.",
+   "s": "이 워크스페이스의 모든 AI 모델이 비활성화되어 있습니다. 계속하려면 AI 설정에서 이 에이전트의 모델을 활성화하세요."
+  },
+  {
+   "id": "Common:AIModelsDisabledChatAdminDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Workspace is '워크스페이스', not '작업 공간'.",
+   "was": "이 작업 공간의 모든 AI 모델이 비활성화되어 있습니다. 계속하려면 AI 설정에서 최소 하나의 모델을 활성화하세요.",
+   "s": "이 워크스페이스의 모든 AI 모델이 비활성화되어 있습니다. 계속하려면 AI 설정에서 최소 하나의 모델을 활성화하세요."
+  },
+  {
+   "id": "Common:AIModelsDisabledUserDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Workspace is '워크스페이스', and the Full admin role is spelled '슈퍼 관리자'.",
+   "was": "이 작업 공간의 모든 AI 모델이 비활성화되어 있습니다. 활성화하려면 슈퍼관리자에게 문의하세요.",
+   "s": "이 워크스페이스의 모든 AI 모델이 비활성화되어 있습니다. 활성화하려면 슈퍼 관리자에게 문의하세요."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Workspace is '워크스페이스', not '작업 공간'.",
+   "was": "AI 에이전트를 만들고 사용하려면 지갑을 연결하고 작업 공간 설정에서 AI 에이전트 및 도구 서비스를 활성화하세요. 완료되면 AI 에이전트로 작업하고 팀과 협업할 수 있습니다.",
+   "s": "AI 에이전트를 만들고 사용하려면 지갑을 연결하고 워크스페이스 설정에서 AI 에이전트 및 도구 서비스를 활성화하세요. 완료되면 AI 에이전트로 작업하고 팀과 협업할 수 있습니다."
+  },
+  {
+   "id": "Common:ContactAdminToActivateAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Full admin role is spelled '슈퍼 관리자' with a space.",
+   "was": "<1>AI 에이전트 및 도구가 활성화되지 않았습니다.</1> AI 에이전트 및 도구를 활성화하고 새 AI 에이전트를 만들려면 슈퍼관리자에게 문의하세요.",
+   "s": "<1>AI 에이전트 및 도구가 활성화되지 않았습니다.</1> AI 에이전트 및 도구를 활성화하고 새 AI 에이전트를 만들려면 슈퍼 관리자에게 문의하세요."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Full admin role is spelled '슈퍼 관리자' with a space.",
+   "was": "이 섹션을 통해 사용자는 AI 에이전트(문서 및 기타 작업을 처리하는 스마트 어시스턴트)를 사용할 수 있습니다.\n사용을 시작하려면 슈퍼관리자가 AI 에이전트 및 도구 서비스를 활성화해야 합니다.",
+   "s": "이 섹션을 통해 사용자는 AI 에이전트(문서 및 기타 작업을 처리하는 스마트 어시스턴트)를 사용할 수 있습니다.\n사용을 시작하려면 슈퍼 관리자가 AI 에이전트 및 도구 서비스를 활성화해야 합니다."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockContactAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' and Full admin is '슈퍼 관리자' elsewhere.",
+   "was": "에이전트와 채팅하고, 지식 베이스에 액세스하고, 앱 전반에서 작업을 실행할 수 있도록 AI를 활성화하려면 슈퍼관리자에게 문의하세요.",
+   "s": "에이전트와 채팅하고, 지식 기반에 액세스하고, 앱 전반에서 작업을 실행할 수 있도록 AI를 활성화하려면 슈퍼 관리자에게 문의하세요."
+  },
+  {
+   "id": "Common:EmptyAIDisabledContactAdminDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' and Full admin is '슈퍼 관리자' elsewhere.",
+   "was": "AI 에이전트 및 도구를 활성화하고 자체 지식 베이스를 가진 에이전트를 만들고, 팀과 공유하고, 앱 전반에서 작업을 실행하도록 하려면 슈퍼관리자에게 문의하세요.",
+   "s": "AI 에이전트 및 도구를 활성화하고 자체 지식 기반을 가진 에이전트를 만들고, 팀과 공유하고, 앱 전반에서 작업을 실행하도록 하려면 슈퍼 관리자에게 문의하세요."
+  },
+  {
+   "id": "Common:AIDisabledInfoBlockActivateWalletDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+   "was": "에이전트와 채팅하고, 지식 베이스에 액세스하고, 앱 전반에서 작업을 실행할 수 있도록 AI를 활성화하세요. AI 사용량은 지갑 잔액에서 청구됩니다.",
+   "s": "에이전트와 채팅하고, 지식 기반에 액세스하고, 앱 전반에서 작업을 실행할 수 있도록 AI를 활성화하세요. AI 사용량은 지갑 잔액에서 청구됩니다."
+  },
+  {
+   "id": "Common:EmptyAIAgentsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+   "was": "지식 베이스를 추가하고, 이상적인 모델을 선택하고, {{mcpServer}}를 연결하여 팀을 위한 개인화된 어시스턴트를 설정하세요. 동료를 초대하여 협업하고 에이전트의 채팅 기능을 최대한 활용하세요.",
+   "s": "지식 기반을 추가하고, 이상적인 모델을 선택하고, {{mcpServer}}를 연결하여 팀을 위한 개인화된 어시스턴트를 설정하세요. 동료를 초대하여 협업하고 에이전트의 채팅 기능을 최대한 활용하세요."
+  },
+  {
+   "id": "Common:EmptyAIAgentsNotActiveYetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+   "was": "AI 에이전트 및 도구를 활성화하여 자체 지식 베이스를 가진 에이전트를 만들고, 팀과 공유하고, 앱 전반에서 작업을 실행하도록 하세요.",
+   "s": "AI 에이전트 및 도구를 활성화하여 자체 지식 기반을 가진 에이전트를 만들고, 팀과 공유하고, 앱 전반에서 작업을 실행하도록 하세요."
+  },
+  {
+   "id": "Common:GetAccessToAIModels",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+   "was": "OpenRouter 및 Exa 통합을 통해 다양한 AI 모델, 웹 검색, 지식 베이스 도구에 액세스하세요.",
+   "s": "OpenRouter 및 Exa 통합을 통해 다양한 AI 모델, 웹 검색, 지식 기반 도구에 액세스하세요."
+  },
+  {
+   "id": "Common:KnowledgeBaseDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+   "was": "AI 에이전트에 지식 베이스에 대한 액세스 권한을 부여하세요. 문서는 text-embedding-3-small 모델을 사용하여 색인화되므로 에이전트가 데이터를 기반으로 검색하고 질문에 답변할 수 있습니다. 이 기능은 관련 정보를 찾는 데 최적화되어 있으며 요약을 생성하거나 광범위한 분석을 수행하지는 않습니다.",
+   "s": "AI 에이전트에 지식 기반에 대한 액세스 권한을 부여하세요. 문서는 text-embedding-3-small 모델을 사용하여 색인화되므로 에이전트가 데이터를 기반으로 검색하고 질문에 답변할 수 있습니다. 이 기능은 관련 정보를 찾는 데 최적화되어 있으며 요약을 생성하거나 광범위한 분석을 수행하지는 않습니다."
+  },
+  {
+   "id": "Common:KnowledgeDisabledSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+   "was": "지식 베이스를 성공적으로 비활성화했습니다.",
+   "s": "지식 기반이 비활성화되었습니다"
+  },
+  {
+   "id": "Common:KnowledgeEnabledSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+   "was": "지식 베이스 활성화 성공",
+   "s": "지식 기반이 활성화되었습니다"
+  },
+  {
+   "id": "Common:KnowledgeKeyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+   "was": "지식 베이스 제공업체로부터 얻은 API 키를 입력하세요.",
+   "s": "지식 기반 제공업체로부터 얻은 API 키를 입력하세요."
+  },
+  {
+   "id": "Common:ResetKnowledgeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Knowledge base is '지식 기반' elsewhere, not '지식 베이스'.",
+   "was": "이 작업은 구성된 API 키를 제거하고 지식 베이스의 문서 인덱싱을 비활성화합니다. 새로운 키가 제공될 때까지 지식 베이스에 새 문서를 추가하고 작업하는 기능은 사용할 수 없습니다.",
+   "s": "이 작업은 구성된 API 키를 제거하고 지식 기반의 문서 인덱싱을 비활성화합니다. 새로운 키가 제공될 때까지 지식 기반에 새 문서를 추가하고 작업하는 기능은 사용할 수 없습니다."
+  },
+  {
+   "id": "Common:Reset",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reset is '재설정' in the titles and texts of the dialogs this button belongs to.",
+   "was": "리셋",
+   "s": "재설정"
+  },
+  {
+   "id": "OAuth:ClientSecretResetSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Resetting a key is '재설정' elsewhere, not '리셋'.",
+   "was": "클라이언트 시크릿이 리셋되었습니다",
+   "s": "클라이언트 시크릿이 재설정되었습니다"
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Resetting a key is '재설정' elsewhere, not '리셋'.",
+   "was": "클라이언트 시크릿을 리셋하면 유효한 모든 동의 및 인증이 철회됩니다. 다음 동의를 적용하려면 새 클라이언트 시크릿을 사용해야 합니다. 모든 사용자는 다시 동의 화면을 완료해야 합니다.",
+   "s": "클라이언트 시크릿을 재설정하면 유효한 모든 동의 및 인증이 철회됩니다. 다음 동의를 적용하려면 새 클라이언트 시크릿을 사용해야 합니다. 모든 사용자는 다시 동의 화면을 완료해야 합니다."
+  },
+  {
+   "id": "OAuth:ResetHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Resetting a key is '재설정' elsewhere, not '리셋'.",
+   "was": "클라이언트 시크릿 리셋",
+   "s": "클라이언트 시크릿 재설정"
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The success message and the menu item say '재설정', not '리셋'.",
+   "was": "인증자 애플리케이션 구성이 리셋됩니다.",
+   "s": "인증 앱 구성이 재설정됩니다."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The success message and the menu item say '재설정', not '리셋'.",
+   "was": "애플리케이션 구성 리셋",
+   "s": "애플리케이션 구성 재설정"
+  },
+  {
+   "id": "Common:RolePortalAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Archiving is '아카이브' in the interface; '보관' reads as storing.",
+   "was": "워크스페이스를 관리합니다. 방 생성 및 보관, 사용자 초대, AI 에이전트 구성, 하위 역할 할당이 가능합니다. {{sectionName}}에 대한 전체 액세스 권한이 있습니다.",
+   "s": "워크스페이스를 관리합니다. 방 생성 및 아카이브, 사용자 초대, AI 에이전트 구성, 하위 역할 할당이 가능합니다. {{sectionName}}에 대한 전체 액세스 권한이 있습니다."
+  },
+  {
+   "id": "MainBar:ArchivedRoomsOrContact",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and archiving is '아카이브' in the interface.",
+   "was": "불필요한 룸을 보관하거나 슈퍼 관리자에게 문의하여 요금제를 업그레이드할 수 있습니다.",
+   "s": "불필요한 방을 아카이브하거나 슈퍼 관리자에게 문의하여 요금제를 업그레이드할 수 있습니다."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and archiving is '아카이브' in the interface.",
+   "was": "<strong>{{userName}}</strong> 게스트가 {{membersSection}} 섹션으로 이동되고 <strong>'{{ secondType }}'</strong> 유형이 할당됩니다. 슈퍼 관리자는 설정에 액세스하고, 룸을 관리 및 보관하고, 새 사용자를 초대하고, 자신의 레벨보다 낮은 역할을 할당할 수 있습니다. 슈퍼 관리자는 {{documentsSection}} 섹션에 액세스할 수 있습니다.",
+   "s": "<strong>{{userName}}</strong> 게스트가 {{membersSection}} 섹션으로 이동되고 <strong>'{{ secondType }}'</strong> 유형이 할당됩니다. 슈퍼 관리자는 설정에 액세스하고, 방을 관리 및 아카이브하고, 새 사용자를 초대하고, 자신의 레벨보다 낮은 역할을 할당할 수 있습니다. 슈퍼 관리자는 {{documentsSection}} 섹션에 액세스할 수 있습니다."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToAdminMulti",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and archiving is '아카이브' in the interface.",
+   "was": "선택한 게스트가 {{membersSection}} 섹션으로 이동되고 <strong>'{{ secondType }}'</strong> 유형이 할당됩니다. 슈퍼 관리자는 설정에 액세스하고, 룸을 관리 및 보관하고, 새 사용자를 초대하고, 자신의 레벨보다 낮은 역할을 할당할 수 있습니다. 슈퍼 관리자는 {{documentsSection}} 섹션에 액세스할 수 있습니다.",
+   "s": "선택한 게스트가 {{membersSection}} 섹션으로 이동되고 <strong>'{{ secondType }}'</strong> 유형이 할당됩니다. 슈퍼 관리자는 설정에 액세스하고, 방을 관리 및 아카이브하고, 새 사용자를 초대하고, 자신의 레벨보다 낮은 역할을 할당할 수 있습니다. 슈퍼 관리자는 {{documentsSection}} 섹션에 액세스할 수 있습니다."
+  },
+  {
+   "id": "Settings:TypesAndPrivileges",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방', the role is labelled '방 관리자' and archiving is '아카이브' in the interface.",
+   "was": "<1>관리자 계정 유형 및 권한</1> <br> <br> <2>슈퍼 관리자</2> <br> 워크스페이스 구성, 룸 생성 및 관리, 워크스페이스 및 가상 룸에서 사용자를 초대하고 관리하는 기능, 액세스 권한 관리 기능. <br> <br> <3>룸 관리자</3> <br> 룸 관리 및 보관, 사용자 초대 및 관리. 하나의 룸에 여러 관리자를 지정할 수 있습니다. <br> <br> <4>사용자</4> <br> 사용자는 룸에서 파일을 만들고 편집할 수 있지만 룸을 만들거나 사용자를 관리하거나 설정에 액세스할 수는 없습니다.",
+   "s": "<1>관리자 계정 유형 및 권한</1> <br> <br> <2>슈퍼 관리자</2> <br> 워크스페이스 구성, 방 생성 및 관리, 워크스페이스 및 가상 방에서 사용자를 초대하고 관리하는 기능, 액세스 권한 관리 기능. <br> <br> <3>방 관리자</3> <br> 방 관리 및 아카이브, 사용자 초대 및 관리. 하나의 방에 여러 관리자를 지정할 수 있습니다. <br> <br> <4>사용자</4> <br> 사용자는 방에서 파일을 만들고 편집할 수 있지만 방을 만들거나 사용자를 관리하거나 설정에 액세스할 수는 없습니다."
+  },
+  {
+   "id": "Common:PublicRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is '퍼블릭 룸', '공개 룸', '공용 룸' and '공개 방' in different places; room is '방' and public is '공개'.",
+   "was": "퍼블릭 룸",
+   "s": "공개 방"
+  },
+  {
+   "id": "Common:PublicRoomCreationDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public room has several names; '공개 방' matches the terms for 'public' and 'room'.",
+   "was": "외부 공유가 비활성화되어 있어 퍼블릭 룸을 만들 수 없습니다.",
+   "s": "외부 공유가 비활성화되어 있어 공개 방을 만들 수 없습니다."
+  },
+  {
+   "id": "Common:LimitTimeBlockPublicRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "공개 룸에서 메인 링크는 무제한의 기간 동안 유효합니다. 시간 제한이 있는 추가 링크를 생성할 수 있습니다.",
+   "s": "공개 방에서 메인 링크는 무제한의 기간 동안 유효합니다. 시간 제한이 있는 추가 링크를 생성할 수 있습니다."
+  },
+  {
+   "id": "AiSuggestions:PublicRoomFindOutdatedContentPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public room has several names; '공개 방' matches the terms for 'public' and 'room'.",
+   "was": "현재 퍼블릭 룸에서 오래되었을 수 있는 콘텐츠를 찾아 무엇을 검토하거나 업데이트해야 하는지 설명해 주세요. 이 정보가 제공되지 않았다면 기간 기준과 콘텐츠 범위를 저에게 물어보세요.",
+   "s": "현재 공개 방에서 오래되었을 수 있는 콘텐츠를 찾아 무엇을 검토하거나 업데이트해야 하는지 설명해 주세요. 이 정보가 제공되지 않았다면 기간 기준과 콘텐츠 범위를 저에게 물어보세요."
+  },
+  {
+   "id": "Files:MoveToPublicRoomTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public room has several names; '공개 방' matches the terms for 'public' and 'room'.",
+   "was": "퍼블릭 룸으로 이동",
+   "s": "공개 방으로 이동"
+  },
+  {
+   "id": "EmptyView:PublicRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public room has several names; '공용' means shared use, not public.",
+   "was": "공용 룸에 오신 것을 환영합니다",
+   "s": "공개 방에 오신 것을 환영합니다"
+  },
+  {
+   "id": "Settings:AppliesToRoomsWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Public room has several names; '공개 방' matches the terms for 'public' and 'room'.",
+   "was": "퍼블릭 룸도 내부 전용으로 변경되어 외부 사용자가 접근할 수 없게 됩니다.",
+   "s": "공개 방도 내부 전용으로 변경되어 외부 사용자가 액세스할 수 없게 됩니다."
+  },
+  {
+   "id": "InfoPanel:HistoryThirdParty",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "연결된 타사 스토리지가 포함된 공개 룸의 경우 기록 표시를 사용할 수 없습니다",
+   "s": "연결된 타사 스토리지가 포함된 공개 방의 경우 기록 표시를 사용할 수 없습니다"
+  },
+  {
+   "id": "JavascriptSdk:CreateSamplePublicRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "공개 룸 임베드 사용해보기",
+   "s": "공개 방 임베드 사용해보기"
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and commenting is '댓글' in the interface.",
+   "was": "사용자가 등록하지 않고도 모든 문서를 확인하고 편집하고 주석을 달거나 검토할 수 있도록 공개 룸을 임베드하세요",
+   "s": "사용자가 등록하지 않고도 모든 문서를 확인하고 편집하고 댓글을 달거나 검토할 수 있도록 공개 방을 임베드하세요"
+  },
+  {
+   "id": "Common:PublicRoomInfo",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'인베드' is a typo for '임베드'; room is '방' and commenting is '댓글' elsewhere.",
+   "was": "등록하지 않고도 문서를 확인하고 편집하고 주석을 달거나 검토할 수 있도록 공유하세요. 또한 웹 인터페이스에 이 룸을 인베드할 수도 있습니다.",
+   "s": "등록하지 않고도 문서를 확인하고 편집하고 댓글을 달거나 검토할 수 있도록 공유하세요. 또한 웹 인터페이스에 이 방을 임베드할 수도 있습니다."
+  },
+  {
+   "id": "EmptyView:CustomRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is titled '사용자 지정 방', not '커스텀 룸'.",
+   "was": "커스텀 룸에 오신 것을 환영합니다",
+   "s": "사용자 지정 방에 오신 것을 환영합니다"
+  },
+  {
+   "id": "EmptyView:CollaborationRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is titled '공동 작업실', not '공동 작업 룸'.",
+   "was": "공동 작업 룸에 오신 것을 환영합니다",
+   "s": "공동 작업실에 오신 것을 환영합니다"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "<strong>{{userName}}</strong> 게스트가 {{membersSection}} 섹션으로 이동되고 사용자 유형이 할당됩니다. 사용자는 자신의 {{documentsSection}} 섹션을 갖게 되고 파일을 만들고 편집할 수 있지만, 룸을 만들 수는 없습니다.",
+   "s": "<strong>{{userName}}</strong> 게스트가 {{membersSection}} 섹션으로 이동되고 사용자 유형이 할당됩니다. 사용자는 자신의 {{documentsSection}} 섹션을 갖게 되고 파일을 만들고 편집할 수 있지만, 방을 만들 수는 없습니다."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeMessageMulti",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "선택된 게스트가 {{membersSection}} 섹션으로 이동되고 사용자 유형이 할당됩니다. 사용자는 자신의 {{documentsSection}} 섹션을 갖게 되고 파일을 만들고 편집할 수 있지만, 룸을 만들 수는 없습니다.",
+   "s": "선택된 게스트가 {{membersSection}} 섹션으로 이동되고 사용자 유형이 할당됩니다. 사용자는 자신의 {{documentsSection}} 섹션을 갖게 되고 파일을 만들고 편집할 수 있지만, 방을 만들 수는 없습니다."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and the role is labelled '방 관리자' in the interface.",
+   "was": "<strong>{{userName}}</strong> 게스트가 {{membersSection}} 섹션으로 이동되고 <strong>'{{ secondType }}'</strong> 유형이 할당됩니다. 룸 관리자는 할당된 룸을 생성 및 관리하고, 새로운 사용자를 초대하고, 룸 관리자 이하의 역할을 할당할 수 있습니다. 룸 관리자는 {{documentsSection}} 섹션에 액세스할 수 있습니다.",
+   "s": "<strong>{{userName}}</strong> 게스트가 {{membersSection}} 섹션으로 이동되고 <strong>'{{ secondType }}'</strong> 유형이 할당됩니다. 방 관리자는 할당된 방을 생성 및 관리하고, 새로운 사용자를 초대하고, 방 관리자 이하의 역할을 할당할 수 있습니다. 방 관리자는 {{documentsSection}} 섹션에 액세스할 수 있습니다."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and the role is labelled '방 관리자' in the interface.",
+   "was": "선택된 게스트가 {{membersSection}} 섹션으로 이동되고 <strong>'{{ secondType }}'</strong> 유형이 할당됩니다. 룸 관리자는 할당된 룸을 생성 및 관리하고, 새로운 사용자를 초대하고, 룸 관리자 이하의 역할을 할당할 수 있습니다. 룸 관리자는 {{documentsSection}} 섹션에 액세스할 수 있습니다.",
+   "s": "선택된 게스트가 {{membersSection}} 섹션으로 이동되고 <strong>'{{ secondType }}'</strong> 유형이 할당됩니다. 방 관리자는 할당된 방을 생성 및 관리하고, 새로운 사용자를 초대하고, 방 관리자 이하의 역할을 할당할 수 있습니다. 방 관리자는 {{documentsSection}} 섹션에 액세스할 수 있습니다."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "이 사용자가 생성한 룸은 자동으로 고객님에게 할당됩니다. 해당 룸을 다른 사람에게 다시 할당하려면 아래에서 해당 링크를 클릭하세요.",
+   "s": "이 사용자가 생성한 방은 자동으로 고객님에게 할당됩니다. 해당 방을 다른 사람에게 다시 할당하려면 아래에서 해당 링크를 클릭하세요."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "이 연락처가 생성한 모든 공유 파일은 <1>30일 후에 자동으로 고객님에게 할당됩니다</1>. 해당 룸/공유 파일을 다른 사람에게 다시 할당하려면 아래에서 해당 링크를 클릭하세요.",
+   "s": "이 연락처가 생성한 모든 공유 파일은 <1>30일 후에 자동으로 고객님에게 할당됩니다</1>. 해당 방/공유 파일을 다른 사람에게 다시 할당하려면 아래에서 해당 링크를 클릭하세요."
+  },
+  {
+   "id": "CreateEditRoomDialog:CreateRoomWatermarksConfirmation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "이 룸의 문서에 적용할 워터마크를 설정하지 않았습니다. 룸 편집 설정에서 언제든지 워터마크를 추가할 수 있습니다. 워터마크 없이 계속 하시겠습니까?",
+   "s": "이 방의 문서에 적용할 워터마크를 설정하지 않았습니다. 방 편집 설정에서 언제든지 워터마크를 추가할 수 있습니다. 워터마크 없이 계속하시겠습니까?"
+  },
+  {
+   "id": "CreateEditRoomDialog:FileLifetimeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "정해진 기간 후에 이 룸의 파일을 자동으로 삭제하도록 파일 수명을 설정하세요. 수명은 파일을 업로드/생성한 날짜부터 시작됩니다.",
+   "s": "정해진 기간 후에 이 방의 파일을 자동으로 삭제하도록 파일 수명을 설정하세요. 수명은 파일을 업로드/생성한 날짜부터 시작됩니다."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "이 룸은 링크를 가진 누구나 사용할 수 있습니다. 외부 사용자에 대한 액세스는 선택한 액세스 권한 유형에 따라 제공됩니다.",
+   "s": "이 방은 링크를 가진 누구나 사용할 수 있습니다. 외부 사용자에 대한 액세스는 선택한 액세스 권한 유형에 따라 제공됩니다."
+  },
+  {
+   "id": "DataReassignmentDialog:RoomsOnlyReassignment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "연락처가 생성한 룸이 이전될 예정입니다.",
+   "s": "연락처가 생성한 방이 이전될 예정입니다."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "정말로 <1>«{{templateName}}»</1> 룸 템플릿을 삭제하시겠습니까? 템플릿을 삭제하면 복원할 수 없습니다.",
+   "s": "정말로 <1>«{{templateName}}»</1> 방 템플릿을 삭제하시겠습니까? 템플릿을 삭제하면 복원할 수 없습니다."
+  },
+  {
+   "id": "DeleteDialog:DeleteTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "정말로 선택한 룸 템플릿을 삭제하시겠습니까? 삭제하면 복원할 수 없습니다.",
+   "s": "정말로 선택한 방 템플릿을 삭제하시겠습니까? 삭제하면 복원할 수 없습니다."
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "{{userCaption}}이/가 초대된 모든 룸에서 삭제됩니다. 룸에서 이 {{userCaption}}이/가 만든 문서는 자동으로 룸 소유자에게 재할당됩니다.",
+   "s": "{{userCaption}}이/가 초대된 모든 방에서 삭제됩니다. 방에서 이 {{userCaption}}이/가 만든 문서는 자동으로 방 소유자에게 재할당됩니다."
+  },
+  {
+   "id": "EmptyView:CollaboratorEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸이 비어 있습니다.",
+   "s": "방이 비어 있습니다."
+  },
+  {
+   "id": "EmptyView:CreateNewFileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "파일 또는 폴더를 생성하여 룸에서 작업을 시작하세요",
+   "s": "파일 또는 폴더를 생성하여 방에서 작업을 시작하세요"
+  },
+  {
+   "id": "EmptyView:CreateRoomDescriotionOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸을 만들어 워크스페이스를 시작하세요",
+   "s": "방을 만들어 워크스페이스를 시작하세요"
+  },
+  {
+   "id": "EmptyView:CreateRoomTitleOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "새 룸 만들기",
+   "s": "새 방 만들기"
+  },
+  {
+   "id": "EmptyView:EmptyGroupsCreateGroupOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "그룹을 만들어 모든 멤버를 룸에 한 번에 초대하거나 파일을 공유하세요",
+   "s": "그룹을 만들어 모든 멤버를 방에 한 번에 초대하거나 파일을 공유하세요"
+  },
+  {
+   "id": "EmptyView:EmptyRootRoomUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "공유 룸이 여기에 표시됩니다.",
+   "s": "공유 방이 여기에 표시됩니다."
+  },
+  {
+   "id": "EmptyView:EmptyRootRoomUserTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "여기에 아직 룸이 없습니다",
+   "s": "여기에 아직 방이 없습니다"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is labelled '방', not '룸'.",
+   "was": "룸 섹션의 룸에서 템플릿을 생성할 수 있습니다",
+   "s": "방 섹션의 방에서 템플릿을 생성할 수 있습니다"
+  },
+  {
+   "id": "EmptyView:InviteUsersOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에서 함께 작업할 멤버를 추가하세요",
+   "s": "방에서 함께 작업할 멤버를 추가하세요"
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "모든 사용자와 룸 공유",
+   "s": "모든 사용자와 방 공유"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "추가된 관리자는 이 템플릿을 사용하여 룸을 생성할 수 있습니다.",
+   "s": "추가된 관리자는 이 템플릿을 사용하여 방을 생성할 수 있습니다."
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is labelled '방 관리자', not '룸 관리자'.",
+   "was": "여기에는 <1>슈퍼 관리자</1>와 <1>룸 관리자</1>만 표시됩니다",
+   "s": "여기에는 <1>슈퍼 관리자</1>와 <1>방 관리자</1>만 표시됩니다"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfoGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and the role is labelled '방 관리자' in the interface.",
+   "was": "선택한 그룹의 <1>슈퍼 관리자</1> 및 <1>룸 관리자</1>만 이 템플릿을 사용하여 룸을 생성할 수 있습니다.",
+   "s": "선택한 그룹의 <1>슈퍼 관리자</1> 및 <1>방 관리자</1>만 이 템플릿을 사용하여 방을 생성할 수 있습니다."
+  },
+  {
+   "id": "Files:ExportRoomIndex",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 인덱스 내보내기",
+   "s": "방 인덱스 내보내기"
+  },
+  {
+   "id": "Files:ExportRoomIndexAlreadyInProgressError",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 인덱스 내보내기가 이미 진행 중입니다. 진행 중인 내보내기가 완료될 때까지 기다린 후 새로운 내보내기를 시작하세요.",
+   "s": "방 인덱스 내보내기가 이미 진행 중입니다. 진행 중인 내보내기가 완료될 때까지 기다린 후 새로운 내보내기를 시작하세요."
+  },
+  {
+   "id": "Files:LifetimeDialogDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "수명 카운트다운은 파일을 만든 날짜부터 시작됩니다. 이 룸의 일부 파일은 제안된 수명을 초과하므로, 설정을 활성화하면 삭제됩니다.",
+   "s": "수명 카운트다운은 파일을 만든 날짜부터 시작됩니다. 이 방의 일부 파일은 제안된 수명을 초과하므로, 설정을 활성화하면 삭제됩니다."
+  },
+  {
+   "id": "Files:NewInRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸의 새 항목",
+   "s": "방의 새 항목"
+  },
+  {
+   "id": "Files:NewInRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸의 새 항목",
+   "s": "방의 새 항목"
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionCustomRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에 있는 모든 파일에 대한 링크가 삭제됩니다. 룸 파일과 임베드된 문서에 대한 이전 링크는 사용할 수 없게 됩니다.",
+   "s": "방에 있는 모든 파일에 대한 링크가 삭제됩니다. 방 파일과 임베드된 문서에 대한 이전 링크는 사용할 수 없게 됩니다."
+  },
+  {
+   "id": "Files:RevokeSharedLinkDescriptionPublicRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에 있는 모든 파일에 대한 링크가 다시 생성됩니다. 룸 파일과 임베드된 문서에 대한 이전 링크는 사용할 수 없게 됩니다.",
+   "s": "방에 있는 모든 파일에 대한 링크가 다시 생성됩니다. 방 파일과 임베드된 문서에 대한 이전 링크는 사용할 수 없게 됩니다."
+  },
+  {
+   "id": "Files:RoomTagsTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "태그는 이 템플릿을 기반으로 생성될 룸에 적용됩니다.",
+   "s": "태그는 이 템플릿을 기반으로 생성될 방에 적용됩니다."
+  },
+  {
+   "id": "Files:RoomTemplate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 템플릿",
+   "s": "방 템플릿"
+  },
+  {
+   "id": "Files:RoomTemplateDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "이 템플릿을 사용하여 새 룸을 신속하게 생성하세요.",
+   "s": "이 템플릿을 사용하여 새 방을 신속하게 생성하세요."
+  },
+  {
+   "id": "Files:SaveAsTemplateToast",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "<1>«{{title}}»</1> 룸 템플릿이 저장되었습니다",
+   "s": "<1>«{{title}}»</1> 방 템플릿이 저장되었습니다"
+  },
+  {
+   "id": "Files:TemplateAvailableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and the role is labelled '방 관리자' in the interface.",
+   "was": "모든 슈퍼 관리자와 룸 관리자가 이 템플릿을 사용하여 룸을 만들 수 있습니다.",
+   "s": "모든 슈퍼 관리자와 방 관리자가 이 템플릿을 사용하여 방을 만들 수 있습니다."
+  },
+  {
+   "id": "Files:TemplateRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "선택한 룸 템플릿이 삭제되었습니다",
+   "s": "선택한 방 템플릿이 삭제되었습니다"
+  },
+  {
+   "id": "Files:TemplateRoomCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "<1>«{{title}}»</1> 템플릿을 기반으로 한 룸이 생성되었습니다.",
+   "s": "<1>«{{title}}»</1> 템플릿을 기반으로 한 방이 생성되었습니다."
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 그룹 비활성화",
+   "s": "방 그룹 비활성화"
+  },
+  {
+   "id": "GroupingRooms:EditRoomGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 그룹 편집",
+   "s": "방 그룹 편집"
+  },
+  {
+   "id": "GroupingRooms:RoomGrouping",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 그룹화",
+   "s": "방 그룹화"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 그룹화가 비활성화되었습니다",
+   "s": "방 그룹화가 비활성화되었습니다"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 그룹화가 활성화되었습니다",
+   "s": "방 그룹화가 활성화되었습니다"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸들을 폴더로 그룹화하고 쉽게 전환할 수 있습니다.",
+   "s": "방들을 폴더로 그룹화하고 쉽게 전환할 수 있습니다."
+  },
+  {
+   "id": "InfoPanel:FeedLocationRoomLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 «{{folderTitle}}»",
+   "s": "방 «{{folderTitle}}»"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateBuildStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸을 만들고, 파일을 업로드하고, 링크를 자동으로 공유하는 워크플로를 구축하세요.",
+   "s": "방을 만들고, 파일을 업로드하고, 링크를 자동으로 공유하는 워크플로를 구축하세요."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorEmbedSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "{{organizationName}} {{productName}} 룸과 파일을 {{serviceName}}에 직접 임베드하세요",
+   "s": "{{organizationName}} {{productName}} 방과 파일을 {{serviceName}}에 직접 임베드하세요"
+  },
+  {
+   "id": "JavascriptSdk:RoomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 필터",
+   "s": "방 필터"
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "불필요한 룸을 아카이브하거나 <1>여기를 클릭</1>하여 워크스페이스에 더 적합한 요금제를 찾아보세요.",
+   "s": "불필요한 방을 아카이브하거나 <1>여기를 클릭</1>하여 워크스페이스에 더 적합한 요금제를 찾아보세요."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeaderLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 수가 한도에 도달했습니다: {{currentValue}} / {{maxValue}}",
+   "s": "방 수가 한도에 도달했습니다: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndRoomHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "스토리지 공간 및 룸 수가 한도를 초과하려고 합니다",
+   "s": "스토리지 공간 및 방 수가 한도를 초과하려고 합니다"
+  },
+  {
+   "id": "MainBar:StorageAndRoomLimitHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "스토리지 공간 및 룸 수가 한도에 도달했습니다",
+   "s": "스토리지 공간 및 방 수가 한도에 도달했습니다"
+  },
+  {
+   "id": "Payments:CannotRestoreRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸을 복원할 수 없습니다",
+   "s": "방을 복원할 수 없습니다"
+  },
+  {
+   "id": "Payments:NotPossibleRoomRestoring",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "현재 사용 중인 요금제에 포함된 룸 수가 한도에 도달했기 때문에 이 룸을 복원할 수 없습니다.",
+   "s": "현재 사용 중인 요금제에 포함된 방 수가 한도에 도달했기 때문에 이 방을 복원할 수 없습니다."
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에서 사용자를 제거하려고 합니다. 이 사용자는 양식 작성에 적극적으로 참여하고 있음을 참고하시기 바랍니다. 계속 진행하면 해당 사용자가 참여한 모든 양식이 해당 단계에서 중지됩니다.",
+   "s": "방에서 사용자를 제거하려고 합니다. 이 사용자는 양식 작성에 적극적으로 참여하고 있음을 참고하시기 바랍니다. 계속 진행하면 해당 사용자가 참여한 모든 양식이 해당 단계에서 중지됩니다."
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "<strong>{{userName}}</strong> 게스트가 귀하가 초대한 모든 룸에서 제거됩니다. 이 작업은 취소할 수 없습니다.",
+   "s": "<strong>{{userName}}</strong> 게스트가 귀하가 초대한 모든 방에서 제거됩니다. 이 작업은 취소할 수 없습니다."
+  },
+  {
+   "id": "Settings:AppliesToRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "{{rooms}} (룸의 공유 폴더/파일 포함)",
+   "s": "{{rooms}} (방의 공유 폴더/파일 포함)"
+  },
+  {
+   "id": "Settings:CommonFilesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "공통 파일 섹션의 파일을 위해 별도의 룸(공통 파일 룸)이 생성됩니다. 이 룸에는 슈퍼 관리자만 액세스할 수 있습니다. 기본적으로 룸의 소유자는 가져오기를 시작한 사용자인 {{user}}(귀하)입니다.",
+   "s": "공통 파일 섹션의 파일을 위해 별도의 방(공통 파일 방)이 생성됩니다. 이 방에는 슈퍼 관리자만 액세스할 수 있습니다. 기본적으로 방의 소유자는 가져오기를 시작한 사용자인 {{user}}(귀하)입니다."
+  },
+  {
+   "id": "Settings:QuotasDescriptionWithAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and AI chat is 'AI 채팅' without a hyphen in the interface.",
+   "was": "사용자, 룸 및 AI-채팅에 대한 스토리지 할당량을 설정하세요.",
+   "s": "사용자, 방 및 AI 채팅에 대한 스토리지 할당량을 설정하세요."
+  },
+  {
+   "id": "Settings:RoomQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 할당량이 비활성화되었습니다.",
+   "s": "방 할당량이 비활성화되었습니다."
+  },
+  {
+   "id": "Settings:RoomQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 할당량이 활성화되었습니다.",
+   "s": "방 할당량이 활성화되었습니다."
+  },
+  {
+   "id": "Settings:RoomsQuotaLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에 대한 {{roomsQuotaLimit}}",
+   "s": "방에 대한 {{roomsQuotaLimit}}"
+  },
+  {
+   "id": "Settings:SelectUserTypesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is labelled '방 관리자', not '룸 관리자'.",
+   "was": "가져온 사용자의 워크스페이스 역할을 선택하세요: <1>슈퍼 관리자</1>, <1>룸 관리자</1> 또는 <1>사용자</1>. 기본적으로 각 사용자에게는 사용자 역할이 선택됩니다. 가져오기 후에 역할을 관리할 수 있습니다.",
+   "s": "가져온 사용자의 워크스페이스 역할을 선택하세요: <1>슈퍼 관리자</1>, <1>방 관리자</1> 또는 <1>사용자</1>. 기본적으로 각 사용자에게는 사용자 역할이 선택됩니다. 가져오기 후에 역할을 관리할 수 있습니다."
+  },
+  {
+   "id": "Webhooks:RoomArchived",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸이 아카이브되었습니다",
+   "s": "방이 아카이브되었습니다"
+  },
+  {
+   "id": "Webhooks:RoomCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸이 복사되었습니다",
+   "s": "방이 복사되었습니다"
+  },
+  {
+   "id": "Webhooks:RoomDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸이 삭제되었습니다",
+   "s": "방이 삭제되었습니다"
+  },
+  {
+   "id": "Webhooks:RoomRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸이 복원되었습니다",
+   "s": "방이 복원되었습니다"
+  },
+  {
+   "id": "Webhooks:RoomUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸이 업데이트되었습니다",
+   "s": "방이 업데이트되었습니다"
+  },
+  {
+   "id": "CompletedForm:FormVDRConfirmationOfStartTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "양식이 룸에서 작성될 준비가 되었습니다",
+   "s": "양식이 방에서 작성될 준비가 되었습니다"
+  },
+  {
+   "id": "CompletedForm:FormVDRSectionCompletedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "PDF 양식의 할당된 부분이 성공적으로 완료되었습니다. 양식의 작성 상태는 룸과 작성 상태 패널에서 모니터링할 수 있습니다. 양식이 완전히 완료되면 이메일 알림이 전송됩니다.",
+   "s": "PDF 양식의 할당된 부분이 성공적으로 완료되었습니다. 양식의 작성 상태는 방과 작성 상태 패널에서 모니터링할 수 있습니다. 양식이 완전히 완료되면 이메일 알림이 전송됩니다."
+  },
+  {
+   "id": "Common:AddToRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에 추가",
+   "s": "방에 추가"
+  },
+  {
+   "id": "Common:AddUserToRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에 사용자 추가",
+   "s": "방에 사용자 추가"
+  },
+  {
+   "id": "Common:AdministratorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "워크스페이스 구성, 룸 생성 및 관리, 워크스페이스 및 가상 룸에서 사용자를 초대하고 관리하는 기능, 액세스 권한 관리 기능.",
+   "s": "워크스페이스 구성, 방 생성 및 관리, 워크스페이스 및 가상 방에서 사용자를 초대하고 관리하는 기능, 액세스 권한 관리 기능."
+  },
+  {
+   "id": "Common:AIAgentsCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "내 파일을 알고 있는 AI 도우미를 설정하세요. 팀과 공유하고 여러 룸에서 사용하여 질문에 답하거나 사용자를 대신해 작업을 실행할 수 있습니다.",
+   "s": "내 파일을 알고 있는 AI 도우미를 설정하세요. 팀과 공유하고 여러 방에서 사용하여 질문에 답하거나 사용자를 대신해 작업을 실행할 수 있습니다."
+  },
+  {
+   "id": "Common:CannotCreateNewRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸을 생성할 수 없습니다",
+   "s": "방을 생성할 수 없습니다"
+  },
+  {
+   "id": "Common:EmptyFilterRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and reset is not transliterated in the interface.",
+   "was": "이 필터와 일치하는 룸이 없습니다. 다른 필터를 시도하거나 모든 룸을 보려면 필터를 리셋하세요.",
+   "s": "이 필터와 일치하는 방이 없습니다. 다른 필터를 시도하거나 모든 방을 보려면 필터를 재설정하세요."
+  },
+  {
+   "id": "Common:EmptyTemplatesRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "첫 번째 룸 템플릿을 생성한 뒤 해당 템플릿을 기반으로 새 룸을 생성할 수 있습니다.",
+   "s": "첫 번째 방 템플릿을 생성한 뒤 해당 템플릿을 기반으로 새 방을 생성할 수 있습니다."
+  },
+  {
+   "id": "Common:ExternalLinksDisabledForGuests",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "관리자에 의해 외부 링크가 비활성화되어 있어 게스트가 이 룸에 액세스할 수 없습니다.",
+   "s": "관리자에 의해 외부 링크가 비활성화되어 있어 게스트가 이 방에 액세스할 수 없습니다."
+  },
+  {
+   "id": "Common:FromTemplateRoomInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'가져오기됩니다' is not a valid verb form; room is also '방' in the interface.",
+   "was": "템플릿을 기반으로 룸을 생성하세요. 모든 설정, 사용자, 폴더 및 파일은 선택된 룸 템플릿에서 가져오기됩니다.",
+   "s": "템플릿을 기반으로 방을 생성하세요. 모든 설정, 사용자, 폴더 및 파일을 선택한 방 템플릿에서 가져옵니다."
+  },
+  {
+   "id": "Common:GroupMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "최대 {{roleName}} 역할로 룸에 그룹을 추가할 수 있습니다. 그러나 추가된 후에 그룹에 포함된 개별 사용자의 역할을 변경할 수 있습니다.",
+   "s": "최대 {{roleName}} 역할로 방에 그룹을 추가할 수 있습니다. 그러나 추가된 후에 그룹에 포함된 개별 사용자의 역할을 변경할 수 있습니다."
+  },
+  {
+   "id": "Common:GuestAgentMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is labelled '방 관리자', not '룸 관리자'.",
+   "was": "게스트는 콘텐츠 작성자로 지정할 수 없습니다.\n이 역할에는 룸 관리자, 슈퍼 관리자 및 사용자만 지정할 수 있습니다.",
+   "s": "게스트는 콘텐츠 작성자로 지정할 수 없습니다.\n이 역할에는 방 관리자, 슈퍼 관리자 및 사용자만 지정할 수 있습니다."
+  },
+  {
+   "id": "Common:GuestCantCreateOrUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is labelled '방 관리자', not '룸 관리자'.",
+   "was": "룸 관리자 또는 슈퍼 관리자가 이 권한을 부여할 수 있습니다.",
+   "s": "방 관리자 또는 슈퍼 관리자가 이 권한을 부여할 수 있습니다."
+  },
+  {
+   "id": "Common:HistoryRoomCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "<1>«{{roomTitle}}»</1> 룸이 복사되었습니다",
+   "s": "<1>«{{roomTitle}}»</1> 방이 복사되었습니다"
+  },
+  {
+   "id": "Common:KnowledgeBaseOwnerSelectorInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is labelled '방 관리자', not '룸 관리자'.",
+   "was": "룸 관리자 또는 슈퍼 관리자만 지식 기반의 소유자가 될 수 있습니다",
+   "s": "방 관리자 또는 슈퍼 관리자만 지식 기반의 소유자가 될 수 있습니다"
+  },
+  {
+   "id": "Common:NewRoomWillExceedLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "현재 사용 중인 요금제에 포함된 룸 수가 한도에 도달했기 때문에 이 룸을 생성할 수 없습니다.",
+   "s": "현재 사용 중인 요금제에 포함된 방 수가 한도에 도달했기 때문에 이 방을 생성할 수 없습니다."
+  },
+  {
+   "id": "Common:NoRoomsFound",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸을 찾을 수 없습니다",
+   "s": "방을 찾을 수 없습니다"
+  },
+  {
+   "id": "Common:NotFoundGuestsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "새로운 게스트를 룸에 초대하면 여기에 추가됩니다.",
+   "s": "방에 초대한 게스트가 여기에 표시됩니다."
+  },
+  {
+   "id": "Common:NumberOfRoomsAccordingToTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "요금제에 따른 룸 수: {{currentValue}}/{{maxValue}}",
+   "s": "요금제에 따른 방 수: {{currentValue}}/{{maxValue}}"
+  },
+  {
+   "id": "Common:OAuthRoomsName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Rooms section is labelled '방', not '룸'.",
+   "was": "룸",
+   "s": "방"
+  },
+  {
+   "id": "Common:OAuthRoomsReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "모든 룸 보기",
+   "s": "모든 방 보기"
+  },
+  {
+   "id": "Common:OAuthRoomsWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "모든 룸 보기 및 관리",
+   "s": "모든 방 보기 및 관리"
+  },
+  {
+   "id": "Common:PeopleSelectorInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and the role is labelled '방 관리자' in the interface.",
+   "was": "룸 관리자 또는 슈퍼 관리자만 룸의 소유자가 될 수 있습니다",
+   "s": "방 관리자 또는 슈퍼 관리자만 방의 소유자가 될 수 있습니다"
+  },
+  {
+   "id": "Common:PlanLimits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "관리자 {{admins}}명 | 룸 {{rooms}}개 | {{storage}}",
+   "s": "관리자 {{admins}}명 | 방 {{rooms}}개 | {{storage}}"
+  },
+  {
+   "id": "Common:PrivateLinkAddressUnavailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is labelled '방 관리자', not '룸 관리자'.",
+   "was": "현재 암호화 키로는 링크 주소를 열 수 없습니다. 다른 룸 관리자에게 링크 복사를 요청하거나 새 링크를 만드세요.",
+   "s": "현재 암호화 키로는 링크 주소를 열 수 없습니다. 다른 방 관리자에게 링크 복사를 요청하거나 새 링크를 만드세요."
+  },
+  {
+   "id": "Common:PrivateOwnerEncryptionHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "이미 이 룸의 멤버이고 암호화를 설정한 사용자만 소유자가 될 수 있습니다.",
+   "s": "이미 이 방의 멤버이고 암호화를 설정한 사용자만 소유자가 될 수 있습니다."
+  },
+  {
+   "id": "Common:PrivateRoomEmptyCreateFolderDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "파일이나 폴더를 만들어 룸에서 작업을 시작하세요",
+   "s": "파일이나 폴더를 만들어 방에서 작업을 시작하세요"
+  },
+  {
+   "id": "Common:PrivateRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "이 룸의 파일은 종단 간 암호화됩니다",
+   "s": "이 방의 파일은 종단 간 암호화됩니다"
+  },
+  {
+   "id": "Common:PrivateRoomsSectionNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "이곳의 파일은 종단 간 암호화되어 룸 멤버만 읽을 수 있습니다.",
+   "s": "이곳의 파일은 종단 간 암호화되어 방 멤버만 읽을 수 있습니다."
+  },
+  {
+   "id": "Common:RemoveUserFromEncryptedRoomWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is '암호화된 방', not '암호화된 룸'.",
+   "was": "이 사용자를 암호화된 룸에서 제거하시겠습니까? 해당 사용자의 래핑된 키가 모든 기존 파일에서 제거되므로 새 복사본을 더 이상 다운로드할 수 없습니다. 단, 기기에서 이미 복호화한 파일은 여전히 접근 가능할 수 있습니다.",
+   "s": "이 사용자를 암호화된 방에서 제거하시겠습니까? 해당 사용자의 래핑된 키가 모든 기존 파일에서 제거되므로 새 복사본을 더 이상 다운로드할 수 없습니다. 단, 기기에서 이미 복호화한 파일은 여전히 접근 가능할 수 있습니다."
+  },
+  {
+   "id": "Common:RoleContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "콘텐츠 작성자는 룸에서 파일을 만들고 편집할 수 있지만, 사용자를 관리하거나 설정에 액세스할 수는 없습니다.",
+   "s": "콘텐츠 작성자는 방에서 파일을 만들고 편집할 수 있지만, 사용자를 관리하거나 설정에 액세스할 수는 없습니다."
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and the role is labelled '방 관리자' in the interface.",
+   "was": "룸 관리자는 룸을 생성 및 관리하고, 새 사용자를 초대하고, 룸 관리자 이하의 역할을 할당할 수 있습니다. 룸 관리자는 양식을 공간에 업로드하고 완료 및 진행 중 폴더에 대한 전체 액세스 권한을 가질 수 있습니다.",
+   "s": "방 관리자는 방을 생성 및 관리하고, 새 사용자를 초대하고, 방 관리자 이하의 역할을 할당할 수 있습니다. 방 관리자는 양식을 공간에 업로드하고 완료 및 진행 중 폴더에 대한 전체 액세스 권한을 가질 수 있습니다."
+  },
+  {
+   "id": "Common:RoleRoomManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 관리자는 할당된 룸을 관리하고 새로운 사용자를 초대하고 자신보다 낮은 레벨의 역할을 할당할 수 있습니다.",
+   "s": "방 관리자는 할당된 방을 관리하고 새로운 사용자를 초대하고 자신보다 낮은 레벨의 역할을 할당할 수 있습니다."
+  },
+  {
+   "id": "Common:RoomCover",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 커버",
+   "s": "방 커버"
+  },
+  {
+   "id": "Common:RoomFilesLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "이 룸에서 파일 수명은 {{days}} {{period}}로 설정됩니다",
+   "s": "이 방에서 파일 수명은 {{days}} {{period}}로 설정됩니다"
+  },
+  {
+   "id": "Common:RoomGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 그룹",
+   "s": "방 그룹"
+  },
+  {
+   "id": "Common:RoomIndexingDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에서 자동 파일 인덱싱이 비활성화되었습니다",
+   "s": "방에서 자동 파일 인덱싱이 비활성화되었습니다"
+  },
+  {
+   "id": "Common:RoomIndexingEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에서 자동 파일 인덱싱이 활성화되었습니다",
+   "s": "방에서 자동 파일 인덱싱이 활성화되었습니다"
+  },
+  {
+   "id": "Common:RoomInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 정보",
+   "s": "방 정보"
+  },
+  {
+   "id": "Common:RoomLifeTimeDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에서 파일 수명이 비활성화되었습니다",
+   "s": "방에서 파일 수명이 비활성화되었습니다"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에 있는 모든 파일에 대한 <1>{{data}}</1>의 수명 설정",
+   "s": "방에 있는 모든 파일에 대한 <1>{{data}}</1>의 수명 설정"
+  },
+  {
+   "id": "Common:RoomLinkExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "열려고 하는 룸 링크가 존재하지 않거나 만료되었습니다.",
+   "s": "열려고 하는 방 링크가 존재하지 않거나 만료되었습니다."
+  },
+  {
+   "id": "Common:RoomManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 관리자",
+   "s": "방 관리자"
+  },
+  {
+   "id": "Common:RoomName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 이름",
+   "s": "방 이름"
+  },
+  {
+   "id": "Common:RoomNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸을 이용할 수 없습니다",
+   "s": "방을 이용할 수 없습니다"
+  },
+  {
+   "id": "Common:RoomPublicBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "이 룸은 링크를 가진 누구나 사용할 수 있습니다. 외부 사용자에 대한 액세스는 선택한 액세스 권한 유형에 따라 제공됩니다.",
+   "s": "이 방은 링크를 가진 누구나 사용할 수 있습니다. 외부 사용자에 대한 액세스는 선택한 액세스 권한 유형에 따라 제공됩니다."
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' and quota is '할당량' in the interface.",
+   "was": "룸 쿼터 제한에 도달할 시점이 임박했습니다.",
+   "s": "방 할당량 제한에 곧 도달합니다."
+  },
+  {
+   "id": "Common:RoomRemoveUserConfirmationText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에서 사용자를 제거하려고 합니다. 이 사용자는 양식 작성에 적극적으로 참여하고 있음을 참고하시기 바랍니다. 계속 진행하면 해당 사용자가 참여한 모든 양식이 해당 단계에서 중지됩니다.",
+   "s": "방에서 사용자를 제거하려고 합니다. 이 사용자는 양식 작성에 적극적으로 참여하고 있음을 참고하시기 바랍니다. 계속 진행하면 해당 사용자가 참여한 모든 양식이 해당 단계에서 중지됩니다."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionCustomRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에 있는 모든 파일에 대한 링크가 삭제됩니다. 룸 파일과 임베드된 문서에 대한 이전 링크는 사용할 수 없게 됩니다.",
+   "s": "방에 있는 모든 파일에 대한 링크가 삭제됩니다. 방 파일과 임베드된 문서에 대한 이전 링크는 사용할 수 없게 됩니다."
+  },
+  {
+   "id": "Common:RoomRevokeSharedLinkDescriptionPublicRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에 있는 모든 파일에 대한 링크가 다시 생성됩니다. 룸 파일과 임베드된 문서에 대한 이전 링크는 사용할 수 없게 됩니다.",
+   "s": "방에 있는 모든 파일에 대한 링크가 다시 생성됩니다. 방 파일과 임베드된 문서에 대한 이전 링크는 사용할 수 없게 됩니다."
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface and in the description under this option, not '룸'.",
+   "was": "백업 룸",
+   "s": "백업 방"
+  },
+  {
+   "id": "Common:RoomsPinLimitMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "상단에 10개 이상의 룸을 고정할 수 없습니다. 현재 고정된 룸의 일부를 취소하세요.",
+   "s": "상단에 10개 이상의 방을 고정할 수 없습니다. 현재 고정된 방의 일부를 취소하세요."
+  },
+  {
+   "id": "Common:RoomsQuotaAlmostExhausted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸 할당량이 거의 소진되었습니다.",
+   "s": "방 할당량이 거의 소진되었습니다."
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "<bold>{{roomName}}</bold> 룸 태그",
+   "s": "<bold>{{roomName}}</bold> 방 태그"
+  },
+  {
+   "id": "Common:RoomWatermarkDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에 있는 파일에 대한 워터마크가 비활성화되었습니다",
+   "s": "방에 있는 파일에 대한 워터마크가 비활성화되었습니다"
+  },
+  {
+   "id": "Common:RoomWatermarkSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에 있는 파일에 대한 워터마크가 활성화되었습니다",
+   "s": "방에 있는 파일에 대한 워터마크가 활성화되었습니다"
+  },
+  {
+   "id": "Common:SelectorInfoBarTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "작성을 위해 룸으로 전송",
+   "s": "작성을 위해 방으로 전송"
+  },
+  {
+   "id": "Common:SelectorVDREmptyScreenDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room participants are '방 참가자' in the sibling string, not '룸 참여자'.",
+   "was": "양식을 공유하고 양식 작성을 위해 룸 참여자에게 역할을 할당하려면 가상 데이터 룸을 생성하세요.",
+   "s": "양식을 공유하고 양식 작성을 위해 방 참가자에게 역할을 할당하려면 가상 데이터 룸을 생성하세요."
+  },
+  {
+   "id": "Common:ShareInTheRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room is '방' in the interface, not '룸'.",
+   "was": "룸에서 공유",
+   "s": "방에서 공유"
+  },
+  {
+   "id": "Common:SkillSetOwnerSelectorInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is labelled '방 관리자', not '룸 관리자'.",
+   "was": "룸 관리자 또는 슈퍼 관리자만 스킬 세트의 소유자가 될 수 있습니다",
+   "s": "방 관리자 또는 슈퍼 관리자만 스킬 세트의 소유자가 될 수 있습니다"
+  },
+  {
+   "id": "Common:UserAgentMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is labelled '방 관리자', not '룸 관리자'.",
+   "was": "게스트와 사용자는 에이전트 관리자로 지정할 수 없습니다. 지정된 역할에는 룸 관리자와 슈퍼 관리자만 적합합니다.",
+   "s": "게스트와 사용자는 에이전트 관리자로 지정할 수 없습니다. 지정된 역할에는 방 관리자와 슈퍼 관리자만 적합합니다."
+  },
+  {
+   "id": "Common:UserMaxAvailableRoleWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is labelled '방 관리자', not '룸 관리자'.",
+   "was": "게스트와 사용자는 룸 관리자로 지정할 수 없습니다. 지정된 역할에는 룸 관리자와 슈퍼 관리자만 적합합니다.",
+   "s": "게스트와 사용자는 방 관리자로 지정할 수 없습니다. 지정된 역할에는 방 관리자와 슈퍼 관리자만 적합합니다."
+  }
+ ]
+}

@@ -1,0 +1,2038 @@
+{
+ "lang": "de",
+ "unit": "terms",
+ "at": "2026-12-24T13:28:32.454Z",
+ "terms": {
+  "room": "Raum",
+  "folder": "Ordner",
+  "file": "Datei",
+  "form": "Formular",
+  "form space": "Formular-Space",
+  "template": "Vorlage",
+  "workspace": "Arbeitsbereich",
+  "member": "Mitglied",
+  "guest": "Gast",
+  "user": "Benutzer",
+  "group": "Gruppe",
+  "owner": "Besitzer",
+  "Full admin": "Super-Administrator",
+  "room admin": "Raum-Admin",
+  "room manager": "Raum-Manager",
+  "administrator": "Administrator",
+  "editor": "Editor",
+  "viewer (role)": "Betrachter",
+  "viewer (application)": "Viewer",
+  "reviewer": "Überprüfer",
+  "commenter": "Kommentator",
+  "form filler": "Formularausfüller",
+  "content creator": "Inhaltsersteller",
+  "payer": "Zahler",
+  "quota": "Kontingent",
+  "storage": "Speicherplatz / Speicher",
+  "backup": "Backup",
+  "backup file": "Sicherungsdatei",
+  "backup code": "Backup-Code",
+  "restore": "wiederherstellen",
+  "plugin": "Plugin",
+  "add-on": "Add-on",
+  "subscription": "Abonnement",
+  "plan": "Plan",
+  "tariff plan": "Tarifplan",
+  "payment": "Zahlung",
+  "wallet": "das Wallet",
+  "top up": "aufladen",
+  "credits": "Guthaben",
+  "invoice": "Rechnung",
+  "billing": "Abrechnung",
+  "link": "Link",
+  "share": "freigeben",
+  "access rights": "Zugriffsrechte",
+  "permission": "Berechtigung",
+  "invite": "einladen",
+  "archive": "Archiv",
+  "trash": "Papierkorb",
+  "tag": "Tag",
+  "webhook": "Webhook",
+  "API key": "API-Schlüssel",
+  "secret key": "geheimer Schlüssel",
+  "third-party": "Drittanbieter-",
+  "domain": "Domain",
+  "sign in": "anmelden",
+  "log out": "abmelden",
+  "password": "Passwort",
+  "two-factor authentication": "Zwei-Faktor-Authentifizierung",
+  "encryption key": "Verschlüsselungsschlüssel",
+  "watermark": "Wasserzeichen",
+  "vectorization": "Vektorisierung",
+  "knowledge base": "Wissensdatenbank",
+  "skill": "Skill",
+  "MCP server": "MCP-Server",
+  "AI agent": "KI-Agent",
+  "AI agents & tools": "KI-Agenten und Tools",
+  "AI provider": "KI-Anbieter",
+  "chat": "Chat",
+  "developer tools": "Entwicklungstools",
+  "submission": "Einreichung",
+  "fill out": "ausfüllen",
+  "version history": "Versionshistorie",
+  "notification": "Benachrichtigung",
+  "session": "Sitzung",
+  "device": "Gerät",
+  "theme": "Design",
+  "upload": "hochladen",
+  "download": "herunterladen",
+  "delete": "löschen",
+  "remove": "entfernen",
+  "enable": "aktivieren",
+  "disable": "deaktivieren",
+  "cancel": "abbrechen (subscription: kündigen)",
+  "apply": "übernehmen / anwenden",
+  "settings": "Einstellungen"
+ },
+ "findings": [
+  {
+   "id": "InviteDialog:InviteMembersSearchPlaceholder",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The German string is in French.",
+   "was": "Inviter les membres par e-mail",
+   "s": "Mitglieder per E-Mail einladen"
+  },
+  {
+   "id": "People:MessageEmailActivationInstuctionsSentOnEmail",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says password change instructions were sent, while English is about email activation instructions.",
+   "was": "Anleitungen zur Änderung eines Passworts wurden an <1>{{email}}</1> gesendet.",
+   "s": "Anleitungen zur Aktivierung der E-Mail-Adresse wurden an <1>{{email}}</1> gesendet."
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the profile will be deleted, while the action only disables the account (dialog title: Konto deaktivieren); the address follows the sentence.",
+   "was": "Hinweise zum Löschen des Profils per E-Mail verschicken",
+   "s": "Hinweise zur Deaktivierung des Kontos an folgende E-Mail-Adresse senden:"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteOwnerRestrictionText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'disable your account' is translated as deleting the account.",
+   "was": "Als Arbeitsbereichsbesitzer müssen Sie den Besitz an einen anderen Benutzer übertragen, bevor Sie Ihr Konto löschen können. Bitte wählen Sie einen neuen Besitzer aus, um fortzufahren.",
+   "s": "Als Arbeitsbereichsbesitzer müssen Sie den Besitz an einen anderen Benutzer übertragen, bevor Sie Ihr Konto deaktivieren können. Bitte wählen Sie einen neuen Besitzer aus, um fortzufahren."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Warns about deleting the account, while the action disables it.",
+   "was": "Achtung! Dies wird Ihr Konto löschen.",
+   "s": "Achtung! Sie sind dabei, Ihr Konto zu deaktivieren."
+  },
+  {
+   "id": "Confirm:DeleteProfileConfirmationInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Quotes a 'delete' button that does not exist; the button is 'Mein Konto deaktivieren'.",
+   "was": "Wenn Sie auf \"Mein Konto löschen\" klicken, akzeptieren Sie unsere <1>Datenschutzerklärung.</1>",
+   "s": "Wenn Sie auf \"Mein Konto deaktivieren\" klicken, akzeptieren Sie unsere <1>Datenschutzerklärung.</1>"
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says the account was deleted, while it was only disabled.",
+   "was": "Ihr Konto wurde erfolgreich gelöscht.",
+   "s": "Ihr Konto wurde deaktiviert."
+  },
+  {
+   "id": "Confirm:DeleteProfileSuccessMessageInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Speaks about deleting the portal instead of the user's account.",
+   "was": "Erfahren Sie mehr über Löschen Ihres Portals und aller Daten in unserer <1>Datenschutzerklärung</1>.",
+   "s": "Erfahren Sie mehr über das Löschen Ihres Kontos und der zugehörigen Daten in unserer <1>Datenschutzerklärung</1>."
+  },
+  {
+   "id": "Confirm:InviteLinkQuotaErrorBody",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Registration' is rendered as 'Anmeldung' (sign-in) and the limit as 'Kapazität', unlike the two other strings with the same English.",
+   "was": "Die Anmeldung über den Link ist nicht mehr möglich, da die Kapazität ausgeschöpft ist.",
+   "s": "Die Registrierung über diesen Link ist nicht mehr möglich, da das Limit überschritten wurde."
+  },
+  {
+   "id": "Settings:AdminsMessageMobileDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Full admin' must be 'Super-Administrator', not 'Administrator des Arbeitsbereichs'.",
+   "was": "Über die Einstellungen für Administratormeldungen können Sie den Administrator des Arbeitsbereichs kontaktieren.",
+   "s": "Über die Einstellungen für Administratormeldungen können Sie den Super-Administrator kontaktieren."
+  },
+  {
+   "id": "Settings:AdminsMessageSettingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'full admins' must be 'Super-Administratoren'.",
+   "was": "Zeigen Sie auf der Anmeldeseite ein Formular an, über das Personen Ihre Administratoren mit vollen Rechten kontaktieren können.",
+   "s": "Zeigen Sie auf der Anmeldeseite ein Formular an, über das Personen Ihre Super-Administratoren kontaktieren können."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'full admins' must be 'Super-Administratoren', and the section is named 'Entwicklungstools' in the interface.",
+   "was": "Legen Sie fest, ob alle Benutzer (außer Gästen) den Bereich Entwicklertools sehen können, oder beschränken Sie den Zugriff durch Auswahl von Deaktiviert auf den Besitzer und Administratoren mit vollen Rechten.",
+   "s": "Legen Sie fest, ob alle Benutzer (außer Gästen) den Bereich Entwicklungstools sehen können, oder beschränken Sie den Zugriff durch Auswahl von Deaktiviert auf den Besitzer und Super-Administratoren."
+  },
+  {
+   "id": "Login:RecoverTextBody",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Full admin' must be 'Super-Administrator'; 'einloggen' deviates from 'anmelden'.",
+   "was": "Wenn Sie sich mit Ihren Anmeldeinformationen nicht einloggen können oder ein neues Profil erstellen möchten, wenden Sie sich an den Administrator des Arbeitsbereichs.",
+   "s": "Wenn Sie sich mit Ihrem vorhandenen Konto nicht anmelden können oder als neuer Benutzer registriert werden möchten, wenden Sie sich an den Super-Administrator."
+  },
+  {
+   "id": "ChangePortalOwner:AppointAdmin",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Verwalter' is used only here; everywhere else the role is 'Administrator'.",
+   "was": "Verwalter ernennen",
+   "s": "Administratoren ernennen"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Entwicklungstools', not 'Entwicklertools'.",
+   "was": "Sichtbarkeit der Entwicklertools",
+   "s": "Sichtbarkeit der Entwicklungstools"
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is named 'Entwicklungstools', not 'Entwicklertools'.",
+   "was": "Mit dieser Einstellung können Sie den Bereich Entwicklertools für alle Benutzer außer Gästen sichtbar machen.",
+   "s": "Mit dieser Einstellung können Sie den Bereich Entwicklungstools für alle Benutzer außer Gästen sichtbar machen."
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is 'Raum-Admin' elsewhere, and the Complete folder is named 'Abgeschlossen', not 'Ausgefüllt'.",
+   "was": "Raumadministratoren können Räume erstellen und verwalten, neue Benutzer einladen und die Rolle eines Raumadministrators oder niedriger zuweisen. Raumadministratoren können Formulare in den Space hochladen und haben vollen Zugriff auf die Ordner \"Ausgefüllt\" und \"In Bearbeitung\".",
+   "s": "Raum-Admins können Räume erstellen und verwalten, neue Benutzer einladen und die Rolle eines Raum-Admins oder niedriger zuweisen. Raum-Admins können Formulare in den Space hochladen und haben vollen Zugriff auf die Ordner \"Abgeschlossen\" und \"In Bearbeitung\"."
+  },
+  {
+   "id": "Common:RolePowerUserFormRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "English 'User' is left untranslated instead of 'Benutzer', and the Complete folder is named 'Abgeschlossen'.",
+   "was": "User können Formulare in den Space hochladen und haben vollen Zugriff auf die Ordner \"Ausgefüllt\" und \"In Bearbeitung\".",
+   "s": "Benutzer können Formulare in den Space hochladen und haben vollen Zugriff auf die Ordner \"Abgeschlossen\" und \"In Bearbeitung\"."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Complete folder name is left in English, while the interface calls it 'Abgeschlossen'.",
+   "was": "Formularantworten werden automatisch als Tabellenkalkulation im Ordner Complete gespeichert.",
+   "s": "Formularantworten werden automatisch als Tabelle im Ordner \"Abgeschlossen\" gespeichert."
+  },
+  {
+   "id": "InfoPanel:FormRoomGoToCompleteFolder",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Complete folder name is left in English, while the interface calls it 'Abgeschlossen'.",
+   "was": "Zum Ordner Complete gehen",
+   "s": "Zum Ordner \"Abgeschlossen\" gehen"
+  },
+  {
+   "id": "CompletedForm:DescriptionForRegisteredUser",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The Complete folder is named 'Abgeschlossen', not 'Komplett'.",
+   "was": "Ihr eingereichtes PDF-Formular steht Ihnen im Ordner \"Komplett\" zur Verfügung.",
+   "s": "Ihr eingereichtes PDF-Formular steht Ihnen im Ordner \"Abgeschlossen\" zur Verfügung."
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfoGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling hint and the rest of the interface use 'Raum-Admins'.",
+   "was": "Nur <1>Super-Administratoren</1> und <1>Raumadministratoren</1> aus den ausgewählten Gruppen können mit dieser Vorlage Räume erstellen.",
+   "s": "Nur <1>Super-Administratoren</1> und <1>Raum-Admins</1> aus den ausgewählten Gruppen können mit dieser Vorlage Räume erstellen."
+  },
+  {
+   "id": "Files:LeaveRoomFormFillingWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is 'Raum-Admin' in the rest of the interface.",
+   "was": "Sie sind derzeit mit der Bearbeitung von Formularen in diesem Space beauftragt. Beim Verlassen werden diese Formulare bei Ihrem aktuellen Schritt angehalten. Ein erneutes Beitreten ist nur über eine neue Einladung eines Raumadministrators möglich.",
+   "s": "Sie sind derzeit mit der Bearbeitung von Formularen in diesem Space beauftragt. Beim Verlassen werden diese Formulare bei Ihrem aktuellen Schritt angehalten. Ein erneutes Beitreten ist nur über eine neue Einladung eines Raum-Admins möglich."
+  },
+  {
+   "id": "Settings:SetDefaultRoomQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is 'Raum-Admin' in the rest of the interface.",
+   "was": "Legen Sie ein Standard-Speicherkontingent für Räume in diesem Arbeitsbereich fest – Raumadministratoren können es später für einzelne Räume anpassen.",
+   "s": "Legen Sie ein Standard-Speicherkontingent für Räume in diesem Arbeitsbereich fest – Raum-Admins können es später für einzelne Räume anpassen."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManager",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is 'Raum-Admin' in the rest of the interface.",
+   "was": "Gast <strong>{{userName}}</strong> wird in den Bereich {{membersSection}} verschoben und erhält den Typ <strong>'{{ secondType }}'</strong>. Raumadministratoren können die zugewiesenen Räume erstellen und verwalten, neue Benutzer einladen und die Rolle \"Raumadministrator\" und niedriger zuweisen. Raumadministratoren haben Zugriff auf den Bereich {{documentsSection}}.",
+   "s": "Gast <strong>{{userName}}</strong> wird in den Bereich {{membersSection}} verschoben und erhält den Typ <strong>'{{ secondType }}'</strong>. Raum-Admins können die zugewiesenen Räume erstellen und verwalten, neue Benutzer einladen und die Rolle \"Raum-Admin\" und niedriger zuweisen. Raum-Admins haben Zugriff auf den Bereich {{documentsSection}}."
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeGuestsTypeToManagerMulti",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is 'Raum-Admin' in the rest of the interface.",
+   "was": "Die ausgewählten Gäste werden in den Bereich {{membersSection}} verschoben und erhalten den Typ <strong>'{{ secondType }}'</strong>. Raumadministratoren können die zugewiesenen Räume erstellen und verwalten, neue Benutzer einladen und die Rolle \"Raumadministrator\" und niedriger zuweisen. Raumadministratoren haben Zugriff auf den Bereich {{documentsSection}}.",
+   "s": "Die ausgewählten Gäste werden in den Bereich {{membersSection}} verschoben und erhalten den Typ <strong>'{{ secondType }}'</strong>. Raum-Admins können die zugewiesenen Räume erstellen und verwalten, neue Benutzer einladen und die Rolle \"Raum-Admin\" und niedriger zuweisen. Raum-Admins haben Zugriff auf den Bereich {{documentsSection}}."
+  },
+  {
+   "id": "Common:WantLeaveRoom",
+   "type": "style",
+   "sev": "major",
+   "d": "Informal 'du' in an interface that uses formal 'Sie'; the role is 'Raum-Admin' elsewhere.",
+   "was": "Willst du diesen Raum wirklich verlassen? Du kannst ihn wieder betreten, wenn du eine neue Einladung von einem Raumadministrator erhältst.",
+   "s": "Möchten Sie diesen Raum wirklich verlassen? Sie können ihn wieder betreten, wenn Sie eine neue Einladung von einem Raum-Admin erhalten."
+  },
+  {
+   "id": "Common:AskAnyQuestion",
+   "type": "style",
+   "sev": "major",
+   "d": "Informal 'du' in an interface that uses formal 'Sie'.",
+   "was": "Stell jede Frage oder beschreibe, was du brauchst.",
+   "s": "Stellen Sie eine beliebige Frage oder beschreiben Sie, was Sie brauchen"
+  },
+  {
+   "id": "Common:ChooseYourCountry",
+   "type": "style",
+   "sev": "major",
+   "d": "Informal 'dein' in an interface that uses formal 'Sie'.",
+   "was": "Wähle dein Land",
+   "s": "Wählen Sie Ihr Land"
+  },
+  {
+   "id": "Common:RoleContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is named 'Inhaltsersteller', not 'Content-Ersteller'.",
+   "was": "Content-Ersteller können Dateien im Raum erstellen und bearbeiten, jedoch keine Benutzer verwalten oder auf Einstellungen zugreifen.",
+   "s": "Inhaltsersteller können Dateien im Raum erstellen und bearbeiten, jedoch keine Benutzer verwalten oder auf Einstellungen zugreifen."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The role name is left in English; it is 'Inhaltsersteller' in the interface.",
+   "was": "Content Creators können den Chat nutzen und mit Dateien im Result-Speicher arbeiten.\nSie können Dateien in die Wissensdatenbank hochladen, dürfen aber keine Benutzer verwalten oder auf Agenteneinstellungen zugreifen.",
+   "s": "Inhaltsersteller können den Chat nutzen und mit Dateien im Result-Speicher arbeiten.\nSie können Dateien in die Wissensdatenbank hochladen, dürfen aber keine Benutzer verwalten oder auf Agenteneinstellungen zugreifen."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Result storage' is left in English, while the sibling role descriptions say 'Result-Speicher'.",
+   "was": "Agentenmanager können den zugewiesenen KI-Agenten verwalten, neue Benutzer einladen und Rollen unter ihrem Niveau zuweisen.\nSie können den Chat nutzen, Wissensdateien hochladen, mit Result storage arbeiten und die Chat-Einstellungen verwalten.",
+   "s": "Agentenmanager können den zugewiesenen KI-Agenten verwalten, neue Benutzer einladen und Rollen unter ihrem Niveau zuweisen.\nSie können den Chat nutzen, Wissensdateien hochladen, mit dem Result-Speicher arbeiten und die Chat-Einstellungen verwalten."
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Payer' is left in English; the role is 'Zahler' everywhere else.",
+   "was": "Wir konnten keinen Kontakt finden, der mit der Stripe-E-Mail übereinstimmt. Abrechnung und Add-ons werden weiter funktionieren, aber wir empfehlen, sich an den Arbeitsbereichsbesitzer zu wenden, um einen neuen Payer zuzuweisen.",
+   "s": "Wir konnten keinen Kontakt finden, der mit der Stripe-E-Mail übereinstimmt. Abrechnung und Add-ons werden weiter funktionieren, aber wir empfehlen, sich an den Arbeitsbereichsbesitzer zu wenden, um einen neuen Zahler zuzuweisen."
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Payer' is left in English; the role is 'Zahler' everywhere else.",
+   "was": "Wir konnten keinen Kontakt finden, der mit der Stripe-E-Mail übereinstimmt. Wir empfehlen, sich an den Arbeitsbereichsbesitzer zu wenden, um einen neuen Payer auszuwählen.",
+   "s": "Wir konnten keinen Kontakt finden, der mit der Stripe-E-Mail übereinstimmt. Wir empfehlen, sich an den Arbeitsbereichsbesitzer zu wenden, um einen neuen Zahler auszuwählen."
+  },
+  {
+   "id": "Common:LeaveRoomDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The room owner is 'Besitzer' in the interface; 'Verantwortlicher' does not name the role.",
+   "was": "Sie sind verantwortlich für diesen Raum. Sie müssen die Rolle des Verantwortlichen auf einen anderen Benutzer übertragen, bevor Sie den Raum verlassen.",
+   "s": "Sie sind der Besitzer dieses Raums. Sie müssen die Rolle des Besitzers auf einen anderen Benutzer übertragen, bevor Sie den Raum verlassen."
+  },
+  {
+   "id": "Common:LeftAndAppointNewOwner",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The room owner is 'Besitzer' in the interface, not 'Verantwortlicher'.",
+   "was": "Sie haben den Raum verlassen und einen neuen Verantwortlichen ernannt",
+   "s": "Sie haben den Raum verlassen und einen neuen Besitzer ernannt"
+  },
+  {
+   "id": "Common:PrivateOwnerEncryptionHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room owner is 'Besitzer' in the interface, not 'Eigentümer'.",
+   "was": "Nur Benutzer, die bereits Mitglied dieses Raums sind und die Verschlüsselung eingerichtet haben, können Eigentümer werden.",
+   "s": "Nur Benutzer, die bereits Mitglied dieses Raums sind und die Verschlüsselung eingerichtet haben, können Besitzer werden."
+  },
+  {
+   "id": "Common:ResetEncryptionKeysWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room owner is 'Raumbesitzer' in the interface, not 'Raum-Inhaber'.",
+   "was": "Dadurch wird jeder für Ihr Konto registrierte Verschlüsselungsschlüssel entfernt. Sie verlieren den Zugang zu allen vorhandenen verschlüsselten Dateien. Raum-Inhaber können Dateien erneut mit Ihrem neuen Schlüssel teilen, aber alles, was nicht erneut geteilt wird, kann nicht wiederhergestellt werden. Diese Aktion betrifft jedes Gerät, auf dem Sie angemeldet sind, nicht nur dieses.",
+   "s": "Dadurch wird jeder für Ihr Konto registrierte Verschlüsselungsschlüssel entfernt. Sie verlieren den Zugang zu allen vorhandenen verschlüsselten Dateien. Raumbesitzer können Dateien erneut mit Ihrem neuen Schlüssel teilen, aber alles, was nicht erneut geteilt wird, kann nicht wiederhergestellt werden. Diese Aktion betrifft jedes Gerät, auf dem Sie angemeldet sind, nicht nur dieses."
+  },
+  {
+   "id": "Common:RestoreBackupConfirmReplaceText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace owner is 'Besitzer' in the interface, not 'Eigentümer'.",
+   "was": "Dieser Prozess ersetzt alle aktuellen Daten vollständig, einschließlich des Eigentümers, der Benutzer und der Einstellungen.",
+   "s": "Dieser Prozess ersetzt alle aktuellen Daten vollständig, einschließlich des Besitzers, der Benutzer und der Einstellungen."
+  },
+  {
+   "id": "ChangeUserStatusDialog:DisableGeneralDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The workspace owner is 'Besitzer' in the interface, not 'Eigentümer'.",
+   "was": "Sie können die deaktivierten Benutzer später bei Bedarf löschen oder wieder aktivieren. Beachten Sie, dass Sie Benutzer wie den Eigentümer und sich selbst nicht deaktivieren können.",
+   "s": "Sie können die deaktivierten Benutzer später bei Bedarf löschen oder wieder aktivieren. Beachten Sie, dass Sie Benutzer wie den Besitzer und sich selbst nicht deaktivieren können."
+  },
+  {
+   "id": "DataReassignmentDialog:NewDataOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Owner' is 'Besitzer' in the interface, not 'Eigentümer'.",
+   "was": "Neuer Dateneigentümer",
+   "s": "Neuer Datenbesitzer"
+  },
+  {
+   "id": "DeleteProfileEverDialog:DeleteReqassignDescriptionGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room owner is 'Raumbesitzer' in the interface, not 'Raumeigentümer'.",
+   "was": "Der {{userCaption}} wird aus allen Räumen entfernt, in die er eingeladen wurde. Dokumente, die von diesem {{userCaption}} in Räumen erstellt wurden, werden automatisch den Raumeigentümern neu zugewiesen.",
+   "s": "Der {{userCaption}} wird aus allen Räumen entfernt, in die er eingeladen wurde. Dokumente, die von diesem {{userCaption}} in Räumen erstellt wurden, werden automatisch den Raumbesitzern neu zugewiesen."
+  },
+  {
+   "id": "CompletedForm:FormOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The text on the same page says 'Formularbesitzer', not 'Formularinhaber'.",
+   "was": "Formularinhaber",
+   "s": "Formularbesitzer"
+  },
+  {
+   "id": "Common:ActivateTariffDescrUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Sie verwenden {{organizationName}} {{productName}} {{license}} für <1>{{editingCount}}/{{limit}}</1> Nutzer.",
+   "s": "Sie verwenden {{organizationName}} {{productName}} {{license}} für <1>{{editingCount}}/{{limit}}</1> Benutzer."
+  },
+  {
+   "id": "Common:BrandingSubtitleMobile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Laden Sie Ihr Logo hoch oder generieren Sie es aus Text, um Ihren Nutzern ein markengerechtes Erlebnis zu bieten. Diese Einstellungen wirken sich auf alle Ihre Arbeitsbereiche aus.",
+   "s": "Laden Sie Ihr Logo hoch oder generieren Sie es aus Text, um Ihren Benutzern ein markengerechtes Erlebnis zu bieten. Diese Einstellungen wirken sich auf alle Ihre Arbeitsbereiche aus."
+  },
+  {
+   "id": "Common:EditAccessInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Wir haben festgelegt, wie viele Nutzer Zugriff auf die Bearbeitung von Dokumenten haben dürfen.",
+   "s": "Wir haben festgelegt, wie viele Benutzer Zugriff auf die Bearbeitung von Dokumenten haben dürfen."
+  },
+  {
+   "id": "Common:EditExternalUserCount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "{{externalCount}} externe Nutzer",
+   "s": "{{externalCount}} externe Benutzer"
+  },
+  {
+   "id": "Common:RoomFormBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Dieser Space ist für jeden zugänglich, der den Link hat. Externe Nutzer erhalten für alle Formulare die Berechtigung als Formularausfüller.",
+   "s": "Dieser Space ist für jeden zugänglich, der den Link hat. Externe Benutzer erhalten für alle Formulare die Berechtigung als Formularausfüller."
+  },
+  {
+   "id": "CreateEditRoomDialog:FormRoomBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Dieser Space ist für jeden zugänglich, der den Link hat. Externe Nutzer erhalten für alle Formulare die Berechtigung als Formularausfüller.",
+   "s": "Dieser Space ist für jeden zugänglich, der den Link hat. Externe Benutzer erhalten für alle Formulare die Berechtigung als Formularausfüller."
+  },
+  {
+   "id": "Common:RoomPublicBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Access rights' is 'Zugriffsrechte', not 'Zugangsrechte', and 'user' is 'Benutzer'.",
+   "was": "Dieser Raum ist für jeden zugänglich, der den Link hat. Der Zugang für externe Nutzer ist abhängig von der gewählten Art der Zugangsrechte.",
+   "s": "Dieser Raum ist für jeden zugänglich, der den Link hat. Der Zugriff für externe Benutzer ist abhängig von der gewählten Art der Zugriffsrechte."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Access rights' is 'Zugriffsrechte', not 'Zugangsrechte', and 'user' is 'Benutzer'.",
+   "was": "Dieser Raum ist für jeden zugänglich, der den Link hat. Der Zugang für externe Nutzer ist abhängig von der gewählten Art der Zugangsrechte.",
+   "s": "Dieser Raum ist für jeden zugänglich, der den Link hat. Der Zugriff für externe Benutzer ist abhängig von der gewählten Art der Zugriffsrechte."
+  },
+  {
+   "id": "Common:RoomMembersRemoveUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Nutzer entfernen",
+   "s": "Benutzer entfernen"
+  },
+  {
+   "id": "People:RemoveUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Nutzer entfernen",
+   "s": "Benutzer entfernen"
+  },
+  {
+   "id": "Common:RoomRemoveUserConfirmationText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Sie sind dabei, einen Nutzer aus dem Raum zu entfernen. Bitte beachten Sie, dass dieser Nutzer aktiv am Ausfüllen des Formulars beteiligt ist. Wenn Sie fortfahren, werden alle Formulare, an denen er beteiligt ist, an diesem Schritt angehalten.",
+   "s": "Sie sind dabei, einen Benutzer aus dem Raum zu entfernen. Bitte beachten Sie, dass dieser Benutzer aktiv am Ausfüllen des Formulars beteiligt ist. Wenn Sie fortfahren, werden alle Formulare, an denen er beteiligt ist, an diesem Schritt angehalten."
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Sie sind dabei, einen Nutzer aus dem Raum zu entfernen. Bitte beachten Sie, dass dieser Nutzer aktiv am Ausfüllen des Formulars beteiligt ist. Wenn Sie fortfahren, werden alle Formulare, an denen er beteiligt ist, an diesem Schritt angehalten.",
+   "s": "Sie sind dabei, einen Benutzer aus dem Raum zu entfernen. Bitte beachten Sie, dass dieser Benutzer aktiv am Ausfüllen des Formulars beteiligt ist. Wenn Sie fortfahren, werden alle Formulare, an denen er beteiligt ist, an diesem Schritt angehalten."
+  },
+  {
+   "id": "Common:ShareForUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Freigeben für Nutzer",
+   "s": "Freigeben für Benutzer"
+  },
+  {
+   "id": "Common:ShareWithPortalUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer', and sharing is 'Freigabe' in the interface.",
+   "was": "Teilen mit Arbeitsbereichsnutzern",
+   "s": "Freigabe für Benutzer des Arbeitsbereichs"
+  },
+  {
+   "id": "Common:ShareWithPortalUsersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Wählen Sie bestimmte Nutzer aus dem Arbeitsbereich aus und laden Sie sie ein, das Originalformular auszufüllen.",
+   "s": "Wählen Sie bestimmte Benutzer aus dem Arbeitsbereich aus und laden Sie sie ein, das Originalformular auszufüllen."
+  },
+  {
+   "id": "AiSuggestions:RoomsRecentReviewAccessInRecentRoomsPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Prüfen Sie Teilnehmer und Rollen in den zuletzt verwendeten Räumen und weisen Sie auf externen, übermäßigen oder inkonsistenten Zugriff hin. Falls diese Angaben fehlen, fragen Sie mich nach den vorgesehenen Nutzern, Rollen und der Zugriffsrichtlinie.",
+   "s": "Prüfen Sie Teilnehmer und Rollen in den zuletzt verwendeten Räumen und weisen Sie auf externen, übermäßigen oder inkonsistenten Zugriff hin. Falls diese Angaben fehlen, fragen Sie mich nach den vorgesehenen Benutzern, Rollen und der Zugriffsrichtlinie."
+  },
+  {
+   "id": "AiSuggestions:RoomsShowRoomsWithExternalAccessPrompt",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Zeigen Sie Räume, die für Gäste, externe Nutzer oder über öffentliche Links zugänglich sind. Fragen Sie, ob ich alle Räume oder einen bestimmten Raumtyp sehen möchte.",
+   "s": "Zeigen Sie Räume, die für Gäste, externe Benutzer oder über öffentliche Links zugänglich sind. Fragen Sie, ob ich alle Räume oder einen bestimmten Raumtyp sehen möchte."
+  },
+  {
+   "id": "EmptyView:ShareOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Kopieren Sie einen öffentlichen Zugriffslink oder laden Sie andere Nutzer in den Space ein, um mit dem Ausfüllen der Formulare zu beginnen.",
+   "s": "Kopieren Sie einen öffentlichen Zugriffslink oder laden Sie andere Benutzer in den Space ein, um mit dem Ausfüllen der Formulare zu beginnen."
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says access to external links instead of access via an external link; 'user' is 'Benutzer'.",
+   "was": "Aktivieren Sie den Zugriff auf externe Links für andere Nutzer.",
+   "s": "Aktivieren Sie den Zugriff über einen externen Link für andere Benutzer."
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Share' is 'freigeben' and 'user' is 'Benutzer' in the interface.",
+   "was": "Den Raum mit allen Nutzern teilen",
+   "s": "Den Raum für alle Benutzer freigeben"
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Verwenden Sie diese Option, um Ihren Nutzern ein markengerechtes Erlebnis zu bieten. Diese Einstellungen werden für alle Ihre Arbeitsbereiche wirksam sein.",
+   "s": "Verwenden Sie diese Option, um Ihren Benutzern ein markengerechtes Erlebnis zu bieten. Diese Einstellungen werden für alle Ihre Arbeitsbereiche wirksam sein."
+  },
+  {
+   "id": "PDFFormDialog:PDFFormSuccessfullyCreatedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Ihr PDF-Formular ist bereit zum Ausfüllen. Kopieren Sie den öffentlichen Link, um mit dem Ausfüllen zu beginnen, oder laden Sie andere Nutzer in diesen Space ein.",
+   "s": "Ihr PDF-Formular ist bereit zum Ausfüllen. Kopieren Sie den öffentlichen Link, um mit dem Ausfüllen zu beginnen, oder laden Sie andere Benutzer in diesen Space ein."
+  },
+  {
+   "id": "Settings:ConfigureFileOpeningPortalDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'User' is 'Benutzer' in the interface, not 'Nutzer'.",
+   "was": "Bei der Arbeit mit Office-Dateien in einem mobilen Browser können Nutzer wählen, wie sie Dateien öffnen möchten (oder es wird eine Standardeinstellung für sie festgelegt).",
+   "s": "Bei der Arbeit mit Office-Dateien in einem mobilen Browser können Benutzer wählen, wie sie Dateien öffnen möchten (oder es wird eine Standardeinstellung für sie festgelegt)."
+  },
+  {
+   "id": "SingleSignOn:SsoIntro",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Reads as authentication of third-party vendors instead of via them, and 'user' is 'Benutzer'.",
+   "was": "Aktivieren Sie die Authentifizierung von Drittanbietern über SAML und ermöglichen Sie Nutzern so einen schnelleren, einfacheren und sichereren Zugang zum Arbeitsbereich.",
+   "s": "Aktivieren Sie die Authentifizierung durch Drittanbieter über SAML und ermöglichen Sie Benutzern so einen schnelleren, einfacheren und sichereren Zugang zum Arbeitsbereich."
+  },
+  {
+   "id": "Settings:QuotaPerRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Zimmer' is a room in a building; the product term is 'Raum', and quota is 'Kontingent'.",
+   "was": "Quota pro Zimmer",
+   "s": "Kontingent pro Raum"
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'Bereich' instead of 'Raum' and loses that the limit is only about to be reached.",
+   "was": "Die Kontingentgrenze für diesen Bereich wird erreicht.",
+   "s": "Die Kontingentgrenze für den Raum wird bald erreicht."
+  },
+  {
+   "id": "Common:CustomQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Benutzerdefinierte Quote",
+   "s": "Benutzerdefiniertes Kontingent"
+  },
+  {
+   "id": "Common:DefaultQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface, not 'Quota'.",
+   "was": "Standard-Quota",
+   "s": "Standardkontingent"
+  },
+  {
+   "id": "Common:DisableStorageQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage quota is 'Speicherkontingent' in the interface, not 'Speicherquote'.",
+   "was": "Speicherquote deaktivieren",
+   "s": "Speicherkontingent deaktivieren"
+  },
+  {
+   "id": "Common:ManageStorageQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage quota is 'Speicherkontingent' in the interface, not 'Speicherquote'.",
+   "was": "Speicherquote verwalten",
+   "s": "Speicherkontingent verwalten"
+  },
+  {
+   "id": "Common:RoomsQuotaAlmostExhausted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Die Raumquote ist fast erschöpft.",
+   "s": "Das Kontingent an Räumen ist fast erschöpft."
+  },
+  {
+   "id": "Common:SetDiskSpaceQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage quota is 'Speicherkontingent' in the interface, not 'Speicherquote'.",
+   "was": "Legen Sie die Speicherquote fest, um den maximalen Speicherplatz für diesen Arbeitsbereich zu definieren.",
+   "s": "Legen Sie das Speicherkontingent fest, um den maximalen Speicherplatz für diesen Arbeitsbereich zu definieren."
+  },
+  {
+   "id": "Common:SetQuotaStorageLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface, and 'storage limit' is lost.",
+   "was": "Legen Sie die Quota fest, um den Speicherplatz zu definieren.",
+   "s": "Legen Sie das Kontingent fest, um das Speicherlimit zu definieren."
+  },
+  {
+   "id": "Common:StorageAndQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Speicherplatz / Quote",
+   "s": "Speicherplatz / Kontingent"
+  },
+  {
+   "id": "Common:StorageQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage quota is 'Speicherkontingent' in the interface, not 'Speicherquote'.",
+   "was": "Speicherquote deaktiviert.",
+   "s": "Speicherkontingent deaktiviert."
+  },
+  {
+   "id": "Common:StorageQuotaReset",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage quota is 'Speicherkontingent' in the interface, not 'Speicherquote'.",
+   "was": "Die Speicherquote wurde erfolgreich auf den Standardwert gesetzt.",
+   "s": "Das Speicherkontingent wurde erfolgreich auf den Standardwert gesetzt."
+  },
+  {
+   "id": "Common:StorageQuotaSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage quota is 'Speicherkontingent' in the interface, not 'Speicherquote'.",
+   "was": "Die Speicherquote wurde erfolgreich festgelegt.",
+   "s": "Das Speicherkontingent wurde erfolgreich festgelegt."
+  },
+  {
+   "id": "Common:QuotaExceededTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The storage quota is exceeded, not the storage space itself.",
+   "was": "Speicherplatz überschritten. Geben Sie Speicherplatz frei oder upgraden Sie Ihren Plan, und versuchen Sie es dann erneut.",
+   "s": "Speicherkontingent überschritten. Geben Sie Speicherplatz frei oder upgraden Sie Ihren Plan, und versuchen Sie es dann erneut."
+  },
+  {
+   "id": "UploadPanel:QuotaExceededDuringUpload",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The storage quota is exceeded, not the storage space itself.",
+   "was": "<0>{{uploaded}} von {{total}}</0> hochgeladen. Speicherplatz überschritten — <1>Details anzeigen</1>.",
+   "s": "<0>{{uploaded}} von {{total}}</0> hochgeladen. Speicherkontingent überschritten — <1>Details anzeigen</1>."
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling strings for agents and knowledge bases say 'Speicherkontingent', not 'Quote'.",
+   "was": "Die Quote für diesen Raum deaktivieren",
+   "s": "Speicherkontingent für diesen Raum deaktivieren"
+  },
+  {
+   "id": "CreateEditRoomDialog:DisableRoomQuotaFormSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling strings for agents and knowledge bases say 'Speicherkontingent', not 'Quote'.",
+   "was": "Die Quote für diesen Space deaktivieren",
+   "s": "Speicherkontingent für diesen Space deaktivieren"
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling strings for agents and knowledge bases say 'Speicherkontingent', not 'Speicherquote'.",
+   "was": "Die Speicherquote wurde pro Raum festgelegt. Sie können diesen Wert ändern oder die Speicherbeschränkung deaktivieren.",
+   "s": "Speicherkontingent pro Raum festgelegt. Sie können diesen Wert ändern oder das Speicherlimit deaktivieren."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionFormSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling strings for agents and knowledge bases say 'Speicherkontingent', not 'Speicherquote'.",
+   "was": "Die Speicherquote wurde pro Space festgelegt. Sie können diesen Wert ändern oder die Speicherbeschränkung deaktivieren.",
+   "s": "Speicherkontingent pro Space festgelegt. Sie können diesen Wert ändern oder das Speicherlimit deaktivieren."
+  },
+  {
+   "id": "Ldap:LdapQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Benutzerquote",
+   "s": "Benutzerkontingent"
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface, and 'per Benutzer' is a calque.",
+   "was": "Um dieses Attribut nutzen zu können, aktivieren Sie die Quote per Benutzer in den <0>Speicherverwaltungseinstellungen</0>",
+   "s": "Um dieses Attribut nutzen zu können, aktivieren Sie das Kontingent pro Benutzer in den <0>Speicherverwaltungseinstellungen</0>"
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface, and 'Quote' contains stray soft hyphens.",
+   "was": "Um die Quo­te für Benutzer festzulegen, fügen Sie ein Attribut im LDAP-Verzeichnis hinzu (z.B. UsersQuotaLimit) und geben Sie einen ganzzahligen Wert für dieses Attribut ein. Der Quo­tewert wird in Bytes angezeigt. Geben Sie hier nur den Attributnamen an. Dieses Attribut wird nur während der ersten Einrichtung angewendet und kann später manuell im Abschnitt \"{{contactsName}}\" geändert werden.",
+   "s": "Um das Speicherkontingent für Benutzer festzulegen, fügen Sie ein Attribut im LDAP-Verzeichnis hinzu (z. B. UsersQuotaLimit) und geben Sie einen ganzzahligen Wert für dieses Attribut ein. Der Kontingentwert wird in Bytes angezeigt. Geben Sie hier nur den Attributnamen an. Dieses Attribut wird nur während der ersten Einrichtung angewendet und kann später manuell im Abschnitt \"{{contactsName}}\" geändert werden."
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The text under this header says 'Speicherkontingent', and the word contains a stray soft hyphen.",
+   "was": "Ihre persönliche Speicherquo­te wurde überschritten",
+   "s": "Ihr persönliches Speicherkontingent wurde überschritten"
+  },
+  {
+   "id": "MainBar:PersonalQuotaHeaderForAdmins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Storage quota is 'Speicherkontingent' in the interface, and the word contains a stray soft hyphen.",
+   "was": "Speicherquo­te pro Benutzer überschritten",
+   "s": "Speicherkontingent pro Benutzer überschritten"
+  },
+  {
+   "id": "MainBar:PersonalUserQuotaAdminsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Um neue Dateien und Ordner hochzuladen und zu erstellen, geben Sie bitte Speicherplatz frei oder verwalten Sie die Quote pro Benutzer in den <1>Speicherverwaltungseinstellungen</1>",
+   "s": "Um neue Dateien und Ordner hochzuladen und zu erstellen, geben Sie bitte Speicherplatz frei oder verwalten Sie das Kontingent pro Benutzer in den <1>Speicherverwaltungseinstellungen.</1>"
+  },
+  {
+   "id": "MainBar:TenantCustomQuotaDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Sie können unnötige Dateien entfernen oder die Quote in den <1>Speicherverwaltungseinstellungen</1> ändern",
+   "s": "Sie können unnötige Dateien entfernen oder das Kontingent in den <1>Speicherverwaltungseinstellungen</1> ändern."
+  },
+  {
+   "id": "Payments:UsersQuotaAlmostExhausted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Die Quote für bezahlte Benutzer ist fast erschöpft.",
+   "s": "Das Kontingent für bezahlte Benutzer ist fast erschöpft."
+  },
+  {
+   "id": "Settings:DefineQuotaPerUser",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling strings for rooms and AI chat say 'Kontingent', not 'Quota'.",
+   "was": "Quota pro Benutzer definieren",
+   "s": "Kontingent pro Benutzer definieren"
+  },
+  {
+   "id": "Settings:Quotas",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The settings below this heading say 'Kontingent'; 'Quoten' means rates or ratios.",
+   "was": "Quoten",
+   "s": "Kontingente"
+  },
+  {
+   "id": "Settings:RoomQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Raumquote wurde erfolgreich deaktiviert.",
+   "s": "Raumkontingent wurde erfolgreich deaktiviert."
+  },
+  {
+   "id": "Settings:RoomQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Raumquote wurde erfolgreich aktiviert.",
+   "s": "Raumkontingent wurde erfolgreich aktiviert."
+  },
+  {
+   "id": "Settings:UserQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Benutzerquote wurde erfolgreich deaktiviert.",
+   "s": "Benutzerkontingent wurde erfolgreich deaktiviert."
+  },
+  {
+   "id": "Settings:UserQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Quota is 'Kontingent' in the interface; 'Quote' means a rate or ratio.",
+   "was": "Benutzerquote wurde erfolgreich aktiviert.",
+   "s": "Benutzerkontingent wurde erfolgreich aktiviert."
+  },
+  {
+   "id": "Settings:StoragePeriod",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Lagerdauer' is the storage time of goods in a warehouse; here it is how long history data is kept.",
+   "was": "Lagerdauer",
+   "s": "Aufbewahrungsdauer"
+  },
+  {
+   "id": "Common:EnterPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Kennwort eingeben",
+   "s": "Passwort eingeben"
+  },
+  {
+   "id": "Common:PasswordLimitMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Das Kennwort muss enthalten:",
+   "s": "Das Passwort muss enthalten:"
+  },
+  {
+   "id": "ChangePasswordDialog:PasswordChangeTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, including the text of this dialog.",
+   "was": "Änderung des Kennworts",
+   "s": "Änderung des Passworts"
+  },
+  {
+   "id": "Ldap:LdapPasswordTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Geben Sie das Kennwort für den Benutzer mit den Zugriffsrechten zum Lesen von Daten vom LDAP-Server.",
+   "s": "Geben Sie das Passwort für den Benutzer mit den Zugriffsrechten zum Lesen von Daten vom LDAP-Server ein."
+  },
+  {
+   "id": "Ldap:LdapToggleDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Aktivieren Sie diese Option, um Benutzer von Ihrem LDAP-Server automatisch zum Arbeitsbereich hinzuzufügen. Sie können sich mit ihren LDAP-Anmeldedaten anmelden: Kennwörter werden nicht lokal gespeichert, und die Anmeldung wird direkt mit dem LDAP-Server überprüft.",
+   "s": "Aktivieren Sie diese Option, um Benutzer von Ihrem LDAP-Server automatisch zum Arbeitsbereich hinzuzufügen. Sie können sich mit ihren LDAP-Anmeldedaten anmelden: Passwörter werden nicht lokal gespeichert, und die Anmeldung wird direkt mit dem LDAP-Server überprüft."
+  },
+  {
+   "id": "PeopleTranslations:PasswordChangeButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Kennwort ändern",
+   "s": "Passwort ändern"
+  },
+  {
+   "id": "SMTPSettings:HostPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Host-Kennwort",
+   "s": "Host-Passwort"
+  },
+  {
+   "id": "Settings:PasswordMinLenght",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Minimale Kennwortlänge",
+   "s": "Minimale Passwortlänge"
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Mit den Einstellungen für die Kennwortstärke können Sie bestimmen, wie gut ein Kennwort gegen Erraten und Brute-Force-Angriffe geschützt ist.",
+   "s": "Mit den Einstellungen für die Passwortstärke können Sie bestimmen, wie gut ein Passwort gegen Erraten und Brute-Force-Angriffe geschützt ist."
+  },
+  {
+   "id": "Translations:FileProtected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Diese Datei ist kennwortgeschützt",
+   "s": "Diese Datei ist passwortgeschützt"
+  },
+  {
+   "id": "Confirm:PassworResetTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Jetzt können Sie ein neues Kennwort erstellen.",
+   "s": "Jetzt können Sie ein neues Passwort erstellen."
+  },
+  {
+   "id": "login/Errors:InvalidUsernameOrPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' and 'username' is 'Benutzername' in the interface.",
+   "was": "Ungültiger Name oder Kennwort.",
+   "s": "Ungültiger Benutzername oder ungültiges Passwort"
+  },
+  {
+   "id": "Login:ForgotPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Kennwort vergessen?",
+   "s": "Passwort vergessen?"
+  },
+  {
+   "id": "Login:PasswordRecoveryTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Password' is 'Passwort' in most of the interface, not 'Kennwort'.",
+   "was": "Kennwort wiederherstellen",
+   "s": "Passwort wiederherstellen"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The label has a colon that English does not have.",
+   "was": "Domain:",
+   "s": "Domain"
+  },
+  {
+   "id": "Common:IncorrectDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An internet domain is 'Domain' in the interface, not 'Domäne'.",
+   "was": "Falsche Domäne",
+   "s": "Falsche Domain"
+  },
+  {
+   "id": "Common:PunycodeDomain",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An internet domain is 'Domain' in the interface, not 'Domäne'.",
+   "was": "Punycode-Domänen werden nicht unterstützt.",
+   "s": "Punycode-Domains werden nicht unterstützt"
+  },
+  {
+   "id": "JavascriptSdk:CSPHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An internet domain is 'Domain' in the interface, not 'Domäne'.",
+   "was": "Die zulässigen Domänen für diesen Arbeitsbereich hinzufügen",
+   "s": "Die zulässigen Domains für diesen Arbeitsbereich hinzufügen"
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An internet domain is 'Domain' in the interface, not 'Domäne'.",
+   "was": "Diese Einstellung ist ein Sicherheitsmechanismus, der zum Schutz vor Content-Injection-Angriffen verwendet werden kann. CSP beschreibt sichere Quellen für das Herunterladen von Ressourcen. Das Herunterladen von Ressourcen, die nicht in der `Weißliste` enthalten sind, wird blockiert. Geben Sie die Domänen (zusammen mit dem Protokoll) an, mit denen es arbeiten soll.",
+   "s": "Diese Einstellung ist ein Sicherheitsmechanismus, der zum Schutz vor Content-Injection-Angriffen verwendet werden kann. CSP beschreibt sichere Quellen für das Herunterladen von Ressourcen. Das Herunterladen von Ressourcen, die nicht in der `Weißliste` enthalten sind, wird blockiert. Geben Sie die Domains (zusammen mit dem Protokoll) an, mit denen es arbeiten soll."
+  },
+  {
+   "id": "JavascriptSdk:CSPUrlHelp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An internet domain is 'Domain' in the interface, not 'Domäne'.",
+   "was": "Bitte geben Sie nur den Domänennamen an und vermeiden Sie URL-Pfade oder zusätzliche Zeichen.",
+   "s": "Bitte geben Sie nur den Domainnamen an und vermeiden Sie URL-Pfade oder zusätzliche Zeichen."
+  },
+  {
+   "id": "Settings:CustomDomainName",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An internet domain is 'Domain' in the interface, not 'Domäne'.",
+   "was": "Benutzerdefinierter Domänenname",
+   "s": "Benutzerdefinierter Domainname"
+  },
+  {
+   "id": "Settings:TrustedMailMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An internet domain is 'Domain' in the interface, not 'Domäne'.",
+   "was": "Mit den Einstellungen für vertrauenswürdige E-Mail-Domänen können Sie die für die Selbstregistrierung der Benutzer verwendeten E-Mail-Server angeben.",
+   "s": "Mit den Einstellungen für vertrauenswürdige E-Mail-Domains können Sie die für die Selbstregistrierung der Benutzer verwendeten E-Mail-Server angeben."
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface, and 'plan' is 'Plan', not 'Tarif'.",
+   "was": "Zahlung ausstehend. Sobald das Geld in Ihrer Wallet eingegangen ist, bezahlen Sie den Tarif vor dem {{date}}, um eine Sperrung des Portals zu vermeiden.",
+   "s": "Zahlung ausstehend. Sobald das Geld in Ihrem Wallet eingegangen ist, bezahlen Sie den Plan vor dem {{date}}, um eine Sperrung des Portals zu vermeiden."
+  },
+  {
+   "id": "Common:GracePeriodAwaitingPaymentNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface, and 'plan' is 'Plan', not 'Tarif'.",
+   "was": "<1>Übergangsfrist: {{fromDate}} – {{byDate}} (verbleibende Tage: {{delayDaysCount}}).</1> Zahlung ausstehend. Sobald das Geld in Ihrer Wallet eingegangen ist, bezahlen Sie den Tarif, um ihn zu verlängern. Alle Funktionen bleiben bis zum {{byDate}} verfügbar.",
+   "s": "<1>Übergangsfrist: {{fromDate}} – {{byDate}} (verbleibende Tage: {{delayDaysCount}}).</1> Zahlung ausstehend. Sobald das Geld in Ihrem Wallet eingegangen ist, bezahlen Sie den Plan, um ihn zu verlängern. Alle Funktionen bleiben bis zum {{byDate}} verfügbar."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Um KI-Agenten zu erstellen und zu verwenden, verbinden Sie Ihre Wallet und aktivieren Sie den Dienst für KI-Agenten und Tools in den Arbeitsbereichseinstellungen. Anschließend können Sie mit KI-Agenten arbeiten und mit Ihrem Team zusammenarbeiten.",
+   "s": "Um KI-Agenten zu erstellen und zu verwenden, verbinden Sie Ihr Wallet und aktivieren Sie den Dienst für KI-Agenten und Tools in den Arbeitsbereichseinstellungen. Anschließend können Sie mit KI-Agenten arbeiten und mit Ihrem Team zusammenarbeiten."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Verbinden Sie Ihre Wallet und aktivieren Sie KI-Agenten und Tools",
+   "s": "Verbinden Sie Ihr Wallet und aktivieren Sie KI-Agenten und Tools"
+  },
+  {
+   "id": "Common:MigrateAgree",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Ich verstehe und stimme zu, meine Abrechnung auf die Wallet von {{organizationName}} umzustellen",
+   "s": "Ich verstehe und stimme zu, meine Abrechnung auf das Wallet von {{organizationName}} umzustellen"
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Die Tarifgebühren werden von Stripe auf Ihre Wallet umgestellt.",
+   "s": "Die Tarifgebühren werden von Stripe auf Ihr Wallet umgestellt."
+  },
+  {
+   "id": "Common:MigrateFromWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Aus Ihrer Wallet",
+   "s": "Aus Ihrem Wallet"
+  },
+  {
+   "id": "Common:MigrateNewPlanTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Neuer Plan beginnt, abgerechnet über Ihre Wallet",
+   "s": "Neuer Plan beginnt, abgerechnet über Ihr Wallet"
+  },
+  {
+   "id": "Common:PayerResponsibleForBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Der Zahler lädt die Wallet auf, ändert den Plan und verwaltet die Karte.",
+   "s": "Der Zahler lädt das Wallet auf, ändert den Plan und verwaltet die Karte."
+  },
+  {
+   "id": "Common:PaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Bezahlt den Plan und das Aufladen der Wallet.",
+   "s": "Bezahlt den Plan und das Aufladen des Wallets."
+  },
+  {
+   "id": "Common:SubscriptionCreditTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface, and the sentence is hard to follow.",
+   "was": "Dies ist ein Abonnementguthaben: der nicht genutzte Wert Ihres Abonnements, der bei Ihrer Umstellung auf die Wallet dieser gutgeschrieben wurde. Dafür wird keine Rechnung ausgestellt.",
+   "s": "Dies ist ein Abonnementguthaben: der nicht genutzte Wert Ihres Abonnements, der dem Wallet bei Ihrer Umstellung gutgeschrieben wurde. Dafür wird keine Rechnung ausgestellt."
+  },
+  {
+   "id": "Common:TopUpProcessingBankTransferDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Banküberweisungen können mehrere Werktage dauern. Das Guthaben wird Ihrer Wallet gutgeschrieben, sobald die Zahlung abgeschlossen ist. Warten Sie die Zahlung ab oder laden Sie nur dann erneut auf, wenn Sie mehr Guthaben benötigen.",
+   "s": "Banküberweisungen können mehrere Werktage dauern. Das Guthaben wird Ihrem Wallet gutgeschrieben, sobald die Zahlung abgeschlossen ist. Warten Sie die Zahlung ab oder laden Sie nur dann erneut auf, wenn Sie mehr Guthaben benötigen."
+  },
+  {
+   "id": "Common:TopUpProcessingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Das Guthaben wird Ihrer Wallet gutgeschrieben, sobald die Zahlung abgeschlossen ist. Warten Sie die Zahlung ab oder laden Sie nur dann erneut auf, wenn Sie mehr Guthaben benötigen.",
+   "s": "Das Guthaben wird Ihrem Wallet gutgeschrieben, sobald die Zahlung abgeschlossen ist. Warten Sie die Zahlung ab oder laden Sie nur dann erneut auf, wenn Sie mehr Guthaben benötigen."
+  },
+  {
+   "id": "Common:TopUpsProcessingBankTransferDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Banküberweisungen können mehrere Werktage dauern. Das Guthaben wird Ihrer Wallet gutgeschrieben, sobald die Zahlungen abgeschlossen sind. Warten Sie die Zahlungen ab oder laden Sie nur dann erneut auf, wenn Sie mehr Guthaben benötigen.",
+   "s": "Banküberweisungen können mehrere Werktage dauern. Das Guthaben wird Ihrem Wallet gutgeschrieben, sobald die Zahlungen abgeschlossen sind. Warten Sie die Zahlungen ab oder laden Sie nur dann erneut auf, wenn Sie mehr Guthaben benötigen."
+  },
+  {
+   "id": "Common:TopUpsProcessingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Das Guthaben wird Ihrer Wallet gutgeschrieben, sobald die Zahlungen abgeschlossen sind. Warten Sie die Zahlungen ab oder laden Sie nur dann erneut auf, wenn Sie mehr Guthaben benötigen.",
+   "s": "Das Guthaben wird Ihrem Wallet gutgeschrieben, sobald die Zahlungen abgeschlossen sind. Warten Sie die Zahlungen ab oder laden Sie nur dann erneut auf, wenn Sie mehr Guthaben benötigen."
+  },
+  {
+   "id": "Common:UnknownPayerForOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Plan, Wallet und Add-ons funktionieren weiter. Damit jemand die Wallet aufladen und den Plan ändern kann, ändern Sie die Kunden-E-Mail-Adresse in Stripe in die E-Mail-Adresse eines Super-Administrators.",
+   "s": "Plan, Wallet und Add-ons funktionieren weiter. Damit jemand das Wallet aufladen und den Plan ändern kann, ändern Sie die Kunden-E-Mail-Adresse in Stripe in die E-Mail-Adresse eines Super-Administrators."
+  },
+  {
+   "id": "Common:WalletTopUpGoToWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Wallet' is neuter in most of the interface.",
+   "was": "Zur Wallet",
+   "s": "Zum Wallet"
+  },
+  {
+   "id": "Common:AddCreditsToEnableAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Credits' is 'Guthaben' in the interface.",
+   "was": "Das Hinzufügen von Credits wird {{organizationName}} KI automatisch aktivieren und Modelle für alle Benutzer verfügbar machen. Fortfahren?",
+   "s": "Das Hinzufügen von Guthaben wird {{organizationName}} KI automatisch aktivieren und Modelle für alle Benutzer verfügbar machen. Fortfahren?"
+  },
+  {
+   "id": "Common:AvailableCredits",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Credits' is 'Guthaben' in the interface.",
+   "was": "Verfügbare Credits",
+   "s": "Verfügbares Guthaben"
+  },
+  {
+   "id": "Common:MigrateWalletCurrencyNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Credits' is 'Guthaben' in the interface.",
+   "was": "Wallet-Credits werden in {{currency}} gespeichert und verwendet",
+   "s": "Wallet-Guthaben wird in {{currency}} gespeichert und verwendet"
+  },
+  {
+   "id": "Common:WalletTopUpCallbackProcessingTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Credits' is 'Guthaben' in the interface.",
+   "was": "Credits zu Ihrem Wallet hinzufügen",
+   "s": "Guthaben wird Ihrem Wallet hinzugefügt"
+  },
+  {
+   "id": "login/Errors:ErrorNotAllowedOption",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Zahlungsplan' is a payment schedule; 'pricing plan' is 'Preisplan' elsewhere.",
+   "was": "Ihr Zahlungsplan unterstützt diese Option nicht",
+   "s": "Ihr Preisplan unterstützt diese Option nicht"
+  },
+  {
+   "id": "Common:CurrentPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Plan' is 'Plan' in most billing strings ('Ihr aktueller Plan'), not 'Tarif'.",
+   "was": "Aktueller Tarif",
+   "s": "Aktueller Plan"
+  },
+  {
+   "id": "Common:EditPlan",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Plan' is 'Plan' in most billing strings, not 'Tarif'.",
+   "was": "Tarif bearbeiten",
+   "s": "Plan bearbeiten"
+  },
+  {
+   "id": "Common:AvailableLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Plan' is 'Plan' in most billing strings, not 'Tarif'.",
+   "was": "<1>Verfügbares Limit im aktuellen Tarif:</1> {{amount}}",
+   "s": "<1>Verfügbares Limit im aktuellen Plan:</1> {{amount}}"
+  },
+  {
+   "id": "Common:CannotChangePlan",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before 'Limits' is missing and the verb agreement is off; 'plan' is 'Plan' in most billing strings.",
+   "was": "Sie können Ihren Tarif nicht ändern, weil das verwendete Speichervolumen oder die Anzahl der Admins Limits des gewählten Tarifs überschreitet:",
+   "s": "Sie können Ihren Plan nicht ändern, weil das verwendete Speichervolumen oder die Anzahl der Admins die Limits des gewählten Plans überschreitet:"
+  },
+  {
+   "id": "Common:SubscriptionsEmptyDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Tariff plan' is 'Tarifplan' in the interface, not 'Tarif'.",
+   "was": "Abonnements für Tarif und Add-ons werden hier angezeigt",
+   "s": "Abonnements für Tarifplan und Add-ons werden hier angezeigt"
+  },
+  {
+   "id": "Common:StartupSuggestion",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The article and the hyphen in '{{planName}}-Plan' are missing, unlike all other strings.",
+   "was": "Mehr Möglichkeiten mit {{planName}} Plan",
+   "s": "Mehr Möglichkeiten mit dem {{planName}}-Plan"
+  },
+  {
+   "id": "Common:TourBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Forms room' is 'Formularraum' in the same tour, not 'Formularbereich'.",
+   "was": "Verwalten Sie Ihren Abonnementplan und Zahlungsdetails für diesen Formularbereich.",
+   "s": "Verwalten Sie Ihren Abonnementplan und Ihre Zahlungsdetails für diesen Formularraum."
+  },
+  {
+   "id": "Common:AutoBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Backup' is 'Backup' in the interface, not 'Sicherung'.",
+   "was": "Automatische Sicherung",
+   "s": "Automatisches Backup"
+  },
+  {
+   "id": "Common:EnableAutomaticBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Backup' is 'Backup' in the interface, not 'Datensicherung'.",
+   "was": "Automatische Datensicherung aktivieren.",
+   "s": "Automatisches Backup aktivieren."
+  },
+  {
+   "id": "Common:ClearBackupList",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Backups' is 'Backups' in the interface, not 'Datensicherungen'.",
+   "was": "Alle Datensicherungen löschen",
+   "s": "Alle Backups löschen"
+  },
+  {
+   "id": "Common:EmptyBackupList",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order ('Keine ... wurden noch erstellt') and a singular verb with a plural subject; 'backup' is 'Backup'.",
+   "was": "Keine Sicherungskopien wurden noch erstellt. Erstellen Sie eine oder mehrere Sicherungskopien, damit sie in dieser Liste erscheint.",
+   "s": "Es wurden noch keine Backups erstellt. Erstellen Sie ein oder mehrere Backups, damit sie in dieser Liste erscheinen."
+  },
+  {
+   "id": "Common:PrivateRoomsBackupWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Backup' is 'Backup' in the interface, not 'Sicherung'.",
+   "was": "Sicherungen enthalten nicht die Verschlüsselungsschlüssel verschlüsselter Räume. Ein aus einer Sicherung wiederhergestellter Arbeitsbereich kann die Dateien in seinen verschlüsselten Räumen nicht öffnen.",
+   "s": "Backups enthalten nicht die Verschlüsselungsschlüssel verschlüsselter Räume. Ein aus einem Backup wiederhergestellter Arbeitsbereich kann die Dateien in seinen verschlüsselten Räumen nicht öffnen."
+  },
+  {
+   "id": "Common:RoomsModuleDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Backup' is 'Backup' in the interface, not 'Sicherung'.",
+   "was": "Speichern Sie die Sicherung in einem neu erstellten Raum, einem vorhandenen Raum oder Ihrem {{roomName}}.",
+   "s": "Speichern Sie das Backup in einem eigens dafür erstellten Raum, einem vorhandenen Raum oder Ihrem {{roomName}}."
+  },
+  {
+   "id": "Common:TemporaryStorageDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Backup' is 'Backup' in the interface, and the same sentence already uses it.",
+   "was": "Ihre Sicherungskopie wird im Bereich „Backup“ gespeichert, und Sie haben nach der Erstellung 24 Stunden Zeit, sie herunterzuladen.",
+   "s": "Ihr Backup wird im Bereich „Backup“ gespeichert, und Sie haben nach der Erstellung 24 Stunden Zeit, es herunterzuladen."
+  },
+  {
+   "id": "Common:ThirdPartyResourceDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses both 'Sicherungskopie' and 'Backup' for the same thing in one string.",
+   "was": "Speichern Sie die Sicherungskopie in einem Konto bei einem Drittanbieter: Dropbox, Box, OneDrive oder Google Drive. Verbinden Sie einfach zuerst das Konto und wählen oder erstellen Sie dann dort einen Ordner, um Ihr Backup zu speichern.",
+   "s": "Speichern Sie das Backup in einem Konto bei einem Drittanbieter: Dropbox, Box, OneDrive oder Google Drive. Verbinden Sie einfach zuerst das Konto und wählen oder erstellen Sie dann dort einen Ordner, um Ihr Backup zu speichern."
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface spells the word 'Backup', not 'Back-up'.",
+   "was": "Back-up-Codes",
+   "s": "Backup-Codes"
+  },
+  {
+   "id": "BackupCodesDialog:CodesCounter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface spells the word 'Backup', not 'Back-up'.",
+   "was": "Back-up-Codes:",
+   "s": "Backup-Codes:"
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Loses that the codes are used to sign in; the interface spells the word 'Backup'.",
+   "was": "Benutzen Sie Back-up-Codes, wenn Sie keinen Zugriff auf das Handy haben.",
+   "s": "Benutzen Sie Backup-Codes zum Anmelden, wenn Sie keinen Zugriff auf Ihr Handy haben."
+  },
+  {
+   "id": "Profile:ShowBackupCodes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface spells the word 'Backup', not 'Back-up'.",
+   "was": "Back-up-Codes anzeigen",
+   "s": "Backup-Codes anzeigen"
+  },
+  {
+   "id": "Confirm:EnterAppCodeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The reflexive pronoun 'sich' is missing ('können Sie ... anmelden'); the interface spells the word 'Backup'.",
+   "was": "Geben Sie den sechsstelligen Code aus Ihrer App ein. Wenn Sie keinen Zugriff auf Ihr Handy haben, können Sie mit Back-up-Codes anmelden.",
+   "s": "Geben Sie den sechsstelligen Code aus Ihrer App ein. Wenn Sie keinen Zugriff auf Ihr Handy haben, können Sie sich mit Backup-Codes anmelden."
+  },
+  {
+   "id": "Common:SharingSettings",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Teilen-Einstellungen' is a calque; sharing is 'Freigabe' in the interface.",
+   "was": "Teilen-Einstellungen",
+   "s": "Freigabeeinstellungen"
+  },
+  {
+   "id": "Common:SharedBy",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Sharing is 'freigeben' in the interface, including the tour text that explains this column.",
+   "was": "Geteilt von",
+   "s": "Freigegeben von"
+  },
+  {
+   "id": "Common:QuickSharing",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The button on this card says 'Freigeben', not 'Teilen'.",
+   "was": "Schnelles Teilen",
+   "s": "Schnelle Freigabe"
+  },
+  {
+   "id": "Common:ShareToFillOut",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The buttons in this dialog say 'Freigeben', not 'Teilen'.",
+   "was": "Teilen zum Ausfüllen",
+   "s": "Zum Ausfüllen freigeben"
+  },
+  {
+   "id": "Common:ShareTheOriginalFormForFillingOut",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Teilen Sie ... mit' reads as the verb 'mitteilen' (to notify), not to share.",
+   "was": "Teilen Sie das Originalformular zum Ausfüllen mit.",
+   "s": "Geben Sie das Originalformular zum Ausfüllen frei."
+  },
+  {
+   "id": "Common:ShareInTheRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Share' is 'freigeben' on the interface buttons.",
+   "was": "Im Raum teilen",
+   "s": "Im Raum freigeben"
+  },
+  {
+   "id": "Common:ShareAndCollect",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Share' is 'freigeben' on the interface buttons.",
+   "was": "Teilen & sammeln",
+   "s": "Freigeben & sammeln"
+  },
+  {
+   "id": "EmptyView:ShareOptionTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is 'Space freigeben' in the context menu.",
+   "was": "Einen Space teilen",
+   "s": "Einen Space freigeben"
+  },
+  {
+   "id": "EmptyView:EmptyRootFormsUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Shared' is 'freigegeben' in the interface.",
+   "was": "Der geteilte Formular-Space wird hier angezeigt.",
+   "s": "Der freigegebene Formular-Space wird hier angezeigt."
+  },
+  {
+   "id": "EmptyView:EmptyRootRoomUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Shared' is 'freigegeben' in the interface.",
+   "was": "Der geteilte Raum wird hier angezeigt.",
+   "s": "Der freigegebene Raum wird hier angezeigt."
+  },
+  {
+   "id": "Common:GuestApprovalNote",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'gemeinsamer Gast' means a joint guest; the guest's contact was shared with the user.",
+   "was": "Nach der Genehmigung wird der gemeinsame Gast zu Ihrer Gästeliste in {{sectionName}} hinzugefügt.",
+   "s": "Nach der Genehmigung wird der mit Ihnen geteilte Gast zu Ihrer Gästeliste in {{sectionName}} hinzugefügt."
+  },
+  {
+   "id": "Common:ShareTheFolder",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The phrase is inserted after 'von' and needs the dative.",
+   "was": "der Ordner",
+   "s": "dem Ordner"
+  },
+  {
+   "id": "Common:ShareTheRoom",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The phrase is inserted after 'von' and needs the dative.",
+   "was": "den Raum",
+   "s": "dem Raum"
+  },
+  {
+   "id": "Common:ShareForm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing; the phrase is inserted into a sentence next to 'die Inhalte'.",
+   "was": "Formular",
+   "s": "das Formular"
+  },
+  {
+   "id": "Common:SignInWithApple",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button where the sign-up buttons use a verb ('Mit Apple registrieren'), and 'sign in' is 'anmelden'.",
+   "was": "Login über Apple",
+   "s": "Mit Apple anmelden"
+  },
+  {
+   "id": "Common:SignInWithFacebook",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button where the sign-up buttons use a verb, and 'sign in' is 'anmelden'.",
+   "was": "Login über Facebook",
+   "s": "Mit Facebook anmelden"
+  },
+  {
+   "id": "Common:SignInWithGoogle",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button where the sign-up buttons use a verb, and 'sign in' is 'anmelden'.",
+   "was": "Login über Google",
+   "s": "Mit Google anmelden"
+  },
+  {
+   "id": "Common:SignInWithLinkedIn",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button where the sign-up buttons use a verb, and 'sign in' is 'anmelden'.",
+   "was": "Login über LinkedIn",
+   "s": "Mit LinkedIn anmelden"
+  },
+  {
+   "id": "Common:SignInWithMicrosoft",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button where the sign-up buttons use a verb, and 'sign in' is 'anmelden'.",
+   "was": "Login über Microsoft",
+   "s": "Mit Microsoft anmelden"
+  },
+  {
+   "id": "Common:SignInWithNextcloud",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button where the sign-up buttons use a verb, and 'sign in' is 'anmelden'.",
+   "was": "Login über Nextcloud",
+   "s": "Mit Nextcloud anmelden"
+  },
+  {
+   "id": "Common:SignInWithSso",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button where the sign-up buttons use a verb, and 'sign in' is 'anmelden'.",
+   "was": "Login über SSO",
+   "s": "Mit SSO anmelden"
+  },
+  {
+   "id": "Common:SignInWithTwitter",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button where the sign-up buttons use a verb, and 'sign in' is 'anmelden'.",
+   "was": "Login über X",
+   "s": "Mit X anmelden"
+  },
+  {
+   "id": "Common:SignInWithWechat",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button where the sign-up buttons use a verb, and 'sign in' is 'anmelden'.",
+   "was": "Login über WeChat",
+   "s": "Mit WeChat anmelden"
+  },
+  {
+   "id": "Common:SignInWithZoom",
+   "type": "style",
+   "sev": "minor",
+   "d": "A noun on a button where the sign-up buttons use a verb, and 'sign in' is 'anmelden'.",
+   "was": "Login über Zoom",
+   "s": "Mit Zoom anmelden"
+  },
+  {
+   "id": "Common:SignUpWithLinkedIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A noun on a button; the other providers use 'Mit ... registrieren'.",
+   "was": "Registrierung mit LinkedIn",
+   "s": "Mit LinkedIn registrieren"
+  },
+  {
+   "id": "Common:SignUpWithSso",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A noun on a button; the other providers use 'Mit ... registrieren'.",
+   "was": "Registrierung mit SSO",
+   "s": "Mit SSO registrieren"
+  },
+  {
+   "id": "Common:SignUpWithTwitter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A noun on a button; the other providers use 'Mit ... registrieren'.",
+   "was": "Registrierung mit X",
+   "s": "Mit X registrieren"
+  },
+  {
+   "id": "Login:MessageAuthorize",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'to continue' is lost, and 'log in' is 'anmelden' in the interface.",
+   "was": "Bitte einloggen",
+   "s": "Melden Sie sich an, um fortzufahren"
+  },
+  {
+   "id": "Common:LogoLogin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is 'Anmeldeseite' elsewhere, not 'Login-Seite'.",
+   "was": "Logo für die Login-Seite und E-Mails",
+   "s": "Logo für die Anmeldeseite und E-Mails"
+  },
+  {
+   "id": "Confirm:InviteQuotaErrorCustomizedBody",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is 'Anmeldeseite' elsewhere, not 'Login-Seite'.",
+   "was": "In 10 Sekunden werden Sie zur <1>Login</1>-Seite weitergeleitet.",
+   "s": "In 10 Sekunden werden Sie zur <1>Anmeldeseite</1> weitergeleitet."
+  },
+  {
+   "id": "Common:ProviderSsoSetting",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is named 'Single Sign-On' in its settings; 'Einmaliges Anmelden' reads as a one-time sign-in.",
+   "was": "Einmaliges Anmelden",
+   "s": "Single Sign-On"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUser",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Freigeben' means to share here; the same action is 'aktivieren' for guests and on the button.",
+   "was": "Benutzer freigeben",
+   "s": "Benutzer aktivieren"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same action is 'aktivieren' for guests and on the button, not 'freischalten'.",
+   "was": "Benutzer freischalten",
+   "s": "Benutzer aktivieren"
+  },
+  {
+   "id": "ChangeUserStatusDialog:EnableUsersDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Freigeben' means to share here; the singular variant says 'aktivieren' and 'anmelden'.",
+   "was": "Wenn Sie diese Benutzer freigeben, können sie sich wieder in den Arbeitsbereich einloggen und auf ihre Dokumente und Daten zugreifen.",
+   "s": "Wenn Sie diese Benutzer aktivieren, können sie sich wieder beim Arbeitsbereich anmelden und auf ihre Dokumente und Daten zugreifen."
+  },
+  {
+   "id": "Common:EnableNotifications",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The paired action is 'Benachrichtigungen deaktivieren', so 'enable' should be 'aktivieren'.",
+   "was": "Benachrichtigungen einschalten",
+   "s": "Benachrichtigungen aktivieren"
+  },
+  {
+   "id": "Common:CustomFilterEnable",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Nominative instead of accusative; the paired 'disable' item is correct.",
+   "was": "Benutzerdefinierter Filter aktivieren",
+   "s": "Benutzerdefinierten Filter aktivieren"
+  },
+  {
+   "id": "PeopleTranslations:SuccessDeleteGroup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Deleted' is 'gelöscht'; 'entfernt' is the word for 'removed'.",
+   "was": "Die Gruppe wurde erfolgreich entfernt",
+   "s": "Die Gruppe wurde erfolgreich gelöscht"
+  },
+  {
+   "id": "PeopleTranslations:SuccessDeleteGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Deleted' is 'gelöscht'; 'entfernt' is the word for 'removed'.",
+   "was": "Die Gruppen wurden erfolgreich entfernt",
+   "s": "Die Gruppen wurden erfolgreich gelöscht"
+  },
+  {
+   "id": "Settings:DeactivateOrDeleteSpace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Delete workspace' is 'Arbeitsbereich löschen' elsewhere, not 'entfernen'.",
+   "was": "Deaktivieren oder entfernen Sie den Arbeitsbereich.",
+   "s": "Deaktivieren oder löschen Sie den Arbeitsbereich."
+  },
+  {
+   "id": "GroupingRooms:RoomsRemovedFromGroup",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb 'entfernt' is missing, so the sentence is incomplete.",
+   "was": "Die ausgewählten Räume wurden aus <1>{{groupName}}</1>.",
+   "s": "Die ausgewählten Räume wurden aus <1>{{groupName}}</1> entfernt."
+  },
+  {
+   "id": "Webhooks:FileTrashed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Identical to the separate 'File deleted' trigger, so the two events cannot be told apart.",
+   "was": "Datei gelöscht",
+   "s": "Datei in den Papierkorb verschoben"
+  },
+  {
+   "id": "Webhooks:FolderTrashed",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the folder was deleted, while it was moved to the trash; deletion is a separate event.",
+   "was": "Ordner gelöscht",
+   "s": "Ordner in den Papierkorb verschoben"
+  },
+  {
+   "id": "Common:MoveTo",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'to' is lost, so the item is identical to 'Move'; compare 'Wiederherstellen in'.",
+   "was": "Verschieben",
+   "s": "Verschieben nach"
+  },
+  {
+   "id": "Common:DownloadCopy",
+   "type": "style",
+   "sev": "minor",
+   "d": "The button has an article, and 'backup' is 'Backup' in the interface.",
+   "was": "Die Sicherungskopie herunterladen",
+   "s": "Backup herunterladen"
+  },
+  {
+   "id": "Common:MainHeaderSelectAll",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same command is 'Alle auswählen' elsewhere.",
+   "was": "Alle wählen",
+   "s": "Alle auswählen"
+  },
+  {
+   "id": "Common:MakeForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'create form', while the command saves the file as a PDF form.",
+   "was": "Formular erstellen",
+   "s": "Als PDF-Formular speichern"
+  },
+  {
+   "id": "Webhooks:SecretKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Secret key' is 'geheimer Schlüssel' in the interface.",
+   "was": "Geheimschlüssel",
+   "s": "Geheimer Schlüssel"
+  },
+  {
+   "id": "Webhooks:EnterSecretKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Secret key' is 'geheimer Schlüssel' in the interface.",
+   "was": "Geheimschlüssel eingeben",
+   "s": "Geheimen Schlüssel eingeben"
+  },
+  {
+   "id": "Webhooks:SecretKeyWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Secret key' is 'geheimer Schlüssel' in the interface.",
+   "was": "Sie können Ihren Geheimschlüssel nicht mehr abrufen, wenn er einmal gespeichert wurde. Wenn Sie diesen Geheimschlüssel verloren oder vergessen haben, können Sie ihn zurücksetzen, aber alle Integrationen, die diesen Geheimschlüssel verwenden, müssen aktualisiert werden.",
+   "s": "Sie können Ihren geheimen Schlüssel nicht mehr abrufen, wenn er einmal gespeichert wurde. Wenn Sie diesen geheimen Schlüssel verloren oder vergessen haben, können Sie ihn zurücksetzen, aber alle Integrationen, die diesen geheimen Schlüssel verwenden, müssen aktualisiert werden."
+  },
+  {
+   "id": "Webhooks:State",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same column for plugins is 'Status'; 'Zustand' describes a physical condition.",
+   "was": "Zustand",
+   "s": "Status"
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, as in the other strings.",
+   "was": "KI Chat",
+   "s": "KI-Chat"
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'KI Chat Button' needs hyphens, and buttons are 'Schaltfläche' in the interface.",
+   "was": "Jede abgeschlossene Datei ist mit einer Nummer, dem Namen des Einreichenden und dem Einreichungsdatum benannt. Nutzen Sie den KI Chat Button, um Fragen zu stellen oder Zusammenfassungen zu Einreichungen zu erhalten.",
+   "s": "Jede abgeschlossene Datei ist mit einer Nummer, dem Namen des Einreichenden und dem Einreichungsdatum benannt. Nutzen Sie die Schaltfläche „KI-Chat“, um Fragen zu stellen oder Zusammenfassungen zu Einreichungen zu erhalten."
+  },
+  {
+   "id": "Common:ArbiterTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, as in the dashboard title 'KI-Arbiter'.",
+   "was": "KI Arbiter",
+   "s": "KI-Arbiter"
+  },
+  {
+   "id": "Common:ArbiterNonAdminDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'KI-Arbiter' needs a hyphen.",
+   "was": "KI Arbiter ist nur für Administratoren verfügbar. Bitten Sie einen Super-Administrator, ihn einzurichten.",
+   "s": "KI-Arbiter ist nur für Administratoren verfügbar. Bitten Sie den Super-Administrator, ihn einzurichten."
+  },
+  {
+   "id": "Common:ArbiterOpenAiArbiter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'AI' is left in English; the feature is named 'KI-Arbiter'.",
+   "was": "AI Arbiter öffnen",
+   "s": "KI-Arbiter öffnen"
+  },
+  {
+   "id": "Common:MCPServer",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, as in the other strings.",
+   "was": "MCP Server",
+   "s": "MCP-Server"
+  },
+  {
+   "id": "Common:MCPSettingTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Dative plural in a label that is also inserted as 'Noch keine {{mcpServers}} verbunden'; the hyphen is missing.",
+   "was": "MCP Servern",
+   "s": "MCP-Server"
+  },
+  {
+   "id": "Common:EnableAiRoomsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Workspace' is left in English, while the description below says 'Arbeitsbereiche'.",
+   "was": "KI-Workspace aktivieren?",
+   "s": "KI-Arbeitsbereich aktivieren?"
+  },
+  {
+   "id": "Common:DarkTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Themes are named 'Modus', 'Thema' and 'Design' in one settings group; 'Design' is the usual German term.",
+   "was": "Dunkelmodus",
+   "s": "Dunkles Design"
+  },
+  {
+   "id": "Common:LightTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Themes are named 'Modus', 'Thema' and 'Design' in one settings group; 'Design' is the usual German term.",
+   "was": "Heller Modus",
+   "s": "Helles Design"
+  },
+  {
+   "id": "Common:InterfaceTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Thema' means a topic; the option below says 'Systemdesign'.",
+   "was": "Thema der Benutzeroberfläche",
+   "s": "Design der Benutzeroberfläche"
+  },
+  {
+   "id": "Common:SystemThemeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Themen' means topics; the option this text explains says 'Systemdesign'.",
+   "was": "Automatisch zwischen hellen und dunklen Themen wechseln, basierend auf Ihren Systemeinstellungen.",
+   "s": "Automatisch zwischen hellem und dunklem Design wechseln, basierend auf Ihren Systemeinstellungen."
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Themen' means topics; an interface theme is 'Design'.",
+   "was": "Automatisches Umschalten zwischen hellen und dunklen Themen je nach dem aktuellen Thema der Desktop-Editoren.",
+   "s": "Automatisch zwischen hellem und dunklem Design wechseln, je nach dem aktuellen Design der Desktop-Editoren."
+  },
+  {
+   "id": "Common:WhiteLabelLogoSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Themes' is left in English; an interface theme is 'Design'.",
+   "was": "Laden Sie Ihr Logo mit transparentem Hintergrund (PNG, SVG oder JPG) für helle und dunkle Themes hoch, oder geben Sie unten einfach Ihren Text ein und wir erstellen eines für Sie.",
+   "s": "Laden Sie Ihr Logo mit transparentem Hintergrund (PNG, SVG oder JPG) für helle und dunkle Designs hoch, oder geben Sie unten einfach Ihren Text ein und wir erstellen eines für Sie."
+  },
+  {
+   "id": "Settings:DeleteTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Thema' means a topic; an interface theme is 'Design'.",
+   "was": "Thema löschen",
+   "s": "Design löschen"
+  },
+  {
+   "id": "Settings:DeleteThemeForever",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Thema' means a topic; an interface theme is 'Design'.",
+   "was": "Thema für immer löschen?",
+   "s": "Design für immer löschen?"
+  },
+  {
+   "id": "Settings:DeleteThemeNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Thema' means a topic; an interface theme is 'Design'.",
+   "was": "Das Thema wird endgültig gelöscht. Sie können diese Aktion nicht rückgängig machen.",
+   "s": "Das Design wird endgültig gelöscht. Sie können diese Aktion nicht rückgängig machen."
+  },
+  {
+   "id": "Settings:LimitThemesTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Themen' means topics; an interface theme is 'Design'.",
+   "was": "Sie können nur 3 benutzerdefinierte Themen erstellen. Um ein neues Thema zu erstellen, müssen Sie eines der vorherigen Themen löschen.",
+   "s": "Sie können nur 3 benutzerdefinierte Designs erstellen. Um ein neues Design zu erstellen, müssen Sie eines der vorherigen Designs löschen."
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarkElements",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Wassermark' is not a German word; the term is 'Wasserzeichen'.",
+   "was": "Wassermarkelemente hinzufügen",
+   "s": "Wasserzeichenelemente hinzufügen"
+  },
+  {
+   "id": "DocsConnect:RealtimeCollaborationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Version history' is 'Versionshistorie' in the interface, not 'Versionsverlauf'.",
+   "was": "Gemeinsam bearbeiten mit Kommentaren, Erwähnungen, Überprüfung, Versionsverlauf und integriertem Chat.",
+   "s": "Gemeinsam bearbeiten mit Kommentaren, Erwähnungen, Überprüfung, Versionshistorie und integriertem Chat."
+  },
+  {
+   "id": "DocsConnect:TrialAvailable",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "Loses that the Dev Pack is included and changes 30 days to one month.",
+   "was": "Ein kostenloser einmonatiger Testzeitraum steht zur Verfügung. Keine Kreditkarte erforderlich.",
+   "s": "Ein kostenloser 30-tägiger Testzeitraum steht zur Verfügung, Dev Pack inklusive. Keine Kreditkarte erforderlich."
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Submissions' is 'Einreichungen' in the interface, not 'Übermittlungen'.",
+   "was": "Benutzer, die Formularübermittlungen einsehen und verwalten können.",
+   "s": "Benutzer, die Formulareinreichungen einsehen und verwalten können."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The title of the same dialog says 'Einreichungen ... pausieren', not 'Einsendungen'.",
+   "was": "Das Bearbeiten setzt Einsendungen aus und blendet das Formular für Formularausfüller aus.",
+   "s": "Das Bearbeiten pausiert Einreichungen und blendet das Formular für Formularausfüller aus."
+  },
+  {
+   "id": "Webhooks:FormSubmit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Submitted' is 'eingereicht' for forms in the interface.",
+   "was": "Formular übermittelt",
+   "s": "Formular eingereicht"
+  },
+  {
+   "id": "Translations:ThirdPartyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Third-party services' is 'Drittanbieterdienste' in the interface.",
+   "was": "Dienste von Dritten",
+   "s": "Drittanbieterdienste"
+  },
+  {
+   "id": "InfoPanel:FeedLocationSectionLabel",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Section' is 'Abschnitt' or 'Bereich' in the interface; 'Sektion' appears only here.",
+   "was": "Sektion «{{folderTitle}}»",
+   "s": "Abschnitt «{{folderTitle}}»"
+  },
+  {
+   "id": "Settings:SendInviteLetter",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Einladungsbrief' is a paper letter; the invitation is sent by email.",
+   "was": "Einladungsbrief senden",
+   "s": "Einladung senden"
+  },
+  {
+   "id": "Settings:NoEmail",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The German spelling is 'E-Mail', as in the rest of the interface.",
+   "was": "KEINE EMAIL",
+   "s": "KEINE E-MAIL"
+  }
+ ]
+}

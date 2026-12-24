@@ -1,0 +1,4189 @@
+{
+ "lang": "az",
+ "unit": "terms",
+ "at": "2026-12-24T15:48:00.005Z",
+ "terms": {
+  "room": "otaq",
+  "folder": "qovluq",
+  "file": "fayl",
+  "form": "forma",
+  "form space": "form sahəsi",
+  "template": "şablon",
+  "workspace": "iş sahəsi",
+  "space": "sahə",
+  "member": "üzv",
+  "guest": "qonaq",
+  "user": "istifadəçi",
+  "group": "qrup",
+  "owner": "sahib",
+  "room manager": "otaq meneceri",
+  "room admin": "otaq admini",
+  "Full admin": "super administrator",
+  "admin": "admin",
+  "editor": "redaktor",
+  "viewer": "izləyici",
+  "reviewer": "rəyçi",
+  "commenter": "şərhçi",
+  "form filler": "forma doldurucu",
+  "content creator": "məzmun yaradıcısı",
+  "payer": "ödəyici",
+  "quota": "kvota",
+  "storage (space)": "yaddaş",
+  "backup (copy)": "ehtiyat nüsxə",
+  "backup (service, process)": "yedəkləmə",
+  "backup codes": "ehtiyat kodları",
+  "restore": "bərpa etmək",
+  "plugin": "plagin",
+  "add-on": "əlavə",
+  "subscription": "abunəlik",
+  "plan": "plan",
+  "upgrade": "təkmilləşdirmək",
+  "renew": "yeniləmək",
+  "payment": "ödəniş",
+  "billing": "ödənişlər",
+  "wallet": "cüzdan",
+  "top up": "doldurmaq (button \"Top up\": Balansı artır)",
+  "credit": "kredit",
+  "invoice": "faktura",
+  "link": "keçid",
+  "public link": "ümumi keçid",
+  "public room": "ümumi otaq",
+  "custom room": "fərdi otaq",
+  "Virtual Data Room": "Virtual Məlumat Otağı",
+  "encrypted room": "şifrələnmiş otaq",
+  "share": "paylaşmaq",
+  "access": "giriş",
+  "access rights": "giriş hüquqları",
+  "permission": "icazə",
+  "invite": "dəvət etmək",
+  "archive": "arxiv",
+  "trash": "səbət",
+  "favorites": "sevimlilər",
+  "tag": "etiket",
+  "logo": "loqo",
+  "branding": "brendinq",
+  "webhook": "webhook",
+  "API key": "API açarı",
+  "third-party": "üçüncü tərəf",
+  "domain": "domen",
+  "sign in": "daxil olmaq",
+  "single sign-on": "tək giriş",
+  "password": "şifrə",
+  "passphrase": "parol",
+  "two-factor authentication": "iki faktorlu autentifikasiya",
+  "encryption": "şifrələmə",
+  "watermark": "su nişanı",
+  "vectorization": "vektorlaşdırma",
+  "knowledge base": "bilik bazası",
+  "skill": "bacarıq",
+  "skill set": "bacarıq dəsti",
+  "MCP server": "MCP server",
+  "provider": "provayder",
+  "chat": "söhbət",
+  "AI chat": "AI söhbəti",
+  "AI agent": "AI agenti",
+  "AI agents & tools": "AI agentləri və alətlər",
+  "AI search": "AI axtarışı",
+  "tool": "alət",
+  "submission": "göndəriş",
+  "fill out": "doldurmaq",
+  "version history": "versiya tarixçəsi",
+  "notification": "bildiriş",
+  "activity": "fəaliyyət",
+  "session": "sessiya",
+  "device": "cihaz",
+  "theme (interface)": "tema",
+  "filter": "filtr",
+  "custom filter": "xüsusi filtr",
+  "log": "jurnal",
+  "account": "hesab",
+  "contacts": "əlaqələr",
+  "settings": "parametrlər",
+  "upload": "yükləmək",
+  "download": "endirmək",
+  "copy": "kopyalamaq",
+  "move": "köçürmək",
+  "rename": "adını dəyişmək",
+  "delete": "silmək",
+  "remove": "silmək",
+  "disable": "deaktiv etmək",
+  "enable": "aktivləşdirmək",
+  "save": "yadda saxlamaq",
+  "apply": "tətbiq etmək",
+  "cancel": "ləğv etmək"
+ },
+ "findings": [
+  {
+   "id": "Common:ActivateAISearchToGetStarted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Başlamaq üçün süni intellekt axtarışını aktivləşdirin",
+   "s": "Başlamaq üçün AI axtarışını aktivləşdirin"
+  },
+  {
+   "id": "Common:AddedRoomTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"tag\" is \"etiket\" elsewhere (Tags, No tags), here it is \"teq\".",
+   "was": "Teqlər əlavə edildi.",
+   "s": "Etiketlər əlavə edildi."
+  },
+  {
+   "id": "Common:AdditionalBackupsNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Əlavə ehtiyat nüsxələr mövcud deyil — pul kisəsini doldurun",
+   "s": "Əlavə ehtiyat nüsxələr mövcud deyil — cüzdanı doldurun"
+  },
+  {
+   "id": "Common:AgentStorageLimitExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" is \"yaddaş\" elsewhere, here it is \"saxlama\".",
+   "was": "Agentin saxlama limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Agentin yaddaş limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:AIApiKeysDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\"; \"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "Modeli öz açarınızla işlətmək üçün təminatçının API açarınızı qoşun. Açarınız üstünlük təşkil edir: bu modelə sorğular OpenRouter vasitəsilə deyil, birbaşa təminatçıya göndərilir. Təminatçı istifadə olunmuş tokenlər üçün sizə hesab göndərir, pul kisənizdən isə bu məbləğ üzrə yalnız {{percent}}% xidmət haqqı tutulur.",
+   "s": "Modeli öz açarınızla işlətmək üçün provayderin API açarınızı qoşun. Açarınız üstünlük təşkil edir: bu modelə sorğular OpenRouter vasitəsilə deyil, birbaşa provayderə göndərilir. Provayder istifadə olunmuş tokenlər üçün sizə hesab göndərir, cüzdanınızdan isə bu məbləğ üzrə yalnız {{percent}}% xidmət haqqı tutulur."
+  },
+  {
+   "id": "Common:AIApiKeysDescriptionNoPercent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\"; \"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "Modeli öz açarınızla işlətmək üçün təminatçının API açarınızı qoşun. Açarınız üstünlük təşkil edir: bu modelə sorğular OpenRouter vasitəsilə deyil, birbaşa təminatçıya göndərilir. Təminatçı istifadə olunmuş tokenlər üçün sizə hesab göndərir, pul kisənizdən isə bu məbləğ üzrə yalnız xidmət haqqı tutulur.",
+   "s": "Modeli öz açarınızla işlətmək üçün provayderin API açarınızı qoşun. Açarınız üstünlük təşkil edir: bu modelə sorğular OpenRouter vasitəsilə deyil, birbaşa provayderə göndərilir. Provayder istifadə olunmuş tokenlər üçün sizə hesab göndərir, cüzdanınızdan isə bu məbləğ üzrə yalnız xidmət haqqı tutulur."
+  },
+  {
+   "id": "Common:AIModelsDescriptionNoByok",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "OpenRouter vasitəsilə geniş çeşiddə AI modellərinə çıxış əldə edin. Modeli öz təminatçı açarınızla işlətmək üçün onu <1>BYOK</1> bölməsində qoşun.",
+   "s": "OpenRouter vasitəsilə geniş çeşiddə AI modellərinə çıxış əldə edin. Modeli öz provayder açarınızla işlətmək üçün onu <1>BYOK</1> bölməsində qoşun."
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFee",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\"; \"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "Modellər OpenRouter vasitəsilə işləyir və göstərilən qiymətlər OpenRouter tarifləridir. BYOK ilə işarələnmiş modellər isə öz təminatçı açarınızla işləyir: təminatçı istifadə olunmuş tokenlər üçün sizə hesab göndərir, pul kisənizdən isə bu məbləğ üzrə yalnız {{percent}}% xidmət haqqı tutulur.",
+   "s": "Modellər OpenRouter vasitəsilə işləyir və göstərilən qiymətlər OpenRouter tarifləridir. BYOK ilə işarələnmiş modellər isə öz provayder açarınızla işləyir: provayder istifadə olunmuş tokenlər üçün sizə hesab göndərir, cüzdanınızdan isə bu məbləğ üzrə yalnız {{percent}}% xidmət haqqı tutulur."
+  },
+  {
+   "id": "Common:AIModelsDescriptionWithFeeNoPercent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\"; \"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "Modellər OpenRouter vasitəsilə işləyir və göstərilən qiymətlər OpenRouter tarifləridir. BYOK ilə işarələnmiş modellər isə öz təminatçı açarınızla işləyir: təminatçı istifadə olunmuş tokenlər üçün sizə hesab göndərir, pul kisənizdən isə bu məbləğ üzrə yalnız xidmət haqqı tutulur.",
+   "s": "Modellər OpenRouter vasitəsilə işləyir və göstərilən qiymətlər OpenRouter tarifləridir. BYOK ilə işarələnmiş modellər isə öz provayder açarınızla işləyir: provayder istifadə olunmuş tokenlər üçün sizə hesab göndərir, cüzdanınızdan isə bu məbləğ üzrə yalnız xidmət haqqı tutulur."
+  },
+  {
+   "id": "Common:AISearch",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Süni intellekt axtarışı",
+   "s": "AI axtarışı"
+  },
+  {
+   "id": "Common:AISearchEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Süni intellekt axtarışı xidməti uğurla işə salındı.",
+   "s": "AI axtarışı xidməti uğurla işə salındı."
+  },
+  {
+   "id": "Common:AISearchEnabledDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Ətraflı əməliyyat tarixçəsi, istifadə statistikası və xidmət idarəçiliyi Ödənişlər > Əlavələr > Süni intellekt axtarışı bölməsində mövcuddur.",
+   "s": "Ətraflı əməliyyat tarixçəsi, istifadə statistikası və xidmət idarəçiliyi Ödənişlər > Əlavələr > AI axtarışı bölməsində mövcuddur."
+  },
+  {
+   "id": "Common:AISearchEnabledTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Süni intellekt axtarışı aktivdir",
+   "s": "AI axtarışı aktivdir"
+  },
+  {
+   "id": "Common:AISearchUsedInMonth",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "{{month}} ayında süni intellekt axtarışı istifadə olunmayıb",
+   "s": "{{month}} ayında AI axtarışı istifadə olunmayıb"
+  },
+  {
+   "id": "Common:AIServices",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Süni intellekt xidmətləri",
+   "s": "AI xidmətləri"
+  },
+  {
+   "id": "Common:AIServiceToppedUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "{{organizationName}} Süni intellekt xidməti uğurla aktivləşdirildi.",
+   "s": "{{organizationName}} AI xidməti uğurla aktivləşdirildi."
+  },
+  {
+   "id": "Common:AIToolsAndSearch",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "AI agentləri və alətlər, süni intellekt axtarışı",
+   "s": "AI agentləri və alətlər, AI axtarışı"
+  },
+  {
+   "id": "Common:AIToolsEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Süni intellekt alətləri xidməti uğurla aktivləşdirildi.",
+   "s": "AI alətləri xidməti uğurla aktivləşdirildi."
+  },
+  {
+   "id": "Common:AllChats",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+   "was": "Bütün çatlar",
+   "s": "Bütün söhbətlər"
+  },
+  {
+   "id": "Common:AnalyzeModeSuggestionsHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+   "was": "{{fileName}} faylındakı cavablar barədə soruşun. Bu çatda başqa fayllar əlavə edilməyib.",
+   "s": "{{fileName}} faylındakı cavablar barədə soruşun. Bu söhbətdə başqa fayllar əlavə edilməyib."
+  },
+  {
+   "id": "Common:AnyoneWithLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Linki olan hər kəs",
+   "s": "Keçidi olan hər kəs"
+  },
+  {
+   "id": "Common:AttachFilesAnalyzingForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+   "was": "Cavabların analizi aktivdir: bu çat yalnız {{fileName}} ilə işləyir. Başqa fayllar əlavə etmək üçün yeni çat başladın.",
+   "s": "Cavabların analizi aktivdir: bu söhbət yalnız {{fileName}} ilə işləyir. Başqa fayllar əlavə etmək üçün yeni söhbət başladın."
+  },
+  {
+   "id": "Common:AttachFilesAnalyzingFormUnnamed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+   "was": "Cavabların analizi aktivdir: bu çat yalnız bir forma ilə işləyir. Başqa fayllar əlavə etmək üçün yeni çat başladın.",
+   "s": "Cavabların analizi aktivdir: bu söhbət yalnız bir forma ilə işləyir. Başqa fayllar əlavə etmək üçün yeni söhbət başladın."
+  },
+  {
+   "id": "Common:AttachFilesLimitOne",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+   "was": "Bu çat eyni anda yalnız bir faylla işləyir. Başqasını əlavə etmək üçün əlavə edilmiş faylı silin.",
+   "s": "Bu söhbət eyni anda yalnız bir faylla işləyir. Başqasını əlavə etmək üçün əlavə edilmiş faylı silin."
+  },
+  {
+   "id": "Common:AwaitingPaymentPayBeforeBlocking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Ödəniş gözlənilir. Vəsait pul kisənizə daxil olduqdan sonra portalın bloklanmasının qarşısını almaq üçün planın haqqını {{date}} tarixinədək ödəyin.",
+   "s": "Ödəniş gözlənilir. Vəsait cüzdanınıza daxil olduqdan sonra portalın bloklanmasının qarşısını almaq üçün planın haqqını {{date}} tarixinədək ödəyin."
+  },
+  {
+   "id": "Common:BackupListWarningText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Siyahıdan müəyyən elementləri silsəniz, onların müvafiq faylları da silinəcək. Bu əməliyyat geri qaytarıla bilməz. Bütün faylları silmək üçün linkdən istifadə edin:",
+   "s": "Siyahıdan müəyyən elementləri silsəniz, onların müvafiq faylları da silinəcək. Bu əməliyyat geri qaytarıla bilməz. Bütün faylları silmək üçün keçiddən istifadə edin:"
+  },
+  {
+   "id": "Common:BilledByProviderGeneric",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "Təminatçı tərəfindən hesablanıb",
+   "s": "Provayder tərəfindən hesablanıb"
+  },
+  {
+   "id": "Common:BillingAICardDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "AI kreditləri, model tənzimləmələri və istifadəsi",
+   "s": "AI kreditləri, model parametrləri və istifadəsi"
+  },
+  {
+   "id": "Common:BillingOverviewDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisəniz, abunəliyiniz, əlavələriniz və gələcək ödənişlərinizin icmalı. Bütün təfərrüatlar üçün soldakı bölməni açın.",
+   "s": "Cüzdanınız, abunəliyiniz, əlavələriniz və gələcək ödənişlərinizin icmalı. Bütün təfərrüatlar üçün soldakı bölməni açın."
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"Yerleşik\" is Turkish, and AI is spelled out unlike other service names.",
+   "was": "Yerleşik süni intellekt xidməti, <1>Xidmətlər</1> səhifəsində aktivləşdirilib",
+   "s": "Daxili AI xidməti, <1>Xidmətlər</1> səhifəsində aktivləşdirilib"
+  },
+  {
+   "id": "Common:ByokKeyTooltipTitleGeneric",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "Təminatçı açarınız",
+   "s": "Provayder açarınız"
+  },
+  {
+   "id": "Common:ChatMessageNotAllowedInFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+   "was": "Çat mesajını Forma Doldurma sahəsində saxlamaq mümkün deyil, çünki bu sahə növü yalnız PDF formalarını ehtiva edə bilər.",
+   "s": "Söhbət mesajını Forma Doldurma sahəsində saxlamaq mümkün deyil, çünki bu sahə növü yalnız PDF formalarını ehtiva edə bilər."
+  },
+  {
+   "id": "Common:CopyLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Linki kopyalayın",
+   "s": "Keçidi kopyalayın"
+  },
+  {
+   "id": "Common:CopyPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Şifrəni nüsxələyin",
+   "s": "Şifrəni kopyalayın"
+  },
+  {
+   "id": "Common:CopyPublicLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Ümumi linki kopyalayın",
+   "s": "Ümumi keçidi kopyalayın"
+  },
+  {
+   "id": "Common:CopySharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı); The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Paylaşılan linki nüsxələyin",
+   "s": "Paylaşılan keçidi kopyalayın"
+  },
+  {
+   "id": "Common:CreateTagOption",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"tag\" is \"etiket\" elsewhere (Tags, No tags), here it is \"teq\".",
+   "was": "Teq yaradın",
+   "s": "Etiket yaradın"
+  },
+  {
+   "id": "Common:CustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"filter\" is \"filtr\" in most of the interface, here it is \"süzgəc\".",
+   "was": "Fərdi süzgəc",
+   "s": "Xüsusi filtr"
+  },
+  {
+   "id": "Common:CustomFilterDisable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"filter\" is \"filtr\" in most of the interface, here it is \"süzgəc\".",
+   "was": "Fərdi süzgəci deaktiv edin",
+   "s": "Xüsusi filtri deaktiv edin"
+  },
+  {
+   "id": "Common:DeletedRoomTags",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"tag\" is \"etiket\" elsewhere (Tags, No tags), here it is \"teq\".",
+   "was": "Teqlər silindi.",
+   "s": "Etiketlər silindi."
+  },
+  {
+   "id": "Common:DocumentAgentEnableHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+   "was": "İstifadəçilər sənədlərlə bağlı tapşırıqları AI çatından agentə həvalə edə bilər.",
+   "s": "İstifadəçilər sənədlərlə bağlı tapşırıqları AI söhbətindən agentə həvalə edə bilər."
+  },
+  {
+   "id": "Common:DocumentAgentModelHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+   "was": "Sənəd agentinin hər tapşırığının işlədiyi model. Uzun tapşırıqlar baha başa gəlir, ona görə çatdakından daha ucuz model uyğun ola bilər.",
+   "s": "Sənəd agentinin hər tapşırığının işlədiyi model. Uzun tapşırıqlar baha başa gəlir, ona görə söhbətdəkindən daha ucuz model uyğun ola bilər."
+  },
+  {
+   "id": "Common:EditAdditionalLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Əlavə linki redaktə edin",
+   "s": "Əlavə keçidi redaktə edin"
+  },
+  {
+   "id": "Common:EditLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Linki redaktə edin",
+   "s": "Keçidi redaktə edin"
+  },
+  {
+   "id": "Common:EditSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Paylaşılan linki redaktə edin",
+   "s": "Paylaşılan keçidi redaktə edin"
+  },
+  {
+   "id": "Common:EditTag",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"tag\" is \"etiket\" elsewhere (Tags, No tags), here it is \"teq\".",
+   "was": "Teqi redaktə et",
+   "s": "Etiketi redaktə et"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "AI agentləri yaratmaq və istifadə etmək üçün cüzdanınızı bağlayın və iş sahəsi parametrlərində AI agentləri və alətlər xidmətini aktiv edin. Bu ediləndən sonra süni intellekt agentləri ilə işləyə və komandanızla əməkdaşlıq edə bilərsiniz.",
+   "s": "AI agentləri yaratmaq və istifadə etmək üçün cüzdanınızı bağlayın və iş sahəsi parametrlərində AI agentləri və alətlər xidmətini aktiv edin. Bu ediləndən sonra AI agentləri ilə işləyə və komandanızla əməkdaşlıq edə bilərsiniz."
+  },
+  {
+   "id": "Common:EmptyFavoritesFormsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+   "was": "Anketləri asanlıqla əlçatan saxlamaq üçün ulduzla işarələyin.",
+   "s": "Formaları asanlıqla əlçatan saxlamaq üçün ulduzla işarələyin."
+  },
+  {
+   "id": "Common:EmptyFavoritesFormsTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+   "was": "Hələlik sevimli anket yoxdur",
+   "s": "Hələlik sevimli forma yoxdur"
+  },
+  {
+   "id": "Common:EmptyFilterDescriptionText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"filter\" is \"filtr\" in most of the interface, here it is \"süzgəc\".",
+   "was": "Heç bir fayl və ya qovluq bu süzgəcə uyğun deyil. Xahiş edirik digər süzgəc parametrindən istifadə edin və ya bütün faylların göstərilməsi üçün süzgəci sıfırlayın.",
+   "s": "Heç bir fayl və ya qovluq bu filtrə uyğun deyil. Xahiş edirik digər filtr parametrindən istifadə edin və ya bütün faylların göstərilməsi üçün filtri sıfırlayın."
+  },
+  {
+   "id": "Common:EmptyRecentFormsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+   "was": "Bu yaxınlarda açdığınız anketlər burada görünür və siyahıda 90 gün saxlanılır.",
+   "s": "Bu yaxınlarda açdığınız formalar burada görünür və siyahıda 90 gün saxlanılır."
+  },
+  {
+   "id": "Common:EnableAISearchDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Süni intellekt söhbətlərini internetdən real vaxt məlumatları ilə zənginləşdirmək üçün süni intellekt axtarış mühərrikindən istifadə edin",
+   "s": "AI söhbətlərini internetdən real vaxt məlumatları ilə zənginləşdirmək üçün AI axtarış mühərrikindən istifadə edin"
+  },
+  {
+   "id": "Common:FillingFormRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+   "was": "Anket doldurmaq",
+   "s": "Forma doldurmaq"
+  },
+  {
+   "id": "Common:Filter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"filter\" is \"filtr\" in most of the interface, here it is \"süzgəc\".",
+   "was": "Süzgəc",
+   "s": "Filtr"
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"folder\" is \"qovluq\"; here it is a misspelled or foreign word (papka/papqa/qatlama/qovşuq).",
+   "was": "Bu qovşuq, üst qovşuq vasitəsilə paylaşılmış linklə əldə edilə bilər, lakin siz müəyyən icazətlə xüsusi xarici link yarada bilərsiniz.",
+   "s": "Bu qovluq ana qovluğunun paylaşılan keçidi vasitəsilə əlçatandır, lakin siz xüsusi icazələrlə fərdi xarici keçid yarada bilərsiniz."
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"valideyn\" is a human parent and \"link\" is \"keçid\" elsewhere; the file variant says \"ana qovluq keçidi\".",
+   "was": "Qovluq valideyn qovluq linki vasitəsilə əlçatandır",
+   "s": "Qovluq ana qovluq keçidi vasitəsilə əlçatandır"
+  },
+  {
+   "id": "Common:FolderLinkExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Açmağa cəhd etdiyiniz qovluq bağlantısı mövcud deyil və ya müddəti bitmişdir.",
+   "s": "Açmağa cəhd etdiyiniz qovluq keçidi mövcud deyil və ya müddəti bitmişdir."
+  },
+  {
+   "id": "Common:Forms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+   "was": "Anketlər",
+   "s": "Formalar"
+  },
+  {
+   "id": "Common:FormTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+   "was": "Anket şablonları",
+   "s": "Forma şablonları"
+  },
+  {
+   "id": "Common:GeneralLinkRevokedAndCreatedSuccessfully",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Yeni ümumi link uğurla yaradıldı",
+   "s": "Yeni ümumi keçid uğurla yaradıldı"
+  },
+  {
+   "id": "Common:GracePeriodAwaitingPaymentNotice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "<1>Güzəşt müddəti: {{fromDate}} – {{byDate}} (qalan günlər: {{delayDaysCount}}).</1> Ödəniş gözlənilir. Vəsait pul kisənizə daxil olduqdan sonra planı yeniləmək üçün onun haqqını ödəyin. Bütün funksiyalar {{byDate}} tarixinədək əlçatan qalır.",
+   "s": "<1>Güzəşt müddəti: {{fromDate}} – {{byDate}} (qalan günlər: {{delayDaysCount}}).</1> Ödəniş gözlənilir. Vəsait cüzdanınıza daxil olduqdan sonra planı yeniləmək üçün onun haqqını ödəyin. Bütün funksiyalar {{byDate}} tarixinədək əlçatan qalır."
+  },
+  {
+   "id": "Common:InterfaceTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Interface \"theme\" is \"tema\" elsewhere, \"mövzu\" means topic.",
+   "was": "İnterfeys mövzusu",
+   "s": "İnterfeys teması"
+  },
+  {
+   "id": "Common:InviteToRoomManuallyInfoGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Contacts\" is \"Əlaqələr\" elsewhere, here it is \"kontaktlar\".",
+   "was": "Mövcud iş sahəsi kontaktlarını əlavə edin. Və ya yeni istifadəçiləri şəxsən e-poçt vasitəsi ilə dəvət edin. Yeni istifadəçilər sizə aid Qonaqlar siyahısına əlavə ediləcəkdir.",
+   "s": "Mövcud iş sahəsi əlaqələrini əlavə edin. Və ya yeni istifadəçiləri şəxsən e-poçt vasitəsi ilə dəvət edin. Yeni istifadəçilər sizə aid Qonaqlar siyahısına əlavə ediləcəkdir."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It reads \"for a guest as an agent\" instead of joining the agent as a guest; \"link\" is \"keçid\" elsewhere.",
+   "was": "Agent kimi qonaq üçün özünütəsdiq üçün universal link yaradın.",
+   "s": "Agentdə qonaq kimi özünü avtorizasiya etmək üçün universal keçid yaradın."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Üzvlər üçün agentdə özlərini avtorizasiya etmələri üçün universal link yaradın.",
+   "s": "Üzvlər üçün agentdə özlərini avtorizasiya etmələri üçün universal keçid yaradın."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Sahədə qonaq olaraq özünütəsdiq etmək üçün universal link yaradın.",
+   "s": "Sahədə qonaq olaraq özünütəsdiq etmək üçün universal keçid yaradın."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Otaqda qonaq olaraq özünütəsdiq etmək üçün universal link yaradın.",
+   "s": "Otaqda qonaq olaraq özünütəsdiq etmək üçün universal keçid yaradın."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Üzvlər üçün otaqda özlərini avtorizasiya etmələri üçün universal link yaradın.",
+   "s": "Üzvlər üçün otaqda özlərini avtorizasiya etmələri üçün universal keçid yaradın."
+  },
+  {
+   "id": "Common:InvoiceHistoryDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisəsinin tamamlanmış doldurmaları üzrə fakturalara baxın.",
+   "s": "Cüzdanın tamamlanmış doldurmaları üzrə fakturalara baxın."
+  },
+  {
+   "id": "Common:KnowledgeBaseStorageLimitExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" is \"yaddaş\" elsewhere, here it is \"saxlama\".",
+   "was": "Bilik bazasının saxlama limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Bilik bazasının yaddaş limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:KnowledgeDisabledSuccess",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Knowledge base\" is \"Bilik bazası\"; \"Bilgi\" is Turkish and \"məlumat bazası\" means database.",
+   "was": "Bilgi bazası uğurla deaktivləşdirilib.",
+   "s": "Bilik bazası uğurla deaktivləşdirilib."
+  },
+  {
+   "id": "Common:KnowledgeEnabledSuccess",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Knowledge base\" is \"Bilik bazası\"; \"Bilgi\" is Turkish and \"məlumat bazası\" means database.",
+   "was": "Bilgi bazası uğurla aktivləşdirilib",
+   "s": "Bilik bazası uğurla aktivləşdirilib"
+  },
+  {
+   "id": "Common:KnowledgeKeyDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Bilgi\", \"sağlayıcı\" and \"açısını\" are Turkish; the terms are \"bilik bazası\", \"provayder\" and \"açar\".",
+   "was": "Bilgi bazası sağlayıcınızdan aldığınız API açısını daxil edin.",
+   "s": "Bilik bazası provayderinizdən aldığınız API açarını daxil edin."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Knowledge base\" is \"Bilik bazası\"; \"Bilgi\" is Turkish and \"məlumat bazası\" means database; \"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Bilgi bazası hazırda deaktivləşdirilib. AI agentləriniz üçün semantik axtarışı və sənəd emalını aktivləşdirmək üçün, zəhmət olmasa embeddings provayderini iş sahəsi ayarlarında konfiqurasiya edin.",
+   "s": "Bilik bazası hazırda deaktivləşdirilib. AI agentləriniz üçün semantik axtarışı və sənəd emalını aktivləşdirmək üçün, zəhmət olmasa embeddings provayderini iş sahəsi parametrlərində konfiqurasiya edin."
+  },
+  {
+   "id": "Common:KnowledgeUnavailableDescriptionUser",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Knowledge base\" is \"Bilik bazası\"; \"Bilgi\" is Turkish and \"məlumat bazası\" means database.",
+   "was": "Bilgi bazası hazırda deaktivləşdirilib. AI agentləri üçün semantik axtarışı və sənəd emalını aktivləşdirmək üçün, zəhmət olmasa, embeddings provayderini konfiqurasiya etməsi üçün super administratora müraciət edin.",
+   "s": "Bilik bazası hazırda deaktivləşdirilib. AI agentləri üçün semantik axtarışı və sənəd emalını aktivləşdirmək üçün, zəhmət olmasa, embeddings provayderini konfiqurasiya etməsi üçün super administratora müraciət edin."
+  },
+  {
+   "id": "Common:LimitTimeBlockFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Forma Doldurma sahəsində əsas link vaxt məhdudiyyəti olmadan etibarlıdır.",
+   "s": "Forma Doldurma sahəsində əsas keçid vaxt məhdudiyyəti olmadan etibarlıdır."
+  },
+  {
+   "id": "Common:LimitTimeBlockPublicRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı); \"Public room/link\" is \"Ümumi\" in most of the interface, here it is \"İctimai\".",
+   "was": "İctimai otaqda əsas link vaxt məhdudiyyəti olmadan etibarlıdır. Vaxt məhdudiyyəti ilə əlavə linklər yarada bilərsiniz.",
+   "s": "Ümumi otaqda əsas keçid vaxt məhdudiyyəti olmadan etibarlıdır. Vaxt məhdudiyyəti ilə əlavə keçidlər yarada bilərsiniz."
+  },
+  {
+   "id": "Common:Link",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link",
+   "s": "Keçid"
+  },
+  {
+   "id": "Common:LinkAccessDenied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bağlantıya giriş rədd edildi",
+   "s": "Keçidə giriş rədd edildi"
+  },
+  {
+   "id": "Common:LinkCopiedToClipboard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link buferə kopyalandı",
+   "s": "Keçid buferə kopyalandı"
+  },
+  {
+   "id": "Common:LinkCopySuccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Link buferə köçürüldü",
+   "s": "Keçid buferə kopyalandı"
+  },
+  {
+   "id": "Common:LinkCopySuccessWithCustomFilter",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "<strong>Xüsusi filtr</strong> aktivləşdirilmiş faylın linki müvəffəqiyyətlə mübadilə buferinə köçürüldü.",
+   "s": "<strong>Xüsusi filtr</strong> aktivləşdirilmiş faylın keçidi mübadilə buferinə uğurla kopyalandı."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Linklə paylaşılan fayl <1>{{date}}</1> tarixində bitəcək.",
+   "s": "Keçidlə paylaşılan fayl <1>{{date}}</1> tarixində bitəcək."
+  },
+  {
+   "id": "Common:LinkExpireAfter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link <1>{{date}}</1> müddətində etibarsız olacaq",
+   "s": "Keçid <1>{{date}}</1> müddətində etibarsız olacaq"
+  },
+  {
+   "id": "Common:LinkExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Linkin müddəti bitib.",
+   "s": "Keçidin müddəti bitib."
+  },
+  {
+   "id": "Common:LinkIsValid",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link <1>{{date}}</1> üçün etibarlıdır",
+   "s": "Keçid <1>{{date}}</1> üçün etibarlıdır"
+  },
+  {
+   "id": "Common:LinkLifetimeExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu bağlantı artıq əlçatan deyil, çünki müddəti bitib.",
+   "s": "Bu keçid artıq əlçatan deyil, çünki müddəti bitib."
+  },
+  {
+   "id": "Common:LinkNoExpiration",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Linkin bitmə <1>tarixi yoxdur</1>",
+   "s": "Keçidin bitmə <1>tarixi yoxdur</1>"
+  },
+  {
+   "id": "Common:LinkNoLongerAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bağlantı artıq mövcud deyil",
+   "s": "Keçid artıq mövcud deyil"
+  },
+  {
+   "id": "Common:LinkPreviewDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+   "was": "Otaqlarda birgə işləyin, anketlərlə məlumat toplayın, faylları idarə edin və sənəd iş axınlarını AI ilə avtomatlaşdırın, alətlər arasında keçid etmədən.",
+   "s": "Otaqlarda birgə işləyin, formalarla məlumat toplayın, faylları idarə edin və sənəd iş axınlarını AI ilə avtomatlaşdırın, alətlər arasında keçid etmədən."
+  },
+  {
+   "id": "Common:LinkProtectedWithPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link şifrəylə qorunur.",
+   "s": "Keçid şifrəylə qorunur."
+  },
+  {
+   "id": "Common:LinkRemoved",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link silindi",
+   "s": "Keçid silindi"
+  },
+  {
+   "id": "Common:LinkSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link parametrləri",
+   "s": "Keçid parametrləri"
+  },
+  {
+   "id": "Common:LinkSettingsExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu bağlantı vasitəsilə qeydiyyat artıq mümkün deyil, çünki müddəti bitmişdir.",
+   "s": "Bu keçid vasitəsilə qeydiyyat artıq mümkün deyil, çünki müddəti bitmişdir."
+  },
+  {
+   "id": "Common:LinkSettingsExpiredToastDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı); \"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Ayarlarda etibarlılıq müddətini uzadın və ya yeni istifadəçi qeydiyyatlarını aktivləşdirmək üçün yeni bir link yaradın.",
+   "s": "Parametrlərdə etibarlılıq müddətini uzadın və ya yeni istifadəçi qeydiyyatlarını aktivləşdirmək üçün yeni bir keçid yaradın."
+  },
+  {
+   "id": "Common:LinkSettingsJoinedUsers",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "İstifadəçilər bu link vasitəsilə qoşuldu",
+   "s": "İstifadəçilər bu keçid vasitəsilə qoşuldu"
+  },
+  {
+   "id": "Common:LinkSettingsLimitDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu limitə çatdıqdan sonra, link vasitəsilə qeydiyyat mümkün olmayacaq",
+   "s": "Bu limitə çatdıqdan sonra, keçid vasitəsilə qeydiyyat mümkün olmayacaq"
+  },
+  {
+   "id": "Common:LinkSettingsLimitExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Limit aşıldığı üçün link vasitəsilə qeydiyyat artıq mümkün deyil.",
+   "s": "Limit aşıldığı üçün keçid vasitəsilə qeydiyyat artıq mümkün deyil."
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToast",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link vasitəsilə qeydiyyat artıq mümkün deyil, çünki limit aşılıb.",
+   "s": "Keçid vasitəsilə qeydiyyat artıq mümkün deyil, çünki limit aşılıb."
+  },
+  {
+   "id": "Common:LinkSettingsUsersLimitToastDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı); \"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Ayarlarda limiti tənzimləyin və ya yeni istifadəçi qeydiyyatlarını aktivləşdirmək üçün yeni bir link yaradın.",
+   "s": "Parametrlərdə limiti tənzimləyin və ya yeni istifadəçi qeydiyyatlarını aktivləşdirmək üçün yeni bir keçid yaradın."
+  },
+  {
+   "id": "Common:LinkSuccessfullyCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link uğurla buferə kopyalandı",
+   "s": "Keçid uğurla buferə kopyalandı"
+  },
+  {
+   "id": "Common:MarkAsFavorite",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Favorites\" is \"Sevimlilər\" elsewhere, here it is \"favorit\".",
+   "was": "Favorit kimi işarələ",
+   "s": "Sevimli kimi işarələ"
+  },
+  {
+   "id": "Common:NoAIAgents",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Süni intellekt agentləri mövcud deyil",
+   "s": "AI agentləri mövcud deyil"
+  },
+  {
+   "id": "Common:NoAISearchTransactions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Hələ süni intellekt axtarışı əməliyyatı yoxdur",
+   "s": "Hələ AI axtarışı əməliyyatı yoxdur"
+  },
+  {
+   "id": "Common:NoAISearchTransactionsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" in service and product names elsewhere, here it is spelled out as \"süni intellekt\".",
+   "was": "Süni intellekt axtarışı istifadə edildikdən sonra əməliyyat tarixçəsi və ödənişlər burada görünəcək.",
+   "s": "AI axtarışı istifadə edildikdən sonra əməliyyat tarixçəsi və ödənişlər burada görünəcək."
+  },
+  {
+   "id": "Common:NoInvoicesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisənizin doldurulması üzrə fakturalar burada görünəcək.",
+   "s": "Cüzdanınızın doldurulması üzrə fakturalar burada görünəcək."
+  },
+  {
+   "id": "Common:NoMCPServersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Bu AI agenti üçün serverləri qoşmaq üçün Ayarlar >> AI ayarları >> {{mcpServers}} bölməsinə keçin.",
+   "s": "Bu AI agenti üçün serverləri qoşmaq üçün Parametrlər >> AI parametrləri >> {{mcpServers}} bölməsinə keçin."
+  },
+  {
+   "id": "Common:NoRecentFormsHereYet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+   "was": "Hələlik son anket yoxdur",
+   "s": "Hələlik son forma yoxdur"
+  },
+  {
+   "id": "Common:OAuthAccountsReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Contacts\" is \"Əlaqələr\" elsewhere, here it is \"kontaktlar\".",
+   "was": "Bütün kontaktlara baxın",
+   "s": "Bütün əlaqələrə baxın"
+  },
+  {
+   "id": "Common:OAuthAccountsWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Contacts\" is \"Əlaqələr\" elsewhere, here it is \"kontaktlar\".",
+   "was": "Bütün kontaktlara baxın və idarə edin",
+   "s": "Bütün əlaqələrə baxın və idarə edin"
+  },
+  {
+   "id": "Common:OAuthAiReadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "AI söhbətlərinə və ayarlarına baxın",
+   "s": "AI söhbətlərinə və parametrlərinə baxın"
+  },
+  {
+   "id": "Common:OAuthAiWriteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "AI ilə söhbət edin, AI söhbətlərinə və ayarlarına baxın və onları idarə edin",
+   "s": "AI ilə söhbət edin, AI söhbətlərinə və parametrlərinə baxın və onları idarə edin"
+  },
+  {
+   "id": "Common:OnlyPayerCanManageSection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Payer\" is \"Ödəyici\" elsewhere, here it is another form or left in English.",
+   "was": "Yalnız Ödəyən bu bölməni idarə edə bilər. <1>Daha çox öyrənin</1>",
+   "s": "Yalnız Ödəyici bu bölməni idarə edə bilər. <1>Daha çox öyrənin</1>"
+  },
+  {
+   "id": "Common:OnlyServiceFeeCharged",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisəsindən yalnız xidmət haqqı tutulur.",
+   "s": "Cüzdandan yalnız xidmət haqqı tutulur."
+  },
+  {
+   "id": "Common:PasswordSuccessfullyCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Şifrə uğurla nüsxələndi",
+   "s": "Şifrə uğurla kopyalandı"
+  },
+  {
+   "id": "Common:PayAsYouGoFromWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisənizdən hesablanan istifadəyə görə ödəniş",
+   "s": "Cüzdanınızdan hesablanan istifadəyə görə ödəniş"
+  },
+  {
+   "id": "Common:PayerHandOverHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Ödənişlərin idarəsini başqasına ötürmək üçün Stripe-da müştəri e-poçtunu başqa bir super administratorun e-poçtu ilə əvəz edin. Pul kisəsi, kart və plan olduğu kimi qalır.",
+   "s": "Ödənişlərin idarəsini başqasına ötürmək üçün Stripe-da müştəri e-poçtunu başqa bir super administratorun e-poçtu ilə əvəz edin. Cüzdan, kart və plan olduğu kimi qalır."
+  },
+  {
+   "id": "Common:PayerResponsibleForBilling",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Ödəyici pul kisəsini doldurur, planı dəyişir və kartı idarə edir.",
+   "s": "Ödəyici cüzdanı doldurur, planı dəyişir və kartı idarə edir."
+  },
+  {
+   "id": "Common:PaymentMethodDesc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Plan və pul kisəsinin doldurulması üçün ödəyir.",
+   "s": "Plan və cüzdanın doldurulması üçün ödəyir."
+  },
+  {
+   "id": "Common:PaymentMethodUnlinkedBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "<1>Ödəniş üsulu ayrıldı.</1> Birini əlavə etmək üçün bu linkə keçin. <2>Ödəniş üsulu əlavə edin</2>",
+   "s": "<1>Ödəniş üsulu ayrıldı.</1> Birini əlavə etmək üçün bu keçidə daxil olun. <2>Ödəniş üsulu əlavə edin</2>"
+  },
+  {
+   "id": "Common:Plugins",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"plugin\" is spelled \"plagin\" elsewhere.",
+   "was": "Pluginlər",
+   "s": "Plaginlər"
+  },
+  {
+   "id": "Common:PortalQuotaLimitWarning",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"quota\" is \"kvota\" elsewhere; \"kota\" is Turkish.",
+   "was": "İş sahəsi kota həddi çatmaq üzrədir.",
+   "s": "İş sahəsi kvota limiti çatmaq üzrədir."
+  },
+  {
+   "id": "Common:PortalQuotaReached",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"quota\" is \"kvota\" elsewhere; \"kota\" is Turkish.",
+   "was": "İş sahəsi üçün kota həddinə çatılıb.",
+   "s": "İş sahəsi üçün kvota limitinə çatılıb."
+  },
+  {
+   "id": "Common:PreparingForAIInfo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Məlumat bazası\" means database; the feature is \"bilik bazası\", and AI is named twice.",
+   "was": "Bu faylı süni intellekt tərəfindən (AI) məlumat bazasının bir hissəsi kimi istifadə edilə bilməsi üçün təhlil edir və emal edirik. Hazırlıq başa çatdıqdan sonra, fayl axtarış, xülasələr və digər süni intellektlə təmin edilmiş funksiyalar üçün mövcud olacaq.",
+   "s": "Bu faylı AI-nin bilik bazasının bir hissəsi kimi istifadə edə bilməsi üçün təhlil edir və emal edirik. Hazırlıq başa çatdıqdan sonra fayl axtarış, xülasələr və digər AI funksiyaları üçün əlçatan olacaq."
+  },
+  {
+   "id": "Common:PreventDownloadFile",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Bu faylın keçid vasitəsilə paylaşılmasının yüklənməsini dayandırmaq üçün bu ayarı aktiv edin.",
+   "s": "Keçid vasitəsilə paylaşılan bu faylın endirilməsini qadağan etmək üçün bu parametri aktiv edin."
+  },
+  {
+   "id": "Common:PreventDownloadFilesAndFolders",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı); \"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Bu otaqdan link vasitəsilə paylaşılan fayl və qovluqların endirilməsini deaktiv etmək üçün bu tənzimləməni aktiv edin",
+   "s": "Bu otaqdan keçid vasitəsilə paylaşılan fayl və qovluqların endirilməsini deaktiv etmək üçün bu parametri aktiv edin"
+  },
+  {
+   "id": "Common:PromoCodeCreditsAdded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisənizə <1>{{amount}}</1> məbləğində promo kredit əlavə edildi.",
+   "s": "Cüzdanınıza <1>{{amount}}</1> məbləğində promo kredit əlavə edildi."
+  },
+  {
+   "id": "Common:PromoCodeCurrencyMismatch",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Bu kodun valyutası pul kisənizin valyutası ilə uyğun gəlmir.",
+   "s": "Bu kodun valyutası cüzdanınızın valyutası ilə uyğun gəlmir."
+  },
+  {
+   "id": "Common:PromoCodeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisənizə promo kredit əlavə etmək üçün promo kodu daxil edin.",
+   "s": "Cüzdanınıza promo kredit əlavə etmək üçün promo kodu daxil edin."
+  },
+  {
+   "id": "Common:PromoCodeNoCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Burada pul kisənizə promo kredit əlavə etmək üçün promo kodu daxil edə bilərsiniz.",
+   "s": "Burada cüzdanınıza promo kredit əlavə etmək üçün promo kodu daxil edə bilərsiniz."
+  },
+  {
+   "id": "Common:PromoCodePending",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Tezliklə pul kisənizə <1>{{amount}}</1> məbləğində promo kredit əlavə ediləcək.",
+   "s": "Tezliklə cüzdanınıza <1>{{amount}}</1> məbləğində promo kredit əlavə ediləcək."
+  },
+  {
+   "id": "Common:Provider",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "Təminatçı",
+   "s": "Provayder"
+  },
+  {
+   "id": "Common:PublicLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı); \"Public room/link\" is \"Ümumi\" in most of the interface, here it is \"İctimai\".",
+   "was": "İctimai link",
+   "s": "Ümumi keçid"
+  },
+  {
+   "id": "Common:PublicRoomCreationDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Public room/link\" is \"Ümumi\" in most of the interface, here it is \"İctimai\".",
+   "was": "Xarici paylaşma deaktiv olduğu üçün ictimai otaqlar yaradıla bilməz.",
+   "s": "Xarici paylaşma deaktiv olduğu üçün ümumi otaqlar yaradıla bilməz."
+  },
+  {
+   "id": "Common:ReactivateLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bağlantını yenidən aktiv et",
+   "s": "Keçidi yenidən aktiv et"
+  },
+  {
+   "id": "Common:RemovedFromFavorites",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Favorites\" is \"Sevimlilər\" elsewhere, here it is \"favorit\".",
+   "was": "Favoritlərdən silindi",
+   "s": "Sevimlilərdən silindi"
+  },
+  {
+   "id": "Common:RemoveFromFavorites",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Favorites\" is \"Sevimlilər\" elsewhere, here it is \"favorit\".",
+   "was": "Favoritlərdən sil",
+   "s": "Sevimlilərdən sil"
+  },
+  {
+   "id": "Common:ResetKnowledgeDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Knowledge base\" is \"Bilik bazası\"; \"Bilgi\" is Turkish and \"məlumat bazası\" means database.",
+   "was": "Bu hərəkət konfiqurasiya edilmiş API açarını siləcək və məlumat bazası üçün sənəd indeksləşdirməsini deaktiv edəcəkdir. Məlumat bazasına yeni sənədlər əlavə etmək və onlarla işləmək yeni açar təmin edilənədək mümkün olmayacaq.",
+   "s": "Bu hərəkət konfiqurasiya edilmiş API açarını siləcək və bilik bazası üçün sənəd indeksləşdirməsini deaktiv edəcəkdir. Bilik bazasına yeni sənədlər əlavə etmək və onlarla işləmək yeni açar təmin edilənədək mümkün olmayacaq."
+  },
+  {
+   "id": "Common:ResetSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Tənzimləmələri sıfırla",
+   "s": "Parametrləri sıfırla"
+  },
+  {
+   "id": "Common:RestoreBackupConfirmReplaceText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Bu proses bütün mövcud məlumatları, sahib, istifadəçilər və ayarlar daxil olmaqla, tamamilə əvəz edəcək.",
+   "s": "Bu proses bütün mövcud məlumatları, sahib, istifadəçilər və parametrlər daxil olmaqla, tamamilə əvəz edəcək."
+  },
+  {
+   "id": "Common:RestrictionDownloadCopyRoom",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Məlumatları yükləmə və kopyalamaq məhdudiyyətini deaktiv etmək olmaz, çünki bu ayarı bütün fayllar üçün otaq səviyyəsində tətbiq edilir.",
+   "s": "Məlumatların endirilməsi və kopyalanması məhdudiyyətini deaktiv etmək olmaz, çünki bu parametr bütün fayllar üçün otaq səviyyəsində tətbiq edilir."
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Knowledge base\" is \"Bilik bazası\"; \"Bilgi\" is Turkish and \"məlumat bazası\" means database; \"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\"; \"Content creator\" is \"Məzmun yaradıcısı\" elsewhere.",
+   "was": "Kontent yaradıcıları çatdan istifadə edə və Nəticə yaddaşındakı fayllarla işləyə bilərlər.\nOnlar faylları məlumat bazasına yükləyə bilər, lakin istifadəçiləri idarə edə və ya agent parametrlərinə daxil ola bilməz.",
+   "s": "Məzmun yaradıcıları söhbətdən istifadə edə və Nəticə yaddaşındakı fayllarla işləyə bilərlər.\nOnlar faylları bilik bazasına yükləyə bilər, lakin istifadəçiləri idarə edə və ya agent parametrlərinə daxil ola bilməz."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" and \"Result\" are left in English although the sibling role descriptions say \"söhbət\" and \"Nəticə yaddaşı\".",
+   "was": "Agent menecerləri təyin edilmiş AI agentini idarə edə, yeni istifadəçilər dəvət edə və səviyyələrindən aşağı rollar təyin edə bilərlər.\nOnlar chatdan istifadə edə, bilik faylları yükləyə, Result yaddaş sahəsi ilə işləyə və chat parametrlərini idarə edə bilərlər.",
+   "s": "Agent menecerləri təyin edilmiş AI agentini idarə edə, yeni istifadəçilər dəvət edə və səviyyələrindən aşağı rollar təyin edə bilərlər.\nOnlar söhbətdən istifadə edə, bilik faylları yükləyə, Nəticə yaddaşı ilə işləyə və söhbət parametrlərini idarə edə bilərlər."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Knowledge base\" is \"Bilik bazası\"; \"Bilgi\" is Turkish and \"məlumat bazası\" means database.",
+   "was": "İzləyicilər yalnız başqaları tərəfindən yaradılan nəticələrlə Nəticə yaddaşındakı faylları görə bilərlər.\nOnların söhbətə və ya məlumat bazasına çıxışı yoxdur.",
+   "s": "İzləyicilər yalnız başqaları tərəfindən yaradılan nəticələrlə Nəticə yaddaşındakı faylları görə bilərlər.\nOnların söhbətə və ya bilik bazasına çıxışı yoxdur."
+  },
+  {
+   "id": "Common:RoleForLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link üçün rol",
+   "s": "Keçid üçün rol"
+  },
+  {
+   "id": "Common:RoleForLinkNotAvailable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu rol artıq bu element üçün əlçatan deyil. Linki yadda saxlamaq üçün başqa bir rol seçin.",
+   "s": "Bu rol artıq bu element üçün əlçatan deyil. Keçidi yadda saxlamaq üçün başqa bir rol seçin."
+  },
+  {
+   "id": "Common:RoomCopyLinkPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Keçid şifrəsini nüsxələyin",
+   "s": "Keçid şifrəsini kopyalayın"
+  },
+  {
+   "id": "Common:RoomDeleteSharedCustomPublic",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link həmişəlik silinəcək. Bu əməliyyatı geri qaytara bilməzsiniz.",
+   "s": "Keçid həmişəlik silinəcək. Bu əməliyyatı geri qaytara bilməzsiniz."
+  },
+  {
+   "id": "Common:RoomDeleteSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Əvvəlki link əlçatan olmayacaq. Yeni paylaşılan link yaradılacaq.",
+   "s": "Əvvəlki keçid əlçatan olmayacaq. Yeni paylaşılan keçid yaradılacaq."
+  },
+  {
+   "id": "Common:RoomDenyDownloadDisabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Yükləmə və nüsxələnmə limitsizdir",
+   "s": "Endirmə və kopyalama məhdudlaşdırılmayıb"
+  },
+  {
+   "id": "Common:RoomDenyDownloadEnabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Yükləmə və nüsxələnmə məhdudlaşdırılıb",
+   "s": "Endirmə və kopyalama məhdudlaşdırılıb"
+  },
+  {
+   "id": "Common:RoomExternalLinkCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link yaradıldı.",
+   "s": "Keçid yaradıldı."
+  },
+  {
+   "id": "Common:RoomExternalLinkDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link <1>«{{linkTitle}}»</1> silindi.",
+   "s": "Keçid <1>«{{linkTitle}}»</1> silindi."
+  },
+  {
+   "id": "Common:RoomExternalLinkRenamed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "<1>«{{oldLinkTitle}}»</1> linkinin adı <1>«{{linkTitle}}»</1> olaraq dəyişdirildi",
+   "s": "<1>«{{oldLinkTitle}}»</1> keçidinin adı <1>«{{linkTitle}}»</1> olaraq dəyişdirildi"
+  },
+  {
+   "id": "Common:RoomExternalLinkRevoked",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Əvvəlki link <1>«{{linkTitle}}»</1> ləğv edildi <br/> Yeni Link <1>«{{linkTitle}}»</1> yaradıldı",
+   "s": "Əvvəlki keçid <1>«{{linkTitle}}»</1> ləğv edildi <br/> Yeni Keçid <1>«{{linkTitle}}»</1> yaradıldı"
+  },
+  {
+   "id": "Common:RoomFormBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu sahə linkə keçidi olan hər kəs üçün əlçatandır. Xarici istifadəçilər bütün formalar üçün forma doldurucu icazəsinə sahib olacaqlar.",
+   "s": "Bu sahə keçidi olan hər kəs üçün əlçatandır. Xarici istifadəçilər bütün formalar üçün forma doldurucu icazəsinə sahib olacaqlar."
+  },
+  {
+   "id": "Common:RoomLinkExpired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Açmağa çalışdığınız otaq linki mövcud deyil və ya vaxtı keçib.",
+   "s": "Açmağa çalışdığınız otaq keçidi mövcud deyil və ya vaxtı keçib."
+  },
+  {
+   "id": "Common:RoomLinkSuccessfullyCreatedAndCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link uğurla yaradıldı və mübadilə buferə kopyalandı",
+   "s": "Keçid uğurla yaradıldı və mübadilə buferə kopyalandı"
+  },
+  {
+   "id": "Common:RoomPublicBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu otaq linkə keçidi olan hər kəs üçün əlçatandır. Seçilmiş giriş hüquqlarının növündən asılı olaraq xarici istifadəçilərə giriş verilir.",
+   "s": "Bu otaq keçidi olan hər kəs üçün əlçatandır. Seçilmiş giriş hüquqlarının növündən asılı olaraq xarici istifadəçilərə giriş verilir."
+  },
+  {
+   "id": "Common:RoomQuotaLimitWarning",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"quota\" is \"kvota\" elsewhere; \"kota\" is Turkish.",
+   "was": "Otaq kotalı həddinə çatmaq üzrədir.",
+   "s": "Otaq kvota limitinə çatmaq üzrədir."
+  },
+  {
+   "id": "Common:RoomQuotaReached",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"kotalı həddi\" is broken; quota is \"kvota\".",
+   "was": "Otağın kotalı həddi çatmışdır.",
+   "s": "Otağın kvota limitinə çatılıb."
+  },
+  {
+   "id": "Common:RoomStorageLimitExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" is \"yaddaş\" elsewhere, here it is \"saxlama\".",
+   "was": "Otaq saxlama limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Otaq yaddaş limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:SelectProvider",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "Təminatçı seçin",
+   "s": "Provayder seçin"
+  },
+  {
+   "id": "Common:Settings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Ayarlar",
+   "s": "Parametrlər"
+  },
+  {
+   "id": "Common:SharedLinks",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Paylaşılan linklər",
+   "s": "Paylaşılan keçidlər"
+  },
+  {
+   "id": "Common:SkillSetStorageLimitExceeded",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" is \"yaddaş\" elsewhere, here it is \"saxlama\".",
+   "was": "Bacarıq dəstinin saxlama limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)",
+   "s": "Bacarıq dəstinin yaddaş limiti aşılıb (<1>{{usedSpace}}/{{quotaLimit}}</1>)"
+  },
+  {
+   "id": "Common:SubscriptionCreditTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Bu, abunəlik kreditidir: abunəliyinizin istifadə olunmamış dəyəri pul kisəsinə keçdiyiniz zaman ora əlavə edilib. Bunun üçün faktura verilmir.",
+   "s": "Bu, abunəlik kreditidir: abunəliyinizin istifadə olunmamış dəyəri cüzdana keçdiyiniz zaman ora əlavə edilib. Bunun üçün faktura verilmir."
+  },
+  {
+   "id": "Common:SuccessfullySaveSettingsMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Ayarlar uğurla yenilənmişdir",
+   "s": "Parametrlər uğurla yenilənmişdir"
+  },
+  {
+   "id": "Common:TagsPlaceholder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"tag\" is \"etiket\" elsewhere (Tags, No tags), here it is \"teq\".",
+   "was": "Teq əlavə edin",
+   "s": "Etiket əlavə edin"
+  },
+  {
+   "id": "Common:TopUpDelayedPaymentMethodWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Bank köçürmələrinin emalı bir neçə iş günü çəkə bilər. Kreditlər pul kisənizə yalnız vəsait daxil olduqdan sonra əlavə olunacaq.",
+   "s": "Bank köçürmələrinin emalı bir neçə iş günü çəkə bilər. Kreditlər cüzdanınıza yalnız vəsait daxil olduqdan sonra əlavə olunacaq."
+  },
+  {
+   "id": "Common:TopUpProcessingBankTransferDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Bank köçürmələri bir neçə iş günü çəkə bilər. Ödəniş tamamlandıqdan sonra kreditlər pul kisənizə əlavə olunacaq. Onun tamamlanmasını gözləyin və ya yalnız daha çox kreditə ehtiyacınız varsa, pul kisəsini yenidən doldurun.",
+   "s": "Bank köçürmələri bir neçə iş günü çəkə bilər. Ödəniş tamamlandıqdan sonra kreditlər cüzdanınıza əlavə olunacaq. Onun tamamlanmasını gözləyin və ya yalnız daha çox kreditə ehtiyacınız varsa, cüzdanı yenidən doldurun."
+  },
+  {
+   "id": "Common:TopUpProcessingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Ödəniş tamamlandıqdan sonra kreditlər pul kisənizə əlavə olunacaq. Onun tamamlanmasını gözləyin və ya yalnız daha çox kreditə ehtiyacınız varsa, pul kisəsini yenidən doldurun.",
+   "s": "Ödəniş tamamlandıqdan sonra kreditlər cüzdanınıza əlavə olunacaq. Onun tamamlanmasını gözləyin və ya yalnız daha çox kreditə ehtiyacınız varsa, cüzdanı yenidən doldurun."
+  },
+  {
+   "id": "Common:TopUpsProcessingBankTransferDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Bank köçürmələri bir neçə iş günü çəkə bilər. Ödənişlər tamamlandıqdan sonra kreditlər pul kisənizə əlavə olunacaq. Onların tamamlanmasını gözləyin və ya yalnız daha çox kreditə ehtiyacınız varsa, pul kisəsini yenidən doldurun.",
+   "s": "Bank köçürmələri bir neçə iş günü çəkə bilər. Ödənişlər tamamlandıqdan sonra kreditlər cüzdanınıza əlavə olunacaq. Onların tamamlanmasını gözləyin və ya yalnız daha çox kreditə ehtiyacınız varsa, cüzdanı yenidən doldurun."
+  },
+  {
+   "id": "Common:TopUpsProcessingDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Ödənişlər tamamlandıqdan sonra kreditlər pul kisənizə əlavə olunacaq. Onların tamamlanmasını gözləyin və ya yalnız daha çox kreditə ehtiyacınız varsa, pul kisəsini yenidən doldurun.",
+   "s": "Ödənişlər tamamlandıqdan sonra kreditlər cüzdanınıza əlavə olunacaq. Onların tamamlanmasını gözləyin və ya yalnız daha çox kreditə ehtiyacınız varsa, cüzdanı yenidən doldurun."
+  },
+  {
+   "id": "Common:TopUpWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Walleti doldurun",
+   "s": "Cüzdanı doldurun"
+  },
+  {
+   "id": "Common:TopUpWalletStorageHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisəniz <1>{{currency}}</1> məbləğində doldurulacaq. Əlavə yaddaş almaq üçün vəsait daxil olduqdan sonra qayıdın. Doldurma məbləğləri növbəti tam dollara yuvarlaqlaşdırılır.",
+   "s": "Cüzdanınız <1>{{currency}}</1> məbləğində doldurulacaq. Əlavə yaddaş almaq üçün vəsait daxil olduqdan sonra qayıdın. Doldurma məbləğləri növbəti tam dollara yuvarlaqlaşdırılır."
+  },
+  {
+   "id": "Common:TourCompletedFolder",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Təqdimat\" means presentation, not submission, and the AI Chat button name is left in English.",
+   "was": "Hər bir tamamlanmış fayl bir nömrə, təqdim edənin adı və təqdim tarixi ilə adlandırılır. Təqdimatlar haqqında suallar vermək və ya xülasələr almaq üçün AI Chat düyməsindən istifadə edin.",
+   "s": "Hər bir tamamlanmış fayl bir nömrə, göndərənin adı və göndərilmə tarixi ilə adlandırılır. Göndərişlər haqqında suallar vermək və ya xülasələr almaq üçün AI söhbəti düyməsindən istifadə edin."
+  },
+  {
+   "id": "Common:TourCompletedFolderTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form submissions are rendered as \"təqdimat\" (presentation) or \"müraciət\" (appeal); use \"göndəriş\".",
+   "was": "Tamamlanmış müraciətlər",
+   "s": "Tamamlanmış göndərişlər"
+  },
+  {
+   "id": "Common:UnknownPayerAdminUnpaid",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Payer\" is \"Ödəyici\" elsewhere, here it is another form or left in English.",
+   "was": "Stripe e-poçtuna uyğun gələn bir əlaqə tapılmadı. Yeni bir Payer seçmək üçün iş sahəsi sahibi ilə əlaqə saxlamağınızı tövsiyə edirik.",
+   "s": "Stripe e-poçtuna uyğun gələn bir əlaqə tapılmadı. Yeni bir Ödəyici seçmək üçün iş sahəsi sahibi ilə əlaqə saxlamağınızı tövsiyə edirik."
+  },
+  {
+   "id": "Common:UnknownPayerForAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Payer\" is left in English and is \"Ödəyici\" elsewhere; Billing is \"Ödənişlər\".",
+   "was": "Stripe e-poçtuna uyğun gələn bir əlaqə tapılmadı. Hesablaşdırma və əlavələr işləməyə davam edəcək, lakin yeni bir Payer təyin etmək üçün iş sahəsi sahibi ilə əlaqə saxlamağınızı tövsiyə edirik.",
+   "s": "Stripe e-poçtuna uyğun gələn bir əlaqə tapılmadı. Ödənişlər və əlavələr işləməyə davam edəcək, lakin yeni Ödəyici təyin etmək üçün iş sahəsi sahibi ilə əlaqə saxlamağınızı tövsiyə edirik."
+  },
+  {
+   "id": "Common:UnknownPayerForOwner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Plan, pul kisəsi və əlavələr işləməyə davam edir. Kiminsə pul kisəsini doldura və planı dəyişə bilməsi üçün Stripe-da müştəri e-poçtunu super administratorun e-poçtu ilə əvəz edin.",
+   "s": "Plan, cüzdan və əlavələr işləməyə davam edir. Kiminsə cüzdanı doldura və planı dəyişə bilməsi üçün Stripe-da müştəri e-poçtunu super administratorun e-poçtu ilə əvəz edin."
+  },
+  {
+   "id": "Common:UserLimitDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu dəvət linki vasitəsilə qoşula biləcək istifadəçi sayını müəyyən edin.",
+   "s": "Bu dəvət keçidi vasitəsilə qoşula biləcək istifadəçi sayını müəyyən edin."
+  },
+  {
+   "id": "Common:UsersCannotBeAdded",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"İstifadəsiz\" means useless; disabled is \"deaktiv\", and contacts are \"əlaqələr\".",
+   "was": "İstifadəsiz kontaktlar otağa əlavə edilə bilməz.",
+   "s": "Deaktiv edilmiş əlaqələr otağa əlavə edilə bilməz."
+  },
+  {
+   "id": "Common:ViaLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bağlantı vasitəsilə",
+   "s": "Keçid vasitəsilə"
+  },
+  {
+   "id": "Common:Wallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisəsi",
+   "s": "Cüzdan"
+  },
+  {
+   "id": "Common:WalletDelayedPaymentMethodBanner",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "SEPA köçürməsi göndərildi. Vəsaitin daxil olması bir neçə iş günü çəkə bilər. Vəsait daxil olduqdan sonra pul kisənizin balansı avtomatik yenilənəcək. Siz yenidən, o cümlədən kartla, balansı artıra bilərsiniz.",
+   "s": "SEPA köçürməsi göndərildi. Vəsaitin daxil olması bir neçə iş günü çəkə bilər. Vəsait daxil olduqdan sonra cüzdanınızın balansı avtomatik yenilənəcək. Siz yenidən, o cümlədən kartla, balansı artıra bilərsiniz."
+  },
+  {
+   "id": "Common:WalletRefilled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisəsi dolduruldu",
+   "s": "Cüzdan dolduruldu"
+  },
+  {
+   "id": "Common:WalletToppedUp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Pul kisəniz uğurla dolduruldu",
+   "s": "Cüzdanınız uğurla dolduruldu"
+  },
+  {
+   "id": "Common:WalletTopUpDelayedCallout",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Vəsait daxil olduqdan sonra pul kisənizin balansı avtomatik yenilənir. Siz yenidən, o cümlədən kartla, balansı artıra bilərsiniz.",
+   "s": "Vəsait daxil olduqdan sonra cüzdanınızın balansı avtomatik yenilənir. Siz yenidən, o cümlədən kartla, balansı artıra bilərsiniz."
+  },
+  {
+   "id": "Common:WalletTopUpDelayedStepFunds",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Vəsait pul kisənizə əlavə olunacaq",
+   "s": "Vəsait cüzdanınıza əlavə olunacaq"
+  },
+  {
+   "id": "Common:WarningCopyToFormRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Fayl bu sahəyə nüsxələnə bilməz. {{organizationName}} PDF formasını nüsxələməyə cəhd edin.",
+   "s": "Fayl bu sahəyə kopyalana bilməz. {{organizationName}} PDF formasını kopyalamağa cəhd edin."
+  },
+  {
+   "id": "Common:WebSearchPoweredByNote",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Veb axtarışı və tarama Exa tərəfindən təmin edilir — Exa hesabı və ya qurulum tələb olunmur. İstifadə Pul kisənizdən hesablanır.",
+   "s": "Veb axtarışı və tarama Exa tərəfindən təmin edilir — Exa hesabı və ya qurulum tələb olunmur. İstifadə Cüzdanınızdan hesablanır."
+  },
+  {
+   "id": "Common:WelcomeFeature2",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form submissions are rendered as \"təqdimat\" (presentation) or \"müraciət\" (appeal); use \"göndəriş\".",
+   "was": "İrəliləyişi və təqdimatları anında izləyin",
+   "s": "İrəliləyişi və göndərişləri anında izləyin"
+  },
+  {
+   "id": "Common:WhenBalanceDropsTo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Balans {{min}} həddinə düşəndə, pul kisəsi avtomatik olaraq {{max}} həddinə qədər doldurulacaq.",
+   "s": "Balans {{min}} həddinə düşəndə, cüzdan avtomatik olaraq {{max}} həddinə qədər doldurulacaq."
+  },
+  {
+   "id": "Common:WhiteLabelLogoSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Interface \"theme\" is \"tema\" elsewhere, \"mövzu\" means topic.",
+   "was": "Açıq və tünd mövzular üçün şəffaf fonlu loqonuzu (PNG, SVG və ya JPG) yükləyin, və ya sadəcə aşağıda mətninizi daxil edin, biz sizin üçün loqo yaradaq.",
+   "s": "Açıq və tünd temalar üçün şəffaf fonlu loqonuzu (PNG, SVG və ya JPG) yükləyin, və ya sadəcə aşağıda mətninizi daxil edin, biz sizin üçün loqo yaradaq."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCompareGroupsOrPeriodsPrompt",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form submissions are rendered as \"təqdimat\" (presentation) or \"müraciət\" (appeal); use \"göndəriş\".",
+   "was": "Cari form sahəsindəki tamamlanmış təqdimatlar arasında qrupları və ya dövrləri müqayisə edin və ən əhəmiyyətli oxşarlıqları və fərqləri qeyd edin. Bu məlumat verilməyibsə, hansı elementlərin, qrupların və ya dövrlərin müqayisə olunacağını və müqayisə meyarlarını məndən soruşun.",
+   "s": "Cari form sahəsindəki tamamlanmış göndərişlər arasında qrupları və ya dövrləri müqayisə edin və ən əhəmiyyətli oxşarlıqları və fərqləri qeyd edin. Bu məlumat verilməyibsə, hansı elementlərin, qrupların və ya dövrlərin müqayisə olunacağını və müqayisə meyarlarını məndən soruşun."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsConvertToATableOrChartPrompt",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form submissions are rendered as \"təqdimat\" (presentation) or \"müraciət\" (appeal); use \"göndəriş\".",
+   "was": "Cari form sahəsindəki tamamlanmış təqdimatların nəticələrini cədvələ və ya diaqrama çevirin və yadda saxlamazdan əvvəl təklif olunan strukturu göstərin. Bu məlumat verilməyibsə, formanı və ya sahəni, tarix aralığını, seqmentləri və daxil edilməli göstəriciləri məndən soruşun.",
+   "s": "Cari form sahəsindəki tamamlanmış göndərişlərin nəticələrini cədvələ və ya diaqrama çevirin və yadda saxlamazdan əvvəl təklif olunan strukturu göstərin. Bu məlumat verilməyibsə, formanı və ya sahəni, tarix aralığını, seqmentləri və daxil edilməli göstəriciləri məndən soruşun."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsCreateAPresentationPrompt",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form submissions are rendered as \"təqdimat\" (presentation) or \"müraciət\" (appeal); use \"göndəriş\".",
+   "was": "Cari form sahəsindəki tamamlanmış təqdimatlar barədə təqdimat yaradın və yaratmazdan əvvəl təklif olunan nəticəni göstərin. Bu məlumat verilməyibsə, auditoriyanı, məqsədi, istənilən uzunluğu və vizual üslubu məndən soruşun.",
+   "s": "Cari form sahəsindəki tamamlanmış göndərişlər barədə təqdimat yaradın və yaratmazdan əvvəl təklif olunan nəticəni göstərin. Bu məlumat verilməyibsə, auditoriyanı, məqsədi, istənilən uzunluğu və vizual üslubu məndən soruşun."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsFindCommonAnswersPrompt",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form submissions are rendered as \"təqdimat\" (presentation) or \"müraciət\" (appeal); use \"göndəriş\".",
+   "was": "Tamamlanmış təqdimatlarda təkrarlanan cavabları və mövzuları müəyyən edin və onların tezliyini göstərin. Bu məlumat verilməyibsə, formanı, tarix aralığını, iştirakçı seqmentini və daxil edilməli sualları məndən soruşun.",
+   "s": "Tamamlanmış göndərişlərdə təkrarlanan cavabları və mövzuları müəyyən edin və onların tezliyini göstərin. Bu məlumat verilməyibsə, formanı, tarix aralığını, iştirakçı seqmentini və daxil edilməli sualları məndən soruşun."
+  },
+  {
+   "id": "AiSuggestions:FormSpaceResultsShowKeyMetricsPrompt",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form submissions are rendered as \"təqdimat\" (presentation) or \"müraciət\" (appeal); use \"göndəriş\".",
+   "was": "Cari form sahəsindəki tamamlanmış təqdimatların əsas göstəricilərini yığcam və strukturlu görünüşdə göstərin. Bu məlumat verilməyibsə, formanı və ya sahəni, tarix aralığını, seqmentləri və daxil edilməli göstəriciləri məndən soruşun.",
+   "s": "Cari form sahəsindəki tamamlanmış göndərişlərin əsas göstəricilərini yığcam və strukturlu görünüşdə göstərin. Bu məlumat verilməyibsə, formanı və ya sahəni, tarix aralığını, seqmentləri və daxil edilməli göstəriciləri məndən soruşun."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "İstifadəçi tərəfindən yaradılmış bu otaqlar avtomatik olaraq sizə təyin olunacaq. Otaqları başqa şəxsə təyin etmək üçün aşağıdakı müvafiq linkə klikləyin.",
+   "s": "İstifadəçi tərəfindən yaradılmış bu otaqlar avtomatik olaraq sizə təyin olunacaq. Otaqları başqa şəxsə təyin etmək üçün aşağıdakı müvafiq keçidə klikləyin."
+  },
+  {
+   "id": "ChangeUserTypeDialog:DataReassignmentWithFilesDeletion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu əlaqə tərəfindən yaradılmış bütün paylaşılan fayllar <1>30 gün sonra avtomatik olaraq sizə təyin olunacaq </1>. Otaqları/paylaşılan faylları başqa şəxsə təyin etmək üçün aşağıdakı müvafiq linkə klikləyin.",
+   "s": "Bu əlaqə tərəfindən yaradılmış bütün paylaşılan fayllar <1>30 gün sonra avtomatik olaraq sizə təyin olunacaq </1>. Otaqları/paylaşılan faylları başqa şəxsə təyin etmək üçün aşağıdakı müvafiq keçidə klikləyin."
+  },
+  {
+   "id": "CreateEditRoomDialog:FormRoomBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu sahə linkə keçidi olan hər kəs üçün əlçatandır. Xarici istifadəçilər bütün formalar üçün forma doldurucu icazəsinə sahib olacaqlar.",
+   "s": "Bu sahə keçidi olan hər kəs üçün əlçatandır. Xarici istifadəçilər bütün formalar üçün forma doldurucu icazəsinə sahib olacaqlar."
+  },
+  {
+   "id": "CreateEditRoomDialog:PublicRoomBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu otaq linkə keçidi olan hər kəs üçün əlçatandır. Seçilmiş giriş hüquqlarının növündən asılı olaraq xarici istifadəçilərə giriş verilir.",
+   "s": "Bu otaq keçidi olan hər kəs üçün əlçatandır. Seçilmiş giriş hüquqlarının növündən asılı olaraq xarici istifadəçilərə giriş verilir."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionAgent",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" as disk space is \"yaddaş\" elsewhere, here it is \"saxlama/depolama\".",
+   "was": "Agentlərinə görə saxlama kvotası müəyyən edilib. Bu dəyəri dəyişdirmək və ya saxlama limitini söndürmək olar.",
+   "s": "Hər agent üçün yaddaş kvotası müəyyən edilib. Bu dəyəri dəyişdirmək və ya yaddaş limitini söndürmək olar."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionKnowledgeBase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" is \"yaddaş\" elsewhere, here it is \"saxlama\".",
+   "was": "Hər bilik bazası üçün yaddaş kvotası müəyyən edilib. Bu dəyəri dəyişdirmək və ya saxlama limitini söndürmək olar.",
+   "s": "Hər bilik bazası üçün yaddaş kvotası müəyyən edilib. Bu dəyəri dəyişdirmək və ya yaddaş limitini söndürmək olar."
+  },
+  {
+   "id": "CreateEditRoomDialog:StorageDescriptionSkillSet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" is \"yaddaş\" elsewhere, here it is \"saxlama\".",
+   "was": "Hər bacarıq dəsti üçün yaddaş kvotası müəyyən edilib. Bu dəyəri dəyişdirmək və ya saxlama limitini söndürmək olar.",
+   "s": "Hər bacarıq dəsti üçün yaddaş kvotası müəyyən edilib. Bu dəyəri dəyişdirmək və ya yaddaş limitini söndürmək olar."
+  },
+  {
+   "id": "DocsConnect:TopUpWalletHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"pul kisəsi\".",
+   "was": "Seçilmiş {{service}} abunəliyi üçün kifayət qədər kredit yoxdur. Pul kisənizi doldurun, sonra alışı tamamlamaq üçün geri qayıdın.",
+   "s": "Seçilmiş {{service}} abunəliyi üçün kifayət qədər kredit yoxdur. Cüzdanınızı doldurun, sonra alışı tamamlamaq üçün geri qayıdın."
+  },
+  {
+   "id": "EmptyView:ShareOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı); The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Forma doldurma prosesinə başlamaq üçün ümumi giriş linkini nüsxələyin və ya digər istifadəçiləri sahəyə dəvət edin.",
+   "s": "Forma doldurma prosesinə başlamaq üçün ümumi giriş keçidini kopyalayın və ya digər istifadəçiləri sahəyə dəvət edin."
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Digər istifadəçilər üçün xarici keçid linkini aktivləşdirin.",
+   "s": "Digər istifadəçilər üçün xarici keçidi aktivləşdirin."
+  },
+  {
+   "id": "Files:CopyLinkPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Keçid şifrəsini nüsxələyin",
+   "s": "Keçid şifrəsini kopyalayın"
+  },
+  {
+   "id": "Files:DeleteSharedCustomPublic",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link həmişəlik silinəcək. Bu əməliyyatı geri qaytara bilməzsiniz.",
+   "s": "Keçid həmişəlik silinəcək. Bu əməliyyatı geri qaytara bilməzsiniz."
+  },
+  {
+   "id": "Files:DeleteSharedLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Əvvəlki link əlçatan olmayacaq. Yeni paylaşılan link yaradılacaq.",
+   "s": "Əvvəlki keçid əlçatan olmayacaq. Yeni paylaşılan keçid yaradılacaq."
+  },
+  {
+   "id": "Files:LinkSuccessfullyCreatedAndCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link uğurla yaradıldı və mübadilə buferə kopyalandı",
+   "s": "Keçid uğurla yaradıldı və mübadilə buferə kopyalandı"
+  },
+  {
+   "id": "Files:OpenedViaLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link vasitəsilə açılıb: giriş <strong>{{access}}</strong>.",
+   "s": "Keçid vasitəsilə açılıb: giriş <strong>{{access}}</strong>."
+  },
+  {
+   "id": "Files:RecentlyOpenedTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Yaxın zamanlarda link vasitəsilə açıldı",
+   "s": "Yaxın zamanlarda keçid vasitəsilə açıldı"
+  },
+  {
+   "id": "Files:RoomTagsTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"tag\" is \"etiket\" elsewhere (Tags, No tags), here it is \"teq\".",
+   "was": "Bu şablona uyğun olaraq yaradılmış otağa teqlər tətbiq olunacaq.",
+   "s": "Bu şablona uyğun olaraq yaradılmış otağa etiketlər tətbiq olunacaq."
+  },
+  {
+   "id": "Files:ShareFolderRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Yeni otaq yaradılacaq və seçilmiş qovluğun bütün məzmunu oraya nüsxələnəcək. Daha sonra digər istifadəçiləri otaqdakı fayllar üzərində əməkdaşlığa dəvət edə bilərsiniz.",
+   "s": "Yeni otaq yaradılacaq və seçilmiş qovluğun bütün məzmunu oraya kopyalanacaq. Daha sonra digər istifadəçiləri otaqdakı fayllar üzərində əməkdaşlığa dəvət edə bilərsiniz."
+  },
+  {
+   "id": "Files:WarningCopyToFormRoomServal",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Forma Doldurma sahəsinə çoxsaylı faylların nüsxələnməsi dəstəklənmir. {{ organizationName }} PDF formalarını bir-bir nüsxələyin.",
+   "s": "Forma Doldurma sahəsinə çoxsaylı faylların kopyalanması dəstəklənmir. {{ organizationName }} PDF formalarını bir-bir kopyalayın."
+  },
+  {
+   "id": "FilesTour:TourFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"filter\" is \"filtr\" in most of the interface, here it is \"süzgəc\".",
+   "was": "Siyahını fayl növünə və ya müəllifə görə daraltmaq üçün süzgəcdən istifadə edin. Tam siyahıya qayıtmaq üçün süzgəcləri təmizləyin.",
+   "s": "Siyahını fayl növünə və ya müəllifə görə daraltmaq üçün filtrdən istifadə edin. Tam siyahıya qayıtmaq üçün filtrləri təmizləyin."
+  },
+  {
+   "id": "FormsTour:FormsItem",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Hər sətir bir form sahəsidir. Formalarını və cavablarını idarə etmək üçün birini açın, sürətli giriş üçün sabitləyin və ya insanları dəvət etmək, paylaşılan linki kopyalamaq və sahəni şablon kimi saxlamaq üçün üç nöqtədən istifadə edin.",
+   "s": "Hər sətir bir form sahəsidir. Formalarını və cavablarını idarə etmək üçün birini açın, sürətli giriş üçün sabitləyin və ya insanları dəvət etmək, paylaşılan keçidi kopyalamaq və sahəni şablon kimi saxlamaq üçün üç nöqtədən istifadə edin."
+  },
+  {
+   "id": "FormsTour:FormsOverview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\" in most of the interface, here it is \"anket\".",
+   "was": "Anketlər bölməsi formaları hazırladığınız, doldurmaq üçün paylaşdığınız və tamamlanmış nüsxələri topladığınız yerdir. Hər form sahəsi formaları və onların cavablarını bir yerdə saxlayır.",
+   "s": "Formalar bölməsi formaları hazırladığınız, doldurmaq üçün paylaşdığınız və tamamlanmış nüsxələri topladığınız yerdir. Hər form sahəsi formaları və onların cavablarını bir yerdə saxlayır."
+  },
+  {
+   "id": "FormsTour:FormsShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Formanı işə salmaq üçün formanın menyusundan Doldurmağa başlayın seçin. Sonra onun linkini paylaşın və ya insanları sahəyə {{formFiller}} kimi dəvət edin. Onlar öz nüsxələrini doldurmaq üçün Formu doldurun seçə və ya formanı aça bilərlər.",
+   "s": "Formanı işə salmaq üçün formanın menyusundan Doldurmağa başlayın seçin. Sonra onun keçidini paylaşın və ya insanları sahəyə {{formFiller}} kimi dəvət edin. Onlar öz nüsxələrini doldurmaq üçün Formanı doldurun seçə və ya formanı aça bilərlər."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Seçilmiş elementləri mübadilə buferinə nüsxələyin",
+   "s": "Seçilmiş elementləri mübadilə buferinə kopyalayın"
+  },
+  {
+   "id": "InfoPanel:FeedLinkWasDeleted",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link silindi.",
+   "s": "Keçid silindi."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionNotConnectedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Məlumatların toplanması qurulmayıb. Forma cavablarını avtomatik olaraq cədvəl şəklində yadda saxlamaq üçün bu funksiyanı sahə tənzimləmələrində konfiqurasiya edin.",
+   "s": "Məlumatların toplanması qurulmayıb. Forma cavablarını avtomatik olaraq cədvəl şəklində yadda saxlamaq üçün bu funksiyanı sahə parametrlərində konfiqurasiya edin."
+  },
+  {
+   "id": "InfoPanel:FormRoomNoSubmissionsYet",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Form submissions are rendered as \"təqdimat\" (presentation) or \"müraciət\" (appeal); use \"göndəriş\".",
+   "was": "Hələ ki müraciət yoxdur.",
+   "s": "Hələ ki göndəriş yoxdur."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateBuildStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Otaqlar yaradan, fayllar yükləyən və linkləri avtomatik paylaşan iş axınları qurun.",
+   "s": "Otaqlar yaradan, fayllar yükləyən və keçidləri avtomatik paylaşan iş axınları qurun."
+  },
+  {
+   "id": "JavascriptSdk:EmbedCodeSuccessfullyCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "Yerləşdirmə kodu uğurla mübadilə buferinə nüsxələndi",
+   "s": "Yerləşdirmə kodu uğurla mübadilə buferinə kopyalandı"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bu link {{parameter}} ilə qorunur. Bağlantını konfiqurasiya etmək üçün,",
+   "s": "Bu keçid {{parameter}} ilə qorunur. Keçidi konfiqurasiya etmək üçün,"
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Public room/link\" is \"Ümumi\" in most of the interface, here it is \"İctimai\".",
+   "was": "İstifadəçilərə qeydiyyatdan keçmədən orada saxlanılan sənədlərə baxmaq, redaktə etmək, şərh etmək və ya nəzərdən keçirmək imkanı verən ictimai otaq əlavə edin",
+   "s": "İstifadəçilərə qeydiyyatdan keçmədən orada saxlanılan sənədlərə baxmaq, redaktə etmək, şərh etmək və ya nəzərdən keçirmək imkanı verən ümumi otaq əlavə edin"
+  },
+  {
+   "id": "Ldap:LdapQuotaInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Bu funksiyadan istifadə etmək üçün <0>Yaddaş idarəetmə ayarlarında</0> istifadəçi kvotasını aktiv edin",
+   "s": "Bu funksiyadan istifadə etmək üçün <0>Yaddaş idarəetmə parametrlərində</0> istifadəçi kvotasını aktiv edin"
+  },
+  {
+   "id": "MainBar:ConfirmEmailDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Aktivləşdirmə e-məktubunda göndərilən keçiddən istifadə edin. Aktivləşdirmə linki olan e-məktub almamısınız?",
+   "s": "Aktivləşdirmə e-məktubunda göndərilən keçiddən istifadə edin. Aktivləşdirmə keçidi olan e-məktub almamısınız?"
+  },
+  {
+   "id": "Metadata:AINoModelChoose",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "AI ayarlarında metadata üçün model seçin.",
+   "s": "AI parametrlərində metadata üçün model seçin."
+  },
+  {
+   "id": "Metadata:ApplyFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"filter\" is \"filtr\" in most of the interface, here it is \"süzgəc\".",
+   "was": "Süzgəci tətbiq edin",
+   "s": "Filtri tətbiq edin"
+  },
+  {
+   "id": "Metadata:CreateTemplateInSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "İş sahəsinin ayarlarında metadata şablonu yaradın.",
+   "s": "İş sahəsinin parametrlərində metadata şablonu yaradın."
+  },
+  {
+   "id": "Metadata:FilterByMetadataDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"filter\" is \"filtr\" in most of the interface, here it is \"süzgəc\".",
+   "was": "Metadata şablonunun sahələrinə görə süzgəcdən keçirin",
+   "s": "Metadata şablonunun sahələrinə görə filtrdən keçirin"
+  },
+  {
+   "id": "Notifications:AdminSetupRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"admin\" is \"admin\" elsewhere, here it is \"idarəçi\".",
+   "was": "İdarəçi təyinatı tələb olunur",
+   "s": "Admin təyinatı tələb olunur"
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Bağlantıya icazə verin",
+   "s": "Keçidə icazə verin"
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURLHelpButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Məxfilik Siyasətinizə müvafiq qanun və qaydalara uyğun gəlməlidir və şəxsi məlumatı necə topladığınızı, istifadə etdiyinizi, paylaşdığınızı, saxladığınızı və başqa üsullarla emal etdiyinizi aydın şəkildə ifadə edən URL linki təqdim edin.",
+   "s": "Məxfilik Siyasətinizə müvafiq qanun və qaydalara uyğun gəlməlidir və şəxsi məlumatı necə topladığınızı, istifadə etdiyinizi, paylaşdığınızı, saxladığınızı və başqa üsullarla emal etdiyinizi aydın şəkildə ifadə edən URL keçidi təqdim edin."
+  },
+  {
+   "id": "PDFFormDialog:PDFFormSuccessfullyCreatedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı); The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "PDF formanız doldurulmağa hazırdır. Forma doldurma prosesinə başlamaq üçün ümumi linki nüsxələyin və ya digər istifadəçiləri bu sahəyə dəvət edin.",
+   "s": "PDF formanız doldurulmağa hazırdır. Forma doldurma prosesinə başlamaq üçün ümumi keçidi kopyalayın və ya digər istifadəçiləri bu sahəyə dəvət edin."
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description1",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Təqdimat\" means presentation, not submission; \"Form Fillers\" is \"Forma dolduranlar\" elsewhere.",
+   "was": "Redaktə etmə təqdimatları daydıracaq və formanı Form Dolduranlardan gizlədəcək.",
+   "s": "Redaktə göndərişləri dayandıracaq və formanı Forma dolduranlardan gizlədəcək."
+  },
+  {
+   "id": "PauseSubmissionsDialog:PauseSubmissionsTitle",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Təqdimat\" means presentation, not submission, and \"daydırmaq\" is misspelled.",
+   "was": "Redaktə etmək üçün təqdimatları daydırmaq?",
+   "s": "Redaktə etmək üçün göndərişlər dayandırılsın?"
+  },
+  {
+   "id": "Payments:NewUsersWillExceedMembersLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"admin\" is \"admin\" elsewhere, here it is \"idarəçi\".",
+   "was": "Yeni ödənişli istifadəçiləri əlavə etmək mümkün deyil, çünki cari planınıza daxil edilmiş idarəçilərin sayı limitə çatıb.",
+   "s": "Yeni ödənişli istifadəçiləri əlavə etmək mümkün deyil, çünki cari planınıza daxil edilmiş adminlərin sayı limitə çatıb."
+  },
+  {
+   "id": "PeopleTranslations:SuccessCopyContantLink",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Əlaqə linki uğurla kopyalandı. Link <strong>7 günlük etibarlıdır.</strong>.",
+   "s": "Əlaqə keçidi uğurla kopyalandı. Keçid <strong>7 günlük etibarlıdır.</strong>."
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Masaüstü Redaktor tənzimləmələri ilə sinxronizasiya edin",
+   "s": "Masaüstü Redaktor parametrləri ilə sinxronizasiya edin"
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Interface \"theme\" is \"tema\" elsewhere, \"mövzu\" means topic.",
+   "was": "Masa üstü redaktorların cari mövzusundan asılı olaraq açıq və qaranlıq mövzular arasında avtomatik keçid edin.",
+   "s": "Masa üstü redaktorların cari temasından asılı olaraq açıq və qaranlıq temalar arasında avtomatik keçid edin."
+  },
+  {
+   "id": "Settings:AdminsMessageSettingDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Full admin\" must be \"super administrator\" per the glossary.",
+   "was": "Giriş səhifəsində istifadəçilərin tam adminlərinizlə əlaqə saxlaya bilməsi üçün forma göstərin.",
+   "s": "Giriş səhifəsində istifadəçilərin super administratorlarınızla əlaqə saxlaya bilməsi üçün forma göstərin."
+  },
+  {
+   "id": "Settings:AppliesToRoomsWarning",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Public room/link\" is \"Ümumi\" in most of the interface, here it is \"İctimai\".",
+   "was": "İctimai otaqlar da yalnız daxili istifadəçilər üçün əlçatan olacaq və xarici istifadəçilər üçün mövcud olmayacaq.",
+   "s": "Ümumi otaqlar da yalnız daxili istifadəçilər üçün əlçatan olacaq və xarici istifadəçilər üçün mövcud olmayacaq."
+  },
+  {
+   "id": "Settings:DataImportAdminLimitExceeded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence is broken (\"azaldaq\") and \"admin\" is \"admin\" elsewhere, not \"idarəçi\".",
+   "was": "İdarəçilərin sayı limiti keçildi. Davam etmək üçün, ya idarəçilərin sayını azaldaq, ya da idarəçi limiti artırılmalıdır.",
+   "s": "Admin limiti aşılıb. Davam etmək üçün adminlərin sayını azaldın və ya admin limitini artırın."
+  },
+  {
+   "id": "Settings:DeveloperToolsAccessDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Full admin\" must be \"super administrator\" per the glossary.",
+   "was": "Qonaqlar istisna olmaqla bütün istifadəçilərin Tərtibatçı alətləri bölməsini görə bilməsini seçin və ya \"Deaktiv edildi\" seçimini edərək bu imkanı yalnız sahib və tam adminlərlə məhdudlaşdırın.",
+   "s": "Qonaqlar istisna olmaqla bütün istifadəçilərin Tərtibatçı alətləri bölməsini görə bilməsini seçin və ya \"Deaktiv edildi\" seçimini edərək bu imkanı yalnız sahib və super administratorlarla məhdudlaşdırın."
+  },
+  {
+   "id": "Settings:LimitThemesTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Interface \"theme\" is \"tema\" elsewhere, \"mövzu\" means topic.",
+   "was": "Siz yalnız 3 fərdi mövzu yarada bilərsiniz. Yenisini yaratmaq üçün əvvəlki mövzulardan birini silməlisiniz.",
+   "s": "Siz yalnız 3 fərdi tema yarada bilərsiniz. Yenisini yaratmaq üçün əvvəlki temalardan birini silməlisiniz."
+  },
+  {
+   "id": "Settings:LinksKeepWorking",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Public room/link\" is \"Ümumi\" in most of the interface, here it is \"İctimai\".",
+   "was": "Əvvəllər yaradılmış ictimai keçidlər silinənə qədər işləməyə davam edir.",
+   "s": "Əvvəllər yaradılmış ümumi keçidlər silinənə qədər işləməyə davam edir."
+  },
+  {
+   "id": "Settings:SMTPSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "SMTP Ayarları",
+   "s": "SMTP Parametrləri"
+  },
+  {
+   "id": "Settings:SuccessfullySaveGreetingSettingsMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Salamlama Səhifəsi ayarları uğurla yenilənmişdir",
+   "s": "Salamlama Səhifəsi parametrləri uğurla yenilənmişdir"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"birdəfəlik çıxış\" means a one-time exit; the sibling tooltip says \"tək çıxış\" for single logout.",
+   "was": "Xidmət təminatçısı tərəfindən birdəfəlik çıxış üçün istifadə edilən URL",
+   "s": "Xidmət provayderi tərəfində tək çıxış üçün istifadə edilən URL"
+  },
+  {
+   "id": "SingleSignOn:spCertificatesTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "Xidmət təminatçısı sertifikatları xidmət provayderindən gələn sorğuları və cavabları imzalamaq və şifrələmək üçün istifadə olunur",
+   "s": "Xidmət provayderi sertifikatları xidmət provayderindən gələn sorğuları və cavabları imzalamaq və şifrələmək üçün istifadə olunur"
+  },
+  {
+   "id": "SingleSignOn:SPEntityIdTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"provider\" is \"provayder\" in most of the interface, here it is \"təminatçı\".",
+   "was": "Xidmət təminatçısı XML URL ünvanı, xidmət provayderini aydın şəkildə müəyyən etmək üçün şəxsiyyət provayderi tərəfindən endirilə və istifadə edilə bilər",
+   "s": "Xidmət provayderi XML URL ünvanı, xidmət provayderini aydın şəkildə müəyyən etmək üçün şəxsiyyət provayderi tərəfindən endirilə və istifadə edilə bilər"
+  },
+  {
+   "id": "WebPlugins:PluginIsNotCompatible",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"plugin\" is spelled \"plagin\" elsewhere.",
+   "was": "Plugin SDK versiyası {{organizationName}} {{productName}} versiyası ilə üstə düşmür. Xahiş edirik uyğun versiyaya yeniləyin.",
+   "s": "Plagin SDK versiyası {{organizationName}} {{productName}} versiyası ilə üstə düşmür. Xahiş edirik uyğun versiyaya yeniləyin."
+  },
+  {
+   "id": "WebPlugins:PluginLoadedSuccessfully",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"yüklandı\" is misspelled, the word order is broken and \"plugin\" is \"plagin\" elsewhere.",
+   "was": "Plugin yüklandı uğurla",
+   "s": "Plagin uğurla yükləndi"
+  },
+  {
+   "id": "WebPlugins:PluginSDKAdminDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"plugin\" is spelled \"plagin\" elsewhere.",
+   "was": "Plugin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Aşağıdakı siyahıdan plagini aktivləşdirin və ya öz plagininizi ZIP faylı kimi yükləyin. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur.",
+   "s": "Plagin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Aşağıdakı siyahıdan plagini aktivləşdirin və ya öz plagininizi ZIP faylı kimi yükləyin. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur."
+  },
+  {
+   "id": "WebPlugins:PluginSDKAiDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"chat\" is \"söhbət\" in most of the interface, here it is \"çat\"/\"chat\".",
+   "was": "Sizə lazım olan plagini təsvir edin və AI onu sizin üçün AI çatında yaradacaq, və ya öz plagininizi ZIP faylı kimi yükləyin. Aşağıdakı siyahıdan plaginləri aktivləşdirin. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur.",
+   "s": "Sizə lazım olan plagini təsvir edin və AI onu sizin üçün AI söhbətində yaradacaq, və ya öz plagininizi ZIP faylı kimi yükləyin. Aşağıdakı siyahıdan plaginləri aktivləşdirin. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur."
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"plugin\" is spelled \"plagin\" elsewhere.",
+   "was": "Plugin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Aşağıda nümunə plaginlərə baxın, onların mənbə kodu {{github}} platformasında mövcuddur. Onları iş sahəniz üçün aktivləşdirmək üçün Tərtibatçı Alətlərində <1>Plagin SDK</1> bölməsinə keçin.",
+   "s": "Plagin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Aşağıda nümunə plaginlərə baxın, onların mənbə kodu {{github}} platformasında mövcuddur. Onları iş sahəniz üçün aktivləşdirmək üçün Tərtibatçı Alətlərində <1>Plagin SDK</1> bölməsinə keçin."
+  },
+  {
+   "id": "WebPlugins:PluginSDKInstruction",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"plugin\" is spelled \"plagin\" elsewhere.",
+   "was": "Öz pluginlərinizi yaratmaq üçün <1>təlimatları oxuyun</1>.",
+   "s": "Öz plaginlərinizi yaratmaq üçün <1>təlimatları oxuyun</1>."
+  },
+  {
+   "id": "WebPlugins:PluginSDKListDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"plugin\" is spelled \"plagin\" elsewhere.",
+   "was": "Plugin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Aşağıdakı siyahıdan plagini aktivləşdirin. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur.",
+   "s": "Plagin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Aşağıdakı siyahıdan plagini aktivləşdirin. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur."
+  },
+  {
+   "id": "WebPlugins:PluginSDKNoUploadDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"plugin\" is spelled \"plagin\" elsewhere.",
+   "was": "Plugin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur.",
+   "s": "Plagin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur."
+  },
+  {
+   "id": "WebPlugins:PluginSDKUserDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"plugin\" is spelled \"plagin\" elsewhere.",
+   "was": "Plugin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Öz plagininizi ZIP faylı kimi yükləyin: o yalnız sizin üçün işləyəcək. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur.",
+   "s": "Plagin SDK vasitəsilə yeni funksionallıq əlavə edin, üçüncü tərəf xidmətlərini qoşun və ya mövcud təcrübəni təkmilləşdirin. Öz plagininizi ZIP faylı kimi yükləyin: o yalnız sizin üçün işləyəcək. Nümunə plaginlərin mənbə kodu {{github}} platformasında mövcuddur."
+  },
+  {
+   "id": "Webhooks:RequestBodyCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "POST sorğusunun əsas hissəsi mübadilə buferinə uğurla nüsxələndi",
+   "s": "POST sorğusunun əsas hissəsi mübadilə buferinə uğurla kopyalandı"
+  },
+  {
+   "id": "Webhooks:RequestHeaderCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "POST sorğu başlığı mübadilə buferinə uğurla nüsxələndi",
+   "s": "POST sorğu başlığı mübadilə buferinə uğurla kopyalandı"
+  },
+  {
+   "id": "Webhooks:ResponseHeaderCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The verb \"copy\" is \"kopyalamaq\" on the main button, here it is \"nüsxələmək\".",
+   "was": "POST cavab başlığı mübadilə buferinə uğurla nüsxələndi",
+   "s": "POST cavab başlığı mübadilə buferinə uğurla kopyalandı"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"İnzibati hüquqlar\" means administrative rights, not access rights, and \"link\" is \"keçid\" elsewhere.",
+   "was": "Bu fayl üçün olan link artıq redaktə imkanı ilə mövcuddur. İnzibati hüquqları doldurmağa dəyişdirsiniz?",
+   "s": "Bu fayl üçün Redaktə icazəsi olan keçid artıq mövcuddur. Giriş hüquqları Doldurma olaraq dəyişdirilsin?"
+  },
+  {
+   "id": "ChangeLinkTypeDialog:ChangeLinkTypeTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Link növünü dəyiş",
+   "s": "Keçid növünü dəyiş"
+  },
+  {
+   "id": "CompletedForm:FormVDRNextRecepientDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Artıq ilk alıcı kimi təyin edilmiş istifadəçiyə bildiriş göndərilmişdir və ondan formanı doldurması tələb edilib. Siz otağa keçid edə bilərsiniz və ya doldurma linkini iştirakçılarla paylaşa bilərsiniz.",
+   "s": "Artıq ilk alıcı kimi təyin edilmiş istifadəçiyə bildiriş göndərilmişdir və ondan formanı doldurması tələb edilib. Siz otağa keçid edə bilərsiniz və ya doldurma keçidini iştirakçılarla paylaşa bilərsiniz."
+  },
+  {
+   "id": "CompletedForm:FormVDRYouFirstRecepientDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Sizə ilk alıcı kimi formanı doldurmağınız tapşırılıb. Emailinizə bildiriş göndərilib. İndi formanı doldurmağa başlay bilərsiniz və ya doldurma linkini kopyalamaq və daha sonra qayıtmaq olar.",
+   "s": "Sizə ilk alıcı kimi formanı doldurmağınız tapşırılıb. Emailinizə bildiriş göndərilib. İndi formanı doldurmağa başlay bilərsiniz və ya doldurma keçidini kopyalamaq və daha sonra qayıtmaq olar."
+  },
+  {
+   "id": "CompletedForm:LinkToFillOutForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Formanı doldurmaq üçün link:",
+   "s": "Formanı doldurmaq üçün keçid:"
+  },
+  {
+   "id": "CompletedForm:LinkToForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Formaya keçid linki:",
+   "s": "Formaya keçid:"
+  },
+  {
+   "id": "CompletedForm:LinkToViewOnlyForm",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "It reads \"for viewing only the form\"; the form is view-only, and \"link\" is \"keçid\" elsewhere.",
+   "was": "Yalnız forma baxmaq üçün link:",
+   "s": "Yalnız baxış üçün formaya keçid:"
+  },
+  {
+   "id": "Confirm:InviteLinkQuotaErrorBody",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Limit aşıldığı üçün link vasitəsilə qeydiyyat artıq mümkün deyil.",
+   "s": "Limit aşıldığı üçün keçid vasitəsilə qeydiyyat artıq mümkün deyil."
+  },
+  {
+   "id": "Confirm:UserAlreadyInvited",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"link\" is \"keçid\" in most of the interface, here it is another word (link/bağlantı).",
+   "was": "Artıq dəvət edildiniz. Zəhmət olmasa e-poçtdakı link vasitəsilə qeydiyyatı tamamlayın.",
+   "s": "Artıq dəvət edildiniz. Zəhmət olmasa e-poçtdakı keçid vasitəsilə qeydiyyatı tamamlayın."
+  },
+  {
+   "id": "Consent:ConsentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "<strong>{{displayName}}</strong> ilə paylaşılan məlumat <strong>{{nameApp}}</strong>-ın <6>məxfilik siyasətinə</6> və <6>xidmət şərtlərinə</6> tabe olacaq. İstənilən vaxt {{organizationName}} {{productName}} hesab ayarlarınızda bu razılığı ləğv edə bilərsiniz.",
+   "s": "<strong>{{displayName}}</strong> ilə paylaşılan məlumat <strong>{{nameApp}}</strong>-ın <6>məxfilik siyasətinə</6> və <6>xidmət şərtlərinə</6> tabe olacaq. İstənilən vaxt {{organizationName}} {{productName}} hesab parametrlərinizdə bu razılığı ləğv edə bilərsiniz."
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"settings\" is \"parametrlər\" in most of the interface, here it is another word.",
+   "was": "Susmaya görə sessiya müddəti 20 dəqiqədir. Müddəti 1 ilə uzatmaq üçün qutunu klikləyin. Digər müddəti təyin etmək üçün, Ayarlar bölməsinə keçin.",
+   "s": "Susmaya görə sessiya müddəti 20 dəqiqədir. Müddəti 1 ilə uzatmaq üçün qutunu klikləyin. Digər müddəti təyin etmək üçün, Parametrlər bölməsinə keçin."
+  },
+  {
+   "id": "Common:RoomCreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The button says \"Copy the password\" instead of \"Create new link\".",
+   "was": "Şifrəni nüsxələyin",
+   "s": "Yeni keçid yaradın"
+  },
+  {
+   "id": "Files:CreateNewLink",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The button says \"Copy the password\" instead of \"Create new link\".",
+   "was": "Şifrəni nüsxələyin",
+   "s": "Yeni keçid yaradın"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The link is not mentioned: it reads \"this {{parameter1}} and {{parameter2}} is set\".",
+   "was": "Bu {{parameter1}} və {{parameter2}} təyin edilib. Onu konfiqurasiya etmək üçün,",
+   "s": "Bu keçid üçün {{parameter1}} və {{parameter2}} təyin edilib. Onu konfiqurasiya etmək üçün,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "\"for this link\" is lost.",
+   "was": "{{parameter1}}, {{parameter2}} və {{parameter3}} təyin edilib. Onu konfiqurasiya etmək üçün,",
+   "s": "Bu keçid üçün {{parameter1}}, {{parameter2}} və {{parameter3}} təyin edilib. Onu konfiqurasiya etmək üçün,"
+  },
+  {
+   "id": "Common:FileAvailableViaParentFolderLinkDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"folder\" is \"qovluq\"; here it is a misspelled or foreign word (papka/papqa/qatlama/qovşuq).",
+   "was": "Bu fayl, üst səviyyə qatlamasından paylaşılan keçid vasitəsilə əldə edilə bilər, ancaq siz xüsusi icazə ilə xüsusi xarici keçid yarada bilərsiniz.",
+   "s": "Bu fayl ana qovluğunun paylaşılan keçidi vasitəsilə əlçatandır, lakin siz xüsusi icazələrlə fərdi xarici keçid yarada bilərsiniz."
+  },
+  {
+   "id": "Common:FolderNotAvailable",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"folder\" is \"qovluq\"; here it is a misspelled or foreign word (papka/papqa/qatlama/qovşuq).",
+   "was": "Papka mövcud deyil",
+   "s": "Qovluq mövcud deyil"
+  },
+  {
+   "id": "Common:FoldersTrashMoveCompleted",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"folder\" is \"qovluq\"; here it is a misspelled or foreign word (papka/papqa/qatlama/qovşuq).",
+   "was": "Papqalar {{sectionName}} bölməsinə köçürüldü.",
+   "s": "Qovluqlar {{sectionName}} bölməsinə köçürüldü."
+  },
+  {
+   "id": "Common:FoldersTrashMoveCompletedCount",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"folder\" is \"qovluq\"; here it is a misspelled or foreign word (papka/papqa/qatlama/qovşuq).",
+   "was": "Papqalar {{sectionName}} ({{count}}) bölməsinə köçürüldü.",
+   "s": "Qovluqlar {{sectionName}} bölməsinə köçürüldü ({{count}})."
+  },
+  {
+   "id": "Common:ShareTheFolder",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"folder\" is \"qovluq\"; here it is a misspelled or foreign word (papka/papqa/qatlama/qovşuq).",
+   "was": "papka",
+   "s": "qovluğu"
+  },
+  {
+   "id": "DeleteDialog:FoldersPermanentlyDeleted",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"folder\" is \"qovluq\"; here it is a misspelled or foreign word (papka/papqa/qatlama/qovşuq).",
+   "was": "Papqalar {{trashSection}} bölməsindən daimi şəkildə silinəcəkdir.",
+   "s": "Qovluqlar {{trashSection}} bölməsindən həmişəlik silinəcək."
+  },
+  {
+   "id": "DeleteDialog:DeleteFilesAndFoldersForever",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The sentence is broken and \"folder\" is an unreadable non-word; it must be \"qovluq\".",
+   "was": "Yığmağıniz üçün <strong>fayllar ({{filesCount}})</strong> və <strong>papqatlari ({{foldersCount}})</strong> silinəcək.",
+   "s": "Siz <strong>faylları ({{filesCount}})</strong> və <strong>qovluqları ({{foldersCount}})</strong> silmək üzrəsiniz."
+  },
+  {
+   "id": "DeleteDialog:DeleteFoldersForever",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The sentence is broken and \"folder\" is an unreadable non-word; it must be \"qovluq\".",
+   "was": "Silməyə hazırlaşdığınız <strong>qaýtalar ({{foldersCount}})</strong>.",
+   "s": "Siz <strong>qovluqları ({{foldersCount}})</strong> silmək üzrəsiniz."
+  },
+  {
+   "id": "DeleteDialog:FolderPermanentlyDeleted",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The sentence is broken and \"folder\" is an unreadable non-word; it must be \"qovluq\".",
+   "was": "Papq dəfə etibar etməyə qalıb {{trashSection}} bölməsindən silinəcək.",
+   "s": "Qovluq {{trashSection}} bölməsindən həmişəlik silinəcək."
+  },
+  {
+   "id": "Common:NeedPassword",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"room\" is \"otaq\"; \"kabinet\" means an office or personal account.",
+   "was": "Kabinetə daxil olmaq üçün şifrə lazımdır",
+   "s": "Otağa daxil olmaq üçün şifrə lazımdır"
+  },
+  {
+   "id": "JavascriptSdk:FileId",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Fay\" is a typo for \"Fayl\".",
+   "was": "Fay ID",
+   "s": "Fayl ID"
+  },
+  {
+   "id": "Common:AccessSettings",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Çatış\" is not the term for access; the interface uses \"Giriş\".",
+   "was": "Çatış",
+   "s": "Giriş"
+  },
+  {
+   "id": "Common:AccessLevel",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Təqdim olunan səviyyə\" means \"provided level\"; access is \"giriş\".",
+   "was": "Təqdim olunan səviyyə",
+   "s": "Giriş səviyyəsi"
+  },
+  {
+   "id": "Common:AccessRightsChanged",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Access rights\" is \"Giriş hüquqları\" elsewhere.",
+   "was": "Daxilolma hüquqları dəyişdirildi",
+   "s": "Giriş hüquqları dəyişdirildi"
+  },
+  {
+   "id": "Common:AIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is named in several ways (Süni İntellekt-Çat, AI Çat, AI Chat); \"chat\" is \"söhbət\" and AI stays \"AI\" in most of the interface.",
+   "was": "Süni İntellekt-Çat",
+   "s": "AI söhbəti"
+  },
+  {
+   "id": "Common:AIChatButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is named in several ways (Süni İntellekt-Çat, AI Çat, AI Chat); \"chat\" is \"söhbət\" and AI stays \"AI\" in most of the interface.",
+   "was": "AI Çat",
+   "s": "AI söhbəti"
+  },
+  {
+   "id": "Common:AIChats",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is named in several ways (Süni İntellekt-Çat, AI Çat, AI Chat); \"chat\" is \"söhbət\" and AI stays \"AI\" in most of the interface.",
+   "was": "Süni İntellekt söhbətləri",
+   "s": "AI söhbətləri"
+  },
+  {
+   "id": "Settings:AIChatQuotaDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is named in several ways (Süni İntellekt-Çat, AI Çat, AI Chat); \"chat\" is \"söhbət\" and AI stays \"AI\" in most of the interface.",
+   "was": "Süni İntellekt-Çat kvotası uğurla deaktiv edildi.",
+   "s": "AI söhbəti kvotası uğurla deaktiv edildi."
+  },
+  {
+   "id": "Settings:AIChatQuotaEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is named in several ways (Süni İntellekt-Çat, AI Çat, AI Chat); \"chat\" is \"söhbət\" and AI stays \"AI\" in most of the interface.",
+   "was": "Süni İntellekt-Çat kvotası uğurla aktivləşdirildi.",
+   "s": "AI söhbəti kvotası uğurla aktivləşdirildi."
+  },
+  {
+   "id": "Settings:DefineQuotaPerAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is named in several ways (Süni İntellekt-Çat, AI Çat, AI Chat); \"chat\" is \"söhbət\" and AI stays \"AI\" in most of the interface.",
+   "was": "Süni İntellekt-Çat üçün kvota müəyyənləşdirin",
+   "s": "AI söhbəti üçün kvota müəyyənləşdirin"
+  },
+  {
+   "id": "Settings:QuotaPerAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is named in several ways (Süni İntellekt-Çat, AI Çat, AI Chat); \"chat\" is \"söhbət\" and AI stays \"AI\" in most of the interface.",
+   "was": "Süni İntellekt-Çat üçün kvota",
+   "s": "AI söhbəti üçün kvota"
+  },
+  {
+   "id": "Settings:QuotasDescriptionWithAIChat",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is named in several ways (Süni İntellekt-Çat, AI Çat, AI Chat); \"chat\" is \"söhbət\" and AI stays \"AI\" in most of the interface.",
+   "was": "İstifadəçilər, otaqlar və Süni İntellekt-Çat üçün yaddaş limitlərini təyin edin.",
+   "s": "İstifadəçilər, otaqlar və AI söhbəti üçün yaddaş limitlərini təyin edin."
+  },
+  {
+   "id": "Settings:SetDefaultAIChatQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI chat is named in several ways (Süni İntellekt-Çat, AI Çat, AI Chat); \"chat\" is \"söhbət\" and AI stays \"AI\" in most of the interface.",
+   "was": "Süni İntellekt-Çatda agentlər, bacarıq dəstləri və bilik bazaları üçün standart yaddaş kvotası təyin edin — bunu sonradan onların hər biri üçün ayrıca tənzimləmək olar.",
+   "s": "AI söhbətində agentlər, bacarıq dəstləri və bilik bazaları üçün standart yaddaş kvotası təyin edin — bunu sonradan onların hər biri üçün ayrıca tənzimləmək olar."
+  },
+  {
+   "id": "Common:AIInstructions",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" elsewhere, here it is spelled out.",
+   "was": "Süni intellekt təlimatları",
+   "s": "AI təlimatları"
+  },
+  {
+   "id": "Common:PreparingForAI",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" elsewhere, here it is spelled out.",
+   "was": "Süni İntellektə Hazırlıq",
+   "s": "AI üçün hazırlanır"
+  },
+  {
+   "id": "Common:WelcomeFeature3Title",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "AI is written \"AI\" elsewhere, here it is spelled out.",
+   "was": "Süni İntellekt emalı",
+   "s": "AI emalı"
+  },
+  {
+   "id": "Common:AISearchRequiresAIFeatures",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"AI Axtarış\" lacks the possessive ending used in the service name.",
+   "was": "AI Axtarış AI agentləri və alətlər tələb edir.",
+   "s": "AI axtarışı AI agentləri və alətlər tələb edir."
+  },
+  {
+   "id": "Common:KnowledgeUnavailable",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Bilgi\" is Turkish; the term is \"Bilik bazası\".",
+   "was": "Bilgi Bazası mövcud deyil",
+   "s": "Bilik bazası mövcud deyil"
+  },
+  {
+   "id": "Common:AIProvider",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order and another word for provider; elsewhere it is \"AI provayderi\".",
+   "was": "Təmin edici AI",
+   "s": "AI provayderi"
+  },
+  {
+   "id": "Common:WantLeaveAgent",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Agent admin\" lacks the possessive ending.",
+   "was": "Bu agentdən həqiqətən ayrılmaq istəyirsiniz? Agent admin tərəfindən göndərilən yeni dəvət vasitəsilə yenidən qoşulmaq imkanınız olacaq.",
+   "s": "Bu agentdən həqiqətən ayrılmaq istəyirsiniz? Agent admini tərəfindən göndərilən yeni dəvət vasitəsilə yenidən qoşulmaq imkanınız olacaq."
+  },
+  {
+   "id": "Common:PasswordProtectedFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Fayl <1>{{fileName}}</1> parol qorunur. Zəhmət olmasa parolu daxil edin.",
+   "s": "<1>{{fileName}}</1> faylı şifrə ilə qorunur. Zəhmət olmasa şifrəni daxil edin."
+  },
+  {
+   "id": "Common:PrivateLinkCarriesKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Keçidin ünvanı onun fayllarının açarını daşıyır: tam ünvana və varsa parola sahib olan hər kəs onları aça bilər. Açar serverə göndərilmir.",
+   "s": "Keçidin ünvanı onun fayllarının açarını daşıyır: tam ünvana və varsa şifrəyə sahib olan hər kəs onları aça bilər. Açar serverə göndərilmir."
+  },
+  {
+   "id": "Common:PrivateLinkNeedsEndDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Parolu olmayan keçid üçün bitmə tarixi lazımdır.",
+   "s": "Şifrəsi olmayan keçid üçün bitmə tarixi lazımdır."
+  },
+  {
+   "id": "Common:PrivateLinkPasswordFixed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Keçidin parolu keçid yaradılarkən təyin olunur və onu göstərmək və ya dəyişmək mümkün deyil. Başqa paroldan istifadə etmək üçün yeni keçid yaradın.",
+   "s": "Keçidin şifrəsi keçid yaradılarkən təyin olunur və onu göstərmək və ya dəyişmək mümkün deyil. Başqa şifrədən istifadə etmək üçün yeni keçid yaradın."
+  },
+  {
+   "id": "Common:PrivateLinkWrongPasswordOrAddress",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Parol səhvdir və ya keçid natamam kopyalanıb. Parolu və # işarəsindən sonrakı hissə daxil olmaqla ünvanı bütövlükdə yoxlayın.",
+   "s": "Şifrə səhvdir və ya keçid natamam kopyalanıb. Şifrəni və # işarəsindən sonrakı hissə daxil olmaqla ünvanı bütövlükdə yoxlayın."
+  },
+  {
+   "id": "SMTPSettings:HostPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Host parolu",
+   "s": "Host şifrəsi"
+  },
+  {
+   "id": "Settings:PasswordMinLenght",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Parolun minimal uzunluğu",
+   "s": "Şifrənin minimal uzunluğu"
+  },
+  {
+   "id": "Translations:FileProtected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Fayl parolla qorunur",
+   "s": "Fayl şifrə ilə qorunur"
+  },
+  {
+   "id": "login/Errors:InvalidUsernameOrPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Etibarsız istifadəçi adı və ya parol",
+   "s": "Etibarsız istifadəçi adı və ya şifrə"
+  },
+  {
+   "id": "Login:ForgotPassword",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Parolunuzu unutmusunuz mu?",
+   "s": "Şifrənizi unutmusunuz?"
+  },
+  {
+   "id": "Login:PasswordRecoveryTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "Parolun bərpa edilməsi",
+   "s": "Şifrənin bərpa edilməsi"
+  },
+  {
+   "id": "Login:UserIsAlreadyRegistered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"password\" is \"şifrə\" in most of the interface; \"parol\" is used for the encryption passphrase.",
+   "was": "<1>{{email}}</1> istifadəçisi artıq bu iş sahəsində qeydiyyatdan keçib, parolunuzu daxil edin və ya başqa e-poçtla davam etmək üçün geri qayıdın.",
+   "s": "<1>{{email}}</1> istifadəçisi artıq bu iş sahəsində qeydiyyatdan keçib, şifrənizi daxil edin və ya başqa e-poçtla davam etmək üçün geri qayıdın."
+  },
+  {
+   "id": "Common:CopyOperation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Köçürülür",
+   "s": "Kopyalanır"
+  },
+  {
+   "id": "Common:FileCopiedCount",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Fayllar köçürüldü ({{count}}).",
+   "s": "Fayllar kopyalandı ({{count}})."
+  },
+  {
+   "id": "Common:FolderCopiedCount",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Qovluqlar köçürüldü ({{count}}).",
+   "s": "Qovluqlar kopyalandı ({{count}})."
+  },
+  {
+   "id": "Files:TooltipElementCopyMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "{{element}} köçür",
+   "s": "{{element}} kopyala"
+  },
+  {
+   "id": "Files:TooltipElementsCopyMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "{{element}} elementlərini köçürmək",
+   "s": "{{element}} elementi kopyala"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomCopyInfo",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Otağın faylları yeni bilik bazasına köçürüləcək. Otağın özü dəyişməyəcək. Sonradan otaqda görünən fayllar bilik bazasına əlavə edilməyəcək.",
+   "s": "Otağın faylları yeni bilik bazasına kopyalanacaq. Otağın özü dəyişməyəcək. Sonradan otaqda görünən fayllar bilik bazasına əlavə edilməyəcək."
+  },
+  {
+   "id": "Common:SkipDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Heç bir fayl köçürülməyəcək. Orijinal fayl hədəf qovluqda saxlanılacaq.",
+   "s": "Heç bir fayl kopyalanmayacaq. Orijinal fayl hədəf qovluqda saxlanılacaq."
+  },
+  {
+   "id": "Files:KnowledgeBaseCreatedFilesSkipped",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "<1>{{title}}</1> bilik bazası yaradıldı. Köçürülməyən fayllar: {{count}}",
+   "s": "<1>{{title}}</1> bilik bazası yaradıldı. Kopyalanmayan fayllar: {{count}}"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomProtectedNotice",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Bu otaq məzmununu qoruyur, bilik bazası isə həmin qorumanı saxlamır. Bilik bazasına girişi olan hər kəs və ona qoşulmuş hər bir AI agenti köçürülmüş məzmunu oxuya biləcək.",
+   "s": "Bu otaq məzmununu qoruyur, bilik bazası isə həmin qorumanı saxlamır. Bilik bazasına girişi olan hər kəs və ona qoşulmuş hər bir AI agenti kopyalanmış məzmunu oxuya biləcək."
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomReasonNoAccess",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Köçürməyə icazə yoxdur",
+   "s": "Kopyalamağa icazə yoxdur"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomWillBeCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Köçürüləcək",
+   "s": "Kopyalanacaq"
+  },
+  {
+   "id": "Files:KnowledgeBaseFromRoomWillNotBeCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Köçürülməyəcək",
+   "s": "Kopyalanmayacaq"
+  },
+  {
+   "id": "Files:SharePDFFormModalDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Köçürmək\" is the term for moving; copying is \"kopyalamaq\", so the user is told that items were moved.",
+   "was": "Yeni sahə yaradılacaq və PDF forması oraya köçürüləcək. Daha sonra digər istifadəçiləri sahədəki formanı doldurmağa dəvət edə bilərsiniz.",
+   "s": "Yeni sahə yaradılacaq və PDF forması oraya kopyalanacaq. Daha sonra digər istifadəçiləri sahədəki formanı doldurmağa dəvət edə bilərsiniz."
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "A noun \"displacement of the element\" instead of the action \"move\"; plural count is ignored.",
+   "was": "{{element}} elementinin yerdəyişməsi",
+   "s": "{{element}} elementi köçür"
+  },
+  {
+   "id": "Common:CreateCopy",
+   "type": "style",
+   "sev": "minor",
+   "d": "An infinitive with another word for \"copy\" on an action label; the interface says \"kopya/kopyala\".",
+   "was": "Sürətini yaratmaq",
+   "s": "Kopya yarat"
+  },
+  {
+   "id": "Common:CreateFileCopy",
+   "type": "style",
+   "sev": "minor",
+   "d": "An infinitive with another word for \"copy\" on an action label; the interface says \"kopya/kopyala\".",
+   "was": "Faylın surətini yaratmaq",
+   "s": "Faylın kopyasını yarat"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelectedItems",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"items\" is rendered as articles (məqalə) and the grammar is broken.",
+   "was": "Seçilmiş məqalələrin məzmununu surətini götür",
+   "s": "Seçilmiş elementlərin mətnini kopyalayın"
+  },
+  {
+   "id": "Common:ChooseFormatText",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Yüklənəcək hər bir faylın formatını seçin",
+   "s": "Endiriləcək hər bir faylın formatını seçin"
+  },
+  {
+   "id": "Common:ContentRestricted",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Məzmunu kopyalamaq, faylları yükləmək və çap etmək məhdudlanıb.",
+   "s": "Məzmunu kopyalamaq, faylları endirmək və çap etmək məhdudlaşdırılıb."
+  },
+  {
+   "id": "Common:DownloadAndOpenReport",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Hesabatı yükləyin və açın",
+   "s": "Hesabatı endirin və açın"
+  },
+  {
+   "id": "Common:DownloadAs",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Kimi yüklə",
+   "s": "Fərqli formatda endir"
+  },
+  {
+   "id": "Common:DownloadReportBtnText",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Hesabatı yükləyin",
+   "s": "Hesabatı endirin"
+  },
+  {
+   "id": "Common:EncryptionDownloadFailed",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Şifrələnmiş faylı yükləmək mümkün olmadı.",
+   "s": "Şifrələnmiş faylı endirmək mümkün olmadı."
+  },
+  {
+   "id": "Common:LibraryTemplateAboutText",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Bu, sənədiniz üçün başlanğıc nöqtəsi kimi istifadə edə biləcəyiniz hazır forma şablonudur. Onu seçin, sahələri ehtiyaclarınıza uyğunlaşdırın, sonra doldurulması üçün paylaşın. Tamamlanmış formalar «Mənim formalarım»a saxlanılır, orada onları nəzərdən keçirə, yükləyə və ya AI agentləri ilə emal edə bilərsiniz.",
+   "s": "Bu, sənədiniz üçün başlanğıc nöqtəsi kimi istifadə edə biləcəyiniz hazır forma şablonudur. Onu seçin, sahələri ehtiyaclarınıza uyğunlaşdırın, sonra doldurulması üçün paylaşın. Tamamlanmış formalar «Mənim formalarım»da saxlanılır, orada onları nəzərdən keçirə, endirə və ya AI agentləri ilə emal edə bilərsiniz."
+  },
+  {
+   "id": "Common:PreventDownloadFolder",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Bu qovluğu bölüşdürülən keçid vasitəsilə faylların və qovluqların yüklənməsini dayandırmaq üçün bu parametrin aktivləşdirin.",
+   "s": "Bu qovluqdan keçid vasitəsilə paylaşılan faylların və qovluqların endirilməsini qadağan etmək üçün bu parametri aktiv edin"
+  },
+  {
+   "id": "Common:PrivateRoomMixedDownloadNotSupported",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Şifrələnmiş və şifrələnməmiş faylları eyni vaxtda yükləyə bilməzsiniz.",
+   "s": "Şifrələnmiş və şifrələnməmiş faylları eyni vaxtda endirə bilməzsiniz."
+  },
+  {
+   "id": "Common:RecoveryKitStorageText",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Bu sənədi çap edin və təhlükəsiz yerdə saxlayın, ya da şifrələnmiş seyfdə saxlayın. Onu Yükləmələr qovluğunda və ya şifrələnməmiş bulud yaddaşında qoymayın.",
+   "s": "Bu sənədi çap edin və təhlükəsiz yerdə saxlayın, ya da şifrələnmiş seyfdə saxlayın. Onu Endirmələr qovluğunda və ya şifrələnməmiş bulud yaddaşında qoymayın."
+  },
+  {
+   "id": "Common:VirtualDataRoomDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Təkmilləşdirilmiş fayl təhlükəsizliyi və şəffaflıq üçün VDR-dən istifadə edin. Su nişanlarını təyin edin, bütün məzmunu avtomatik indeksləşdirib izləyin, yükləmə və kopyalamağı məhdudlaşdırın.",
+   "s": "Təkmilləşdirilmiş fayl təhlükəsizliyi və şəffaflıq üçün VDR-dən istifadə edin. Su nişanlarını təyin edin, bütün məzmunu avtomatik indeksləşdirib izləyin, endirməni və kopyalamağı məhdudlaşdırın."
+  },
+  {
+   "id": "CreateEditRoomDialog:AddWatermarksToDocumentsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Bu otaqda olan bütün sənədləri su nişanları ilə qoruyun.\nƏgər sənədə artıq su nişanı varsa, o dəyişdirilmayacaq.\nBu parametrin aktivləşdirildikdə, sənədlər yalnız PDF kimi yüklənə bilər ki, su nişanı bütünlüklə qalsın.",
+   "s": "Bu otaqda olan bütün sənədləri su nişanları ilə qoruyun.\nƏgər sənəddə artıq su nişanı varsa, o dəyişdirilməyəcək.\nBu parametr aktivləşdirildikdə, su nişanının toxunulmaz qalması üçün sənədlər yalnız PDF kimi endirilə bilər."
+  },
+  {
+   "id": "DocsConnect:DownloadReport",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Hesabatı yükləyin",
+   "s": "Hesabatı endirin"
+  },
+  {
+   "id": "DocsConnect:FileSizeLimitsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Sənəd emalı üçün maksimum yükləmə limitlərini konfiqurasiya edin",
+   "s": "Sənəd emalı üçün maksimum endirmə limitlərini konfiqurasiya edin"
+  },
+  {
+   "id": "DocsConnect:MaxDownloadBytesDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Yüklənə bilən maksimum bayt sayı (məsələn, 104857600 = 100MB)",
+   "s": "Endirilə bilən maksimum bayt sayı (məsələn, 104857600 = 100MB)"
+  },
+  {
+   "id": "DeepLink:DownloadApp",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"Yükləmək\" is the term for uploading; downloading is \"endirmək\" on the main button.",
+   "was": "Tətbiqi yükləyin",
+   "s": "Tətbiqi endirin"
+  },
+  {
+   "id": "ConvertDialog:FileUploadTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says \"the file was uploaded\"; the title names the process.",
+   "was": "Fayl yükləndi",
+   "s": "Fayl yükləmə"
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Mövcud form şablonlarına baxmaq üçün dil seçin",
+   "s": "Mövcud forma şablonlarına baxmaq üçün ölkə seçin"
+  },
+  {
+   "id": "Common:EmptyMyForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Hələ heç bir formunuz yoxdur. Başlamaq üçün bir form yaratın və ya yükləyin.",
+   "s": "Hələ heç bir formanız yoxdur. Başlamaq üçün bir forma yaradın və ya yükləyin."
+  },
+  {
+   "id": "Common:EmptyMyFormsNoAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Hələ heç bir form mövcud deyil.",
+   "s": "Hələ heç bir forma mövcud deyil."
+  },
+  {
+   "id": "Common:FormDataCollection",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Form məlumatların toplanması",
+   "s": "Forma məlumatlarının toplanması"
+  },
+  {
+   "id": "Common:FormEditor",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Form Redaktoru",
+   "s": "Forma Redaktoru"
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "İstifadəçilər ki, form göndərişlərini görə və idarə edə bilər.",
+   "s": "Forma göndərişlərinə baxa və onları idarə edə bilən istifadəçilər."
+  },
+  {
+   "id": "Common:LibraryStep3Desc",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Doldurulmuş formlardan nəticələr alın və məlumatları emal etmək üçün AI agentlərindən istifadə edin",
+   "s": "Doldurulmuş formalardan nəticələr alın və məlumatları emal etmək üçün AI agentlərindən istifadə edin"
+  },
+  {
+   "id": "Common:SelectorInfoBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Formunuzu paylaşın və forma doldurma sahəsi vasitəsilə cavablar toplayın. Mövcud sahəni seçin və ya yenisini yaradın.",
+   "s": "Formanızı paylaşın və forma doldurma sahəsi vasitəsilə cavablar toplayın. Mövcud sahəni seçin və ya yenisini yaradın."
+  },
+  {
+   "id": "Common:StartFillingBarDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Bu formda hər bir alıcı rolu üçün sahələri kimin dolduracağını seçin. Bir alıcı rolu seçin və onu sahə üzvünə təyin edin.",
+   "s": "Bu formada hər bir alıcı rolu üçün sahələri kimin dolduracağını seçin. Bir alıcı rolu seçin və onu sahə üzvünə təyin edin."
+  },
+  {
+   "id": "Common:TourAccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Bu formlar otağına kimin giriş edə biləcəyini idarə edin. İcazələri idarə etmək üçün Form Administratorları və Form Menecerləri əlavə edin.",
+   "s": "Bu forma otağına kimin giriş edə biləcəyini idarə edin. İcazələri idarə etmək üçün Forma Administratorları və Forma Menecerləri əlavə edin."
+  },
+  {
+   "id": "Common:TourCollectData",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Tamadılmış formlardan avtomatik məlumat toplamağı qurun. Nəticələri XLSX-ə ixrac edin və ya MySQL verilənlər bazasına qoşun.",
+   "s": "Tamamlanmış formalardan avtomatik məlumat toplanmasını qurun. Nəticələri XLSX-ə ixrac edin və ya MySQL verilənlər bazasına qoşun."
+  },
+  {
+   "id": "Common:TourMyForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Bu, sizin əsas iş sahənizdir. Bütün PDF formlarınız burada saxlanılır. Yeni formlar yükləyin və ya onları sıfırdan yaradın.",
+   "s": "Bu, sizin əsas iş sahənizdir. Bütün PDF formalarınız burada saxlanılır. Yeni formalar yükləyin və ya onları sıfırdan yaradın."
+  },
+  {
+   "id": "Common:TourPlusButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Bu düymədən mövcud PDF formlarını yükləmək və ya sıfırdan yeni olanları yaratmaq üçün istifadə edin.",
+   "s": "Mövcud PDF formalarını yükləmək və ya yenilərini sıfırdan yaratmaq üçün bu düymədən istifadə edin."
+  },
+  {
+   "id": "Common:TourPlusButtonTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Formlar əlavə et",
+   "s": "Formalar əlavə et"
+  },
+  {
+   "id": "Common:WelcomeFeature1",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Şablonlardan və ya sıfırdan PDF formları yaradın",
+   "s": "Şablonlardan və ya sıfırdan PDF formaları yaradın"
+  },
+  {
+   "id": "Common:WelcomeToAIForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Xoş gəlmisiniz AI Formlarına",
+   "s": "AI Formalarına xoş gəlmisiniz"
+  },
+  {
+   "id": "CreateEditRoomDialog:NeedMoreIntegrationsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Webhooks vasitəsilə məlumatı öz sisteminizə göndərin, və ya formları Zapier vasitəsilə minlərlə xidmətə bağlayın.",
+   "s": "Webhook-lar vasitəsilə məlumatı öz sisteminizə göndərin və ya formaları Zapier vasitəsilə minlərlə xidmətə bağlayın."
+  },
+  {
+   "id": "Files:FormRoomCreationLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Bir neçə fayl və qovluğa əsaslanan yaratma bu sahə növü üçün mövcud deyil. Belə bir sahə yaratmaq üçün {{sectionName}} bölməsinə keçin və ya PDF formlarından birini istifadə edin.",
+   "s": "Bir neçə fayl və qovluğa əsaslanan yaratma bu sahə növü üçün mövcud deyil. Belə bir sahə yaratmaq üçün {{sectionName}} bölməsinə keçin və ya PDF formalarından birini istifadə edin."
+  },
+  {
+   "id": "Files:SyncWithDatabaseSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Bütün formlar arxa fonda xarici verilənlər bazası ilə sinxronlaşdırılacaq",
+   "s": "Bütün formalar arxa fonda xarici verilənlər bazası ilə sinxronlaşdırılacaq"
+  },
+  {
+   "id": "FormGallery:OnlyPdfFormTemplates",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Burada yalnız PDF form şablonlarından istifadə etmək olar",
+   "s": "Burada yalnız PDF forma şablonlarından istifadə etmək olar"
+  },
+  {
+   "id": "FormsTour:FormsFillYourself",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Formanı özünüz doldurursunuz? Forma işə salındıqdan sonra öz nüsxənizi doldurmaq üçün Formu doldurun seçin və ya onu açın. Qaralamanız siz göndərənə qədər {{inProgress}} qovluğunda qalır.",
+   "s": "Formanı özünüz doldurursunuz? Forma işə salındıqdan sonra öz nüsxənizi doldurmaq üçün Formanı doldurun seçin və ya onu açın. Qaralamanız siz göndərənə qədər {{inProgress}} qovluğunda qalır."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Formalardan gələn cavablar burada qoşulmuş verilənlər bazasında saxlanılır. Məlumatları AI ilə təhlil etmək üçün müəyyən bir formu açın və \"Ask AI\" düyməsini basın.",
+   "s": "Formalardan gələn cavablar burada qoşulmuş verilənlər bazasında saxlanılır. Məlumatları AI ilə təhlil etmək üçün müəyyən bir formanı açın və \"Ask AI\" düyməsini basın."
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionConnectedDescriptionRoom",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Form cavabları elektron cədvəl şəklində Complete qovluğunda avtomatik olaraq yadda saxlanılır.",
+   "s": "Forma cavabları elektron cədvəl şəklində Complete qovluğunda avtomatik olaraq yadda saxlanılır."
+  },
+  {
+   "id": "Translations:NewForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "PDF forma",
+   "s": "PDF forması"
+  },
+  {
+   "id": "Webhooks:FormFilledOut",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Form Dolduruldu",
+   "s": "Forma dolduruldu"
+  },
+  {
+   "id": "Webhooks:FormSubmit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"form\" is \"forma\"; the bare \"form\" is used as a separate word here.",
+   "was": "Form Göndərildi",
+   "s": "Forma göndərildi"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIProviderNotConnectedAskAdmin",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"administratorndan\" is misspelled, and \"form\" is \"forma\" elsewhere.",
+   "was": "Form məlumatlarını \"Ask AI\" ilə təhlil etmək, qrafiklər yaratmaq və məlumatlar əldə etmək üçün <1>super administratorndan</1> iş sahəsi parametrlərində AI provayderini qoşmasını və aktivləşdirməsini xahiş edin.",
+   "s": "Forma məlumatlarını \"Ask AI\" ilə təhlil etmək, qrafiklər yaratmaq və məlumatlar əldə etmək üçün <1>super administratordan</1> iş sahəsi parametrlərində AI provayderini qoşmasını və aktivləşdirməsini xahiş edin."
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabaseAskAdmin",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"administratorndan\" is misspelled, and \"form\" is \"forma\" elsewhere.",
+   "was": "Form məlumatlarını \"Ask AI\" ilə təhlil etmək, qrafiklər yaratmaq və məlumatlar əldə etmək üçün <1>super administratorndan</1> İnteqrasiyalar bölməsində verilənlər bazasını qoşmasını xahiş edin.",
+   "s": "Forma məlumatlarını \"Ask AI\" ilə təhlil etmək, qrafiklər yaratmaq və məlumatlar əldə etmək üçün <1>super administratordan</1> İnteqrasiyalar bölməsində verilənlər bazasını qoşmasını xahiş edin."
+  },
+  {
+   "id": "Common:FillOutTheForm",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word is cut off (\"dold\") and \"form\" is \"forma\" elsewhere.",
+   "was": "Form dold",
+   "s": "Formanı doldurun"
+  },
+  {
+   "id": "Common:TourCompletedForms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"submission\" is \"göndəriş\" elsewhere; \"təqdimetmə\" is another word for it.",
+   "was": "Hər qovluq müəyyən bir formanın təqdim edilmiş bütün nüsxələrini, təqdimetmə əsasında təşkil edir.",
+   "s": "Hər qovluq müəyyən bir formanın göndərilmiş bütün nüsxələrini göndərişlər üzrə təşkil edilmiş şəkildə saxlayır."
+  },
+  {
+   "id": "Common:Activate",
+   "type": "style",
+   "sev": "minor",
+   "d": "A dictionary infinitive or noun on an action label; the interface uses the imperative.",
+   "was": "Aktivləşdirmək",
+   "s": "Aktivləşdirin"
+  },
+  {
+   "id": "Common:Connect",
+   "type": "style",
+   "sev": "minor",
+   "d": "A dictionary infinitive or noun on an action label; the interface uses the imperative.",
+   "was": "Qoşulmaq",
+   "s": "Qoşun"
+  },
+  {
+   "id": "Common:ManageGroupRooms",
+   "type": "style",
+   "sev": "minor",
+   "d": "A dictionary infinitive or noun on an action label; the interface uses the imperative.",
+   "was": "Otaqlar qrupunu idarə etmək",
+   "s": "Otaqlar qrupunu idarə edin"
+  },
+  {
+   "id": "Common:ManageGroupSpaces",
+   "type": "style",
+   "sev": "minor",
+   "d": "A dictionary infinitive or noun on an action label; the interface uses the imperative.",
+   "was": "Sahələr qrupunu idarə etmək",
+   "s": "Sahələr qrupunu idarə edin"
+  },
+  {
+   "id": "Common:ManageNotifications",
+   "type": "style",
+   "sev": "minor",
+   "d": "A dictionary infinitive or noun on an action label; the interface uses the imperative.",
+   "was": "İdarə etmək",
+   "s": "İdarə edin"
+  },
+  {
+   "id": "Common:OpenLocation",
+   "type": "style",
+   "sev": "minor",
+   "d": "A dictionary infinitive or noun on an action label; the interface uses the imperative.",
+   "was": "Qovluğu açmaq",
+   "s": "Yerini açın"
+  },
+  {
+   "id": "Common:WelcomeStartUsing",
+   "type": "style",
+   "sev": "minor",
+   "d": "A dictionary infinitive or noun on an action label; the interface uses the imperative.",
+   "was": "Başlamaq",
+   "s": "İstifadəyə başlayın"
+  },
+  {
+   "id": "ChangeUserTypeDialog:ChangeUserTypeButton",
+   "type": "style",
+   "sev": "minor",
+   "d": "A dictionary infinitive or noun on an action label; the interface uses the imperative.",
+   "was": "Növün dəyişdirilməsi",
+   "s": "Növü dəyişdirin"
+  },
+  {
+   "id": "PeopleTranslations:RemoveData",
+   "type": "style",
+   "sev": "minor",
+   "d": "A dictionary infinitive or noun on an action label; the interface uses the imperative.",
+   "was": "Şəxsi məlumatların silinməsi",
+   "s": "Şəxsi məlumatları silin"
+  },
+  {
+   "id": "Settings:DisableAiServices",
+   "type": "style",
+   "sev": "minor",
+   "d": "A dictionary infinitive or noun on an action label; the interface uses the imperative.",
+   "was": "{{aiServices}} işlətməni dayandırmaq",
+   "s": "{{aiServices}} deaktiv edin"
+  },
+  {
+   "id": "Common:Enable",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An infinitive on a button and another verb; \"enable\" is \"aktivləşdirin\" elsewhere.",
+   "was": "İşə salmaq",
+   "s": "Aktivləşdirin"
+  },
+  {
+   "id": "PeopleTranslations:EnableUserButton",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"İzn ver\" means \"allow\"; the action enables a user, as in \"İstifadəçini aktivləşdirin\".",
+   "was": "İzn ver",
+   "s": "Aktivləşdirin"
+  },
+  {
+   "id": "PeopleTranslations:DisableUserButton",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Bloklamaq\" means \"to block\" and is an infinitive; disabling a user is \"deaktiv edin\" elsewhere.",
+   "was": "Bloklamaq",
+   "s": "Deaktiv edin"
+  },
+  {
+   "id": "PeopleTranslations:DisabledEmployeeStatus",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Söndürülüb\" is said of appliances; a disabled user is \"deaktiv\" elsewhere.",
+   "was": "Söndürülüb",
+   "s": "Deaktiv edilib"
+  },
+  {
+   "id": "Common:CancelSubscription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order: the verb comes first and the object has no case ending.",
+   "was": "Ləğv etmək abunəlikdən",
+   "s": "Abunəliyi ləğv edin"
+  },
+  {
+   "id": "Common:DeleteTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order: the verb comes first and the object has no case ending.",
+   "was": "Sil etiket",
+   "s": "Etiketi sil"
+  },
+  {
+   "id": "Common:EditSubscription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order: the verb comes first and the object has no case ending.",
+   "was": "Redaktə etmə abunəlik",
+   "s": "Abunəliyi redaktə edin"
+  },
+  {
+   "id": "GroupingRooms:EditRoomGroups",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken word order: the verb comes first and the object has no case ending.",
+   "was": "Redaktə etmə otaq qrupları",
+   "s": "Otaq qruplarını redaktə edin"
+  },
+  {
+   "id": "GroupingRooms:DeleteGroup",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"group\" is \"qrup\" everywhere; \"komanda\" means team, and the word order is broken.",
+   "was": "Sil komanda",
+   "s": "Qrupu sil"
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "It says \"cancel the button text\"; the label names the text of the Cancel button.",
+   "was": "Düymə mətnini ləğv edin",
+   "s": "Ləğv düyməsinin mətni"
+  },
+  {
+   "id": "Common:GoToSettings",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"İdarə\" means management; \"Settings\" is \"Parametrlər\".",
+   "was": "İdarəyə keçid edin",
+   "s": "Parametrlərə keçin"
+  },
+  {
+   "id": "Common:Skip",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "\"Atlat\" is Turkish; another key says \"Keç\".",
+   "was": "Atlat",
+   "s": "Keç"
+  },
+  {
+   "id": "Webhooks:Retry",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Colloquial \"elə\"; the same button is \"Yenidən cəhd et\" elsewhere.",
+   "was": "Yenidən cəhd elə",
+   "s": "Yenidən cəhd et"
+  },
+  {
+   "id": "Settings:SingleSignOn",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Single sign-on is named three ways (tək, birdəfəlik, vahid giriş); \"birdəfəlik\" means one-time or disposable, use \"tək giriş\".",
+   "was": "Birdəfəlik giriş",
+   "s": "Tək giriş"
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Single sign-on is named three ways (tək, birdəfəlik, vahid giriş); \"birdəfəlik\" means one-time or disposable, use \"tək giriş\".",
+   "was": "Birdəfəlik Giriş (SSO) atributlarının 'Hesablar' bölməsindəki qeydlərə uyğunluğu.",
+   "s": "Tək giriş (SSO) atributlarının 'Hesablar' bölməsindəki qeydlərə uyğunluğu."
+  },
+  {
+   "id": "SingleSignOn:CustomEntryTooltip",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Single sign-on is named three ways (tək, birdəfəlik, vahid giriş); \"birdəfəlik\" means one-time or disposable, use \"tək giriş\".",
+   "was": "Vahid Giriş xidməti ilə iş sahəsinə daxil olmaq üçün istifadə edilən düymənin adı",
+   "s": "Tək giriş xidməti ilə iş sahəsinə daxil olmaq üçün istifadə edilən düymənin adı"
+  },
+  {
+   "id": "SingleSignOn:SignOnEndpointUrl",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Single sign-on is named three ways (tək, birdəfəlik, vahid giriş); \"birdəfəlik\" means one-time or disposable, use \"tək giriş\".",
+   "was": "İdentifikasiya provayderinin birdəfəlik giriş son nöqtəsi URL-i",
+   "s": "İdentifikasiya provayderinin tək giriş son nöqtəsi URL-i"
+  },
+  {
+   "id": "SingleSignOn:TurnOnSSO",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Single sign-on is named three ways (tək, birdəfəlik, vahid giriş); \"birdəfəlik\" means one-time or disposable, use \"tək giriş\".",
+   "was": "Birdəfəlik Girişli Doğrulamanı aktivləşdirin",
+   "s": "Tək giriş autentifikasiyasını aktivləşdirin"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrl",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"birdəfəlik çıxış\" means a one-time exit; the sibling tooltip says \"tək çıxış\" for single logout.",
+   "was": "İdentifikasiya provayderinin birdəfəlik çıxış son nöqtəsi URL-i",
+   "s": "İdentifikasiya provayderinin tək çıxış son nöqtəsi URL-i"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"birdəfəlik çıxış\" means a one-time exit; the sibling tooltip says \"tək çıxış\" for single logout.",
+   "was": "Xidmət provayderinin birdəfəlik çıxış URL-i (POST və Redirect bağlamasını dəstəkləyir):",
+   "s": "Xidmət provayderinin tək çıxış URL-i (POST və Redirect bağlamasını dəstəkləyir):"
+  },
+  {
+   "id": "Settings:TwoFactorAuth",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Avtorizasiya\" is authorization; the term is authentication (\"autentifikasiya\").",
+   "was": "İki faktorlu avtorizasiya",
+   "s": "İki faktorlu autentifikasiya"
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two-factor authentication is \"iki faktorlu autentifikasiya\" elsewhere.",
+   "was": "İş sahənizi qorumaq üçün iki faktorlu təsdiqi aktivləşdirin",
+   "s": "İş sahənizi qorumaq üçün iki faktorlu autentifikasiyanı aktivləşdirin"
+  },
+  {
+   "id": "Settings:TwoFactorAuthEnableDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two-factor authentication is \"iki faktorlu autentifikasiya\" elsewhere.",
+   "was": "Daha təhlükəsiz giriş üçün iki mərhələli təsdiqləməni aktivləşdirin.",
+   "s": "Daha təhlükəsiz giriş üçün iki faktorlu autentifikasiyanı aktivləşdirin."
+  },
+  {
+   "id": "Settings:TwoFactorAuthMobileDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Two-factor authentication is \"iki faktorlu autentifikasiya\" elsewhere.",
+   "was": "İki mərhələli təsdiqləmə istifadəçilərin iş sahəsinə daxil olması üçün daha təhlükəsiz üsuldur. İstifadəçi məlumatlarını daxil etdikdən sonra, iş sahəsinə ilk dəfə daxil olarkən göstərilən mobil nömrəyə göndərilən SMS-dəki kodu və ya təsdiqləmə proqramından alınan kodu daxil etməlidir.",
+   "s": "İki faktorlu autentifikasiya istifadəçilərin iş sahəsinə daxil olması üçün daha təhlükəsiz üsuldur. İstifadəçi məlumatlarını daxil etdikdən sonra, iş sahəsinə ilk dəfə daxil olarkən göstərilən mobil nömrəyə göndərilən SMS-dəki kodu və ya autentifikasiya tətbiqindən alınan kodu daxil etməlidir."
+  },
+  {
+   "id": "OAuth:AuthenticationMethod",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Avtorizasiya\" is authorization, not authentication.",
+   "was": "Avtorizasiya üsulu",
+   "s": "Autentifikasiya üsulu"
+  },
+  {
+   "id": "Confirm:VerifyConnectionDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"authenticator\" is left in English, \"tətbiqetiniz\" is misspelled and \"təminatın hazırlanması\" does not mean setup.",
+   "was": "Aşağıdakı sahəyə authenticator tətbiqetiniz tərəfindən yaradılmış 6 rəqəmli kodu daxil edin və təminatın hazırlanmasını tamamlayın.",
+   "s": "Quraşdırmanı tamamlamaq üçün autentifikasiya tətbiqinizin yaratdığı 6 rəqəmli kodu aşağıdakı sahəyə daxil edin."
+  },
+  {
+   "id": "Common:AvailableBackups",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"zərcirlər\" is not a word; backups are \"ehtiyat nüsxələr\".",
+   "was": "Mövcud zərcirlər",
+   "s": "Mövcud ehtiyat nüsxələr"
+  },
+  {
+   "id": "Common:BackupsAvailable",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Arxiv\" is the term for the room archive; backups are \"ehtiyat nüsxələr\".",
+   "was": "Arxivlər mövcuddur — hər arxiv üçün {{currency}}",
+   "s": "Ehtiyat nüsxələr mövcuddur — hər ehtiyat nüsxə üçün {{currency}}"
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Yükləyin\" means upload, topping up is \"doldurun\"; backup copies are \"ehtiyat nüsxələr\".",
+   "was": "Yedəkləmələr mövcud deyil — cüzdanı yükləyin",
+   "s": "Ehtiyat nüsxələr mövcud deyil — cüzdanı doldurun"
+  },
+  {
+   "id": "Common:AdditionalBackupsPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Əlavə yedəkləmələr 1 yedəkləmə üçün {{currency}}. <1>Təfərrüatlar</1>.",
+   "s": "Əlavə ehtiyat nüsxələr 1 ehtiyat nüsxə üçün {{currency}}. <1>Təfərrüatlar</1>."
+  },
+  {
+   "id": "Common:BackupDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Məlumatlarınızı qorumaq üçün yedək fayllar yaradın. Yedəklər əl ilə və ya avtomatik olaraq yaradılə bilər.",
+   "s": "Məlumatlarınızı qorumaq üçün ehtiyat nüsxə faylları yaradın. Ehtiyat nüsxələr əl ilə və ya avtomatik olaraq yaradıla bilər."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Cüzdanınız doldurulur və əlavə yedəkləmələr aktivləşdirilir. Bu adətən bir neçə saniyə çəkir.",
+   "s": "Cüzdanınız doldurulur və əlavə ehtiyat nüsxələr aktivləşdirilir. Bu adətən bir neçə saniyə çəkir."
+  },
+  {
+   "id": "Common:BackupPaywallCallbackStepActivate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Əlavə yedəkləmələr aktivləşdirilir",
+   "s": "Əlavə ehtiyat nüsxələr aktivləşdirilir"
+  },
+  {
+   "id": "Common:BackupPaywallCallbackSuccess",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Əlavə yedəkləmələr aktivləşdirildi",
+   "s": "Əlavə ehtiyat nüsxələr aktivləşdirildi"
+  },
+  {
+   "id": "Common:FreeBackupsPerMonthWithPrice",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Pulsuz yedəkləmələr: cari ay üçün {{value}}/{{maxValue}}. Əlavə yedəkləmələr 1 yedəkləmə üçün {{currency}}. <1>Təfərrüatlar</1>.",
+   "s": "Pulsuz ehtiyat nüsxələr: cari ay üçün {{value}}/{{maxValue}}. Əlavə ehtiyat nüsxələr 1 ehtiyat nüsxə üçün {{currency}}. <1>Təfərrüatlar</1>."
+  },
+  {
+   "id": "Common:PreparingBackup",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Yedək hazırlanır",
+   "s": "Ehtiyat nüsxə hazırlanır"
+  },
+  {
+   "id": "Common:AdditionalBackupsPriceWithActivation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Əlavə yedəkləmələr 1 yedəkləmə üçün {{currency}}. Yedəkləmə funksiyalarını <1>doldurun və aktivləşdirin</1>",
+   "s": "Əlavə ehtiyat nüsxələr 1 ehtiyat nüsxə üçün {{currency}}. Yedəkləmə funksiyaları üçün <1>doldurun və aktivləşdirin</1>"
+  },
+  {
+   "id": "Common:RoomsModuleDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Yedəkləməni məhz bunun üçün yaradılmış yeni otaqda, mövcud otaqlardan birində və ya sizin {{roomName}} otağınızda saxlayın.",
+   "s": "Ehtiyat nüsxəni məhz bunun üçün yaradılmış yeni otaqda, mövcud otaqlardan birində və ya sizin {{roomName}} otağınızda saxlayın."
+  },
+  {
+   "id": "Common:EnableBackupConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Yedəkləmə xidmətinin aktivləşdirilməsi cüzdan balansı kifayət etdiyi müddətdə bütün super administratorlara istənilən vaxt yedək yaratmağa imkan verəcək. Davam etmək istədiyinizə əminsiniz?",
+   "s": "Yedəkləmə xidmətinin aktivləşdirilməsi cüzdan balansı kifayət etdiyi müddətdə bütün super administratorlara istənilən vaxt ehtiyat nüsxə yaratmağa imkan verəcək. Davam etmək istədiyinizə əminsiniz?"
+  },
+  {
+   "id": "Common:DisableBackupConfirm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Yedəkləmə xidmətinin söndürülməsi super administratorların yedək yaratmasına imkan verməyəcək. Avtomatik yedəkləmə aktivdirsə, o, pulsuz kvota çərçivəsində aktiv qalacaq, lakin kvota tam istifadə edildikdən sonra birdəfəlik deaktiv ediləcək. Davam etmək istədiyinizə əminsiniz?",
+   "s": "Yedəkləmə xidmətinin söndürülməsi super administratorların ehtiyat nüsxə yaratmasına imkan verməyəcək. Avtomatik yedəkləmə aktivdirsə, o, pulsuz kvota çərçivəsində aktiv qalacaq, lakin kvota tam istifadə edildikdən sonra birdəfəlik deaktiv ediləcək. Davam etmək istədiyinizə əminsiniz?"
+  },
+  {
+   "id": "Common:DisableBackupConfirmWithoutQuota",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A backup copy is \"ehtiyat nüsxə\" elsewhere (Additional backups = Əlavə ehtiyat nüsxələr), here it is \"yedəkləmə/yedək\".",
+   "was": "Yedəkləmə xidmətinin söndürülməsi super administratorların yedək yaratmasına imkan verməyəcək. Avtomatik yedəkləmə aktivdirsə, o, deaktiv ediləcək. Davam etmək istədiyinizə əminsiniz?",
+   "s": "Yedəkləmə xidmətinin söndürülməsi super administratorların ehtiyat nüsxə yaratmasına imkan verməyəcək. Avtomatik yedəkləmə aktivdirsə, o, deaktiv ediləcək. Davam etmək istədiyinizə əminsiniz?"
+  },
+  {
+   "id": "Common:RoomsModule",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Ehtiyat otağı\" reads as a spare room; it is the room where the backup is stored.",
+   "was": "Ehtiyat otağı",
+   "s": "Ehtiyat nüsxə otağı"
+  },
+  {
+   "id": "Common:PerBackup",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English \"per\" is left in the text.",
+   "was": "{{currency}} per 1 ehtiyat nüsxə",
+   "s": "1 ehtiyat nüsxə üçün {{currency}}"
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"Ehtiyyat\" is misspelled.",
+   "was": "Ehtiyyat kodları",
+   "s": "Ehtiyat kodları"
+  },
+  {
+   "id": "BackupCodesDialog:BackupCodesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup codes are \"ehtiyat kodları\" in the dialog title, here they are \"rezerv kodları\".",
+   "was": "Telefonunuz əlçatan deyilsə, rezerv kodlardan istifadə edin.",
+   "s": "Telefonunuza girişiniz olmadıqda daxil olmaq üçün ehtiyat kodlarından istifadə edin."
+  },
+  {
+   "id": "Profile:ShowBackupCodes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Backup codes are \"ehtiyat kodları\" in the dialog title, here they are \"rezerv kodları\".",
+   "was": "Rezerv kodlarını göstər",
+   "s": "Ehtiyat kodlarını göstər"
+  },
+  {
+   "id": "Common:AdjustStorageToExactAmount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" as disk space is \"yaddaş\" elsewhere, here it is \"saxlama/depolama\".",
+   "was": "Depolamayı ehtiyac duyduğunuz dəqiq miqdara tənzimləyin",
+   "s": "Yaddaşı ehtiyac duyduğunuz dəqiq miqdara tənzimləyin"
+  },
+  {
+   "id": "Common:ReducedStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" as disk space is \"yaddaş\" elsewhere, here it is \"saxlama/depolama\".",
+   "was": "Azaldılmış saxlama",
+   "s": "Azaldılmış yaddaş"
+  },
+  {
+   "id": "Common:StorageAdjustment",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" as disk space is \"yaddaş\" elsewhere, here it is \"saxlama/depolama\".",
+   "was": "Saxlama tənzimlənməsi",
+   "s": "Yaddaş tənzimlənməsi"
+  },
+  {
+   "id": "Common:StorageUponRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" as disk space is \"yaddaş\" elsewhere, here it is \"saxlama/depolama\".",
+   "was": "{{amount}} həddini aşan əlavə saxlama tələb əsasında mövcuddur.",
+   "s": "{{amount}} həddini aşan əlavə yaddaş tələb əsasında mövcuddur."
+  },
+  {
+   "id": "Common:StorageUsed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" as disk space is \"yaddaş\" elsewhere, here it is \"saxlama/depolama\".",
+   "was": "<1>İstifadə olunan yer:</1> {{amount}}",
+   "s": "<1>İstifadə olunan yaddaş:</1> {{amount}}"
+  },
+  {
+   "id": "Common:ThirdPartyStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" as disk space is \"yaddaş\" elsewhere, here it is \"saxlama/depolama\".",
+   "was": "Üçüncü tərəf saxlama yeri",
+   "s": "Üçüncü tərəf yaddaşı"
+  },
+  {
+   "id": "Common:ReconnectStorage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"storage\" as disk space is \"yaddaş\" elsewhere, here it is \"saxlama/depolama\".",
+   "was": "Saxlanılan yeri yenidən qoşun",
+   "s": "Yaddaşı yenidən qoşun"
+  },
+  {
+   "id": "Common:StorageTariffDeactivated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"abunəyi\" and \"ödənilməmişlik\" are broken forms and \"storage\" is \"yaddaş\" elsewhere.",
+   "was": "Sizə məxsus əlavə saxlama abunəyi ödənilməmişlik səbəbindən deaktivləşdirilib.",
+   "s": "Əlavə yaddaş abunəliyiniz ödəniş edilmədiyi üçün deaktiv edilib."
+  },
+  {
+   "id": "Common:WantToCancelStoragePlan",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"əminsiz\" is misspelled and \"storage\" is \"yaddaş\" elsewhere.",
+   "was": "Əlavə saxlama abunəliyini ləğv etmək istədiyinizə əminsiz?",
+   "s": "Əlavə yaddaş abunəliyini ləğv etmək istədiyinizə əminsiniz?"
+  },
+  {
+   "id": "Common:TopUpToReactivateStorage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "\"ərzənizi\" is not a word (wallet = cüzdan) and \"Abunəçiliyinizi\" is not the term for subscription.",
+   "was": "Abunəçiliyinizi yenidən aktivləşdirmək üçün, xidmətlər vasitəsilə ərzənizi doldurun. Ödəniş tamamlandıqdan sonra, əlavə saxlama yeriniz yenidən əlçatan olacaq.",
+   "s": "Abunəliyinizi yenidən aktivləşdirmək üçün Xidmətlər vasitəsilə cüzdanınızı doldurun. Ödəniş tamamlandıqdan sonra əlavə yaddaşınız yenidən əlçatan olacaq."
+  },
+  {
+   "id": "Common:StorageWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says the storage \"reaches\" the limit instead of exceeding it, \"həcməniz\" is misspelled and \"storage\" is \"yaddaş\" elsewhere.",
+   "was": "Tam {{amount}} girişiniz ödənişli hesablaşma dövrünüzün sonuna qədər saxlanılacaq. Növbəti dövrün əvvəlində saxlama həcməniz yeni limitə çatsa, faktiki istifadəyə görə ödəniş ediləcək, yaxın olan {{storageUnit}} vahidinə yuvarlaqlaşdırılmaqla.",
+   "s": "Tam {{amount}} girişiniz ödənişli dövrünüzün sonuna qədər saxlanılacaq. Növbəti dövrün əvvəlində yaddaşınız yeni limiti aşarsa, faktiki istifadəyə görə ən yaxın {{storageUnit}} vahidinə yuvarlaqlaşdırılmaqla ödəniş tutulacaq."
+  },
+  {
+   "id": "CreateEditRoomDialog:ThirdPartyStoragePermanentSettingDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The variables are swapped: the storage title is called a folder and the folder name a depot.",
+   "was": "Fayllar {{thirdpartyTitle}} qovluğunda üçüncü tərəf \"{{thirdpartyFolderName}}\" deposunda saxlanılır.\n<strong>{{thirdpartyPath}}</strong>",
+   "s": "Fayllar üçüncü tərəf {{thirdpartyTitle}} yaddaşında, \"{{thirdpartyFolderName}}\" qovluğunda saxlanılır.\n<strong>{{thirdpartyPath}}</strong>"
+  },
+  {
+   "id": "Common:Billing",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called \"Ödənişlər\" in breadcrumbs and in \"Back to Billing\", here it is singular.",
+   "was": "Ödəniş",
+   "s": "Ödənişlər"
+  },
+  {
+   "id": "Common:BillingOverview",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Faktura\" is the term for invoice; the Billing section is \"Ödənişlər\".",
+   "was": "Faktura icmalı",
+   "s": "Ödənişlərin icmalı"
+  },
+  {
+   "id": "Common:NeedTopUpWallet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Yükləyin\" means upload; topping up is \"doldurun\", and \"çatışmaz vəsait var\" is not idiomatic.",
+   "was": "Cüzdanınızda çatışmaz vəsait var. Zəhmət olmasa cüzdanınızı yükləyin.",
+   "s": "Cüzdanınızda kifayət qədər vəsait yoxdur. Zəhmət olmasa cüzdanınızı doldurun."
+  },
+  {
+   "id": "Common:TopUpAndUpgrade",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"Yükle\" means upload and \"Yükselt\" is Turkish; the sibling buttons say \"Doldurun və ...\".",
+   "was": "Yüklə & Yükselt",
+   "s": "Doldurun və təkmilləşdirin"
+  },
+  {
+   "id": "Common:AddonActivationFailedHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Topping up the wallet is \"doldurmaq\" elsewhere, here it is \"artırmaq\".",
+   "was": "Kartınız yadda saxlanıldı və cüzdanınız uğurla artırıldı. Zəhmət olmasa, seçilmiş əlavəni yenidən aktivləşdirməyə çalışın.",
+   "s": "Kartınız yadda saxlanıldı və cüzdanınız uğurla dolduruldu. Zəhmət olmasa, seçilmiş əlavəni yenidən aktivləşdirməyə çalışın."
+  },
+  {
+   "id": "Common:StoragePaywallCallbackProcessingHint",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Topping up the wallet is \"doldurmaq\" elsewhere, here it is \"artırmaq\".",
+   "was": "Cüzdanınız artırılır və yaddaş aktivləşdirilir. Bu adətən bir neçə saniyə çəkir.",
+   "s": "Cüzdanınız doldurulur və yaddaş aktivləşdirilir. Bu adətən bir neçə saniyə çəkir."
+  },
+  {
+   "id": "Common:WalletTopUpCallbackStepDone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Topping up the wallet is \"doldurmaq\" elsewhere, here it is \"artırmaq\".",
+   "was": "Cüzdan {{price}} artırıldı",
+   "s": "Cüzdan {{price}} məbləğində dolduruldu"
+  },
+  {
+   "id": "Common:WalletTopUpGoToWallet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Wallet\" is \"cüzdan\" in most strings, here it is \"Pul Kisəsi\".",
+   "was": "Pul Kisəsinə Get",
+   "s": "Cüzdana keçin"
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "\"yeniden\" is Turkish and the verb is missing.",
+   "was": "Kredit limiti yeniden",
+   "s": "Krediti yenidən bu məbləğə çatdırın"
+  },
+  {
+   "id": "Common:SubscriptionAutoCancellation",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Subscription\" is \"Abunəlik\" elsewhere.",
+   "was": "Abunə {{finalDate}} tarixində avtomatik olaraq ləğv ediləcəkdir.",
+   "s": "Abunəlik {{finalDate}} tarixində avtomatik olaraq ləğv ediləcək."
+  },
+  {
+   "id": "Common:SubscriptionAutoRenewed",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Subscription\" is \"Abunəlik\" elsewhere; the same English has a correct translation in BusinessRenewalNotice.",
+   "was": "Abunə avtomatik olaraq {{finalDate}} tarixində yenilənmiş qiymət və spesifikasiyalar ilə davam edəcəkdir.",
+   "s": "Abunəlik {{finalDate}} tarixində yenilənmiş qiymət və spesifikasiyalarla avtomatik olaraq yenilənəcək."
+  },
+  {
+   "id": "Common:SubscriptionCancellation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"dayəndirmə\" is misspelled and the phrase is broken; subscription is \"abunəlik\".",
+   "was": "Abunə etməyi dayəndirmə",
+   "s": "Abunəliyin ləğvi"
+  },
+  {
+   "id": "Common:UpgradeToProBannerItemLicenseDescr",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"subscription\" is \"abunəlik\" elsewhere.",
+   "was": "Funksionallıq və təhlükəsizlik yeniləmələri üçün + 1 illik abunə.",
+   "s": "+ Funksionallıq və təhlükəsizlik yeniləmələri üçün 1 illik abunəlik."
+  },
+  {
+   "id": "Common:UpgradeSubscription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Yeniləmək\" is the word for renew/update; upgrading is \"təkmilləşdirmək\" elsewhere, so it is the same as \"Renew subscription\".",
+   "was": "Abunəliyi yeniləyin",
+   "s": "Abunəliyi təkmilləşdirin"
+  },
+  {
+   "id": "Common:UpgradePlan",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Yeniləmək\" is the word for renew/update; upgrading is \"təkmilləşdirmək\" elsewhere, so it is the same as \"Renew subscription\".",
+   "was": "Planı yeniləyin",
+   "s": "Planı təkmilləşdirin"
+  },
+  {
+   "id": "Common:PlanUpgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Yeniləmək\" is the word for renew/update; upgrading is \"təkmilləşdirmək\" elsewhere, so it is the same as \"Renew subscription\".",
+   "was": "Plan yenilənməsi",
+   "s": "Planın təkmilləşdirilməsi"
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Trash\" is \"Səbət\" elsewhere, here it is \"Zibil qutusu\".",
+   "was": "Zibil qutusuna köçürülür",
+   "s": "Səbətə köçürülür"
+  },
+  {
+   "id": "Common:RoleRoomManagerDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Room managers\" is rendered as room administrators, which is another role.",
+   "was": "Otaq administratorları təyin olunmuş otaqları idarə edə, yeni istifadəçiləri dəvət edə və səviyyələrindən aşağı rollar təyin edə bilərlər.",
+   "s": "Otaq menecerləri təyin olunmuş otaqları idarə edə, yeni istifadəçiləri dəvət edə və səviyyələrindən aşağı rollar təyin edə bilərlər."
+  },
+  {
+   "id": "Common:DiagramViewer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Viewer\" is \"izləyici\" elsewhere.",
+   "was": "Diaqram Baxıcı",
+   "s": "Diaqram İzləyicisi"
+  },
+  {
+   "id": "DocsConnect:PlanUsersTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"viewer\" is \"izləyici\" on the neighbouring labels, here it is \"baxıcı\".",
+   "was": "Ayda {{count}} unikal redaktoru və {{count}} unikal baxıcını əhatə edir. İstifadəçi ilk dəfə sənəd açdıqda yer tutur və dövrün sonuna qədər onu saxlayır.",
+   "s": "Ayda {{count}} unikal redaktoru və {{count}} unikal izləyicini əhatə edir. İstifadəçi ilk dəfə sənəd açdıqda yer tutur və dövrün sonuna qədər onu saxlayır."
+  },
+  {
+   "id": "EmptyView:CustomRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "\"Custom room\" is \"Fərdi otaq\"; \"şəxsi otaq\" means a personal/private room.",
+   "was": "Şəxsi otağa xoş gəlmisiniz",
+   "s": "Fərdi otağa xoş gəlmisiniz"
+  },
+  {
+   "id": "Common:SelectorInfoBarOfVDRDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Virtual Data Room\" is \"Virtual Məlumat Otağı\" elsewhere, and \"recipient\" is lost.",
+   "was": "Virtual Data Otağı vasitəsilə formanızı paylaşın. Otaq iştirakçılarına müvafiq rollar təyin edin ki, onlar formanı uyğun şəkildə doldura bilsinlər. Mövcud otağı seçin və ya yeni bir otaq yaradın.",
+   "s": "Virtual Məlumat Otağı vasitəsilə formanızı paylaşın. Otaq iştirakçılarına alıcı rolları təyin edin ki, onlar formanı uyğun şəkildə doldura bilsinlər. Mövcud otağı seçin və ya yeni bir otaq yaradın."
+  },
+  {
+   "id": "Files:MoveToPublicRoomTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"keçin\" means \"go to\"; moving items is \"köçürün\".",
+   "was": "Ümumi otağa keçin",
+   "s": "Ümumi otağa köçürün"
+  },
+  {
+   "id": "Common:ListContacts",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Əlaqətlər\" is a misspelling of \"Əlaqələr\".",
+   "was": "Əlaqətlər siyahısını göstər",
+   "s": "Əlaqələr siyahısını göstər"
+  },
+  {
+   "id": "Profile:NotificationsChannels",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Xəbər kanalları\" means news channels; notifications are \"bildirişlər\".",
+   "was": "Xəbər kanalları",
+   "s": "Bildiriş kanalları"
+  },
+  {
+   "id": "Notifications:FileActivityNotify",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"File\" is lost.",
+   "was": "Fəaliyyətə dair bildirişlər",
+   "s": "Fayl fəaliyyəti bildirişləri"
+  },
+  {
+   "id": "Common:LastActivityDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"activity\" is \"fəaliyyət\" elsewhere, including \"Last activity\".",
+   "was": "Son aktivlik tarixi",
+   "s": "Son fəaliyyət tarixi"
+  },
+  {
+   "id": "InfoPanel:HistoryEmptyScreenText",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Hərəkət\" means movement; activity is \"fəaliyyət\".",
+   "was": "Hərəkət tarixçəsi burada göstəriləcək",
+   "s": "Fəaliyyət tarixçəsi burada göstəriləcək"
+  },
+  {
+   "id": "Settings:DownloadLog",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A log is \"jurnal\" elsewhere, including the message next to it; \"gündəlik\" is a diary.",
+   "was": "Gündəliyi endirin",
+   "s": "Jurnalı endirin"
+  },
+  {
+   "id": "Common:Account",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"account\" is \"hesab\" elsewhere, here it is \"akkaunt\".",
+   "was": "Akkaunt",
+   "s": "Hesab"
+  },
+  {
+   "id": "Common:ConnectingAccount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"account\" is \"hesab\" elsewhere, here it is \"akkaunt\".",
+   "was": "Akkauntun qoşulması",
+   "s": "Hesabın qoşulması"
+  },
+  {
+   "id": "DeleteSelfProfileDialog:DeleteProfileInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It speaks of deleting the profile; the action disables the account.",
+   "was": "Elektron poçt ünvanına profilin silinməsi haqqında təlimatını göndər",
+   "s": "Hesabın deaktiv edilməsi təlimatını elektron poçt ünvanına göndərin"
+  },
+  {
+   "id": "ChangeUserTypeDialog:SuccessChangeUserType",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"user type\" is \"istifadəçi növü\" elsewhere, here it is \"tip\".",
+   "was": "İstifadəçi tipi müvəffəqiyyətlə dəyişdirildi",
+   "s": "İstifadəçi növü uğurla dəyişdirildi"
+  },
+  {
+   "id": "Common:DatabaseHost",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Ev sahibi\" is a person who hosts guests; a server host is \"Host\".",
+   "was": "Ev sahibi",
+   "s": "Host"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The second sentence about the activation link is lost.",
+   "was": "Qeydiyyatdan keçmək üçün, elektron poçt ünvanını daxil edin və Sorğunu göndər düyməsinə basın.",
+   "s": "Qeydiyyatdan keçmək üçün elektron poçt ünvanınızı daxil edin və Sorğunu göndər düyməsinə basın. Hesabınızı aktivləşdirmək üçün keçid olan mesaj göstərilən ünvana göndəriləcək."
+  },
+  {
+   "id": "Common:UserQuotaReached",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case: it must be \"limitinə çatılıb\".",
+   "was": "İstifadəçi kvota limiti çatılıb.",
+   "s": "İstifadəçi kvota limitinə çatılıb."
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesTitle",
+   "type": "missing_content",
+   "sev": "critical",
+   "d": "The key name is shown instead of a translation.",
+   "was": "EmptyView:EmptyTemplatesTitle",
+   "s": "Burada hələ şablon yoxdur"
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A stray colon that the other labels do not have.",
+   "was": "Domen:",
+   "s": "Domen"
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says \"invite your team\" instead of \"ready for the whole team\".",
+   "was": "Komandanızı dəvət edin",
+   "s": "Bütün komanda üçün hazırdır"
+  },
+  {
+   "id": "Settings:DisableAiServicesSettingsHidden",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A detached suffix \"-dən\" is left after the word.",
+   "was": "{{aiSettings}} bölməsi iş sahəsi -dən silinəcək.",
+   "s": "{{aiSettings}} bölməsi iş sahəsindən silinəcək."
+  },
+  {
+   "id": "DocsConnect:Plus",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan name PLUS is translated as \"ARTI\" here only.",
+   "was": "ARTI",
+   "s": "PLUS"
+  },
+  {
+   "id": "Webhooks:SecretKey",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Secret key\" is \"Gizli açar\" elsewhere; \"şifrə\" is a password.",
+   "was": "Gizli şifrə",
+   "s": "Gizli açar"
+  },
+  {
+   "id": "JavascriptSdk:Logo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Logo\" is \"Loqo\" elsewhere.",
+   "was": "Logo",
+   "s": "Loqo"
+  },
+  {
+   "id": "Ldap:LdapAttributeMapping",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Attribute mapping\" is \"Atributların Xəritələnməsi\" in the SSO settings, here it is another word.",
+   "was": "Xüsusiyyət xəritələşdirilməsi",
+   "s": "Atributların xəritələnməsi"
+  },
+  {
+   "id": "Common:Upgrade",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Yeniləyin\" means renew/update; upgrading the plan is \"təkmilləşdirmək\" elsewhere.",
+   "was": "Yeniləyin",
+   "s": "Təkmilləşdirin"
+  },
+  {
+   "id": "DocsConnect:TrialEndsOn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Upgrade\" is \"təkmilləşdirmək\" elsewhere, \"yeniləyin\" means renew.",
+   "was": "Sınaq müddətiniz {{date}} tarixində başa çatır. Nüsxənizi və məlumatlarınızı saxlamaq üçün yeniləyin.",
+   "s": "Sınaq müddətiniz {{date}} tarixində başa çatır. Nüsxənizi və məlumatlarınızı saxlamaq üçün planı təkmilləşdirin."
+  },
+  {
+   "id": "Webhooks:EventToTriggerThisWebhook",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"webhook\" is spelled \"webhook\" elsewhere, and \"vebhukunu\" has a wrong ending.",
+   "was": "Bu vebhukunu tətikləyəcək hadisə",
+   "s": "Bu webhooku tətikləyəcək hadisə"
+  },
+  {
+   "id": "Common:DashboardAIArbiterTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The feature is \"AI Arbitr\" elsewhere.",
+   "was": "AI Arbiter",
+   "s": "AI Arbitr"
+  },
+  {
+   "id": "Common:SomethingWentWrong",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "A capital letter in the middle of the sentence.",
+   "was": "Xəta baş Verdi.",
+   "s": "Xəta baş verdi."
+  },
+  {
+   "id": "Webhooks:From",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A detached case ending \"Dən\" instead of a word; the other date range says \"Başlanğıc\".",
+   "was": "Dən",
+   "s": "Başlanğıc"
+  }
+ ]
+}

@@ -1,0 +1,912 @@
+{
+ "lang": "lv",
+ "unit": "u06",
+ "at": "2026-12-24T15:55:52.064Z",
+ "hashes": "4525f0f457f3fb1337fefa842c776b9aae336a781895939518e809d4f6d1a20f232c22053341324f4052f14472fd082637d034b006eed28f13bae95affadd058a5421179bef49f82d716537584299ece67808d516a0ebd45f3e8fb9539104d34052211fbe9bee41b3d774fd820da03db55b0fa3884708a4169c4068212fcd25d5e43f26455495abe0bb24c772feab406fff73d13c386c3d3735f04fe88985326f00c3b84c3c3aa0239295c6992aaf98a1591d71ce9145dc858940dc68f2d15d0f58ebe5c1a931c777b9fc7552198d3a8a661d40a7190a98b10158454c653dc9830221ca9e900c3919293780d8fadef43a50f52b47df71701dad9fcea4f25b21055ec8be66c6b0c5499b46c6c4ee6a89ac0d0d54630e715574c1bdaa5c60cf4f4bad6c56647835c4056143a20a140e1df1aac6d39fb7b565d3f639d022fb12a1ecbfffd6bf564b7aa049f3649f3c0a7105483dbf0c56583d3fd94872ef0d53fc0bb22b9e878ee65fa1f84f1fd6d48505cb99abb4f3a24f580d3462c8d2ec1c98f4ad39bcdbc427b695c33f0cc476fc247223d9243af5e8210a7cbae7c4f3ec6c68a6fd70bce9362574faf6913a5c234f1d09655f2d96affad757b0424a055edfc97d93006a900a265495057cfd6c86a5f3d85feded6423fb196d78d8e3e73e4eb69cb10e9cf9edb92730d10eaec41457b4d84c975e42e601a0a73955f9f40c3a6b13b6a5f3b7b6bd4982e8be6a44a332515319c46ab4b2a6c146a8e53d5b420bc8935ab8c055951445e090a528646c9337d3ae2457ab3a3271b812f3233869f73454d4b977fd07691b105197055b7918bf9c6041ae987277838cd9fb0058f27d911e4a38b1513fa3059d5aadbafde3acc06094af7144cdca840e91461179300b51259976fb5c2a3d058c3f009d0182c0a43e527df0743c8710d85cd55ebf8083e2121587080b7b0d1ee01d8a2e3f764858cafa9e73eec6f1cc4b1c7f3a134f0a90c70c3fb43015f7375d5dd56e682ba04686e074974bbe1b37348bafc52de18ba325c9bac1aec1d830ac5239d331418170e9b4a0bd083cdcf0e5c7921aec654f73103c7eebcbde32fe9ed3e2a2cfe56c13fe59db5cadb9f79411adbbfefeb4b5ac9b0bc879bd9fe175ba60d0c866a2675ae6b7268afff92e269880277b2f5a45008a374307a4b05e1ef231c1f5a09cc58ca504806fbaa8170c1ea586512b34d4af8dd7c90dfb647b72986375f5a11a3d043ffb01ae61e5c4ffd4155d1cc930e68cfd3d8b7aaa79f023da5679d46b848aeaf4f0736cfaf457b1e4019d69372137f37fe72349975edbd314bd666f597166e61e5d2fdf54465c05082c4ee842959497e22fd52cd7c6d4365fec5b951f8a4de7132d6d113f8c0605d4df8f50158d64db995cf89a22bba349bfe322f1acaab4b798ae0197f55dbfad802b98c2ed086f27298d93abfa0a2d09441e81b11bbb8e1e0bc16f8af22d1ff86375a1290e9fd4754c5d2fbeaf8183a06ba680b79ffdd60b2cfa8aa40061e26b55a04ebd2a656c3548c6787b1391b0674f2fc1b06b64143373411cc4fec0123e91c88eb79b7e6b3231afc8606eff46920871e4175fa3ed1ae7ab8d76303da08937db08071fae98edbf4a0d1ec5084ed3760e47b512f089ce21af3253705b85540d8cd1494d039e272571bdf78826d728ed52dc1ab91854d00dbccd186c3d09ce00d1584ea6c5179f83abef0e0977f6a9c8962b10aeebf16344f2b1e50faa886fbf1ad5d6b18da293ea5ab688f4db45147bf2488e5c685ad35ded4642c2e5a99f176a36390d4046c94a033fe0231adfb8aece737f56a8df0abe2003c084bca4a5aa0b8d70bf044f96f252ca475ddf139ffccac12fc079aea02c7262f9aa77ad65de32bdfd20b28305f8bdab37336c35232ff8de3b22081b33043d049cf297d6252c909b3ee36a8d5c34734966276fc0943c2688b4effe9ed19c7078a93387f45c0870bc13190508e029192d6225189bec169a3599de8efe9e5efa5568091fe7b20c6a3b513fbad234aaf12807800f5b925a3ca699008e69988604ab288be6dbe7eefd2170a94353d8429c53c1436788b90e136044b30cd54924b5dae6af98893a2696b1ca1e8f943bc597c81fb7d92f11959b15fdc09c391a56329af7a0c5637b468f1b88bc414efc61bc1cfe3f1c506a155875a5b2ca8253a4c1468587c8c882d46c78f0519c72a97a360969d212e9ee37db1cf354827b528378d0544bb895b6113a04c4048bdcb73452bc1a71fd5d8d72b1c713f72c6ddea6f99594751878efd8eee02b0171dfd7cb41818a90395f89b77e6c47bfa6d252b7630b6387df0eacc3dcab11e76f9269d7c3bfdead3c015e9be04eb55c32205b505e4ba8a9b36fb4252b24d2fec1ae6914f7d1c36cf29af910c1c7bd007ba763512838a5aabf7b894a319bbfa8ab94022a13fe5efa21a5c86b09e6095c03c57726216cd516ce99c2e6e43aff06820790a219806751e37af53e12ff140763e2339010704444e36233ba41ce3e212d815ef8098e3203d9df5e9c159560522f56af09eeb4b",
+ "findings": [
+  {
+   "id": "Notifications:AdminSetupRequired",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English 'Admin' is left in and the phrase reads as 'setting up of Admin' instead of setup by an administrator.",
+   "was": "Admin iestatīšana nepieciešama",
+   "s": "Jākonfigurē administratoram"
+  },
+  {
+   "id": "Notifications:DailyFeedDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'īssavilkumu' is not a Latvian word; a digest is 'kopsavilkums'.",
+   "was": "Saņemiet ikdienas īssavilkumu ar {{organizationName}} {{productName}} jaunumiem un notikumiem.",
+   "s": "Saņemiet ikdienas kopsavilkumu ar {{organizationName}} {{productName}} jaunumiem un notikumiem."
+  },
+  {
+   "id": "Notifications:FileActivityNotify",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The singular 'Faila' speaks of one file; the toggle covers activity with all files.",
+   "was": "Faila aktivitātes paziņojumi",
+   "s": "Paziņojumi par failu aktivitātēm"
+  },
+  {
+   "id": "OAuth:AppsLimitReached",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An OAuth application is 'lietojumprogramma' in this section, not 'lietotne'.",
+   "was": "Jūs esat sasniedzis maksimālo lietotņu skaitu, ko varat izveidot. Lai pievienotu jaunu lietotni, izdzēsiet lietotni, kas jums vairs nav nepieciešama.",
+   "s": "Jūs esat sasniedzis maksimālo lietojumprogrammu skaitu, ko varat izveidot. Lai pievienotu jaunu lietojumprogrammu, izdzēsiet lietojumprogrammu, kas jums vairs nav nepieciešama."
+  },
+  {
+   "id": "OAuth:AppsLimitReachedWorkspace",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An OAuth application is 'lietojumprogramma' in this section, not 'lietotne'.",
+   "was": "Šī darbvieta ir sasniegusi maksimālo lietotņu skaitu. Lai pievienotu jaunu lietotni, izdzēsiet lietotni, kas vairs nav nepieciešama.",
+   "s": "Šī darbvieta ir sasniegusi maksimālo lietojumprogrammu skaitu. Lai pievienotu jaunu lietojumprogrammu, izdzēsiet lietojumprogrammu, kas vairs nav nepieciešama."
+  },
+  {
+   "id": "OAuth:AuthorizeLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label of the field with the authorization link is translated as a command 'authorize the link'.",
+   "was": "Autorizēt saiti",
+   "s": "Autorizācijas saite"
+  },
+  {
+   "id": "OAuth:ClientHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'izmantošanai par jūsu autentifikācijas veidu' is ungrammatical; 'as' must be 'kā' here.",
+   "was": "Akreditācijas dati OAuth 2.0 izmantošanai par jūsu autentifikācijas veidu.<br/> <strong>Piezīme:</strong> jebkurš uzņēmuma administrators, kurš zina lietotnes klienta ID, varēs izgūt informāciju par lietotni, tostarp lietotnes nosaukumu, autentifikācijas veidu, lietotnes tvērumu un novirzīšanas URI.",
+   "s": "Akreditācijas dati, lai izmantotu OAuth 2.0 kā autentifikācijas veidu.<br/> <strong>Piezīme:</strong> jebkurš uzņēmuma administrators, kurš zina lietotnes klienta ID, varēs izgūt informāciju par lietotni, tostarp lietotnes nosaukumu, autentifikācijas veidu, lietotnes tvērumus un novirzīšanas URI."
+  },
+  {
+   "id": "OAuth:Creator",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Sagatavotājs' means a preparer; the column shows who created the application.",
+   "was": "Sagatavotājs",
+   "s": "Izveidotājs"
+  },
+  {
+   "id": "OAuth:EditApp",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling heading 'New application' and the rest of the section use 'lietojumprogramma'.",
+   "was": "Rediģēt lietotni",
+   "s": "Rediģēt lietojumprogrammu"
+  },
+  {
+   "id": "OAuth:GenerateTokenDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'API zvanus' means phone calls; API calls are 'API izsaukumi'.",
+   "was": "Ģenerējot izstrādātāja piekļuves marķieri, jūs varēsiet veikt API zvanus savam kontam bez autorizācijas. Lai iegūtu piekļuves marķierus citiem lietotājiem, izmantojiet standarta OAuth plūsmu.",
+   "s": "Ģenerējot izstrādātāja piekļuves marķieri, jūs varēsiet veikt API izsaukumus savam kontam bez autorizācijas. Lai iegūtu piekļuves marķierus citiem lietotājiem, izmantojiet standarta OAuth plūsmu."
+  },
+  {
+   "id": "OAuth:GenerateTokenScope",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Tvēruma lietotnēm' is a calque that does not say the apps have a limited scope.",
+   "was": "Tvēruma lietotnēm marķierim būs tāds pats tvērums kā lietotnei.",
+   "s": "Lietotnēm ar ierobežotu tvērumu marķierim būs tāds pats tvērums kā lietotnei."
+  },
+  {
+   "id": "OAuth:GenerateTokenWarning",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'savam kontam' refers to whoever uses the token, while the text warns about the reader's account ('jūsu').",
+   "was": "Šo marķieri var izmantot, lai piekļūtu savam kontam (<1>{{supportEmail}}</1>), izmantojot API izsaukumus. Nedodiet to citiem. Noteikti nokopējiet šo marķieri tūlīt, jo tas vairs nebūs redzams.",
+   "s": "Šo marķieri var izmantot, lai piekļūtu jūsu kontam (<1>{{supportEmail}}</1>), izmantojot API izsaukumus. Nedodiet to citiem. Noteikti nokopējiet šo marķieri tūlīt, jo tas vairs nebūs redzams."
+  },
+  {
+   "id": "OAuth:InvalidToken",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The token is translated as 'atzīme' (a tag or mark) instead of 'marķieris'.",
+   "was": "Nepareiza atzīme",
+   "s": "Nederīgs marķieris"
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says 'to access the API authorization and further actions' instead of authorizing access to the API, and doubles 'piemēram' with 'utt.'.",
+   "was": "Izmantojiet OAuth 2.0, lai piekļūtu {{organizationName}} {{productName}} API autorizācijai un turpmākām darbībām, piemēram, piekļūtu failiem utt. Šeit jūs varat reģistrēt jaunu lietotni, pārvaldīt izveidotās lietotnes sarakstā, atspējot un iespējot tās.",
+   "s": "Izmantojiet OAuth 2.0, lai autorizētu piekļuvi {{organizationName}} {{productName}} API un veiktu tādas darbības kā piekļuve failiem. Šeit varat reģistrēt jaunas lietojumprogrammas, kā arī pārvaldīt, iespējot vai atspējot tās sarakstā."
+  },
+  {
+   "id": "OAuth:PrivacyPolicyURLHelpButton",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The genitive of 'vietrādis' is 'vietrāža', not 'vietrādes', and 'personas informācija' is not the term for personal data.",
+   "was": "Norādiet vietrādes URL saiti uz savu konfidencialitātes politiku, kurai jāatbilst piemērojamajiem tiesību aktiem un noteikumiem un kurā skaidri norādīts, kā jūs apkopojat, izmantojat, kopīgojat, saglabājat un citādi apstrādājat personas informāciju.",
+   "s": "Norādiet vietrāža URL saiti uz savu konfidencialitātes politiku, kurai jāatbilst piemērojamajiem tiesību aktiem un noteikumiem un kurā skaidri norādīts, kā jūs apkopojat, izmantojat, kopīgojat, saglabājat un citādi apstrādājat personas datus."
+  },
+  {
+   "id": "OAuth:Read",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission 'Read' is translated as the participle 'has been read'; its sibling is the verb 'Rakstīt'.",
+   "was": "Lasīts",
+   "s": "Lasīt"
+  },
+  {
+   "id": "OAuth:RedirectsURLS",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field label reads as a sentence 'redirects URLs' instead of the noun phrase 'redirect URLs'.",
+   "was": "Novirza vietrāžus URL",
+   "s": "Novirzīšanas vietrāži URL"
+  },
+  {
+   "id": "OAuth:ResetDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'pieteiktos nākamajai piekrišanai' means signing up for a consent, and 'Ņem vērā' is informal while the rest is formal.",
+   "was": "Ja atiestatīsiet klienta noslēpumu, visas aktīvās piekrišanas un autorizācija tiks atsauktas. Lai pieteiktos nākamajai piekrišanai, jāizmanto jauns klienta noslēpums. Ņem vērā, ka visiem lietotājiem atkal būs jāaizpilda piekrišanas ekrāns.",
+   "s": "Ja atiestatīsiet klienta noslēpumu, visas aktīvās piekrišanas un autorizācijas tiks atsauktas. Lai piemērotu nākamo piekrišanu, jāizmanto jauns klienta noslēpums. Ņemiet vērā, ka visiem lietotājiem atkal būs jāaizpilda piekrišanas ekrāns."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The verb 'pārtrauksiet' (you will stop) does not agree with the product as subject, and 'šeit: {{name}}' breaks the sentences.",
+   "was": "Kad atsauksiet piekrišanu {{organizationName}} {{productName}} autorizācijas datu izmantošanai pakalpojumā {{name}}, {{organizationName}} {{productName}} automātiski pārtrauksiet pieteikšanos šeit: {{name}}. Jūsu konts šeit: {{name}} netiks izdzēsts.",
+   "s": "Kad atsauksiet piekrišanu {{organizationName}} {{productName}} autorizācijas datu izmantošanai pakalpojumā {{name}}, {{organizationName}} {{productName}} automātiski pārtrauks jūs pieteikt pakalpojumā {{name}}. Jūsu konts pakalpojumā {{name}} netiks izdzēsts."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The present or past form 'pārtrauc' is used for a future result, and it is unclear who is signed in where.",
+   "was": "Kad atsauksiet piekrišanu {{organizationName}} {{productName}} autorizācijas datu izmantošanai pakalpojumos, {{organizationName}} {{productName}} automātiski pārtrauc pierakstīšanos. Jūsu konti netiks izdzēsti.",
+   "s": "Kad atsauksiet piekrišanu {{organizationName}} {{productName}} autorizācijas datu izmantošanai pakalpojumos, {{organizationName}} {{productName}} automātiski pārtrauks jūs tajos pieteikt. Jūsu konti netiks izdzēsti."
+  },
+  {
+   "id": "OAuth:RevokeConsentLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'{{name}} šeit: {{organizationName}}' garbles the sentence: the login is into the service by means of the product.",
+   "was": "Ja vēlaties atjaunot automātisko pieteikšanos {{name}} šeit: {{organizationName}} {{productName}}, jums tiks lūgts piešķirt piekļuvi sava {{productName}} konta datiem.",
+   "s": "Ja vēlaties atjaunot automātisko pieteikšanos pakalpojumā {{name}}, izmantojot {{organizationName}} {{productName}}, jums tiks lūgts piešķirt piekļuvi sava {{productName}} konta datiem."
+  },
+  {
+   "id": "OAuth:RevokeDialogDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The dangling participle says that an integration cannot reach the API by using this token, not that integrations that use it lose access.",
+   "was": "Jebkura integrācija, izmantojot šo marķieri, vairs nevarēs piekļūt API. Šo darbību nevar atsaukt.",
+   "s": "Integrācijas, kas izmanto šo marķieri, vairs nevarēs piekļūt API. Šo darbību nevar atsaukt."
+  },
+  {
+   "id": "OAuth:Scopes",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "OAuth scopes are 'tvērumi' in all the other strings of this section.",
+   "was": "Darbības jomas",
+   "s": "Tvērumi"
+  },
+  {
+   "id": "OAuth:Secret",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label of the client secret field is an adjective 'secret'; the noun used elsewhere is 'noslēpums'.",
+   "was": "Slepens",
+   "s": "Noslēpums"
+  },
+  {
+   "id": "OAuth:Token",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Pilnvara' is a power of attorney; the token is 'marķieris' everywhere else in this section.",
+   "was": "Pilnvara",
+   "s": "Marķieris"
+  },
+  {
+   "id": "PDFFormDialog:PDFFormSuccessfullyCreatedDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'uzaiciniet šajā telpā' has the wrong case (invite to a space is 'uz šo telpu') and there is a needless comma before 'vai'.",
+   "was": "Jūsu PDF veidlapa ir gatava aizpildīšanai. Kopējiet publisko saiti, lai sāktu veidlapas aizpildīšanas procesu, vai uzaiciniet citus lietotājus šajā telpā.",
+   "s": "Jūsu PDF veidlapa ir gatava aizpildīšanai. Kopējiet publisko saiti, lai sāktu veidlapas aizpildīšanas procesu, vai uzaiciniet uz šo telpu citus lietotājus."
+  },
+  {
+   "id": "PeopleTranslations:LDAPGroupTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'tas' does not agree with the feminine 'grupa', and 'jāpievieno vai jānoņem' is wrongly attached to it.",
+   "was": "Šī grupa ir ielādēta no LDAP. Ja jums tas ir jāpārdēvē, jāpievieno vai jānoņem lietotāji, skatiet LDAP direktoriju.",
+   "s": "Šī grupa ir ielādēta no LDAP. Ja jums tā ir jāpārdēvē vai jāpievieno vai jānoņem lietotāji, skatiet LDAP direktoriju."
+  },
+  {
+   "id": "PeopleTranslations:PendingInviteTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says the person is waiting for an invitation, while the invitation has been sent and is not accepted yet.",
+   "was": "Gaida uzaicinājumu",
+   "s": "Uzaicinājums gaida apstiprinājumu"
+  },
+  {
+   "id": "PeopleTranslations:RemoveGuestsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'no visām jūsu uzaicinātajām telpām' says that the rooms were invited, not the guests.",
+   "was": "Atlasītie viesi tiks izņemti no visām jūsu uzaicinātajām telpām. Šo darbību nevarēs atsaukt.",
+   "s": "Atlasītie viesi tiks noņemti no visām telpām, uz kurām tos uzaicinājāt. Šo darbību nevarēs atsaukt."
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyConnected",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Piegādātājs' is a supplier of goods; a service provider is 'pakalpojumu sniedzējs'.",
+   "was": "Piegādātājs ir veiksmīgi savienots",
+   "s": "Pakalpojumu sniedzējs ir veiksmīgi pievienots"
+  },
+  {
+   "id": "Profile:ProviderSuccessfullyDisconnected",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Piegādātājs' is a supplier of goods; a service provider is 'pakalpojumu sniedzējs'.",
+   "was": "Piegādātājs ir veiksmīgi atvienots",
+   "s": "Pakalpojumu sniedzējs ir veiksmīgi atvienots"
+  },
+  {
+   "id": "Profile:TelegramAccountDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Connect button is labelled 'Pievienot', not 'Savienot'.",
+   "was": "Lai saņemtu sava konta paziņojumus Telegram, sekojiet zemāk esošajai saitei vai noklikšķiniet uz Savienot.",
+   "s": "Lai saņemtu sava konta paziņojumus Telegram, sekojiet zemāk esošajai saitei vai noklikšķiniet uz Pievienot."
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'telegramu paziņojumiem' means notifications of telegrams; the name of the Telegram app is lost.",
+   "was": "Jūsu @{{username}} konts ir savienots telegramu paziņojumiem. Jūs varat atvienoties no šā konta. Šajā gadījumā jūs nesaņemsiet paziņojumus.",
+   "s": "Jūsu @{{username}} konts ir pievienots Telegram paziņojumiem. Jūs varat atvienot šo kontu. Šādā gadījumā jūs nesaņemsiet paziņojumus."
+  },
+  {
+   "id": "SMTPSettings:SendTestMail",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'testa pastu' means mail as a service, not one message, and the settings text calls this button 'Nosūtīt testa ziņu'.",
+   "was": "Nosūtiet testa pastu",
+   "s": "Nosūtīt testa ziņu"
+  },
+  {
+   "id": "SendInviteDialog:SendInviteAgainDialog",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Pending status is shown as 'Gaida apstiprinājumu' in the interface, not 'Gaida'.",
+   "was": "Uzaicinājums atkal tiks nosūtīts atlasītajiem lietotājiem ar statusu Gaida.",
+   "s": "Uzaicinājums atkal tiks nosūtīts atlasītajiem lietotājiem ar statusu \"Gaida apstiprinājumu\"."
+  },
+  {
+   "id": "Settings:APIGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The verb 'Read' is lost, unlike the sibling link 'Lasīt OAuth 2.0 ceļvedi'.",
+   "was": "API ceļvedis",
+   "s": "Lasīt API ceļvedi"
+  },
+  {
+   "id": "Settings:APIKeyExpired",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma before 'un' that joins two clauses with different subjects is missing.",
+   "was": "Šīs API atslēgas derīguma termiņš ir beidzies un tā vairs nav aktīva",
+   "s": "Šīs API atslēgas derīguma termiņš ir beidzies, un tā vairs nav aktīva"
+  },
+  {
+   "id": "Settings:AccountAlreadyExists",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Konto' is not the Latvian nominative; the word is 'konts'.",
+   "was": "Konto jau eksistē",
+   "s": "Konts jau pastāv"
+  },
+  {
+   "id": "Settings:AccountsUsersWithoutEmails",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'atradām lietotājiem' has the wrong case; the object must be accusative 'lietotājus'.",
+   "was": "Mēs atradām <1>{{users}} lietotājiem</1>, kuriem nav e-pasta adrešu. Jūs varat pievienot nepieciešamos datus viņu kontos nākamajā posmā.",
+   "s": "Mēs atradām <1>{{users}} lietotājus</1>, kuriem nav e-pasta adrešu. Nākamajā solī varat pievienot nepieciešamos datus viņu kontiem."
+  },
+  {
+   "id": "Settings:AdManagement",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Reklamu' lacks the long vowel in 'reklāmu', and management is 'pārvaldība' in the other section titles.",
+   "was": "Reklamu vadība",
+   "s": "Reklāmu pārvaldība"
+  },
+  {
+   "id": "Settings:AddEmails",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It speaks of adding email messages, while the step adds email addresses.",
+   "was": "E-pasta ziņojumu pievienošana nepilnīgiem kontiem",
+   "s": "E-pasta adrešu pievienošana nepilnīgiem kontiem"
+  },
+  {
+   "id": "Settings:ApiKeysCardDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'atslavas' is a broken word and 'visus' does not agree with the feminine 'atslēgas'.",
+   "was": "Izveidojiet un pārvaldojiet visus API atslavas jūsu {{organizationName}} {{productName}}.",
+   "s": "Izveidojiet un pārvaldiet visas sava {{organizationName}} {{productName}} API atslēgas."
+  },
+  {
+   "id": "Settings:BlankPresentation",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Būta' is a nonsense word here; the name must say 'blank'.",
+   "was": "Būta prezentācija",
+   "s": "Tukša prezentācija"
+  },
+  {
+   "id": "Settings:BruteForceProtection",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It reads as protection by means of brutal force instead of protection against brute-force attacks.",
+   "was": "Brutālā spēka aizsardzība",
+   "s": "Aizsardzība pret rupja spēka uzbrukumiem"
+  },
+  {
+   "id": "Settings:ByApp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pēc' means 'after' or 'according to'; the method is by means of the app, and the app is an authenticator app.",
+   "was": "Pēc autentifikācijas lietotnes",
+   "s": "Ar autentifikatora lietotni"
+  },
+  {
+   "id": "Settings:BySms",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pēc SMS' reads as 'after an SMS' instead of 'by SMS'.",
+   "was": "Pēc SMS",
+   "s": "Ar SMS"
+  },
+  {
+   "id": "Settings:CustomTitlesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The page is called both 'Laipni lūdzam lapa' and 'Sveiciena lapa'; the first is an undeclinable calque.",
+   "was": "Iestatiet noklusējuma nosaukumu, kas tiek rādīts Laipni lūdzam lapā un e-pasta paziņojumu 'No' laukā.",
+   "s": "Iestatiet noklusējuma nosaukumu, kas tiek rādīts sveiciena lapā un e-pasta paziņojumu laukā \"No\"."
+  },
+  {
+   "id": "Settings:CustomTitlesSettingsNavDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "One string names the same page 'Sveiciena lapa' and 'Laipni lūdzam lapa'.",
+   "was": "Sveiciena lapas iestatījumi ir veids, kā mainīt noklusējuma darbvietas nosaukumu, kas tiek rādīts jūsu darbvietas Laipni lūdzam lapā. Tas pats nosaukums tiek izmantots arī jūsu darbvietas e-pasta paziņojumu laukam \"No\".",
+   "s": "Sveiciena lapas iestatījumi ir veids, kā mainīt noklusējuma darbvietas nosaukumu, kas tiek rādīts jūsu darbvietas sveiciena lapā. Tas pats nosaukums tiek izmantots arī jūsu darbvietas e-pasta paziņojumu laukā \"No\"."
+  },
+  {
+   "id": "Settings:CustomTitlesWelcome",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Laipni lūdzam lapa' is an ungrammatical calque; the settings strings call it 'Sveiciena lapa'.",
+   "was": "Laipni lūdzam lapa",
+   "s": "Sveiciena lapa"
+  },
+  {
+   "id": "Settings:DataImportAdminLimitExceeded",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Admins are called 'pārvaldnieki' (managers) and 'administrētāji' instead of 'administratori'.",
+   "was": "Pārvaldnieku limits pārsniegts. Lai turpinātu, lūdzu, vai nu pielāgojiet administrētāju skaitu, vai palieliniet administrētāju limitu.",
+   "s": "Administratoru limits ir pārsniegts. Lai turpinātu, lūdzu, pielāgojiet administratoru skaitu vai palieliniet administratoru limitu."
+  },
+  {
+   "id": "Settings:DataImportDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition 'uz' is missing, so the product reads as the service the data comes from.",
+   "was": "Importējiet datus no cita pakalpojuma {{organizationName}} {{productName}}, tostarp visus lietotājus un viņu personīgos un kopīgotos dokumentus.",
+   "s": "Importējiet datus no cita pakalpojuma uz {{organizationName}} {{productName}}, tostarp visus lietotājus un viņu personīgos un kopīgotos dokumentus."
+  },
+  {
+   "id": "Settings:DeletePortalInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Pirms izdzēst' is ungrammatical, 'your' is lost, and a stray space stands inside the link.",
+   "was": "Pirms izdzēst darbvietu, pārliecinieties, vai automātiska norēķināšanās ir izslēgta. Automātisko norēķinu statusu varat pārbaudīt <1> Stripe klientu portālā</1>.",
+   "s": "Pirms izdzēšat darbvietu, pārliecinieties, ka automātiskie norēķini ir izslēgti. Automātisko norēķinu statusu varat pārbaudīt <1>savā Stripe klientu portālā</1>."
+  },
+  {
+   "id": "Settings:DisableAiServicesConfirm",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'atjaunot' means restore or update rather than re-enable, and 'Vai esat droši' is a calque.",
+   "was": "Jūs varat atjaunot {{aiServices}} jebkurā laikā. Vai esat droši, ka vēlaties turpināt?",
+   "s": "Jūs varat jebkurā laikā atkārtoti iespējot {{aiServices}}. Vai tiešām vēlaties turpināt?"
+  },
+  {
+   "id": "Settings:DisableAiServicesDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'tiks veikti grozījumi' is said of amendments to laws; the text must say that the changes take effect.",
+   "was": "Izslēdzot {{organizationName}} MI, tiks veikti šādi grozījumi:",
+   "s": "Ja atspējosiet {{organizationName}} MI, stāsies spēkā šādas izmaiņas:"
+  },
+  {
+   "id": "Settings:DisableAiServicesServicesDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'deaktivētas' is feminine, but the inserted name 'MI aģenti un rīki' is masculine.",
+   "was": "Maksas {{aiServices}} tiks deaktivētas.",
+   "s": "Maksas {{aiServices}} tiks deaktivizēti."
+  },
+  {
+   "id": "Settings:DocsConnectPromoDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says to connect the service to Docs Connect, while Docs Connect is the means of connecting it.",
+   "was": "Savienojiet mākonī izvietotu {{organizationName}} {{editorsName}} pakalpojumu ar Docs Connect — vienkārši ielīmējiet tā adresi augstāk. Bez instalēšanas, bez uzturēšanas, ar savām atslēgām.",
+   "s": "Pievienojiet mākonī izvietotu {{organizationName}} {{editorsName}} pakalpojumu, izmantojot Docs Connect — vienkārši ielīmējiet tā adresi augstāk. Bez instalēšanas, bez uzturēšanas, ar savām atslēgām."
+  },
+  {
+   "id": "Settings:DocumentService",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'apkalpošana' means maintenance or customer care, not a software service.",
+   "was": "Dokumentu apkalpošana",
+   "s": "Dokumentu pakalpojums"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlApi",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The colloquial 'serviss' is used for a service that is 'pakalpojums' elsewhere.",
+   "was": "Dokumentu rediģēšanas servisa adrese",
+   "s": "Dokumentu rediģēšanas pakalpojuma adrese"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'apkalpošana' means maintenance, not a software service, and the sibling string uses yet another name.",
+   "was": "Dokumentu apkalpošanas adrese iekšējiem pieprasījumiem no darbvietas",
+   "s": "Dokumentu pakalpojuma adrese iekšējiem pieprasījumiem no darbvietas"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlPortal",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'Dokumentu dienests' reads as a government office and differs from the name in the sibling strings.",
+   "was": "Darbvietas adrese iekšējiem pieprasījumiem no Dokumentu dienesta",
+   "s": "Darbvietas adrese iekšējiem pieprasījumiem no dokumentu pakalpojuma"
+  },
+  {
+   "id": "Settings:DocumentServiceSecretKeySubtitle",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'atslēgt' also means unlock, which misleads next to a key field; disable is 'atspējot'.",
+   "was": "Atstāt tukšu, lai atslēgtu",
+   "s": "Atstāt tukšu, lai atspējotu"
+  },
+  {
+   "id": "Settings:EmbedSDK",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "'Iembeddingas' is an English word with a Latvian ending; other strings say 'iegulšanas SDK'.",
+   "was": "Iembeddingas SDK",
+   "s": "Iegulšanas SDK"
+  },
+  {
+   "id": "Settings:EmbedSDKDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Ieklejiet' is misspelled and means gluing in; embedding is 'iegult', and interface is 'saskarne'.",
+   "was": "Ieklejiet visu darbvietu vai tās daļu savā tīmekļa interfeisā.",
+   "s": "Iegultiet visu darbvietu vai tās daļu savā tīmekļa saskarnē."
+  },
+  {
+   "id": "Settings:EnterNumber",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'numurs' is an identifying number; a quantity is 'skaitlis'.",
+   "was": "Ievadīt numuru",
+   "s": "Ievadiet skaitli"
+  },
+  {
+   "id": "Settings:ErrorsWereFound",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The sentence starts with a lowercase letter and the participle does not agree with a plural count.",
+   "was": "atrasta {{errors}} kļūda(-s)",
+   "s": "Atrastas kļūdas: {{errors}}"
+  },
+  {
+   "id": "Settings:GotAnyProblems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'problēma' is feminine and has a long vowel; 'kādi problemi' is wrong.",
+   "was": "Vai ir kādi problemi? Sazinieties ar mūsu <1>atbalsta komandu</1>",
+   "s": "Vai ir kādas problēmas? Sazinieties ar mūsu <1>atbalsta komandu</1>"
+  },
+  {
+   "id": "Settings:IPSecurityMobileDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order in 'ierobežotu darbvietā pieslēgšanos' is broken.",
+   "was": "IP drošība tiek izmantota, lai ierobežotu darbvietā pieslēgšanos no visām IP adresēm, izņemot noteiktas adreses.",
+   "s": "IP drošība tiek izmantota, lai ierobežotu pieteikšanos darbvietā no visām IP adresēm, izņemot noteiktas adreses."
+  },
+  {
+   "id": "Settings:ImportFromPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The product name Workspace is translated as the common noun 'darbvieta', so the user cannot tell which product the import is from.",
+   "was": "Importēt no {{organizationName}} darbvietas",
+   "s": "Importēt no {{organizationName}} Workspace"
+  },
+  {
+   "id": "Settings:KeyLifetime",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'lietderīgās lietošanas laiks' is an accounting term for assets; the validity of a key is 'derīguma laiks'.",
+   "was": "Atslēgas lietderīgās lietošanas laiks",
+   "s": "Atslēgas derīguma laiks"
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Two unconnected nominatives do not form a label.",
+   "was": "Licences ierobežojums Administratori:",
+   "s": "Administratoru licences ierobežojums:"
+  },
+  {
+   "id": "Settings:LoginHistoryCampaignHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Nodrošiniet darbvietu' means 'provide a workspace', not 'make it secure'.",
+   "was": "Nodrošiniet savu darbvietu",
+   "s": "Aizsargājiet savu darbvietu"
+  },
+  {
+   "id": "Settings:NoEventsHereYet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'pasākums' is an organised social event; a logged event is 'notikums'.",
+   "was": "Šeit vēl nav neviena pasākuma",
+   "s": "Šeit vēl nav neviena notikuma"
+  },
+  {
+   "id": "Settings:NotModified",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Neizmaiēts' is a broken word.",
+   "was": "Neizmaiēts",
+   "s": "Nav mainīts"
+  },
+  {
+   "id": "Settings:OAuthDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'piekļuve' does not agree in case with 'darbībām', and 'un vairāk' is a calque.",
+   "was": "Izmantojiet {{organizationName}} {{productName}} API autorizācijai un darbībām, piemēram, failu piekļuve un vairāk.",
+   "s": "Izmantojiet {{organizationName}} {{productName}} API autorizācijai un tādām darbībām kā piekļuve failiem un citām."
+  },
+  {
+   "id": "Settings:PluginDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'savienojiet ar trešo pušu pakalpojumiem' lacks an object, and 'lietotāja pieredzi' should be 'lietošanas pieredzi'.",
+   "was": "Paplašiniet savas darbvietas funkcionalitāti, savienojiet ar trešo pušu pakalpojumiem vai uzlabojiet esošo lietotāja pieredzi.",
+   "s": "Paplašiniet savas darbvietas funkcionalitāti, pievienojiet trešo pušu pakalpojumus vai uzlabojiet esošo lietošanas pieredzi."
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'uz' needs the accusative: 'uz sākotnējo stāvokli'; undo is 'atsaukt'.",
+   "was": "Vai esat pārliecināti, ka vēlaties atiestatīt pašreizējo šablonu uz sākotnējā stāvokļa?\nŠo darbību nevarēs atcelt.",
+   "s": "Vai tiešām vēlaties atiestatīt pašreizējo veidni uz tās noklusējuma stāvokli?\nŠo darbību nevarēs atsaukt."
+  },
+  {
+   "id": "Settings:RestAPIDescription",
+   "type": "style",
+   "sev": "major",
+   "d": "The informal 'Izveido' is mixed with the formal 'kolaborējiet', and 'kolaborējiet ar dokumentiem ar komandām' is an ungrammatical calque.",
+   "was": "Izveido savu produktivitātes platformu, balstītu uz {{organizationName}} {{productName}}, un kolaborējiet ar dokumentiem ar komandām, klientiem un partneriem.",
+   "s": "Izveidojiet savu produktivitātes platformu, kuras pamatā ir {{organizationName}} {{productName}}, un strādājiet ar dokumentiem kopā ar komandām, klientiem un partneriem."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check users' means tick them in the list, but 'Pārbaudiet' tells the admin to verify them.",
+   "was": "Pārbaudiet lietotājus no saraksta, lai importētu {{organizationName}} {{productName}}. Lietotāji no Google Workspace tiks importēti bez vārda / uzvārda, un tā vietā tiks izmantots viņu e-pasta vārds. Lietotāju vārdus var mainīt pēc importēšanas. Lietotāji, kas jau pastāv {{organizationName}} {{productName}}, ir iezīmēti ar zaļu krāsu un pēc noklusējuma nav atzīmēti.",
+   "s": "Atzīmējiet sarakstā lietotājus, kurus importēt uz {{organizationName}} {{productName}}. Lietotāji no Google Workspace tiks importēti bez vārda un uzvārda, un to vietā tiks izmantots viņu e-pasta vārds. Lietotāju vārdus var mainīt pēc importēšanas. Lietotāji, kas jau ir {{organizationName}} {{productName}}, ir iezīmēti ar zaļu krāsu un pēc noklusējuma nav atzīmēti."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pārbaudiet' tells the admin to verify the users instead of ticking them, and 'e-pasta ziņojumiem' means email messages, not addresses.",
+   "was": "Pārbaudiet lietotājus no saraksta, lai importētu {{organizationName}} {{productName}}. Var atlasīt tikai lietotājus ar e-pasta ziņojumiem. Lietotāji, kas jau pastāv {{organizationName}} {{productName}}, ir iezīmēti ar zaļu krāsu un pēc noklusējuma nav atzīmēti.",
+   "s": "Atzīmējiet sarakstā lietotājus, kurus importēt uz {{organizationName}} {{productName}}. Var atlasīt tikai lietotājus ar e-pasta adresēm. Lietotāji, kas jau ir {{organizationName}} {{productName}}, ir iezīmēti ar zaļu krāsu un pēc noklusējuma nav atzīmēti."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check users' means tick them in the list, but 'Pārbaudiet' tells the admin to verify them.",
+   "was": "Pārbaudiet lietotājus no saraksta, lai importētu {{organizationName}} {{productName}}. Lietotāji, kas jau pastāv {{organizationName}} {{productName}}, ir iezīmēti ar zaļu krāsu un pēc noklusējuma nav atzīmēti.",
+   "s": "Atzīmējiet sarakstā lietotājus, kurus importēt uz {{organizationName}} {{productName}}. Lietotāji, kas jau ir {{organizationName}} {{productName}}, ir iezīmēti ar zaļu krāsu un pēc noklusējuma nav atzīmēti."
+  },
+  {
+   "id": "Settings:SettingPasswordStrengthMobileDescription",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The participle clause lacks its comma, and brute force is 'rupjš spēks' in the other strings.",
+   "was": "Paroles stipruma iestatījumi ir veids, kā noteikt paroles efektivitāti pretojoties minējumiem un brutāla spēka uzbrukumiem.",
+   "s": "Paroles stipruma iestatījumi ir veids, kā noteikt, cik efektīvi parole pretojas minēšanai un rupja spēka uzbrukumiem."
+  },
+  {
+   "id": "Settings:SharedFilesAndFoldersDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says the files are in shared use at other users, while they were shared by other users.",
+   "was": "Faili un mapes, kuras kopīgā lietošanā ir pie citiem lietotājiem, tiks importēti uz <1>{{sectionName}}</1>.<br><1>Lūdzu, ņemiet vērā:</1> importa procesā daži piekļuves tiesību līmeņi var tikt zaudēti.",
+   "s": "Citu lietotāju kopīgotie faili un mapes tiks importēti uz <1>{{sectionName}}</1>.<br><1>Lūdzu, ņemiet vērā:</1> importēšanas laikā dažas piekļuves tiesības var tikt zaudētas."
+  },
+  {
+   "id": "Settings:StartEmbedding",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'ieklejinošanu' is a broken word; embedding is 'iegulšana'.",
+   "was": "Sākt ieklejinošanu",
+   "s": "Sākt iegulšanu"
+  },
+  {
+   "id": "Settings:TimeZone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Laika zona' is a calque; the page title and other strings say 'laika josla'.",
+   "was": "Laika zona",
+   "s": "Laika josla"
+  },
+  {
+   "id": "Settings:TwoFactorAuthSave",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Lai pieteiktos' means 'to sign in' (or to apply for something), while the button applies the settings.",
+   "was": "Lai pieteiktos, noklikšķiniet uz tālāk esošās pogas <strong>Saglabāt</strong>.",
+   "s": "Lai lietotu izmaiņas, noklikšķiniet uz tālāk esošās pogas <strong>Saglabāt</strong>."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "There is no section 'Konti (Accounts)'; it is called 'Kontakti', and the English word is left in.",
+   "was": "Vienotās pierakstīšanās atribūtu atbilstība ierakstiem sadaļā Konti (Accounts).",
+   "s": "Vienotās pierakstīšanās atribūtu atbilstība ierakstiem sadaļā Kontakti."
+  },
+  {
+   "id": "SingleSignOn:CustomEntryTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Apraksts' is a description; the field this tooltip explains is called 'paraksts' (caption).",
+   "was": "Apraksts pogai, ko izmanto, lai pieteiktos darbvietā, izmantojot vienotās pierakstīšanās pakalpojumu",
+   "s": "Paraksts pogai, ko izmanto, lai pieteiktos darbvietā, izmantojot vienotās pierakstīšanās pakalpojumu"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURLTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "SAML assertions are 'apgalvojumi' in the field label and other strings, not 'apliecinājumi'.",
+   "was": "Pakalpojumu sniedzēja URL adrese, kur tas saņem un apstrādā apliecinājumus no identitātes nodrošinātāja",
+   "s": "Pakalpojumu sniedzēja URL adrese, kur tas saņem un apstrādā apgalvojumus no identitātes nodrošinātāja"
+  },
+  {
+   "id": "SingleSignOn:ServiceProviderSettingsDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'vienreizēja pierakstīšanās' means signing in one time; the feature is 'vienotā pierakstīšanās'.",
+   "was": "Konfigurējiet pakalpojumu sniedzēja iestatījumus un pievienojiet pakalpojumu sniedzēja sertifikātus vienreizējai pierakstīšanai.",
+   "s": "Konfigurējiet pakalpojumu sniedzēja iestatījumus un pievienojiet pakalpojumu sniedzēja sertifikātus vienotajai pierakstīšanai."
+  },
+  {
+   "id": "SingleSignOn:UsedFor",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'Izmanto priekšmetam' (uses for an object) is nonsense; the label asks what the certificate is used for.",
+   "was": "Izmanto priekšmetam",
+   "s": "Izmantošanas mērķis"
+  },
+  {
+   "id": "SingleSignOn:idpSigningAlgorithm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Noklusais' means silent, and the algorithm verifies the signature, not the act of signing.",
+   "was": "Noklusais parakstīšanas verifikācijas algoritms",
+   "s": "Noklusējuma paraksta verifikācijas algoritms"
+  },
+  {
+   "id": "SingleSignOn:spSignResponseRequest",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The sibling checkboxes use the verb 'Parakstīt', this one a noun.",
+   "was": "Izrakstīšanās atbilžu parakstīšana",
+   "s": "Parakstīt izrakstīšanās atbildes"
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ClickButtonBelow",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'norīciet paroli' means 'appoint a password'; a password is set with 'iestatīt'.",
+   "was": "Ja vēlaties pieslēgties, izmantojot savu e-pastu, lūdzu, norīciet savu paroli. <br/> Kad būsiet gatavs, lūdzu, noklikšķiniet uz tālāk esošās pogas.",
+   "s": "Ja vēlaties pieteikties, izmantojot savu e-pastu, lūdzu, iestatiet savu paroli. <br/> Kad būsiet gatavs, lūdzu, noklikšķiniet uz tālāk esošās pogas."
+  },
+  {
+   "id": "SocialAuthWelcomeDialog:ReviewAccountDetails",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'savus konta datus' has the wrong case and 'atcerieties' says 'remember' instead of 'take a moment'.",
+   "was": "Lūdzu, atcerieties pārskatīt savus konta datus:",
+   "s": "Lūdzu, veltiet brīdi, lai pārskatītu sava konta datus:"
+  },
+  {
+   "id": "UploadPanel:QuotaExceededDuringUpload",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The singular 'augšupielādēts' does not agree with a number of files.",
+   "was": "<0>{{uploaded}} no {{total}}</0> augšupielādēts. Krātuves kvota pārsniegta — <1>skatīt detaļas</1>.",
+   "s": "Augšupielādēti <0>{{uploaded}} no {{total}}</0>. Krātuves kvota ir pārsniegta — <1>skatīt detaļas</1>."
+  },
+  {
+   "id": "WebPlugins:NotNeedSettings",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The debitive 'jāievada' takes the nominative 'iestatījumi', not the accusative.",
+   "was": "Nav jāievada iestatījumus",
+   "s": "Nav jāievada iestatījumi"
+  },
+  {
+   "id": "WebPlugins:PluginSDKDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The page is named with 'Pievienotājprogramma', while a plugin is 'spraudnis' in the same string and elsewhere.",
+   "was": "Izmantojiet Plugin SDK, lai pievienotu jaunu funkcionalitāti, savienotu trešo pušu pakalpojumus vai uzlabotu esošo pieredzi. Apskatiet tālāk esošos spraudņu paraugus, kuru pirmkods ir pieejams vietnē {{github}}. Atveriet <1>Pievienotājprogrammas SDK</1> sadaļā Izstrādātāja rīki, lai tos iespējotu savai darbvietai.",
+   "s": "Izmantojiet Plugin SDK, lai pievienotu jaunu funkcionalitāti, savienotu trešo pušu pakalpojumus vai uzlabotu esošo pieredzi. Apskatiet tālāk esošos spraudņu paraugus, kuru pirmkods ir pieejams vietnē {{github}}. Atveriet <1>Spraudņu SDK</1> sadaļā Izstrādātāja rīki, lai tos iespējotu savai darbvietai."
+  },
+  {
+   "id": "Webhooks:EventID",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pasākums' is an organised social event; a webhook event is 'notikums'.",
+   "was": "Pasākuma ID",
+   "s": "Notikuma ID"
+  },
+  {
+   "id": "Webhooks:EventTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pasākums' is an organised social event; a webhook event is 'notikums'.",
+   "was": "Pasākuma laiks",
+   "s": "Notikuma laiks"
+  },
+  {
+   "id": "Webhooks:EventType",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Pasākums' is an organised social event; a webhook event is 'notikums'.",
+   "was": "Pasākuma tips",
+   "s": "Notikuma tips"
+  },
+  {
+   "id": "Webhooks:FailedToConnect",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'datu piedāvājums' means a data offer; the payload is the data that is sent.",
+   "was": "Mēs nevarējām piegādāt šo datu piedāvājumu: neizdevās izveidot savienojumu ar hostu",
+   "s": "Mēs nevarējām piegādāt šos datus: neizdevās izveidot savienojumu ar hostu"
+  },
+  {
+   "id": "Webhooks:FileCopied",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine 'nokopēta' does not agree with the masculine 'fails'.",
+   "was": "Fails nokopēta",
+   "s": "Fails nokopēts"
+  },
+  {
+   "id": "Webhooks:FileRestored",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'atgriezts' means returned; the sibling events for folders and rooms say 'atjaunota'.",
+   "was": "Fails atgriezts",
+   "s": "Fails atjaunots"
+  },
+  {
+   "id": "Webhooks:IndividualEvents",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Individuāli pasākumi' reads as one-person social events instead of separately chosen webhook events.",
+   "was": "Individuāli pasākumi",
+   "s": "Atsevišķi notikumi"
+  },
+  {
+   "id": "Webhooks:PayloadIsTooLarge",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Datu lādiņš' is a literal calque (an electric or explosive charge) and differs from the other payload strings.",
+   "was": "Datu lādiņš ir pārāk liels, lai to parādītu.",
+   "s": "Datu apjoms ir pārāk liels, lai tos parādītu."
+  },
+  {
+   "id": "Webhooks:ViewRawPayload",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'datu piedāvājums' means a data offer; the button shows the raw data.",
+   "was": "Skatīt neapstrādāto datu piedāvājumu",
+   "s": "Skatīt neapstrādātos datus"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Only 'Webhooks guide' is translated; 'Read ... to learn more' and the period are lost.",
+   "was": "Tīmekļa aizķeru rokasgrāmata",
+   "s": "Lai uzzinātu vairāk, izlasiet tīmekļa aizķeru rokasgrāmatu."
+  },
+  {
+   "id": "Wizard:License",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Followed by the link 'Licences līgumi' it reads 'Accept the terms License agreements', and the space before the link is lost.",
+   "was": "Piekrītiet noteikumiem",
+   "s": "Piekrītiet šādu dokumentu noteikumiem: "
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Laika zona' is a calque of the usual 'laika josla', and an extra colon stands at the end.",
+   "was": "Laika zona:",
+   "s": "Laika josla"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'links' is English slang for 'saite', and 'vecs' means old rather than expired.",
+   "was": "Nepareizs e-pasts vai vecs links",
+   "s": "Nederīga e-pasta adrese vai saite, kuras derīguma termiņš ir beidzies"
+  },
+  {
+   "id": "login/Errors:ErrorUserNotFound",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'nevar būt atrasts' is a calque of the English passive that nobody would write.",
+   "was": "Lietotājs nevar būt atrasts",
+   "s": "Lietotāju neizdevās atrast"
+  },
+  {
+   "id": "login/Errors:LoginWithAccountNotFound",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'sociāla tīkla' needs the long vowel of the definite form 'sociālā', and 'Jums' is capitalised unlike elsewhere.",
+   "was": "Nevar atrast saistīto trešo personu kontu. Vispirms Jums ir nepieciešams savienot savu sociāla tīkla kontu profila rediģēšanas lapā.",
+   "s": "Nevar atrast saistīto trešās puses kontu. Vispirms profila rediģēšanas lapā jums ir jāpievieno savs sociālā tīkla konts."
+  },
+  {
+   "id": "login/Errors:SsoSettingsDisabled",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Vienreizējā ieeja' means a one-time entry; the feature is 'vienotā pierakstīšanās'.",
+   "was": "Vienreizējā ieeja atspējota",
+   "s": "Vienotā pierakstīšanās ir atspējota"
+  }
+ ]
+}

@@ -1,0 +1,528 @@
+{
+ "lang": "es",
+ "unit": "u03",
+ "at": "2026-12-24T13:30:03.555Z",
+ "hashes": "d40b5996de325631caa7c4cb785d9763811371696fa30f2be947aaef11fdf38282d287d9e0018b145ecbb5d96d579433d8f7e5b542940496e5ca21f888cc19235057e7e83c8ae866e4355bf5aa7c841332b9f3f3d0484b290a7ef17e8c061500f74367e7d9789678d77e296cea9d3a9f37b7701dc9c67b05a23c3249dbfbe95fd13eb8435a21a829497879de65b875a179ebb4ca4d85bf681e67673b71c466d12ae2d5ecf7fd7eaa7a76c8ad782c94e84a1d9787f2a6ab5fbd9840e2e17860276ba99ffd34f5ea0bf8587f4dcba14ffe2da99addbc408936036e2f5a4482a0f0c5a1446c8f4b220ed60ef809c9b02be72798c248ed26061f54664f63fec1aa14a95fdb51f4f99bd1b819d384062f9c3541b7eb61236ddaa93e1159d4fdb841a77672b1a926173b462f2ee78b49e39b1d753774a7f56cb27d8d45c19cb4b44d423df132a45436b31fb1d950634bcf01fdea21afd2fc3170b932a8e06118c1ca272b4c8f415623d87c6f8ac6c039dbe8be6fac4c3422239f12b267eadb7ee82dff715c22b3f5f4912c7c621868c8a7b067b06704e93ad79377056c893a8ac16209d3799506c767b00e9496273fd046ffcb81dccb44ece209a286e211b7c45f996742297cb0304bead3f8efa1a3771fbc3fe0abd8afc61228b728b7ffb999a8e428157c6de61bfe31535ae3e42887359e7c6816ee08c7396c17cd58c522c982d73a74b268ed44e678d70fd7f6d216fc6c13b86cf61374dde0ecafe872a2269ffb92a02a7b620f1354e84caa10106fc67e0c9c729483c39e893d6290f03cccfb4b92a3ab1b57bad240dc476277e1610833e7c306b42e5aae64024c7d3e006d55ee6059a37a60d1bf20f3c784da60f98b631f37d0d8d76f808506a2373efa95d1b7e362ac165f150ec4494966a1ddac8e942daf7d52266df3c0fac7cd4e741b06e178e1e23d45ddade5c475539258f1968833f3f204f2354b2975ac301bc4193ae0d6d93172862937b686f628e85239bb81ff5410899a37ae8149fdc0a104e8fa4335824cef54a00cc1b8f778c40ad95fb462ad5a4c27694c05e0aa64176c20d2200f5ca4ea420c4637dc727a5ed5d4e19797fcfd16bdc90f9941fedd0448baf01b435c055d53b75924d48bb27f6c043e5d41245c72e270d85a8512f6ac8c6dba304d437272d66c853dd52532ba424ec0e684aa7e156d99b53b7b2679653704c322a044fea5cfa6be74c7759b23bc0653183ea11430d9383289881b537c3d0c666a966c8706c311549155b0dd1a053434d0489f35d2b513182a95c575c5ba4d19a803a80328b7ec93e11a9892dac5407af73fbcb893f83c3111c4bb7c18964155bd39c97b967a8f968dfbb154c604fafe61c061502a29d6c193e3804c0369bf8a39d98db07b1af38284ed0f62b1cc63a557309d82624fed6f592df256ef328ffeaa217d0db8d4293a912c352de4a9e903dd96356be98266adafae9721a7c6055727a0d4516512a69b36c31e9745474a925fb830273f4e5aea3da1bb59ed563b563602f6b048d39840743537d56fa404a0a83193163e3d1574d6febbbeaa772a2a31586f829cc3c694f7786dac048c2ab8c67a6f67bb1b458b12e66c0340c5567042e6e8b13c2519f6b27dc7b780cd800c373eb79d8c64e600d2902b80c109e750a68c47feef8327d5b48e42f9635c7279adb50014063857b653125a426840f247ca1aee2cb948cbfdbd2d572cba9e9bf5e09c4bfa602b72694c3e483f84598f83047c11c8659e6c0fca03b12ea87cd1aed14ec3114013c943ed91fb2aa8868791710274875e38e020cba8e7d0509e3325cb5ae57c69a48fdd156165b65ab651100406671d1c77c33a9c5fa6b1b0e598ab0ae57f4da5cfcd798738c971a94fc0a18327d921a46e4a2d63d797da43e6b1a2bd07a5fe46ef279da4cd2418adb63fa7064d9d9b3dc9338bcbc3e213ee9cbb13e865a9b733003215f23abe4b73e6e320f08be534dd53fdcca07b6832218a5ab3d48c34afce21045bed3d3e26a47552064646674581f255725e1bd52d589ca0c3292cc62c402cfd02c89ead4ad04a5d1659b6f26b71c06d1d867bea96330906bac02a8f4dfd3c06925cd514f8fcf791bcbb785ff4a6db4ad137d5d02506ba0da9033f3c5262199c02d40e671c790773c5d38aac208eb88dcf57d545562178dd7c509be7513765b3a948e9ca6444d02c7b922b58c044e7e6811cbebc5acf1d820a6edd4c9b83cc66ebf08404691e4823cfc5342101821c1b4c0e9590acdae45d954196515ccedea4aceeea5065fa05e71faa556bb77149aa55252ac956d48ba0f32c3d6df02e375a94a83400a5ee38f45ee76baf4ca82ff819521373311505850224bd39cb20e369edfe8ee8934f878df933f93faf8fa9a7da0a27e130df327dd4a3700e342401e5f26bdf719d218660dc6ebc376228465cc3cb30a283d92f46d8fb7c64514c408d66f03162d76266f35edd8112cdf1d8b670ff0e641907b77d72f89afa69b393b2a99ac848a4fbd545f013e0008225708b65e367e518ccfdecfec0934ff88d6f2c82069841714476d1ad65d8c3a6d0883db3eb5410c05f73dd86126ddfe18e58036d8cf24046f6da8e2bfe5db30cdb73a8dad6cafbe3ca12f93f470f3ddf97fecec808435584759bddc9faefbb80fb03c2607960fc0ced3c774c5d64043700b8b21c5bd0eef404788e66b9a71589fa03bfb46fe3f5989dcca0e3",
+ "findings": [
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Autoautorización en el agente' is a calque that does not tell the user the link lets people join as guests.",
+   "was": "Crear un enlace universal para la autoautorización en el agente como invitado.",
+   "s": "Cree un enlace universal para que los usuarios se unan al agente como invitados."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "Doubled 'para ... para' and the calque 'autoautorización en el agente' make the sentence hard to understand.",
+   "was": "Crear un enlace universal para los miembros para la autoautorización en el agente.",
+   "s": "Cree un enlace universal para que los miembros se unan al agente."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Autoautorización en el espacio' is a calque that does not tell the user the link lets people join as guests.",
+   "was": "Crear un enlace universal para la autoautorización en el espacio como invitado.",
+   "s": "Cree un enlace universal para que los usuarios se unan al espacio como invitados."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Autoautorización en la sala' is a calque that does not tell the user the link lets people join as guests.",
+   "was": "Crear un enlace universal para la autoautorización en la sala como invitado.",
+   "s": "Cree un enlace universal para que los usuarios se unan a la sala como invitados."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "Doubled 'para ... para' and the calque 'autoautorización en la sala' make the sentence hard to understand.",
+   "was": "Cree un enlace universal para los miembros para su autoautorización en la sala.",
+   "s": "Cree un enlace universal para que los miembros se unan a la sala."
+  },
+  {
+   "id": "Common:KeyChangedFirstSeen",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The line refers to a key fingerprint (huella, clave), which is feminine, so 'Visto' does not agree.",
+   "was": "Visto por primera vez: {{date}}",
+   "s": "Vista por primera vez: {{date}}"
+  },
+  {
+   "id": "Common:KeyChangedLastSeen",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Starts with a lowercase letter unlike the paired line, and 'visto' does not agree with the feminine huella/clave.",
+   "was": "visto por última vez: {{date}}",
+   "s": "Vista por última vez: {{date}}"
+  },
+  {
+   "id": "Common:KnowledgeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the settled term is 'cargar'.",
+   "was": "Suba archivos de su ordenador o del espacio de trabajo para proporcionar un mejor contexto a la conversación. Nota: parte o la totalidad del contenido subido puede quedar expuesto durante la conversación.",
+   "s": "Cargue archivos de su ordenador o del espacio de trabajo para proporcionar un mejor contexto a la conversación. Nota: parte o la totalidad del contenido cargado puede quedar expuesto durante la conversación."
+  },
+  {
+   "id": "Common:LastModifiedBy",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Ultima' lacks its accent.",
+   "was": "Ultima modificación por",
+   "s": "Última modificación por"
+  },
+  {
+   "id": "Common:LastModifiedDate",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Last modified is 'Última modificación' elsewhere, and 'Fecha de actualización' also loses 'last'.",
+   "was": "Fecha de actualización",
+   "s": "Fecha de la última modificación"
+  },
+  {
+   "id": "Common:LibraryStatsTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'tu' while the interface addresses the user as 'usted'.",
+   "was": "Plantillas prediseñadas al alcance de tu mano",
+   "s": "Plantillas prediseñadas al alcance de su mano"
+  },
+  {
+   "id": "Common:LibraryStep1Desc",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative while the interface, including step 3 of the same list, uses 'usted'.",
+   "was": "Explora {{count}} plantillas disponibles en {{language}}",
+   "s": "Explore {{count}} plantillas disponibles en {{language}}"
+  },
+  {
+   "id": "Common:LibraryStep2Desc",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperatives while step 3 of the same list uses 'usted', and 'compártela para rellenar' lacks an object.",
+   "was": "Personaliza la plantilla y compártela para rellenar",
+   "s": "Personalice la plantilla y compártala para que la rellenen"
+  },
+  {
+   "id": "Common:LibraryTemplateAboutText",
+   "type": "style",
+   "sev": "minor",
+   "d": "The whole text uses informal 'tú' while the interface uses 'usted', and 'compártela para rellenar' lacks an object.",
+   "was": "Esta es una plantilla de formulario lista para usar como punto de partida para tu documento. Selecciónala, personaliza los campos según tus necesidades y luego compártela para rellenar. Los formularios completados se guardan en «Mis formularios», donde puedes revisarlos, descargarlos o procesarlos con agentes de IA.",
+   "s": "Esta es una plantilla de formulario lista para usar como punto de partida para su documento. Selecciónela, personalice los campos según sus necesidades y luego compártala para que la rellenen. Los formularios completados se guardan en «Mis formularios», donde puede revisarlos, descargarlos o procesarlos con agentes de IA."
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "Quotes a button 'Usar plantilla' that does not exist (it reads 'Utilice esta plantilla'), uses informal 'tú', and 'cumplimentación' instead of 'relleno'.",
+   "was": "Haz clic en «Usar plantilla» para añadir una copia a «Mis formularios». Desde allí puedes editar los campos del formulario, configurar el flujo de cumplimentación y compartirlo con los destinatarios. Una vez rellenado, los resultados se recogen automáticamente.",
+   "s": "Haga clic en «Utilice esta plantilla» para añadir una copia a «Mis formularios». Desde allí puede editar los campos del formulario, configurar el flujo de relleno y compartirlo con los destinatarios. Una vez rellenado el formulario, los resultados se recopilan automáticamente."
+  },
+  {
+   "id": "Common:LinkCopySuccessWithCustomFilter",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Enabled is 'habilitado' here while the settled term is 'activado'.",
+   "was": "El enlace al archivo con el <strong>Filtro personalizado</strong> habilitado se ha copiado correctamente al portapapeles.",
+   "s": "El enlace al archivo con el <strong>Filtro personalizado</strong> activado se ha copiado correctamente al portapapeles."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The date variable already contains the preposition ('en 5 días'), so the text reads 'expirará en en 5 días'.",
+   "was": "El archivo compartido por enlace expirará en <1>{{date}}</1>",
+   "s": "El archivo compartido por enlace caducará <1>{{date}}</1>"
+  },
+  {
+   "id": "Common:LinkSettingsLimitDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "A future condition after 'una vez que' requires the subjunctive 'se alcance'.",
+   "was": "Una vez que se alcanza este límite, el registro a través del enlace no estará disponible",
+   "s": "Una vez que se alcance este límite, el registro a través del enlace dejará de estar disponible"
+  },
+  {
+   "id": "Common:ListAccounts",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "This panel title is translated as the verb 'to list', while the sibling title is 'Lista de contactos'.",
+   "was": "Listar cuentas",
+   "s": "Lista de cuentas"
+  },
+  {
+   "id": "Common:LockNowForgetsDevice",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Este dispositivo está recordado' is a calque nobody would write in Spanish.",
+   "was": "Este dispositivo está recordado. Después de bloquear la clave, volverá a pedirle su frase de contraseña.",
+   "s": "Este dispositivo está marcado como recordado. Después de bloquear la clave, se le volverá a pedir su frase de contraseña."
+  },
+  {
+   "id": "Common:MCPDescriptionServers",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "AI chat is 'chat de IA' here while the settled term is 'chat con IA'.",
+   "was": "Utilice los {{mcpServers}} configurados por su administrador para potenciar el chat de IA con funciones adicionales, como la extracción de datos, resúmenes y sugerencias inteligentes",
+   "s": "Utilice los {{mcpServers}} configurados por su administrador para potenciar el chat con IA con funciones adicionales, como la extracción de datos, resúmenes y sugerencias inteligentes"
+  },
+  {
+   "id": "Common:ManageKnowledgeBases",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Manage is 'gestionar' in the rest of the interface, not 'administrar'.",
+   "was": "Administrar bases de conocimientos...",
+   "s": "Gestionar bases de conocimientos..."
+  },
+  {
+   "id": "Common:ManageSkillSets",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Manage is 'gestionar' in the rest of the interface, not 'administrar'.",
+   "was": "Administrar conjuntos de habilidades...",
+   "s": "Gestionar conjuntos de habilidades..."
+  },
+  {
+   "id": "Common:ManageSources",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Manage is 'gestionar' in the rest of the interface, not 'administrar'.",
+   "was": "Administrar carpetas de trabajo...",
+   "s": "Gestionar carpetas de trabajo..."
+  },
+  {
+   "id": "Common:MigrateBannerTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plan is called 'tarifa' here while the same dialog says 'nuevo plan'.",
+   "was": "Los cargos de la tarifa se están trasladando de Stripe a su monedero.",
+   "s": "Los cargos del plan se están trasladando de Stripe a su monedero."
+  },
+  {
+   "id": "Common:MigrateCurrentTariff",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The current plan is called 'tarifa' while the same dialog calls the new one 'nuevo plan'.",
+   "was": "Tarifa actual",
+   "s": "Plan actual"
+  },
+  {
+   "id": "Common:MigratePerMonth",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English abbreviation '/mo' is left untranslated, while the yearly counterpart says '/año'.",
+   "was": "{{price}} /mo",
+   "s": "{{price}} /mes"
+  },
+  {
+   "id": "Common:MinCurrency",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The Spanish abbreviation of 'mínimo' is 'mín.', as the paired string uses 'máx.'.",
+   "was": "min {{currency}}",
+   "s": "mín. {{currency}}"
+  },
+  {
+   "id": "Common:MobileAndroid",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Google Play takes no article in Spanish.",
+   "was": "Obtener {{organizationName}} Documents en el Google Play",
+   "s": "Obtener {{organizationName}} Documents en Google Play"
+  },
+  {
+   "id": "Common:MobileIos",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The name of the Documents app is translated as a common noun, so it says to download documents of the company.",
+   "was": "Descargar documentos de {{organizationName}} en el App Store",
+   "s": "Descargar {{organizationName}} Documents en el App Store"
+  },
+  {
+   "id": "Common:MoveFolderItem",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The preposition 'a' before the destination folder is missing.",
+   "was": "La carpeta <2>{{title}}</2> se ha movido correctamente <1>{{folderName}}</1>",
+   "s": "La carpeta <2>{{title}}</2> se ha movido correctamente a <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:MoveOrCopy",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Copiar' is wrongly capitalised in the middle of the label.",
+   "was": "Mover o Copiar",
+   "s": "Mover o copiar"
+  },
+  {
+   "id": "Common:NewVersionAvailable",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The sentence has no verb.",
+   "was": "Una nueva versión del sitio web disponible",
+   "s": "Hay una nueva versión del sitio web disponible"
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'Tu' instead of 'usted', and the article before the date is missing; the sibling string says 'Su ... a partir del'.",
+   "was": "Tu próxima factura mensual será de {{currency}} a partir de {{date}}",
+   "s": "Su próxima factura mensual será de {{currency}} a partir del {{date}}"
+  },
+  {
+   "id": "Common:NoAccessAIAgentTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'tienes' while the interface addresses the user as 'usted'.",
+   "was": "Lo sentimos, no tienes acceso a este agente de IA",
+   "s": "Lo sentimos, no tiene acceso a este agente de IA"
+  },
+  {
+   "id": "Common:NoEncryptionKeyMarkHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The object pronoun is missing, so it is unclear who cannot be invited.",
+   "was": "Esta persona aún no ha configurado una clave de cifrado. No se puede invitar hasta que cree una.",
+   "s": "Esta persona aún no ha configurado una clave de cifrado. No se la puede invitar hasta que cree una."
+  },
+  {
+   "id": "Common:NoPermissionToViewContent",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal 'tienes' while the interface addresses the user as 'usted'.",
+   "was": "No tienes los permisos necesarios para ver este contenido.",
+   "s": "No tiene los permisos necesarios para ver este contenido."
+  },
+  {
+   "id": "Common:OrSelectFromAvailableMatches",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative instead of 'usted', and 'selecciona de' is a calque.",
+   "was": "O selecciona de las coincidencias disponibles",
+   "s": "O seleccione una de las coincidencias disponibles"
+  },
+  {
+   "id": "Common:PasswordEntered",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Entering a password is 'introducir' in the same dialog and in the rest of the interface.",
+   "was": "Contraseña ingresada",
+   "s": "Contraseña introducida"
+  },
+  {
+   "id": "Common:PasswordProtectedFiles",
+   "type": "style",
+   "sev": "minor",
+   "d": "The doubled 'para ... para' reads badly and the comma after 'Por favor' is missing.",
+   "was": "Por favor <0>introduzca una contraseña</0> para los archivos protegidos para continuar",
+   "s": "Para continuar, <0>introduzca una contraseña</0> para los archivos protegidos"
+  },
+  {
+   "id": "Common:PerStorageWitnMinValue",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The Spanish abbreviation of 'mínimo' is 'mín.' with an accent.",
+   "was": "{{currency}} por {{amount}}/mes <1>(min. {{minValue}} {{storageUnit}})</1>",
+   "s": "{{currency}} por {{amount}}/mes <1>(mín. {{minValue}} {{storageUnit}})</1>"
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The plan is called 'tarifa' and 'La limitación ... es X de almacenamiento' is a word-for-word calque.",
+   "was": "La limitación de la nueva tarifa es <1>{{storageValue}}</1> de almacenamiento, y su almacenamiento usado actualmente es <1>{{currentStorageValue}}</1>.",
+   "s": "El límite de almacenamiento del nuevo plan es de <1>{{storageValue}}</1>, y actualmente está utilizando <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Downgrade is translated as a neutral 'cambiar', losing the reduction, and 'tales usuarios' is a calque.",
+   "was": "Desea cambiar el equipo a <1>{{usersCount}}</1> administradores, y el número actual de tales usuarios en el espacio de trabajo es <1>{{currentUsersCount}}</1>.",
+   "s": "Desea reducir el equipo a <1>{{usersCount}}</1> administradores, y el número actual de administradores en el espacio de trabajo es <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:PortalNameEmpty",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The article before the subject is missing.",
+   "was": "Nombre de cuenta está vacío",
+   "s": "El nombre de cuenta está vacío"
+  },
+  {
+   "id": "Common:PreparationPortalDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Automatically' is lost, so the user is not told that no action is needed.",
+   "was": "Una vez terminado el proceso de restauración, usted será redirigido al espacio de trabajo.",
+   "s": "Una vez terminado el proceso de restauración, será redirigido automáticamente al espacio de trabajo."
+  },
+  {
+   "id": "Common:PreventDownloadFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'habilitar/deshabilitar' while the sibling string and the interface use 'activar/desactivar'.",
+   "was": "Habilite esta configuración para deshabilitar la descarga de este archivo compartido a través de un enlace.",
+   "s": "Active esta opción para desactivar la descarga de este archivo compartido a través de un enlace."
+  },
+  {
+   "id": "Common:PreventDownloadFolder",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Uses 'habilitar/deshabilitar' while the sibling string and the interface use 'activar/desactivar'.",
+   "was": "Habilite esta configuración para deshabilitar la descarga de archivos y carpetas de esta carpeta compartida a través de un enlace.",
+   "s": "Active esta opción para desactivar la descarga de archivos y carpetas de esta carpeta compartida a través de un enlace"
+  },
+  {
+   "id": "Common:PrivateRoomsListEmptyDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the settled term is 'cargar'.",
+   "was": "Las salas cifradas están cifradas de extremo a extremo. Los archivos se cifran en su dispositivo antes de subirlos y solo las personas que invite pueden leerlos.",
+   "s": "Las salas cifradas están cifradas de extremo a extremo. Los archivos se cifran en su dispositivo antes de cargarlos y solo las personas que invite pueden leerlos."
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Autorícese' tells the user to authorise themselves; the user is asked to sign in.",
+   "was": "Esta sala está abierta en el modo <1>{{roomMode}}</1>. Si tiene una cuenta en este espacio de trabajo, por favor autorícese.",
+   "s": "Esta sala está abierta en el modo <1>{{roomMode}}</1>. Si tiene una cuenta en este espacio de trabajo, inicie sesión."
+  },
+  {
+   "id": "Common:PublicRoomCreationDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disabled is 'deshabilitado' here while the settled term is 'desactivado'.",
+   "was": "No se pueden crear salas públicas porque el uso compartido externo está deshabilitado.",
+   "s": "No se pueden crear salas públicas porque el uso compartido externo está desactivado."
+  },
+  {
+   "id": "Common:PublicRoomLabel",
+   "type": "grammar",
+   "sev": "major",
+   "d": "This room type label refers to 'sala' and must be feminine like the sibling labels 'Personalizada' and 'Cifrada'.",
+   "was": "Público",
+   "s": "Pública"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept; in Spanish the noun must precede the tag name.",
+   "was": "<1>{{tag}}</1> etiqueta eliminada.",
+   "s": "Etiqueta <1>{{tag}}</1> eliminada."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Result storage' is left in English although the tab is called 'Resultados del chat'; 'invitar' also lacks 'a' and upload should be 'cargar'.",
+   "was": "Los gestores de agentes pueden gestionar el agente de IA asignado, invitar nuevos usuarios y asignar roles por debajo de su nivel.\nPueden usar el chat, subir archivos de conocimiento, trabajar con Result storage, y gestionar la configuración del chat.",
+   "s": "Los gestores de agentes pueden gestionar el agente de IA asignado, invitar a nuevos usuarios y asignar roles por debajo de su nivel.\nPueden usar el chat, cargar archivos de conocimiento, trabajar con los Resultados del chat y gestionar la configuración del chat."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'almacenamiento de resultados' but its tab reads 'Resultados del chat', and 'salidas generadas' is a calque of outputs.",
+   "was": "Los espectadores solo pueden ver archivos en el almacenamiento de resultados con salidas generadas por otros.\nNo tienen acceso al chat ni a la base de conocimientos.",
+   "s": "Los espectadores solo pueden ver los archivos generados por otros en Resultados del chat.\nNo tienen acceso al chat ni a la base de conocimientos."
+  },
+  {
+   "id": "Common:RolePortalAdminDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The personal 'a' is missing after 'invita'.",
+   "was": "Gestiona el espacio de trabajo: crea y archiva salas, invita usuarios, configura agentes de IA y asigna roles inferiores. Acceso completo a {{sectionName}}.",
+   "s": "Gestiona el espacio de trabajo: crea y archiva salas, invita a usuarios, configura agentes de IA y asigna roles inferiores. Acceso completo a {{sectionName}}."
+  },
+  {
+   "id": "Common:RoleRoomAdminDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The personal 'a' is missing after 'invita'.",
+   "was": "Gestiona las salas asignadas, invita usuarios, crea y gestiona agentes de IA y asigna roles inferiores. Acceso completo a {{sectionName}}.",
+   "s": "Gestiona las salas asignadas, invita a usuarios, crea y gestiona agentes de IA y asigna roles inferiores. Acceso completo a {{sectionName}}."
+  },
+  {
+   "id": "Common:RoleRoomAdminFormRoomDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Upload is 'subir' here while the parallel role description and the settled term say 'cargar'.",
+   "was": "Los administradores de sala pueden crear y gestionar salas, invitar a nuevos usuarios y asignar roles de administrador de sala o inferiores. Los administradores de sala pueden subir formularios al espacio y tienen acceso completo a las carpetas Completado y En curso.",
+   "s": "Los administradores de sala pueden crear y gestionar salas, invitar a nuevos usuarios y asignar roles de administrador de sala o inferiores. Los administradores de sala pueden cargar formularios en el espacio y tienen acceso completo a las carpetas Completado y En curso."
+  },
+  {
+   "id": "Common:RoomAdmin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The user type is 'administrador de sala' in all descriptions, and the sibling role is 'Gestor de sala'.",
+   "was": "Administrador de la sala",
+   "s": "Administrador de sala"
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It is the index of one room's contents, not an index of rooms.",
+   "was": "La exportación del índice de salas se ha guardado en {{sectionName}}",
+   "s": "La exportación del índice de la sala se ha guardado en {{sectionName}}"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a history entry about a completed action, but the translation is a command to the user.",
+   "was": "Establezca la vida útil de <1>{{data}}</1> para todos los archivos de la sala",
+   "s": "Vida útil de <1>{{data}}</1> establecida para todos los archivos de la sala"
+  },
+  {
+   "id": "Common:RoomRemoveUserConfirmationText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Se detendrán a su paso' means the forms stop as the user passes by, not at the step assigned to the user.",
+   "was": "Está a punto de eliminar a un usuario de la sala. Por favor, tenga en cuenta que este usuario está participando activamente en el rellenado de formularios. Si continúa, todos los formularios en los que participe se detendrán a su paso.",
+   "s": "Está a punto de eliminar a un usuario de la sala. Por favor, tenga en cuenta que este usuario está participando activamente en el rellenado de formularios. Si continúa, todos los formularios en los que participe se detendrán en el paso que le corresponde."
+  },
+  {
+   "id": "Common:RoomSpaceQuotaExceeded",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, unlike in the source and in the same message for knowledge bases.",
+   "was": "Se ha superado la cuota de espacio de la sala ({{size}})",
+   "s": "Se ha superado la cuota de espacio de la sala ({{size}})."
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept; in Spanish the room name must follow the noun.",
+   "was": "<bold>{{roomName}}</bold> etiquetas de la sala",
+   "s": "Etiquetas de la sala <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'role' is lost, so the history entry says the user 'has been assigned' instead of having received a role.",
+   "was": "se ha asignado",
+   "s": "ha recibido el rol"
+  },
+  {
+   "id": "Common:RoomsModuleDescription",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The variable is the name of the Files section, not a room, but the translation calls it 'su sala'.",
+   "was": "Guarde la copia de seguridad en una nueva sala creada específicamente para ello, en una sala existente o en su sala {{roomName}}.",
+   "s": "Guarde la copia de seguridad en una nueva sala creada específicamente para ello, en una sala existente o en su sección {{roomName}}."
+  }
+ ]
+}

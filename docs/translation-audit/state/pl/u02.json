@@ -1,0 +1,752 @@
+{
+ "lang": "pl",
+ "unit": "u02",
+ "at": "2026-12-24T14:30:22.553Z",
+ "hashes": "77fb49052b7dc0aba05414e3d12c06a23f32d3b2ef7b1e2e32fa287d2c6395a2b3e1d9474b70fd9928e97b0b5a479d8fc8b080ee69464725ff0c81e4acb7facf7e2eecf9a344b6740defa93b997765295afa9693ccb03aa22c6d0737d0c5fad50e7dbcb89ad2035b5bfa60a3c07e2eca611e3b29f9bca3bcca3cddcaf9298fc0696d99b0f36baa1cdd05d9a1e3b25612395f8c899986174ddfb5a8073a216e340ecaadd20e74829022e3539d11893e0a1493b2c8f0db929104160276622eb2c433e0ee9c341121270ac4cff92fefe4c83d3107c81734581c7ce1a0a9d1577939390a2924c1e53ff549f851624f8416a905e6ef5138d0bbb16cacc229841ef1264a02920a7320fe70cb2bed273c1a18322bc7d380d380c7e8e3fff9290c8c05ebcbc905b0f656827add6a9cb3d3856dc3ec984ba11102e6e296912f6741f5dad63ff8a0907d99632cf996220ffd0f80914f9c84552b7d24249501d22109ae1ebfdbb2cf65fe75abd10b86d812d8089d182be4f846c084e0b34988a8762d67b15cf8338587de9649659a4a03d96fa043bc6f9f61a96c2d3db6b554371cab092ba6dcd2047a7a517a1d6340b05f895353ab1cff826cdbcad11ee3a74d31c2ad510a82a2aa8ddc37d8058eb484d22f78795a5b8b741487f16a21d08e5b2685bbda0de39f34762f45bc02d9c44ab269583fd596319f3435e53a6867c76deaffae5ceb9fcc096c04cd77c78b89beddf4169790798a17d20daaef590ca651a3dfcd7904792ab79816f2a7881a603e07dc5aa38f9047d30fac0904f468b4d33af7e0be0659dad87e3069dcb12c53a45704f480967134a9d919b2c9de5d06781a589d8546807deed21e83e0df6cb10ad6622d9c50180f16107438771573df798fabbb32042ee0f15e7dedd0e96abb22ae6da45994dff81ab9d418ff6a179e4cf11c880a3582aeea87f988d065021ba6eaf5262a6fb2baabb51773c9c6292f456539f1f6ee23bde05f534e0e3500c7b3ed601a92291e47e63598281cb446941e2c9440e4b883b2ed11f680f0d55eec5a41c00c25f8800f41231b589c646bc3e75426acfee618ba190dde42cc8054a404175f4da3fa3cb5722f9dde873ad6246d5f5040542432f14694e8c98ec9af008c1e745e2e0ccfb87e56cb05dcc87dc37ac2a16ab05fb9e48ddaa4a99e1b049209a9e30e3d898809170b15b7ae168b59190bd47d96c95e3d9a955266fcd12a9b18f5ab2d00510fdb39fec09d598d6afc265d6eb9d8f097d4f6a876c629934b24066e65dd3c829852055c58bd1db35b33642037ac7153a9900dde344cb56919ba50159b4a8625569fd946c555dc735d113b376c213ea70cd6f1c9bdde397b1bd90e4eaf9b4c353a8e64843a580b38195195e897e8ba6764c0638cd5d55d36081dde221848de3af95de93df4d330b525a4efa84c2fdc2bddd552f5ce812e01e82ee0ddb7e369772e7cd453abb8c23ea3e94e55ef10c5d5f47cade05660039dcc077e4de184ca2e6631f5fee9215a3eff356931d2c62d8dfe316c44f65c66ad248c1788cd569695c685482cbde416bcb4cdc99f1d769c853975073acec17a9ecb8de033c10bcda38c130ab504fd062a94e9e427f0831da6f67bb80f26856fdb6a18e8117fff899469aade72395fb2df35fb6d71be77615b18900aab8dd85c33b1711412995f34b626288c64543590f11e4ac1c3cede758e5a6e093564e09c4203c9825c06b511d02462807a2a84c9643fcba3382ddc50300f482134bf0f4ee167ecfa1918a7f8d5c2ab736735c3dad544d854be13f1aa16ee148167de71162aa989ad9c8e618562f6ed81ed14eb4d87a33edaaa69e4caa29053e05308ee7eb9c7db2ecfb1f73c35f7e5ad8fb01f0811a3b4513c637fe78ec306a17ee655a9b24afff2829aeda22519ead52c492b406bd8d1743e27425d2a144c2f479be38645da7980728389dd8af02aff714502969ce755b7e288cf4afd2c6ccf62df95445f4b4a02ff01b18970f8b641204eac29ff5b4845c420ba25d4f700a40e9d4c4668914649a7caccd09dc5e4fe6053ebeac15d077b12ffd58bee9f4bea291e6932bb96b2fde22d0aee1d68ce6cf7de2545c0d75ddd4cabd89fd066b7d757619b6b794a1289399c68682d5af76acb3001053a4d9b325c03293f77b978b9ab186a46dea1d2c55772b06e66ccb67ee3dce9a6b0c3d3c151ac2c8381ba712ede1ee4cc42e859b778ac0f9f6d8630c33acf174c45509a84acb051742b12f8cf326d0272b310ef38eccaaa1df53f6e8adaaa68e130f688a37fc04c17495a04830b6fb4bf8c351a09b14ef10811f99eeb498be2c4884f9c66800633668060f36680109299f93eda92dc262673fb26d5af928758e9d99d0a5cade335627fdab3283408689d61ebb3f7867fd76efe8ce44c661a407230214a0368915d108de06bb9456a8eb214e210c463e0f047f630eedf12a8ebccce4db938ac76c1d64439bea5cd15d2a02572a9b3655b008e8ef9bb6108a4b41554b274ba1704d9cee26bb9cd12d95d7c9576083818f794d4dbf4648f2a29584b7ce148c3aca7ddedc8e3a27d2c17159a4e112cf63735f920ebacd9629c3fdb8e0992e7d5ae5c48af7a4340d4a17269fe47c85c27c15b4225b7cf8afbe441fff98f8eab60b422cb3d099457589a6c5adbb800eefddee5c8e69ce4b850e1e74c6c485a3e225d2135747256fde543a844c30709ae53346a9f74e677957e874a47de8119414a73fe72439b5b50f25b4ed845d3960a43321813819195adc9e9d7d3dd3a6ba7c9eabbaa",
+ "findings": [
+  {
+   "id": "Common:BackupsAvailable",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'zapaszy' is not a Polish word; it must be 'zapasowe' and 'zapasową'.",
+   "was": "Kopie zapaszy dostępne — {{currency}} za kopię zapaszy",
+   "s": "Kopie zapasowe dostępne — {{currency}} za kopię zapasową"
+  },
+  {
+   "id": "Common:BackupsNotAvailable",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The call to top up the wallet became a noun, so it reads as if a top-up were in progress.",
+   "was": "Kopie zapasowe niedostępne — doładowanie portfela",
+   "s": "Kopie zapasowe niedostępne — doładuj portfel"
+  },
+  {
+   "id": "Common:BadgeAlertDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'W danym formularzu' means 'in a given form'; 'in this form' is 'w tym formularzu'.",
+   "was": "W danym formularzu określono kilka ról. Formularze z wieloma rolami nie są dostępne do wypełnienia w tym rodzaju pokoju",
+   "s": "W tym formularzu określono kilka ról. Formularze z wieloma rolami nie są dostępne do wypełnienia w tym rodzaju pokoju"
+  },
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Clumsy sentence that says the completion is still being recorded instead of already recorded.",
+   "was": "Ukończenie przez Ciebie wypełniania jest rejestrowane, monitoruj formularz.",
+   "s": "Twoja część została zapisana. Śledź postęp wypełniania formularza."
+  },
+  {
+   "id": "Common:BadgeStoppedTitle",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject is in the genitive; 'zostało zatrzymane' needs the nominative 'Wypełnianie'.",
+   "was": "Wypełniania formularza zostało przymusowo zatrzymane",
+   "s": "Wypełnianie formularza zostało przymusowo zatrzymane"
+  },
+  {
+   "id": "Common:BadgeYourTurnTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dany formularz' means 'a given form'; 'this form' is 'ten formularz'.",
+   "was": "Dany formularz wymaga wypełnienia przez Ciebie",
+   "s": "Ten formularz wymaga wypełnienia przez Ciebie"
+  },
+  {
+   "id": "Common:BetaBadgeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Redaktorów' means human editors, while the text is about the document editors (software).",
+   "was": "Uwaga: możesz włączyć języki RTL dla interfejsu przestrzeni roboczej w trybie beta. Obsługa RTL dla redaktorów będzie dostępna wkrótce.",
+   "s": "Uwaga: możesz włączyć języki RTL dla interfejsu przestrzeni roboczej w trybie beta. Obsługa RTL w edytorach będzie dostępna wkrótce."
+  },
+  {
+   "id": "Common:BetaBadgeFeedback",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Prześlij błąd' (send a bug) is a calque; a bug is reported: 'zgłoś go'.",
+   "was": "Jeśli znalazłeś błąd, prześlij go za pośrednictwem <1>forum</1> lub skontaktuj się z nami pod adresem <3>{{supportEmail}}</3>.",
+   "s": "Jeśli znalazłeś błąd, zgłoś go za pośrednictwem <1>forum</1> lub skontaktuj się z nami pod adresem <3>{{supportEmail}}</3>."
+  },
+  {
+   "id": "Common:BillingPaymentMethodCardDesc",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Linked' describes the card, but the translation says 'linked data of the card and the payer'.",
+   "was": "Powiązane dane karty i płatnika",
+   "s": "Powiązana karta i dane płatnika"
+  },
+  {
+   "id": "Common:BrandingSubtitleMobile",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Pokazywać użytkownikom branding marki' is a tautology and does not convey the on-brand experience.",
+   "was": "Prześlij swoje logo lub wygeneruj je z tekstu, aby pokazywać użytkownikom branding marki. Ustawienia te zostaną zastosowane we wszystkich Twoich przestrzeniach roboczych.",
+   "s": "Prześlij swoje logo lub wygeneruj je z tekstu, aby zapewnić użytkownikom środowisko zgodne z Twoją marką. Ustawienia te zostaną zastosowane we wszystkich Twoich przestrzeniach roboczych."
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The page name 'Services' is left in English, and the text says the service is activated although it is shown when the service is disabled.",
+   "was": "Wbudowana usługa AI, aktywowana na stronie <1>Services</1>",
+   "s": "Wbudowana usługa AI (można ją włączyć na stronie <1>Usługi</1>)"
+  },
+  {
+   "id": "Common:CancellationScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Zmiana harmonogramu' means a change of the schedule, while the text says that a change is scheduled; siblings use 'Zaplanowana zmiana'.",
+   "was": "Zmiana harmonogramu: Anulowanie subskrypcji, {{fromSize}} → {{toSize}}",
+   "s": "Zaplanowana zmiana: Anulowanie subskrypcji, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:CannotRemoveMemberWhileUploads",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Zakończenie wsadu' is technical jargon that a user will not understand for a batch of uploads.",
+   "was": "Nie można usunąć członka podczas trwającego przesyłania ({{count}}). Poczekaj na zakończenie wsadu, a następnie spróbuj ponownie.",
+   "s": "Nie można usunąć członka podczas trwającego przesyłania ({{count}}). Poczekaj, aż wszystkie pliki zostaną przesłane, a następnie spróbuj ponownie."
+  },
+  {
+   "id": "Common:ChangeShedule",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "The status label 'a change is scheduled' became the command 'Change the schedule'.",
+   "was": "Zmień harmonogram",
+   "s": "Zaplanowano zmianę"
+  },
+  {
+   "id": "Common:ChargeAmount",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Broken sentence: 'Opłat zostanie dokonana' has wrong case and 'z użycia' is wrong.",
+   "was": "Opłat zostanie dokonana w wysokości <1>{{price}}</1> z użycia zapisanego sposobu płatności.",
+   "s": "Zapisana metoda płatności zostanie obciążona kwotą <1>{{price}}</1>."
+  },
+  {
+   "id": "Common:ChooseAIAgentDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The words 'with AI' are lost, so it is not clear what the chat is.",
+   "was": "Wybierz agenta, z którym chcesz porozmawiać o wybranym pliku. Możesz wybrać istniejącego agenta.",
+   "s": "Wybierz agenta, u którego chcesz porozmawiać z AI o wybranym pliku. Możesz wybrać istniejącego agenta."
+  },
+  {
+   "id": "Common:ChooseYourCountryDescription",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Tells the user to select a language instead of a country.",
+   "was": "Wybierz język, aby przeglądać dostępne szablony formularzy.",
+   "s": "Wybierz kraj, aby przeglądać dostępne szablony formularzy"
+  },
+  {
+   "id": "Common:Commentator",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same role is called 'Komentujący' elsewhere; 'komentator' is a pundit.",
+   "was": "Komentator",
+   "s": "Komentujący"
+  },
+  {
+   "id": "Common:CompanyInfoSettingsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dana informacja wyświetli się' is unnatural and refers to a single given piece of information.",
+   "was": "Dana informacja wyświetli się w oknie <1>{{link}}</1>.",
+   "s": "Te informacje będą wyświetlane w oknie <1>{{link}}</1>."
+  },
+  {
+   "id": "Common:ConnectDatabase",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Połączyć' needs 'z' (connect with something); connecting an external resource is 'podłączyć', as in other strings.",
+   "was": "Połącz bazę danych",
+   "s": "Podłącz bazę danych"
+  },
+  {
+   "id": "Common:ConvertMessage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "No comma is allowed before 'niż' in a simple comparison.",
+   "was": "Jeśli zdecydujesz się na konwersję pliku do innego formatu, niż oryginalny, ryzykujesz utratę części danych.",
+   "s": "Jeśli zdecydujesz się na konwersję pliku do innego formatu niż oryginalny, ryzykujesz utratę części danych."
+  },
+  {
+   "id": "Common:CustomRooms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The adjective is feminine, but it describes a room type ('pokój', masculine).",
+   "was": "Niestandardowa",
+   "s": "Niestandardowy"
+  },
+  {
+   "id": "Common:DashboardInstallBulletCreateRoomDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Trafia do jednego przeglądu' is a calque of 'lands in a single overview' that nobody would write.",
+   "was": "Każdy przesłany formularz trafia do jednego przeglądu — koniec ze śledzeniem załączników e-mail.",
+   "s": "Każdy przesłany formularz trafia w jedno miejsce — koniec z szukaniem załączników w e-mailach."
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Says 'Invite your team', while the English says that the module is ready for the whole team and no invites are needed.",
+   "was": "Zaproś swój zespół",
+   "s": "Gotowe dla całego zespołu"
+  },
+  {
+   "id": "Common:DashboardInstallBulletInviteDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface addresses the user with a capital 'Twój', here it is lowercase.",
+   "was": "Wszyscy w twojej przestrzeni roboczej mogą od razu wypełniać formularze — bez dodatkowych zaproszeń.",
+   "s": "Wszyscy w Twojej przestrzeni roboczej mogą od razu wypełniać formularze — bez dodatkowych zaproszeń."
+  },
+  {
+   "id": "Common:DashboardInstallConfirmIntro",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The interface addresses the user with a capital 'Ciebie', here it is lowercase.",
+   "was": "Twórz formularze, udostępniaj je swojemu zespołowi i przeglądaj wszystkie odpowiedzi w jednym miejscu. Skonfigurujemy wszystko dla ciebie za chwilę.",
+   "s": "Twórz formularze, udostępniaj je swojemu zespołowi i przeglądaj wszystkie odpowiedzi w jednym miejscu. Za chwilę wszystko dla Ciebie skonfigurujemy."
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The condition 'until setup is finished' and the warning about starting over are missing.",
+   "was": "Pozostaw to okno otwarte",
+   "s": "Nie zamykaj tego okna do zakończenia konfiguracji — jeśli ją anulujesz, trzeba będzie zacząć od nowa."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The progress step 'Adding your first form' is translated as the command 'Create a blank form'.",
+   "was": "Utwórz pusty formularz",
+   "s": "Dodawanie pierwszego formularza"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The progress step 'Setting things up' is translated as the command 'Create a room'.",
+   "was": "Utwórz pokój",
+   "s": "Trwa konfiguracja"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "The progress step 'Inviting your team' is translated as the command 'Invite everyone'.",
+   "was": "Zaproś wszystkich",
+   "s": "Zapraszanie zespołu"
+  },
+  {
+   "id": "Common:DeleteAIAgentDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The plural 'dostępy' is jargon; the same sentence for rooms and knowledge bases says 'uprawnienia użytkowników'.",
+   "was": "Agent <1>\"{{agentName}}\"</1> zostanie trwale usunięty. Wszystkie dane i dostępy użytkowników zostaną utracone.",
+   "s": "Agent <1>\"{{agentName}}\"</1> zostanie trwale usunięty. Wszystkie dane i uprawnienia użytkowników zostaną utracone."
+  },
+  {
+   "id": "Common:DeleteItemsForever",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Te 5 elementy zostaną' is ungrammatical for five or more items; the count must stand outside the phrase.",
+   "was": "Te {{itemCount}} elementy zostaną trwale usunięte. Czy na pewno?",
+   "s": "Wybrane elementy ({{itemCount}}) zostaną trwale usunięte. Czy na pewno?"
+  },
+  {
+   "id": "Common:DeleteKeyNoAffectedRooms",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Żaden pokój nie jest dotknięty' is a literal calque of 'no room is affected'.",
+   "was": "Żaden z Twoich zaszyfrowanych pokoi nie zawiera plików zaszyfrowanych dla Ciebie, więc żaden pokój nie jest dotknięty.",
+   "s": "Żaden z Twoich zaszyfrowanych pokoi nie zawiera plików zaszyfrowanych dla Ciebie, więc usunięcie klucza nie wpłynie na żaden pokój."
+  },
+  {
+   "id": "Common:DeleteTagCannotBeUndone",
+   "type": "extra_content",
+   "sev": "critical",
+   "d": "The translator's draft and an English remark '(Wait, no) ->' are left in the text shown to the user.",
+   "was": "Tę akcję można nie cofnąć. (Wait, no) -> Tej akcji nie można cofnąć.",
+   "s": "Tej akcji nie można cofnąć."
+  },
+  {
+   "id": "Common:DiagramViewer",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Diagram files are called 'Schemat' / 'Schematy' in the interface, but the viewer is for 'Diagramy'; the capital letter is not Polish usage either.",
+   "was": "Przeglądarka Diagramów",
+   "s": "Przeglądarka schematów"
+  },
+  {
+   "id": "Common:Disconnect",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Disconnecting a cloud or an account is 'odłączyć' elsewhere; 'rozłącz' is used for ending a call.",
+   "was": "Rozłącz",
+   "s": "Odłącz"
+  },
+  {
+   "id": "Common:DocsConnectTrialDaysLeft",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The form 'bezpłatnych dni' is wrong for 1 to 4 days; the sibling string puts the count after a colon.",
+   "was": "Pozostało {{count}} bezpłatnych dni",
+   "s": "Pozostałe bezpłatne dni: {{count}}"
+  },
+  {
+   "id": "Common:DocsConnectUsersAmount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive plural is wrong for 1 user ('1 użytkowników').",
+   "was": "{{count}} użytkowników",
+   "s": "Użytkownicy: {{count}}"
+  },
+  {
+   "id": "Common:DocumentAgentEnableHint",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Zadania na dokumentach' is not a correct Polish phrase.",
+   "was": "Użytkownicy mogą przekazywać agentowi zadania na dokumentach z czatu AI.",
+   "s": "Użytkownicy mogą przekazywać agentowi zadania dotyczące dokumentów z czatu AI."
+  },
+  {
+   "id": "Common:DocumentAgentModelHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Może pasować tańszy model niż w czacie' is a literal calque of 'may suit'.",
+   "was": "Model, na którym działa każde zadanie agenta dokumentów. Długie zadania kosztują więcej, więc może pasować tańszy model niż w czacie.",
+   "s": "Model, na którym działa każde zadanie agenta dokumentów. Długie zadania kosztują więcej, więc warto rozważyć model tańszy niż w czacie."
+  },
+  {
+   "id": "Common:Domain",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An extra colon is added to the label.",
+   "was": "Domena:",
+   "s": "Domena"
+  },
+  {
+   "id": "Common:DomainAlreadyAdded",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Domena' is feminine, so the pronoun must be 'ta'.",
+   "was": "Ten domena została już dodana",
+   "s": "Ta domena została już dodana"
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Zmiana harmonogramu' means a change of the schedule, while the text says that a change is scheduled; siblings use 'Zaplanowana zmiana'.",
+   "was": "Zmiana harmonogramu: Dostosowanie pamięci, {{fromSize}} → {{toSize}}",
+   "s": "Zaplanowana zmiana: Dostosowanie pamięci, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:DueToday",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'Task to hand in today', while it is the heading of the amount to pay today.",
+   "was": "Zadanie do oddania dzisiaj",
+   "s": "Do zapłaty dzisiaj"
+  },
+  {
+   "id": "Common:DueTodayProrationTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "'W Twojej regularnej dacie rozliczenia' is an ungrammatical calque of 'on your regular billing date'.",
+   "was": "Dzisiaj płacisz tylko za wybraną liczbę administratorów na pozostałe dni do daty rozliczenia. W przyszłości pełna kwota będzie naliczana raz na cykl rozliczeniowy w Twojej regularnej dacie rozliczenia.",
+   "s": "Dzisiaj płacisz tylko za wybraną liczbę administratorów za dni pozostałe do daty rozliczenia. Później pełna kwota będzie pobierana raz na cykl rozliczeniowy, w zwykłym dniu rozliczenia."
+  },
+  {
+   "id": "Common:EditExternalUserCount",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The genitive plural is wrong for 1 user ('1 zewnętrznych użytkowników').",
+   "was": "{{externalCount}} zewnętrznych użytkowników",
+   "s": "Użytkownicy zewnętrzni: {{externalCount}}"
+  },
+  {
+   "id": "Common:EditUserCount",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order is broken: it reads as '5 of the workspace of users'.",
+   "was": "{{count}} przestrzeni roboczej użytkowników",
+   "s": "Użytkownicy przestrzeni roboczej: {{count}}"
+  },
+  {
+   "id": "Common:EmailErrorMessage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The comma before the participle 'klikając' is missing; the sibling string has it.",
+   "was": "Niepoprawny adres e-mail. Możesz poprawić adres e-mail klikając go dwukrotnie.",
+   "s": "Niepoprawny adres e-mail. Możesz poprawić adres e-mail, klikając go dwukrotnie."
+  },
+  {
+   "id": "Common:EmbeddingBarAllowList",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Speaks of the website to be embedded instead of the website where the content is embedded; a comma is missing and there is a stray space inside the tag.",
+   "was": "Dodaj URL witryny, którą chcesz osadzić do <1> listy dozwolonych</1>.",
+   "s": "Dodaj adres URL witryny, na której chcesz osadzić zawartość, do <1>listy dozwolonych</1>."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminDescription",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Workspace' is 'przestrzeń robocza', not 'obszar roboczy', and connecting a wallet is 'podłącz', since 'połącz' needs 'z'.",
+   "was": "Aby tworzyć i używać agentów AI, połącz swój portfel i włącz usługę agentów i narzędzi AI w ustawieniach obszaru roboczego. Po zakończeniu będziesz mógł pracować z agentami AI i współpracować ze swoim zespołem.",
+   "s": "Aby tworzyć i używać agentów AI, podłącz swój portfel i włącz usługę agentów i narzędzi AI w ustawieniach przestrzeni roboczej. Następnie będziesz mógł pracować z agentami AI i współpracować ze swoim zespołem."
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledSaasAdminTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Połączyć' needs 'z' (connect with something); connecting a wallet is 'podłączyć'.",
+   "was": "Połącz swój portfel i włącz agentów i narzędzia AI",
+   "s": "Podłącz swój portfel i włącz agentów i narzędzia AI"
+  },
+  {
+   "id": "Common:EmptyAIAgentsAIDisabledStandaloneAdminDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'It' is the AI service, but the plural 'będą one dostępne' refers to the features; the comma after 'Po dodaniu' is also wrong.",
+   "was": "Podłącz własną usługę AI, aby odblokować zaawansowane funkcje w przestrzeni roboczej. Po dodaniu, będą one dostępne dla wszystkich użytkowników w {{aiChats}}.",
+   "s": "Podłącz własną usługę AI, aby odblokować zaawansowane funkcje w przestrzeni roboczej. Po dodaniu będzie ona dostępna dla wszystkich użytkowników w {{aiChats}}."
+  },
+  {
+   "id": "Common:EmptyAIAgentsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Zaproś współpracowników do współpracy' repeats the same root, and 'łącząc' is wrong for connecting a server ('podłączając').",
+   "was": "Skonfiguruj spersonalizowanego asystenta dla swojego zespołu, dodając bazę wiedzy, wybierając idealny model i łącząc {{mcpServer}}. Zaproś współpracowników do współpracy i w pełni wykorzystaj możliwości czatu agenta.",
+   "s": "Skonfiguruj spersonalizowanego asystenta dla swojego zespołu, dodając bazę wiedzy, wybierając idealny model i podłączając {{mcpServer}}. Zaproś osoby z zespołu do współpracy i w pełni wykorzystaj możliwości czatu agenta."
+  },
+  {
+   "id": "Common:EmptyDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The word order breaks the meaning: it reads as a list of users or of separate rooms.",
+   "was": "Tutaj pojawi się lista zaproszonych wcześniej do przestrzeni roboczej użytkowników lub oddzielnych pokoi. Będziesz w stanie zaprosić tych użytkowników do współpracy kiedykolwiek zechcesz.",
+   "s": "Tutaj pojawi się lista użytkowników zaproszonych wcześniej do przestrzeni roboczej lub poszczególnych pokoi. W każdej chwili możesz zaprosić ich do współpracy."
+  },
+  {
+   "id": "Common:EmptyFilterDescriptionText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Żaden plik ani folder' takes a singular verb: 'nie pasuje'.",
+   "was": "Żaden plik ani folder nie pasują do wybranego filtra. Wypróbuj inny lub usuń go, aby zobaczyć wszystkie pliki.",
+   "s": "Żaden plik ani folder nie pasuje do wybranego filtra. Wypróbuj inny lub usuń go, aby zobaczyć wszystkie pliki."
+  },
+  {
+   "id": "Common:EmptyFilterRoomsDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Danego filtra' means 'a given filter'; all sibling strings say 'tego filtra' and 'usuń filtr'.",
+   "was": "Brak pokoi pasujących do danego filtra. Wypróbuj inny lub zresetuj filtr, aby zobaczyć wszystkie pokoje.",
+   "s": "Brak pokoi pasujących do tego filtra. Spróbuj innego lub usuń filtr, aby zobaczyć wszystkie pokoje."
+  },
+  {
+   "id": "Common:EmptyGroupDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Dana grupa' means 'a given group'; 'this group' is 'ta grupa'.",
+   "was": "Dana grupa jest pusta",
+   "s": "Ta grupa jest pusta"
+  },
+  {
+   "id": "Common:EmptyHeader",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Brak tutaj innych kont' has unnatural word order and loses 'yet'.",
+   "was": "Brak tutaj innych kont",
+   "s": "Nie ma tu jeszcze innych kont"
+  },
+  {
+   "id": "Common:EmptyResultsTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Unnatural word order for a heading.",
+   "was": "Brak wyników na razie",
+   "s": "Na razie brak wyników"
+  },
+  {
+   "id": "Common:EmptyRoomsDescriptionText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Proszę' cannot be followed by an imperative without a comma; the interface uses a plain imperative.",
+   "was": "Proszę stwórz pierwszy pokój w {{sectionName}}.",
+   "s": "Utwórz pierwszy pokój w sekcji {{sectionName}}."
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerKeyMismatch",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Nie był zaufany' reads as if the key had not been trusted before; the new key was not accepted as trusted.",
+   "was": "Nie można przenieść własności do {{user}}: klucz szyfrowania tej osoby uległ zmianie i nie był zaufany. Zweryfikuj ponownie klucz i spróbuj jeszcze raz.",
+   "s": "Nie można przenieść własności do {{user}}: klucz szyfrowania tej osoby uległ zmianie i nie został uznany za zaufany. Zweryfikuj ponownie klucz i spróbuj jeszcze raz."
+  },
+  {
+   "id": "Common:EncryptedReencryptPartialFailure",
+   "type": "style",
+   "sev": "minor",
+   "d": "Four bracketed endings make the sentence unreadable, and they do not form correct Polish for all numbers.",
+   "was": "{{count}} zaszyfrowany(-e/-ych) plik(-i/-ów) nie mógł(-ły) zostać udostępniony(-e) nowym członkom. Spróbuj ponownie później.",
+   "s": "Nie udało się udostępnić zaszyfrowanych plików nowym członkom (liczba plików: {{count}}). Spróbuj ponownie później."
+  },
+  {
+   "id": "Common:EncryptedRoomsNoKeyStart",
+   "type": "style",
+   "sev": "minor",
+   "d": "'To zajmie dwa kroki' is a calque: 'zająć' goes with time, not steps.",
+   "was": "Na początek utwórz swój klucz szyfrowania. To zajmie dwa kroki.",
+   "s": "Na początek utwórz swój klucz szyfrowania. Wystarczą dwa kroki."
+  },
+  {
+   "id": "Common:EncryptedSkippedKeyMismatch",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Nie był zaufany' reads as if the key had not been trusted before; the new key was not accepted as trusted.",
+   "was": "Pominięto {{users}}: klucz szyfrowania tych osób uległ zmianie i nie był zaufany. Zweryfikuj z nimi nowy klucz i spróbuj ponownie.",
+   "s": "Pominięto {{users}}: klucz szyfrowania tych osób uległ zmianie i nie został uznany za zaufany. Zweryfikuj z nimi nowy klucz i spróbuj ponownie."
+  },
+  {
+   "id": "Common:EncryptedUploadNotSharedWith",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Nie był zaufany' reads as if the key had not been trusted before; the new key was not accepted as trusted.",
+   "was": "Nie udostępniono osobom {{names}}: klucz szyfrowania tych osób uległ zmianie i nie był zaufany.",
+   "s": "Nie udostępniono osobom {{names}}: klucz szyfrowania tych osób uległ zmianie i nie został uznany za zaufany."
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Zapieczętowanie szyfrowania' copies internal English jargon and means nothing to a user.",
+   "was": "Zapieczętowanie szyfrowania przesłanego pliku nie powiodło się. Może nie dać się go otworzyć; usuń go i prześlij ponownie.",
+   "s": "Nie udało się dokończyć szyfrowania przesłanego pliku. Może nie dać się go otworzyć; usuń go i prześlij ponownie."
+  },
+  {
+   "id": "Common:EnterAmount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Całkowita kwota' means the total amount, while the field asks for a whole number.",
+   "was": "Wprowadź całkowitą kwotę...",
+   "s": "Wprowadź kwotę (liczbę całkowitą)..."
+  },
+  {
+   "id": "Common:ErrorEmptyList",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Podmiot' is a legal entity or subject; the text is about items in a list of files.",
+   "was": "Lista podmiotów została zmieniona. Sprawdź zawartość i spróbuj ponownie.",
+   "s": "Lista elementów została zmieniona. Sprawdź zawartość i spróbuj ponownie."
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Tariff plan' is 'plan taryfowy', not 'plan subskrypcji'.",
+   "was": "Nie udało się zaktualizować planu subskrypcji. Spróbuj ponownie później lub skontaktuj się z działem sprzedaży.",
+   "s": "Nie udało się zaktualizować planu taryfowego. Spróbuj ponownie później lub skontaktuj się z działem sprzedaży."
+  },
+  {
+   "id": "Common:FileUnlocked",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Reads as 'an unlocked file' instead of reporting the result; the paired toast is 'Plik zablokowany'.",
+   "was": "Odblokowany plik",
+   "s": "Plik odblokowany"
+  },
+  {
+   "id": "Common:FilesRejectedDueToFormat",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'5 pliki zostały odrzucone' is ungrammatical for 1 and for five or more files.",
+   "was": "{{count}} pliki zostały odrzucone z powodu nieobsługiwanego formatu.",
+   "s": "Liczba plików odrzuconych z powodu nieobsługiwanego formatu: {{count}}."
+  },
+  {
+   "id": "Common:FilesSuccessfullyUploadedToFolder",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Elementów' is wrong for 1 to 4 items; the sibling copy and move messages give the variants.",
+   "was": "<2>{{qty}} elementów</2> pomyślnie przesłano do <1>{{folderName}}</1>",
+   "s": "Pomyślnie przesłano <2>{{qty}} element(-y/-ów)</2> do <1>{{folderName}}</1>"
+  },
+  {
+   "id": "Common:FilledOutForm",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Wypełnił(ła)' expands to 'wypełniłła'; the feminine ending is '(a)'.",
+   "was": "Wypełnił(ła) formularz.",
+   "s": "Wypełnił(a) formularz."
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "wrong_language",
+   "sev": "critical",
+   "d": "The text is left in English.",
+   "was": "for days: {{count}}",
+   "s": "liczba dni: {{count}}"
+  },
+  {
+   "id": "Common:FormCompletelyFilled",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The history entry describes what the user did, but the translation is the noun phrase 'a completely filled form'.",
+   "was": "Całkowicie wypełniony formularz.",
+   "s": "Całkowicie wypełnił(a) formularz."
+  },
+  {
+   "id": "Common:FormManagersDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Przeglądać' takes the accusative and 'zarządzać' the instrumental, so they cannot share one object.",
+   "was": "Użytkownicy, którzy mogą przeglądać i zarządzać zgłoszeniami formularzy.",
+   "s": "Użytkownicy, którzy mogą przeglądać zgłoszenia formularzy i nimi zarządzać."
+  },
+  {
+   "id": "Common:FormPartiallyFilled",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The history entry describes what the user did, but the translation is the noun phrase 'the filled part of the form'.",
+   "was": "Wypełniona część formularza.",
+   "s": "Wypełnił(a) część formularza."
+  },
+  {
+   "id": "Common:FormStartedToFill",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The final period is missing, while all sibling history entries have it.",
+   "was": "Rozpoczęto wypełnianie",
+   "s": "Rozpoczęto wypełnianie."
+  },
+  {
+   "id": "Common:FormTemplates",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Szablony formularza' means templates of one form; several form templates are 'szablony formularzy'.",
+   "was": "Szablony formularza",
+   "s": "Szablony formularzy"
+  },
+  {
+   "id": "Common:FullAccessDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Reviewing' is 'recenzowanie' in the other access descriptions; 'przeglądanie' means viewing.",
+   "was": "Operacje na plikach i folderach: udostępnianie, tworzenie, przesyłanie, edycja, przeglądanie, przenoszenie i usuwanie.",
+   "s": "Operacje na plikach i folderach: udostępnianie, tworzenie, przesyłanie, edycja, recenzowanie, przenoszenie i usuwanie."
+  },
+  {
+   "id": "Common:FullAccessDescriptionDocument",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ponowne nazywanie' is a calque of 'renaming'; the interface says 'zmiana nazwy'.",
+   "was": "Udostępnianie, edytowanie, recenzowanie, komentowanie i ponowne nazywanie.",
+   "s": "Udostępnianie, edytowanie, recenzowanie, komentowanie i zmiana nazwy."
+  },
+  {
+   "id": "Common:FullAccessDescriptionPDFForm",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ponowne nazywanie' is a calque of 'renaming'; the interface says 'zmiana nazwy'.",
+   "was": "Udostępnianie, edytowanie, wypełnianie, komentowanie i ponowne nazywanie.",
+   "s": "Udostępnianie, edytowanie, wypełnianie, komentowanie i zmiana nazwy."
+  },
+  {
+   "id": "Common:FullAccessDescriptionSpreadsheet",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Ponowne nazywanie' is a calque of 'renaming'; the interface says 'zmiana nazwy'.",
+   "was": "Udostępnianie, edytowanie, komentowanie i ponowne nazywanie.",
+   "s": "Udostępnianie, edytowanie, komentowanie i zmiana nazwy."
+  },
+  {
+   "id": "Common:GoToStripe",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The name Stripe is not inflected in any other string, including the button with the same meaning.",
+   "was": "Przejdź do Stripe'a",
+   "s": "Przejdź do Stripe"
+  },
+  {
+   "id": "Common:GracePeriodActivatedDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Grace period' is 'okres karencji' in most strings, not 'okres prolongaty'.",
+   "was": "W okresie prolongaty administratorzy nie mogą dodawać nowych użytkowników ani tworzyć nowych pokoi, zaszyfrowanych pokoi ani agentów AI. Po upływie okresu prolongaty przestrzeń robocza stanie się niedostępna do momentu dokonania płatności.",
+   "s": "W okresie karencji administratorzy nie mogą dodawać nowych użytkowników ani tworzyć nowych pokoi, zaszyfrowanych pokoi ani agentów AI. Po upływie okresu karencji przestrzeń robocza stanie się niedostępna do momentu dokonania płatności."
+  },
+  {
+   "id": "Common:GracePeriodActivatedInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Grace period' is 'okres karencji' in most strings, not 'okres prolongaty'.",
+   "was": "Okres prolongaty obowiązuje <1>od {{fromDate}} do {{byDate}}</1> (pozostało dni: {{delayDaysCount}}).",
+   "s": "Okres karencji obowiązuje <1>od {{fromDate}} do {{byDate}}</1> (pozostało dni: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "terminology",
+   "sev": "major",
+   "d": "'Okres łaski' is a literal calque; the interface term is 'okres karencji'.",
+   "was": "Okres łaski obowiązuje <1>od {{fromDate}} do {{byDate}}</1> (pozostało dni: {{delayDaysCount}}).",
+   "s": "Okres karencji obowiązuje <1>od {{fromDate}} do {{byDate}}</1> (pozostało dni: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:GuestApprovalNote",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Współdzielony gość' (co-owned guest) is a calque, and the comma after 'Po zatwierdzeniu' is wrong.",
+   "was": "Po zatwierdzeniu, współdzielony gość zostanie dodany do Twojej listy gości w {{sectionName}}.",
+   "s": "Po zatwierdzeniu udostępniony Ci gość zostanie dodany do Twojej listy gości w {{sectionName}}."
+  },
+  {
+   "id": "Common:HistoryAgentCreated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order is kept: the noun must come before the name, as in all sibling history entries.",
+   "was": "<1>«{{roomTitle}}»</1> agent utworzony",
+   "s": "Agent <1>«{{roomTitle}}»</1> został utworzony"
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular 'their' was taken for a plural: the entry is about one person, but the verb is 'przesłali'.",
+   "was": "Przesłali swoją część. Formularz został wysłany do następnego odbiorcy.",
+   "s": "Przesłał(a) swoją część. Formularz został wysłany do następnego odbiorcy."
+  },
+  {
+   "id": "Common:InsufficientFundsWithContact",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Prosimy skontaktuj się' mixes a polite plural formula with an informal imperative, and it is unclear who tops up.",
+   "was": "Twój portfel nie ma wystarczających środków. Prosimy skontaktuj się z płatnikiem (<1>{{email}}</1>), aby doładować go i spróbuj ponownie dokonać zakupu.",
+   "s": "Twój portfel nie ma wystarczających środków. Skontaktuj się z płatnikiem (<1>{{email}}</1>), aby go doładował, i spróbuj ponownie dokonać zakupu."
+  },
+  {
+   "id": "Common:InsufficientFundsWithTopUp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'Proszę doładuj' is ungrammatical without a comma, and 'na portfelu' should be 'w portfelu'.",
+   "was": "Na Twoim portfelu brakuje środków. Proszę <1>doładuj swój portfel</1> i spróbuj ponownie dokonać zakupu.",
+   "s": "W Twoim portfelu brakuje środków. <1>Doładuj swój portfel</1> i spróbuj ponownie dokonać zakupu."
+  },
+  {
+   "id": "Common:IntegrationInstallStep",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Rynek aplikacji' is a calque; an application market is 'sklep z aplikacjami'.",
+   "was": "Zainstaluj aplikację {{organizationName}} dla {{serviceName}} z wbudowanego rynku aplikacji.",
+   "s": "Zainstaluj aplikację {{organizationName}} dla {{serviceName}} z wbudowanego sklepu z aplikacjami."
+  }
+ ]
+}

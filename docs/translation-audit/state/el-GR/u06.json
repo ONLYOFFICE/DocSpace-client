@@ -1,0 +1,768 @@
+{
+ "lang": "el-GR",
+ "unit": "u06",
+ "at": "2026-12-24T15:36:52.639Z",
+ "hashes": "b8e92c8eb99ba4a0859ae540e04ad3690b14922cfcc0be7752971ab335b422c8a3755268d27582855932d660cf20dfc295819d26b32ea8d2f20e4f07eb6e2bdbfec44a879209aa01c4f46fcc42780b9e0a9e2632762b52481f59c54b09b7cb26eb864868c7a7ba7b174ee06c329d3596285a918f10e20cd2c16ac882e11d8d61219fdd7915da10d8ee596f662a3484b968b2ee38ea2ea3015842753f81f2349801b1bccd0313002dfa38f8dd3566c04b34feb794ada0efca58949a7d6cd73a876e59140d495c7b07b3ec542ca5a98e88b71e67c67177eed29262faeba414719d33e042255e6f545f6f15536731f4edddf5a6dc2172a5708857164bf9679f8792c92123638b30a595f6cfb001243e7eebacef6e952e48b30a6b1aa86d4eec50b29befa565de97ae839ba018206e748aa79da9fe53d71a581c23be7466763ac1da44780e5cd4fae1efb52e0e16d2d7f7a609c6cdcb370959019e6ba79672a45db08d28ecc3900b01a2a751bec11019d751c6a71682158ecf14b1279b75b0cdf12213e9f3ed969d9d46e5e88ad73ba2b8c22ce06a1af80828eccbd0f1711b1c3d6a79a8a1ff4b0796e39cb43a32dff7c6eb2cdb7e0a05d0a5c6e0c7c63a086f9777c1db7b1b5f999378ef1c4b92e8a0bb7490e3b425ea5ec3693d240fe9cfc25d55d0a1501b309979b3d06b3411bba07c257404f062bbedb0af9555102c852bb948ae87130f7af64cd68e688b649e7a7db0374d2a7f078687ce34c11d9b2c66eba4cba8af2b1abb436fbb9fbaedef18c9335f2b067834ca7c1ee6af20474543a2d81984421ddbc03ecb638db99af5130fae1f9267c0f3654235813fbb72dea0e3d490a798cbc34d97f7ffce157e493fcf73dc3b8fa01d3572b84dfd845f099df4ff8d49a02ea6799b38b4b29c7751a54894f1265aa2c6cd5ca9c54359ef0d04bc0921214231dc1d73c5b2eaf0556a685c74184601c2103bb2d261cf8d2c992fc4f4ed42cccd7ab6438d1a57e73f98fc0ac8d717c9612b00e04a60036e082b19cfc4a80358f7c4317e5a8b353acc9d317fbd0edebd2f6555f59777f1f84fc07f725b64b931f189f68200ed54b84baa384b20d01ddce8f52bf4e5aeb2755436aabc51821a9f2b327cf4cc866943d3bb6dd9ebf04479302f2a433f134549bcc90fc144ab3e5a11154918e20cb8d94d672f88461d5cb3714177ce87335c7d3f3a9c79ac3abbd655704fc4ee020a6650ef49abad5a4a6c2ab7aaa2d7ee4fcb13b64a29e828489f1f3c76a5edc2206ef4e318d0f4c32c6bfe85a406738420239c60932883d493509bd21057f89435ff8411213bfdd08f582b1ce89dad98f99c08427838f5fe8c557ad8f5d0ea11a6f22f223651d265e9c7faed4e391421f7e18d9583321d797d3504760ae7dfeb369fad937edc66410b59dcfb95c7abcb41b98c1d747104ffbf361aad737fdaea488498da253f24a0351c9b75d3ff184e10e5cbb30dee613aafb853e8c04aff9c3465f5a61b7be863d4bc7ddb22f293dd588b9e167ff8e9fb82c960db14d8475f401d2a2d99861ce4da7154c42b787d28d8526379238f1a2afd1dbcff01d5208223c0d4395425d8514bf48adb9087972aaf4111d76ce265eca9de3632b4caf3b1f302809919bd94d7e406ec30c6b9e5253465ba4c5d544a3e3a6b2e71e90b5cfd88d2cc1f4f0a640605134c587479a606b84701faa42f4f8c64b35e3f4530027c7519390c74c9cab388e7288f76feedc1502bc067f9dcfe0eeb86a916046983b2288f4ab49edd9d7f621d3926d5b12675f52d20f06875fb37112ddba29e87c2d0f7c8db22d2c747ab012075e77911a0dd3aea94cfc70582ce7f9d7bb007e6593f847a29265880c12a154ecf71597d2e2b3c95832b9657cfd0d78ce0a26313eb4a608a4ea88fc923be749ac2e1a088b12f415783dd99a0190ad4ba8d0191d179d86f46f59fd7ed54a8433b4a45288a23afb466d1945fdfd395f7e86e5010c4e7f6d47808220dbbd65a989a7a12da1ea2908a2875d3c3eb0431dcb7e641244c076691b742da78cdbe4d361b064ccb6456c910c6b0219f435742787cbd5934a3a016a59b7ed1a43e0ab07e090c6d490da8878bfa5500194e588aa685670384eed3999379c27794545f68ad1f51123234f4370594dde11e9d6f017d62fdc0bf16e6ef93ab663ba63f84b778b85aeb7665cb4dc7d8d45cb23e812c1e0c162af3c50a2f007b5530e1b1337e078e498854cd70227035266123af6cad307ced5723591e4b04cc8f7b09a2c7010d060f00c874d3f8db2f24f3924371547ac9e06b7d48f859f6c75abb882d4b3ead8bcabbaa27aa6b62e6446938e6a8db28c0d8368ab00d3d35818129aaa2afaf47dce8d9e771e846f26698f39a8133e8b6cff1f18b1f5124ca1c7bf97d3700e887dc412764c85965f86552d039c742bc7847fddf97eeb3ef518f6a2810c545acd3b42b12830d63bdf33b1a0d0ffc76d59d24c135613104b95608bc5fecfcae33374e40980d74029fbe655cdfe27565bfefdd7b0ef4ad391d874310bcd9b66d644a363f",
+ "findings": [
+  {
+   "id": "OAuth:DeleteApplicationsDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The text starts with 'these applications' and then switches to 'this application' in the singular.",
+   "was": "Εάν διαγράψετε αυτές τις εφαρμογές, όλες οι ενεργές συναινέσεις και η εξουσιοδότηση θα ανακληθούν. Εάν ένας χρήστης προσπαθήσει να ανοίξει την οθόνη συγκατάθεσης για αυτήν την εφαρμογή, θα εμφανιστεί σφάλμα στον χώρο εγγράφων και ο χρήστης θα ανακατευθυνθεί στην καθορισμένη διεύθυνση URL ανακατεύθυνσης.",
+   "s": "Εάν διαγράψετε αυτές τις εφαρμογές, όλες οι ενεργές συναινέσεις και εξουσιοδοτήσεις θα ανακληθούν. Εάν ένας χρήστης προσπαθήσει να ανοίξει την οθόνη συγκατάθεσης για οποιαδήποτε από αυτές τις εφαρμογές, θα εμφανιστεί σφάλμα στον χώρο εργασίας και ο χρήστης θα ανακατευθυνθεί στην καθορισμένη διεύθυνση URL ανακατεύθυνσης."
+  },
+  {
+   "id": "OAuth:DisableApplicationsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The last sentence speaks of one disabled application although several are disabled.",
+   "was": "Εάν απενεργοποιήσετε αυτές τις εφαρμογές, όλες οι ενεργές συναινέσεις και η εξουσιοδότηση θα ανακληθούν. Εάν είναι απαραίτητο, μπορείτε να ενεργοποιήσετε την απενεργοποιημένη εφαρμογή αργότερα.",
+   "s": "Εάν απενεργοποιήσετε αυτές τις εφαρμογές, όλες οι ενεργές συναινέσεις και εξουσιοδοτήσεις θα ανακληθούν. Εάν είναι απαραίτητο, μπορείτε να ενεργοποιήσετε τις απενεργοποιημένες εφαρμογές αργότερα."
+  },
+  {
+   "id": "OAuth:OAuthAppDescription",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Still follows the old wordy English: it says to use OAuth to get access to the API 'for authorization and further actions, etc.' instead of authorizing access to the API.",
+   "was": "Χρησιμοποιήστε το OAuth 2.0 για να αποκτήσετε πρόσβαση στο {{productName}} API του {{organizationName}} για εξουσιοδότηση και περαιτέρω ενέργειες, όπως πρόσβαση σε αρχεία κ.λπ. Εδώ, μπορείτε να καταχωρήσετε μια νέα εφαρμογή, να διαχειριστείτε τις εφαρμογές που έχετε δημιουργήσει στη λίστα, να τις απενεργοποιήσετε και να τις ενεργοποιήσετε.",
+   "s": "Χρησιμοποιήστε το OAuth 2.0 για να εξουσιοδοτήσετε την πρόσβαση στο API του {{organizationName}} {{productName}} και να εκτελείτε ενέργειες όπως η πρόσβαση σε αρχεία. Καταχωρίστε νέες εφαρμογές εδώ και διαχειριστείτε, ενεργοποιήστε ή απενεργοποιήστε τις από τη λίστα."
+  },
+  {
+   "id": "OAuth:RevokeConsentDescriptionGroup",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "'καταγραφή' means recording or event logging, while the text is about no longer signing the user in to the services.",
+   "was": "Μόλις ανακαλέσετε τη συγκατάθεση για τη χρήση των δεδομένων εξουσιοδότησης του {{productName}} της {{organizationName}} στις υπηρεσίες, το {{productName}} της {{organizationName}} θα σταματήσει αυτόματα την καταγραφή. Οι λογαριασμοί σας δεν θα διαγραφούν.",
+   "s": "Μόλις ανακαλέσετε τη συγκατάθεση για τη χρήση των δεδομένων εξουσιοδότησης του {{productName}} της {{organizationName}} στις υπηρεσίες, το {{productName}} της {{organizationName}} θα σταματήσει αυτόματα να σας συνδέει σε αυτές. Οι λογαριασμοί σας δεν θα διαγραφούν."
+  },
+  {
+   "id": "OAuth:TermsOfServiceURL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Terms of Service is 'Όροι χρήσης' in the link itself, but 'όροι υπηρεσίας' in this field label.",
+   "was": "URL όρων υπηρεσίας",
+   "s": "URL όρων χρήσης"
+  },
+  {
+   "id": "OAuth:Write",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The permission label is a command 'write!' (as in write a text) next to the noun 'Ανάγνωση'; the access right is 'Εγγραφή'.",
+   "was": "Γράψτε",
+   "s": "Εγγραφή"
+  },
+  {
+   "id": "PauseSubmissionsDialog:Description2",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The pronoun 'το' has nothing to refer to (submissions are feminine plural) and 'συνεχίσετε' is repeated twice.",
+   "was": "Μπορείτε να το συνεχίσετε αργότερα για να συνεχίσετε να συλλέγετε απαντήσεις.",
+   "s": "Μπορείτε να τις συνεχίσετε αργότερα για να εξακολουθήσετε να συλλέγετε απαντήσεις."
+  },
+  {
+   "id": "People:MessageEmailActivationInstuctionsSentOnEmail",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'instructions for activation by email' instead of instructions for activating the email address, and the final period is missing.",
+   "was": "Οι οδηγίες ενεργοποίησης μέσω email έχουν σταλεί στη διεύθυνση email <1>{{email}}</1>",
+   "s": "Οι οδηγίες ενεργοποίησης του email έχουν σταλεί στη διεύθυνση email <1>{{email}}</1>."
+  },
+  {
+   "id": "People:RemoveUserConfirmationText",
+   "type": "terminology",
+   "sev": "major",
+   "d": "Room is called 'αίθουσα' instead of 'δωμάτιο', and 'at their step' is lost.",
+   "was": "Πρόκειται να αφαιρέσετε έναν χρήστη από την αίθουσα. Λάβετε υπόψη ότι ο χρήστης αυτός συμμετέχει ενεργά στη συμπλήρωση της φόρμας. Αν προχωρήσετε, όλες οι φόρμες στις οποίες συμμετέχει θα σταματήσουν.",
+   "s": "Πρόκειται να αφαιρέσετε έναν χρήστη από το δωμάτιο. Λάβετε υπόψη ότι ο χρήστης αυτός συμμετέχει ενεργά στη συμπλήρωση φορμών. Αν προχωρήσετε, όλες οι φόρμες στις οποίες συμμετέχει θα σταματήσουν στο βήμα του."
+  },
+  {
+   "id": "PeopleTranslations:SuccessCopyContantLink",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'σύνδεσμος επικοινωνίας' is a link for getting in touch, while this is a link to a contact (guest) from the Επαφές section.",
+   "was": "Ο σύνδεσμος επικοινωνίας αντιγράφηκε με επιτυχία. Ο σύνδεσμος <strong>ισχύει για 7 ημέρες.</strong>",
+   "s": "Ο σύνδεσμος της επαφής αντιγράφηκε με επιτυχία. Ο σύνδεσμος <strong>ισχύει για 7 ημέρες.</strong>"
+  },
+  {
+   "id": "Profile:DesktopTheme",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Ungrammatical phrase ('του εφαρμογής'), and the product Desktop Editors keeps its English name in the download links.",
+   "was": "Συγχρονισμός με τις ρυθμίσεις του εφαρμογής επιτραπέζιου επεξεργαστή",
+   "s": "Συγχρονισμός με τις ρυθμίσεις των Desktop Editors"
+  },
+  {
+   "id": "Profile:DesktopThemeDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The product name Desktop Editors is translated as 'editors for stationary computers', while the other strings keep Desktop Editors.",
+   "was": "Αυτόματη εναλλαγή μεταξύ ανοιχτού και σκοτεινού θέματος ανάλογα με το τρέχον θέμα των επεξεργαστών για σταθερούς υπολογιστές.",
+   "s": "Αυτόματη εναλλαγή μεταξύ ανοιχτού και σκοτεινού θέματος ανάλογα με το τρέχον θέμα των Desktop Editors."
+  },
+  {
+   "id": "Profile:ErrorAccountAlreadyUse",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The error is a noun phrase without a main verb ('a linked account that is already used') instead of a statement.",
+   "was": "Συνδεδεμένος λογαριασμός που χρησιμοποιείται ήδη από άλλον χρήστη",
+   "s": "Ο συνδεδεμένος λογαριασμός χρησιμοποιείται ήδη από άλλον χρήστη"
+  },
+  {
+   "id": "Profile:TelegramAccountDisconnectDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The product name Telegram is written in lowercase.",
+   "was": "Ο λογαριασμός σας @{{username}} είναι συνδεδεμένος για ειδοποιήσεις telegram. Μπορείτε να αποσυνδέσετε τον λογαριασμό σας. Στην περίπτωση αυτή, δεν θα λαμβάνετε ειδοποιήσεις.",
+   "s": "Ο λογαριασμός σας @{{username}} είναι συνδεδεμένος για ειδοποιήσεις Telegram. Μπορείτε να αποσυνδέσετε αυτόν τον λογαριασμό. Στην περίπτωση αυτή, δεν θα λαμβάνετε ειδοποιήσεις."
+  },
+  {
+   "id": "ResetApplicationDialog:ResetApplicationDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The authenticator app is called 'εφαρμογή ελέγχου ταυτότητας' elsewhere, and 'μηδενιστεί' (be zeroed) does not match 'Επαναφορά' in the dialog title.",
+   "was": "Η διαμόρφωση της εφαρμογής Επαληθευτής θα μηδενιστεί.",
+   "s": "Θα γίνει επαναφορά της διαμόρφωσης της εφαρμογής ελέγχου ταυτότητας."
+  },
+  {
+   "id": "SMTPSettings:EnterDomain",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong imperative form: the one-time command is 'Εισαγάγετε', as in most other fields.",
+   "was": "Εισάγετε τομέα",
+   "s": "Εισαγάγετε τομέα"
+  },
+  {
+   "id": "SMTPSettings:EnterLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'σύνδεση' means a connection or the act of signing in, while the field takes a login name.",
+   "was": "Εισάγετε σύνδεση",
+   "s": "Εισαγάγετε όνομα σύνδεσης"
+  },
+  {
+   "id": "SMTPSettings:EnterPort",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong imperative form: the one-time command is 'Εισαγάγετε', as in most other fields.",
+   "was": "Εισάγετε θύρα",
+   "s": "Εισαγάγετε θύρα"
+  },
+  {
+   "id": "SMTPSettings:HostLogin",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'connection of the central server', while the field takes the login name; the host is also named differently from the field above.",
+   "was": "Σύνδεση κεντρικού διακομιστή",
+   "s": "Όνομα σύνδεσης κεντρικού υπολογιστή"
+  },
+  {
+   "id": "SMTPSettings:HostPassword",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The word 'host' is left in English, while the neighbouring field says 'Κεντρικός υπολογιστής'.",
+   "was": "Κωδικός πρόσβασης host",
+   "s": "Κωδικός πρόσβασης κεντρικού υπολογιστή"
+  },
+  {
+   "id": "Settings:APIKeyMaxDays",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The abbreviation of 'μέγιστο' lacks its period.",
+   "was": "Ημέρες <1>(Μέγ {{days}})</1>",
+   "s": "Ημέρες <1>(Μέγ. {{days}})</1>"
+  },
+  {
+   "id": "Settings:AddEmailsWarning",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The pronoun 'τους' refers to the users, so the text promises adding users instead of email addresses on the next step.",
+   "was": "Δεν έχετε χρήστες με email. Προχωρήστε στο επόμενο βήμα για να τους προσθέσετε.",
+   "s": "Δεν έχετε χρήστες με διευθύνσεις email. Προχωρήστε στο επόμενο βήμα για να τις προσθέσετε."
+  },
+  {
+   "id": "Settings:AiServicesManagementDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'across {{productName}} and the editors' became 'in all {{productName}} editors', 'πληρωτέα' means payable rather than paid, AI agents have two names, and the articles do not agree with 'AI πράκτορες και εργαλεία'.",
+   "was": "Ενεργοποιήστε ή απενεργοποιήστε τους AI πράκτορες και εργαλεία σε όλους τους επεξεργαστές {{productName}} και {{organizationName}}. Όταν απενεργοποιηθούν, η ενότητα {{aiSettings}} αποκρύπτεται, οι πράκτορες Τεχνητής Νοημοσύνης καθίστανται μη διαθέσιμοι για όλους τους χρήστες και τα πληρωτέα {{organizationName}} {{aiServices}} δεν είναι πλέον προσβάσιμα. Το ιστορικό αλληλεπιδράσεών σας διατηρείται ασφαλές και αποκαθίσταται πλήρως εάν ενεργοποιήσετε ξανά το {{aiServices}}.",
+   "s": "Ενεργοποιήστε ή απενεργοποιήστε τους AI πράκτορες και εργαλεία στο {{productName}} και στους επεξεργαστές {{organizationName}}. Όταν απενεργοποιηθούν, η ενότητα {{aiSettings}} αποκρύπτεται, οι AI πράκτορες καθίστανται μη διαθέσιμοι για όλους τους χρήστες και οι επί πληρωμή {{aiServices}} του {{organizationName}} δεν είναι πλέον προσβάσιμοι. Το ιστορικό αλληλεπιδράσεών σας διατηρείται ασφαλές και αποκαθίσταται πλήρως εάν ενεργοποιήσετε ξανά τους {{aiServices}}."
+  },
+  {
+   "id": "Settings:ApiKeysShareDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "'Keep your API keys private' is lost, the keys became one key, and the word order 'το κλειδί σας API' is wrong.",
+   "was": "Μην μοιράζεστε το κλειδί σας API με άλλους και μην το εκθέτετε στο πρόγραμμα περιήγησης ή σε άλλον κώδικα από την πλευρά του πελάτη.",
+   "s": "Κρατήστε τα κλειδιά API σας ιδιωτικά — μην τα μοιράζεστε και μην τα εκθέτετε στο πρόγραμμα περιήγησης ή σε άλλον κώδικα από την πλευρά του πελάτη."
+  },
+  {
+   "id": "Settings:AuditTrailNav",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Παρακολούθηση ελέγχου' means monitoring of an inspection, not a log of user actions.",
+   "was": "Παρακολούθηση ελέγχου",
+   "s": "Ιστορικό ελέγχου"
+  },
+  {
+   "id": "Settings:DNSSettingsHint",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Domain name is 'όνομα τομέα' on this page and elsewhere; 'όνομα χώρου' reads as the name of the workspace (χώρος εργασίας).",
+   "was": "Εισαγάγετε το όνομα χώρου ως εξής:",
+   "s": "Εισαγάγετε το όνομα τομέα ως εξής:"
+  },
+  {
+   "id": "Settings:DefaultSettings",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Default is 'προεπιλεγμένος' in the rest of the settings.",
+   "was": "Προκαθορισμένες Ρυθμίσεις",
+   "s": "Προεπιλεγμένες ρυθμίσεις"
+  },
+  {
+   "id": "Settings:DefaultTemplatesDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'DOCX, XLSX, PPTX and PDF forms', making all four formats forms, while only the PDF ones are.",
+   "was": "Ορίστε προεπιλεγμένα πρότυπα για φόρμες DOCX, XLSX, PPTX και PDF. Αυτά τα πρότυπα εφαρμόζονται αυτόματα όταν οι χρήστες δημιουργούν νέα έγγραφα, βάσει της γλώσσας και της περιοχής τους. Ανεβάστε νέα πρότυπα ή επαναφέρετέ τα στην προεπιλογή.",
+   "s": "Ορίστε προεπιλεγμένα πρότυπα για αρχεία DOCX, XLSX, PPTX και φόρμες PDF. Αυτά τα πρότυπα εφαρμόζονται αυτόματα όταν οι χρήστες δημιουργούν νέα έγγραφα, βάσει της γλώσσας και της περιοχής τους. Μεταφορτώστε νέα πρότυπα ή επαναφέρετέ τα στην προεπιλογή."
+  },
+  {
+   "id": "Settings:DetailedHelpCenter",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "Help Center is left in English, while elsewhere it is 'Κέντρο Βοήθειας'.",
+   "was": "Αναλυτικές οδηγίες στο <1>Help Center</1> μας",
+   "s": "Αναλυτικές οδηγίες στο <1>Κέντρο Βοήθειας</1> μας"
+  },
+  {
+   "id": "Settings:DisableAiServicesConfirm",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The neuter article 'τα' does not agree with the inserted name 'AI πράκτορες και εργαλεία'.",
+   "was": "Μπορείτε να ενεργοποιήσετε ξανά τα {{aiServices}} οποιαδήποτε στιγμή. Είστε βέβαιοι ότι θέλετε να συνεχίσετε;",
+   "s": "Μπορείτε να ενεργοποιήσετε ξανά τους {{aiServices}} οποιαδήποτε στιγμή. Είστε βέβαιοι ότι θέλετε να συνεχίσετε;"
+  },
+  {
+   "id": "Settings:DisableAiServicesServicesDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine 'πληρωμένες' does not agree with the inserted masculine name 'AI πράκτορες και εργαλεία'.",
+   "was": "Οι πληρωμένες {{aiServices}} θα απενεργοποιηθούν.",
+   "s": "Οι επί πληρωμή {{aiServices}} θα απενεργοποιηθούν."
+  },
+  {
+   "id": "Settings:DocumentServiceAuthHeaderSubtitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The label above calls the header 'κεφαλίδα', this hint calls it 'επικεφαλίδα' (heading).",
+   "was": "Αφήστε το κενό για να χρησιμοποιήσετε την προεπιλεγμένη επικεφαλίδα",
+   "s": "Αφήστε το κενό για να χρησιμοποιήσετε την προεπιλεγμένη κεφαλίδα"
+  },
+  {
+   "id": "Settings:DocumentServiceLocationUrlInternal",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong case and article: 'από το χώρου εργασίας' must be 'από τον χώρο εργασίας'; requests are 'αιτήματα' in the sibling label.",
+   "was": "Διεύθυνση υπηρεσίας εγγράφων για εσωτερικές αιτήσεις από το χώρου εργασίας",
+   "s": "Διεύθυνση υπηρεσίας εγγράφων για εσωτερικά αιτήματα από τον χώρο εργασίας"
+  },
+  {
+   "id": "Settings:EditColorScheme",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Color scheme is 'χρωματικός συνδυασμός' in the sibling dialog title, here it is just 'colors'.",
+   "was": "Επεξεργασία χρωμάτων",
+   "s": "Επεξεργασία χρωματικού συνδυασμού"
+  },
+  {
+   "id": "Settings:EnterTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'ώρα' is a time of day or an hour, while the field takes a duration in seconds; the imperative form is also wrong.",
+   "was": "Εισάγετε ώρα",
+   "s": "Εισαγάγετε χρόνο"
+  },
+  {
+   "id": "Settings:ImportFilesDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The feminine singular 'στην' stands directly before the inserted section name 'Αρχεία' (neuter plural); the word 'ενότητα' is missing.",
+   "was": "Τα αρχεία και τα έγγραφα του χρήστη θα εισαχθούν στην <1>{{sectionName}}</1>.",
+   "s": "Τα αρχεία και τα έγγραφα των χρηστών θα εισαχθούν στην ενότητα <1>{{sectionName}}</1>."
+  },
+  {
+   "id": "Settings:ImportSectionDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Section is 'ενότητα' everywhere else; 'τμήμα' reads as a department.",
+   "was": "Επιλέξτε τμήματα για εισαγωγή. Θα εμφανιστούν στα αντίστοιχα τμήματα του χώρου εργασίας.",
+   "s": "Επιλέξτε ενότητες για εισαγωγή. Θα εμφανιστούν στις αντίστοιχες ενότητες του χώρου εργασίας."
+  },
+  {
+   "id": "Settings:ImportSectionDisabled",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The singular article 'το' stands before the inserted plural 'κοινόχρηστα αρχεία και φάκελοι'.",
+   "was": "Για να εισαγάγετε το {{importSectionName}}, ενεργοποιήστε πρώτα την επιλογή \"<1>{{sectionName}}</1>\".",
+   "s": "Για να εισαγάγετε την ενότητα «{{importSectionName}}», ενεργοποιήστε πρώτα την επιλογή \"<1>{{sectionName}}</1>\"."
+  },
+  {
+   "id": "Settings:LicenseLimitCounter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Two nominatives are put side by side without any link between them ('License limit Administrators:').",
+   "was": "Όριο άδειας χρήσης Διαχειριστές:",
+   "s": "Όριο άδειας χρήσης για διαχειριστές:"
+  },
+  {
+   "id": "Settings:NoEventsHereYet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'εκδηλώσεις' are social or public events; log events are 'συμβάντα'.",
+   "was": "Δεν υπάρχουν ακόμη εκδηλώσεις εδώ",
+   "s": "Δεν υπάρχουν ακόμη συμβάντα εδώ"
+  },
+  {
+   "id": "Settings:PrivateRoomLinksDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Room managers (υπεύθυνοι δωματίου) are translated with the term of a different role, Room admin; owner is 'κάτοχος'.",
+   "was": "Επιτρέψτε στους ιδιοκτήτες και τους διαχειριστές δωματίων να δημιουργούν εξωτερικούς συνδέσμους προς κρυπτογραφημένα δωμάτια και τα αρχεία και τους φακέλους τους. Όταν αυτή η ρύθμιση είναι απενεργοποιημένη, οι υπάρχοντες σύνδεσμοι σταματούν να λειτουργούν μέχρι να ενεργοποιηθεί ξανά.",
+   "s": "Επιτρέψτε στους κατόχους και τους υπεύθυνους δωματίων να δημιουργούν εξωτερικούς συνδέσμους προς κρυπτογραφημένα δωμάτια και τα αρχεία και τους φακέλους τους. Όταν αυτή η ρύθμιση είναι απενεργοποιημένη, οι υπάρχοντες σύνδεσμοι σταματούν να λειτουργούν μέχρι να ενεργοποιηθεί ξανά."
+  },
+  {
+   "id": "Settings:QuotasDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The abbreviation 'αποθ. χώρου' in the middle of a full sentence looks unfinished.",
+   "was": "Ορίστε όρια αποθ. χώρου για χρήστες και δωμάτια.",
+   "s": "Ορίστε όρια αποθηκευτικού χώρου για χρήστες και δωμάτια."
+  },
+  {
+   "id": "Settings:QuotasDescriptionWithAIChat",
+   "type": "style",
+   "sev": "minor",
+   "d": "The abbreviation 'αποθ. χώρου' in the middle of a full sentence looks unfinished.",
+   "was": "Ορίστε όρια αποθ. χώρου για χρήστες, δωμάτια και τη Συνομιλία AI.",
+   "s": "Ορίστε όρια αποθηκευτικού χώρου για χρήστες, δωμάτια και τη Συνομιλία AI."
+  },
+  {
+   "id": "Settings:ResetTemplateDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'του κενού' reads as 'of the void' instead of the template, and 'αποστρέψετε αυτή τη δράση' is a wrong verb for undoing an action.",
+   "was": "Είστε βέβαιοι ότι θέλετε να επαναφέρετε την τρέχουσα κατάσταση του κενού στην προεπιλεγμένη του κατάσταση;\nΔεν θα μπορείτε να αποστρέψετε αυτή τη δράση.",
+   "s": "Είστε βέβαιοι ότι θέλετε να επαναφέρετε την τρέχουσα κατάσταση του προτύπου στην προεπιλεγμένη του κατάσταση;\nΔεν θα μπορείτε να αναιρέσετε αυτήν την ενέργεια."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionGoogle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'δεν ελέγχονται' means the users are not verified, while the English says their checkboxes are not selected.",
+   "was": "Επιλέξτε τους χρήστες από τη λίστα για εισαγωγή στο {{productName}} του {{organizationName}}. Οι χρήστες από το Google Workspace θα εισαχθούν χωρίς Όνομα / Επώνυμο και θα χρησιμοποιηθεί αντ’ αυτού το όνομα email τους. Τα ονόματα των χρηστών μπορούν να αλλάξουν μετά την εισαγωγή. Οι χρήστες που υπάρχουν ήδη στο {{productName}} του {{organizationName}} επισημαίνονται με πράσινο χρώμα και δεν ελέγχονται από προεπιλογή.",
+   "s": "Επιλέξτε τους χρήστες από τη λίστα για εισαγωγή στο {{productName}} του {{organizationName}}. Οι χρήστες από το Google Workspace θα εισαχθούν χωρίς Όνομα / Επώνυμο και θα χρησιμοποιηθεί αντ’ αυτού το όνομα email τους. Τα ονόματα των χρηστών μπορούν να αλλάξουν μετά την εισαγωγή. Οι χρήστες που υπάρχουν ήδη στο {{productName}} του {{organizationName}} επισημαίνονται με πράσινο χρώμα και δεν είναι επιλεγμένοι από προεπιλογή."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionNextcloud",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check' is translated as inspect/verify in both places, while it means selecting the checkboxes of users.",
+   "was": "Ελέγξτε τους χρήστες από τη λίστα για εισαγωγή στο {{productName}} του {{organizationName}}. Μπορούν να επιλεγούν μόνο χρήστες με email. Οι χρήστες που υπάρχουν ήδη στο {{productName}} του {{organizationName}} επισημαίνονται με πράσινο χρώμα και δεν ελέγχονται από προεπιλογή.",
+   "s": "Επιλέξτε τους χρήστες από τη λίστα για εισαγωγή στο {{productName}} του {{organizationName}}. Μπορούν να επιλεγούν μόνο χρήστες με email. Οι χρήστες που υπάρχουν ήδη στο {{productName}} του {{organizationName}} επισημαίνονται με πράσινο χρώμα και δεν είναι επιλεγμένοι από προεπιλογή."
+  },
+  {
+   "id": "Settings:SelectUsersDescriptionWorkspace",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Check' is translated as inspect/verify in both places, while it means selecting the checkboxes of users.",
+   "was": "Ελέγξτε τους χρήστες από τη λίστα για εισαγωγή στο {{productName}} του {{organizationName}}. Οι χρήστες που υπάρχουν ήδη στο {{productName}} του {{organizationName}} επισημαίνονται με πράσινο χρώμα και δεν ελέγχονται από προεπιλογή.",
+   "s": "Επιλέξτε τους χρήστες από τη λίστα για εισαγωγή στο {{productName}} του {{organizationName}}. Οι χρήστες που υπάρχουν ήδη στο {{productName}} του {{organizationName}} επισημαίνονται με πράσινο χρώμα και δεν είναι επιλεγμένοι από προεπιλογή."
+  },
+  {
+   "id": "Settings:SetDefaultAIChatQuota",
+   "type": "style",
+   "sev": "minor",
+   "d": "The abbreviation 'αποθ. χώρου' in a full sentence looks unfinished, and a hyphen stands for the dash.",
+   "was": "Ορίστε μια προεπιλεγμένη ποσόστωση αποθ. χώρου για πράκτορες, σύνολα δεξιοτήτων και βάσεις γνώσης στη Συνομιλία AI - μπορεί να προσαρμοστεί αργότερα για καθένα από αυτά.",
+   "s": "Ορίστε μια προεπιλεγμένη ποσόστωση αποθηκευτικού χώρου για πράκτορες, σύνολα δεξιοτήτων και βάσεις γνώσης στη Συνομιλία AI — μπορεί να προσαρμοστεί αργότερα για καθένα από αυτά."
+  },
+  {
+   "id": "Settings:SetDefaultRoomQuota",
+   "type": "style",
+   "sev": "minor",
+   "d": "The abbreviation 'αποθ. χώρου' in a full sentence looks unfinished, and a hyphen stands for the dash.",
+   "was": "Ορίστε μια προεπιλεγμένη ποσόστωση αποθ. χώρου για τα δωμάτια σε αυτόν τον χώρο εργασίας - οι διαχειριστές δωματίων μπορούν να την προσαρμόσουν αργότερα για μεμονωμένα δωμάτια.",
+   "s": "Ορίστε μια προεπιλεγμένη ποσόστωση αποθηκευτικού χώρου για τα δωμάτια σε αυτόν τον χώρο εργασίας — οι διαχειριστές δωματίων μπορούν να την προσαρμόσουν αργότερα για μεμονωμένα δωμάτια."
+  },
+  {
+   "id": "Settings:StatisticDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "The abbreviation 'αποθ. χώρου' in the middle of a full sentence looks unfinished.",
+   "was": "Δείτε μια λεπτομερή ανάλυση της χρήσης αποθ. χώρου σε όλον τον χώρο εργασίας σας.",
+   "s": "Δείτε μια λεπτομερή ανάλυση της χρήσης αποθηκευτικού χώρου σε όλον τον χώρο εργασίας σας."
+  },
+  {
+   "id": "Settings:SuccessfullySaveGreetingSettingsMessage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The Welcome page is 'σελίδα καλωσορίσματος' in the settings whose saving this message confirms.",
+   "was": "Οι ρυθμίσεις της σελίδας υποδοχής έχουν αποθηκευτεί με επιτυχία",
+   "s": "Οι ρυθμίσεις της σελίδας καλωσορίσματος έχουν αποθηκευτεί με επιτυχία"
+  },
+  {
+   "id": "Settings:TrustedMail",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'domains of trusted mail' instead of 'trusted mail domains', unlike the sibling description.",
+   "was": "Τομείς αξιόπιστης αλληλογραφίας",
+   "s": "Αξιόπιστοι τομείς αλληλογραφίας"
+  },
+  {
+   "id": "Settings:UpdatingStatistics",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'πολύ καιρό' means days or months; a background recalculation takes 'πολλή ώρα'.",
+   "was": "Η ενημέρωση των στατιστικών στοιχείων μπορεί να διαρκέσει πολύ καιρό",
+   "s": "Η ενημέρωση των στατιστικών στοιχείων μπορεί να διαρκέσει πολλή ώρα"
+  },
+  {
+   "id": "Settings:UploadBackupData",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Migration is 'μεταφορά' in the section name and the progress text, here it is 'μετάβαση' (transition).",
+   "was": "Μεταφορτώστε ένα αρχείο αντιγράφου ασφαλείας από την υπηρεσία που επιλέξατε για να ξεκινήσετε τη μετάβαση.",
+   "s": "Μεταφορτώστε ένα αρχείο αντιγράφου ασφαλείας από την υπηρεσία που επιλέξατε για να ξεκινήσετε τη μεταφορά."
+  },
+  {
+   "id": "SingleSignOn:AttributeMatchingTooltip",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Points to a section named 'Λογαριασμοί', which no longer exists; it is called 'Επαφές' in the interface.",
+   "was": "Η αντιστοιχία των χαρακτηριστικών της υπηρεσίας ενιαίας σύνδεσης με τις καταχωρήσεις της ενότητας «Λογαριασμοί».",
+   "s": "Η αντιστοιχία των χαρακτηριστικών της υπηρεσίας ενιαίας σύνδεσης με τις καταχωρήσεις της ενότητας «Επαφές»."
+  },
+  {
+   "id": "SingleSignOn:HideAdditionalParameters",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same toggle says 'προηγμένων ρυθμίσεων' when it shows the settings and 'ρυθμίσεων για προχωρημένους' when it hides them.",
+   "was": "Απόκρυψη ρυθμίσεων για προχωρημένους",
+   "s": "Απόκρυψη προηγμένων ρυθμίσεων"
+  },
+  {
+   "id": "SingleSignOn:HideAuthPage",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The page is for authentication, not authorization; the tooltip of the same checkbox says 'σελίδα ελέγχου ταυτότητας'.",
+   "was": "Απόκρυψη σελίδας εξουσιοδότησης",
+   "s": "Απόκρυψη σελίδας ελέγχου ταυτότητας"
+  },
+  {
+   "id": "SingleSignOn:LogoutEndpointUrlTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Single logout is 'ενιαία αποσύνδεση' in the label of this field, here it is 'ενιαία έξοδο'.",
+   "was": "Η διεύθυνση URL που χρησιμοποιείται για την ενιαία έξοδο από την πλευρά του παρόχου υπηρεσιών",
+   "s": "Η διεύθυνση URL που χρησιμοποιείται για την ενιαία αποσύνδεση από την πλευρά του παρόχου υπηρεσιών"
+  },
+  {
+   "id": "SingleSignOn:SPAssertionConsumerURL",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "SAML assertions are 'βεβαιώσεις' in the tooltip of this field but 'ισχυρισμός' (claim) in its label.",
+   "was": "Διεύθυνση URL του καταναλωτή ισχυρισμού του παρόχου υπηρεσιών (υποστήριξη POST και δέσμευσης ανακατεύθυνσης)",
+   "s": "Διεύθυνση URL καταναλωτή βεβαιώσεων του παρόχου υπηρεσιών (υποστήριξη δεσμεύσεων POST και Redirect)"
+  },
+  {
+   "id": "SingleSignOn:SPEntityId",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'σύνδεση με' means a connection with the XML, while the text means a link to it.",
+   "was": "Αναγνωριστικό οντότητας παρόχου υπηρεσιών (σύνδεση με XML μεταδεδομένων)",
+   "s": "Αναγνωριστικό οντότητας παρόχου υπηρεσιών (σύνδεσμος προς το XML μεταδεδομένων)"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURL",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Ενιαία' is attached to the URL ('single URL of logout') instead of the logout.",
+   "was": "Ενιαία διεύθυνση URL αποσύνδεσης παρόχου υπηρεσιών (υποστήριξη POST και δέσμευσης ανακατεύθυνσης):",
+   "s": "Διεύθυνση URL ενιαίας αποσύνδεσης παρόχου υπηρεσιών (υποστήριξη δεσμεύσεων POST και Redirect):"
+  },
+  {
+   "id": "SingleSignOn:SPSingleLogoutURLTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'εφάπαξ αποσύνδεση' means a one-time logout; single logout is 'ενιαία αποσύνδεση'.",
+   "was": "Η διεύθυνση URL που χρησιμοποιείται για την εφάπαξ αποσύνδεση από την πλευρά του παρόχου ταυτότητας",
+   "s": "Η διεύθυνση URL που χρησιμοποιείται για την ενιαία αποσύνδεση από την πλευρά του παρόχου ταυτότητας"
+  },
+  {
+   "id": "SingleSignOn:TurnOnSSO",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Single sign-on is 'ενιαία σύνδεση' in the rest of the section; 'ενιαίος έλεγχος ταυτότητας' is a different name.",
+   "was": "Ενεργοποίηση του ενιαίου ελέγχου ταυτότητας",
+   "s": "Ενεργοποίηση ελέγχου ταυτότητας ενιαίας σύνδεσης"
+  },
+  {
+   "id": "SingleSignOn:idpAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'signing of authorization verification responses', while the option verifies the signatures of authentication responses.",
+   "was": "Υπογραφή απαντήσεων επαλήθευσης εξουσιοδότησης",
+   "s": "Επαλήθευση υπογραφών απαντήσεων ελέγχου ταυτότητας"
+  },
+  {
+   "id": "SingleSignOn:idpSignExitRequest",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'signing of logout verification requests', while the option verifies the signatures of logout requests.",
+   "was": "Υπογραφή αιτημάτων επαλήθευσης αποσύνδεσης",
+   "s": "Επαλήθευση υπογραφών αιτημάτων αποσύνδεσης"
+  },
+  {
+   "id": "SingleSignOn:idpSignResponseRequest",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'signing of logout verification responses', while the option verifies the signatures of logout responses.",
+   "was": "Υπογραφή απαντήσεων επαλήθευσης αποσύνδεσης",
+   "s": "Επαλήθευση υπογραφών απαντήσεων αποσύνδεσης"
+  },
+  {
+   "id": "SingleSignOn:spAuthRequest",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "These are authentication requests, not authorization requests.",
+   "was": "Υπογραφή αιτημάτων εξουσιοδότησης",
+   "s": "Υπογραφή αιτημάτων ελέγχου ταυτότητας"
+  },
+  {
+   "id": "SingleSignOn:spDecryptStatements",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'διαπιστώσεις' means findings; SAML assertions are 'βεβαιώσεις' in the tooltip of the same page.",
+   "was": "Αποκρυπτογράφηση διαπιστώσεων",
+   "s": "Αποκρυπτογράφηση βεβαιώσεων"
+  },
+  {
+   "id": "Translations:SubNewForm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The menu item stands under 'Φόρμα PDF' (feminine), so the neuter 'Κενό' does not agree and reads as the noun 'gap'.",
+   "was": "Κενό",
+   "s": "Κενή"
+  },
+  {
+   "id": "Translations:TrashItemsDeleteSuccess",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The neuter 'το' stands directly before the inserted masculine nominative 'Κάδος απορριμμάτων'.",
+   "was": "Διαγράφηκαν με επιτυχία τα επιλεγμένα στοιχεία από το {{sectionName}}",
+   "s": "Τα επιλεγμένα στοιχεία διαγράφηκαν με επιτυχία από την ενότητα {{sectionName}}"
+  },
+  {
+   "id": "WebPlugins:PluginDeletedSuccessfully",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before the subject, unlike 'Το πρόσθετο φορτώθηκε επιτυχώς'.",
+   "was": "Πρόσθετο διαγράφηκε επιτυχώς",
+   "s": "Το πρόσθετο διαγράφηκε επιτυχώς"
+  },
+  {
+   "id": "Webhooks:EventTime",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'εκδήλωση' is a social or public event; a webhook event is 'συμβάν', as in the Event ID label next to it.",
+   "was": "Ώρα εκδήλωσης",
+   "s": "Ώρα συμβάντος"
+  },
+  {
+   "id": "Webhooks:EventToTriggerThisWebhook",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The webhook event is 'συμβάν' in the Event ID label and the page description, here it is 'γεγονός'.",
+   "was": "Γεγονός που θα ενεργοποιήσει αυτό το webhook",
+   "s": "Συμβάν που θα ενεργοποιήσει αυτό το webhook"
+  },
+  {
+   "id": "Webhooks:EventType",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'εκδήλωση' is a social or public event; a webhook event is 'συμβάν', as in the Event ID label next to it.",
+   "was": "Τύπος εκδήλωσης",
+   "s": "Τύπος συμβάντος"
+  },
+  {
+   "id": "Webhooks:FormFilledOut",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The event is a noun phrase 'Filled Form', while the other events in the list are statements like 'Η φόρμα υποβλήθηκε'.",
+   "was": "Συμπληρωμένη Φόρμα",
+   "s": "Η φόρμα συμπληρώθηκε"
+  },
+  {
+   "id": "Webhooks:FormStopped",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The word order and the capital inside the phrase differ from the other events in the list ('Η φόρμα υποβλήθηκε').",
+   "was": "Σταμάτησε η Φόρμα",
+   "s": "Η φόρμα σταμάτησε"
+  },
+  {
+   "id": "Webhooks:IndividualEvents",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reads as 'personal social events'; the option selects separate webhook events.",
+   "was": "Ατομικές εκδηλώσεις",
+   "s": "Μεμονωμένα συμβάντα"
+  },
+  {
+   "id": "Webhooks:RequestBodyCopied",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'clipboard' is left in English, while the sibling messages say 'πρόχειρο'.",
+   "was": "Το σώμα της αίτησης POST αντιγράφηκε επιτυχώς στο clipboard",
+   "s": "Το σώμα της αίτησης POST αντιγράφηκε επιτυχώς στο πρόχειρο"
+  },
+  {
+   "id": "Webhooks:RequestHeaderCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The header is 'κεφαλίδα' in the heading of the copied block, here it is 'επικεφαλίδα' (heading).",
+   "was": "Η επικεφαλίδα της αίτησης POST αντιγράφηκε επιτυχώς στο πρόχειρο",
+   "s": "Η κεφαλίδα της αίτησης POST αντιγράφηκε επιτυχώς στο πρόχειρο"
+  },
+  {
+   "id": "Webhooks:ResponseHeaderCopied",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The header is 'κεφαλίδα' in the heading of the copied block, here it is 'επικεφαλίδα' (heading).",
+   "was": "Η επικεφαλίδα απάντησης POST αντιγράφηκε επιτυχώς στο πρόχειρο",
+   "s": "Η κεφαλίδα της απάντησης POST αντιγράφηκε επιτυχώς στο πρόχειρο"
+  },
+  {
+   "id": "Webhooks:SecretKeyWarning",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'ολοκληρώσεις' means completions; integrations are 'ενσωματώσεις'.",
+   "was": "Δεν μπορείτε να ανακτήσετε ξανά το μυστικό κλειδί σας αφού έχει αποθηκευτεί. Εάν έχετε χάσει ή ξεχάσει αυτό το μυστικό κλειδί, μπορείτε να το επαναφέρετε, αλλά θα πρέπει να ενημερωθούν όλες οι ολοκληρώσεις που χρησιμοποιούν αυτό το μυστικό κλειδί.",
+   "s": "Δεν μπορείτε να ανακτήσετε ξανά το μυστικό κλειδί σας αφού έχει αποθηκευτεί. Εάν έχετε χάσει ή ξεχάσει αυτό το μυστικό κλειδί, μπορείτε να το επαναφέρετε, αλλά θα πρέπει να ενημερωθούν όλες οι ενσωματώσεις που χρησιμοποιούν αυτό το μυστικό κλειδί."
+  },
+  {
+   "id": "Webhooks:SendEverything",
+   "type": "style",
+   "sev": "major",
+   "d": "Informal singular command 'send!' in an interface that addresses the user formally.",
+   "was": "Στείλε τα πάντα",
+   "s": "Αποστολή όλων"
+  },
+  {
+   "id": "Webhooks:UserUpdated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reads as the action 'Update user', while the other events in the list are statements like 'Ο χρήστης δημιουργήθηκε'.",
+   "was": "Ενημέρωση χρήστη",
+   "s": "Ο χρήστης ενημερώθηκε"
+  },
+  {
+   "id": "Webhooks:ViewRawPayload",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "'payload' is left in English, while the page calls it 'φορτίο'.",
+   "was": "Προβολή ακατέργαστου payload",
+   "s": "Προβολή ακατέργαστου φορτίου"
+  },
+  {
+   "id": "Webhooks:WebhookCreated",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before the subject, unlike 'Το webhook αφαιρέθηκε'.",
+   "was": "Webhook δημιουργήθηκε",
+   "s": "Το webhook δημιουργήθηκε"
+  },
+  {
+   "id": "Webhooks:WebhookDisabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing before the subject, unlike 'Το webhook αφαιρέθηκε'.",
+   "was": "Webhook απενεργοποιήθηκε",
+   "s": "Το webhook απενεργοποιήθηκε"
+  },
+  {
+   "id": "Webhooks:WebhookEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The toast is a state label 'Webhook enabled' without an article, unlike the paired messages 'Το webhook αφαιρέθηκε'.",
+   "was": "Webhook ενεργοποιημένο",
+   "s": "Το webhook ενεργοποιήθηκε"
+  },
+  {
+   "id": "Webhooks:WebhooksGuide",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "Only 'Webhooks guide' is left of the sentence that invites to read the guide to learn more.",
+   "was": "Οδηγός webhooks",
+   "s": "Διαβάστε τον οδηγό για τα webhooks για να μάθετε περισσότερα."
+  },
+  {
+   "id": "Webhooks:WebhooksInfo",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "Follows the old English with the calque 'στην πλευρά οποιασδήποτε εφαρμογής' (on the side of any application), and 'τους' does not agree with 'κάθε webhook'.",
+   "was": "Χρησιμοποιήστε webhooks για να εκτελέσετε προσαρμοσμένες ενέργειες στην πλευρά οποιασδήποτε εφαρμογής ή ιστότοπου που χρησιμοποιείτε με βάση διάφορα συμβάντα στο {{productName}} του {{organizationName}}.\nΕδώ, μπορείτε να δημιουργήσετε και να διαχειριστείτε όλα τα webhooks σας, να τα ρυθμίσετε και να περιηγηθείτε στο ιστορικό κάθε webhook για να ελέγξετε την απόδοσή τους.",
+   "s": "Χρησιμοποιήστε webhooks για να ενεργοποιείτε προσαρμοσμένες ενέργειες σε άλλες εφαρμογές ή ιστότοπους όταν συμβαίνουν συγκεκριμένα συμβάντα στο {{productName}} του {{organizationName}}.\nΔημιουργήστε και διαχειριστείτε τα webhooks σας εδώ, ρυθμίστε τα όπως χρειάζεται και ελέγξτε το ιστορικό για να παρακολουθείτε την απόδοση του καθενός."
+  },
+  {
+   "id": "Wizard:ErrorInstanceId",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'περίπτωση' is a case or occasion; a software instance is 'στιγμιότυπο' in the rest of the interface.",
+   "was": "Μη έγκυρο αναγνωριστικό περίπτωσης",
+   "s": "Μη έγκυρο αναγνωριστικό στιγμιότυπου"
+  },
+  {
+   "id": "Wizard:LicenseLink",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The link continues the label 'Αποδοχή των όρων', so it must be in the genitive, not the nominative.",
+   "was": "Συμφωνίες αδειών χρήσης",
+   "s": "των συμφωνιών άδειας χρήσης"
+  },
+  {
+   "id": "Wizard:Timezone",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "An extra colon that the English and the neighbouring labels do not have.",
+   "was": "Ζώνη ώρας:",
+   "s": "Ζώνη ώρας"
+  },
+  {
+   "id": "login/Errors:ErrorConfirmURLError",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The plural 'Άκυρα' does not agree with a single email, and 'άκυρο' means void rather than invalid.",
+   "was": "Άκυρα email ή ληγμένος σύνδεσμος",
+   "s": "Μη έγκυρο email ή ληγμένος σύνδεσμος"
+  },
+  {
+   "id": "login/Errors:InvalidUsernameOrPassword",
+   "type": "spelling",
+   "sev": "major",
+   "d": "A stray '.<' is shown at the end of the message.",
+   "was": "Άκυρο όνομα χρήστη ή κωδικός πρόσβασης.<",
+   "s": "Μη έγκυρο όνομα χρήστη ή κωδικός πρόσβασης"
+  },
+  {
+   "id": "login/Errors:SsoError",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'error of the internal server' instead of 'internal error of the server'.",
+   "was": "Σφάλμα εσωτερικού διακομιστή",
+   "s": "Εσωτερικό σφάλμα διακομιστή"
+  }
+ ]
+}

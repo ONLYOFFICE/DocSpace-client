@@ -1,0 +1,560 @@
+{
+ "lang": "de",
+ "unit": "u03",
+ "at": "2026-12-24T13:33:22.038Z",
+ "hashes": "ea45807d55cf1927bcaa3f3b1b5635f2a8f13f6d6a21debe6bb2459ce204d286f9354f13394e7685af6202614b9c645cf76cb7a658dce879f88b47dac38611132b779529b0799c73a1b840a2afef3e73c4d2d1f548952c7ce6794d1e61e64b443024b5d06689dd8d265051e84b15405ce2df679564046fb1b49d6f99092fe95fb284908aa8871e344693f98c92218446bb6699a4d2244566d12df66eb048fca71f31eacd486feafde63fdc7c9cf8b39a84e12badcd2f583a2db21a4c2e3f9ebda2d01f782e2cd35c62b6259259332a1a10c2771962825a2a29322473d818fbe8e483eb31f2047ba1f229c204e6eb9685e9d6e6bac536550cd0946a44b114dd71c1b2ac4d7f34e676287f3317dcc3090cda89136d30743f60db9deaf5c7788390cd1d643c9d229f53db290ee8523a42a4cbbde21c0bab8148ed8a0a9e977af9a5162364ea33f76f5128b43e138af2ad00bee7e1d2f375363a43d3aea20fb534fa452e5e430faec43576a3d6cab79faf500355bbbcf1a3ac3f79263c258b9599d6ff9e5962f9824437ac8857d34626f14af14a0597848b657f1f6552363adc01ed790ff05ca47ef4533cb3b603806de7d530d76797789edc937124fd8b52c3d5f35c597cb01ac712b232d961813fef8bb34f0eead58ddaee33125aa3b6d5d055e15ced7b87977e29a82e8955e127871e2d78f87b2b593ee64d58175b71c5458752d8dfdb2e293831a2d1f83ca75bb58625750b4e94cab312ededb72ba41c17f02e65df5f374446effa4caa697ddc4df7cd50ccb3b70c060d4e380b64f258c4347b78ca7a0748c9ddc99c60c56d477e33e71a4a339f8a3f8508a11570c531308f5697f336adcf95d9c32193147b39914ace3e8aa3b1c36aeeba121457228f241db9b91d75032e1883f0aef4bf223b9514cf9250c4eda18d79588c2cd383a98a60559152cd13f71e5df84f6bacdcb651285be3ba0271e51dadc4994163f3f2fef5792ba87ff40258699e82a2af46d490220544e1a3845c01c95683f108317dcaab945c5afb36ad062c980180bbeaad3ec6b4c3264efd1ef6de89ea4580f7f600e3523baef7e7b46d575ca21b67e0bffdfa5350c204982fa4be585d5273b02f8c6361552dc1f77b7d74cf22607c166ab0db0737e0bcbe35f64458649dc403331c947cc71e41bfba1c2baa8a99514baf124e726cd02855f5b1906aa69298b7a0907aaada3169192ab018c3dcc16f1a11d7183e1a354ab5ad61cc7095ebe255c53c09f9a71df1b80a02131ba252331445a05545183b784349d5fe192638f5c96c451aa91aa97f1cf966eb5f744a424f4852da10d08c6782fab79ee251e644b7a625daed922a84ad5fb0538e674efa461371286b58255326e64ccb20c71c62854426151d18d869b0b680615345f7392fbe1564554cae4775bfd51ec6bfaf86d8746e39877f47b6a21e4346418aa39758eea451f4f83d714f67a58a8bd0a182ea4286c3c36d947427746f767d49c0e3b2048268b36812a4e94fa9b30ef7174837df1eee4668bba12496701391255c683e3601acdf3341561c389ad6fe8ff16305ae2313ece04ddd9e557d2aba697b4e06a64fa84ea439bb1b458b55eecd58f3698ed6eeadbf3ab8edef4c48bcf91cc8a19f86c810abba84b3e9c3077dd83c12d2a61f7cd790369a571234ebc8f21d94ddb13dfebb3ace1ff0cf5d749883ec41e632b169f4d328edbce85d6aaccf9ad902f45c7e560c70ee62c270cf1316307bed9a380a3d9bf219c238f915fa64b14524e2bd50e27b697e7efed253e8f017c618f749e4fad9dc1d916163179e97601a0fa686408d370210062c88c626e0bbd7027f04d0358f2a0a3e07b891ec0726dd2b39e2f5e7c1aa6919db42df4005910e5b2d01df171a72a71a3e94a0e8af58d4bfab63077773989f8c6772073a34823ac7d4ee2a9ae6cba3f67bbe55b8a74aff36e6e2a209a1126487c79bda531d9991a4c1eb450be8602c053268fadfda69fc24f80c8ba73b16b6184f19272d423de3456ce3dbb0fcdb476f9d7c9de3aa0961c7244fddfea43e026dcc1e3c04c8e95ff0214a2c9c3c0fc46b200ead04ec08765c9e6ba8e5e58b46a3e39c3f728756991e6dbe824f40b73c5f8e2d60c75a7d9e6bafea6b647e2fb3ddd760b9cd9b60dc8c22a298a1339b9ff3654d7f4711096a5c79b5572cb93ea82426bf9051e91981c33599b834f23d10e14021aa03a6fee9929369f404f4052bf495269cb6b8dc66f28a524ecaa17289ef1ae4cec5b1cddae47086f542b5431a433a486c38a676d8a1e23cccfef23d926fccfe517b92959bf075eef462cbda930b319cbc170dc9b3bd070233e277fc0c33227c3122a1688905753fdb1ce404025602817ceb3797689f204b39bf7efaa8221d89254bf492b16b03ce643556f67f3cc468ca0f7a463279b3061f5c0c5baf89420f9f1d062cdd33e051d1419d6a1336d99c44b78714422d058a4d665dc8a498e9bb93e181922d004c3ea46b12fbaa17861f3c84ab413238af2d4c11d7c872d3ffe1ad4e9a59a162b1e52814f8b263a0a85ac4fecb22541fefa5d8149bcefcc8198c3d13532207d8eaf8ebde057c6c12dca7f47df681df0b39489f2f42c3dc70268c93303e84f4258054ac1e25d37d265a3dea4b4c9edcc195d63e0f3c32f58317ab65eb318b847ef0f455cf5aebef6254f0fbbe5a8f02c1c55f7ceba872592b8c74a3e85e125c87bd28",
+ "findings": [
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Selbstautorisierung im Agenten' is a calque that does not tell the user that people join through the link.",
+   "was": "Erstellen Sie einen universellen Link zur Selbstautorisierung im Agenten als Gast.",
+   "s": "Erstellen Sie einen universellen Link, über den Personen dem Agenten als Gäste beitreten können."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionAgentMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Selbstautorisierung im Agenten' is a calque that does not tell the user that members join through the link.",
+   "was": "Erstellen Sie einen universellen Link für Mitglieder zur Selbstautorisierung im Agenten.",
+   "s": "Erstellen Sie einen universellen Link, über den Mitglieder dem Agenten beitreten können."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionFormSpaceGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Selbstautorisierung im Space' is a calque that does not tell the user that people join through the link.",
+   "was": "Erstellen Sie einen universellen Link zur Selbstautorisierung im Space als Gast.",
+   "s": "Erstellen Sie einen universellen Link, über den Personen dem Space als Gäste beitreten können."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomGuest",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Selbstautorisierung im Raum' is a calque that does not tell the user that people join through the link.",
+   "was": "Erstellen Sie einen universellen Link zur Selbstautorisierung im Raum als Gast.",
+   "s": "Erstellen Sie einen universellen Link, über den Personen dem Raum als Gäste beitreten können."
+  },
+  {
+   "id": "Common:InviteViaLinkDescriptionRoomMembers",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Selbstautorisierung im Raum' is a calque that does not tell the user that members join through the link.",
+   "was": "Erstellen Sie einen universellen Link für Mitglieder zur Selbstautorisierung im Raum.",
+   "s": "Erstellen Sie einen universellen Link, über den Mitglieder dem Raum beitreten können."
+  },
+  {
+   "id": "Common:KnowledgeBaseOwnerSelectorInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is named 'Raum-Admin' in the interface, not 'Raum-Administrator'.",
+   "was": "Nur ein Raum- oder Super-Administrator kann Besitzer der Wissensdatenbank werden",
+   "s": "Nur ein Raum-Admin oder Super-Administrator kann Besitzer der Wissensdatenbank werden"
+  },
+  {
+   "id": "Common:KnowledgeSettingsDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'keine Zusammenfassungen oder führt globale Analysen durch' loses the second negation and says that global analysis is performed; 'indiziert' also differs from the usual 'indexiert'.",
+   "was": "Eine Wissensdatenbank für KI-Agenten aktivieren. Das System indiziert Ihre Dokumente mithilfe des {{modelName}}-Modells, um eine abfragebasierte Suche durch Ihre Daten zu unterstützen. Diese Funktion konzentriert sich darauf, relevante Informationen zu finden, erstellt jedoch keine Zusammenfassungen oder führt globale Analysen durch.",
+   "s": "Aktivieren Sie eine Wissensdatenbank für KI-Agenten. Das System indexiert Ihre Dokumente mithilfe des {{modelName}}-Modells, um eine fragenbasierte Suche in Ihren Daten zu unterstützen. Diese Funktion konzentriert sich darauf, relevante Informationen zu finden, erstellt jedoch keine Zusammenfassungen und führt keine globalen Analysen durch."
+  },
+  {
+   "id": "Common:LastModifiedDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says 'date that was changed last' instead of 'date of the last modification'.",
+   "was": "Zuletzt geändertes Datum",
+   "s": "Datum der letzten Änderung"
+  },
+  {
+   "id": "Common:LeaveAgentDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'transfer ownership' became 'transfer the rights'; the sibling strings speak of the role of the owner.",
+   "was": "Als derzeitiger Besitzer müssen Sie die Rechte an einen anderen Benutzer übertragen, bevor Sie diesen Agenten verlassen.",
+   "s": "Als derzeitiger Besitzer müssen Sie den Besitz an einen anderen Benutzer übertragen, bevor Sie diesen Agenten verlassen."
+  },
+  {
+   "id": "Common:LibraryTemplateAboutText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The closing quotation mark is the English one instead of the German one.",
+   "was": "Dies ist eine fertige Formularvorlage, die Sie als Ausgangspunkt für Ihr Dokument verwenden können. Wählen Sie sie aus, passen Sie die Felder an Ihre Bedürfnisse an und teilen Sie sie dann zum Ausfüllen. Ausgefüllte Formulare werden in „Meine Formulare” gespeichert, wo Sie sie überprüfen, herunterladen oder mit KI-Agenten verarbeiten können.",
+   "s": "Dies ist eine fertige Formularvorlage, die Sie als Ausgangspunkt für Ihr Dokument verwenden können. Wählen Sie sie aus, passen Sie die Felder an Ihre Bedürfnisse an und teilen Sie sie dann zum Ausfüllen. Ausgefüllte Formulare werden in „Meine Formulare“ gespeichert, wo Sie sie überprüfen, herunterladen oder mit KI-Agenten verarbeiten können."
+  },
+  {
+   "id": "Common:LibraryTemplateHowToText",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "German opening quotation marks are closed with straight quotes.",
+   "was": "Klicken Sie auf „Vorlage verwenden\", um eine Kopie zu „Meine Formulare\" hinzuzufügen. Von dort aus können Sie die Formularfelder bearbeiten, den Ausfüllablauf einrichten und das Formular mit Empfängern teilen. Nach dem Ausfüllen werden die Ergebnisse automatisch erfasst.",
+   "s": "Klicken Sie auf „Vorlage verwenden“, um eine Kopie zu „Meine Formulare“ hinzuzufügen. Von dort aus können Sie die Formularfelder bearbeiten, den Ausfüllablauf einrichten und das Formular mit Empfängern teilen. Nach dem Ausfüllen werden die Ergebnisse automatisch erfasst."
+  },
+  {
+   "id": "Common:LicenseGracePeriodActivatedInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The negation 'keine' covers only the first action, so 'oder neue Benutzer hinzufügen' reads as still allowed.",
+   "was": "Die Übergangsfrist ist aktiv <1>vom {{fromDate}} bis {{byDate}}</1> (verbleibende Tage: <2>{{delayDaysCount}}</2>). Während dieser Zeit können Administratoren keine neuen Räume erstellen oder neue Benutzer hinzufügen. Sobald die Übergangsfrist endet, wird der Arbeitsbereich nicht verfügbar sein, bis eine neue Lizenz aktiviert wird.",
+   "s": "Die Übergangsfrist ist aktiv <1>vom {{fromDate}} bis {{byDate}}</1> (verbleibende Tage: <2>{{delayDaysCount}}</2>). Während dieser Zeit können Administratoren weder neue Räume erstellen noch neue Benutzer hinzufügen. Sobald die Übergangsfrist endet, wird der Arbeitsbereich nicht verfügbar sein, bis eine neue Lizenz aktiviert wird."
+  },
+  {
+   "id": "Common:LicenseGracePeriodInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is 'Übergangsfrist' in the sibling strings, not 'Gnadenfrist', and the negation covers only the first of the two actions.",
+   "was": "Während dieser Zeit können Administratoren keine neuen Räume erstellen oder neue Benutzer hinzufügen. Nach Ablauf der Gnadenfrist wird der Arbeitsbereich nicht verfügbar sein, bis eine neue Lizenz aktiviert wird.",
+   "s": "Während dieser Zeit können Administratoren weder neue Räume erstellen noch neue Benutzer hinzufügen. Nach Ablauf der Übergangsfrist wird der Arbeitsbereich nicht verfügbar sein, bis eine neue Lizenz aktiviert wird."
+  },
+  {
+   "id": "Common:LinkExpirationDate",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is a relative time such as 'in 5 Tagen', so 'am' before it gives 'läuft am in 5 Tagen ab'.",
+   "was": "Die über den Link geteilte Datei läuft am <1>{{date}}</1> ab.",
+   "s": "Die über den Link geteilte Datei läuft <1>{{date}}</1> ab."
+  },
+  {
+   "id": "Common:LinkExpireAfter",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the separable prefix 'ab' must stand after the time ('läuft in 5 Tagen ab').",
+   "was": "Der Link läuft ab <1>{{date}}</1>",
+   "s": "Der Link läuft <1>{{date}}</1> ab"
+  },
+  {
+   "id": "Common:ListAccounts",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The panel title reads as a command, while the sibling titles are nouns ('Kontaktliste', 'Raumliste').",
+   "was": "Konten auflisten",
+   "s": "Kontenliste"
+  },
+  {
+   "id": "Common:LiveChatOff",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'unterbrochen' means interrupted, as if by a fault, while the user switched the chat off.",
+   "was": "Live-Chat wurde erfolgreich unterbrochen",
+   "s": "Live-Chat wurde erfolgreich getrennt"
+  },
+  {
+   "id": "Common:LocalDomain",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The passive needs 'werden', not 'sind', as in the sibling strings.",
+   "was": "Lokale Domains sind nicht unterstützt",
+   "s": "Lokale Domains werden nicht unterstützt"
+  },
+  {
+   "id": "Common:Location",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Standort' is a geographical site, but the label is also shown for the folder where a file is stored; 'Ort' fits both uses.",
+   "was": "Standort",
+   "s": "Ort"
+  },
+  {
+   "id": "Common:LogoDocsEditor",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, unlike in the sibling labels.",
+   "was": "Logo für Kopfzeile der Editoren",
+   "s": "Logo für die Kopfzeile der Editoren"
+  },
+  {
+   "id": "Common:LogoutButton",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Signing out is 'Abmelden' elsewhere and pairs with 'Anmelden'.",
+   "was": "Ausloggen",
+   "s": "Abmelden"
+  },
+  {
+   "id": "Common:ManageGroupRooms",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A nominalised 'Verwalten der ...' is not used for commands; the sibling reads 'Space-Gruppe verwalten'.",
+   "was": "Verwalten der Raumgruppe",
+   "s": "Raumgruppe verwalten"
+  },
+  {
+   "id": "Common:MaxLengthExceeded",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Symbole' is wrong for characters, and 'oder anderen lokalen Teil' is ungrammatical and unclear.",
+   "was": "Die maximale Länge für den Benutzernamen oder anderen lokalen Teil beträgt 64 Symbole.",
+   "s": "Die maximale Länge des Benutzernamens (lokaler Teil der E-Mail-Adresse) beträgt 64 Zeichen."
+  },
+  {
+   "id": "Common:MigrateAutoRenewsBalanceFirst",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'belasten' takes the payment method as its object; 'der Betrag wird der Zahlungsmethode belastet' is wrong government.",
+   "was": "Danach wird {{price}}/Monat automatisch verlängert, wobei zuerst Ihr Wallet-Guthaben verwendet wird. Reicht das Guthaben nicht aus, wird der Restbetrag Ihrer Standard-Zahlungsmethode belastet.",
+   "s": "Danach wird {{price}}/Monat automatisch verlängert, wobei zuerst Ihr Wallet-Guthaben verwendet wird. Reicht das Guthaben nicht aus, wird Ihre Standard-Zahlungsmethode mit dem Restbetrag belastet."
+  },
+  {
+   "id": "Common:MigrateAutoRenewsBalanceFirstYear",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'belasten' takes the payment method as its object; 'der Betrag wird der Zahlungsmethode belastet' is wrong government.",
+   "was": "Danach wird {{price}}/Jahr automatisch verlängert, wobei zuerst Ihr Wallet-Guthaben verwendet wird. Reicht das Guthaben nicht aus, wird der Restbetrag Ihrer Standard-Zahlungsmethode belastet.",
+   "s": "Danach wird {{price}}/Jahr automatisch verlängert, wobei zuerst Ihr Wallet-Guthaben verwendet wird. Reicht das Guthaben nicht aus, wird Ihre Standard-Zahlungsmethode mit dem Restbetrag belastet."
+  },
+  {
+   "id": "Common:MigratePerMonth",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The English abbreviation 'mo' is left in, while the yearly counterpart says 'Jahr'.",
+   "was": "{{price}} /mo",
+   "s": "{{price}} /Monat"
+  },
+  {
+   "id": "Common:MobileIos",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The store name is written 'App Store'.",
+   "was": "Laden Sie {{organizationName}} Documents im AppStore herunter",
+   "s": "Laden Sie {{organizationName}} Documents im App Store herunter"
+  },
+  {
+   "id": "Common:MoveToFolderMessage",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that folders can never be moved to subfolders, while only moving a folder into its own subfolder is impossible.",
+   "was": "Ordner können nicht in Unterordner verschoben werden",
+   "s": "Ein Ordner kann nicht in seinen eigenen Unterordner verschoben werden"
+  },
+  {
+   "id": "Common:NewTotalStorage",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is written as one word.",
+   "was": "Neuer Gesamt-Speicher ({{storageUnit}})",
+   "s": "Neuer Gesamtspeicher ({{storageUnit}})"
+  },
+  {
+   "id": "Common:NextMonthBillDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the bill will 'begin with' the amount instead of stating how much it will be.",
+   "was": "Ihre nächste monatliche Rechnung wird ab {{date}} mit {{currency}} beginnen",
+   "s": "Ihre nächste monatliche Rechnung beträgt ab dem {{date}} {{currency}}"
+  },
+  {
+   "id": "Common:OpenLocation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says 'open folder', while the command opens the place where the item is stored; the editor says 'Dateispeicherort öffnen'.",
+   "was": "Ordner öffnen",
+   "s": "Speicherort öffnen"
+  },
+  {
+   "id": "Common:OtherLabel",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "In the author filter it stands next to 'Ich' and means other people, while 'Sonstiges' means miscellaneous things.",
+   "was": "Sonstiges",
+   "s": "Andere"
+  },
+  {
+   "id": "Common:OverwriteSameNameDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Broken word order: the file name and date are detached from the file they describe and follow the verb.",
+   "was": "Die neue Datei wird die vorhandene Datei als neue Version ersetzen. Hier gibt es mehrere Dateien mit diesem Namen: Die Version wird der zuerst erstellten hinzugefügt, «{{fileName}}», vom {{date}}.",
+   "s": "Die neue Datei wird die vorhandene Datei als neue Version ersetzen. Hier gibt es mehrere Dateien mit diesem Namen: Die Version wird der zuerst erstellten Datei «{{fileName}}» vom {{date}} hinzugefügt."
+  },
+  {
+   "id": "Common:PasswordLimitMessage",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The code adds a colon after this text, so the colon is doubled; also 'Passwort' is the settled term, not 'Kennwort'.",
+   "was": "Das Kennwort muss enthalten:",
+   "s": "Das Passwort muss enthalten"
+  },
+  {
+   "id": "Common:PasswordProtectedFiles",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order: 'für die geschützten Dateien' stands after the separable prefix 'ein'.",
+   "was": "Bitte <0>geben Sie ein Passwort ein</0> für die geschützten Dateien, um fortzufahren",
+   "s": "Bitte <0>geben Sie ein Passwort ein</0>, um mit den geschützten Dateien fortzufahren"
+  },
+  {
+   "id": "Common:PeopleSelectorInfo",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The role is named 'Raum-Admin' in the interface, not 'Raum-Administrator'.",
+   "was": "Nur ein Raum- oder Super-Administrator kann Besitzer des Raums werden",
+   "s": "Nur ein Raum-Admin oder Super-Administrator kann Besitzer des Raums werden"
+  },
+  {
+   "id": "Common:PerUserYear",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The monthly counterpart of this price label says 'pro Admin/Monat'.",
+   "was": "<1>{{price}}</1> pro Administrator/Jahr",
+   "s": "<1>{{price}}</1> pro Admin/Jahr"
+  },
+  {
+   "id": "Common:Pin",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pinning is 'anheften' in the messages about the same action; 'anstecken' also means to infect or set on fire.",
+   "was": "Anstecken",
+   "s": "Anheften"
+  },
+  {
+   "id": "Common:PinToTop",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pinning is 'anheften' in the messages about the same action ('ganz oben anheften').",
+   "was": "Oben anstecken",
+   "s": "Oben anheften"
+  },
+  {
+   "id": "Common:PlanPaymentOverdue",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Bare infinitive phrases are used as the subject, so the sentence does not hold together.",
+   "was": "Neue Benutzer hinzufügen sowie neue Räume, verschlüsselte Räume oder KI-Agenten erstellen ist nicht möglich. Die Zahlung für den {{planName}}-Plan ist überfällig.",
+   "s": "Das Hinzufügen neuer Benutzer sowie das Erstellen neuer Räume, verschlüsselter Räume oder KI-Agenten ist nicht möglich. Die Zahlung für den {{planName}}-Plan ist überfällig."
+  },
+  {
+   "id": "Common:PlanStorageLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Die Beschränkung ... ist X an Speicherplatz' is a word-for-word calque.",
+   "was": "Die Beschränkung des neuen Tarifs ist <1>{{storageValue}}</1> an Speicherplatz, und Ihr aktuell verwendeter Speicherplatz ist <1>{{currentStorageValue}}</1>.",
+   "s": "Das Speicherlimit des neuen Tarifs beträgt <1>{{storageValue}}</1>, und Sie nutzen derzeit <1>{{currentStorageValue}}</1>."
+  },
+  {
+   "id": "Common:PlanUsersLimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Das Team auf X Admins herabstufen' and 'Anzahl solcher Benutzer ist' are calques; a number is reduced, not downgraded.",
+   "was": "Sie möchten das Team auf <1>{{usersCount}}</1> Admins herabstufen, und die aktuelle Anzahl solcher Benutzer im Arbeitsbereich ist <1>{{currentUsersCount}}</1>.",
+   "s": "Sie möchten das Team auf <1>{{usersCount}}</1> Admins reduzieren, die aktuelle Anzahl der Admins im Arbeitsbereich beträgt jedoch <1>{{currentUsersCount}}</1>."
+  },
+  {
+   "id": "Common:PortalLimit",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called 'Arbeitsbereich' in the interface.",
+   "was": "Portallimit",
+   "s": "Limit für den Arbeitsbereich"
+  },
+  {
+   "id": "Common:PrivateRoomsBackupWarningTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that encrypted rooms are not backed up, which contradicts the text below: the rooms are restored, but their files cannot be opened.",
+   "was": "Verschlüsselte Räume werden nicht gesichert",
+   "s": "Dateien verschlüsselter Räume können nach einer Wiederherstellung nicht geöffnet werden"
+  },
+  {
+   "id": "Common:PromoCodeNeedsCardDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The portal is called 'Arbeitsbereich' in the interface.",
+   "was": "Ein Promo-Code kann eingelöst werden, sobald im Portal eine Karte gespeichert ist. Es wird nichts abgebucht: Die Karte wird nur in Ihrem Konto gespeichert.",
+   "s": "Ein Promo-Code kann eingelöst werden, sobald im Arbeitsbereich eine Karte gespeichert ist. Es wird nichts abgebucht: Die Karte wird nur in Ihrem Konto gespeichert."
+  },
+  {
+   "id": "Common:PublicAuthorizeToast",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Asks the user to authorize the account, while the user has to sign in.",
+   "was": "Dieser Raum ist im <1>{{roomMode}}</1>-Modus geöffnet. Wenn Sie ein Konto in diesem Arbeitsbereich haben, autorisieren Sie es bitte.",
+   "s": "Dieser Raum ist im <1>{{roomMode}}</1>-Modus geöffnet. Wenn Sie ein Konto in diesem Arbeitsbereich haben, melden Sie sich bitte an."
+  },
+  {
+   "id": "Common:PublicRoomInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The infinitive clause refers to the person who shares, while it is the recipients who need no registration.",
+   "was": "Geben Sie Dokumente zum Anzeigen, Bearbeiten, Kommentieren oder Überprüfen frei, ohne sich registrieren zu müssen. Sie können diesen Raum auch in jede beliebige Weboberfläche einbetten.",
+   "s": "Geben Sie Dokumente zum Anzeigen, Bearbeiten, Kommentieren oder Überprüfen frei – eine Registrierung ist dafür nicht erforderlich. Sie können diesen Raum auch in jede beliebige Weboberfläche einbetten."
+  },
+  {
+   "id": "Common:RecipientFields",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The name is placed before the noun without any link, following English word order.",
+   "was": "{{recipientName}} Empfängerfelder",
+   "s": "Felder des Empfängers {{recipientName}}"
+  },
+  {
+   "id": "Common:RegularUpdatesDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'one full year of access' became 'full access for a year', and the word order is clumsy.",
+   "was": "Erhalten Sie einen vollen Zugang für ein Jahr zu allen Funktionsverbesserungen und Sicherheitsupdates",
+   "s": "Erhalten Sie ein ganzes Jahr lang Zugang zu allen Funktionsverbesserungen und Sicherheitsupdates"
+  },
+  {
+   "id": "Common:RemoveTag",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The tag name stands before the noun, following English word order.",
+   "was": "<1>{{tag}}</1> Tag entfernt.",
+   "s": "Tag <1>{{tag}}</1> entfernt."
+  },
+  {
+   "id": "Common:RenewalChargeOrderTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'belasten' takes the payment method as its object; 'der Betrag wird der Zahlungsmethode belastet' is wrong government.",
+   "was": "Zuerst wird Ihr Wallet-Guthaben verwendet. Reichen die Mittel nicht aus, wird der Restbetrag Ihrer Standard-Zahlungsmethode belastet.",
+   "s": "Zuerst wird Ihr Wallet-Guthaben verwendet. Reichen die Mittel nicht aus, wird Ihre Standard-Zahlungsmethode mit dem Restbetrag belastet."
+  },
+  {
+   "id": "Common:ResetKnowledgeDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'working with them' became 'Bearbeitung' (editing), and indexing is 'Indexierung' in the knowledge base strings.",
+   "was": "Diese Aktion entfernt den konfigurierten API-Schlüssel und deaktiviert die Dokumentenindizierung für die Wissensdatenbank. Das Hinzufügen neuer Dokumente zur Wissensdatenbank und die Bearbeitung dieser Dokumente sind erst wieder möglich, nachdem ein neuer Schlüssel bereitgestellt wurde.",
+   "s": "Diese Aktion entfernt den konfigurierten API-Schlüssel und deaktiviert die Dokumentenindexierung für die Wissensdatenbank. Das Hinzufügen neuer Dokumente zur Wissensdatenbank und die Arbeit mit ihnen sind erst wieder möglich, nachdem ein neuer Schlüssel bereitgestellt wurde."
+  },
+  {
+   "id": "Common:Review",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "English is left in; the word is also inserted in lower case into 'kann {{accessRights}}', where the siblings are verbs such as 'Kommentieren'.",
+   "was": "Review",
+   "s": "Überprüfen"
+  },
+  {
+   "id": "Common:RoleAIAgentContentCreatorDescription",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "The role is 'Inhaltsersteller' in the interface, and the section called 'Result-Speicher' here is the tab 'Chat-Ausgaben'.",
+   "was": "Content Creators können den Chat nutzen und mit Dateien im Result-Speicher arbeiten.\nSie können Dateien in die Wissensdatenbank hochladen, dürfen aber keine Benutzer verwalten oder auf Agenteneinstellungen zugreifen.",
+   "s": "Inhaltsersteller können den Chat nutzen und mit Dateien in den Chat-Ausgaben arbeiten.\nSie können Dateien in die Wissensdatenbank hochladen, dürfen aber keine Benutzer verwalten oder auf Agenteneinstellungen zugreifen."
+  },
+  {
+   "id": "Common:RoleAIAgentManagerDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Result storage' is left in English, while the tab is named 'Chat-Ausgaben'; 'unter ihrem Niveau' is an idiom for 'beneath them'.",
+   "was": "Agentenmanager können den zugewiesenen KI-Agenten verwalten, neue Benutzer einladen und Rollen unter ihrem Niveau zuweisen.\nSie können den Chat nutzen, Wissensdateien hochladen, mit Result storage arbeiten und die Chat-Einstellungen verwalten.",
+   "s": "Agentenmanager können den zugewiesenen KI-Agenten verwalten, neue Benutzer einladen und Rollen unterhalb ihrer Ebene zuweisen.\nSie können den Chat nutzen, Wissensdateien hochladen, mit den Chat-Ausgaben arbeiten und die Chat-Einstellungen verwalten."
+  },
+  {
+   "id": "Common:RoleAIAgentViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section called 'Result-Speicher' here is the tab 'Chat-Ausgaben'.",
+   "was": "Betrachter können nur Dateien im Result-Speicher ansehen, die von anderen generiert wurden.\nSie haben keinen Zugriff auf den Chat oder die Wissensdatenbank.",
+   "s": "Betrachter können nur Dateien in den Chat-Ausgaben ansehen, die von anderen generiert wurden.\nSie haben keinen Zugriff auf den Chat oder die Wissensdatenbank."
+  },
+  {
+   "id": "Common:RoleFormFillerFormRoomDescription",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The main right, filling out forms, is lost as a statement, and the role name 'Formularausfüller' is replaced with a description.",
+   "was": "Benutzer, die Formulare ausfüllen, können in den Ordnern \"Abgeschlossen\" und \"In Bearbeitung\" nur ihre ausgefüllten/gestarteten Formulare anzeigen.",
+   "s": "Formularausfüller können Formulare ausfüllen und in den Ordnern \"Abgeschlossen\" und \"In Bearbeitung\" nur ihre ausgefüllten/gestarteten Formulare anzeigen."
+  },
+  {
+   "id": "Common:RoleViewerDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Reads as a command 'show file', while it describes a right, like the sibling descriptions.",
+   "was": "Datei anzeigen.",
+   "s": "Anzeigen von Dateien."
+  },
+  {
+   "id": "Common:RoomFromArchiveRestore",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong preposition: something is restored 'aus' the archive, not 'von'.",
+   "was": "Raum von {{sectionName}} wiederhergestellt",
+   "s": "Raum aus {{sectionName}} wiederhergestellt"
+  },
+  {
+   "id": "Common:RoomIndexExportLocation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "The history entry reports a finished action, but the German says that the export is being saved.",
+   "was": "Der Export des Raumindex wird in {{sectionName}} gespeichert",
+   "s": "Der Export des Raumindex wurde in {{sectionName}} gespeichert"
+  },
+  {
+   "id": "Common:RoomIndexingDisabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room setting is named 'Automatische Indexierung', not 'Indizierung'.",
+   "was": "Automatische Dateiindizierung im Raum deaktiviert",
+   "s": "Automatische Dateiindexierung im Raum deaktiviert"
+  },
+  {
+   "id": "Common:RoomIndexingEnabled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room setting is named 'Automatische Indexierung', not 'Indizierung'.",
+   "was": "Automatische Dateiindizierung im Raum aktiviert",
+   "s": "Automatische Dateiindexierung im Raum aktiviert"
+  },
+  {
+   "id": "Common:RoomLifeTimeSet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a history entry about a finished action, but the German tells the user to set the lifetime.",
+   "was": "Legen Sie die Lebensdauer von <1>{{data}}</1> für alle Dateien im Raum fest.",
+   "s": "Lebensdauer von <1>{{data}}</1> für alle Dateien im Raum festgelegt"
+  },
+  {
+   "id": "Common:RoomTags",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The room name stands before the noun, following English word order.",
+   "was": "<bold>{{roomName}}</bold> Raum-Tags",
+   "s": "Tags des Raums <bold>{{roomName}}</bold>"
+  },
+  {
+   "id": "Common:RoomUpdateAccess",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'role' is lost, so the entry reads 'Max wurde zugewiesen Betrachter'.",
+   "was": "wurde zugewiesen",
+   "s": "wurde die Rolle zugewiesen:"
+  },
+  {
+   "id": "Common:RoomsPinned",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Pinned is 'angeheftet' in the sibling messages, not 'angepinnt'.",
+   "was": "Angepinnte Räume: {{count}}",
+   "s": "Angeheftete Räume: {{count}}"
+  },
+  {
+   "id": "Common:RoomsUnpinned",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Counts rooms that are not pinned instead of rooms that have just been unpinned; pinned is 'angeheftet' elsewhere.",
+   "was": "Nicht angepinnte Räume: {{count}}",
+   "s": "Nicht mehr angeheftete Räume: {{count}}"
+  },
+  {
+   "id": "Common:SalesDepartmentRequest",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong preposition: a request goes 'an' a department; 'zur' makes it a question about the department.",
+   "was": "Anfrage zur Verkaufsabteilung",
+   "s": "Anfrage an die Verkaufsabteilung"
+  },
+  {
+   "id": "Common:SaveOrChange",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the conflict must be resolved in order to keep the current plan, while keeping the plan is the alternative.",
+   "was": "Bitte beseitigen Sie die Diskrepanz in den widersprüchlichen Parametern, um fortzufahren oder Ihren aktiven Preisplan beizubehalten.",
+   "s": "Bitte beheben Sie den Konflikt mit den Limits des neuen Plans, um fortzufahren, oder behalten Sie Ihren aktuellen Preisplan bei."
+  }
+ ]
+}

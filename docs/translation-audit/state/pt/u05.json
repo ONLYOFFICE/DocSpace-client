@@ -1,0 +1,960 @@
+{
+ "lang": "pt",
+ "unit": "u05",
+ "at": "2026-12-24T14:43:03.332Z",
+ "hashes": "bb8942518d10b48ef4a483ac758a86d96f6f9efc019e08a993b4199a6bcfe209c20e4050f10624f85b646c3a765c40e9e798fdccaf1892ffcd3fd0798f905a4f2781c220ee557322bb68d659bd06d8d8df9bafce474b36e9f7b432655f543dafec1a256bdb76c461c4f9f770091a592aacd6faafee5285896e857e416b2c2f9492d401a30c19fcedc2f2639fc13b40a0b3ab93c12f6b9cc7706769b5d988af21ba9828644fecb7140244464a05656d0bbbd856fee4dc9ee4d2382112f15e1397b8fd0d7b1d4c30a4c190b3e946c2be499c8c7adf7d4fbc23c252e5bece523f59c4abc3aec2bd20e49a89f385c207cc7e44f2a505373a12ee9dd5ebbf24bab75dd5fd404da28665d15a3ad1b149d5882db53c8cc757452a8f8bf4e7553c48a58968e2efff73b590dd1302979001f288df7efaba5f5b56e2896285b165838f8e8b8e65beae2a638d8bac4694d6b7dc12d77f672228fd1b936ae6469c271208205b409c20d68a5bf4ad87e460c4b10f36c362f0a9657facd4216067d96b27f07de36ec6bd1fb2684caa3ba732f76dc917019bc8287036bd3e868e98b2c92bcff2724cdb86e93ca1f866ce4944c9b9290c118d1ea2b128b6060bc83ac9890ea5129b8ada0be23ca4e8cf529d7e54460c2dcd06510f627eba7109a3ae3b1eeb4b1cc574e0fc12008937b822a5f38940de23eebdabbe09a7414fc8865ca623f3a700660981a018297cde55db526ad2833a3de446041b7dea963f80185dbd1f1e67e2fce7c3b0ce1dd88a795852e7cbf6ceb472299fff649c71f6b486dae716fe48c1eee0c6831b4c21992640429bd6a6eb98b0ff357bf8b4dc1d558e6f482bbe415fbba84130252d36cca74dd5dfb7ecc46bdffd0885d52038555a5f53089d400d468a981da6dc9226d5de8015882f905ed5d467933e081d5b82ef55a44dd5f8699a8767836a4d50dc6ac9710358c1eb4718d4cca3482beba2b8e945ad444026517e3bf0c1dc0c9eeacd26bec8ec232b8ee4717f9ecd80f1598147cff265076c0be162043988ce8e7af5d20b810cb2ac96acb6d2d0f5f7b12fb2ab916132eacc0416be28e91d263ee83e3b7c5de1425c91b722b7bb983cda075c602d44794ee25b53fc80e374fc59c35960f2ac49a224a8e57dd378edb90b86dfa46b333dfc13e91d5077e65cffcab81b15d461665ecb093a5d693fa4b5150d6678f3261708746aa193a2469db3d6ff1d006a00710ce99f8bd7613bf155ef6127117d79bd4eb59d81ab98d10669c3cba02e83ac711cf443f2dd8b7f044e77fc1de61dfbae549568a56282bd82b52d9a1f4839716d9ff826843fb075e6b78ad52381309d728fb9440ae0a7fc120455b824dd1bb7cbb1a9502d16a21b3f89fe56c9da7b62dc03101270edd8ef760cc65355a46a9cae29d2732cd188255a6d4a313d90eb26dff7b49ab8ff345bc7013eea4be22b052ee282f3cd78747a7a481a1c0e24cc047af0ea13f0920d7e98264e0aa524c7806aa52ae3b17409e5a7adf47a0aef02b94836633415827b15d8cffc5262379a54772f587a71465423bfc7f8954db49019bd5364c893222a17f44c028c1f03944e7daf53a59892fbe1a1c5009b7c92d91540957735ecc718f205c220a9824c45f46d8836bb8ddb4d776e0373a6d2bddc5ce7418bf811b8b8812e1bc3c143be46a3a923969f94d2e9ebd756c0799ba97dd6978909be13d093aeb700a5446ed017211a276235bf034bcc741cb5283a83ca1449ac8a624f2f236f67cdd82cb2d0819cc4b951199072f0bbd47066fd806e2ba81c66e473f90991c73c1348ffe677786097daf325de78408e55dd32f7190c04a5ff8f4412ad3651dee89d5a8fd6c8746f6ec613af6ff24edfe5455611c7d35b61bd61cba0b724bf7905c42461e16c82f300b03c6a094a6b6bbabb49617ad0fcf53952fdf7c8d5122dcb0fd4867a3fcdcd38522049e8617c5b37f52a6068d3096e5fc55aee2211f9059604fa5001fb236e32442016bc86b3af6efd9b2a95bbeb45613d35a02703b43cf6ce4ec7b4e6ce862e45aa734940d40c5522a3472e6c78a2ac4b6d1bbfc310b4886cb7f7ddd5fb47da6bdad370e17d84ca7c6c903f0df19ad3e107149a5e9cca9d9af960f82b37b79845f5700e63f65c76eb5e6a70929c1e114d5d7256db6775f4b6626f50fde1cb8160d295c5c52090e3e6f50fe1af7500956b4d177e1d7655e6a9d3ca1756715ea786d862ec59860124ef16b5d916552b2acb13d1a93e2efe1441f3c8f1e5cba42b1d137ce49fe4eaa84c6767e17a7b2adcc8b63ed1342b4d763282f13f1086ebd0f7a738f9304916909c96dac9c04e642193325e2a07b373edd35bfb874c800124bec326f4cefc7a23f469ea5d86b53043593516c9258f93e24168096386c78cd47545ec3fd82c67340e1f8c72fc7ddacdc700fbd61e06b196dacf91aacc07ee9bfc944567f54110257aead657e951eac4b01c15fc0767156342d0acec809afbb71ad43e97aa94836220331bbdbb58ed84810680d382e0ae5761c49f62651594a8e7cfd8fe4f8049df75aec2d5dd0980f9a71c23d90981174ab2ec83ffdfa2b8ff69c54191f6d2054c4ce356",
+ "findings": [
+  {
+   "id": "Editor:DocumentConverted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The auxiliary verb is missing, so the text is a noun phrase ('the document converted to...') and not a sentence.",
+   "was": "O documento convertido em {{title}} para permitir que seja editado",
+   "s": "O documento foi convertido em {{title}} para permitir a sua edição"
+  },
+  {
+   "id": "Editor:ErrorConnectionLost",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "A network connection is 'ligação' in European Portuguese; 'conexão' is Brazilian usage.",
+   "was": "A conexão foi perdida",
+   "s": "A ligação foi perdida"
+  },
+  {
+   "id": "Editor:FileLocation",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The word 'file' is lost; the button opens the location of the file.",
+   "was": "Abrir localização",
+   "s": "Abrir localização do ficheiro"
+  },
+  {
+   "id": "EmptyView:CreatePresentationDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Clumsy repetition 'Impressione ... impressionantes'.",
+   "was": "Impressione o seu público com diapositivos impressionantes.",
+   "s": "Impressione o seu público com diapositivos deslumbrantes."
+  },
+  {
+   "id": "EmptyView:EmptyGroupAddedUserOptionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Head' is the head of the group (a person, 'chefe do grupo' elsewhere), not a header ('cabeçalho').",
+   "was": "Adicionar membros do grupo e atribuir o cabeçalho",
+   "s": "Adicionar membros do grupo e atribuir o chefe do grupo"
+  },
+  {
+   "id": "EmptyView:EmptyGroupDeleteOptionDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian wording with 'você' in a European Portuguese locale.",
+   "was": "Se você não precisa mais deste grupo",
+   "s": "Se já não precisar deste grupo"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'um templates' is ungrammatical and leaves English in, and the section is called 'Salas', not 'Sala'.",
+   "was": "Pode criar um templates a partir de uma sala na secção Sala",
+   "s": "Pode criar um modelo a partir de uma sala na secção Salas"
+  },
+  {
+   "id": "EmptyView:MigrationDataDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before the possessive is missing (Brazilian usage) and the parts of the product name '{{organizationName}} Workspace' are swapped.",
+   "was": "Transfira seus dados para o {{productName}} a partir do Workspace {{organizationName}}, Google Workspace ou Nextcloud.",
+   "s": "Transfira os seus dados para o {{productName}} a partir do {{organizationName}} Workspace, do Google Workspace ou do Nextcloud."
+  },
+  {
+   "id": "EmptyView:SendInvitationLetter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'carta convite' lacks its preposition.",
+   "was": "Enviar uma carta convite para adicionar novos membros ao espaço de trabalho",
+   "s": "Enviar uma carta de convite para adicionar novos membros ao espaço de trabalho"
+  },
+  {
+   "id": "EmptyView:VirtualDataRoomEmptyTitle",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The room type is named 'Virtual Data Room' in the interface; 'Data Room Virtual' is a half-translated variant used only here.",
+   "was": "Bem-vindo ao Data Room Virtual",
+   "s": "Bem-vindo ao Virtual Data Room"
+  },
+  {
+   "id": "Files:ActionCannotUndone",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "European Portuguese requires the article: 'Tem a certeza de que'.",
+   "was": "Esta ação não pode ser desfeita. Tem certeza de que deseja continuar?",
+   "s": "Esta ação não pode ser desfeita. Tem a certeza de que deseja continuar?"
+  },
+  {
+   "id": "Files:AddAdminByNameOrEmail",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Email is 'e-mail' everywhere else in the interface, not 'endereço de correio eletrónico'.",
+   "was": "Adicione um administrador por nome ou endereço de correio eletrónico",
+   "s": "Adicione um administrador por nome ou e-mail"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfoGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Administradores de salas' has a stray capital and differs from the role name 'administrador de sala' used in the sibling string.",
+   "was": "Apenas <1>superadministradores</1> e <1>Administradores de salas</1> dos grupos selecionados poderão criar salas utilizando este modelo.",
+   "s": "Apenas <1>superadministradores</1> e <1>administradores de sala</1> dos grupos selecionados poderão criar salas utilizando este modelo."
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The subject and the time reference are missing: this is a separate sentence shown after the file lifetime, but it starts in lower case and says only 'will be deleted permanently'.",
+   "was": "será eliminado permanentemente.",
+   "s": "Após esse período, os ficheiros serão eliminados permanentemente."
+  },
+  {
+   "id": "Files:ArchiveEmptyScreenUser",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'arquivados' must agree with the feminine 'salas', and the comma separates subject and verb.",
+   "was": "As salas que foram arquivados, aparecerão aqui.",
+   "s": "As salas que foram arquivadas aparecerão aqui."
+  },
+  {
+   "id": "Files:Converting",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Stray capital in 'Converter'; sibling progress labels use sentence case.",
+   "was": "A Converter",
+   "s": "A converter"
+  },
+  {
+   "id": "Files:CreateNewFolderInStorage",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox label must be an infinitive like the other options, not a command to the user.",
+   "was": "Crie uma nova pasta no armazenamento",
+   "s": "Criar uma nova pasta no armazenamento"
+  },
+  {
+   "id": "Files:DeletingPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a progress status, but the translation reads as the command 'Delete permanently'.",
+   "was": "Eliminar permanentemente",
+   "s": "A eliminar permanentemente"
+  },
+  {
+   "id": "Files:DeletingVersion",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Progress status rendered as a noun, while the other running operations use 'A + infinitive'.",
+   "was": "Eliminação da versão",
+   "s": "A eliminar versão"
+  },
+  {
+   "id": "Files:Duplicating",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Progress status rendered as a noun, while the other running operations use 'A + infinitive'.",
+   "was": "Duplicação",
+   "s": "A duplicar"
+  },
+  {
+   "id": "Files:ErrorChangeIndex",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'configurações' and 'conexão' are Brazilian terms, and 'pode ser causado no lado do servidor' is a calque.",
+   "was": "Erro ao alterar o índice. O problema pode ser causado no lado do servidor. Recarregue a página ou verifique as configurações de conexão com a Internet.",
+   "s": "Erro ao alterar o índice. O problema pode estar no lado do servidor. Recarregue a página ou verifique as definições da ligação à Internet."
+  },
+  {
+   "id": "Files:ExitWithoutSaving",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The question asks 'Did you exit without saving?' instead of asking whether to exit.",
+   "was": "Saiu sem guardar?",
+   "s": "Sair sem guardar?"
+  },
+  {
+   "id": "Files:ExitWithoutSavingDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Pre-reform spelling 'efectuou' and Brazilian 'Você'.",
+   "was": "Você efectuou alterações no índice. Se prosseguir sem guardar, essas alterações não serão aplicadas.",
+   "s": "Efetuou alterações no índice. Se prosseguir sem guardar, essas alterações não serão aplicadas."
+  },
+  {
+   "id": "Files:ExportRoomIndexAlreadyInProgressError",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "It is the index of one room ('da sala'), not 'de salas', and 'iniciar a nova' points to an unknown export.",
+   "was": "A exportação do índice de salas já está em andamento. Aguarde até que a exportação atual seja concluída para iniciar a nova.",
+   "s": "A exportação do índice da sala já está em andamento. Aguarde até que a exportação atual seja concluída para iniciar uma nova."
+  },
+  {
+   "id": "Files:ExportingIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "This is a progress status, but the translation reads as the command 'Export index'.",
+   "was": "Exportar índice",
+   "s": "A exportar índice"
+  },
+  {
+   "id": "Files:FileDownloadingIsRestricted",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'arquivos' is Brazilian, and the settled term for downloading is 'transferência'.",
+   "was": "O download de arquivos é restrito nesta sala.",
+   "s": "A transferência de ficheiros está restringida nesta sala."
+  },
+  {
+   "id": "Files:FileRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong tense: 'é renomeado' does not report a completed action.",
+   "was": "O documento '{{oldTitle}}' é renomeado para '{{newTitle}}'",
+   "s": "O documento '{{oldTitle}}' foi renomeado para '{{newTitle}}'"
+  },
+  {
+   "id": "Files:FolderRenamed",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong tense: 'é renomeada' does not report a completed action.",
+   "was": "A pasta '{{folderTitle}}' é renomeada para '{{newFoldedTitle}}'",
+   "s": "A pasta '{{folderTitle}}' foi renomeada para '{{newFoldedTitle}}'"
+  },
+  {
+   "id": "Files:LeaveRoomFormFillingWarning",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian 'Você' throughout and the calque 'atribuído à conclusão de formulários' / 'Sair interromperá'.",
+   "was": "Você está atualmente atribuído à conclusão de formulários neste espaço. Sair interromperá esses formulários na sua etapa. Você poderá retornar apenas por meio de um novo convite de um administrador da sala.",
+   "s": "Está atualmente atribuído ao preenchimento de formulários neste espaço. Se sair, esses formulários ficarão interrompidos na sua etapa. Só poderá voltar através de um novo convite de um administrador de sala."
+  },
+  {
+   "id": "Files:LifetimeDialogDescriptionHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "File lifetime is 'tempo de vida' in the dialog text and the settings, not 'vida útil'; also 'Arquivos' and 'excluídos' are Brazilian.",
+   "was": "Arquivos mais antigos com vida útil excedida serão excluídos",
+   "s": "Os ficheiros mais antigos cujo tempo de vida foi excedido serão eliminados"
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The progress label means 'Marking as read'; the translation says 'The marking is read'.",
+   "was": "A marcação é lida",
+   "s": "A marcar como lido"
+  },
+  {
+   "id": "Files:MovingToTrash",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Progress status rendered as the noun 'Mudança', while the other running operations use 'A + infinitive'.",
+   "was": "Mudança para o lixo",
+   "s": "A mover para o lixo"
+  },
+  {
+   "id": "Files:RecentlyOpenedTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The tooltip describes a file ('opened recently'), not an action of a person ('Abriu').",
+   "was": "Abriu recentemente através do link",
+   "s": "Aberto recentemente através do link"
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'espaços' reads as blank characters or form spaces instead of gaps in numbering, 'em ordem com deslocamento' is an unclear calque, and 'arquivos' is Brazilian.",
+   "was": "A ação Reordenar removerá espaços nos índices. Os arquivos serão reindexados em ordem com deslocamento para preencher os índices ausentes.",
+   "s": "A ação Reordenar removerá as lacunas nos índices. Os ficheiros serão reindexados por ordem, avançando para preencher os índices em falta."
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The date is the grammatical subject, so the text says that the date itself will be moved.",
+   "was": "{{date}} será movida para {{sectionName}}",
+   "s": "Será movido para {{sectionName}} em {{date}}"
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The date is the grammatical subject, so the text says that the date itself will be deleted.",
+   "was": "{{date}} será eliminado permanentemente",
+   "s": "Será eliminado permanentemente em {{date}}"
+  },
+  {
+   "id": "FillPDFDialog:FillOutTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'você mesmo' is out of register in European Portuguese; the tour string for the same option says 'pessoalmente'.",
+   "was": "Preencha o formulário você mesmo",
+   "s": "Preencha o formulário pessoalmente"
+  },
+  {
+   "id": "FormGallery:ErrorViewDescriptionNetworkError",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'conexão com a Internet' is Brazilian; European Portuguese says 'ligação à Internet'.",
+   "was": "Parece que não há conexão com a Internet",
+   "s": "Parece que não há ligação à Internet"
+  },
+  {
+   "id": "GroupingRooms:ChangesApplied",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "Says that some changes were applied, not that the user's changes were.",
+   "was": "Foram aplicadas alterações",
+   "s": "As alterações foram aplicadas"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingDisabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing (the sibling says 'O agrupamento de espaços está desativado') and 'desabilitado' is Brazilian.",
+   "was": "Agrupamento de salas está desabilitado",
+   "s": "O agrupamento de salas está desativado"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingEnabled",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing; the sibling says 'O agrupamento de espaços está ativado'.",
+   "was": "Agrupamento de salas está ativado",
+   "s": "O agrupamento de salas está ativado"
+  },
+  {
+   "id": "GroupingRooms:RoomGroupingSettingDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian 'Você pode'; the sibling string for spaces says 'Pode agrupar'.",
+   "was": "Você pode agrupar salas em pastas e alternar facilmente entre elas.",
+   "s": "Pode agrupar salas em pastas e alternar facilmente entre elas."
+  },
+  {
+   "id": "HotkeysPanel:HotkeysActions",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A section heading in the hotkeys list reads as a running operation ('acting on the selected items').",
+   "was": "A atuar sobre os itens selecionados",
+   "s": "Ações sobre os itens selecionados"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelectedItems",
+   "type": "missing_content",
+   "sev": "major",
+   "d": "The word 'text' is lost, so the hotkey looks identical to copying the items themselves.",
+   "was": "Copiar os itens selecionados",
+   "s": "Copiar o texto dos itens selecionados"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateFormFromFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'formulário modelo' means 'model form'; the neighbouring string and the rest of the interface say 'modelo de formulário'.",
+   "was": "Criar um formulário modelo a partir de um ficheiro",
+   "s": "Criar um modelo de formulário a partir de um ficheiro"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreatingObjects",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A section heading in the hotkeys list reads as a running operation ('items are being created').",
+   "was": "A criar itens",
+   "s": "Criação de itens"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The heading is about navigating between items; 'Mover' means moving items somewhere.",
+   "was": "Mover entre itens",
+   "s": "Navegar entre itens"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveDown",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The hotkey moves the focus; 'Mover para baixo' reads as moving the item itself.",
+   "was": "Mover para baixo sem alterar a seleção",
+   "s": "Deslocar-se para baixo sem alterar a seleção"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveLeft",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The hotkey moves the focus; 'Mover para a esquerda' reads as moving the item itself.",
+   "was": "Mover para a esquerda sem alterar a seleção",
+   "s": "Deslocar-se para a esquerda sem alterar a seleção"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveRight",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The hotkey moves the focus; 'Mover para a direita' reads as moving the item itself.",
+   "was": "Mover para a direita sem alterar a seleção",
+   "s": "Deslocar-se para a direita sem alterar a seleção"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMoveUp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The hotkey moves the focus; 'Mover para cima' reads as moving the item itself.",
+   "was": "Mover para cima sem alterar a seleção",
+   "s": "Deslocar-se para cima sem alterar a seleção"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysPasteSelected",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An imperative among hotkey descriptions that all use the infinitive.",
+   "was": "Cole os itens selecionados da área de transferência",
+   "s": "Colar os itens selecionados da área de transferência"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysPlayPause",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "English 'Play' is left in and mixed with a Portuguese noun.",
+   "was": "Play/Pausa",
+   "s": "Reproduzir/Pausar"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysSelection",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A section heading reads as a running operation, and 'escolher' differs from 'selecionar' used in every hotkey below it.",
+   "was": "A escolher itens",
+   "s": "Seleção de itens"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysUploadingObjects",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A section heading in the hotkeys list reads as a running upload.",
+   "was": "A carregar itens",
+   "s": "Carregamento de itens"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysZoomIn",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Mais Zoom' has a stray capital and does not match its pair 'Reduzir o zoom'.",
+   "was": "Mais Zoom",
+   "s": "Aumentar o zoom"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong word order: Portuguese says 'mais 5', not '5 mais'.",
+   "was": "e <1>{{count}} mais</1>",
+   "s": "e <1>mais {{count}}</1>"
+  },
+  {
+   "id": "InfoPanel:FormRoomAIReadyDescriptionFolder",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Brazilian 'em um banco de dados conectado'; the locale's words are 'base de dados' and 'ligar'.",
+   "was": "As respostas dos formulários são armazenadas aqui em um banco de dados conectado. Para analisar os dados com IA, abra um formulário específico e clique em \"Ask AI\".",
+   "s": "As respostas dos formulários são armazenadas aqui numa base de dados ligada. Para analisar os dados com IA, abra um formulário específico e clique em \"Ask AI\"."
+  },
+  {
+   "id": "InfoPanel:FormRoomAIUnlockTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Desie' is a broken word; the title means 'Unlock the power of AI'.",
+   "was": "Desie o poder da IA",
+   "s": "Desbloqueie o poder da IA"
+  },
+  {
+   "id": "InfoPanel:FormRoomCollectionTitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The preposition is missing and 'Coleção' is a set of collectibles, not the act of collecting responses.",
+   "was": "Coleção respostas",
+   "s": "Recolha de respostas"
+  },
+  {
+   "id": "InfoPanel:FormRoomConnectDatabase",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Brazilian 'Conecte um banco de dados'; the sibling string says 'ligar uma base de dados'.",
+   "was": "Conecte um banco de dados em \"Integrações\" para analisar dados de formulários com o \"Ask AI\", criar gráficos e descobrir insights.",
+   "s": "Ligue uma base de dados em \"Integrações\" para analisar dados de formulários com o \"Ask AI\", criar gráficos e descobrir insights."
+  },
+  {
+   "id": "InfoPanel:HistoryThirdParty",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'conectados' is Brazilian usage; the locale uses 'ligar' for connecting storages and services.",
+   "was": "A exibição do histórico não está disponível para salas públicas com armazenamentos de terceiros conectados",
+   "s": "A exibição do histórico não está disponível para salas públicas com armazenamentos de terceiros ligados"
+  },
+  {
+   "id": "InfoPanel:LifetimeEnds",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "File lifetime is 'tempo de vida' in the room settings and messages, not 'vida útil'.",
+   "was": "Fim da vida útil",
+   "s": "Fim do tempo de vida"
+  },
+  {
+   "id": "InviteDialog:InviteViaLinkDescriptionAccounts",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The prefix 'auto' is written as one word ('autoautorização'), and 'hiperligação' differs from the settled 'link'.",
+   "was": "Crie uma hiperligação universal para permitir a auto autorização no espaço de trabalho",
+   "s": "Crie um link universal para permitir a autoautorização no espaço de trabalho"
+  },
+  {
+   "id": "JavascriptSdk:ButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Reversed relation: the label means the text of the button, not a text button.",
+   "was": "Botão de texto",
+   "s": "Texto do botão"
+  },
+  {
+   "id": "JavascriptSdk:CSPHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A heading ends with a full stop that the English does not have.",
+   "was": "Adicione os domínios permitidos para este espaço de trabalho.",
+   "s": "Adicione os domínios permitidos para este espaço de trabalho"
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The list is called 'lista de permissões' elsewhere, 'download' of resources is misleading for loading them, and the last clause is unclear.",
+   "was": "Esta definição é um mecanismo de segurança que pode ser utilizado para proteger contra ataques de injeção de conteúdos. O CSP descreve fontes seguras de download de recursos. O download de recursos não incluídos na \"lista branca\" está bloqueado. Especifique os domínios (juntamente com o protocolo) com os quais irá trabalhar.",
+   "s": "Esta definição é um mecanismo de segurança que pode ser utilizado para proteger contra ataques de injeção de conteúdos. A CSP descreve as origens seguras a partir das quais os recursos podem ser carregados. O carregamento de recursos não incluídos na \"lista de permissões\" é bloqueado. Especifique os domínios (juntamente com o protocolo) que devem ser permitidos."
+  },
+  {
+   "id": "JavascriptSdk:EmbedCodeSuccessfullyCopied",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Código incorporado' means code that is embedded; it is the embed code, called 'código de incorporação' elsewhere.",
+   "was": "Código incorporado copiado com sucesso para a área de transferência",
+   "s": "Código de incorporação copiado com sucesso para a área de transferência"
+  },
+  {
+   "id": "JavascriptSdk:EnterId",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The abbreviation is written 'ID' in the neighbouring labels.",
+   "was": "Introduzir id",
+   "s": "Introduzir ID"
+  },
+  {
+   "id": "JavascriptSdk:FrameId",
+   "type": "wrong_language",
+   "sev": "minor",
+   "d": "English 'frame' is left in while the instructions on the same page say 'moldura', and 'Id' should be 'ID'.",
+   "was": "Id do frame",
+   "s": "ID da moldura"
+  },
+  {
+   "id": "JavascriptSdk:GetCodeToInsert",
+   "type": "style",
+   "sev": "minor",
+   "d": "A button label must be an infinitive, as on the other buttons.",
+   "was": "Obtenha o código para inserir",
+   "s": "Obter código para inserir"
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Contagem de itens numa página' is a calque; the field sets the number of items per page.",
+   "was": "Contagem de itens numa página",
+   "s": "Número de itens por página"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The variable is usually feminine ('palavra-passe', 'restrição de cópia...'), so 'um {{parameter}}' gives a gender error.",
+   "was": "Este link é protegido com um {{parameter}}. Para configurar o link,",
+   "s": "Este link está protegido com: {{parameter}}. Para configurar o link,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Um' clashes with the feminine values of the variable ('palavra-passe', 'restrição...'), and 'configurá-lo' does not agree with two settings.",
+   "was": "Um {{parameter1}} e {{parameter2}} são definidos para este link. Para configurá-lo,",
+   "s": "Definições aplicadas a este link: {{parameter1}} e {{parameter2}}. Para as configurar,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Um' clashes with the feminine values of the variable ('palavra-passe', 'restrição...'), and 'configurá-lo' does not agree with three settings.",
+   "was": "Um {{parameter1}}, {{parameter2}} e {{parameter3}} são definidos para este link. Para configurá-lo,",
+   "s": "Definições aplicadas a este link: {{parameter1}}, {{parameter2}} e {{parameter3}}. Para as configurar,"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizePerFile",
+   "type": "style",
+   "sev": "minor",
+   "d": "'do arquivo por arquivo' is a redundant calque and uses the Brazilian word for file.",
+   "was": "Tamanho máximo do arquivo por arquivo",
+   "s": "Tamanho máximo por ficheiro"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The bare singular 'Pasta maior que' without an article is ungrammatical.",
+   "was": "Pasta maior que este tamanho não será carregada.",
+   "s": "As pastas maiores do que este tamanho não serão carregadas."
+  },
+  {
+   "id": "JavascriptSdk:MaximumFolderSizePerFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "'da pasta por pasta' is a redundant calque.",
+   "was": "Tamanho máximo da pasta por pasta",
+   "s": "Tamanho máximo por pasta"
+  },
+  {
+   "id": "JavascriptSdk:MenuDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "European Portuguese requires 'precisar de' before an infinitive; 'Você', 'usuários' and 'seções' are Brazilian.",
+   "was": "Você pode desativar o menu esquerdo se os usuários não precisarem navegar para outras seções.",
+   "s": "Pode desativar o menu esquerdo se os utilizadores não precisarem de navegar para outras secções."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeUsageStep",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English word order in 'método SDK init' and 'moldura SDK'.",
+   "was": "Utilize o método SDK init para criar a moldura SDK:",
+   "s": "Utilize o método init do SDK para criar a moldura do SDK:"
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Brazilian 'usuários', 'revisem' and 'registro' in a European Portuguese locale.",
+   "was": "Incorpore uma sala pública para permitir que os usuários visualizem, editem, comentem ou revisem todos os documentos armazenados lá sem registro",
+   "s": "Incorpore uma sala pública para permitir que os utilizadores visualizem, editem, comentem ou revejam todos os documentos aí armazenados sem registo"
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolderDescription",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The word 'que' is duplicated and there is a stray comma before 'ou'.",
+   "was": "Pode selecionar a secção, sala, ou pasta que que pretende visualizar",
+   "s": "Pode selecionar a secção, sala ou pasta que pretende visualizar"
+  },
+  {
+   "id": "JavascriptSdk:Rotate",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "'Girar' is the Brazilian interface word; European Portuguese software uses 'Rodar'.",
+   "was": "Girar",
+   "s": "Rodar"
+  },
+  {
+   "id": "JavascriptSdk:SDKDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The text continues with the link 'biblioteca API', which is feminine, so 'consulte o' is a gender error; 'configurá-lo' also refers to nothing clear.",
+   "was": "O SDK de Incorporação permite incorporar todo o espaço de trabalho ou parte dele na sua interface web. Selecione modos prontos para uso com parâmetros pré-definidos ou um modo personalizado para configurá-lo manualmente. Para saber mais sobre o SDK, consulte o ",
+   "s": "O SDK de Incorporação permite incorporar todo o espaço de trabalho ou parte dele na sua interface web. Selecione modos prontos a usar com parâmetros predefinidos ou um modo personalizado para os configurar manualmente. Para saber mais sobre o SDK, consulte a "
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A word-for-word copy of broken English that cannot be understood.",
+   "was": "Para ligar como versão de pacote sempre mais recente",
+   "s": "Ao ligar como pacote, é sempre utilizada a versão mais recente"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field holds the text of the 'Select' button; the translation tells the user to select a text.",
+   "was": "Selecione o texto do botão",
+   "s": "Texto do botão Selecionar"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The sample button text means selecting from the workspace; 'Selecione para' makes no sense.",
+   "was": "Selecione para o espaço de trabalho",
+   "s": "Selecionar a partir do espaço de trabalho"
+  },
+  {
+   "id": "JavascriptSdk:SetItUp",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The masculine pronoun has no referent: the option concerns the columns ('as colunas').",
+   "was": "Configurá-lo",
+   "s": "Configurar"
+  },
+  {
+   "id": "JavascriptSdk:SettingUpColumns",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian gerund used as a label.",
+   "was": "Configurando colunas",
+   "s": "Configuração de colunas"
+  },
+  {
+   "id": "JavascriptSdk:SourceType",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The label means 'Connection type'; the translation is a command 'Connect the type'.",
+   "was": "Ligue o tipo",
+   "s": "Tipo de ligação"
+  },
+  {
+   "id": "JavascriptSdk:Subtitle",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The element is a subtitle under the title; 'Legenda' is a caption or film subtitles.",
+   "was": "Legenda",
+   "s": "Subtítulo"
+  },
+  {
+   "id": "JavascriptSdk:SubtitleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The element is a subtitle under the title; 'Legenda' is a caption or film subtitles.",
+   "was": "Legenda com comentários ou descrições adicionais para o diretório atual.",
+   "s": "Subtítulo com comentários ou descrições adicionais para o diretório atual."
+  },
+  {
+   "id": "Ldap:LdapAddCertificateToStoreConfirmation",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'importação do usuário' speaks of one user and is Brazilian; many users are imported.",
+   "was": "Deseja adicionar este certificado ao armazenamento de certificados e continuar com a importação do usuário?",
+   "s": "Deseja adicionar este certificado ao armazenamento de certificados e continuar com a importação de utilizadores?"
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies the wrong English: syncing brings user data from the LDAP server, not all workspace data whenever settings change.",
+   "was": "A sincronização traz todos os dados do seu espaço de trabalho e mantém-nos atualizados sempre que as definições mudarem - execute-a sempre que tiver novos dados de utilizadores para importar.",
+   "s": "A sincronização importa os dados dos utilizadores do seu servidor LDAP e mantém-nos atualizados no espaço de trabalho — execute-a sempre que tiver novos dados de utilizadores para importar."
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeSSLTooltip",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian 'Você pode' in a European Portuguese locale.",
+   "was": "Você pode tornar o tráfego LDAP confidencial e seguro usando Secure Sockets Layer (SSL)",
+   "s": "Pode tornar o tráfego LDAP confidencial e seguro utilizando Secure Sockets Layer (SSL)"
+  },
+  {
+   "id": "Ldap:LdapConnectionTypeStartTlsTooltip",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Brazilian 'conexão' and 'criptografada'; the locale's terms are 'ligação' (as in the heading 'Tipo de Ligação') and 'encriptada'.",
+   "was": "StartTLS oferece uma maneira de atualizar uma conexão de texto simples para uma conexão criptografada (TLS ou SSL) em vez de usar uma porta separada para comunicação criptografada.",
+   "s": "O StartTLS oferece uma forma de atualizar uma ligação de texto simples para uma ligação encriptada (TLS ou SSL) em vez de utilizar uma porta separada para comunicação encriptada."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "stale_translation",
+   "sev": "minor",
+   "d": "The section is now called Contacts, not Accounts ('contas'), and 'usuários' is Brazilian.",
+   "was": "Ative esta opção se desejar adicionar grupos do servidor LDAP às contas do espaço de trabalho. Observe que apenas usuários que pertencem a esses grupos serão adicionados.",
+   "s": "Ative esta opção se desejar adicionar grupos do servidor LDAP aos Contactos do espaço de trabalho. Tenha em atenção que apenas serão adicionados os utilizadores que pertencem a esses grupos."
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'usuário de login' and 'direitos de acesso de leitura do servidor' are calques; the field takes the login of a user with read access to the server.",
+   "was": "Especifique o usuário de login que possui direitos de acesso de leitura do servidor LDAP.",
+   "s": "Especifique o login de um utilizador com direitos de acesso de leitura ao servidor LDAP."
+  },
+  {
+   "id": "Ldap:LdapMail",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field maps the email address; 'Correspondência' is postal mail.",
+   "was": "Correspondência",
+   "s": "E-mail"
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies wrong English: the subtitle of the LDAP settings item talks about branding and says nothing about LDAP.",
+   "was": "Use esta opção para fornecer experiência de marca aos seus utilizadores. Estas definições serão efetivas para todos os seus espaços de trabalho.",
+   "s": "Ligue o seu servidor LDAP para importar utilizadores e grupos e permitir que os utilizadores iniciem sessão com as suas credenciais LDAP."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Copies wrong English: the subtitle of the LDAP sync item talks about company information and says nothing about synchronization.",
+   "was": "Especifique as informações da sua empresa, adicione links para recursos externos e endereços de e-mail exibidos na interface do escritório online.",
+   "s": "Sincronize utilizadores e grupos com o seu servidor LDAP manualmente ou configure a sincronização automática."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The field maps the surname; 'Segundo nome' is a middle name in Portuguese.",
+   "was": "Segundo nome",
+   "s": "Apelido"
+  },
+  {
+   "id": "Ldap:LdapServerTooltip",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Entre no servidor' means 'go into the server'; the user must type the server address.",
+   "was": "Entre no servidor LDAP sem o número da porta.",
+   "s": "Introduza o servidor LDAP sem o número da porta."
+  },
+  {
+   "id": "Ldap:LdapSettingsSubjectName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subject of a certificate is its holder; 'assunto' is a topic.",
+   "was": "Nome do assunto",
+   "s": "Nome do titular"
+  },
+  {
+   "id": "Login:ConfirmEmailChangeText",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian 'Você solicitou', 'faça login usando suas credenciais'; the locale says 'iniciar sessão'.",
+   "was": "Você solicitou alterar o endereço de e-mail da sua conta {{organizationName}} {{productName}}. Para prosseguir, por favor, faça login usando suas credenciais atuais.",
+   "s": "Solicitou a alteração do endereço de e-mail da sua conta {{organizationName}} {{productName}}. Para prosseguir, inicie sessão com as suas credenciais atuais."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Gender error: 'espaço de trabalho' is masculine, so 'para o'.",
+   "was": "Em 10 segundos será redirecionado para a <1>espaço de trabalho</1>",
+   "s": "Em 10 segundos será redirecionado para o <1>espaço de trabalho</1>"
+  },
+  {
+   "id": "Login:MessageSendPasswordRecoveryInstructionsOnEmail",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that a recovery password will be sent, while the user receives instructions for recovering the password.",
+   "was": "Introduza o e-mail que utilizou para o registo. A palavra-passe de recuperação será enviada para esse e-mail.",
+   "s": "Introduza o e-mail que utilizou para o registo. As instruções de recuperação da palavra-passe serão enviadas para esse e-mail."
+  },
+  {
+   "id": "Login:SignInLDAP",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Signing in is 'iniciar sessão' in this locale; 'Entre em' reads as 'go into'.",
+   "was": "Entre em: {{ldap_domain}}",
+   "s": "Iniciar sessão em: {{ldap_domain}}"
+  },
+  {
+   "id": "MainBar:RoomQuotaDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Mixed verb forms after 'Pode': 'arquivar ... ou clique'; the sibling string correctly says 'clicar aqui'.",
+   "was": "Pode arquivar as salas desnecessárias ou <1>clique aqui</1> para encontrar um plano de preços mais adequado para o espaço de trabalho.",
+   "s": "Pode arquivar as salas desnecessárias ou <1>clicar aqui</1> para encontrar um plano de preços mais adequado para o espaço de trabalho."
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says that the rooms themselves are about to be exceeded; the limit on the number of rooms is meant.",
+   "was": "Salas que estão prestes a ser excedidas: {{currentValue}} / {{maxValue}}",
+   "s": "O limite do número de salas está prestes a ser excedido: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The heading ends with a full stop, unlike the English and the sibling headings.",
+   "was": "Os limites para o armazenamento e para o número de administradores estão prestes a ser excedidos.",
+   "s": "Os limites para o armazenamento e para o número de administradores estão prestes a ser excedidos"
+  },
+  {
+   "id": "MainBar:StorageAndUserTariffLimitHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong tense, and 'o número' is not linked to 'limite', so the sentence says the number of admins is reached.",
+   "was": "É atingido o limite de espaço de armazenamento e o número de administradores",
+   "s": "Foi atingido o limite do espaço de armazenamento e do número de administradores"
+  },
+  {
+   "id": "MainBar:StorageQuotaHeader",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'capacidade de armazenamento do espaço' reads as the storage capacity of a form space; the workspace storage limit is meant.",
+   "was": "A capacidade de armazenamento do espaço está prestes a ser excedida: {{currentValue}} / {{maxValue}}",
+   "s": "O limite do espaço de armazenamento está prestes a ser excedido: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A full stop follows the numbers, unlike the English and the sibling headings; also a limit is exceeded, not a number.",
+   "was": "O número de administradores está prestes a ser excedido: {{currentValue}} / {{maxValue}}.",
+   "s": "O limite do número de administradores está prestes a ser excedido: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "Management:ChangeDomainDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Brazilian 'você precisará reconfigurar as configurações' in a European Portuguese locale, and the name Jabber is not capitalized.",
+   "was": "Alterar o nome de domínio pode causar algumas falhas no sistema. Depois de alterar o nome de domínio, você precisará reconfigurar as seguintes configurações: email, conta, parâmetros jabber.",
+   "s": "Alterar o nome de domínio pode causar algumas falhas no sistema. Depois de alterar o nome de domínio, terá de reconfigurar as seguintes definições: e-mail, conta, parâmetros Jabber."
+  },
+  {
+   "id": "Management:CreatingPortal",
+   "type": "style",
+   "sev": "minor",
+   "d": "Brazilian gerund; progress titles in this locale use 'A + infinitive'.",
+   "was": "Criando novo espaço de trabalho",
+   "s": "A criar novo espaço de trabalho"
+  },
+  {
+   "id": "Management:DecryptStorage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The button says '(he) decrypts the storage'; its pair is the infinitive 'Encriptar o armazenamento'.",
+   "was": "Desencripta o armazenamento",
+   "s": "Desencriptar o armazenamento"
+  },
+  {
+   "id": "Management:NotifyUsers",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox option must be an infinitive, not a command to the user.",
+   "was": "Notifique os utilizadores de que o espaço de trabalho estará indisponível",
+   "s": "Notificar os utilizadores de que o espaço de trabalho estará indisponível"
+  },
+  {
+   "id": "Management:VisitSpace",
+   "type": "style",
+   "sev": "minor",
+   "d": "A checkbox option must be an infinitive, not a command to the user.",
+   "was": "Visite este espaço de trabalho depois de criar",
+   "s": "Visitar este espaço de trabalho após a criação"
+  }
+ ]
+}

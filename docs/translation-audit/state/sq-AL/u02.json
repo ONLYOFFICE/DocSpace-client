@@ -1,0 +1,1488 @@
+{
+ "lang": "sq-AL",
+ "unit": "u02",
+ "at": "2026-12-24T16:07:57.832Z",
+ "hashes": "c88d968cd1a0763cd1f117ed294ff54d027c960fdbf7138f09f3a44bd2743290d1789a03863d444a0aa1cc90610d72296b241b594275ac733ca90fe5ed04399b50c878f46b4136fc3c933660b0842b6b5119ca4e28d39ec7a9a6628b6dd32fc60e7df25ea46f2ee30b85d43bd79c7ec6e9f30a2bf9bc5a130011671863f0de51e4946de488760681d0ce67b2211e4782d77ae2719762df8efcdc4c88f26224c16c9546c8c4be92e361aa53d8b7dc03d1cb1db2c8083e07db3bc6663c9bac420389ccbf2990467d6731dda7d8ae8fabda8828fcb829b1573b08a0961c43ecba13a19e9239c473ee9e93441b8afefbd913dbf6209b824847b3d2feecb7462809dcc43bc7c727dbae2324932b62ce0f27760949bce5bce5c7e8c159aa914ae05c80d52ed143c23f20772eb36b111079ee630b9ce513ffc59aefa7783213354accce403adf0d34e1ccb0a736c66e0a790c6647a8916c2b7d9c69bc1771ca735ef6443d5ed10d3e1129b05e24e5d3c6a03574d82ba524f96b6e4ff415ce414ad7fbf9f3a32570abdea210b0dc98982f2cff1e0193e3e40c1b9ea6dfa1e605ff3d2e812c4df5e54c6764337be089b3371df9237d48b0b4e32e44edd091bd0348817f886618fe8ca472f8df86a8fa489119a352df54a987abe9cf0daca97a20d772871e901890b88441f2992489b4b829251f8140fb94c35a7ce97aff7b1f1ac273b1affebda1e3edf9f16212d74646bed09a77ff7b2d000749111ae03a2f6942b8383bd07a23419f25e417080b27444feee7b9ef4bb18afe768bd0e932e09076d7aba6f5516580a9b73383e03ceff58bd0b26c4dd74cbd2212c9de09b9781af0f3451b14868d7a3cff25794da82b7faae16ae2ba1336321bbb68e225b7632919b0554209bb86dc9f2277ac98abba73dbb0bb38e79492cf81acdea63aefca6703fcae8f5fb9996013f675bf739c5dfbdb67d42e9f544cc0627c6c398f8a73fc80644b3af8111aeacfec17b571d7ff3c89ebd1ecfa11c5f261aef0fb9947c2fcbcf6e43a31313f2a24f61615fe6a76c17ed083b1aec2028e8bbe69de341d3683868fc9a5fae5cee5f36ea9362a52471008b5bc26cf286e083bb20f7b9439c6f61c657a6e7638e0decae99a227eb4c9ce32fb5fbffac4da6240f6302a7320ef54bca6b05fc87e32b6614bac5b38577f3779d4a4361a9f917c84915b5c1cc2dc2a729df47289f6c0807893f81c2b962d882eceed57628d4699b53bee08b7ba47a6b7572aaa7374cb158fdd27a5608c0946fbf4ef7f2089d611dd149f97e90f5fbdd40f6ca220d024727b660017b1327f7d01393eea0716e88d1bc813968ef8a5e19e87e31301c62c58e844d3f244450663e1666b0514bbe730712ee6a295e074076dc7403f86f0e5d10281f80022a35e0cc3f47a05e2937b5f19beeaf21a6ce024e6f243eadcee21a23a7068755ac80993ef33d1c87e45a3731b09968264e4157a772dbca4abdd5dcfdcd2a23de61ae483b5d21d1f69fcb6ad389c2e3f64d7640600ed090844a1a2369f654281a76b00209db74434b80542a9da283938bb2a753cded60f7feb60d5cf99e6ae6c8b1daf4b9a491fac226fb608cbaf33b682d00dc0763ad5022b66e5b38ed9f75884c227cbadd2a4e3df511cab4739df622139169c8d9e6ee6aab641e795e8d3a1f3c24456d7b36523b7ece9c17a077afe350f9b9bb67f824049a78155d7f6a4c1df09968cd5db9ff50878a61db05edfdad58b90898cf9eae46d4d3e0269015051a2126e04f59f36c9ba980eb5b8043a8e04e804fdc553dd80ec5dc7323a76b2b91a8ef3fe552725a2ad3df6a830ab9793e057ebd78492e113c354029efeb0630b66433df0a670f0c59df1980ba2c2fb911a8ae64e77793e785499af7c82108b68784bf282bdf403bc7d1d8086e95413d229f1619a3ae4ac9f5f2d4d3d4825d62b2dbf33eef551c77ab36b7550166db9ae648e2c4988cfd865f89c3ecadf95fda73313d17801b17dbb107e2463b30725805a0487a89d93165872b72562703f5593c14247c22c40a46383b63ff6c6737f335619efc540cce3d09cfda57cc572e67cbab12c04b339cd1de4ad02ab20eae7edc973cb0818fa15c57fda7aaaf7ac6bc10d78c75a90ec3b4b2964c8d7301e58745b6f8fe5002b8e852689b98214fcdb723c7886e983cd3fa31cc7a220acc11d3f2e103c5f2067837f8d513236ffc032527b238c3ac7121951a24aa1548377d72651eeed81759d11dad5a98275600f1565838f9ce932c657627c9e510e6fb8a63dd886ef568fee3278a8fc0dd627fa3a4c72aa822ffcdbeeccb9d2b3a8ca04182f97aaa99ff3dda99fb384a99fd14e447baba1f6e77992ba87801930cd73d1d73bf93d63d6de657fa5919b411dc68eb60ca0969c862760e5ac1a5168ee8fc509ad8094d91345f464323288ecd694a4b2143f9d5246af0c722e1c0903939f6ad7137b2078ca78a0010fc96c7166df6f972d7f374a61d469863d4e3ddaa2e0fdb4a9d276663e41df5617eaa1e68e4e16c8bfbf2202d25bb261cbcc6ac4c536e80e8a4c2960df14da670fc621fd5a1c3ea3df3368c234707112eb2838ff04bbf2ed061ab5174cb475190e71f977522e3a6527b30529469686304839188c7c12fcf98fb786cf0e345a71f040669b412b85687cde96644d48d859cdfda351aea036aaabc07710b3859f290f0f7bd9da0fe71e0bbcd4fb4b1111c5cb03922b01b1b7cca9cbadf3f3bcc886b984b9d4d2d99c1d9f01124044755fa721275b1a9e579beb270856f7d1252d",
+ "findings": [
+  {
+   "id": "Common:BackupServiceEnabled",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "English \"backup\" is kept; the settled term is \"kopje rezervë\".",
+   "was": "Shërbimi i backup-it u aktivizua me sukses.",
+   "s": "Shërbimi i kopjeve rezervë u aktivizua me sukses."
+  },
+  {
+   "id": "Common:Backups",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "English \"backup\" is kept; the settled term is \"kopje rezervë\".",
+   "was": "Backup-e",
+   "s": "Kopje rezervë"
+  },
+  {
+   "id": "Common:BadgeAlertDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says the forms are not available for filling out this type of room, as if the room were filled out.",
+   "was": "Në këtë formular janë specifikuar disa role. Formularët me role të shumta nuk disponohen për plotësimin e këtij lloji të dhomës",
+   "s": "Në këtë formular janë specifikuar disa role. Formularët me role të shumta nuk mund të plotësohen në këtë lloj dhome"
+  },
+  {
+   "id": "Common:BadgeInProgressTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Mixes informal \"yt\" with formal \"vazhdoni\" and copies the broken English phrasing.",
+   "was": "Plotësimi yt është regjistruar, vazhdoni ndjekjen e formularit.",
+   "s": "Pjesa juaj u regjistrua. Ndiqni ecurinë e formularit."
+  },
+  {
+   "id": "Common:BadgeYourTurnTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal \"tënd\" while the interface addresses the user formally.",
+   "was": "Ky formular kërkon plotësimin tënd",
+   "s": "Ky formular kërkon plotësimin tuaj"
+  },
+  {
+   "id": "Common:BarMaintenanceDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Dates take the preposition \"më\", not \"në\", as in the other strings.",
+   "was": "Kërkojmë ndjesë për çdo problem teknik afatshkurtër në funksionimin e shërbimit që mund të shfaqet në {{targetDate}} gjatë përditësimit të {{organizationName}} {{productName}}.",
+   "s": "Kërkojmë ndjesë për çdo problem teknik afatshkurtër në funksionimin e shërbimit që mund të shfaqet më {{targetDate}} gjatë përditësimit të {{organizationName}} {{productName}}."
+  },
+  {
+   "id": "Common:BilledBackups",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "English \"backup\" is kept; the settled term is \"kopje rezervë\".",
+   "was": "Backup-e të faturuara: {{count}}",
+   "s": "Kopje rezervë të faturuara: {{count}}"
+  },
+  {
+   "id": "Common:BilledBackupsLabel",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "English \"backup\" is kept; the settled term is \"kopje rezervë\".",
+   "was": "Backup-e të faturuara",
+   "s": "Kopje rezervë të faturuara"
+  },
+  {
+   "id": "Common:BlankPDFForm",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A blank form is \"formular bosh\" elsewhere; \"i zbrazët\" is a different word for the same item.",
+   "was": "Formular PDF i zbrazët",
+   "s": "Formular PDF bosh"
+  },
+  {
+   "id": "Common:BrandNameLength",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"ndërmjet ... karaktereve i gjatë\" is broken: wrong case and word order.",
+   "was": "Emri i markës duhet të jetë ndërmjet {{minLength}} dhe {{maxLength}} karaktereve i gjatë",
+   "s": "Emri i markës duhet të ketë nga {{minLength}} deri në {{maxLength}} karaktere"
+  },
+  {
+   "id": "Common:BrandNameSubtitleMobile",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"tabelat e skemëruar\" is not Albanian; exported spreadsheets are meant.",
+   "was": "Shkruani emrin e kompanisë ose markës tuaj, i cili do të shfaqet në njoftimet, tabelat e skemëruar dhe burime të tjera.",
+   "s": "Shkruani emrin e kompanisë ose markës tuaj, i cili do të shfaqet në njoftime, në fletët e punës të eksportuara dhe në burime të tjera."
+  },
+  {
+   "id": "Common:BrandingSectionDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"së\" is missing in \"ndërfaqes hapësirës\".",
+   "was": "Specifikoni informacionin e kompanisë suaj, shtoni lidhje me burimet e jashtme dhe adresat e emailit të shfaqura brenda ndërfaqes hapësirës së punës.",
+   "s": "Specifikoni informacionin e kompanisë suaj, shtoni lidhje me burimet e jashtme dhe adresat e emailit të shfaqura brenda ndërfaqes së hapësirës së punës."
+  },
+  {
+   "id": "Common:BringCreditBackUpTo",
+   "type": "terminology",
+   "sev": "major",
+   "d": "\"kredinë\" means a bank loan; wallet credit is \"kredit\", and the target balance needs \"deri në\".",
+   "was": "Riktheni kredinë në",
+   "s": "Rimbushni kreditin deri në"
+  },
+  {
+   "id": "Common:BuiltInAIService",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong adjective placement and the form \"IA-s\"; the related strings use \"i IA\".",
+   "was": "Shërbimi i IA-s i integruar",
+   "s": "Shërbimi i integruar i IA"
+  },
+  {
+   "id": "Common:BuiltInAIServiceDisabled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Shown while the service is off, but says it is already enabled on the Services page.",
+   "was": "Shërbimi i IA i integruar, i aktivizuar në faqen <1>Shërbimet</1>",
+   "s": "Shërbimi i integruar i IA (mund të aktivizohet në faqen <1>Shërbimet</1>)"
+  },
+  {
+   "id": "Common:BusinessExpired",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The extra \"i\" before the plan name is wrong; other strings say \"planin {{planName}}\".",
+   "was": "Plani juaj i {{planName}} ka skaduar më {{date}}",
+   "s": "Plani juaj {{planName}} ka skaduar më {{date}}"
+  },
+  {
+   "id": "Common:BusinessRequestDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"më shumë administratorë të {{peopleNumber}}\" does not say \"more than N admins\".",
+   "was": "Planet e çmimeve me më shumë administratorë të {{peopleNumber}} janë të disponueshme vetëm sipas kërkesës.",
+   "s": "Planet e çmimeve me më shumë se {{peopleNumber}} administratorë janë të disponueshme vetëm sipas kërkesës."
+  },
+  {
+   "id": "Common:BusinessUpdated",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English word order: the plan name must follow \"Plani\".",
+   "was": "{{planName}} plani është përditësuar",
+   "s": "Plani {{planName}} u përditësua"
+  },
+  {
+   "id": "Common:CancelCurrentProcess",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"anulloni\" is misspelled; the verb is \"anuloj\".",
+   "was": "A doni të anulloni procesin aktual?",
+   "s": "A doni të anuloni procesin aktual?"
+  },
+  {
+   "id": "Common:CancelUploadingProcess",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"anulloni\" is misspelled; the verb is \"anuloj\".",
+   "was": "A doni të anulloni ngarkimin?",
+   "s": "A doni të anuloni ngarkimin?"
+  },
+  {
+   "id": "Common:ChangeAILimit",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; sibling actions use the formal form \"Ndryshoni\".",
+   "was": "Ndrysho kufirin e IA",
+   "s": "Ndryshoni kufirin e IA"
+  },
+  {
+   "id": "Common:ChangeButton",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; sibling actions use the formal form \"Ndryshoni\".",
+   "was": "Ndrysho",
+   "s": "Ndryshoni"
+  },
+  {
+   "id": "Common:ChangeInStripe",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; sibling actions use the formal form \"Ndryshoni\".",
+   "was": "Ndrysho në Stripe",
+   "s": "Ndryshoni në Stripe"
+  },
+  {
+   "id": "Common:ChangeKnowledgeBaseOwner",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the room and space versions use \"Ndryshoni\".",
+   "was": "Ndrysho pronarin e bazës së njohurive",
+   "s": "Ndryshoni pronarin e bazës së njohurive"
+  },
+  {
+   "id": "Common:ChangePassphrase",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; sibling actions use the formal form \"Ndryshoni\".",
+   "was": "Ndrysho frazëkalimin",
+   "s": "Ndryshoni frazëkalimin"
+  },
+  {
+   "id": "Common:ChangePassphraseHint",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The prefix \"ri\" is written together with the verb: \"rienkriptohet\".",
+   "was": "Vendosni frazëkalimin tuaj aktual dhe krijoni një të ri. Çelësi juaj i enkriptimit do të ri-enkriptohet me frazëkalimin e ri.",
+   "s": "Vendosni frazëkalimin tuaj aktual dhe krijoni një të ri. Çelësi juaj i enkriptimit do të rienkriptohet me frazëkalimin e ri."
+  },
+  {
+   "id": "Common:ChangeSkillSetOwner",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the room and space versions use \"Ndryshoni\".",
+   "was": "Ndrysho pronarin e grupit të aftësive",
+   "s": "Ndryshoni pronarin e grupit të aftësive"
+  },
+  {
+   "id": "Common:ChooseAIAgent",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the description below it uses \"Zgjidhni\".",
+   "was": "Zgjidh një agjent IA",
+   "s": "Zgjidhni një agjent IA"
+  },
+  {
+   "id": "Common:ClearAll",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"të gjithë/a\" is an unresolved gender placeholder.",
+   "was": "Pastroni të gjithë/a",
+   "s": "Pastroni të gjitha"
+  },
+  {
+   "id": "Common:Code",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"për të futur\" needs the passive: the code is to be inserted.",
+   "was": "Kodi për të futur",
+   "s": "Kodi për t'u futur"
+  },
+  {
+   "id": "Common:CodeSuccessfullyCopied",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"për të futur\" needs the passive: the code is to be inserted.",
+   "was": "Kodi për të futur u kopjua me sukses në kujtesën e fragmenteve",
+   "s": "Kodi për t'u futur u kopjua me sukses në kujtesën e fragmenteve"
+  },
+  {
+   "id": "Common:CollectResultsInXlsxDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"me fusha të formularit\" must be definite: the columns correspond to the form's fields.",
+   "was": "Përgjigjet e formularëve ruhen automatikisht në fletë pune. Fletët e punës krijohen në të njëjtën dosje ku ruhen kopjet e plotësuara të formularëve. Krijohet një skedar XLSX i veçantë për çdo formular. Çdo rresht përfaqëson një formular të plotësuar, dhe kolonat korrespondojnë me fusha të formularit.",
+   "s": "Përgjigjet e formularëve ruhen automatikisht në fletë pune. Fletët e punës krijohen në të njëjtën dosje ku ruhen kopjet e plotësuara të formularëve. Krijohet një skedar XLSX i veçantë për çdo formular. Çdo rresht përfaqëson një formular të plotësuar dhe kolonat korrespondojnë me fushat e formularit."
+  },
+  {
+   "id": "Common:CommentDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The permission is an action, \"komentim\", as in the other access descriptions, not \"comments\".",
+   "was": "Shikim, komente.",
+   "s": "Shikim, komentim."
+  },
+  {
+   "id": "Common:CommentDescriptionSpreadsheet",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The permission is an action, \"komentim\", as in the other access descriptions, not \"comments\".",
+   "was": "Shikim, komente.",
+   "s": "Shikim, komentim."
+  },
+  {
+   "id": "Common:Commenting",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "An access level name, not an ongoing action; other access labels use the noun \"komentim\".",
+   "was": "duke komentuar",
+   "s": "komentim"
+  },
+  {
+   "id": "Common:Common",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"E zakonshme\" means ordinary; the section holds shared files, called \"Skedarët e përbashkët\" next to it.",
+   "was": "E zakonshme",
+   "s": "Të përbashkëta"
+  },
+  {
+   "id": "Common:Complete",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The feminine \"E përfunduar\" does not agree with the forms (masculine) this folder and status describe.",
+   "was": "E përfunduar",
+   "s": "Përfunduar"
+  },
+  {
+   "id": "Common:ConfigureFileOpening",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the interface uses the formal form.",
+   "was": "Konfiguro hapjen e skedarëve",
+   "s": "Konfiguroni hapjen e skedarëve"
+  },
+  {
+   "id": "Common:Confirm",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; sibling buttons use \"Konfirmoni\".",
+   "was": "Konfirmo",
+   "s": "Konfirmoni"
+  },
+  {
+   "id": "Common:ConfirmationText",
+   "type": "style",
+   "sev": "major",
+   "d": "Switches from formal \"keni futur\" to informal \"Je i sigurt\" within one message.",
+   "was": "Të gjitha të dhënat që keni futur do të humbasin. Je i sigurt që dëshiron të vazhdosh?",
+   "s": "Të gjitha të dhënat që keni futur do të humbasin. Jeni të sigurt që dëshironi të vazhdoni?"
+  },
+  {
+   "id": "Common:ConnectDatabase",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Lid\" is a broken form of \"lidh\", and \"bazë dhënash\" lacks \"të\".",
+   "was": "Lid një bazë dhënash",
+   "s": "Lidhni një bazë të dhënash"
+  },
+  {
+   "id": "Common:ConnectNewAIModel",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative without an article; siblings use \"Lidhni\".",
+   "was": "Lidh model të ri të IA",
+   "s": "Lidhni një model të ri IA"
+  },
+  {
+   "id": "Common:ConnectionUrl",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun needs the definite ending before \"e lidhjes\".",
+   "was": "URL e lidhjes",
+   "s": "URL-ja e lidhjes"
+  },
+  {
+   "id": "Common:ContainsSpecCharacter",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "An extra backslash is shown in the list, as if it were one of the listed characters.",
+   "was": "Titulli nuk mund të përmbajë asnjë nga karakteret e mëposhtme: *+:\\\"<>?|/",
+   "s": "Titulli nuk mund të përmbajë asnjë nga karakteret e mëposhtme: *+:\"<>?|/"
+  },
+  {
+   "id": "Common:ContinueToStripe",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the Continue buttons use \"Vazhdoni\".",
+   "was": "Vazhdo te Stripe",
+   "s": "Vazhdoni te Stripe"
+  },
+  {
+   "id": "Common:ConversionXmlMessage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"dë\" is a typo for the future particle \"do\".",
+   "was": "Skedari që hapani dë të konvertohet në formatin Office Open XML (docx ose xlsx) për shikim dhe redaktim më të shpejtë.",
+   "s": "Skedari që hapni do të konvertohet në formatin Office Open XML (docx ose xlsx) për shikim dhe redaktim më të shpejtë."
+  },
+  {
+   "id": "Common:ConvertToZip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"kompesohen\" is misspelled and \".zip skedar\" has English word order.",
+   "was": "Skedarët do të kompesohen në <strong>.zip skedar</strong>",
+   "s": "Skedarët do të kompresohen në një <strong>skedar .zip</strong>"
+  },
+  {
+   "id": "Common:CopiedToClipboard",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Clipboard is \"kujtesa e fragmenteve\" in all other strings.",
+   "was": "Kopjuar në kujtesën e përkohshme",
+   "s": "U kopjua në kujtesën e fragmenteve"
+  },
+  {
+   "id": "Common:CopyToClipboard",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the other copy buttons use \"Kopjoni\".",
+   "was": "Kopjo në kujtesën e fragmenteve",
+   "s": "Kopjoni në kujtesën e fragmenteve"
+  },
+  {
+   "id": "Common:CreateAIAgent",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other create actions use \"Krijoni\".",
+   "was": "Krijo agjent IA",
+   "s": "Krijoni agjent IA"
+  },
+  {
+   "id": "Common:CreateAIAgentTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other create actions use \"Krijoni\".",
+   "was": "Krijo një agjent të ri",
+   "s": "Krijoni një agjent të ri"
+  },
+  {
+   "id": "Common:CreateAgent",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other create actions use \"Krijoni\".",
+   "was": "Krijo agjent",
+   "s": "Krijoni agjent"
+  },
+  {
+   "id": "Common:CreateChatDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English \"tab-i\" is kept; a tab is \"skedë\" elsewhere.",
+   "was": "Shkoni te tab-i {{aiChat}} për të filluar.",
+   "s": "Shkoni te skeda {{aiChat}} për të filluar."
+  },
+  {
+   "id": "Common:CreateFileCopy",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; \"Create copy\" uses \"Krijoni\".",
+   "was": "Krijo një kopje të skedarit",
+   "s": "Krijoni një kopje të skedarit"
+  },
+  {
+   "id": "Common:CreateInstance",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other create actions use \"Krijoni\".",
+   "was": "Krijo instancë",
+   "s": "Krijoni instancë"
+  },
+  {
+   "id": "Common:CreateKnowledgeBase",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other create actions use \"Krijoni\".",
+   "was": "Krijo bazë njohurish",
+   "s": "Krijoni bazë njohurish"
+  },
+  {
+   "id": "Common:CreateNewOrUpload",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperatives; the interface uses the formal form.",
+   "was": "Krijo ose <1>ngarko një skedar</1>",
+   "s": "Krijoni ose <1>ngarkoni një skedar</1>"
+  },
+  {
+   "id": "Common:CreatePrivateRoom",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; \"Create room\" uses \"Krijoni\".",
+   "was": "Krijo dhomë të enkriptuar",
+   "s": "Krijoni dhomë të enkriptuar"
+  },
+  {
+   "id": "Common:CreateSkill",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other create actions use \"Krijoni\".",
+   "was": "Krijo aftësi",
+   "s": "Krijoni aftësi"
+  },
+  {
+   "id": "Common:CreateSkillSet",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other create actions use \"Krijoni\".",
+   "was": "Krijo grup aftësish",
+   "s": "Krijoni grup aftësish"
+  },
+  {
+   "id": "Common:CreateSkillWithAI",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other create actions use \"Krijoni\".",
+   "was": "Krijo aftësi me IA",
+   "s": "Krijoni aftësi me IA"
+  },
+  {
+   "id": "Common:CreateSkillWithAIPrompt",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Pyetni mua se çfarë\" is a word-for-word calque; Albanian uses the clitic \"më\".",
+   "was": "Dua të krijoj një aftësi për këtë grup aftësish. Pyetni mua se çfarë duhet të bëjë, pastaj krijojeni.",
+   "s": "Dua të krijoj një aftësi për këtë grup aftësish. Më pyetni se çfarë duhet të bëjë, pastaj krijojeni."
+  },
+  {
+   "id": "Common:CreateTag",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the tag input option uses \"Krijoni\".",
+   "was": "Krijo etiketë",
+   "s": "Krijoni etiketë"
+  },
+  {
+   "id": "Common:CustomFilterDisable",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the paired \"Enable\" item uses \"Aktivizoni\".",
+   "was": "Çaktivizo filtrin e personalizuar",
+   "s": "Çaktivizoni filtrin e personalizuar"
+  },
+  {
+   "id": "Common:DashboardAIArbiterDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"lini IA\" needs the accusative \"IA-në\".",
+   "was": "Rishikoni versionet e dokumenteve, zbuloni konfliktet dhe lini IA të sugjerojë zgjidhjen fituese — gjithçka në një vend.",
+   "s": "Rishikoni versionet e dokumenteve, zbuloni konfliktet dhe lini IA-në të sugjerojë zgjidhjen fituese — gjithçka në një vend."
+  },
+  {
+   "id": "Common:DashboardInstallBulletInvite",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Still says \"Invite your team\", while the text now says it is ready for the team and no invites are needed.",
+   "was": "Ftoni ekipin tuaj",
+   "s": "Gati për të gjithë ekipin"
+  },
+  {
+   "id": "Common:DashboardInstallConfirmTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the Install button uses \"Instaloni\".",
+   "was": "Instalo {{module}}",
+   "s": "Instaloni {{module}}"
+  },
+  {
+   "id": "Common:DashboardInstallKeepOpen",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Only says \"keep this window open\"; until when, and that cancelling means starting over, is lost.",
+   "was": "Mbajeni këtë dritare hapur",
+   "s": "Ju lutemi mos e mbyllni këtë dritare derisa të përfundojë konfigurimi — nëse e anuloni, do t'ju duhet të filloni nga e para."
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateBlankForm",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Tells the user to create a blank form, but it is a progress step the system performs.",
+   "was": "Krijoni një formular bosh",
+   "s": "Po shtohet formulari juaj i parë"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoom",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Tells the user to create a room, but the progress step says \"Setting things up\".",
+   "was": "Krijoni një dhomë",
+   "s": "Po konfigurohet gjithçka"
+  },
+  {
+   "id": "Common:DashboardInstallStepCreateRoomDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"Po përgatit\" is active without a subject; the passive is needed.",
+   "was": "Po përgatit hapësirën e punës për formularët tuaj",
+   "s": "Po përgatitet hapësira e punës për formularët tuaj"
+  },
+  {
+   "id": "Common:DashboardInstallStepInviteEveryone",
+   "type": "stale_translation",
+   "sev": "major",
+   "d": "Tells the user to invite everyone, but it is a progress step the system performs.",
+   "was": "Ftoni të gjithë",
+   "s": "Po ftohet ekipi juaj"
+  },
+  {
+   "id": "Common:DashboardInstallTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the Install button uses \"Instaloni\".",
+   "was": "Instalo {{module}}",
+   "s": "Instaloni {{module}}"
+  },
+  {
+   "id": "Common:DatabaseName",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"të\" is missing: database is \"baza e të dhënave\".",
+   "was": "Emri i bazës së dhënave",
+   "s": "Emri i bazës së të dhënave"
+  },
+  {
+   "id": "Common:Days",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The unit follows a number, so the indefinite \"ditë\" is needed, not \"the days\".",
+   "was": "ditët",
+   "s": "ditë"
+  },
+  {
+   "id": "Common:DeleteAIAgentDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"akseset\" is an unnatural plural; the plural sibling says \"aksesi i përdoruesve\".",
+   "was": "Agjenti <1>\"{{agentName}}\"</1> do të fshihet përgjithmonë. Të gjitha të dhënat dhe akseset e përdoruesve do të humbasin.",
+   "s": "Agjenti <1>\"{{agentName}}\"</1> do të fshihet përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin."
+  },
+  {
+   "id": "Common:DeleteForeverTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark is not a question; the sibling titles use \"Të fshihet ...?\".",
+   "was": "Fshini përgjithmonë?",
+   "s": "Të fshihet përgjithmonë?"
+  },
+  {
+   "id": "Common:DeleteFormSpaceConfirm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"akseset\" is an unnatural plural; the plural siblings say \"aksesi i përdoruesve\".",
+   "was": "Hapësira <strong>\"{{roomName}}\"</strong> do të fshihet përgjithmonë. Të gjitha të dhënat dhe akseset e përdoruesve do të humbasin.",
+   "s": "Hapësira <strong>\"{{roomName}}\"</strong> do të fshihet përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin."
+  },
+  {
+   "id": "Common:DeleteKnowledgeBase",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other delete actions use \"Fshini\".",
+   "was": "Fshi bazën e njohurive",
+   "s": "Fshini bazën e njohurive"
+  },
+  {
+   "id": "Common:DeleteKnowledgeBaseConfirm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"akseset\" is an unnatural plural; the plural sibling says \"aksesi i përdoruesve\".",
+   "was": "Baza e njohurive <1>\"{{name}}\"</1> do të fshihet përgjithmonë. Të gjitha të dhënat dhe akseset e përdoruesve do të humbasin.",
+   "s": "Baza e njohurive <1>\"{{name}}\"</1> do të fshihet përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin."
+  },
+  {
+   "id": "Common:DeleteRoomConfirm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"akseset\" is an unnatural plural; the plural sibling says \"aksesi i përdoruesve\".",
+   "was": "Dhoma <strong>\"{{roomName}}\"</strong> do të fshihet përgjithmonë. Të gjitha të dhënat dhe akseset e përdoruesve do të humbasin.",
+   "s": "Dhoma <strong>\"{{roomName}}\"</strong> do të fshihet përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin."
+  },
+  {
+   "id": "Common:DeleteSkillSet",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other delete actions use \"Fshini\".",
+   "was": "Fshi grupin e aftësive",
+   "s": "Fshini grupin e aftësive"
+  },
+  {
+   "id": "Common:DeleteSkillSetConfirm",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"akseset\" is an unnatural plural; the plural sibling says \"aksesi i përdoruesve\".",
+   "was": "Grupi i aftësive <1>\"{{name}}\"</1> do të fshihet përgjithmonë. Të gjitha të dhënat dhe akseset e përdoruesve do të humbasin.",
+   "s": "Grupi i aftësive <1>\"{{name}}\"</1> do të fshihet përgjithmonë. Të gjitha të dhënat dhe aksesi i përdoruesve do të humbasin."
+  },
+  {
+   "id": "Common:DeleteTagConfirmation",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"hiqë\" is a wrong verb form; the subjunctive is \"heqë\".",
+   "was": "Fshirja e kësaj etikete do ta hiqë atë nga të gjitha dhomat ku përdoret.",
+   "s": "Fshirja e kësaj etikete do ta heqë atë nga të gjitha dhomat ku përdoret."
+  },
+  {
+   "id": "Common:DisableBackupConfirm",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"backup-it\" and \"Backup-i automatik\" are left in English next to \"kopje rezervë\".",
+   "was": "Çaktivizimi i shërbimit të backup-it do të pengojë superadministratorët të krijojnë kopje rezervë. Nëse Backup-i automatik është i aktivizuar, ai do të mbetet aktiv brenda kuotës falas, por sapo kuota të përdoret plotësisht, do të çaktivizohet përgjithmonë. Jeni i sigurt që dëshironi të vazhdoni?",
+   "s": "Çaktivizimi i shërbimit të kopjeve rezervë do të pengojë superadministratorët të krijojnë kopje rezervë. Nëse kopja rezervë automatike është e aktivizuar, ajo do të mbetet aktive brenda kuotës falas, por sapo kuota të përdoret plotësisht, do të çaktivizohet përgjithmonë. Jeni të sigurt që dëshironi të vazhdoni?"
+  },
+  {
+   "id": "Common:DisableBackupConfirmWithoutQuota",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"backup-it\" and \"Backup-i automatik\" are left in English next to \"kopje rezervë\".",
+   "was": "Çaktivizimi i shërbimit të backup-it do të pengojë superadministratorët të krijojnë kopje rezervë. Nëse Backup-i automatik është i aktivizuar, ai do të çaktivizohet. Jeni i sigurt që dëshironi të vazhdoni?",
+   "s": "Çaktivizimi i shërbimit të kopjeve rezervë do të pengojë superadministratorët të krijojnë kopje rezervë. Nëse kopja rezervë automatike është e aktivizuar, ajo do të çaktivizohet. Jeni të sigurt që dëshironi të vazhdoni?"
+  },
+  {
+   "id": "Common:DisplayFileExtension",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"zgjerimin\" means widening; the file extension is \"zgjatimi\" in the file details.",
+   "was": "Shfaqni zgjerimin e skedarit pranë emrit të skedarit",
+   "s": "Shfaqni zgjatimin e skedarit pranë emrit të skedarit"
+  },
+  {
+   "id": "Common:DisplaySettings",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"screen settings\"; the section sets how the embedded content is displayed.",
+   "was": "Cilësimet e ekranit",
+   "s": "Cilësimet e shfaqjes"
+  },
+  {
+   "id": "Common:DocsConnectCallbackGoTo",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other \"Go to\" buttons use \"Shkoni\".",
+   "was": "Shko te Docs Connect",
+   "s": "Shkoni te Docs Connect"
+  },
+  {
+   "id": "Common:DocumentAgentEnable",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other enable actions use \"Aktivizoni\".",
+   "was": "Aktivizo agjentin e dokumenteve",
+   "s": "Aktivizoni agjentin e dokumenteve"
+  },
+  {
+   "id": "Common:DocumentAgentReasoning_high",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The level describes \"përpjekja\" (feminine), so the feminine form is needed.",
+   "was": "I lartë",
+   "s": "E lartë"
+  },
+  {
+   "id": "Common:DocumentAgentReasoning_low",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The level describes \"përpjekja\" (feminine), so the feminine form is needed.",
+   "was": "I ulët",
+   "s": "E ulët"
+  },
+  {
+   "id": "Common:DocumentAgentReasoning_max",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The level describes \"përpjekja\" (feminine), so the feminine form is needed.",
+   "was": "Maksimal",
+   "s": "Maksimale"
+  },
+  {
+   "id": "Common:DocumentAgentReasoning_medium",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The level describes \"përpjekja\" (feminine), so the feminine form is needed.",
+   "was": "Mesatar",
+   "s": "Mesatare"
+  },
+  {
+   "id": "Common:DocumentAgentTaskLog",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the interface uses the formal form.",
+   "was": "Ruaj regjistrat e detyrave",
+   "s": "Ruani regjistrat e detyrave"
+  },
+  {
+   "id": "Common:DocumentAgentTaskLogFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the interface uses the formal form.",
+   "was": "Ruaj regjistrat në",
+   "s": "Ruani regjistrat në"
+  },
+  {
+   "id": "Common:DomainAlreadyAdded",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "After \"Ky\" the noun is indefinite (\"domen\"), \"tashmë\" splits the verb, and the final period is extra.",
+   "was": "Ky domain është tashmë shtuar.",
+   "s": "Ky domen është shtuar tashmë"
+  },
+  {
+   "id": "Common:DontAskAgain",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"pyet emrin\" lacks \"për\", and the informal imperative differs from the formal register.",
+   "was": "Mos pyet më emrin e skedarit gjatë krijimit.",
+   "s": "Mos pyetni më për emrin e skedarit gjatë krijimit të një skedari."
+  },
+  {
+   "id": "Common:DontShowAgain",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative without the object clitic; Common:HideMessage says \"Mos e shfaqni më\".",
+   "was": "Mos shfaq më",
+   "s": "Mos e shfaqni më"
+  },
+  {
+   "id": "Common:DontShowMessage",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal imperative; the same checkbox in Common:HideMessage uses \"Mos e shfaqni më\".",
+   "was": "Mos e shfaq më këtë mesazh",
+   "s": "Mos e shfaqni më këtë mesazh"
+  },
+  {
+   "id": "Common:DowngradeScheduled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Kujdesi i ruajtjes\" means care of the storage; an adjustment of the storage size is meant.",
+   "was": "Ndryshimi i planifikuar: Kujdesi i ruajtjes, {{fromSize}} → {{toSize}}",
+   "s": "Ndryshimi i planifikuar: Rregullimi i hapësirës ruajtëse, {{fromSize}} → {{toSize}}"
+  },
+  {
+   "id": "Common:DownloadOperationDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"once you are ready\" instead of once the files are ready, and keeps English \"tab\".",
+   "was": "Pasi të jeni gati, mund t'i gjeni skedarët në dosjen e shkarkimit të shfletuesit tuaj dhe të mbyllni këtë tab.",
+   "s": "Pasi të jenë gati, mund t'i gjeni skedarët në dosjen e shkarkimeve të shfletuesit tuaj dhe ta mbyllni këtë skedë."
+  },
+  {
+   "id": "Common:DueTodayProrationTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"sasinë\" is not used for people; it must be \"numrin\".",
+   "was": "Sot, po paguani vetëm për sasinë e zgjedhur të administratorëve për ditët e mbetura deri në datën tuaj të faturimit. Më pas, shuma e plotë do të tarifohet një herë për çdo cikël faturimi në datën tuaj të zakonshme të faturimit.",
+   "s": "Sot, po paguani vetëm për numrin e zgjedhur të administratorëve për ditët e mbetura deri në datën tuaj të faturimit. Më pas, shuma e plotë do të tarifohet një herë për çdo cikël faturimi në datën tuaj të zakonshme të faturimit."
+  },
+  {
+   "id": "Common:EditKnowledgeBase",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other edit actions use \"Redaktoni\".",
+   "was": "Redakto bazën e njohurive",
+   "s": "Redaktoni bazën e njohurive"
+  },
+  {
+   "id": "Common:EditSkillSet",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other edit actions use \"Redaktoni\".",
+   "was": "Redakto grupin e aftësive",
+   "s": "Redaktoni grupin e aftësive"
+  },
+  {
+   "id": "Common:EditUserInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Tashmë duke redaktuar\" is a gerund without a verb; a count of users follows.",
+   "was": "<1>Tashmë duke redaktuar:</1> {{editingCount}}",
+   "s": "<1>Po redaktojnë tashmë:</1> {{editingCount}}"
+  },
+  {
+   "id": "Common:Editing",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Editing is \"redaktim\" everywhere else, not \"editim\".",
+   "was": "Editim",
+   "s": "Redaktim"
+  },
+  {
+   "id": "Common:EditingDescriptionDocument",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The permission is an action, \"komentim\", as in the PDF and spreadsheet versions.",
+   "was": "Shikim, redaktim, shqyrtim, komente.",
+   "s": "Shikim, redaktim, shqyrtim, komentim."
+  },
+  {
+   "id": "Common:EditingUnavailable",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"currently\" is lost, so the restriction reads as permanent.",
+   "was": "Redaktimi nuk është i disponueshëm për këtë skedar.",
+   "s": "Redaktimi aktualisht nuk është i disponueshëm për këtë skedar."
+  },
+  {
+   "id": "Common:Editor",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The English word is kept; editor is \"redaktues\" in this language's terms.",
+   "was": "Editor",
+   "s": "Redaktues"
+  },
+  {
+   "id": "Common:EditorDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The permission is an action, \"komentim\", as in the other access descriptions.",
+   "was": "Veprime me skedarët ekzistues: shikim, redaktim, shqyrtim, komente.",
+   "s": "Veprime me skedarët ekzistues: shikim, redaktim, shqyrtim, komentim."
+  },
+  {
+   "id": "Common:EffectiveDate",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Data e vlefshme\" means a valid date; the date when the change takes effect is meant.",
+   "was": "Data e vlefshme",
+   "s": "Data e hyrjes në fuqi"
+  },
+  {
+   "id": "Common:EmbeddingBarAllowList",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"lista lejimit\" has the wrong case and lacks the linking article.",
+   "was": "Shtoni URL-në e faqes së internetit për ngulitje në <1>lista lejimit</1>.",
+   "s": "Shtoni URL-në e faqes së internetit për ngulitje në <1>listën e lejimit</1>."
+  },
+  {
+   "id": "Common:EmptyCompletedForms",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"formularë\" is masculine, so \"të plotësuara\" does not agree.",
+   "was": "Nuk ka formularë të plotësuara ende.",
+   "s": "Nuk ka ende formularë të plotësuar."
+  },
+  {
+   "id": "Common:EmptyEmail",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"e analizuar\" (analysed) is a calque nobody would write in this error.",
+   "was": "Asnjë adresë emaili e analizuar",
+   "s": "Nuk u gjet asnjë adresë emaili"
+  },
+  {
+   "id": "Common:EmptyFavoritesAgentsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Yllëzo\" is an informal invented verb; the action is marking with a star.",
+   "was": "Yllëzo skedarët e krijuar në bisedat me agjentë IA për t’i mbajtur gjithmonë pranë.",
+   "s": "Shënoni me yll skedarët e krijuar në bisedat me agjentë IA për t’i mbajtur gjithmonë pranë."
+  },
+  {
+   "id": "Common:EmptyFavoritesDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Yllëzo\" is an informal invented verb; the action is marking with a star.",
+   "was": "Yllëzo skedarët dhe dosjet për t’i mbajtur gjithmonë pranë.",
+   "s": "Shënoni me yll skedarët dhe dosjet për t’i mbajtur gjithmonë pranë."
+  },
+  {
+   "id": "Common:EmptyFavoritesFormsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Yllëzo\" is an informal invented verb; the action is marking with a star.",
+   "was": "Yllëzo formularët për t’i mbajtur gjithmonë pranë.",
+   "s": "Shënoni me yll formularët për t’i mbajtur gjithmonë pranë."
+  },
+  {
+   "id": "Common:EmptyFavoritesRoomsDescription",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Yllëzo\" is an informal invented verb; the action is marking with a star.",
+   "was": "Yllëzo skedarët dhe dosjet në Dhoma për t’i mbajtur gjithmonë pranë.",
+   "s": "Shënoni me yll skedarët dhe dosjet në Dhoma për t’i mbajtur gjithmonë pranë."
+  },
+  {
+   "id": "Common:EmptyFilterAIAgentsDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Invisible characters stand before \"Provoni\".",
+   "was": "Asnjë agjent nuk përputhet me këtë filtër. ​​Provoni një tjetër ose hiqeni filtrin për të parë të gjithë agjentët.",
+   "s": "Asnjë agjent nuk përputhet me këtë filtër. Provoni një tjetër ose hiqeni filtrin për të parë të gjithë agjentët."
+  },
+  {
+   "id": "Common:EmptyFilterRoomsDescription",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"rivendosni\" has no object, so it is unclear what to reset; siblings say to remove the filter.",
+   "was": "Asnjë dhomë nuk përputhet me këtë filtër. Provoni një filtër tjetër ose rivendosni për të parë të gjitha dhomat.",
+   "s": "Asnjë dhomë nuk përputhet me këtë filtër. Provoni një tjetër ose hiqeni filtrin për të parë të gjitha dhomat."
+  },
+  {
+   "id": "Common:EmptyInProgressForms",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"në moment\" is a calque; Albanian says \"për momentin\".",
+   "was": "Nuk ka formularë në progres në moment.",
+   "s": "Nuk ka formularë në progres për momentin."
+  },
+  {
+   "id": "Common:EmptyMyForms",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"yet\" is lost, unlike in the sibling empty states.",
+   "was": "Nuk keni asnjë formular. Krijoni ose ngarkoni një formular për të filluar.",
+   "s": "Nuk keni ende asnjë formular. Krijoni ose ngarkoni një formular për të filluar."
+  },
+  {
+   "id": "Common:EmptyMyFormsNoAccess",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"formularë\" is masculine, so \"të disponueshme\" does not agree.",
+   "was": "Nuk ka formularë të disponueshme ende.",
+   "s": "Nuk ka ende formularë të disponueshëm."
+  },
+  {
+   "id": "Common:EmptySection",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the interface uses the formal form.",
+   "was": "Zbraz seksionin",
+   "s": "Zbrazni seksionin"
+  },
+  {
+   "id": "Common:EmptyShareTitle",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "A heading without a period in English ends with one, unlike the other empty-state titles.",
+   "was": "Nuk ka artikuj të ndarë ende.",
+   "s": "Nuk ka ende artikuj të ndarë"
+  },
+  {
+   "id": "Common:EmptyTemplatesRoomsHeader",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"modelo\" is a broken plural of \"model\", and the heading has an extra period.",
+   "was": "Nuk u gjetën modelo.",
+   "s": "Nuk u gjetën modele"
+  },
+  {
+   "id": "Common:EmptyTrash",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the interface uses the formal form.",
+   "was": "Zbraz koshin",
+   "s": "Zbrazni koshin"
+  },
+  {
+   "id": "Common:EnableAIFeatures",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other enable actions use \"Aktivizoni\".",
+   "was": "Aktivizo agjentët dhe mjetet e IA",
+   "s": "Aktivizoni agjentët dhe mjetet e IA"
+  },
+  {
+   "id": "Common:EnableAISearchDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"bisedimet\" means negotiations; AI chats are \"bisedat IA\".",
+   "was": "Përdorni një motor kërkimi me IA për të pasuruar bisedimet IA me informacione në kohë reale nga interneti",
+   "s": "Përdorni një motor kërkimi me IA për të pasuruar bisedat IA me informacione në kohë reale nga interneti"
+  },
+  {
+   "id": "Common:EnableAiRoomsTitle",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "An imperative with a question mark is not a question, and \"AI workspace\" names nothing in the interface: the section is AI Chat.",
+   "was": "Aktivizoni hapësirën e punës IA?",
+   "s": "Të aktivizohet Biseda IA?"
+  },
+  {
+   "id": "Common:EnableAutomaticBackupDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"rezervuar\" means to book or reserve the data, not to back it up.",
+   "was": "Përdoreni këtë opsion për të rezervuar të dhënat e hapësirës së punës.",
+   "s": "Përdoreni këtë opsion për të krijuar kopje rezervë të të dhënave të hapësirës së punës."
+  },
+  {
+   "id": "Common:EnableBackupConfirm",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "\"backup-it\" is left in English next to \"kopje rezervë\".",
+   "was": "Aktivizimi i shërbimit të backup-it do t'i lejojë të gjithë superadministratorët të krijojnë kopje rezervë në çdo kohë, për sa kohë që bilanci i portofolit është i mjaftueshëm. Jeni i sigurt që dëshironi të vazhdoni?",
+   "s": "Aktivizimi i shërbimit të kopjeve rezervë do t'i lejojë të gjithë superadministratorët të krijojnë kopje rezervë në çdo kohë, për sa kohë që bilanci i portofolit është i mjaftueshëm. Jeni të sigurt që dëshironi të vazhdoni?"
+  },
+  {
+   "id": "Common:EncryptedChangeOwnerKeyMismatch",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The prefix \"ri\" is written together with the verb: \"Riverifikoni\".",
+   "was": "Nuk mund të transferohet pronësia te {{user}}: çelësi i tyre i enkriptimit ka ndryshuar dhe nuk u besua. Ri-verifikoni çelësin dhe provoni përsëri.",
+   "s": "Nuk mund të transferohet pronësia te {{user}}: çelësi i tyre i enkriptimit ka ndryshuar dhe nuk u besua. Riverifikoni çelësin dhe provoni përsëri."
+  },
+  {
+   "id": "Common:EncryptedReencryptPartialFailure",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"skedar(ë) i/e enkriptuar(i)\" is an unreadable set of alternatives with wrong forms.",
+   "was": "{{count}} skedar(ë) i/e enkriptuar(i) nuk mund të vihej në dispozicion të anëtarëve të rinj. Provoni përsëri më vonë.",
+   "s": "{{count}} skedarë të enkriptuar nuk mund të viheshin në dispozicion të anëtarëve të rinj. Provoni përsëri më vonë."
+  },
+  {
+   "id": "Common:EncryptingFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Reads as if the file itself were encrypting something; a passive progressive is needed.",
+   "was": "Skedari duke enkriptuar",
+   "s": "Po enkriptohet skedari"
+  },
+  {
+   "id": "Common:EncryptionUnlockRequired",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Unlocking the key is \"zhbllokoj\" in the related strings, not \"shkyç\".",
+   "was": "Kërkohet shkyçja e enkriptimit",
+   "s": "Kërkohet zhbllokimi i enkriptimit"
+  },
+  {
+   "id": "Common:EncryptionUploadCancelled",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Unlocking the key is \"zhbllokoj\" in the related strings, not \"shkyç\".",
+   "was": "Ngarkimi u anulua: çelësi i enkriptimit nuk u shkyç. Skedari nuk u dërgua.",
+   "s": "Ngarkimi u anulua: çelësi i enkriptimit nuk u zhbllokua. Skedari nuk u dërgua."
+  },
+  {
+   "id": "Common:EncryptionUploadWrapFailed",
+   "type": "style",
+   "sev": "minor",
+   "d": "\"Vulosja e enkriptimit\" (stamping of the encryption) is a calque users will not understand.",
+   "was": "Vulosja e enkriptimit dështoi për skedarin e ngarkuar. Mund të mos hapet; ju lutemi hiqeni dhe ringarkojeni.",
+   "s": "Enkriptimi i skedarit të ngarkuar nuk u përfundua dot. Skedari mund të mos hapet; ju lutemi hiqeni dhe ngarkojeni përsëri."
+  },
+  {
+   "id": "Common:EnterAmount",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the other placeholders use \"Futni\".",
+   "was": "Fut një shumë të plotë...",
+   "s": "Futni një shumë të plotë..."
+  },
+  {
+   "id": "Common:EnterKey",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the other placeholders use \"Futni\".",
+   "was": "Fut çelësin",
+   "s": "Futni çelësin"
+  },
+  {
+   "id": "Common:ErrorNotification",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal \"Provo\" and \"kontakto\"; the other error messages use the formal form.",
+   "was": "Përditësimi i planit tarifor dështoi. Provo sërish më vonë ose kontakto departamentin e shitjeve.",
+   "s": "Përditësimi i planit tarifor dështoi. Provoni sërish më vonë ose kontaktoni departamentin e shitjeve."
+  },
+  {
+   "id": "Common:EveryYear",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"vitë\" is not a word; the singular is \"vit\".",
+   "was": "Çdo vitë",
+   "s": "Çdo vit"
+  },
+  {
+   "id": "Common:Export",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; \"Export key\" uses \"Eksportoni\".",
+   "was": "Eksporto",
+   "s": "Eksportoni"
+  },
+  {
+   "id": "Common:ExportKeyHint",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the \"Export key\" button uses \"Eksportoni\".",
+   "was": "Eksporto çelësin: një kopje .json e mbrojtur me frazëkalimin tuaj",
+   "s": "Eksportoni çelësin: një kopje .json e mbrojtur me frazëkalimin tuaj"
+  },
+  {
+   "id": "Common:ExportResultsToDatabase",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"në bazë të dhënave\" is broken: the definite accusative is needed.",
+   "was": "Eksporto rezultatet në bazë të dhënave",
+   "s": "Eksportoni rezultatet në bazën e të dhënave"
+  },
+  {
+   "id": "Common:ExternalLinksDisabledByAdmin",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"çaktivizuara\" is a wrong participle form after \"janë\".",
+   "was": "Lidhjet e jashtme janë çaktivizuara nga administratori juaj.",
+   "s": "Lidhjet e jashtme janë çaktivizuar nga administratori juaj."
+  },
+  {
+   "id": "Common:FeedbackAndSupport",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "\"Suport\" is an anglicism; support is \"mbështetje\" in the setting that shows this link.",
+   "was": "Opinion & Suport",
+   "s": "Opinione dhe mbështetje"
+  },
+  {
+   "id": "Common:FileAvailableViaParentFolderLinkDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A shared link is \"lidhje e ndarë\"; \"e përbashkët\" means common.",
+   "was": "Ky skedar është i aksesueshëm përmes një lidhjeje të përbashkët nga dosja mëmë, por mund të krijoni një lidhje të jashtme me leje specifike.",
+   "s": "Ky skedar është i aksesueshëm përmes një lidhjeje të ndarë nga dosja mëmë, por mund të krijoni një lidhje të jashtme të personalizuar me leje specifike."
+  },
+  {
+   "id": "Common:FileCopiedCount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A history event, but reads as a noun phrase; the moved and removed events use the past tense.",
+   "was": "Skedarët e kopjuar ({{count}}).",
+   "s": "Skedarët u kopjuan ({{count}})."
+  },
+  {
+   "id": "Common:FileInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Informacion skedari\" lacks the genitive article.",
+   "was": "Informacion skedari",
+   "s": "Informacioni i skedarit"
+  },
+  {
+   "id": "Common:FileName",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"i\" is missing.",
+   "was": "Emri skedarit",
+   "s": "Emri i skedarit"
+  },
+  {
+   "id": "Common:FileProtectionMessage",
+   "type": "grammar",
+   "sev": "major",
+   "d": "\"mund të i shkarkoni\" must contract to \"t'i\", and \"mundeni\" is misplaced.",
+   "was": "Këto skedarë janë të mbrojtur. Ju lutem provoni të vendosni fjalëkalimin për të gjithë skedarët. Nëse nuk e mbani mend fjalëkalimin, por ju nevojiten këta skedarë, mund të i shkarkoni në formatin e tyre origjinal ose mundeni thjesht t'i hiqni nga lista. Pastaj mund të shkarkoni pjesën tjetër të skedarëve.",
+   "s": "Këta skedarë janë të mbrojtur. Ju lutemi provoni të vendosni fjalëkalimin për të gjithë skedarët. Nëse nuk e mbani mend fjalëkalimin, por ju nevojiten këta skedarë, mund t'i shkarkoni në formatin e tyre origjinal ose thjesht t'i hiqni nga lista. Pastaj mund të shkarkoni pjesën tjetër të skedarëve."
+  },
+  {
+   "id": "Common:FileSelector",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The same component is \"përzgjedhësi i skedarit\" in the SDK pages; \"Selektuesi\" is an anglicism.",
+   "was": "Selektuesi i skedarëve",
+   "s": "Përzgjedhësi i skedarëve"
+  },
+  {
+   "id": "Common:FileUploadedCount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A history event, but reads as a noun phrase; the moved and removed events use the past tense.",
+   "was": "Skedarët e shtuar ({{count}}).",
+   "s": "Skedarët u shtuan ({{count}})."
+  },
+  {
+   "id": "Common:FileWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The date needs the preposition \"më\".",
+   "was": "Skedari do të fshihet përgjithmonë {{date}}",
+   "s": "Skedari do të fshihet përgjithmonë më {{date}}"
+  },
+  {
+   "id": "Common:FilesRejectedDueToFormat",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"pambështetur\" is written as one word.",
+   "was": "{{count}} skedarë u refuzuan për shkak të formatit të pa mbështetur.",
+   "s": "{{count}} skedarë u refuzuan për shkak të formatit të pambështetur."
+  },
+  {
+   "id": "Common:FilledOutForm",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A history entry about what the user did, but it reads \"The filled-out form\".",
+   "was": "Formulari i plotësuar.",
+   "s": "Plotësoi formularin."
+  },
+  {
+   "id": "Common:FolderAvailableViaParentFolderLinkDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A shared link is \"lidhje e ndarë\"; \"e përbashkët\" means common.",
+   "was": "Kjo dosje është e aksesueshme përmes një lidhjeje të përbashkët nga dosja mëmë, por mund të krijoni një lidhje të jashtme me leje specifike.",
+   "s": "Kjo dosje është e aksesueshme përmes një lidhjeje të ndarë nga dosja mëmë, por mund të krijoni një lidhje të jashtme të personalizuar me leje specifike."
+  },
+  {
+   "id": "Common:FolderCopiedCount",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "A history event, but reads as a noun phrase; the moved and removed events use the past tense.",
+   "was": "Dosjet e kopjuara ({{count}}).",
+   "s": "Dosjet u kopjuan ({{count}})."
+  },
+  {
+   "id": "Common:FolderInfo",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The noun must be definite before \"i dosjes\".",
+   "was": "Informacion i dosjes",
+   "s": "Informacioni i dosjes"
+  },
+  {
+   "id": "Common:FolderLinkExpired",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "\"LIdhja\" has a stray capital letter.",
+   "was": "LIdhja e dosjes që po përpiqeni të hapni nuk ekziston ose ka skaduar.",
+   "s": "Lidhja e dosjes që po përpiqeni të hapni nuk ekziston ose ka skaduar."
+  },
+  {
+   "id": "Common:ForDays",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "\"për ditë\" reads as \"per day\" next to a price; the number of days is meant.",
+   "was": "për ditë: {{count}}",
+   "s": "për {{count}} ditë"
+  },
+  {
+   "id": "Common:ForgetDeviceButton",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative without an object; the interface uses the formal form.",
+   "was": "Harro në këtë pajisje",
+   "s": "Harrojeni në këtë pajisje"
+  },
+  {
+   "id": "Common:FormCompletelyFilled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A history entry about what the user did, but it reads as a noun phrase \"The completely filled form\".",
+   "was": "Formulari i plotësuar plotësisht.",
+   "s": "Plotësoi plotësisht formularin."
+  },
+  {
+   "id": "Common:FormPartiallyFilled",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "Says \"a part of the form is being filled out\" instead of the user having filled out part of it.",
+   "was": "Plotësohet një pjesë e formularit.",
+   "s": "Plotësoi një pjesë të formularit."
+  },
+  {
+   "id": "Common:FreeBackups",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "English \"backup\" is kept; the settled term is \"kopje rezervë\".",
+   "was": "Backup-e falas: {{count}}",
+   "s": "Kopje rezervë falas: {{count}}"
+  },
+  {
+   "id": "Common:FreeBackupsPerMonthWithPrice",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "English \"backup\" is kept; the settled term is \"kopje rezervë\".",
+   "was": "Backup-e falas: {{value}}/{{maxValue}} për muajin aktual. Backup-e shtesë {{currency}} për 1 backup. <1>Detajet</1>.",
+   "s": "Kopje rezervë falas: {{value}}/{{maxValue}} për muajin aktual. Kopje rezervë shtesë: {{currency}} për kopje. <1>Detajet</1>."
+  },
+  {
+   "id": "Common:FreeMonthlyBackups",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"Falas mujore\" is a word-for-word rendering with broken syntax.",
+   "was": "Falas mujore",
+   "s": "Falas çdo muaj"
+  },
+  {
+   "id": "Common:GenerateWithAI",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the other generate buttons use \"Gjeneroni\".",
+   "was": "Gjenero me IA",
+   "s": "Gjeneroni me IA"
+  },
+  {
+   "id": "Common:GoToAddon",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other \"Go to\" buttons use \"Shkoni\".",
+   "was": "Shko te shtesa",
+   "s": "Shkoni te shtesa"
+  },
+  {
+   "id": "Common:GoToTariffPlan",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; other \"Go to\" buttons use \"Shkoni\".",
+   "was": "Shko te plani tarifor",
+   "s": "Shkoni te plani tarifor"
+  },
+  {
+   "id": "Common:GracePeriodActive",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The grace period is \"periudha e faljes\" in the sibling notices.",
+   "was": "Periudha e lehtësimit është aktive <1>nga {{fromDate}} deri në {{byDate}}</1> (ditë të mbetura: {{delayDaysCount}}).",
+   "s": "Periudha e faljes është aktive <1>nga {{fromDate}} deri në {{byDate}}</1> (ditë të mbetura: {{delayDaysCount}})."
+  },
+  {
+   "id": "Common:HeaderDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The linking article \"e\" is missing in \"seksionet hapësirës\", and the header is \"kreu\" in its own checkbox label.",
+   "was": "Mund të çaktivizoni kokën në versionin celular për të kufizuar aksesin në seksionet hapësirës së punës (ashtu si çaktivizimi i menysë së majtë në versionin e desktopit).",
+   "s": "Mund ta çaktivizoni kreun në versionin celular për të kufizuar aksesin në seksionet e hapësirës së punës (ashtu si çaktivizimi i menysë së majtë në versionin e desktopit)."
+  },
+  {
+   "id": "Common:HideDetails",
+   "type": "style",
+   "sev": "minor",
+   "d": "Informal singular imperative; the other hide actions use \"Fshihni\".",
+   "was": "Fshih detajet",
+   "s": "Fshihni detajet"
+  },
+  {
+   "id": "Common:HistorySubmittedPartDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Singular \"Plotësoi\" with plural \"e tyre\"; the part was also submitted, not only filled out.",
+   "was": "Plotësoi pjesën e tyre. Formulari u dërgua te marrësi tjetër.",
+   "s": "Dorëzoi pjesën e vet. Formulari u dërgua te marrësi tjetër."
+  },
+  {
+   "id": "Common:Hotkeys",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "\"Çelësat\" are lock or encryption keys; keyboard keys are \"taste\".",
+   "was": "Çelësat e shpejtë",
+   "s": "Tastet e shpejta"
+  },
+  {
+   "id": "Common:Icon",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"Ikon\" is cut off; the word is \"ikonë\".",
+   "was": "Ikon",
+   "s": "Ikonë"
+  },
+  {
+   "id": "Common:InstructionsDescriptionAgentExample",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "\"concise\" became \"clear\", and \"asistent IA PR\" keeps English word order.",
+   "was": "Shembull: “Ju jeni një asistent IA PR që ndihmon në shkrimin dhe redaktimin e komunikatave për media. Mbani një ton profesional, të sigurt dhe miqësor për mediat. Nxirrni qartë mesazhet kryesore, shmangni zhargonin dhe mbani tekstin të qartë dhe tërheqës.”",
+   "s": "Shembull: “Ju jeni një asistent IA për marrëdhënie me publikun që ndihmon në shkrimin dhe redaktimin e komunikatave për media. Mbani një ton profesional, të sigurt dhe miqësor për mediat. Nxirrni qartë në pah mesazhet kryesore, shmangni zhargonin dhe mbajeni tekstin të përmbledhur dhe tërheqës.”"
+  },
+  {
+   "id": "Common:InsufficientCreditsTopUpToday",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "The product is called \"hapësira e punës\", not \"portal\".",
+   "was": "Kredite të pamjaftueshme. Mbushni {{amount}} sot për të shmangur bllokimin e portalit pas {{date}}.",
+   "s": "Kredite të pamjaftueshme. Mbushni {{amount}} sot për të shmangur bllokimin e hapësirës së punës pas {{date}}."
+  },
+  {
+   "id": "Common:IntegrationCreateStep",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Branding options are \"opsionet e brendimit\" elsewhere; \"markimi\" means marking.",
+   "was": "Krijoni një instancë {{serviceName}}. Shtoni {{devPack}} nëse keni nevojë për opsione markimi.",
+   "s": "Krijoni një instancë {{serviceName}}. Shtoni {{devPack}} nëse keni nevojë për opsione brendimi."
+  },
+  {
+   "id": "Common:InvitationMessage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "\"ftonimi\" is not a word; invitation is \"ftesë\".",
+   "was": "Mesazh ftonimi",
+   "s": "Mesazhi i ftesës"
+  },
+  {
+   "id": "Common:InvitationToPortal",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"bashkëpunim të sigurt të dokumentit\" says the document collaborates; collaboration is on documents.",
+   "was": "<1>{{displayName}}</1> ju fton të bashkoheni në hapësirën e punës <1>{{spaceAddress}}</1> për bashkëpunim të sigurt të dokumentit.",
+   "s": "<1>{{displayName}}</1> ju fton të bashkoheni në hapësirën e punës <1>{{spaceAddress}}</1> për bashkëpunim të sigurt në dokumente."
+  },
+  {
+   "id": "Common:InvitationToRoom",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "\"bashkëpunim të sigurt të dokumenteve\" says the documents collaborate; collaboration is on documents.",
+   "was": "<1>{{displayName}}</1> ju fton të bashkoheni në dhomën <1>{{roomName}}</1> për një bashkëpunim të sigurt të dokumenteve.",
+   "s": "<1>{{displayName}}</1> ju fton të bashkoheni në dhomën <1>{{roomName}}</1> për bashkëpunim të sigurt në dokumente."
+  },
+  {
+   "id": "Common:InviteAsGuest",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Plural \"mysafirë\" where one person is invited as a guest.",
+   "was": "ftoni si mysafirë",
+   "s": "ftoni si mysafir"
+  }
+ ]
+}

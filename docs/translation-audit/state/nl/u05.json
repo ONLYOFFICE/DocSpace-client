@@ -1,0 +1,1272 @@
+{
+ "lang": "nl",
+ "unit": "u05",
+ "at": "2026-12-24T14:46:26.466Z",
+ "hashes": "a34967471e9dac7035fc4bfceea5782fe7f537f867433a7755ee4a791027e209dd04d22f094999cb2bdd6d1bcd13f1d28dc4c3b3bab0ad313f52d15c0257f14e5a349068f688fc0077fb51d890b797042b98f5cd3b0ddf5f302bfe7d57427ee0092df8e93d5c9b751e1b91c9f59d8804d1988360ceca55e59a67ab7eafbd13447c8ee83ca05fa0772cda3abbc0be5c5f8a5f8274e4d22b1c221e20296ec22476d0baa70dc9117d19299df2f1e9e2bcb061f4d9462da9b26250570125ac1d4560ff92e4d36c3330a0778fe721765361215263cad7aed1db4a39e48cfdf16b117ef1a1d2451d0c9ef9bc2f452397d2c789ffd79a4c4fb813dfd69fa960171832876b27ff3583e46ab73279e125749c244f6a049c1410a1a0d75c8733894cdc71d0ce7212e8abef1dcbb32a1261264ab1ef543976e918cef5a750d7580dedc5520afd2293eea7826a865b3e9e01f24f3e2f10ea2efbde1f844f02dd9929f8e85728654cf279331317c5af7adc4d97d1ff9c9ddec98fdc0a9911ab5c16bd3bd8fc85b44b3c8c25a1e81f69539ae11cf4706de8b6614748128b0f26fa680cce54e460d42169d6227fe2714bbfb09f26736c40205d31a22afc6350532a81c7e953e0acd034e8ceecfc7e2d833d6712156afd1cdc7b2d76463987345a7a75a986a3e5a8f1dc6681ac68fd94a077eaa731296619fd4e2abbd8f8a20e95e91606cfbb79b681c33b4a5fb2f2768f46605af5b7eaf36735fb3af4b30e17d2fa7c72ba054f9acab0979646f04a6c35298a7a6be98a01ca96fa9a94243c9cb14972cf0285d7d1e13618dc138c568f9c1d9486f67ef1decf7d099f463a1134455bf05210b815c33ea6e1d8029853969eb65c381550e61b9c73603a57b036079adc312261eff462952a629eb88d7b3fd159d13d72680ec8b6007a5451725b8ec9189eb6a1a0507107d46b2632dfa79f580d17a0bcda4d3a2013f0523fa227c9ad2a8671d4e5e160c03a20629cf273228f3ca37454b07800b44ad29ff9560aba8614845abba911272cd73a294a89dcba437b368f60fdcee7bd797f29f23e774f76c2546cc1a311e3f2437be744ecdaa90d2d7e0047daab271ea495d493f72789e00a23929808449d03ffa3a1af17ef7a4f6397cf01e0b69194551e0160aa1a79f704335e1758e9789f8a633a8be1ad9a0284571e4fd1adb8ffe1966528a9081872f27ac3cb413d5d3477ae73f9747206a157065e95c1906aaa5465df7b1f0b115dbd68e7702a64e4f548caf03203977e7082e0a5a2fa0b774d5f57575acc56cfb38fb60c28e5d78fb0a366138dd646784520b3b3edcf41eeecb435e2c0d76b7c5c96f7a840d3bdef8185ccb0742778c43b8ffa8188fddc4ef367634bbe408fccdeb51118ca333476da5ed453e98f5c60ee725b5f73548eaa91052309d42322ff5a0127315876f168fdc801210cf59c0a24b4db6365ab053e669c52de481bfb83f9768a5b88fb8b3d1faa98ba4fd787c6c24fab7babeea9c29801e0dddb697c83503403c41337b4ae29bd92fda6ffc44c92c5e86a48fb044a9f4e63bd7db7d12b80446d38bfdb24c4828f38edad331c5343aeb8918de6d50aab487c548b2794ef245ab56d507c202d6a606981656bd2e00ea39294c43138ddd2945f0421d99cbc41d0978463486bbeaded644f81e43653ddd08a5cf058617026a825a7f784ec7f92292b4d196d21325f21ccc19f438276c3b6ed7d2498e223fbf4ceffb86afa733f6d7fecc8444f39667fbde8c8506dc594dbc8e58df76d5e68518958c8d56f1604ce6ffdf17ce0ebb7598bed7b64269a9a4878dabd861113d329e3e36895dd55edf4abc62ed89e851d4512f9ba68d6c8252f6ec688cef847bcf74b524edf09635f58f74ac3de88bfa14832ee19f4d3233511c29256a52a662ab15a85d2a22ff100a863ac08202d14a507d843ee6c468fe62f9dde204985d627783e2a43cfc4620ef62f408d8b4c5436c24b48ff247da19564b975b7c9b5948b9881308e67eab69aaa6fa29fe27a7d1129af3f3fea684b186834142e5159e55225848d8975fa73f6981cb4e23a60e4b73ac05c2b15ddd57c50053477844c425d8c7acbcfd2fee1aadb98b3a029082703fcaccbb6dcce11163b183e48e7d98f0717095404fc9056084123b9c97640a06579119b2ebda3b0a6ac205de7366a361e88e25b6ae37a70cbf55558de1a31ba47171091ad08aaee1d34f4f429eee36cf7449d22edef3dc8110582aa3e21daf233d2b8ac3bc80febd19f5c8b281d94e9e8ba449ea28fe752a5b4de1b16d78a2252a8e9d05c5d59e9379232c0386c1130178c28466b5117336cdfbcee16d1aa6acb6ecdd6ced8201a5c8d026d332b377ce0c5e513c185a9cd381d1fc2477d90fec45b15e8dbaf32777d2b043421be574c88feff3010b5e3d404543f08b97a734ec08796dac7808b9017c351f0abc90639e77fabcc5ed77bd6fe8acf17d6b5b188ddb3fe746699767fe34404e3202fa2bfa98bd64879d4f791ecf59a182ef7fefa4a423f372fbb84565414b2caf647a9645a1d0be2f743e14d643fe5b68cda081d512c28f97e7abf73379e8674495e96acb086abe7f372",
+ "findings": [
+  {
+   "id": "Editor:DocumentConverted",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The auxiliary verb 'is' is missing, so the sentence is broken.",
+   "was": "Het document geconverteerd naar {{title}} om het te kunnen bewerken",
+   "s": "Het document is geconverteerd naar {{title}} om het te kunnen bewerken"
+  },
+  {
+   "id": "EmptyView:CreateForm",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'PDF-formulier' needs a hyphen, as in the other strings.",
+   "was": "Maak een nieuw PDF formulier",
+   "s": "Maak een nieuw PDF-formulier"
+  },
+  {
+   "id": "EmptyView:CreateFormDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'PDF-formulieren' needs a hyphen, as in the other strings.",
+   "was": "Verzamel stemmen, vraag meningen en sla gegevens op met behulp van PDF formulieren",
+   "s": "Verzamel stemmen, vraag meningen en sla gegevens op met behulp van PDF-formulieren"
+  },
+  {
+   "id": "EmptyView:EmptyTemplatesDescription",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The section is called 'Kamers', and 'de Kamer sectie' is English word order.",
+   "was": "U kunt een sjabloon maken van een kamer in de Kamer sectie",
+   "s": "U kunt een sjabloon maken van een kamer in de sectie Kamers"
+  },
+  {
+   "id": "EmptyView:FormFolderDefaultDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'PDF-formulieren' needs a hyphen, as in the other strings.",
+   "was": "Plaats hier PDF formulieren of upload ze vanuit de werkruimte of een apparaat.",
+   "s": "Plaats hier PDF-formulieren of upload ze vanuit de werkruimte of een apparaat."
+  },
+  {
+   "id": "EmptyView:FormFromGalleryOptionDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'sjabloongalerij' is one word in Dutch.",
+   "was": "Selecteer een kant-en-klaar PDF-formulier in de sjabloon galerij en voeg het toe aan de ruimte.",
+   "s": "Selecteer een kant-en-klaar PDF-formulier in de sjabloongalerij en voeg het toe aan de ruimte."
+  },
+  {
+   "id": "EmptyView:ShareOptionDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "One invites 'voor de ruimte', not 'uit in de ruimte', and 'het invulproces van formulieren' is a stilted calque.",
+   "was": "Kopieer een openbare toegangslink of nodig andere gebruikers uit in de ruimte om het invulproces van formulieren te starten.",
+   "s": "Kopieer een openbare toegangslink of nodig andere gebruikers uit voor de ruimte om te beginnen met het invullen van formulieren."
+  },
+  {
+   "id": "EmptyView:SharePublicRoomOptionDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says access to external links, while the option gives access to the room via an external link.",
+   "was": "Toegang tot externe links voor andere gebruikers inschakelen.",
+   "s": "Toegang via een externe link voor andere gebruikers inschakelen."
+  },
+  {
+   "id": "EmptyView:TemplateAccessDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Controleer' means check, not control; the option lets the user decide who may use the template.",
+   "was": "Controleer wie dit sjabloon mag gebruiken.",
+   "s": "Bepaal wie dit sjabloon mag gebruiken"
+  },
+  {
+   "id": "Files:AccessSettingsTitle",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The compound is one word in Dutch, with a linking -s.",
+   "was": "Toegang instellingen",
+   "s": "Toegangsinstellingen"
+  },
+  {
+   "id": "Files:AddUsersOrGroupsInfoGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Kamerbeheerders' has a stray capital next to lowercase 'superbeheerders', and the groups are meant as origin ('uit').",
+   "was": "Alleen <1>superbeheerders</1> en <1>Kamerbeheerders</1> van de geselecteerde groepen kunnen kamers maken met dit sjabloon.",
+   "s": "Alleen <1>superbeheerders</1> en <1>kamerbeheerders</1> uit de geselecteerde groepen kunnen kamers maken met dit sjabloon."
+  },
+  {
+   "id": "Files:AddUsersOrGroupsTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch does not use title case; 'groepen' takes a lowercase letter.",
+   "was": "Gebruikers of Groepen toevoegen",
+   "s": "Gebruikers of groepen toevoegen"
+  },
+  {
+   "id": "Files:AfterFilesWillBeDeletedPermanently",
+   "type": "grammar",
+   "sev": "critical",
+   "d": "Word-for-word copy of broken English, unreadable in Dutch; it should say that the files are deleted after that period.",
+   "was": "Na bestanden worden definitief verwijderd.",
+   "s": "Daarna worden bestanden definitief verwijderd."
+  },
+  {
+   "id": "Files:CopyLinkPassword",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'linkwachtwoord' is one word in Dutch.",
+   "was": "Kopieer link wachtwoord",
+   "s": "Kopieer linkwachtwoord"
+  },
+  {
+   "id": "Files:ErrorChangeIndex",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article before 'index' is missing and 'kan aan de serverkant worden veroorzaakt' is a calque.",
+   "was": "Fout bij het wijzigen van index. Het probleem kan aan de serverkant worden veroorzaakt. Laad de pagina opnieuw of controleer de instellingen van uw internetverbinding.",
+   "s": "Fout bij het wijzigen van de index. Het probleem ligt mogelijk aan de serverkant. Laad de pagina opnieuw of controleer de instellingen van uw internetverbinding."
+  },
+  {
+   "id": "Files:ExportRoomIndex",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'kamerindex' is one word in Dutch.",
+   "was": "Exporteer kamer index",
+   "s": "Exporteer kamerindex"
+  },
+  {
+   "id": "Files:ExportRoomIndexAlreadyInProgressError",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'kamerindex' is one word, and 'om de nieuwe export te starten' refers to an export not known yet.",
+   "was": "De export van de kamer index is al bezig. Wacht tot de huidige export is voltooid om de nieuwe export te starten.",
+   "s": "De export van de kamerindex is al bezig. Wacht tot de huidige export is voltooid voordat u een nieuwe start."
+  },
+  {
+   "id": "Files:FilesMovedToTrashNotice",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "A sentence fragment meaning 'after moving files to ...'; it should say that the files are moved there after that period.",
+   "was": "Na het verplaatsen van bestanden naar {{sectionName}}.",
+   "s": "Daarna worden bestanden verplaatst naar {{sectionName}}."
+  },
+  {
+   "id": "Files:MarkingRead",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "It says 'the marking is being read'; the progress label means marking items as read.",
+   "was": "Markering wordt gelezen",
+   "s": "Markeren als gelezen"
+  },
+  {
+   "id": "Files:FormRoomCreationLimit",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'de {{sectionName}} sectie' is English word order, and the bare imperative after 'Om ... te maken' is wrong.",
+   "was": "Creatie op basis van meerdere bestanden en mappen is niet beschikbaar voor dit type ruimte. Om een dergelijke ruimte te maken, ga naar de {{sectionName}} sectie of gebruik een van de PDF-formulieren.",
+   "s": "Creatie op basis van meerdere bestanden en mappen is niet beschikbaar voor dit type ruimte. Om een dergelijke ruimte te maken, gaat u naar de sectie {{sectionName}} of gebruikt u een van de PDF-formulieren."
+  },
+  {
+   "id": "Files:LeaveRoomFormFillingWarning",
+   "type": "terminology",
+   "sev": "major",
+   "d": "The room admin role is 'kamerbeheerder', and 'Vertrek zal ... laten stilstaan' is a calque.",
+   "was": "U bent momenteel toegewezen aan het voltooien van formulieren in deze ruimte. Vertrek zal deze formulieren bij uw stap laten stilstaan. U kunt alleen opnieuw deelnemen via een nieuwe uitnodiging van een ruimtebeheerder.",
+   "s": "U bent momenteel toegewezen aan het invullen van formulieren in deze ruimte. Als u de ruimte verlaat, blijven die formulieren bij uw stap stilstaan. U kunt alleen opnieuw deelnemen via een nieuwe uitnodiging van een kamerbeheerder."
+  },
+  {
+   "id": "Files:MoveToPublicRoomTitle",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The verb 'move' is lost, while the sibling titles say 'Verplaatsen naar'.",
+   "was": "Naar Openbare kamer",
+   "s": "Verplaatsen naar openbare kamer"
+  },
+  {
+   "id": "Files:PersonalContentRemovalNotice",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'de {{sectionName}} sectie' is English word order; Dutch puts the name after 'sectie'.",
+   "was": "Uw persoonlijke bestanden en mappen in de {{sectionName}} sectie worden <1>verwijderd</1> omdat Gasten geen toegang hebben tot deze sectie. Bestanden blijven <1>30 dagen</1> beschikbaar om te bekijken en te downloaden.",
+   "s": "Uw persoonlijke bestanden en mappen in de sectie {{sectionName}} worden <1>verwijderd</1> omdat gasten geen toegang hebben tot deze sectie. Bestanden blijven <1>30 dagen</1> beschikbaar om te bekijken en te downloaden."
+  },
+  {
+   "id": "Files:ReorderIndex",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Ruimtes' means form spaces or rooms, not gaps in numbering, and the action name is glued to the noun as in English.",
+   "was": "De Opnieuw ordenen actie verwijdert ruimtes in de indexen. De bestanden worden opnieuw geïndexeerd in volgorde met offset om ontbrekende indexen aan te vullen.",
+   "s": "De actie “Opnieuw ordenen” verwijdert gaten in de indexen. De bestanden worden op volgorde opnieuw geïndexeerd en schuiven op om ontbrekende indexen op te vullen."
+  },
+  {
+   "id": "Files:RoomAccessRedirectNote",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'In 5 seconden' means taking five seconds; the redirect happens after five seconds ('over').",
+   "was": "U wordt automatisch doorgestuurd naar de sectie {{sectionName}} in 5 seconden.",
+   "s": "U wordt over 5 seconden automatisch doorgestuurd naar de sectie {{sectionName}}."
+  },
+  {
+   "id": "Files:SaveAsTemplateToast",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'kamersjabloon' is one word in Dutch.",
+   "was": "Kamer sjabloon <1>«{{title}}»</1> opgeslagen",
+   "s": "Kamersjabloon <1>«{{title}}»</1> opgeslagen"
+  },
+  {
+   "id": "Files:ScheduledTrashMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The date reads as the thing being moved; it is the date on which the item will be moved.",
+   "was": "{{date}} wordt verplaatst naar {{sectionName}}",
+   "s": "Wordt op {{date}} verplaatst naar {{sectionName}}"
+  },
+  {
+   "id": "Files:ShareFolderRoomDescription",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Materiaal' is the wrong word for the contents of a folder.",
+   "was": "Er wordt een nieuwe kamer aangemaakt en al het materiaal van de geselecteerde map wordt daarheen gekopieerd. Daarna kunt u andere gebruikers uitnodigen om samen te werken aan de bestanden binnen een kamer.",
+   "s": "Er wordt een nieuwe kamer aangemaakt en de volledige inhoud van de geselecteerde map wordt daarheen gekopieerd. Daarna kunt u andere gebruikers uitnodigen om in de kamer samen aan de bestanden te werken."
+  },
+  {
+   "id": "Files:SharePDFFormModalDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'PDF-formulier' needs a hyphen, as in the other strings.",
+   "was": "Er wordt een nieuwe ruimte aangemaakt en het PDF formulier wordt daarheen gekopieerd. U kunt dan andere gebruikers uitnodigen om het formulier in de ruimte in te vullen.",
+   "s": "Er wordt een nieuwe ruimte aangemaakt en het PDF-formulier wordt daarheen gekopieerd. U kunt dan andere gebruikers uitnodigen om het formulier in de ruimte in te vullen."
+  },
+  {
+   "id": "Files:ShowLinkActions",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'linkacties' is one word in Dutch.",
+   "was": "Link acties tonen",
+   "s": "Linkacties tonen"
+  },
+  {
+   "id": "Files:SyncWithDatabaseError",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "The database is not mentioned, so the toast does not say what failed to synchronize.",
+   "was": "Synchroniseren mislukt",
+   "s": "Synchroniseren met database mislukt"
+  },
+  {
+   "id": "Files:TemplateName",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The compound is one word in Dutch, without title case.",
+   "was": "Sjabloon Naam",
+   "s": "Sjabloonnaam"
+  },
+  {
+   "id": "Files:TemplateRemoved",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'kamersjablonen' is one word in Dutch.",
+   "was": "Geselecteerde kamer sjablonen zijn verwijderd",
+   "s": "Geselecteerde kamersjablonen zijn verwijderd"
+  },
+  {
+   "id": "Files:TemplateRoomCreated",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Sjabloon' takes 'het' in the rest of the interface ('dit sjabloon', 'het sjabloon').",
+   "was": "Kamer gebaseerd op de sjabloon <1>«{{title}}»</1> gemaakt.",
+   "s": "Kamer gebaseerd op het sjabloon <1>«{{title}}»</1> gemaakt."
+  },
+  {
+   "id": "Files:TooltipElementsMoveMessage",
+   "type": "incorrect_translation",
+   "sev": "critical",
+   "d": "Says 'copy' while the elements are being moved.",
+   "was": "Kopieer {{element}} elementen",
+   "s": "Verplaats {{element}} elementen"
+  },
+  {
+   "id": "Files:WarningCopyToFormRoomServal",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'PDF-formulier' needs a hyphen, and 'Ruimte' has a stray capital, unlike the sibling move warning.",
+   "was": "Het kopiëren van meerdere bestanden naar de Ruimte voor het invullen van formulieren wordt niet ondersteund. Kopieer één {{ organizationName }} PDF formulier tegelijk.",
+   "s": "Het kopiëren van meerdere bestanden naar de ruimte voor het invullen van formulieren wordt niet ondersteund. Kopieer één {{ organizationName }} PDF-formulier tegelijk."
+  },
+  {
+   "id": "Files:WarningMoveToFormRoom",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "No particular form is meant, so 'het' misleads; the user should try a PDF form instead, and 'PDF-formulier' needs a hyphen.",
+   "was": "Het bestand kan niet naar deze ruimte worden verplaatst. Probeer het {{ organizationName }} PDF formulier te verplaatsen.",
+   "s": "Het bestand kan niet naar deze ruimte worden verplaatst. Probeer in plaats daarvan een {{ organizationName }} PDF-formulier te verplaatsen."
+  },
+  {
+   "id": "Files:WarningMoveToFormRoomServal",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'PDF-formulier' needs a hyphen, as in the other strings.",
+   "was": "Het verplaatsen van meerdere bestanden naar de ruimte voor het invullen van formulieren wordt niet ondersteund. Verplaats één {{ organizationName }} PDF formulier tegelijk.",
+   "s": "Het verplaatsen van meerdere bestanden naar de ruimte voor het invullen van formulieren wordt niet ondersteund. Verplaats één {{ organizationName }} PDF-formulier tegelijk."
+  },
+  {
+   "id": "Files:WillBeDeletedPermanently",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The date reads as the thing being deleted; it is the date on which the item will be deleted.",
+   "was": "{{date}} wordt definitief verwijderd",
+   "s": "Wordt op {{date}} definitief verwijderd"
+  },
+  {
+   "id": "FilesSettings:DefaultHomepage",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The homepage is 'Startpagina' elsewhere, and the compound with 'standaard' is one word.",
+   "was": "Standaard homepage",
+   "s": "Standaardstartpagina"
+  },
+  {
+   "id": "FormsTour:FormsCreateFirstTitle",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Maak hem nu van uzelf' is a literal calque of 'make it yours' that nobody would write.",
+   "was": "Maak hem nu van uzelf",
+   "s": "Maak er nu uw eigen ruimte van"
+  },
+  {
+   "id": "FormsTour:FormsFillYourself",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted menu item is the short command 'Fill', not 'Vul het formulier in', which is a different link in the interface.",
+   "was": "Vult u zelf een formulier in? Zodra het formulier is gestart, kiest u “Vul het formulier in” of opent u het om uw eigen kopie in te vullen. Uw concept blijft in {{inProgress}} totdat u het indient.",
+   "s": "Vult u zelf een formulier in? Zodra het formulier is gestart, kiest u “Invullen” of opent u het om uw eigen kopie in te vullen. Uw concept blijft in {{inProgress}} totdat u het indient."
+  },
+  {
+   "id": "FormsTour:FormsShare",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The quoted menu item is the short command 'Fill', not 'Vul het formulier in', which is a different link in the interface.",
+   "was": "Kies “Begin met invullen” in het menu van het formulier om het te starten. Deel daarna de link of nodig mensen uit voor de ruimte als {{formFiller}}. Zij kunnen “Vul het formulier in” kiezen of het formulier openen om hun eigen kopie in te vullen.",
+   "s": "Kies “Begin met invullen” in het menu van het formulier om het te starten. Deel daarna de link of nodig mensen uit voor de ruimte als {{formFiller}}. Zij kunnen “Invullen” kiezen of het formulier openen om hun eigen kopie in te vullen."
+  },
+  {
+   "id": "GroupingRooms:DisablingRoomGroups",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "Room groups are 'kamergroepen', as in the sibling 'Ruimtegroepen uitschakelen'.",
+   "was": "De groepen van kamers uitschakelen",
+   "s": "Kamergroepen uitschakelen"
+  },
+  {
+   "id": "GroupingRooms:EditRoomGroups",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Wrong word order: the infinitive comes after its object in Dutch.",
+   "was": "Bewerken kamergroepen",
+   "s": "Kamergroepen bewerken"
+  },
+  {
+   "id": "GroupingRooms:GroupIcon",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Compounds with 'groep' take a linking -s here, as in 'groepsleden' and 'groepsnaam'.",
+   "was": "Groepicoon",
+   "s": "Groepsicoon"
+  },
+  {
+   "id": "GroupingRooms:GroupName",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The Dutch compound is 'groepsnaam', as used in the LDAP settings.",
+   "was": "Groepnaam",
+   "s": "Groepsnaam"
+  },
+  {
+   "id": "GroupingRooms:RemoveGroupConfirmation",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The idiom is 'op het punt staan', and 'Wilt u zeker weten' asks whether the user wants to be sure.",
+   "was": "U bent op het punt een groep kamers te verwijderen. Wilt u zeker weten dat u verder wilt gaan?",
+   "s": "U staat op het punt een groep kamers te verwijderen. Weet u zeker dat u wilt doorgaan?"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysApplicationActions",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word in Dutch.",
+   "was": "Applicatie acties",
+   "s": "Applicatieacties"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysChangeView",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The shortened compound needs a hyphen: 'raster- en lijstweergave'.",
+   "was": "Schakel tussen raster en lijstweergave",
+   "s": "Schakel tussen raster- en lijstweergave"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCopySelectedItems",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English noun stacking; the possessive relation is lost in Dutch.",
+   "was": "Kopieer de geselecteerde items tekst",
+   "s": "Kopieer de tekst van de geselecteerde items"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysCreateForm",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "'Leeg blanco' says 'blank' twice.",
+   "was": "Leeg blanco formuliersjabloon maken",
+   "s": "Leeg formuliersjabloon maken"
+  },
+  {
+   "id": "HotkeysPanel:HotkeysMove",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Verplaats' means relocating something; the section is about navigating between items.",
+   "was": "Verplaats tussen items",
+   "s": "Navigeren tussen items"
+  },
+  {
+   "id": "InfoPanel:AndMoreLabel",
+   "type": "style",
+   "sev": "minor",
+   "d": "'en 3 meer' is a calque; Dutch says 'en nog 3', as in the upload panel.",
+   "was": "en <1>{{count}} meer</1>",
+   "s": "en <1>nog {{count}}</1>"
+  },
+  {
+   "id": "InfoPanel:GalleryEmptyScreenText",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'formuliersjabloon' is one word in Dutch.",
+   "was": "Bekijk hier de details van het formulier sjabloon",
+   "s": "Bekijk hier de details van het formuliersjabloon"
+  },
+  {
+   "id": "JavascriptSdk:APILink",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen in Dutch.",
+   "was": "API bibliotheek",
+   "s": "API-bibliotheek"
+  },
+  {
+   "id": "JavascriptSdk:ActionButtonDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'de huidige gedeelte koptekst' is ungrammatical word-for-word English.",
+   "was": "U kunt de knoppen Actie en + in de huidige gedeelte koptekst uitschakelen om het aanmaken van bestanden, mappen en kamers te beperken.",
+   "s": "U kunt de knoppen Actie en + in de koptekst van de huidige sectie uitschakelen om het aanmaken van bestanden, mappen en kamers te beperken."
+  },
+  {
+   "id": "JavascriptSdk:AdvancedDisplay",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'weergave-instellingen' is written with a hyphen in Dutch.",
+   "was": "Geavanceerde weergave instellingen",
+   "s": "Geavanceerde weergave-instellingen"
+  },
+  {
+   "id": "JavascriptSdk:AllTypesSupportedByEditor",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with the brand name needs a hyphen, as in the other editor strings, and the sibling label says 'types'.",
+   "was": "Alle typen ondersteund door {{organizationName}} editors",
+   "s": "Alle types ondersteund door {{organizationName}}-editors"
+  },
+  {
+   "id": "JavascriptSdk:ButtonText",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'tek' is a truncated word, and the compound is one word.",
+   "was": "Knop tek",
+   "s": "Knoptekst"
+  },
+  {
+   "id": "JavascriptSdk:CSPHelp",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Materiaal' is wrong for content in content injection attacks, and the text on downloading and the domains is hard to follow.",
+   "was": "Deze instelling is een beveiligingsmechanisme dat kan worden gebruikt om bescherming te bieden tegen aanvallen waarbij materiaal wordt geïnjecteerd. Het CSP beschrijft veilige bronnen voor het downloaden. Downloaden van bronnen die niet op de `witte lijst` staan, wordt vervolgens geblokkeerd. Geef de domeinen aan (samen met het protocol) waar het mee gaat werken.",
+   "s": "Deze instelling is een beveiligingsmechanisme dat kan worden gebruikt ter bescherming tegen aanvallen met contentinjectie. De CSP beschrijft veilige bronnen voor het laden van inhoud. Laden van bronnen die niet op de `witte lijst` staan, wordt geblokkeerd. Geef de domeinen op (samen met het protocol) die moeten worden toegestaan."
+  },
+  {
+   "id": "JavascriptSdk:CancelButtonText",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English noun stacking that is not a Dutch phrase.",
+   "was": "Annuleren knop tekst",
+   "s": "Tekst van de knop Annuleren"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorAutomateInstallStep",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with the product name needs a hyphen in Dutch.",
+   "was": "Voeg de {{organizationName}} {{productName}} connector toe in {{serviceName}} vanuit de bijbehorende app-directory.",
+   "s": "Voeg de {{organizationName}} {{productName}}-connector toe in {{serviceName}} vanuit de bijbehorende app-directory."
+  },
+  {
+   "id": "JavascriptSdk:ConnectorEmbedSubtitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compounds with the product name need hyphens in Dutch.",
+   "was": "Sluit uw {{organizationName}} {{productName}} kamers en bestanden direct in {{serviceName}} in",
+   "s": "Sluit uw {{organizationName}} {{productName}}-kamers en -bestanden direct in {{serviceName}} in"
+  },
+  {
+   "id": "JavascriptSdk:ConnectorInstallStep",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with the product name needs a hyphen in Dutch.",
+   "was": "Installeer de {{organizationName}} {{productName}} app voor {{serviceName}} vanuit de bijbehorende appwinkel.",
+   "s": "Installeer de {{organizationName}} {{productName}}-app voor {{serviceName}} vanuit de bijbehorende appwinkel."
+  },
+  {
+   "id": "JavascriptSdk:CopyWindowCode",
+   "type": "grammar",
+   "sev": "major",
+   "d": "English noun stacking; 'venster insluitcode' is not a Dutch phrase.",
+   "was": "Kopieer venster insluitcode",
+   "s": "Insluitcode van venster kopiëren"
+  },
+  {
+   "id": "JavascriptSdk:CreateSampleFileSelector",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is spelled 'bestandsselectie', with a linking -s.",
+   "was": "Probeer het insluiten van een bestandselectie",
+   "s": "Probeer het insluiten van een bestandsselectie"
+  },
+  {
+   "id": "JavascriptSdk:DefaultColumnsOption",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Hoeveelheid' is for uncountable things; columns are counted with 'aantal'.",
+   "was": "Standaard (Hoeveelheid is afhankelijk van de schermbreedte)",
+   "s": "Standaard (aantal is afhankelijk van de schermbreedte)"
+  },
+  {
+   "id": "JavascriptSdk:DestinationFolderId",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English noun stacking; the relation between the ID and the folder is lost.",
+   "was": "Bestemmingsmap ID",
+   "s": "ID van de bestemmingsmap"
+  },
+  {
+   "id": "JavascriptSdk:EditorPresetDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Embed is 'insluiten' in this section, not 'integreren'.",
+   "was": "Integreer een editor zodat gebruikers een bestand vanuit de bijbehorende kamer kunnen bewerken.",
+   "s": "Sluit een editor in zodat gebruikers een bestand vanuit de bijbehorende kamer kunnen bewerken."
+  },
+  {
+   "id": "JavascriptSdk:ElementCalledAfterClicking",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Erop' is one word in Dutch.",
+   "was": "Het element wordt aangeroepen nadat u er op klikt",
+   "s": "Het element wordt aangeroepen nadat u erop klikt"
+  },
+  {
+   "id": "JavascriptSdk:EnterId",
+   "type": "spelling",
+   "sev": "critical",
+   "d": "'Voor IDin' is a garbled 'Voer ID in'.",
+   "was": "Voor IDin",
+   "s": "Voer ID in"
+  },
+  {
+   "id": "JavascriptSdk:EnterPage",
+   "type": "spelling",
+   "sev": "major",
+   "d": "'Voor' is a typo for 'Voer', and the noun is 'paginanummer'.",
+   "was": "Voor nummer pagina in",
+   "s": "Voer paginanummer in"
+  },
+  {
+   "id": "JavascriptSdk:EnterWidth",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Voor breedte' means 'for width'; the verb is mistyped and its particle 'in' is missing.",
+   "was": "Voor breedte",
+   "s": "Voer breedte in"
+  },
+  {
+   "id": "JavascriptSdk:FeedbackAndSupportLink",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "The spaces around the ampersand are missing, unlike 'Feedback & Ondersteuning' elsewhere.",
+   "was": "Feedback&Ondersteuning",
+   "s": "Feedback & Ondersteuning"
+  },
+  {
+   "id": "JavascriptSdk:FileSelectorDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'bestand selectie' is a split compound without an article, and embed is 'insluiten'.",
+   "was": "Integreer bestand selectie zodat gebruikers een willekeurig bestand uit de lijst met beschikbare bestanden kunnen openen.",
+   "s": "Sluit een bestandsselectie in zodat gebruikers een willekeurig bestand uit de lijst met beschikbare bestanden kunnen openen."
+  },
+  {
+   "id": "JavascriptSdk:FrameId",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, as in the sibling 'Bestands-ID'.",
+   "was": "Frame ID",
+   "s": "Frame-ID"
+  },
+  {
+   "id": "JavascriptSdk:HelperText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Helppagina' means help page; the field sets the helper text below a button.",
+   "was": "Helppagina",
+   "s": "Hulptekst"
+  },
+  {
+   "id": "JavascriptSdk:HtmlCodeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The first sentence is a bare infinitive next to imperatives, and the compounds with 'HTML' and '<script>' need hyphens.",
+   "was": "De werkruimte of een deel ervan insluiten met de <script> tag. Kopieer de onderstaande HTML code en voeg deze toe aan uw HTML bestand.",
+   "s": "Sluit de werkruimte of een deel ervan in met de <script>-tag. Kopieer de onderstaande HTML-code en voeg deze toe aan uw HTML-bestand."
+  },
+  {
+   "id": "JavascriptSdk:ItemsCount",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Items tellen' is the action of counting; the field sets the number of items per page.",
+   "was": "Items tellen op één pagina",
+   "s": "Aantal items per pagina"
+  },
+  {
+   "id": "JavascriptSdk:JavaScriptCodeDescription",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The first sentence is a bare infinitive next to an imperative, and 'JavaScript-code' needs a hyphen.",
+   "was": "De werkruimte of een deel ervan insluiten met JavaScript. Kopieer de onderstaande JavaScript code.",
+   "s": "Sluit de werkruimte of een deel ervan in met JavaScript. Kopieer de onderstaande JavaScript-code."
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription2",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Two settings need a plural verb, as in the sibling string with three settings.",
+   "was": "Een {{parameter1}} en {{parameter2}} is ingesteld voor deze link. Om dit te configureren,",
+   "s": "Een {{parameter1}} en {{parameter2}} zijn ingesteld voor deze link. Om dit te configureren,"
+  },
+  {
+   "id": "JavascriptSdk:LinkSetDescription3",
+   "type": "punctuation",
+   "sev": "minor",
+   "d": "Dutch does not put a comma before 'en' in a simple list.",
+   "was": "Een {{parameter1}}, {{parameter2}}, en {{parameter3}} zijn ingesteld voor deze link. Om dit te configureren,",
+   "s": "Een {{parameter1}}, {{parameter2}} en {{parameter3}} zijn ingesteld voor deze link. Om dit te configureren,"
+  },
+  {
+   "id": "JavascriptSdk:MainElementParameter",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "English noun stacking; the two nouns do not form a Dutch phrase.",
+   "was": "Hoofdelement parameter",
+   "s": "Parameter van het hoofdelement"
+  },
+  {
+   "id": "JavascriptSdk:MaximumFileSizePerFile",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "'Bestandsformaat' reads as file format; the sibling labels say 'bestandsgrootte'.",
+   "was": "Maximaal bestandsformaat per bestand",
+   "s": "Maximale grootte per bestand"
+  },
+  {
+   "id": "JavascriptSdk:MaximumTotalUploadSizeDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Totaal' as a noun takes 'het', not 'de'.",
+   "was": "Beperkt de totale grootte van alle tegelijk geüploade bestanden. Als de totaal de limiet overschrijdt, zal de upload niet starten.",
+   "s": "Beperkt de totale grootte van alle tegelijk geüploade bestanden. Als het totaal de limiet overschrijdt, wordt de upload niet gestart."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeCreateStep",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Documenttekst' means the text of a document, while the HTML document body is meant; articles are missing too.",
+   "was": "Maak HTML-element aan met id van config en voeg het in de documenttekst in om het SDK-kader te plaatsen:",
+   "s": "Maak een HTML-element aan met de id uit de config en voeg het in de body van het document in om het SDK-frame te plaatsen:"
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "A placeholder 'NPM package description' with split compounds is shown instead of a real description of the NPM tab.",
+   "was": "NPM pakket beschrijving",
+   "s": "Installeer de SDK als npm-pakket om deze in uw project te gebruiken."
+  },
+  {
+   "id": "JavascriptSdk:NPMCodeUsageStep",
+   "type": "grammar",
+   "sev": "major",
+   "d": "Articles are missing and the compounds are split as in English.",
+   "was": "Gebruik SDK init methode om SDK frame aan te maken:",
+   "s": "Gebruik de init-methode van de SDK om een SDK-frame aan te maken:"
+  },
+  {
+   "id": "JavascriptSdk:NoEventsYet",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Evenementen' are festivals and the like; logged events are 'gebeurtenissen', as in 'Gebeurtenislogboek'.",
+   "was": "Nog geen evenementen.",
+   "s": "Nog geen gebeurtenissen."
+  },
+  {
+   "id": "JavascriptSdk:PortalDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Embed is 'insluiten' in this section, not 'integreren'.",
+   "was": "Integreer de volledige werkruimte zodat gebruikers kunnen werken met alle kamers, bestanden en instellingen.",
+   "s": "Sluit de volledige werkruimte in zodat gebruikers kunnen werken met alle kamers, bestanden en instellingen."
+  },
+  {
+   "id": "JavascriptSdk:PublicRoomPresetInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The list of verbs is broken: 'kunnen bekijken, bewerken, opmerkingen te plaatsen of te beoordelen'.",
+   "was": "Integreer een openbare kamer zodat gebruikers alle documenten die daar opgeslagen zijn, zonder te registreren kunnen bekijken, bewerken, opmerkingen te plaatsen of te beoordelen",
+   "s": "Sluit een openbare kamer in zodat gebruikers alle daar opgeslagen documenten zonder registratie kunnen bekijken, bewerken, beoordelen of van opmerkingen voorzien"
+  },
+  {
+   "id": "JavascriptSdk:RoomOrFolder",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch does not use title case; 'map' takes a lowercase letter.",
+   "was": "Kamer of Map",
+   "s": "Kamer of map"
+  },
+  {
+   "id": "JavascriptSdk:RoomPreview",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The compound is split and the sibling label says 'Bestandsvoorbeeld'.",
+   "was": "Kamer preview",
+   "s": "Kamervoorbeeld"
+  },
+  {
+   "id": "JavascriptSdk:RoomSelectorDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'kamerselectie' is one word, and embed is 'insluiten'.",
+   "was": "Integreer een kamer selectie zodat gebruikers een willekeurige kamer uit de lijst met beschikbare kamers kunnen openen.",
+   "s": "Sluit een kamerselectie in zodat gebruikers een willekeurige kamer uit de lijst met beschikbare kamers kunnen openen."
+  },
+  {
+   "id": "JavascriptSdk:RoomTypeDisplay",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "English noun stacking; the sibling label says 'Weergave bestandstype'.",
+   "was": "Kamertype weergave",
+   "s": "Weergave kamertype"
+  },
+  {
+   "id": "JavascriptSdk:SDKDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Embed is 'insluiten' in this section, not 'inbedden', and 'deze' does not make clear that the parameters are configured.",
+   "was": "De Embed SDK stelt u in staat om de gehele werkruimte of een deel ervan in uw webinterface in te bedden. Selecteer kant-en-klare modi met vooraf gedefinieerde parameters of een aangepaste modus om deze handmatig te configureren. Om meer te weten te komen over de SDK, verwijzen wij u naar de ",
+   "s": "Met de Embed SDK kunt u de gehele werkruimte of een deel ervan in uw webinterface insluiten. Selecteer een kant-en-klare modus met vooraf gedefinieerde parameters of de aangepaste modus om de parameters handmatig te configureren. Voor meer informatie over de SDK verwijzen wij u naar de "
+  },
+  {
+   "id": "JavascriptSdk:SdkPackageVersionInfo",
+   "type": "grammar",
+   "sev": "major",
+   "d": "A word-for-word copy of broken English that cannot be understood as a sentence.",
+   "was": "Voor verbinding als pakketversie altijd de nieuwste",
+   "s": "Bij verbinding als pakket wordt altijd de nieuwste versie gebruikt"
+  },
+  {
+   "id": "JavascriptSdk:SelectButtonText",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It reads as a command to select a button text, while the field holds the text of the Select button.",
+   "was": "Selecteer Knop tekst",
+   "s": "Tekst van de knop Selecteren"
+  },
+  {
+   "id": "JavascriptSdk:SelectToPortal",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Selecteer naar de werkruimte' is meaningless; the sample button selects items from the workspace.",
+   "was": "Selecteer naar de werkruimte",
+   "s": "Selecteer uit de werkruimte"
+  },
+  {
+   "id": "JavascriptSdk:SingleFile",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Bestand' is neuter, so 'enkele bestand' is ungrammatical.",
+   "was": "Enkele bestand",
+   "s": "Eén bestand"
+  },
+  {
+   "id": "JavascriptSdk:SingleFolder",
+   "type": "style",
+   "sev": "minor",
+   "d": "'Enkele' reads as 'a few'; the option means exactly one folder.",
+   "was": "Enkele map",
+   "s": "Eén map"
+  },
+  {
+   "id": "JavascriptSdk:SortOrder",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The compound is one word in Dutch.",
+   "was": "Sorteer volgorde",
+   "s": "Sorteervolgorde"
+  },
+  {
+   "id": "JavascriptSdk:UploaderDescription",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Embed is 'insluiten' in this section, not 'integreren'.",
+   "was": "Integreer een uploader om gebruikers in staat te stellen bestanden naar de geselecteerde map te uploaden.",
+   "s": "Sluit een uploader in zodat gebruikers bestanden naar de geselecteerde map kunnen uploaden."
+  },
+  {
+   "id": "JavascriptSdk:UploaderPresetInfo",
+   "type": "terminology",
+   "sev": "minor",
+   "d": "Embed is 'insluiten' in this section, not 'integreren'.",
+   "was": "Integreer de uploader zodat gebruikers documenten in uw werkruimte kunnen uploaden zonder registratie. Kies de toegestane bestandstypen voor upload.",
+   "s": "Sluit de uploader in zodat gebruikers zonder registratie documenten naar uw werkruimte kunnen uploaden. Kies de bestandstypen die mogen worden geüpload."
+  },
+  {
+   "id": "Ldap:LdapAddCertificateToStoreConfirmation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Certificatenwinkel' is a shop; a certificate store is a 'certificaatarchief' in Dutch software.",
+   "was": "Wilt u dit certificaat toevoegen aan de certificatenwinkel en doorgaan met het importeren van gebruikers?",
+   "s": "Wilt u dit certificaat toevoegen aan het certificaatarchief en doorgaan met het importeren van gebruikers?"
+  },
+  {
+   "id": "Ldap:LdapAdvancedSettings",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Dutch does not use title case in headings.",
+   "was": "Geavanceerde Instellingen",
+   "s": "Geavanceerde instellingen"
+  },
+  {
+   "id": "Ldap:LdapAttributeMapping",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "The heading is left in English.",
+   "was": "Attribute mapping",
+   "s": "Attribuuttoewijzing"
+  },
+  {
+   "id": "Ldap:LdapAuthenticationTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'LDAP-server' needs a hyphen, as in the sibling strings.",
+   "was": "Schakel deze optie in als de huidige gebruiker geen rechten heeft om van de LDAP server te lezen, en voer de inloggegevens in van een andere gebruiker met leesrechten.",
+   "s": "Schakel deze optie in als de huidige gebruiker geen rechten heeft om van de LDAP-server te lezen, en voer de inloggegevens in van een andere gebruiker met leesrechten."
+  },
+  {
+   "id": "Ldap:LdapAutoSyncToggleDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "It says that syncing pulls in the workspace data; in fact it brings user data from the LDAP server into the workspace.",
+   "was": "Synchroniseren haalt alle gegevens van uw werkruimte op en houdt ze bijgewerkt telkens wanneer instellingen wijzigen - voer het uit wanneer u nieuwe gebruikersgegevens wilt importeren.",
+   "s": "Synchroniseren haalt gebruikersgegevens op van uw LDAP-server en houdt ze bijgewerkt in de werkruimte — voer het uit wanneer u nieuwe gebruikersgegevens wilt importeren."
+  },
+  {
+   "id": "Ldap:LdapConnectionType",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The compound is one word in Dutch, with a linking -s and no title case.",
+   "was": "Verbinding Type",
+   "s": "Verbindingstype"
+  },
+  {
+   "id": "Ldap:LdapDisclaimer",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The names of the attributes and the domain are split compounds.",
+   "was": "Let op: het e-mailadres van de gebruiker komt uit de instelling \"Mail Attribuut\". Als dat ontbreekt, wordt het opgebouwd als \"Login Attribuut + @ + LDAP Domein\". Als geen van beide een geldig e-mailadres oplevert, ontvangt de gebruiker geen meldingen.",
+   "s": "Let op: het e-mailadres van de gebruiker komt uit de instelling \"Mailattribuut\". Als dat ontbreekt, wordt het opgebouwd als \"Loginattribuut + @ + LDAP-domein\". Als geen van beide een geldig e-mailadres oplevert, ontvangt de gebruiker geen meldingen."
+  },
+  {
+   "id": "Ldap:LdapGroupAttributeTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'het groepsobject attribuut' is English noun stacking.",
+   "was": "Voer het groepsobject attribuut in dat aangeeft welke gebruikers deze groep bevat.",
+   "s": "Voer het attribuut van het groepsobject in dat aangeeft welke gebruikers deze groep bevat."
+  },
+  {
+   "id": "Ldap:LdapGroupDN",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with an abbreviation needs a hyphen and a linking -s.",
+   "was": "Groep DN",
+   "s": "Groeps-DN"
+  },
+  {
+   "id": "Ldap:LdapGroupFilter",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in the sibling 'Gebruikersfilter'.",
+   "was": "Groep Filter",
+   "s": "Groepsfilter"
+  },
+  {
+   "id": "Ldap:LdapGroupFilterTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Gebruik Zoek LDAP filter' is word-for-word English and ungrammatical.",
+   "was": "Gebruik Zoek LDAP filter om groepen te selecteren die zullen worden geïmporteerd. Houd er rekening mee dat alleen gebruikers uit deze groepen worden toegevoegd.",
+   "s": "Gebruik het LDAP-zoekfilter om de groepen te selecteren die worden geïmporteerd. Houd er rekening mee dat alleen gebruikers uit deze groepen worden toegevoegd."
+  },
+  {
+   "id": "Ldap:LdapGroupMembershipTooltip",
+   "type": "inconsistency",
+   "sev": "major",
+   "d": "'naar de werkruimte Accounts' is ungrammatical, the section is called 'Contacten', and the article before 'LDAP-server' is missing.",
+   "was": "Schakel deze optie in als u groepen van LDAP-server wilt toevoegen naar de werkruimte Accounts. Houd er rekening mee dat alleen gebruikers die tot deze groepen behoren, worden toegevoegd.",
+   "s": "Schakel deze optie in als u groepen van de LDAP-server wilt toevoegen aan Contacten in de werkruimte. Houd er rekening mee dat alleen gebruikers die tot deze groepen behoren, worden toegevoegd."
+  },
+  {
+   "id": "Ldap:LdapGroupNameAttribute",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in the sibling 'Groepsattribuut'.",
+   "was": "Groepsnaam Attribuut",
+   "s": "Groepsnaamattribuut"
+  },
+  {
+   "id": "Ldap:LdapGroupUserAttributeTooltip",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "'het gebruikersobject attribuut' is English noun stacking.",
+   "was": "Voer het gebruikersobject attribuut in dat gebruikt wordt om te bepalen of deze gebruiker lid is van de groepen.",
+   "s": "Voer het attribuut van het gebruikersobject in dat wordt gebruikt om te bepalen of deze gebruiker lid is van de groepen."
+  },
+  {
+   "id": "Ldap:LdapLoginAttribute",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in the sibling 'Groepsattribuut'.",
+   "was": "Login Attribuut",
+   "s": "Loginattribuut"
+  },
+  {
+   "id": "Ldap:LdapLoginAttributeTooltip",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "The attribute is called 'objectattribuut' in the sibling tooltip, not 'objectkenmerk'.",
+   "was": "Voer het objectkenmerk in dat overeenkomt met de gebruikerslogin.",
+   "s": "Voer het objectattribuut in dat overeenkomt met de gebruikerslogin."
+  },
+  {
+   "id": "Ldap:LdapLoginTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'een Login gebruiker' is not Dutch and hides that the login name of a user is expected.",
+   "was": "Geef een Login gebruiker op die leestoegang heeft tot de LDAP server.",
+   "s": "Geef de login op van een gebruiker die leestoegang heeft tot de LDAP-server."
+  },
+  {
+   "id": "Ldap:LdapMobileSettingsDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subtitle of the LDAP settings describes branding, with English 'on-brand' left in, so users are misled about what the item does.",
+   "was": "Gebruik deze optie om uw gebruikers een on-brand ervaring te bieden. Deze instellingen gelden voor al uw werkruimtes.",
+   "s": "Verbind uw LDAP-server om gebruikers en groepen te importeren en gebruikers te laten inloggen met hun LDAP-gegevens."
+  },
+  {
+   "id": "Ldap:LdapMobileSyncDescription",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The subtitle of 'Sync LDAP data' describes company information, so users are misled about what the item does.",
+   "was": "Specificeer uw bedrijfsinformatie, voeg links toe naar externe bronnen en e-mailadressen die in de online office interface worden weergegeven.",
+   "s": "Synchroniseer gebruikers en groepen handmatig met uw LDAP-server of stel automatische synchronisatie in."
+  },
+  {
+   "id": "Ldap:LdapPasswordTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'LDAP-server' needs a hyphen, and the password is 'van' the user.",
+   "was": "Voer het wachtwoord in voor de gebruiker met toegangsrechten om gegevens van de LDAP server te lezen.",
+   "s": "Voer het wachtwoord in van de gebruiker met toegangsrechten om gegevens van de LDAP-server te lezen."
+  },
+  {
+   "id": "Ldap:LdapPortNumberTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'LDAP-server' needs a hyphen, as in the sibling strings.",
+   "was": "Voer het poortnummer voor uw LDAP server in.",
+   "s": "Voer het poortnummer voor uw LDAP-server in."
+  },
+  {
+   "id": "Ldap:LdapSecondName",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Tweede naam' means middle name; the field maps the surname, called 'Achternaam' elsewhere.",
+   "was": "Tweede naam",
+   "s": "Achternaam"
+  },
+  {
+   "id": "Ldap:LdapSendWelcomeLetterTooltip",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'Mail Attribute' is left in English and has no article.",
+   "was": "Als u deze optie aanvinkt, ontvangen alle nieuwe gebruikers een welkomstbrief. Alleen beschikbaar wanneer Mail Attribute is gekoppeld aan LDAP.",
+   "s": "Als u deze optie aanvinkt, ontvangen alle nieuwe gebruikers een welkomstbrief. Alleen beschikbaar wanneer het mailattribuut is gekoppeld aan LDAP."
+  },
+  {
+   "id": "Ldap:LdapServerTooltip",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'LDAP-server' needs a hyphen, as in the sibling strings.",
+   "was": "Voer de LDAP server in zonder het poortnummer.",
+   "s": "Voer de LDAP-server in zonder het poortnummer."
+  },
+  {
+   "id": "Ldap:LdapSettingsCertIssuerChaining",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'certificaatverstrekker keten' is a split compound that does not read as Dutch.",
+   "was": "Er is geen certificaatverstrekker keten verstrekt",
+   "s": "Er is geen keten van certificaatuitgevers verstrekt"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedCa",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The article is missing, and a comma is needed after the relative clause.",
+   "was": "Certificaatautoriteit die het certificaat heeft uitgegeven wordt niet vertrouwd",
+   "s": "De certificaatautoriteit die het certificaat heeft uitgegeven, wordt niet vertrouwd"
+  },
+  {
+   "id": "Ldap:LdapSettingsCertUntrustedRoot",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The compound is split with English 'Root', the article is missing, and a comma is needed after the relative clause.",
+   "was": "Root Certificaatautoriteit die het certificaat heeft uitgegeven wordt niet vertrouwd",
+   "s": "De rootcertificaatautoriteit die het certificaat heeft uitgegeven, wordt niet vertrouwd"
+  },
+  {
+   "id": "Ldap:LdapSyncCronTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'LDAP-gebruikers' needs a hyphen.",
+   "was": "Hier kunt u instellen hoe vaak u LDAP gebruikers automatisch wilt synchroniseren",
+   "s": "Hier kunt u instellen hoe vaak u LDAP-gebruikers automatisch wilt synchroniseren"
+  },
+  {
+   "id": "Ldap:LdapSyncTitle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound 'LDAP-gegevens' needs a hyphen, as in the sibling strings.",
+   "was": "Synchroniseer LDAP gegevens",
+   "s": "Synchroniseer LDAP-gegevens"
+  },
+  {
+   "id": "Ldap:LdapToggle",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound needs a hyphen, and the second part takes no capital.",
+   "was": "LDAP Authenticatie",
+   "s": "LDAP-authenticatie"
+  },
+  {
+   "id": "Ldap:LdapUserAttribute",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound is one word, as in the siblings 'Groepsattribuut' and 'Gebruikersfilter'.",
+   "was": "Gebruiker Attribuut",
+   "s": "Gebruikersattribuut"
+  },
+  {
+   "id": "Ldap:LdapUserDN",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "The compound with an abbreviation needs a hyphen and a linking -s.",
+   "was": "Gebruiker DN",
+   "s": "Gebruikers-DN"
+  },
+  {
+   "id": "Ldap:LdapUserFilterTooltip",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Gebruik Zoek LDAP filter' is word-for-word English and ungrammatical.",
+   "was": "Gebruik Zoek LDAP filter om gebruikers te selecteren die zullen worden geïmporteerd.",
+   "s": "Gebruik het LDAP-zoekfilter om de gebruikers te selecteren die moeten worden geïmporteerd."
+  },
+  {
+   "id": "Ldap:LdapUserQuotaTooltip",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'Eerste installatie' suggests installing software, while the first configuration is meant, and 'de {{contactsName}} sectie' is English word order.",
+   "was": "Om een opslagquota voor gebruikers in te stellen, voegt u een attribuut toe in de LDAP-directory (bijvoorbeeld UsersQuotaLimit) en voert u een gehele waarde voor dit attribuut in. De quotumwaarde wordt in bytes weergegeven. Geef hier alleen de naam van het attribuut op. Dit attribuut wordt alleen toegepast tijdens de eerste installatie en kan later handmatig worden gewijzigd in de {{contactsName}} sectie.",
+   "s": "Om een opslagquota voor een gebruiker in te stellen, voegt u een attribuut toe in de LDAP-directory (bijvoorbeeld UsersQuotaLimit) en voert u een gehele waarde voor dit attribuut in. De quotawaarde wordt in bytes weergegeven. Geef hier alleen de naam van het attribuut op. Dit attribuut wordt alleen toegepast tijdens de eerste configuratie en kan later handmatig worden gewijzigd in de sectie {{contactsName}}."
+  },
+  {
+   "id": "Login:ConfirmEmailChangeText",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The bare imperative after 'Om verder te gaan' is wrong, and the compound with the product name needs a hyphen.",
+   "was": "U heeft aangevraagd om het e-mailadres van uw {{organizationName}} {{productName}} account te wijzigen. Om verder te gaan, log in alstublieft met uw huidige inloggegevens.",
+   "s": "U heeft aangevraagd om het e-mailadres van uw {{organizationName}} {{productName}}-account te wijzigen. Meld u aan met uw huidige inloggegevens om verder te gaan."
+  },
+  {
+   "id": "Login:ErrorInvalidText",
+   "type": "extra_content",
+   "sev": "major",
+   "d": "The article is doubled: 'naar de de werkruimte'.",
+   "was": "Over 10 seconden wordt u doorverwezen naar de <1>de werkruimte</1>",
+   "s": "Over 10 seconden wordt u doorgestuurd naar de <1>werkruimte</1>"
+  },
+  {
+   "id": "Login:MessageEmailConfirmed",
+   "type": "incorrect_translation",
+   "sev": "minor",
+   "d": "'E-mail' reads as a message; the email address was activated.",
+   "was": "Uw e-mail is succesvol geactiveerd.",
+   "s": "Uw e-mailadres is succesvol geactiveerd."
+  },
+  {
+   "id": "Login:RecoverContactEmailPlaceholder",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "'Contact e-mail' is a split compound; the field asks for an email address.",
+   "was": "Contact e-mail",
+   "s": "E-mailadres voor contact"
+  },
+  {
+   "id": "Login:RegisterTextBodyAfterDomainsList",
+   "type": "missing_content",
+   "sev": "minor",
+   "d": "It is lost that the activation link is sent to the specified email address.",
+   "was": "Om te registreren, voert u uw e-mail in en klikt u op Stuur verzoek. U ontvangt een activatielink.",
+   "s": "Om te registreren, voert u uw e-mailadres in en klikt u op Stuur verzoek. Er wordt een bericht met een link om uw account te activeren naar het opgegeven adres gestuurd."
+  },
+  {
+   "id": "Login:RememberHelper",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "The bare imperative after 'Om ... in te stellen' is wrong in Dutch.",
+   "was": "De standaard sessieduur is 20 minuten. Vink deze optie aan om deze in te stellen op 1 jaar. Om uw eigen waarde in te stellen, ga naar Instellingen.",
+   "s": "De standaard sessieduur is 20 minuten. Vink deze optie aan om deze in te stellen op 1 jaar. Ga naar Instellingen om uw eigen waarde in te stellen."
+  },
+  {
+   "id": "MainBar:RequestActivation",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "The link also resends the deactivation and deletion emails, where 'Activatie' says the opposite.",
+   "was": "Activatie opnieuw aanvragen",
+   "s": "E-mail opnieuw aanvragen"
+  },
+  {
+   "id": "MainBar:RoomQuotaHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The subject 'Het aantal' is lost, so the plural 'Kamers' has a singular verb and the rooms themselves are 'exceeded'.",
+   "was": "Kamers staat op het punt overschreden te worden: {{currentValue}} / {{maxValue}}",
+   "s": "De limiet voor het aantal kamers wordt bijna overschreden: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:StorageAndUserHeader",
+   "type": "inconsistency",
+   "sev": "minor",
+   "d": "It says 'restrictions for admins' instead of the limit for their number, and has a period unlike the sibling headers.",
+   "was": "De beperkingen voor opslag en beheerders worden binnenkort overschreden.",
+   "s": "De limiet voor opslagruimte en het aantal beheerders wordt bijna overschreden"
+  },
+  {
+   "id": "MainBar:UserQuotaHeader",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'Het aantal ... staan' has a plural verb with a singular subject, and there is an extra period.",
+   "was": "Het aantal beheerders staan op het punt overschreden te worden: {{currentValue}} / {{maxValue}}.",
+   "s": "De limiet voor het aantal beheerders wordt bijna overschreden: {{currentValue}} / {{maxValue}}"
+  },
+  {
+   "id": "MainBar:UserTariffAlmostReachedForAdmins",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The last sentence is broken: a bare imperative after 'Om ...' and two 'om' clauses around it.",
+   "was": "Zodra de limiet is bereikt, worden alle gebruikers uitsluitend met gebruikersrechten toegevoegd. Om meer beheerders toe te kunnen voegen, <1>klik hier</1> om uw tariefplan te upgraden.",
+   "s": "Zodra de limiet is bereikt, worden alle gebruikers uitsluitend met gebruikersrechten toegevoegd. <1>Klik hier</1> om uw tariefplan te upgraden, zodat u meer beheerders kunt toevoegen."
+  },
+  {
+   "id": "MainBar:UserTariffReachedForAdmins",
+   "type": "grammar",
+   "sev": "major",
+   "d": "The last sentence is broken: a bare imperative after 'Om ...' and two 'om' clauses around it.",
+   "was": "Alle gebruikers worden uitsluitend met gebruikersrechten toegevoegd. Om meer beheerders toe te kunnen voegen, <1>klik hier</1> om uw tariefplan te upgraden.",
+   "s": "Alle gebruikers worden uitsluitend met gebruikersrechten toegevoegd. <1>Klik hier</1> om uw tariefplan te upgraden, zodat u meer beheerders kunt toevoegen."
+  },
+  {
+   "id": "Management:ChangeDomainDescription",
+   "type": "spelling",
+   "sev": "minor",
+   "d": "Jabber is a proper name, and the compound needs a hyphen.",
+   "was": "Als u de domeinnaam aanpast, kunnen sommige systemen niet meer werken. Na het aanpassen van de domeinnaam moet u de volgende instellingen opnieuw configureren: mail, account, jabber parameters.",
+   "s": "Als u de domeinnaam aanpast, kunnen sommige systemen niet meer werken. Na het aanpassen van de domeinnaam moet u de volgende instellingen opnieuw configureren: mail, account, Jabber-parameters."
+  },
+  {
+   "id": "Management:CreateSpaceDescription",
+   "type": "grammar",
+   "sev": "major",
+   "d": "'de toekomstige werkruimte naam' is English noun stacking.",
+   "was": "U heeft met succes uw domein aan uw IP-adres gekoppeld. Om de adresinstellingen van de werkruimte te bewerken, moet u de toekomstige werkruimte naam instellen",
+   "s": "U heeft met succes uw domein aan uw IP-adres gekoppeld. Om de adresinstellingen van de werkruimte te bewerken, moet u de naam van de toekomstige werkruimte instellen."
+  },
+  {
+   "id": "Management:DomainSettings",
+   "type": "spelling",
+   "sev": "major",
+   "d": "The compound is one word in Dutch.",
+   "was": "Domein instellingen",
+   "s": "Domeininstellingen"
+  },
+  {
+   "id": "Management:EncryptData",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'at rest' is left in English.",
+   "was": "Versleutel gegevens at rest",
+   "s": "Versleutel opgeslagen gegevens"
+  },
+  {
+   "id": "Management:EncryptDataDescription",
+   "type": "wrong_language",
+   "sev": "major",
+   "d": "'at rest' is left in English, and 'tijdens het opslaan' means while saving, not in storage.",
+   "was": "{{organizationName}} maakt gebruik van AES-256 versleuteling om gegevens at rest tijdens het opslaan te beschermen.",
+   "s": "{{organizationName}} maakt gebruik van AES-256-versleuteling om gegevens in de opslag te beschermen."
+  },
+  {
+   "id": "Metadata:AITimeout",
+   "type": "grammar",
+   "sev": "minor",
+   "d": "Wrong tense: the run has already failed, so the past tense is needed.",
+   "was": "AI is niet op tijd klaar. Probeer het later opnieuw.",
+   "s": "AI was niet op tijd klaar. Probeer het later opnieuw."
+  },
+  {
+   "id": "Metadata:Discard",
+   "type": "incorrect_translation",
+   "sev": "major",
+   "d": "'Negeren' means ignore; the button throws away the AI results.",
+   "was": "Negeren",
+   "s": "Verwerpen"
+  }
+ ]
+}

@@ -385,6 +385,22 @@ where the plugin refuses it.
 - **WHEN** the plugin does not create the folder
 - **THEN** the plugin's error is shown and nothing joins the list
 
+### Requirement: Plugin's own sections in the selector it opens
+
+The file selector a plugin opens SHALL list after the portal's sections those the plugin passes to it, and no others
+of any plugin. Where the selector picks files, a file of such a section can be selected too. The choice made in the
+section SHALL be given to the section, and the choice made in the portal's sections to the selector's own callback.
+
+#### Scenario: File of the plugin's section
+
+- **WHEN** a user selects a file in the plugin's section of its selector and confirms
+- **THEN** the plugin gets that file and the folder it is in
+
+#### Scenario: File of the portal after a visit to the section
+
+- **WHEN** the user goes back to the list of sections and selects a file of the portal instead
+- **THEN** the plugin gets the portal's file, and nothing of its section
+
 ### Requirement: Entries on the Home page
 
 A plugin's navigation item with a card SHALL join the apps block of the Home page and open its page or run its own

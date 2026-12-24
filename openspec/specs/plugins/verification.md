@@ -131,24 +131,28 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **What a plugin can show** | | |
 | Create dialog and modal dialog | `create-dialog-sample.spec.ts:91-212`; `modal-dialog-sample.spec.ts:85-197` | E2E-CONFIRMED |
 | Selectors | `selector.spec.ts:131-444` | E2E-CONFIRMED |
-| AI chat section in the file selector only on request | `packages/client/src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:102, 110` | UNIT-CONFIRMED |
+| AI chat section in the file selector only on request | `packages/client/src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:109, 117` | UNIT-CONFIRMED |
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:83, 104, 134`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:94-170`; `api-sample.spec.ts:119-200`; `navigation-sample.spec.ts:91, 121` | E2E-CONFIRMED |
 | Floating progress in Settings and Developer Tools too | `floating-operations.spec.ts:264`; `packages/client/src/pages/Home/Hooks/__tests__/usePluginOperations.onLoad.test.ts:84, 93`; `packages/client/src/store/__tests__/PluginStore.floatingOperations.test.ts:59, 67` | E2E-CONFIRMED |
 | Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:128` | UNIT-CONFIRMED |
 | **Plugin sections in the Copy window** | | |
-| Section after the portal's own; a file copied to its folder; the plugin's message and the closed window; Copy here off where the plugin refuses it | `files-selector.spec.ts:217` | E2E-CONFIRMED |
+| Section after the portal's own; a file copied to its folder; the plugin's message and the closed window; Copy here off where the plugin refuses it | `files-selector.spec.ts:271` | E2E-CONFIRMED |
 | Files and folders given to the plugin with the chosen folder; the window closed only when it finishes, not when the user left it | `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:158, 192` | UNIT-CONFIRMED |
-| Failed copy: the plugin's error, the window kept | `files-selector.spec.ts:274`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:180` | E2E-CONFIRMED |
-| Search by the plugin, a failed one keeps the folder; folder, search and next page asked with their request | `files-selector.spec.ts:329`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:108` | E2E-CONFIRMED |
-| Section that fails to load goes back to the list of sections | `files-selector.spec.ts:351` | E2E-CONFIRMED |
+| Failed copy: the plugin's error, the window kept | `files-selector.spec.ts:328`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:180` | E2E-CONFIRMED |
+| Search by the plugin, a failed one keeps the folder; folder, search and next page asked with their request | `files-selector.spec.ts:383`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:108` | E2E-CONFIRMED |
+| Section that fails to load goes back to the list of sections | `files-selector.spec.ts:405` | E2E-CONFIRMED |
 | Role, device and people filters; order by plugin; a changed and a removed section; a plugin that is switched off | `packages/client/src/store/__tests__/PluginStore.filesSelector.test.ts:108, 123, 142, 165` | UNIT-CONFIRMED |
-| No section in the Move window | `files-selector.spec.ts:365` | E2E-CONFIRMED |
+| No section in the Move window | `files-selector.spec.ts:419` | E2E-CONFIRMED |
 | No section when copying from a private room, or with a private room or its file selected | `packages/client/src/components/FilesSelector/__tests__/utils.test.ts:160, 166` | UNIT-CONFIRMED |
-| Section icon in the portal's colour where the SVG asks for it | `files-selector.spec.ts:254`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:95` | E2E-CONFIRMED |
+| None of these sections in a selector a plugin opens | `packages/client/src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:123` | UNIT-CONFIRMED |
+| Section icon in the portal's colour where the SVG asks for it | `files-selector.spec.ts:308`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:95` | E2E-CONFIRMED |
 | **Entries of a plugin's section** | | |
-| Files and disabled folders greyed out, not opened | `files-selector.spec.ts:217` | E2E-CONFIRMED |
-| New folder where the plugin offers it, created in the open folder, listed and opened; a refused one with the plugin's error | `files-selector.spec.ts:289`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:140` | E2E-CONFIRMED |
+| Files and disabled folders greyed out, not opened | `files-selector.spec.ts:271` | E2E-CONFIRMED |
+| New folder where the plugin offers it, created in the open folder, listed and opened; a refused one with the plugin's error | `files-selector.spec.ts:343`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:140` | E2E-CONFIRMED |
+| **Plugin's own sections in the selector it opens** | | |
+| A file of the section given to the section with its folder; a disabled folder greyed out; submit off until a file is selected where the plugin refuses the folder | `files-selector.spec.ts:442`; `packages/client/src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:129` | E2E-CONFIRMED |
+| A portal file chosen after a visit to the section given to the selector's own callback | `files-selector.spec.ts:463` | E2E-CONFIRMED |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:104, 129, 143, 495, 528, 545, 578, 609, 671` | E2E-CONFIRMED |
 | A card opens the first named section the reader can enter, Developer Tools only for those who can open it | `packages/client/src/pages/Dashboard/__tests__/utils.test.ts:48-85` | UNIT-CONFIRMED |

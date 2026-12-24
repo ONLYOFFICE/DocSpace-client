@@ -59,6 +59,7 @@ test.describe.configure({ mode: "default" });
 
 const CRM = { name: "crm" };
 const OFFLINE = { name: "offline" };
+const ATTACH = { name: "attach" };
 const PAGE_URL = "/rooms/personal/filter?folder=12764";
 const DOCX_ROW = 3;
 
@@ -153,6 +154,59 @@ export default {
   addFilesSelectorItem: (added) => items.set(added.key, added),
   getFilesSelectorItems: () => items,
   updateFilesSelectorItem: (updated) => items.set(updated.key, updated),
+};
+`;
+
+const attachSource = () => `
+${CRM_SECTION}
+
+const attached = (title) => ({
+  actions: ["show-toast", "close-selector"],
+  toastProps: [{ type: "success", title }],
+});
+
+const item = {
+  key: "attach-file",
+  label: "Attach a file",
+  icon: "icon.svg",
+  onItemClick: () => ({
+    actions: ["show-selector"],
+    selectorProps: {
+      type: "files",
+      props: {
+        submitButtonLabel: "Attach",
+        openRoot: true,
+        withBreadCrumbs: true,
+        filterParam: 3,
+        getIsDisabled: ({ selectedItemId, selectedFileInfo }) =>
+          !selectedItemId || !selectedFileInfo,
+        onSubmit: ({ selectedFileInfo }) =>
+          attached(selectedFileInfo.title + " from the portal"),
+        sections: [
+          {
+            ...section,
+            getItems: async (request) => ({
+              ...(await section.getItems(request)),
+              isSubmitDisabled: true,
+            }),
+            onSubmit: ({ file, folderTitle }) =>
+              attached(file.id + " from " + folderTitle),
+          },
+        ],
+      },
+    },
+  }),
+};
+
+const items = new Map([[item.key, item]]);
+
+export default {
+  ${LIFECYCLE}
+  contextMenuItems: items,
+  addContextMenuItem: (added) => items.set(added.key, added),
+  getContextMenuItems: () => items,
+  getContextMenuItemsKeys: () => [...items.keys()],
+  updateContextMenuItem: (updated) => items.set(updated.key, updated),
 };
 `;
 
@@ -366,5 +420,63 @@ test.describe("Plugin sections in the copy window", () => {
     await openWindow(page, "move-to");
 
     await expect(row(page, "CRM")).toHaveCount(0);
+  });
+});
+
+test.describe("Plugin sections in the selector the plugin opens", () => {
+  const submit = (page: Page) => page.getByTestId("selector_submit_button");
+
+  test.beforeEach(async ({ mockRequest, page, baseUrl }: PortalFixtures) => {
+    mockRequest.use(
+      ...portalHandlers(),
+      ...fakePlugins([ATTACH], "ContextMenu", attachSource, ICON_SVG),
+    );
+
+    await openWithPlugins(page, `${baseUrl}${PAGE_URL}`, [ATTACH]);
+    await openMenu(page);
+    await page.getByTestId("option_info").hover();
+    await page.locator("#attach-file").click();
+    await expect(row(page, "CRM")).toBeVisible();
+  });
+
+  test("A file of the plugin's section is given to the plugin", async ({
+    page,
+  }) => {
+    await row(page, "CRM").click();
+    await row(page, "Deals").click();
+    await expect(row(page, "Locked deal")).toBeDisabled();
+    await expect(submit(page)).toBeDisabled();
+
+    await row(page, "Price list").click();
+    await expect(submit(page)).toBeEnabled();
+    await expectScreenshot(page, [
+      "desktop",
+      "plugins-files-selector",
+      "files-selector_section-file.png",
+    ]);
+
+    await submit(page).click();
+    await expect(toast(page, "Price list.xlsx from Deals")).toBeVisible();
+    await expect(submit(page)).toHaveCount(0);
+  });
+
+  test("A file of the portal is still given to the selector's own callback", async ({
+    page,
+  }) => {
+    await row(page, "CRM").click();
+    await row(page, "Deals").click();
+    await row(page, "Price list").click();
+    await expect(submit(page)).toBeEnabled();
+
+    await crumb(page, "Apps").click();
+    await expect(row(page, "Rooms")).toBeVisible();
+    await expect(submit(page)).toBeDisabled();
+
+    await row(page, "Files").click();
+    await row(page, "ONLYOFFICE Sample Document").first().click();
+    await submit(page).click();
+
+    await expect(toast(page, "from the portal")).toBeVisible();
+    await expect(submit(page)).toHaveCount(0);
   });
 });

@@ -37,9 +37,11 @@ import { render } from "@testing-library/react";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  Actions,
   FilterType,
   type TFilesSelector,
 } from "@onlyoffice/docspace-plugin-sdk";
+import type { TFilesSelectorSection } from "@onlyoffice/apps-ui-kit/selectors/Files/FilesSelector.types";
 
 import PluginFilesSelector from "../PluginFilesSelector";
 
@@ -54,6 +56,8 @@ vi.mock("@onlyoffice/apps-ui-kit/selectors/Files", () => ({
   },
 }));
 
+const dispatchMessage = vi.fn(() => Promise.resolve());
+
 const renderSelector = (
   installed: string[],
   extra: Partial<TFilesSelector> = {},
@@ -67,6 +71,9 @@ const renderSelector = (
       }}
       selectedFolderStore={{ rootFolderType: null }}
       appsStore={{ isInstalled: (id: string) => installed.includes(id) }}
+      pluginStore={{
+        getPluginIconUrl: (name: string, icon: string) => `/${name}/${icon}`,
+      }}
     >
       <PluginFilesSelector
         pluginSelectorProps={{
@@ -74,7 +81,7 @@ const renderSelector = (
           getIsDisabled: () => false,
           ...extra,
         }}
-        dispatchMessage={() => Promise.resolve()}
+        dispatchMessage={dispatchMessage}
         pluginName="email-viewer"
       />
     </Provider>,
@@ -111,5 +118,57 @@ describe("PluginFilesSelector sections", () => {
     renderSelector(["ai-rooms", "ai-forms"], { withAIChat: true });
 
     expect(selectorProps.current.withAIRoomsTreeFolder).toBe(true);
+  });
+
+  it("adds no section of the plugin unless it passes one", () => {
+    renderSelector([]);
+
+    expect(selectorProps.current.extraSections).toBeUndefined();
+  });
+
+  it("draws the plugin's section and gives what the user picked in it to the plugin", async () => {
+    const message = { actions: [Actions.closeSelector] };
+    const onSubmit = vi.fn(() => message);
+    renderSelector([], {
+      sections: [
+        {
+          key: "crm",
+          label: "CRM",
+          icon: "crm.png",
+          getItems: async () => ({
+            items: [
+              { id: 7, label: "Offer.docx", itemType: "file", icon: "o.svg" },
+            ],
+            isSubmitDisabled: true,
+          }),
+          onSubmit,
+        },
+      ],
+    });
+
+    const [section] = selectorProps.current
+      .extraSections as TFilesSelectorSection[];
+    expect(section).toMatchObject({ id: "crm", label: "CRM" });
+    expect(section.icon.props).toMatchObject({ src: "/email-viewer/crm.png" });
+    expect(await section.getItems({ search: "", startIndex: 0 })).toMatchObject(
+      {
+        items: [{ id: 7, isFile: true, icon: "/email-viewer/o.svg" }],
+        isSubmitDisabled: true,
+      },
+    );
+
+    const selection = {
+      folderTitle: "CRM",
+      file: { id: 7, label: "Offer.docx" },
+      fileName: "",
+      isChecked: false,
+    };
+    await section.onSubmit(selection);
+
+    expect(onSubmit).toHaveBeenCalledWith(selection);
+    expect(dispatchMessage).toHaveBeenCalledWith({
+      message,
+      pluginName: "email-viewer",
+    });
   });
 });

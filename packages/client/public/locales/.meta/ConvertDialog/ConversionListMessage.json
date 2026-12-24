@@ -3,7 +3,7 @@
   "content": "The following files will be converted to the Office Open XML format for faster editing:",
   "content_en_sha1_hash": "6040c3e0f34524d6811deed39e2dac5e43d851ab",
   "created_at": "2026-12-22T07:58:44.000Z",
-  "updated_at": "2026-12-22T08:28:22.000Z",
+  "updated_at": "2026-12-23T14:48:32.984Z",
   "comment": {
     "text": "Upload confirmation side panel. Introduces the list below it: the uploaded files that need conversion, each shown with its icon, its name and the format it becomes (.docx, .xlsx, .pptx). Ends with a colon because the list follows; there may be one file or many.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/dialogs/ConvertDialog/index.js",
-      "line_number": 197,
-      "context": ") : (\n<Text>\n{uploadFiles.length\n? t(\"ConversionListMessage\")\n: t(\"ConversionMessage\")}\n</Text>\n)}",
+      "line_number": 187,
+      "context": ": t(\"Common:OpenFileMessage\")}\n </Text>\n ) : (\n <Text>\n {uploadFiles.length\n ? t(\"ConversionListMessage\")\n : t(\"ConversionMessage\")}\n </Text>\n )}\n </div>\n {uploadFiles.length ? (",
       "module": "/packages/client"
     }
   ],

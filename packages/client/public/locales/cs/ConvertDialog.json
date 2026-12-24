@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "Následující soubory budou převedeny do formátu Office Open XML pro rychlejší úpravy:",
   "ConversionMessage": "Všechny nahrané dokumenty budou převedeny do formátu Office Open XML (docx, xlsx nebo pptx) pro rychlejší úpravy.",
+  "ConversionOtherFilesNote": "Ostatní soubory budou nahrány ve svých vlastních formátech.",
   "ConvertedFileDestination": "Kopie souboru bude vytvořena v <strong>{{folderTitle}}</strong>složce.",
   "FileUploadTitle": "Nahrávání souborů",
   "InfoCreateFileIn": "Nový '{{fileTitle}}' soubor je vytvořen v '{{folderTitle}}'"

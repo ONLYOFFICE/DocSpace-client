@@ -100,9 +100,9 @@ export const openWithPlugins = async (
   url: string,
   plugins: TFakePlugin[],
 ) => {
-  const loaded = plugins.map(({ name }) =>
-    page.waitForResponse(`**/plugins/${name}/plugin.js`),
-  );
+  const loaded = plugins
+    .filter(({ enabled = true }) => enabled)
+    .map(({ name }) => page.waitForResponse(`**/plugins/${name}/plugin.js`));
   await page.goto(url);
   await Promise.all(loaded);
 };

@@ -280,7 +280,9 @@ test.describe("Theme plugin scope", () => {
     );
 
     await page.addInitScript(
-      ([key, value]) => localStorage.setItem(key, value),
+      ([key, value]) => {
+        if (window === window.top) localStorage.setItem(key, value);
+      },
       [
         CACHE_KEY,
         JSON.stringify({

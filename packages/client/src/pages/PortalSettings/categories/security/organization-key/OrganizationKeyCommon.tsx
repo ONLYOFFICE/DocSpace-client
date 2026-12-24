@@ -270,24 +270,26 @@ export const CallerPasswordDialog = ({
         </div>
       </ModalDialog.Body>
       <ModalDialog.Footer>
-        <Button
-          primary
-          size={ButtonSize.normal}
-          label={submitLabel}
-          scale
-          isDisabled={!password}
-          isLoading={isLoading}
-          testId={testIds.submit}
-          onClick={submit}
-        />
-        <Button
-          size={ButtonSize.normal}
-          label={t("Common:CancelButton")}
-          scale
-          isDisabled={isLoading}
-          testId={testIds.cancel}
-          onClick={onClose}
-        />
+        <div className={styles.stackedButtons}>
+          <Button
+            primary
+            size={ButtonSize.normal}
+            label={submitLabel}
+            scale
+            isDisabled={!password}
+            isLoading={isLoading}
+            testId={testIds.submit}
+            onClick={submit}
+          />
+          <Button
+            size={ButtonSize.normal}
+            label={t("Common:CancelButton")}
+            scale
+            isDisabled={isLoading}
+            testId={testIds.cancel}
+            onClick={onClose}
+          />
+        </div>
       </ModalDialog.Footer>
     </ModalDialog>
   );

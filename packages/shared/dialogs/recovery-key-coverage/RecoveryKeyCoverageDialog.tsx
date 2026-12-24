@@ -105,21 +105,23 @@ const RecoveryKeyCoverageDialog = ({
       </ModalDialog.Body>
 
       <ModalDialog.Footer>
-        <Button
-          scale
-          primary
-          onClick={onAllow}
-          size={ButtonSize.normal}
-          label={t("Common:RecoveryKeyCoverageAccept")}
-          isLoading={isLoading}
-        />
-        <Button
-          scale
-          onClick={onDecline}
-          size={ButtonSize.normal}
-          label={t("Common:RecoveryKeyCoverageDecline")}
-          isDisabled={isLoading}
-        />
+        <div className={styles.buttons}>
+          <Button
+            scale
+            primary
+            onClick={onAllow}
+            size={ButtonSize.normal}
+            label={t("Common:RecoveryKeyCoverageAccept")}
+            isLoading={isLoading}
+          />
+          <Button
+            scale
+            onClick={onDecline}
+            size={ButtonSize.normal}
+            label={t("Common:RecoveryKeyCoverageDecline")}
+            isDisabled={isLoading}
+          />
+        </div>
       </ModalDialog.Footer>
     </ModalDialog>
   );

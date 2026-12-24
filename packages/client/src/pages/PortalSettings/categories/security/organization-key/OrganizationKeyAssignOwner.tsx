@@ -182,36 +182,38 @@ export const AssignOwnerDialog = ({
         </div>
       </ModalDialog.Body>
       <ModalDialog.Footer>
-        {canHandOver ? (
+        <div className={styles.stackedButtons}>
+          {canHandOver ? (
+            <Button
+              label={
+                room.archived ? t("Common:RestoreAccess") : t("Common:OrganizationKeyRoomAddMember")
+              }
+              size={ButtonSize.normal}
+              scale
+              primary
+              testId="organization_key_room_owner_add"
+              onClick={() => setIsAdding(true)}
+            />
+          ) : (
+            <Button
+              label={t("Common:OrganizationKeyRoomAssignOwner")}
+              size={ButtonSize.normal}
+              scale
+              primary
+              isLoading={isSending}
+              testId="organization_key_room_owner_confirm"
+              onClick={onConfirm}
+            />
+          )}
           <Button
-            label={
-              room.archived ? t("Common:RestoreAccess") : t("Common:OrganizationKeyRoomAddMember")
-            }
+            label={t("Common:CancelButton")}
             size={ButtonSize.normal}
             scale
-            primary
-            testId="organization_key_room_owner_add"
-            onClick={() => setIsAdding(true)}
+            isDisabled={isSending}
+            testId="organization_key_room_owner_cancel"
+            onClick={onClose}
           />
-        ) : (
-          <Button
-            label={t("Common:OrganizationKeyRoomAssignOwner")}
-            size={ButtonSize.normal}
-            scale
-            primary
-            isLoading={isSending}
-            testId="organization_key_room_owner_confirm"
-            onClick={onConfirm}
-          />
-        )}
-        <Button
-          label={t("Common:CancelButton")}
-          size={ButtonSize.normal}
-          scale
-          isDisabled={isSending}
-          testId="organization_key_room_owner_cancel"
-          onClick={onClose}
-        />
+        </div>
       </ModalDialog.Footer>
     </ModalDialog>
   );

@@ -49,3 +49,11 @@
   letter-spacing: 0.5px;
   user-select: all;
 }
+
+// One under the other: the translated answers are longer than half a phone screen.
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}

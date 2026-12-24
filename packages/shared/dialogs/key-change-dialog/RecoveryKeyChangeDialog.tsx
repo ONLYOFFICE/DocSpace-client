@@ -193,21 +193,23 @@ const RecoveryKeyChangeDialog = ({
       </ModalDialog.Body>
 
       <ModalDialog.Footer>
-        <Button
-          scale
-          primary
-          onClick={onAccept}
-          size={ButtonSize.normal}
-          label={t("Common:KeyChangedAccept")}
-          isLoading={isLoading}
-        />
-        <Button
-          scale
-          onClick={onRefuse}
-          size={ButtonSize.normal}
-          label={t("Common:KeyChangedRefuse")}
-          isDisabled={isLoading}
-        />
+        <div className={styles.buttons}>
+          <Button
+            scale
+            primary
+            onClick={onAccept}
+            size={ButtonSize.normal}
+            label={t("Common:KeyChangedAccept")}
+            isLoading={isLoading}
+          />
+          <Button
+            scale
+            onClick={onRefuse}
+            size={ButtonSize.normal}
+            label={t("Common:KeyChangedRefuse")}
+            isDisabled={isLoading}
+          />
+        </div>
       </ModalDialog.Footer>
     </ModalDialog>
   );

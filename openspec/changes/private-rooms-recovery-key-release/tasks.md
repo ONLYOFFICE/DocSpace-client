@@ -108,7 +108,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 12.2 The texts about the check and about returned files after a deletion or an exposed key read more simply; the metadata of the translated keys of group 11 keeps the former content and hash until 2.4. Verify: `UT wordings.test.ts`; UT of the folder `organization-key`; `texts.mjs`; locales
 - [x] 12.3 The guide: the section on what to settle before the key is created, the users of embedded rooms, what the check compares. Verify: every label it quotes exists in `Common.json`
 - [x] 12.4 `texts.md`: the questions say what was decided, and `texts.mjs` also renews the last column of the corrected texts. Verify: `texts.mjs`; the number of texts under the questions
-- [ ] 12.5 The E2E specs that quote or show a text of 12.1 or 12.2 once in Docker, without the comparison of screenshots, then ask for the push: `private-rooms-section`, the specs of the recovery key and `private/private-recovery-key` of the SDK. The screenshots, those of the Private section, the dashboard, the apps settings and the room dialogs included, are renewed in 2.5. Verify: the totals in this line
+- [x] 12.5 The E2E specs that quote or show a text of 12.1 or 12.2 once in Docker, without the comparison of screenshots, then ask for the push: `private-rooms-section`, the specs of the recovery key and `private/private-recovery-key` of the SDK. The screenshots, those of the Private section, the dashboard, the apps settings and the room dialogs included, are renewed in 2.5. Done on 2026-12-24: client 243 passed, the specs of Keys management and the dashboard among them, SDK 5 passed
 
 ## Workflow follow-up
 

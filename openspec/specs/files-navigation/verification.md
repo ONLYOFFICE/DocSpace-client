@@ -36,7 +36,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Editing icon; hover list with an anonymous editor; scroll past the maximum height; no photo for an anonymous editor; phone modal closed by the backdrop | `editors-tooltip.spec.ts:62, 72, 102, 123, 165, 172, 195, 213` | E2E-CONFIRMED |
 | **Sorting and filtering** | | |
 | Filter resets paging; sort saved per user; Rooms loaded 100 per page | `packages/client/src/store/filesStore/__tests__/FilesStore.filter.test.ts:63, 76, 95` | UNIT-CONFIRMED |
-| A room of the AI section saves no sort; a knowledge base opens by the date added, newest first | `packages/client/src/store/filesStore/__tests__/FilesStore.filter.test.ts:135`, `packages/client/src/helpers/__tests__/createFolderNavigation.knowledgeBase.test.ts:31` | UNIT-CONFIRMED |
+| A room of the AI section saves no sort; a knowledge base opens by the date added, newest first | `packages/client/src/store/filesStore/__tests__/FilesStore.filter.test.ts:135`, `packages/client/src/helpers/__tests__/createFolderNavigation.knowledgeBase.test.ts:31`, `packages/client/src/store/__tests__/CreateEditRoomStore.openNewRoom.test.ts:78` | UNIT-CONFIRMED |
 | A knowledge base offers the sorts of its columns: name, who added, date added, size | `packages/client/src/pages/Home/Section/Filter/index.js` (`getSortData`) | CODE-ONLY |
 | Clearing the filter of a knowledge base returns to the sort by the date added | `packages/client/src/pages/Home/Section/Filter/index.js` (`clearAll`), `packages/client/src/components/EmptyContainer/EmptyFilterContainer.js` (`onResetFilter`) | CODE-ONLY |
 | **Loading a list in pages** | | |

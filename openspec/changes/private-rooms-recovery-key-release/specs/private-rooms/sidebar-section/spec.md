@@ -110,3 +110,18 @@ The system SHALL show, when the unfiltered section list is empty and the user's 
 #### Scenario: Portal without a recovery key
 - **WHEN** the files settings carry no recovery key
 - **THEN** Common:EncryptedRoomsNoKeyDescription is shown
+
+### Requirement: Apps catalog titles the E2E rooms app Private
+The system SHALL title the E2E rooms app Common:Private in the apps catalog, the same label as the sidebar section. Its description stays Common:DashboardE2eRoomsDescription. The name "Rooms E2E" SHALL NOT appear anywhere in the client.
+
+#### Scenario: Catalog on a standalone portal
+- **WHEN** an administrator of a standalone portal opens the apps settings
+- **THEN** the E2E rooms app is listed as Common:Private with its description, and can be switched off and on
+
+#### Scenario: Portal with a recovery key
+- **WHEN** the files settings the page holds carry a recovery key, active or disabled
+- **THEN** Common:DashboardE2eRoomsDescriptionWithRecoveryKey is shown in the place of Common:DashboardE2eRoomsDescription
+
+#### Scenario: Portal without a recovery key
+- **WHEN** the files settings carry no recovery key
+- **THEN** Common:DashboardE2eRoomsDescription is shown

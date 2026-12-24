@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "Você pode excluir ou ativar posteriormente os convidados desativados, se necessário.",
   "DisableUser": "Desativar usuário",
   "DisableUserDescription": "Se você desabilitar este usuário, ele não conseguirá fazer login no espaço de trabalho, enquanto seus documentos e dados permanecerão intactos.",
+  "DisableUserFileKeys": "As chaves dos arquivos nas salas criptografadas são a exceção: elas serão excluídas, e os arquivos que mais ninguém consegue abrir podem ser perdidos para sempre.",
   "DisableUsers": "Desabilitar usuários",
   "DisableUsersDescription": "Se você desabilitar esses usuários, eles não conseguirão fazer login no espaço de trabalho, enquanto seus documentos e dados permanecerão intactos.",
   "EnableGuest": "Habilitar convidado",

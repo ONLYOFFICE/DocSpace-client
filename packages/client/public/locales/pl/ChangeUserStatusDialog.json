@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "W razie potrzeby możesz później usunąć lub włączyć wyłączonych gości.",
   "DisableUser": "Wyłącz użytkownika",
   "DisableUserDescription": "Jeśli wyłączysz tego użytkownika, nie będzie mógł zalogować się w przestrzeni roboczej. Jego dokumenty i dane pozostaną nienaruszone.",
+  "DisableUserFileKeys": "Wyjątkiem są klucze do plików w zaszyfrowanych pokojach: zostaną usunięte, a pliki, których nikt inny nie może otworzyć, mogą zostać bezpowrotnie utracone.",
   "DisableUsers": "Wyłącz użytkowników",
   "DisableUsersDescription": "Jeśli wyłączysz tych użytkowników, nie będą mogli zalogować się w przestrzeni roboczej. Ich dokumenty i dane pozostaną nienaruszone.",
   "EnableGuest": "Włącz gościa",

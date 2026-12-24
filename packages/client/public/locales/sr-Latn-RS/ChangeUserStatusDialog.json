@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "Kasnije možete obrisati ili omogućiti onemogućene goste po potrebi.",
   "DisableUser": "Onemogući korisnika",
   "DisableUserDescription": "Ako Onemogućite ovog korisnika, on/ona neće moći da se prijavi na radni prostor, dok će njegovi/njeni dokumenti i podaci ostati netaknuti.",
+  "DisableUserFileKeys": "Izuzetak su ključevi za datoteke u šifrovanim sobama: oni će biti izbrisani, a datoteke koje niko drugi ne može da otvori mogu biti zauvek izgubljene.",
   "DisableUsers": "Onemogući korisnike",
   "DisableUsersDescription": "Ako onemogućite ove korisnike, oni neće moći da se prijave na radni prostor, dok će njihovi dokumenti i podaci ostati netaknuti.",
   "EnableGuest": "Omogući gosta",

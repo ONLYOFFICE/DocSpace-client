@@ -1,13 +1,13 @@
 {
   "key_path": "OrganizationKeyCarryOverNewWords",
-  "content": "Enter the 24 words of the new key. They are only compared with the key of this portal.",
-  "content_en_sha1_hash": "49d050c5c62ceaa5572676d84504a72bb8c4b6ee",
+  "content": "Enter the 24 words of the new key. They are only compared with the key of this workspace.",
+  "content_en_sha1_hash": "627545242b299c6dfed5812a0bb594e1fb70fe19",
   "created_at": "2026-12-22T19:57:08.787Z",
-  "updated_at": "2026-12-22T19:58:45.976Z",
+  "updated_at": "2026-12-24T15:35:00.000Z",
   "comment": {
-    "text": "Prompt of the second step: the 24-word recovery phrase of the new organization key. The words are compared with the portal's key and then dropped; nothing is sent.",
+    "text": "Prompt of the second step: the 24-word recovery phrase of the new organization key. The words are compared with the workspace's key and then dropped; nothing is sent.",
     "is_auto": true,
-    "updated_at": "2026-12-22T19:58:45.976Z",
+    "updated_at": "2026-12-24T15:35:00.000Z",
     "model": "claude-opus-5-6"
   },
   "usage": [

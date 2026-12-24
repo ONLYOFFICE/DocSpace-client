@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "Gerekirse devre dışı bırakılan konukları daha sonra silebilir veya etkinleştirebilirsiniz.",
   "DisableUser": "Kullanıcıyı devre dışı bırak",
   "DisableUserDescription": "Bu kullanıcıyı Devre Dışı Bırakırsanız, çalışma alanında oturum açamayacak fakat belgeleri ve verileri bozulmadan kalacaktır.",
+  "DisableUserFileKeys": "Şifreli odalardaki dosyaların anahtarları bunun istisnasıdır: anahtarlar silinecek ve başka kimsenin açamadığı dosyalar kalıcı olarak kaybedilebilir.",
   "DisableUsers": "Kullanıcıları devre dışı bırak",
   "DisableUsersDescription": "Bu kullanıcıları Devre Dışı Bırakırsanız, çalışma alanında oturum açamayacaklar fakat belgeleri ve verileri bozulmadan kalacaktır.",
   "EnableGuest": "Konuğu etkinleştir",

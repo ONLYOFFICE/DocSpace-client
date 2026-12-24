@@ -1,14 +1,14 @@
 {
   "key_path": "RestoreAccessWrongWords",
-  "content": "These words do not belong to the organization key of this portal.",
-  "content_en_sha1_hash": "3d0e0b07bf8a60b7a50812d81e47f116d07d80c3",
+  "content": "These words do not belong to the organization key of this workspace.",
+  "content_en_sha1_hash": "4e3938fd293c65d62157efead25bb3877aa9318d",
   "created_at": "2026-12-15T14:56:55.322Z",
-  "updated_at": "2026-12-15T14:57:37.921Z",
+  "updated_at": "2026-12-24T15:35:00.000Z",
   "comment": {
-    "text": "Error under the 24-word field of the Restore access dialog when the words are a valid phrase but of another key than the organization key of this portal.",
+    "text": "Error under the 24-word field of the Restore access dialog when the words are a valid phrase but of another key than the organization key of this workspace.",
     "is_auto": true,
-    "updated_at": "2026-12-15T14:57:37.921Z",
-    "model": "claude-opus-5-5"
+    "updated_at": "2026-12-24T15:35:00.000Z",
+    "model": "claude-opus-5-6"
   },
   "usage": [
     {

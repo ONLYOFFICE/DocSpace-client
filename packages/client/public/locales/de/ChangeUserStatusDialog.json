@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "Sie können die deaktivierten Gäste später löschen oder wieder aktivieren, falls erforderlich.",
   "DisableUser": "Benutzer deaktivieren",
   "DisableUserDescription": "Wenn Sie diesen Benutzer deaktivieren, kann er sich nicht mehr beim Arbeitsbereich anmelden, während seine Dokumente und Daten intakt bleiben.",
+  "DisableUserFileKeys": "Die Ausnahme sind die Schlüssel zu Dateien in verschlüsselten Räumen: Sie werden gelöscht, und Dateien, die sonst niemand öffnen kann, können endgültig verloren gehen.",
   "DisableUsers": "Benutzer deaktivieren",
   "DisableUsersDescription": "Wenn Sie diese Benutzer deaktivieren, können sie sich nicht mehr beim Arbeitsbereich anmelden, während ihre Dokumente und Daten intakt bleiben.",
   "EnableGuest": "Gast aktivieren",

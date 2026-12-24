@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "Puteți șterge sau activa ulterior invitații dezactivați, dacă este cazul.",
   "DisableUser": "Dezactivare utilizator",
   "DisableUserDescription": "Dacă dezactivați acești utilizatori, acesta nu va putea să se conecteze la spațiul de lucru, în timp ce documentele și datele asociate vor rămâne intacte.",
+  "DisableUserFileKeys": "Cheile fișierelor din sălile criptate fac excepție: acestea vor fi șterse, iar fișierele pe care nimeni altcineva nu le poate deschide pot fi pierdute definitiv.",
   "DisableUsers": "Dezactivare utilizatori",
   "DisableUsersDescription": "Dacă dezactivați acești utilizatori, acesta nu va putea să se conecteze la spațiul de lucru, în timp ce documentele și datele asociate vor rămâne intacte.",
   "EnableGuest": "Activare invitat",

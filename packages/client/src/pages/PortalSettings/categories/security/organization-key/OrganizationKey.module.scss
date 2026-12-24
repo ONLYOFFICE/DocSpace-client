@@ -49,6 +49,14 @@
   margin-top: 8px;
 }
 
+// A long label takes a second line on a phone instead of being cut.
+.tab .actions > button {
+  height: auto;
+  min-height: 32px;
+  padding-block: 5px;
+  white-space: normal;
+}
+
 .fingerprint {
   font-family: "Roboto Mono", monospace;
   font-size: 12px;

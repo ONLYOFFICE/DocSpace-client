@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "Zakázané hosty můžete později v případě potřeby odstranit nebo povolit.",
   "DisableUser": "Zakázat uživatele",
   "DisableUserDescription": "Pokud tohoto uživatele zakážete, nebude se moci přihlásit do pracovního prostoru, zatímco jeho dokumenty a data zůstanou nedotčeny.",
+  "DisableUserFileKeys": "Výjimkou jsou klíče k souborům v šifrovaných místnostech: budou odstraněny a soubory, které nikdo jiný nemůže otevřít, mohou být nenávratně ztraceny.",
   "DisableUsers": "Zakázat uživatele",
   "DisableUsersDescription": "Pokud tyto uživatele zakážete, nebudou se moci přihlásit do pracovního prostoru, zatímco jejich dokumenty a data zůstanou nedotčeny.",
   "EnableGuest": "Povolit hosta",

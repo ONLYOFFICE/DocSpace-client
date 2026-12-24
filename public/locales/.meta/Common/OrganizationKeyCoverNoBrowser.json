@@ -1,9 +1,9 @@
 {
   "key_path": "OrganizationKeyCoverNoBrowser",
-  "content": "This browser cannot prepare files for recovery. Open the portal in an up-to-date browser and try again.",
-  "content_en_sha1_hash": "7396e03cacf96ea56d22532cda0d63b2b47fc3c6",
+  "content": "This browser cannot prepare files for recovery. Open the workspace in an up-to-date browser and try again.",
+  "content_en_sha1_hash": "03b6a6b1cb254ee5bd7ed574412d1bb18c714b5d",
   "created_at": "2026-12-23T12:00:00.000Z",
-  "updated_at": "2026-12-23T12:00:00.000Z",
+  "updated_at": "2026-12-24T15:35:00.000Z",
   "comment": {
     "text": "Status line next to the button OrganizationKeyCoverAll ('Prepare all files') on the tab of the organization key, after a run ended early. To prepare a file for recovery means to store its key encrypted for the organization key. ",
     "is_auto": true,

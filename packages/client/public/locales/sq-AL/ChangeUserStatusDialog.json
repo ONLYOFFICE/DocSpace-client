@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "Mund të fshini ose aktivizoni mysafirët e çaktivizuar më vonë, nëse është e nevojshme.",
   "DisableUser": "Çaktivizoni përdoruesin",
   "DisableUserDescription": "Në qoftë se çaktivizoni këtë përdorues, ata nuk do të mund të hyjnë në hapësirën e punës, ndërkohë që dokumentet dhe të dhënat e tyre do të mbeten të paprekura.",
+  "DisableUserFileKeys": "Përjashtim bëjnë çelësat e skedarëve në dhomat e enkriptuara: ata do të fshihen dhe skedarët që askush tjetër nuk mund t'i hapë mund të humbasin përgjithmonë.",
   "DisableUsers": "Çaktivizoni përdoruesit",
   "DisableUsersDescription": "Në qoftë se e çaktivizoni këtë përdorues, ata nuk do të mund të hyjnë në hapësirën e punës, ndërkohë që dokumentet dhe të dhënat e tyre do të mbeten të paprekura.",
   "EnableGuest": "Aktifizoni mysafirin",

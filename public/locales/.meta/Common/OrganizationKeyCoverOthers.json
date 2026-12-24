@@ -1,13 +1,13 @@
 {
   "key_path": "OrganizationKeyCoverOthers",
-  "content": "The files of these rooms are prepared when a member who can add files there and allowed recovery of existing files opens the portal and unlocks their key.",
-  "content_en_sha1_hash": "3108090e037daee08b9a0f8b3645ad807c7fffe5",
+  "content": "The files of these rooms are prepared when a member who can add files there and allowed recovery of existing files opens the workspace and unlocks their key.",
+  "content_en_sha1_hash": "bf7ef91c9e811785ff359375e176b54cab86a4c6",
   "created_at": "2026-12-23T06:57:07.841Z",
-  "updated_at": "2026-12-23T06:58:34.135Z",
+  "updated_at": "2026-12-24T15:35:00.000Z",
   "comment": {
-    "text": "Shown in the organization key tab above a list of encrypted rooms with their owners. The reader is not a member of them. The browser of a member prepares the files by itself once that member opens the portal and unlocks their personal key, if they may add files and agreed to recovery of existing files. States a fact, not a demand.",
+    "text": "Shown in the organization key tab above a list of encrypted rooms with their owners. The reader is not a member of them. The browser of a member prepares the files by itself once that member opens the workspace and unlocks their personal key, if they may add files and agreed to recovery of existing files. States a fact, not a demand.",
     "is_auto": true,
-    "updated_at": "2026-12-23T06:58:34.135Z",
+    "updated_at": "2026-12-24T15:35:00.000Z",
     "model": "claude-opus-5-6"
   },
   "usage": [

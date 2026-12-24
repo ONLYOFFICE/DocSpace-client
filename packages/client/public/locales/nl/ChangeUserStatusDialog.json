@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "U kunt de uitgeschakelde gasten later verwijderen of inschakelen als dat nodig is.",
   "DisableUser": "Gebruiker uitschakelen",
   "DisableUserDescription": "Als u deze gebruiker uitschakelt, kan hij/zij zich niet meer aanmelden bij de werkruimte, terwijl zijn/haar documenten en gegevens intact blijven.",
+  "DisableUserFileKeys": "De sleutels voor bestanden in versleutelde kamers vormen de uitzondering: die worden verwijderd, en bestanden die niemand anders kan openen, kunnen voorgoed verloren gaan.",
   "DisableUsers": "Gebruikers uitschakelen",
   "DisableUsersDescription": "Als u deze gebruikers uitschakelt, kunnen zij zich niet meer aanmelden bij de werkruimte, terwijl hun documenten en gegevens intact blijven.",
   "EnableGuest": "Gast inschakelen",

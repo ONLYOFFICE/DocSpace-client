@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "Sau này bạn có thể xóa hoặc kích hoạt khách đã bị vô hiệu hóa nếu cần.",
   "DisableUser": "Vô hiệu hóa người dùng",
   "DisableUserDescription": "Nếu bạn Vô hiệu hóa người dùng này, họ sẽ không thể đăng nhập vào không gian làm việc, trong khi tài liệu và dữ liệu của họ sẽ vẫn còn nguyên vẹn.",
+  "DisableUserFileKeys": "Ngoại lệ là khóa của các tệp trong phòng mã hóa: các khóa này sẽ bị xóa, và những tệp không còn ai khác mở được có thể bị mất vĩnh viễn.",
   "DisableUsers": "Vô hiệu hóa người dùng",
   "DisableUsersDescription": "Nếu bạn Vô hiệu hóa những người dùng này, họ sẽ không thể đăng nhập vào không gian làm việc, trong khi tài liệu và dữ liệu của họ sẽ vẫn còn nguyên vẹn.",
   "EnableGuest": "Kích hoạt khách",

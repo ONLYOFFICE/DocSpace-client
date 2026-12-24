@@ -1,9 +1,9 @@
 {
   "key_path": "OrganizationKeyCheckWrapsDeleteText",
-  "content": "Stored keys to delete: {{count}}. Their files stay unprepared for recovery until a member who can open them, can add files to the room and allowed recovery of existing files opens the portal and unlocks their key. This cannot be undone.",
-  "content_en_sha1_hash": "f09bf0633bd9d5d30c8705d1bb231bcf7337e54d",
+  "content": "Stored keys to delete: {{count}}. Their files stay unprepared for recovery until a member who can open them, can add files to the room and allowed recovery of existing files opens the workspace and unlocks their key. This cannot be undone.",
+  "content_en_sha1_hash": "5a5c785289162d697a3e7cf8e53d431d3e536866",
   "created_at": "2026-12-23T06:57:06.674Z",
-  "updated_at": "2026-12-23T12:00:00.000Z",
+  "updated_at": "2026-12-24T15:35:00.000Z",
   "comment": {
     "text": "Text of the dialog that deletes the stored keys that do not open their files; {{count}} is the number of files. The files are prepared again by the browser of a member who may do it, after that member unlocks their personal key.",
     "is_auto": true,

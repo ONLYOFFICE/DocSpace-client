@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "Se necessario, è possibile cancellare o abilitare in seguito gli ospiti disabilitati.",
   "DisableUser": "Disabilita utente",
   "DisableUserDescription": "Se disabiliti questo utente, non sarà in grado di accedere allo spazio di lavoro, mentre i suoi documenti e dati rimarranno intatti.",
+  "DisableUserFileKeys": "Fanno eccezione le chiavi dei file nelle stanze crittografate: verranno eliminate, e i file che nessun altro può aprire potrebbero andare persi per sempre.",
   "DisableUsers": "Disabilita utenti",
   "DisableUsersDescription": "Se disabiliti questi utenti, non saranno in grado di accedere allo spazio di lavoro, mentre i loro documenti e dati rimarranno intatti.",
   "EnableGuest": "Abilita ospite",

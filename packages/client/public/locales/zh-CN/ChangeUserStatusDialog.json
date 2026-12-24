@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "如有需要，您可以稍后删除或启用已禁用的访客。",
   "DisableUser": "禁用用户",
   "DisableUserDescription": "如果您禁用此用户，他们将无法登录工作区，但他们的文档和数据将保持不变。",
+  "DisableUserFileKeys": "加密房间中文件的密钥除外：这些密钥将被删除，其他人都无法打开的文件可能会永久丢失。",
   "DisableUsers": "禁用用户",
   "DisableUsersDescription": "如果您禁用这些用户，他们将无法登录工作区，但他们的文档和数据将保持不变。",
   "EnableGuest": "启用访客",

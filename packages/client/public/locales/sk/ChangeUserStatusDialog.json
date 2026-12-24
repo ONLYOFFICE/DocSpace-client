@@ -7,6 +7,7 @@
   "DisableGuestsGeneralDescription": "Deaktivovaných hostí môžete neskôr v prípade potreby odstrániť alebo aktivovať.",
   "DisableUser": "Deaktivovať používateľa",
   "DisableUserDescription": "Ak tohto používateľa deaktivujete, nebude sa môcť prihlásiť do pracovného priestoru, pričom jeho dokumenty a údaje zostanú nezmenené.",
+  "DisableUserFileKeys": "Výnimkou sú kľúče k súborom v šifrovaných miestnostiach: budú odstránené a súbory, ktoré nikto iný nemôže otvoriť, sa môžu nenávratne stratiť.",
   "DisableUsers": "Deaktivovať používateľov",
   "DisableUsersDescription": "Ak deaktivujete týchto používateľov, nebudú sa môcť prihlásiť do pracovného priestoru, pričom ich dokumenty a údaje zostanú nezmenené.",
   "EnableGuest": "Aktivovať hosťa",

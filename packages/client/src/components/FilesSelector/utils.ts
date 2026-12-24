@@ -164,3 +164,21 @@ export const offersPrivateSection = ({
   sourceInPrivateRoom?: boolean;
   isPrivateRoomsSectionAvailable?: boolean;
 }) => !!isCopy && !!sourceInPrivateRoom && !!isPrivateRoomsSectionAvailable;
+
+/**
+ * Whether the selector lists the sections of plugins. They take only copies,
+ * and never private content: neither from a private room nor picked in a list
+ * outside it, such as Shared with me.
+ */
+export const offersPluginSections = ({
+  isCopy,
+  sourceInPrivateRoom,
+  selection,
+}: {
+  isCopy?: boolean;
+  sourceInPrivateRoom?: boolean;
+  selection: { encrypted?: boolean; private?: boolean }[];
+}) =>
+  !!isCopy &&
+  !sourceInPrivateRoom &&
+  !selection.some((item) => item.encrypted || item.private);

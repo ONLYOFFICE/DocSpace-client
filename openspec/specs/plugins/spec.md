@@ -6,7 +6,7 @@ Defines how the web client manages web plugins on the Plugin SDK page of Develop
 plugins a member adds for themselves (personal plugins) and, for an administrator, the members' ones; what the
 Plugins tab of Integration offers; and how a running plugin extends the client: the entries it adds to context menus,
 the main button, the sidebar, the profile, the portal settings, the info panel and the Home page, the files and events it handles, the
-dialogs and selectors it opens, and who sees each of its entries.
+dialogs and selectors it opens, the sections it adds to the Copy window, and who sees each of its entries.
 
 Server counterpart: `../server/openspec/specs/plugins` (installation-wide switches, listing, upload, package rules,
 switching, stored settings, deletion, change events) and, for personal plugins, the open server change
@@ -341,6 +341,49 @@ its own. Its file selector SHALL NOT offer the AI chat section unless the plugin
 
 - **WHEN** a plugin opens the file selector without asking for the AI chat
 - **THEN** the AI chat section is not offered
+
+### Requirement: Plugin sections in the Copy window
+
+A plugin SHALL add its sections to the root of the Copy window after the portal's own, for the people its filters
+name. The portal SHALL list the folders and files the plugin returns, ask it again for a folder, a search and the next
+page, and offer Copy here where the plugin allows it. The plugin SHALL copy the selection itself. No other window
+SHALL list these sections, nor SHALL the copying of anything private.
+
+#### Scenario: Copy to a folder of the plugin
+
+- **WHEN** a user opens a folder of the plugin's section and presses Copy here
+- **THEN** the plugin gets the selected files and folders with that folder, and the window closes when it finishes
+
+#### Scenario: Plugin that fails to copy
+
+- **WHEN** the plugin's copying ends in an error
+- **THEN** the plugin's error is shown and the window stays open on the folder
+
+#### Scenario: Section that does not load
+
+- **WHEN** a user opens a section and the plugin fails to return its folders
+- **THEN** the plugin's error is shown and the window goes back to the list of sections
+
+#### Scenario: Search that fails
+
+- **WHEN** the plugin fails to answer a search in an open folder
+- **THEN** the plugin's error is shown and the folder keeps its list
+
+### Requirement: Entries of a plugin's section
+
+A disabled entry of a plugin's section, and in the Copy window every file, SHALL be shown greyed out and SHALL NOT
+open. `Common:NewFolder` SHALL be offered only in a section whose plugin can create folders, and not in a folder
+where the plugin refuses it.
+
+#### Scenario: Folder created
+
+- **WHEN** a user names a new folder in a plugin's section and the plugin creates it
+- **THEN** the folder joins the list and can be opened and copied to
+
+#### Scenario: Folder refused
+
+- **WHEN** the plugin does not create the folder
+- **THEN** the plugin's error is shown and nothing joins the list
 
 ### Requirement: Entries on the Home page
 

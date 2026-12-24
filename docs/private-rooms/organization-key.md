@@ -1,6 +1,6 @@
 # Organization key for encrypted rooms: administrator guide
 
-This guide is for administrators of a self-hosted portal. Read sections 1 and 2 before you create the key.
+This guide is for administrators of a self-hosted portal. Read sections 1 and 2, and *Before you create the key*, first.
 
 Four rules to remember:
 
@@ -72,13 +72,24 @@ Before you start:
 
 The portal cannot show the words again. If all copies are lost, you cannot return access with this key. See Lost words in section 7.
 
+## Before you create the key
+
+This list helps you prepare. It is not legal advice. Ask your lawyer or your data protection officer which rules apply to your organization.
+
+- **Purpose and legal basis.** Write down why you need the key, who may use it and in which cases. In the European Union and in many other countries, you need a legal basis to open files of other people that contain personal data.
+- **Tell people first.** Before the key exists, tell everyone who uses encrypted rooms, guests included: that there will be a key, which files it can open, who holds the words, when they are used, and whom to ask. The messages on the portal are short and do not replace this.
+- **Rooms embedded in another site or app.** People who work there see no message, no question and no fingerprint, only descriptions of the rooms that mention a recovery key. Files they add are prepared all the same. Tell these people yourself, before you create the key.
+- **Employees.** Find out whether you must inform or consult a works council or other representatives of your employees, or need their agreement.
+- **Holders of the words.** Choose as few as you can. Agree in writing when they may use the words and that they keep what they see confidential. Keep your own record of every use: the audit trail does not see use of the words outside the portal.
+- **If the words leak.** Decide now whom to call and who replaces the key (section 7). If personal data may be affected, you may have to report it within a short time. In the European Union, the supervisory authority must be told within 72 hours in many cases.
+
 ## 3. Create the key
 
 *Screen: **Organization key** tab. Who: portal owner or recovery administrator.*
 
 You need the password of your own portal account. If you sign in through your organization (SSO or LDAP), first set a password in your profile.
 
-Before you create the key, make sure that the audit trail is on (section 10). Without it, nobody can see later who used the key.
+Before you create the key, settle the points of the section above, and make sure that the audit trail is on (section 10). Without it, nobody can see later who used the key.
 
 1. Click **Create organization key**.
 2. **Write down the 24 words**, in order. They are shown only now. If you reload or close the page before the last step, you must start again with new words.
@@ -97,7 +108,7 @@ Give users the fingerprint and the date *outside the portal*: on paper, in perso
 ### What users see
 
 - A one-time message with the fingerprint. Files they add from now on can also be opened by whoever holds the key.
-- The dialog **Allow recovery of existing files?**, about files that already exist: **Allow recovery** or **Don't allow**.
+- The dialog **Allow recovery of existing files?**, about files that are already in their encrypted rooms: **Allow recovery** or **Don't allow**.
 - In their profile, under **Encryption**, the block **Organization recovery key**. After **Don't allow**, they can click **Review key** there once their own key is unlocked. Other members may still prepare files shared with them.
 
 A new file is prepared when the person who adds it has unlocked their personal key and their browser trusts the organization key. Existing files are prepared by the browser of a member who can add files to the room and allowed recovery.
@@ -216,12 +227,14 @@ If the number of unprepared files does not go down:
 
 A count of 0 not checked does not prove that every file can be recovered. Read the result of the check.
 
+The check compares each stored key with the name in the header of its file. It does not read the content of the file, so a file that passed it can still fail if its content is damaged.
+
 > Warning: **Delete damaged keys** cannot be undone. The files stay unprepared until a member who can open them, can add files to the room and allowed recovery opens the portal and unlocks their key.
 
 1. In the **Encrypted rooms** section, click **Check prepared files**.
 2. Enter the 24 words.
 3. Wait. The dialog shows **Rooms checked: 2 of 5** (with your numbers). Keep the page open. If the check stops, start it again to go on.
-4. Read the result: files that can be recovered, files whose stored key does not open them, and files that could not be checked.
+4. Read the result: files whose stored key passed the check, files whose stored key does not open them, and files that could not be checked.
 5. For damaged keys, you can click **Delete damaged keys** and confirm with your password. The owner gets an email if somebody else did it.
 
 ## 7. Replace the key

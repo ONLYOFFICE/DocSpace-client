@@ -7,7 +7,6 @@ import {
   getWebsiteInsertIndex,
   getWebsiteItemId,
   getWebsiteTitle,
-  normalizeWebsiteUrl,
   parseWebsiteUrl,
   withoutWebsites,
   withVectorizationStatus,
@@ -52,49 +51,54 @@ describe("parseWebsiteUrl", () => {
   });
 });
 
-describe("normalizeWebsiteUrl", () => {
+describe("parseWebsiteUrl: the address the server takes", () => {
+  const invalid = { error: "invalid" };
+
   it("keeps an http or https address and trims it", () => {
-    expect(normalizeWebsiteUrl("  https://example.com/help ")).toBe(
-      "https://example.com/help",
-    );
-    expect(normalizeWebsiteUrl("http://example.com")).toBe(
-      "http://example.com/",
-    );
+    expect(parseWebsiteUrl("  https://example.com/help ")).toEqual({
+      url: "https://example.com/help",
+    });
+    expect(parseWebsiteUrl("http://example.com")).toEqual({
+      url: "http://example.com/",
+    });
   });
 
   it("gives one page typed in two ways the same address", () => {
-    expect(normalizeWebsiteUrl("Example.COM")).toBe("https://example.com/");
-    expect(normalizeWebsiteUrl("https://example.com/")).toBe(
-      "https://example.com/",
-    );
+    expect(parseWebsiteUrl("Example.COM")).toEqual({
+      url: "https://example.com/",
+    });
+    expect(parseWebsiteUrl("https://example.com/")).toEqual({
+      url: "https://example.com/",
+    });
   });
 
   it("gives an address typed without a scheme https", () => {
-    expect(normalizeWebsiteUrl("example.com/pricing")).toBe(
-      "https://example.com/pricing",
-    );
+    expect(parseWebsiteUrl("example.com/pricing")).toEqual({
+      url: "https://example.com/pricing",
+    });
   });
 
   it("refuses an empty value, another scheme and what is no address", () => {
-    expect(normalizeWebsiteUrl("   ")).toBeNull();
-    expect(normalizeWebsiteUrl("ftp://example.com")).toBeNull();
-    expect(normalizeWebsiteUrl("https://")).toBeNull();
-    expect(normalizeWebsiteUrl("exa mple")).toBeNull();
+    expect(parseWebsiteUrl("   ")).toEqual(invalid);
+    expect(parseWebsiteUrl("ftp://example.com")).toEqual(invalid);
+    expect(parseWebsiteUrl("https://")).toEqual(invalid);
+    expect(parseWebsiteUrl("exa mple")).toEqual(invalid);
   });
 
   it("refuses an address with a user name", () => {
-    expect(normalizeWebsiteUrl("https://user@example.com")).toBeNull();
-    expect(normalizeWebsiteUrl("https://user:pass@example.com")).toBeNull();
-    expect(normalizeWebsiteUrl("user@example.com")).toBeNull();
-    expect(normalizeWebsiteUrl("https://example.com/@user")).toBe(
-      "https://example.com/@user",
-    );
+    expect(parseWebsiteUrl("https://user@example.com")).toEqual(invalid);
+    expect(parseWebsiteUrl("https://user:pass@example.com")).toEqual(invalid);
+    expect(parseWebsiteUrl("user@example.com")).toEqual(invalid);
+    expect(parseWebsiteUrl("https://example.com/@user")).toEqual({
+      url: "https://example.com/@user",
+    });
   });
 
   it("refuses an address longer than 2048 characters", () => {
     const base = "https://example.com/";
-    expect(normalizeWebsiteUrl(base + "a".repeat(2048 - base.length))).not.toBeNull();
-    expect(normalizeWebsiteUrl(base + "a".repeat(2049 - base.length))).toBeNull();
+    const longest = base + "a".repeat(2048 - base.length);
+    expect(parseWebsiteUrl(longest)).toEqual({ url: longest });
+    expect(parseWebsiteUrl(`${longest}a`)).toEqual({ error: "tooLong" });
   });
 });
 

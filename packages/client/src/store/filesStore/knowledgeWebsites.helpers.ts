@@ -159,12 +159,6 @@ export const parseWebsiteUrl = (
   }
 };
 
-/** The address as the server takes it, or `null`: see {@link parseWebsiteUrl}. */
-export const normalizeWebsiteUrl = (value: string): string | null => {
-  const parsed = parseWebsiteUrl(value);
-  return "url" in parsed ? parsed.url : null;
-};
-
 /**
  * Where a website goes among the loaded ones, in the order the server pages
  * them (`KnowledgeWebsiteQueries`): for Name by the page's title, or by the

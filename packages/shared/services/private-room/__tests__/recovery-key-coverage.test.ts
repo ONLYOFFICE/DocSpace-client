@@ -271,6 +271,19 @@ describe("Existing files are covered by a pass in the background", () => {
     expect(JSON.stringify(Object.entries(localStorage))).toBe(stored);
   });
 
+  it("Room with nothing to cover", async () => {
+    reportNames([]);
+    await run();
+    expect(env.report).toHaveBeenCalledTimes(1);
+    expect(env.roomKeys).not.toHaveBeenCalled();
+
+    reportNames(Array.from({ length: 2 * COVERAGE_BATCH_SIZE }, (_, i) => i + 1));
+    ownEntryPerBatch();
+    await run();
+    expect(env.readOwn).toHaveBeenCalledTimes(2);
+    expect(env.roomKeys).toHaveBeenCalledTimes(1);
+  });
+
   it("Recovery key changes during the pass", async () => {
     reportNames([1, 2]);
     env.trusted = { id: KEY.id, publicKey: btoa("other".padEnd(32, ".")) };

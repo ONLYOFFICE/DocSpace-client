@@ -139,7 +139,7 @@ export async function coverRoomForRecoveryKey(
   onCovered?: (count: number) => void,
 ): Promise<RoomCoverage> {
   const result: RoomCoverage = { covered: 0, refused: 0, failed: 0 };
-  const { list: roomKeys } = await loadRoomMemberKeys(roomId);
+  let roomKeys: RoomMemberPublicKey[] | undefined;
   const recoveryPublicKey = new Uint8Array(base64ToArrayBuffer(key.publicKey));
   const notStored: number[] = [];
 
@@ -168,11 +168,13 @@ export async function coverRoomForRecoveryKey(
       result.stopped = "locked";
       return false;
     }
+    // Most rooms have nothing to cover, so the keys of the members wait for the first batch.
+    const memberKeys = (roomKeys ??= (await loadRoomMemberKeys(roomId)).list);
     const own = await getOwnFileEncryptionKeysBatch(fileIds);
     const items: Parameters<typeof setFileEncryptionKeysBatch>[0] = [];
     await forEachHeader(own, async (file) => {
       if (!file.fileKeys?.length) return;
-      const dek = await openOwnEntry(file, roomId, roomKeys, userId, identity);
+      const dek = await openOwnEntry(file, roomId, memberKeys, userId, identity);
       if (!dek) return;
       try {
         if (!(await fitsFile(file, dek, userId))) return;

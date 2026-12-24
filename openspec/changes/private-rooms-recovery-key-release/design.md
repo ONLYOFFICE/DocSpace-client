@@ -121,6 +121,8 @@ the paired branches; nothing new on a portal without a key.
    evidence, what they cannot settle as a short list of questions, each with
    options and a recommendation. Their result is preparation and never counts as
    an approval: 2.3, 3.3 and 4.2 are ticked by an answer from a person.
+   The preliminary legal review of 2026-12-23 was checked against the code, and what
+   held is in the texts (11.1).
 
 10. **A disabled key counts for the texts about who can open the files, and not
    for the texts about restoring access** (the owner, 2026-12-23). Until it is

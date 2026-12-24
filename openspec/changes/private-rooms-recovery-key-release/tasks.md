@@ -100,7 +100,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 ## 11. Texts after a preliminary legal review
 
 - [x] 11.1 The texts shown on a portal with a recovery key name link holders among the readers, copies of the database, the switch of the audit trail and the limits of the check, and the administrator confirms only what they can know. The guide and the E2E specs quote the new wording. Verify: `UT wordings.test.ts`, UT of the folder `organization-key`; `texts.mjs`; locales
-- [ ] 11.2 The E2E specs of the recovery key once in Docker, then ask for the push
+- [x] 11.2 The E2E specs of the recovery key once in Docker, then ask for the push. Done on 2026-12-24: client 51 passed without the comparison of screenshots (they are renewed in 2.5), SDK 5 passed
 
 ## Workflow follow-up
 

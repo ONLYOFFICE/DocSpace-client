@@ -33,12 +33,28 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
 import type { AxiosRequestConfig } from "axios";
+import {
+  CapabilitiesApi,
+  CommonSettingsApi,
+  DeepLinkHandlingMode,
+  FolderType as SdkFolderType,
+  GreetingSettingsApi,
+  LicenseApi,
+  SecurityAccessToDevToolsApi,
+  SecurityBannersVisibilityApi,
+} from "@onlyoffice/docspace-api-sdk";
 
 import type { FolderType } from "../../enums";
+import type { Nullable } from "../../types";
 import { request } from "../client";
+import {
+  call,
+  confirmOptions,
+  createSdkApi,
+  requireEnum,
+  sdkOptions,
+} from "../sdk";
 import type {
   TCapabilities,
   TCustomSchema,
@@ -50,49 +66,42 @@ import type {
   TVersionBuild,
 } from "./types";
 
-export async function getSettings(withPassword = false, headers = null) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: `/settings?withPassword=${withPassword}`,
-  };
+type THeaders = Nullable<AxiosRequestConfig["headers"]>;
 
-  if (headers) options.headers = headers;
+const capabilitiesApi = createSdkApi(CapabilitiesApi);
+const commonSettingsApi = createSdkApi(CommonSettingsApi);
+const devToolsAccessApi = createSdkApi(SecurityAccessToDevToolsApi);
+const bannersVisibilityApi = createSdkApi(SecurityBannersVisibilityApi);
+const greetingSettingsApi = createSdkApi(GreetingSettingsApi);
+const licenseApi = createSdkApi(LicenseApi);
 
-  const skipRedirect = true;
-
-  const res = (await request(options, skipRedirect)) as TSettings;
-
-  return res;
+export function getSettings(withPassword = false, headers: THeaders = null) {
+  return call<TSettings>(
+    commonSettingsApi.getPortalSettings(
+      { withpassword: withPassword },
+      sdkOptions({ skipRedirect: true, ...(headers ? { headers } : {}) }),
+    ),
+  );
 }
 
-export async function getPortalCultures(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: "/settings/cultures",
-    signal,
-  })) as TPortalCultures;
-
-  return res;
+export function getPortalCultures(signal?: AbortSignal) {
+  return call<TPortalCultures>(
+    commonSettingsApi.getSupportedCultures(sdkOptions({ signal })),
+  );
 }
 
-export async function getPortalTimezones(
-  confirmKey = null,
+export function getPortalTimezones(
+  confirmKey: Nullable<string> = null,
   signal?: AbortSignal,
 ) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: "/settings/timezones",
-    signal,
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  const res = (await request(options)) as TTimeZone[];
-
-  return res;
+  return call<TTimeZone[]>(
+    commonSettingsApi.getTimeZones(
+      sdkOptions({ ...confirmOptions(confirmKey), signal }),
+    ),
+  );
 }
 
-export function setLanguageAndTime(lng, timeZoneID) {
+export function setLanguageAndTime(lng: string, timeZoneID: string) {
   return request({
     method: "put",
     url: "/settings/timeandlanguage",
@@ -100,126 +109,87 @@ export function setLanguageAndTime(lng, timeZoneID) {
   });
 }
 
-export function setGreetingSettings(title) {
-  return request({
-    method: "post",
-    url: `/settings/greetingsettings`,
-    data: { title },
-  });
+export function setGreetingSettings(title: string) {
+  return call(
+    greetingSettingsApi.saveGreetingSettings({
+      greetingSettingsRequestDto: { title },
+    }),
+  );
 }
 
 export function getGreetingSettingsIsDefault(signal?: AbortSignal) {
-  return request({
-    method: "get",
-    url: `/settings/greetingsettings/isDefault`,
-    signal,
-  });
+  return call<boolean>(
+    greetingSettingsApi.getIsDefaultGreetingSettings(sdkOptions({ signal })),
+  );
 }
 
 export function restoreGreetingSettings() {
-  return request({
-    method: "post",
-    url: `/settings/greetingsettings/restore`,
-  });
+  return call<string>(greetingSettingsApi.restoreGreetingSettings());
 }
 
-export function setDNSSettings(dnsName, enable) {
-  return request({
-    method: "put",
-    url: "/settings/dns",
-    data: { dnsName, enable },
-  });
+export function setDNSSettings(dnsName?: string, enable?: boolean) {
+  return call(
+    commonSettingsApi.saveDnsSettings({
+      dnsSettingsRequestDto: { dnsName, enable },
+    }),
+  );
 }
 
-export async function getMachineName(confirmKey: string = "") {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: "/settings/machine",
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  const res = (await request(options)) as string;
-
-  return res;
+export function getMachineName(confirmKey: string = "") {
+  return call<string>(
+    commonSettingsApi.getPortalHostname(sdkOptions(confirmOptions(confirmKey))),
+  );
 }
 
 export function setPortalOwner(
-  email,
-  hash,
-  lng,
-  timeZone,
-  confirmKey,
-  analytics,
-  amiId: string | null = null,
+  email: string,
+  hash: string,
+  lng: string,
+  timeZone: string | number | undefined,
+  confirmKey: Nullable<string> | undefined,
+  analytics: boolean,
+  amiId: Nullable<string> = null,
 ) {
-  const data = {
+  const wizardRequestDto = {
     email,
-    PasswordHash: hash,
+    passwordHash: hash,
     lng,
-    timeZone,
+    timeZone: timeZone?.toString(),
     analytics,
+    ...(amiId ? { amiId } : {}),
   };
 
-  if (amiId) {
-    data.amiId = amiId;
-  }
-
-  const options = {
-    method: "put",
-    url: "/settings/wizard/complete",
-    data,
-  };
-
-  if (confirmKey) {
-    options.headers = { confirm: confirmKey };
-  }
-  return request(options);
+  return call(
+    commonSettingsApi.completeWizard(
+      { wizardRequestDto },
+      sdkOptions(confirmOptions(confirmKey)),
+    ),
+  );
 }
 
-export async function getIsLicenseRequired() {
-  const res = (await request({
-    method: "get",
-    url: "/settings/license/required",
-  })) as boolean;
-
-  return res;
+export function getIsLicenseRequired() {
+  return call<boolean>(licenseApi.getIsLicenseRequired());
 }
 
-export async function setLicense(confirmKey: string | null, data: FormData) {
-  const options: AxiosRequestConfig = {
-    method: "post",
-    url: `/settings/license`,
-    data,
-  };
+export function setLicense(confirmKey: Nullable<string>, data: FormData) {
+  const files = data.getAll("files").filter((file) => file instanceof File);
 
-  if (confirmKey) {
-    options.headers = { confirm: confirmKey };
-  }
-
-  const res = (await request(options)) as string;
-
-  return res;
+  return call<string>(
+    licenseApi.uploadLicense({ files }, sdkOptions(confirmOptions(confirmKey))),
+  );
 }
 
 export function acceptLicense() {
-  return request({
-    method: "post",
-    url: `/settings/license/accept`,
-  });
+  return call<string>(licenseApi.acceptLicense());
 }
 
-export async function getPaymentSettings(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: `/settings/payment`,
-    signal,
-  })) as TPaymentSettings;
-
-  return res;
+export function getPaymentSettings(signal?: AbortSignal) {
+  return call<TPaymentSettings>(
+    commonSettingsApi.getPaymentSettings(sdkOptions({ signal })),
+  );
 }
 
-export async function getBuildVersion(headers = null) {
+export async function getBuildVersion(headers: THeaders = null) {
   const options: AxiosRequestConfig = {
     method: "get",
     url: "/settings/version/build",
@@ -231,109 +201,82 @@ export async function getBuildVersion(headers = null) {
   return res;
 }
 
-export async function getCapabilities() {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: "/capabilities",
-  };
-
-  const res = (await request(options)) as TCapabilities;
-
-  return res;
+export function getCapabilities() {
+  return call<TCapabilities>(capabilitiesApi.getPortalCapabilities());
 }
 
 export function getDeepLinkSettings(signal?: AbortSignal) {
-  const options = {
-    method: "get",
-    url: "/settings/deeplink",
-    signal,
-  };
-
-  return request(options);
+  return call<{ handlingMode: number }>(
+    commonSettingsApi.getDeepLinkSettings(sdkOptions({ signal })),
+  );
 }
 
 export function saveDeepLinkSettings(handlingMode: number) {
-  const options = {
-    method: "post",
-    url: "/settings/deeplink",
-    data: { deepLinkSettings: { handlingMode } },
-  };
-
-  return request(options);
+  return call(
+    commonSettingsApi.configureDeepLink({
+      deepLinkConfigurationRequestDto: {
+        deepLinkSettings: {
+          handlingMode: requireEnum(DeepLinkHandlingMode, handlingMode),
+        },
+      },
+    }),
+  );
 }
 
-export async function getInvitationSettings(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: "/settings/invitationsettings",
-    signal,
-  })) as TInvitationSettings;
-
-  return res;
+export function getInvitationSettings(signal?: AbortSignal) {
+  return call<TInvitationSettings>(
+    commonSettingsApi.getTenantUserInvitationSettings(sdkOptions({ signal })),
+  );
 }
 
-export async function setInvitationSettings(data: {
-  allowInvitingGuests: boolean;
-  allowInvitingMembers: boolean;
-}) {
-  const res = (await request({
-    method: "put",
-    url: "/settings/invitationsettings",
-    data,
-  })) as TInvitationSettings;
-
-  return res;
+export function setInvitationSettings(data: TInvitationSettings) {
+  return call<TInvitationSettings>(
+    commonSettingsApi.updateInvitationSettings({
+      tenantUserInvitationSettingsRequestDto: data,
+    }),
+  );
 }
 
-export async function setAdManagement(hidden: boolean) {
-  const data = { hidden };
-  const res = await request({
-    method: "post",
-    url: "/settings/banner",
-    data,
-  });
-
-  return res;
+export function setAdManagement(hidden: boolean) {
+  return call(
+    bannersVisibilityApi.setTenantBannerSettings({
+      tenantBannerSettingsRequestDto: { hidden },
+    }),
+  );
 }
 
 export function setLimitedAccessForUsers(enable: boolean) {
-  const data = { limitedAccessForUsers: enable };
-  const options = {
-    method: "post",
-    url: "/settings/devtoolsaccess",
-    data,
-  };
-
-  return request(options);
+  return call(
+    devToolsAccessApi.setTenantDevToolsAccessSettings({
+      tenantDevToolsAccessSettingsRequestDto: { limitedAccessForUsers: enable },
+    }),
+  );
 }
 
 export async function setDefaultFolderType(folderType: FolderType) {
-  const res = await request({
-    method: "PUT",
-    url: "/settings/defaultFolder",
-    data: { DefaultFolderType: folderType },
-  });
+  const { defaultFolderType } = await call<{ defaultFolderType: FolderType }>(
+    commonSettingsApi.saveDefaultFolder({
+      defaultProductRequestDto: {
+        defaultFolderType: requireEnum(SdkFolderType, folderType),
+      },
+    }),
+  );
 
-  return res.defaultFolderType as FolderType;
+  return defaultFolderType;
 }
 
-export async function getAiAccessSettings() {
-  const res = await request({
-    method: "get",
-    url: "/settings/ai-access",
-  });
-
-  return res as { enabled: boolean };
+export function getAiAccessSettings() {
+  return call<{ enabled: boolean }>(
+    commonSettingsApi.getTenantAiAccessSettings(),
+  );
 }
 
-export async function setAiAccessSettings(enabled: boolean) {
-  const res = await request({
-    method: "post",
-    url: "/settings/ai-access",
-    data: { enabled },
-  });
-
-  return res as { enabled: boolean };
+export function setAiAccessSettings(enabled: boolean) {
+  return call<{ enabled: boolean }>(
+    commonSettingsApi.setTenantAiAccessSettings({
+      tenantAiAccessSettingsRequestDto: { enabled },
+    }),
+  );
 }
 
 export async function getCustomSchemaList() {
@@ -345,7 +288,7 @@ export async function getCustomSchemaList() {
   return res;
 }
 
-export function setCurrentSchema(id) {
+export function setCurrentSchema(id: string) {
   return request({
     method: "post",
     url: "settings/customschemas",
@@ -354,15 +297,15 @@ export function setCurrentSchema(id) {
 }
 
 export function setCustomSchema(
-  userCaption,
-  usersCaption,
-  groupCaption,
-  groupsCaption,
-  userPostCaption,
-  regDateCaption,
-  groupHeadCaption,
-  guestCaption,
-  guestsCaption,
+  userCaption: string,
+  usersCaption: string,
+  groupCaption: string,
+  groupsCaption: string,
+  userPostCaption: string,
+  regDateCaption: string,
+  groupHeadCaption: string,
+  guestCaption: string,
+  guestsCaption: string,
 ) {
   const data = {
     userCaption,
@@ -382,7 +325,7 @@ export function setCustomSchema(
   });
 }
 
-export function getCurrentCustomSchema(id) {
+export function getCurrentCustomSchema(id: string) {
   return request({
     method: "get",
     url: `settings/customschemas/${id}`,

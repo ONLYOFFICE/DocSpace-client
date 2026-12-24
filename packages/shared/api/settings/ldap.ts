@@ -33,8 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
+import type { Nullable } from "../../types";
 import { request } from "../client";
 
 export function getLdapSettings(signal?: AbortSignal) {
@@ -47,7 +46,7 @@ export function getLdapSettings(signal?: AbortSignal) {
   return request(options);
 }
 
-export function saveLdapSettings(settings) {
+export function saveLdapSettings(settings: object) {
   return request({
     method: "post",
     url: `/settings/ldap`,
@@ -83,7 +82,7 @@ export function syncLdap() {
   return request(options);
 }
 
-export function saveCronLdap(cron) {
+export function saveCronLdap(cron: Nullable<string>) {
   const options = {
     method: "post",
     url: "/settings/ldap/cron",

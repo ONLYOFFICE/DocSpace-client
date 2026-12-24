@@ -80,8 +80,8 @@ export const ChangeStorageQuotaDialog = ({
 
     try {
       const storageQuota = await setTenantQuotaSettings({
-        TenantId: portalInfo?.tenantId,
-        Quota: isDisableQuota ? -1 : size,
+        tenantId: portalInfo?.tenantId,
+        quota: isDisableQuota ? -1 : size,
       });
 
       if (updateFunction) {

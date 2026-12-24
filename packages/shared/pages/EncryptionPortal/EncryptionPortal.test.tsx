@@ -42,6 +42,7 @@ import styles from "./EncryptionPortal.module.scss";
 
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 import * as settingsApi from "../../api/settings";
+import { returnToPortal } from "./EncryptionPortal.utils";
 
 // Mock the socket helper
 vi.mock("@onlyoffice/apps-ui-kit/utils/socket", () => ({
@@ -108,6 +109,25 @@ describe("EncryptionPortal", () => {
 
     const portalElement = screen.getByTestId("encryption-portal");
     expect(portalElement).toBeInTheDocument();
+  });
+
+  it("names the decryption while it runs", async () => {
+    vi.mocked(settingsApi.getEncryptionSettings).mockResolvedValueOnce({
+      password: "",
+      status: 3,
+      notifyUsers: false,
+    });
+
+    await act(async () => render(<EncryptionPortal />));
+
+    expect(screen.getByText("DecryptionPortalTitle")).toBeInTheDocument();
+  });
+
+  it("stays on the page while the encryption runs", async () => {
+    await act(async () => render(<EncryptionPortal />));
+
+    expect(screen.getByText("EncryptionPortalTitle")).toBeInTheDocument();
+    expect(returnToPortal).not.toHaveBeenCalled();
   });
 
   it("renders progress bar when encryption is in progress", async () => {

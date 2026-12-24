@@ -33,94 +33,66 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { TfaType, TFASettingsApi } from "@onlyoffice/docspace-api-sdk";
 
 import type { Nullable } from "../../types";
-import { request } from "../client";
+import {
+  call,
+  confirmOptions,
+  createSdkApi,
+  requireEnum,
+  sdkOptions,
+} from "../sdk";
 import type { TTfa, TTfaType } from "./types";
 
-export async function getTfaSettings(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: `/settings/tfaapp`,
-    signal,
-  })) as TTfa[];
+const tfaSettingsApi = createSdkApi(TFASettingsApi);
 
-  return res;
+export function getTfaSettings(signal?: AbortSignal) {
+  return call<TTfa[]>(tfaSettingsApi.getTfaSettings(sdkOptions({ signal })));
 }
 
 export async function setTfaSettings(type: TTfaType, signal?: AbortSignal) {
-  const res = (await request({
-    method: "put",
-    url: "/settings/tfaappwithlink",
-    data: { type },
-    signal,
-  })) as TTfa;
-
-  return res;
+  return call<TTfa>(
+    tfaSettingsApi.updateTfaSettingsLink(
+      { tfaRequestDto: { type: requireEnum(TfaType, type) } },
+      sdkOptions({ signal }),
+    ),
+  );
 }
 
 export function getTfaBackupCodes() {
-  return request({
-    method: "get",
-    url: "/settings/tfaappcodes",
-  });
+  return call(tfaSettingsApi.getTfaAppCodes());
 }
 
 export function getTfaNewBackupCodes() {
-  return request({
-    method: "put",
-    url: "/settings/tfaappnewcodes",
-  });
+  return call(tfaSettingsApi.updateTfaAppCodes());
 }
 
 export function getTfaConfirmLink() {
-  return request({
-    method: "get",
-    url: "/settings/tfaapp/confirm",
-  });
+  return call(tfaSettingsApi.getTfaConfirmData());
 }
 
-export function unlinkTfaApp(id) {
-  const data = {
-    id,
-  };
-  return request({
-    method: "put",
-    url: "/settings/tfaappnewapp",
-    data,
-  });
+export function unlinkTfaApp(id: string) {
+  return call<string>(tfaSettingsApi.unlinkTfaApp({ tfaRequestDto: { id } }));
 }
 
-export function getTfaSecretKeyAndQR(confirmKey = null) {
-  const options = {
-    method: "get",
-    url: "/settings/tfaapp/setup",
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  return request(options);
+export function getTfaSecretKeyAndQR(confirmKey: Nullable<string> = null) {
+  return call(
+    tfaSettingsApi.tfaAppGenerateSetupCode(
+      sdkOptions(confirmOptions(confirmKey)),
+    ),
+  );
 }
 
 export function validateTfaCode(
-  code,
+  code: string,
   confirmKey: Nullable<string> = null,
   session: boolean,
 ) {
-  const data = {
-    code,
-    session,
-  };
-
-  const options = {
-    method: "post",
-    url: "/settings/tfaapp/validate",
-    skipLogout: true,
-    data,
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  return request(options);
+  return call<boolean>(
+    tfaSettingsApi.tfaValidateAuthCode(
+      { tfaValidateRequestDto: { code, session } },
+      sdkOptions({ ...confirmOptions(confirmKey), skipLogout: true }),
+    ),
+  );
 }

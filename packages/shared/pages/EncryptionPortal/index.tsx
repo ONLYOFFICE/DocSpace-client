@@ -146,19 +146,13 @@ export const EncryptionPortal: React.FC<EncryptionPortalProps> = () => {
   }, [ready, getProgress]);
 
   useEffect(() => {
-    if (typeof statusEncryption === "number") return;
-    const getSettings = () => {
-      const encryptionSettings = getEncryptionSettings();
-      if (
-        encryptionSettings.status === EncryptionStatus.Encrypted ||
-        encryptionSettings.status === EncryptionStatus.EncryptionStarted
-      ) {
-        returnToPortal(true);
-      }
-      setStatusEncryption(encryptionSettings.status);
+    const getSettings = async () => {
+      const encryptionSettings = await getEncryptionSettings();
+
+      if (encryptionSettings) setStatusEncryption(encryptionSettings.status);
     };
     getSettings();
-  }, [statusEncryption]);
+  }, []);
 
   const headerText = errorMessage
     ? t("Error")

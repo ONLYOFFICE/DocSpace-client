@@ -169,7 +169,7 @@ const cases: [string, () => unknown, object][] = [
       settings.changeNotificationSubscription(NotificationsType.Badges, false),
     {
       route: "POST /settings/notification",
-      body: { Type: 0, isEnabled: false },
+      body: { type: 0, isEnabled: false },
     },
   ],
   [
@@ -177,7 +177,7 @@ const cases: [string, () => unknown, object][] = [
     () => settings.muteRoomNotification(5, true),
     {
       route: "POST /settings/notification/rooms",
-      body: { RoomsId: 5, Mute: true },
+      body: { roomsId: 5, mute: true },
     },
   ],
   [
@@ -277,7 +277,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "retryWebhooks",
     () => settings.retryWebhooks([4, 5]),
-    { route: "PUT /settings/webhook/retry", body: { Ids: [4, 5] } },
+    { route: "PUT /settings/webhook/retry", body: { ids: [4, 5] } },
   ],
   [
     "getWebhookTriggers",
@@ -287,7 +287,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "setSMTPSettings",
     () => settings.setSMTPSettings(smtp),
-    { route: "POST /smtpsettings/smtp", body: smtp },
+    { route: "POST /smtpsettings/smtp", body: { ...smtp, port: 25 } },
   ],
   [
     "getSMTPSettings",
@@ -397,7 +397,10 @@ const cases: [string, () => unknown, object][] = [
   [
     "testExternalDbConnection",
     () => settings.testExternalDbConnection(externalDb),
-    { route: "POST /settings/authservice/externaldb/test", body: externalDb },
+    {
+      route: "POST /settings/authservice/externaldb/test",
+      body: { ...externalDb, dbPort: 3306 },
+    },
   ],
   [
     "updateConsumerProps",

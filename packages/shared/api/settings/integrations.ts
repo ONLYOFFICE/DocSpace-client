@@ -33,74 +33,66 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  SettingsAuthorizationApi,
+  TelegramApi,
+  ThirdPartyAccountsApi,
+} from "@onlyoffice/docspace-api-sdk";
 
-import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 import type { TTelegramCheck, TThirdPartyProvider } from "./types";
 
+const settingsAuthorizationApi = createSdkApi(SettingsAuthorizationApi);
+const telegramApi = createSdkApi(TelegramApi);
+const thirdPartyAccountsApi = createSdkApi(ThirdPartyAccountsApi);
+
+export type TConsumerProps = {
+  name: string;
+  props: { name: string; value: string }[];
+};
+
 export function getConsumersList(signal?: AbortSignal) {
-  return request({
-    method: "get",
-    url: `/settings/authservice`,
-    signal,
-  });
+  return call(settingsAuthorizationApi.getAuthServices({ signal }));
 }
 
 export async function getAuthProviders() {
-  const res = (await request({
-    method: "get",
-    url: `/people/thirdparty/providers`,
-  })) as TThirdPartyProvider[];
-
-  return res;
+  return call<TThirdPartyProvider[]>(
+    thirdPartyAccountsApi.getThirdPartyAuthProviders(),
+  );
 }
 
-export async function testExternalDbConnection(data: Record<string, unknown>) {
-  const res = await request<{
-    success: boolean;
-    error?: string;
-  }>({
-    method: "post",
-    url: `/settings/authservice/externaldb/test`,
-    data,
-  })!;
+export async function testExternalDbConnection({
+  dbPort,
+  ...settings
+}: Record<string, unknown>) {
+  const connection: object = settings;
 
-  return res;
+  return call<{ success: boolean; error?: string }>(
+    settingsAuthorizationApi.testExternalDatabaseConnection({
+      externalDatabaseConnectionRequestDto: {
+        ...connection,
+        ...(dbPort !== undefined && { dbPort: Number(dbPort) }),
+      },
+    }),
+  );
 }
 
-export function updateConsumerProps(newProps) {
-  const options = {
-    method: "post",
-    url: `/settings/authservice`,
-    data: newProps,
-  };
-
-  return request(options);
+export function updateConsumerProps({ name, props }: TConsumerProps) {
+  return call<boolean>(
+    settingsAuthorizationApi.saveAuthKeys({
+      saveAuthKeysRequestDto: { name, props },
+    }),
+  );
 }
 
 export async function checkTelegram() {
-  const res = await request({
-    method: "get",
-    url: "/settings/telegram/check",
-  });
-
-  return res as TTelegramCheck;
+  return call<TTelegramCheck>(telegramApi.checkTelegram());
 }
 
 export async function getTelegramLink() {
-  const res = await request({
-    method: "get",
-    url: "/settings/telegram/link",
-  });
-
-  return res as string;
+  return call<string>(telegramApi.linkTelegram());
 }
 
 export async function deleteTelegramLink() {
-  const res = await request({
-    method: "delete",
-    url: "/settings/telegram/link",
-  });
-
-  return res as boolean;
+  return call<boolean>(telegramApi.unlinkTelegram());
 }

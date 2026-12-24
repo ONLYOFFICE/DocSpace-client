@@ -33,125 +33,139 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { WebhooksApi } from "@onlyoffice/docspace-api-sdk";
 
-import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 
-export function createWebhook(name, uri, secretKey, ssl, triggers, targetId) {
-  return request({
-    method: "post",
-    url: `/settings/webhook`,
-    data: {
-      name,
-      uri,
-      secretKey,
-      enabled: true,
-      ssl,
-      triggers: Number(triggers),
-      targetId,
-    },
-  });
+const webhooksApi = createSdkApi(WebhooksApi);
+
+type TWebhookState = {
+  id: number;
+  name: string;
+  uri: string;
+  enabled: boolean;
+  ssl?: boolean;
+};
+
+type TWebhooksJournalParams = {
+  configId?: number | string;
+  eventId?: number | string;
+  count?: number;
+  startIndex?: number;
+  deliveryFrom?: string;
+  deliveryTo?: string;
+  groupStatus?: number;
+};
+
+const toWebhookConfig = (
+  name: string,
+  uri: string,
+  secretKey: string | undefined,
+  ssl: boolean | undefined,
+  triggers: number | string | undefined,
+  targetId: string | undefined,
+) => {
+  const triggerSet: object = { triggers: Number(triggers) };
+
+  return { name, uri, secretKey, enabled: true, ssl, targetId, ...triggerSet };
+};
+
+export function createWebhook(
+  name: string,
+  uri: string,
+  secretKey?: string,
+  ssl?: boolean,
+  triggers?: number | string,
+  targetId?: string,
+) {
+  return call(
+    webhooksApi.createWebhook({
+      createWebhooksConfigRequestDto: toWebhookConfig(
+        name,
+        uri,
+        secretKey,
+        ssl,
+        triggers,
+        targetId,
+      ),
+    }),
+  );
 }
 
 export function getAllWebhooks(signal?: AbortSignal) {
-  return request({
-    method: "get",
-    url: `/settings/webhook`,
-    signal,
-  });
+  return call(webhooksApi.getTenantWebhooks({ signal }));
 }
 
 export function updateWebhook(
+  id: number,
+  name: string,
+  uri: string,
+  secretKey?: string,
+  ssl?: boolean,
+  triggers?: number | string,
+  targetId?: string,
+) {
+  return call(
+    webhooksApi.updateWebhook({
+      updateWebhooksConfigRequestDto: {
+        id,
+        ...toWebhookConfig(name, uri, secretKey, ssl, triggers, targetId),
+      },
+    }),
+  );
+}
+
+export function toggleEnabledWebhook({
   id,
   name,
   uri,
-  secretKey,
-  ssl,
-  triggers,
-  targetId,
-) {
-  return request({
-    method: "put",
-    url: `/settings/webhook`,
-    data: {
-      id,
-      name,
-      uri,
-      secretKey,
-      enabled: true,
-      ssl,
-      triggers: Number(triggers),
-      targetId,
-    },
-  });
+  enabled,
+}: TWebhookState) {
+  return call(
+    webhooksApi.enableWebhook({
+      updateWebhooksConfigRequestDto: { id, name, uri, enabled: !enabled },
+    }),
+  );
 }
 
-export function toggleEnabledWebhook(webhook) {
-  return request({
-    method: "put",
-    url: `/settings/webhook/enable`,
-    data: {
-      id: webhook.id,
-      name: webhook.name,
-      uri: webhook.uri,
-      enabled: !webhook.enabled,
-    },
-  });
+export function removeWebhook(id: number) {
+  return call(webhooksApi.removeWebhook({ id }));
 }
 
-export function removeWebhook(id) {
-  return request({
-    method: "delete",
-    url: `/settings/webhook/${id}`,
-  });
+export function getWebhooksJournal({
+  configId,
+  eventId,
+  count,
+  startIndex,
+  deliveryFrom,
+  deliveryTo,
+  groupStatus,
+}: TWebhooksJournalParams) {
+  const statusSet: object = groupStatus ? { groupStatus } : {};
+
+  return call(
+    webhooksApi.getWebhooksLogs({
+      configId: configId ? Number(configId) : undefined,
+      eventId: eventId ? Number(eventId) : undefined,
+      count: count || undefined,
+      startIndex: startIndex || undefined,
+      deliveryFrom: deliveryFrom || undefined,
+      deliveryTo: deliveryTo || undefined,
+      ...statusSet,
+    }),
+  );
 }
 
-export function getWebhooksJournal(props) {
-  const {
-    configId,
-    eventId,
-    count,
-    startIndex,
-    deliveryFrom,
-    deliveryTo,
-    groupStatus,
-  } = props;
-
-  const params = {};
-
-  if (configId) params.configId = configId;
-  if (eventId) params.eventId = eventId;
-  if (count) params.count = count;
-  if (startIndex) params.startIndex = startIndex;
-  if (deliveryFrom) params.deliveryFrom = deliveryFrom;
-  if (deliveryTo) params.deliveryTo = deliveryTo;
-  if (groupStatus) params.groupStatus = groupStatus;
-
-  return request({
-    method: "get",
-    url: "/settings/webhooks/log?",
-    params,
-  });
+export function retryWebhook(webhookId: number | string) {
+  return call(webhooksApi.retryWebhook({ id: Number(webhookId) }));
 }
 
-export function retryWebhook(webhookId) {
-  return request({
-    method: "put",
-    url: `/settings/webhook/${webhookId}/retry`,
-  });
-}
-
-export function retryWebhooks(webhooksIds) {
-  return request({
-    method: "put",
-    url: `/settings/webhook/retry`,
-    data: { Ids: webhooksIds },
-  });
+export function retryWebhooks(webhooksIds: number[]) {
+  return call(
+    webhooksApi.retryWebhooks({ webhookRetryRequestDto: { ids: webhooksIds } }),
+  );
 }
 
 export function getWebhookTriggers() {
-  return request({
-    method: "get",
-    url: `/settings/webhook/triggers`,
-  });
+  return call(webhooksApi.getWebhookTriggers());
 }

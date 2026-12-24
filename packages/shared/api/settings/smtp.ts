@@ -33,45 +33,47 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { SMTPSettingsApi } from "@onlyoffice/docspace-api-sdk";
 
-import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 
-export function setSMTPSettings(data) {
-  const options = {
-    method: "post",
-    url: `/smtpsettings/smtp`,
-    data,
-  };
+const smtpSettingsApi = createSdkApi(SMTPSettingsApi);
 
-  return request(options);
+type TSmtpSettings = {
+  host: string;
+  port: number | string;
+  senderAddress: string;
+  senderDisplayName: string;
+  credentialsUserName: string;
+  credentialsUserPassword: string;
+  enableSSL: boolean;
+  enableAuth: boolean;
+  useNtlm: boolean;
+};
+
+export function setSMTPSettings({ port, ...settings }: TSmtpSettings) {
+  return call(
+    smtpSettingsApi.saveSmtpSettings({
+      smtpSettingsDto: {
+        ...settings,
+        port: String(port).trim() ? Number(port) : null,
+      },
+    }),
+  );
 }
 
 export function getSMTPSettings(signal?: AbortSignal) {
-  return request({
-    method: "get",
-    url: `/smtpsettings/smtp`,
-    signal,
-  });
+  return call(smtpSettingsApi.getSmtpSettings({ signal }));
 }
 
 export function resetSMTPSettings() {
-  return request({
-    method: "delete",
-    url: `/smtpsettings/smtp`,
-  });
+  return call(smtpSettingsApi.resetSmtpSettings());
 }
 
 export function sendingTestMail() {
-  return request({
-    method: "get",
-    url: `/smtpsettings/smtp/test`,
-  });
+  return call(smtpSettingsApi.testSmtpSettings());
 }
 
 export function getSendingTestMailStatus() {
-  return request({
-    method: "get",
-    url: `/smtpsettings/smtp/test/status`,
-  });
+  return call(smtpSettingsApi.getSmtpOperationStatus());
 }

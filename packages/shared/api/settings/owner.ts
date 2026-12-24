@@ -33,11 +33,20 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import {
+  MessagesApi,
+  OwnerApi,
+  UserDataApi,
+} from "@onlyoffice/docspace-api-sdk";
 
 import type { RecaptchaType } from "../../enums";
 import type { Nullable } from "../../types";
-import { request } from "../client";
+import type { TTaskProgress } from "../people/types";
+import { call, confirmOptions, createSdkApi, sdkOptions } from "../sdk";
+
+const messagesApi = createSdkApi(MessagesApi);
+const ownerApi = createSdkApi(OwnerApi);
+const userDataApi = createSdkApi(UserDataApi);
 
 export function sendRecoverRequest(
   email: string,
@@ -45,76 +54,66 @@ export function sendRecoverRequest(
   recaptchaResponse: string | null | undefined = "",
   recaptchaType?: RecaptchaType,
 ) {
-  const data: Record<string, unknown> = { email, message, recaptchaResponse };
-
-  if (typeof recaptchaType !== "undefined") {
-    data.recaptchaType = recaptchaType;
-  }
-
-  return request({
-    method: "post",
-    url: `/settings/sendadmmail`,
-    data,
-  });
+  return call<string>(
+    messagesApi.sendAdminMail({
+      adminMessageSettingsRequestDto: {
+        email,
+        message,
+        recaptchaResponse,
+        recaptchaType,
+      },
+    }),
+  );
 }
 
-export function sendRegisterRequest(email) {
-  const data = { email };
-  return request({
-    method: "post",
-    url: `/settings/sendjoininvite`,
-    data,
-  });
+export function sendRegisterRequest(email: string) {
+  return call<string>(
+    messagesApi.sendJoinInviteMail({
+      adminMessageBaseSettingsRequestDto: { email },
+    }),
+  );
 }
 
-export function sendOwnerChange(ownerId) {
-  const data = { ownerId };
-  return request({
-    method: "post",
-    url: `/settings/owner`,
-    data,
-  });
+export function sendOwnerChange(ownerId: string) {
+  return call(
+    ownerApi.sendOwnerChangeInstructions({
+      ownerIdSettingsRequestDto: { ownerId },
+    }),
+  );
 }
 
 export function ownerChange(
   ownerId: string,
   confirmKey: Nullable<string> = null,
 ) {
-  const data = { ownerId };
-
-  const options = {
-    method: "put",
-    url: `/settings/owner`,
-    data,
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  return request(options);
+  return call(
+    ownerApi.updatePortalOwner(
+      { ownerIdSettingsRequestDto: { ownerId } },
+      sdkOptions(confirmOptions(confirmKey)),
+    ),
+  );
 }
 
-export function dataReassignment(fromUserId, toUserId, deleteProfile) {
-  const data = { fromUserId, toUserId, deleteProfile };
-  return request({
-    method: "post",
-    url: `/people/reassign/start`,
-    data,
-  });
+export function dataReassignment(
+  fromUserId: string,
+  toUserId: string,
+  deleteProfile: boolean,
+) {
+  return call<TTaskProgress>(
+    userDataApi.startReassign({
+      startReassignRequestDto: { fromUserId, toUserId, deleteProfile },
+    }),
+  );
 }
 
-/** @returns {Promise<import("../people/types").TTaskProgress | null>} */
-export function dataReassignmentProgress(id) {
-  return request({
-    method: "get",
-    url: `/people/reassign/progress/${id}`,
-  });
+export function dataReassignmentProgress(id: string) {
+  return call<Nullable<TTaskProgress>>(
+    userDataApi.getReassignProgress({ userId: id }),
+  );
 }
 
-export function dataReassignmentTerminate(userId) {
-  const data = { userId };
-  return request({
-    method: "put",
-    url: `/people/reassign/terminate`,
-    data,
-  });
+export function dataReassignmentTerminate(userId: string) {
+  return call<Nullable<TTaskProgress>>(
+    userDataApi.terminateReassign({ terminateRequestDto: { userId } }),
+  );
 }

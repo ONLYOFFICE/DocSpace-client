@@ -33,64 +33,64 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { NotificationsApi } from "@onlyoffice/docspace-api-sdk";
 
+import type { NotificationsType } from "../../enums";
 import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 import type { TNotificationChannel } from "./types";
 
+const notificationsApi = createSdkApi(NotificationsApi);
+
+type TNotificationSubscription = {
+  isEnabled: boolean;
+};
+
 export function getTipsSubscription() {
-  const options = {
+  return request<boolean>({
     method: "get",
     url: "/settings/tips/subscription",
-  };
-  return request(options);
+  });
 }
 
 export function toggleTipsSubscription() {
-  const options = {
+  return request<boolean>({
     method: "put",
     url: "/settings/tips/change/subscription",
-  };
-  return request(options);
+  });
 }
 
-export function getNotificationSubscription(notificationType) {
-  const options = {
-    method: "get",
-    url: `/settings/notification/${notificationType}`,
-  };
-  return request(options);
+export function getNotificationSubscription(
+  notificationType: NotificationsType,
+) {
+  return call<TNotificationSubscription>(
+    notificationsApi.getNotificationSettings({ type: notificationType }),
+  );
 }
 
-export function changeNotificationSubscription(notificationType, isEnabled) {
-  const data = {
-    Type: notificationType,
-    isEnabled,
-  };
-  const options = {
-    method: "post",
-    url: "/settings/notification",
-    data,
-  };
-
-  return request(options);
+export function changeNotificationSubscription(
+  notificationType: NotificationsType,
+  isEnabled: boolean,
+) {
+  return call<TNotificationSubscription>(
+    notificationsApi.setNotificationSettings({
+      notificationSettingsRequestDto: { type: notificationType, isEnabled },
+    }),
+  );
 }
 
 export async function getNotificationsSettings() {
-  const res = await request({
-    method: "get",
-    url: "/settings/notification/channels",
-  });
+  const { channels } = await call<{ channels: TNotificationChannel[] }>(
+    notificationsApi.getNotificationChannels(),
+  );
 
-  return res.channels as TNotificationChannel[];
+  return channels;
 }
 
-export function muteRoomNotification(id, isMute) {
-  const options = {
-    method: "post",
-    url: `/settings/notification/rooms`,
-    data: { RoomsId: id, Mute: isMute },
-  };
-
-  return request(options);
+export function muteRoomNotification(id: number | string, isMute: boolean) {
+  return call(
+    notificationsApi.setRoomsNotificationStatus({
+      roomsNotificationsSettingsRequestDto: { roomsId: id, mute: isMute },
+    }),
+  );
 }

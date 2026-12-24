@@ -33,190 +33,187 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
 import type { AxiosRequestConfig } from "axios";
+import { CommonSettingsApi, RebrandingApi } from "@onlyoffice/docspace-api-sdk";
 
-import type { ILogo } from "../../pages/Branding/WhiteLabel/WhiteLabel.types";
-import { request } from "../client";
+import type {
+  ILogo,
+  IWhiteLabelData,
+} from "../../pages/Branding/WhiteLabel/WhiteLabel.types";
+import type { Nullable } from "../../types";
+import { call, createSdkApi, sdkOptions } from "../sdk";
 import type {
   TAdditionalResources,
   TCompanyInfo,
   TGetColorTheme,
 } from "./types";
 
-export async function getAppearanceTheme(headers = null) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: "/settings/colortheme",
+type THeaders = Nullable<AxiosRequestConfig["headers"]>;
+
+type TThemeColors = { accent: string; buttons: string };
+
+type TAppearanceThemeData = {
+  theme?: {
+    id?: number;
+    name?: string;
+    main: TThemeColors;
+    text: TThemeColors;
   };
+  selected?: number;
+};
 
-  if (headers) options.headers = headers;
+const commonSettingsApi = createSdkApi(CommonSettingsApi);
+const rebrandingApi = createSdkApi(RebrandingApi);
 
-  const skipRedirect = true;
+const getDefaultParams = (isManagement: boolean) =>
+  isManagement ? { isDefault: true } : {};
 
-  const res = (await request(options, skipRedirect)) as TGetColorTheme;
-
-  return res;
+export function getAppearanceTheme(headers: THeaders = null) {
+  return call<TGetColorTheme>(
+    commonSettingsApi.getPortalColorTheme(
+      sdkOptions({ skipRedirect: true, ...(headers ? { headers } : {}) }),
+    ),
+  );
 }
 
-export function sendAppearanceTheme(data) {
-  return request({
-    method: "put",
-    url: "/settings/colortheme",
-    data,
-  });
+export function sendAppearanceTheme(data: TAppearanceThemeData) {
+  return call<TGetColorTheme>(
+    commonSettingsApi.savePortalColorTheme({
+      customColorThemesSettingsRequestDto: data,
+    }),
+  );
 }
 
-export function deleteAppearanceTheme(id) {
-  return request({
-    method: "delete",
-    url: `/settings/colortheme?id=${id}`,
-  });
+export function deleteAppearanceTheme(id: number) {
+  return call<TGetColorTheme>(commonSettingsApi.deletePortalColorTheme({ id }));
 }
 
-export async function getLogoUrls(
-  headers = null,
+export function getLogoUrls(
+  headers: THeaders = null,
   isManagement: boolean = false,
   signal?: AbortSignal,
 ) {
-  const url = "/settings/whitelabel/logos";
-
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: isManagement ? `${url}?isDefault=true` : url,
-    signal,
-  };
-
-  if (headers) options.headers = headers;
-
-  const skipRedirect = true;
-
-  const res = (await request(options, skipRedirect)) as ILogo[];
-
-  return res;
+  return call<ILogo[]>(
+    rebrandingApi.getWhiteLabelLogos(
+      getDefaultParams(isManagement),
+      sdkOptions({
+        skipRedirect: true,
+        signal,
+        ...(headers ? { headers } : {}),
+      }),
+    ),
+  );
 }
 
 export function getIsDefaultWhiteLabelLogos(
   isManagement: boolean = false,
   signal?: AbortSignal,
 ) {
-  const url = "/settings/whitelabel/logos/isdefault";
-
-  return request({
-    method: "get",
-    url: isManagement ? `${url}?isDefault=true` : url,
-    signal,
-  });
+  return call(
+    rebrandingApi.getIsDefaultWhiteLabelLogos(
+      getDefaultParams(isManagement),
+      sdkOptions({ signal }),
+    ),
+  );
 }
 
 export function restoreWhiteLabelLogos(isManagement: boolean = false) {
-  const url = "/settings/whitelabel/logos/restore";
-
-  return request({
-    method: "put",
-    url: isManagement ? `${url}?isDefault=true` : url,
-  });
+  return call<boolean>(
+    rebrandingApi.restoreWhiteLabelLogos(getDefaultParams(isManagement)),
+  );
 }
 
-export function setWhiteLabelLogos(data, isManagement: boolean = false) {
-  const url = "/settings/whitelabel/logos/save";
-
-  const options = {
-    method: "post",
-    url: isManagement ? `${url}?isDefault=true` : url,
-    data,
-  };
-
-  return request(options);
+export function setWhiteLabelLogos(
+  data: Partial<IWhiteLabelData>,
+  isManagement: boolean = false,
+) {
+  return call<boolean>(
+    rebrandingApi.saveWhiteLabelSettings({
+      ...getDefaultParams(isManagement),
+      whiteLabelRequestDto: data,
+    }),
+  );
 }
 
-export function setBrandName(data, isManagement: boolean = false) {
-  const url = "/settings/whitelabel/logotext/save";
-
-  const options = {
-    method: "post",
-    url: isManagement ? `${url}?isDefault=true` : url,
-    data,
-  };
-
-  return request(options);
+export function setBrandName(
+  data: Partial<IWhiteLabelData>,
+  isManagement: boolean = false,
+) {
+  return call<boolean>(
+    rebrandingApi.saveWhiteLabelLogoText({
+      ...getDefaultParams(isManagement),
+      whiteLabelRequestDto: data,
+    }),
+  );
 }
 
 export function getBrandName(
   isManagement: boolean = false,
   signal?: AbortSignal,
 ) {
-  const url = "/settings/whitelabel/logotext";
-
-  return request({
-    method: "get",
-    url: isManagement ? `${url}?isDefault=true` : url,
-    signal,
-  });
+  return call<string>(
+    rebrandingApi.getWhiteLabelLogoText(
+      getDefaultParams(isManagement),
+      sdkOptions({ signal }),
+    ),
+  );
 }
 
 export function setCompanyInfoSettings(
-  address,
-  companyName,
-  email,
-  phone,
-  site,
-  hideAbout,
+  address: string,
+  companyName: string,
+  email: string,
+  phone: string,
+  site: string,
+  hideAbout: boolean,
 ) {
-  const data = {
-    settings: { address, companyName, email, phone, site, hideAbout },
-  };
-
-  return request({
-    method: "post",
-    url: `/settings/rebranding/company`,
-    data,
-  });
+  return call<boolean>(
+    rebrandingApi.saveCompanyWhiteLabelSettings({
+      companyWhiteLabelSettingsRequestDto: {
+        settings: { address, companyName, email, phone, site, hideAbout },
+      },
+    }),
+  );
 }
 
-export async function getCompanyInfoSettings() {
-  const res = (await request({
-    method: "get",
-    url: `/settings/rebranding/company`,
-  })) as TCompanyInfo;
-
-  return res;
+export function getCompanyInfoSettings() {
+  return call<TCompanyInfo>(rebrandingApi.getCompanyWhiteLabelSettings());
 }
 
 export function restoreCompanyInfoSettings() {
-  return request({
-    method: "delete",
-    url: `/settings/rebranding/company`,
-  });
+  return call(rebrandingApi.deleteCompanyWhiteLabelSettings());
 }
 
-export function setAdditionalResources(
-  additionalResources: TAdditionalResources,
-) {
-  const data = {
-    settings: additionalResources,
-  };
-
-  return request({
-    method: "post",
-    url: `/settings/rebranding/additional`,
-    data,
-  });
+export function setAdditionalResources({
+  startDocsEnabled,
+  helpCenterEnabled,
+  feedbackAndSupportEnabled,
+  userForumEnabled,
+  videoGuidesEnabled,
+  licenseAgreementsEnabled,
+}: TAdditionalResources) {
+  return call<boolean>(
+    rebrandingApi.saveAdditionalWhiteLabelSettings({
+      additionalWhiteLabelSettingsRequestDto: {
+        settings: {
+          startDocsEnabled,
+          helpCenterEnabled,
+          feedbackAndSupportEnabled,
+          userForumEnabled,
+          videoGuidesEnabled,
+          licenseAgreementsEnabled,
+        },
+      },
+    }),
+  );
 }
 
-export async function getAdditionalResources() {
-  const res = (await request({
-    method: "get",
-    url: `/settings/rebranding/additional`,
-  })) as TAdditionalResources;
-
-  return res;
+export function getAdditionalResources() {
+  return call<TAdditionalResources>(
+    rebrandingApi.getAdditionalWhiteLabelSettings(),
+  );
 }
 
 export function restoreAdditionalResources() {
-  return request({
-    method: "delete",
-    url: `/settings/rebranding/additional`,
-  });
+  return call(rebrandingApi.deleteAdditionalWhiteLabelSettings());
 }

@@ -138,7 +138,7 @@ test.describe("Access portal sections", () => {
     await page.getByTestId("tfa_save_button").click();
 
     await page.waitForURL(/\/confirm\/TfaActivation/);
-    expect(calls.bodies).toEqual([{ type: "app" }]);
+    expect(calls.bodies).toEqual([{ type: 2 }]);
   });
 
   test("Two-factor authentication: switching it off saves without a link, Cancel restores the saved method, and an unavailable app cannot be chosen", async ({
@@ -166,7 +166,7 @@ test.describe("Access portal sections", () => {
     await expect(
       page.getByTestId("toast-content").getByText(SAVED),
     ).toBeVisible();
-    expect(calls.bodies).toEqual([{ type: "none" }]);
+    expect(calls.bodies).toEqual([{ type: 0 }]);
     expect(page.url()).toBe(`${baseUrl}${URL}`);
 
     mockRequest.use(tfaUnavailable());

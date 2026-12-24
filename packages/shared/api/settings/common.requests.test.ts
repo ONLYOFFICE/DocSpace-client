@@ -67,7 +67,7 @@ const cases: [string, () => unknown, object][] = [
     () => settings.getSettings(),
     {
       route: "GET /settings",
-      query: ["withPassword=false"],
+      query: ["withpassword=false"],
       skipRedirect: true,
     },
   ],
@@ -76,7 +76,7 @@ const cases: [string, () => unknown, object][] = [
     () => settings.getSettings(true, { "x-key": "1" }),
     {
       route: "GET /settings",
-      query: ["withPassword=true"],
+      query: ["withpassword=true"],
       headers: { "x-key": "1" },
       skipRedirect: true,
     },
@@ -112,7 +112,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "getGreetingSettingsIsDefault",
     () => settings.getGreetingSettingsIsDefault(signal),
-    { route: "GET /settings/greetingsettings/isDefault", signal },
+    { route: "GET /settings/greetingsettings/isdefault", signal },
   ],
   [
     "restoreGreetingSettings",
@@ -150,7 +150,7 @@ const cases: [string, () => unknown, object][] = [
       route: "PUT /settings/wizard/complete",
       body: {
         email: "a@b.c",
-        PasswordHash: "hash",
+        passwordHash: "hash",
         lng: "en-GB",
         timeZone: "UTC",
         analytics: true,
@@ -166,7 +166,7 @@ const cases: [string, () => unknown, object][] = [
       route: "PUT /settings/wizard/complete",
       body: {
         email: "a@b.c",
-        PasswordHash: "hash",
+        passwordHash: "hash",
         lng: "en-GB",
         timeZone: "UTC",
         analytics: false,
@@ -258,7 +258,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "setDefaultFolderType",
     () => settings.setDefaultFolderType(FolderType.Rooms),
-    { route: "PUT /settings/defaultFolder", body: { DefaultFolderType: 14 } },
+    { route: "PUT /settings/defaultfolder", body: { defaultFolderType: 14 } },
   ],
   [
     "getAiAccessSettings",

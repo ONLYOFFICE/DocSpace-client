@@ -33,53 +33,41 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import axios from "axios";
+import { SSOApi } from "@onlyoffice/docspace-api-sdk";
 
-import axios, { type AxiosRequestConfig } from "axios";
-
-import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 import type { TGetSsoSettings } from "./types";
 
+const ssoApi = createSdkApi(SSOApi);
+
 export async function getCurrentSsoSettings(signal?: AbortSignal) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: "/settings/ssov2",
-    signal,
-  };
-
-  const res = (await request(options)) as TGetSsoSettings;
-
-  return res;
+  return call<TGetSsoSettings>(ssoApi.getSsoSettingsV2({ signal }));
 }
 
-export function submitSsoForm(data) {
-  const options = {
-    method: "post",
-    url: "/settings/ssov2",
-    data,
-  };
-
-  return request(options);
+export function submitSsoForm({
+  serializeSettings,
+}: {
+  serializeSettings: string;
+}) {
+  return call<TGetSsoSettings>(
+    ssoApi.saveSsoSettingsV2({ ssoSettingsRequestDto: { serializeSettings } }),
+  );
 }
 
 export function resetSsoForm() {
-  const options = {
-    method: "delete",
-    url: "/settings/ssov2",
-  };
-
-  return request(options);
+  return call<TGetSsoSettings>(ssoApi.resetSsoSettingsV2());
 }
 
-export function loadXmlMetadata(data) {
+export function loadXmlMetadata(data: object) {
   return axios.post("/sso/loadmetadata", data);
 }
 
-export function uploadXmlMetadata(data) {
+export function uploadXmlMetadata(data: object) {
   return axios.post("/sso/uploadmetadata", data);
 }
 
-export function validateCerts(data) {
+export function validateCerts(data: object) {
   return axios.post("/sso/validatecerts", data);
 }
 

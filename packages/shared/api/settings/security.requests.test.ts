@@ -65,18 +65,22 @@ const logos = {
   logo: [{ key: "1", value: { light: "data:1", dark: "data:2" } }],
 };
 
-const resources = {
+const resourceFlags = {
   startDocsEnabled: true,
   helpCenterEnabled: true,
   feedbackAndSupportEnabled: true,
-  feedbackAndSupportUrl: "http://a",
   userForumEnabled: false,
-  userForumUrl: "http://b",
   videoGuidesEnabled: true,
+  licenseAgreementsEnabled: true,
+};
+
+const resources = {
+  ...resourceFlags,
+  feedbackAndSupportUrl: "http://a",
+  userForumUrl: "http://b",
   videoGuidesUrl: "http://c",
   salesEmail: "a@b.c",
   buyUrl: "http://d",
-  licenseAgreementsEnabled: true,
   isDefault: false,
   licenseAgreementsUrl: "http://e",
 };
@@ -127,7 +131,7 @@ const cases: [string, () => unknown, object][] = [
       }),
     {
       route: "PUT /settings/iprestrictions",
-      body: { IpRestrictions: [{ ip: "1.1.1.1" }], enable: true },
+      body: { ipRestrictions: [{ ip: "1.1.1.1" }], enable: true },
     },
   ],
   [
@@ -172,20 +176,20 @@ const cases: [string, () => unknown, object][] = [
   [
     "getBruteForceProtection",
     () => settings.getBruteForceProtection(signal),
-    { route: "GET /settings/security/loginSettings", signal },
+    { route: "GET /settings/security/loginsettings", signal },
   ],
   [
     "setBruteForceProtection",
     () => settings.setBruteForceProtection(5, 60, 70),
     {
-      route: "PUT /settings/security/loginSettings",
-      body: { AttemptCount: 5, BlockTime: 60, CheckPeriod: 70 },
+      route: "PUT /settings/security/loginsettings",
+      body: { attemptCount: 5, blockTime: 60, checkPeriod: 70 },
     },
   ],
   [
     "deleteBruteForceProtection",
     () => settings.deleteBruteForceProtection(),
-    { route: "DELETE /settings/security/loginSettings" },
+    { route: "DELETE /settings/security/loginsettings" },
   ],
   [
     "startLoginHistoryReport",
@@ -235,7 +239,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "removeActiveSession",
     () => settings.removeActiveSession(7),
-    { route: "PUT /security/activeconnections/logout/7", body: { eventId: 7 } },
+    { route: "PUT /security/activeconnections/logout/7" },
   ],
   [
     "setCSPSettings",
@@ -255,7 +259,7 @@ const cases: [string, () => unknown, object][] = [
   [
     "setTfaSettings",
     () => settings.setTfaSettings("app", signal),
-    { route: "PUT /settings/tfaappwithlink", body: { type: "app" }, signal },
+    { route: "PUT /settings/tfaappwithlink", body: { type: 2 }, signal },
   ],
   [
     "getTfaBackupCodes",
@@ -506,7 +510,7 @@ const cases: [string, () => unknown, object][] = [
     () => settings.setAdditionalResources(resources),
     {
       route: "POST /settings/rebranding/additional",
-      body: { settings: resources },
+      body: { settings: resourceFlags },
     },
   ],
   [

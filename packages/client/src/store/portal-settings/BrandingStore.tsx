@@ -49,7 +49,10 @@ import {
   updateLogoTimestamp,
 } from "@docspace/shared/utils/common";
 
-import { ILogo } from "@docspace/shared/pages/Branding/WhiteLabel/WhiteLabel.types";
+import type {
+  ILogo,
+  IWhiteLabelData,
+} from "@docspace/shared/pages/Branding/WhiteLabel/WhiteLabel.types";
 
 class BrandingStore {
   isLoadedAdditionalResources = false;
@@ -164,13 +167,13 @@ class BrandingStore {
     });
   };
 
-  saveBrandName = async (data: string) => {
+  saveBrandName = async (data: IWhiteLabelData) => {
     await setBrandName(data, isManagement());
     this.settingsStore.getPortalSettings();
     this.getBrandName();
   };
 
-  saveWhiteLabelLogos = async (data: ILogo[]) => {
+  saveWhiteLabelLogos = async (data: IWhiteLabelData) => {
     await setWhiteLabelLogos(data, isManagement());
     this.settingsStore.getPortalSettings();
     const logos = await this.getLogoUrls();

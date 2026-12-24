@@ -57,7 +57,7 @@ test.describe("IP Security", () => {
     mockRequest,
     baseUrl,
   }) => {
-    const saved: { body?: { IpRestrictions: unknown[]; enable: boolean } } =
+    const saved: { body?: { ipRestrictions: unknown[]; enable: boolean } } =
       {};
 
     mockRequest.use(
@@ -69,7 +69,7 @@ test.describe("IP Security", () => {
       http.put(IP_PATH, async ({ request }) => {
         saved.body = (await request.json()) as typeof saved.body;
         return json({
-          ipRestrictions: saved.body?.IpRestrictions ?? [],
+          ipRestrictions: saved.body?.ipRestrictions ?? [],
           enable: saved.body?.enable ?? false,
         });
       }),
@@ -88,7 +88,7 @@ test.describe("IP Security", () => {
     await saveButton.click();
 
     await expect.poll(() => saved.body).toEqual({
-      IpRestrictions: [],
+      ipRestrictions: [],
       enable: false,
     });
 

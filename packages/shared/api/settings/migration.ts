@@ -33,75 +33,80 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
 import axios from "axios";
+import { EmployeeType, MigrationApi } from "@onlyoffice/docspace-api-sdk";
 
-import { request } from "../client";
+import { call, createSdkApi, requireEnum } from "../sdk";
 import type {
   TMigrationData,
+  TMigrationUser,
   TSendWelcomeEmailData,
   TWorkspaceService,
   TWorkspaceStatusResponse,
 } from "./types";
 
+const migrationApi = createSdkApi(MigrationApi);
+
+const toMigratingUser = ({
+  key,
+  email,
+  displayName,
+  firstName,
+  lastName,
+  userType,
+  migratingFiles,
+  shouldImport,
+}: TMigrationUser) => ({
+  key,
+  email,
+  displayName,
+  firstName,
+  lastName,
+  userType: requireEnum(EmployeeType, userType),
+  migratingFiles,
+  shouldImport,
+});
+
 export async function migrationList(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: `/migration/list`,
-    signal,
-  })) as TWorkspaceService[];
-  return res;
+  return call<TWorkspaceService[]>(migrationApi.listMigrations({ signal }));
 }
 
 export function initMigration(name: TWorkspaceService) {
-  return request({
-    method: "post",
-    url: `/migration/init/${name}`,
-  });
+  return call(
+    migrationApi.uploadAndInitializeMigration({ migratorName: name }),
+  );
 }
 
 export async function migrationStatus(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: `/migration/status`,
-    signal,
-  })) as TWorkspaceStatusResponse;
-  return res;
+  return call<TWorkspaceStatusResponse>(
+    migrationApi.getMigrationStatus({ signal }),
+  );
 }
 
-export function migrateFile(data: TMigrationData) {
-  return request({
-    method: "post",
-    url: `/migration/migrate`,
-    data,
-  });
+export async function migrateFile({ users, ...options }: TMigrationData) {
+  return call(
+    migrationApi.startMigration({
+      migrationApiInfo: { ...options, users: users.map(toMigratingUser) },
+    }),
+  );
 }
 
 export function migrationCancel() {
-  return request({
-    method: "post",
-    url: `/migration/cancel`,
-  });
+  return call(migrationApi.cancelMigration());
 }
 
 export function migrationClear() {
-  return request({
-    method: "post",
-    url: `/migration/clear`,
-  });
+  return call(migrationApi.clearMigration());
 }
 
 export async function migrationLog() {
-  const response = await axios.get("/api/2.0/migration/logs");
+  const response = await axios.get<string>("/api/2.0/migration/logs");
   if (!response || !response.data) return null;
-  return response.data as string;
+  return response.data;
 }
 
-export function migrationFinish(data: TSendWelcomeEmailData) {
-  return request({
-    method: "post",
-    url: `/migration/finish`,
-    data,
-  });
+export function migrationFinish({ isSendWelcomeEmail }: TSendWelcomeEmailData) {
+  return call(
+    migrationApi.finishMigration({ finishDto: { isSendWelcomeEmail } }),
+  );
 }

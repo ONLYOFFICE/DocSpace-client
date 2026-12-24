@@ -1613,7 +1613,7 @@ class SettingsStore {
     }
   };
 
-  setIpRestrictions = async (ips: string[], enable: boolean) => {
+  setIpRestrictions = async (ips: { ip: string }[], enable: boolean) => {
     const data = {
       IpRestrictions: ips,
       enable,
@@ -1830,7 +1830,7 @@ class SettingsStore {
     }
   };
 
-  setCSPSettings = async (data: string[]) => {
+  setCSPSettings = async (data: { domains: string[] }) => {
     try {
       const { domains } = await api.settings.setCSPSettings(data);
 

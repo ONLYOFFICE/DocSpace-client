@@ -41,8 +41,8 @@ import {
   getSMTPSettings,
   resetSMTPSettings,
   setSMTPSettings,
+  type TConsumerProps,
 } from "@docspace/shared/api/settings";
-import type { TCookieSettings } from "@docspace/shared/api/settings/types";
 import type TPeopleFilter from "@docspace/shared/api/people/filter";
 import type { TUser } from "@docspace/shared/api/people/types";
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
@@ -566,19 +566,6 @@ class SettingsSetupStore {
     return api.portal.setPortalRename(alias);
   };
 
-  setDNSSettings = async (dnsName: string, enable: boolean) => {
-    // shared setMailDomainSettings takes a single
-    // TMailDomainSettings argument; the legacy call passes (dnsName, enable)
-    // where the second argument is ignored at runtime — preserved via cast.
-    const res = await (
-      api.settings.setMailDomainSettings as unknown as (
-        dnsName: string,
-        enable: boolean,
-      ) => Promise<unknown>
-    )(dnsName, enable);
-    return res;
-  };
-
   getLifetimeAuditSettings = async (data?: unknown) => {
     const abortController = new AbortController();
     this.settingsStore.addAbortControllers(abortController);
@@ -595,13 +582,10 @@ class SettingsSetupStore {
     }
   };
 
-  setLifetimeAuditSettings = async (data: TAuditLifetimeSettings) => {
-    // shared setLifetimeAuditSettings is typed as
-    // TCookieSettings, but the payload passed here is
-    // { loginHistoryLifeTime, auditTrailLifeTime } — preserved via cast.
-    await api.settings.setLifetimeAuditSettings(
-      data as unknown as TCookieSettings,
-    );
+  setLifetimeAuditSettings = async (
+    data: Parameters<typeof api.settings.setLifetimeAuditSettings>[0],
+  ) => {
+    await api.settings.setLifetimeAuditSettings(data);
     this.getLifetimeAuditSettings();
   };
 
@@ -759,7 +743,7 @@ class SettingsSetupStore {
     }
   };
 
-  updateConsumerProps = async (newProps: unknown) => {
+  updateConsumerProps = async (newProps: TConsumerProps) => {
     await api.settings.updateConsumerProps(newProps);
 
     await this.getConsumers();

@@ -33,14 +33,30 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
-
-import type { AxiosRequestConfig } from "axios";
+import {
+  ActiveConnectionsApi,
+  AuditTrailDataApi,
+  CommonSettingsApi,
+  CookiesApi,
+  CSPApi,
+  IPRestrictionsApi,
+  LoginHistoryApi,
+  LoginSettingsApi,
+  MessagesApi,
+  SecurityApi,
+  TenantTrustedDomainsType,
+} from "@onlyoffice/docspace-api-sdk";
 
 import type { AuditReportFormat } from "../../enums";
 import type { Nullable } from "../../types";
-import { request } from "../client";
 import type { TDocumentBuilderTask } from "../files/types";
+import {
+  call,
+  confirmOptions,
+  createSdkApi,
+  requireEnum,
+  sdkOptions,
+} from "../sdk";
 import type {
   TCookieSettings,
   TGetCSPSettings,
@@ -51,250 +67,219 @@ import type {
   TPasswordSettings,
 } from "./types";
 
-export async function getPortalPasswordSettings(
+type TNumericInput = number | string;
+
+type TIpRestrictionsData = {
+  IpRestrictions: { ip: string; forAdmin?: boolean }[];
+  enable: boolean;
+};
+
+type TLifetimeAuditSettings = {
+  loginHistoryLifeTime: TNumericInput;
+  auditTrailLifeTime: TNumericInput;
+};
+
+const activeConnectionsApi = createSdkApi(ActiveConnectionsApi);
+const auditTrailDataApi = createSdkApi(AuditTrailDataApi);
+const commonSettingsApi = createSdkApi(CommonSettingsApi);
+const cookiesApi = createSdkApi(CookiesApi);
+const cspApi = createSdkApi(CSPApi);
+const ipRestrictionsApi = createSdkApi(IPRestrictionsApi);
+const loginHistoryApi = createSdkApi(LoginHistoryApi);
+const loginSettingsApi = createSdkApi(LoginSettingsApi);
+const messagesApi = createSdkApi(MessagesApi);
+const securityApi = createSdkApi(SecurityApi);
+
+const toNumber = (value: TNumericInput) =>
+  value === "" ? Number.NaN : Number(value);
+
+export function getPortalPasswordSettings(
   confirmKey: Nullable<string> = null,
   signal?: AbortSignal,
 ) {
-  const options: AxiosRequestConfig = {
-    method: "get",
-    url: "/settings/security/password",
-    signal,
-  };
-
-  if (confirmKey) options.headers = { confirm: confirmKey };
-
-  const res = (await request(options)) as TPasswordSettings;
-
-  return res;
+  return call<TPasswordSettings>(
+    securityApi.getPasswordSettings(
+      sdkOptions({ ...confirmOptions(confirmKey), signal }),
+    ),
+  );
 }
 
-export async function setPortalPasswordSettings(
+export function setPortalPasswordSettings(
   minLength: number,
   upperCase: boolean,
   digits: boolean,
   specSymbols: boolean,
 ) {
-  const res = (await request({
-    method: "put",
-    url: "/settings/security/password",
-    data: { minLength, upperCase, digits, specSymbols },
-  })) as TPasswordSettings;
-
-  return res;
+  return call<TPasswordSettings>(
+    securityApi.updatePasswordSettings({
+      passwordSettingsRequestDto: { minLength, upperCase, digits, specSymbols },
+    }),
+  );
 }
 
-export async function setMailDomainSettings(data: TMailDomainSettings) {
-  const res = (await request({
-    method: "post",
-    url: "/settings/maildomainsettings",
-    data,
-  })) as TMailDomainSettings;
-
-  return res;
+export async function setMailDomainSettings({
+  type,
+  domains,
+  inviteUsersAsVisitors,
+}: TMailDomainSettings) {
+  return call<TMailDomainSettings>(
+    commonSettingsApi.saveMailDomainSettings({
+      mailDomainSettingsRequestDto: {
+        type: requireEnum(TenantTrustedDomainsType, type),
+        domains,
+        inviteUsersAsVisitors,
+      },
+    }),
+  );
 }
 
-export async function getIpRestrictions(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: "/settings/iprestrictions",
-    signal,
-  })) as TIpRestriction[];
-
-  return res;
+export function getIpRestrictions(signal?: AbortSignal) {
+  return call<TIpRestriction[]>(
+    ipRestrictionsApi.getIpRestrictions(sdkOptions({ signal })),
+  );
 }
 
-export async function setIpRestrictions(data: {
-  IpRestrictions: string[];
-  enable: boolean;
+export function setIpRestrictions({
+  IpRestrictions: ipRestrictions,
+  enable,
+}: TIpRestrictionsData) {
+  return call<TIpRestrictionSettings>(
+    ipRestrictionsApi.saveIpRestrictions({
+      ipRestrictionsDto: { ipRestrictions, enable },
+    }),
+  );
+}
+
+export function getIpRestrictionsEnable(signal?: AbortSignal) {
+  return call<{ enable: boolean }>(
+    ipRestrictionsApi.readIpRestrictionsSettings(sdkOptions({ signal })),
+  );
+}
+
+export function setMessageSettings(turnOn: boolean) {
+  return call<string>(
+    messagesApi.enableAdminMessageSettings({
+      turnOnAdminMessageSettingsRequestDto: { turnOn },
+    }),
+  );
+}
+
+export function setCookieSettings(lifeTime: TNumericInput, enabled: boolean) {
+  return call<string>(
+    cookiesApi.updateCookieSettings({
+      cookieSettingsRequestDto: { lifeTime: toNumber(lifeTime), enabled },
+    }),
+  );
+}
+
+export function getCookieSettings(signal?: AbortSignal) {
+  return call<TCookieSettings>(
+    cookiesApi.getCookieSettings(sdkOptions({ signal })),
+  );
+}
+
+export function setLifetimeAuditSettings({
+  settings: { loginHistoryLifeTime, auditTrailLifeTime },
+}: {
+  settings: TLifetimeAuditSettings;
 }) {
-  const res = (await request({
-    method: "put",
-    url: "/settings/iprestrictions",
-    data,
-  })) as TIpRestrictionSettings;
-
-  return res;
+  return call(
+    auditTrailDataApi.setAuditSettings({
+      tenantAuditSettingsRequestDto: {
+        settings: {
+          loginHistoryLifeTime: toNumber(loginHistoryLifeTime),
+          auditTrailLifeTime: toNumber(auditTrailLifeTime),
+        },
+      },
+    }),
+  );
 }
 
-export async function getIpRestrictionsEnable(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: "/settings/iprestrictions/settings",
-    signal,
-  })) as { enable: boolean };
-
-  return res;
+export function getLifetimeAuditSettings(
+  _data?: unknown,
+  signal?: AbortSignal,
+) {
+  return call(auditTrailDataApi.getAuditSettings(sdkOptions({ signal })));
 }
 
-export function setMessageSettings(turnOn) {
-  return request({
-    method: "post",
-    url: "/settings/messagesettings",
-    data: { turnOn },
-  });
+export function getBruteForceProtection(signal?: AbortSignal) {
+  return call<TLoginSettings>(
+    loginSettingsApi.getLoginSettings(sdkOptions({ signal })),
+  );
 }
 
-export function setCookieSettings(lifeTime, enabled) {
-  return request({
-    method: "put",
-    url: "/settings/cookiesettings",
-    data: { lifeTime, enabled },
-  });
-}
-
-export async function getCookieSettings(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: "/settings/cookiesettings",
-    signal,
-  })) as TCookieSettings;
-
-  return res;
-}
-
-export async function setLifetimeAuditSettings(data: TCookieSettings) {
-  const res = (await request({
-    method: "post",
-    url: "/security/audit/settings/lifetime",
-    data,
-  })) as TCookieSettings;
-
-  return res;
-}
-
-export function getLifetimeAuditSettings(data, signal) {
-  return request({
-    method: "get",
-    url: "/security/audit/settings/lifetime",
-    data,
-    signal,
-  });
-}
-
-export async function getBruteForceProtection(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: "/settings/security/loginSettings",
-    signal,
-  })) as TLoginSettings;
-
-  return res;
-}
-
-export function setBruteForceProtection(AttemptCount, BlockTime, CheckPeriod) {
-  return request({
-    method: "put",
-    url: "/settings/security/loginSettings",
-    data: { AttemptCount, BlockTime, CheckPeriod },
-  });
+export function setBruteForceProtection(
+  attemptCount: number,
+  blockTime: number,
+  checkPeriod: number,
+) {
+  return call<TLoginSettings>(
+    loginSettingsApi.updateLoginSettings({
+      loginSettingsRequestDto: { attemptCount, blockTime, checkPeriod },
+    }),
+  );
 }
 
 export function deleteBruteForceProtection() {
-  return request({
-    method: "delete",
-    url: `settings/security/loginSettings`,
-  });
+  return call<TLoginSettings>(loginSettingsApi.setDefaultLoginSettings());
 }
 
-export async function startLoginHistoryReport(format?: AuditReportFormat) {
-  const res = (await request({
-    method: "post",
-    url: "/security/audit/login/report",
-    params: { format },
-  })) as TDocumentBuilderTask;
-
-  return res;
+export function startLoginHistoryReport(format?: AuditReportFormat) {
+  return call<TDocumentBuilderTask>(
+    loginHistoryApi.createLoginHistoryReport({ format }),
+  );
 }
 
-export async function getLoginHistoryReportStatus() {
-  const res = (await request({
-    method: "get",
-    url: "/security/audit/login/report",
-  })) as Nullable<TDocumentBuilderTask>;
-
-  return res;
+export function getLoginHistoryReportStatus() {
+  return call<Nullable<TDocumentBuilderTask>>(
+    loginHistoryApi.getLoginHistoryReport(),
+  );
 }
 
-export async function startAuditTrailReport(format?: AuditReportFormat) {
-  const res = (await request({
-    method: "post",
-    url: "/security/audit/events/report",
-    params: { format },
-  })) as TDocumentBuilderTask;
-
-  return res;
+export function startAuditTrailReport(format?: AuditReportFormat) {
+  return call<TDocumentBuilderTask>(
+    auditTrailDataApi.createAuditTrailReport({ format }),
+  );
 }
 
-export async function getAuditTrailReportStatus() {
-  const res = (await request({
-    method: "get",
-    url: "/security/audit/events/report",
-  })) as Nullable<TDocumentBuilderTask>;
-
-  return res;
+export function getAuditTrailReportStatus() {
+  return call<Nullable<TDocumentBuilderTask>>(
+    auditTrailDataApi.getAuditTrailReport(),
+  );
 }
 
 export function getLoginHistory(signal?: AbortSignal) {
-  return request({
-    method: "get",
-    url: "/security/audit/login/last",
-    signal,
-  });
+  return call(loginHistoryApi.getLastLoginEvents(sdkOptions({ signal })));
 }
 
 export function getAuditTrail(signal?: AbortSignal) {
-  return request({
-    method: "get",
-    url: "/security/audit/events/last",
-    signal,
-  });
+  return call(auditTrailDataApi.getLastAuditEvents(sdkOptions({ signal })));
 }
 
 export function getAllActiveSessions() {
-  return request({
-    method: "get",
-    url: "/security/activeconnections",
-  });
+  return call(activeConnectionsApi.getAllActiveConnections());
 }
 
 export function removeAllActiveSessions() {
-  return request({
-    method: "put",
-    url: "/security/activeconnections/logoutallchangepassword",
-  });
+  return call(activeConnectionsApi.logOutAllActiveConnectionsChangePassword());
 }
 
 export function removeAllExceptThisSession() {
-  return request({
-    method: "put",
-    url: "/security/activeconnections/logoutallexceptthis",
-  });
+  return call(activeConnectionsApi.logOutAllExceptThisConnection());
 }
 
-export function removeActiveSession(eventId) {
-  return request({
-    method: "put",
-    url: `/security/activeconnections/logout/${eventId}`,
-    data: { eventId },
-  });
+export function removeActiveSession(eventId: number) {
+  return call<boolean>(
+    activeConnectionsApi.logOutActiveConnection({ loginEventId: eventId }),
+  );
 }
 
-export async function setCSPSettings(data: string[]) {
-  const res = (await request({
-    method: "post",
-    url: `/security/csp`,
-    data,
-  })) as TGetCSPSettings;
-
-  return res;
+export function setCSPSettings({ domains }: { domains: string[] }) {
+  return call<TGetCSPSettings>(
+    cspApi.configureCsp({ cspRequestDto: { domains } }),
+  );
 }
 
-export async function getCSPSettings(signal?: AbortSignal) {
-  const res = (await request({
-    method: "get",
-    url: `/security/csp`,
-    signal,
-  })) as TGetCSPSettings;
-
-  return res;
+export function getCSPSettings(signal?: AbortSignal) {
+  return call<TGetCSPSettings>(cspApi.getCspSettings(sdkOptions({ signal })));
 }

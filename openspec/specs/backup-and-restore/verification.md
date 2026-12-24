@@ -48,7 +48,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | History and deletion on the server | `server`, "Backup history"; "Deleting backups" | SERVER-SPEC |
 | **Restore and encryption progress pages** | | |
 | Restore progress, error, socket events | `packages/shared/pages/PreparationPortal/PreparationPortal.test.tsx:79, 99, 116, 135, 178` | UNIT-CONFIRMED |
-| Encryption progress, error, socket events | `packages/shared/pages/EncryptionPortal/EncryptionPortal.test.tsx:83, 106, 113, 146, 181, 235` | UNIT-CONFIRMED |
+| Encryption progress, error, socket events, title of a decryption | `packages/shared/pages/EncryptionPortal/EncryptionPortal.test.tsx:84, 107, 114, 126, 133, 166, 201, 255` | UNIT-CONFIRMED |
 
 ## Left out of the spec
 

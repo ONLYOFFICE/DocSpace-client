@@ -33,84 +33,80 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { SettingsQuotaApi } from "@onlyoffice/docspace-api-sdk";
 
 import { request } from "../client";
 import type { TPaymentQuota } from "../portal/types";
+import { call, createSdkApi } from "../sdk";
 
-export function setDefaultUserQuota(enableQuota, defaultQuota) {
-  const data = {
-    enableQuota,
-    defaultQuota,
-  };
-  const options = {
+const settingsQuotaApi = createSdkApi(SettingsQuotaApi);
+
+type TTenantQuotaSettings = {
+  tenantId: number;
+  quota: number | string;
+};
+
+export function setDefaultUserQuota(
+  enableQuota: boolean,
+  defaultQuota: number,
+) {
+  return request({
     method: "post",
     url: "/settings/userquotasettings",
-    data,
-  };
-
-  return request(options);
+    data: { enableQuota, defaultQuota },
+  });
 }
 
-export function setDefaultRoomQuota(enableQuota, defaultQuota) {
-  const data = {
-    enableQuota,
-    defaultQuota,
-  };
-  const options = {
-    method: "post",
-    url: "/settings/roomquotasettings",
-    data,
-  };
-
-  return request(options);
+export function setDefaultRoomQuota(
+  enableQuota: boolean,
+  defaultQuota: number,
+) {
+  return call(
+    settingsQuotaApi.saveRoomQuotaSettings({
+      quotaSettingsRequestDto: { enableQuota, defaultQuota },
+    }),
+  );
 }
 
 // The default quota of the AI section rooms (AI projects, knowledge bases,
 // skill sets); read back as `aiAgentsQuota` of portal/payment/quota.
-export function setDefaultAIAgentQuota(enableQuota, defaultQuota) {
-  const data = {
-    enableQuota,
-    defaultQuota,
-  };
-  const options = {
-    method: "post",
-    url: "/settings/aiagentquotasettings",
-    data,
-  };
-
-  return request(options);
+export function setDefaultAIAgentQuota(
+  enableQuota: boolean,
+  defaultQuota: number,
+) {
+  return call(
+    settingsQuotaApi.saveAiAgentQuotaSettings({
+      quotaSettingsRequestDto: { enableQuota, defaultQuota },
+    }),
+  );
 }
 
 export function getQuotaSettings(signal?: AbortSignal) {
-  return request({
-    method: "get",
-    url: "/settings/userquotasettings",
-    signal,
-  });
+  return call(settingsQuotaApi.getUserQuotaSettings({ signal }));
 }
 
 export function recalculateQuota() {
   return request({
     method: "get",
-    url: `/settings/recalculatequota`,
+    url: "/settings/recalculatequota",
   });
 }
 
 export function checkRecalculateQuota(signal?: AbortSignal) {
-  return request({
+  return request<boolean>({
     method: "get",
-    url: `/settings/checkrecalculatequota`,
+    url: "/settings/checkrecalculatequota",
     signal,
   });
 }
 
-export function setTenantQuotaSettings(data) {
-  const options = {
-    method: "put",
-    url: `/settings/tenantquotasettings`,
-    data,
-  };
-
-  return request(options) as TPaymentQuota;
+export function setTenantQuotaSettings({
+  tenantId,
+  quota,
+}: TTenantQuotaSettings) {
+  return call<TPaymentQuota>(
+    settingsQuotaApi.setTenantQuotaSettings({
+      tenantQuotaSettingsRequestDto: { tenantId, quota: Number(quota) },
+    }),
+  );
 }

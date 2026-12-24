@@ -33,56 +33,38 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// @ts-nocheck
+import { EncryptionApi, StorageApi } from "@onlyoffice/docspace-api-sdk";
 
-import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 import type { TEncryptionSettings, TStorageBackup } from "./types";
 
-export function getBackupStorage(dump: boolean = false, signal?: AbortSignal) {
-  const options = {
-    method: "get",
-    url: "/settings/storage/backup",
-    params: {
-      dump,
-    },
-    signal,
-  };
-  return request<TStorageBackup[]>(options);
+const encryptionApi = createSdkApi(EncryptionApi);
+const storageApi = createSdkApi(StorageApi);
+
+export function getBackupStorage(dump = false, signal?: AbortSignal) {
+  return call<TStorageBackup[]>(
+    storageApi.getAllBackupStorages({ dump }, { signal }),
+  );
 }
 
 export function getStorageRegions(signal?: AbortSignal) {
-  const options = {
-    method: "get",
-    url: "/settings/storage/s3/regions",
-    signal,
-  };
-  return request(options);
+  return call(storageApi.getAmazonS3Regions({ signal }));
 }
 
-export function startEncryption(notifyUsers) {
-  const options = {
-    method: "post",
-    url: "/settings/encryption/start",
-    data: { notifyUsers },
-  };
-
-  return request(options);
+export function startEncryption(notifyUsers: boolean) {
+  return call(
+    encryptionApi.startStorageEncryption({
+      storageEncryptionRequestDto: { notifyUsers },
+    }),
+  );
 }
 
 export function getEncryptionProgress() {
-  const options = {
-    method: "get",
-    url: "/settings/encryption/progress",
-  };
-
-  return request(options);
+  return call<number | undefined>(encryptionApi.getStorageEncryptionProgress());
 }
 
 export function getEncryptionSettings() {
-  const options = {
-    method: "get",
-    url: "/settings/encryption/settings",
-  };
-
-  return request(options) as TEncryptionSettings;
+  return call<TEncryptionSettings | undefined>(
+    encryptionApi.getStorageEncryptionSettings(),
+  );
 }

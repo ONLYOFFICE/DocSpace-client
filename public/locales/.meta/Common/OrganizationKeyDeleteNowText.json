@@ -1,7 +1,7 @@
 {
   "key_path": "OrganizationKeyDeleteNowText",
-  "content": "The stored keys of all files prepared for recovery will be deleted. This cannot be undone. Returned files open only on devices that already trust this key, if their users have not opened them yet or cannot add files to the room.",
-  "content_en_sha1_hash": "7a1999f26d633acdf6f87fa4cead0a81e455e867",
+  "content": "The stored keys of all files prepared for recovery will be deleted from the portal. Copies of the database made earlier still contain them. This cannot be undone. If a user has not opened a returned file yet, or cannot add files to its room, the file will open only on devices that already trust this key.",
+  "content_en_sha1_hash": "a6a076dfcf96fe97b67218298ba1df945eb3aa7b",
   "created_at": "2026-12-23T06:57:08.073Z",
   "updated_at": "2026-12-23T06:58:34.135Z",
   "comment": {

@@ -1,7 +1,7 @@
 {
   "key_path": "OrganizationKeyFormerDeleteText",
-  "content": "The stored keys made with the former key will be deleted, and the change of the key will be finished. This cannot be undone.",
-  "content_en_sha1_hash": "e870b387e96d1ed78c6dd0b9a7b79d011cefc6af",
+  "content": "The stored keys made with the former key will be deleted from the portal, and the change of the key will be finished. Copies of the database made earlier still contain them, and the former words open them. This cannot be undone.",
+  "content_en_sha1_hash": "953c1ebd5c88056ce293f94cb43773daefa4f0f8",
   "created_at": "2026-12-22T20:31:41.596Z",
   "updated_at": "2026-12-22T20:32:55.238Z",
   "comment": {

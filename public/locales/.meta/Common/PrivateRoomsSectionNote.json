@@ -1,7 +1,7 @@
 {
   "key_path": "PrivateRoomsSectionNote",
-  "content": "Files here are end-to-end encrypted: only room members can read them.",
-  "content_en_sha1_hash": "9951097f95edec4c2bb06fd6e0d82a7f0f2635ed",
+  "content": "Files here are end-to-end encrypted: room members and people who have a link to the files can read them.",
+  "content_en_sha1_hash": "589f393dcb77a7794454a18ecb457823a0f2e862",
   "created_at": "2026-11-19T16:14:28.760Z",
   "updated_at": "2026-11-19T16:14:54.065Z",
   "comment": {

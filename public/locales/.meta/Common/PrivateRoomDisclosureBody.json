@@ -1,7 +1,7 @@
 {
   "key_path": "PrivateRoomDisclosureBody",
-  "content": "Encryption runs entirely in your browser, so files are readable only by the people you invite. You rely on the code your workspace serves — lock your session when you are not using it.",
-  "content_en_sha1_hash": "b583152d537390ad081ee18fce95ce9ceedcae6c",
+  "content": "Encryption runs in your browser. Files are readable by the people you invite and by people who have a link to them. You rely on the code your workspace serves — lock your session when you are not using it.",
+  "content_en_sha1_hash": "3690cd73b39dcf76b293f086544b2484008c0c5f",
   "created_at": "2026-08-13T22:44:16.232Z",
   "updated_at": "2026-08-14T15:05:34.210Z",
   "comment": {

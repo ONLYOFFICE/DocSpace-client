@@ -1,7 +1,7 @@
 {
   "key_path": "OrganizationKeyReplaceExposedText",
-  "content": "Files returned with the present key stay closed until you return them again, if their users have not opened them yet or cannot add files to the room. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. This choice cannot be taken back.",
-  "content_en_sha1_hash": "57a91af0953606d65e8b0b41ef33682e4905d011",
+  "content": "If a user has not opened a returned file yet, or cannot add files to its room, the file stays closed until you return access again. The files keep their keys, so whoever has already opened them with these words can still do so. Carry the files over and delete the former stored keys soon. Copies of the database made earlier still contain them, and the former words open them. This choice cannot be taken back.",
+  "content_en_sha1_hash": "76f734f289d8fb66bcbeaea22ede4410f9ba2540",
   "created_at": "2026-12-23T06:57:08.150Z",
   "updated_at": "2026-12-23T06:58:34.135Z",
   "comment": {

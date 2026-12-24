@@ -30,7 +30,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Empty state with the upload and no list, list, upload of a `.zip`, information shown | `plugins.spec.ts:66, 83, 112, 214` | E2E-CONFIRMED |
 | An administrator's table: workspace, own and members' plugins with their authors; a member's: only their own | `personal-plugins.spec.ts:103`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:258, 272`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:104, 157, 267` | E2E-CONFIRMED |
 | Sorted by name by default, reversed and back by clicks; the chosen columns kept after a reload; the description on keyboard focus or hover, gone from the page when either ends | `personal-plugins.spec.ts:145, 180, 212`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/pluginsColumns.test.tsx:94, 110` | E2E-CONFIRMED |
-| Sorting by name, author, modification and access (workspace before personal); hideable columns and their defaults | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:97, 103, 109, 115, 126, 190, 201` | UNIT-CONFIRMED |
+| Sorting by name, author, modification and access (workspace before personal); hideable columns and their defaults | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:99, 105, 111, 117, 128, 192, 203` | UNIT-CONFIRMED |
 | Loader kept until the members' plugins are read | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:364` | UNIT-CONFIRMED |
 | **Uploading a plugin** | | |
 | An administrator chooses the workspace or Personal; nothing on cancel; no choice while personal plugins are off or without a readable manifest | `personal-plugins.spec.ts:321, 422`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:395, 425, 522, 536` | E2E-CONFIRMED |
@@ -107,7 +107,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Role, device and people filters; order by plugin; a new count and a removed item | `packages/client/src/store/__tests__/PluginStore.articleBadge.test.ts:105, 120, 137` | UNIT-CONFIRMED |
 | **Plugin messages on the rooms in the list** | | |
 | The number on the row, without new files too; the panel with the messages of that room only, without Mark read | `article-badge.spec.ts:329`; `packages/client/src/helpers/plugins/__tests__/articleBadges.test.ts:66, 77, 85` | E2E-CONFIRMED |
-| None on a private room, a template or a public room opened by link | `packages/client/src/HOCs/withBadges.js` | CODE-ONLY |
+| None on a private room, a template or a public room opened by link | `packages/client/src/HOCs/__tests__/withBadges.pluginMessages.test.tsx:121, 130, 135` | UNIT-CONFIRMED |
 | **Marking a section's plugin messages read** | | |
 | Messages marked and the badge cleared | `article-badge.spec.ts:235` | E2E-CONFIRMED |
 | Files and loaded plugins together, not before the rooms' files are listed; no button with nothing to mark; a failed plugin | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:237, 313, 322, 346` | UNIT-CONFIRMED |
@@ -147,18 +147,18 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Overview card after the portal's own, page or own action, none for an item outside the section (scenario) | `article-navigation.spec.ts:447, 472` | E2E-CONFIRMED |
 | **Plugin samples on the Integration tab** | | |
 | Link to the Plugin SDK page, no upload, the samples listed | `plugins.spec.ts:247` | E2E-CONFIRMED |
-| Go to repo only for an http or https homepage | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:82` | UNIT-CONFIRMED |
+| Go to repo only for an http or https homepage | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:84` | UNIT-CONFIRMED |
 | Documentation link; the repository opens in a new tab | `packages/client/src/pages/PortalSettings/categories/integration/Plugins/index.tsx:121, 167` | CODE-ONLY |
 | **Plugin themes** | | |
 | Chosen plugin theme drawn over its base in the theme's colours | `theme.spec.ts:160, 194` | E2E-CONFIRMED |
 | Palette by role: unknown roles and values that are not colours dropped; invalid theme not offered | `helpers/theme.test.ts:68, 74, 88, 95` | UNIT-CONFIRMED |
-| Every colour of a role the base paints repainted, component variables included; roles without a colour keep the base | `helpers/theme.test.ts:145, 156, 162, 169, 210, 238, 255`; `packages/client/src/components/ThemeProviderWrapper/__tests__/usePluginTheme.test.ts:74, 85, 94, 106, 121` | UNIT-CONFIRMED |
-| Colours of the theme object | `helpers/theme.test.ts:175, 282, 289`; `packages/shared/store/SettingsStore.themePaint.test.ts:59, 74` | UNIT-CONFIRMED |
-| Accent kept | `helpers/theme.test.ts:210, 309` | UNIT-CONFIRMED |
+| Every colour of a role the base paints repainted, component variables included; roles without a colour keep the base | `helpers/theme.test.ts:172, 183, 189, 196, 237, 265, 282`; `packages/client/src/components/ThemeProviderWrapper/__tests__/usePluginTheme.test.ts:74, 85, 94, 106, 121` | UNIT-CONFIRMED |
+| Colours of the theme object | `helpers/theme.test.ts:202, 309, 316`; `packages/shared/store/SettingsStore.themePaint.test.ts:59, 74` | UNIT-CONFIRMED |
+| Accent kept | `helpers/theme.test.ts:237, 336` | UNIT-CONFIRMED |
 | Palette from the plugin settings; status update reads the themes again | `store/PluginStore.initSettings.test.ts:235, 245, 259` | UNIT-CONFIRMED |
-| No plugin theme in an Embed SDK frame | `helpers/theme.test.ts:409` | UNIT-CONFIRMED |
+| No plugin theme in an Embed SDK frame | `helpers/theme.test.ts:436` | UNIT-CONFIRMED |
 | **Plugin theme while plugins load** | | |
-| Cached colours while the account or the plugins load; the base once the list has loaded without the theme | `helpers/theme.test.ts:327, 338, 351, 364, 373, 381, 392, 400` | UNIT-CONFIRMED |
+| Cached colours while the account or the plugins load; the base once the list has loaded without the theme | `helpers/theme.test.ts:354, 365, 378, 391, 400, 408, 419, 427` | UNIT-CONFIRMED |
 | Plugin gone | `theme.spec.ts:271` | E2E-CONFIRMED |
 | Sign out deletes the cached colours | `packages/shared/store/AuthStore.oauth.test.ts:196` | UNIT-CONFIRMED |
 

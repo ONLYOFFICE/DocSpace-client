@@ -15,7 +15,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 2.6 Correct the texts that are not exact about what the product does, before the lawyers get them, and the requirements that say the same; renew their translator comments. Verify: each corrected text against its requirement; `UT wordings.test.ts`
 - [x] 2.7 The texts about who can open the files keep the second wording while the key is disabled and not deleted yet (design decision 10); the texts about restoring access do not. Verify: the scenario "Key disabled and not deleted yet" in `UT useGenerateKeyFlow.test.tsx`, `UT KeysManagement.test.tsx`, `UT EncryptionProviderWrapper.test.tsx` and `UT EncryptionShell.test.tsx`; TSC in the six packages
 - [x] 2.8 The two texts about returned files name the users who cannot add files to the room, whose entry stays the organization's after they opened the file (design.md, "Server"). Verify: `texts.mjs` finds every key; `UT wordings.test.ts`; `UT OrganizationKeyCreatePanel.test.tsx`; locales
-- [ ] 2.3 WAITS for the lawyers, who get `texts.md` with the open questions first (design decision 9). Put the approved wording into `Common.json`, renew the translator comments of changed keys, record the date of the approval in design.md. A demand that changes a requirement goes to the owner first. Verify: a second run of 2.2 shows the approved texts; the unit tests of the touched components; `UT wordings.test.ts`
+- [x] 2.3 WAITS for the lawyers, who get `texts.md` with the open questions first (design decision 9). Put the approved wording into `Common.json`, renew the translator comments of changed keys, record the date of the approval in design.md. A demand that changes a requirement goes to the owner first. Verify: a second run of 2.2 shows the approved texts; the unit tests of the touched components; `UT wordings.test.ts`. Approved on 2026-12-24 (design decision 12); the wording was in `Common.json` since groups 11 and 12
 - [ ] 2.4 Translate every key of the recovery key into all languages (`translate-comments` where a comment is missing, then `translate-locales`; `translate-stale` for the keys 2.3 reworded). Look at the tab and at Keys management in the language with the longest labels at a width of 320. Verify: locales reports no missing key of the recovery key, and `translate-stale` none of the reworded ones, those of groups 11 and 12 included, whose translations hold the former sentences until then
 - [ ] 2.5 E2E of the group: `keys-management.spec.ts` and the four specs `portal-settings-organization-key*.spec.ts`, screenshots renewed where the text changed. Verify: Docker; then ask for the push
 
@@ -30,7 +30,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 ## 4. Outside review
 
 - [x] 4.1 `review-brief.md` for the cryptographer (design decision 6): the design, its limits, what the preliminary review settled and by which evidence, the questions that are left, test vectors. Verify: every vector is asserted by a unit test that passes and is named in the brief, or comes from a second implementation that arrives at the values of that test; the brief holds nothing that `openspec/config.yaml`, "Security defects", keeps out
-- [ ] 4.2 WAITS for the cryptographer. Settle the answers: a changed limit goes into the deltas, a change of the format becomes a change of its own before the merge. Record the date and the outcome in design.md, and link the evidence from README.md of `private-rooms-release-gate` for its 1.8. Verify: each of the four subjects of design decision 6 has an outcome
+- [x] 4.2 WAITS for the cryptographer. Settle the answers: a changed limit goes into the deltas, a change of the format becomes a change of its own before the merge. Record the date and the outcome in design.md, and link the evidence from README.md of `private-rooms-release-gate` for its 1.8. Verify: each of the four subjects of design decision 6 has an outcome. Settled on 2026-12-24 (design decision 6): the format stays, two limits added
 
 ## 5. Integration and closing
 
@@ -112,6 +112,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 
 ## Workflow follow-up
 
+- Archive this change before `private-rooms-beta-release`: both hold "Apps catalog titles the E2E rooms app Private" in the same words, and the main spec gets them from here.
 - Archive this change, together with the server's part if it opens one.
 - The entry of the address in `../buildtools`, `config/externalresources.json`, committed there on its own branch, once the Help Center has named the address, before or after the merge: on a stand with this configuration the link opens the guide.
 - Merge the server branch into its `release/v4.1.0`, then the client branch, once, on the developer's word.

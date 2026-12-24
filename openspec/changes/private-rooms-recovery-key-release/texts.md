@@ -1,5 +1,7 @@
 # Interface texts about the organization recovery key: for legal approval
 
+**Approved on 2026-12-24** (`design.md`, decision 12). The text below is the pack as it was asked.
+
 What is asked: answers to the **seven questions** below, and approval of the texts under
 each. They are the 53 texts that need a legal judgement. The other 172 are at
 the end for completeness: statements of fact and plain labels.

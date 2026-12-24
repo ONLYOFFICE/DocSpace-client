@@ -4,6 +4,9 @@ What is asked: a decision on **one question** (section 2) and a look at the
 constructions of section 3. They cannot be altered once a customer has created a
 key without a second pass over all of that customer's files. No customer has one yet.
 
+**Answered on 2026-12-24: (a), the format stays as it is.** The outcome is in `design.md`,
+decision 6. The text below is the brief as it was asked.
+
 Two preliminary reviews of the code against the RFCs were done on 2026-12-23 by AI
 agents that took no part in the work. They are preparation, not an approval; section 4
 says what they checked, so that you can repeat or skip it.
@@ -163,7 +166,8 @@ In `openspec/specs/private-rooms/encryption-core/spec.md` and, added by this cha
   they are deleted and in every earlier copy of it, open with the former words.
 - The page on which the words are typed is delivered by the server.
 
-One more, not in the specs yet: there is no protection against a quantum computer. X25519
+Two more, added to the delta with the answer. A passed check of the prepared files compares an
+entry with the name in the header of its file and proves nothing about the content. And there is no protection against a quantum computer. X25519
 gives none, one recovery key opens every covered file, and the wraps are in the database
 and in every copy of it. The version and suite bytes of the wrap leave room for another
 suite later.

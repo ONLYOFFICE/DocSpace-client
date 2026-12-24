@@ -56,8 +56,8 @@ Decided by the owner on 2026-12-23:
 Decided on 2026-12-24, after a preliminary legal review of the texts: design
 decision 11.
 
-Still open: who approves the texts, the cryptography and the guide. The owner
-names them before 2.3, 3.3 and 4.2.
+The texts and the cryptography were approved on 2026-12-24 (design decisions 12 and
+6). Still open: who accepts the guide. The owner names them before 3.3.
 
 Depends on:
 

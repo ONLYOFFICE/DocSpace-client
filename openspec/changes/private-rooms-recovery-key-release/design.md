@@ -106,6 +106,19 @@ the paired branches; nothing new on a portal without a key.
    mode and one key pair in both uses, and asks for no change of the format. By
    decision 9 it does not tick 4.2; its evidence went into the brief.
 
+   **Outcome, 2026-12-24.** A cryptographer read the report of the second review and
+   agrees with it, as the plan owner reports. The format stays as it is:
+
+   | Subject | Outcome |
+   |---|---|
+   | Key pair from the 24 words | Accepted. One pair serves both uses, as RFC 9180, 9.2.3, allows; there is no formal proof for it, and a second pair can be added later without a second pass over the files |
+   | Version 3 wrap | Accepted in base mode, on two conditions: its maker is nowhere shown as verified ("The maker named in a recovery-key wrap is not proof"), and the server's check of who may write such an entry is named in the scope of the penetration test (`private-rooms-release-gate` 1.8) |
+   | A new device | No objection to the limit as the brief states it |
+   | The time with two keys | No objection to the limit as the brief states it |
+
+   Two limits are added to the delta of `private-rooms/encryption-core`: no
+   protection against a quantum computer, and what a passed check does not prove.
+
 7. **The full runs are repeated on the final state.** The wide private-room suites
    last ran before task 8.8 of stage 4b, and the texts of nearly every screen
    change here. Screenshots are renewed once, after 2.3.
@@ -159,6 +172,12 @@ the paired branches; nothing new on a portal without a key.
      key is created.
    - The guide has a section on what the organization settles before it creates the
      key. It is no legal advice and says so.
+
+12. **The texts are approved** (2026-12-24). A lawyer read the report of the
+   preliminary legal review, which holds the wording of groups 11 and 12, and agrees
+   with it, as the plan owner reports. The texts of `Common.json` are the approved
+   ones; `texts.md` shows them. A later change of a text under the seven questions
+   needs a new approval.
 
 ## Draft texts
 

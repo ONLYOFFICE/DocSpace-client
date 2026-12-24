@@ -23,6 +23,20 @@ The system SHALL NOT protect a recovery against a server that presents a key of 
 - **WHEN** a recovery administrator goes on without comparing the fingerprint
 - **THEN** the file keys are wrapped for the key the server named, and nothing says that the recipient was verified
 
+### Requirement: The recovery key does not resist a quantum computer
+The system SHALL NOT claim that the entries of the recovery key stay closed to somebody with a quantum computer. The key agreement of the entries gives no such protection, and one recovery key opens every covered file. The version and the suite named in an entry leave room for another suite later.
+
+#### Scenario: Entry of another version or suite
+- **WHEN** an entry carries a version or a suite the client does not know
+- **THEN** it does not open, and it is not read as an entry of the present one
+
+### Requirement: A checked entry is not proof that the content opens
+The system SHALL NOT present an entry that passed the check of the prepared files as proof that the content of the file can be recovered: the check compares the entry with the name in the header of the file and reads no content. A file without such a name is returned to a user without this comparison.
+
+#### Scenario: Result of the check
+- **WHEN** the check ends
+- **THEN** the good entries are named as entries that passed the check, and nothing says that the content of their files was read
+
 ### Requirement: The words of the recovery key are entered on a page the server delivers
 The system SHALL NOT protect the 24 words against the code of the page they are entered on: the page comes from the portal's server, as every page of private rooms does. It SHALL keep to what a page can keep: nothing of the words is sent or stored, and the private half lives for one operation.
 

@@ -161,23 +161,25 @@ export const RequestAccessAgain = ({
             </div>
           </ModalDialog.Body>
           <ModalDialog.Footer>
-            {isRefused ? null : (
+            <div className={styles.buttons}>
+              {isRefused ? null : (
+                <Button
+                  scale
+                  primary
+                  size={ButtonSize.normal}
+                  label={t("Common:RequestAccessAgain")}
+                  isLoading={isLoading}
+                  onClick={onConfirm}
+                />
+              )}
               <Button
                 scale
-                primary
                 size={ButtonSize.normal}
-                label={t("Common:RequestAccessAgain")}
-                isLoading={isLoading}
-                onClick={onConfirm}
+                label={isRefused ? t("Common:CloseButton") : t("Common:CancelButton")}
+                isDisabled={isLoading}
+                onClick={onClose}
               />
-            )}
-            <Button
-              scale
-              size={ButtonSize.normal}
-              label={isRefused ? t("Common:CloseButton") : t("Common:CancelButton")}
-              isDisabled={isLoading}
-              onClick={onClose}
-            />
+            </div>
           </ModalDialog.Footer>
         </ModalDialog>
       ) : null}

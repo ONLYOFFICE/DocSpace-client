@@ -55,3 +55,11 @@
   flex-direction: column;
   gap: 16px;
 }
+
+// One under the other: the translated answers are longer than half a phone screen.
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}

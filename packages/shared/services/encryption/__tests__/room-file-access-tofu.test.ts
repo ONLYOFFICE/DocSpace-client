@@ -1119,7 +1119,7 @@ describe("An own entry that does not open stays until the user decides", () => {
     const named = folders
       .flatMap((folder) =>
         (readdirSync(resolve(root, folder), { recursive: true }) as string[]).map(
-          (name) => `${folder}/${name}`,
+          (name) => `${folder}/${name.replaceAll("\\", "/")}`,
         ),
       )
       .filter(

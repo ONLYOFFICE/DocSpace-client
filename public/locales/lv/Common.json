@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Jūs saņemsiet 24 jaunus vārdus. Jau sagatavotie faili paliek pie iepriekšējās atslēgas, līdz pārnesat tos uz jauno; pēc tam īpašnieks izdzēš iepriekšējās saglabātās atslēgas. Lietotājiem, kuri jau ir redzējuši pašreizējo atslēgu, tiks lūgts pārbaudīt jauno.",
   "OrganizationKeyDescription": "Ar organizācijas atslēgu atkopšanas administratori var atgriezt piekļuvi atkopšanai sagatavotiem failiem, kad lietotājs pazaudē savu šifrēšanas atslēgu. Šos failus var atvērt ikviens, kam ir šīs atslēgas 24 vārdi.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Jūs kļūsiet par telpas pārvaldnieku.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} kļūs par telpas pārvaldnieku un saņems e-pasta ziņojumu.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} paliks telpā un saņems e-pasta ziņojumu.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} vēl nav visu šīs telpas failu atslēgu. Daži tās faili ir sagatavoti tikai ar iepriekšējo atslēgu: vispirms pārnesiet failus, pēc tam nododiet atslēgas.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "Lietotājam {{userName}} vēl nav visu šīs telpas atkopšanai sagatavoto failu atslēgu. Vispirms nododiet atslēgas.",
   "OrganizationKeyRoomAssignOwnerNoKey": "Lietotājam {{userName}} nav iestatīta šifrēšanas atslēga, un šī telpa nevar piederēt šim lietotājam.",

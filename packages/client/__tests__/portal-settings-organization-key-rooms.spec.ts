@@ -473,7 +473,7 @@ test.describe("Organization key: the private rooms of the portal", () => {
     await page.getByTestId("organization_key_room_assign_owner").click();
     await choose(page, "Bob Brown");
     await expect(page.getByTestId("organization_key_room_owner_acting")).toHaveText(
-      "Alice Moore will become a room manager and will get an email.",
+      "Alice Moore will stay in the room and will get an email.",
     );
     await expectScreenshot(page, ["desktop", "organization-key", "rooms-assign-owner-acting.png"]);
     await page.getByTestId("organization_key_room_owner_confirm").click();

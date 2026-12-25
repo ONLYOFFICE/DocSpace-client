@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Veți primi 24 de cuvinte noi. Fișierele deja pregătite rămân la cheia anterioară până când le transferați la cea nouă; apoi proprietarul șterge cheile stocate anterioare. Utilizatorilor care au văzut deja cheia actuală li se va cere să o verifice pe cea nouă.",
   "OrganizationKeyDescription": "Cu o cheie a organizației, administratorii de recuperare pot reda accesul la fișierele pregătite pentru recuperare atunci când un utilizator își pierde cheia de criptare. Oricine deține cele 24 de cuvinte ale acestei chei poate deschide acele fișiere.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Veți deveni manager de sală.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} va deveni manager de sală și va primi un e-mail.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} va rămâne în sală și va primi un e-mail.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} nu are încă cheile tuturor fișierelor din această cameră. Unele fișiere ale camerei sunt pregătite numai cu cheia anterioară: transferați mai întâi fișierele, apoi predați cheile.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} nu are încă cheile tuturor fișierelor din această sală pregătite pentru recuperare. Predați mai întâi cheile.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} nu are configurată o cheie de criptare și nu poate deține această sală.",

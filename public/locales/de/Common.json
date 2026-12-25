@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Sie erhalten 24 neue Wörter. Bereits vorbereitete Dateien bleiben beim früheren Schlüssel, bis Sie sie auf den neuen übertragen; danach löscht der Besitzer die früheren gespeicherten Schlüssel. Benutzer, die den jetzigen Schlüssel bereits gesehen haben, werden gebeten, den neuen zu prüfen.",
   "OrganizationKeyDescription": "Mit einem Organisationsschlüssel können Wiederherstellungsadministratoren den Zugriff auf für die Wiederherstellung vorbereitete Dateien zurückgeben, wenn ein Benutzer seinen Verschlüsselungsschlüssel verliert. Wer auch immer die 24 Wörter dieses Schlüssels besitzt, kann diese Dateien öffnen.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Sie werden Raum-Manager.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} wird Raum-Manager und erhält eine E-Mail.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} bleibt im Raum und erhält eine E-Mail.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} hat noch nicht die Schlüssel aller Dateien dieses Raums. Einige seiner Dateien sind nur mit dem früheren Schlüssel vorbereitet: Übertragen Sie zuerst die Dateien und übergeben Sie dann die Schlüssel.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} hat noch nicht die Schlüssel aller für die Wiederherstellung vorbereiteten Dateien dieses Raums. Übergeben Sie zuerst die Schlüssel.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} hat keinen Verschlüsselungsschlüssel eingerichtet und kann nicht Besitzer dieses Raums werden.",

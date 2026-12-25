@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Dobićete 24 nove reči. Već pripremljene datoteke ostaju uz prethodni ključ dok ih ne prenesete na novi; zatim vlasnik briše prethodne sačuvane ključeve. Od korisnika koji su već videli sadašnji ključ tražiće se da pregledaju novi.",
   "OrganizationKeyDescription": "Uz ključ organizacije administratori za oporavak mogu da vrate pristup datotekama pripremljenim za oporavak kada korisnik izgubi svoj ključ za šifrovanje. Svako ko ima 24 reči ovog ključa može da otvori te datoteke.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Postaćete upravnik sobe.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} će postati upravnik sobe i dobiće imejl.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} će ostati u sobi i dobiće imejl.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} još nema ključeve svih datoteka ove sobe. Neke njene datoteke su pripremljene samo prethodnim ključem: prvo prenesite datoteke, a zatim predajte ključeve.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "Korisnik {{userName}} još nema ključeve svih datoteka ove sobe pripremljenih za oporavak. Prvo predajte ključeve.",
   "OrganizationKeyRoomAssignOwnerNoKey": "Korisnik {{userName}} nije podesio ključ za šifrovanje i ne može da bude vlasnik ove sobe.",

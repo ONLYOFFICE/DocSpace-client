@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Prejeli boste 24 novih besed. Že pripravljene datoteke ostanejo pri prejšnjem ključu, dokler jih ne prenesete na novega; nato lastnik izbriše prejšnje shranjene ključe. Uporabniki, ki so sedanji ključ že videli, bodo pozvani, naj pregledajo novega.",
   "OrganizationKeyDescription": "S ključem organizacije lahko skrbniki za obnovitev vrnejo dostop do datotek, pripravljenih za obnovitev, ko uporabnik izgubi svoj šifrirni ključ. Kdor koli ima 24 besed tega ključa, lahko te datoteke odpre.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Postali boste upravljalec sobe.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} bo upravljalec sobe in bo prejel e-poštno sporočilo.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} bo ostal v sobi in prejel e-poštno sporočilo.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} še nima ključev vseh datotek te sobe. Nekatere njene datoteke so pripravljene samo s prejšnjim ključem: najprej prenesite datoteke, nato predajte ključe.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} še nima ključev vseh datotek te sobe, pripravljenih za obnovitev. Najprej predajte ključe.",
   "OrganizationKeyRoomAssignOwnerNoKey": "Uporabnik {{userName}} nima nastavljenega šifrirnega ključa in ne more biti lastnik te sobe.",

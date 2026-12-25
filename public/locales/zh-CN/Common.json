@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "您将获得 24 个新单词。已准备好的文件仍使用旧密钥，直到您将其转移到新密钥；之后由所有者删除旧的存储密钥。系统会要求已经看过当前密钥的用户查看新密钥。",
   "OrganizationKeyDescription": "有了组织密钥，当用户丢失其加密密钥时，恢复管理员可以归还对已为恢复做好准备的文件的访问权限。任何持有此密钥 24 个单词的人都可以打开这些文件。",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "您将成为房间负责人。",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} 将成为房间负责人，并会收到一封电子邮件。",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} 将留在房间中，并会收到一封电子邮件。",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} 尚未拥有此房间所有文件的密钥。其中一些文件仅用旧密钥准备：请先转移文件，然后移交密钥。",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} 尚未拥有此房间中所有已为恢复做好准备的文件的密钥。请先移交密钥。",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} 尚未设置加密密钥，无法拥有此房间。",

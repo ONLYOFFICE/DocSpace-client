@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "24 yeni söz alacaqsınız. Artıq hazırlanmış fayllar siz onları yeni açara keçirənə qədər əvvəlki açarla qalır; sonra sahib əvvəlki saxlanılan açarları silir. Hazırkı açarı artıq görmüş istifadəçilərdən yeni açarı nəzərdən keçirmək istəniləcək.",
   "OrganizationKeyDescription": "Təşkilat açarı olduqda, istifadəçi şifrələmə açarını itirərsə, bərpa administratorları bərpa üçün hazırlanmış fayllara girişi qaytara bilər. Bu açarın 24 sözünə sahib olan hər kəs həmin faylları aça bilər.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Siz otaq meneceri olacaqsınız.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} otaq meneceri olacaq və e-məktub alacaq.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} otaqda qalacaq və e-məktub alacaq.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} hələ bu otağın bütün fayllarının açarlarına malik deyil. Otağın bəzi faylları yalnız əvvəlki açarla hazırlanıb: əvvəlcə faylları keçirin, sonra açarları təhvil verin.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} hələ bu otağın bərpa üçün hazırlanmış bütün fayllarının açarlarına malik deyil. Əvvəlcə açarları təhvil verin.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} şifrələmə açarı qurmayıb və bu otağın sahibi ola bilməz.",

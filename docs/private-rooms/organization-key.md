@@ -197,7 +197,7 @@ The successor needs their own personal key. Only a portal administrator or a roo
 4. Click **Continue** and enter the organization words.
 5. In the same menu, click **Assign an owner**, choose the person, and click **Assign an owner**.
 
-The portal refuses until the person holds the keys of all prepared files of the room. An acting previous owner becomes a room manager and gets an email. An acting owner also gets an email when you add a member. The room history records both. You can add yourself in the same way.
+The portal refuses until the person holds the keys of all prepared files of the room. An acting previous owner stays in the room and gets an email: as a room manager, or as a content creator if their account is now of the **User** type. An acting owner also gets an email when you add a member. The room history records both. You can add yourself in the same way.
 
 ## 6. Check the words and the prepared files
 

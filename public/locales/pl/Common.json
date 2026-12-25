@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Otrzymasz 24 nowe słowa. Już przygotowane pliki pozostają przy poprzednim kluczu, dopóki nie przeniesiesz ich do nowego; następnie właściciel usuwa poprzednie zapisane klucze. Użytkownicy, którzy widzieli już obecny klucz, zostaną poproszeni o sprawdzenie nowego.",
   "OrganizationKeyDescription": "Dzięki kluczowi organizacji administratorzy odzyskiwania mogą przywrócić dostęp do plików przygotowanych do odzyskiwania, gdy użytkownik utraci swój klucz szyfrowania. Każdy, kto ma 24 słowa tego klucza, może otworzyć te pliki.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Zostaniesz menedżerem pokoju.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} zostanie menedżerem pokoju i otrzyma wiadomość e-mail.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} pozostanie w pokoju i otrzyma wiadomość e-mail.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} nie ma jeszcze kluczy do wszystkich plików tego pokoju. Niektóre jego pliki są przygotowane tylko poprzednim kluczem: najpierw przenieś pliki, a potem przekaż klucze.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} nie ma jeszcze kluczy do wszystkich plików tego pokoju przygotowanych do odzyskiwania. Najpierw przekaż klucze.",
   "OrganizationKeyRoomAssignOwnerNoKey": "Użytkownik {{userName}} nie ma skonfigurowanego klucza szyfrowania i nie może być właścicielem tego pokoju.",

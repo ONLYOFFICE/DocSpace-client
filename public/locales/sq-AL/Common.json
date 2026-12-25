@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Do të merrni 24 fjalë të reja. Skedarët e përgatitur tashmë mbeten me çelësin e mëparshëm derisa t'i kaloni te i riu; pastaj pronari fshin çelësat e mëparshëm të ruajtur. Përdoruesve që e kanë parë tashmë çelësin e tanishëm do t'u kërkohet të shqyrtojnë të riun.",
   "OrganizationKeyDescription": "Me një çelës të organizatës, administratorët e rikuperimit mund të kthejnë qasjen në skedarët e përgatitur për rikuperim kur një përdorues humbet çelësin e vet të enkriptimit. Kushdo që ka 24 fjalët e këtij çelësi mund t'i hapë ata skedarë.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Ju do të bëheni menaxher i dhomës.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} do të bëhet menaxher i dhomës dhe do të marrë një email.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} do të mbetet në dhomë dhe do të marrë një email.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} nuk i ka ende çelësat e të gjithë skedarëve të kësaj dhome. Disa nga skedarët e saj janë përgatitur vetëm me çelësin e mëparshëm: së pari kaloni skedarët, pastaj dorëzoni çelësat.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} nuk i ka ende çelësat e të gjithë skedarëve të kësaj dhome të përgatitur për rikuperim. Së pari dorëzoni çelësat.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} nuk ka konfiguruar një çelës enkriptimi dhe nuk mund ta ketë në pronësi këtë dhomë.",

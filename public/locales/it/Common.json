@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Riceverai 24 nuove parole. I file già preparati restano con la chiave precedente finché non li trasferisci a quella nuova; poi il proprietario elimina le chiavi memorizzate precedenti. Agli utenti che hanno già visto la chiave attuale verrà chiesto di verificare quella nuova.",
   "OrganizationKeyDescription": "Con una chiave dell'organizzazione, gli amministratori di recupero possono restituire l'accesso ai file preparati per il recupero quando un utente perde la propria chiave di cifratura. Chiunque possieda le 24 parole di questa chiave può aprire quei file.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Diventerai manager della stanza.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} diventerà manager della stanza e riceverà un'e-mail.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} rimarrà nella stanza e riceverà un'e-mail.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} non possiede ancora le chiavi di tutti i file di questa stanza. Alcuni dei suoi file sono preparati solo con la chiave precedente: trasferisci prima i file, poi consegna le chiavi.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} non possiede ancora le chiavi di tutti i file di questa stanza preparati per il recupero. Consegna prima le chiavi.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} non ha configurato una chiave di cifratura e non può essere proprietario di questa stanza.",

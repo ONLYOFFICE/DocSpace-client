@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "24 yeni kelime alacaksınız. Önceden hazırlanmış dosyalar, siz onları yeni anahtara aktarana kadar önceki anahtarda kalır; ardından sahip, önceki saklanan anahtarları siler. Şimdiki anahtarı daha önce görmüş kullanıcılardan yeni anahtarı incelemeleri istenecek.",
   "OrganizationKeyDescription": "Bir kuruluş anahtarı varsa, kurtarma yöneticileri, bir kullanıcı şifreleme anahtarını kaybettiğinde kurtarma için hazırlanmış dosyalara erişimi geri verebilir. Bu anahtarın 24 kelimesini elinde bulunduran herkes o dosyaları açabilir.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Oda sorumlusu olacaksınız.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} oda sorumlusu olacak ve bir e-posta alacak.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} odada kalacak ve bir e-posta alacak.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} henüz bu odadaki tüm dosyaların anahtarlarına sahip değil. Odanın bazı dosyaları yalnızca önceki anahtarla hazırlanmış: önce dosyaları aktarın, ardından anahtarları teslim edin.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} henüz bu odanın kurtarma için hazırlanmış tüm dosyalarının anahtarlarına sahip değil. Önce anahtarları teslim edin.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} bir şifreleme anahtarı ayarlamadığı için bu odanın sahibi olamaz.",

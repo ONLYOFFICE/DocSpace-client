@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Você receberá 24 palavras novas. Os arquivos já preparados permanecem com a chave anterior até que você os transfira para a nova; depois, o proprietário exclui as chaves armazenadas anteriores. Os usuários que já viram a chave atual serão solicitados a revisar a nova.",
   "OrganizationKeyDescription": "Com uma chave da organização, os administradores de recuperação podem devolver o acesso a arquivos preparados para recuperação quando um usuário perde a chave de criptografia dele. Quem tiver as 24 palavras desta chave pode abrir esses arquivos.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Você passará a ser gerente da sala.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} passará a ser gerente da sala e receberá um e-mail.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} permanecerá na sala e receberá um e-mail.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} ainda não tem as chaves de todos os arquivos desta sala. Alguns arquivos da sala estão preparados somente com a chave anterior: primeiro transfira os arquivos e depois entregue as chaves.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} ainda não tem as chaves de todos os arquivos desta sala preparados para recuperação. Primeiro entregue as chaves.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} não configurou uma chave de criptografia e não pode ficar com a propriedade desta sala.",

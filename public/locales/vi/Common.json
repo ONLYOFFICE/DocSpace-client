@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Bạn sẽ nhận được 24 từ mới. Các tệp đã được chuẩn bị vẫn gắn với khóa trước cho đến khi bạn chuyển chúng sang khóa mới; sau đó chủ sở hữu xóa các khóa trước đã lưu. Những người dùng đã thấy khóa hiện tại sẽ được yêu cầu xem lại khóa mới.",
   "OrganizationKeyDescription": "Với khóa của tổ chức, quản trị viên khôi phục có thể trả lại quyền truy cập các tệp đã chuẩn bị để khôi phục khi người dùng mất khóa mã hóa. Bất kỳ ai nắm giữ 24 từ của khóa này đều có thể mở các tệp đó.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Bạn sẽ trở thành quản lý phòng.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} sẽ trở thành quản lý phòng và nhận được email.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} sẽ ở lại phòng và nhận được email.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} chưa có khóa của mọi tệp trong phòng này. Một số tệp của phòng chỉ được chuẩn bị bằng khóa trước: trước tiên hãy chuyển tệp, sau đó bàn giao khóa.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} chưa có khóa của mọi tệp đã chuẩn bị để khôi phục trong phòng này. Trước tiên hãy bàn giao khóa.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} chưa thiết lập khóa mã hóa và không thể làm chủ sở hữu phòng này.",

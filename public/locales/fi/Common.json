@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Saat 24 uutta sanaa. Jo valmistellut tiedostot pysyvät aiemmassa avaimessa, kunnes siirrät ne uuteen; sen jälkeen omistaja poistaa aiemmat tallennetut avaimet. Käyttäjiä, jotka ovat jo nähneet nykyisen avaimen, pyydetään tarkistamaan uusi avain.",
   "OrganizationKeyDescription": "Organisaation avaimen avulla palautuksen järjestelmänvalvojat voivat palauttaa käyttöoikeuden palautusta varten valmisteltuihin tiedostoihin, kun käyttäjä menettää salausavaimensa. Kuka tahansa, jolla on tämän avaimen 24 sanaa, voi avata nämä tiedostot.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Sinusta tulee huoneen hallinnoija.",
-  "OrganizationKeyRoomAssignOwnerActingText": "Käyttäjästä {{owner}} tulee huoneen hallinnoija, ja hän saa sähköpostin.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} pysyy huoneessa ja saa sähköpostin.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "Käyttäjällä {{userName}} ei ole vielä tämän huoneen kaikkien tiedostojen avaimia. Osa huoneen tiedostoista on valmisteltu vain aiemmalla avaimella: siirrä ensin tiedostot ja luovuta sitten avaimet.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "Käyttäjällä {{userName}} ei ole vielä tämän huoneen kaikkien palautusta varten valmisteltujen tiedostojen avaimia. Luovuta ensin avaimet.",
   "OrganizationKeyRoomAssignOwnerNoKey": "Käyttäjä {{userName}} ei ole määrittänyt salausavainta, eikä hän voi omistaa tätä huonetta.",

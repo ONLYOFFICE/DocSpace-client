@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Vous obtiendrez 24 nouveaux mots. Les fichiers déjà préparés restent liés à l'ancienne clé jusqu'à ce que vous les transfériez vers la nouvelle ; le propriétaire supprime ensuite les anciennes clés stockées. Les utilisateurs qui ont déjà vu la clé actuelle seront invités à vérifier la nouvelle.",
   "OrganizationKeyDescription": "Avec une clé de l'organisation, les administrateurs de récupération peuvent rendre l'accès aux fichiers préparés pour la récupération lorsqu'un utilisateur perd sa clé de chiffrement. Toute personne détenant les 24 mots de cette clé peut ouvrir ces fichiers.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Vous deviendrez responsable de salle.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} deviendra responsable de salle et recevra un e-mail.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} restera dans la salle et recevra un e-mail.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} ne possède pas encore les clés de tous les fichiers de cette salle. Certains de ses fichiers sont préparés uniquement avec l'ancienne clé : transférez d'abord les fichiers, puis remettez les clés.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} ne possède pas encore les clés de tous les fichiers de cette salle préparés pour la récupération. Remettez d'abord les clés.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} n'a pas configuré de clé de chiffrement et ne peut pas posséder cette salle.",

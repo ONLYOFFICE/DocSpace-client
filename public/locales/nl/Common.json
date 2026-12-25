@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "U krijgt 24 nieuwe woorden. Bestanden die al zijn voorbereid, blijven bij de vorige sleutel totdat u ze naar de nieuwe overzet; daarna verwijdert de eigenaar de vorige opgeslagen sleutels. Gebruikers die de huidige sleutel al hebben gezien, wordt gevraagd de nieuwe te controleren.",
   "OrganizationKeyDescription": "Met een organisatiesleutel kunnen herstelbeheerders de toegang tot voor herstel voorbereide bestanden teruggeven wanneer een gebruiker zijn versleutelingssleutel kwijtraakt. Iedereen die de 24 woorden van deze sleutel in handen heeft, kan die bestanden openen.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "U wordt kamerbeheerder.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} wordt kamerbeheerder en ontvangt een e-mail.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} blijft in de kamer en ontvangt een e-mail.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} heeft nog niet de sleutels van alle bestanden in deze kamer. Sommige bestanden zijn alleen met de vorige sleutel voorbereid: zet eerst de bestanden over en draag daarna de sleutels over.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} heeft nog niet de sleutels van alle voor herstel voorbereide bestanden van deze kamer. Draag eerst de sleutels over.",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} heeft geen versleutelingssleutel ingesteld en kan geen eigenaar van deze kamer worden.",

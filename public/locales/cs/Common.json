@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "Získáte 24 nových slov. Již připravené soubory zůstanou u předchozího klíče, dokud je nepřevedete na nový; poté vlastník odstraní předchozí uložené klíče. Uživatelé, kteří už viděli současný klíč, budou vyzváni, aby nový klíč zkontrolovali.",
   "OrganizationKeyDescription": "S klíčem organizace mohou správci obnovení vrátit přístup k souborům připraveným k obnovení, když uživatel ztratí svůj šifrovací klíč. Kdokoli, kdo má 24 slov tohoto klíče, může tyto soubory otevřít.",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "Stanete se správcem místnosti.",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} se stane správcem místnosti a dostane e-mail.",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}} zůstane v místnosti a dostane e-mail.",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} zatím nemá klíče ke všem souborům této místnosti. Některé její soubory jsou připraveny pouze předchozím klíčem: nejprve soubory převeďte, potom předejte klíče.",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} zatím nemá klíče ke všem souborům této místnosti připraveným k obnovení. Nejprve předejte klíče.",
   "OrganizationKeyRoomAssignOwnerNoKey": "Uživatel {{userName}} nemá nastavený šifrovací klíč a nemůže tuto místnost vlastnit.",

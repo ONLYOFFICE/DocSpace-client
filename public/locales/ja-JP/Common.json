@@ -1975,7 +1975,7 @@
   "OrganizationKeyReplaceText": "新しい24個の単語が発行されます。準備済みのファイルは、新しいキーに引き継ぐまで以前のキーのままです。その後、所有者が以前の保存されているキーを削除します。現在のキーをすでに見たことがあるユーザーには、新しいキーの確認が求められます。",
   "OrganizationKeyDescription": "組織キーがあると、ユーザーが暗号化キーを紛失した場合に、復元管理者が復元用に準備されたファイルへのアクセスを戻せます。このキーの24個の単語を持つ人は誰でも、それらのファイルを開くことができます。",
   "OrganizationKeyRoomAssignOwnerActingSelfText": "あなたはルーム管理者になります。",
-  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}}さんはルーム管理者になり、メールが届きます。",
+  "OrganizationKeyRoomAssignOwnerActingText": "{{owner}}さんは引き続きルームに残り、メールが届きます。",
   "OrganizationKeyRoomAssignOwnerFormerKey": "{{userName}} はまだこのルームのすべてのファイルのキーを持っていません。一部のファイルは以前のキーだけで準備されています。先にファイルを引き継ぎ、その後でキーを渡してください。",
   "OrganizationKeyRoomAssignOwnerNeedsKeys": "{{userName}} は、このルームの復元用に準備されたすべてのファイルのキーをまだ持っていません。先にキーを渡してください。",
   "OrganizationKeyRoomAssignOwnerNoKey": "{{userName}} は暗号化キーを設定していないため、このルームを所有できません。",

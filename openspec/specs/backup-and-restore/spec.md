@@ -63,6 +63,11 @@ be blocked with an explanation; a payment method that settles later SHALL lead t
 - **WHEN** an administrator who is not the payer makes a paid backup with too little in the wallet
 - **THEN** the copy is blocked and the reason is explained
 
+#### Scenario: Price in another currency than the wallet
+
+- **WHEN** the backup price comes in a currency other than the wallet's
+- **THEN** the price is not compared with the balance and no top-up is offered
+
 #### Scenario: Payment that cannot be confirmed
 
 - **WHEN** the server cannot tell whether the top-up payment went through

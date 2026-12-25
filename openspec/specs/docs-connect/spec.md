@@ -79,6 +79,11 @@ the Dev Pack SHALL be priced by the server.
 - **WHEN** an administrator who is not the payer buys a plan the wallet does not cover
 - **THEN** the insufficient funds state is shown and the purchase is not made
 
+#### Scenario: Price in another currency than the wallet
+
+- **WHEN** the plan prices come in a currency other than the wallet's
+- **THEN** the price is not compared with the credits: neither the insufficient funds state nor a top-up is offered
+
 ### Requirement: Paying for a plan safely
 
 A retried purchase SHALL top up the wallet only by what is still missing and not again while a deposit is on its way;

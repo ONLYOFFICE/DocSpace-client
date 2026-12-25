@@ -39,6 +39,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Quota report on the server | `server`, "Docs Connect quota report" | SERVER-SPEC |
 | **Buying and changing a plan** | | |
 | Defaults and order summary; Dev Pack total; buy with credits; insufficient funds; prorated upgrade; scheduled reduction; scheduled Dev Pack disable, also with a user change; server-priced Dev Pack upgrade; top-up dialog without a card | `dcb:151, 173, 193, 222, 244, 292, 320, 356, 387, 433` | E2E-CONFIRMED |
+| Price in another currency than the wallet is not compared with the credits | `page/BuyPlanPanel/index.tsx:372`; `packages/shared/__tests__/multi-currency/docsConnectWallet.test.ts` | CODE-ONLY |
 | Price of a deactivated plan follows its previous Dev Pack | `page/__tests__/utils.price.test.ts:66-117` | UNIT-CONFIRMED |
 | Dev Pack on the server | `server`, "Moving to Docs Connect Dev Pack" | SERVER-SPEC |
 | **Paying for a plan safely** | | |

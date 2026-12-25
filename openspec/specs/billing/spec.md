@@ -230,6 +230,11 @@ saving fails. The upcoming payments tab SHALL explain what will be charged, or s
 - **WHEN** the provider declines the top-up, or the billing service fails or does not answer
 - **THEN** the dialog stays open and the notice says whether the payment was declined or could not be confirmed
 
+#### Scenario: Top-up refused by the portal before the charge
+
+- **WHEN** the portal itself answers the top-up with a 502 that carries its own error body
+- **THEN** the top-up counts as not charged, not as unconfirmed; a 502 without that body stays unconfirmed
+
 ### Requirement: Promo credits and codes
 
 Promo credits SHALL be added to the available credits, with an expiry warning within a week, and the spend and the

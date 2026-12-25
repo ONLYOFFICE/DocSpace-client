@@ -84,6 +84,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Report follows the filter; socket refresh; spend links to Usage | `wallet:822, 856, 892` | E2E-CONFIRMED |
 | Movements and reports on the server | `server`, "Wallet movements, usage and reports" | SERVER-SPEC |
 | **Topping up the wallet** | | |
+| A portal 502 with its own error body is not charged; a proxy 502 stays unconfirmed | `packages/shared/__tests__/multi-currency/topUpWallet.test.ts:38, 47` | UNIT-CONFIRMED |
 | Amount, declined top-up, auto top-up dialog, values kept on failure | `wallet:627, 697, 734, 770, 793` | E2E-CONFIRMED |
 | A declined top-up and one nobody confirmed each keep the dialog, with their own notice | `wallet:1171, 1189` | E2E-CONFIRMED |
 | Upcoming payments, nothing scheduled, direct address | `wallet:565, 602, 618` | E2E-CONFIRMED |

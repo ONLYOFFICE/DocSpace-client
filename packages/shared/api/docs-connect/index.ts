@@ -34,6 +34,12 @@
  */
 
 import { findDocsConnectServices } from "@onlyoffice/apps-ui-kit/billing/utils/docs-connect";
+import {
+  getAccountCurrency,
+  getWalletBalanceAmount,
+  getWalletBalanceCurrency,
+} from "@onlyoffice/apps-ui-kit/billing/utils/paymentSelectors";
+import type { TBalance } from "@onlyoffice/apps-ui-kit/billing/types";
 import { request } from "../client";
 import { getDefaultWalletCurrency } from "../portal";
 import type {
@@ -258,15 +264,12 @@ const fetchWallet = async (
     params: refresh ? { refresh: true } : {},
   })) as TBalanceResponse;
 
-  const accountCurrency = balance?.accountCurrency;
-  const sub = accountCurrency
-    ? balance?.subAccounts?.find((item) => item.currency === accountCurrency)
-    : balance?.subAccounts?.[0];
-  if (!sub && !accountCurrency) return null;
+  const wallet = (balance ?? null) as TBalance;
+  if (!getAccountCurrency(wallet) && !balance?.subAccounts?.length) return null;
 
   return {
-    availableCredits: sub?.amount ?? 0,
-    currency: accountCurrency ?? sub?.currency ?? "USD",
+    availableCredits: getWalletBalanceAmount(wallet),
+    currency: getWalletBalanceCurrency(wallet),
   };
 };
 
@@ -387,14 +390,17 @@ export const getDocsConnectInfo = async (
     getDocsConnectStatistics(serviceIds, { refresh, tenant }),
   ]);
 
+  const prices = extractPrices(services);
+
   return {
     ...statistics,
     tenant,
     config,
     tenantInfo: statistics.tenantInfo as TDocsConnectTenantInfo,
-    prices: extractPrices(services),
+    prices,
     wallet,
-    defaultCurrency: wallet ? null : await getDefaultWalletCurrency(),
+    defaultCurrency:
+      wallet || prices?.currency ? null : await getDefaultWalletCurrency(),
     serviceIds,
   };
 };

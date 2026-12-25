@@ -34,6 +34,12 @@
  */
 
 import { getWalletBalance, saveDeposite } from "../api/portal";
+import {
+  getAccountCurrency,
+  getWalletBalanceAmount,
+} from "@onlyoffice/apps-ui-kit/billing/utils/paymentSelectors";
+import type { TBalance } from "@onlyoffice/apps-ui-kit/billing/types";
+
 import type { TTranslation } from "../types";
 
 /**
@@ -112,12 +118,11 @@ export const readWalletCredits = async () => {
 
     if (!balance) return null;
 
-    const { accountCurrency, subAccounts } = balance;
-    if (!accountCurrency) return subAccounts?.[0]?.amount ?? null;
+    const wallet = balance as TBalance;
+    if (!getAccountCurrency(wallet) && !balance.subAccounts?.length)
+      return null;
 
-    return (
-      subAccounts?.find((sub) => sub.currency === accountCurrency)?.amount ?? 0
-    );
+    return getWalletBalanceAmount(wallet);
   } catch {
     return null;
   }

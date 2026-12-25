@@ -70,7 +70,7 @@
   "Revoke": "Отозвать",
   "RevokeConsent": "Отозвать согласие",
   "RevokeConsentDescription": "После того, как вы отзовете согласие на использование данных аутентификации {{organizationName}} {{productName}} в сервисе {{name}}, {{organizationName}} {{productName}} автоматически прекратит вход в {{name}}. Ваша учетная запись в {{name}} не будет удалена.",
-  "RevokeConsentDescriptionGroup": "После того, как вы отзовете согласие на использование данных аутентификации {{organizationName}} {{productName}} в сервисах, {{organizationName}} {{productName}} автоматически прекратит ведение журнала. Ваши учетные записи не будут удалены.",
+  "RevokeConsentDescriptionGroup": "После того, как вы отзовете согласие на использование данных аутентификации {{organizationName}} {{productName}} в сервисах, {{organizationName}} {{productName}} автоматически прекратит ведение журнала. Ваши учетные записи не будут удалены.\nПосле того, как вы отзовете согласие на использование данных аутентификации {{organizationName}} {{productName}} в сервисах, {{organizationName}} {{productName}} прекратит автоматический вход в них. Ваши учетные записи не будут удалены.",
   "RevokeConsentLogin": "Если вы хотите возобновить автоматический вход в {{name}} с помощью {{organizationName}} {{productName}}, вам будет предложено предоставить доступ к данным вашей учетной записи {{productName}}.",
   "RevokeConsentLoginGroup": "Если вы хотите возобновить автоматический вход с помощью {{organizationName}} {{productName}}, вам будет предложено предоставить доступ к данным вашей учетной записи {{productName}}.",
   "RevokeDialogDescription": "Любые интеграции, использующие этот токен, больше не смогут получить доступ к API. Вы не сможете отменить это действие.",

@@ -1,6 +1,6 @@
 {
   "ActionsWithFilesDescription": "Бейджи выделяют действия с файлами, такие как загрузки, редактирование и предоставление доступа, в приложениях {{files}}, {{rooms}}, {{forms}} и ИИ-агенты.",
-  "AdminSetupRequired": "Требуется настройка администратора",
+  "AdminSetupRequired": "Требуется настройка администратором",
   "Badges": "Бейджи",
   "DailyFeed": "Ежедневная лента {{organizationName}} {{productName}}",
   "DailyFeedDescription": "Получайте ежедневную сводку новостей и событий от {{organizationName}} {{productName}}.",

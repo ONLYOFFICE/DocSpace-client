@@ -1,6 +1,6 @@
 {
   "BackupCodesDescription": "Use backup codes to sign in when you don't have access to your phone.",
-  "BackupCodesSecondDescription": "Each code can be used only once. You can get new codes at any time. Only the most recently generated code is valid.",
+  "BackupCodesSecondDescription": "Each code can be used only once. You can get new codes at any time. Only the most recently generated set of codes is valid.",
   "BackupCodesTitle": "Backup codes",
   "CodesCounter": "backup codes:",
   "PrintButton": "Print",

@@ -1,9 +1,9 @@
 {
   "DeleteAllGroupDescription": "Выбранные группы будут удалены. Пользователи этих групп не будут удалены из рабочего пространства. Продолжить?",
   "DeleteAllGroupsTitle": "Удалить группы",
-  "DeleteFilesAndFoldersForever": "Вы собираетесь удалить <strong>({{filesCount}}) файлов</strong> и <strong>({{foldersCount}}) папок</strong>.",
-  "DeleteFilesForever": "Вы собираетесь удалить <strong>({{filesCount}}) файлов</strong>.",
-  "DeleteFoldersForever": "Вы собираетесь удалить <strong>({{foldersCount}}) папок</strong>.",
+  "DeleteFilesAndFoldersForever": "Вы собираетесь удалить <strong>файлы ({{filesCount}})</strong> и <strong>папки ({{foldersCount}})</strong>.",
+  "DeleteFilesForever": "Вы собираетесь удалить <strong>файлы ({{filesCount}})</strong>.",
+  "DeleteFoldersForever": "Вы собираетесь удалить <strong>папки ({{foldersCount}})</strong>",
   "DeleteGroupDescription": "Группа {{groupName}} будет удалена. Пользователи этой группы не будут удалены из рабочего пространства. Продолжить?",
   "DeleteGroupTitle": "Удалить группу",
   "DeleteItemForeverConfirm": "Вы собираетесь удалить <strong>{{name}}</strong>.",
@@ -23,5 +23,5 @@
   "MoveFoldersToTrash": "<1>Папки ({{foldersCount}})</1> будут перемещены в Корзину, где их можно восстановить в течение 30 дней. После этого они будут удалены навсегда.",
   "MoveItemToTrash": "Элемент <1>{{name}}</1> будет перемещен в Корзину, где его можно восстановить в течение 30 дней. После этого он будет удален навсегда.",
   "removeFromListDescription": "Вы собираетесь удалить <1>{{title}}</1> из списка. Продолжить?",
-  "removeFromListDescriptionPlural": "Вы собираетесь удалить <1>({{count}}) элементов</1> из списка. Продолжить?"
+  "removeFromListDescriptionPlural": "Вы собираетесь удалить <1>(элементы {{count}})</1> из списка. Продолжить?"
 }

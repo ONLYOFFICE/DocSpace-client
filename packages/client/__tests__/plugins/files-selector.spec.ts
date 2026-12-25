@@ -60,6 +60,7 @@ test.describe.configure({ mode: "default" });
 const CRM = { name: "crm" };
 const OFFLINE = { name: "offline" };
 const ATTACH = { name: "attach" };
+const ATTACH_MANY = { name: "attach-many" };
 const PAGE_URL = "/rooms/personal/filter?folder=12764";
 const DOCX_ROW = 3;
 
@@ -70,6 +71,7 @@ const CRM_SECTION = `
 const folders = {
   root: ["Deals", "Contacts"],
   Deals: ["Northwind renewal", "Contoso pilot", "Closed deal", "Locked deal", "Price list.xlsx"],
+  Contacts: ["Partners.xlsx", "Suppliers.xlsx"],
 };
 
 const section = {
@@ -157,7 +159,7 @@ export default {
 };
 `;
 
-const attachSource = () => `
+const attachSource = ({ name }: { name: string }) => `
 ${CRM_SECTION}
 
 const attached = (title) => ({
@@ -178,6 +180,7 @@ const item = {
         openRoot: true,
         withBreadCrumbs: true,
         filterParam: 3,
+        isMultiSelect: ${name === ATTACH_MANY.name},
         getIsDisabled: ({ selectedItemId, selectedFileInfo }) =>
           !selectedItemId || !selectedFileInfo,
         onSubmit: ({ selectedFileInfo }) =>
@@ -189,8 +192,8 @@ const item = {
               ...(await section.getItems(request)),
               isSubmitDisabled: true,
             }),
-            onSubmit: ({ file, folderTitle }) =>
-              attached(file.id + " from " + folderTitle),
+            onSubmit: ({ files, folderTitle }) =>
+              attached(files.map(({ id }) => id) + " from " + folderTitle),
           },
         ],
       },
@@ -426,22 +429,28 @@ test.describe("Plugin sections in the copy window", () => {
 test.describe("Plugin sections in the selector the plugin opens", () => {
   const submit = (page: Page) => page.getByTestId("selector_submit_button");
 
-  test.beforeEach(async ({ mockRequest, page, baseUrl }: PortalFixtures) => {
+  const openSelector = async (
+    { mockRequest, page, baseUrl }: PortalFixtures,
+    plugin: { name: string },
+  ) => {
     mockRequest.use(
       ...portalHandlers(),
-      ...fakePlugins([ATTACH], "ContextMenu", attachSource, ICON_SVG),
+      ...fakePlugins([plugin], "ContextMenu", attachSource, ICON_SVG),
     );
 
-    await openWithPlugins(page, `${baseUrl}${PAGE_URL}`, [ATTACH]);
+    await openWithPlugins(page, `${baseUrl}${PAGE_URL}`, [plugin]);
     await openMenu(page);
     await page.getByTestId("option_info").hover();
     await page.locator("#attach-file").click();
     await expect(row(page, "CRM")).toBeVisible();
-  });
+  };
 
   test("A file of the plugin's section is given to the plugin", async ({
+    mockRequest,
     page,
-  }) => {
+    baseUrl,
+  }: PortalFixtures) => {
+    await openSelector({ mockRequest, page, baseUrl }, ATTACH);
     await row(page, "CRM").click();
     await row(page, "Deals").click();
     await expect(row(page, "Locked deal")).toBeDisabled();
@@ -460,9 +469,68 @@ test.describe("Plugin sections in the selector the plugin opens", () => {
     await expect(submit(page)).toHaveCount(0);
   });
 
-  test("A file of the portal is still given to the selector's own callback", async ({
+  test("Files ticked in several folders of the section are given to the plugin together", async ({
+    mockRequest,
     page,
-  }) => {
+    baseUrl,
+  }: PortalFixtures) => {
+    await openSelector({ mockRequest, page, baseUrl }, ATTACH_MANY);
+
+    await row(page, "CRM").click();
+    await row(page, "Deals").click();
+    await row(page, "Price list").click();
+    await expect(submit(page)).toHaveText("Attach (1)");
+
+    await crumb(page, "CRM").click();
+    await row(page, "Contacts").click();
+    await row(page, "Partners").click();
+    await row(page, "Suppliers").click();
+    await expect(submit(page)).toHaveText("Attach (3)");
+    await row(page, "Suppliers").click();
+    await expect(submit(page)).toHaveText("Attach (2)");
+    await expectScreenshot(page, [
+      "desktop",
+      "plugins-files-selector",
+      "files-selector_section-files.png",
+    ]);
+
+    await submit(page).click();
+    await expect(
+      toast(page, "Price list.xlsx,Partners.xlsx from Contacts"),
+    ).toBeVisible();
+    await expect(submit(page)).toHaveCount(0);
+  });
+
+  test("Files ticked in the section and in the portal are not mixed", async ({
+    mockRequest,
+    page,
+    baseUrl,
+  }: PortalFixtures) => {
+    await openSelector({ mockRequest, page, baseUrl }, ATTACH_MANY);
+
+    await row(page, "Files").click();
+    await row(page, "ONLYOFFICE Sample Document").first().click();
+    await expect(submit(page)).toHaveText("Attach (1)");
+    await crumb(page, "Apps").click();
+
+    await row(page, "CRM").click();
+    await expect(row(page, "Contacts")).toBeVisible();
+    await expect(submit(page)).toHaveText("Attach");
+    await expect(submit(page)).toBeDisabled();
+    await row(page, "Contacts").click();
+    await row(page, "Partners").click();
+    await submit(page).click();
+
+    await expect(toast(page, "Partners.xlsx from Contacts")).toBeVisible();
+  });
+
+  test("A file of the portal is still given to the selector's own callback", async ({
+    mockRequest,
+    page,
+    baseUrl,
+  }: PortalFixtures) => {
+    await openSelector({ mockRequest, page, baseUrl }, ATTACH);
+
     await row(page, "CRM").click();
     await row(page, "Deals").click();
     await row(page, "Price list").click();

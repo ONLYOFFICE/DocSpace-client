@@ -56,6 +56,7 @@ const FOLDER = { id: 2, parentId: 5 } as TFolder;
 const Q1 = {
   folderId: "q1",
   folderTitle: "Q1",
+  files: [],
   fileName: "",
   isChecked: false,
 };

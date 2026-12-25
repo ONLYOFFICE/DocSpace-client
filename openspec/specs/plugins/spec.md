@@ -388,13 +388,19 @@ where the plugin refuses it.
 ### Requirement: Plugin's own sections in the selector it opens
 
 The file selector a plugin opens SHALL list after the portal's sections those the plugin passes to it, and no others
-of any plugin. Where the selector picks files, a file of such a section can be selected too. The choice made in the
-section SHALL be given to the section, and the choice made in the portal's sections to the selector's own callback.
+of any plugin. Where the selector picks files, a file of such a section can be selected too, and several of them where
+the selector takes several. The choice made in the section SHALL be given to the section, and the choice made in the
+portal's sections to the selector's own callback; the two SHALL NOT be mixed.
 
 #### Scenario: File of the plugin's section
 
 - **WHEN** a user selects a file in the plugin's section of its selector and confirms
 - **THEN** the plugin gets that file and the folder it is in
+
+#### Scenario: Several files of the plugin's section
+
+- **WHEN** a user ticks files in several folders of the section and confirms
+- **THEN** the button tells how many files of the section are ticked, and the plugin gets all of them
 
 #### Scenario: File of the portal after a visit to the section
 

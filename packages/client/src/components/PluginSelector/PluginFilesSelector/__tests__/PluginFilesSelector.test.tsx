@@ -159,7 +159,7 @@ describe("PluginFilesSelector sections", () => {
 
     const selection = {
       folderTitle: "CRM",
-      file: { id: 7, label: "Offer.docx" },
+      files: [{ id: 7, label: "Offer.docx" }],
       fileName: "",
       isChecked: false,
     };

@@ -5,8 +5,8 @@
 Defines how the web client manages web plugins on the Plugin SDK page of Developer Tools: the workspace plugins, the
 plugins a member adds for themselves (personal plugins) and, for an administrator, the members' ones; what the
 Plugins tab of Integration offers; and how a running plugin extends the client: the entries it adds to context menus,
-the main button, the sidebar, the profile, the portal settings, the info panel and the Home page, the files and events it handles, the
-dialogs and selectors it opens, and who sees each of its entries.
+the main button, the sidebar, the rooms in the list, the profile, the portal settings, the info panel and the Home
+page, the files and events it handles, the dialogs and selectors it opens, and who sees each of its entries.
 
 Server counterpart: `../server/openspec/specs/plugins` (installation-wide switches, listing, upload, package rules,
 switching, stored settings, deletion, change events) and, for personal plugins, the open server change
@@ -254,6 +254,38 @@ they are listed.
 
 - **WHEN** a user marks a section read and the plugin's own marking fails
 - **THEN** the new files are marked read, the panel closes and a toast says `Common:SomethingWentWrong`
+
+### Requirement: Plugin badges on the rooms
+
+A plugin SHALL put a badge on the rooms it names, for the people its filters name: an icon, a short label and a
+tooltip, beside the room's own badges. Tiles SHALL leave out a label that is a text, phones every label. A click SHALL
+run the plugin's action and leave the room closed. Private rooms, room templates, archived rooms and AI Chat's items
+SHALL have none. When a room has several, the first by plugin name SHALL be shown and the rest open from a counter.
+
+#### Scenario: Badge that changes
+
+- **WHEN** a user clicks the badge of a room and its plugin sets another label
+- **THEN** the badge shows the new label, and the user stays in the list of rooms
+
+#### Scenario: Badges of two plugins
+
+- **WHEN** two plugins put a badge on the same room
+- **THEN** the room shows one badge and `+1`, and a click on `+1` lists the other one by its tooltip with its action
+
+#### Scenario: Badge without an action
+
+- **WHEN** a user clicks or double-clicks a badge its plugin gave no action
+- **THEN** the click shows the badge's tooltip, and the room is neither selected nor opened
+
+#### Scenario: Counter from the keyboard
+
+- **WHEN** a user presses Enter on the counter
+- **THEN** the other badges open and none of their actions runs until Enter is pressed on one of them
+
+#### Scenario: Action that fails
+
+- **WHEN** the action of a badge fails
+- **THEN** a toast titled with the plugin's name says `Common:SomethingWentWrong`
 
 ### Requirement: Profile entries
 

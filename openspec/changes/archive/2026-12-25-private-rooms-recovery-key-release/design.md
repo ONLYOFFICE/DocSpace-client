@@ -337,7 +337,7 @@ client and the pages of the SDK were not part of this run.
 | `PUT recoveryKey/verified` again with the same and with an earlier time | 200 with the stored time, no audit record, no event for the other recovery administrator; a new check gives the event |
 | Key replaced by another administrator during a check | The check ended, its dialog closed without a message, no time was sent, and the tab showed the new key and the unfinished change |
 | Key replaced and files carried over while access was being returned | The recovery ended as interrupted with 0 returned files, nothing was written |
-| Key replaced while access was being returned, files not carried over yet | Nothing was written, but the dialog counted the files as not returned instead of saying that the recovery was interrupted: the server has no entries of the new key to answer with |
+| Key replaced while access was being returned, files not carried over yet | Nothing was written, but the dialog counted the files as not returned instead of saying that the recovery was interrupted: the server has no entries of the new key to answer with. Changed after the run by `private-rooms-recovery-interrupted-by-key-change`, checked by unit tests |
 | New owner of a room whose former owner is a room administrator; whose former owner has become a user | Room manager; Content creator. Neither the dialog nor the e-mail names a role |
 | Look of the tab: no key, enabled, change not finished, disabled for the owner and for a recovery administrator, dark theme, 375 px | As in the screenshots of the E2E tests |
 | Key disabled, deletion after a delay shortened to 6 minutes | The stored keys were gone about a minute after the time shown, and an open tab offered to create a key without a reload |

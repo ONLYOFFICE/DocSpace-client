@@ -1774,6 +1774,14 @@ The system SHALL, in a recovery, read room by room the files that need access an
 - **WHEN** an entry does not open with the session, and the settings read again name another recovery key than the one of the session
 - **THEN** the recovery ends as interrupted, nothing is written for that batch, and none of its files counts as returned
 
+#### Scenario: Key changed before the files were carried over
+- **WHEN** a room ends with fewer files returned than the server had counted as recoverable, because the server lists or gives no entry for them any more, and the settings read again name another recovery key than the one of the session
+- **THEN** the recovery ends as interrupted, and no further room is read
+
+#### Scenario: Entry gone while the key stays
+- **WHEN** the server gives no entry for a file it has listed, and the settings read again name the key of the session
+- **THEN** the file is counted as not returned, and the recovery goes on with the next room
+
 #### Scenario: Nothing kept in the browser
 - **WHEN** a recovery ended on a device that remembers the administrator's personal key and has a passkey enrolled
 - **THEN** IndexedDB, localStorage and sessionStorage hold nothing derived from the recovery secret and no mark of the recovery

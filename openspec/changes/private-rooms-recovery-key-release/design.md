@@ -408,6 +408,23 @@ The other 12 are red on `release/v4.1.0` at `ef52e04c8a9` as well, in the same i
 | `ai-chat-service-limit.spec.ts`, two; `design-reference.spec.ts`, "71 Developer Tools: Plugin SDK"; `live-chat.spec.ts`, the switch on a phone: screenshots | red in the one run made |
 | `ai-projects.spec.ts`, the default intro; `keyboard-navigation.spec.ts`, Shift+Tab in rooms; `modal-focus-trap.spec.ts`, back to the row on Escape | red in 1 of 3, 2 of 3 and 4 of 24 runs |
 
+Repeated on 2026-12-25 on `5a5835a09e9`, after group 13 was finished and
+`release/v4.1.0` merged at its head of that day (29 commits, most of them the badges of plugins), in
+images built from it, with the same rules:
+
+| Suite | Result |
+|---|---|
+| Client, 1852 tests in five parts | 1836 passed, 4 skipped, 12 failed |
+| SDK, 428 | 421 passed, 7 skipped |
+| Doceditor, 138 | 130 passed, 8 skipped |
+| Login, 110; management, 39 | passed |
+| TSC, lint and unit tests of the six packages, nothing from the cache; `common/tests` with every language; licenses | green |
+
+No test of the private rooms or of the organization key failed. Eleven of the 12 are in the table above;
+the twelfth, the transaction history in `billing-wallet.spec.ts`, missed its screenshot once by
+the label of a top-up in progress and passed when the file was run five times over.
+The server commits after `6804099e3a` were read up to `31855b3212`: no answer the mocks give changed.
+
 A text changed after this on the word of the lawyers asks for the specs of its dialog
 again, not for the whole set.
 

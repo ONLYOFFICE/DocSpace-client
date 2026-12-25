@@ -41,7 +41,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 5.4 The new server commits, if 1.1 or a later reading found any that touch private rooms: the client of `release/v4.1.0` against the server branch, on a portal without a key and on one with a key. Without such commits the run of stage 4b stands. Verify: the result, or the reason for leaving it out, in design.md
 - [x] 5.5 Bring `private-rooms-release-gate` up to date: 1.7 (the recovery is archived), 1.8 (the part of the cryptographer), 3.1 (the guide is its recovery procedure), 3.2 (the limits of the recovery key belong to the release notes). Verify: the validation of 5.7
 - [x] 5.6 The pre-push gate without the cache, `pnpm test:pre-push:no-cache`, and the manual CI on the pushed branch, which also checks the completeness of the locales. Verify: both are green, or a red check that was red on `release/v4.1.0` before is named in design.md. Done on 2026-12-25: the gate is green; the E2E suites of the CI were run here in Docker instead, 26 client tests with an outdated screenshot corrected, 12 red on the release as well
-- [ ] 5.7 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Every task above is ticked or moved below with its reason
+- [x] 5.7 Run `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Every task above is ticked or moved below with its reason. Done on 2026-12-25: 66 passed
 
 ## 6. Corrections before the merge
 

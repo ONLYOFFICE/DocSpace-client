@@ -155,7 +155,7 @@ test.describe("Access Control", () => {
         page.getByTestId("access_control_save_button"),
       ).toBeDisabled();
 
-      expect(savedBody.externalShare).toBe(false);
+      await expect.poll(() => savedBody.externalShare).toBe(false);
       expect(savedBody.externalShareApplyToDocuments).toBe(true);
       expect(savedBody.externalShareApplyToRooms).toBe(true);
       expect(savedBody.blockExistingLinksOnRestrict).toBe(true);

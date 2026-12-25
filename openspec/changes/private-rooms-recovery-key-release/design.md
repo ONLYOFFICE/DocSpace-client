@@ -363,10 +363,40 @@ answer the mocks give, and after `3406977ff9` only the multi-region site service
 | `__tests__/e2e/private`, SDK, Docker, 66 tests | 59 passed, 7 skipped, as before |
 | `common/tests` with the completeness of every language, `pnpm licenses-audit` | green |
 | `pnpm test:pre-push:no-cache` at `66981417cab`, TSC in the six packages included | green, 239 s |
-| The manual CI | not run yet: it is started by hand in Gitea |
+| The manual CI | replaced on 2026-12-25 by the same E2E suites here, see below |
 
 `release/v4.1.0` was then merged at `ef52e04c8a9`, one commit that changes two files of
 the plugin E2E; the two specs that use them were run again.
+
+The two E2E runs above used images built on 2026-12-22, with the packs of ui-kit and
+ai-chat of that day: `tests-dev` mounts the sources, not the dependencies. An image has
+to be built again when `pnpm-lock.yaml` changes.
+
+The rest of the manual CI, all E2E suites, was therefore run here on 2026-12-25, on
+`3e89f59b781` in images built from it, with the comparison of screenshots and no retries:
+
+| Suite | Result |
+|---|---|
+| Client, 1846 tests in five parts | 1804 passed, 4 skipped, 38 failed |
+| SDK, 428 | 421 passed, 7 skipped |
+| Doceditor, 138 | 130 passed, 8 skipped |
+| Login, 110 | passed |
+| Management, 39 | passed |
+
+Of the 38, 26 showed a screenshot older than this change: the tab of the organization key
+in the security settings, or the texts of a portal without a key. The 28 pictures of these
+tests are renewed, and the tests pass twice in a row. One of them, "save restricted
+settings", also read the request before it arrived; it waits for it now. "Initial state" of
+`access-control.spec.ts` failed once after that and passed in the 18 runs that followed; the
+cause of that one failure is not known.
+
+The other 12 are red on `release/v4.1.0` at `ef52e04c8a9` as well, in the same image:
+
+| Test | On the release |
+|---|---|
+| `unpaid-portal-requests.spec.ts`, five tests: `GET files/settings` is not on the list | red every time |
+| `ai-chat-service-limit.spec.ts`, two; `design-reference.spec.ts`, "71 Developer Tools: Plugin SDK"; `live-chat.spec.ts`, the switch on a phone: screenshots | red in the one run made |
+| `ai-projects.spec.ts`, the default intro; `keyboard-navigation.spec.ts`, Shift+Tab in rooms; `modal-focus-trap.spec.ts`, back to the row on Escape | red in 1 of 3, 2 of 3 and 4 of 24 runs |
 
 A text changed after this on the word of the lawyers asks for the specs of its dialog
 again, not for the whole set.

@@ -327,6 +327,23 @@ Checked in the same run with the client of this branch:
 | Six wrong passwords in a row, with the sign-in settings at 50 attempts and one second | Five refused as wrong, the sixth as too many; the right password was refused 3 seconds later and taken after 62 |
 | E-mails about a changed list and a replaced key | One each to both recovery administrators on the list, none to the owner, who had made the change, and none to an administrator off the list |
 
+Repeated on 2026-12-25 for the changes made after that run, with the server at
+`fbb5cc4ba1` and the client of this branch at `b68512034cb`, on a new portal. The released
+client and the pages of the SDK were not part of this run.
+
+| What | Result |
+|---|---|
+| Check of prepared files | Every read of stored keys and of file headers named the `id` of the key; two damaged entries were found, deleted with the password, and prepared again when a member opened the room. The re-read just before the deletion names no key; the deletion itself does |
+| `PUT recoveryKey/verified` again with the same and with an earlier time | 200 with the stored time, no audit record, no event for the other recovery administrator; a new check gives the event |
+| Key replaced by another administrator during a check | The check ended, its dialog closed without a message, no time was sent, and the tab showed the new key and the unfinished change |
+| Key replaced and files carried over while access was being returned | The recovery ended as interrupted with 0 returned files, nothing was written |
+| Key replaced while access was being returned, files not carried over yet | Nothing was written, but the dialog counted the files as not returned instead of saying that the recovery was interrupted: the server has no entries of the new key to answer with |
+| New owner of a room whose former owner is a room administrator; whose former owner has become a user | Room manager; Content creator. Neither the dialog nor the e-mail names a role |
+| Look of the tab: no key, enabled, change not finished, disabled for the owner and for a recovery administrator, dark theme, 375 px | As in the screenshots of the E2E tests |
+| Key disabled, deletion after a delay shortened to 6 minutes | The stored keys were gone about a minute after the time shown, and an open tab offered to create a key without a reload |
+
+The note for accounts of SSO and LDAP was not seen on the stand; a unit test covers it.
+
 ## The pass in Safari
 
 Run on 2026-12-23 on the branch at `7ffe45ee654`, on macOS 27.4 with an Apple M2.

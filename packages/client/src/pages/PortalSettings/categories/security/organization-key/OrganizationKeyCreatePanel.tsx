@@ -227,6 +227,7 @@ export const OrganizationKeyCreatePanel = observer(({
         onClose={requestClose}
         displayTypeDetailed={KEY_DIALOG_DISPLAY_TYPE}
         autoMaxHeight
+        isLarge
         aria-labelledby={titleId}
         dataTestId="organization_key_create_panel"
       >
@@ -242,146 +243,148 @@ export const OrganizationKeyCreatePanel = observer(({
           </span>
         </ModalDialog.Header>
         <ModalDialog.Body>
-          <Text fontSize="12px" className={styles.secondary} dataTestId="organization_key_step">
-            {mode === "create"
-              ? t("Common:OrganizationKeyCreate")
-              : t("Common:OrganizationKeyReplace")}
-            {" \u00b7 "}
-            {t("Common:KeySetupStep", {
-              step: STEPS[mode].indexOf(step) + 1,
-              total: STEPS[mode].length,
-            })}
-          </Text>
-          {step === "reason" ? (
-            <div className={styles.dialogBody}>
-              <Text as="p">{t("Common:OrganizationKeyReplaceText")}</Text>
-              <RadioButtonGroup
-                className={styles.reasons}
-                orientation="vertical"
-                spacing="8px"
-                name="organization_key_reason"
-                aria-label={t("Common:OrganizationKeyReplace")}
-                dataTestId="organization_key_reason"
-                selected={reason ?? undefined}
-                options={[
-                  {
-                    value: "ordinary",
-                    label: t("Common:OrganizationKeyReplaceOrdinary"),
-                    dataTestId: "organization_key_reason_ordinary",
-                  },
-                  {
-                    value: "exposed",
-                    label: (
-                      <>
-                        {t("Common:OrganizationKeyReplaceExposed")}
-                        <span className={styles.reasonHint}>
-                          {t("Common:OrganizationKeyReplaceExposedText")}
-                        </span>
-                      </>
-                    ),
-                    dataTestId: "organization_key_reason_exposed",
-                  },
-                ]}
-                onClick={(e) => setReason(e.target.value as Reason)}
-              />
-            </div>
-          ) : step === "words" ? (
-            <div className={styles.dialogBody}>
-              <Text as="p">{t("Common:OrganizationKeyWordsText")}</Text>
-              <ol
-                dir="ltr"
-                className={phraseStyles.phraseBox}
-                data-testid="organization_key_words"
-              >
-                {words.map((word, index) => (
-                  <li key={index} className={phraseStyles.phraseWord}>
-                    {word}
-                  </li>
-                ))}
-              </ol>
-              {current ? (
-                <Text
-                  fontSize="13px"
-                  className={styles.fingerprint}
-                  dataTestId="organization_key_draft_fingerprint"
+          <div className={styles.dialogBody}>
+            <Text fontSize="12px" className={styles.secondary} dataTestId="organization_key_step">
+              {mode === "create"
+                ? t("Common:OrganizationKeyCreate")
+                : t("Common:OrganizationKeyReplace")}
+              {" \u00b7 "}
+              {t("Common:KeySetupStep", {
+                step: STEPS[mode].indexOf(step) + 1,
+                total: STEPS[mode].length,
+              })}
+            </Text>
+            {step === "reason" ? (
+              <div className={styles.dialogBody}>
+                <Text as="p">{t("Common:OrganizationKeyReplaceText")}</Text>
+                <RadioButtonGroup
+                  className={styles.reasons}
+                  orientation="vertical"
+                  spacing="8px"
+                  name="organization_key_reason"
+                  aria-label={t("Common:OrganizationKeyReplace")}
+                  dataTestId="organization_key_reason"
+                  selected={reason ?? undefined}
+                  options={[
+                    {
+                      value: "ordinary",
+                      label: t("Common:OrganizationKeyReplaceOrdinary"),
+                      dataTestId: "organization_key_reason_ordinary",
+                    },
+                    {
+                      value: "exposed",
+                      label: (
+                        <>
+                          {t("Common:OrganizationKeyReplaceExposed")}
+                          <span className={styles.reasonHint}>
+                            {t("Common:OrganizationKeyReplaceExposedText")}
+                          </span>
+                        </>
+                      ),
+                      dataTestId: "organization_key_reason_exposed",
+                    },
+                  ]}
+                  onClick={(e) => setReason(e.target.value as Reason)}
+                />
+              </div>
+            ) : step === "words" ? (
+              <div className={styles.dialogBody}>
+                <Text as="p">{t("Common:OrganizationKeyWordsText")}</Text>
+                <ol
+                  dir="ltr"
+                  className={phraseStyles.phraseBox}
+                  data-testid="organization_key_words"
                 >
-                  <FingerprintGroups fingerprint={current.fingerprint} />
+                  {words.map((word, index) => (
+                    <li key={index} className={phraseStyles.phraseWord}>
+                      {word}
+                    </li>
+                  ))}
+                </ol>
+                {current ? (
+                  <Text
+                    fontSize="13px"
+                    className={styles.fingerprint}
+                    dataTestId="organization_key_draft_fingerprint"
+                  >
+                    <FingerprintGroups fingerprint={current.fingerprint} />
+                  </Text>
+                ) : null}
+              </div>
+            ) : step === "confirm" ? (
+              <div className={styles.dialogBody}>
+                <Text as="p">
+                  {t("Common:OrganizationKeyConfirmText", {
+                    positions: positions.map((p) => p + 1).join(", "),
+                  })}
                 </Text>
-              ) : null}
-            </div>
-          ) : step === "confirm" ? (
-            <div className={styles.dialogBody}>
-              <Text as="p">
-                {t("Common:OrganizationKeyConfirmText", {
-                  positions: positions.map((p) => p + 1).join(", "),
-                })}
-              </Text>
-              {positions.map((position, index) => (
+                {positions.map((position, index) => (
+                  <FieldContainer
+                    key={position}
+                    labelVisible
+                    labelText={t("Common:OrganizationKeyConfirmWord", { position: position + 1 })}
+                    labelFor={`${wordId}-${index}`}
+                    isVertical
+                    hasError={typedWrong}
+                    errorMessage={
+                      index === positions.length - 1
+                        ? t("Common:OrganizationKeyConfirmWrong")
+                        : undefined
+                    }
+                    errorMessageWidth="100%"
+                  >
+                    <TextInput
+                      id={`${wordId}-${index}`}
+                      autoComplete="off"
+                      spellCheck={false}
+                      type={InputType.text}
+                      value={typed[index] ?? ""}
+                      hasError={typedWrong}
+                      testId={`organization_key_confirm_word_${position + 1}`}
+                      onChange={(e) => {
+                        const next = typed.slice();
+                        next[index] = e.target.value;
+                        setTyped(next);
+                        setTypedWrong(false);
+                      }}
+                    />
+                  </FieldContainer>
+                ))}
+                <KeyDialogAnnouncement
+                  text={typedWrong ? t("Common:OrganizationKeyConfirmWrong") : ""}
+                />
+              </div>
+            ) : (
+              <div className={styles.dialogBody}>
+                <Text as="p">{t("Common:OrganizationKeyPasswordText")}</Text>
                 <FieldContainer
-                  key={position}
                   labelVisible
-                  labelText={t("Common:OrganizationKeyConfirmWord", { position: position + 1 })}
-                  labelFor={`${wordId}-${index}`}
+                  labelText={t("Common:Password")}
+                  labelFor={passwordId}
                   isVertical
-                  hasError={typedWrong}
-                  errorMessage={
-                    index === positions.length - 1
-                      ? t("Common:OrganizationKeyConfirmWrong")
-                      : undefined
-                  }
+                  hasError={passwordRefused}
+                  errorMessage={refusalText}
                   errorMessageWidth="100%"
                 >
-                  <TextInput
-                    id={`${wordId}-${index}`}
-                    autoComplete="off"
-                    spellCheck={false}
-                    type={InputType.text}
-                    value={typed[index] ?? ""}
-                    hasError={typedWrong}
-                    testId={`organization_key_confirm_word_${position + 1}`}
-                    onChange={(e) => {
-                      const next = typed.slice();
-                      next[index] = e.target.value;
-                      setTyped(next);
-                      setTypedWrong(false);
+                  <PasswordInput
+                    id={passwordId}
+                    simpleView
+                    isDisableTooltip
+                    scale
+                    inputValue={password}
+                    hasError={passwordRefused}
+                    isDisabled={isLoading}
+                    testId="organization_key_password"
+                    onChange={(_event, value) => {
+                      setPassword(value ?? "");
+                      setRefusal(null);
                     }}
                   />
                 </FieldContainer>
-              ))}
-              <KeyDialogAnnouncement
-                text={typedWrong ? t("Common:OrganizationKeyConfirmWrong") : ""}
-              />
-            </div>
-          ) : (
-            <div className={styles.dialogBody}>
-              <Text as="p">{t("Common:OrganizationKeyPasswordText")}</Text>
-              <FieldContainer
-                labelVisible
-                labelText={t("Common:Password")}
-                labelFor={passwordId}
-                isVertical
-                hasError={passwordRefused}
-                errorMessage={refusalText}
-                errorMessageWidth="100%"
-              >
-                <PasswordInput
-                  id={passwordId}
-                  simpleView
-                  isDisableTooltip
-                  scale
-                  inputValue={password}
-                  hasError={passwordRefused}
-                  isDisabled={isLoading}
-                  testId="organization_key_password"
-                  onChange={(_event, value) => {
-                    setPassword(value ?? "");
-                    setRefusal(null);
-                  }}
-                />
-              </FieldContainer>
-              <KeyDialogAnnouncement text={passwordRefused ? refusalText : ""} />
-            </div>
-          )}
+                <KeyDialogAnnouncement text={passwordRefused ? refusalText : ""} />
+              </div>
+            )}
+          </div>
         </ModalDialog.Body>
         <ModalDialog.Footer>
           {step === "reason" ? (

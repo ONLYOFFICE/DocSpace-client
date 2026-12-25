@@ -229,8 +229,11 @@ These texts were not exact about what the product does.
 
 ## Changed after the approval
 
-For the lawyer to read: four new texts and two reworded ones. None of them is under the seven
-questions. The last text belongs to the dialog that disables a user and is shown on every portal.
+Four new texts and two reworded ones. None of them is under the seven questions. The lawyer
+approved the last one, which belongs to the dialog that disables a user and is shown on every
+portal. The five in the table were accepted by the plan owner on 2026-12-25 without a new reading
+by the lawyer: they say whose password confirms an action and what became of the time of a check,
+and were compared with the code.
 
 | Key | Before | Now |
 |---|---|---|

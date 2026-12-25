@@ -200,6 +200,9 @@ the paired branches; nothing new on a portal without a key.
    - The texts of the key say "workspace", the word the rest of the product uses.
      The meaning is the same, so the lawyer is told of it and not asked. The new and
      reworded texts are listed in `texts.md` under "Changed after the approval".
+     The plan owner accepted five of them on 2026-12-25 without a new reading by the
+     lawyer: none is under the seven questions of decision 12, and each was compared
+     with the code. The sixth, of the dialog that disables a user, the lawyer approved.
    - The time of a check is when it began, by the server's clock, so an entry stored
      while the check runs is counted as not checked. The browser keeps that time with
      the position and sends it back as it came; its own clock takes no part.

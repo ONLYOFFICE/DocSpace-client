@@ -138,8 +138,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:128` | UNIT-CONFIRMED |
 | **Plugin sections in the Copy window** | | |
 | Section after the portal's own; a file copied to its folder; the plugin's message and the closed window; Copy here off where the plugin refuses it | `files-selector.spec.ts:271` | E2E-CONFIRMED |
-| Files and folders given to the plugin with the chosen folder; the window closed only when it finishes, not when the user left it | `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:158, 192` | UNIT-CONFIRMED |
-| Failed copy: the plugin's error, the window kept | `files-selector.spec.ts:328`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:180` | E2E-CONFIRMED |
+| Files and folders given to the plugin with the chosen folder; the window closed only when it finishes, not when the user left it; the plugin's methods called on its own item | `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:158, 180, 217` | UNIT-CONFIRMED |
+| Failed copy: the plugin's error, the window kept | `files-selector.spec.ts:328`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:205` | E2E-CONFIRMED |
 | Search by the plugin, a failed one keeps the folder; folder, search and next page asked with their request | `files-selector.spec.ts:383`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:108` | E2E-CONFIRMED |
 | Section that fails to load goes back to the list of sections | `files-selector.spec.ts:405` | E2E-CONFIRMED |
 | Role, device and people filters; order by plugin; a changed and a removed section; a plugin that is switched off | `packages/client/src/store/__tests__/PluginStore.filesSelector.test.ts:108, 123, 142, 165` | UNIT-CONFIRMED |

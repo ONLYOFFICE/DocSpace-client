@@ -70,12 +70,12 @@ const usePluginSections = ({
   }, []);
 
   return items.map((item) => {
-    const { pluginName, onCopy } = item;
+    const { pluginName } = item;
 
     return {
       ...toPluginSection(item, (icon) => getPluginIconUrl(pluginName, icon)),
       onSubmit: async ({ folderId, folderTitle }) => {
-        const message = await onCopy({
+        const message = await item.onCopy({
           items: selection.map((selected) => ({
             id: selected.id,
             itemType: isFile(selected) ? "file" : "folder",

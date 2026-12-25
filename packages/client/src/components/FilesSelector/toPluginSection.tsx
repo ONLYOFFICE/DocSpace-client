@@ -69,14 +69,14 @@ const toPluginSection = (
   section: Omit<TPluginSection, "onSubmit">,
   getIconUrl: GetIconUrl,
 ): Omit<TFilesSelectorSection, "onSubmit"> => {
-  const { key, label, icon, getItems, onCreateFolder } = section;
+  const { key, label, icon } = section;
 
   return {
     id: key,
     label,
     icon: getSectionIcon(icon, getIconUrl(icon)),
     getItems: async (request) => {
-      const page = await getItems(request);
+      const page = await section.getItems(request);
 
       return {
         items: page.items.map((entry) => toSectionEntry(entry, getIconUrl)),
@@ -86,10 +86,10 @@ const toPluginSection = (
       };
     },
     createFolder:
-      onCreateFolder &&
+      section.onCreateFolder &&
       (async ({ folderId, title }) =>
         toSectionEntry(
-          await onCreateFolder({ folderId, label: title }),
+          await section.onCreateFolder!({ folderId, label: title }),
           getIconUrl,
         )),
   };

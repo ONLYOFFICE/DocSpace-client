@@ -177,6 +177,31 @@ describe("usePluginSections", () => {
     });
   });
 
+  it("calls the plugin's methods on its own item", async () => {
+    const calls: unknown[] = [];
+    const item = crm({
+      async getItems() {
+        calls.push(this);
+        return { items: [] };
+      },
+      async onCreateFolder() {
+        calls.push(this);
+        return { id: "new", label: "Q2" };
+      },
+      async onCopy() {
+        calls.push(this);
+        return { actions: [] };
+      },
+    });
+    const [section] = renderSections([item]).result.current;
+
+    await section.getItems({ search: "", startIndex: 0 });
+    await section.createFolder?.({ title: "Q2" });
+    await section.onSubmit(Q1);
+
+    expect(calls).toEqual([item, item, item]);
+  });
+
   it("keeps the window when the plugin fails to copy", async () => {
     onCopy.mockRejectedValue(new Error("This deal is closed"));
     const { result } = renderSections([crm()]);

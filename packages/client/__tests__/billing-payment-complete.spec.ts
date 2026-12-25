@@ -628,7 +628,7 @@ test.describe("Payment complete page", () => {
     ).toBeVisible();
     await expect(
       page.getByText(
-        "Your account currency is now US Dollar ($), so the prices may have changed. You have not been charged. Go back to review them.",
+        "Your account is now billed in $ (US Dollar), so the prices may have changed. You have not been charged. Go back to review them.",
       ),
     ).toBeVisible();
     await expect(errorButton(page)).toHaveText("Review prices");

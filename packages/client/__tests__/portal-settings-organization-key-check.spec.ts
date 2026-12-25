@@ -339,7 +339,7 @@ test.describe("Organization key: check of the files prepared for recovery", () =
     const after = portal.recovery.getRequests().slice(before).map((r) => r.url);
     expect(after.filter((url) => url.includes(`/rooms/${ROOM_A}/headers`))).toEqual([]);
     expect(after.filter((url) => url.includes(`/rooms/${ROOM_A}/wraps`))).toEqual([
-      `${RECOVERY_URL}/rooms/${ROOM_A}/wraps?afterFileId=703`,
+      `${RECOVERY_URL}/rooms/${ROOM_A}/wraps?afterFileId=703&keyId=${RECOVERY_KEY.id}`,
     ]);
     await expect(checkDialog(page).getByTestId("organization_key_wraps_result")).toContainText(
       "Files whose stored key does not open them: 2",

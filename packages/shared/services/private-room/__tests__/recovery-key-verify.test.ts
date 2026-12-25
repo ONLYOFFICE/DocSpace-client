@@ -418,8 +418,17 @@ describe("The time of the check is written only after a full pass", () => {
     const again = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
     expect(again).toMatchObject({ good: 1, bad: [], verifiedOn: "2026-12-18T12:00:00Z" });
-    expect(getRecoveryKeyFileHeaders).not.toHaveBeenCalledWith(1, expect.anything());
+    expect(getRecoveryKeyFileHeaders).not.toHaveBeenCalledWith(1, expect.anything(), KEY_ID);
     expect(setRecoveryKeyVerified).toHaveBeenLastCalledWith(KEY_ID, "read-1");
+  });
+
+  it("Key replaced while the check reads", async () => {
+    server.rooms = [{ room: room(1), files: files(10, ["good"]) }];
+
+    await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
+
+    expect(getRecoveryKeyRoomWraps).toHaveBeenLastCalledWith(1, 0, undefined, KEY_ID);
+    expect(getRecoveryKeyFileHeaders).toHaveBeenLastCalledWith(1, [10], KEY_ID);
   });
 
   it("Recovery key replaced before the damaged entries were deleted", async () => {
@@ -463,7 +472,7 @@ describe("The time of the check is written only after a full pass", () => {
     vi.mocked(getRecoveryKeyFileHeaders).mockClear();
     const again = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
     expect(again).toMatchObject({ good: 2, verifiedOn: "2026-12-18T12:00:00Z" });
-    expect(getRecoveryKeyFileHeaders).not.toHaveBeenCalledWith(1, expect.anything());
+    expect(getRecoveryKeyFileHeaders).not.toHaveBeenCalledWith(1, expect.anything(), KEY_ID);
     expect(hasVerifyPosition(USER_ID, KEY_ID)).toBe(false);
   });
 
@@ -610,7 +619,7 @@ describe("An interrupted check goes on from where it stopped", () => {
     const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
     expect(requestedRooms()).not.toContain(1);
-    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([2, 21]);
+    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([2, 21, undefined, KEY_ID]);
     expect(result.bad).toEqual([
       badEntry(1, 10, "maker-10"),
       badEntry(2, 21, "maker-21"),
@@ -632,7 +641,7 @@ describe("An interrupted check goes on from where it stopped", () => {
     const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
     expect(requestedRooms()).not.toContain(1);
-    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls).toEqual([[3, 0]]);
+    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls).toEqual([[3, 0, undefined, KEY_ID]]);
     expect(result.good).toBe(2);
   });
 
@@ -648,7 +657,7 @@ describe("An interrupted check goes on from where it stopped", () => {
 
     const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
-    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([1, 0]);
+    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([1, 0, undefined, KEY_ID]);
     expect(result).toMatchObject({ good: 2, complete: true });
   });
 
@@ -668,7 +677,7 @@ describe("An interrupted check goes on from where it stopped", () => {
 
     const result = await verifyRecoveryWraps({ session: fakeSession(), userId: USER_ID });
 
-    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual(first);
+    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([...first, undefined, KEY_ID]);
     expect(result).toMatchObject({ good: isKept ? 2 : 4, complete: true });
   });
 
@@ -717,7 +726,7 @@ describe("An interrupted check goes on from where it stopped", () => {
     Reflect.deleteProperty(navigator, "locks");
 
     expect(request.mock.calls[0].slice(0, 2)).toEqual([POSITION, { ifAvailable: true }]);
-    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([1, 0]);
+    expect(vi.mocked(getRecoveryKeyRoomWraps).mock.calls[0]).toEqual([1, 0, undefined, KEY_ID]);
     expect(result).toMatchObject({ good: 2, complete: true });
     expect(localStorage.getItem(POSITION)).toBe(position);
   });

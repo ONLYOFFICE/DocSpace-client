@@ -211,7 +211,8 @@ async function verify(
       if (!session.isOpen) return stopped();
       let page;
       try {
-        page = await getRecoveryKeyRoomWraps(room.roomId, afterFileId);
+        // Spec: private-rooms/encryption-core, "Key replaced while the check reads"
+        page = await getRecoveryKeyRoomWraps(room.roomId, afterFileId, undefined, session.keyId);
       } catch {
         incomplete = true;
         break;
@@ -222,6 +223,7 @@ async function verify(
         headers = await readRecoveryHeaders(
           room.roomId,
           page.wraps.map((wrap) => wrap.fileId),
+          session.keyId,
         );
       } catch {
         incomplete = true;

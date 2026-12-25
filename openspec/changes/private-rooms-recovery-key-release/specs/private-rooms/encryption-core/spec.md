@@ -101,6 +101,10 @@ The system SHALL, in a recovery, read room by room the files that need access an
 - **WHEN** the server answers 409 for a file, and the settings read again name another recovery key than the one of the session
 - **THEN** the recovery ends as interrupted, the files of that batch do not count as returned, and nothing more is written
 
+#### Scenario: Key changed before the entries were read
+- **WHEN** an entry does not open with the session, and the settings read again name another recovery key than the one of the session
+- **THEN** the recovery ends as interrupted, nothing is written for that batch, and none of its files counts as returned
+
 #### Scenario: Nothing kept in the browser
 - **WHEN** a recovery ended on a device that remembers the administrator's personal key and has a passkey enrolled
 - **THEN** IndexedDB, localStorage and sessionStorage hold nothing derived from the recovery secret and no mark of the recovery
@@ -218,6 +222,37 @@ The system SHALL NOT give a file a new key when the recovery key is changed, and
 #### Scenario: Copy of the database made before the deletion
 - **WHEN** somebody has the former words and a copy of the database and the storage from before the entries of the former key were deleted
 - **THEN** they open the files that had an entry for the former key in that copy
+
+### Requirement: Stored entries of the recovery key are checked against the files
+The system SHALL, in a check run by a recovery administrator, read room by room the entries stored for the key of the session, named in every read, with the header bytes of their files, and decrypt the name in each header with the file key from the entry. An entry that opens and decrypts the name is good; one that does not open, or whose key fails on the name, is bad. A file whose header holds no name, or cannot be read, SHALL be counted as not checked and SHALL NOT be counted as bad.
+
+#### Scenario: Entry made with the key
+- **WHEN** an entry holds the file key of its file, wrapped for the recovery key
+- **THEN** it is counted as good
+
+#### Scenario: Entry with another file key
+- **WHEN** an entry opens with the session and its key does not decrypt the name of the file
+- **THEN** it is counted as bad, with the id of the user who wrote it
+
+#### Scenario: Entry that does not open
+- **WHEN** an entry does not open with the session
+- **THEN** it is counted as bad, with the id of the user who wrote it
+
+#### Scenario: Header without a name
+- **WHEN** the header of a file holds no encrypted name
+- **THEN** the file is counted as not checked
+
+#### Scenario: Name that does not fit
+- **WHEN** the encrypted name of a file is longer than the header bytes the server gives hold
+- **THEN** the file is counted as not checked
+
+#### Scenario: Nothing kept of the files
+- **WHEN** an entry was checked
+- **THEN** the file key is wiped, and the page keeps neither the key nor the decrypted name
+
+#### Scenario: Key replaced while the check reads
+- **WHEN** the recovery key is replaced while a check of the former one runs
+- **THEN** no entry stored for the new key is read by that check or counted as bad
 
 ### Requirement: The check deletes nothing on its own
 The system SHALL NOT ask the server to delete an entry of the recovery key during the check. It SHALL delete the entries it found bad only after the recovery administrator confirmed the deletion in a separate step that names their number and takes the password of the administrator's own account, and SHALL NOT delete a good entry or one it did not check.

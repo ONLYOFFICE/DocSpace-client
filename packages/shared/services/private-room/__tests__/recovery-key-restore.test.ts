@@ -392,6 +392,19 @@ describe("Access is returned to a user from the organization's entries", () => {
     expect(server.requests.filter((request) => request.startsWith("access"))).toEqual(["access 1 1"]);
   });
 
+  it("Key changed before the entries were read", async () => {
+    await addFiles(1, [11, 12]);
+    await addFiles(2, [21]);
+    // The entry of file 12 stands for one of the new key: the session does not open it.
+    server.rooms.get(1)!.set(12, server.rooms.get(1)!.get(11)!);
+    server.keyId = "55555555-5555-4555-8555-555555555555";
+
+    await expect(restore()).rejects.toThrow("The recovery key was changed");
+
+    expect(server.requests.some((request) => request.startsWith("access"))).toBe(false);
+    expect(server.requests).not.toContain("wraps 2 1");
+  });
+
   it("Entry with the key of another file", async () => {
     await addFiles(1, [1, 2]);
     server.contentKeys.set(2, generateDEK());

@@ -75,6 +75,13 @@ const notStarted = (room: TRecoveryRoom): RestoreRoomProgress => ({
   unfinished: false,
 });
 
+/** Ends the recovery when the settings name another recovery key than the one of the session. */
+// Spec: private-rooms/encryption-core, "Access is returned to a user from the organization's entries"
+async function refuseChangedKey(session: RecoverySession) {
+  if ((await getSettingsFiles()).recoveryKey?.id !== session.keyId)
+    throw new RecoverySessionError("The recovery key was changed during the recovery");
+}
+
 /** Returns the files of one room, adding to its counts batch by batch; stops when the session closes. */
 async function restoreRoom(params: {
   session: RecoverySession;
@@ -109,6 +116,7 @@ async function restoreRoom(params: {
       const items: TRecoveryAccessItem[] = [];
       const unchecked = new Set<number>();
       let badEntries = 0;
+      let notOpened = false;
       for (const wrap of wraps) {
         try {
           const { check, entries } = await session.issue({
@@ -129,8 +137,11 @@ async function restoreRoom(params: {
           });
         } catch {
           if (!session.isOpen) return;
+          notOpened = true;
         }
       }
+      // The server serves the entries of the key it holds now: those of a new key do not open.
+      if (notOpened) await refuseChangedKey(session);
 
       let returned = 0;
       if (items.length > 0) {
@@ -139,11 +150,7 @@ async function restoreRoom(params: {
         if (!hasActiveRecoveryKey()) throw new Error("The recovery key is not active");
         const written = await setRecoveryAccess(userId, room.roomId, items);
         // 409: the user holds the key already, or it was issued with a key replaced meanwhile and is not stored.
-        if (
-          written.some((item) => item.error?.statusCode === 409) &&
-          (await getSettingsFiles()).recoveryKey?.id !== session.keyId
-        )
-          throw new RecoverySessionError("The recovery key was changed during the recovery");
+        if (written.some((item) => item.error?.statusCode === 409)) await refuseChangedKey(session);
         const accepted = written.filter(
           (item) => !item.error || item.error.statusCode === 409,
         );

@@ -122,6 +122,8 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 13.7 The time of a check is the time the server gave when the check began, kept over an interruption, and a check whose damaged entries were all deleted records it too. Mocks and contract tests after the server code at `3406977ff9`; the note about damaged keys no longer asks for a second check; the guide says who gets the letters and how attempts are limited. Verify: `UT recovery-key-verify.test.ts`; `UT contract.test.ts`; `UT OrganizationKeyWrapsCheck.test.tsx`; E2E of the tab
 - [x] 13.8 E2E of the group: the specs of the recovery key and `keys-management.spec.ts` in Docker, screenshots renewed where a text changed; then ask for the push. Done on 2026-12-24: client 80 passed, two of them after they were brought in line with 13.1; 26 screenshots renewed, and the 27 cases of the tab compared with them once more
 
+- [x] 13.9 The check names the key of its session in every read, and a recovery that meets an entry it cannot open asks the settings whether the key was changed. Verify: `UT recovery-key-verify.test.ts`; `UT recovery-key-restore.test.ts`, proven red; TSC shared and client; the case "Check interrupted" of the tab runs with the closing E2E
+
 ## Workflow follow-up
 
 - Archive this change before `private-rooms-beta-release`: both hold "Apps catalog titles the E2E rooms app Private" in the same words, and the main spec gets them from here.

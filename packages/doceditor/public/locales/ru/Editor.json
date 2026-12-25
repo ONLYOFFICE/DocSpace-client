@@ -2,7 +2,7 @@
   "DocumentConverted": "Документ преобразован в формат {{title}} для возможности его редактирования",
   "DocumentsFileType": "документы",
   "ErrorConnectionLost": "Соединение потеряно",
-  "FileLocation": "Расположение открытого файла",
+  "FileLocation": "Открыть расположение файла",
   "ImageFileType": "изображения",
   "MailMergeFileType": "Выбрать файлы в формате XLSX",
   "SelectFilesType": "Выбрать файлы типа: {{fileType}}",

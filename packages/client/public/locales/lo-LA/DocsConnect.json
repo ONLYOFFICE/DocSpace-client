@@ -28,7 +28,7 @@
   "ChipFormats": "ຫຼາຍກວ່າ 50 ຮູບແບບ",
   "ChipPlugins": "ປລັກອິນ ແລະ ມາໂຄຣ",
   "ChipTenantsKeys": "ອິນສະແຕນ ແລະ ຄີ ຂອງທ່ານເອງ",
-  "ChipWhiteLabel": "ຍີ່ຫໍ້ຂອງທ່ານເອງ (Dev Pack)",
+  "ChipWhiteLabel": "ການປ່ຽນຍີ່ຫໍ້ (Dev Pack)",
   "ConnectedBanner": "<1>ເຊື່ອມຕໍ່ກັບ {{organizationName}} {{editorsName}} ແລ້ວ.</1> {{organizationName}} {{editorsName}} ຂອງທ່ານ ກຳລັງໃຊ້ຕົວແກ້ໄຂທີ່ {{service}} ສະໜອງໃຫ້.",
   "ConnectToDocs": "ເຊື່ອມຕໍ່ກັບ {{organizationName}} {{editorsName}}",
   "CopySecretKey": "ຄັດລອກລະຫັດລັບ",

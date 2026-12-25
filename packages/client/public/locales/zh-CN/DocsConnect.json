@@ -28,7 +28,7 @@
   "ChipFormats": "50+ 种格式",
   "ChipPlugins": "插件与宏",
   "ChipTenantsKeys": "专属实例与密钥",
-  "ChipWhiteLabel": "白标（Dev Pack）",
+  "ChipWhiteLabel": "品牌定制（Dev Pack）",
   "ConnectedBanner": "<1>已连接到 {{organizationName}} {{editorsName}}。</1>您的 {{organizationName}} {{editorsName}} 现在使用 {{service}} 提供的编辑器。",
   "ConnectToDocs": "连接到 {{organizationName}} {{editorsName}}",
   "CopySecretKey": "复制密钥",

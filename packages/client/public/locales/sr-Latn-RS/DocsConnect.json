@@ -28,7 +28,7 @@
   "ChipFormats": "50+ formata",
   "ChipPlugins": "Dodaci i makroi",
   "ChipTenantsKeys": "Sopstvene instance i ključevi",
-  "ChipWhiteLabel": "White-label (Dev Pack)",
+  "ChipWhiteLabel": "Rebrendiranje (Dev Pack)",
   "ConnectedBanner": "<1>Povezano sa {{organizationName}} {{editorsName}}.</1> Vaš {{organizationName}} {{editorsName}} sada koristi uređivače koje obezbeđuje {{service}}.",
   "ConnectToDocs": "Poveži sa {{organizationName}} {{editorsName}}",
   "CopySecretKey": "Kopiraj tajni ključ",

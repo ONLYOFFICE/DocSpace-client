@@ -2541,6 +2541,23 @@ describe("privacyroom mock - the private rooms of the portal for a recovery admi
     expect(recoveryHandle.current!.getEmails().map((e) => e.to)).toEqual([CALLER]);
   });
 
+  // AssignRecoveryRoomOwnerAsync, ../server at 4b1f1e1a55.
+  it("Acting owner of the user type", async () => {
+    recoveryHandle.current!.setUsers([CALLER]);
+    filesHandle.current!.setFileKeys(721, [
+      { userId: BOB, publicKeyId: `key-${BOB}`, privateKeyEnc: "b" },
+      { userId: RECOVERY_ID(), publicKeyId: RECOVERY_ID(), privateKeyEnc: "r" },
+    ]);
+
+    expect((await assignOwner(BOB)).status).toBe(200);
+
+    const former = roomsOfPort(PORT)
+      .find((r) => r.roomId === FILES_ROOM_ID)!
+      .members()
+      .find((m) => m.userId === CALLER);
+    expect(former?.access).toBe(11);
+  });
+
   it("Present owner named", async () => {
     expect((await assignOwner(CALLER)).status).toBe(200);
     expect(recoveryHandle.current!.getAudit()).toEqual([]);
@@ -2897,14 +2914,18 @@ describe("privacyroom mock - the check of the entries of the recovery key (Recov
     expect((await call("GET", `${KEY_URL}/rooms`)).body.response).not.toHaveProperty("verifiedOn");
   });
 
-  it("Start of the check earlier than the stored one", async () => {
+  it("Time not later than the stored one", async () => {
     const later = new Date(Date.now() - 1_000).toISOString();
     await verified(KEY_ID(), later);
 
-    const { status, body } = await verified(KEY_ID(), new Date(Date.now() - 60_000).toISOString());
+    for (const startedOn of [later, new Date(Date.now() - 60_000).toISOString()]) {
+      const { status, body } = await verified(KEY_ID(), startedOn);
 
-    expect(status).toBe(200);
-    expect(body.response).toMatchObject({ verifiedOn: later });
+      expect(status).toBe(200);
+      expect(body.response).toMatchObject({ verifiedOn: later });
+    }
+    const records = recoveryHandle.current!.getAudit().filter((e) => e.action === "RecoveryKeyVerified");
+    expect(records).toHaveLength(1);
   });
 
   it("Empty id of a key", async () => {

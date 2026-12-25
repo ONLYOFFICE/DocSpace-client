@@ -46,7 +46,7 @@
 //     GetKeyPairForRoomCandidatesAsync, DeleteAsync)
 //   - Envelope:   server/common/ASC.Api.Core/Middleware/CommonApiResponse.cs
 //
-// Last compared with the server at commit 31855b3212 of its branch
+// Last compared with the server at commit fbb5cc4ba1 of its branch
 // feature/private-rooms-organization-key.
 //
 // Contract tests: ./__tests__/contract.test.ts.
@@ -1061,6 +1061,7 @@ export const recoveryKeyHandlers = (
   const offeredRoles = (userId: string) =>
     plainUsers.has(userId.toLowerCase()) ? [2, 10, 11] : [2, 9, 10, 11];
   const ROOM_MANAGER = 9;
+  const CONTENT_CREATOR = 11;
   const NO_KEY_TYPE = "ASC.Web.Studio.Core.EncryptionKeyNotSetException";
   /** The different ids of a list of integers, first occurrence first; null for no list, a non-integer or more than `limit`. */
   const fileIdsOf = (value: unknown, limit: number) => {
@@ -1185,9 +1186,10 @@ export const recoveryKeyHandlers = (
      * 5f0d70af0b). Otherwise the member owns the room, the
      * history gets RoomChangeOwner (ChangeOwnerAsync) and the audit trail
      * RecoveryKeyRoomOwnerAssigned.
-     * The room may have an active owner, who stays in it as a room manager
-     * and gets an email unless that is the caller; the present owner named
-     * again is 200 and changes nothing (../server at 69b55f9ef7).
+     * The room may have an active owner, who stays in it as a room manager,
+     * or as a content creator when they are of the user type (../server at
+     * 4b1f1e1a55), and gets an email unless that is the caller; the present
+     * owner named again is 200 and changes nothing (../server at 69b55f9ef7).
      */
     http.put(`${url}/rooms/:roomId(\\d+)/owner`, async ({ request, params }) => {
       const roomId = Number(params.roomId);
@@ -1229,7 +1231,8 @@ export const recoveryKeyHandlers = (
       if (isActiveUser(formerOwner)) {
         const isListed = room.members().some((m) => m.userId.toLowerCase() === formerOwner.toLowerCase());
         const pairs = userKeys.get(formerOwner.toLowerCase()) ?? [];
-        room.addMember(formerOwner, ROOM_MANAGER, isListed ? [] : pairs);
+        const role = plainUsers.has(formerOwner.toLowerCase()) ? CONTENT_CREATOR : ROOM_MANAGER;
+        room.addMember(formerOwner, role, isListed ? [] : pairs);
         if (formerOwner.toLowerCase() !== (caller ?? "").toLowerCase()) {
           emails.push({ to: formerOwner, roomId, roomLink: roomLinkOf(roomId) });
         }
@@ -1419,13 +1422,14 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomController.SetRecoveryKeyVerified (HttpPut
      * "recoveryKey/verified", RecoveryKeyVerifiedDto ->
-     * RecoveryKeyManager.SetVerifiedAsync, ../server at 3406977ff9): the key
+     * RecoveryKeyManager.SetVerifiedAsync, ../server at 4b1f1e1a55): the key
      * checks; 400 without `startedOn`, for one that is no date and for one
      * later than the server's time; 400 without `id` or for the empty id; 409
      * for an id that is not the current key's; otherwise `startedOn` is
-     * stored with the key unless the stored time is later, the answer, the
+     * stored with the key, with one audit event, unless the stored time is
+     * the same or later, when nothing is stored or recorded; the answer, the
      * list of the rooms and the coverage summary carry the stored one until
-     * the key is replaced, and one audit event is written either way.
+     * the key is replaced.
      */
     http.put(`${url}/verified`, async ({ request }) => {
       const body = (await request.json().catch(() => null)) as { id?: unknown; startedOn?: unknown } | null;
@@ -1442,8 +1446,10 @@ export const recoveryKeyHandlers = (
       if (body.id.toLowerCase() !== key!.id.toLowerCase()) {
         return errorResponse(409, "The key is not the current recovery key");
       }
-      if (!verifiedOn || Date.parse(verifiedOn) < startedOn) verifiedOn = body.startedOn as string;
-      audit.push({ action: "RecoveryKeyVerified", userId: caller ?? "", roomId: 0, fileIds: [] });
+      if (!verifiedOn || Date.parse(verifiedOn) < startedOn) {
+        verifiedOn = body.startedOn as string;
+        audit.push({ action: "RecoveryKeyVerified", userId: caller ?? "", roomId: 0, fileIds: [] });
+      }
       return okResponse({ id: key!.id, verifiedOn });
     }),
   ];

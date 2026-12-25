@@ -620,7 +620,7 @@ test.describe("Payment complete page", () => {
       `${baseUrl}${completeUrl({ currency: "EUR", service: "backup" })}`,
     );
 
-    await expect(page.getByText("Prices changed", { exact: true })).toBeVisible(
+    await expect(page.getByText("Currency changed", { exact: true })).toBeVisible(
       FIRST_RENDER,
     );
     await expect(
@@ -628,7 +628,7 @@ test.describe("Payment complete page", () => {
     ).toBeVisible();
     await expect(
       page.getByText(
-        "Your account is now billed in $, so the prices have changed. You have not been charged. Go back to review the new prices.",
+        "Your account currency is now US Dollar ($), so the prices may have changed. You have not been charged. Go back to review them.",
       ),
     ).toBeVisible();
     await expect(errorButton(page)).toHaveText("Review prices");

@@ -44,6 +44,8 @@ import Badges from "@docspace/shared/components/badges";
 import { ShareLinkService } from "@docspace/shared/services/share-link.service";
 
 import NewFilesBadge from "SRC_DIR/components/NewFilesBadge";
+import PluginItemBadges from "SRC_DIR/components/PluginItemBadges";
+import { canRoomHaveBadges } from "SRC_DIR/helpers/plugins/itemBadges";
 import { getRoomBadgeItems } from "SRC_DIR/helpers/plugins/articleBadges";
 import EditorsTooltip from "SRC_DIR/components/EditorsTooltip";
 
@@ -259,11 +261,10 @@ export default function withBadges(WrappedComponent) {
       const newItems =
         item.new ||
         (!mute && (fileStatus & FileStatus.IsNew) === FileStatus.IsNew);
-      // private rooms take no plugin messages, as their section takes none
-      const pluginItems =
-        item.isRoom && !item.private && !isTemplatesFolder
-          ? getRoomBadgeItems(articleBadgeItems, item.id)
-          : [];
+      const canHavePluginBadges = item.isRoom && canRoomHaveBadges(item);
+      const pluginItems = canHavePluginBadges
+        ? getRoomBadgeItems(articleBadgeItems, item.id)
+        : [];
       const showNew =
         (!!newItems || pluginItems.length > 0) && !isPublicRoom;
 
@@ -311,6 +312,11 @@ export default function withBadges(WrappedComponent) {
               mute={mute}
               isRoom={item.isRoom}
             />
+          }
+          pluginBadges={
+            canHavePluginBadges ? (
+              <PluginItemBadges roomId={item.id} isTile={viewAs === "tile"} />
+            ) : null
           }
           isRecentFolder={isRecentFolder}
           isPublicRoom={isPublicRoom}

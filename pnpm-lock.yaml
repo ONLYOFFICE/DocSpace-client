@@ -640,8 +640,8 @@ importers:
         specifier: 2.4.16
         version: 2.4.16
       '@onlyoffice/docspace-plugin-sdk':
-        specifier: file:../../onlyoffice-docspace-plugin-sdk-3.1.0-20261222.8.tgz
-        version: file:onlyoffice-docspace-plugin-sdk-3.1.0-20261222.8.tgz(@types/node@26.6.12)(react@19.2.8)
+        specifier: file:../../onlyoffice-docspace-plugin-sdk-3.1.0-20261225.tgz
+        version: file:onlyoffice-docspace-plugin-sdk-3.1.0-20261225.tgz(@types/node@26.6.12)(react@19.2.8)
       '@playwright/test':
         specifier: 1.58.1
         version: 1.58.1
@@ -3781,9 +3781,9 @@ packages:
   '@onlyoffice/docspace-api-sdk@3.7.0':
     resolution: {integrity: sha512-zzhvkBZj7RelLDxGg/OnonG2vFwurlI2FaPSSHPiYXosu5y4lopQnSkoxoZ1uXgnWAKREjt1d0p+nkdtTH5xkA==}
 
-  '@onlyoffice/docspace-plugin-sdk@file:onlyoffice-docspace-plugin-sdk-3.1.0-20261222.8.tgz':
-    resolution: {integrity: sha512-boibTL2W2zlKwAo2PGwPuSb9tsPIBZrPnxdiKCjL9oDQWN/De1T9HqNx0RqovdHBUWmqk8qKE4US1EBqio9isA==, tarball: file:onlyoffice-docspace-plugin-sdk-3.1.0-20261222.8.tgz}
-    version: 3.1.0-20261222.8
+  '@onlyoffice/docspace-plugin-sdk@file:onlyoffice-docspace-plugin-sdk-3.1.0-20261225.tgz':
+    resolution: {integrity: sha512-9j4uKKII7ABcZ9E/4RuNUsk01p5d3GeYx7VprxSFpqYJVspGtkpQp7YAMGL8b5LZvPE7OQpJX1NbZ/IZTJHyuQ==, tarball: file:onlyoffice-docspace-plugin-sdk-3.1.0-20261225.tgz}
+    version: 3.1.0-20261225
     hasBin: true
     peerDependencies:
       react: 19.2.8
@@ -12481,7 +12481,7 @@ snapshots:
       - debug
       - supports-color
 
-  '@onlyoffice/docspace-plugin-sdk@file:onlyoffice-docspace-plugin-sdk-3.1.0-20261222.8.tgz(@types/node@26.6.12)(react@19.2.8)':
+  '@onlyoffice/docspace-plugin-sdk@file:onlyoffice-docspace-plugin-sdk-3.1.0-20261225.tgz(@types/node@26.6.12)(react@19.2.8)':
     dependencies:
       '@types/react': 19.2.10
       inquirer: 9.3.8(@types/node@26.6.12)

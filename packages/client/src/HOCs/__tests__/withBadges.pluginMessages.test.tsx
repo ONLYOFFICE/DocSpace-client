@@ -36,7 +36,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { RoomsType } from "@docspace/shared/enums";
+import { FolderType, RoomsType } from "@docspace/shared/enums";
 
 vi.mock("mobx-react", () => ({
   inject: () => (component: unknown) => component,
@@ -69,6 +69,7 @@ vi.mock("SRC_DIR/components/NewFilesBadge", () => ({
 }));
 
 vi.mock("SRC_DIR/components/EditorsTooltip", () => ({ default: () => null }));
+vi.mock("SRC_DIR/components/PluginItemBadges", () => ({ default: () => null }));
 
 const { default: withBadges } = await import("../withBadges");
 
@@ -127,9 +128,17 @@ describe("withBadges: plugin messages on a room in the list", () => {
     expect(badge()).toHaveTextContent(/^2$/);
   });
 
-  it("shows no plugin's number on a template", () => {
-    renderRow({ isTemplatesFolder: true });
+  it.each([
+    ["a template", FolderType.RoomTemplates],
+    ["an archived room", FolderType.Archive],
+    ["an AI Chat room", FolderType.AiHub],
+  ])("shows no plugin's number on %s and keeps its new files", (_, rootFolderType) => {
+    const { unmount } = renderRow({ item: { ...room, rootFolderType } });
     expect(badge()).toBeNull();
+    unmount();
+
+    renderRow({ item: { ...room, rootFolderType, new: 2 } });
+    expect(badge()).toHaveTextContent(/^2$/);
   });
 
   it("shows no badge in a public room opened by link", () => {

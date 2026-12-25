@@ -72,7 +72,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Payment methods that settle later** | | |
 | Wallet notice and no auto top-up; top-up dialog warning; settlement notice | `wallet:243, 642, 671` | E2E-CONFIRMED |
 | Purchases become top-ups; dialog closes when the checkout opens | `plan:221, 367, 884, 919, 1035`; `billing-storage-plan.spec.ts:205`; `billing-docs-connect-plan.spec.ts:245, 269, 300` | E2E-CONFIRMED |
-| Transfer flow on return; activation left for later | `complete:728, 781` | E2E-CONFIRMED |
+| Transfer flow on return; activation left for later | `complete:794, 847` | E2E-CONFIRMED |
 | **Grace period** | | |
 | Billing open with the payer rules; Overview asks to top up and renew | `access:477, 501`; `billing-overview.spec.ts:293` | E2E-CONFIRMED |
 | Restricted: the warning instead of creating rooms or AI agents and of inviting; no test turns the flag on | `packages/shared/store/CurrentQuotaStore.ts:437-465`; `packages/client/src/store/ContextOptionsStore.tsx:782-784` | CODE-ONLY |
@@ -84,6 +84,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Report follows the filter; socket refresh; spend links to Usage | `wallet:824, 858, 894` | E2E-CONFIRMED |
 | Movements and reports on the server | `server`, "Wallet movements, usage and reports" | SERVER-SPEC |
 | **Topping up the wallet** | | |
+| A portal 502 with its own error body is not charged; a proxy 502 stays unconfirmed | `packages/shared/__tests__/multi-currency/topUpWallet.test.ts:38, 47` | UNIT-CONFIRMED |
 | Amount, declined top-up, auto top-up dialog, values kept on failure | `wallet:629, 699, 736, 772, 795` | E2E-CONFIRMED |
 | A declined top-up and one nobody confirmed each keep the dialog, with their own notice | `wallet:1171, 1189` | E2E-CONFIRMED |
 | Upcoming payments, nothing scheduled, direct address | `wallet:567, 604, 620` | E2E-CONFIRMED |
@@ -122,8 +123,9 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Top-ups of six months, type filter, nothing matches, View invoice, top-up without an invoice, empty states, folded filter | `billing-invoices.spec.ts:156, 191, 221, 251, 268, 301, 319, 341` | E2E-CONFIRMED |
 | Top-ups and invoices on the server | `server`, "Wallet top-ups and their invoices" | SERVER-SPEC |
 | **Returning from the checkout** | | |
-| Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:161, 202, 237, 254, 274, 308, 345, 425, 454, 498, 522, 547, 574, 605, 631, 662, 685, 701, 716` | E2E-CONFIRMED |
-| A declined top-up says the payment method is kept and the payment declined, leading back to the add-on; one nobody confirmed asks to check the wallet and leads to it | `complete:825, 853` | E2E-CONFIRMED |
+| Top-up then purchase for every product; card saved first; failures; amount and currency fallbacks; no details | `complete:161, 202, 237, 254, 274, 308, 345, 425, 454, 498, 522, 547, 574, 671, 697, 728, 751, 767, 782` | E2E-CONFIRMED |
+| An account in another currency than the purchase is neither topped up nor sold anything, and is led back to review the prices; a balance that cannot be read stops the page before any charge | `complete:605, 645` | E2E-CONFIRMED |
+| A declined top-up says the payment method is kept and the payment declined, leading back to the add-on; one nobody confirmed asks to check the wallet and leads to it | `complete:891, 919` | E2E-CONFIRMED |
 | Without payment details to the wallet | `access:107` | E2E-CONFIRMED |
 | **Unpaid portal** | | |
 | Admin to the tariff page; wallet and backup reachable; owner deletion; member to unavailable; only allowed requests | `unpaid-portal-requests.spec.ts:196, 209, 222, 235, 248` | E2E-CONFIRMED |

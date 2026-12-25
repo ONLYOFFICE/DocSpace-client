@@ -9,4 +9,6 @@ The server was read at `fbb5cc4ba1` of its branch `feature/private-rooms-organiz
 
 ## 2. Close
 
-- [ ] 2.1 Run the E2E suites of the client and the SDK in fresh images on the branch with the release merged, and `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Verify: no failure in the private-room and organization key specs; every other failure is one already seen on the release or is explained.
+- [x] 2.1 Run the E2E suites of the client and the SDK in fresh images on the branch with the release merged, and `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Verify: no failure in the private-room and organization key specs; every other failure is one already seen on the release or is explained.
+
+  Result on `c31b20f7604`, 2026-12-25: SDK 421 passed, 7 skipped; client 1,835 passed, 4 skipped, 13 failed, none of them in a private-room or organization key spec. Eleven were seen on the release before; `modal-focus-trap:435` fails on the release merged here as well (10 of 20 repeats); the screenshot of `room-grouping:644` differed once and passed in five repeats. The four organization key specs also pass on the later look of the tab (31 tests). OpenSpec: 66 of 66.

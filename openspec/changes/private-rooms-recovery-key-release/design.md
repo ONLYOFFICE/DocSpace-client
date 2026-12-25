@@ -248,13 +248,17 @@ Left after the draft was checked against the code and read by two readers who kn
 nothing else, one as an administrator and one as first-line support. The guide
 promises nothing on these points until they are answered.
 
+The plan owner accepted the guide on 2026-12-25 without waiting for support. The
+first four questions are answered before the Help Center publishes the guide and do
+not hold the merge; the fifth is answered in the guide.
+
 | Question | Recommended |
 |---|---|
 | What is the supported procedure for a full copy of the server, and for restoring it? The copy has to hold the database, the file storage and the server configuration with its machine key, because the personal keys in the database are encrypted with that key. | Publish the steps for the server and link them from section 9 |
 | Which versions of the desktop and mobile apps know the organization key? | List them in section 10 |
 | The key is disabled and the owner cannot be reached before the deletion. May support help to change the owner of the portal? | A described way of escalation; the guide names only what a new owner can do |
 | The fingerprint changed and the audit trail shows no change. Who takes the case? | Treat it as a security incident |
-| How long do blocked attempts of the password last? | Support names the setting of the server; the guide says to wait |
+| How long do blocked attempts of the password last? | Answered on 2026-12-24: five wrong passwords within 60 seconds block for 60 seconds, and the sign-in settings can only make this stricter |
 
 ## Runs of the guide
 

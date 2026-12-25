@@ -77,7 +77,7 @@ The portal cannot show the words again. If all copies are lost, you cannot retur
 This list helps you prepare. It is not legal advice. Ask your lawyer or your data protection officer which rules apply to your organization.
 
 - **Purpose and legal basis.** Write down why you need the key, who may use it and in which cases. In the European Union and in many other countries, you need a legal basis to open files of other people that contain personal data.
-- **Tell people first.** Before the key exists, tell everyone who uses encrypted rooms, guests included: that there will be a key, which files it can open, who holds the words, when they are used, and whom to ask. The messages on the portal are short and do not replace this.
+- **Tell people first.** Before the key exists, tell everyone who uses encrypted rooms: that there will be a key, which files it can open, who holds the words, when they are used, and whom to ask. The messages on the portal are short and do not replace this.
 - **Rooms embedded in another site or app.** People who work there see no message, no question and no fingerprint, only descriptions of the rooms that mention a recovery key. Files they add are prepared all the same. Tell these people yourself, before you create the key.
 - **Employees.** Find out whether you must inform or consult a works council or other representatives of your employees, or need their agreement.
 - **Holders of the words.** Choose as few as you can. Agree in writing when they may use the words and that they keep what they see confidential. Keep your own record of every use: the audit trail does not see use of the words outside the portal.

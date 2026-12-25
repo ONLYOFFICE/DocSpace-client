@@ -25,7 +25,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 3.1 Write `docs/private-rooms/organization-key.md` by "Contents of the guide" of design.md, in the words of the interface. Verify: every label it quotes exists in `Common.json`; every limit of the recovery key in `private-rooms/encryption-core` is in it
 - [x] 3.2 Go through each section by hand on a stand and correct the guide by what happened, both kinds of backup included. Verify: a table in design.md, "Runs of the guide": section, date, result
 - [x] 3.5 Layout found in 3.2: a fingerprint breaks between its groups only, in the dialogs about the organization key and about a changed key; the notices above the file list are not covered by the header of the table for a member who cannot add files. Verify: UT of the two dialogs and of the notices; the overlap measured on the stand before and after; TSC in shared and client
-- [ ] 3.3 WAITS for support and the owner of the plan, who get the guide after a reader who knows nothing else has gone through it, with the questions that are left. Settle their remarks. Verify: the date of the approval in design.md
+- [x] 3.3 The plan owner accepts the guide, which a reader who knows nothing else has gone through. Four questions to support are moved to the publication at the Help Center (design.md, "Questions to support and the owner of the plan"). Verify: the date of the approval in design.md. Accepted on 2026-12-25; the guide no longer names guests among those who use encrypted rooms
 - [x] 3.4 The link of the tab: the address in the settings store without a fallback (design decision 5), entry `organizationkey`, its type, Common:LearnMore as in the neighbouring tabs. Verify: `UT organizationKeyTab.test.tsx` for the three scenarios of the requirement; TSC in shared, client, sdk, doceditor, login and management; one case in `portal-settings-organization-key.spec.ts` in Docker
 
 ## 4. Outside review
@@ -129,6 +129,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 
 - Archive this change before `private-rooms-beta-release`: both hold "Apps catalog titles the E2E rooms app Private" in the same words, and the main spec gets them from here.
 - Archive this change, together with the server's part if it opens one.
+- Before the Help Center publishes the guide: the answers of support to the four questions of design.md, "Questions to support and the owner of the plan".
 - The entry of the address in `../buildtools`, `config/externalresources.json`, committed there on its own branch, once the Help Center has named the address, before or after the merge: on a stand with this configuration the link opens the guide.
 - Merge the server branch into its `release/v4.1.0`, then the client branch, once, on the developer's word.
 - On `release/v4.1.0` after the merge: `.claude/rules/private-rooms.md` and `openspec/config.yaml` no longer name a feature branch for this work.

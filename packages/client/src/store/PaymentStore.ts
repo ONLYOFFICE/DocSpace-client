@@ -144,7 +144,11 @@ class PaymentStore {
     const res = await getWalletBalance(isRefresh);
     if (res) this.walletBalanceData = res;
 
-    if (!res && !this.defaultWalletCurrency) {
+    const isCurrencyKnown =
+      !!this.defaultWalletCurrency ||
+      !!getWalletServicesCurrency(this.servicesQuotasFeatures.values());
+
+    if (!res && !isCurrencyKnown) {
       const currency = await getDefaultWalletCurrency();
       runInAction(() => {
         this.defaultWalletCurrency = currency;

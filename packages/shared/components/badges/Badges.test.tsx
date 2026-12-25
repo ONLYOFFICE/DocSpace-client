@@ -245,6 +245,37 @@ describe("<Badges />", () => {
 		});
 	});
 
+	describe("Plugin badges", () => {
+		it.each(["row", "table", "tile"] as TViewAs[])(
+			"stand after the room's own badges (%s view)",
+			(viewAs) => {
+				render(
+					<Badges
+						{...defaultProps}
+						viewAs={viewAs}
+						item={{
+							...defaultItem,
+							fileExst: undefined,
+							isRoom: true,
+							pinned: true,
+						}}
+						newFilesBadge={<span data-testid="new-files">5</span>}
+						pluginBadges={<span data-testid="plugin-badges">3</span>}
+					/>,
+				);
+
+				const pluginBadges = screen.getByTestId("plugin-badges");
+
+				expect(screen.getByTestId("badges").lastElementChild).toBe(pluginBadges);
+				expect(
+					screen
+						.getByTestId("new-files")
+						.compareDocumentPosition(pluginBadges),
+				).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+			},
+		);
+	});
+
 	describe("Convert badge", () => {
 		const mustConvert = {
 			...defaultItem,

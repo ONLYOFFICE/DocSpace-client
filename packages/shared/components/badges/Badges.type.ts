@@ -101,6 +101,7 @@ export type BadgesProps = {
   isTemplatesFolder?: boolean;
   onCreateRoom?: () => void;
   newFilesBadge?: React.ReactElement;
+  pluginBadges?: React.ReactElement | null;
   className?: string;
   isExtsCustomFilter?: boolean;
   customFilterExternalLink?: string;

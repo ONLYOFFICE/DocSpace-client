@@ -44,6 +44,8 @@ import Badges from "@docspace/shared/components/badges";
 import { ShareLinkService } from "@docspace/shared/services/share-link.service";
 
 import NewFilesBadge from "SRC_DIR/components/NewFilesBadge";
+import PluginItemBadges from "SRC_DIR/components/PluginItemBadges";
+import { canRoomHaveBadges } from "SRC_DIR/helpers/plugins/itemBadges";
 import EditorsTooltip from "SRC_DIR/components/EditorsTooltip";
 
 export default function withBadges(WrappedComponent) {
@@ -302,6 +304,11 @@ export default function withBadges(WrappedComponent) {
               mute={mute}
               isRoom={item.isRoom}
             />
+          }
+          pluginBadges={
+            item.isRoom && canRoomHaveBadges(item) ? (
+              <PluginItemBadges roomId={item.id} isTile={viewAs === "tile"} />
+            ) : null
           }
           isRecentFolder={isRecentFolder}
           isPublicRoom={isPublicRoom}

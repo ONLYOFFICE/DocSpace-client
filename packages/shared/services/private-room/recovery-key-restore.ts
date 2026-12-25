@@ -163,6 +163,8 @@ async function restoreRoom(params: {
       report();
     }
   }
+  // Without entries of a new key the server lists and gives nothing, so the room ends short.
+  if (room.returned + room.badEntries < room.recoverableFiles) await refuseChangedKey(session);
 }
 
 // Spec: private-rooms/encryption-core, "Access is returned to a user from the organization's entries"

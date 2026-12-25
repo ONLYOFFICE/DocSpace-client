@@ -31,6 +31,8 @@ const server = vi.hoisted(() => ({
   withoutHeader: new Set<number>(),
   headersFailIn: null as number | null,
   refusedRoom: null as number | null,
+  /** The key was replaced and no file carried over yet: the files, or only their entries, are not given. */
+  withoutEntries: null as "files" | "wraps" | null,
   /** The key was disabled, or the server cannot be reached: every request fails. */
   gone: false,
 }));
@@ -61,6 +63,7 @@ vi.mock("../../../api/privacy", () => ({
   ) => {
     server.requests.push(`files ${roomId} ${afterFileId}`);
     if (server.gone || server.refusedRoom === roomId) throw new Error("403");
+    if (server.withoutEntries === "files") return { fileIds: [], hasMore: false };
     // Only files with an entry are listed, as by GetRecoveryFilesAsync of the server.
     const ids = Array.from(server.rooms.get(roomId)!)
       .filter(([id, wrap]) => wrap && id > afterFileId)
@@ -70,6 +73,7 @@ vi.mock("../../../api/privacy", () => ({
   },
   getRecoveryWraps: async (_userId: string, roomId: number, fileIds: number[]) => {
     server.requests.push(`wraps ${roomId} ${fileIds.length}`);
+    if (server.withoutEntries === "wraps") return [];
     const files = server.rooms.get(roomId)!;
     // An empty string stands for a file without an entry for the recovery key.
     return fileIds
@@ -186,6 +190,7 @@ beforeEach(async () => {
   server.withoutHeader.clear();
   server.headersFailIn = null;
   server.refusedRoom = null;
+  server.withoutEntries = null;
   server.gone = false;
   page.hasActiveKey = true;
   deks.clear();
@@ -403,6 +408,34 @@ describe("Access is returned to a user from the organization's entries", () => {
 
     expect(server.requests.some((request) => request.startsWith("access"))).toBe(false);
     expect(server.requests).not.toContain("wraps 2 1");
+  });
+
+  it.each(["files", "wraps"] as const)(
+    "Key changed before the files were carried over: no %s",
+    async (missing) => {
+      await addFiles(1, [11, 12]);
+      await addFiles(2, [21]);
+      server.withoutEntries = missing;
+      server.keyId = "55555555-5555-4555-8555-555555555555";
+
+      await expect(restore()).rejects.toThrow("The recovery key was changed");
+
+      expect(server.requests.some((request) => request.startsWith("access"))).toBe(false);
+      expect(server.requests).not.toContain("files 2 0");
+    },
+  );
+
+  it("Entry gone while the key stays", async () => {
+    await addFiles(1, [11]);
+    await addFiles(2, [21]);
+    server.withoutEntries = "wraps";
+
+    const rooms = await restore();
+
+    expect(rooms.map((room) => [room.returned, room.notReturned, room.unfinished])).toEqual([
+      [0, 1, false],
+      [0, 1, false],
+    ]);
   });
 
   it("Entry with the key of another file", async () => {

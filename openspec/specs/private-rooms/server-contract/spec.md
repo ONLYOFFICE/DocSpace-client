@@ -1947,8 +1947,12 @@ The server SHALL let a recovery administrator make a member of the room the owne
 - **THEN** the member becomes the owner, and the room stays archived
 
 #### Scenario: Acting owner
-- **WHEN** the present owner of the room is an active user and the named member holds the file keys
+- **WHEN** the present owner of the room is an active DocSpace admin or room admin and the named member holds the file keys
 - **THEN** the member becomes the owner, and the former owner becomes a room manager and gets an email
+
+#### Scenario: Acting owner of the user type
+- **WHEN** the present owner of the room is active and was made a user, and the named member holds the file keys
+- **THEN** the member becomes the owner, and the former owner becomes a content creator and gets an email
 
 #### Scenario: Candidate who is a guest or a user
 - **WHEN** the named member is a guest or of the user type, whatever their role in the room
@@ -2037,7 +2041,7 @@ The server SHALL let a recovery administrator delete the entries stored for the 
 - **THEN** the entries of the members and of the links of that file stay as they are
 
 ### Requirement: The time of a finished check is stored for the portal
-The server SHALL store, in UTC, the time of a finished check a recovery administrator reports with the id of the recovery key checked, SHALL answer 409 for an id that is not the current key's, and SHALL give the last stored time to recovery administrators with the list of the rooms. It SHALL store nothing else of a check.
+The server SHALL store, in UTC, the time of a finished check a recovery administrator reports with the id of the recovery key checked, SHALL answer 409 for an id that is not the current key's, and SHALL give the last stored time to recovery administrators with the list of the rooms. It SHALL store nothing else of a check. A time that is not later than the stored one SHALL change and record nothing.
 
 #### Scenario: Time recorded
 - **WHEN** a recovery administrator reports a finished check
@@ -2046,6 +2050,10 @@ The server SHALL store, in UTC, the time of a finished check a recovery administ
 #### Scenario: Key that is not current
 - **WHEN** the report names the id of a recovery key that was replaced
 - **THEN** the server answers 409 and stores no time
+
+#### Scenario: Time not later than the stored one
+- **WHEN** a recovery administrator reports a check that began when the stored one did, or before it
+- **THEN** the server answers 200 with the stored time, and the audit trail gets no second record
 
 #### Scenario: Never checked
 - **WHEN** no check was reported

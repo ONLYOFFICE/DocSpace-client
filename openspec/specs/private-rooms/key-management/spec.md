@@ -2262,7 +2262,7 @@ The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner on every
 
 #### Scenario: Room with an acting owner
 - **WHEN** the owner of the room is an active user and the administrator chooses another person
-- **THEN** the confirmation says that the present owner becomes a room manager and gets an email (Common:OrganizationKeyRoomAssignOwnerActingText), and the row shows the new owner afterwards
+- **THEN** the confirmation says that the present owner stays in the room and gets an email, without naming a role (Common:OrganizationKeyRoomAssignOwnerActingText), and the row shows the new owner afterwards
 
 #### Scenario: Archived room whose owner is gone
 - **WHEN** an archived room has an owner who is disabled or removed

@@ -330,7 +330,8 @@ months with their type and a View invoice link opening the provider's page in a 
 After the provider's checkout the client SHALL top up the wallet and then perform the purchase it was opened for —
 plan, storage, backups, AI tools, AI search or Docs Connect — step by step, and land on its page. A failed top-up
 SHALL skip the purchase and say what happened; a failed purchase SHALL keep the top-up and lead back to the add-on.
-Without payment details the page SHALL lead to the wallet.
+Without payment details the page SHALL lead to the wallet. An account in another currency than the purchase SHALL
+get neither.
 
 #### Scenario: Declined top-up
 
@@ -341,6 +342,17 @@ Without payment details the page SHALL lead to the wallet.
 
 - **WHEN** the billing service fails or does not answer the top-up
 - **THEN** the page asks to check the wallet before topping up again and leads to it
+
+#### Scenario: Account in another currency than the purchase
+
+- **WHEN** the balance names an account currency other than the currency the checkout was opened with
+- **THEN** nothing is charged or bought, and the page says the payment method is saved and the prices changed, and leads
+  back to the add-on to review them
+
+#### Scenario: Balance cannot be read
+
+- **WHEN** the balance read that names the account currency fails
+- **THEN** nothing is charged or bought and the page reports the failure, leading back to the add-on
 
 #### Scenario: Failed activation
 

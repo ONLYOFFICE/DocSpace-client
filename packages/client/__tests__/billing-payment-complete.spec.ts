@@ -602,6 +602,72 @@ test.describe("Payment complete page", () => {
     await page.waitForURL("**/billing/addons/backup");
   });
 
+  test("an account that got another currency than the link is neither charged nor sold anything", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    // The link was priced in EUR before the card; the card made the account USD.
+    mockRequest.use(
+      http.get(apiUrl("portal/payment/customer/balance"), () =>
+        jsonResponse({ accountCurrency: "USD", subAccounts: [] }),
+      ),
+    );
+    const deposits = trackRequests(page, "POST", DEPOSIT_PATH);
+    const changes = trackRequests(page, "POST", SERVICE_STATE_PATH);
+
+    await page.goto(
+      `${baseUrl}${completeUrl({ currency: "EUR", service: "backup" })}`,
+    );
+
+    await expect(page.getByText("Prices changed", { exact: true })).toBeVisible(
+      FIRST_RENDER,
+    );
+    await expect(
+      page.getByText("Your payment method was saved successfully.", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        "Your account is now billed in $, so the prices have changed. You have not been charged. Go back to review the new prices.",
+      ),
+    ).toBeVisible();
+    await expect(errorButton(page)).toHaveText("Review prices");
+    expect(deposits).toHaveLength(0);
+    expect(changes).toHaveLength(0);
+
+    await expectScreenshot(page, shot("prices-changed.png"));
+
+    await errorButton(page).click();
+
+    await page.waitForURL("**/billing/addons/backup");
+  });
+
+  test("a balance that cannot be read stops the page before any charge", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    // Only the page reads with refresh=true; the boot-time read is left alone.
+    mockRequest.use(
+      http.get(apiUrl("portal/payment/customer/balance"), ({ request }) =>
+        new URL(request.url).searchParams.has("refresh")
+          ? failing()
+          : jsonResponse({ subAccounts: [{ currency: "USD", amount: 50 }] }),
+      ),
+    );
+    const deposits = trackRequests(page, "POST", DEPOSIT_PATH);
+    const changes = trackRequests(page, "POST", SERVICE_STATE_PATH);
+
+    await page.goto(`${baseUrl}${completeUrl({ service: "backup" })}`);
+
+    await expect(page.getByText("Payment failed", { exact: true })).toBeVisible(
+      FIRST_RENDER,
+    );
+    await expect(errorButton(page)).toHaveText("Try again in Wallet");
+    expect(deposits).toHaveLength(0);
+    expect(changes).toHaveLength(0);
+  });
+
   test("a failed activation keeps the top-up and sends back to the add-on", async ({
     page,
     baseUrl,

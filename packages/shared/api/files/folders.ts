@@ -48,6 +48,7 @@ import {
   getFolderClassNameByType,
   sortInDisplayOrder,
 } from "../../utils/common";
+import { getOrderIndex } from "../../utils/getOrderIndex";
 import type { TNewFiles } from "../rooms/types";
 import { call, createSdkApi, requireEnum, sdkOptions } from "../sdk";
 import FilesFilter from "./filter";
@@ -262,7 +263,7 @@ export function changeIndex(items: TIndexItems[]) {
     filesApi.setFilesOrder({
       ordersRequestDto: {
         items: items.map(({ order, entryType, entryId }) => ({
-          order: Number(String(order).split(".").at(-1)),
+          order: getOrderIndex(order),
           entryType: requireEnum(FileEntryType, entryType),
           entryId,
         })),

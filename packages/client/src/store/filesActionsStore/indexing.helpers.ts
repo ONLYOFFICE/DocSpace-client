@@ -40,6 +40,7 @@ import {
 } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { combineUrl } from "@docspace/shared/utils/combineUrl";
+import { getOrderIndex } from "@docspace/shared/utils/getOrderIndex";
 import uniqueid from "lodash/uniqueId";
 import api from "@docspace/shared/api";
 import { showSuccessExportRoomIndexToast } from "SRC_DIR/helpers/toast-helpers";
@@ -210,8 +211,7 @@ self: FilesActionStore,
     let indexMovedFromBottom = +current.order! > +replaceable.order!;
     if (current.order!.includes(".")) {
       indexMovedFromBottom =
-        +current.order!.split(".").at(-1)! >
-        +replaceable.order!.split(".").at(-1)!;
+        getOrderIndex(current.order!) > getOrderIndex(replaceable.order!);
     }
 
     const newRepIndex = filesList.findIndex(

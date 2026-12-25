@@ -49,6 +49,7 @@ import SocketHelper, {
 } from "@onlyoffice/apps-ui-kit/utils/socket";
 
 import { RoomsTypes, isDesktop } from "@docspace/shared/utils";
+import { getOrderIndex } from "@docspace/shared/utils/getOrderIndex";
 import { getViewForCurrentRoom } from "@docspace/shared/utils/getViewForCurrentRoom";
 import { isSameEntity } from "@docspace/shared/utils/isSameEntity";
 // From the leaves rather than the folder's barrel: that one re-exports the
@@ -1762,10 +1763,7 @@ class FilesStore {
       // above; the non-null assertions keep the same unchecked access.
       orderItems.sort((a: TItem, b: TItem) => {
         if (a.order!.includes(".")) {
-          return (
-            Number(a.order!.split(".").at(-1)) -
-            Number(b.order!.split(".").at(-1))
-          );
+          return getOrderIndex(a.order!) - getOrderIndex(b.order!);
         }
 
         return Number(a.order) - Number(b.order);

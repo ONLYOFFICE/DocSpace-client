@@ -911,7 +911,6 @@ export default inject(
     treeFoldersStore,
     selectedFolderStore,
     clientLoadingStore,
-    oformsStore,
     pluginStore,
     versionHistoryStore,
     userStore,
@@ -975,7 +974,6 @@ export default inject(
     const { showWarningDialog, isWarningRoomsDialog, isWarningAIAgentsDialog } =
       currentQuotaStore;
 
-    const { oformsFilter } = oformsStore;
     const { mainButtonItemsList } = pluginStore;
 
     const { frameConfig, isFrame } = settingsStore;
@@ -1012,8 +1010,6 @@ export default inject(
       currentFolderId,
       currentRoomType,
     vectorizationEnabled,
-
-      oformsFilter,
 
       enablePlugins,
       mainButtonItemsList,

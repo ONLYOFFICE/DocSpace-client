@@ -37,6 +37,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 import {
   fillMetadataWithAI,
   generateMetadataWithAI,
@@ -157,6 +158,18 @@ export const useMetadataAIPanel = ({
 
     return () => controller.current?.abort();
   }, [kind, id]);
+
+  // The wallet was topped up: the notice is over, as in the chat.
+  useEffect(() => {
+    if (aiBlock?.kind !== "wallet") return;
+
+    const onTopUp = () => setAIBlock(null);
+    SocketHelper?.on(SocketEvents.TopUpWallet, onTopUp);
+
+    return () => {
+      SocketHelper?.off(SocketEvents.TopUpWallet, onTopUp);
+    };
+  }, [aiBlock?.kind]);
 
   useEffect(() => {
     let isActive = true;

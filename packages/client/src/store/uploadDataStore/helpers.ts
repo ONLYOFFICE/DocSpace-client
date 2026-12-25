@@ -41,6 +41,8 @@ import type { ItemUploadContext } from "@docspace/shared/services/private-room/e
 import type { SkippedMemberKey } from "@docspace/shared/services/private-room/member-key-verification";
 import type { TUploadTarget } from "@docspace/shared/services/private-room/upload-target";
 
+import type { TUploadErrorGroup } from "./errorGroups.helpers";
+
 export type { TUploadTarget };
 
 export type TUploadBrowserFile = File & {
@@ -54,6 +56,17 @@ export type TPendingFinalize = {
   sessionId: string;
   path: number[];
 };
+
+export type TUploadFailure = Pick<
+  TUploadFile,
+  | "action"
+  | "error"
+  | "isQuotaError"
+  | "errorShown"
+  | "percent"
+  | "inAction"
+  | "passwordTried"
+>;
 
 export type TUploadFile = {
   file: TUploadBrowserFile;
@@ -74,9 +87,16 @@ export type TUploadFile = {
   inAction?: boolean;
   inConversion?: boolean;
   isQuotaError?: boolean;
+  isTooLarge?: boolean;
   errorShown?: boolean;
   isCalculated?: boolean;
   needPassword?: boolean;
+  passwordTried?: boolean;
+  passwordInputVisible?: boolean;
+  passwordDraft?: string;
+  retryGroup?: TUploadErrorGroup;
+  failure?: TUploadFailure;
+  attempt?: number;
   convertProgress?: number;
   path?: number[];
   pendingFinalize?: TPendingFinalize | null;

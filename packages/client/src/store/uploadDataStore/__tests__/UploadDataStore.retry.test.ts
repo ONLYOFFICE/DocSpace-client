@@ -140,7 +140,7 @@ describe("UploadDataStore.retryUploadFiles", () => {
     expect(store.uploaded).toBe(false);
     expect(store.filesSize).toBe(555);
     expect(store.uploadedFiles).toBe(3);
-    expect(store.percent).toBe(40);
+    expect(store.percent).toBe(0);
 
     const progressMock = asMock(
       fakes.primaryProgressDataStore.setPrimaryProgressBarData,
@@ -148,9 +148,11 @@ describe("UploadDataStore.retryUploadFiles", () => {
     expect(progressMock).toHaveBeenCalledTimes(1);
     expect(progressMock).toHaveBeenCalledWith({
       completed: false,
-      percent: 40,
+      percent: 0,
       operation: OPERATIONS_NAME.upload,
       alert: false,
+      errorCount: 0,
+      canceled: false,
       showPanel: store.setUploadPanelVisible,
     });
 
@@ -319,7 +321,7 @@ describe("UploadDataStore.retryUploadFiles", () => {
       cancel: false,
       action: "uploaded",
       fileId: 777,
-      error: "",
+      error: null,
     });
     expect(
       store.uploadedFilesHistory.find((h) => h.uniqueId === "f1"),
@@ -443,9 +445,13 @@ describe("UploadDataStore.retryUploadFiles", () => {
     });
     expect(store.filesSize).toBe(111);
     expect(store.uploaded).toBe(false);
-    expect(
-      fakes.primaryProgressDataStore.setPrimaryProgressBarData,
-    ).not.toHaveBeenCalled();
+    const setProgress = fakes.primaryProgressDataStore.setPrimaryProgressBarData;
+    expect(setProgress).toHaveBeenCalledTimes(1);
+    expect(setProgress).toHaveBeenCalledWith({
+      operation: OPERATIONS_NAME.upload,
+      alert: false,
+      errorCount: 0,
+    });
 
     expect(parallelSpy).toHaveBeenCalledTimes(1);
     expect(parallelSpy).toHaveBeenCalledWith([store.files[0]], t);
@@ -541,9 +547,11 @@ describe("UploadDataStore.retryQuotaFailedFiles", () => {
     expect(progressMock).toHaveBeenCalledTimes(1);
     expect(progressMock).toHaveBeenCalledWith({
       completed: false,
-      percent: 55,
+      percent: expect.closeTo(100 / 3),
       operation: OPERATIONS_NAME.upload,
       alert: false,
+      errorCount: 0,
+      canceled: false,
       showPanel: store.setUploadPanelVisible,
     });
 
@@ -610,9 +618,13 @@ describe("UploadDataStore.retryQuotaFailedFiles", () => {
     });
     expect(store.quotaErrorRaised).toBe(false);
     expect(store.filesSize).toBe(123);
-    expect(
-      fakes.primaryProgressDataStore.setPrimaryProgressBarData,
-    ).not.toHaveBeenCalled();
+    const setProgress = fakes.primaryProgressDataStore.setPrimaryProgressBarData;
+    expect(setProgress).toHaveBeenCalledTimes(1);
+    expect(setProgress).toHaveBeenCalledWith({
+      operation: OPERATIONS_NAME.upload,
+      alert: false,
+      errorCount: 0,
+    });
 
     expect(parallelSpy).toHaveBeenCalledTimes(1);
     expect(parallelSpy).toHaveBeenCalledWith([store.files[0]], t);

@@ -222,7 +222,7 @@ export async function createFile(
   parentId: string,
   title: string,
   templateId?: string,
-  formId?: string,
+  formUrl?: string,
 ): Promise<
   | {
       file: TFile | undefined;
@@ -245,7 +245,7 @@ export async function createFile(
       [`/files/${parentId}/file`],
       [["Content-Type", "application/json;charset=utf-8"]],
       "POST",
-      JSON.stringify({ title, templateId, formId }),
+      JSON.stringify({ title, templateId, formUrl }),
     );
 
     const fileRes = await fetch(createFileRes);

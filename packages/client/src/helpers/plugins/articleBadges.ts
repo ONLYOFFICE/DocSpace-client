@@ -42,5 +42,35 @@ export const getSectionBadgeItems = (
   section: ArticleBadgeSection,
 ) => items.filter((item) => item.section === section && item.count > 0);
 
+/**
+ * The plugins' messages about one room, for the badge on its row: `rooms` of an item gives the number and the panel
+ * lists only the messages with this `roomId`. The plugin's Mark as read answers for all of its messages, so a room's
+ * panel goes without it.
+ */
+export const getRoomBadgeItems = (
+  items: IArticleBadgeItemClient[],
+  roomId: string | number,
+): IArticleBadgeItemClient[] =>
+  items.flatMap((item) => {
+    const count = Number(item.rooms?.[roomId]);
+    if (!(count > 0)) return [];
+
+    return {
+      ...item,
+      count,
+      notifications: {
+        onLoad: async () => {
+          const { notifications } = await item.notifications.onLoad();
+
+          return {
+            notifications: [...notifications].filter(
+              (notification) => String(notification.roomId) === String(roomId),
+            ),
+          };
+        },
+      },
+    };
+  });
+
 export const sumBadgeCounts = (items: IArticleBadgeItemClient[]) =>
   items.reduce((sum, { count }) => sum + Number(count), 0);

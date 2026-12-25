@@ -729,12 +729,12 @@ The SDK SHALL show Common:PrivateRoomPanelDescription under Common:PrivateRoomTi
 - **THEN** the private block shows Common:PrivateRoomTitle and Common:PrivateRoomPanelDescription and no link
 
 #### Scenario: Portal with a recovery key
-- **WHEN** the files settings the page holds carry an active recovery key
+- **WHEN** the files settings the page holds carry a recovery key, active or disabled
 - **THEN** Common:PrivateRoomPanelDescriptionWithRecoveryKey is shown in the place of Common:PrivateRoomPanelDescription
 
 #### Scenario: Portal without a recovery key
-- **WHEN** the files settings carry no active recovery key
-- **THEN** Common:PrivateRoomPanelDescription is shown, word for word as before this change
+- **WHEN** the files settings carry no recovery key
+- **THEN** Common:PrivateRoomPanelDescription is shown
 
 ### Requirement: SDK saved names follow the client rules
 The SDK SHALL name a decrypted file it saves, and each entry of a decrypted archive it saves, by the rules of the client: "Saved names are plain file names" and "Archive directories come from the folder tree" of private-rooms/file-operations, so the same file is saved under the same name from either.
@@ -1058,3 +1058,14 @@ The SDK SHALL offer for a file whose own entry does not open the action Common:R
 #### Scenario: Not confirmed in the SDK
 - **WHEN** the user closes the dialog
 - **THEN** no request is sent
+
+### Requirement: The SDK follows the state of the recovery key while a room is open
+The SDK SHALL read the files settings again when the server names the id of the recovery key among the recipients it skipped in a file-key write, as the client does. The pass over existing files of the open room SHALL start anew when the key is trusted again after it was disabled. Nothing SHALL be shown for either.
+
+#### Scenario: Key id among the skipped in the SDK
+- **WHEN** a file-key write of the SDK answers with the id of the recovery key among the skipped recipients
+- **THEN** the files settings are read again, and trust is decided on the key they carry
+
+#### Scenario: Key disabled and enabled again
+- **WHEN** the recovery key is disabled and then enabled while a room is open in the SDK and the user allowed existing files
+- **THEN** the pass runs over the room once more

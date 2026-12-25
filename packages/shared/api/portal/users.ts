@@ -38,10 +38,8 @@ import { UsersApi } from "@onlyoffice/docspace-api-sdk";
 import { EmployeeType } from "../../enums";
 import type { Nullable } from "../../types";
 import { request } from "../client";
-import {
-  toSdkEmployeeType,
-  type TAssignableEmployeeType,
-} from "../people/sdkEnums";
+import { toSdkEmployeeType } from "../people/sdkEnums";
+import type { TAssignableEmployeeType } from "../people/types";
 import { call, createSdkApi } from "../sdk";
 import type { TInvitationLink } from "./types";
 

@@ -43,8 +43,8 @@ import {
 import type { EmployeeActivationStatus, EmployeeStatus } from "../../enums";
 import { call, confirmOptions, createSdkApi } from "../sdk";
 import { decodeUser } from "./helpers";
-import { type TAssignableEmployeeType, toSdkEmployeeType } from "./sdkEnums";
-import type { TTaskProgress, TUser } from "./types";
+import { toSdkEmployeeType } from "./sdkEnums";
+import type { TAssignableEmployeeType, TTaskProgress, TUser } from "./types";
 
 const securityApi = createSdkApi(SecurityApi);
 const userDataApi = createSdkApi(UserDataApi);

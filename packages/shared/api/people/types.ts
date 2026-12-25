@@ -41,6 +41,8 @@ import type {
 } from "../../enums";
 import type { TCreatedBy } from "../../types";
 
+export type TAssignableEmployeeType = Exclude<EmployeeType, EmployeeType.Owner>;
+
 export type TFilterSortBy =
   | "AZ"
   | "displayname"

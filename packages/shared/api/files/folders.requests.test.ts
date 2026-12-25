@@ -277,6 +277,23 @@ const cases: [string, () => unknown, object][] = [
     },
   ],
   [
+    "changeIndex with nested orders",
+    () =>
+      files.changeIndex([
+        { order: "1.10", entryType: 2, entryId: 7 },
+        { order: "1.2.3", entryType: 1, entryId: 8 },
+      ]),
+    {
+      route: "PUT /files/order",
+      body: {
+        items: [
+          { order: 10, entryType: 2, entryId: 7 },
+          { order: 3, entryType: 1, entryId: 8 },
+        ],
+      },
+    },
+  ],
+  [
     "reorderIndex",
     () => files.reorderIndex(5),
     { route: "PUT /files/rooms/5/reorder" },

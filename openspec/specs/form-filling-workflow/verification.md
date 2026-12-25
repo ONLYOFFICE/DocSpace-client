@@ -31,7 +31,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Starting filling in a Form filling room** | | |
 | Start from the list calls the start action | `ctxTests/ContextOptionsStore.actions8.test.ts:96` | UNIT-CONFIRMED |
 | Public link dialog after the start | `helpers:438-451`; `packages/client/src/components/dialogs/CreatedPDFFormDialog/CreatedPDFFormDialog.tsx` | CODE-ONLY |
-| Editor: renames reported before the start | `doc/src/hooks/__tests__/useEditorEvents.test.tsx:237`; `doc/__tests__/form-field-changes.spec.ts:478, 505` | UNIT-CONFIRMED |
+| Editor: renames reported before the start | `doc/src/hooks/__tests__/useEditorEvents.test.tsx:238`; `doc/__tests__/form-field-changes.spec.ts:478, 505` | UNIT-CONFIRMED |
 | Editor: co-editors disconnected, back to Forms | `events:1142-1152` | CODE-ONLY |
 | **Starting filling by recipients** | | |
 | Opens the editor; message on a phone | `helpers:419-436` | CODE-ONLY |

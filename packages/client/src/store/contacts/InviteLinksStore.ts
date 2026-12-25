@@ -40,7 +40,7 @@ import {
   getInvitationLink,
   getShortenedLink,
 } from "@docspace/shared/api/portal";
-import type { TAssignableEmployeeType } from "@docspace/shared/api/people/sdkEnums";
+import type { TAssignableEmployeeType } from "@docspace/shared/api/people/types";
 import { EmployeeType } from "@docspace/shared/enums";
 import { Nullable } from "@docspace/shared/types";
 import { UserStore } from "@docspace/shared/store/UserStore";

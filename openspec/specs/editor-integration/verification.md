@@ -30,10 +30,10 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Reopen in edit mode; conversion with `Editor:DocumentConverted` | `src/utils/events.ts:83-128`; `events:232-270` | CODE-ONLY |
 | **Going back and closing** | | |
 | Location button rules, Forms section, default templates | `src/hooks/useGoBackAndClose.ts:44-131` | CODE-ONLY |
-| Close sends pending reports first | `events:564-594`; `src/hooks/__tests__/useEditorEvents.test.tsx:210` | UNIT-CONFIRMED |
+| Close sends pending reports first | `events:564-594`; `src/hooks/__tests__/useEditorEvents.test.tsx:211` | UNIT-CONFIRMED |
 | **Renaming and favorites** | | |
 | Rename attached on `security.Rename` and writes the title | `editorTest:498`; `src/utils/__tests__/events.test.ts:48` | UNIT-CONFIRMED |
-| Favorite toggled | `src/hooks/__tests__/useEditorEvents.test.tsx:169` | UNIT-CONFIRMED |
+| Favorite toggled | `src/hooks/__tests__/useEditorEvents.test.tsx:170` | UNIT-CONFIRMED |
 | **Version history** | | |
 | History events attached by the file's rights | `editorTest:401` | UNIT-CONFIRMED |
 | History, diff, restore, errors inside the history, reload on close | `events:702-778, 850-908`; `src/utils/events.ts:79-81` | CODE-ONLY |
@@ -50,7 +50,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | **Linked data between files** | | |
 | Not for third-party files; open a linked file | `editor:445-451`; `events:144-200` | CODE-ONLY |
 | **Mentions** | | |
-| Mention notifies | `src/hooks/__tests__/useEditorEvents.test.tsx:294` | UNIT-CONFIRMED |
+| Mention notifies | `src/hooks/__tests__/useEditorEvents.test.tsx:314` | UNIT-CONFIRMED |
 | People who can open the file; `UsersWithoutAccess` | `editor:415-417`; `events:780-848` | CODE-ONLY |
 | **Sharing from the editor** | | |
 | Sharing event attached for a plain file | `editorTest:527` | UNIT-CONFIRMED |
@@ -74,5 +74,5 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Encrypted files: key flow, withheld events, capability check | Owned by `private-rooms/editor-integration` | `editorTest:290-460, 553-715`; `src/hooks/__tests__/useFileEncryptionKeys.test.tsx` |
 | Start filling, completed form, form field reports, share to fill out | Owned by `form-filling-workflow` | `start-filling.spec.ts`; `completed-form.spec.ts`; `form-field-changes.spec.ts` |
 | The OAuth editor and the SDK frame settings | Owned by `sdk-embedding` | `src/components/OAuthEditor.tsx` |
-| The AI attach listener and tool bridge | Owned by the change `ai-chat-agents-design` | `editorTest:702, 715`; `src/hooks/__tests__/useEditorEvents.test.tsx:360` |
+| The AI attach listener and tool bridge | Owned by the change `ai-chat-agents-design` | `editorTest:702, 715`; `src/hooks/__tests__/useEditorEvents.test.tsx:380` |
 | The refresh action kept from the page address | No user-visible effect stated beyond the editor's own refresh | `src/utils/refreshFileAction.test.ts` |

@@ -262,7 +262,7 @@ export function changeIndex(items: TIndexItems[]) {
     filesApi.setFilesOrder({
       ordersRequestDto: {
         items: items.map(({ order, entryType, entryId }) => ({
-          order: Number(order),
+          order: Number(String(order).split(".").at(-1)),
           entryType: requireEnum(FileEntryType, entryType),
           entryId,
         })),

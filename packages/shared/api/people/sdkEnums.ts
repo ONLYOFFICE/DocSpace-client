@@ -46,8 +46,7 @@ import {
 
 import { EmployeeType, ThemeKeys } from "../../enums";
 import { pickEnum } from "../sdk";
-
-export type TAssignableEmployeeType = Exclude<EmployeeType, EmployeeType.Owner>;
+import type { TAssignableEmployeeType } from "./types";
 
 const EMPLOYEE_TYPES = {
   [EmployeeType.RoomAdmin]: SdkEmployeeType.RoomAdmin,

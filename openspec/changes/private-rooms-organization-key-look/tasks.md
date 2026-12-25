@@ -10,4 +10,4 @@ One task is one commit with its tick.
 
 ## 2. Close
 
-- [ ] 2.1 `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Verify: no failure.
+- [x] 2.1 `npx -y @fission-ai/openspec@2.3.0 validate --all --strict`. Verify: no failure.

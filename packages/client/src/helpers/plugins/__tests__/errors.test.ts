@@ -42,6 +42,7 @@ import {
   getPluginErrorText,
   toPluginError,
 } from "../errors";
+import { rewritePluginImports } from "../react/shim";
 
 const URL = "https://portal.test/plugins/sample/plugin.js";
 
@@ -85,9 +86,7 @@ describe("PluginLoadError", () => {
 });
 
 describe("unresolved imports", () => {
-  it("keeps the descriptor the shim threw so the page can translate it", async () => {
-    const { rewritePluginImports } = await import("../react/shim");
-
+  it("keeps the descriptor the shim threw so the page can translate it", () => {
     let thrown: unknown;
     try {
       rewritePluginImports(`import { debounce } from "lodash-es";`);

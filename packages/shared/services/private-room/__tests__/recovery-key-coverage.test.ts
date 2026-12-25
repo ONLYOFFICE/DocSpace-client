@@ -7,6 +7,7 @@ import { generateIdentityKeyPair } from "../../encryption/identity";
 import { encryptFile, generateDEK } from "../../encryption/file-keys";
 import { wrapDekForRecipients } from "../../encryption/room-file-access";
 import {
+  getTofuStore,
   registerKeyMismatchHandler,
   resetTofuStores,
   unregisterKeyMismatchHandler,
@@ -75,6 +76,8 @@ import {
   runRecoveryKeyPass,
 } from "../recovery-key-coverage";
 import { RoomSearchArea } from "../../../enums";
+import { RECOVERY_KEY_PIN_NAME } from "../../encryption/recovery-key-sender";
+import { noteRecoveryKeyOfSettings, onIssuedFileOpened } from "../../encryption/recovery-key-sender";
 import { onRecoveryKeySettingsStale } from "../../encryption/recovery-key-trust";
 
 const ALICE = "11111111-1111-4111-8111-111111111111";
@@ -330,7 +333,15 @@ describe("Existing files are covered by a pass in the background: the comparison
   /** A file whose entry for Alice Bob made, with the header of a file under `fileDek`. */
   const entryOfBob = async (
     fileId: number,
-    { fileDek, fileName = "report.docx" }: { fileDek?: Uint8Array; fileName?: string | null } = {},
+    {
+      fileDek,
+      fileName = "report.docx",
+      sender = { pair: bob, id: BOB },
+    }: {
+      fileDek?: Uint8Array;
+      fileName?: string | null;
+      sender?: { pair: IdentityKeyPair; id: string };
+    } = {},
   ) => {
     const dek = generateDEK();
     const { encryptedBlob } = await encryptFile(new Uint8Array(64), {
@@ -341,8 +352,8 @@ describe("Existing files are covered by a pass in the background: the comparison
     headers.set(viewUrl, new Uint8Array(await encryptedBlob.slice(0, 4096).arrayBuffer()));
     const fileKeys = await wrapDekForRecipients({
       dek,
-      senderIdentity: bob,
-      senderUserId: BOB,
+      senderIdentity: sender.pair,
+      senderUserId: sender.id,
       recipients: [{ userId: ALICE, publicKey: publicKeyOf(alice) }],
       fileId,
     });
@@ -387,6 +398,50 @@ describe("Existing files are covered by a pass in the background: the comparison
     expect(fetched.mock.calls).toEqual([
       ["https://portal.test/file-1", { headers: { Range: "bytes=0-4095" } }],
     ]);
+  });
+
+  // Spec: private-rooms/encryption-core, "The pass does not rewrite entries issued by the organization"
+  describe("Entry issued with the former key", () => {
+    const FORMER_ID = "66666666-6666-4666-8666-666666666666";
+    let former: IdentityKeyPair;
+    const opened = vi.fn();
+    let unsubscribe: () => void;
+
+    beforeEach(async () => {
+      former = await generateIdentityKeyPair();
+      noteRecoveryKeyOfSettings({
+        ...KEY,
+        state: "active",
+        formerKeys: [{ id: FORMER_ID, phraseMayBeKnown: false }],
+      });
+      opened.mockClear();
+      unsubscribe = onIssuedFileOpened(opened);
+      reportNames([1]);
+      env.readOwn.mockResolvedValue([await entryOfBob(1, { sender: { pair: former, id: FORMER_ID } })]);
+    });
+
+    afterEach(() => {
+      unsubscribe();
+      noteRecoveryKeyOfSettings(null);
+    });
+
+    it("the user confirmed that key: the file is covered, and the entry counts as opened", async () => {
+      await getTofuStore(ALICE).checkKey(RECOVERY_KEY_PIN_NAME, publicKeyOf(former));
+      await getTofuStore(ALICE).setExtras(RECOVERY_KEY_PIN_NAME, { keyId: FORMER_ID, origin: "confirmed" });
+
+      expect((await run()).covered).toBe(1);
+
+      const [[items]] = env.write.mock.calls as [[Array<{ keys: ServerAccessKeyDto[] }>]];
+      expect(items[0].keys.map((key) => key.userId)).toEqual([KEY.id]);
+      expect(opened.mock.calls).toEqual([[1]]);
+    });
+
+    it("the user did not confirm that key: nothing is written", async () => {
+      expect((await run()).covered).toBe(0);
+
+      expect(env.write).not.toHaveBeenCalled();
+      expect(opened).not.toHaveBeenCalled();
+    });
   });
 
   it("Entry of somebody else that does not fit the file", async () => {

@@ -123,6 +123,7 @@ Order: 4.1 and 1.1 first, since the outside answer takes the longest.
 - [x] 13.8 E2E of the group: the specs of the recovery key and `keys-management.spec.ts` in Docker, screenshots renewed where a text changed; then ask for the push. Done on 2026-12-24: client 80 passed, two of them after they were brought in line with 13.1; 26 screenshots renewed, and the 27 cases of the tab compared with them once more
 
 - [x] 13.9 The check names the key of its session in every read, and a recovery that meets an entry it cannot open asks the settings whether the key was changed. Verify: `UT recovery-key-verify.test.ts`; `UT recovery-key-restore.test.ts`, proven red; TSC shared and client; the case "Check interrupted" of the tab runs with the closing E2E
+- [x] 13.10 The requirements about the pass and about entries issued by the organization say the same thing: the pass opens such an entry under the check of every reader and prepares the file (design decision 13). Verify: `UT recovery-key-coverage.test.ts`; OpenSpec
 
 ## Workflow follow-up
 

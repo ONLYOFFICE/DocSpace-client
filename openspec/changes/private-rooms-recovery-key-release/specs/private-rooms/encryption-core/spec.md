@@ -528,3 +528,49 @@ The system SHALL ask the server to record a check, with the id of its recovery k
 #### Scenario: Time that could not be saved
 - **WHEN** the server fails to record the time of a full check, and the check is started again within 24 hours
 - **THEN** no room read before the saved position is read again, and the time is asked for once more
+
+### Requirement: The pass does not rewrite entries issued by the organization
+The system SHALL write, in the pass, entries for the recovery key only, and SHALL leave every entry of a user or a link as it is. It SHALL open a user's entry issued by the organization under the same check as every reader. An entry the pass opened counts as opened for its replacement by the user's own entry, which is a write apart from the pass.
+
+#### Scenario: Batch written by the pass
+- **WHEN** the pass writes a batch
+- **THEN** every entry in it is a version 3 entry for the recovery key, and no entry of a user or a link is sent
+
+#### Scenario: Entry issued with the former key
+- **WHEN** the recovery key was changed, and the user's entry of a file was issued with the former key, which the user confirmed on the device
+- **THEN** the pass covers the file for the present key
+
+#### Scenario: Entry issued with a former key that was not confirmed
+- **WHEN** the device holds no confirmed pin of the former key that issued the entry
+- **THEN** the pass writes nothing for the file and goes on with the next one
+
+### Requirement: An opened issued entry is replaced by the user's own entry
+The system SHALL, in the client, after it opened entries issued by the organization, write the user's own entry in their place, several files in one read and one write, with the personal key taken from its cache. An entry the server does not let the user replace SHALL stay issued and keep opening by the pin, with no error and no new attempt on that page. An issued entry that nothing opened SHALL NOT be rewritten, and an entry that is already the user's own SHALL NOT be written or counted.
+
+#### Scenario: List of a room opened
+- **WHEN** the names of fifty files with issued entries are decrypted for a list
+- **THEN** their own entries are written in one request, not one per file
+
+#### Scenario: Entry replaced
+- **WHEN** an issued entry was replaced
+- **THEN** the file opens with the user's own entry, and its entry for the recovery key stays as it is
+
+#### Scenario: Personal key locked
+- **WHEN** the personal key is locked before the write
+- **THEN** nothing is written, and no unlock is asked for
+
+#### Scenario: Member without the right to add content
+- **WHEN** the server refuses the replacement because the user may not add content to the room
+- **THEN** the file still opens with the issued entry, no error is shown, and the write is not sent again on this page
+
+#### Scenario: File never opened
+- **WHEN** a file with an issued entry is opened neither by the user nor by the pass
+- **THEN** no write names it, and the entry stays issued
+
+#### Scenario: File opened by the pass
+- **WHEN** the pass opened an issued entry to prepare the file for the present recovery key
+- **THEN** the user's own entry is written in its place, as after an opening by the user
+
+#### Scenario: Same file opened in two tabs
+- **WHEN** two tabs of the user open the same issued file and the first has replaced its entry
+- **THEN** the second writes nothing for that file and does not count it

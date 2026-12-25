@@ -209,6 +209,9 @@ the paired branches; nothing new on a portal without a key.
      Once the damaged entries of a full check are deleted, the time is recorded
      without a second check: what was deleted is counted as not prepared, and what was
      stored since is newer than the time.
+   - The pass opens entries the organization issued, under the check of every reader
+     (2026-12-25). After a change of the key it so prepares files whose former words
+     are lost, and the user's own entry then takes the place of the issued one.
 
 ## Draft texts
 

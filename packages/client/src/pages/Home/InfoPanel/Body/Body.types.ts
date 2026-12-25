@@ -79,10 +79,4 @@ export type BodyProps = {
   checkIsExpiredLinkAsync: TStore["filesActionsStore"]["isExpiredLinkAsync"];
 };
 
-export type InfoPanelBodyContentProps =
-  | {
-      isGallery: true;
-    }
-  | ({
-      isGallery?: false;
-    } & BodyProps);
+export type InfoPanelBodyContentProps = BodyProps;

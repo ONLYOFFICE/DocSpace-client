@@ -87,6 +87,7 @@ export const messageActions = ({
   updateInfoPanelWidgetItems,
   updateSettingsTabItems,
   updateArticleBadgeItems,
+  updateItemBadgeItems,
   updateFilesSelectorItems,
   updateFileItems,
   updateCreateDialogProps,
@@ -296,6 +297,10 @@ export const messageActions = ({
         break;
       case PluginActions.updateArticleBadgeItems:
         updateArticleBadgeItems?.(pluginName);
+
+        break;
+      case PluginActions.updateItemBadgeItems:
+        updateItemBadgeItems?.(pluginName);
 
         break;
       case PluginActions.updateFilesSelectorItems:

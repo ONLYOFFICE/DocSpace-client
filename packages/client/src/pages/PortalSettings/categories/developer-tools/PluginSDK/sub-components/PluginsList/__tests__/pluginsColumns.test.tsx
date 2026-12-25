@@ -174,11 +174,9 @@ describe("the plugins table cells", () => {
 
     renderNameColumn(row, true);
 
-    expect(
-      screen.getByText(
-        "Anna (Common:MeLabel) | WebPlugins:AccessPersonal | 1.0.0",
-      ),
-    ).toBeInTheDocument();
+    const details = "Anna (Common:MeLabel) | WebPlugins:AccessPersonal | 1.0.0";
+
+    expect(screen.getByText(details)).toHaveAttribute("title", details);
   });
 
   it("mark an incompatible plugin next to its name only while the table is compact", () => {

@@ -118,7 +118,9 @@ export const NameCell = ({
           <RowNote row={row} />
           {details ? <IncompatibleNote row={row} /> : null}
         </div>
-        {details ? <SecondaryText>{details}</SecondaryText> : null}
+        {details ? (
+          <SecondaryText title={details}>{details}</SecondaryText>
+        ) : null}
       </div>
       {/* Mounted only while open: a controlled react-tooltip closed within
           10 ms of opening never leaves its closing state and stays in the

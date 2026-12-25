@@ -44,6 +44,9 @@ import Badges from "@docspace/shared/components/badges";
 import { ShareLinkService } from "@docspace/shared/services/share-link.service";
 
 import NewFilesBadge from "SRC_DIR/components/NewFilesBadge";
+import PluginItemBadges from "SRC_DIR/components/PluginItemBadges";
+import { canRoomHaveBadges } from "SRC_DIR/helpers/plugins/itemBadges";
+import { getRoomBadgeItems } from "SRC_DIR/helpers/plugins/articleBadges";
 import EditorsTooltip from "SRC_DIR/components/EditorsTooltip";
 
 export default function withBadges(WrappedComponent) {
@@ -251,13 +254,19 @@ export default function withBadges(WrappedComponent) {
         customFilterHelpUrl,
         isRecentFolder,
         currentUserId,
+        articleBadgeItems,
       } = this.props;
       const { fileStatus, access, mute } = item;
 
       const newItems =
         item.new ||
         (!mute && (fileStatus & FileStatus.IsNew) === FileStatus.IsNew);
-      const showNew = !!newItems && !isPublicRoom;
+      const canHavePluginBadges = item.isRoom && canRoomHaveBadges(item);
+      const pluginItems = canHavePluginBadges
+        ? getRoomBadgeItems(articleBadgeItems, item.id)
+        : [];
+      const showNew =
+        (!!newItems || pluginItems.length > 0) && !isPublicRoom;
 
       const accessToEdit =
         access === ShareAccessRights.FullAccess ||
@@ -297,11 +306,17 @@ export default function withBadges(WrappedComponent) {
           newFilesBadge={
             <NewFilesBadge
               className="tablet-badge"
-              newFilesCount={newItems}
+              newFilesCount={newItems || 0}
+              pluginItems={pluginItems}
               folderId={item.id}
               mute={mute}
               isRoom={item.isRoom}
             />
+          }
+          pluginBadges={
+            canHavePluginBadges ? (
+              <PluginItemBadges roomId={item.id} isTile={viewAs === "tile"} />
+            ) : null
           }
           isRecentFolder={isRecentFolder}
           isPublicRoom={isPublicRoom}
@@ -331,6 +346,7 @@ export default function withBadges(WrappedComponent) {
         userStore,
         settingsStore,
         filesSettingsStore,
+        pluginStore,
       },
       { item },
     ) => {
@@ -401,6 +417,7 @@ export default function withBadges(WrappedComponent) {
         setFavoriteAction,
         isRecentFolder,
         currentUserId: userStore?.user?.id,
+        articleBadgeItems: pluginStore.articleBadgeItemsList,
       };
     },
   )(observer(WithBadges));

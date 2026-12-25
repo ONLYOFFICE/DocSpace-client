@@ -623,6 +623,37 @@ test.describe("Organization key tab", () => {
     expect(roomRequests).toEqual([]);
   });
 
+  // Spec: private-rooms/key-management, "The tab of the organization key follows the look of the key screens"
+  for (const colorScheme of ["light", "dark"] as const) {
+    for (const [device, viewport] of [
+      ["desktop", { width: 1280, height: 1300 }],
+      ["mobile", { width: 375, height: 1600 }],
+    ] as const) {
+      test(`Key of the organization in the ${colorScheme} theme on ${device}`, async ({
+        page,
+        mockRequest,
+        baseUrl,
+      }) => {
+        await page.emulateMedia({ colorScheme });
+        await page.setViewportSize(viewport);
+        await openWithKey({ page, mockRequest, baseUrl }, ADMIN_ID, {
+          ...(await newRecoveryKey()),
+          createdOn: "2026-12-01T10:00:00.0000000Z",
+        });
+
+        await expect(page.getByTestId("organization_key_state")).toHaveText("Enabled");
+        await expect(page.getByTestId("organization_key_danger")).toBeVisible();
+        const tab = page.getByTestId("organization_key_tab");
+        expect(
+          await tab.evaluate((element) => element.scrollWidth - element.clientWidth),
+        ).toBeLessThanOrEqual(0);
+        await expectScreenshot(page, [device, "organization-key", `tab-${colorScheme}.png`], {
+          mask: [fingerprint(page)],
+        });
+      });
+    }
+  }
+
   test("A recovery administrator disables the key and the owner decides what follows", async ({
     page,
     mockRequest,

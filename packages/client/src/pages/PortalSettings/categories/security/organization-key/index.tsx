@@ -37,14 +37,20 @@ import { observer } from "mobx-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { RecoveryKeyDate } from "@docspace/shared/components/recovery-key-date";
+import { KeyWarningBar } from "@docspace/shared/dialogs/key-warning-bar";
+import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { HelpButton } from "@onlyoffice/apps-ui-kit/components/help-button";
 import { Link, LinkTarget } from "@onlyoffice/apps-ui-kit/components/link";
+import PublicRoomBar from "@onlyoffice/apps-ui-kit/components/public-room-bar";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
+import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
+import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 
 import StyledSettingsSeparator from "SRC_DIR/pages/PortalSettings/StyledSettingsSeparator";
 import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
+import keyStyles from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/KeysManagement.module.scss";
+import { getKeyStatusBadgeBackground } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/keyStatusBadgeColors";
 import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
@@ -59,7 +65,8 @@ import { OrganizationKeyStateDialog, type TKeyStateAction } from "./Organization
 import { isRecoveryAdminOf } from "./useOrganizationKeyTab";
 
 const OrganizationKey = () => {
-  const { t } = useTranslation(["Common"]);
+  const { t, i18n } = useTranslation(["Common"]);
+  const { isBase } = useTheme();
   const { filesSettingsStore, settingsStore, userStore } = useStores();
   const { activeRecoveryKey, disabledRecoveryKey, recoveryKey } = filesSettingsStore;
   const fingerprint = (activeRecoveryKey ?? disabledRecoveryKey)?.fingerprint;
@@ -80,7 +87,7 @@ const OrganizationKey = () => {
 
   return (
     <div className={styles.tab} data-testid="organization_key_tab">
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.keySection}`}>
         <Text className={styles.description} lineHeight="20px">
           {t("Common:OrganizationKeyDescription")}
         </Text>
@@ -97,13 +104,32 @@ const OrganizationKey = () => {
         ) : null}
         {/* Spec: private-rooms/key-management, "The tab says whose password confirms a change of the key" */}
         {canManage && (userStore.user?.isSSO || userStore.user?.isLDAP) ? (
-          <Text
-            className={styles.warning}
-            lineHeight="20px"
+          <PublicRoomBar
+            className={styles.note}
+            barIsVisible
+            hideHeader
+            headerText=""
+            bodyText={t("Common:OrganizationKeyNoPassword")}
             dataTestId="organization_key_no_password"
-          >
-            {t("Common:OrganizationKeyNoPassword")}
-          </Text>
+          />
+        ) : null}
+        {/* Spec: private-rooms/key-management, "The tab of the organization key follows the look of the key screens" */}
+        {fingerprint ? (
+          <div className={styles.keyHeading}>
+            <Text fontSize="16px" fontWeight={700} lineHeight="22px">
+              {t("Common:RecoveryKeyBlockTitle")}
+            </Text>
+            <Badge
+              label={activeRecoveryKey ? t("Common:Enabled") : t("Common:Disabled")}
+              backgroundColor={getKeyStatusBadgeBackground(
+                activeRecoveryKey ? "unlocked" : "locked",
+                isBase,
+              )}
+              dataTestId="organization_key_state"
+              maxWidth="none"
+              noHover
+            />
+          </div>
         ) : null}
         {disabledRecoveryKey && recoveryKey && canManage ? (
           <OrganizationKeyDisabled
@@ -114,20 +140,34 @@ const OrganizationKey = () => {
           />
         ) : null}
         {fingerprint ? (
-          <div>
-            <Text fontSize="13px" lineHeight="20px" className={styles.secondary}>
-              {t("Common:RecoveryKeyFingerprint")}
-            </Text>
-            <Text className={styles.fingerprint} dataTestId="organization_key_fingerprint">
-              <FingerprintGroups fingerprint={fingerprint} />
-            </Text>
-            <RecoveryKeyDate createdOn={recoveryKey?.createdOn} className={styles.secondary} />
-            {activeRecoveryKey ? (
-              <Text fontSize="13px" lineHeight="20px" className={styles.secondary}>
-                {t("Common:OrganizationKeyBackupText")}
+          <div className={keyStyles.keyItem} data-testid="organization_key_card">
+            <div className={keyStyles.detailsGrid}>
+              {recoveryKey?.createdOn ? (
+                <>
+                  <Text fontSize="13px" lineHeight="20px" className={keyStyles.detailsLabel}>
+                    {t("Common:KeyCreatedOn")}
+                  </Text>
+                  <Text fontSize="13px" lineHeight="20px" dataTestId="recovery_key_created_on">
+                    {getCorrectDate(i18n.language, recoveryKey.createdOn)}
+                  </Text>
+                </>
+              ) : null}
+              <Text fontSize="13px" lineHeight="20px" className={keyStyles.detailsLabel}>
+                {t("Common:RecoveryKeyFingerprint")}
               </Text>
-            ) : null}
+              <Text
+                className={`${keyStyles.monoValue} ${keyStyles.fingerprintValue}`}
+                dataTestId="organization_key_fingerprint"
+              >
+                <FingerprintGroups fingerprint={fingerprint} />
+              </Text>
+            </div>
           </div>
+        ) : null}
+        {activeRecoveryKey ? (
+          <Text fontSize="13px" lineHeight="20px" className={styles.secondary}>
+            {t("Common:OrganizationKeyBackupText")}
+          </Text>
         ) : null}
         {formerKey && activeRecoveryKey && userStore.user ? (
           <OrganizationKeyChange
@@ -175,16 +215,26 @@ const OrganizationKey = () => {
                     <Text fontSize="12px">{t("Common:OrganizationKeyReplaceText")}</Text>
                   }
                 />
-                <Button
-                  size={ButtonSize.small}
-                  label={t("Common:OrganizationKeyDisable")}
-                  testId="organization_key_disable"
-                  scale={false}
-                  onClick={() => setChange({ action: "disable", keyId: activeRecoveryKey.id })}
-                />
               </>
             )}
           </OrganizationKeyCheck>
+        ) : null}
+        {activeRecoveryKey && canManage && !formerKey ? (
+          <KeyWarningBar
+            danger
+            title={t("Common:OrganizationKeyDisable")}
+            text={t("Common:OrganizationKeyDisableLimits")}
+            action={
+              <Button
+                size={ButtonSize.small}
+                label={t("Common:OrganizationKeyDisable")}
+                testId="organization_key_disable"
+                scale={false}
+                onClick={() => setChange({ action: "disable", keyId: activeRecoveryKey.id })}
+              />
+            }
+            dataTestId="organization_key_danger"
+          />
         ) : null}
       </section>
       {canManage ? (

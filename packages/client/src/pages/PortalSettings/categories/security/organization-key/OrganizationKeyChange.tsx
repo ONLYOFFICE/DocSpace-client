@@ -39,8 +39,8 @@ import { useTranslation } from "react-i18next";
 import type { TRecoveryKey } from "@docspace/shared/api/files/types";
 import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
+import { KeyWarningBar } from "@docspace/shared/dialogs/key-warning-bar";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
-import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 
 import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-components/keys-management/FingerprintGroups";
@@ -88,56 +88,60 @@ export const OrganizationKeyChange = ({
 
   return (
     <>
-      <div role="status" data-testid="organization_key_change">
-        <Text fontWeight={600} lineHeight="20px" className={styles.warning}>
-          {t("Common:OrganizationKeyChangeTitle")}
-        </Text>
-        <Text lineHeight="20px" dataTestId="organization_key_change_text">
-          {t("Common:OrganizationKeyChangeText", {
-            date: getCorrectDate(i18n.language, changedOn),
-          })}
-        </Text>
-        {fingerprint ? (
-          <Text className={styles.fingerprint} dataTestId="organization_key_former_fingerprint">
-            <FingerprintGroups fingerprint={fingerprint} />
-          </Text>
-        ) : null}
-        {files !== undefined ? (
-          <Text lineHeight="20px" dataTestId="organization_key_change_left">
-            {t("Common:OrganizationKeyChangeLeft", { count: files })}
-          </Text>
-        ) : null}
-        {files === 0 ? (
-          <Text lineHeight="20px">{t("Common:OrganizationKeyChangeDeleteAdvice")}</Text>
-        ) : null}
-        {isOwner ? null : (
-          <Text lineHeight="20px">{t("Common:OrganizationKeyChangeOwnerDeletes")}</Text>
-        )}
-        <Text lineHeight="20px">{t("Common:OrganizationKeyChangeBlocks")}</Text>
-      </div>
-      {files === 0 && !isOwner ? null : (
-        <div className={styles.actions}>
-          {files === 0 ? null : (
-            <Button
-              size={ButtonSize.small}
-              label={t("Common:OrganizationKeyCarryOver")}
-              testId="organization_key_carry_over"
-              scale={false}
-              onClick={() => setIsCarrying(true)}
-            />
-          )}
-          {isOwner ? (
-            <Button
-              size={ButtonSize.small}
-              label={t("Common:OrganizationKeyFormerDelete")}
-              testId="organization_key_former_delete"
-              scale={false}
-              isDisabled={!canDelete}
-              onClick={onDelete}
-            />
-          ) : null}
-        </div>
-      )}
+      <KeyWarningBar
+        title={t("Common:OrganizationKeyChangeTitle")}
+        text={
+          <div className={styles.barBody}>
+            <div role="status" className={styles.barText}>
+              <div data-testid="organization_key_change_text">
+                {t("Common:OrganizationKeyChangeText", {
+                  date: getCorrectDate(i18n.language, changedOn),
+                })}
+              </div>
+              {fingerprint ? (
+                <div
+                  className={styles.fingerprint}
+                  data-testid="organization_key_former_fingerprint"
+                >
+                  <FingerprintGroups fingerprint={fingerprint} />
+                </div>
+              ) : null}
+              {files !== undefined ? (
+                <div data-testid="organization_key_change_left">
+                  {t("Common:OrganizationKeyChangeLeft", { count: files })}
+                </div>
+              ) : null}
+              {files === 0 ? <div>{t("Common:OrganizationKeyChangeDeleteAdvice")}</div> : null}
+              {isOwner ? null : <div>{t("Common:OrganizationKeyChangeOwnerDeletes")}</div>}
+              <div>{t("Common:OrganizationKeyChangeBlocks")}</div>
+            </div>
+            {files === 0 && !isOwner ? null : (
+              <div className={styles.actions}>
+                {files === 0 ? null : (
+                  <Button
+                    size={ButtonSize.small}
+                    label={t("Common:OrganizationKeyCarryOver")}
+                    testId="organization_key_carry_over"
+                    scale={false}
+                    onClick={() => setIsCarrying(true)}
+                  />
+                )}
+                {isOwner ? (
+                  <Button
+                    size={ButtonSize.small}
+                    label={t("Common:OrganizationKeyFormerDelete")}
+                    testId="organization_key_former_delete"
+                    scale={false}
+                    isDisabled={!canDelete}
+                    onClick={onDelete}
+                  />
+                ) : null}
+              </div>
+            )}
+          </div>
+        }
+        dataTestId="organization_key_change"
+      />
       {isCarrying ? (
         <OrganizationKeyCarryOver
           formerKey={formerKey}

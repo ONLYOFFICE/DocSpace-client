@@ -132,6 +132,7 @@ describe("The tab shows an unfinished change and what is left", () => {
 
     expect(button("OrganizationKeyReplace")).toBeNull();
     expect(button("OrganizationKeyDisable")).toBeNull();
+    expect(screen.queryByTestId("organization_key_danger")).toBeNull();
     expect(button("OrganizationKeyCheckSecret")).toBeInTheDocument();
     expect(button("OrganizationKeyCarryOver")).toBeInTheDocument();
   });

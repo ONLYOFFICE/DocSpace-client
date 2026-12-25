@@ -30,6 +30,39 @@
   }
 }
 
+.keySection {
+  gap: 16px;
+
+  .actions,
+  & > button {
+    margin-top: 0;
+  }
+}
+
+.keyHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.note {
+  --public-room-bar-top-margin: 0;
+  --public-room-bar-bottom-margin: 0;
+}
+
+.barBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.barText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .heading {
   display: flex;
   align-items: center;

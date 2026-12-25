@@ -39,8 +39,8 @@ import { useTranslation } from "react-i18next";
 import { getUserById } from "@docspace/shared/api/people";
 import type { TUser } from "@docspace/shared/api/people/types";
 import type { TRecoveryKey } from "@docspace/shared/api/files/types";
+import { KeyWarningBar } from "@docspace/shared/dialogs/key-warning-bar";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
-import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { Encoder } from "@onlyoffice/apps-ui-kit/utils/encoder";
 
@@ -83,24 +83,29 @@ export const OrganizationKeyDisabled = ({
   }, [disabledBy, t]);
 
   return (
-    <div role="status" data-testid="organization_key_disabled">
-      <Text fontWeight={600} lineHeight="20px" className={styles.warning}>
-        {t("Common:OrganizationKeyDisabledTitle")}
-      </Text>
-      {isBeingDeleted ? (
-        <Text lineHeight="20px">{t("Common:OrganizationKeyBeingDeleted")}</Text>
-      ) : (
-        <>
-          {name !== null && disabledOn && deletesOn ? (
-            <Text lineHeight="20px">
-              {t("Common:OrganizationKeyDisabledText", {
-                name,
-                date: getCorrectDate(i18n.language, disabledOn),
-                deleteDate: getCorrectDate(i18n.language, deletesOn),
-              })}
-            </Text>
-          ) : null}
-          {isOwner ? (
+    <KeyWarningBar
+      title={t("Common:OrganizationKeyDisabledTitle")}
+      text={
+        <div className={styles.barBody}>
+          <div role="status" className={styles.barText}>
+            {isBeingDeleted ? (
+              t("Common:OrganizationKeyBeingDeleted")
+            ) : (
+              <>
+                {name !== null && disabledOn && deletesOn ? (
+                  <div>
+                    {t("Common:OrganizationKeyDisabledText", {
+                      name,
+                      date: getCorrectDate(i18n.language, disabledOn),
+                      deleteDate: getCorrectDate(i18n.language, deletesOn),
+                    })}
+                  </div>
+                ) : null}
+                {isOwner ? null : <div>{t("Common:OrganizationKeyDisabledOwnerDecides")}</div>}
+              </>
+            )}
+          </div>
+          {isOwner && !isBeingDeleted ? (
             <div className={styles.actions}>
               <Button
                 size={ButtonSize.small}
@@ -117,11 +122,10 @@ export const OrganizationKeyDisabled = ({
                 onClick={() => onAction("delete")}
               />
             </div>
-          ) : (
-            <Text lineHeight="20px">{t("Common:OrganizationKeyDisabledOwnerDecides")}</Text>
-          )}
-        </>
-      )}
-    </div>
+          ) : null}
+        </div>
+      }
+      dataTestId="organization_key_disabled"
+    />
   );
 };

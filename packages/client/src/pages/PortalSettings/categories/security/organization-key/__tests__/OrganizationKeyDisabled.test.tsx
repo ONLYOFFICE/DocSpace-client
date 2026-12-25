@@ -99,6 +99,8 @@ describe("The tab shows a disabled organization key and what can be done with it
     renderTab(stores);
 
     expect(screen.getByText("Common:OrganizationKeyDisabledTitle")).toBeInTheDocument();
+    expect(screen.getByTestId("organization_key_state")).toHaveTextContent("Common:Disabled");
+    expect(screen.queryByTestId("organization_key_danger")).toBeNull();
     expect(
       await screen.findByText(
         `Common:OrganizationKeyDisabledText Ann & Co | 2026-12-20 | ${stores.filesSettingsStore.recoveryKey.deletesOn!.slice(0, 10)}`,

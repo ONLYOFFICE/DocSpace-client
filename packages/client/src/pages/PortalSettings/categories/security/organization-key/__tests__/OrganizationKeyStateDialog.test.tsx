@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { observable, runInAction } from "mobx";
 import { Provider } from "mobx-react";
@@ -153,7 +153,7 @@ describe("A recovery administrator disables the organization key", () => {
     renderTab(ACTIVE);
     await userEvent.click(screen.getByTestId("organization_key_disable"));
 
-    const limits = screen.getByText("Common:OrganizationKeyDisableLimits");
+    const limits = within(dialog()!).getByText("Common:OrganizationKeyDisableLimits");
     const password = screen.getByLabelText("Common:Password");
     expect(limits.compareDocumentPosition(password)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });

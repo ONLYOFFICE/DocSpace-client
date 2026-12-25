@@ -245,7 +245,8 @@ describe("Portal settings hold a tab for the organization key on a self-hosted p
         <OrganizationKey />
       </Provider>,
     );
-    expect(screen.getByText("Common:RecoveryKeyCreatedOn")).toBeInTheDocument();
+    expect(screen.getByText("Common:KeyCreatedOn")).toBeInTheDocument();
+    expect(screen.getByTestId("recovery_key_created_on")).toHaveTextContent("2026");
     view.unmount();
 
     // Server that names no date.
@@ -255,7 +256,46 @@ describe("Portal settings hold a tab for the organization key on a self-hosted p
       </Provider>,
     );
     expect(screen.getByTestId("organization_key_fingerprint")).toBeInTheDocument();
-    expect(screen.queryByText("Common:RecoveryKeyCreatedOn")).toBeNull();
+    expect(screen.queryByText("Common:KeyCreatedOn")).toBeNull();
+    expect(screen.queryByTestId("recovery_key_created_on")).toBeNull();
+  });
+
+  describe("The tab of the organization key follows the look of the key screens", () => {
+    it.each([
+      ["Enabled key", { recoveryKey: true, isRecoveryAdmin: true }, true],
+      ["Administrator outside the list", { recoveryKey: true }, false],
+    ])("%s", (_name, portal, manages) => {
+      render(
+        <Provider {...storesOf(portal)}>
+          <OrganizationKey />
+        </Provider>,
+      );
+
+      expect(screen.getByTestId("organization_key_state")).toHaveTextContent("Common:Enabled");
+      expect(screen.getByTestId("organization_key_card")).toContainElement(
+        screen.getByTestId("organization_key_fingerprint"),
+      );
+      expect(screen.queryAllByTestId("organization_key_words_reminder")).toHaveLength(manages ? 1 : 0);
+      expect(screen.queryAllByTestId("organization_key_danger")).toHaveLength(manages ? 1 : 0);
+      if (manages) {
+        expect(screen.getByTestId("organization_key_danger")).toContainElement(
+          screen.getByTestId("organization_key_disable"),
+        );
+      }
+    });
+
+    it("Portal without a key", () => {
+      render(
+        <Provider {...storesOf({ isOwner: true })}>
+          <OrganizationKey />
+        </Provider>,
+      );
+
+      expect(screen.getByTestId("organization_key_create")).toBeInTheDocument();
+      expect(screen.queryByTestId("organization_key_state")).toBeNull();
+      expect(screen.queryByTestId("organization_key_card")).toBeNull();
+      expect(screen.queryByTestId("organization_key_danger")).toBeNull();
+    });
   });
 
   it("SaaS portal", () => {

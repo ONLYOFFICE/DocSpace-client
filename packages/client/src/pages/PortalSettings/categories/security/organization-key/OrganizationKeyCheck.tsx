@@ -38,6 +38,7 @@ import { useTranslation } from "react-i18next";
 
 import { setRecoveryKeyPhraseConfirmed } from "@docspace/shared/api/privacy";
 import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery";
+import { KeyWarningBar } from "@docspace/shared/dialogs/key-warning-bar";
 import {
   checkRecoverySecret,
   type PublishedRecoveryKey,
@@ -99,14 +100,11 @@ export const OrganizationKeyCheck = ({
   return (
     <>
       {isReminderShown ? (
-        <Text
-          as="p"
-          lineHeight="20px"
-          className={styles.warning}
+        <KeyWarningBar
+          title={t("Common:OrganizationKeyWordsReminder")}
+          text={t("Common:OrganizationKeyCheckSecretText")}
           dataTestId="organization_key_words_reminder"
-        >
-          {t("Common:OrganizationKeyWordsReminder")}
-        </Text>
+        />
       ) : null}
       <div className={styles.actions}>
         <Button

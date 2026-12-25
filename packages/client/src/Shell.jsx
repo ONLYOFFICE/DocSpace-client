@@ -102,7 +102,7 @@ import ProjectModelUnavailable from "SRC_DIR/pages/AiProjects/sub-components/pro
 import { getSelectorRoomIcon } from "SRC_DIR/components/SkillIcon";
 import { isAgentModelUnavailable } from "SRC_DIR/pages/AiProjects/utils";
 import { useAiChatNotice } from "@docspace/shared/hooks/useAiChatNotice";
-import { PAYMENT_ROUTES } from "SRC_DIR/pages/PortalSettings/categories/payments/utils";
+import ClientSimpleTopUpDialog from "SRC_DIR/components/EmptyContainer/sub-components/EmptyViewContainer/ClientSimpleTopUpDialog";
 import {
   getPluginSuggestionSet,
   getSuggestionSet,
@@ -973,10 +973,9 @@ const Shell = ({ page = "home", ...rest }) => {
   // The money state behind an interrupted answer (an empty wallet, a limit
   // reached), shown above the composer until the server says it is over;
   // the answer keeps its own past-tense note (see formatChatError).
-  const onTopUpWallet = useCallback(
-    () => navigate(PAYMENT_ROUTES.wallet),
-    [navigate],
-  );
+  const [isAiTopUpVisible, setIsAiTopUpVisible] = useState(false);
+  const onTopUpWallet = useCallback(() => setIsAiTopUpVisible(true), []);
+  const onCloseAiTopUp = useCallback(() => setIsAiTopUpVisible(false), []);
   const onChangeAiLimit = useCallback(
     () => navigate("/portal-settings/ai-settings/limits"),
     [navigate],
@@ -1218,6 +1217,14 @@ const Shell = ({ page = "home", ...rest }) => {
       ) : (
         layout
       )}
+      {isAiTopUpVisible ? (
+        <ClientSimpleTopUpDialog
+          visible
+          onClose={onCloseAiTopUp}
+          language={language}
+          service=""
+        />
+      ) : null}
     </SectionNavigationProvider>
   );
 };

@@ -136,6 +136,7 @@ const Badges = ({
   isTemplatesFolder,
   onCreateRoom,
   newFilesBadge,
+  pluginBadges,
   className,
   isExtsCustomFilter,
   customFilterExternalLink,
@@ -641,6 +642,7 @@ const Badges = ({
         <div className={styles.badgeWrapperNewBadge}>{newFilesBadge}</div>
       ) : null}
       {showNew && isTile && !isRoom ? newFilesBadge : null}
+      {pluginBadges}
 
       {isFolder && isTile && isFavorite && !isPublicRoom && !isTrashFolder ? (
         <IconButton

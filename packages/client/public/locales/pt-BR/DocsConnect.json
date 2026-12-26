@@ -28,7 +28,7 @@
   "ChipFormats": "Mais de 50 formatos",
   "ChipPlugins": "Plugins e macros",
   "ChipTenantsKeys": "Suas próprias instâncias e chaves",
-  "ChipWhiteLabel": "White-label (Dev Pack)",
+  "ChipWhiteLabel": "Rebranding (Dev Pack)",
   "ConnectedBanner": "<1>Conectado ao {{organizationName}} {{editorsName}}.</1> Seu {{organizationName}} {{editorsName}} agora está usando os editores fornecidos pelo {{service}}.",
   "ConnectToDocs": "Conectar ao {{organizationName}} {{editorsName}}",
   "CopySecretKey": "Copiar chave secreta",

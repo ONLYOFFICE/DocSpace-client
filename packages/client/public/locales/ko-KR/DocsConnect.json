@@ -28,7 +28,7 @@
   "ChipFormats": "50개 이상 포맷",
   "ChipPlugins": "플러그인 및 매크로",
   "ChipTenantsKeys": "나만의 인스턴스 및 키",
-  "ChipWhiteLabel": "화이트 라벨(Dev Pack)",
+  "ChipWhiteLabel": "리브랜딩(Dev Pack)",
   "ConnectedBanner": "<1>{{organizationName}} {{editorsName}}에 연결되었습니다.</1> 이제 {{organizationName}} {{editorsName}}에서 {{service}}가 제공하는 편집기를 사용합니다.",
   "ConnectToDocs": "{{organizationName}} {{editorsName}}에 연결",
   "CopySecretKey": "비밀 키 복사",

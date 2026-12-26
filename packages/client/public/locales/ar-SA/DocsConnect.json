@@ -28,7 +28,7 @@
   "ChipFormats": "أكثر من 50 صيغة",
   "ChipPlugins": "الإضافات والماكرو",
   "ChipTenantsKeys": "المثيلات والمفاتيح الخاصة بك",
-  "ChipWhiteLabel": "العلامة البيضاء (Dev Pack)",
+  "ChipWhiteLabel": "إعادة العلامة التجارية (Dev Pack)",
   "ConnectedBanner": "<1>تم الاتصال بـ {{organizationName}} {{editorsName}}.</1> يستخدم {{organizationName}} {{editorsName}} الخاص بك الآن المحررات التي يوفرها {{service}}.",
   "ConnectToDocs": "الاتصال بـ {{organizationName}} {{editorsName}}",
   "CopySecretKey": "نسخ المفتاح السري",

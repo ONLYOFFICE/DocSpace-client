@@ -28,7 +28,7 @@
   "ChipFormats": "50+ форматов",
   "ChipPlugins": "Плагины и макросы",
   "ChipTenantsKeys": "Собственные экземпляры и ключи",
-  "ChipWhiteLabel": "White-label (Dev Pack)",
+  "ChipWhiteLabel": "Ребрендинг (Dev Pack)",
   "ConnectedBanner": "<1>Подключено к {{organizationName}} {{editorsName}}.</1> Ваш {{organizationName}} {{editorsName}} теперь использует редакторы, предоставляемые {{service}}.",
   "ConnectToDocs": "Подключить к {{organizationName}} {{editorsName}}",
   "CopySecretKey": "Скопировать секретный ключ",

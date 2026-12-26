@@ -28,7 +28,7 @@
   "ChipFormats": "50'den fazla format",
   "ChipPlugins": "Eklentiler ve makrolar",
   "ChipTenantsKeys": "Kendi örnekleriniz ve anahtarlarınız",
-  "ChipWhiteLabel": "Beyaz etiket (Dev Pack)",
+  "ChipWhiteLabel": "Marka özelleştirme (Dev Pack)",
   "ConnectedBanner": "<1>{{organizationName}} {{editorsName}}'a bağlandı.</1> {{organizationName}} {{editorsName}} artık {{service}} tarafından sağlanan düzenleyicileri kullanıyor.",
   "ConnectToDocs": "{{organizationName}} {{editorsName}}'a bağlan",
   "CopySecretKey": "Gizli anahtarı kopyala",

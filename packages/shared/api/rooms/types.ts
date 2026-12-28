@@ -198,6 +198,7 @@ export type TRoom = {
   tags: string[];
   logo: TLogo;
   pinned: boolean;
+  newRoom?: boolean;
   roomType: RoomsType;
   private: boolean;
   inRoom: boolean;

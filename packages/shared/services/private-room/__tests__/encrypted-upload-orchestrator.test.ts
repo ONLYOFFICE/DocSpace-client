@@ -1686,8 +1686,8 @@ describe("The recovery key on upload", () => {
 
       const writes = calls.filter(isRecoveryWrite);
       expect(writes).toHaveLength(1);
-      // A request of its own, right after the uploader's own entry.
-      expect(calls.indexOf(writes[0])).toBe(4);
+      // A request of its own, after the uploader's own entry.
+      expect(calls.indexOf(writes[0])).toBeGreaterThan(3);
       const [, [fileId, entries]] = writes[0] as [
         string,
         [number, Array<{ userId: string; publicKeyId: string; privateKeyEnc: string }>],
@@ -1704,6 +1704,31 @@ describe("The recovery key on upload", () => {
       expect(asWithoutKey(calls.filter((call) => call !== writes[0]))).toEqual(
         EXPECTED_UPLOAD_REQUESTS,
       );
+    });
+
+    it("Upload with a trusted recovery key: the members do not wait for its entry", async () => {
+      trustKey();
+      let store: () => void = () => undefined;
+      const written: string[][] = [];
+      vi.mocked(await results()).mockImplementation(async (_id, keys) => {
+        written.push(keys.map((key) => key.userId));
+        if (keys.some((key) => key.userId === RECOVERY_KEY.id))
+          await new Promise<void>((resolve) => (store = resolve));
+        return { skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] };
+      });
+
+      let ended = false;
+      const upload = recordUpload({ recoveryKey: RECOVERY_KEY }, UPLOADER).then(() => {
+        ended = true;
+      });
+      await vi.waitFor(() => expect(written).toContainEqual(["user-2"]));
+      await vi.waitFor(() => expect(written).toContainEqual([RECOVERY_KEY.id]));
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      // The file key is erased when the upload ends, so it waits for the entry.
+      expect(ended).toBe(false);
+
+      store();
+      await upload;
     });
 
     it.each([

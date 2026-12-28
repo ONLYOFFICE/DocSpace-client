@@ -708,7 +708,8 @@ async function wrapDekForSelfAndRoom(args: {
       : new EncryptedWrapError(ownEntryError);
   }
 
-  await writeRecoveryKeyEntry(fileId, dek, userId);
+  // Beside the shares of the members, who do not wait for it; it never rejects.
+  const recoveryEntry = writeRecoveryKeyEntry(fileId, dek, userId);
 
   const fanOutToRoom = async (): Promise<TRoomShare> => {
     let readMembers: string[] = [];
@@ -802,7 +803,12 @@ async function wrapDekForSelfAndRoom(args: {
     }
   };
 
-  return serializeFanOut ? serializeFanOut(fanOutToRoom) : fanOutToRoom();
+  try {
+    return await (serializeFanOut ? serializeFanOut(fanOutToRoom) : fanOutToRoom());
+  } finally {
+    // The caller erases the file key once this returns.
+    await recoveryEntry;
+  }
 }
 
 /** A file downloaded without decryption is decrypted and uploaded again under a new key. */

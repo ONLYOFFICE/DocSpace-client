@@ -157,6 +157,24 @@ describe("The tab names the people whose returned files rest on a former key", (
     expect(screen.getByText("Name of u1", { exact: true })).toBeInTheDocument();
   });
 
+  it.each([
+    ["no answer", new Error("no answer"), 2],
+    ["a removed person", Object.assign(new Error("404"), { response: { status: 404 } }), 1],
+  ])("A profile is asked for again with the next list: %s", async (_name, failure, times) => {
+    vi.mocked(getUserById).mockClear();
+    vi.mocked(getUserById).mockRejectedValueOnce(failure);
+    vi.mocked(getFormerRecoveryKeyUsers).mockResolvedValue({ users: users("u1", "u2"), hasMore: false });
+    renderTab([ordinary]);
+    await screen.findByText("Name of u2");
+
+    await userEvent.click(screen.getAllByRole("button", { name: "Common:RestoreAccess" })[1]);
+    await userEvent.click(await screen.findByRole("button", { name: "end" }));
+
+    await waitFor(() => expect(getFormerRecoveryKeyUsers).toHaveBeenCalledTimes(2));
+    const asked = () => vi.mocked(getUserById).mock.calls.filter(([id]) => id === "u1");
+    await waitFor(() => expect(asked()).toHaveLength(times));
+  });
+
   it("Several pages", async () => {
     vi.mocked(getFormerRecoveryKeyUsers)
       .mockResolvedValueOnce({ users: users("u1"), hasMore: true })

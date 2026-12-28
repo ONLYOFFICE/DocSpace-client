@@ -60,12 +60,14 @@ import { useStores } from "SRC_DIR/store/useStore";
 import styles from "./OrganizationKey.module.scss";
 import { KeyDialogAnnouncement } from "@docspace/shared/dialogs/key-dialog-announcement";
 import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-close-guard";
+import { answerOf } from "@docspace/shared/services/encryption/recovery-key-errors";
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 import { useRefocusAfterFailure } from "@docspace/shared/dialogs/key-dialog-refocus";
 
 /**
- * Profiles by id, each asked for once; one that could not be read is asked for
- * again with the next list, or by the third value, which reports the error.
+ * Profiles by id, each asked for once. One that could not be read is asked for
+ * again with the next list, unless the person was removed and has none; the
+ * third value reads one at once and reports the error.
  */
 export const usePeople = () => {
   const [people, setPeople] = useState<Record<string, TUser>>({});
@@ -79,7 +81,9 @@ export const usePeople = () => {
     ids.forEach((id) => {
       if (asked.current.has(id)) return;
       asked.current.add(id);
-      loadPerson(id).catch(() => asked.current.delete(id));
+      loadPerson(id).catch((error) => {
+        if (answerOf(error)?.status !== 404) asked.current.delete(id);
+      });
     });
   }, [loadPerson]);
   return [people, loadPeople, loadPerson] as const;

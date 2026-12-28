@@ -356,7 +356,8 @@ describe("FilesStore.removeWebsites on a list not loaded to its end", () => {
       _: unknown,
       request: { startIndex?: number | null; page: number; pageCount: number },
     ) => {
-      const from = request.startIndex ?? request.page * request.pageCount;
+      // As the filter sends it: a start of 0 gives way to the page's own.
+      const from = request.startIndex || request.page * request.pageCount;
       const to = from + Math.min(request.pageCount, 100);
       const all = [
         ...base.websites.map((id) => ({ website: id })),
@@ -553,6 +554,27 @@ describe("FilesStore.removeWebsites on a list not loaded to its end", () => {
     await vi.waitFor(() => expect(fileIds(store)).toEqual(range(100, 197)));
 
     expect(store.websites.map((w) => w.id)).toEqual([3, 4, 5]);
+  });
+
+  it("reads the list again from its start when more than its first page is loaded", async () => {
+    vi.useFakeTimers();
+    const server = serverBase([1, 2, 3, 4, 5], range(100, 350));
+    const store = openBase([1, 2, 3, 4, 5], range(100, 350), 100);
+
+    // The second page is loaded, then the server deletes two websites and
+    // reports one of them: the list is read again, two hundred items.
+    await store.fetchMoreFiles();
+    expect(store.filter.page).toBe(1);
+
+    server.deleteWebsites(1, 2);
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 1));
+    await removeDeleted();
+    await vi.waitFor(() => expect(store.websites.map((w) => w.id)).toEqual([3, 4, 5]));
+
+    // From the first item of the list, not from the page the list is on.
+    expect(fileIds(store)).toEqual(range(100, 197));
+    // The filter the list pages by stays on its page.
+    expect(store.filter.page).toBe(1);
   });
 
   it("removes no row of the room that is open now for a website deleted in the one left", async () => {

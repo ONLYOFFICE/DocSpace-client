@@ -437,6 +437,10 @@ const readListRange = async (
 
   for (let start = from; start < to; start += MAX_READ_COUNT) {
     const requestFilter = self.filter.clone();
+    // The filter sends the start of its own page in place of a start of 0
+    // (`startIndex || page * pageCount`): past the first page, a read from
+    // the start of the list would begin at that page.
+    requestFilter.page = 0;
     requestFilter.startIndex = start;
     requestFilter.pageCount = Math.min(to - start, MAX_READ_COUNT);
 

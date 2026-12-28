@@ -70,14 +70,14 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | Without overwrite: Keep both preselected | `packages/shared/dialogs/conflict-resolve/ConflictResolve.test.tsx:90`; `ConflictResolve:71-123` | UNIT-CONFIRMED |
 | Cancel closes | `packages/shared/dialogs/conflict-resolve/ConflictResolve.test.tsx:101` | UNIT-CONFIRMED |
 | **Duplicating** | | |
-| Duplicate runs and loops the operation | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:188` | UNIT-CONFIRMED |
+| Duplicate runs and loops the operation | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:191` | UNIT-CONFIRMED |
 | **Moving to the Trash** | | |
 | Dialog text: Trash, 30 days, "Don't ask again" | `delete-dialog.spec.ts:144-166` | E2E-CONFIRMED |
 | Hint points to My profile → File management | `delete-dialog.spec.ts:168-184` | E2E-CONFIRMED |
 | Without the box: asks again, nothing written | `delete-dialog.spec.ts:186-199` | E2E-CONFIRMED |
 | Cancel with the box: nothing written, asks again | `delete-dialog.spec.ts:201-215` | E2E-CONFIRMED |
-| Confirm with the box: setting off, next Delete runs at once | `delete-dialog.spec.ts:217-235`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:269-298` | E2E-CONFIRMED |
-| Item moved to the Trash | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:227, 234` | UNIT-CONFIRMED |
+| Confirm with the box: setting off, next Delete runs at once | `delete-dialog.spec.ts:217-235`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:272-301` | E2E-CONFIRMED |
+| Item moved to the Trash | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:230, 237` | UNIT-CONFIRMED |
 | **Deleting for good** | | |
 | Permanent wording, item named, plural for several; Trash wording kept where it applies | `packages/client/src/components/dialogs/DeleteDialog/__tests__/DeleteDialog.helper.test.tsx:72-113` | UNIT-CONFIRMED |
 | Empty Trash of the viewed section, whole Trash without one | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.empty.test.ts:29, 55, 79` | UNIT-CONFIRMED |
@@ -86,10 +86,10 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Operation progress** | | |
 | Progress until the server reports completion (download, empty Trash, mark as read) | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.operations.test.ts:28`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.empty.test.ts:29`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.misc.test.ts:71` | UNIT-CONFIRMED |
 | Deletion toast links to the section's Trash; move toast to the destination | `packages/client/src/store/__tests__/SecondaryProgressDataStore.trashToast.test.tsx:100, 128` | UNIT-CONFIRMED |
-| Stopped deletion reloads instead of pruning | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:121, 157` | UNIT-CONFIRMED |
+| Stopped deletion reloads instead of pruning | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:124, 160` | UNIT-CONFIRMED |
 | **Downloading** | | |
-| Single file opens its address | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:96, 789` | UNIT-CONFIRMED |
-| Several items or a folder: archive with progress | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:343, 401, 419`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.operations.test.ts:28` | UNIT-CONFIRMED |
+| Single file opens its address | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:99, 811` | UNIT-CONFIRMED |
+| Several items or a folder: archive with progress | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.deleteDownload.test.ts:346, 404, 422`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.operations.test.ts:28` | UNIT-CONFIRMED |
 | Download as: formats, passwords, Continue disabled until given | `packages/shared/dialogs/download-dialog/DownloadDialog.test.tsx:103-191` | UNIT-CONFIRMED |
 | **Locking a file** | | |
 | `lockFile` sets and clears the lock | `packages/shared/api/files/index.ts:1161` | CODE-ONLY |

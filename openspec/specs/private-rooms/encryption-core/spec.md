@@ -1056,7 +1056,7 @@ The system SHALL let the portal owner and recovery administrators change the rec
 - **THEN** it is refused and no request is sent
 
 ### Requirement: An announced recovery key the settings do not show yet is read again
-The system SHALL, when the portal announces a recovery key whose id or state the files settings read afterwards do not carry, read the settings again with pauses until both appear or five minutes have passed. A later announcement SHALL supersede the waiting one. Meanwhile the client SHALL hold the key of the last settings it read.
+The system SHALL, when the portal announces a recovery key whose id or state the files settings read afterwards do not carry, read the settings again with pauses until both appear, the key the client held is gone from them, or five minutes have passed. A later announcement SHALL supersede the waiting one. Meanwhile the client SHALL hold the key of the last settings it read.
 
 #### Scenario: Id appears on a later read
 - **WHEN** the announced id is missing from the first read and present in a later one
@@ -1073,6 +1073,14 @@ The system SHALL, when the portal announces a recovery key whose id or state the
 #### Scenario: State appears on a later read
 - **WHEN** the key is announced as disabled or enabled and the first read carries its id with the state before
 - **THEN** the settings are read again, and the client holds the announced state once a read carries it
+
+#### Scenario: Key deleted
+- **WHEN** the key the client holds is announced and a read carries no key
+- **THEN** the client holds no key and stops reading
+
+#### Scenario: Earlier read that answers later
+- **WHEN** a settings read that started earlier answers after a later one
+- **THEN** the client keeps the key of the later read
 
 ### Requirement: The recovery key is pinned per user under a constant name
 The system SHALL pin the recovery key of the portal per current user under one constant name, in the store that holds the pins of peers, and never under the id of the key. A recovery key that differs from the pin in its public key or its id SHALL be a changed key, never a first sight. The pin SHALL be made and compared only while the personal key is unlocked. A pin that cannot be read or stored SHALL leave the key untrusted.
@@ -1254,6 +1262,10 @@ The system SHALL add one version 3 entry for the recovery key to a file it uploa
 - **WHEN** the public key of the recovery key is one the key exchange refuses
 - **THEN** no entry is written and no file key is sent anywhere for it
 
+#### Scenario: Upload while the trust is being decided
+- **WHEN** an upload ends while the trust of the recovery key is still being decided, right after the personal key was unlocked
+- **THEN** the entry waits for that decision for five seconds at most and is written when the key is trusted; the shares of the members do not wait
+
 ### Requirement: Invitation, link creation and member re-wrap write no entry for the recovery key
 The system SHALL NOT add an entry for the recovery key when a member is invited, a link is created or files are re-wrapped for members. The recovery key SHALL NOT be treated as a member: no name is requested for its id, and it appears in no message about skipped or unreachable members.
 
@@ -1336,6 +1348,10 @@ The system SHALL, once the recovery key is active and pinned, existing files are
 #### Scenario: Key trusted while an earlier run is ending
 - **WHEN** the user trusts the changed recovery key, or the key is enabled or the personal key unlocked again, before the run that stops for it has ended
 - **THEN** the pass runs once more after that run, for the key trusted now
+
+#### Scenario: Decision taken back and given again
+- **WHEN** the user declines existing files and allows them again on the same page
+- **THEN** the pass runs once more, for the files uploaded meanwhile too
 
 ### Requirement: The client shows a pass that writes as an operation
 The system SHALL show, in the client, a run of the pass that writes entries in the panel of operations with the text Common:ReEncryptingFiles, as the re-wrap for invited members is shown, and SHALL show nothing for a run with nothing to write.
@@ -1528,6 +1544,10 @@ The system SHALL stop writing entries for the recovery key the moment the files 
 - **WHEN** the key is changed on another screen while the pass or a recovery runs
 - **THEN** both stop before their next write
 
+#### Scenario: Another key in the settings
+- **WHEN** the settings come with another key than the trusted one, and the decision about it is still running
+- **THEN** no entry is written for the former key
+
 ### Requirement: A replaced recovery key stops being active at once
 The system SHALL stop counting a recovery key as active as soon as the files settings carry another key, and SHALL count the new key as active only once its fingerprint is computed. When the server names the id of the recovery key among the recipients it skipped in a file-key write, the system SHALL read the files settings again. Ids of the recovery key SHALL be compared without regard to case.
 
@@ -1668,6 +1688,10 @@ The system SHALL, on a device that holds no confirmed pin of the recovery key th
 #### Scenario: Disabled key
 - **WHEN** the recovery key of the settings is disabled and an issued file is read on a device without a confirmed pin
 - **THEN** the same dialog is shown, and trusting the key opens the file and writes no entry for the key
+
+#### Scenario: Confirmed in another tab
+- **WHEN** the user confirms the key in another tab or on another device while the dialog is open
+- **THEN** the dialog closes, the file opens, and this page writes no second record
 
 ### Requirement: An opened issued entry is replaced by the user's own entry
 The system SHALL, in the client, after it opened entries issued by the organization, write the user's own entry in their place, several files in one read and one write, with the personal key taken from its cache. An entry the server does not let the user replace SHALL stay issued and keep opening by the pin, with no error and no new attempt on that page. An issued entry that nothing opened SHALL NOT be rewritten, and an entry that is already the user's own SHALL NOT be written or counted.

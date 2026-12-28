@@ -1302,6 +1302,10 @@ The system SHALL treat an encrypted file as wrapped for a key the user no longer
 - **WHEN** the user deleted their key and imported the same key again from its export, so that the wraps of earlier files name a key id that the key list no longer holds
 - **THEN** those files download, copy, move and open as before, and Common:EncryptedFileKeyReplaced is not shown
 
+#### Scenario: Entry issued by the organization for a former key
+- **WHEN** the entry was issued with a confirmed key of the organization, names a personal key that is not in the user's key list, and does not open
+- **THEN** the file is reported and marked as one wrapped for a key the user no longer holds
+
 ### Requirement: A private room names the files wrapped for a key the user no longer holds
 The system SHALL show a notice (Common:PrivateRoomReplacedKeyBarTitle, Common:PrivateRoomReplacedKeyBarText with the number of files) above the file list of a private room, or of a folder inside one, while files wrapped for a key the user no longer holds are among the loaded items. The notice SHALL be shown on every visit and SHALL NOT be dismissible. It SHALL NOT be shown together with the locked-key block.
 
@@ -1486,3 +1490,18 @@ The system SHALL report the end of a copy or a duplicate of encrypted files, int
 #### Scenario: Upload from the device
 - **WHEN** the user uploads a file from the device into a private room
 - **THEN** Common:ItemsSuccessfullyUploaded is shown as before
+
+### Requirement: A file the organization issued says why it does not open
+The system SHALL, when one file whose key the organization issued does not open in a download, a copy, a move or the media viewer because the key of the organization is not confirmed on the device, show Common:EncryptedFileIssuedUnconfirmedHint, and Common:EncryptedFileIssuedClosedHint when only a new return of the access opens it. A toast SHALL name the failed operation above that text.
+
+#### Scenario: Key not confirmed
+- **WHEN** the user downloads or copies one such file and does not trust the key in the dialog
+- **THEN** Common:EncryptedFileIssuedUnconfirmedHint is shown and nothing is saved or uploaded
+
+#### Scenario: Access to be returned again
+- **WHEN** the user downloads or copies one file issued with a former key whose words may be known to others
+- **THEN** Common:EncryptedFileIssuedClosedHint is shown
+
+#### Scenario: One of several
+- **WHEN** such a file is one of several in the operation
+- **THEN** it is named in the report of the batch as before

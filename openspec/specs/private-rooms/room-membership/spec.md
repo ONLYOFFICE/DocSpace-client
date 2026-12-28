@@ -205,6 +205,10 @@ The system SHALL report Common:EncryptedReencryptPartialFailure with the failure
 - **WHEN** the server announces a change of the file keys of the room whose members are shown, on a portal with a recovery key
 - **THEN** the pending markers of its members are read again; on a portal without a recovery key nothing is read
 
+#### Scenario: Many changes in a row
+- **WHEN** the server announces many changes of the file keys of the shown room within a second
+- **THEN** the pending markers are read once for all of them, and never by two requests at a time
+
 ### Requirement: Member removal confirmation for encrypted rooms
 The system SHALL always ask for confirmation before removing a member from a private room, using Common:RemoveUserFromEncryptedRoomWarning as the confirmation text.
 

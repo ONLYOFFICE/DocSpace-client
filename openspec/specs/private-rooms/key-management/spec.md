@@ -1821,6 +1821,10 @@ The system SHALL let the portal owner and every recovery administrator create th
 - **WHEN** the panel of the creation is opened on a page that does not know yet of a key another administrator created
 - **THEN** the settings are read again before any words are made, Common:OrganizationKeyCreatedByOther is shown, and the panel closes with no words made
 
+#### Scenario: Enter key
+- **WHEN** the caller presses Enter in a field of the second or the third step
+- **THEN** the step goes on as with its button, and nothing happens while that button is disabled
+
 ### Requirement: The tab shows the fingerprint and the recovery administrators
 The system SHALL show to the portal owner and to recovery administrators, with or without a key, the list of recovery administrators (Common:OrganizationKeyAdminsTitle) with the portal owner first, marked Common:OrganizationKeyAdminsOwnerFixed and not removable, and, with an active key, the fingerprint of the key. Only DocSpace administrators SHALL be offered for the list. Common:OrganizationKeyAdminsRightsText SHALL say what the listed may do and that the list does not replace the words.
 
@@ -2032,6 +2036,10 @@ The system SHALL raise the dialog Common:RecoveryKeyIssuedFileTitle in the clien
 #### Scenario: Changed key
 - **WHEN** an issued file is read while a change of the recovery key waits for the user or was refused on this page
 - **THEN** this dialog is not shown, and the change is offered by the change dialog only
+
+#### Scenario: Answered in another tab
+- **WHEN** the user trusts the key in another tab while the dialog is open
+- **THEN** the dialog closes and the files open
 
 ### Requirement: Returned access is announced once
 The system SHALL show in the client one notice (Common:RecoveryKeyAccessReturnedNotice) with the number of files, after it replaced entries issued by the organization by the user's own. A file SHALL NOT be counted in a second notice, on this device or on another. The client learns of returned access when a file opens with an issued entry: it SHALL NOT wait for an announcement of the server and SHALL NOT ask for one.
@@ -2290,7 +2298,7 @@ The system SHALL offer the action Common:OrganizationKeyRoomAssignOwner on every
 
 #### Scenario: Person without the keys
 - **WHEN** the server refuses the person because they do not hold the keys of the files
-- **THEN** Common:OrganizationKeyRoomAssignOwnerNeedsKeys is shown with the action that hands the keys to that member, and the owner is unchanged
+- **THEN** Common:OrganizationKeyRoomAssignOwnerNeedsKeys is shown with the action Common:RestoreAccess, which opens the hand-out of the keys to that member at once, and the owner is unchanged
 
 #### Scenario: Files that rest on the former key
 - **WHEN** the server refuses the person for the keys of the files, and the row of the room counts files prepared with the former key only
@@ -2397,6 +2405,10 @@ The system SHALL offer Common:OrganizationKeyCheckWrapsDelete only on a result t
 #### Scenario: Deletion refused for a room
 - **WHEN** the server refuses the deletion for one room for another reason than the password
 - **THEN** the entries of the other rooms are deleted, the number shown is the number deleted, and the entries of the refused room stay shown and offered for deletion
+
+#### Scenario: Password refused after a part was deleted
+- **WHEN** the server refuses the password after the entries of some rooms were deleted
+- **THEN** the dialog of the password closes, the number shown is the number deleted, and the entries left stay shown and offered for deletion
 
 ### Requirement: The tab shows a disabled organization key and what can be done with it
 
@@ -2594,6 +2606,10 @@ The system SHALL offer, for a file whose own entry does not open with the user's
 - **WHEN** the server refuses the removal with 409, because no other user and no recovery key holds the key of the file
 - **THEN** the dialog says so with Common:RequestAccessAgainRefused and offers only to close it, and the file stays as it was
 
+#### Scenario: Many such files
+- **WHEN** more than five files of the open folder can be asked for
+- **THEN** five are shown under Common:PrivateRoomReplacedKeyBarTitle, and Common:ShowMore shows the others
+
 ### Requirement: The change asks whether the words may be known to others
 The system SHALL ask in the first step of the change for the reason: an ordinary change (Common:OrganizationKeyReplaceOrdinary) or words that may be known to others (Common:OrganizationKeyReplaceExposed), with neither chosen beforehand. The second SHALL say what it closes and what it does not change (Common:OrganizationKeyReplaceExposedText).
 
@@ -2729,6 +2745,10 @@ The system SHALL show to the portal owner and to recovery administrators of a po
 - **WHEN** Common:RestoreAccess is pressed for one user, whose profile is still being read, and then for another
 - **THEN** the recovery opens for the user pressed last; the late answer for the first one, a profile or an error, changes nothing, whether that recovery is open or closed by then
 
+#### Scenario: Name that could not be read
+- **WHEN** the profile of a listed user could not be read
+- **THEN** Common:Unknown stands for the name, and Common:RestoreAccess stays available
+
 ### Requirement: The recovery of a user says when files may rest on the former key
 The system SHALL show in the recovery of a user, next to the number of files that cannot be returned, Common:RestoreAccessFormerKey while a change of the key is unfinished: some of them may be prepared with the former key only and can be returned after they were carried over.
 
@@ -2860,6 +2880,18 @@ The system SHALL keep an open tab of the organization key, with its open panel, 
 #### Scenario: Administrator outside the list, no active key left
 - **WHEN** the key is disabled or deleted while a DocSpace administrator the list does not name has the tab open
 - **THEN** the first tab of the category is shown
+
+#### Scenario: Key disabled or deleted, panel of the change open
+- **WHEN** another administrator disables or deletes the key while the panel of the change is open
+- **THEN** Common:OrganizationKeyStateChanged is shown once and the panel closes
+
+#### Scenario: Changed key whose fingerprint is not ready
+- **WHEN** another administrator changes the key while the panel of the change is open, and the fingerprint of the new key is not ready yet
+- **THEN** the panel closes at once with Common:OrganizationKeyStateChanged
+
+#### Scenario: Dialog open while the key is disabled
+- **WHEN** another administrator disables, changes or deletes the key while a dialog of the tab runs an operation
+- **THEN** the operation stops before its next write, the dialog stays open with its result, and the tab shows the key of the settings once the dialog is closed
 
 ### Requirement: The list of recovery administrators is changed as it is when it is saved
 The system SHALL apply the one addition or removal the caller asked for to the list the tab holds at the moment the password is sent, not to the list at the moment of the choice, so that a change somebody else saved meanwhile stays. An addition the list has no room for any more SHALL NOT be sent, and Common:OrganizationKeyAdminsLimitReached SHALL say so.
@@ -3016,3 +3048,14 @@ The system SHALL show the organization key in its tab under a heading with a bad
 #### Scenario: Phone
 - **WHEN** the tab is open on a phone
 - **THEN** the date and the fingerprint stand under their labels, and nothing is cut or scrolled sideways
+
+### Requirement: The recovery key is not mentioned where private rooms are not offered
+The system SHALL, on a page where the Private section is not available, show no notice about the recovery key and start no pass over existing files. Both SHALL come with the next page on which the section is available.
+
+#### Scenario: Frame whose host did not opt in
+- **WHEN** a user with an unlocked personal key opens the client in a frame without the `privateRooms` property
+- **THEN** no notice about the recovery key is shown and no pass starts
+
+#### Scenario: App switched off
+- **WHEN** the E2E rooms app is off on a standalone portal
+- **THEN** no notice about the recovery key is shown and no pass starts

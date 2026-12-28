@@ -10,4 +10,4 @@ One task is one commit with its tick. Type check in every touched package: `pnpm
 ## 2. After the server code (`../server` at 3c25dfce95)
 
 - [x] 2.1 Shared: the mock of the change and of the deletion, their contract tests and the requirements of `server-contract` follow the server code at that commit. Verify: `cd packages/shared && pnpm exec vitest run __mocks__/handlers/privacyroom`.
-- [ ] 2.2 E2E specs of the recovery key under Docker (`cd packages/client && pnpm test:e2e:docker:dev portal-settings-organization-key`), `openspec validate --all --strict`.
+- [x] 2.2 E2E specs of the recovery key under Docker (`cd packages/client && pnpm test:e2e:docker:dev portal-settings-organization-key`), `openspec validate --all --strict`.

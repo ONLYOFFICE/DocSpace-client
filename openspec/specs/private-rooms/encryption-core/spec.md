@@ -1033,7 +1033,7 @@ The system SHALL, when the answer to the registration of a recovery key does not
 - **THEN** the read counts as one that found no key, the same public key is sent again, and the owner is told of a failure only when the requests are used up
 
 ### Requirement: The recovery key is changed through the steps of the creation
-The system SHALL let the portal owner and recovery administrators change the recovery key, with or without files wrapped for it, through the three steps of the creation, with the answer whether the words of the former key may be known to others. A change whose answer does not arrive SHALL be sent again with the same public key, and the answer that the portal already has that key SHALL end it as a success. It SHALL report a refusal with its cause and leave the published key as it is.
+The system SHALL let the portal owner and recovery administrators change the recovery key, with or without files wrapped for it, through the three steps of the creation, with the answer whether the words of the former key may be known to others. The change SHALL name the key it replaces, the one the steps were opened for. A change whose answer does not arrive SHALL be sent again as it was. It SHALL report a refusal with its cause and leave the published key as it is.
 
 #### Scenario: Key replaced
 - **WHEN** the caller confirms new words and the server accepts the change
@@ -1048,15 +1048,19 @@ The system SHALL let the portal owner and recovery administrators change the rec
 - **THEN** the refusal is reported with that cause and the published key stays
 
 #### Scenario: Answer to a replacement lost
-- **WHEN** the answer to a change does not arrive and the same public key is sent again
+- **WHEN** the answer to a change does not arrive and the same request is sent again
 - **THEN** the answer carrying that public key ends the change as a success with its id, and no new words are generated
 
 #### Scenario: Replacement before confirmation
 - **WHEN** a change is asked for a generated key whose words were not confirmed
 - **THEN** it is refused and no request is sent
 
+#### Scenario: Another key by then
+- **WHEN** the server refuses the change because the key it names is not the current one any more
+- **THEN** the refusal is reported and the published key stays
+
 ### Requirement: An announced recovery key the settings do not show yet is read again
-The system SHALL, when the portal announces a recovery key whose id or state the files settings read afterwards do not carry, read the settings again with pauses until both appear, the key the client held is gone from them, or five minutes have passed. A later announcement SHALL supersede the waiting one. Meanwhile the client SHALL hold the key of the last settings it read.
+The system SHALL, when the portal announces a recovery key whose id or state the files settings read afterwards do not carry, read the settings again with pauses until both appear, the key the client held is gone from them, or five minutes have passed. For a key announced as deleted it SHALL read them until they do not carry that key. A later announcement SHALL supersede the waiting one. Meanwhile the client SHALL hold the key of the last settings it read.
 
 #### Scenario: Id appears on a later read
 - **WHEN** the announced id is missing from the first read and present in a later one
@@ -1081,6 +1085,10 @@ The system SHALL, when the portal announces a recovery key whose id or state the
 #### Scenario: Earlier read that answers later
 - **WHEN** a settings read that started earlier answers after a later one
 - **THEN** the client keeps the key of the later read
+
+#### Scenario: Key deleted, page that never held it
+- **WHEN** a key is announced as deleted on a page that holds no key or another one, and a read does not carry it
+- **THEN** the client stops reading and holds what that read gave
 
 ### Requirement: The recovery key is pinned per user under a constant name
 The system SHALL pin the recovery key of the portal per current user under one constant name, in the store that holds the pins of peers, and never under the id of the key. A recovery key that differs from the pin in its public key or its id SHALL be a changed key, never a first sight. The pin SHALL be made and compared only while the personal key is unlocked. A pin that cannot be read or stored SHALL leave the key untrusted.

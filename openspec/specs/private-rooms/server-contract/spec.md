@@ -1314,7 +1314,7 @@ The server SHALL create the recovery key of a self-hosted portal from a 32-byte 
 - **THEN** the server answers 400 and creates nothing
 
 ### Requirement: A change of the recovery key is announced to open pages
-The server SHALL announce the creation of the recovery key, its replacement and every change of its state to the open pages of the portal's signed-in users. The announcement carries the id and the state of the key only, never its public key. A page that receives it SHALL read the files settings again and take the key from that answer.
+The server SHALL announce the creation of the recovery key, its replacement, every change of its state and its deletion to the open pages of the portal's signed-in users. The announcement carries the id and the state of the key only, never its public key. A page that receives it SHALL read the files settings again and take the key from that answer.
 
 #### Scenario: Key created
 - **WHEN** the owner creates the recovery key while another user has a page open
@@ -1324,6 +1324,10 @@ The server SHALL announce the creation of the recovery key, its replacement and 
 #### Scenario: Key replaced
 - **WHEN** the owner replaces a recovery key that has no wraps while another user has a page open
 - **THEN** that page receives the new id and reads the files settings again
+
+#### Scenario: Key deleted
+- **WHEN** the key is deleted, by the owner or by the server on its date
+- **THEN** open pages receive its id with the state `deleted`
 
 ### Requirement: The entry of the recovery key is written once per file
 The server SHALL store the file-key entry of the active recovery key only when the file has none for that key, and SHALL keep a stored one without failing the request or the entries of the other recipients. It SHALL accept that entry only as a version 3 wrap whose maker's id is the caller's and whose key id is the id of the recovery key. While the portal has no active recovery key, an entry for that id SHALL be skipped as one for an unknown recipient.
@@ -1443,7 +1447,7 @@ The server SHALL NOT list the recovery key in the answer of the room member publ
 - **THEN** the answer does not report the recovery key
 
 ### Requirement: The recovery key is changed by the owner or a recovery administrator
-The server SHALL change the recovery key of a self-hosted portal to a new 32-byte X25519 public key sent by the portal owner or a recovery administrator, whether or not files have entries for the current key, and SHALL answer 200 with the new key under a new id, issued as at creation. The key before it SHALL become a former key that keeps its entries. The request SHALL say whether the words of that key may be known to others. The server SHALL announce the new id to open pages.
+The server SHALL change the recovery key of a self-hosted portal to a new 32-byte X25519 public key sent by the portal owner or a recovery administrator, with or without entries for the current key, and SHALL answer 200 with the key under a new id, issued as at creation. The request SHALL carry the id of the key it replaces and say whether its words may be known to others. That key SHALL become a former key that keeps its entries. The server SHALL announce the new id to open pages.
 
 #### Scenario: Key without wraps replaced
 - **WHEN** the owner or a recovery administrator sends a new public key while no file has an entry for the current recovery key
@@ -1478,8 +1482,16 @@ The server SHALL change the recovery key of a self-hosted portal to a new 32-byt
 - **THEN** the server answers 400 and replaces nothing
 
 #### Scenario: The public key the portal already has
-- **WHEN** the public key of the current recovery key is sent, as after a lost answer
+- **WHEN** the public key of the current recovery key is sent with any id, as after a lost answer
 - **THEN** the server answers 200 with the current key and changes nothing
+
+#### Scenario: Id of the replaced key missing
+- **WHEN** the request carries no id, or one of zeros
+- **THEN** the server answers 400 and replaces nothing
+
+#### Scenario: Another key by then
+- **WHEN** the request carries an id that is not the one of the current key, and a public key that is not the current one
+- **THEN** the server answers 409 and the stored keys stay as they were
 
 ### Requirement: Files of a room without an entry for the recovery key are reported
 The server SHALL report, to a member who may create in an active private room of a self-hosted portal, the ids of the files of the room, subfolders included, that hold an entry of the caller and none for the active recovery key, in ascending order, page by page after a given file id, with a mark that more follow. It SHALL refuse an archived room and answer an empty list while the portal has no active recovery key, and SHALL leave the report of missing member keys as it is.

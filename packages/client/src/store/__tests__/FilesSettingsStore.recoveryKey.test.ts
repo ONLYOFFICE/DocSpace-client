@@ -341,11 +341,8 @@ describe("An announced recovery key the settings do not show yet is read again",
       return settingsWith(answer());
     });
   };
-  const announce = (id: string) =>
-    (announcementListener() as unknown as (data: object) => void)({
-      id,
-      state: "active",
-    });
+  const announce = (id: string, state = "active") =>
+    (announcementListener() as unknown as (data: object) => void)({ id, state });
   const EVERY_READ_AT = [
     0, 2000, 5000, 10000, 40000, 70000, 100000, 130000, 160000, 190000,
     220000, 250000, 280000,
@@ -386,6 +383,25 @@ describe("An announced recovery key the settings do not show yet is read again",
 
     expect(readTimes(start)).toEqual(EVERY_READ_AT);
     expect(store.recoveryKey).toEqual(KEY);
+  });
+
+  it.each([
+    ["disabled", "active"],
+    ["active", "disabled"],
+  ])("State appears on a later read: %s", async (announced, before) => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith({ ...KEY, state: before }));
+    const start = Date.now();
+    answerReads(() => ({
+      ...KEY,
+      state: Date.now() - start >= 5000 ? announced : before,
+    }));
+
+    announce(KEY.id, announced);
+    await vi.advanceTimersByTimeAsync(400000);
+
+    expect(readTimes(start)).toEqual([0, 2000, 5000]);
+    expect(store.recoveryKey?.state).toBe(announced);
   });
 
   it("Newer announcement", async () => {

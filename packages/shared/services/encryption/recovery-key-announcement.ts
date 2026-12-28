@@ -44,7 +44,7 @@ import { rereadAfterMs } from "./recovery-key-reread";
  *
  * Only the answer to the latest announcement is applied. Another instance of
  * the files service may still serve settings without the announced key, so
- * they are read again with pauses until its id shows.
+ * they are read again with pauses until its id and state show.
  */
 // Spec: private-rooms/encryption-core, "An announced recovery key the settings do not show yet is read again"
 export function onRecoveryKeyAnnounced(
@@ -55,7 +55,7 @@ export function onRecoveryKeyAnnounced(
   let rereadTimer: ReturnType<typeof setTimeout> | undefined;
   // Not in ui-kit's SocketEvents; carries the key's id and state only.
   const event = "s:change-recovery-key" as unknown as SocketEvents;
-  const onAnnounced = ((data?: { id?: string }) => {
+  const onAnnounced = ((data?: { id?: string; state?: string }) => {
     const announcement = ++latestAnnouncement;
     clearTimeout(rereadTimer);
     const announcedId = data?.id?.toLowerCase();
@@ -66,7 +66,11 @@ export function onRecoveryKeyAnnounced(
         .then((settings) => {
           if (announcement !== latestAnnouncement) return false;
           apply(settings);
-          return settings.recoveryKey?.id?.toLowerCase() === announcedId;
+          const key = settings.recoveryKey;
+          return (
+            key?.id?.toLowerCase() === announcedId &&
+            (!data?.state || key?.state === data.state)
+          );
         })
         .catch(() => false)
         .then((settled) => {

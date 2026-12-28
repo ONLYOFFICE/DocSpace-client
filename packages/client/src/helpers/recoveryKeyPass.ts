@@ -36,6 +36,7 @@
 import uniqueid from "lodash/uniqueId";
 
 import { OPERATIONS_NAME } from "@docspace/shared/constants";
+import { getTrustedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key-trust";
 import {
   type PassOutcome,
   type PassProgress,
@@ -57,46 +58,57 @@ let current: {
   listeners: Set<(progress: PassProgress) => void>;
 } | null = null;
 
-/** Runs the pass and shows it in the panel of operations; a call while the page runs one joins it. */
+/**
+ * Runs the pass and shows it in the panel of operations; a call while the page
+ * runs one joins it, and runs its own when that one stopped for a key trusted
+ * again by then.
+ */
 // Spec: private-rooms/encryption-core, "The client shows a pass that writes as an operation"
-export const runPassAsOperation = (
+// Spec: private-rooms/encryption-core, "Existing files are covered by a pass in the background"
+export const runPassAsOperation = async (
   userId: string,
   setOperation?: SetOperation,
   onProgress?: (progress: PassProgress) => void,
 ): Promise<PassOutcome> => {
-  if (!current) {
-    const operation = OPERATIONS_NAME.roomReencryption;
-    const operationId = uniqueid("operation_");
-    const listeners = new Set<(progress: PassProgress) => void>();
-    let shown = false;
-    let isDone = false;
-    const ended = runRecoveryKeyPass(userId, (progress) => {
-      listeners.forEach((listener) => listener(progress));
-      if (progress.covered === 0) return;
-      shown = true;
-      setOperation?.({
-        operation,
-        operationId,
-        percent: Math.floor((progress.roomsDone / progress.roomsTotal) * 100),
-      });
-    })
-      .then((outcome) => {
-        isDone = outcome === "done";
-        return outcome;
-      })
-      .finally(() => {
-        current = null;
-        if (shown)
-          setOperation?.({
-            operation,
-            operationId,
-            percent: 100,
-            completed: true,
-            alert: !isDone,
-          });
-      });
-    current = { ended, listeners };
+  if (current) {
+    if (onProgress) current.listeners.add(onProgress);
+    const outcome = await current.ended;
+    const isStopped = outcome === "key-changed" || outcome === "locked";
+    return isStopped && getTrustedRecoveryKey()
+      ? runPassAsOperation(userId, setOperation, onProgress)
+      : outcome;
   }
-  if (onProgress) current.listeners.add(onProgress);
-  return current.ended;
+  const operation = OPERATIONS_NAME.roomReencryption;
+  const operationId = uniqueid("operation_");
+  const listeners = new Set<(progress: PassProgress) => void>();
+  let shown = false;
+  let isDone = false;
+  const ended = runRecoveryKeyPass(userId, (progress) => {
+    listeners.forEach((listener) => listener(progress));
+    if (progress.covered === 0) return;
+    shown = true;
+    setOperation?.({
+      operation,
+      operationId,
+      percent: Math.floor((progress.roomsDone / progress.roomsTotal) * 100),
+    });
+  })
+    .then((outcome) => {
+      isDone = outcome === "done";
+      return outcome;
+    })
+    .finally(() => {
+      current = null;
+      if (shown)
+        setOperation?.({
+          operation,
+          operationId,
+          percent: 100,
+          completed: true,
+          alert: !isDone,
+        });
+    });
+  if (onProgress) listeners.add(onProgress);
+  current = { ended, listeners };
+  return ended;
 };

@@ -4,7 +4,7 @@ One task is one commit with its tick. Type check in every touched package: `pnpm
 
 ## 1. What is taken up again
 
-- [ ] 1.1 Client: a pass asked for during a run that stops at a lock or a key change starts after it (`helpers/recoveryKeyPass.ts`). Verify: unit case "Key trusted while an earlier run is ending" (`cd packages/client && pnpm exec vitest run src/components/__tests__/RecoveryKeyTrust.test.tsx`).
+- [x] 1.1 Client: a pass asked for during a run that stops at a lock or a key change starts after it (`helpers/recoveryKeyPass.ts`). Verify: unit case "Key trusted while an earlier run is ending" (`cd packages/client && pnpm exec vitest run src/components/__tests__/RecoveryKeyTrust.test.tsx`).
 - [ ] 1.2 Shared: a failed settings read does not end the registration; one schedule of the repeated reads for the registration and the announcement (`services/encryption`). Verify: unit case "Settings that cannot be read" (`cd packages/shared && pnpm exec vitest run services/encryption/__tests__/recovery-key.test.ts`) and the cases of the schedule in `packages/client/src/store/__tests__/FilesSettingsStore.recoveryKey.test.ts`.
 - [ ] 1.3 Client: the marks of the open page are dropped and the names read again when returned access is announced (`components/RecoveryKeyTrust.tsx`). Verify: unit case "Files marked before the return" in `RecoveryKeyTrust.test.tsx`.
 - [ ] 1.4 Shared: an announcement is settled by the id and the state (`recovery-key-announcement.ts`). Verify: unit case "State appears on a later read" in `FilesSettingsStore.recoveryKey.test.ts`.

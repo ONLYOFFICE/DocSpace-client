@@ -687,6 +687,70 @@ describe("The pass over existing files starts from the trust of the client", () 
     expect(getTrustState().key?.id).toBe(NEW_KEY.id);
   });
 
+  describe("Key trusted while an earlier run is ending", () => {
+    /** The first run ends when the case says how; the later ones are done at once. */
+    const holdFirstRun = () => {
+      let end: (outcome: string) => void = () => undefined;
+      pass.run.mockImplementationOnce(
+        () => new Promise<string>((resolve) => (end = resolve)),
+      );
+      return (outcome: string) => act(async () => end(outcome));
+    };
+
+    it("a changed key the user trusts", async () => {
+      await recorded("allowed");
+      const endFirst = holdFirstRun();
+      const view = render(trust(KEY, true));
+      await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
+
+      view.rerender(trust(NEW_KEY, true));
+      await screen.findByRole("dialog", { name: "Common:RecoveryKeyChangedTitle" });
+      await userEvent.click(screen.getByRole("button", { name: "Common:KeyChangedAccept" }));
+      await waitFor(() => expect(getTrustedRecoveryKey()?.id).toBe(NEW_KEY.id));
+      await pause(20);
+      expect(pass.run).toHaveBeenCalledTimes(1);
+
+      await endFirst("key-changed");
+      await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(2));
+      await pause(20);
+      expect(pass.run).toHaveBeenCalledTimes(2);
+    });
+
+    it.each([
+      ["done", 1],
+      ["locked", 2],
+    ])("the personal key unlocked again, the run ends as %s", async (outcome, runs) => {
+      await recorded("allowed");
+      const endFirst = holdFirstRun();
+      const view = render(trust());
+      await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
+      encryption.isUnlocked = false;
+      view.rerender(trust());
+      await waitFor(() => expect(getTrustState().outcome).toBe("none"));
+      encryption.isUnlocked = true;
+      view.rerender(trust());
+      await waitFor(() => expect(getTrustedRecoveryKey()?.id).toBe(KEY.id));
+      await pause(20);
+
+      await endFirst(outcome);
+      await pause(20);
+      expect(pass.run).toHaveBeenCalledTimes(runs);
+    });
+
+    it("a changed key that still waits for the user", async () => {
+      await recorded("allowed");
+      const endFirst = holdFirstRun();
+      const view = render(trust(KEY));
+      await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
+      view.rerender(trust(NEW_KEY));
+      await waitFor(() => expect(getTrustState().outcome).toBe("changed"));
+
+      await endFirst("key-changed");
+      await pause(20);
+      expect(pass.run).toHaveBeenCalledTimes(1);
+    });
+  });
+
   it("never starts on a portal without a recovery key", async () => {
     render(
       <RecoveryKeyTrust

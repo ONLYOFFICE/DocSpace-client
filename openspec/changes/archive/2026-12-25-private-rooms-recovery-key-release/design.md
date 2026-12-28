@@ -344,6 +344,27 @@ client and the pages of the SDK were not part of this run.
 
 The note for accounts of SSO and LDAP was not seen on the stand; a unit test covers it.
 
+Repeated on 2026-12-28 for the server's changes of 2026-12-27 and the merge of the release, with
+the server at `5f7f6698f4` and the client of this branch at `63acf13f11d`, on a new portal. The
+released client and the pages of the SDK were not part of this run.
+
+| What | Result |
+|---|---|
+| Portal without a key, two rooms with files, an invitation | No request of the recovery key |
+| Preparation of the files that existed before the key | Written in batches per room, 5 of 5; the check with the 24 words found all five good |
+| `PUT files/access` with 10,000 entries, with 10,001 | 200 with an answer per file, 400 for the whole call |
+| Key replaced while access was being returned, files not carried over | The dialog said that the recovery was interrupted, and nothing was written |
+| Files carried over, stored keys of the former key deleted, access returned | 6 carried over, the former entries gone, 4 of 4 returned |
+| Returned files at a user who had not answered the change of the key | They open once the user trusts the new key. The names showed after the room was opened again, not at once |
+| Member added with the keys of the files; new room owner | 2 of 2 handed over; the former owner, a room administrator, is room manager and got the e-mail |
+| Role given to the same user while the dialog of adding a member was open | 409, the role stayed, and the dialog went on to the files |
+| Recovery administrator made a room administrator who still administers the documents | 403 on the recovery calls, gone from the list, not offered in the picker |
+| Portal handed to a listed recovery administrator and back | The new owner acted as recovery administrator and the former owner got 403 and a tab without actions; after the way back the same held the other way round, and the administrator had to be listed again |
+| Key disabled, deletion after a delay shortened to 6 minutes | The stored keys were gone within half a minute of the time shown, those of the members stayed, and an open tab offered to create a key without a reload |
+
+The server logged no error about the key. The note for accounts of SSO and LDAP was again not
+part of the run.
+
 ## The pass in Safari
 
 Run on 2026-12-23 on the branch at `7ffe45ee654`, on macOS 27.4 with an Apple M2.

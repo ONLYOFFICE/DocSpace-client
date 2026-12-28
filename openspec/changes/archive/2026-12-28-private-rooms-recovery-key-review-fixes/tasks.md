@@ -18,4 +18,4 @@ One task is one commit with its tick. Type check in every touched package: `pnpm
 
 ## 3. Closing
 
-- [ ] 3.1 E2E specs of the recovery key under Docker (`cd packages/client && pnpm test:e2e:docker:dev private-room-organization-files private-room-recovery-key`), `openspec validate --all --strict`.
+- [x] 3.1 E2E specs of the recovery key under Docker (`cd packages/client && pnpm test:e2e:docker:dev private-room-organization-files private-room-recovery-key`), `openspec validate --all --strict`.

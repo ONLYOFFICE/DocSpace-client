@@ -2056,6 +2056,10 @@ The system SHALL show in the client one notice (Common:RecoveryKeyAccessReturned
 - **WHEN** an administrator returns access while the user has a private room open
 - **THEN** nothing happens on the user's page until a file with an issued entry is read
 
+#### Scenario: Files marked before the return
+- **WHEN** the notice is shown while the open page holds files it marked as unreadable before the access was returned
+- **THEN** these files are read again, and the open list shows the names of those that open
+
 ### Requirement: Texts that say access cannot be restored have a wording for a portal with a recovery key
 
 The system SHALL show every text that says a lost key, passphrase or recovery phrase leaves files closed for good in a second wording while the files settings the page holds carry an active recovery key: it names an administrator of the organization as the way to ask for access, and promises nothing. Otherwise it SHALL show the former text. Each second wording SHALL have its own key, chosen by a literal call, and name a brand or a product only through variables.
@@ -2716,6 +2720,10 @@ The system SHALL show to the portal owner and to recovery administrators of a po
 #### Scenario: Former key never issued anything
 - **WHEN** no active user holds such an entry
 - **THEN** the section is not shown
+
+#### Scenario: Profile that could not be read
+- **WHEN** the profile of a listed user was not read and Common:RestoreAccess is pressed
+- **THEN** the profile is read again; the recovery opens with it, or the error is shown and the action stays available
 
 ### Requirement: The recovery of a user says when files may rest on the former key
 The system SHALL show in the recovery of a user, next to the number of files that cannot be returned, Common:RestoreAccessFormerKey while a change of the key is unfinished: some of them may be prepared with the former key only and can be returned after they were carried over.

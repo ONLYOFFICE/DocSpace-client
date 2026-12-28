@@ -1028,6 +1028,10 @@ The system SHALL, when the answer to the registration of a recovery key does not
 - **WHEN** the first request of a registration is answered 409 and the settings carry the public key that was sent
 - **THEN** the creation ends as a success, and nobody else is named as the creator of the key
 
+#### Scenario: Settings that cannot be read
+- **WHEN** the answer is lost and a read of the settings fails too
+- **THEN** the read counts as one that found no key, the same public key is sent again, and the owner is told of a failure only when the requests are used up
+
 ### Requirement: The recovery key is changed through the steps of the creation
 The system SHALL let the portal owner and recovery administrators change the recovery key, with or without files wrapped for it, through the three steps of the creation, with the answer whether the words of the former key may be known to others. A change whose answer does not arrive SHALL be sent again with the same public key, and the answer that the portal already has that key SHALL end it as a success. It SHALL report a refusal with its cause and leave the published key as it is.
 
@@ -1052,7 +1056,7 @@ The system SHALL let the portal owner and recovery administrators change the rec
 - **THEN** it is refused and no request is sent
 
 ### Requirement: An announced recovery key the settings do not show yet is read again
-The system SHALL, when the portal announces a recovery key whose id the files settings read afterwards do not carry, read the settings again with pauses until that id appears or five minutes have passed. A later announcement SHALL supersede the waiting one. Meanwhile the client SHALL hold the key of the last settings it read.
+The system SHALL, when the portal announces a recovery key whose id or state the files settings read afterwards do not carry, read the settings again with pauses until both appear or five minutes have passed. A later announcement SHALL supersede the waiting one. Meanwhile the client SHALL hold the key of the last settings it read.
 
 #### Scenario: Id appears on a later read
 - **WHEN** the announced id is missing from the first read and present in a later one
@@ -1065,6 +1069,10 @@ The system SHALL, when the portal announces a recovery key whose id the files se
 #### Scenario: Newer announcement
 - **WHEN** another announcement arrives while the client is still reading for an earlier one
 - **THEN** the reads go on for the newer id only
+
+#### Scenario: State appears on a later read
+- **WHEN** the key is announced as disabled or enabled and the first read carries its id with the state before
+- **THEN** the settings are read again, and the client holds the announced state once a read carries it
 
 ### Requirement: The recovery key is pinned per user under a constant name
 The system SHALL pin the recovery key of the portal per current user under one constant name, in the store that holds the pins of peers, and never under the id of the key. A recovery key that differs from the pin in its public key or its id SHALL be a changed key, never a first sight. The pin SHALL be made and compared only while the personal key is unlocked. A pin that cannot be read or stored SHALL leave the key untrusted.
@@ -1324,6 +1332,10 @@ The system SHALL, once the recovery key is active and pinned, existing files are
 #### Scenario: Room with nothing to cover
 - **WHEN** the report of a room names no file
 - **THEN** no other request of the pass names that room
+
+#### Scenario: Key trusted while an earlier run is ending
+- **WHEN** the user trusts the changed recovery key, or the key is enabled or the personal key unlocked again, before the run that stops for it has ended
+- **THEN** the pass runs once more after that run, for the key trusted now
 
 ### Requirement: The client shows a pass that writes as an operation
 The system SHALL show, in the client, a run of the pass that writes entries in the panel of operations with the text Common:ReEncryptingFiles, as the re-wrap for invited members is shown, and SHALL show nothing for a run with nothing to write.

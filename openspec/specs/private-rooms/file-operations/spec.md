@@ -1335,7 +1335,7 @@ The system SHALL show a notice (Common:PrivateRoomReplacedKeyBarTitle, Common:Pr
 
 #### Scenario: Counted until the names are cleared
 - **WHEN** a file was counted and its access entry changes while the page stays open
-- **THEN** the file stays counted until the key is locked, the user changes or the page is loaded again
+- **THEN** the file stays counted until returned access is announced, the key is locked, the user changes or the page is loaded again
 
 ### Requirement: A visitor opens an external link without an account
 The system SHALL open the address of an external link of a private item for a visitor who is not signed in: it asks for the password when the link has one, decrypts in the page and shows the item under its real name. An image, a video or a sound file SHALL open in the portal's media viewer, decrypted in the page with the key of the link; the viewer SHALL move between the images and videos of the open folder. It SHALL NOT upload, store or send the decrypted content or the secret of the address.

@@ -63,6 +63,9 @@ import styles from "./AddKnowledgeWebsiteDialog.module.scss";
 // The scheme an address starts with: no text to translate.
 const URL_PLACEHOLDER = "https://";
 
+/** The largest length an input takes: in effect none. */
+const UNLIMITED_INPUT_LENGTH = 2 ** 31 - 1;
+
 type TError = "invalid" | "tooLong" | "exists" | "refused" | null;
 
 type TRefusal = {
@@ -190,7 +193,10 @@ const AddKnowledgeWebsiteDialog = () => {
               onChange={onChange}
               onKeyDown={onKeyDown}
               placeholder={URL_PLACEHOLDER}
-              maxLength={MAX_WEBSITE_URL_LENGTH}
+              // The field cuts what is longer than its limit, 255 unless
+              // told, and the cut address would be added in place of the
+              // typed one: it takes any length, which is checked on Add.
+              maxLength={UNLIMITED_INPUT_LENGTH}
               isDisabled={isSaving}
               hasError={!!error}
               testId="add_knowledge_website_input"

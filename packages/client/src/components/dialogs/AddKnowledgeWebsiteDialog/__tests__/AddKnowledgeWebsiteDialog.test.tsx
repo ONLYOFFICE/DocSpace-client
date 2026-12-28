@@ -92,6 +92,17 @@ describe("AddKnowledgeWebsiteDialog: an address the server refuses", () => {
     );
   });
 
+  it("tells that an address is too long and does not cut it to add another one", async () => {
+    const address = `https://example.com/${"a".repeat(2400)}`;
+
+    expect(await submit(address)).toBe("Common:WebsiteUrlTooLong");
+    expect(api.addKnowledgeWebsite).not.toHaveBeenCalled();
+
+    const input = screen.getByTestId("add_knowledge_website_input");
+    expect(Number(input.getAttribute("maxlength"))).toBeGreaterThan(1e9);
+    expect((input as HTMLInputElement).value).toBe(address);
+  });
+
   it("does not ask the server about an address that is no address", async () => {
     expect(await submit("ftp://example.com/")).toBe("Common:InvalidLink");
     expect(api.addKnowledgeWebsite).not.toHaveBeenCalled();

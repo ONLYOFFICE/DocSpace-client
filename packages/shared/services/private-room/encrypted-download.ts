@@ -64,6 +64,8 @@ export type DecryptResult = {
   error?: string;
   /** The file is wrapped for a key the user no longer holds. */
   keyReplaced?: boolean;
+  /** The error itself, for a caller that tells its cause. */
+  cause?: unknown;
 };
 
 export async function decryptDownloadedFile(
@@ -107,6 +109,7 @@ export async function decryptDownloadedFile(
       error:
         error instanceof Error ? error.message : "Decryption failed",
       keyReplaced: error instanceof KeyReplacedError,
+      cause: error,
     };
   }
 }

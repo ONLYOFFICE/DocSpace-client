@@ -41,6 +41,7 @@ import { useNavigate, useLocation } from "react-router";
 import { UrlActionType } from "@docspace/shared/enums";
 import { MEDIA_VIEW_URL } from "@docspace/shared/constants";
 import { useEventCallback } from "@docspace/shared/hooks/useEventCallback";
+import { getIssuedFileHint } from "@docspace/shared/services/encryption/error-i18n";
 
 import MediaViewer from "@docspace/shared/components/media-viewer/MediaViewer";
 import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
@@ -343,6 +344,11 @@ const FilesMediaViewer = (props) => {
     playlist.length,
   ]);
 
+  const getDecryptionErrorMessage = useCallback(
+    (error) => getIssuedFileHint(t, error),
+    [t],
+  );
+
   return (
     visible && (
       <Portal
@@ -351,6 +357,7 @@ const FilesMediaViewer = (props) => {
           <>
             <MediaViewer
               t={t}
+              getDecryptionErrorMessage={getDecryptionErrorMessage}
               files={files}
               getIcon={getIcon}
               visible={visible}

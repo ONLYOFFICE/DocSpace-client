@@ -142,4 +142,20 @@ describe("The media viewer reports a file that is not shared yet as no access", 
     // A damaged file has no message of its own: the viewer shows the general one with its name.
     expect(message(new DecryptionError("tag mismatch"))).toBeNull();
   });
+
+  // Spec: private-rooms/file-operations, "A file the organization issued says why it does not open"
+  it("a message of the page comes before the shared one", () => {
+    const t = ((key: string) => key) as unknown as MediaViewerProps["t"];
+    const getDecryptionErrorMessage = (error: Error) =>
+      error instanceof DecryptionError ? "hint of the page" : null;
+    render(
+      <MediaViewer
+        {...({ userId: "bob", t, getDecryptionErrorMessage } as unknown as MediaViewerProps)}
+      />,
+    );
+    const message = viewer.props?.getDecryptionErrorMessage as (e: Error) => string | null;
+
+    expect(message(new DecryptionError("x"))).toBe("hint of the page");
+    expect(message(new NoAccessError("bob"))).toBe("Common:EncryptedFileNoAccessYet");
+  });
 });

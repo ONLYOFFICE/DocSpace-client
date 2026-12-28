@@ -40,6 +40,7 @@ import {
   getFolder,
 } from "@docspace/shared/api/files";
 import { FolderType, RoomsType } from "@docspace/shared/enums";
+import { getIssuedFileHint } from "@docspace/shared/services/encryption/error-i18n";
 import { KeyReplacedError } from "@docspace/shared/services/encryption/errors";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import {
@@ -351,7 +352,7 @@ self: FilesActionStore,
 
   const decrypted: { item: TActionItem; file: File }[] = [];
   const failed: string[] = [];
-  let keyReplaced = false;
+  let lastError: unknown;
 
   for (const item of items) {
     try {
@@ -375,7 +376,7 @@ self: FilesActionStore,
         `[ENCRYPTION] client copy failed for file ${item.id}:`,
         error,
       );
-      keyReplaced = error instanceof KeyReplacedError;
+      lastError = error;
       failed.push(item.title);
     }
   }
@@ -408,11 +409,24 @@ self: FilesActionStore,
   }
 
   // Spec: private-rooms/file-operations, "A file wrapped for a key the user no longer holds is reported as such"
-  if (items.length === 1 && keyReplaced) {
+  if (items.length === 1 && lastError instanceof KeyReplacedError) {
     toastr.error(
       self.filesSettingsStore.activeRecoveryKey
         ? i18n.t("Common:EncryptedFileKeyReplacedWithRecoveryKey")
         : i18n.t("Common:EncryptedFileKeyReplaced"),
+    );
+    return;
+  }
+
+  // Spec: private-rooms/file-operations, "A file the organization issued says why it does not open"
+  const hint = items.length === 1 ? getIssuedFileHint(i18n.t, lastError) : null;
+  if (hint) {
+    const names = failed.join(", ");
+    toastr.error(
+      hint,
+      deleteSourceOnSuccess
+        ? i18n.t("Common:EncryptedMovePartialFailure", { names })
+        : i18n.t("Common:EncryptedCopyFailed", { names }),
     );
     return;
   }

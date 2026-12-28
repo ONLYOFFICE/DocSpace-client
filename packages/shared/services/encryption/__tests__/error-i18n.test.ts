@@ -42,6 +42,7 @@ import { HasRecoveryKeyProvider } from "../../../context/recovery-key";
 
 import {
   getEncryptionErrorMessage,
+  getIssuedFileHint,
   getSpecificEncryptionErrorMessage,
 } from "../error-i18n";
 import {
@@ -51,6 +52,7 @@ import {
   NoAccessError,
   KeyReplacedError,
 } from "../errors";
+import { OrganizationKeyNotTrustedError } from "../recovery-key-sender";
 
 const t = ((key: string) => key) as unknown as TFunction;
 
@@ -98,6 +100,23 @@ describe("getSpecificEncryptionErrorMessage", () => {
     expect(getEncryptionErrorMessage(t, new DecryptionError("tag"))).toBe(
       "Common:EncryptionError",
     );
+  });
+});
+
+describe("A file the organization issued says why it does not open", () => {
+  it.each([
+    ["Key not confirmed", false, "Common:EncryptedFileIssuedUnconfirmedHint"],
+    ["Access to be returned again", true, "Common:EncryptedFileIssuedClosedHint"],
+  ])("%s", (_name, entryClosed, hint) => {
+    const error = new OrganizationKeyNotTrustedError(entryClosed);
+    expect(getIssuedFileHint(t, error)).toBe(hint);
+    // Also used by the SDK, which shows nothing about the recovery key.
+    expect(getSpecificEncryptionErrorMessage(t, error)).toBeNull();
+  });
+
+  it("no hint for another error", () => {
+    expect(getIssuedFileHint(t, new KeyReplacedError())).toBeNull();
+    expect(getIssuedFileHint(t, undefined)).toBeNull();
   });
 });
 

@@ -58,6 +58,9 @@ import { requireUnlock } from "@docspace/shared/services/encryption/secret-stora
 import { decryptFileFromBlob } from "@docspace/shared/services/encryption/file-keys";
 import { unwrapDekForCurrentUser } from "@docspace/shared/services/encryption/room-file-access";
 import { KeyReplacedError } from "@docspace/shared/services/encryption/errors";
+import { OrganizationKeyNotTrustedError } from "@docspace/shared/services/encryption/recovery-key-sender";
+
+declare function allowConsoleError(matcher: RegExp | string): void;
 
 const progress = () => {
   const setSecondaryProgressBarData = vi.fn();
@@ -742,6 +745,25 @@ describe("FilesActionsStore — single encrypted download", () => {
     expect(
       vi.mocked(unwrapDekForCurrentUser).mock.calls.at(-1)![0].userKeys,
     ).toEqual([{ id: "k1" }]);
+    expect(triggerFileDownload).not.toHaveBeenCalled();
+  });
+
+  // Spec: private-rooms/file-operations, "A file the organization issued says why it does not open"
+  it("Key not confirmed", async () => {
+    allowConsoleError(/downloadEncryptedFile/);
+    const store = fileOfAnotherKeyId();
+    vi.mocked(unwrapDekForCurrentUser).mockRejectedValueOnce(
+      new OrganizationKeyNotTrustedError(),
+    );
+
+    await store.downloadEncryptedFile(opaque as never);
+    vi.unstubAllGlobals();
+
+    expect(toastr.error).toHaveBeenCalledTimes(1);
+    expect(toastr.error).toHaveBeenCalledWith(
+      "Common:EncryptedFileIssuedUnconfirmedHint",
+      "Common:EncryptionDownloadFailed",
+    );
     expect(triggerFileDownload).not.toHaveBeenCalled();
   });
 

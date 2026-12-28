@@ -707,6 +707,25 @@ describe("A file key issued by the organization opens only with the pinned recov
     expect(await open(await issue(recovery))).toEqual(dek);
   });
 
+  // Spec: private-rooms/file-operations, "A file wrapped for a key the user no longer holds is reported as such"
+  it("Entry issued by the organization for a former key", async () => {
+    await pinRecovery(recovery);
+    const present = await generateIdentityKeyPair();
+    const [entry] = await issue(recovery);
+    const openWith = (listed: string) =>
+      unwrapDekForCurrentUser({
+        fileKeys: [{ ...entry, publicKeyId: "key-former" }],
+        roomMemberKeys: [],
+        userKeys: [{ id: listed }],
+        currentUserId: BOB_ID,
+        currentIdentity: present,
+        fileId: FILE_ID,
+      });
+
+    await expect(openWith("key-present")).rejects.toBeInstanceOf(KeyReplacedError);
+    await expect(openWith("key-former")).rejects.toMatchObject(STAYS_CLOSED);
+  });
+
   // The settings carry no key after a deletion: nothing names its id but the pin.
   it("Issued file after the deletion of the key", async () => {
     await pinRecovery(recovery);

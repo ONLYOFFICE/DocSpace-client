@@ -39,6 +39,7 @@ import {
   getFolder,
 } from "@docspace/shared/api/files";
 import FilesFilter from "@docspace/shared/api/files/filter";
+import { getIssuedFileHint } from "@docspace/shared/services/encryption/error-i18n";
 import { resolveDisplayTitle } from "@docspace/shared/services/encryption/filename-cache";
 import {
   loadRoomMemberKeysSafe,
@@ -430,7 +431,11 @@ self: FilesActionStore,file: TActionItem
         if (result.error) {
           console.error("[ENCRYPTION] downloadEncryptedFile:", result.error);
         }
-        toastr.error(i18n.t("Common:EncryptionDownloadFailed"));
+        const failed = i18n.t("Common:EncryptionDownloadFailed");
+        // Spec: private-rooms/file-operations, "A file the organization issued says why it does not open"
+        const hint = getIssuedFileHint(i18n.t, result.cause);
+        if (hint) toastr.error(hint, failed);
+        else toastr.error(failed);
       }
     }
   } catch (error) {

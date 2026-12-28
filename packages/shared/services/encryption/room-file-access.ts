@@ -175,7 +175,10 @@ export async function unwrapDekForCurrentUser(params: {
         fileId,
       });
     } catch {
-      throw new OrganizationKeyNotTrustedError(true);
+      // Spec: private-rooms/file-operations, "A file wrapped for a key the user no longer holds is reported as such"
+      throw namesKeyOutsideList({ userKeys, fileKeys }, currentUserId)
+        ? new KeyReplacedError()
+        : new OrganizationKeyNotTrustedError(true);
     }
     noteIssuedFile(fileId);
     return dek;

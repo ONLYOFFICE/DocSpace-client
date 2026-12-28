@@ -11,6 +11,9 @@ vi.mock("@docspace/shared/services/private-room/encrypted-copy", async (io) => {
   const { KeyReplacedError, NoAccessError } = await import(
     "@docspace/shared/services/encryption/errors"
   );
+  const { OrganizationKeyNotTrustedError } = await import(
+    "@docspace/shared/services/encryption/recovery-key-sender"
+  );
   return {
     ...((await io()) as Record<string, unknown>),
     decryptEncryptedItemToFile: vi.fn(
@@ -18,6 +21,7 @@ vi.mock("@docspace/shared/services/private-room/encrypted-copy", async (io) => {
         if (item.id === 2) throw new Error("bad key");
         if (item.id === 3) throw new NoAccessError("user-1");
         if (item.id === 4) throw new KeyReplacedError();
+        if (item.id === 5) throw new OrganizationKeyNotTrustedError();
         return new File(["plain"], item.title, { type: "text/plain" });
       },
     ),
@@ -68,6 +72,7 @@ const ok = { id: 1, title: "ok.docx", fileExst: ".docx", encrypted: true };
 const broken = { id: 2, title: "broken.docx", fileExst: ".docx", encrypted: true };
 const unwrapped = { id: 3, title: "new.docx", fileExst: ".docx", encrypted: true };
 
+const issued = { id: 5, title: "issued.docx", fileExst: ".docx", encrypted: true };
 const replaced = { id: 4, title: "old.docx", fileExst: ".docx", encrypted: true };
 
 const setup = () => {
@@ -123,6 +128,34 @@ describe("FilesActionsStore - encrypted files moved out of a private room", () =
     expect(toastr.error).toHaveBeenCalledWith(
       "Common:EncryptedMovePartialFailure",
     );
+  });
+
+  // Spec: private-rooms/file-operations, "A file the organization issued says why it does not open"
+  it.each([
+    [false, "Common:EncryptedCopyFailed"],
+    [true, "Common:EncryptedMovePartialFailure"],
+  ])("Key not confirmed: move %s", async (deleteSourceOnSuccess, title) => {
+    allowConsoleError(/client copy failed/);
+    const { store, startUpload } = setup();
+    const target = {
+      private: false,
+      rootFolderId: 20,
+      rootFolderType: FolderType.USER,
+      deleteSourceOnSuccess,
+    };
+
+    await store.copyEncryptedFilesToFolder([issued] as never, 5, target);
+
+    expect(toastr.error).toHaveBeenCalledTimes(1);
+    expect(toastr.error).toHaveBeenCalledWith(
+      "Common:EncryptedFileIssuedUnconfirmedHint",
+      title,
+    );
+    expect(startUpload).not.toHaveBeenCalled();
+
+    vi.mocked(toastr.error).mockClear();
+    await store.copyEncryptedFilesToFolder([ok, issued] as never, 5, target);
+    expect(toastr.error).toHaveBeenCalledWith(title);
   });
 
   it("Copy to My documents: decrypted copies carry no source to delete", async () => {

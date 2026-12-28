@@ -108,10 +108,11 @@ const MediaViewer = ({ userId, ...props }: MediaViewerProps) => {
     [userId],
   );
 
-  const { t } = props;
+  const { t, getDecryptionErrorMessage: getOwnMessage } = props;
   const getDecryptionErrorMessage = useCallback(
-    (error: Error) => getSpecificEncryptionErrorMessage(t, error),
-    [t],
+    (error: Error) =>
+      getOwnMessage?.(error) ?? getSpecificEncryptionErrorMessage(t, error),
+    [t, getOwnMessage],
   );
 
   return (

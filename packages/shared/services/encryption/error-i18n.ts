@@ -49,6 +49,7 @@ import {
   UnsupportedVersionError,
   WebCryptoUnavailableError,
 } from "./errors";
+import { OrganizationKeyNotTrustedError } from "./recovery-key-sender";
 import { hasActiveRecoveryKey } from "../../context/recovery-key";
 
 /**
@@ -100,6 +101,18 @@ export function getSpecificEncryptionErrorMessage(
     return t("Common:EncryptedKeyCheckFailed");
   }
   return null;
+}
+
+/**
+ * What to do about a file the organization issued that does not open here, or
+ * null for another error. For the client only: the SDK shows nothing of it.
+ */
+// Spec: private-rooms/file-operations, "A file the organization issued says why it does not open"
+export function getIssuedFileHint(t: TFunction, error: unknown): string | null {
+  if (!(error instanceof OrganizationKeyNotTrustedError)) return null;
+  return error.entryClosed
+    ? t("Common:EncryptedFileIssuedClosedHint")
+    : t("Common:EncryptedFileIssuedUnconfirmedHint");
 }
 
 export function getEncryptionErrorMessage(

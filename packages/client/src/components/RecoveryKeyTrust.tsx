@@ -80,6 +80,8 @@ type RecoveryKeyTrustProps = {
     publicKeyId: string | null;
   };
   setSecondaryProgressBarData?: SetOperation;
+  /** Reads the names the open list does not know yet. */
+  readFileNames?: () => void;
 };
 
 /**
@@ -97,6 +99,7 @@ export const RecoveryKeyTrust = ({
   isPrivateSection,
   getUserEncryptionKeys,
   setSecondaryProgressBarData,
+  readFileNames,
 }: RecoveryKeyTrustProps) => {
   const { t } = useTranslation(["Common"]);
   const { isKeyChangePending, isUnlocked, getIdentity } = useEncryption();
@@ -178,6 +181,12 @@ export const RecoveryKeyTrust = ({
     changeShownFor.current = changedKey.id;
     setReviewing(changedKey);
   }, [changedKey, isPrivateSection, isKeyChangePending]);
+  // Spec: private-rooms/key-management, "Recovery-key change dialog"
+  const lastOutcome = useRef(state.outcome);
+  useEffect(() => {
+    if (lastOutcome.current === "changed" && state.outcome === "trusted") readFileNames?.();
+    lastOutcome.current = state.outcome;
+  }, [state.outcome, readFileNames]);
   // The block above the file list and Keys management ask for the dialog
   // again: the change dialog while a change waits, else the coverage dialog.
   useEffect(
@@ -339,6 +348,7 @@ export const RecoveryKeyTrust = ({
 
 export default inject<TStore>(
   ({
+    filesStore,
     filesSettingsStore,
     userStore,
     treeFoldersStore,
@@ -353,6 +363,7 @@ export default inject<TStore>(
     setSecondaryProgressBarData:
       uploadDataStore?.secondaryProgressDataStore?.setSecondaryProgressBarData,
     getUserEncryptionKeys: uploadDataStore?.getUserEncryptionKeys,
+    readFileNames: filesStore?.recoverEncryptedFilenamesForCurrentView,
     userId: userStore.user?.id ? String(userStore.user.id) : undefined,
     // The section's address, read again whenever the open folder changes.
     isPrivateSection:

@@ -373,9 +373,14 @@ describe("Recovery-key change dialog", () => {
       owner(),
     );
   };
-  const renderChanged = () =>
+  const renderChanged = (readFileNames?: () => void) =>
     render(
-      <RecoveryKeyTrust activeRecoveryKey={NEW_KEY} userId={USER_ID} isPrivateSection />,
+      <RecoveryKeyTrust
+        activeRecoveryKey={NEW_KEY}
+        userId={USER_ID}
+        isPrivateSection
+        readFileNames={readFileNames}
+      />,
     );
 
   it("User who allowed existing files", async () => {
@@ -504,15 +509,56 @@ describe("Recovery-key change dialog", () => {
     expect((await recordOnServer())?.keyId).toBe(NEW_KEY.id);
   });
 
+  it("Issued files in the open list", async () => {
+    await pinnedBefore("none");
+    const readFileNames = vi.fn(() => getTrustState().outcome);
+    renderChanged(readFileNames);
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+    expect(readFileNames).not.toHaveBeenCalled();
+
+    await userEvent.click(screen.getByRole("button", { name: "Common:KeyChangedAccept" }));
+
+    await waitFor(() => expect(readFileNames).toHaveBeenCalledTimes(1));
+    expect(readFileNames).toHaveReturnedWith("trusted");
+  });
+
+  it("Change trusted elsewhere", async () => {
+    await pinnedBefore("none");
+    const readFileNames = vi.fn();
+    renderChanged(readFileNames);
+    await waitFor(() => expect(changeDialog()).not.toBeNull());
+
+    server.value = await sealRecoveryKeyPin(
+      {
+        decision: "none",
+        noticeShown: true,
+        writtenAt: Date.now() + 5000,
+        keyId: NEW_KEY.id,
+        publicKey: NEW_KEY.publicKey,
+        origin: "confirmed",
+      },
+      owner(),
+    );
+    const stored = socket.on.mock.calls.findLast(
+      ([event]) => event === "s:change-recovery-key-pin",
+    );
+    act(() => stored![1]());
+
+    await waitFor(() => expect(readFileNames).toHaveBeenCalledTimes(1));
+    expect(changeDialog()).toBeNull();
+  });
+
   it("Not trusted", async () => {
     await pinnedBefore("none");
-    const view = renderChanged();
+    const readFileNames = vi.fn();
+    const view = renderChanged(readFileNames);
     await waitFor(() => expect(changeDialog()).not.toBeNull());
 
     await userEvent.click(screen.getByRole("button", { name: "Common:KeyChangedRefuse" }));
 
     await waitFor(() => expect(changeDialog()).toBeNull());
     expect(getTrustState().outcome).toBe("changed");
+    expect(readFileNames).not.toHaveBeenCalled();
     view.rerender(
       <RecoveryKeyTrust activeRecoveryKey={NEW_KEY} userId={USER_ID} isPrivateSection />,
     );

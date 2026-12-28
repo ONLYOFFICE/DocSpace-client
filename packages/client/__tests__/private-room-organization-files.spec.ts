@@ -369,8 +369,6 @@ test.describe("Files the organization returned to a member", () => {
     await changeDialog.getByRole("button", { name: "Trust new key" }).click();
     await expect(changeDialog).toHaveCount(0);
 
-    // Files read while the key was changed open on the next read.
-    await reloadAndUnlock(page);
     for (const id of FILE_IDS) await expect(title(page, id)).toBeVisible({ timeout: 15000 });
     await expect(trustDialog(page)).toHaveCount(0);
     await expect.poll(() => replaced(portal), { timeout: 20000 }).toEqual(FILE_IDS);

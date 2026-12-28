@@ -80,6 +80,12 @@ vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
 
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { deleteOwnFileEncryptionKey } from "@docspace/shared/api/files";
+import {
+  isClosedEntryFile,
+  isReplacedKeyFile,
+  markClosedEntryFile,
+  markReplacedKeyFile,
+} from "@docspace/shared/services/encryption/filename-cache";
 import { generateDEK } from "@docspace/shared/services/encryption/file-keys";
 import { wrapDekForRecipients } from "@docspace/shared/services/encryption/room-file-access";
 import { decryptDownloadedFile } from "@docspace/shared/services/private-room/encrypted-download";
@@ -1094,6 +1100,28 @@ describe("Returned access is announced once", () => {
     restored(3);
 
     expect(accessNotices()).toEqual(["Common:RecoveryKeyAccessReturnedNotice 3"]);
+  });
+
+  it("Files marked before the return", async () => {
+    markReplacedKeyFile(41);
+    markClosedEntryFile(42);
+    const marked = () => isReplacedKeyFile(41) || isClosedEntryFile(42);
+    const readFileNames = vi.fn(marked);
+    render(
+      <RecoveryKeyTrust
+        activeRecoveryKey={KEY}
+        userId={USER_ID}
+        getUserEncryptionKeys={() => OWN}
+        readFileNames={readFileNames}
+      />,
+    );
+    expect(marked()).toBe(true);
+    expect(readFileNames).not.toHaveBeenCalled();
+
+    restored(3);
+
+    expect(readFileNames).toHaveBeenCalledTimes(1);
+    expect(readFileNames).toHaveReturnedWith(false);
   });
 
   it("Page opened again", async () => {

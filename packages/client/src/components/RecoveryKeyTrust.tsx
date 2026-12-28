@@ -43,6 +43,7 @@ import {
   useRecoveryKeyOfSettings,
   useRecoveryKeyTrust,
 } from "@docspace/shared/hooks/useRecoveryKeyTrust";
+import { forgetReplacedKeyFiles } from "@docspace/shared/services/encryption/filename-cache";
 import { formatFingerprint } from "@docspace/shared/services/encryption/fingerprint";
 import { RecoveryKeyCoverageDialog } from "@docspace/shared/dialogs/recovery-key-coverage";
 import { RecoveryKeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
@@ -242,6 +243,8 @@ export const RecoveryKeyTrust = ({
   // Spec: private-rooms/key-management, "Returned access is announced once"
   const ownKeysRef = useRef(getUserEncryptionKeys);
   ownKeysRef.current = getUserEncryptionKeys;
+  const readNamesRef = useRef(readFileNames);
+  readNamesRef.current = readFileNames;
   const hasRecoveryKey = !!activeRecoveryKey;
   const hasAnyRecoveryKey = !!recoveryKey;
   useEffect(() => {
@@ -253,8 +256,12 @@ export const RecoveryKeyTrust = ({
           ? { userId: own.userId, publicKey: own.publicKey, publicKeyId: own.publicKeyId }
           : null;
       },
-      onRestored: (count) =>
-        toastr.info(t("Common:RecoveryKeyAccessReturnedNotice", { count })),
+      onRestored: (count) => {
+        toastr.info(t("Common:RecoveryKeyAccessReturnedNotice", { count }));
+        // Files marked before the access was returned are tried again.
+        forgetReplacedKeyFiles();
+        readNamesRef.current?.();
+      },
     });
   }, [hasAnyRecoveryKey, t]);
 

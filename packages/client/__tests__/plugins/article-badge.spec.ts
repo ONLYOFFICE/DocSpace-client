@@ -40,9 +40,11 @@ import {
   myDocumentsHandler,
   myHandler,
   rootHandler,
+  roomListHandler,
   roomsNewsHandler,
   selfActivationStatusHandler,
   settingsHandler,
+  TypeRoomList,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 import {
@@ -134,8 +136,49 @@ const items = new Map([
 ]);
 `;
 
+const ROOM_CHATS = { name: "room-chats" };
+
+const ROOM_CHATS_ITEMS = `
+const message = (roomId, title) => ({
+  id: "chat-" + roomId,
+  roomId,
+  title,
+  date: new Date().toISOString(),
+  text: "Ann: hello",
+  onClick: () => ({
+    actions: ["show-toast"],
+    toastProps: [{ type: "success", title: "Opened " + title }],
+  }),
+});
+
+const items = new Map([
+  [
+    "room-chats",
+    {
+      key: "room-chats",
+      section: "rooms",
+      label: "Room chat",
+      count: 2,
+      rooms: { 10: 3, 11: 1 },
+      notifications: {
+        onLoad: async () => ({
+          notifications: [message("10", "First room"), message("11", "Second room")],
+        }),
+        onMarkAsRead: async () => {},
+      },
+    },
+  ],
+]);
+`;
+
+const SOURCES: Record<string, string> = {
+  messenger: MESSENGER_ITEMS,
+  offline: OFFLINE_ITEMS,
+  "room-chats": ROOM_CHATS_ITEMS,
+};
+
 const pluginSource = ({ name }: { name: string }) => `
-${name === "messenger" ? MESSENGER_ITEMS : OFFLINE_ITEMS}
+${SOURCES[name]}
 
 export default {
   status: "active",
@@ -280,6 +323,31 @@ test.describe("Plugin messages in the portal's sections", () => {
     await page.keyboard.press("Enter");
 
     await expect(page.getByText("Opened its room")).toBeVisible();
+    await expect(panel(page)).toHaveCount(0);
+  });
+
+  test("A room in the list has the plugin's number, and its panel lists the messages of that room only", async ({
+    mockRequest,
+    page,
+    baseUrl,
+  }) => {
+    await openPortal({ mockRequest, page, baseUrl }, [ROOM_CHATS]);
+    mockRequest.use(roomListHandler(TEST_PORT, TypeRoomList.ContextMenu));
+    await openWithPlugins(page, `${baseUrl}/rooms/shared/`, [ROOM_CHATS]);
+
+    await expect(badge(page, ROOMS_ID)).toHaveText("2");
+
+    const rows = page.getByTestId("table-body");
+    const numbers = rows.locator(".new-items");
+    await expect(numbers).toHaveText(["3", "1"]);
+
+    await numbers.first().click();
+    await expect(group(page, "Room chat")).toContainText("First room");
+    await expect(panel(page)).not.toContainText("Second room");
+    await expect(panel(page).getByTestId("mark_as_read_button")).toHaveCount(0);
+
+    await page.getByTestId("plugin_notification_chat-10").click();
+    await expect(page.getByText("Opened First room")).toBeVisible();
     await expect(panel(page)).toHaveCount(0);
   });
 });

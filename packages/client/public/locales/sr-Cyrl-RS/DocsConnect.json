@@ -28,7 +28,7 @@
   "ChipFormats": "50+ формата",
   "ChipPlugins": "Додаци и макрои",
   "ChipTenantsKeys": "Сопствене инстанце и кључеви",
-  "ChipWhiteLabel": "Сопствени бренд (Дев Пак)",
+  "ChipWhiteLabel": "Ребрендирање (Дев Пак)",
   "ConnectedBanner": "<1>Повезано са {{organizationName}} {{editorsName}}.</1> Ваш {{organizationName}} {{editorsName}} сада користи уређиваче које обезбеђује {{service}}.",
   "ConnectToDocs": "Повежи са {{organizationName}} {{editorsName}}",
   "CopySecretKey": "Копирај тајни кључ",

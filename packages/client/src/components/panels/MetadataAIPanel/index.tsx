@@ -33,6 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { useState } from "react";
 import { observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -47,7 +48,7 @@ import {
 import { getServiceLimitDescription } from "@docspace/shared/utils/ai";
 
 import type { TMetadataSelection } from "SRC_DIR/pages/Home/InfoPanel/Body/views/Metadata/types";
-import { PAYMENT_ROUTES } from "SRC_DIR/pages/PortalSettings/categories/payments/utils";
+import ClientSimpleTopUpDialog from "SRC_DIR/components/EmptyContainer/sub-components/EmptyViewContainer/ClientSimpleTopUpDialog";
 import { useStore } from "SRC_DIR/store/useStore";
 
 import { useMetadataAIPanel } from "./hooks/useMetadataAIPanel";
@@ -108,6 +109,8 @@ const MetadataAIDialog = ({
     save,
   } = useMetadataAIPanel({ item, mode, onSaved });
 
+  const [isTopUpVisible, setIsTopUpVisible] = useState(false);
+
   const isFill = mode === "fill";
   const isAnalyzing = phase === "analyzing";
   const isReview = phase === "review" && !!summary;
@@ -161,7 +164,7 @@ const MetadataAIDialog = ({
               : t("Common:AIPausedWalletEmptyContactPayer")
           }
           buttonLabel={t("Common:TopUpWallet")}
-          onClick={isPayer ? openPage(PAYMENT_ROUTES.wallet) : undefined}
+          onClick={isPayer ? () => setIsTopUpVisible(true) : undefined}
           dataTestId="metadata_ai_wallet_notice"
           buttonTestId="metadata_ai_top_up_button"
         />
@@ -233,117 +236,127 @@ const MetadataAIDialog = ({
   );
 
   return (
-    <ModalDialog
-      visible
-      withBodyScroll
-      withoutPadding
-      displayType={ModalDialogType.aside}
-      isBackButton={isReview}
-      isCloseable={!isSaving}
-      onBackClick={isReview && !isSaving ? discard : undefined}
-      onClose={isReview ? discard : onClose}
-      dataTestId="metadata_ai_panel"
-    >
-      <ModalDialog.Header>{getTitle()}</ModalDialog.Header>
+    <>
+      <ModalDialog
+        visible
+        withBodyScroll
+        withoutPadding
+        displayType={ModalDialogType.aside}
+        isBackButton={isReview}
+        isCloseable={!isSaving}
+        onBackClick={isReview && !isSaving ? discard : undefined}
+        onClose={isReview ? discard : onClose}
+        dataTestId="metadata_ai_panel"
+      >
+        <ModalDialog.Header>{getTitle()}</ModalDialog.Header>
 
-      <ModalDialog.Body>
-        {phase === "loading" ? (
-          loader
-        ) : (
-          <div ref={bodyRef} className={styles.body} inert={isSaving}>
-            <div className={styles.top}>
-              {isReview ? (
-                <ReviewNotes
-                  mode={mode}
-                  summary={summary}
-                  hasEmptyFields={
-                    !isFill &&
-                    drafts.some(({ isNew, value }) => isNew && !value.trim())
-                  }
-                />
-              ) : (
-                <AICallout
-                  description={
-                    isFill
-                      ? t("Metadata:AIFillDescription")
-                      : t("Metadata:AISuggestDescription")
-                  }
-                  model={model ? t("Metadata:AIModel", { model }) : undefined}
-                  buttonLabel={
-                    isFill
-                      ? t("Metadata:FillWithAI")
-                      : t("Metadata:SuggestMetadata")
-                  }
-                  error={getCalloutError()}
-                  notice={getNotice()}
-                  isDisabled={
-                    isAnalyzing ||
-                    isSaving ||
-                    hasNothingToFill ||
-                    hasNoModel ||
-                    !metadata
-                  }
-                  onClick={runAI}
-                >
-                  <AIPrompt
-                    value={prompt}
-                    isDisabled={isAnalyzing}
-                    onChange={setPrompt}
+        <ModalDialog.Body>
+          {phase === "loading" ? (
+            loader
+          ) : (
+            <div ref={bodyRef} className={styles.body} inert={isSaving}>
+              <div className={styles.top}>
+                {isReview ? (
+                  <ReviewNotes
+                    mode={mode}
+                    summary={summary}
+                    hasEmptyFields={
+                      !isFill &&
+                      drafts.some(({ isNew, value }) => isNew && !value.trim())
+                    }
                   />
-                  {isFill ? (
-                    <Checkbox
-                      label={t("Metadata:OverwriteExistingValues")}
-                      isChecked={overwrite}
+                ) : (
+                  <AICallout
+                    description={
+                      isFill
+                        ? t("Metadata:AIFillDescription")
+                        : t("Metadata:AISuggestDescription")
+                    }
+                    model={model ? t("Metadata:AIModel", { model }) : undefined}
+                    buttonLabel={
+                      isFill
+                        ? t("Metadata:FillWithAI")
+                        : t("Metadata:SuggestMetadata")
+                    }
+                    error={getCalloutError()}
+                    notice={getNotice()}
+                    isDisabled={
+                      isAnalyzing ||
+                      isSaving ||
+                      hasNothingToFill ||
+                      hasNoModel ||
+                      !metadata
+                    }
+                    onClick={runAI}
+                  >
+                    <AIPrompt
+                      value={prompt}
                       isDisabled={isAnalyzing}
-                      onChange={() => setOverwrite(!overwrite)}
-                      dataTestId="metadata_ai_overwrite_checkbox"
+                      onChange={setPrompt}
                     />
-                  ) : null}
-                </AICallout>
-              )}
+                    {isFill ? (
+                      <Checkbox
+                        label={t("Metadata:OverwriteExistingValues")}
+                        isChecked={overwrite}
+                        isDisabled={isAnalyzing}
+                        onChange={() => setOverwrite(!overwrite)}
+                        dataTestId="metadata_ai_overwrite_checkbox"
+                      />
+                    ) : null}
+                  </AICallout>
+                )}
+              </div>
+
+              {isFill ? (
+                <FillForms
+                  metadata={metadata}
+                  forms={forms}
+                  filledFieldIds={summary?.filledFieldIds}
+                  customFields={drafts.length ? customFields : null}
+                  isAnalyzing={isAnalyzing}
+                  isReadOnly={!isReview}
+                  onChange={setInput}
+                  onRevert={revertField}
+                />
+              ) : null}
+
+              {!isFill && isAnalyzing ? loader : null}
+
+              {!isFill && isReview ? customFields : null}
             </div>
+          )}
+        </ModalDialog.Body>
 
-            {isFill ? (
-              <FillForms
-                metadata={metadata}
-                forms={forms}
-                filledFieldIds={summary?.filledFieldIds}
-                customFields={drafts.length ? customFields : null}
-                isAnalyzing={isAnalyzing}
-                isReadOnly={!isReview}
-                onChange={setInput}
-                onRevert={revertField}
-              />
-            ) : null}
-
-            {!isFill && isAnalyzing ? loader : null}
-
-            {!isFill && isReview ? customFields : null}
-          </div>
-        )}
-      </ModalDialog.Body>
-
-      <ModalDialog.Footer>
-        <Button
-          primary
-          scale
-          size={ButtonSize.normal}
-          label={t("Metadata:SaveChanges")}
-          isDisabled={!canSave}
-          isLoading={isSaving}
-          onClick={submit}
-          testId="metadata_ai_save_button"
+        <ModalDialog.Footer>
+          <Button
+            primary
+            scale
+            size={ButtonSize.normal}
+            label={t("Metadata:SaveChanges")}
+            isDisabled={!canSave}
+            isLoading={isSaving}
+            onClick={submit}
+            testId="metadata_ai_save_button"
+          />
+          <Button
+            scale
+            size={ButtonSize.normal}
+            label={isReview ? t("Metadata:Discard") : t("Common:CancelButton")}
+            isDisabled={isSaving}
+            onClick={isReview ? discard : onClose}
+            testId="metadata_ai_cancel_button"
+          />
+        </ModalDialog.Footer>
+      </ModalDialog>
+      {isTopUpVisible ? (
+        <ClientSimpleTopUpDialog
+          visible
+          onClose={() => setIsTopUpVisible(false)}
+          language={language}
+          service=""
         />
-        <Button
-          scale
-          size={ButtonSize.normal}
-          label={isReview ? t("Metadata:Discard") : t("Common:CancelButton")}
-          isDisabled={isSaving}
-          onClick={isReview ? discard : onClose}
-          testId="metadata_ai_cancel_button"
-        />
-      </ModalDialog.Footer>
-    </ModalDialog>
+      ) : null}
+    </>
   );
 };
 

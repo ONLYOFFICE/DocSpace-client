@@ -60,6 +60,7 @@ import type {
   IProfileFieldItem,
   IInfoPanelWidgetItem,
   IArticleBadgeItem,
+  IItemBadgeItem,
   IThemeItem,
   ISettingsTabItem,
   ISettings,
@@ -83,6 +84,7 @@ import type {
   IProfileFieldPlugin,
   IInfoPanelWidgetPlugin,
   IArticleBadgePlugin,
+  IItemBadgePlugin,
   IThemePlugin,
   ISettingsTabPlugin,
   IPlugin,
@@ -255,6 +257,10 @@ export interface IArticleBadgeItemClient extends IArticleBadgeItem {
   pluginName: string;
 }
 
+export interface IItemBadgeItemClient extends IItemBadgeItem {
+  pluginName: string;
+}
+
 export interface IMediaViewerClient extends IMediaViewer {
   pluginName: string;
 }
@@ -350,7 +356,8 @@ export type TPlugin = {
   Partial<IInfoPanelWidgetPlugin> &
   Partial<IThemePlugin> &
   Partial<ISettingsTabPlugin> &
-  Partial<IArticleBadgePlugin>;
+  Partial<IArticleBadgePlugin> &
+  Partial<IItemBadgePlugin>;
 
 export interface TMessageActionsParams {
   message: IMessage;
@@ -387,6 +394,7 @@ export interface TMessageActionsParams {
   updateInfoPanelWidgetItems?: PluginStore["updateInfoPanelWidgetItems"];
   updateSettingsTabItems?: PluginStore["updateSettingsTabItems"];
   updateArticleBadgeItems?: PluginStore["updateArticleBadgeItems"];
+  updateItemBadgeItems?: PluginStore["updateItemBadgeItems"];
   closeMobileArticle?: PluginStore["closeMobileArticle"];
   updateFileItems?: PluginStore["updateFileItems"];
   updatePlugin?: PluginStore["updatePlugin"];

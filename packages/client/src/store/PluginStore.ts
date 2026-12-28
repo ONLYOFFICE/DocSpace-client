@@ -111,6 +111,7 @@ import type {
   IThemeItemClient,
   ISettingsTabItemClient,
   IArticleBadgeItemClient,
+  IItemBadgeItemClient,
   IframeWindow,
   TPlugin,
   TPluginError,
@@ -244,6 +245,8 @@ class PluginStore {
 
   articleBadgeItems: Map<string, IArticleBadgeItemClient> = new Map();
 
+  itemBadgeItems: Map<string, IItemBadgeItemClient> = new Map();
+
   pluginFrame: HTMLIFrameElement | null = null;
 
   isInit = false;
@@ -367,6 +370,7 @@ class PluginStore {
       settingsTabItems: observable.shallow,
       articleBadgeItems: observable.shallow,
       notificationCards: observable.shallow,
+      itemBadgeItems: observable.shallow,
       pendingPersonalUploads: false,
       personalReads: false,
       appliedPersonalRead: false,
@@ -756,6 +760,7 @@ class PluginStore {
       updateInfoPanelWidgetItems: this.updateInfoPanelWidgetItems,
       updateSettingsTabItems: this.updateSettingsTabItems,
       updateArticleBadgeItems: this.updateArticleBadgeItems,
+      updateItemBadgeItems: this.updateItemBadgeItems,
       updateFileItems: this.updateFileItems,
       updateCreateDialogProps: updateCreateDialogProps,
       updatePlugin: this.updatePlugin,
@@ -1485,6 +1490,10 @@ class PluginStore {
     if (scopes.includes(PluginScopes.ArticleBadge)) {
       this.updateArticleBadgeItems(name);
     }
+
+    if (scopes.includes(PluginScopes.ItemBadge)) {
+      this.updateItemBadgeItems(name);
+    }
   };
 
   /** Takes back everything `registerPluginItems` published. */
@@ -1559,6 +1568,10 @@ class PluginStore {
 
     if (scopes.includes(PluginScopes.ArticleBadge)) {
       this.removeMissingItems(this.articleBadgeItems, plugin.name, new Set());
+    }
+
+    if (scopes.includes(PluginScopes.ItemBadge)) {
+      this.removeMissingItems(this.itemBadgeItems, plugin.name, new Set());
     }
   };
 
@@ -2757,13 +2770,20 @@ class PluginStore {
     );
   };
 
+  updateItemBadgeItems = (name: string) => {
+    this.syncAccessFilteredItems(this.itemBadgeItems, name, (plugin) =>
+      plugin.getItemBadgeItems?.(),
+    );
+  };
+
   private syncAccessFilteredItems = <
     T extends
       | IProfileTabItemClient
       | IProfileFieldItemClient
       | IInfoPanelWidgetItemClient
       | ISettingsTabItemClient
-      | IArticleBadgeItemClient,
+      | IArticleBadgeItemClient
+      | IItemBadgeItemClient,
   >(
     target: Map<string, T>,
     name: string,
@@ -3127,6 +3147,7 @@ class PluginStore {
         updateInfoPanelWidgetItems: redraw(Actions.updateInfoPanelWidgetItems),
         updateSettingsTabItems: redraw(Actions.updateSettingsTabItems),
         updateArticleBadgeItems: redraw(Actions.updateArticleBadgeItems),
+        updateItemBadgeItems: redraw(Actions.updateItemBadgeItems),
       },
       api: pluginApi,
       settings: {
@@ -3315,6 +3336,10 @@ class PluginStore {
 
   get articleBadgeItemsList() {
     return listByPluginName(this.articleBadgeItems).map(({ value }) => value);
+  }
+
+  get itemBadgeItemsList() {
+    return listByPluginName(this.itemBadgeItems).map(({ value }) => value);
   }
 }
 

@@ -33,8 +33,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { getFolderInfo } from "@docspace/shared/api/files";
 import FilesFilter from "@docspace/shared/api/files/filter";
-import { SortByFieldName } from "@docspace/shared/enums";
+import { RoomsType, SortByFieldName } from "@docspace/shared/enums";
 
 /**
  * The sort an open knowledge base starts with, and returns to when its
@@ -45,4 +46,24 @@ import { SortByFieldName } from "@docspace/shared/enums";
 export const setKnowledgeBaseSort = (filter: FilesFilter) => {
   filter.sortBy = SortByFieldName.CreationDate;
   filter.sortOrder = FilesFilter.getDefault().sortOrder;
+};
+
+/**
+ * The sort of a room of the AI section opened by an address that names none:
+ * a link of the chat or of an agent's sources, or a saved one. The address
+ * does not tell the type of the room, so the room is asked for, and a
+ * knowledge base gets its own sort in place of the default of the filter.
+ * An address with a sort keeps it, and so does a room that cannot be read:
+ * the list reports that itself.
+ */
+export const setKnowledgeBaseSortOfLink = async (
+  filter: FilesFilter,
+  search: string,
+) => {
+  if (new URLSearchParams(search).has("sortby")) return;
+
+  const room = await getFolderInfo(filter.folder, true).catch(() => null);
+
+  if (room && "roomType" in room && room.roomType === RoomsType.KnowledgeRoom)
+    setKnowledgeBaseSort(filter);
 };

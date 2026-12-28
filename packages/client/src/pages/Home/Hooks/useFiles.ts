@@ -57,6 +57,7 @@ import type { ValueOf } from "@docspace/shared/types";
 
 import { getCategoryUrl } from "SRC_DIR/helpers/utils";
 import { getSectionTrashUrl } from "SRC_DIR/helpers/articleNavigation";
+import { setKnowledgeBaseSortOfLink } from "SRC_DIR/helpers/knowledgeBaseSort";
 import {
   applyMetadataFilter,
   getMetadataFilterState,
@@ -311,6 +312,14 @@ const useFiles = ({
         fetchDefaultFiles(categoryType);
 
         return;
+      }
+
+      if (categoryType === CategoryType.AiHubRoom) {
+        const href = window.location.href;
+
+        await setKnowledgeBaseSortOfLink(filterObj, window.location.search);
+
+        if (window.location.href !== href) return;
       }
 
       if (categoryType === CategoryType.Trash && !filterObj.folderType) {

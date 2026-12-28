@@ -95,6 +95,7 @@ import {
   sealRecoveryKeyPin,
 } from "@docspace/shared/services/encryption/recovery-key-pin";
 import {
+  askIssuedKeyAgain,
   getRecoveryKeyTrustState as getTrustState,
   getTrustedRecoveryKey,
   noteRecoveryKeySkipped,
@@ -1063,6 +1064,22 @@ describe("An issued file on a device without a confirmed pin is settled in one d
     expect(await resolveOrganizationKey(KEY.id)).toBe(false);
     expect(dialogs()).toHaveLength(0);
     expect(await origin()).toBe("first-seen");
+  });
+
+  it("Asked again", async () => {
+    await withoutPin();
+    const refused = resolveOrganizationKey(KEY.id);
+    await userEvent.click(await screen.findByRole("button", { name: "Common:KeyChangedRefuse" }));
+    expect(await refused).toBe(false);
+
+    askIssuedKeyAgain();
+    const answer = resolveOrganizationKey(KEY.id);
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Common:RecoveryKeyIssuedFileAccept" }),
+    );
+
+    expect(await answer).toBe(true);
+    expect(await origin()).toBe("confirmed");
   });
 
   it("Over another dialog", async () => {

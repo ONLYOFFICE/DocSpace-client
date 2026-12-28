@@ -44,6 +44,7 @@ import { combineUrl } from "@docspace/shared/utils/combineUrl";
 import { isNullOrUndefined } from "@docspace/shared/utils/typeGuards";
 import FilesFilter from "@docspace/shared/api/files/filter";
 import type { TFile } from "@docspace/shared/api/files/types";
+import { askIssuedKeyAgain } from "@docspace/shared/services/encryption/recovery-key-trust";
 import type { PlaylistType } from "@docspace/shared/components/media-viewer/MediaViewer.types";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
@@ -138,6 +139,8 @@ class MediaViewerDataStore {
     this.setAutoPlay(true);
 
     if (!mediaData.visible) this.setCurrentItem(null);
+    else if (this.filesStore.files.some((f) => f.encrypted && isSameId(f.id, mediaData.id)))
+      askIssuedKeyAgain();
   };
 
   openPluginViewer = (id: number | string) => {

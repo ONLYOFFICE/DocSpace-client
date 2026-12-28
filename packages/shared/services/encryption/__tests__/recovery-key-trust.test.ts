@@ -25,6 +25,7 @@ import {
   sealRecoveryKeyPin,
 } from "../recovery-key-pin";
 import {
+  askIssuedKeyAgain,
   acceptChangedRecoveryKey,
   decideRecoveryKeyTrust,
   endRecoveryKeyTrust,
@@ -1171,6 +1172,48 @@ describe("An issued file key waits for a confirmed pin of the recovery key", () 
     expect(confirm).toHaveBeenCalledTimes(1);
     expect((await lastPin())?.origin).toBe("first-seen");
     expect(vi.mocked(setRecoveryKeyPin).mock.calls.length).toBe(writes);
+  });
+
+  it("Asked again after the user's own action", async () => {
+    await resolveFor(KEY_A);
+    const confirm = vi.fn(async () => false);
+    await trustIssuedRecoveryKey(owner, KEY_A.id, confirm);
+
+    askIssuedKeyAgain();
+    expect(await trustIssuedRecoveryKey(owner, KEY_A.id, confirm)).toBe(false);
+    expect(await trustIssuedRecoveryKey(owner, KEY_A.id, confirm)).toBe(false);
+    expect(confirm).toHaveBeenCalledTimes(2);
+
+    askIssuedKeyAgain();
+    expect(await trustIssuedRecoveryKey(owner, KEY_A.id, async () => true)).toBe(true);
+    expect((await lastPin())?.origin).toBe("confirmed");
+  });
+
+  it("Asked again: a question still open stays the only one", async () => {
+    await resolveFor(KEY_A);
+    const asked = deferred();
+    const confirm = vi.fn(() => asked.promise);
+    const first = trustIssuedRecoveryKey(owner, KEY_A.id, confirm);
+    await vi.waitFor(() => expect(confirm).toHaveBeenCalled());
+
+    askIssuedKeyAgain();
+    const second = trustIssuedRecoveryKey(owner, KEY_A.id, confirm);
+    asked.release(true);
+
+    expect(await Promise.all([first, second])).toEqual([true, true]);
+    expect(confirm).toHaveBeenCalledTimes(1);
+  });
+
+  it("Asked again: a refused change of the key stays refused", async () => {
+    await pinOnDevice(KEY_A, { origin: "confirmed", decision: "allowed", noticeShown: true });
+    await resolveFor(KEY_B);
+    refuseChangedRecoveryKey(KEY_B);
+    const confirm = vi.fn(async () => true);
+
+    askIssuedKeyAgain();
+
+    expect(await trustIssuedRecoveryKey(owner, KEY_B.id, confirm)).toBe(false);
+    expect(confirm).not.toHaveBeenCalled();
   });
 
   it("Confirmed in another tab: the answer given here changes nothing", async () => {

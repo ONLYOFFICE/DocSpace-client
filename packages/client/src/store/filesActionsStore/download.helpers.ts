@@ -40,6 +40,7 @@ import {
 } from "@docspace/shared/api/files";
 import FilesFilter from "@docspace/shared/api/files/filter";
 import { getIssuedFileHint } from "@docspace/shared/services/encryption/error-i18n";
+import { askIssuedKeyAgain } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { resolveDisplayTitle } from "@docspace/shared/services/encryption/filename-cache";
 import {
   loadRoomMemberKeysSafe,
@@ -342,6 +343,7 @@ self: FilesActionStore,file: TActionItem
 
   const ownKeys = await resolveOwnKeysForAction(self.userStore);
   if (!ownKeys) return;
+  askIssuedKeyAgain();
 
   const userId = user?.id;
   if (!userId) {
@@ -525,6 +527,7 @@ const downloadDecryptedZipImpl = async (
 
   const ownKeys = await resolveOwnKeysForAction(self.userStore);
   if (!ownKeys) return;
+  askIssuedKeyAgain();
 
   const userId = user?.id;
   if (!userId) return;

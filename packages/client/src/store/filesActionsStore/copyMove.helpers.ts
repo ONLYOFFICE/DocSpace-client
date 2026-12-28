@@ -41,6 +41,7 @@ import {
 } from "@docspace/shared/api/files";
 import { FolderType, RoomsType } from "@docspace/shared/enums";
 import { getIssuedFileHint } from "@docspace/shared/services/encryption/error-i18n";
+import { askIssuedKeyAgain } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { KeyReplacedError } from "@docspace/shared/services/encryption/errors";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import {
@@ -281,6 +282,7 @@ self: FilesActionStore,
 
   const ownKeys = await resolveOwnKeysForAction(self.userStore);
   if (!ownKeys) return;
+  askIssuedKeyAgain();
 
   const userId = user?.id;
   if (!userId) return;

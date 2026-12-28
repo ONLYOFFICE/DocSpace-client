@@ -43,6 +43,7 @@ import {
 } from "@docspace/shared/utils/common";
 import { FolderType, RoomsType } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
+import { askIssuedKeyAgain } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/private-menu-rules";
 import config from "PACKAGE_FILE";
 import i18n from "../../i18n";
@@ -164,6 +165,9 @@ export function openDocEditorImpl(
     );
     return;
   }
+
+  // The editor raises no dialog of its own: the room asks when it is opened next.
+  if (item?.encrypted) askIssuedKeyAgain();
 
   const share = shareKey || self.publicRoomStore.publicRoomKey;
 

@@ -294,6 +294,7 @@ let endings = 0;
 let writesUnasked = false;
 // The question that waits and, once a person answered, the answer for the page.
 const issuedAnswers = new Map<string, Promise<boolean>>();
+const refusedIssuedKeys = new Set<string>();
 
 /** Whether this device holds a pin of the key that the user confirmed, in this tab or elsewhere. */
 export async function isRecoveryKeyConfirmed(userId: string, keyId: string): Promise<boolean> {
@@ -331,7 +332,10 @@ export function trustIssuedRecoveryKey(
     if (await isRecoveryKeyConfirmed(owner.userId, keyId)) return endings === askedAt;
     if (state.outcome !== "trusted" || !sameKey(settledKey(), key)) return false;
     answered = !trusted;
-    if (!trusted) return false;
+    if (!trusted) {
+      refusedIssuedKeys.add(id);
+      return false;
+    }
     latest += 1;
     if (!(await pinKey(owner, key, "confirmed"))) return false;
     answered = true;
@@ -354,6 +358,13 @@ export function trustIssuedRecoveryKey(
   return answer;
 }
 
+/** The user acts on an encrypted file: a refused key of an issued file may be asked about again. */
+// Spec: encryption-core, "An issued file key waits for a confirmed pin of the recovery key"
+export function askIssuedKeyAgain(): void {
+  refusedIssuedKeys.forEach((id) => issuedAnswers.delete(id));
+  refusedIssuedKeys.clear();
+}
+
 /** The key upload and the pass may wrap for: only a trusted one that is active. */
 export function getTrustedRecoveryKey(): SeenRecoveryKey | null {
   return state.outcome === "trusted" && !state.key?.disabled ? state.key : null;
@@ -368,6 +379,7 @@ export function resetRecoveryKeyTrust(): void {
   endRecoveryKeyTrust();
   refusedKeyId = null;
   issuedAnswers.clear();
+  refusedIssuedKeys.clear();
 }
 
 /**

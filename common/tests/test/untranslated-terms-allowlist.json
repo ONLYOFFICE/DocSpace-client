@@ -9,7 +9,6 @@
   "Common:StartupPlan",
   "DocsConnect:AutomationApi",
   "DocsConnect:ChipAutomationApi",
-  "DocsConnect:ChipWhiteLabel",
   "DocsConnect:DevPack",
   "DocsConnect:DocsConnect",
   "Ldap:LdapConnectionTypeStartTls",

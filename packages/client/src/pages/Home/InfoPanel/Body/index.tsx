@@ -38,44 +38,36 @@ import { inject, observer } from "mobx-react";
 import { canManagePrivateLinks as canManagePrivateLinksOf } from "@docspace/shared/services/private-room/private-links";
 
 import InfoPanelBodyGeneral from "./bodyGeneral";
-import InfoPanelBodyTemplateGallery from "./bodyTemplateGallery";
 import { InfoPanelBodyContentProps } from "./Body.types";
 
 const InfoPanelBodyContent: React.FC<InfoPanelBodyContentProps> = ({
-  isGallery,
-  ...restProps
+  selection,
+  contactsTab,
+  roomsView,
+  fileView,
+  getIsFiles,
+  getIsRooms,
+  getIsForms,
+  maxImageUploadSize,
+  editRoomDialogProps,
+  createRoomDialogProps,
+  templateEventVisible,
+  avatarEditorDialogVisible,
+  image,
+  setAvatarEditorDialogVisible,
+  onSaveRoomLogo,
+  onChangeFile,
+  setImage,
+  checkIsExpiredLinkAsync,
+  getIsTrash,
+  infoPanelItemsList,
+  enablePlugins,
+  isRecentFolder,
+  isPrivacyFolder,
+  canManagePrivateLinks,
+  aiChatProjectId,
+  isAiTemplate,
 }) => {
-  if (isGallery) return <InfoPanelBodyTemplateGallery />;
-
-  const {
-    selection,
-    contactsTab,
-    roomsView,
-    fileView,
-    getIsFiles,
-    getIsRooms,
-    getIsForms,
-    maxImageUploadSize,
-    editRoomDialogProps,
-    createRoomDialogProps,
-    templateEventVisible,
-    avatarEditorDialogVisible,
-    image,
-    setAvatarEditorDialogVisible,
-    onSaveRoomLogo,
-    onChangeFile,
-    setImage,
-    checkIsExpiredLinkAsync,
-    getIsTrash,
-    infoPanelItemsList,
-    enablePlugins,
-    isRecentFolder,
-    isPrivacyFolder,
-    canManagePrivateLinks,
-    aiChatProjectId,
-    isAiTemplate,
-  } = restProps as Exclude<InfoPanelBodyContentProps, { isGallery: true }>;
-
   return (
     <InfoPanelBodyGeneral
       selection={selection}

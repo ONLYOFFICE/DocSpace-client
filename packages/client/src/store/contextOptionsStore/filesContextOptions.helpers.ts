@@ -616,10 +616,6 @@ export const getFilesContextOptionsImpl = (
       disabled: false,
     },
     {
-      key: "separator-SubmitToGallery",
-      isSeparator: true,
-    },
-    {
       id: "option_reconnect-storage",
       key: "reconnect-storage",
       label: t("Common:ReconnectStorage"),

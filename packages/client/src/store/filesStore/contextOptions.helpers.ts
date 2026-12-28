@@ -125,8 +125,6 @@ const PRIVATE_FILE_MENU_KEYS: TPrivateMenuKeys = {
   ai: ["ask-ai", "separator6", "vectorization", "embedding-settings"],
   forms: [
     "make-form",
-    "submit-to-gallery",
-    "separator-SubmitToGallery",
     "fill-form",
     "filling-status",
     "start-filling",
@@ -300,8 +298,6 @@ export const buildContextOptions = (
     const canViewVersionFileHistory = item.security?.ReadHistory;
     const canFillForm = item.security?.FillForms;
 
-    const canSubmitToFormGallery = item.security?.SubmitToFormGallery;
-
     // A Markdown file is edited by the Markdown plugin, never by the
     // document editor: "Edit" is there only while the plugin is enabled.
     const canEditFile = isMarkdownFile(item.fileExst)
@@ -352,8 +348,6 @@ export const buildContextOptions = (
       "filling-status",
       "start-filling",
       "reset-and-start-filling",
-      "submit-to-gallery",
-      "separator-SubmitToGallery",
       "link-for-room-members",
       "sharing-settings",
       "copy-shared-link",
@@ -617,13 +611,6 @@ export const buildContextOptions = (
 
     if (!(isOldForm && canDuplicate))
       fileOptions = removeOptions(fileOptions, ["make-form"]);
-
-    if (!canSubmitToFormGallery || isOldForm) {
-      fileOptions = removeOptions(fileOptions, [
-        "submit-to-gallery",
-        "separator-SubmitToGallery",
-      ]);
-    }
 
     if (item.rootFolderType === FolderType.Archive) {
       fileOptions = removeOptions(fileOptions, [

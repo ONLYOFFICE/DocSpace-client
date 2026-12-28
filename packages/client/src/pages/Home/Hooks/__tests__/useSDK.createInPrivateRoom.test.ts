@@ -170,7 +170,45 @@ describe("useSDK frame methods that create in a private room", () => {
       { id: 1, title: "Plan.docx" },
     );
     expect(resolveFolderTarget).not.toHaveBeenCalled();
-    expect(createFile).toHaveBeenCalledWith("@my", "Plan", undefined, undefined);
+    expect(createFile).toHaveBeenCalledWith(
+      "@my",
+      "Plan",
+      undefined,
+      undefined,
+      undefined,
+    );
+  });
+
+  it("hands the gallery address and an older SDK's form id to the server", async () => {
+    renderSdk(false);
+
+    await callMethod("createFile", {
+      folderId: "@my",
+      title: "Form.pdf",
+      formUrl: "https://static-oforms.onlyoffice.com/files/en/pdf/1.pdf",
+    });
+    await callMethod("createFile", {
+      folderId: "@my",
+      title: "Form.pdf",
+      formId: 21,
+    });
+
+    expect(createFile).toHaveBeenNthCalledWith(
+      1,
+      "@my",
+      "Form.pdf",
+      undefined,
+      "https://static-oforms.onlyoffice.com/files/en/pdf/1.pdf",
+      undefined,
+    );
+    expect(createFile).toHaveBeenNthCalledWith(
+      2,
+      "@my",
+      "Form.pdf",
+      undefined,
+      undefined,
+      21,
+    );
   });
 
   it("a folder whose path cannot be read gets nothing created", async () => {

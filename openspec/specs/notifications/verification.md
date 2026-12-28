@@ -34,12 +34,16 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Kinds on the server | `server`, "Notification kinds a member can switch" | SERVER-SPEC |
 | **Muting a room** | | |
 | The menu entry runs the mute action; the room's mute flag follows | `packages/client/src/store/contextOptionsStore/__tests__/ContextOptionsStore.actions.test.ts:193`; `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.actions.test.ts:53` | UNIT-CONFIRMED |
+| An unmuted room's new files are added back to the section counter | `packages/client/src/store/filesActionsStore/__tests__/FilesActionsStore.actions.test.ts:63` | UNIT-CONFIRMED |
 | No mute entries for an admin who is not a member of an AI agent: the agent is not listed and its page is refused | `ai-projects-access.spec.ts:616` | E2E-CONFIRMED |
 | Offered by the room's security outside a public room; counter adjusted; toasts; muted badge unmutes | `packages/client/src/store/contextOptionsStore/folderModel.helpers.ts:133-153`; `packages/client/src/store/filesActionsStore/rooms.helpers.ts:143-188`; `packages/client/src/HOCs/withBadges.js:117-128` | CODE-ONLY |
 | Muted list on the server | `server`, "Muting single rooms" | SERVER-SPEC |
 | **New files badge** | | |
+| Today, Yesterday and the date of an older day | `nfb/__tests__/NewFilesPanelItemDate.test.tsx:50` | UNIT-CONFIRMED |
 | Form rooms left to the Forms panel | `nfb/__tests__/NewFilesPanel.sections.test.tsx:126, 132` | UNIT-CONFIRMED |
-| Count capped at 999+; open and mark read; Mark read and Enter; Esc | `nfb/index.tsx:400`; `nfb/sub-components/NewFilesPanel.tsx:152-258`; `nfb/sub-components/NewFilesPanelItemFile.tsx:82-114` | CODE-ONLY |
+| Count capped at 999+, no number for a file that is new by its status only | `nfb/__tests__/NewFilesBadge.test.tsx:63` | UNIT-CONFIRMED |
+| Open and mark read; Mark read | `nfb/sub-components/NewFilesPanel.tsx:163-188`; `nfb/sub-components/NewFilesPanelItemFile.tsx:77-112` | CODE-ONLY |
+| Enter marks all read unless a button has the focus; Esc closes | `nfb/__tests__/PanelFrame.test.tsx:65, 73, 83, 91` | UNIT-CONFIRMED |
 | New items on the server | `server`, "New items of a room", "New items across all rooms" | SERVER-SPEC |
 | **SMTP settings** | | |
 | Required fields, Save waits for a change, Default settings disabled at the defaults | `smtp/sub-components/ButtonContainer.js:83-100, 228-244` | CODE-ONLY |

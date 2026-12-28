@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { RoomsType, ShareAccessRights } from "@docspace/shared/enums";
+import {
+  FolderType,
+  RoomsType,
+  ShareAccessRights,
+} from "@docspace/shared/enums";
 
 import {
   getDescription,
@@ -8,6 +12,7 @@ import {
   getOptions,
   getTitle,
 } from "../EmptyViewContainer.helpers";
+import type { OptionActions } from "../EmptyViewContainer.types";
 
 const t = ((key: string) => key) as never;
 
@@ -145,5 +150,78 @@ describe("an empty skill set and an empty knowledge base", () => {
     expect(keys[1]).toBe("create-markdown");
     expect(keys.at(-1)).toBe("invite-users");
     expect(keys).toHaveLength(5);
+  });
+});
+
+describe("the template gallery in an empty form space", () => {
+  const onOpenFormGallery = vi.fn();
+
+  const actions: OptionActions = {
+    navigate: vi.fn(),
+    inviteUser: vi.fn(),
+    onOpenAccessSettings: vi.fn(),
+    onCreate: vi.fn(),
+    uploadFromDocspace: vi.fn(),
+    uploadFromDocspaceKnowledgeRoom: vi.fn(),
+    createSkillWithAI: vi.fn(),
+    onUploadAction: vi.fn(),
+    createAndCopySharedLink: vi.fn(),
+    openInfoPanel: vi.fn(),
+    onCreateRoom: vi.fn(),
+    onCreateRoomFromTemplate: vi.fn(),
+    onOpenTemplateGallery: vi.fn(),
+    onOpenFormGallery,
+    inviteRootUser: vi.fn(),
+    onGoToPersonal: vi.fn(),
+    onGoToShared: vi.fn(),
+    onGoToPrivate: vi.fn(),
+    onGoToForms: vi.fn(),
+    onOpenAiChat: vi.fn(),
+    onGoToServices: vi.fn(),
+    onGoToAIProviderSettings: vi.fn(),
+    onTopUpAndActivateAI: vi.fn(),
+    onActivateAI: vi.fn(),
+    onShowAIBenefits: vi.fn(),
+  };
+
+  const formOptions = (isFolder: boolean, isTemplateGalleryAvailable: boolean) =>
+    getOptions(
+      RoomsType.FormRoom,
+      { Create: true, EditAccess: true },
+      t,
+      ShareAccessRights.None,
+      isFolder,
+      null,
+      isFolder ? FolderType.FormRoom : null,
+      false,
+      false,
+      null,
+      actions,
+      "",
+      false,
+      false,
+      "personal",
+      false,
+      isTemplateGalleryAvailable,
+    );
+
+  it.each([
+    ["the space", false],
+    ["a folder of the space", true],
+  ])("offers it in %s, after the uploads", (_, isFolder) => {
+    const options = formOptions(isFolder, true);
+    const keys = options.map((option) => option.key);
+
+    expect(keys.indexOf("create-form-from-gallery")).toBe(2);
+    expect(options[2]).toMatchObject({
+      description: "EmptyView:FormFromGalleryOptionDescription",
+      onClick: onOpenFormGallery,
+    });
+  });
+
+  it("leaves it out without a gallery address", () => {
+    const keys = formOptions(false, false).map((option) => option.key);
+
+    expect(keys).not.toContain("create-form-from-gallery");
   });
 });

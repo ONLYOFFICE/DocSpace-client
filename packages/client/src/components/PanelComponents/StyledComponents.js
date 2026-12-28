@@ -60,10 +60,11 @@ export const StyledFileRow = ({
   ...props
 }) => (
   <Row
-    className={classNames(styles.styledFileRow, className)}
-    data-show-password={showPasswordInput || undefined}
-    data-media-active={isMediaActive || undefined}
-    data-error={isError || undefined}
+    className={classNames(styles.styledFileRow, className, {
+      [styles.showPassword]: showPasswordInput,
+      [styles.mediaActive]: isMediaActive,
+      [styles.isError]: isError,
+    })}
     {...props}
   />
 );

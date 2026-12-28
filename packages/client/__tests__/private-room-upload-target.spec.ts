@@ -246,7 +246,7 @@ const recordRequestsCarrying = (page: Page, text: string) => {
 
 const retryFromUploadPanel = async (page: Page) => {
   await page.locator(".layout-progress-bar").getByTestId("icon-upload").click();
-  await page.locator(".enter-password", { hasText: "Retry" }).click();
+  await page.getByTestId("upload_error_retry_failed").click();
 };
 
 const plaintextFiles = (count: number) =>
@@ -491,11 +491,11 @@ test.describe("Private room — upload target fixed when the user starts the upl
 
     await page.locator(".layout-progress-bar").getByTestId("icon-upload").click();
     await expect(
-      page.getByText(
+      page.getByTestId("upload_error_file").getByText(
         "The file was not saved: its encryption could not be completed. Upload it again.",
       ),
     ).toBeVisible({ timeout: 10000 });
-    await expect(page.locator(".enter-password", { hasText: "Retry" })).toBeVisible();
+    await expect(page.getByTestId("upload_error_retry_failed")).toBeVisible();
   });
 });
 

@@ -42,6 +42,7 @@ import type { Nullable } from "@docspace/shared/types";
 import { isMobile } from "@docspace/shared/utils";
 import { useEventCallback } from "@docspace/shared/hooks/useEventCallback";
 
+import { sumBadgeCounts } from "SRC_DIR/helpers/plugins/articleBadges";
 import type DialogsStore from "SRC_DIR/store/DialogsStore";
 
 import type {
@@ -50,6 +51,7 @@ import type {
   TPanelPosition,
 } from "./NewFilesBadge.types";
 import { NewFilesPanel } from "./sub-components/NewFilesPanel";
+import { NotificationPanel } from "./sub-components/PluginNotifications/NotificationPanel";
 
 const MARGIN_BADGE = 4;
 const MARGIN_WINDOW = 42;
@@ -57,9 +59,11 @@ const PANEL_WIDTH = 400;
 const PANEL_HEIGHT = 500;
 
 const NewFilesBadge = ({
-  newFilesCount,
+  newFilesCount = 0,
   folderId,
   folderIds,
+  pluginItems = [],
+  pluginBadge,
 
   isRoom,
   mute,
@@ -397,7 +401,12 @@ const NewFilesBadge = ({
     onPanelHide();
   }, [folderId, newFilesPanelFolderId, onPanelHide]);
 
-  const label = newFilesCount > 999 ? "999+" : newFilesCount;
+  const sectionCount =
+    pluginItems.length > 0
+      ? newFilesCount + sumBadgeCounts(pluginItems)
+      : newFilesCount;
+  const count = pluginBadge?.label ?? sectionCount;
+  const label = typeof count === "number" && count > 999 ? "999+" : count;
 
   return (
     <>
@@ -413,11 +422,21 @@ const NewFilesBadge = ({
         onMouseLeave={onMouseLeave}
         isMutedBadge={mute}
       />
-      {showPanel ? (
+      {showPanel && pluginBadge ? (
+        <NotificationPanel
+          position={panelPosition}
+          source={pluginBadge.source}
+          icon={pluginBadge.icon}
+          onClose={onPanelHide}
+        />
+      ) : null}
+      {showPanel && !pluginBadge ? (
         <NewFilesPanel
           position={panelPosition}
           folderId={folderId}
           folderIds={folderIds}
+          hasNewFiles={newFilesCount > 0}
+          pluginItems={pluginItems}
           isRoom={isRoom}
           onClose={onPanelHide}
         />

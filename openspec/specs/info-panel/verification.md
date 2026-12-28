@@ -35,7 +35,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | An unavailable remembered tab gives way to the first one | `bodyGeneral.tsx:147-152`; `headerGeneral.tsx:117-120` | CODE-ONLY |
 | My documents never uses the rooms view | `packages/client/src/store/__tests__/InfoPanelStore.routes.test.ts:67` | UNIT-CONFIRMED |
 | **Nothing selected** | | |
-| Section-specific empty text | `InfoPanel/Body/sub-components/NoItem/index.tsx:116-135`, `NoRoomItem.tsx:61`, `NoFileOrFolderItem.tsx:58`, `NoGalleryItem.tsx:62`, `NoContactsItem.tsx:67-70` | CODE-ONLY |
+| Section-specific empty text | `InfoPanel/Body/sub-components/NoItem/index.tsx:111-129`, `NoRoomItem.tsx:61`, `NoFileOrFolderItem.tsx:58`, `NoGalleryItem.tsx:62`, `NoContactsItem.tsx:67-70` | CODE-ONLY |
 | **Several items selected** | | |
 | Count with `Common:ItemsSelected` / `InfoPanel:SelectedUsers` / `InfoPanel:SelectedGroups`, no tabs | `InfoPanel/Body/sub-components/SeveralItems/index.tsx:81-84`; `bodyGeneral.tsx:178-179` | CODE-ONLY |
 | **Items that cannot be shown** | | |

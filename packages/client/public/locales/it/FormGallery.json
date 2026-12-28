@@ -1,12 +1,6 @@
 {
-  "Categories": "Categorie",
-  "EmptyFormGalleryScreenDescription": "Non è stato possibile trovare alcun risultato corrispondente alla tua ricerca",
   "ErrorViewDescription": "Ti preghiamo di riprovare più tardi",
   "ErrorViewDescriptionNetworkError": "Sembra che non ci sia connessione a Internet",
   "ErrorViewHeader": "La galleria è temporaneamente non disponibile",
-  "Purpose": "Scopo",
-  "SelectTemplate": "Seleziona modello",
-  "SubmitToGalleryDialogMainInfo": "Invia il tuo modello alla galleria pubblica in modo che altri possano utilizzarlo nei loro lavori. Una volta che il modello supererà la moderazione, sarai avvisato e ricompensato per il tuo contributo.",
-  "SuggestChanges": "Suggerire modifiche",
-  "TemplateInfo": "Informazioni sul modello"
+  "OnlyPdfFormTemplates": "Qui è possibile usare solo modelli di moduli PDF"
 }

@@ -60,6 +60,19 @@ describe("FilesActionsStore — actions (batch 4)", () => {
     expect(updateRoomMute).toHaveBeenCalledWith(0, true);
   });
 
+  it("setMuteAction adds the count a badge passes as text to the section's counter", () => {
+    const store = createTestFilesActionsStore({
+      filesStore: { folders: [], updateRoomMute: vi.fn() },
+      treeFoldersStore: { treeFolders: [{ id: 10, newItems: 3 }] },
+    });
+    store.setMuteAction(
+      "unmute",
+      { id: 1, rootFolderId: 10, new: "2" } as never,
+      t,
+    );
+    expect(store.treeFoldersStore.treeFolders[0].newItems).toBe(5);
+  });
+
   it.each([
     [RoomsType.AiProjectRoom, "mute", "Common:AIAgentNotificationsDisabled"],
     [RoomsType.AiProjectRoom, "unmute", "Common:AIAgentNotificationsEnabled"],

@@ -235,6 +235,42 @@ describe("EditSkillDialog", () => {
     expect(await sentText()).toContain('name: "pdf-helper"');
   });
 
+  // A file the skill set refused by copy or move: an assistant's answer,
+  // fenced, its description not YAML.
+  const refused = { id: 30, title: "PDF review.md", viewUrl: "/view/30" } as never;
+  const refusedText = "```markdown\n---\nname: pdf-review\ndescription: Use when asked: review a PDF\n---\n# Steps\n```\n";
+
+  it("opens a file the skill set refused on its own text and creates the skill in the set", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, text: async () => refusedText })));
+    api.insertFile.mockResolvedValue({ id: 31 });
+    render(<EditSkillDialog folderId={12} sourceFile={refused} onClose={onClose} refreshFiles={refreshFiles} />);
+    const editor = (await screen.findByTestId("editor")) as HTMLTextAreaElement;
+    expect(screen.getByTestId("header").textContent).toBe("Common:EditSkill");
+    expect((screen.getByTestId("edit-skill-name") as HTMLInputElement).value).toBe("PDF review");
+    expect((screen.getByTestId("edit-skill-description") as HTMLTextAreaElement).value).toBe("Use when asked: review a PDF");
+    expect(editor.value).toBe("# Steps");
+    fireEvent.submit(screen.getByTestId("form"));
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(api.insertFile).toHaveBeenCalledWith(12, "PDF review.md", expect.any(Blob));
+    expect(await readText(api.insertFile.mock.calls[0][2] as Blob)).toBe(
+      '---\nname: "pdf-review"\ndescription: "Use when asked: review a PDF"\n---\n\n# Steps\n',
+    );
+    expect(api.updateFileStream).not.toHaveBeenCalled();
+    expect(api.updateFile).not.toHaveBeenCalled();
+  });
+
+  it("numbers the name of a refused file when a skill of the set carries it", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, text: async () => refusedText })));
+    projects.getAiProjectSkills.mockResolvedValue(skillSet([{ id: "1", name: "pdf-review" }]));
+    api.insertFile.mockResolvedValue({ id: 31 });
+    render(<EditSkillDialog folderId={12} sourceFile={refused} onClose={onClose} refreshFiles={refreshFiles} />);
+    await screen.findByTestId("editor");
+    await waitFor(() => expect(screen.getByTestId("edit-skill-command").textContent).toContain("/pdf-review-2"));
+    fireEvent.submit(screen.getByTestId("form"));
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(await readText(api.insertFile.mock.calls[0][2] as Blob)).toContain('name: "pdf-review-2"');
+  });
+
   it("opens empty for New skill and creates the file in the skill set on Save", async () => {
     api.insertFile.mockResolvedValue({ id: 9 });
     render(<EditSkillDialog folderId={12} onClose={onClose} refreshFiles={refreshFiles} />);

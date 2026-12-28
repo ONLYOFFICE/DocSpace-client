@@ -107,6 +107,10 @@ body.desktop {
   bottom: 15px;
 }
 
+.react-tooltip.react-tooltip__closing {
+  pointer-events: none;
+}
+
 #bit-notification-bar-spacer {
   height: 0px !important;
 }

@@ -951,6 +951,11 @@ export type RootOptions = {
    */
   privateRootNew?: number;
   /**
+   * The new items of the rooms, which the server writes to the Rooms root's
+   * top-level `new`. Defaults to 0.
+   */
+  roomsRootNew?: number;
+  /**
    * Whether the "AI rooms" root is served. The server leaves it out for a
    * guest, so a spec signed in as one passes `false`. Defaults to `true`.
    */
@@ -969,14 +974,20 @@ export const rootResolve = ({
   withAiHub = true,
   withPrivateRoot = true,
   privateRootNew = 0,
+  roomsRootNew = 0,
   aiHubRootProjects = [],
 }: RootOptions = {}): Response => {
   const projects =
     typeof aiHubRootProjects === "function"
       ? aiHubRootProjects()
       : aiHubRootProjects;
+  const allRoots = successRoot.response.map((root) =>
+    root.current.rootFolderType === ROOMS_FOLDER_TYPE
+      ? { ...root, new: roomsRootNew }
+      : root,
+  );
   const roots = withAiHub
-    ? successRoot.response.map((root) =>
+    ? allRoots.map((root) =>
         root.current.rootFolderType === AI_HUB_FOLDER_TYPE
           ? {
               ...root,
@@ -987,7 +998,7 @@ export const rootResolve = ({
             }
           : root,
       )
-    : successRoot.response.filter(
+    : allRoots.filter(
         (root) => root.current.rootFolderType !== AI_HUB_FOLDER_TYPE,
       );
 

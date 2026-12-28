@@ -12,7 +12,7 @@ conversion prompt, default templates, Document Server address). Operations calle
 `setOrganizeRoomsGrouping`, `showQuickActions`, `getDefaultTemplates`, `setDefaultTemplate`,
 `uploadDefaultTemplate`, `resetDefaultTemplate`, `getDocServiceUrl`, `checkDocServiceUrl`.
 
-Out of scope: the conversion prompt and its don't-ask-again (`file-operations`); the start page choices of the same
+Out of scope: the conversion prompt (`file-operations`); the start page choices of the same
 tab, which follow the applications (`apps`); what room grouping does in the Rooms list (`room-types`); what the quick
 actions offer in a form room (`form-filling-workflow`); connecting Docs Connect editors from the Document Server page
 (`docs-connect`); the other profile tabs (`profile`).

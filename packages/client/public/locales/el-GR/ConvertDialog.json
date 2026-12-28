@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "Τα ακόλουθα αρχεία θα μετατραπούν σε μορφή Office Open XML για ταχύτερη επεξεργασία:",
   "ConversionMessage": "Όλα τα έγγραφα που ανεβάζετε θα μετατραπούν σε μορφή Office με ανοιχτή μορφή XML (docx, xlsx ή pptx) για ταχύτερη επεξεργασία.",
+  "ConversionOtherFilesNote": "Τα υπόλοιπα αρχεία θα μεταφορτωθούν στις δικές τους μορφές.",
   "ConvertedFileDestination": "Το αντίγραφο του αρχείου θα δημιουργηθεί στον φάκελο <strong>{{folderTitle}}</strong>.",
   "FileUploadTitle": "Ανέβασμα αρχείου",
   "InfoCreateFileIn": "Το νέο αρχείο '{{fileTitle}}' δημιουργήθηκε στον φάκελο '{{folderTitle}}'"

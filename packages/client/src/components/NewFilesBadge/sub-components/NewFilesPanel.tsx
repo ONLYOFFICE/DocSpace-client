@@ -36,32 +36,30 @@
 import React from "react";
 import { inject, observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
-import classNames from "classnames";
 
 import api from "@docspace/shared/api";
 import type { TNewFiles } from "@docspace/shared/api/rooms/types";
-import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import {
-  ModalDialog,
-  ModalDialogType,
-} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
-import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
-import { Scrollbar } from "@onlyoffice/apps-ui-kit/components/scrollbar";
 import type { Nullable } from "@docspace/shared/types";
-import { isDesktop, isMobile } from "@docspace/shared/utils";
-import { ButtonKeys, RoomsType } from "@docspace/shared/enums";
+import { RoomsType } from "@docspace/shared/enums";
 
-import { Backdrop } from "@onlyoffice/apps-ui-kit/components/backdrop";
+import { PluginErrorBoundary } from "SRC_DIR/components/plugins/PluginErrorBoundary";
+import { useStore } from "SRC_DIR/store/useStore";
+
+import PluginDefaultLogoUrl from "PUBLIC_DIR/images/plugin.default-logo.png";
+
 import type {
   NewFilesPanelInjectStore,
   NewFilesPanelProps,
 } from "../NewFilesBadge.types";
 
+import { useMarkAsReadAction } from "../useMarkAsReadAction";
+
 import { NewFilesPanelLoader } from "./NewFilesPanelLoader";
 import { NewFilesPanelItem } from "./NewFilesPanelItem";
-
-import styles from "../new-files-panel.module.scss";
+import { PanelFrame } from "./PanelFrame";
+import { NotificationGroup } from "./PluginNotifications/NotificationGroup";
+import { useNotificationGroups } from "./PluginNotifications/useNotificationGroups";
 
 const MIN_LOADER_TIMER = 500;
 
@@ -121,6 +119,8 @@ export const NewFilesPanelComponent = ({
   position,
   folderId,
   folderIds,
+  hasNewFiles = true,
+  pluginItems = [],
   onClose,
 
   isRoom,
@@ -130,9 +130,11 @@ export const NewFilesPanelComponent = ({
   openRoomId,
 }: NewFilesPanelProps) => {
   const { t } = useTranslation(["Files"]);
-  const [isLoading, setIsLoading] = React.useState(true);
-  const [isMarkAsReadRunning, setIsMarkAsReadRunning] = React.useState(false);
+  const pluginStore = useStore("pluginStore");
+  const [withFiles, setWithFiles] = React.useState(hasNewFiles);
+  const [isLoading, setIsLoading] = React.useState(withFiles);
   const [data, setData] = React.useState<TNewFiles[]>([]);
+  const [hasPlugins] = React.useState(pluginItems.length > 0);
 
   const requestRunning = React.useRef<boolean>(false);
   const dataFetched = React.useRef<boolean>(false);
@@ -149,11 +151,16 @@ export const NewFilesPanelComponent = ({
     [folderIds, folderId],
   );
 
-  const markAsReadAction = React.useCallback(async () => {
-    if (isMarkAsReadRunning) return;
+  const {
+    groups: pluginGroups,
+    markAsRead: markPluginsAsRead,
+    hasMarkAsRead: hasPluginMarkAsRead,
+    isMarkAsReadReady: isPluginMarkAsReadReady,
+    runAction,
+    leaveOut,
+  } = useNotificationGroups(pluginItems, onClose, withFiles);
 
-    setIsMarkAsReadRunning(true);
-
+  const markFilesAsRead = async () => {
     const folderIDs: (string | number)[] = [];
 
     if (isRooms) {
@@ -167,17 +174,18 @@ export const NewFilesPanelComponent = ({
     }
 
     await markAsRead?.(folderIDs, []);
-    setIsMarkAsReadRunning(false);
+  };
 
-    onClose();
-  }, [
-    fetchFolderIds,
-    isMarkAsReadRunning,
-    isRooms,
-    data,
-    markAsRead,
-    onClose,
-  ]);
+  const { isRunning: isMarkAsReadRunning, run: markAsReadAction } =
+    useMarkAsReadAction(() => {
+      const pluginsMarking = markPluginsAsRead();
+
+      return withFiles ? markFilesAsRead() : pluginsMarking;
+    }, onClose);
+
+  const isMarkAsReadReady = withFiles
+    ? !isRooms || !isLoading
+    : isPluginMarkAsReadReady;
 
   React.useEffect(() => {
     return () => {
@@ -186,7 +194,13 @@ export const NewFilesPanelComponent = ({
   }, []);
 
   React.useEffect(() => {
-    if (!folderId || dataFetched.current || requestRunning.current) return;
+    if (
+      !withFiles ||
+      !folderId ||
+      dataFetched.current ||
+      requestRunning.current
+    )
+      return;
 
     const getData = async () => {
       try {
@@ -221,7 +235,8 @@ export const NewFilesPanelComponent = ({
         setIsLoading(false);
       } catch (e) {
         requestRunning.current = false;
-        onClose();
+        if (hasPlugins) setWithFiles(false);
+        else onClose();
         setIsLoading(false);
         toastr.error(e as string);
       }
@@ -231,47 +246,17 @@ export const NewFilesPanelComponent = ({
 
     getData();
   }, [
+    withFiles,
     folderId,
     fetchFolderIds,
     isRooms,
     roomsSection,
+    hasPlugins,
     onClose,
     setIsLoading,
   ]);
 
-  React.useEffect(() => {
-    const onKeyUp = (e: KeyboardEvent) => {
-      if (e.key === ButtonKeys.esc) {
-        return onClose();
-      }
-
-      if (e.key === ButtonKeys.enter) {
-        return markAsReadAction();
-      }
-    };
-
-    window.addEventListener("keyup", onKeyUp);
-
-    return () => {
-      window.removeEventListener("keyup", onKeyUp);
-    };
-  }, [markAsReadAction, onClose]);
-
-  const isMobileDevice = !isDesktop();
-
-  const markAsReadButton = (
-    <Button
-      className="mark-as-read-button"
-      scale
-      label={t("Common:MarkRead")}
-      size={isMobileDevice ? ButtonSize.normal : ButtonSize.small}
-      onClick={markAsReadAction}
-      isLoading={isMarkAsReadRunning}
-      testId="mark_as_read_button"
-    />
-  );
-
-  const content = isLoading ? (
+  const files = isLoading ? (
     <NewFilesPanelLoader isRooms={isRooms} />
   ) : (
     data.map(({ date, items }, index) => {
@@ -281,7 +266,7 @@ export const NewFilesPanelComponent = ({
           date={date}
           items={items}
           isRooms={isRooms}
-          isFirst={index === 0}
+          isFirst={index === 0 && pluginGroups.length === 0}
           culture={culture}
           onClose={onClose}
           roomId={isRoom ? folderId : openRoomId}
@@ -290,49 +275,48 @@ export const NewFilesPanelComponent = ({
     })
   );
 
-  const panelStyle = {
-    height: `${position.maxHeight}px`,
-    maxHeight: `${position.maxHeight}px`,
-    top: `${position.top}px`,
-    left: `${position.left}px`,
-  };
-
-  const panel = (
-    <>
-      <div
-        className={classNames(styles.panel, "new-files-panel")}
-        style={panelStyle}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <Scrollbar autoFocus>{content}</Scrollbar>
-        {markAsReadButton}
-      </div>
-      {!isMobile() ? (
-        <Backdrop visible withoutBackground onClick={onClose} />
-      ) : null}
-    </>
-  );
-
-  const mobilePanel = (
-    <ModalDialog
-      visible
-      isCloseable
+  return (
+    <PanelFrame
+      position={position}
       onClose={onClose}
-      displayType={ModalDialogType.aside}
-      withFooterBorder
-      withBodyScroll
+      title={
+        isRooms ? t("NewInRooms") : isRoom ? t("NewInRoom") : t("NewInFolder")
+      }
+      onMarkAsRead={
+        withFiles || hasPluginMarkAsRead ? markAsReadAction : undefined
+      }
+      isMarkAsReadRunning={isMarkAsReadRunning}
+      isMarkAsReadDisabled={!isMarkAsReadReady}
     >
-      <ModalDialog.Header>
-        {isRooms ? t("NewInRooms") : isRoom ? t("NewInRoom") : t("NewInFolder")}
-      </ModalDialog.Header>
-      <ModalDialog.Body>{content}</ModalDialog.Body>
-      <ModalDialog.Footer>{markAsReadButton}</ModalDialog.Footer>
-    </ModalDialog>
+      {pluginGroups.map(({ source, notifications }, index) => (
+        <PluginErrorBoundary
+          key={source.key}
+          pluginName={source.pluginName}
+          onError={() => leaveOut(source)}
+        >
+          <NotificationGroup
+            label={source.label}
+            notifications={notifications}
+            isFirst={index === 0}
+            fallbackIcon={
+              <img
+                src={
+                  pluginStore.getPluginImageUrl(source.pluginName) ||
+                  PluginDefaultLogoUrl
+                }
+                alt=""
+              />
+            }
+            getIconUrl={(icon) =>
+              pluginStore.getPluginIconUrl(source.pluginName, icon)
+            }
+            onAction={(action) => runAction(source, action)}
+          />
+        </PluginErrorBoundary>
+      ))}
+      {files}
+    </PanelFrame>
   );
-
-  const portal = <Portal element={panel} />;
-
-  return isMobile() ? mobilePanel : portal;
 };
 
 export const NewFilesPanel = inject(

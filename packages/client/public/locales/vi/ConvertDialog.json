@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "Các tệp sau sẽ được chuyển đổi sang định dạng Office Open XML để chỉnh sửa nhanh hơn:",
   "ConversionMessage": "Tất cả tài liệu bạn tải lên sẽ được chuyển đổi sang định dạng Office Open XML (docx, xlsx hoặc pptx) để chỉnh sửa nhanh hơn.",
+  "ConversionOtherFilesNote": "Các tệp khác sẽ được tải lên ở định dạng riêng của chúng.",
   "ConvertedFileDestination": "Bản sao của file sẽ được tạo trong thư mục <strong>{{folderTitle}}</strong>.",
   "FileUploadTitle": "Tải tập tin lên",
   "InfoCreateFileIn": "File '{{fileTitle}}' được tạo trong '{{folderTitle}}'"

@@ -47,12 +47,7 @@ import {
   CategoryType,
 } from "@docspace/shared/constants";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
-import {
-  Events,
-  FolderType,
-  RoomSearchArea,
-  RoomsType,
-} from "@docspace/shared/enums";
+import { FolderType, RoomSearchArea } from "@docspace/shared/enums";
 import {
   getObjectByLocation,
   getCategoryType,
@@ -69,7 +64,6 @@ import {
 } from "SRC_DIR/pages/Home/Section/Filter/MetadataFilter/utils";
 import FilesStore from "SRC_DIR/store/FilesStore";
 import MediaViewerDataStore from "SRC_DIR/store/MediaViewerDataStore";
-import OformsStore from "SRC_DIR/store/OformsStore";
 import SelectedFolderStore from "SRC_DIR/store/SelectedFolderStore";
 import DialogsStore from "SRC_DIR/store/DialogsStore";
 import ClientLoadingStore from "SRC_DIR/store/ClientLoadingStore";
@@ -117,13 +111,9 @@ export type UseFilesProps = {
   playlist: MediaViewerDataStore["playlist"];
   setToPreviewFile: MediaViewerDataStore["setToPreviewFile"];
 
-  gallerySelected: OformsStore["gallerySelected"];
-  isVisibleInfoPanelTemplateGallery: OformsStore["isVisibleInfoPanelTemplateGallery"];
-
   userId: string;
 
   selectedFolderStore: SelectedFolderStore;
-  currentExtensionGallery: OformsStore["currentExtensionGallery"];
   setIsSectionHeaderLoading: ClientLoadingStore["setIsSectionHeaderLoading"];
 };
 
@@ -138,9 +128,6 @@ const useFiles = ({
   playlist,
   setToPreviewFile,
 
-  gallerySelected,
-  isVisibleInfoPanelTemplateGallery,
-  currentExtensionGallery,
   userId,
   setIsSectionHeaderLoading,
 
@@ -473,31 +460,6 @@ const useFiles = ({
           );
           return;
         }
-
-        if (gallerySelected && !isVisibleInfoPanelTemplateGallery) {
-          setIsUpdatingRowItem(false);
-
-          const isFormRoom =
-            selectedFolderStore.roomType === RoomsType.FormRoom ||
-            selectedFolderStore.parentRoomType === FolderType.FormRoom;
-
-          const payload = {
-            extension: currentExtensionGallery.replace(".", ""),
-            id: -1,
-            fromTemplate: true,
-            title: gallerySelected.title,
-            openEditor: !isFormRoom,
-            edit: !isFormRoom,
-          };
-
-          const event = new Event(Events.CREATE) as Event & {
-            payload: unknown;
-          };
-
-          event.payload = payload;
-
-          window.dispatchEvent(event);
-        }
       });
   }, [
     location.pathname,
@@ -512,8 +474,6 @@ const useFiles = ({
     playlist,
     setToPreviewFile,
 
-    gallerySelected,
-    isVisibleInfoPanelTemplateGallery,
     userId,
 
     selectedFolderStore,

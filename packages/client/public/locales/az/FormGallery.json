@@ -1,12 +1,6 @@
 {
-  "Categories": "Kateqoriyalar",
-  "EmptyFormGalleryScreenDescription": "Sorğunuza uyğun nəticə tapılmadı",
   "ErrorViewDescription": "Zəhmət olmasa, bir az sonra yenə cəhd edin",
   "ErrorViewDescriptionNetworkError": "Görünür ki, internet bağlantısı yoxdur",
   "ErrorViewHeader": "Qalereya müvəqqəti olaraq əlçatmazdır",
-  "Purpose": "Təyinat",
-  "SelectTemplate": "Şablon Seçin",
-  "SubmitToGalleryDialogMainInfo": "Şablonunuzu digərlərinin işlərində istifadə etməsi üçün ictimai qalereyaya təqdim edin. Şablon nəzarət prosesindən keçdikdən sonra, töhfənizə görə sizə bildiriş veriləcək və mükafatlandırılacaqsınız.",
-  "SuggestChanges": "Dəyişikliklər təklif edin",
-  "TemplateInfo": "Şablon məlumatı"
+  "OnlyPdfFormTemplates": "Burada yalnız PDF form şablonlarından istifadə etmək olar"
 }

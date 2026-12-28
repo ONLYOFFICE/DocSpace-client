@@ -69,7 +69,6 @@ import useProfileBody, {
 } from "../../Profile/Section/Body/useProfileBody";
 import useContacts, { type UseContactsProps } from "../Hooks/useContacts";
 import useFiles, { type UseFilesProps } from "../Hooks/useFiles";
-import OformsStore from "SRC_DIR/store/OformsStore";
 import AiProjectViewConnected from "SRC_DIR/pages/AiProjects/AiProjectView";
 import EmptyAiRoomsContainerConnected from "SRC_DIR/components/EmptyContainer/EmptyAiRoomsContainer";
 
@@ -99,7 +98,6 @@ type ViewProps = UseContactsProps &
     showHeaderLoader: ClientLoadingStore["showHeaderLoader"];
 
     setHotkeyCaret: FilesStore["setHotkeyCaret"];
-    currentExtensionGallery: OformsStore["currentExtensionGallery"];
     /** An AI project room is the selected folder: its chat replaces the file list. */
     isAiProjectRoomRoot: boolean;
     /** The "AI rooms" list while AI is not set up on the portal: the "AI is off" view replaces it. */
@@ -137,9 +135,6 @@ const View = ({
 
   setIsUpdatingRowItem,
 
-  gallerySelected,
-  isVisibleInfoPanelTemplateGallery,
-  currentExtensionGallery,
   userId,
 
   selectedFolderStore,
@@ -234,13 +229,10 @@ const View = ({
 
     setIsUpdatingRowItem,
 
-    gallerySelected,
-    isVisibleInfoPanelTemplateGallery,
     userId,
 
     selectedFolderStore,
     wsCreatedPDFForm,
-    currentExtensionGallery,
     setIsSectionHeaderLoading: setIsSectionHeaderLoading!,
   });
 
@@ -539,7 +531,6 @@ export const ViewComponent = inject(
     filesStore,
     clientLoadingStore,
     mediaViewerDataStore,
-    oformsStore,
     userStore,
     selectedFolderStore,
     filesSettingsStore,
@@ -593,12 +584,6 @@ export const ViewComponent = inject(
 
     const { playlist, setToPreviewFile } = mediaViewerDataStore;
 
-    const {
-      gallerySelected,
-      isVisibleInfoPanelTemplateGallery,
-      currentExtensionGallery,
-    } = oformsStore;
-
     const { getFilesSettings } = filesSettingsStore;
 
     const {
@@ -649,10 +634,6 @@ export const ViewComponent = inject(
 
       playlist,
       setToPreviewFile,
-
-      gallerySelected,
-      isVisibleInfoPanelTemplateGallery,
-      currentExtensionGallery,
 
       userId: userStore?.user?.id,
       getEncryptionKeys: userStore?.getEncryptionKeys,

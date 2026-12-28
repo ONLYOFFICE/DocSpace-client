@@ -53,7 +53,6 @@ import AIReactSvgUrl from "PUBLIC_DIR/images/icons/16/AI.svg?url";
 import { isMobile, isTablet } from "react-device-detect";
 import type { ContextMenuModel } from "@onlyoffice/apps-ui-kit/components/context-menu";
 import type { TTranslation } from "@docspace/shared/types";
-import type { TOformFile } from "@docspace/shared/api/oforms/types";
 import {
   RoomsType,
   FolderType,
@@ -64,39 +63,10 @@ import { checkDialogsOpen } from "@docspace/shared/utils/checkDialogsOpen";
 import { hasOwnProperty } from "@docspace/shared/utils/object";
 import { isFolder } from "@docspace/shared/utils/typeGuards";
 import { getAiWorkspaceCreateLabel } from "SRC_DIR/helpers/aiWorkspace";
-import { onSuggestOformChanges, onUploadAction } from "./helpers";
+import { onUploadAction } from "./helpers";
 import type { TContextItem, TContextOption } from "./helpers";
 import type ContextOptionsStore from "../ContextOptionsStore";
 import { getNewRoomLabel } from "SRC_DIR/helpers/newRoomLabel";
-
-export const getFormGalleryContextOptionsImpl = (
-  self: ContextOptionsStore,
-  item: TOformFile | null,
-  t: TTranslation,
-  navigate?: unknown,
-): ContextMenuModel[] => {
-  return [
-    {
-      key: "create",
-      label: t("Common:Create"),
-      onClick: () => self.onCreateTemplate(navigate),
-    },
-    {
-      key: "template-info",
-      label: t("FormGallery:TemplateInfo"),
-      onClick: () => item && self.onShowOformTemplateInfo(item),
-    },
-    {
-      key: "separator",
-      isSeparator: true,
-    },
-    {
-      key: "suggest-changes",
-      label: t("FormGallery:SuggestChanges"),
-      onClick: () => onSuggestOformChanges(item),
-    },
-  ];
-};
 
 export const getRoomsRootContextOptionsImpl = (
   self: ContextOptionsStore,

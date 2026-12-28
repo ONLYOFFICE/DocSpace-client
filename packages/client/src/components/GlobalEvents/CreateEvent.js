@@ -309,7 +309,7 @@ const CreateEvent = ({
               searchParams.append("templateId", templateId);
             } else if (fromTemplate) {
               searchParams.append("fromTemplate", fromTemplate);
-              searchParams.append("formId", gallerySelected.id);
+              searchParams.append("formUrl", gallerySelected.url);
             }
 
             searchParams.append("hash", new Date().getTime());
@@ -330,7 +330,7 @@ const CreateEvent = ({
             parentId,
             `${newValue}.${extension}`,
             templateId,
-            gallerySelected?.id,
+            gallerySelected?.url,
           )
             .then((data) => {
               window.dataLayer = window.dataLayer || [];
@@ -362,7 +362,7 @@ const CreateEvent = ({
       extension,
       templateId,
       fromTemplate,
-      gallerySelected?.id,
+      gallerySelected?.url,
       openOnNewPage,
       openEditor,
       preview,

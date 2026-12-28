@@ -118,7 +118,79 @@ retry SHALL re-upload exactly the files that failed for quota.
 #### Scenario: Quota exceeded
 
 - **WHEN** some files fail because the storage quota is exceeded
-- **THEN** the toast reports the quota with how many files were uploaded of the total
+- **THEN** the toast reports the quota with how many files were uploaded of the total, as the summary of the upload
+  panel counts them, and closes once the panel is opened
+
+### Requirement: Failed files in the upload panel
+
+Without errors the upload panel SHALL be a plain list of files. Opened after an error, it SHALL start with a summary and
+the failed files grouped by reason: password required, not enough storage, other failures, file is too large. A group
+SHALL be retried or skipped as a whole, except that each protected file takes its own password; a retried file SHALL
+stay in its group until it is done. An error while the list is open SHALL leave the list in place, with a way back to
+the groups and one toast.
+
+#### Scenario: Panel opened after an error
+
+- **WHEN** some files of an upload failed and the user opens the panel
+- **THEN** it shows how many files were uploaded and the failed ones by reason, not mixed into the list
+
+#### Scenario: Stored file whose conversion failed
+
+- **WHEN** a file is stored on the portal and only its conversion failed, for a password or for another reason
+- **THEN** it is counted in its group only, and neither among the uploaded files of the summary nor among the not uploaded
+
+#### Scenario: File over the size limit
+
+- **WHEN** the server refuses a file for quota and the file is larger than the `file_size` limit in the portal quota that
+  the user receives
+- **THEN** it goes to its own group with the limit and no retry, and the rest of the queue keeps uploading
+
+#### Scenario: Error while the list is open
+
+- **WHEN** a file fails while the user looks at the list
+- **THEN** the list stays, a Back button appears and one toast counts the files that need attention
+
+#### Scenario: Upload cancelled during a retry
+
+- **WHEN** the user cancels the upload while failed files are being retried
+- **THEN** the retry stops, also for the files that only wait to be finalized, and those files return to their groups with
+  the errors they had before it
+
+#### Scenario: Password being checked
+
+- **WHEN** the user sends the password of a protected file
+- **THEN** the summary and the header stay as they are, and only a right password adds the file to the uploaded ones
+
+#### Scenario: Conversion failed for another reason
+
+- **WHEN** the check of a password ends with an error that is not about the password
+- **THEN** the file stays in its group with the typed password and that error, not with "Incorrect password"
+
+#### Scenario: Password accepted
+
+- **WHEN** the password of a protected file is accepted and other files of the group remain
+- **THEN** its row collapses smoothly instead of vanishing at once, so the rows below do not jump
+
+#### Scenario: Upload finished without errors left
+
+- **WHEN** the upload is over and no failed file is left
+- **THEN** the title of the panel no longer says that files are being uploaded
+
+#### Scenario: Hint of the progress button during the upload
+
+- **WHEN** files have failed while others are still being uploaded or retried
+- **THEN** the hint shows the percent and, on its own line, how many files are failed at that moment, retried files left
+  out
+
+#### Scenario: Hint of the progress button after the upload
+
+- **WHEN** the upload is over, with or without failed files, and the user points at the progress button
+- **THEN** the hint has no upload percent, also after the failed files are skipped
+
+#### Scenario: Last error skipped
+
+- **WHEN** the user skips or successfully retries the last failed files
+- **THEN** the panel shows the plain list again, or closes when no file is left
 
 ### Requirement: Conversion offered on upload
 
@@ -130,6 +202,35 @@ password-protected conversion SHALL be retryable for that file.
 
 - **WHEN** a user who turned off the conversion question uploads a convertible file
 - **THEN** the file is converted without a dialog
+
+### Requirement: What the conversion question names
+
+The question SHALL be a side panel that lists the files to convert under `ConvertDialog:ConversionListMessage`, laid
+out as the "Download as" panel: each file with its icon, its name and the format it becomes. A type with several
+files SHALL be folded under a heading with that format, opened by a click. When the upload also holds files that need
+no conversion, the panel SHALL say they keep their formats (`ConvertDialog:ConversionOtherFilesNote`).
+
+#### Scenario: One file to convert next to a PDF
+
+- **WHEN** a user uploads "Contract.doc" and "Scan.pdf"
+- **THEN** the panel shows the row "Contract.doc" with ".docx", and says the other files keep their formats
+
+#### Scenario: Many files to convert
+
+- **WHEN** a user uploads two `.doc` files, a `.rtf`, a `.xls` and a `.ppt`
+- **THEN** the panel shows a folded "Documents" heading with ".docx", and the rows of the `.xls` and the `.ppt`
+  with ".xlsx" and ".pptx"
+
+### Requirement: What the conversion question offers
+
+The panel SHALL offer two actions only: Continue converts the files and Close cancels their upload. It SHALL change no
+setting: whether a copy in the original format is kept follows the user's file settings, and the panel offers no way
+to stop being asked.
+
+#### Scenario: Continue with the copy setting on
+
+- **WHEN** a user whose settings keep the original format presses Continue
+- **THEN** the files are converted and their originals are kept, with no checkbox shown in the panel
 
 ### Requirement: Moving and copying
 

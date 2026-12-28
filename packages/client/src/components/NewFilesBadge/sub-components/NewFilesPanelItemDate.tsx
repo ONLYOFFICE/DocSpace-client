@@ -38,9 +38,7 @@ import { useTranslation } from "react-i18next";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
 import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDate";
 import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
-import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 import { LANGUAGE } from "@docspace/shared/constants";
-import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 
 import { NewFilesPanelItemDateProps } from "../NewFilesBadge.types";
 
@@ -49,7 +47,6 @@ export const NewFilesPanelItemDate = ({
   culture,
 }: NewFilesPanelItemDateProps) => {
   const { t } = useTranslation(["Common"]);
-  const { isBase } = useTheme();
 
   const getTitle = () => {
     const now = new Date();
@@ -61,7 +58,7 @@ export const NewFilesPanelItemDate = ({
 
     now.setDate(now.getDate() - 1);
 
-    if (now.getDate() === enteredDate.getDate()) {
+    if (now.setHours(0, 0, 0, 0) === enteredDate.getTime()) {
       return t("Yesterday");
     }
 
@@ -83,7 +80,6 @@ export const NewFilesPanelItemDate = ({
       fontSize="14px"
       lineHeight="16px"
       fontWeight={600}
-      color={isBase ? globalColors.gray : globalColors.grayDark}
     >
       {title}
     </Text>

@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "Następujące pliki zostaną przekonwertowane do formatu Office Open XML, aby umożliwić szybszą edycję:",
   "ConversionMessage": "Wszystkie wgrane przez Ciebie dokumenty zostaną przekonwertowane do formatu Office Open XML (docx, xlsx lub pptx), aby umożliwić szybszy podgląd oraz edycję.",
+  "ConversionOtherFilesNote": "Pozostałe pliki zostaną wgrane w swoich własnych formatach.",
   "ConvertedFileDestination": "Kopia pliku zostanie umieszczona w folderze <strong>{{folderTitle}}</strong>.",
   "FileUploadTitle": "Przesyłanie plików",
   "InfoCreateFileIn": "Nowy '{{fileTitle}}' plik zostanie utworzony w '{{folderTitle}}'"

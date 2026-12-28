@@ -185,6 +185,29 @@ describe("UploadDataStore.handleUploadAndOptionalConversion — characterization
       createNewIfExist: false,
       isUploadAction: true,
       files: data.conversionFiles,
+      hasFilesWithoutConversion: false,
+    });
+  });
+
+  it("tells the convert dialog that the batch also holds files kept as they are", () => {
+    const { store, fakes } = createTestUploadDataStore();
+    const conversionFile = makeUploadFile({ needConvert: true });
+    const pdf = makeUploadFile({ needConvert: false });
+    const data = makeStartUploadData({
+      newFilesWithoutConversion: [pdf],
+      conversionFiles: [conversionFile],
+    });
+
+    store.tempConversionFiles = [conversionFile];
+    store.handleFilesUpload = vi.fn() as never;
+
+    store.handleUploadAndOptionalConversion(data as never, t, true);
+
+    expect(fakes.dialogsStore.setConvertDialogData).toHaveBeenCalledWith({
+      createNewIfExist: true,
+      isUploadAction: true,
+      files: data.conversionFiles,
+      hasFilesWithoutConversion: true,
     });
   });
 
@@ -375,6 +398,7 @@ describe("UploadDataStore.convertFile — characterization", () => {
     ).toHaveBeenCalledWith({
       operation: OPERATIONS_NAME.upload,
       alert: false,
+      errorCount: 0,
     });
 
     expect(store.uploadedFilesHistory[0].action).toBe("convert");
@@ -556,6 +580,7 @@ describe("UploadDataStore.setConversionPercent — characterization", () => {
       percent: 80,
       completed: false,
       alert: true,
+      errorCount: 0,
     });
   });
 

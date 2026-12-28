@@ -57,6 +57,10 @@
     min-width: 12px;
     width: max-content;
     margin: 0 -2px -2px;
+
+    &:not(:last-child) {
+      margin-inline-end: 8px;
+    }
   }
 
   :global(.row-copy-link),

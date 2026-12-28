@@ -500,3 +500,167 @@ test.describe("Article Navigation in Developer Tools", () => {
     await expect.poll(() => new URL(page.url()).pathname).toBe("/error/403");
   });
 });
+
+// ─── Sub-items ────────────────────────────────────────────────────────────────
+
+const SUBNAV_PLUGIN = { name: "subnav-kit" };
+
+const MEETINGS_KEY = "subnav-kit-meetings";
+const HISTORY_KEY = "subnav-kit-history";
+const HIDDEN_KEY = "subnav-kit-hidden";
+const ORPHAN_KEY = "subnav-kit-orphan";
+const STRAY_KEY = "subnav-kit-stray";
+const TOOLS_KEY = "subnav-kit-tools";
+const TOOLS_LOG_KEY = "subnav-kit-tools-log";
+
+const subNavPluginSource = (plugin: { name: string }) => `
+import { jsx } from "react/jsx-runtime";
+
+const name = ${JSON.stringify(plugin.name)};
+const page = (key) => () => jsx("p", { id: key + "-page", children: "Page of " + key });
+const item = (suffix, label, extra) => {
+  const key = name + "-" + suffix;
+  return { key, label, icon: "icon.svg", component: page(key), ...extra };
+};
+
+const entries = new Map(
+  [
+    item("meetings", "Meetings", {
+      appears: ["Files"],
+      items: [
+        item("history", "History"),
+        item("stray", "Stray", { appears: ["Settings"] }),
+      ],
+    }),
+    item("hidden", "Hidden", {
+      appears: ["Files"],
+      users: ["nobody"],
+      items: [item("orphan", "Orphan")],
+    }),
+    item("tools", "Tools", {
+      appears: ["DeveloperTools"],
+      items: [item("tools-log", "Tools log", { developerToolsCard: {} })],
+    }),
+  ].map((entry) => [entry.key, entry]),
+);
+
+export default {
+  status: "active",
+  onLoadCallback: async () => {},
+  updateStatus: () => {},
+  getStatus: () => "active",
+  setOnLoadCallback: () => {},
+  articleNavigationItems: entries,
+  addArticleNavigationItem: (item) => entries.set(item.key, item),
+  getArticleNavigationItems: () => entries,
+  updateArticleNavigationItem: (item) => entries.set(item.key, item),
+};
+`;
+
+const collapsedAncestor = (page: Page, key: string) =>
+  page.locator(navItem(key)).locator("xpath=ancestor::*[@inert]");
+
+test.describe("Article Navigation sub-items", () => {
+  test.beforeEach(({ mockRequest }) => {
+    mockRequest.use(
+      rootHandler(TEST_PORT),
+      filesSettingsHandler(TEST_PORT),
+      settingsHandler(TEST_PORT, TypeSettings.AuthenticatedWithPlugins),
+      selfActivationStatusHandler(TEST_PORT, null, false, true),
+      myHandler(TEST_PORT, true),
+      myDocumentsHandler(TEST_PORT, true),
+      ...fakePlugins(
+        [SUBNAV_PLUGIN],
+        "ArticleNavigation",
+        subNavPluginSource,
+        DEVTOOLS_ICON_SVG,
+      ),
+    );
+  });
+
+  test("A sub-item is drawn in its item's sub-menu and opens its own page", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openWithPlugins(page, `${baseUrl}${PERSONAL_FOLDER_URL}`, [
+      SUBNAV_PLUGIN,
+    ]);
+
+    await expect(page.locator(navItem(MEETINGS_KEY))).toBeVisible();
+    await expect(collapsedAncestor(page, HISTORY_KEY)).toHaveCount(1);
+
+    await page.locator(navItem(MEETINGS_KEY)).click();
+    await page.waitForURL(`**/p/${MEETINGS_KEY}`);
+    await expect(page.locator(`#${MEETINGS_KEY}-page`)).toBeVisible();
+
+    await page.locator(navItem(HISTORY_KEY)).click();
+    await page.waitForURL(`**/p/${HISTORY_KEY}`);
+
+    await expect(page.locator(`#${HISTORY_KEY}-page`)).toBeVisible();
+    await expect(page.locator(navItem(HISTORY_KEY))).toHaveClass(/active/);
+  });
+
+  test("A sub-item opened by its address is marked, with its item expanded", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openWithPlugins(page, `${baseUrl}/p/${HISTORY_KEY}`, [
+      SUBNAV_PLUGIN,
+    ]);
+
+    await expect(page.locator(`#${HISTORY_KEY}-page`)).toBeVisible();
+    await expect(page.locator(navItem(HISTORY_KEY))).toHaveClass(/active/);
+    await expect(collapsedAncestor(page, HISTORY_KEY)).toHaveCount(0);
+  });
+
+  test("A sub-item of an item the user does not see is neither drawn nor reachable", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openWithPlugins(page, `${baseUrl}${PERSONAL_FOLDER_URL}`, [
+      SUBNAV_PLUGIN,
+    ]);
+
+    await expect(page.locator(navItem(MEETINGS_KEY))).toBeVisible();
+    await expect(page.locator(navItem(HIDDEN_KEY))).toHaveCount(0);
+    await expect(page.locator(navItem(ORPHAN_KEY))).toHaveCount(0);
+
+    await page.goto(`${baseUrl}/p/${ORPHAN_KEY}`);
+    await page.waitForURL((url) => !url.pathname.startsWith("/p/"));
+  });
+
+  test("A sub-item that names a section its item is not in does not open there", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openWithPlugins(page, `${baseUrl}${PORTAL_SETTINGS_URL}`, [
+      SUBNAV_PLUGIN,
+    ]);
+
+    await expect(page.locator(navItem(STRAY_KEY))).toHaveCount(0);
+
+    await page.goto(`${baseUrl}/portal-settings/p/${STRAY_KEY}`);
+    await page.waitForURL((url) => !url.pathname.includes("/p/"));
+    await expect(page.locator(`#${STRAY_KEY}-page`)).toHaveCount(0);
+  });
+
+  test("A sub-item's card on the Developer Tools overview opens its page", async ({
+    page,
+    baseUrl,
+  }) => {
+    await openWithPlugins(page, `${baseUrl}${DEVTOOLS_OVERVIEW_URL}`, [
+      SUBNAV_PLUGIN,
+    ]);
+
+    const card = devToolsCard(page, TOOLS_LOG_KEY);
+
+    await expect(card).toContainText("Tools log");
+    await expect(devToolsCard(page, TOOLS_KEY)).toHaveCount(0);
+
+    await card.getByRole("link", { name: "Open", exact: true }).click();
+    await page.waitForURL(`**/developer-tools/p/${TOOLS_LOG_KEY}`);
+
+    await expect(page.locator(`#${TOOLS_LOG_KEY}-page`)).toBeVisible();
+    await expect(page.locator(navItem(TOOLS_LOG_KEY))).toHaveClass(/active/);
+  });
+});

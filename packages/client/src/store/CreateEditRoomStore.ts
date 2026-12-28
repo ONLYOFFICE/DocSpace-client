@@ -845,14 +845,14 @@ class CreateEditRoomStore {
 
     if (!formTemplateForNewRoom) return;
 
-    const { id, title, extension } = formTemplateForNewRoom;
+    const { url, title, extension } = formTemplateForNewRoom;
 
     // Consumed up front, so a failure here cannot leak into the next room the
     // user creates.
     setFormTemplateForNewRoom(null);
 
     try {
-      await createFile(room.id, `${title}.${extension}`, undefined, id);
+      await createFile(room.id, `${title}.${extension}`, undefined, url);
     } catch (error) {
       toastr.error(error as string);
     }

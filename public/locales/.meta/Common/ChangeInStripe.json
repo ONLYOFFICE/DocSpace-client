@@ -1,0 +1,22 @@
+{
+  "key_path": "ChangeInStripe",
+  "content": "Change in Stripe",
+  "content_en_sha1_hash": "af8cc436b20fc992f57642429b55664c635045d9",
+  "created_at": "2026-12-23T14:47:42.628Z",
+  "updated_at": "2026-12-23T14:49:12.137Z",
+  "comment": {
+    "text": "Link with an external-link icon next to the payer's name on the Payment method page of Billing. Opens the Stripe customer portal in a new tab, where the payer (the customer email) can be changed. Short imperative verb phrase; Stripe is a product name and stays untranslated.",
+    "is_auto": true,
+    "updated_at": "2026-12-23T14:49:12.137Z",
+    "model": "claude-opus-5-6"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

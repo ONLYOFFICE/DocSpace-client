@@ -38,13 +38,17 @@ import { withTranslation, Trans } from "react-i18next";
 import { inject, observer } from "mobx-react";
 import classNames from "classnames";
 
-import { ModalDialog } from "@onlyoffice/apps-ui-kit/components/modal-dialog";
+import {
+  ModalDialog,
+  ModalDialogType,
+} from "@onlyoffice/apps-ui-kit/components/modal-dialog";
 import { Button } from "@onlyoffice/apps-ui-kit/components/button";
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { Checkbox } from "@onlyoffice/apps-ui-kit/components/checkbox";
 import { RadioButtonGroup } from "@onlyoffice/apps-ui-kit/components/radio-button-group";
 
 import styles from "./ConvertDialog.module.scss";
+import { groupConversionFiles } from "./ConvertDialog.helpers";
+import ConversionFileList from "./ConversionFileList";
 
 const ConvertDialogComponent = (props) => {
   const {
@@ -54,8 +58,6 @@ const ConvertDialogComponent = (props) => {
     folderId,
     convertFileFromFiles,
     convertItem,
-    setStoreOriginal,
-    hideConfirmConvert,
     storeOriginalFiles,
     convertUploadedFiles,
     setConvertDialogVisible,
@@ -68,6 +70,10 @@ const ConvertDialogComponent = (props) => {
     isUploadAction,
     cancelUploadAction,
     conversionFiles,
+    hasFilesWithoutConversion,
+    getConversionKind,
+    getConversionFormat,
+    getIcon,
   } = props;
 
   const options = [
@@ -94,7 +100,18 @@ const ConvertDialogComponent = (props) => {
       : rootFoldersTitles[convertItem.rootFolderType]?.title;
   }
 
-  const [hideMessage, setHideMessage] = useState(false);
+  // What an upload converts is listed, so a PDF or a docx of the same upload
+  // is not read as converted too: each file with the format it becomes, laid
+  // out as the "Download as" panel lays out its files. The panel says that
+  // the other files of the upload keep their formats.
+  const uploadFiles =
+    !convertSingleFile && isUploadAction ? (conversionFiles ?? []) : [];
+  const conversionGroups = groupConversionFiles(
+    uploadFiles,
+    getConversionKind,
+    getConversionFormat,
+  );
+
   const [selectedOptionType, setSelectedOptionType] = useState(
     options[0].value,
   );
@@ -102,10 +119,6 @@ const ConvertDialogComponent = (props) => {
   const onChangeRadioButton = (e) => {
     setSelectedOptionType(e.target.value);
   };
-
-  const onChangeFormat = () =>
-    setStoreOriginal(!storeOriginalFiles, "storeOriginalFiles");
-  const onChangeMessageVisible = () => setHideMessage(!hideMessage);
 
   const onClose = () => {
     setConvertDialogVisible(false);
@@ -138,7 +151,6 @@ const ConvertDialogComponent = (props) => {
       item.fileInfo = convertItem;
       convertFileFromFiles(item, t, convertItem.isOpen, true);
     } else {
-      hideMessage && hideConfirmConvert();
       convertUploadedFiles(t, createNewIfExist);
     }
   };
@@ -148,25 +160,49 @@ const ConvertDialogComponent = (props) => {
       isLoading={!tReady}
       visible={visible}
       onClose={onCloseDialog}
-      withFooterCheckboxes
+      displayType={ModalDialogType.aside}
       autoMaxHeight
+      autoMaxWidth
+      isLarge
+      withBodyScroll
+      withoutPadding
     >
       <ModalDialog.Header>
         {convertSingleFile
           ? t("Common:DocumentConversionTitle")
           : t("FileUploadTitle")}
       </ModalDialog.Header>
-      <ModalDialog.Body style={{ paddingBottom: "0px" }}>
-        <Text>
-          {convertSingleFile
-            ? isXML
-              ? t("Common:ConversionXmlMessage")
-              : t("Common:OpenFileMessage")
-            : t("ConversionMessage")}
-        </Text>
+      <ModalDialog.Body>
+        <div className={styles.modalBody}>
+          <div className={styles.conversionMessage}>
+            {convertSingleFile ? (
+              <Text>
+                {isXML
+                  ? t("Common:ConversionXmlMessage")
+                  : t("Common:OpenFileMessage")}
+              </Text>
+            ) : (
+              <Text>
+                {uploadFiles.length
+                  ? t("ConversionListMessage")
+                  : t("ConversionMessage")}
+              </Text>
+            )}
+          </div>
+          {uploadFiles.length ? (
+            <ConversionFileList
+              groups={conversionGroups}
+              getIcon={(extension) => getIcon(32, extension)}
+            />
+          ) : null}
+          {uploadFiles.length && hasFilesWithoutConversion ? (
+            <Text className={styles.conversionNote}>
+              {t("ConversionOtherFilesNote")}
+            </Text>
+          ) : null}
 
         {isXML ? (
-          <div style={{ boxSizing: "border-box", padding: "16px 0 0" }}>
+          <div style={{ boxSizing: "border-box" }}>
             <Text>{t("Common:SelectFileType")}</Text>
             <RadioButtonGroup
               orientation="vertical"
@@ -180,43 +216,22 @@ const ConvertDialogComponent = (props) => {
             />
           </div>
         ) : null}
+        </div>
       </ModalDialog.Body>
       <ModalDialog.Footer>
         <div className={classNames(styles.footer, "convert_dialog_footer")}>
-          <div className={styles.convertDialogCheckboxes}>
-            <Checkbox
-              className="convert_dialog_checkbox"
-              label={t("Common:SaveOriginalFormatMessage")}
-              isChecked={storeOriginalFiles}
-              onChange={onChangeFormat}
-              dataTestId="convert_dialog_save_original_checkbox"
-            />
-            {convertSingleFile && sortedFolder ? (
-              <div
-                className={`convert_dialog_file-destination ${
-                  storeOriginalFiles ? "file-destination_visible" : ""
-                }`}
-              >
-                <Trans
-                  t={t}
-                  i18nKey="ConvertedFileDestination"
-                  ns="ConvertDialog"
-                >
-                  The file copy will be created in the
-                  {{ folderTitle: rootFolderTitle }} folder
-                </Trans>
-              </div>
-            ) : null}
-            {!convertSingleFile ? (
-              <Checkbox
-                className="convert_dialog_checkbox"
-                label={t("Common:HideMessage")}
-                isChecked={hideMessage}
-                onChange={onChangeMessageVisible}
-                dataTestId="convert_dialog_hide_message_checkbox"
-              />
-            ) : null}
-          </div>
+          {convertSingleFile && sortedFolder ? (
+            <div
+              className={`convert_dialog_file-destination ${
+                storeOriginalFiles ? "file-destination_visible" : ""
+              }`}
+            >
+              <Trans t={t} i18nKey="ConvertedFileDestination" ns="ConvertDialog">
+                The file copy will be created in the
+                {{ folderTitle: rootFolderTitle }} folder
+              </Trans>
+            </div>
+          ) : null}
           <div className={styles.convertDialogButtons}>
             <Button
               key="ContinueButton"
@@ -266,8 +281,33 @@ export default inject(
 
       cancelUploadAction,
     } = uploadDataStore;
-    const { storeOriginalFiles, setStoreOriginal, hideConfirmConvert } =
-      filesSettingsStore;
+    const {
+      storeOriginalFiles,
+      isDocument,
+      isSpreadsheet,
+      isPresentation,
+      internalFormats,
+      getIcon,
+    } = filesSettingsStore;
+
+    // What an uploaded file becomes: the Files service converts it to the
+    // internal format of its type. None for a type the client does not know.
+    const getConversionKind = (extension) =>
+      isDocument(extension)
+        ? "document"
+        : isSpreadsheet(extension)
+          ? "spreadsheet"
+          : isPresentation(extension)
+            ? "presentation"
+            : "other";
+    const getConversionFormat = (kind) =>
+      (kind === "document"
+        ? internalFormats.Document
+        : kind === "spreadsheet"
+          ? internalFormats.Spreadsheet
+          : kind === "presentation"
+            ? internalFormats.Presentation
+            : "") ?? "";
     const { id: folderId } = selectedFolderStore;
     const {
       convertDialogVisible: visible,
@@ -284,8 +324,6 @@ export default inject(
       folderId,
       convertFileFromFiles,
       convertItem,
-      setStoreOriginal,
-      hideConfirmConvert,
       storeOriginalFiles,
       convertUploadedFiles,
       setConvertDialogVisible,
@@ -297,6 +335,10 @@ export default inject(
       isUploadAction,
       cancelUploadAction,
       conversionFiles: convertDialogData.files,
+      hasFilesWithoutConversion: !!convertDialogData.hasFilesWithoutConversion,
+      getConversionKind,
+      getConversionFormat,
+      getIcon,
     };
   },
 )(observer(ConvertDialog));

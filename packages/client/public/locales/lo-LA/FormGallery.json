@@ -1,12 +1,6 @@
 {
-  "Categories": "ໝວດໝູ່",
-  "EmptyFormGalleryScreenDescription": "ບໍ່ພົບຜົນການຊອກຫາທີ່ກົງກັບຄຳຊອກຫາຂອງເຈົ້າ",
   "ErrorViewDescription": "ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ",
   "ErrorViewDescriptionNetworkError": "ເບິ່ງຄືວ່າບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ",
   "ErrorViewHeader": "ຄັງຮູບພາບບໍ່ສາມາດໃຊ້ໄດ້ຊົ່ວຄາວ",
-  "Purpose": "ຈຸດປະສົງ",
-  "SelectTemplate": "ເລືອກແມ່ແບບ",
-  "SubmitToGalleryDialogMainInfo": "ສົ່ງທຳແຫຼງຂອງທ່ານໄປທີ່ຫໍສະແດງສາທາລະນະເພື່ອໃຫ້ຄົນອື່ນນຳໃຊ້ໃນວຽກຂອງເຂົາເຈົ້າ. ເມື່ອທຳແຫຼງຜ່ານການກວດສອບ, ທ່ານຈະໄດ້ຮັບການແຈ້ງເຕືອນ ແລະ ລາງວັນສຳລັບການປະກອບສ່ວນຂອງທ່ານ.",
-  "SuggestChanges": "ແນະນຳການປ່ຽນແປງ",
-  "TemplateInfo": "ຂໍ້ມູນແມ່ແບບ"
+  "OnlyPdfFormTemplates": "ສາມາດໃຊ້ໄດ້ພຽງແຕ່ແມ່ແບບແບບຟອມ PDF ຢູ່ບ່ອນນີ້"
 }

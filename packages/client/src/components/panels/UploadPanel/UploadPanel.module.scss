@@ -32,3 +32,229 @@
     padding-inline-end: 0px !important;
   }
 }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.nowrap {
+  flex: none;
+  white-space: nowrap;
+}
+
+.count {
+  flex: none;
+  margin-inline-end: auto;
+  white-space: nowrap;
+}
+
+.secondary {
+  color: var(--upload-panel-secondary-color);
+}
+
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 16px;
+  padding-inline-end: 16px;
+}
+
+.groupsTitle {
+  margin: 8px 0 0;
+}
+
+.groupTitle {
+  margin: 0;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--upload-panel-summary-background);
+}
+
+.summaryProgress {
+  --progress-bar-size: 4px;
+  --progress-bar-bottom-margin: 0;
+  --progress-bar-track: var(--upload-panel-border-color);
+
+  flex: 1;
+  min-width: 0;
+}
+
+.checkIcon {
+  flex: none;
+
+  path {
+    fill: var(--files-panels-upload-positive-status-color);
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid var(--upload-panel-border-color);
+  border-radius: 6px;
+}
+
+.cardRow {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.leavingCardRow {
+  grid-template-rows: 0fr;
+  margin-bottom: -4px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 180ms ease,
+    margin-bottom 180ms ease,
+    opacity 180ms ease;
+}
+
+.enteringCardRow {
+  animation: entering-card-row 180ms ease;
+}
+
+.leavingCardRow,
+.enteringCardRow {
+  > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@keyframes entering-card-row {
+  from {
+    grid-template-rows: 0fr;
+    margin-bottom: -4px;
+    opacity: 0;
+  }
+}
+
+.groupActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 8px 4px;
+}
+
+.more {
+  display: block;
+  width: fit-content;
+  padding-block: 8px 4px;
+}
+
+.groupFiles {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.groupFilesDescription {
+  padding-block: 16px 8px;
+  padding-inline-end: 16px;
+}
+
+.virtualRow {
+  box-sizing: border-box;
+  padding-inline-end: 16px;
+}
+
+.movingRow {
+  transition:
+    top 180ms ease,
+    height 180ms ease,
+    opacity 180ms ease;
+}
+
+.leavingVirtualRow {
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leavingCardRow,
+  .movingRow {
+    transition: none;
+  }
+
+  .enteringCardRow {
+    animation: none;
+  }
+}
+
+.errorFile {
+  display: flex;
+  flex-direction: column;
+}
+
+.errorFileMain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.fileIcon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.fileInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.fileProgress {
+  --progress-bar-size: 2px;
+  --progress-bar-bottom-margin: 0;
+  --progress-bar-track: var(--upload-panel-border-color);
+
+  margin-top: -4px;
+  margin-inline-start: 32px;
+}
+
+.passwordForm {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+}
+
+.passwordInput {
+  display: flex;
+  gap: 8px;
+
+  > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.passwordError {
+  color: var(--input-error-color);
+}

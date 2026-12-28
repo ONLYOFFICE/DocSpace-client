@@ -71,8 +71,8 @@ that unmutes on click, and each change SHALL be confirmed by `Common:RoomNotific
 ### Requirement: New files badge
 
 A section, room or folder with new files SHALL show their count, capped at `999+`. Its panel SHALL list the new files
-by day, open a file or its location and mark it read, and mark all read with Mark read or Enter; Esc SHALL close it.
-The Rooms panel SHALL leave form rooms to the Forms panel.
+by day, open a file or its location and mark it read, and mark all read with Mark read, or with Enter unless a button
+or a link has the focus; Esc SHALL close it. The Rooms panel SHALL leave form rooms to the Forms panel.
 
 #### Scenario: Marking all read
 

@@ -114,9 +114,9 @@ export const InstallModuleDialog = ({
   const abortRef = React.useRef<AbortController | null>(null);
   const cancelledRef = React.useRef(false);
   // Keep a current-ref so handleInstallClick never needs steps in its deps.
-  // steps only changes when libraryProgress updates descriptions — the IDs and
-  // count are stable — so a stale closure would cause the skipConfirm effect
-  // to re-fire on every progress tick and start duplicate installations.
+  // The IDs and count of steps are stable, but the array itself may be
+  // rebuilt, so a steps dependency would re-fire the skipConfirm effect and
+  // start duplicate installations.
   const stepsRef = React.useRef(steps);
   stepsRef.current = steps;
 

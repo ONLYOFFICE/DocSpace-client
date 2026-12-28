@@ -33,6 +33,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type { ReactNode } from "react";
+
 import type { TFile } from "@docspace/shared/api/files/types";
 import type { TNewFilesItem, TRoom } from "@docspace/shared/api/rooms/types";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
@@ -44,11 +46,18 @@ import type FilesActionStore from "SRC_DIR/store/FilesActionsStore";
 import type FilesSettingsStore from "SRC_DIR/store/FilesSettingsStore";
 import type FilesStore from "SRC_DIR/store/FilesStore";
 import type SelectedFolderStore from "SRC_DIR/store/SelectedFolderStore";
+import type { IArticleBadgeItemClient } from "SRC_DIR/helpers/plugins/types";
+
+import type { PluginBadge } from "./sub-components/PluginNotifications/PluginNotifications.types";
 
 export type NewFilesBadgeProps = {
-  newFilesCount: number;
+  newFilesCount?: number;
   folderId: string | number;
   folderIds?: (string | number)[];
+  /** Plugin messages listed above the new files and added to their count. */
+  pluginItems?: IArticleBadgeItemClient[];
+  /** A plugin's own counter and messages, shown instead of the new files. */
+  pluginBadge?: PluginBadge;
 
   isRoom?: boolean;
   mute?: boolean;
@@ -77,14 +86,28 @@ export type NewFilesPanelInjectStore = {
   selectedFolderStore: SelectedFolderStore;
 };
 
-export type NewFilesPanelProps = {
+export type OpenedPanelProps = {
   position: TPanelPosition;
+  onClose: VoidFunction;
+};
+
+export type PanelFrameProps = OpenedPanelProps & {
+  title: string;
+  children: ReactNode;
+
+  onMarkAsRead?: () => void;
+  isMarkAsReadRunning?: boolean;
+  isMarkAsReadDisabled?: boolean;
+};
+
+export type NewFilesPanelProps = OpenedPanelProps & {
   folderId: string | number;
   folderIds?: (string | number)[];
 
-  isRoom?: boolean;
+  hasNewFiles?: boolean;
+  pluginItems?: IArticleBadgeItemClient[];
 
-  onClose: VoidFunction;
+  isRoom?: boolean;
 
   culture?: string;
   markAsRead?: MarkAsRead;

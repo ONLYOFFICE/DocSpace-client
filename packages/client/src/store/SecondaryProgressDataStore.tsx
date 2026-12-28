@@ -73,6 +73,11 @@ export type TSecondaryProgressInfo = {
   itemsCount?: number;
   isFolder?: boolean;
   error?: TOperationError;
+  /**
+   * What the error toast offers under its message: the link that fixes the
+   * file a skill set refused. One toast tells the failure and the way out.
+   */
+  errorAction?: ReactNode;
   destFolderInfo?: TFolder;
   /** Current server operation snapshot; set by UploadDataStore and
    * FilesActionsStore while polling operation progress. */
@@ -150,7 +155,7 @@ class SecondaryProgressDataStore {
     )
       return;
 
-    const { error, title, itemsCount, destFolderInfo, isFolder } =
+    const { error, errorAction, title, itemsCount, destFolderInfo, isFolder } =
       currentOperation;
 
     const getError = () => {
@@ -376,6 +381,12 @@ class SecondaryProgressDataStore {
           {toastTranslation}
           <br />
           {message}
+          {errorAction ? (
+            <>
+              <br />
+              {errorAction}
+            </>
+          ) : null}
         </>
       );
     }

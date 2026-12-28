@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "더욱 빠른 편집을 위해 다음 파일이 Office Open XML 형식으로 변환됩니다:",
   "ConversionMessage": "더욱 빠른 편집을 위해 업로드한 모든 문서가 Office Open XML 형식(docx, xlsx 또는 pptx)으로 변환됩니다.",
+  "ConversionOtherFilesNote": "다른 파일은 원래 형식 그대로 업로드됩니다.",
   "ConvertedFileDestination": "파일 복사가 <strong>{{folderTitle}}</strong> 폴더에 생성됩니다",
   "FileUploadTitle": "파일 업로드",
   "InfoCreateFileIn": "새 '{{fileTitle}}' 파일이 '{{folderTitle}}'에 생성되었습니다"

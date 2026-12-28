@@ -3,24 +3,18 @@
   "content": "Description",
   "content_en_sha1_hash": "55f8ebc805e65b5b71ddafdae390e3be2bcd69af",
   "created_at": "2025-05-19T21:30:44.499Z",
-  "updated_at": "2026-12-07T11:41:01.481Z",
+  "updated_at": "2026-12-15T13:24:08.551Z",
   "comment": {
-    "text": "This is a label for a text field or section that provides additional information about an item, such as a plugin or a gallery item.",
+    "text": "Noun used as a field label or column header for the description of an item: a skill in the skill dialog, an AI template and item details in the info panel, an OAuth application and a plugin in the developer tools settings.",
     "is_auto": true,
-    "updated_at": "2026-04-11T20:55:13.123Z",
-    "model": "google/gemini-2.5-flash"
+    "updated_at": "2026-12-15T13:24:08.551Z",
+    "model": "claude-opus-5-5"
   },
   "usage": [
     {
       "file_path": "/packages/client/src/components/dialogs/EditSkillDialog/SkillForm.tsx",
-      "line_number": 145,
+      "line_number": 168,
       "context": ") : null}\n </div>\n <div className={styles.field}>\n <Label\n htmlFor=\"edit-skill-description\"\n text={t(\"Common:DescriptionLabel\")}\n />\n <Textarea\n id=\"edit-skill-description\"\n value={description}\n onChange={(e) => onDescriptionChange(e.target.value)}",
-      "module": "/packages/client"
-    },
-    {
-      "file_path": "/packages/client/src/components/dialogs/GenerateSkillDialog/index.tsx",
-      "line_number": 348,
-      "context": "dataTestId=\"generate-skill-title\"\n />\n <div className={styles.field}>\n <Label\n htmlFor=\"generate-skill-description\"\n text={t(\"Common:DescriptionLabel\")}\n />\n <Textarea\n id=\"generate-skill-description\"\n value={description}\n onChange={(e) => setDescription(e.target.value)}",
       "module": "/packages/client"
     },
     {
@@ -31,20 +25,14 @@
     },
     {
       "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Details/index.tsx",
-      "line_number": 499,
+      "line_number": 430,
       "context": ") : null}\n {skill?.description ? (\n <>\n <div className={commonStyles.subtitle}>\n <Text fontWeight=\"600\" fontSize=\"14px\">\n {t(\"Common:DescriptionLabel\")}\n </Text>\n </div>\n <Text\n fontSize=\"13px\"\n className={styles.skillDescription}",
       "module": "/packages/client"
     },
     {
-      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Gallery/index.tsx",
-      "line_number": 110,
-      "context": "<div\n className={classNames(styles.select, commonStyles.subtitle)}\n data-testid=\"info_panel_gallery_description_header\"\n >\n <Text fontWeight=\"600\" fontSize=\"14px\">\n {t(\"Common:DescriptionLabel\")}\n </Text>\n </div>\n <Text\n className={styles.galleryFormDescription}\n fontSize=\"13px\"",
-      "module": "/packages/client"
-    },
-    {
-      "file_path": "/packages/client/src/pages/Home/Section/Body/TableView/TableHeader.js",
-      "line_number": 468,
-      "context": "minWidth: 210,\n onClick: this.onFilter,\n },\n {\n key: \"DescriptionSkill\",\n title: t(\"Common:DescriptionLabel\"),\n enable: descriptionSkillColumnIsEnabled,\n resizable: true,\n onChange: this.onColumnChange,\n },\n {",
+      "file_path": "/packages/client/src/pages/Home/Section/Body/DataTableView/columns/sections.ts",
+      "line_number": 703,
+      "context": "withoutExtension: true,\n columns: [\n {\n id: \"DescriptionSkill\",\n flag: \"descriptionSkillColumnIsEnabled\",\n title: (t) => t(\"Common:DescriptionLabel\"),\n cell: \"skillDescription\",\n testId: \"description\",\n },\n {\n id: \"ModifiedSkill\",",
       "module": "/packages/client"
     },
     {
@@ -66,9 +54,9 @@
       "module": "/packages/client"
     },
     {
-      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/TableHeader.tsx",
-      "line_number": 86,
-      "context": "resizable: true,\n minWidth: 210,\n sortBy: \"name\",\n onClick: onSort,\n },\n { ...hideable(\"Description\"), title: t(\"Common:DescriptionLabel\") },\n {\n ...hideable(\"Author\"),\n title: t(\"Common:ByAuthor\"),\n sortBy: \"author\",\n onClick: onSort,",
+      "file_path": "/packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/pluginsColumns.tsx",
+      "line_number": 214,
+      "context": "sortKey: \"name\",\n cell: (row) => <NameCell row={row} />,\n },\n {\n ...hideable(\"Description\"),\n title: t(\"Common:DescriptionLabel\"),\n cell: (row) => (\n <SecondaryText title={row.description || undefined}>\n {row.description}\n </SecondaryText>\n ),",
       "module": "/packages/client"
     }
   ],

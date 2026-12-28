@@ -103,7 +103,10 @@ hardcoded.
 
 ### Branch review
 
-Use the `review-branch` skill to review a branch against its parent. ui-kit is a
+Use the `review-branch` skill to review a branch against its parent, or a pull
+request by its URL or number. With the `tea` CLI logged in to the Gitea host it
+also finds the PRs and branches of the same change in the other repositories
+(`relatedRepos` in `.claude/scripts/review/config.json`). ui-kit is a
 separate repository that this repo consumes only as a published package, so a
 ui-kit change must be reviewed inside a `docspace-ui-kit-react` checkout (its
 own base branch, via `git config branch.<name>.reviewBase` or auto-detect) —

@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "ໄຟລ໌ຕໍ່ໄປນີ້ຈະຖືກປ່ຽນເປັນຮູບແບບ Office Open XML ເພື່ອໃຫ້ແກ້ໄຂໄດ້ໄວຂຶ້ນ:",
   "ConversionMessage": "ເອກະສານທັງໝົດທີ່ທ່ານອັບໂຫລດຈະຖືກປ່ຽນເປັນຮູບແບບ Office Open XML (docx, xlsx ຫຼື pptx) ເພື່ອໃຫ້ແກ້ໄຂໄວຂື້ນ.",
+  "ConversionOtherFilesNote": "ໄຟລ໌ອື່ນໆຈະຖືກອັບໂຫລດໃນຮູບແບບເດີມຂອງມັນ.",
   "ConvertedFileDestination": "ສຳເນົາໄຟລ໌ຈະຖືກສ້າງຢູ່ໃນໂຟນເດີ <strong>{{folderTitle}}</strong>.",
   "FileUploadTitle": "ອັບໂຫຼດໄຟລ໌",
   "InfoCreateFileIn": "ໄຟລ໌ '{{fileTitle}}' ໃໝ່ຖືກສ້າງຂື້ນໃນ '{{folderTitle}}'"

@@ -95,16 +95,14 @@ import { endAnimationOnSamePage } from "./endAnimationOnSamePage";
 import CollapseButton from "./CollapseButton";
 import ProfileBlock from "./ProfileBlock";
 import LiveChatBlock from "./LiveChatBlock";
-import AppsPluginItems from "./AppsPluginItems/AppsPluginItems";
-import ArticleWidgetSlot from "./ArticleWidgetSlot";
+import PluginArticleButtonItems from "./PluginArticleButton/PluginArticleButtonItems";
+import PluginArticleWidgetSlot from "./PluginArticleWidget/PluginArticleWidgetSlot";
 import { BackButtonLoader, HeaderLoader, NavMenuLoader } from "./SidebarLoader";
 import { useSidebarShowText } from "./useSidebarShowText";
-import {
-  usePluginNavGroup,
-  type PluginNavigationItems,
-} from "./usePluginNavGroup";
+import { usePluginNavGroup } from "./PluginArticleNavigation/usePluginNavGroup";
+import type { PluginNavigationItems } from "./PluginArticleNavigation/pluginNavItems";
 import styles from "./AppsSidebar.module.scss";
-import type { AppsPluginsItems } from "./AppsPluginItems/AppsPluginItems.types";
+import type { PluginArticleButtonItemsList } from "./PluginArticleButton/PluginArticleButtonItems.types";
 
 // "primary" — main client sidebar (footer + no back button).
 // "secondary" — accounts / developer-tools / portal-settings (back button, no footer).
@@ -144,7 +142,7 @@ type AppsSidebarViewProps = AppsSidebarProps & {
   user?: TUser | null;
   isNotPaidPeriod?: boolean;
   articleOpen?: boolean;
-  articleButtonItems?: AppsPluginsItems | null;
+  articleButtonItems?: PluginArticleButtonItemsList | null;
   articleNavigationItems?: PluginNavigationItems | null;
   articleWidgetItems?: PluginStore["articleWidgetItemsList"];
   toggleArticleOpen?: () => void;
@@ -368,7 +366,7 @@ export const AppsSidebarView = ({
             </div>
           )}
           {pluginWidget ? (
-            <ArticleWidgetSlot item={pluginWidget} showText={showText} />
+            <PluginArticleWidgetSlot item={pluginWidget} showText={showText} />
           ) : null}
           {isNavLoading ? (
             <NavMenuLoader showText={showText} />
@@ -389,7 +387,7 @@ export const AppsSidebarView = ({
           {showFooter && (
             <div className={styles.footer}>
               {articleButtonItems?.length ? (
-                <AppsPluginItems
+                <PluginArticleButtonItems
                   items={articleButtonItems}
                   showText={showText}
                   withDevTools={showDevToolsBar}
@@ -459,7 +457,7 @@ type AppsSidebarConnectedProps = AppsSidebarProps & {
   isNotPaidPeriod?: boolean;
   articleOpen?: boolean;
   toggleArticleOpen?: () => void;
-  articleButtonItems?: AppsPluginsItems | null;
+  articleButtonItems?: PluginArticleButtonItemsList | null;
   articleNavigationItems?: PluginNavigationItems | null;
   articleWidgetItems?: PluginStore["articleWidgetItemsList"];
   limitedAccessDevToolsForUsers?: boolean;

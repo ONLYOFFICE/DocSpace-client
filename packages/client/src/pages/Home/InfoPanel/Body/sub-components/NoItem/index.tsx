@@ -57,7 +57,6 @@ type NoItemsProps = {
   isUsers?: boolean;
   isGroups?: boolean;
   isGuests?: boolean;
-  isGallery?: boolean;
   isRooms?: boolean;
   isForms?: boolean;
   isFiles?: boolean;
@@ -69,7 +68,6 @@ const NoItem = ({
   isUsers,
   isGroups,
   isGuests,
-  isGallery,
   isRooms,
   isForms,
   isFiles,
@@ -81,7 +79,6 @@ const NoItem = ({
     isUsers,
     isGroups,
     isGuests,
-    isGallery,
     isRooms,
     isForms,
     isFiles,
@@ -93,7 +90,6 @@ const NoItem = ({
     isUsers ||
     isGroups ||
     isGuests ||
-    isGallery ||
     isRooms ||
     isForms ||
     isFiles ||
@@ -104,7 +100,6 @@ const NoItem = ({
       isUsers,
       isGroups,
       isGuests,
-      isGallery,
       isRooms,
       isForms,
       isFiles,
@@ -125,7 +120,6 @@ const NoItem = ({
     prevNoItemsRef.current.isGuests
   )
     return <NoContactsItem isGuests={isGuests} isGroups={isGroups} />;
-  if (prevNoItemsRef.current.isGallery) return <NoGalleryItem />;
 
   if (prevNoItemsRef.current.isFiles) return <NoFileOrFolderItem />;
   if (prevNoItemsRef.current.isTemplatesRoom) return <NoGalleryItem />;

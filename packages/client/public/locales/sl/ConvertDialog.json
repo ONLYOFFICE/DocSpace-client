@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "Naslednje datoteke bodo pretvorjene v format Office Open XML za hitrejše urejanje:",
   "ConversionMessage": "Vse prenešene datoteke bodo konvertirane v Office Open XML format (docx, xlsx ali pptx) za hitrejše urejanje.",
+  "ConversionOtherFilesNote": "Druge datoteke bodo naložene v svojih formatih.",
   "ConvertedFileDestination": "Kopija datoteke bo ustvarjena v mapi <strong>{{folderTitle}}</strong>.",
   "FileUploadTitle": "Nalaganje datoteke",
   "InfoCreateFileIn": "Nova '{{fileTitle}}' datoteka je ustvarjena v '{{folderTitle}}'"

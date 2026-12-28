@@ -123,7 +123,7 @@ class PrimaryProgressDataStore {
           );
         }
 
-        if (progressInfo.completed && percent > 0) {
+        if (progressInfo.completed) {
           progressInfo.label = getOperationsProgressTitle(operation);
         }
       }

@@ -503,7 +503,6 @@ test.describe("Encrypted file UI in private room", () => {
 
     for (const id of [
       "option_custom-filter",
-      "option_submit-to-gallery",
       "option_version",
       "option_show-version-history",
       "option_finalize-version",

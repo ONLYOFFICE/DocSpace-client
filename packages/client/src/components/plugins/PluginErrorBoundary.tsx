@@ -38,6 +38,7 @@ import React from "react";
 type Props = {
   pluginName: string;
   resetKey?: unknown;
+  onError?: VoidFunction;
   children: React.ReactNode;
 };
 type State = { error: Error | null };
@@ -51,6 +52,7 @@ export class PluginErrorBoundary extends React.Component<Props, State> {
 
   componentDidCatch(error: Error) {
     console.error(`[Plugin: ${this.props.pluginName}]`, error);
+    this.props.onError?.();
   }
 
   componentDidUpdate(prevProps: Props, prevState: State) {

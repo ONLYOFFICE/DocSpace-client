@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "වේගයෙන් සංස්කරණය කිරීම සඳහා පහත ගොනු Office Open XML ආකෘතියට හරවනු ලැබේ:",
   "ConversionMessage": "ඔබ උඩුගත කරන සියළුම ලේඛන වේගයෙන් සංස්කරණය සඳහා ඔෆිස් විවෘත XML ආකෘතියට (docx, xlsx හෝ pptx) හරවනු ලැබේ.",
+  "ConversionOtherFilesNote": "අනෙක් ගොනු ඒවායේම ආකෘතිවලින් උඩුගත කෙරේ.",
   "ConvertedFileDestination": "ගොනුවේ පිටපත <strong>{{folderTitle}}</strong> බහාලුමේ තබනු ඇත.",
   "FileUploadTitle": "උඩුගත කරන්න",
   "InfoCreateFileIn": "නව '{{fileTitle}}' ගොනුව '{{folderTitle}}' හි සාදා ඇත"

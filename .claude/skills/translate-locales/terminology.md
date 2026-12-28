@@ -27,7 +27,7 @@ the service. Never translate it back to "AI features", "AI functions" or similar
 | it | Agenti e strumenti IA | sq-AL | Agjentët dhe mjetet e AI |
 | ja-JP | AIエージェントとツール | sr-Cyrl-RS | АИ агенти и алати |
 | ko-KR | AI 에이전트 및 도구 | sr-Latn-RS | AI agenti i alati |
-| lo-LA | AI ຕົວແທນ ແລະ ເຄື່ອງມື | tr | AI aracıları ve araçları |
+| lo-LA | AI ຕົວແທນ ແລະ ເຄື່ອງມື | tr | AI ajanları ve araçları |
 | uk-UA | Агенти та інструменти AI | vi | Tác nhân và công cụ AI |
 | zh-CN | AI 智能体和工具 | | |
 
@@ -41,6 +41,22 @@ animate, so the accusative is «Активировать ИИ-агентов и 
 - `zh-CN`: "AI agent" is «AI 智能体», never «AI 代理».
 - `ru`: "AI agent" is «ИИ-агент» and "AI Search" is «ИИ-поиск». Use the prefix form,
   never «агент ИИ» or «поиск с ИИ».
+- `tr`: "agent" is «ajan» and "AI agent" is «AI ajanı», never «aracı», «temsilci» or
+  «acente».
+- The other languages with a settled word for "agent". Never leave the English "agent"
+  in the text, and never use the words in the last column:
+
+  | Lang | "agent" | Not |
+  |------|---------|-----|
+  | ar-SA | وكيل | عميل (client) |
+  | el-GR | πράκτορας | |
+  | fi | agentti | välittäjä (broker) |
+  | hy-AM | գործակալ | ագենտ, գործակից |
+  | lo-LA | ຕົວແທນ | |
+  | lv | aģents | agents, pārvaldnieks (manager) |
+  | si | නියෝජිතයා | |
+  | sq-AL | agjent | agent |
+  | vi | tác nhân | đại lý (dealer), nhân viên (employee) |
 
 ## Full admin
 

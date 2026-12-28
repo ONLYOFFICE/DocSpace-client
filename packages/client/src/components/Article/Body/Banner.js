@@ -41,7 +41,6 @@ import { ADS_TIMEOUT } from "SRC_DIR/helpers/filesConstants";
 import { isDesktop } from "@docspace/shared/utils";
 
 const Banner = ({
-  setSubmitToGalleryDialogVisible,
   setClosedCampaigns,
   getBanner,
   campaignBackground,
@@ -61,16 +60,8 @@ const Banner = ({
     updateBanner();
   };
 
-  const onAction = (type, url) => {
-    switch (type) {
-      case "select-form":
-        setSubmitToGalleryDialogVisible(true);
-        break;
-      case "open-url":
-      default:
-        window.open(url, "_blank");
-        break;
-    }
+  const onAction = (_type, url) => {
+    if (url) window.open(url, "_blank");
   };
 
   useEffect(() => {
@@ -108,8 +99,7 @@ const Banner = ({
   );
 };
 
-export default inject(({ dialogsStore, campaignsStore }) => {
-  const { setSubmitToGalleryDialogVisible } = dialogsStore;
+export default inject(({ campaignsStore }) => {
   const {
     setClosedCampaigns,
     getBanner,
@@ -121,7 +111,6 @@ export default inject(({ dialogsStore, campaignsStore }) => {
   } = campaignsStore;
 
   return {
-    setSubmitToGalleryDialogVisible,
     setClosedCampaigns,
     getBanner,
     campaignBackground,

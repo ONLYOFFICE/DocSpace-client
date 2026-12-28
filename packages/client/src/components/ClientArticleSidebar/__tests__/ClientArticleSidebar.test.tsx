@@ -60,11 +60,17 @@ vi.mock("SRC_DIR/components/NewFilesBadge", () => ({
   default: ({
     newFilesCount,
     folderId,
+    pluginItems = [],
   }: {
     newFilesCount: number;
     folderId: string | number;
+    pluginItems?: { key: string }[];
   }) => (
-    <span data-testid="new-files-badge" data-folder={folderId}>
+    <span
+      data-testid="new-files-badge"
+      data-folder={folderId}
+      data-plugin-items={pluginItems.map(({ key }) => key).join(" ")}
+    >
       {newFilesCount}
     </span>
   ),
@@ -88,6 +94,7 @@ type TNavEntry = {
   id: string;
   onClick?: (item: TNavEntry, meta: { isLink: boolean }) => void;
   badgeComponent?: React.ReactNode;
+  collapsedBadgeComponent?: React.ReactNode;
   children?: TNavEntry[];
 };
 
@@ -127,6 +134,11 @@ vi.mock("SRC_DIR/components/AppsSidebar", () => ({
             onClick={() => item.onClick?.(item, { isLink: false })}
           >
             {item.badgeComponent}
+            {item.collapsedBadgeComponent ? (
+              <span data-testid="folded-badge">
+                {item.collapsedBadgeComponent}
+              </span>
+            ) : null}
           </li>
         ))}
     </ul>
@@ -143,6 +155,7 @@ type TRenderOptions = {
   hasMoreThreads?: boolean;
   selectedFolder?: Record<string, unknown>;
   isAiProjectRoomRoot?: boolean;
+  articleBadgeItems?: { key: string; section: string; count: number }[];
 };
 
 const sidebar = (
@@ -153,6 +166,7 @@ const sidebar = (
     hasMoreThreads = false,
     selectedFolder = { id: 1, rootFolderType: FolderType.USER, isRootFolder: true },
     isAiProjectRoomRoot = false,
+    articleBadgeItems = [],
   }: TRenderOptions = {},
 ) => (
     <Provider
@@ -196,6 +210,7 @@ const sidebar = (
         isPrivateRoomsSectionAvailable: true,
         ensureLoaded: vi.fn(),
       }}
+      pluginStore={{ articleBadgeItemsList: articleBadgeItems }}
     >
       <ClientArticleSidebar />
     </Provider>
@@ -565,5 +580,77 @@ describe("ClientArticleSidebar — New-items counter on the section item", () =>
         "new-files-badge",
       ),
     ).toBeNull();
+  });
+});
+
+describe("ClientArticleSidebar — plugin messages in the portal's sections", () => {
+  const badgeItem = (section: string, count = 2) => ({
+    key: `${section}-messages`,
+    section,
+    count,
+  });
+
+  const ownBadge = (itemId: string) =>
+    within(screen.getByTestId(`nav-${itemId}`))
+      .queryAllByTestId("new-files-badge")
+      .find((node) => !node.closest("[data-testid='folded-badge']"));
+
+  it.each([
+    ["files", "1"],
+    ["rooms", "2002"],
+    ["forms", "forms"],
+    ["ai-hub", "ai-chat"],
+  ])("gives the badge of %s its plugin messages with no new files there", (section, itemId) => {
+    renderSidebar(
+      [{ id: 2005, title: "AI", rootFolderType: FolderType.AiHub }],
+      { articleBadgeItems: [badgeItem(section)] },
+    );
+
+    expect(ownBadge(itemId)).toHaveAttribute(
+      "data-plugin-items",
+      `${section}-messages`,
+    );
+    expect(ownBadge(itemId)).toHaveTextContent("0");
+    expect(
+      screen
+        .getAllByTestId("new-files-badge")
+        .every((node) => node.dataset.pluginItems === `${section}-messages`),
+    ).toBe(true);
+  });
+
+  it("keeps the messages on the badge of a folded section", () => {
+    renderSidebar([], { articleBadgeItems: [badgeItem("rooms")] });
+
+    const folded = within(screen.getByTestId("nav-2002")).getByTestId(
+      "folded-badge",
+    );
+
+    expect(within(folded).getByTestId("new-files-badge")).toHaveAttribute(
+      "data-plugin-items",
+      "rooms-messages",
+    );
+  });
+
+  it("leaves the plugin messages out of the Private item's badge", () => {
+    renderSidebar(
+      [
+        {
+          id: 2004,
+          title: "Private",
+          rootFolderType: FolderType.PrivateRooms,
+          newItems: 3,
+        },
+      ],
+      { articleBadgeItems: [badgeItem("private")] },
+    );
+
+    expect(ownBadge("private-rooms")).toHaveTextContent("3");
+    expect(ownBadge("private-rooms")).toHaveAttribute("data-plugin-items", "");
+  });
+
+  it("shows no badge for a plugin with nothing to count", () => {
+    renderSidebar([], { articleBadgeItems: [badgeItem("rooms", 0)] });
+
+    expect(screen.queryByTestId("new-files-badge")).toBeNull();
   });
 });

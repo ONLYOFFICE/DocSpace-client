@@ -62,12 +62,4 @@ export type HeaderProps = {
   isAiTemplate?: boolean;
 };
 
-export type InfoPanelHeaderContentProps =
-  | {
-      isGallery: true;
-      onClose?: () => void;
-    }
-  | ({
-      isGallery?: false;
-      onClose?: () => void;
-    } & HeaderProps);
+export type InfoPanelHeaderContentProps = HeaderProps;

@@ -33,131 +33,26 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { inject, observer } from "mobx-react";
-import { useState, useEffect, useMemo } from "react";
-import { withTranslation } from "react-i18next";
+import { observer } from "mobx-react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import classNames from "classnames";
 import { Portal } from "@onlyoffice/apps-ui-kit/components/portal";
 import { Backdrop } from "@onlyoffice/apps-ui-kit/components/backdrop";
-import { Tabs, TTabItem } from "@onlyoffice/apps-ui-kit/components/tabs";
 import { IconButton } from "@onlyoffice/apps-ui-kit/components/icon-button";
-import { Button } from "@onlyoffice/apps-ui-kit/components/button";
-import CrossReactSvgUrl from "PUBLIC_DIR/images/icons/17/cross.react.svg?url";
-import { TTranslation } from "@docspace/shared/types";
-import type { TOformFile } from "@docspace/shared/api/oforms/types";
+import { Loader, LoaderTypes } from "@onlyoffice/apps-ui-kit/components/loader";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { useEventListener } from "@onlyoffice/apps-ui-kit/hooks/useEventListener";
-import TilesContainer from "./TilesContainer";
+import CrossReactSvgUrl from "PUBLIC_DIR/images/icons/17/cross.react.svg?url";
+
+import { useStores } from "SRC_DIR/store/useStore";
+
 import ErrorView from "./ErrorView";
 import { useMobileDetection } from "./hooks/useMobileDetection";
-import { FILE_EXTENSIONS, TAB_IDS, TabId } from "./constants";
-
-import { getExtensionFromTabId } from "./utils/tabUtils";
+import { useCatalogFrame } from "./hooks/useCatalogFrame";
+import { getCatalogOrigin, getCatalogUrl } from "./utils/catalogMessage";
+import type { TCatalogTemplate } from "./utils/catalogMessage";
 import styles from "./TemplateGallery.module.scss";
-
-const TemplateGalleryTabsContent = ({
-  t,
-  isShowInitSkeleton,
-  currentTabId,
-  onSelect,
-  resetFilters,
-}: {
-  t: TTranslation;
-  isShowInitSkeleton: boolean;
-  currentTabId: TabId;
-  onSelect: (element: TTabItem) => void;
-  resetFilters: (ext: string) => Promise<void>;
-}) => {
-  const tabs: TTabItem[] = [
-    {
-      id: TAB_IDS.DOCUMENTS,
-      name: t("Common:Documents"),
-      content: (
-        <TilesContainer
-          ext={FILE_EXTENSIONS.DOCX}
-          isShowInitSkeleton={isShowInitSkeleton}
-        />
-      ),
-      onClick: async () => await resetFilters(FILE_EXTENSIONS.DOCX),
-    },
-    {
-      id: TAB_IDS.SPREADSHEET,
-      name: t("Common:Spreadsheets"),
-      content: (
-        <TilesContainer ext={FILE_EXTENSIONS.XLSX} isShowInitSkeleton={false} />
-      ),
-      onClick: async () => await resetFilters(FILE_EXTENSIONS.XLSX),
-    },
-    {
-      id: TAB_IDS.PRESENTATION,
-      name: t("Common:Presentations"),
-      content: (
-        <TilesContainer ext={FILE_EXTENSIONS.PPTX} isShowInitSkeleton={false} />
-      ),
-      onClick: async () => await resetFilters(FILE_EXTENSIONS.PPTX),
-    },
-    {
-      id: TAB_IDS.FORMS,
-      name: t("Common:PDFs"),
-      content: (
-        <TilesContainer ext={FILE_EXTENSIONS.PDF} isShowInitSkeleton={false} />
-      ),
-      onClick: async () => await resetFilters(FILE_EXTENSIONS.PDF),
-    },
-  ];
-
-  return (
-    <div className={styles.templateGalleryWrapper}>
-      <Tabs
-        items={tabs}
-        selectedItemId={currentTabId}
-        onSelect={onSelect}
-        withAnimation
-      />
-    </div>
-  );
-};
-
-const TemplateGalleryFormsOnlyContent = ({
-  isShowInitSkeleton,
-}: {
-  isShowInitSkeleton: boolean;
-}) => {
-  return (
-    <div
-      className={classNames(styles.templateGalleryWrapper, {
-        [styles.withoutTabs]: true,
-      })}
-    >
-      <TilesContainer
-        ext={FILE_EXTENSIONS.PDF}
-        isShowInitSkeleton={isShowInitSkeleton}
-      />
-    </div>
-  );
-};
-
-type TemplateGalleryProps = {
-  templateGalleryVisible: boolean;
-  setTemplateGalleryVisible: (isVisible: boolean) => void;
-  setCurrentExtensionGallery: (extension: string) => void;
-  resetFilters: (ext: string) => Promise<void>;
-  initTemplateGallery: () => Promise<void>;
-  oformsLoadError: boolean;
-  oformsNetworkError: boolean;
-  submitToGalleryDialogVisible: boolean;
-  setSubmitToGalleryDialogVisible: (isVisible: boolean) => void;
-  t: TTranslation;
-  filterOformsByLocaleIsLoading: boolean;
-  categoryFilterLoaded: boolean;
-  languageFilterLoaded: boolean;
-  setIsVisibleInfoPanelTemplateGallery: (visible: boolean) => void;
-  setGallerySelected: (item: TOformFile | null) => void;
-  isFormsOnlyGallery: boolean;
-  setCreateRoomFromTemplate: (createRoomFromTemplate: boolean) => void;
-  filterPanelVisible: boolean;
-  setFilterPanelVisible: (isVisible: boolean) => void;
-  canSubmitToFormGallery: () => boolean;
-};
 
 const useTemplateGalleryScrollLocks = (templateGalleryVisible: boolean) => {
   useEffect(() => {
@@ -166,17 +61,16 @@ const useTemplateGalleryScrollLocks = (templateGalleryVisible: boolean) => {
     const originalBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const sectionScroll = document.querySelector(
-      ".section-scroll",
-    ) as HTMLElement | null;
+    const sectionScroll =
+      document.querySelector<HTMLElement>(".section-scroll");
     const originalSectionOverflow = sectionScroll?.style.overflow;
     if (sectionScroll) {
       sectionScroll.style.overflow = "hidden";
     }
 
-    const mobileScroll = document.querySelector(
+    const mobileScroll = document.querySelector<HTMLElement>(
       "#customScrollBar > .scroll-wrapper > .scroller",
-    ) as HTMLElement | null;
+    );
     const originalMobileOverflow = mobileScroll?.style.overflow;
     if (mobileScroll) {
       mobileScroll.style.overflow = "hidden";
@@ -194,252 +88,140 @@ const useTemplateGalleryScrollLocks = (templateGalleryVisible: boolean) => {
   }, [templateGalleryVisible]);
 };
 
-const TemplateGallery = (props: TemplateGalleryProps) => {
+const TemplateGallery = () => {
+  const { oformsStore, contextOptionsStore } = useStores();
   const {
     templateGalleryVisible,
     setTemplateGalleryVisible,
-    setCurrentExtensionGallery,
-    resetFilters,
-    initTemplateGallery,
-    oformsLoadError,
-    oformsNetworkError,
-    submitToGalleryDialogVisible,
-    setSubmitToGalleryDialogVisible,
-    t,
-    filterOformsByLocaleIsLoading,
-    categoryFilterLoaded,
-    languageFilterLoaded,
-    setIsVisibleInfoPanelTemplateGallery,
+    gallerySelected,
     setGallerySelected,
     isFormsOnlyGallery,
-    setCreateRoomFromTemplate,
-    filterPanelVisible,
-    setFilterPanelVisible,
-    canSubmitToFormGallery,
-  } = props;
+    catalogDomain,
+  } = oformsStore;
+  const { onCreateTemplate } = contextOptionsStore;
 
+  const { t, i18n } = useTranslation(["Common", "FormGallery"]);
   const isMobileView = useMobileDetection();
-  const [currentTabId, setCurrentTabId] = useState<TabId>(() =>
-    isFormsOnlyGallery ? TAB_IDS.FORMS : TAB_IDS.DOCUMENTS,
-  );
-  const [isInitLoading, setIsInitLoading] = useState(true);
-  const [isShowInitSkeleton, setShowInitSkeleton] = useState(true);
+  const frameRef = useRef<HTMLIFrameElement>(null);
 
-  useEffect(() => {
-    initTemplateGallery().then(() => setIsInitLoading(false));
-    setCurrentExtensionGallery(
-      isFormsOnlyGallery ? FILE_EXTENSIONS.PDF : FILE_EXTENSIONS.DOCX,
-    );
-  }, [initTemplateGallery, isFormsOnlyGallery, setCurrentExtensionGallery]);
+  const origin = getCatalogOrigin(catalogDomain);
+
+  const src = useMemo(
+    () =>
+      origin
+        ? getCatalogUrl(catalogDomain, i18n.language, isFormsOnlyGallery)
+        : "",
+    [origin, catalogDomain, i18n.language, isFormsOnlyGallery],
+  );
+
+  const onPick = useCallback(
+    (template: TCatalogTemplate) => {
+      if (isFormsOnlyGallery && template.ext !== "pdf") {
+        toastr.error(t("FormGallery:OnlyPdfFormTemplates"));
+        return;
+      }
+
+      setGallerySelected(template);
+      onCreateTemplate();
+    },
+    [isFormsOnlyGallery, setGallerySelected, onCreateTemplate, t],
+  );
+
+  const status = useCatalogFrame({ origin, frameRef, onPick });
 
   useTemplateGalleryScrollLocks(templateGalleryVisible);
 
-  useEffect(() => {
-    if (
-      !isInitLoading &&
-      !filterOformsByLocaleIsLoading &&
-      categoryFilterLoaded &&
-      languageFilterLoaded
-    )
-      setShowInitSkeleton(false);
-  }, [
-    isInitLoading,
-    filterOformsByLocaleIsLoading,
-    categoryFilterLoaded,
-    languageFilterLoaded,
-  ]);
-
-  const onCloseClick = () => {
-    setIsVisibleInfoPanelTemplateGallery(false);
+  const onCloseClick = useCallback(() => {
     setGallerySelected(null);
     setTemplateGalleryVisible(false);
-    setCreateRoomFromTemplate(false);
-  };
+  }, [setGallerySelected, setTemplateGalleryVisible]);
 
   useEventListener("keydown", (e: KeyboardEvent) => {
-    if (e.key !== "Escape" || submitToGalleryDialogVisible) return;
+    if (e.key !== "Escape" || gallerySelected) return;
 
-    if (filterPanelVisible) setFilterPanelVisible(false);
-    else onCloseClick();
+    onCloseClick();
   });
 
-  const onSelect = (element: TTabItem) => {
-    if (isFormsOnlyGallery) return;
-    const tabId = element.id as TabId;
-    setCurrentTabId(tabId);
-    const fileExtension = getExtensionFromTabId(tabId);
-    setCurrentExtensionGallery(fileExtension);
-  };
-
-  const onOpenSubmitToGalleryDialog = () =>
-    setSubmitToGalleryDialogVisible(true);
-
-  const renderHeader = useMemo(
-    () => (
-      <div className={styles.header}>
-        <div className={styles.headerContent}>
-          <div className={styles.headerText}>{t("Common:TemplateGallery")}</div>
-          {!oformsLoadError &&
-          !oformsNetworkError &&
-          canSubmitToFormGallery() ? (
-            <Button
-              className={styles.headerButton}
-              onClick={onOpenSubmitToGalleryDialog}
-              label={t("Common:SubmitToTemplateGallery")}
-            />
-          ) : null}
-        </div>
-        <IconButton
-          size={17}
-          className={styles.closeButton}
-          iconName={CrossReactSvgUrl}
-          onClick={onCloseClick}
-          isClickable
-          isStroke
-        />
-      </div>
-    ),
-    [
-      t,
-      oformsLoadError,
-      oformsNetworkError,
-      onOpenSubmitToGalleryDialog,
-      onCloseClick,
-      canSubmitToFormGallery,
-    ],
+  const header = (
+    <div className={styles.header}>
+      <div className={styles.headerText}>{t("Common:TemplateGallery")}</div>
+      <IconButton
+        size={17}
+        className={styles.closeButton}
+        iconName={CrossReactSvgUrl}
+        onClick={onCloseClick}
+        isClickable
+        isStroke
+        dataTestId="template_gallery_close_button"
+      />
+    </div>
   );
 
-  const renderContent = useMemo(() => {
-    if (oformsLoadError || oformsNetworkError) {
-      const descriptionText = oformsNetworkError
-        ? t("FormGallery:ErrorViewDescriptionNetworkError")
-        : t("FormGallery:ErrorViewDescription");
-
+  const renderContent = () => {
+    if (status === "unavailable" || status === "networkError") {
       return (
         <ErrorView
           onCloseClick={onCloseClick}
-          descriptionText={descriptionText}
+          descriptionText={
+            status === "networkError"
+              ? t("FormGallery:ErrorViewDescriptionNetworkError")
+              : t("FormGallery:ErrorViewDescription")
+          }
         />
       );
     }
 
-    if (isFormsOnlyGallery)
-      return (
-        <TemplateGalleryFormsOnlyContent
-          isShowInitSkeleton={isShowInitSkeleton}
-        />
-      );
+    const isReady = status === "ready";
 
     return (
-      <TemplateGalleryTabsContent
-        t={t}
-        isShowInitSkeleton={isShowInitSkeleton}
-        currentTabId={currentTabId}
-        onSelect={onSelect}
-        resetFilters={resetFilters}
-      />
-    );
-  }, [
-    oformsLoadError,
-    oformsNetworkError,
-    onCloseClick,
-    isFormsOnlyGallery,
-    currentTabId,
-    isShowInitSkeleton,
-    resetFilters,
-    t,
-  ]);
-
-  const templateGalleryNode = useMemo(() => {
-    const containerClass = isMobileView
-      ? styles.containerMobile
-      : styles.container;
-    const galleryClass = isMobileView
-      ? styles.templateGalleryMobile
-      : styles.templateGallery;
-    const backdropZIndex = isMobileView ? 203 : 309;
-
-    const mobileHeader = (
-      <div className={styles.header}>
-        <div className={styles.headerText}>{t("Common:TemplateGallery")}</div>
-        <IconButton
-          size={17}
-          className={styles.closeButton}
-          iconName={CrossReactSvgUrl}
-          onClick={onCloseClick}
-          isClickable
-          isStroke
-        />
+      <div className={styles.body}>
+        {isReady ? null : (
+          <div className={styles.loader}>
+            <Loader
+              className={styles.loaderRombs}
+              type={LoaderTypes.rombs}
+              size="40px"
+            />
+          </div>
+        )}
+        {status === "checking" ? null : (
+          <iframe
+            ref={frameRef}
+            src={src}
+            title={t("Common:TemplateGallery")}
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"
+            className={classNames(styles.frame, { [styles.pending]: !isReady })}
+            data-testid="template_gallery_frame"
+          />
+        )}
       </div>
     );
+  };
 
-    return (
-      <>
-        <Backdrop
-          visible
-          withBackground
-          zIndex={backdropZIndex}
-          onClick={onCloseClick}
-        />
-        <div className={containerClass}>
-          <div className={galleryClass}>
-            {isMobileView ? mobileHeader : renderHeader}
-            {renderContent}
-          </div>
+  const templateGalleryNode = (
+    <>
+      <Backdrop
+        visible
+        withBackground
+        zIndex={isMobileView ? 203 : 309}
+        onClick={onCloseClick}
+      />
+      <div className={isMobileView ? styles.containerMobile : styles.container}>
+        <div
+          className={
+            isMobileView ? styles.templateGalleryMobile : styles.templateGallery
+          }
+        >
+          {header}
+          {renderContent()}
         </div>
-      </>
-    );
-  }, [isMobileView, renderHeader, renderContent, t, onCloseClick]);
+      </div>
+    </>
+  );
 
   return (
     <Portal visible={templateGalleryVisible} element={templateGalleryNode} />
   );
 };
 
-export default inject<TStore>(
-  ({ oformsStore, dialogsStore, accessRightsStore }) => {
-    const {
-      templateGalleryVisible,
-      setTemplateGalleryVisible,
-      setCurrentExtensionGallery,
-      resetFilters,
-      initTemplateGallery,
-      oformsLoadError,
-      filterOformsByLocaleIsLoading,
-      categoryFilterLoaded,
-      languageFilterLoaded,
-      oformsNetworkError,
-      setIsVisibleInfoPanelTemplateGallery,
-      setGallerySelected,
-      isFormsOnlyGallery,
-      setCreateRoomFromTemplate,
-      filterPanelVisible,
-      setFilterPanelVisible,
-    } = oformsStore;
-
-    const { submitToGalleryDialogVisible, setSubmitToGalleryDialogVisible } =
-      dialogsStore;
-
-    return {
-      templateGalleryVisible,
-      setTemplateGalleryVisible,
-      setCurrentExtensionGallery,
-      resetFilters,
-      initTemplateGallery,
-      oformsLoadError,
-      submitToGalleryDialogVisible,
-      setSubmitToGalleryDialogVisible,
-      filterOformsByLocaleIsLoading,
-      categoryFilterLoaded,
-      languageFilterLoaded,
-      oformsNetworkError,
-      setIsVisibleInfoPanelTemplateGallery,
-      setGallerySelected,
-      isFormsOnlyGallery,
-      setCreateRoomFromTemplate,
-      filterPanelVisible,
-      setFilterPanelVisible,
-      canSubmitToFormGallery: accessRightsStore.canSubmitToFormGallery,
-    };
-  },
-)(withTranslation("Common")(observer(TemplateGallery)));
+export default observer(TemplateGallery);

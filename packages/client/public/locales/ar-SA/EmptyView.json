@@ -1,6 +1,6 @@
 {
   "AgentsCreateDescription": "اختر نموذجًا، واربط مجموعات المهارات وقواعد المعرفة، وادعُ الأشخاص",
-  "AgentsCreateTitle": "عميل جديد",
+  "AgentsCreateTitle": "وكيل جديد",
   "AgentsEmptyDescription": "يجمع الوكيل بين نموذج ومجموعات مهارات وقواعد معرفة، ويشارك هذا الإعداد مع الأشخاص الذين تدعوهم.",
   "AgentsEmptyTitle": "لا يوجد وكلاء حتى الآن",
   "AgentsEmptyUserDescription": "يتولى مسؤولو الغرف إعداد الوكلاء. عندما يدعوك أحدهم إلى وكيل، سيظهر هنا.",
@@ -41,6 +41,7 @@
   "FormFolderDefaultTitle": "لا توجد نماذج هنا حتى الآن",
   "FormFolderDefaultUserDescription": "ستظهر هنا النماذج التي تم تحميلها من قبل المسؤولين.",
   "FormFolderDefaultUserTitle": "لا توجد نماذج في هذا المجلد حتى الآن",
+  "FormFromGalleryOptionDescription": "اختاروا نموذج PDF جاهزًا من معرض القوالب وأضيفوه إلى المساحة.",
   "FormRoomEmptyTitle": "مرحبًا بك في مساحة تعبئة النماذج",
   "InviteNewUsers": "دعوة مستخدمين جدد",
   "InviteRootRoomDescription": "إرسال دعوة لإضافة أعضاء جدد إلى مساحة العمل",

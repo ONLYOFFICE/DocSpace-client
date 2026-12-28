@@ -413,11 +413,89 @@ export function settleDeletedWebsitesImpl(
   return shiftedReads.get(self) ?? null;
 }
 
+/** The most items the server gives in one answer (`ApiContext.MaxCount`). */
+const MAX_READ_COUNT = 100;
+
+type TListPart = {
+  websites: TKnowledgeWebsite[];
+  folders: FilesStore["folders"];
+  files: FilesStore["files"];
+  total: number;
+};
+
+/**
+ * The items `from` to `to` of the open folder as the server lists them now,
+ * read in answers of at most `MAX_READ_COUNT`. Shorter when the list ends.
+ */
+const readListRange = async (
+  self: FilesStore,
+  folderId: number | string,
+  from: number,
+  to: number,
+): Promise<TListPart> => {
+  const part: TListPart = { websites: [], folders: [], files: [], total: 0 };
+
+  for (let start = from; start < to; start += MAX_READ_COUNT) {
+    const requestFilter = self.filter.clone();
+    requestFilter.startIndex = start;
+    requestFilter.pageCount = Math.min(to - start, MAX_READ_COUNT);
+
+    const res = await api.files.getFolder(folderId, requestFilter);
+    const websites = res.websites ?? [];
+
+    part.websites.push(...websites);
+    part.folders.push(...res.folders);
+    part.files.push(...res.files);
+    part.total = res.total;
+
+    const read = websites.length + res.folders.length + res.files.length;
+    if (read < requestFilter.pageCount) break;
+  }
+
+  return part;
+};
+
+const loadedCount = (self: FilesStore) =>
+  self.websites.length + self.folders.length + self.files.length;
+
+/**
+ * Whether the answer starts with the last loaded item, as it does while the
+ * list is the server's: the server lists the websites, then the folders,
+ * then the files. The item elsewhere in the answer, or missing from it, sits
+ * at another place of the server's list than of this one.
+ */
+const startsWithLastLoaded = (self: FilesStore, part: TListPart) => {
+  const last = <T extends { id: unknown }>(items: T[]) =>
+    items[items.length - 1]?.id;
+
+  if (self.files.length > 0)
+    return (
+      part.websites.length === 0 &&
+      part.folders.length === 0 &&
+      part.files[0]?.id === last(self.files)
+    );
+
+  if (self.folders.length > 0)
+    return (
+      part.websites.length === 0 && part.folders[0]?.id === last(self.folders)
+    );
+
+  return part.websites[0]?.id === last(self.websites);
+};
+
 /**
  * Reads `count` items from `startIndex` of the open folder and appends them
  * to the list: after websites are deleted, the server moves the rest of the
  * list up, and the items that moved into the loaded range would be skipped
  * by the next page.
+ *
+ * `startIndex` is the number of loaded items, and it is the server's only
+ * while every item the server deleted has left the list. The deletions are
+ * reported one by one and may still be on their way, or the server may still
+ * be deleting, so the read starts one item earlier, at the last loaded one.
+ * An answer without that item tells that the server's list has moved on:
+ * the items between were skipped, in this read or in an earlier one, and the
+ * list is read again from its start, as many items as it holds.
  */
 export function fetchShiftedItems(
   self: FilesStore,
@@ -427,41 +505,90 @@ export function fetchShiftedItems(
   const folderId = self.selectedFolderStore.id;
   if (folderId === null || folderId === undefined) return;
 
-  const requestFilter = self.filter.clone();
-  requestFilter.startIndex = startIndex;
-  requestFilter.pageCount = count;
+  const isOpen = () => self.selectedFolderStore.id === folderId;
 
   const unique = <T extends { id: unknown }>(items: T[]) =>
     items.filter(
       (x, index, all) => index === all.findIndex((i) => i.id === x.id),
     );
 
-  const read: Promise<void> = api.files
-    .getFolder(folderId, requestFilter)
-    .then((res) => {
-      if (self.selectedFolderStore.id !== folderId) return;
+  const setTotal = (total: number) => {
+    const filter = self.filter.clone();
+    filter.total = total;
+    self.setFilter(filter);
+  };
 
-      const filter = self.filter.clone();
-      filter.total = res.total;
+  // As many items as the list held before the deletions, and no fewer than
+  // its pages count: the next page starts there.
+  const end = Math.max(
+    startIndex + count,
+    (self.filter.page + 1) * self.filter.pageCount,
+  );
 
+  const readShifted = async () => {
+    if (!isOpen()) return;
+
+    // Counted now: an earlier read may have ended meanwhile.
+    const loaded = loadedCount(self);
+    const hasLoaded = loaded > 0;
+    const from = hasLoaded ? loaded - 1 : 0;
+
+    const part = await readListRange(
+      self,
+      folderId,
+      from,
+      Math.max(end, from + 1),
+    );
+    if (!isOpen()) return;
+
+    if (!hasLoaded || startsWithLastLoaded(self, part)) {
       runInAction(() => {
-        self.setFilter(filter);
-        self.setWebsites(unique([...self.websites, ...(res.websites ?? [])]));
-        self.setFolders(unique([...self.folders, ...res.folders]));
-        self.setFiles(unique([...self.files, ...res.files]));
+        setTotal(part.total);
+        self.setWebsites(unique([...self.websites, ...part.websites]));
+        self.setFolders(unique([...self.folders, ...part.folders]));
+        self.setFiles(unique([...self.files, ...part.files]));
       });
-    })
+      return;
+    }
+
+    // A page that came meanwhile made the list longer: it is read as well.
+    const list = await readListRange(self, folderId, 0, end);
+    let readTo = end;
+
+    while (isOpen() && loadedCount(self) > readTo) {
+      const to = loadedCount(self);
+      const more = await readListRange(self, folderId, readTo, to);
+
+      list.websites.push(...more.websites);
+      list.folders.push(...more.folders);
+      list.files.push(...more.files);
+      list.total = more.total;
+
+      const read =
+        more.websites.length + more.folders.length + more.files.length;
+      if (read < to - readTo) break;
+      readTo = to;
+    }
+    if (!isOpen()) return;
+
+    runInAction(() => {
+      setTotal(list.total);
+      self.setWebsites(unique(list.websites));
+      self.setFolders(unique(list.folders));
+      self.setFiles(unique(list.files));
+    });
+  };
+
+  // One read at a time: each starts from the list the one before left.
+  const earlier = shiftedReads.get(self);
+  const read: Promise<void> = (earlier ? earlier.then(readShifted) : readShifted())
     .catch((err) => {
       toastr.error(err);
     });
 
-  // Every read that is on its way is waited for, not the last one alone.
-  const earlier = shiftedReads.get(self);
-  const reads = earlier ? earlier.then(() => read) : read;
-
-  shiftedReads.set(self, reads);
-  reads.finally(() => {
-    if (shiftedReads.get(self) === reads) shiftedReads.delete(self);
+  shiftedReads.set(self, read);
+  read.finally(() => {
+    if (shiftedReads.get(self) === read) shiftedReads.delete(self);
   });
 
   return read;

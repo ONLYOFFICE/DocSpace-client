@@ -341,176 +341,218 @@ describe("FilesStore.removeWebsites on a list not loaded to its end", () => {
     viewAccessibility: {},
   });
 
-  it("reads the items the server moved up into the loaded range", async () => {
+  const range = (from: number, count: number) =>
+    Array.from({ length: count }, (_, i) => from + i);
+
+  /**
+   * The knowledge base on the server: its websites, then its files, by id.
+   * `getFolder` answers with the items of the asked range as they are listed
+   * at that moment, 100 at most, as the server does.
+   */
+  const serverBase = (websiteIds: number[], fileIds: number[]) => {
+    const base = { websites: [...websiteIds], files: [...fileIds] };
+
+    const getFolder = vi.spyOn(api.files, "getFolder").mockImplementation((async (
+      _: unknown,
+      request: { startIndex?: number | null; page: number; pageCount: number },
+    ) => {
+      const from = request.startIndex ?? request.page * request.pageCount;
+      const to = from + Math.min(request.pageCount, 100);
+      const all = [
+        ...base.websites.map((id) => ({ website: id })),
+        ...base.files.map((id) => ({ file: id })),
+      ].slice(from, to) as { website?: number; file?: number }[];
+
+      return {
+        websites: all.flatMap((x) => (x.website ? [website(x.website)] : [])),
+        folders: [],
+        files: all.flatMap((x) => (x.file ? [file(x.file)] : [])),
+        total: base.websites.length + base.files.length,
+      };
+    }) as never);
+
+    return {
+      getFolder,
+      deleteWebsites: (...ids: number[]) => {
+        base.websites = base.websites.filter((id) => !ids.includes(id));
+      },
+      requests: () =>
+        getFolder.mock.calls.map(([, request]) => ({
+          startIndex: request.startIndex,
+          pageCount: request.pageCount,
+        })),
+    };
+  };
+
+  /** A store that has loaded the first `loaded` items of the base. */
+  const openBase = (websiteIds: number[], fileIds: number[], loaded: number) => {
     const store = createTestFilesStore();
-    // 5 websites and 150 files, the first 100 of them loaded.
-    store.setWebsites([1, 2, 3, 4, 5].map(website) as never);
-    store.setFiles(Array.from({ length: 95 }, (_, i) => file(100 + i)) as never);
+    const files = fileIds.slice(0, Math.max(loaded - websiteIds.length, 0));
+
+    store.setWebsites(websiteIds.slice(0, loaded).map(website) as never);
+    store.setFiles(files.map(file) as never);
+
     const filter = store.filter.clone();
-    filter.total = 155;
+    filter.total = websiteIds.length + fileIds.length;
     filter.pageCount = 100;
     store.setFilter(filter);
 
-    const getFolder = vi.spyOn(api.files, "getFolder").mockResolvedValue({
-      files: [file(195)],
-      folders: [],
-      websites: [],
-      total: 154,
-    } as never);
+    return store;
+  };
 
+  const fileIds = (store: ReturnType<typeof createTestFilesStore>) =>
+    store.files.map((f) => f.id);
+
+  it("reads the items the server moved up into the loaded range", async () => {
+    // 5 websites and 150 files, the first 100 of them loaded.
+    const server = serverBase([1, 2, 3, 4, 5], range(100, 150));
+    const store = openBase([1, 2, 3, 4, 5], range(100, 150), 100);
+
+    server.deleteWebsites(3);
     store.removeWebsites([3]);
     await vi.waitFor(() => expect(store.files).toHaveLength(96));
 
-    const [, requestFilter] = getFolder.mock.calls[0];
-    // 4 websites and 95 files are loaded: the one item after them.
-    expect(requestFilter.startIndex).toBe(99);
-    expect(requestFilter.pageCount).toBe(1);
-    expect(store.files.at(-1)?.id).toBe(195);
+    // 4 websites and 95 files are loaded: the last of them, to tell that the
+    // list is the server's, and the one item after it.
+    expect(server.requests()).toEqual([{ startIndex: 98, pageCount: 2 }]);
+    expect(fileIds(store)).toEqual(range(100, 96));
     expect(store.filter.total).toBe(154);
     // The filter the list pages by keeps its own page size.
     expect(store.filter.pageCount).toBe(100);
   });
 
   it("reads nothing when the list is loaded to its end", () => {
-    const store = createTestFilesStore();
-    store.setWebsites([1, 2].map(website) as never);
-    const filter = store.filter.clone();
-    filter.total = 2;
-    store.setFilter(filter);
-    const getFolder = vi.spyOn(api.files, "getFolder");
+    const server = serverBase([2], []);
+    const store = openBase([1, 2], [], 2);
 
     store.removeWebsites([1]);
 
-    expect(getFolder).not.toHaveBeenCalled();
+    expect(server.getFolder).not.toHaveBeenCalled();
     expect(store.filter.total).toBe(1);
   });
 
   it("takes the total from the server when a website that is not loaded is deleted", async () => {
     vi.useFakeTimers();
-    const store = createTestFilesStore();
-    store.setWebsites([1, 2].map(website) as never);
-    const filter = store.filter.clone();
-    filter.total = 4;
-    store.setFilter(filter);
-    const getFolder = vi.spyOn(api.files, "getFolder").mockResolvedValue({
-      files: [],
-      folders: [],
-      websites: [website(3)],
-      total: 3,
-    } as never);
+    const server = serverBase([1, 2, 3], []);
+    const store = openBase([1, 2, 3, 4], [], 2);
 
     await wsModifyKnowledgeWebsiteImpl(store, event("delete", 4));
     await removeDeleted();
     await vi.waitFor(() => expect(store.filter.total).toBe(3));
 
-    const [, requestFilter] = getFolder.mock.calls[0];
-    expect(requestFilter.startIndex).toBe(2);
-    expect(requestFilter.pageCount).toBe(1);
+    expect(server.requests()[0].startIndex).toBe(1);
     expect(store.websites.map((w) => w.id)).toEqual([1, 2, 3]);
     expect(store.hasMoreFiles).toBe(false);
   });
 
   it("reads nothing for a deleted website that is not listed when the list is loaded to its end", async () => {
     vi.useFakeTimers();
-    const store = createTestFilesStore();
-    store.setWebsites([1, 2].map(website) as never);
-    const filter = store.filter.clone();
-    filter.total = 2;
-    store.setFilter(filter);
-    const getFolder = vi.spyOn(api.files, "getFolder");
+    const server = serverBase([1, 2], []);
+    const store = openBase([1, 2], [], 2);
 
     await wsModifyKnowledgeWebsiteImpl(store, event("delete", 4));
     await removeDeleted();
 
-    expect(getFolder).not.toHaveBeenCalled();
+    expect(server.getFolder).not.toHaveBeenCalled();
     expect(store.filter.total).toBe(2);
   });
 
   it("removes the websites deleted one after another together, and reads the rest once", async () => {
     vi.useFakeTimers();
-    const store = createTestFilesStore();
-    // 5 websites and 150 files, the first 100 of them loaded.
-    store.setWebsites([1, 2, 3, 4, 5].map(website) as never);
-    store.setFiles(Array.from({ length: 95 }, (_, i) => file(100 + i)) as never);
-    const filter = store.filter.clone();
-    filter.total = 155;
-    filter.pageCount = 100;
-    store.setFilter(filter);
-
-    const getFolder = vi.spyOn(api.files, "getFolder").mockResolvedValue({
-      files: [file(195), file(196), file(197)],
-      folders: [],
-      websites: [],
-      total: 152,
-    } as never);
+    const server = serverBase([1, 2, 3, 4, 5], range(100, 150));
+    const store = openBase([1, 2, 3, 4, 5], range(100, 150), 100);
 
     // One event for each deleted website, as the server sends them.
+    server.deleteWebsites(1, 3, 5);
     await wsModifyKnowledgeWebsiteImpl(store, event("delete", 1));
     await wsModifyKnowledgeWebsiteImpl(store, event("delete", 3));
     await wsModifyKnowledgeWebsiteImpl(store, event("delete", 5));
 
     // Nothing is read between the events: the server's list is still moving.
-    expect(getFolder).not.toHaveBeenCalled();
+    expect(server.getFolder).not.toHaveBeenCalled();
     expect(store.websites).toHaveLength(5);
 
     await removeDeleted();
     await vi.waitFor(() => expect(store.files).toHaveLength(98));
 
-    expect(getFolder).toHaveBeenCalledTimes(1);
-    const [, requestFilter] = getFolder.mock.calls[0];
-    // 2 websites and 95 files are loaded: the three items after them.
-    expect(requestFilter.startIndex).toBe(97);
-    expect(requestFilter.pageCount).toBe(3);
+    // 2 websites and 95 files are loaded: the last of them and the three
+    // items after it.
+    expect(server.requests()).toEqual([{ startIndex: 96, pageCount: 4 }]);
     expect(store.websites.map((w) => w.id)).toEqual([2, 4]);
+    expect(fileIds(store)).toEqual(range(100, 98));
     expect(store.filter.total).toBe(152);
   });
 
   it("removes the deleted websites and reads the rest before the next page is asked for", async () => {
     vi.useFakeTimers();
-    const store = createTestFilesStore();
     // 5 websites and 250 files, the first 100 of them loaded.
-    store.setWebsites([1, 2, 3, 4, 5].map(website) as never);
-    store.setFiles(Array.from({ length: 95 }, (_, i) => file(100 + i)) as never);
-    const filter = store.filter.clone();
-    filter.total = 255;
-    filter.pageCount = 100;
-    store.setFilter(filter);
+    const server = serverBase([1, 2, 3, 4, 5], range(100, 250));
+    const store = openBase([1, 2, 3, 4, 5], range(100, 250), 100);
 
-    // The server's list after two websites are deleted: 3 websites, then
-    // the files 100 to 349.
-    const getFolder = vi
-      .spyOn(api.files, "getFolder")
-      .mockImplementation((async (
-        _: unknown,
-        request: { startIndex?: number; page: number; pageCount: number },
-      ) => {
-        const from = request.startIndex ?? request.page * request.pageCount;
-        const files = Array.from({ length: request.pageCount }, (_v, i) =>
-          file(100 + from - 3 + i),
-        ).filter((f) => f.id < 350);
-
-        return { files, folders: [], websites: [], total: 253 };
-      }) as never);
-
+    server.deleteWebsites(2, 4);
     await wsModifyKnowledgeWebsiteImpl(store, event("delete", 2));
     await wsModifyKnowledgeWebsiteImpl(store, event("delete", 4));
     // The user scrolls to the end before the pause after the events is over.
     await store.fetchMoreFiles();
 
-    const requests = getFolder.mock.calls.map(([, request]) => request);
-    // First the two items that moved up, after 3 websites and 95 files.
-    expect(requests[0].startIndex).toBe(98);
-    expect(requests[0].pageCount).toBe(2);
-    expect(requests[1].page).toBe(1);
+    // First the items that moved up, after 3 websites and 95 files.
+    expect(server.requests()[0]).toEqual({ startIndex: 97, pageCount: 3 });
+    expect(server.requests()).toHaveLength(2);
     expect(store.websites.map((w) => w.id)).toEqual([1, 3, 5]);
-
     // Every file of the first two pages is listed, none skipped.
-    const ids = store.files.map((f) => f.id);
-    expect(ids).toEqual(Array.from({ length: 197 }, (_, i) => 100 + i));
+    expect(fileIds(store)).toEqual(range(100, 197));
 
     // The pause ends: the websites are not removed or read a second time.
     await removeDeleted();
-    expect(getFolder).toHaveBeenCalledTimes(2);
+    expect(server.getFolder).toHaveBeenCalledTimes(2);
+  });
+
+  it("reads the list again when the server deleted more websites than were reported", async () => {
+    vi.useFakeTimers();
+    const server = serverBase([1, 2, 3, 4, 5], range(100, 250));
+    const store = openBase([1, 2, 3, 4, 5], range(100, 250), 100);
+
+    // The server deletes slowly: the second website is gone from its list
+    // before the rows of the first are removed, and is reported later.
+    server.deleteWebsites(1, 2);
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 1));
+    await removeDeleted();
+    await vi.waitFor(() => expect(fileIds(store)).toEqual(range(100, 97)));
+
+    // The item after the last loaded one was not where the list expected it,
+    // so the first hundred was read from its start: the website the server
+    // no longer lists has left the list too.
+    expect(server.requests()).toEqual([
+      { startIndex: 98, pageCount: 2 },
+      { startIndex: 0, pageCount: 100 },
+    ]);
+    expect(store.websites.map((w) => w.id)).toEqual([3, 4, 5]);
+
+    // Its event comes after that and finds the list in place.
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 2));
+    await removeDeleted();
+    await store.fetchMoreFiles();
+
+    expect(fileIds(store)).toEqual(range(100, 197));
+  });
+
+  it("finds the files a page skipped when the deletion is reported after it", async () => {
+    vi.useFakeTimers();
+    const server = serverBase([1, 2, 3, 4, 5], range(100, 250));
+    const store = openBase([1, 2, 3, 4, 5], range(100, 250), 100);
+
+    // Two websites are deleted, and the next page is asked for before any
+    // event has come: it starts two items too far.
+    server.deleteWebsites(1, 2);
+    await store.fetchMoreFiles();
+    expect(fileIds(store)).not.toContain(195);
+
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 1));
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 2));
+    await removeDeleted();
+    await vi.waitFor(() => expect(fileIds(store)).toEqual(range(100, 197)));
+
+    expect(store.websites.map((w) => w.id)).toEqual([3, 4, 5]);
   });
 
   it("removes no row of the room that is open now for a website deleted in the one left", async () => {

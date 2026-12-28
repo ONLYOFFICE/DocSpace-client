@@ -577,6 +577,93 @@ describe("FilesStore.removeWebsites on a list not loaded to its end", () => {
     expect(store.filter.page).toBe(1);
   });
 
+  it("drops the rows the list no longer holds from the selection when it is read again", async () => {
+    vi.useFakeTimers();
+    const server = serverBase([1, 2, 3, 4, 5], range(100, 250));
+    const store = openBase([1, 2, 3, 4, 5], range(100, 250), 100);
+
+    const rows = store.filesList;
+    const row = (id: string | number) => rows.find((r) => r.id === id)!;
+    store.setSelection([row("website-2"), row("website-3"), row(100)]);
+    store.setBufferSelection(row("website-2"));
+
+    // The second website is gone from the server and not reported yet.
+    server.deleteWebsites(1, 2);
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 1));
+    await removeDeleted();
+    await vi.waitFor(() => expect(store.websites.map((w) => w.id)).toEqual([3, 4, 5]));
+
+    expect(store.selection.map((item) => item.id)).toEqual(["website-3", 100]);
+    expect(store.bufferSelection).toBeNull();
+  });
+
+  it("shows the empty screen when the list read again holds nothing", async () => {
+    vi.useFakeTimers();
+    const server = serverBase([1, 2], []);
+    const store = openBase([1, 2, 3], [], 2);
+    store.setIsEmptyPage(false);
+
+    // The last websites are gone from the server; one deletion is reported.
+    server.deleteWebsites(1, 2);
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 1));
+    await removeDeleted();
+    await vi.waitFor(() => expect(store.websites).toHaveLength(0));
+
+    expect(store.isEmptyPage).toBe(true);
+  });
+
+  it("puts no answer over the list when it was sorted anew meanwhile", async () => {
+    vi.useFakeTimers();
+    const server = serverBase([1, 2, 3, 4, 5], range(100, 150));
+    const store = openBase([1, 2, 3, 4, 5], range(100, 150), 100);
+
+    let answer: (value: unknown) => void = () => {};
+    server.getFolder.mockReturnValueOnce(
+      new Promise((resolve) => {
+        answer = resolve;
+      }) as never,
+    );
+
+    server.deleteWebsites(3);
+    store.removeWebsites([3]);
+    await vi.advanceTimersByTimeAsync(0);
+
+    // The same folder, another order: the list the read was for is gone.
+    const sorted = store.filter.clone();
+    sorted.sortBy = "AZ";
+    store.setFilter(sorted);
+    store.setFiles([file(900)] as never);
+
+    answer({ websites: [], folders: [], files: [file(194), file(195)], total: 154 });
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(fileIds(store)).toEqual([900]);
+  });
+
+  it("asks for no next page while the items that moved up cannot be read, and reads them first when they can", async () => {
+    vi.useFakeTimers();
+    const server = serverBase([1, 2, 3, 4, 5], range(100, 250));
+    const store = openBase([1, 2, 3, 4, 5], range(100, 250), 100);
+
+    server.deleteWebsites(2, 4);
+    server.getFolder.mockRejectedValueOnce(new Error("offline"));
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 2));
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 4));
+    await removeDeleted();
+
+    // The read failed. The next scroll tries it again, and it fails again:
+    // no page is asked for, the list stays on its first one.
+    server.getFolder.mockRejectedValueOnce(new Error("offline"));
+    await store.fetchMoreFiles();
+    expect(store.filter.page).toBe(0);
+    expect(fileIds(store)).toEqual(range(100, 95));
+
+    // The server answers again: the items that moved up, then the page.
+    await store.fetchMoreFiles();
+    expect(store.filter.page).toBe(1);
+    expect(fileIds(store)).toEqual(range(100, 197));
+  });
+
   it("removes no row of the room that is open now for a website deleted in the one left", async () => {
     vi.useFakeTimers();
     const store = createTestFilesStore();
@@ -670,6 +757,28 @@ describe("FilesStore.addWebsite", () => {
 
     expect(changeWebsitesCount).toHaveBeenCalledTimes(1);
     expect(changeWebsitesCount).toHaveBeenCalledWith(1);
+  });
+
+  it("reads the number again after a website is added: the socket's read may have counted it already", async () => {
+    vi.useFakeTimers();
+    const setWebsitesCount = vi.fn();
+    const store = createTestFilesStore({
+      selectedFolderStore: { changeWebsitesCount: vi.fn(), setWebsitesCount },
+    });
+    const getFolderInfo = vi
+      .spyOn(api.files, "getFolderInfo")
+      .mockResolvedValue({
+        id: ROOM_ID,
+        filesCount: 0,
+        foldersCount: 0,
+        websitesCount: 1,
+      } as never);
+
+    store.addWebsite(website(3) as never);
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(getFolderInfo).toHaveBeenCalledTimes(1);
+    expect(setWebsitesCount).toHaveBeenCalledWith(1);
   });
 });
 

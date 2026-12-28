@@ -96,7 +96,10 @@ import {
   UnauthorizedHttpCode,
 } from "./constants";
 import { loadAllPagesForClientSearchImpl } from "./clientSearch.helpers";
-import { settleDeletedWebsitesImpl } from "./knowledgeWebsites.helpers";
+import {
+  hasFailedShiftedRead,
+  settleDeletedWebsitesImpl,
+} from "./knowledgeWebsites.helpers";
 import type { THighlightState, TItem } from "./types";
 
 import type { default as FilesStore } from "../FilesStore";
@@ -1024,6 +1027,29 @@ export async function fetchMoreFilesImpl(self: FilesStore) {
   )
     return;
 
+  // The websites reported deleted leave the list first, and the items the
+  // server moved up are read: the page below is counted from a list that is
+  // the server's. The list may have been reloaded or paged meanwhile, or
+  // another one opened: what kind of list it is is told after the wait.
+  const settling = settleDeletedWebsitesImpl(self);
+  if (settling) {
+    const folderId = self.selectedFolderStore.id;
+
+    await settling;
+
+    if (
+      self.selectedFolderStore.id !== folderId ||
+      !self.hasMoreFiles ||
+      self.filesIsLoading ||
+      self.clientLoadingStore.isLoading
+    )
+      return;
+  }
+
+  // The items that moved up could not be read: the page would start past
+  // them. The read is tried again with the next scroll to the end.
+  if (hasFailedShiftedRead(self)) return;
+
   const {
     isRoomsFolder,
     isArchiveFolder,
@@ -1034,21 +1060,6 @@ export async function fetchMoreFilesImpl(self: FilesStore) {
 
   const isRooms =
     isRoomsFolder || isArchiveFolder || isTemplatesFolder || isFormsFolder || isAiSectionFolder;
-
-  // The websites reported deleted leave the list first, and the items the
-  // server moved up are read: the page below is counted from a list that is
-  // the server's. The list may have been reloaded or paged meanwhile.
-  const settling = settleDeletedWebsitesImpl(self);
-  if (settling) {
-    await settling;
-
-    if (
-      !self.hasMoreFiles ||
-      self.filesIsLoading ||
-      self.clientLoadingStore.isLoading
-    )
-      return;
-  }
 
   self.setFilesIsLoading(true);
   // console.log("fetchMoreFiles");

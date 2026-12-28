@@ -395,6 +395,26 @@ export async function wsModifyKnowledgeWebsiteImpl(
 /** The read of the items the server moved up, while it is on its way. */
 const shiftedReads = new WeakMap<FilesStore, Promise<void>>();
 
+/** The last read of the items the server moved up that failed, and its list. */
+const failedReads = new WeakMap<
+  FilesStore,
+  { startIndex: number; count: number; list: string }
+>();
+
+/**
+ * What tells one list from another: the open folder and what the list is
+ * searched, filtered and sorted by. The page and the total are left out, as
+ * they change while the same list is read on.
+ */
+const listKey = (self: FilesStore) => {
+  const filter = self.filter.clone();
+  filter.page = 0;
+  filter.startIndex = null;
+  filter.total = 0;
+
+  return `${self.selectedFolderStore.id}?${filter.toUrlParams()}`;
+};
+
 /**
  * Brings the list in line with the server before its next page is asked
  * for: removes the rows of the websites reported deleted without waiting
@@ -410,8 +430,24 @@ export function settleDeletedWebsitesImpl(
 ): Promise<void> | null {
   removeDeletedWebsitesImpl(self);
 
+  // A read that failed left the items that moved up unread, and the
+  // deletions it followed are no longer kept: it is tried again first.
+  const failed = failedReads.get(self);
+  if (failed) {
+    failedReads.delete(self);
+    if (failed.list === listKey(self))
+      fetchShiftedItems(self, failed.startIndex, failed.count);
+  }
+
   return shiftedReads.get(self) ?? null;
 }
+
+/**
+ * Whether the read of the items that moved up has failed and was not made
+ * up for: the next page would then start past them.
+ */
+export const hasFailedShiftedRead = (self: FilesStore) =>
+  failedReads.get(self)?.list === listKey(self);
 
 /** The most items the server gives in one answer (`ApiContext.MaxCount`). */
 const MAX_READ_COUNT = 100;
@@ -509,7 +545,10 @@ export function fetchShiftedItems(
   const folderId = self.selectedFolderStore.id;
   if (folderId === null || folderId === undefined) return;
 
-  const isOpen = () => self.selectedFolderStore.id === folderId;
+  // The same folder searched, filtered or sorted anew is another list: an
+  // answer for the one before must not be put over it.
+  const list = listKey(self);
+  const isOpen = () => listKey(self) === list;
 
   const unique = <T extends { id: unknown }>(items: T[]) =>
     items.filter(
@@ -556,17 +595,17 @@ export function fetchShiftedItems(
     }
 
     // A page that came meanwhile made the list longer: it is read as well.
-    const list = await readListRange(self, folderId, 0, end);
+    const whole = await readListRange(self, folderId, 0, end);
     let readTo = end;
 
     while (isOpen() && loadedCount(self) > readTo) {
       const to = loadedCount(self);
       const more = await readListRange(self, folderId, readTo, to);
 
-      list.websites.push(...more.websites);
-      list.folders.push(...more.folders);
-      list.files.push(...more.files);
-      list.total = more.total;
+      whole.websites.push(...more.websites);
+      whole.folders.push(...more.folders);
+      whole.files.push(...more.files);
+      whole.total = more.total;
 
       const read =
         more.websites.length + more.folders.length + more.files.length;
@@ -576,10 +615,28 @@ export function fetchShiftedItems(
     if (!isOpen()) return;
 
     runInAction(() => {
-      setTotal(list.total);
-      self.setWebsites(unique(list.websites));
-      self.setFolders(unique(list.folders));
-      self.setFiles(unique(list.files));
+      setTotal(whole.total);
+      self.setWebsites(unique(whole.websites));
+      self.setFolders(unique(whole.folders));
+      self.setFiles(unique(whole.files));
+
+      // The rows the server no longer lists are gone without their events:
+      // they leave the selection as removed rows do, and a list with
+      // nothing left shows its empty screen.
+      const rowKey = (item: { id?: unknown; isFolder?: boolean }) =>
+        `${!!item.isFolder}:${item.id}`;
+      const listed = new Set(self.filesList.map(rowKey));
+
+      if (self.selection.some((item) => !listed.has(rowKey(item))))
+        self.setSelection(
+          self.selection.filter((item) => listed.has(rowKey(item))),
+        );
+
+      if (self.bufferSelection && !listed.has(rowKey(self.bufferSelection)))
+        self.setBufferSelection(null);
+
+      if (!self.isFiltered && loadedCount(self) === 0)
+        self.setIsEmptyPage(true);
     });
   };
 
@@ -587,6 +644,8 @@ export function fetchShiftedItems(
   const earlier = shiftedReads.get(self);
   const read: Promise<void> = (earlier ? earlier.then(readShifted) : readShifted())
     .catch((err) => {
+      // Kept to be tried again before the next page is asked for.
+      if (isOpen()) failedReads.set(self, { startIndex, count, list });
       toastr.error(err);
     });
 

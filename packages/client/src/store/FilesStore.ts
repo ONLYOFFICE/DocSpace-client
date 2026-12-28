@@ -1178,6 +1178,10 @@ class FilesStore {
 
     this._countedWebsiteIds.add(website.id);
     this.selectedFolderStore.changeWebsitesCount(1);
+    // The socket reports the website too and has the number read from the
+    // server: when that read is back before this row is added, the number
+    // already counts the website. It is read once more after the row.
+    this.debounceSyncSelectedFolderCounts();
 
     const newFilter = this.filter.clone();
     newFilter.total += 1;

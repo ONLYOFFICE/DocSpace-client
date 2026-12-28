@@ -45,6 +45,7 @@ import {
 import { CategoryType } from "@docspace/shared/constants";
 
 import { getCategoryUrl, getCategoryTypeByFolderTypeInSection } from "./utils";
+import { setKnowledgeBaseSort } from "./knowledgeBaseSort";
 
 export const createFolderNavigation = async (
   item,
@@ -100,6 +101,11 @@ export const createFolderNavigation = async (
     // For the document section at all levels there is one sorting
     filter.sortBy = filterObj.sortBy;
     filter.sortOrder = filterObj.sortOrder;
+  }
+
+  // A knowledge base opens by when its files and websites were added.
+  if (isRoom && itemRoomType === RoomsType.KnowledgeRoom) {
+    setKnowledgeBaseSort(filter);
   }
 
   filter.folder = id;

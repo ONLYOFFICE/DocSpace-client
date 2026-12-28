@@ -50,6 +50,7 @@ import ActionsUploadReactSvgUrl from "PUBLIC_DIR/images/actions.upload.react.svg
 import PluginMoreReactSvgUrl from "PUBLIC_DIR/images/plugin.more.react.svg?url";
 import TemplateGalleryReactSvgUrl from "PUBLIC_DIR/images/icons/16/catalog.template.react.svg?url";
 import AIReactSvgUrl from "PUBLIC_DIR/images/icons/16/AI.svg?url";
+import UniverseReactSvgUrl from "PUBLIC_DIR/images/universe.react.svg?url";
 import { isMobile, isTablet } from "react-device-detect";
 import type { ContextMenuModel } from "@onlyoffice/apps-ui-kit/components/context-menu";
 import type { TTranslation } from "@docspace/shared/types";
@@ -339,14 +340,13 @@ export const getFolderModelImpl = (
   // folders and no folder upload. An Instructions room takes Markdown
   // skills: uploaded, or created with their frontmatter while the Markdown
   // plugin is enabled (the server refuses a skill without it); a Knowledge
-  // room uploads files to index, never edited, and not at all while
-  // vectorization is off.
+  // room uploads files to index, never edited, and adds public websites.
+  // The server takes `Create` from a Knowledge room while vectorization is
+  // off, and `CreateWebsite` alone while web search is off.
   if (
     roomType === RoomsType.InstructionsRoom ||
     roomType === RoomsType.KnowledgeRoom
   ) {
-    const vectorizationEnabled =
-      self.settingsStore.aiConfig?.vectorizationEnabled !== false;
     // Both take files from the workspace (copied in, filtered to what the
     // room holds) or from the device, in the order the empty view offers.
     const uploadFromStorage: TContextOption = {
@@ -362,6 +362,15 @@ export const getFolderModelImpl = (
       label: t("EmptyView:UploadDeviceOptionTitle"),
       icon: ActionsUploadReactSvgUrl,
       onClick: () => onUploadAction("file"),
+    };
+    // A knowledge base also takes public websites: an address the AI chats
+    // that use the base can open. It comes first, as the mockup has it.
+    const addPublicWebsite: TContextOption = {
+      id: "personal_add-public-website",
+      key: "add-public-website",
+      label: t("Common:AddPublicWebsite"),
+      icon: UniverseReactSvgUrl,
+      onClick: () => self.onShowAddKnowledgeWebsiteDialog(),
     };
     // An Instructions room can also have a skill written for it: the AI
     // chat opens to talk the skill through and saves it into the room.
@@ -393,12 +402,14 @@ export const getFolderModelImpl = (
         : [uploadFromStorage, uploadFromDevice];
     const sourceRoomOptions: TContextOption[] =
       roomType === RoomsType.KnowledgeRoom
-        ? vectorizationEnabled
-          ? [uploadFromStorage, uploadFromDevice]
-          : []
+        ? [
+            ...(security?.CreateWebsite ? [addPublicWebsite] : []),
+            uploadFromStorage,
+            uploadFromDevice,
+          ]
         : skillSetOptions;
 
-    return sourceRoomOptions.length > 0 ? sourceRoomOptions : null;
+    return sourceRoomOptions;
   }
 
   const showUploadFolder = !(isMobile || isTablet);

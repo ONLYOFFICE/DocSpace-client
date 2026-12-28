@@ -86,7 +86,7 @@ export const FailedVectorizationBadge = ({
 		return (
 			<div>
 				<Text fontWeight={600} fontSize="12px" lineHeight="16px">
-					{title ?? t("Common:PreparationForAIFailed")}
+					{title ?? t("Common:KnowledgeBaseIndexingFailed")}
 				</Text>
 				<Text fontSize="12px" lineHeight="16px">
 					{info ?? t("Common:PreparationForAIFailedInfo")}
@@ -117,6 +117,8 @@ export const FailedVectorizationBadge = ({
 							: globalColors.darkErrorStatus
 					}
 					label={label}
+					// A word, not a version number: the default width cuts it.
+					maxWidth="none"
 					borderRadius="50px"
 					color={globalColors.white}
 					fontSize="9px"

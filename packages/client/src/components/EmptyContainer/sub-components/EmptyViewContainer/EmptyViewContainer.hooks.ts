@@ -201,6 +201,7 @@ export const useOptions = (
     setQuotaWarningDialogVisible,
     setSelectFileFormRoomDialogVisible,
     setSelectFileKnowledgeRoomDialogVisible,
+    setAddKnowledgeWebsiteDialogVisible,
     requestCreateSkill,
     inviteUser: inviteRootUser,
     setTemplateAccessSettingsVisible,
@@ -215,7 +216,6 @@ export const useOptions = (
     refreshPaymentInfo,
     templateGalleryAvailable,
     onShowTemplateGallery,
-    vectorizationEnabled = true,
     isCreateSkillWithAIAvailable = true,
     isCreateMarkdownAvailable = false,
     isCreateSkillAvailable = false,
@@ -453,6 +453,10 @@ export const useOptions = (
     setSelectFileKnowledgeRoomDialogVisible?.(true);
   }, [setSelectFileKnowledgeRoomDialogVisible]);
 
+  const addKnowledgeWebsite = useCallback(() => {
+    setAddKnowledgeWebsiteDialogVisible?.(true);
+  }, [setAddKnowledgeWebsiteDialogVisible]);
+
   const createSkillWithAI = useCallback(() => {
     requestCreateSkill?.();
   }, [requestCreateSkill]);
@@ -517,6 +521,7 @@ export const useOptions = (
           onCreate,
           uploadFromDocspace,
           uploadFromDocspaceKnowledgeRoom,
+          addKnowledgeWebsite,
           createSkillWithAI,
           onUploadAction,
           createAndCopySharedLink,
@@ -545,7 +550,6 @@ export const useOptions = (
         trashSection,
         isAiChatAvailable,
         templateGalleryAvailable,
-        vectorizationEnabled,
         isCreateSkillWithAIAvailable,
         isPrivateRoomsRoute(pathname),
         isCreateMarkdownAvailable,
@@ -566,6 +570,7 @@ export const useOptions = (
       onOpenAccessSettings,
       uploadFromDocspace,
       uploadFromDocspaceKnowledgeRoom,
+      addKnowledgeWebsite,
       createSkillWithAI,
       onUploadAction,
       createAndCopySharedLink,
@@ -588,7 +593,6 @@ export const useOptions = (
       onOpenAiChat,
       isAiChatAvailable,
       templateGalleryAvailable,
-      vectorizationEnabled,
       isCreateSkillWithAIAvailable,
       isCreateMarkdownAvailable,
       isCreateSkillAvailable,

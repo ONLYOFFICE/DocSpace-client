@@ -100,7 +100,11 @@ import {
 } from "@docspace/shared/utils/filterConstants";
 
 import type { Nullable, TViewAs } from "@docspace/shared/types";
-import type { TFile, TFolder } from "@docspace/shared/api/files/types";
+import type {
+  TFile,
+  TFolder,
+  TKnowledgeWebsite,
+} from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import type { TPathParts } from "@docspace/shared/types";
 import type { VectorizationStatus } from "@docspace/shared/enums";
@@ -149,6 +153,17 @@ import type {
   TRemovedRoomsTypes,
 } from "./filesStore/types";
 import { buildFilesListItems } from "./filesStore/filesList.helpers";
+import {
+  buildWebsiteItems,
+  fetchShiftedItems,
+  removeDeletedWebsitesImpl,
+  getWebsiteInsertIndex,
+  getWebsiteItemId,
+  withoutWebsites,
+  withVectorizationStatus,
+  type TKnowledgeWebsiteEvent,
+  wsModifyKnowledgeWebsiteImpl,
+} from "./filesStore/knowledgeWebsites.helpers";
 import { buildContextOptions } from "./filesStore/contextOptions.helpers";
 import {
   isFileChecked,
@@ -171,6 +186,7 @@ import {
   wsCreatedPDFFormImpl,
   wsChangeFolderAccessRightsImpl,
   wsChangeAiAccessSettingsImpl,
+  wsChangeAiConfigImpl,
   redirectToParentImpl,
   syncSelectedFolderCountsImpl,
 } from "./filesStore/socket.helpers";
@@ -308,6 +324,11 @@ class FilesStore {
   files: TFile[] = EMPTY_ARRAY;
 
   folders: (TFolder | TRoom)[] = EMPTY_ARRAY;
+
+  /** The websites of the open knowledge base, listed before its files. */
+  websites: TKnowledgeWebsite[] = EMPTY_ARRAY;
+
+  _countedWebsiteIds = new Set<number>();
 
   _selection: TItem[] = [];
 
@@ -614,6 +635,16 @@ class FilesStore {
       this.updateFileLiveEditingBy(foundIndex, editingBy);
     });
 
+    // The websites of a knowledge base have an event of their own: a website
+    // is neither a file nor a folder, and its id may repeat one of theirs.
+    // The event is not in the ui-kit SocketEvents enum (ui-kit is a separate
+    // repository), hence the erased casts.
+    SocketHelper?.on(
+      "s:modify-knowledge-website" as unknown as SocketEvents,
+      ((opt?: TKnowledgeWebsiteEvent) =>
+        wsModifyKnowledgeWebsiteImpl(this, opt)) as never,
+    );
+
     SocketHelper?.on(SocketEvents.ModifyRoom, (option) => {
       // the ui-kit TOptSocket.cmd union does not include
       // "create-form" (ui-kit is a separate repository); the erased cast
@@ -637,6 +668,10 @@ class FilesStore {
         this.wsChangeFolderAccessRights(option);
       }) as unknown as TUnmappedSocketListener,
     );
+
+    SocketHelper?.on(SocketEvents.ChangeAiConfig, () => {
+      this.wsChangeAiConfig();
+    });
 
     SocketHelper?.on(
       SocketEvents.ChangeAiAccessSettings,
@@ -724,6 +759,10 @@ class FilesStore {
     this.removeFiles(null, this.tempActionFoldersIds);
   }, 1000);
 
+  debounceRemoveWebsites = debounce(() => {
+    removeDeletedWebsitesImpl(this);
+  }, 1000);
+
   debounceSyncSelectedFolderCounts = debounce(() => {
     syncSelectedFolderCountsImpl(this);
   }, 1000);
@@ -744,6 +783,8 @@ class FilesStore {
 
   wsChangeFolderAccessRights = (option: TOptSocket) =>
     wsChangeFolderAccessRightsImpl(this, option);
+
+  wsChangeAiConfig = () => wsChangeAiConfigImpl(this);
 
   wsChangeAiAccessSettings = (data?: { enabled?: boolean }) =>
     wsChangeAiAccessSettingsImpl(this, data);
@@ -894,6 +935,7 @@ class FilesStore {
   clearFiles = () => {
     this.setFolders(EMPTY_ARRAY);
     this.setFiles(EMPTY_ARRAY);
+    this.setWebsites(EMPTY_ARRAY);
 
     this.selectedFolderStore.setSelectedFolder(null);
   };
@@ -1117,6 +1159,131 @@ class FilesStore {
 
     this.createThumbnails();
   };
+
+  setWebsites = (websites: TKnowledgeWebsite[]) => {
+    if (websites.length === 0 && this.websites.length === 0) return;
+
+    this.websites = websites;
+  };
+
+  /**
+   * A website added to the open knowledge base, by this client or reported
+   * by the socket: it takes its place in the list's order and counts in the
+   * total. When that place is past the loaded websites and more of them are
+   * still to come, the row is left to the page that holds it.
+   */
+  addWebsite = (website: TKnowledgeWebsite) => {
+    if (this.websites.some((w) => w.id === website.id)) return;
+    if (this._countedWebsiteIds.has(website.id)) return;
+
+    this._countedWebsiteIds.add(website.id);
+    this.selectedFolderStore.changeWebsitesCount(1);
+    // The socket reports the website too and has the number read from the
+    // server: when that read is back before this row is added, the number
+    // already counts the website. It is read once more after the row.
+    this.debounceSyncSelectedFolderCounts();
+
+    const newFilter = this.filter.clone();
+    newFilter.total += 1;
+
+    const index = getWebsiteInsertIndex(
+      this.websites,
+      website,
+      this.filter.sortBy,
+      this.filter.sortOrder,
+    );
+    // The websites come before the files: once a file or a folder is loaded,
+    // every website is.
+    const allWebsitesLoaded =
+      this.files.length + this.folders.length > 0 ||
+      this.websites.length >= this.filter.total;
+
+    if (index < this.websites.length || allWebsitesLoaded) {
+      this.websites = [
+        ...this.websites.slice(0, index),
+        website,
+        ...this.websites.slice(index),
+      ];
+    }
+    this.setFilter(newFilter);
+    this.setIsEmptyPage(false);
+  };
+
+  /** The indexing of a website of the open knowledge base started or ended. */
+  updateWebsiteVectorizationStatus = (
+    websiteId: number,
+    status: VectorizationStatus,
+    title?: string,
+  ) => {
+    const index = this.websites.findIndex((w) => w.id === websiteId);
+    if (index < 0) return;
+
+    this.websites = this.websites.map((website, i) =>
+      i === index
+        ? withVectorizationStatus(
+            website,
+            status,
+            !!this.selectedFolderStore.security?.CreateWebsite,
+            title,
+          )
+        : website,
+    );
+    this.updateSelection(this.websiteItems[index]);
+  };
+
+  /** Websites deleted from the open knowledge base, by this client or another. */
+  removeWebsites = (websiteIds: number[]) => {
+    const removed = this.websites.filter((w) => websiteIds.includes(w.id));
+    if (removed.length === 0) return;
+
+    const itemIds = removed.map((w) => getWebsiteItemId(w.id));
+
+    const newFilter = this.filter.clone();
+    newFilter.total = Math.max(newFilter.total - removed.length, 0);
+
+    this.websites = this.websites.filter((w) => !websiteIds.includes(w.id));
+    this.setFilter(newFilter);
+    this.selectedFolderStore.changeWebsitesCount(-removed.length);
+
+    if (this.selection.some((item) => itemIds.includes(item.id as string))) {
+      this.setSelection(
+        this.selection.filter((item) => !itemIds.includes(item.id as string)),
+      );
+    }
+
+    if (
+      this.bufferSelection &&
+      itemIds.includes(this.bufferSelection.id as string)
+    ) {
+      this.setBufferSelection(null);
+    }
+
+    const loaded =
+      this.websites.length + this.files.length + this.folders.length;
+
+    if (!this.isFiltered && loaded === 0) {
+      this.setIsEmptyPage(true);
+    }
+
+    // The server shifted the rest of the list up: the items that moved into
+    // the loaded range would be skipped by the next page, so they are read
+    // now, as removing files does.
+    if (newFilter.total > loaded) {
+      fetchShiftedItems(this, loaded, removed.length);
+    }
+  };
+
+  /** The rows of the websites, as `filesList` shows them before the files. */
+  get websiteItems(): TItem[] {
+    if (this.websites.length === 0) return EMPTY_ARRAY;
+
+    return buildWebsiteItems(this.websites, {
+      roomId: this.selectedFolderStore.id,
+      userId: this.userStore.user?.id,
+      canEditRoom: !!this.selectedFolderStore.security?.EditRoom,
+      canCreate: !!this.selectedFolderStore.security?.Create,
+    });
+  }
 
   setFolders = (folders: (TFolder | TRoom)[]) => {
     if (folders.length === 0 && this.folders.length === 0) return;
@@ -1646,16 +1813,20 @@ class FilesStore {
     return this.selection.length > 0;
   }
 
+  // The websites of a knowledge base are rows of the list as well, and
+  // "select all" takes them, so they count here.
   get isHeaderIndeterminate() {
-    const items = [...this.files, ...this.folders];
+    const itemsCount =
+      this.files.length + this.folders.length + this.websites.length;
     return this.isHeaderVisible && this.selection.length
-      ? this.selection.length < items.length
+      ? this.selection.length < itemsCount
       : false;
   }
 
   get isHeaderChecked() {
-    const items = [...this.files, ...this.folders];
-    return this.isHeaderVisible && this.selection.length === items.length;
+    const itemsCount =
+      this.files.length + this.folders.length + this.websites.length;
+    return this.isHeaderVisible && this.selection.length === itemsCount;
   }
 
   get hasCommonFolder() {
@@ -1780,11 +1951,15 @@ class FilesStore {
 
     const items = [...newFolders, ...this.files];
 
-    if (items.length > 0 && this.isEmptyPage) {
+    if (items.length + this.websites.length > 0 && this.isEmptyPage) {
       this.setIsEmptyPage(false);
     }
 
-    return applyClientSearchImpl(this, this.getFilesListItems(items));
+    // The websites of a knowledge base come first, as the server pages them.
+    return applyClientSearchImpl(this, [
+      ...this.websiteItems,
+      ...this.getFilesListItems(items),
+    ]);
   }
 
   // Progress of decrypted-name recovery for the loaded folder, used by the
@@ -1885,7 +2060,9 @@ class FilesStore {
         ? [this.bufferSelection]
         : EMPTY_ARRAY;
 
-    selection = JSON.parse(JSON.stringify(selection));
+    // A website of a knowledge base is not downloaded: it has no place in
+    // the groups of "Download as", where it would pass for a folder.
+    selection = JSON.parse(JSON.stringify(withoutWebsites(selection)));
 
     selection.forEach((item) => {
       item.checked = true;
@@ -2090,7 +2267,7 @@ class FilesStore {
     }
 
     const filesList = [...this.files, ...this.folders];
-    return filesList.length <= 0;
+    return filesList.length + this.websites.length <= 0;
   }
 
   get hasNew() {

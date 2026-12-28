@@ -86,9 +86,17 @@ const InfoPanelHeaderGeneral = ({
     selection && "external" in selection ? selection.external : false;
 
   // A selected template has tabs of its own over the list's folder.
+  // A website of a knowledge base has its properties alone: no tabs.
+  const isWebsite =
+    !!selection &&
+    !Array.isArray(selection) &&
+    "isWebsite" in selection &&
+    !!selection.isWebsite;
+
   const withTabs =
     !!isAiTemplate ||
     (!isRoot &&
+      !isWebsite &&
       !Array.isArray(selection) &&
       !isContacts &&
       !isTrash &&

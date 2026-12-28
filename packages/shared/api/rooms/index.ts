@@ -47,7 +47,7 @@ import {
 } from "../../enums";
 import type { TReqOption } from "../../utils/axiosClient";
 import { request } from "../client";
-import type { TFileLink } from "../files/types";
+import type { TFileLink, TKnowledgeWebsite } from "../files/types";
 import {
   checkFilterInstance,
   decodeDisplayName,
@@ -729,6 +729,67 @@ export function getKnowledgeBaseCreatingStatus(id?: string) {
   };
 
   return request(options) as Promise<TKnowledgeBaseCreatingStatus[]>;
+}
+
+// The newest websites of a knowledge base (a Knowledge room), the last added
+// first, up to the 100 the server gives on one page.
+export async function getKnowledgeWebsites(roomId: number | string) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "get",
+    url: `/files/rooms/${roomId}/websites`,
+    skipForbidden: true,
+  };
+
+  // The answer carries a total, so the client gives it as a page of items.
+  const { items } = (await request(options)) as {
+    total: number;
+    items: TKnowledgeWebsite[];
+  };
+
+  return items;
+}
+
+// Adds the address of a public web page to a knowledge base (a Knowledge
+// room). 400 for an address that is not an absolute http(s) URL, 409 when the
+// knowledge base already holds it.
+export function addKnowledgeWebsite(roomId: number | string, url: string) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "post",
+    url: `/files/rooms/${roomId}/websites`,
+    data: { url },
+    skipForbidden: true,
+  };
+
+  return request(options) as Promise<TKnowledgeWebsite>;
+}
+
+export function deleteKnowledgeWebsite(
+  roomId: number | string,
+  websiteId: number,
+) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "delete",
+    url: `/files/rooms/${roomId}/websites/${websiteId}`,
+    skipForbidden: true,
+  };
+
+  return request(options) as Promise<void>;
+}
+
+// Queues the indexing of websites of a knowledge base again: those whose
+// indexing failed or stopped; the server skips the others. 1 to 100 ids.
+export function retryKnowledgeWebsitesVectorization(
+  roomId: number | string,
+  websiteIds: number[],
+) {
+  const options: TReqOption & AxiosRequestConfig = {
+    method: "post",
+    url: `/files/rooms/${roomId}/websites/vectorization`,
+    data: { websiteIds },
+    skipForbidden: true,
+  };
+
+  return request(options) as Promise<TKnowledgeWebsite[]>;
 }
 
 export function getTemplateAvailable(id: number) {

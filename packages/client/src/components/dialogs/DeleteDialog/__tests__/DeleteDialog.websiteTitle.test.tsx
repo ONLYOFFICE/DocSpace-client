@@ -33,21 +33,51 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { describe, expect, it } from "vitest";
+import { render } from "@testing-library/react";
+import i18next from "i18next";
+import { I18nextProvider } from "react-i18next";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
-import { RoomsType } from "@docspace/shared/enums";
+import commonEn from "PUBLIC_DIR/locales/en/Common.json";
 
-import { toChatLocation } from "../aiChatLocation";
+vi.mock("react-i18next", () =>
+  vi.importActual("../../../../../node_modules/react-i18next/dist/es/index.js"),
+);
 
-describe("toChatLocation", () => {
-  it("is a room for a path part with a room type, a folder for one without", () => {
-    expect(toChatLocation("7", "Sales", RoomsType.CustomRoom)).toEqual({ id: "7", name: "Sales", kind: "room" });
-    expect(toChatLocation("9", "Reports", undefined)).toEqual({ id: "9", name: "Reports", kind: "folder" });
+import { getDialogContent } from "../DeleteDialog.helper";
+
+describe("getDialogContent - the title of a deleted website", () => {
+  const i18n = i18next.createInstance();
+
+  beforeAll(async () => {
+    await i18n.init({
+      lng: "en",
+      ns: ["Common"],
+      defaultNS: "Common",
+      resources: { en: { Common: commonEn } },
+      interpolation: { escapeValue: false },
+    });
   });
 
-  it("is nothing without an id, before the name is known, and for an agent's room", () => {
-    expect(toChatLocation(undefined, "Sales", undefined)).toBeNull();
-    expect(toChatLocation("7", "", RoomsType.CustomRoom)).toBeNull();
-    expect(toChatLocation("7", "Agent", RoomsType.AiProjectRoom)).toBeNull();
+  it.each([
+    "Help Center",
+    "The <canvas> element | MDN",
+    "a <1>b</1> c",
+    "x </1> y",
+    "<img src=x onerror=alert(1)>",
+    "Tom &amp; Jerry",
+    "{{name}} $t(Delete)",
+  ])("shows %s as plain text", (title) => {
+    const { container } = render(
+      <I18nextProvider i18n={i18n}>
+        {getDialogContent(i18n.t, [{ id: "website-1", isWebsite: true, title }])}
+      </I18nextProvider>,
+    );
+
+    expect(container.querySelector("strong")?.textContent).toBe(title);
+    expect(container.querySelector("strong")?.children).toHaveLength(0);
+    expect(container.textContent).toBe(
+      `The website ${title} will be permanently deleted from the knowledge base. ${commonEn.WantToContinue}`,
+    );
   });
 });

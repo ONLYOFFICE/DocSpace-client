@@ -132,6 +132,18 @@ describe("FilesStore sort keys in the Private section", () => {
     },
   );
 
+  it("sorting inside a room of the AI section saves no sort: a knowledge base sorts by the date added, which My documents does not offer", () => {
+    const store = createTestFilesStore();
+    store.categoryType = CategoryType.AiHubRoom;
+    const filter = store.filter.clone();
+    filter.sortBy = "DateAndTimeCreation";
+
+    store.setFilesFilter(filter, 12);
+
+    expect(savedKeys()).toEqual([]);
+    expect(store.filter.sortBy).toBe("DateAndTimeCreation");
+  });
+
   it("sorting the private archive saves the archive rooms sort", () => {
     const store = createTestFilesStore();
     store.categoryType = CategoryType.PrivateArchive;

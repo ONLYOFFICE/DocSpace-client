@@ -492,6 +492,14 @@ export const useFeedTranslation = (
         return t("Common:RoomDenyDownloadEnabled");
       case FeedActionKeys.RoomDenyDownloadDisabled:
         return t("Common:RoomDenyDownloadDisabled");
+      case FeedActionKeys.KnowledgeWebsiteAdded:
+        return hasRelatedItems
+          ? t("Common:HistoryWebsitesAdded", { count })
+          : t("Common:HistoryWebsiteAdded");
+      case FeedActionKeys.KnowledgeWebsiteDeleted:
+        return hasRelatedItems
+          ? t("Common:HistoryWebsitesDeleted", { count })
+          : t("Common:HistoryWebsiteDeleted");
       case FeedActionKeys.RoomArchived:
         return t("Common:RoomToArchiveMove", {
           sectionName: t("Common:Archive"),

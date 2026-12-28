@@ -1,0 +1,29 @@
+{
+  "key_path": "WebsitesRemoved",
+  "content": "The websites have been deleted",
+  "content_en_sha1_hash": "ab5e8b2d2c44eaf462807c90b7ecca3ff9e50500",
+  "created_at": "2026-12-16T09:09:44.171Z",
+  "updated_at": "2026-12-16T09:10:08.737Z",
+  "comment": {
+    "text": "Success toast shown after several websites were deleted from a knowledge base at once. Plural counterpart of WebsiteRemoved. Full sentence without a closing period.",
+    "is_auto": true,
+    "updated_at": "2026-12-16T09:10:08.737Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/store/filesActionsStore/delete.helpers.ts",
+      "line_number": 120,
+      "context": "if (deleted.length > 0) {\n self.filesStore.removeWebsites(deleted);\n toastr.success(\n deleted.length > 1\n ? i18n.t(\"Common:WebsitesRemoved\")\n : i18n.t(\"Common:WebsiteRemoved\"),\n );\n }\n \n if (failed) toastr.error(failed.reason);",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

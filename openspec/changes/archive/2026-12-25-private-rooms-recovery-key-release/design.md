@@ -383,6 +383,30 @@ client at `04bbde6a22d`, on a new portal.
 The server logged no error about the key. The pages of the SDK were not part of this run. That
 the dialogs of the tab follow a change of the stores while they are open was not provoked.
 
+Run again on 2026-12-28 for the id of the replaced key, the event of a deletion and the fixes of
+the second review of the pull request, with the server at `de158de803` and the client at
+`769ceef3a56`, both with the newest release merged, on a new portal.
+
+| What | Result |
+|---|---|
+| Portal without a key, two rooms with files, invitations | No request of the recovery key |
+| Key replaced by another administrator while the owner has the panel of the change open at the password | The panel closed with its message and the tab showed the new key |
+| The same on a page whose settings stay outdated, the change sent from there | 409 for the `id` of the former key, the key of the other administrator stayed |
+| `PUT recoveryKey` without `id`, with zeros, with the `id` of a former key, with that `id` and the current public key | 400, 400, 409, 200 with the current key |
+| Key with 5 prepared files replaced, the answer lost | The same request with the same `id` went again and got 200 with the same new key; one former key was added and one event came |
+| Consent taken back and given again on one page, one file without an entry meanwhile | Nothing written before, the file prepared after |
+| Files carried over, stored keys of the former key deleted, access returned to a member with a new personal key | 5 of 5, the former entries gone, 5 of 5 |
+| Returned file downloaded after **Don't trust** | The message named the cause and what to do. Trusted in a second tab, the names showed in both tabs |
+| Key disabled by an administrator while the owner's check of the prepared files was running | The dialog stayed open until its result, which said that the check was not complete; then the tab showed the disabled key |
+| Key deleted by the owner | All seven open pages got the `id` with `deleted`. A page that held the key and one that had none read the settings once or twice and stopped; a page given outdated settings read on until the key was gone, 5 s |
+| Key disabled while an administrator has the panel of the change open | The panel closed with its message |
+| Key disabled, deletion after a delay shortened to 6 minutes | Deleted 28 s after the time shown, `deleted` on all seven pages, one or two reads each, and the open tabs offered to create a key |
+
+The server logged no error about the key. Not provoked on the stand and covered by unit tests: a
+page where private rooms are not offered, a deletion of damaged keys that stops halfway, a profile
+of a new owner that cannot be read, the shortened list of files to ask access for, an upload during
+the decision of trust. The pages of the SDK were not part of this run.
+
 ## The pass in Safari
 
 Run on 2026-12-23 on the branch at `7ffe45ee654`, on macOS 27.4 with an Apple M2.

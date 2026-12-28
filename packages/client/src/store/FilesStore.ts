@@ -156,6 +156,7 @@ import { buildFilesListItems } from "./filesStore/filesList.helpers";
 import {
   buildWebsiteItems,
   fetchShiftedItems,
+  removeDeletedWebsitesImpl,
   getWebsiteInsertIndex,
   getWebsiteItemId,
   withoutWebsites,
@@ -756,6 +757,10 @@ class FilesStore {
     }
 
     this.removeFiles(null, this.tempActionFoldersIds);
+  }, 1000);
+
+  debounceRemoveWebsites = debounce(() => {
+    removeDeletedWebsitesImpl(this);
   }, 1000);
 
   debounceSyncSelectedFolderCounts = debounce(() => {

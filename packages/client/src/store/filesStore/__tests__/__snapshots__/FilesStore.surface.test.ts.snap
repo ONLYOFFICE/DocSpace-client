@@ -42,6 +42,7 @@ exports[`FilesStore — public surface > exposes a stable set of public members 
   "currentTariffStatusStore",
   "debounceRemoveFiles",
   "debounceRemoveFolders",
+  "debounceRemoveWebsites",
   "debounceSyncSelectedFolderCounts",
   "debouncefetchTreeFolders",
   "deselectFile",

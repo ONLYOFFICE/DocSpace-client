@@ -291,6 +291,41 @@ const getPendingWebsites = (self: FilesStore) => {
 };
 
 /**
+ * The websites the server reported deleted and the knowledge base they were
+ * in, until their rows are removed together. Several websites are deleted by
+ * a call each, and each call is reported on its own.
+ */
+const deletedWebsites = new WeakMap<
+  FilesStore,
+  { roomId: number; ids: Set<number> }
+>();
+
+/**
+ * Removes the rows of the websites reported deleted since the last time, in
+ * one step. The rest of the list is read from the number of loaded rows, and
+ * that number is right only when every deletion is counted: read after each
+ * event, the items between two answers were skipped, and the next page did
+ * not hold them either.
+ */
+export function removeDeletedWebsitesImpl(self: FilesStore) {
+  const deleted = deletedWebsites.get(self);
+  if (!deleted) return;
+
+  deletedWebsites.delete(self);
+
+  if (String(deleted.roomId) !== String(self.selectedFolderStore.id)) return;
+
+  const listed = self.websites
+    .map((w) => w.id)
+    .filter((id) => deleted.ids.has(id));
+
+  // A website that is not loaded changes the total alone: one item is read
+  // for the server to tell it.
+  if (listed.length > 0) self.removeWebsites(listed);
+  else if (self.hasMoreFiles) fetchShiftedItems(self, self.filesList.length, 1);
+}
+
+/**
  * `s:modify-knowledge-website`: a website was added to a knowledge base,
  * deleted from it, or its indexing ended or started again. Only the open
  * knowledge base is concerned; the websites this client added or deleted
@@ -320,9 +355,13 @@ export async function wsModifyKnowledgeWebsiteImpl(
     self.debounceSyncSelectedFolderCounts();
 
   if (opt.cmd === "delete") {
-    if (isListed()) self.removeWebsites([websiteId]);
-    else if (self.hasMoreFiles)
-      fetchShiftedItems(self, self.filesList.length, 1);
+    const deleted = deletedWebsites.get(self);
+
+    if (deleted && String(deleted.roomId) === String(roomId))
+      deleted.ids.add(websiteId);
+    else deletedWebsites.set(self, { roomId, ids: new Set([websiteId]) });
+
+    self.debounceRemoveWebsites();
     return;
   }
 

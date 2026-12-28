@@ -669,6 +669,45 @@ describe("A registration whose answer is lost is settled from the files settings
     expect(sendRecoveryKey).toHaveBeenCalledTimes(1);
   });
 
+  it("Settings that cannot be read", async () => {
+    vi.useFakeTimers();
+    try {
+      sendRecoveryKey
+        .mockRejectedValueOnce(lostAnswer())
+        .mockRejectedValueOnce(refusedWith(409));
+      let reads = 0;
+      // One read fails after the lost answer and one after the 409.
+      getSettingsFiles.mockImplementation(async () => {
+        reads += 1;
+        if (reads < 3) throw refusedWith(503);
+        return settingsWith({
+          id: "99999999-9999-4999-8999-999999999999",
+          publicKey: sendRecoveryKey.mock.calls[0][0],
+        });
+      });
+      const draft = await generateRecoveryKey();
+      confirmRecoveryWords(draft, wordsAsked(draft));
+      const registering = registerRecoveryKey(draft, PASSWORD_HASH);
+      await vi.advanceTimersByTimeAsync(60000);
+
+      expect((await registering).id).toBe("99999999-9999-4999-8999-999999999999");
+      expect(sendRecoveryKey.mock.calls[1]).toEqual(sendRecoveryKey.mock.calls[0]);
+    } finally {
+      vi.useRealTimers();
+      getSettingsFiles.mockReset();
+    }
+  });
+
+  it("Settings that cannot be read: the requests used up", async () => {
+    const lost = [refusedWith(500), refusedWith(502), refusedWith(503)];
+    lost.forEach((error) => sendRecoveryKey.mockRejectedValueOnce(error));
+    getSettingsFiles.mockRejectedValue(new Error("Network Error"));
+
+    await expect(createKey()).rejects.toBe(lost[2]);
+    expect(sendRecoveryKey).toHaveBeenCalledTimes(3);
+    getSettingsFiles.mockReset();
+  });
+
   it("a repeated request answered 409 is settled from the settings read with pauses", async () => {
     vi.useFakeTimers();
     try {

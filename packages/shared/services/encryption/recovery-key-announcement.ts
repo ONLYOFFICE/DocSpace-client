@@ -36,16 +36,7 @@
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 
 import type { TFilesSettings } from "../../api/files/types";
-
-/**
- * When the n-th read after an announcement (from 0) found no announced key,
- * the time since the announcement of the next read: 2, 5 and 10 seconds, then
- * every 30 seconds; null once five minutes would be passed.
- */
-const rereadAfterMs = (attempt: number) => {
-  const at = attempt < 3 ? [2000, 5000, 10000][attempt] : 10000 + 30000 * (attempt - 2);
-  return at <= 300000 ? at : null;
-};
+import { rereadAfterMs } from "./recovery-key-reread";
 
 /**
  * Reads the files settings again when the portal announces its recovery key,

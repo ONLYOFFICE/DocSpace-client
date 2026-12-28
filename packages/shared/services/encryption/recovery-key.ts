@@ -55,6 +55,7 @@ import {
   RecoveryKeyPasswordBlockedError,
   RecoveryKeyPasswordRefusedError,
 } from "./recovery-key-errors";
+import { rereadAfterMs } from "./recovery-key-reread";
 import { deriveRecoveryPublicKey } from "./recovery-session";
 import { keysEqual } from "./tofu-store";
 import {
@@ -144,15 +145,9 @@ const refusedAs = (error: unknown) => {
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// When a read finds no key yet: 2, 5 and 10 seconds after the first, then
-// every 30 seconds, for five minutes, as the files settings store waits.
-const SETTINGS_REREAD_AT = [2000, 5000, 10000];
-const SETTINGS_REREAD_EVERY = 30000;
-const SETTINGS_REREAD_FOR = 300000;
-
-/** The id under which the settings carry `publicKey`; null when they carry none. */
+/** The id under which the settings carry `publicKey`; null when they carry none or cannot be read. */
 async function idInSettings(publicKey: string): Promise<string | null> {
-  const held = (await getSettingsFiles())?.recoveryKey;
+  const held = (await getSettingsFiles().catch(() => null))?.recoveryKey;
   if (!held) return null;
   if (!keysEqual(held.publicKey, publicKey)) throw new PortalHasAnotherRecoveryKeyError();
   return held.id;
@@ -185,12 +180,8 @@ export async function registerRecoveryKey(
         for (let read = 0; ; read++) {
           const id = await idInSettings(publicKey);
           if (id) return { id, fingerprint: draft.fingerprint };
-          const at =
-            read < SETTINGS_REREAD_AT.length
-              ? SETTINGS_REREAD_AT[read]
-              : SETTINGS_REREAD_AT[SETTINGS_REREAD_AT.length - 1] +
-                SETTINGS_REREAD_EVERY * (read - SETTINGS_REREAD_AT.length + 1);
-          if (at > SETTINGS_REREAD_FOR) throw error;
+          const at = rereadAfterMs(read);
+          if (at === null) throw error;
           await pause(Math.max(0, startedAt + at - Date.now()));
         }
       }

@@ -41,7 +41,15 @@ import panelStyles from "../../new-files-panel.module.scss";
 
 import styles from "./PluginNotifications.module.scss";
 
-export const NotificationLoaderRows = ({ count }: { count: number }) => (
+type NotificationLoaderRowsProps = {
+  count: number;
+  hasMore?: boolean;
+};
+
+export const NotificationLoaderRows = ({
+  count,
+  hasMore,
+}: NotificationLoaderRowsProps) => (
   <div className={styles.rows} data-testid="plugin_notifications_loader">
     {Array.from({ length: count }, (_, index) => (
       <div key={index} className={classNames(styles.row, styles.message)}>
@@ -59,6 +67,9 @@ export const NotificationLoaderRows = ({ count }: { count: number }) => (
         </span>
       </div>
     ))}
+    {hasMore ? (
+      <RectangleSkeleton className="more-items" width="120px" height="24px" />
+    ) : null}
   </div>
 );
 

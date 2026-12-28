@@ -88,20 +88,39 @@ export async function loadPendingAccess(roomId: number): Promise<void> {
   );
 }
 
+const FILE_KEYS_REREAD_MS = 1000;
+
 /**
- * Reads the pending access of `roomId` again whenever the server announces
- * that the file keys of that room changed. Returns the unsubscribe.
- * Spec: private-rooms/room-membership, "File keys of the room changed elsewhere"
+ * Reads the pending access of `roomId` again when the server announces that
+ * the file keys of that room changed: once for a series of announcements, one
+ * request at a time. Returns the unsubscribe.
+ * Spec: private-rooms/room-membership, "Partial re-encryption failure is reported"
  */
 export function watchRoomFileKeys(roomId: number): () => void {
   // Not in ui-kit's SocketEvents; carries the id of the room.
   const event = "s:change-room-file-keys" as unknown as SocketEvents;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let isReading = false;
+  let isChangedMeanwhile = false;
+  const read = async () => {
+    timer = undefined;
+    isReading = true;
+    await loadPendingAccess(roomId);
+    isReading = false;
+    if (isChangedMeanwhile) schedule();
+  };
+  const schedule = () => {
+    isChangedMeanwhile = isReading;
+    if (!isReading) timer ??= setTimeout(read, FILE_KEYS_REREAD_MS);
+  };
   const onChanged = ((data?: { id?: number | string }) => {
     if (!hasActiveRecoveryKey() || Number(data?.id) !== roomId) return;
-    loadPendingAccess(roomId);
+    schedule();
   }) as () => void;
   SocketHelper?.on(event, onChanged);
   return () => {
+    clearTimeout(timer);
+    isChangedMeanwhile = false;
     SocketHelper?.off(event, onChanged);
   };
 }

@@ -1210,7 +1210,11 @@ describe("File keys of the room changed elsewhere", () => {
   const withKey = (hasRecoveryKey: boolean) =>
     render(createElement(HasRecoveryKeyProvider, { value: hasRecoveryKey }));
 
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
   afterEach(() => {
+    vi.useRealTimers();
     pendingAccessStore.clear(ROOM_ID, "u-bob");
   });
 
@@ -1220,20 +1224,51 @@ describe("File keys of the room changed elsewhere", () => {
     const stop = watchRoomFileKeys(ROOM_ID);
 
     announce({ id: ROOM_ID + 1 });
+    await vi.advanceTimersByTimeAsync(2000);
     expect(getRoomMissingFileKeys).not.toHaveBeenCalled();
     announce({ id: ROOM_ID });
+    await vi.advanceTimersByTimeAsync(1000);
 
-    await vi.waitFor(() => expect(pendingAccessStore.get(ROOM_ID, "u-bob")?.missingFileIds).toEqual([3]));
+    expect(pendingAccessStore.get(ROOM_ID, "u-bob")?.missingFileIds).toEqual([3]);
     stop();
     expect(SocketHelper!.off).toHaveBeenCalledWith("s:change-room-file-keys", expect.any(Function));
     view.unmount();
   });
 
-  it("Without a recovery key nothing is read", () => {
+  it("Many changes in a row", async () => {
+    let answer: () => void = () => undefined;
+    vi.mocked(getRoomMissingFileKeys).mockImplementation(
+      () => new Promise((resolve) => (answer = () => resolve([]))),
+    );
+    const view = withKey(true);
+    const stop = watchRoomFileKeys(ROOM_ID);
+
+    for (let i = 0; i < 5; i += 1) announce({ id: ROOM_ID });
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(getRoomMissingFileKeys).toHaveBeenCalledTimes(1);
+
+    // Changes during the request lead to one more, after it.
+    for (let i = 0; i < 5; i += 1) announce({ id: ROOM_ID });
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(getRoomMissingFileKeys).toHaveBeenCalledTimes(1);
+    answer();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(getRoomMissingFileKeys).toHaveBeenCalledTimes(2);
+
+    announce({ id: ROOM_ID });
+    stop();
+    answer();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(getRoomMissingFileKeys).toHaveBeenCalledTimes(2);
+    view.unmount();
+  });
+
+  it("Without a recovery key nothing is read", async () => {
     const view = withKey(false);
     const stop = watchRoomFileKeys(ROOM_ID);
 
     announce({ id: ROOM_ID });
+    await vi.advanceTimersByTimeAsync(2000);
 
     expect(getRoomMissingFileKeys).not.toHaveBeenCalled();
     stop();

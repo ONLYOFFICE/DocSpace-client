@@ -132,6 +132,29 @@ test.describe("Docs Connect addons card", () => {
     ).toBeVisible();
   });
 
+  test("renders get started modal", async ({ page, baseUrl, mockRequest }) => {
+    usePreset(mockRequest, "noTenant");
+
+    await page.goto(`${baseUrl}${ADDONS_ROUTE}`);
+
+    const card = page.getByTestId("storage_service_docscloud");
+    await expect(card).toBeVisible({ timeout: FIRST_RENDER_TIMEOUT });
+
+    await card.click();
+
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByText("Rebranding (Dev Pack)")).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Start free 30-day trial" }),
+    ).toBeVisible();
+
+    await expectScreenshot(page, [
+      "desktop",
+      "docs-connect",
+      "get-started-modal.png",
+    ]);
+  });
+
   test("renders trial card state", async ({ page, baseUrl, mockRequest }) => {
     usePreset(mockRequest, "trial");
 

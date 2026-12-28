@@ -422,17 +422,33 @@ describe("An announced recovery key the settings do not show yet is read again",
     expect(store.recoveryKey).toEqual(THIRD);
   });
 
-  it("Key deleted", async () => {
+  it.each(["disabled", "deleted"])("Key deleted: announced as %s", async (state) => {
     const store = createStore();
     store.setFilesSettings(settingsWith(KEY));
     const start = Date.now();
     answerReads(() => (Date.now() - start >= 2000 ? undefined : { ...KEY, state: "active" }));
 
-    announce(KEY.id, "disabled");
+    announce(KEY.id, state);
     await vi.advanceTimersByTimeAsync(400000);
 
     expect(readTimes(start)).toEqual([0, 2000]);
     expect(store.recoveryKey).toBeUndefined();
+  });
+
+  it.each([
+    ["no key", undefined],
+    ["another key", OTHER_KEY],
+  ])("Key deleted, page that never held it: %s", async (_name, held) => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(held));
+    const start = Date.now();
+    answerReads(() => (Date.now() - start >= 2000 ? held : { ...KEY, state: "disabled" }));
+
+    announce(KEY.id.toUpperCase(), "deleted");
+    await vi.advanceTimersByTimeAsync(400000);
+
+    expect(readTimes(start)).toEqual([0, 2000]);
+    expect(store.recoveryKey).toEqual(held);
   });
 
   it("Key created on a page without one", async () => {

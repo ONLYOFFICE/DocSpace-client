@@ -62,7 +62,8 @@ export function createSettingsReadOrder() {
  *
  * Another instance of the files service may still serve settings without the
  * announced key, so they are read again with pauses until its id and state
- * show, or until the key the page held is gone from them.
+ * show, or until the key the page held, or one announced as deleted, is gone
+ * from them.
  */
 // Spec: private-rooms/encryption-core, "An announced recovery key the settings do not show yet is read again"
 export function onRecoveryKeyAnnounced(
@@ -82,12 +83,11 @@ export function onRecoveryKeyAnnounced(
 
     const read = (attempt: number) => {
       readSettings()
-        .then(({ recoveryKey: key }) =>
-          key
-            ? key.id?.toLowerCase() === announcedId &&
-              (!data?.state || key.state === data.state)
-            : wasHeld,
-        )
+        .then(({ recoveryKey: key }) => {
+          const isShown = !!key && key.id?.toLowerCase() === announcedId;
+          if (data?.state === "deleted") return !isShown;
+          return key ? isShown && (!data?.state || key.state === data.state) : wasHeld;
+        })
         .catch(() => false)
         .then((settled) => {
           if (settled || !announcedId || announcement !== latestAnnouncement) {

@@ -35,6 +35,7 @@
 
 import { useCallback, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { observer } from "mobx-react";
 
 import { getUserById } from "@docspace/shared/api/people";
 import Filter from "@docspace/shared/api/people/filter";
@@ -170,7 +171,7 @@ export const ActivePeopleSelector = ({
 export type TPasswordRefusal = "refused" | "blocked" | null;
 
 /** A dialog that takes the password of the caller's own account and sends it hashed as the sign-in form does. */
-export const CallerPasswordDialog = ({
+export const CallerPasswordDialog = observer(({
   title,
   text,
   children,
@@ -299,4 +300,4 @@ export const CallerPasswordDialog = ({
       </ModalDialog.Footer>
     </ModalDialog>
   );
-};
+});

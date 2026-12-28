@@ -35,6 +35,7 @@
 
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { observer } from "mobx-react";
 
 import type { TUser } from "@docspace/shared/api/people/types";
 import { setRecoveryRoomOwner } from "@docspace/shared/api/privacy";
@@ -65,7 +66,7 @@ type TRefusal = "notMember" | "noKey" | "needsKeys";
 const OWNER_TYPES = [EmployeeType.Admin, EmployeeType.RoomAdmin];
 
 // Spec: private-rooms/key-management, "A recovery administrator assigns an owner to a private room from the tab"
-export const AssignOwnerDialog = ({
+export const AssignOwnerDialog = observer(({
   room,
   owner,
   published,
@@ -217,4 +218,4 @@ export const AssignOwnerDialog = ({
       </ModalDialog.Footer>
     </ModalDialog>
   );
-};
+});

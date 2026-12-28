@@ -34,6 +34,7 @@
  */
 
 import { useTranslation } from "react-i18next";
+import { observer } from "mobx-react";
 
 import {
   deleteFormerRecoveryKeyWraps,
@@ -58,7 +59,7 @@ const DEFAULT_DELETION_DELAY = 7 * 24 * 60 * 60;
 // Spec: private-rooms/key-management, "A recovery administrator disables the organization key"
 // Spec: private-rooms/key-management, "The portal owner enables or deletes a disabled key"
 // Spec: private-rooms/key-management, "The portal owner deletes the entries of the former key"
-export const OrganizationKeyStateDialog = ({
+export const OrganizationKeyStateDialog = observer(({
   action,
   keyId,
   formerKeyFiles,
@@ -162,4 +163,4 @@ export const OrganizationKeyStateDialog = ({
       ) : null}
     </CallerPasswordDialog>
   );
-};
+});

@@ -14,7 +14,7 @@ One task is one commit with its tick. Type check in every touched package: `pnpm
 
 - [x] 2.1 Shared: the entry of the recovery key is written beside the shares of the members (`encrypted-upload-orchestrator.ts`). Verify: `cd packages/shared && pnpm exec vitest run services/private-room/__tests__/encrypted-upload-orchestrator.test.ts`.
 - [x] 2.2 Shared and client: one paging of the rooms of a recovery (`recovery-key-restore.ts`, `RestoreAccessDialog`). Verify: the unit tests of both.
-- [ ] 2.3 Client: the dialogs of the tab that read stores are observers. Verify: the unit tests of the `organization-key` folder.
+- [x] 2.3 Client: the dialogs of the tab that read stores are observers. Verify: the unit tests of the `organization-key` folder.
 
 ## 3. Closing
 

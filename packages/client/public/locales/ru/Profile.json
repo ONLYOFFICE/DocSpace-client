@@ -1,6 +1,6 @@
 {
   "ActiveSessions": "Активные сессии",
-  "AutoDeleteTitle": "Все сеансы дольше 60 дней будут автоматически удалены.",
+  "AutoDeleteTitle": "Все сессии старше 60 дней будут автоматически удалены.",
   "ChangePasswordAfterLoggingOut": "Изменить пароль после выхода",
   "ConnectSocialNetworks": "Подключите свои аккаунты",
   "DescriptionForSecurity": "Для большей безопасности необходимо сменить пароль.",

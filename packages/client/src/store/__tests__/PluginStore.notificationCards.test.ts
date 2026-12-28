@@ -41,6 +41,7 @@ vi.mock("@onlyoffice/apps-ui-kit/utils/socket", async (importOriginal) => ({
   default: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
 }));
 
+import api from "@docspace/shared/api";
 import type { SettingsStore } from "@docspace/shared/store/SettingsStore";
 import type { UserStore } from "@docspace/shared/store/UserStore";
 import type { CurrentTariffStatusStore } from "@docspace/shared/store/CurrentTariffStatusStore";
@@ -132,6 +133,16 @@ describe("PluginStore notification cards", () => {
     expect(store.notificationCardsArray).toEqual([]);
 
     store.showNotificationCard(card("calls", "2"));
+    expect(store.notificationCardsArray).toEqual([]);
+  });
+
+  it("takes the cards away when the plugin list is loaded anew", async () => {
+    vi.spyOn(api.plugins, "getPlugins").mockResolvedValue([]);
+    const store = createStore("calls");
+
+    store.showNotificationCard(card("calls", "1"));
+    await store.updatePlugins();
+
     expect(store.notificationCardsArray).toEqual([]);
   });
 });

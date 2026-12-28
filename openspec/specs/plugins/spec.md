@@ -448,6 +448,11 @@ the card; the cross, Escape and the end of its time also report that it got no a
 - **WHEN** the plugin is switched off or hides itself
 - **THEN** its card disappears, and it can show no more of them
 
+#### Scenario: Plugins loaded anew
+
+- **WHEN** the plugin list is loaded anew, as after a change of the profile language
+- **THEN** the cards on the screen disappear, and the plugins can show new ones
+
 ### Requirement: Entries on the Home page
 
 A plugin's navigation item with a card SHALL join the apps block of the Home page and open its page or run its own

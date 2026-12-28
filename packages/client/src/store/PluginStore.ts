@@ -988,6 +988,8 @@ class PluginStore {
     try {
       runInAction(() => {
         this.plugins = [];
+        // a card left here would keep the callbacks of the plugin instance that is dropped
+        this.notificationCards.clear();
       });
 
       const plugins = await api.plugins.getPlugins(null);

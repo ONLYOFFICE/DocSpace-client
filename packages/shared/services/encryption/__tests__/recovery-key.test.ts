@@ -76,7 +76,12 @@ const sendRecoveryKey = vi.hoisted(() =>
 );
 // The replacement request: answers 200 with a new id, as replaceRecoveryKey does.
 const sendReplacement = vi.hoisted(() =>
-  vi.fn(async (publicKey: string, _passwordHash: string, _phraseMayBeKnown?: boolean) => ({
+  vi.fn(async (
+    _keyId: string,
+    publicKey: string,
+    _passwordHash: string,
+    _phraseMayBeKnown?: boolean,
+  ) => ({
     id: "88888888-8888-4888-8888-888888888888",
     publicKey,
     state: "active",
@@ -405,6 +410,8 @@ describe("A recovery key is registered only after its words are confirmed", () =
   });
 });
 
+const REPLACED_ID = "77777777-7777-4777-8777-777777777777";
+
 describe("The recovery key is changed through the steps of the creation", () => {
   const confirmed = async () => {
     const draft = await generateRecoveryKey();
@@ -418,26 +425,34 @@ describe("The recovery key is changed through the steps of the creation", () => 
   ])("Key replaced (words may be known: %s)", async (phraseMayBeKnown, mark) => {
     const draft = await confirmed();
 
-    const replaced = await replaceRecoveryKey(draft, PASSWORD_HASH, phraseMayBeKnown);
+    const replaced = await replaceRecoveryKey(REPLACED_ID, draft, PASSWORD_HASH, phraseMayBeKnown);
 
     expect(replaced).toEqual({
       id: "88888888-8888-4888-8888-888888888888",
       fingerprint: draft.fingerprint,
     });
     expect(sendReplacement).toHaveBeenCalledTimes(1);
-    expect(sendReplacement.mock.calls[0]).toEqual([expect.any(String), PASSWORD_HASH, mark]);
-    expect(base64ToUint8Array(sendReplacement.mock.calls[0][0])).toHaveLength(32);
+    expect(sendReplacement.mock.calls[0]).toEqual([
+      REPLACED_ID,
+      expect.any(String),
+      PASSWORD_HASH,
+      mark,
+    ]);
+    expect(base64ToUint8Array(sendReplacement.mock.calls[0][1])).toHaveLength(32);
     expect(sendRecoveryKey).not.toHaveBeenCalled();
   });
 
-  it("Change not ended", async () => {
+  it.each([
+    ["Change not ended", "A file has a wrap for the former recovery key"],
+    ["Another key by then", "The recovery key is another one"],
+  ])("%s", async (_name, message) => {
     const refusal = Object.assign(
-      new Error("A file has a wrap for the former recovery key"),
+      new Error(message),
       { response: { status: 409 } },
     );
     sendReplacement.mockRejectedValueOnce(refusal);
 
-    await expect(replaceRecoveryKey(await confirmed(), PASSWORD_HASH, false)).rejects.toBe(refusal);
+    await expect(replaceRecoveryKey(REPLACED_ID, await confirmed(), PASSWORD_HASH, false)).rejects.toBe(refusal);
     expect(sendReplacement).toHaveBeenCalledTimes(1);
   });
 
@@ -447,12 +462,12 @@ describe("The recovery key is changed through the steps of the creation", () => 
       Object.assign(new Error("Network Error"), { response: undefined }),
     );
 
-    const replaced = await replaceRecoveryKey(draft, PASSWORD_HASH, true);
+    const replaced = await replaceRecoveryKey(REPLACED_ID, draft, PASSWORD_HASH, true);
 
     expect(replaced.id).toBe("88888888-8888-4888-8888-888888888888");
     expect(sendReplacement).toHaveBeenCalledTimes(2);
     expect(sendReplacement.mock.calls[1]).toEqual(sendReplacement.mock.calls[0]);
-    expect(sendReplacement.mock.calls[1][2]).toBe(true);
+    expect(sendReplacement.mock.calls[1][3]).toBe(true);
     expect(getSettingsFiles).not.toHaveBeenCalled();
   });
 
@@ -462,7 +477,7 @@ describe("The recovery key is changed through the steps of the creation", () => 
       Object.assign(new Error("504"), { response: { status: 504, data: {} } }),
     );
 
-    expect((await replaceRecoveryKey(draft, PASSWORD_HASH, false)).id).toBe(
+    expect((await replaceRecoveryKey(REPLACED_ID, draft, PASSWORD_HASH, false)).id).toBe(
       "88888888-8888-4888-8888-888888888888",
     );
     expect(sendReplacement).toHaveBeenCalledTimes(2);
@@ -472,11 +487,11 @@ describe("The recovery key is changed through the steps of the creation", () => 
   it("Replacement before confirmation", async () => {
     const draft = await generateRecoveryKey();
 
-    await expect(replaceRecoveryKey(draft, PASSWORD_HASH, false)).rejects.toBeInstanceOf(
+    await expect(replaceRecoveryKey(REPLACED_ID, draft, PASSWORD_HASH, false)).rejects.toBeInstanceOf(
       RecoveryKeyNotConfirmedError,
     );
     await expect(
-      replaceRecoveryKey({ ...draft } as RecoveryKeyDraft, PASSWORD_HASH, false),
+      replaceRecoveryKey(REPLACED_ID, { ...draft } as RecoveryKeyDraft, PASSWORD_HASH, false),
     ).rejects.toBeInstanceOf(RecoveryKeyNotConfirmedError);
     expect(sendReplacement).not.toHaveBeenCalled();
   });
@@ -501,7 +516,7 @@ describe("Creating and replacing the recovery key needs the owner's password", (
     ["registration", registerRecoveryKey, sendRecoveryKey],
     [
       "replacement",
-      (draft: RecoveryKeyDraft, hash: string) => replaceRecoveryKey(draft, hash, false),
+      (draft: RecoveryKeyDraft, hash: string) => replaceRecoveryKey(REPLACED_ID, draft, hash, false),
       sendReplacement,
     ],
   ] as const) {
@@ -518,7 +533,7 @@ describe("Creating and replacing the recovery key needs the owner's password", (
       // The same draft is sent again with another password.
       await call(draft, PASSWORD_HASH);
       expect(send).toHaveBeenCalledTimes(2);
-      expect(send.mock.calls[1][1]).toBe(PASSWORD_HASH);
+      expect(send.mock.calls[1]).toContain(PASSWORD_HASH);
     });
 
     it(`Attempts blocked at the creation or the replacement (${name})`, async () => {

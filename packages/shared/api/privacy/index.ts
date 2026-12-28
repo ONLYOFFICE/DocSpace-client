@@ -372,10 +372,11 @@ export async function deleteRecoveryKey(keyId: string, passwordHash: string) {
 }
 
 /**
- * Changes the recovery key (replaceRecoveryKey); the entries of the key before
- * it stay. `phraseMayBeKnown` marks that key for good.
+ * Changes the recovery key `keyId` (replaceRecoveryKey); the entries of that
+ * key stay. `phraseMayBeKnown` marks it for good.
  */
 export async function replaceRecoveryKey(
+  keyId: string,
   publicKey: string,
   passwordHash: string,
   phraseMayBeKnown?: boolean,
@@ -385,8 +386,8 @@ export async function replaceRecoveryKey(
     url: "privacyroom/recoveryKey",
     data:
       phraseMayBeKnown === undefined
-        ? { publicKey, passwordHash }
-        : { publicKey, passwordHash, phraseMayBeKnown },
+        ? { id: keyId, publicKey, passwordHash }
+        : { id: keyId, publicKey, passwordHash, phraseMayBeKnown },
   })) as TRecoveryKey;
 }
 

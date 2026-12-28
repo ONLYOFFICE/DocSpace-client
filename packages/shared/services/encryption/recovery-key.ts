@@ -200,14 +200,15 @@ export async function registerRecoveryKey(
 }
 
 /**
- * Changes the published key to a key the module issued and whose words were
- * confirmed; the entries of the key before it stay. `phraseMayBeKnown` marks
+ * Changes the published key `replacedKeyId` to a key the module issued and
+ * whose words were confirmed; the entries of the key before it stay. `phraseMayBeKnown` marks
  * that key for good. An answer that never arrives, or one of 5xx, is followed by the same
  * request: the server answers a public key the portal already has with that
  * key, whichever call stored it.
  * Spec: encryption-core, "The recovery key is changed through the steps of the creation"
  */
 export async function replaceRecoveryKey(
+  replacedKeyId: string,
   draft: RecoveryKeyDraft,
   passwordHash: string,
   phraseMayBeKnown: boolean,
@@ -219,6 +220,7 @@ export async function replaceRecoveryKey(
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const { id } = await sendReplacement(
+        replacedKeyId,
         entry.publicKey,
         passwordHash,
         phraseMayBeKnown || undefined,

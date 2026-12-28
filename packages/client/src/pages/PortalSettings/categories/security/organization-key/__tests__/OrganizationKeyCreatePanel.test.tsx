@@ -358,7 +358,7 @@ describe("The change asks whether the words may be known to others", () => {
 
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     expect(vi.mocked(replaceRecoveryKey).mock.calls).toEqual([
-      [expect.anything(), "hash-of-secret", phraseMayBeKnown],
+      ["rk", expect.anything(), "hash-of-secret", phraseMayBeKnown],
     ]);
   });
 
@@ -377,7 +377,7 @@ describe("The change asks whether the words may be known to others", () => {
     await toPasswordStep(user);
     await typePassword(user, "secret");
     await waitFor(() => expect(replaceRecoveryKey).toHaveBeenCalledTimes(1));
-    expect(vi.mocked(replaceRecoveryKey).mock.calls[0][2]).toBe(true);
+    expect(vi.mocked(replaceRecoveryKey).mock.calls[0][3]).toBe(true);
   });
 
   it("Panel closed", async () => {
@@ -476,7 +476,7 @@ describe("The organization key is changed from the tab", () => {
   it("The own change announced before the answer is not somebody else's", async () => {
     const user = userEvent.setup();
     const { onClose, filesSettingsStore } = renderPanel("replace");
-    vi.mocked(replaceRecoveryKey).mockImplementation(async (draft) => {
+    vi.mocked(replaceRecoveryKey).mockImplementation(async (_replaced, draft) => {
       runInAction(() => {
         filesSettingsStore.recoveryKey = OPEN_CHANGE;
         filesSettingsStore.activeRecoveryKey = { fingerprint: draft.fingerprint };

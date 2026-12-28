@@ -131,6 +131,9 @@ import { SectionNavigationProvider } from "./contexts/SectionNavigationContext";
 
 import ReactSmartBanner from "./components/SmartBanner";
 import PortraitOnlyNotice from "./components/PortraitOnlyNotice";
+import { PluginNotificationCards } from "./components/PluginNotificationCards";
+
+const UNDER_PLUGIN_CARDS = { marginTop: "var(--plugin-cards-height, 0px)" };
 
 // Stable empty list, so the chat provider's memo is not re-run each render.
 const NO_SUGGESTIONS = [];
@@ -867,9 +870,13 @@ const Shell = ({ page = "home", ...rest }) => {
 
   const toast =
     currentDeviceType === DeviceType.mobile ? (
-      <Portal element={<Toast />} appendTo={rootElement} visible />
+      <Portal
+        element={<Toast style={UNDER_PLUGIN_CARDS} />}
+        appendTo={rootElement}
+        visible
+      />
     ) : (
-      <Toast />
+      <Toast style={UNDER_PLUGIN_CARDS} />
     );
 
   // Single source of truth for AI chat availability: computed once here in the
@@ -921,6 +928,7 @@ const Shell = ({ page = "home", ...rest }) => {
 
   const layout = (
     <Layout>
+      <PluginNotificationCards />
       {toast}
       <RootTooltip />
       {isMobileOnly && !isFrame ? (

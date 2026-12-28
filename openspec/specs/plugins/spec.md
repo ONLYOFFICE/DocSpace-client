@@ -391,6 +391,68 @@ its own. Its file selector SHALL NOT offer the AI chat section unless the plugin
 - **WHEN** a plugin opens the file selector without asking for the AI chat
 - **THEN** the AI chat section is not offered
 
+### Requirement: Notification cards of plugins
+
+A plugin SHALL be able to ask the user for an answer on any page of the client with a card in the top corner: a picture,
+a title, a text and up to two buttons. The card SHALL NOT block the page or take the focus. A plugin has one card at a
+time, and the cards of at most three plugins are shown, with the toasts under them. A button or the plugin itself closes
+the card; the cross, Escape and the end of its time also report that it got no answer.
+
+#### Scenario: Answer to a card
+
+- **WHEN** the user presses a button of the card
+- **THEN** the card closes and the plugin's action for that button runs, or an error names the plugin if it fails
+
+#### Scenario: Double click on an answer
+
+- **WHEN** the user double-clicks a button of a card and the next card takes its place
+- **THEN** only the first card is answered
+
+#### Scenario: Enter on an answer
+
+- **WHEN** the user answers a card with Enter, even if the key is held down
+- **THEN** a dialog that is open or that the answer opens is not confirmed, and the selected item is not opened
+
+#### Scenario: Card shown again
+
+- **WHEN** a plugin shows a card with the same id, and then one with another id
+- **THEN** the first updates the card on the screen and starts its time over, the second replaces it
+
+#### Scenario: Time of a waiting card
+
+- **WHEN** the time of a card runs out while the card waits for a free place
+- **THEN** the card is reported as unanswered and never appears
+
+#### Scenario: Answered in another tab
+
+- **WHEN** the plugin closes its card by its id
+- **THEN** the card disappears and is not reported as unanswered
+
+#### Scenario: Card over an open dialog
+
+- **WHEN** a plugin shows a card while a dialog is open
+- **THEN** the card stands above the dialog, and an answer to it leaves the dialog open
+
+#### Scenario: Cards on a low screen
+
+- **WHEN** the cards do not fit the height of the window
+- **THEN** they scroll, and a toast under them stays in the window
+
+#### Scenario: Card that cannot be drawn
+
+- **WHEN** a plugin passes a card the client fails to draw
+- **THEN** that card is left out, and the page and the other cards stay
+
+#### Scenario: Plugin switched off
+
+- **WHEN** the plugin is switched off or hides itself
+- **THEN** its card disappears, and it can show no more of them
+
+#### Scenario: Plugins loaded anew
+
+- **WHEN** the plugin list is loaded anew, as after a change of the profile language
+- **THEN** the cards on the screen disappear, and the plugins can show new ones
+
 ### Requirement: Entries on the Home page
 
 A plugin's navigation item with a card SHALL join the apps block of the Home page and open its page or run its own

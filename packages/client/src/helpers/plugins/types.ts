@@ -92,6 +92,7 @@ import type {
   ISettingsPlugin,
   ButtonGroup,
   IFloatingOperationsButton,
+  INotificationCard,
   IPostMessageCallbackMessage,
   IPostMessagePlugin,
   IMediaViewer,
@@ -138,6 +139,10 @@ export type {
 //Extended client-side types
 export interface IFloatingOperationsButtonClient
   extends IFloatingOperationsButton {
+  pluginName: string;
+}
+
+export interface INotificationCardClient extends INotificationCard {
   pluginName: string;
 }
 
@@ -373,6 +378,8 @@ export interface TMessageActionsParams {
   addPluginFloatingOperations?: PluginStore["addPluginFloatingOperations"];
   removePluginFloatingOperations?: PluginStore["removePluginFloatingOperations"];
   updatePluginFloatingOperations?: PluginStore["updatePluginFloatingOperations"];
+  showNotificationCard?: PluginStore["showNotificationCard"];
+  closeNotificationCard?: PluginStore["closeNotificationCard"];
   updateContextMenuItems?: PluginStore["updateContextMenuItems"];
   updateInfoPanelItems?: PluginStore["updateInfoPanelItems"];
   updateMainButtonItems?: PluginStore["updateMainButtonItems"];

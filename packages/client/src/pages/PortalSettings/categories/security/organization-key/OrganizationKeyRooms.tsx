@@ -33,12 +33,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { observer } from "mobx-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { getRecoveryKeyRooms } from "@docspace/shared/api/privacy";
 import type { TRecoveryKeyCoverage, TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
+import type { PublishedRecoveryKey } from "@docspace/shared/services/encryption/recovery-key";
 import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
 import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit/components/button";
 import { ContextMenuButton } from "@onlyoffice/apps-ui-kit/components/context-menu-button";
@@ -47,12 +47,11 @@ import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 
 import StyledSettingsSeparator from "SRC_DIR/pages/PortalSettings/StyledSettingsSeparator";
-import { useStores } from "SRC_DIR/store/useStore";
 
 import { AddMemberDialog } from "./OrganizationKeyAddMember";
 import { AssignOwnerDialog } from "./OrganizationKeyAssignOwner";
 import styles from "./OrganizationKey.module.scss";
-import { PersonCell, usePeople } from "./OrganizationKeyCommon";
+import { PersonCell, usePeople, useReportOpen } from "./OrganizationKeyCommon";
 import { OrganizationKeyCoverage } from "./OrganizationKeyCoverage";
 import { OrganizationKeyWrapsCheck } from "./OrganizationKeyWrapsCheck";
 
@@ -73,19 +72,24 @@ const StatusBadge = ({ label, testId }: { label: string; testId: string }) => (
 );
 
 // Spec: private-rooms/key-management, "The tab lists the private rooms of the portal to recovery administrators"
-export const OrganizationKeyRooms = observer(({
+export const OrganizationKeyRooms = ({
+  published,
   onCoverage,
   onVerifiedOn,
+  onOpenChange,
 }: {
+  published: PublishedRecoveryKey;
   onCoverage?: (read: TRecoveryKeyCoverage | undefined) => void;
   /** Takes the time of the last full check of the key; undefined when there was none. */
   onVerifiedOn?: (verifiedOn: string | undefined) => void;
+  /** Takes whether a dialog of the section is open. */
+  onOpenChange?: (isOpen: boolean) => void;
 }) => {
   const { t } = useTranslation(["Common"]);
-  const { filesSettingsStore } = useStores();
-  const published = filesSettingsStore.activeRecoveryKey;
   const [addTo, setAddTo] = useState<TRecoveryKeyRoom | null>(null);
   const [ownerOf, setOwnerOf] = useState<TRecoveryKeyRoom | null>(null);
+  const [isChecking, setIsChecking] = useState(false);
+  useReportOpen(!!addTo || !!ownerOf || isChecking, onOpenChange);
   const [rooms, setRooms] = useState<TRecoveryKeyRoom[] | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -124,6 +128,9 @@ export const OrganizationKeyRooms = observer(({
 
   useEffect(() => {
     void load(0);
+    return () => {
+      generation.current++;
+    };
   }, [load]);
 
   const lastShown = useRef(0);
@@ -281,10 +288,15 @@ export const OrganizationKeyRooms = observer(({
           />
         ) : null}
         {rooms.length > 0 ? (
-          <OrganizationKeyWrapsCheck verifiedOn={verifiedOn} onChanged={reloadShown} />
+          <OrganizationKeyWrapsCheck
+            published={published}
+            verifiedOn={verifiedOn}
+            onChanged={reloadShown}
+            onOpenChange={setIsChecking}
+          />
         ) : null}
       </section>
-      {addTo && published ? (
+      {addTo ? (
         <AddMemberDialog
           room={addTo}
           published={published}
@@ -294,7 +306,7 @@ export const OrganizationKeyRooms = observer(({
           }}
         />
       ) : null}
-      {ownerOf && published ? (
+      {ownerOf ? (
         <AssignOwnerDialog
           room={ownerOf}
           owner={owners[ownerOf.ownerId]}
@@ -307,4 +319,4 @@ export const OrganizationKeyRooms = observer(({
       ) : null}
     </>
   );
-});
+};

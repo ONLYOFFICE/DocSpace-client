@@ -35,6 +35,7 @@
 
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { observable, runInAction } from "mobx";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -112,6 +113,7 @@ import {
 } from "@docspace/shared/api/privacy";
 import type { TRecoveryKeyRoom } from "@docspace/shared/api/privacy/types";
 
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import SocketHelper from "@onlyoffice/apps-ui-kit/utils/socket";
 
 import OrganizationKey from "..";
@@ -192,6 +194,44 @@ describe("The dialogs of the organization key are named for a screen reader", ()
     expect(
       screen.getAllByTestId("organization_key_room_menu").map((menu) => menu.getAttribute("aria-label")),
     ).toEqual(["Common:Actions: Room 1", "Common:Actions: Room 2"]);
+  });
+});
+
+describe("The tab follows the settings of the portal", () => {
+  it("Dialog open while the key is disabled", async () => {
+    vi.mocked(getRecoveryKeyRooms).mockResolvedValue({
+      total: 1,
+      hasMore: false, readOn: "2026-12-24T10:00:00Z",
+      rooms: [room(1)],
+    });
+    const filesSettingsStore = observable({
+      recoveryKey: { isRecoveryAdmin: true } as object | undefined,
+      activeRecoveryKey: { id: "rk", publicKey: "pub", fingerprint: "a1b2c3d4" } as object | null,
+    });
+    render(
+      <Provider
+        userStore={{ user: { id: "admin-1", isOwner: false, isAdmin: true } }}
+        settingsStore={{ hashSettings: { salt: "salt", size: 256, iterations: 1 } }}
+        filesSettingsStore={filesSettingsStore}
+      >
+        <OrganizationKey />
+      </Provider>,
+    );
+    await userEvent.click(within(await rowOf("Room 1")).getByTestId("organization_key_room_add"));
+
+    act(() =>
+      runInAction(() => {
+        filesSettingsStore.activeRecoveryKey = null;
+        filesSettingsStore.recoveryKey = undefined;
+      }),
+    );
+    const close = screen.getByRole("button", { name: "close add member" });
+    vi.mocked(getRecoveryKeyRooms).mockRejectedValue(new Error("no active key"));
+    await userEvent.click(close);
+
+    await waitFor(() => expect(screen.queryByTestId("organization_key_rooms")).toBeNull());
+    expect(screen.queryByRole("button", { name: "close add member" })).toBeNull();
+    expect(toastr.error).not.toHaveBeenCalled();
   });
 });
 

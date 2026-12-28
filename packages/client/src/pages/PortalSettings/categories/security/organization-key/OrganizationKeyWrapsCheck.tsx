@@ -66,7 +66,7 @@ import { getCorrectDate } from "@onlyoffice/apps-ui-kit/utils/date/getCorrectDat
 import { useStores } from "SRC_DIR/store/useStore";
 
 import styles from "./OrganizationKey.module.scss";
-import { CallerPasswordDialog } from "./OrganizationKeyCommon";
+import { CallerPasswordDialog, useReportOpen } from "./OrganizationKeyCommon";
 import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-close-guard";
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 import UnsavedChangesDialog from "@docspace/shared/dialogs/unsaved-changes-dialog";
@@ -337,23 +337,27 @@ export const WrapsCheckDialog = ({
 };
 
 export const OrganizationKeyWrapsCheck = observer(({
+  published,
   verifiedOn,
   onChanged,
+  onOpenChange,
 }: {
+  published: PublishedRecoveryKey;
   verifiedOn?: string;
   /** Entries were deleted or a full check was recorded: the numbers are others now. */
   onChanged: () => void;
+  onOpenChange?: (isOpen: boolean) => void;
 }) => {
   const { t, i18n } = useTranslation(["Common"]);
-  const { filesSettingsStore, userStore } = useStores();
-  const published = filesSettingsStore.activeRecoveryKey;
+  const { userStore } = useStores();
   const userId = userStore.user?.id;
   const [isOpen, setIsOpen] = useState(false);
+  useReportOpen(isOpen, onOpenChange);
   const [lastVerified, setLastVerified] = useState(verifiedOn);
 
   useEffect(() => setLastVerified(verifiedOn), [verifiedOn]);
 
-  if (!published || !userId) return null;
+  if (!userId) return null;
   const interrupted = !isOpen && hasVerifyPosition(userId, published.id);
 
   return (

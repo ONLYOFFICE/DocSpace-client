@@ -288,7 +288,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
     );
     const user = userEvent.setup();
     vi.mocked(verifyRecoveryWraps).mockResolvedValue(outcome());
-    render(stores(<OrganizationKeyWrapsCheck onChanged={vi.fn()} />));
+    render(stores(<OrganizationKeyWrapsCheck published={published} onChanged={vi.fn()} />));
 
     expect(screen.getByText("Common:OrganizationKeyCheckWrapsInterrupted")).toBeInTheDocument();
     await user.click(screen.getByTestId("organization_key_wraps_check"));
@@ -302,7 +302,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
       verifyPositionName("admin-1"),
       JSON.stringify({ keyId: "rk-old", roomId: 2, afterFileId: 5, good: 1, unchecked: 0, bad: [], incomplete: false, startedOn: "s", savedAt: Date.now() }),
     );
-    render(stores(<OrganizationKeyWrapsCheck onChanged={vi.fn()} />));
+    render(stores(<OrganizationKeyWrapsCheck published={published} onChanged={vi.fn()} />));
 
     expect(screen.queryByText("Common:OrganizationKeyCheckWrapsInterrupted")).toBeNull();
   });
@@ -314,7 +314,7 @@ describe("The files prepared for recovery are checked from the tab", () => {
     );
     const onChanged = vi.fn();
     render(
-      stores(<OrganizationKeyWrapsCheck verifiedOn="2026-12-01T08:00:00Z" onChanged={onChanged} />),
+      stores(<OrganizationKeyWrapsCheck published={published} verifiedOn="2026-12-01T08:00:00Z" onChanged={onChanged} />),
     );
     const before = screen.getByTestId("organization_key_wraps_verified").textContent;
 

@@ -33,7 +33,15 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useCallback, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { observer } from "mobx-react";
 
@@ -87,6 +95,21 @@ export const usePeople = () => {
     });
   }, [loadPerson]);
   return [people, loadPeople, loadPerson] as const;
+};
+
+/** What a section of the tab is given, kept as it was while a dialog of the section is open. */
+export const useHeldWhileOpen = <T,>(value: T) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const held = useRef(value);
+  if (!isOpen) held.current = value;
+  return [held.current, setIsOpen] as const;
+};
+
+/** Tells the tab whether a dialog of the section is open. */
+export const useReportOpen = (isOpen: boolean, onOpenChange?: (isOpen: boolean) => void) => {
+  useEffect(() => {
+    onOpenChange?.(isOpen);
+  }, [isOpen, onOpenChange]);
 };
 
 /** A person on the tab: avatar, name and a secondary line; a placeholder while the profile loads. */

@@ -35,7 +35,7 @@
 
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { observable } from "mobx";
+import { observable, runInAction } from "mobx";
 import { Provider } from "mobx-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -77,25 +77,28 @@ type Role = "owner" | "recovery administrator" | "another administrator";
 const ordinary = { id: "k1", phraseMayBeKnown: false };
 const known = { id: "k2", phraseMayBeKnown: true };
 
-const renderTab = (formerKeys?: Array<typeof ordinary>, role: Role = "owner") =>
+const renderTab = (formerKeys?: Array<typeof ordinary>, role: Role = "owner") => {
+  const filesSettingsStore = observable({
+    activeRecoveryKey: { id: "rk", publicKey: "pub", fingerprint: "a1b2c3d4" } as object | null,
+    disabledRecoveryKey: null as object | null,
+    recoveryKey: {
+      id: "rk",
+      state: "active",
+      isRecoveryAdmin: role !== "another administrator",
+      formerKeys,
+    } as object | undefined,
+  });
   render(
     <Provider
       settingsStore={{ hashSettings: {} }}
       userStore={{ user: { id: "me", isOwner: role === "owner", isAdmin: true } }}
-      filesSettingsStore={observable({
-        activeRecoveryKey: { id: "rk", publicKey: "pub", fingerprint: "a1b2c3d4" },
-        disabledRecoveryKey: null,
-        recoveryKey: {
-          id: "rk",
-          state: "active",
-          isRecoveryAdmin: role !== "another administrator",
-          formerKeys,
-        },
-      })}
+      filesSettingsStore={filesSettingsStore}
     >
       <OrganizationKey />
     </Provider>,
   );
+  return filesSettingsStore;
+};
 
 const users = (...ids: string[]) => ids.map((userId, i) => ({ userId, files: i + 2 }));
 const section = () => screen.queryByTestId("organization_key_issued");
@@ -138,6 +141,28 @@ describe("The tab names the people whose returned files rest on a former key", (
     await waitFor(() => expect(screen.queryByText("Name of u2")).toBeNull());
     expect(screen.queryByTestId("restore")).toBeNull();
     expect(screen.getByText("Name of u1")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["disabled", null],
+    ["changed", { id: "rk-2", publicKey: "pub-2", fingerprint: "b1b2c3d4" }],
+  ])("Dialog open while the key is %s", async (_name, next) => {
+    const store = renderTab([ordinary], "recovery administrator");
+    await screen.findByText("Name of u2");
+    await userEvent.click(screen.getAllByRole("button", { name: "Common:RestoreAccess" })[1]);
+    vi.mocked(getFormerRecoveryKeyUsers).mockResolvedValue({ users: [], hasMore: false });
+
+    act(() =>
+      runInAction(() => {
+        store.activeRecoveryKey = next;
+        store.recoveryKey = undefined;
+      }),
+    );
+    expect(screen.getByTestId("restore")).toHaveTextContent("u2 Name of u2");
+
+    await userEvent.click(screen.getByRole("button", { name: "end" }));
+    await waitFor(() => expect(section()).toBeNull());
+    expect(screen.queryByTestId("restore")).toBeNull();
   });
 
   it("Profile that could not be read", async () => {

@@ -49,7 +49,7 @@ import RestoreAccessDialog from "SRC_DIR/components/dialogs/RestoreAccessDialog"
 import StyledSettingsSeparator from "SRC_DIR/pages/PortalSettings/StyledSettingsSeparator";
 
 import styles from "./OrganizationKey.module.scss";
-import { PersonCell, usePeople } from "./OrganizationKeyCommon";
+import { PersonCell, usePeople, useReportOpen } from "./OrganizationKeyCommon";
 
 type TPage = TFormerRecoveryKeyUsers;
 
@@ -57,17 +57,22 @@ type TPage = TFormerRecoveryKeyUsers;
 export const OrganizationKeyIssued = ({
   published,
   isPhraseKnown,
+  onOpenChange,
 }: {
   published: PublishedRecoveryKey;
   /** The words of a former key may be known to others. */
   isPhraseKnown: boolean;
+  /** Takes whether the recovery is open. */
+  onOpenChange?: (isOpen: boolean) => void;
 }) => {
   const { t } = useTranslation(["Common"]);
   const [people, loadPeople, loadPerson] = usePeople();
   const [page, setPage] = useState<TPage | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [restoreFor, setRestoreFor] = useState<{ id: string; displayName: string } | null>(null);
+  useReportOpen(!!restoreFor, onOpenChange);
   const latestPress = useRef(0);
+  const unmounted = useRef(false);
 
   /** Reads the page after `shown`, or the first one again. */
   const load = useCallback(
@@ -75,10 +80,11 @@ export const OrganizationKeyIssued = ({
       setIsLoading(true);
       try {
         const read = await getFormerRecoveryKeyUsers(shown[shown.length - 1]?.userId);
+        if (unmounted.current) return;
         setPage({ users: [...shown, ...read.users], hasMore: read.hasMore });
         loadPeople(read.users.map((user) => user.userId));
       } catch (error) {
-        toastr.error(error as Error);
+        if (!unmounted.current) toastr.error(error as Error);
       } finally {
         setIsLoading(false);
       }
@@ -87,7 +93,11 @@ export const OrganizationKeyIssued = ({
   );
 
   useEffect(() => {
+    unmounted.current = false;
     void load();
+    return () => {
+      unmounted.current = true;
+    };
   }, [load]);
 
   const onRestore = async (userId: string) => {

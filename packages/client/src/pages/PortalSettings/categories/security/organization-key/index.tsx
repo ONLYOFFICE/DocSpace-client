@@ -57,6 +57,7 @@ import styles from "./OrganizationKey.module.scss";
 import { OrganizationKeyAdmins } from "./OrganizationKeyAdmins";
 import { OrganizationKeyChange } from "./OrganizationKeyChange";
 import { OrganizationKeyCheck } from "./OrganizationKeyCheck";
+import { useHeldWhileOpen } from "./OrganizationKeyCommon";
 import { OrganizationKeyCreatePanel } from "./OrganizationKeyCreatePanel";
 import { OrganizationKeyDisabled } from "./OrganizationKeyDisabled";
 import { OrganizationKeyIssued } from "./OrganizationKeyIssued";
@@ -84,6 +85,16 @@ const OrganizationKey = () => {
   const { files, unchecked } = (left?.keyId === activeRecoveryKey?.id && left) || {};
   const isCheckRead = !!check && check.keyId === activeRecoveryKey?.id;
   const formerKey = canManage ? recoveryKey?.formerKey : undefined;
+  // Spec: private-rooms/key-management, "Dialog open while the key is disabled"
+  const managedKey = canManage ? activeRecoveryKey : null;
+  const formerKeys = recoveryKey?.formerKeys;
+  const [roomsKey, setIsRoomsOpen] = useHeldWhileOpen(managedKey);
+  const [issued, setIsIssuedOpen] = useHeldWhileOpen(
+    managedKey && formerKeys?.length ? { published: managedKey, formerKeys } : null,
+  );
+  const [unfinished, setIsCarryOpen] = useHeldWhileOpen(
+    managedKey && formerKey ? { formerKey, currentKey: managedKey } : null,
+  );
 
   return (
     <div className={styles.tab} data-testid="organization_key_tab">
@@ -169,15 +180,16 @@ const OrganizationKey = () => {
             {t("Common:OrganizationKeyBackupText")}
           </Text>
         ) : null}
-        {formerKey && activeRecoveryKey && userStore.user ? (
+        {unfinished && userStore.user ? (
           <OrganizationKeyChange
-            formerKey={formerKey}
-            currentKey={activeRecoveryKey}
+            formerKey={unfinished.formerKey}
+            currentKey={unfinished.currentKey}
             userId={userStore.user.id}
             files={files}
             isOwner={isOwner}
             canDelete={files !== undefined && isCheckRead}
-            onDelete={() => setChange({ action: "deleteFormer", keyId: formerKey.id })}
+            onDelete={() => setChange({ action: "deleteFormer", keyId: unfinished.formerKey.id })}
+            onOpenChange={setIsCarryOpen}
           />
         ) : null}
         {!hasKey && canManage ? (
@@ -243,24 +255,27 @@ const OrganizationKey = () => {
           <OrganizationKeyAdmins hasKey={hasKey} />
         </>
       ) : null}
-      {activeRecoveryKey && canManage ? (
+      {roomsKey ? (
         <OrganizationKeyRooms
-          key={activeRecoveryKey.id}
+          key={roomsKey.id}
+          published={roomsKey}
           onCoverage={(read) =>
             setLeft({
-              keyId: activeRecoveryKey.id,
+              keyId: roomsKey.id,
               files: read?.formerKeyFiles,
               unchecked: read?.uncheckedFiles,
             })
           }
-          onVerifiedOn={(verifiedOn) => setCheck({ keyId: activeRecoveryKey.id, verifiedOn })}
+          onVerifiedOn={(verifiedOn) => setCheck({ keyId: roomsKey.id, verifiedOn })}
+          onOpenChange={setIsRoomsOpen}
         />
       ) : null}
-      {activeRecoveryKey && canManage && recoveryKey?.formerKeys?.length ? (
+      {issued ? (
         <OrganizationKeyIssued
-          key={`issued-${activeRecoveryKey.id}`}
-          published={activeRecoveryKey}
-          isPhraseKnown={recoveryKey.formerKeys.some((former) => former.phraseMayBeKnown)}
+          key={`issued-${issued.published.id}`}
+          published={issued.published}
+          isPhraseKnown={issued.formerKeys.some((former) => former.phraseMayBeKnown)}
+          onOpenChange={setIsIssuedOpen}
         />
       ) : null}
       {panel ? (

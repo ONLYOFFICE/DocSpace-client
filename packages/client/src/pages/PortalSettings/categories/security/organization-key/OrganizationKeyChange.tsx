@@ -47,6 +47,7 @@ import { FingerprintGroups } from "SRC_DIR/pages/Profile/Section/Body/sub-compon
 
 import styles from "./OrganizationKey.module.scss";
 import { OrganizationKeyCarryOver } from "./OrganizationKeyCarryOver";
+import { useReportOpen } from "./OrganizationKeyCommon";
 
 // Spec: private-rooms/key-management, "The tab shows an unfinished change and what is left"
 export const OrganizationKeyChange = ({
@@ -57,6 +58,7 @@ export const OrganizationKeyChange = ({
   isOwner,
   canDelete,
   onDelete,
+  onOpenChange,
 }: {
   formerKey: NonNullable<TRecoveryKey["formerKey"]>;
   currentKey: PublishedRecoveryKey & { fingerprint: string };
@@ -67,11 +69,14 @@ export const OrganizationKeyChange = ({
   /** What the dialog of the deletion names is known. */
   canDelete: boolean;
   onDelete: () => void;
+  /** Takes whether the dialog of the carry-over is open. */
+  onOpenChange?: (isOpen: boolean) => void;
 }) => {
   const { t, i18n } = useTranslation(["Common"]);
   const { publicKey, changedOn } = formerKey;
   const [fingerprint, setFingerprint] = useState<string | null>(null);
   const [isCarrying, setIsCarrying] = useState(false);
+  useReportOpen(isCarrying, onOpenChange);
 
   useEffect(() => {
     let alive = true;

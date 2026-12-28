@@ -422,6 +422,53 @@ describe("An announced recovery key the settings do not show yet is read again",
     expect(store.recoveryKey).toEqual(THIRD);
   });
 
+  it("Key deleted", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith(KEY));
+    const start = Date.now();
+    answerReads(() => (Date.now() - start >= 2000 ? undefined : { ...KEY, state: "active" }));
+
+    announce(KEY.id, "disabled");
+    await vi.advanceTimersByTimeAsync(400000);
+
+    expect(readTimes(start)).toEqual([0, 2000]);
+    expect(store.recoveryKey).toBeUndefined();
+  });
+
+  it("Key created on a page without one", async () => {
+    const store = createStore();
+    store.setFilesSettings(settingsWith());
+    const start = Date.now();
+    answerReads(() => (Date.now() - start >= 5000 ? KEY : undefined));
+
+    announce(KEY.id);
+    await vi.advanceTimersByTimeAsync(400000);
+
+    expect(readTimes(start)).toEqual([0, 2000, 5000]);
+    expect(store.recoveryKey).toEqual(KEY);
+  });
+
+  it.each([
+    ["the first read of the page", (store: FilesSettingsStore) => store.getFilesSettings()],
+    ["a refresh", (store: FilesSettingsStore) => store.refreshRecoveryKey()],
+  ])("Earlier read that answers later: %s", async (_name, readEarlier) => {
+    const store = createStore();
+    let answerEarlier: (settings: TFilesSettings) => void = () => undefined;
+    getSettingsFiles.mockImplementationOnce(
+      () => new Promise((resolve) => (answerEarlier = resolve)),
+    );
+    const earlier = readEarlier(store);
+    getSettingsFiles.mockResolvedValue(settingsWith(OTHER_KEY));
+    announce(OTHER_KEY.id);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(store.recoveryKey).toEqual(OTHER_KEY);
+
+    answerEarlier(settingsWith(KEY));
+    await earlier;
+
+    expect(store.recoveryKey).toEqual(OTHER_KEY);
+  });
+
   it("reads nothing on a portal without a key and without an announcement", async () => {
     const store = createStore();
     store.setFilesSettings(settingsWith());

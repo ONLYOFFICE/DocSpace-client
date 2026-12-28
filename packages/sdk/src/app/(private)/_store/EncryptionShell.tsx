@@ -47,7 +47,10 @@ import { KeyChangeDialog } from "@docspace/shared/dialogs/key-change-dialog";
 import { useDeviceRecordPruning } from "@docspace/shared/hooks/useDeviceRecordPruning";
 import { RequestAccessAgain } from "@docspace/shared/dialogs/request-access-again";
 import { getSettingsFiles } from "@docspace/shared/api/files";
-import { onRecoveryKeyAnnounced } from "@docspace/shared/services/encryption/recovery-key-announcement";
+import {
+  createSettingsReadOrder,
+  onRecoveryKeyAnnounced,
+} from "@docspace/shared/services/encryption/recovery-key-announcement";
 import { onRecoveryKeySettingsStale } from "@docspace/shared/services/encryption/recovery-key-trust";
 import { HasRecoveryKeyProvider } from "@docspace/shared/context/recovery-key";
 import {
@@ -108,17 +111,25 @@ export const RecoveryKeyTrustEffect = observer(() => {
     !!settingsStore?.filesSettings,
   );
   React.useEffect(() => {
-    const take = (read: Awaited<ReturnType<typeof getSettingsFiles>>) => {
-      if (!settingsStore?.filesSettings) return;
-      settingsStore.setFilesSettings({
-        ...settingsStore.filesSettings,
-        recoveryKey: read.recoveryKey,
-      });
+    const startRead = createSettingsReadOrder();
+    const readKey = async () => {
+      const isLatest = startRead();
+      const read = await getSettingsFiles();
+      if (isLatest() && settingsStore?.filesSettings) {
+        settingsStore.setFilesSettings({
+          ...settingsStore.filesSettings,
+          recoveryKey: read.recoveryKey,
+        });
+      }
+      return read;
     };
-    const stopAnnounced = onRecoveryKeyAnnounced(getSettingsFiles, take);
+    const stopAnnounced = onRecoveryKeyAnnounced(
+      readKey,
+      () => settingsStore?.filesSettings?.recoveryKey?.id,
+    );
     // Spec: private-rooms/sdk-surface, "The SDK follows the state of the recovery key while a room is open"
     const stopStale = onRecoveryKeySettingsStale(
-      () => void getSettingsFiles().then(take, () => undefined),
+      () => void readKey().catch(() => undefined),
     );
     return () => {
       stopAnnounced();

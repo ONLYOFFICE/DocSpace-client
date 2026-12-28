@@ -39,17 +39,35 @@ import type { TFilesSettings } from "../../api/files/types";
 import { rereadAfterMs } from "./recovery-key-reread";
 
 /**
- * Reads the files settings again when the portal announces its recovery key,
- * and gives them to `apply`; returns the unsubscribe.
+ * Numbers the reads of the files settings as they start. The check it gives
+ * for a read says whether its answer may be applied: not after a later one was.
+ */
+// Spec: private-rooms/encryption-core, "An announced recovery key the settings do not show yet is read again"
+export function createSettingsReadOrder() {
+  let started = 0;
+  let applied = 0;
+  return () => {
+    const read = ++started;
+    return () => {
+      if (read < applied) return false;
+      applied = read;
+      return true;
+    };
+  };
+}
+
+/**
+ * Reads the files settings again, by the caller's `readSettings` that applies
+ * them too, when the portal announces its recovery key; returns the unsubscribe.
  *
- * Only the answer to the latest announcement is applied. Another instance of
- * the files service may still serve settings without the announced key, so
- * they are read again with pauses until its id and state show.
+ * Another instance of the files service may still serve settings without the
+ * announced key, so they are read again with pauses until its id and state
+ * show, or until the key the page held is gone from them.
  */
 // Spec: private-rooms/encryption-core, "An announced recovery key the settings do not show yet is read again"
 export function onRecoveryKeyAnnounced(
   readSettings: () => Promise<TFilesSettings>,
-  apply: (settings: TFilesSettings) => void,
+  heldKeyId: () => string | undefined,
 ): () => void {
   let latestAnnouncement = 0;
   let rereadTimer: ReturnType<typeof setTimeout> | undefined;
@@ -60,18 +78,16 @@ export function onRecoveryKeyAnnounced(
     clearTimeout(rereadTimer);
     const announcedId = data?.id?.toLowerCase();
     const announcedAt = Date.now();
+    const wasHeld = !!announcedId && heldKeyId()?.toLowerCase() === announcedId;
 
     const read = (attempt: number) => {
       readSettings()
-        .then((settings) => {
-          if (announcement !== latestAnnouncement) return false;
-          apply(settings);
-          const key = settings.recoveryKey;
-          return (
-            key?.id?.toLowerCase() === announcedId &&
-            (!data?.state || key?.state === data.state)
-          );
-        })
+        .then(({ recoveryKey: key }) =>
+          key
+            ? key.id?.toLowerCase() === announcedId &&
+              (!data?.state || key.state === data.state)
+            : wasHeld,
+        )
         .catch(() => false)
         .then((settled) => {
           if (settled || !announcedId || announcement !== latestAnnouncement) {

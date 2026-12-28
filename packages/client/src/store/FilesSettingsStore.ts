@@ -67,7 +67,10 @@ import {
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import SocketHelper, { SocketEvents } from "@onlyoffice/apps-ui-kit/utils/socket";
 import { isEncryptedEditingAvailable } from "@docspace/shared/services/private-room/editor-capability";
-import { onRecoveryKeyAnnounced } from "@docspace/shared/services/encryption/recovery-key-announcement";
+import {
+  createSettingsReadOrder,
+  onRecoveryKeyAnnounced,
+} from "@docspace/shared/services/encryption/recovery-key-announcement";
 import { awaitRecoveryKeyOfSettings } from "@docspace/shared/services/encryption/recovery-key-sender";
 import { getPublicKeyFingerprint } from "@docspace/shared/services/encryption/identity";
 import { base64ToUint8Array } from "@docspace/shared/services/encryption/utils";
@@ -254,6 +257,8 @@ class FilesSettingsStore {
   /** The same for a disabled key: shown in the tab and used to open issued files, never written for. */
   disabledRecoveryKey: ReadRecoveryKey | null = null;
 
+  private settingsReadOrder = createSettingsReadOrder();
+
   defaultShareLinkInternal = false;
 
   externalShareApplyToDocuments = true;
@@ -314,10 +319,7 @@ class FilesSettingsStore {
       }) as () => void,
     );
 
-    onRecoveryKeyAnnounced(
-      () => api.files.getSettingsFiles(),
-      (settings) => this.setRecoveryKeyOf(settings),
-    );
+    onRecoveryKeyAnnounced(this.readRecoveryKey, () => this.recoveryKey?.id);
 
     // Spec: private-rooms/key-management, "A change of the list is announced"
     SocketHelper?.on(
@@ -461,12 +463,20 @@ class FilesSettingsStore {
     );
   }
 
+  /** Reads the files settings and takes their recovery key, unless a later read was taken already. */
+  private readRecoveryKey = async () => {
+    const isLatest = this.settingsReadOrder();
+    const settings = await api.files.getSettingsFiles();
+    if (isLatest()) this.setRecoveryKeyOf(settings);
+    return settings;
+  };
+
   /** Reads the recovery key of the files settings again; a failed read changes nothing. */
   refreshRecoveryKey = () =>
-    api.files
-      .getSettingsFiles()
-      .then((settings) => this.setRecoveryKeyOf(settings))
-      .catch(() => {});
+    this.readRecoveryKey().then(
+      () => undefined,
+      () => undefined,
+    );
 
   setIsErrorSettings = (isError: boolean) => {
     this.isErrorSettings = isError;
@@ -479,7 +489,16 @@ class FilesSettingsStore {
   getFilesSettings = () => {
     if (this.isLoadedSettingsTree) return Promise.resolve();
 
-    const read = api.files.getSettingsFiles();
+    const isLatest = this.settingsReadOrder();
+    const read = api.files.getSettingsFiles().then((settings) =>
+      isLatest()
+        ? settings
+        : {
+            ...settings,
+            recoveryKey: this.recoveryKey,
+            isRecoveryAdmin: this.isRecoveryAdmin,
+          },
+    );
     // Spec: private-rooms/encryption-core, "A file key issued by the organization opens only with the pinned recovery key"
     awaitRecoveryKeyOfSettings(read.then((settings) => settings.recoveryKey));
 

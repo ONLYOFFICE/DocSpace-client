@@ -75,6 +75,8 @@ type RecoveryKeyTrustProps = {
   refreshRecoveryKey?: () => Promise<void>;
   /** A page of the Private section is open: its list, its archive or a private room. */
   isPrivateSection?: boolean;
+  /** Private rooms are offered on this page: not in a frame without the opt-in, nor with their app off. */
+  isOffered?: boolean;
   /** The panel of operations, as the re-wrap for invited members uses it. */
   getUserEncryptionKeys?: (unlocked?: Uint8Array) => {
     publicKey: string | null;
@@ -99,6 +101,7 @@ export const RecoveryKeyTrust = ({
   userId,
   refreshRecoveryKey,
   isPrivateSection,
+  isOffered = true,
   getUserEncryptionKeys,
   setSecondaryProgressBarData,
   readFileNames,
@@ -128,15 +131,16 @@ export const RecoveryKeyTrust = ({
     [refreshRecoveryKey],
   );
 
+  // Spec: private-rooms/key-management, "The recovery key is not mentioned where private rooms are not offered"
   useEffect(() => {
-    if (!state.showNotice || !fingerprint) return;
+    if (!isOffered || !state.showNotice || !fingerprint) return;
     toastr.info(
       t("Common:RecoveryKeyFirstSeenNotice", {
         fingerprint: formatFingerprint(fingerprint),
       }),
     );
     void markNoticeShown();
-  }, [state.showNotice, fingerprint, markNoticeShown, t]);
+  }, [isOffered, state.showNotice, fingerprint, markNoticeShown, t]);
 
   // Spec: private-rooms/key-management, "Coverage of existing files is asked in one dialog"
   const askedRef = useRef(false);
@@ -296,6 +300,7 @@ export const RecoveryKeyTrust = ({
   // allows, and again for a changed key the user trusted or a key enabled again.
   const passFor = useRef<string | null>(null);
   const passKeyId =
+    isOffered &&
     isUnlocked &&
     state.outcome === "trusted" &&
     // Enabled again, the key is held as disabled until the trust is decided anew.
@@ -382,6 +387,7 @@ export default inject<TStore>(
     treeFoldersStore,
     selectedFolderStore,
     uploadDataStore,
+    appsStore,
   }) => ({
     settingsKey: filesSettingsStore.recoveryKey,
     isSettingsRead: !!filesSettingsStore.filesSettings,
@@ -393,6 +399,10 @@ export default inject<TStore>(
     getUserEncryptionKeys: uploadDataStore?.getUserEncryptionKeys,
     readFileNames: filesStore?.recoverEncryptedFilenamesForCurrentView,
     userId: userStore.user?.id ? String(userStore.user.id) : undefined,
+    // Until the list of the apps came, nobody knows whether they are offered.
+    isOffered:
+      (appsStore.isLoaded || appsStore.isLoadFailed) &&
+      appsStore.isPrivateRoomsSectionAvailable,
     // The section's address, read again whenever the open folder changes.
     isPrivateSection:
       !!treeFoldersStore?.isPrivacyFolder ||

@@ -483,6 +483,7 @@ describe("Texts about who can open the files have a wording for a portal with a 
       <Provider
         userStore={{ encryptionKeys: [KEY], user: { id: "me" } }}
         filesSettingsStore={{ activeRecoveryKey, disabledRecoveryKey }}
+        appsStore={{ isLoaded: true, isPrivateRoomsSectionAvailable: true }}
       >
         <EncryptionProviderWrapper>
           <span />
@@ -522,6 +523,7 @@ describe("First sight of the recovery key is announced once: the wrapper on a po
       <Provider
         userStore={{ encryptionKeys: [KEY], user: { id: "me" } }}
         filesSettingsStore={{ activeRecoveryKey: null }}
+        appsStore={{ isLoaded: true, isPrivateRoomsSectionAvailable: true }}
       >
         <EncryptionProviderWrapper />
       </Provider>,
@@ -532,6 +534,7 @@ describe("First sight of the recovery key is announced once: the wrapper on a po
       <Provider
         userStore={{ encryptionKeys: [KEY], user: { id: "me" } }}
         filesSettingsStore={{ activeRecoveryKey: null }}
+        appsStore={{ isLoaded: true, isPrivateRoomsSectionAvailable: true }}
         selectedFolderStore={PRIVATE_FOLDER}
       >
         {children}
@@ -559,6 +562,7 @@ describe("The editor and the link visitor page take no part in recovery-key trus
     const stores = {
       userStore: { encryptionKeys: [KEY], user: { id: "11111111-1111-4111-8111-111111111111" } },
       filesSettingsStore: { activeRecoveryKey: ACTIVE_KEY },
+      appsStore: { isLoaded: true, isPrivateRoomsSectionAvailable: true },
     };
     render(
       <Provider {...stores}>

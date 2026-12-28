@@ -10,7 +10,7 @@ One task is one commit with its tick. Type check in every touched package: `pnpm
 - [x] 1.4 Shared and client: the causes of an issued file that does not open are told in a download, a copy and the media viewer (`room-file-access.ts`, `error-i18n.ts`, `encrypted-download.ts`, `filesActionsStore`). Verify: the unit tests of these files.
 - [x] 1.5 Shared and client: the dialog of an issued file ends with a confirmation made elsewhere (`recovery-key-trust.ts`, `RecoveryKeyTrust.tsx`). Verify: unit case "Confirmed in another tab".
 - [x] 1.6 Shared: one read of the missing keys for a series of announcements (`room-member-flows.ts`). Verify: `cd packages/shared && pnpm exec vitest run services/private-room/__tests__/room-member-flows.test.ts`.
-- [ ] 1.7 Client: no notice and no pass where private rooms are not offered (`RecoveryKeyTrust.tsx`). Verify: unit case "Private rooms not offered".
+- [x] 1.7 Client: no notice and no pass where private rooms are not offered (`RecoveryKeyTrust.tsx`). Verify: unit case "Private rooms not offered".
 
 ## 2. The tab
 

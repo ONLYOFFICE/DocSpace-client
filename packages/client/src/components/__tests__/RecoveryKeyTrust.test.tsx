@@ -169,6 +169,14 @@ describe("First sight of the recovery key is announced once", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it("First sight where private rooms are not offered", async () => {
+    render(<RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} isOffered={false} />);
+
+    await waitFor(async () => expect(await recordOnServer()).not.toBeNull());
+    expect(notices()).toEqual([]);
+    expect((await recordOnServer())?.noticeShown).toBe(false);
+  });
+
   it("Next unlock", async () => {
     await getTofuStore(USER_ID).checkKey(RECOVERY_KEY_PIN_NAME, KEY.publicKey);
     await getTofuStore(USER_ID).setExtras(RECOVERY_KEY_PIN_NAME, {
@@ -814,6 +822,20 @@ describe("The pass over existing files starts from the trust of the client", () 
     );
     await pause(50);
     expect(pass.run).not.toHaveBeenCalled();
+  });
+
+  // Spec: private-rooms/key-management, "The recovery key is not mentioned where private rooms are not offered"
+  it("Private rooms not offered", async () => {
+    await recorded("allowed");
+    const view = render(
+      <RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} isOffered={false} />,
+    );
+    await waitFor(() => expect(getTrustState().outcome).toBe("trusted"));
+    await pause(20);
+    expect(pass.run).not.toHaveBeenCalled();
+
+    view.rerender(<RecoveryKeyTrust activeRecoveryKey={KEY} userId={USER_ID} />);
+    await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
   });
 
   it("never starts with a locked key", async () => {

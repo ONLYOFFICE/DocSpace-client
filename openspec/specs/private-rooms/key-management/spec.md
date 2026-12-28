@@ -2725,6 +2725,10 @@ The system SHALL show to the portal owner and to recovery administrators of a po
 - **WHEN** the profile of a listed user was not read and Common:RestoreAccess is pressed
 - **THEN** the profile is read again; the recovery opens with it, or the error is shown and the action stays available
 
+#### Scenario: Another person chosen before the profile was read
+- **WHEN** Common:RestoreAccess is pressed for one user, whose profile is still being read, and then for another
+- **THEN** the recovery opens for the user pressed last; the late answer for the first one, a profile or an error, changes nothing, whether that recovery is open or closed by then
+
 ### Requirement: The recovery of a user says when files may rest on the former key
 The system SHALL show in the recovery of a user, next to the number of files that cannot be returned, Common:RestoreAccessFormerKey while a change of the key is unfinished: some of them may be prepared with the former key only and can be returned after they were carried over.
 

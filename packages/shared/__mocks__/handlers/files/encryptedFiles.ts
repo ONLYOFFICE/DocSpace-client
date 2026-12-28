@@ -1572,9 +1572,11 @@ export const encryptedFilesHandlers = (
      * owner and every user in `roomUserKeys`), or when the stored entry names
      * a key id the recipient no longer holds (the ids of `roomUserKeys`, a
      * link's own id); otherwise the recipient is answered in
-     * `refusedUserIds` and the other entries are stored. A first entry
-     * inserted meanwhile by another write is refused on the server too; the
-     * mock does not model it.
+     * `refusedUserIds` and the other entries are stored. An entry of another
+     * recipient stored meanwhile by another write, a first one or one for a
+     * new pair, stays on the server too, also for a caller who manages the
+     * room, and its recipient is refused (../server at cf4a1735f7); the mock
+     * does not model it.
      *
      * An entry for the active recovery key (`setRecoveryKey`) is decided
      * apart (../server at 40671cb406): every such entry must be canonical

@@ -287,6 +287,8 @@ export const RecoveryKeyTrust = ({
   const passKeyId =
     isUnlocked &&
     state.outcome === "trusted" &&
+    // Enabled again, the key is held as disabled until the trust is decided anew.
+    !state.key?.disabled &&
     state.recordRead &&
     state.decision === "allowed"
       ? state.key?.id

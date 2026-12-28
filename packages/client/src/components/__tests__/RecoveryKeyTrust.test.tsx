@@ -666,6 +666,34 @@ describe("The pass over existing files starts from the trust of the client", () 
     expect(screen.queryAllByRole("dialog")).toHaveLength(0);
   });
 
+  it("Key disabled in the settings and enabled again", async () => {
+    await recorded("allowed");
+    const trustedAtStart: (string | undefined)[] = [];
+    pass.run.mockImplementation(async () => {
+      trustedAtStart.push(getTrustedRecoveryKey()?.id);
+      return "done";
+    });
+    const view = render(trust());
+    await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
+
+    view.rerender(
+      <RecoveryKeyTrust
+        activeRecoveryKey={null}
+        disabledRecoveryKey={KEY}
+        userId={USER_ID}
+        setSecondaryProgressBarData={progress}
+      />,
+    );
+    await waitFor(() => expect(getTrustState().key?.disabled).toBe(true));
+    await pause(20);
+    expect(pass.run).toHaveBeenCalledTimes(1);
+
+    view.rerender(trust());
+    await waitFor(() => expect(getTrustedRecoveryKey()?.id).toBe(KEY.id));
+    await pause(20);
+    expect(trustedAtStart).toEqual([KEY.id, KEY.id]);
+  });
+
   it("starts when the user allows", async () => {
     await writeRecord(true);
     render(trust(KEY, true));

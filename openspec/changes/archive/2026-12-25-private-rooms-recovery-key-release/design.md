@@ -365,6 +365,24 @@ released client and the pages of the SDK were not part of this run.
 The server logged no error about the key. The note for accounts of SSO and LDAP was again not
 part of the run.
 
+Run again on 2026-12-28 for the fixes of the pull request review, with the same server and the
+client at `04bbde6a22d`, on a new portal.
+
+| What | Result |
+|---|---|
+| Portal without a key, two rooms with files, invitations | No request of the recovery key |
+| Key created, the answer lost and two reads of the settings failed | The server had stored the key, the repeated request got 409, the next read found it, and the tab showed the key with no error |
+| Upload with the entry of the recovery key held back | The members got their entries 0.1 s later, and one opened the file while the entry was still held |
+| Access returned over two rooms while the user's room stays open | 5 of 5 and 7 of 7 returned. After one file was opened the notice came, and all five names showed with no reload |
+| The same for a member who may only view the room | The files open. The server does not let this member replace an entry, so there is no notice, and the other names show when the room is opened again |
+| Key replaced and trusted while a run of the pass was held at a write | The server skipped the entries for the former key, a new run started at once, 7 of 7 prepared |
+| Key disabled and enabled, the first read of the settings outdated each time | The second read, 2 s after the announcement, brought the state; nothing was written for the disabled key |
+| File uploaded while the key was disabled | Prepared when the page was opened again, not at once. Changed by `private-rooms-pass-after-enabled-key` and run again on the same portal: prepared 0.1 s after the settings were read |
+| Profiles of the people with returned files that could not be read, and answers out of order | The error was shown and the action stayed available; a late answer left the open dialog as it was, and the dialog of the next person started with the fingerprint not compared |
+
+The server logged no error about the key. The pages of the SDK were not part of this run. That
+the dialogs of the tab follow a change of the stores while they are open was not provoked.
+
 ## The pass in Safari
 
 Run on 2026-12-23 on the branch at `7ffe45ee654`, on macOS 27.4 with an Apple M2.

@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "سيتم تحويل الملفات التالية إلى تنسيق Office Open XML للتحرير بشكل أسرع:",
   "ConversionMessage": "سيتم تحويل جميع المستندات التي تقوم بتحميلها إلى تنسيق Office Open XML (docx أو xlsx أو pptx) للتحرير بشكل أسرع.",
+  "ConversionOtherFilesNote": "سيتم تحميل الملفات الأخرى بتنسيقاتها الأصلية.",
   "ConvertedFileDestination": "سيتم إنشاء نسخة الملف في المجلد <strong>{{folderTitle}}</strong>.",
   "FileUploadTitle": "رفع الملف",
   "InfoCreateFileIn": "تم إنشاء ملف '{{fileTitle}}' الجديد في '{{folderTitle}}'"

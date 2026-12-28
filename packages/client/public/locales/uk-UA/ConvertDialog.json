@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "Для швидшого редагування у формат Office Open XML буде конвертовано такі файли:",
   "ConversionMessage": "Усі документи, які ви передаєте, буде конвертовано в формат Office Open XML (docx, xlsx або pptx) для більш швидкого редагування.",
+  "ConversionOtherFilesNote": "Інші файли буде передано у власних форматах.",
   "ConvertedFileDestination": "Копію файлу буде створено у папці <strong>{{folderTitle}}</strong>.",
   "FileUploadTitle": "Передавання файлу",
   "InfoCreateFileIn": "Новий файл '{{fileTitle}}' створено в '{{folderTitle}}'"

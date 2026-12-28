@@ -1,0 +1,22 @@
+{
+  "key_path": "ManageInStripe",
+  "content": "Manage in Stripe",
+  "content_en_sha1_hash": "eecbb80bf0fdd7c175e8077b14c30d1df5356372",
+  "created_at": "2026-12-23T14:48:03.043Z",
+  "updated_at": "2026-12-23T14:49:12.137Z",
+  "comment": {
+    "text": "Primary button with an external-link icon on the Payment method page of Billing. Opens the Stripe customer portal in a new tab to manage the linked card and customer details. Short imperative verb phrase; Stripe is a product name and stays untranslated.",
+    "is_auto": true,
+    "updated_at": "2026-12-23T14:49:12.137Z",
+    "model": "claude-opus-5-6"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

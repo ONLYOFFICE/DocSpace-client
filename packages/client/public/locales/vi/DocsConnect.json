@@ -28,7 +28,7 @@
   "ChipFormats": "Hơn 50 định dạng",
   "ChipPlugins": "Plugin & macro",
   "ChipTenantsKeys": "Phiên bản & khóa của riêng bạn",
-  "ChipWhiteLabel": "Gắn nhãn trắng (Dev Pack)",
+  "ChipWhiteLabel": "Đổi thương hiệu (Dev Pack)",
   "ConnectedBanner": "<1>Đã kết nối với {{organizationName}} {{editorsName}}.</1> {{organizationName}} {{editorsName}} của bạn hiện đang sử dụng các trình chỉnh sửa do {{service}} cung cấp.",
   "ConnectToDocs": "Kết nối với {{organizationName}} {{editorsName}}",
   "CopySecretKey": "Sao chép khóa bí mật",

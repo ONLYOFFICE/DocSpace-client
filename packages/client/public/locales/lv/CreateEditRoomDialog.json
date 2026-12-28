@@ -35,7 +35,7 @@
   "RoomEditing": "Telpas rediģēšana",
   "RootFolderLabel": "Root Folder",
   "StorageDescription": "Katrai telpai ir noteikta uzglabāšanas kvota. Varat mainīt šo vērtību vai izslēgt krātuves ierobežojumu.",
-  "StorageDescriptionAgent": "Pārvaldniekam iestatīts uzglabāšanas kvotas limits. Jūs varat mainīt šo vērtību vai izslēgt uzglabāšanas limitu.",
+  "StorageDescriptionAgent": "Uzglabāšanas kvota ir iestatīta katram aģentam. Jūs varat mainīt šo vērtību vai izslēgt uzglabāšanas limitu.",
   "StorageDescriptionFormSpace": "Katrai telpai ir noteikta uzglabāšanas kvota. Varat mainīt šo vērtību vai izslēgt krātuves ierobežojumu.",
   "StorageDescriptionKnowledgeBase": "Krātuves kvota iestatīta katrai zināšanu bāzei. Jūs varat mainīt šo vērtību vai izslēgt krātuves ierobežojumu.",
   "StorageDescriptionSkillSet": "Krātuves kvota iestatīta katrai prasmju kopai. Jūs varat mainīt šo vērtību vai izslēgt krātuves ierobežojumu.",

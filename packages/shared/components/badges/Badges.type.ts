@@ -55,6 +55,7 @@ type ItemData = {
   isEditing?: boolean;
   isRoom?: boolean;
   pinned?: boolean;
+  newRoom?: boolean;
   isFolder: boolean;
   mute: boolean;
   rootFolderId: number;
@@ -99,6 +100,7 @@ export type BadgesProps = {
   isTemplatesFolder?: boolean;
   onCreateRoom?: () => void;
   newFilesBadge?: React.ReactElement;
+  pluginBadges?: React.ReactElement | null;
   className?: string;
   isExtsCustomFilter?: boolean;
   customFilterExternalLink?: string;

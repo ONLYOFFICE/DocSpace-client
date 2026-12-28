@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "De volgende bestanden worden geconverteerd naar de Office Open XML-indeling voor snellere bewerking:",
   "ConversionMessage": "Alle documenten die u uploadt zullen worden geconverteerd naar Office Open XML-indeling (docx, xlsx of pptx) voor snellere bewerking.",
+  "ConversionOtherFilesNote": "De andere bestanden worden in hun eigen indeling geüpload.",
   "ConvertedFileDestination": "De kopie van het bestand zal worden aangemaakt in de <strong>{{folderTitle}}</strong>.",
   "FileUploadTitle": "Bestand uploaden",
   "InfoCreateFileIn": "Het nieuwe bestand '{{fileTitle}}' is aangemaakt in '{{folderTitle}}'"

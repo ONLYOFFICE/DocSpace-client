@@ -60,6 +60,7 @@ import type {
   IProfileFieldItem,
   IInfoPanelWidgetItem,
   IArticleBadgeItem,
+  IItemBadgeItem,
   IThemeItem,
   ISettingsTabItem,
   ISettings,
@@ -83,6 +84,7 @@ import type {
   IProfileFieldPlugin,
   IInfoPanelWidgetPlugin,
   IArticleBadgePlugin,
+  IItemBadgePlugin,
   IThemePlugin,
   ISettingsTabPlugin,
   IPlugin,
@@ -90,6 +92,7 @@ import type {
   ISettingsPlugin,
   ButtonGroup,
   IFloatingOperationsButton,
+  INotificationCard,
   IPostMessageCallbackMessage,
   IPostMessagePlugin,
   IMediaViewer,
@@ -136,6 +139,10 @@ export type {
 //Extended client-side types
 export interface IFloatingOperationsButtonClient
   extends IFloatingOperationsButton {
+  pluginName: string;
+}
+
+export interface INotificationCardClient extends INotificationCard {
   pluginName: string;
 }
 
@@ -250,6 +257,10 @@ export interface IArticleBadgeItemClient extends IArticleBadgeItem {
   pluginName: string;
 }
 
+export interface IItemBadgeItemClient extends IItemBadgeItem {
+  pluginName: string;
+}
+
 export interface IMediaViewerClient extends IMediaViewer {
   pluginName: string;
 }
@@ -345,7 +356,8 @@ export type TPlugin = {
   Partial<IInfoPanelWidgetPlugin> &
   Partial<IThemePlugin> &
   Partial<ISettingsTabPlugin> &
-  Partial<IArticleBadgePlugin>;
+  Partial<IArticleBadgePlugin> &
+  Partial<IItemBadgePlugin>;
 
 export interface TMessageActionsParams {
   message: IMessage;
@@ -366,6 +378,8 @@ export interface TMessageActionsParams {
   addPluginFloatingOperations?: PluginStore["addPluginFloatingOperations"];
   removePluginFloatingOperations?: PluginStore["removePluginFloatingOperations"];
   updatePluginFloatingOperations?: PluginStore["updatePluginFloatingOperations"];
+  showNotificationCard?: PluginStore["showNotificationCard"];
+  closeNotificationCard?: PluginStore["closeNotificationCard"];
   updateContextMenuItems?: PluginStore["updateContextMenuItems"];
   updateInfoPanelItems?: PluginStore["updateInfoPanelItems"];
   updateMainButtonItems?: PluginStore["updateMainButtonItems"];
@@ -380,6 +394,7 @@ export interface TMessageActionsParams {
   updateInfoPanelWidgetItems?: PluginStore["updateInfoPanelWidgetItems"];
   updateSettingsTabItems?: PluginStore["updateSettingsTabItems"];
   updateArticleBadgeItems?: PluginStore["updateArticleBadgeItems"];
+  updateItemBadgeItems?: PluginStore["updateItemBadgeItems"];
   closeMobileArticle?: PluginStore["closeMobileArticle"];
   updateFileItems?: PluginStore["updateFileItems"];
   updatePlugin?: PluginStore["updatePlugin"];

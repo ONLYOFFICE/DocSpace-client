@@ -136,6 +136,7 @@ const Badges = ({
   isTemplatesFolder,
   onCreateRoom,
   newFilesBadge,
+  pluginBadges,
   className,
   isExtsCustomFilter,
   customFilterExternalLink,
@@ -152,6 +153,7 @@ const Badges = ({
     isEditing,
     isRoom,
     pinned,
+    newRoom,
     isFolder,
     mute,
     rootFolderId,
@@ -623,6 +625,17 @@ const Badges = ({
           {...unpinIconProps}
         />
       ) : null}
+      {isRoom && newRoom ? (
+        <BadgeWrapper isTile={isTile}>
+          <Badge
+            {...commonBadgeProps}
+            noHover
+            className="badge-version badge-new-room tablet-badge icons-group"
+            label={t("Common:New")}
+            dataTestId="new_room_badge"
+          />
+        </BadgeWrapper>
+      ) : null}
       {isTemplatesFolder && isTile ? (
         <IconButton
           iconName={CreateRoomReactSvgUrl}
@@ -641,6 +654,7 @@ const Badges = ({
         <div className={styles.badgeWrapperNewBadge}>{newFilesBadge}</div>
       ) : null}
       {showNew && isTile && !isRoom ? newFilesBadge : null}
+      {pluginBadges}
 
       {isFolder && isTile && isFavorite && !isPublicRoom && !isTrashFolder ? (
         <IconButton

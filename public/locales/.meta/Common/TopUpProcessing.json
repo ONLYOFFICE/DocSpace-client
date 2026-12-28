@@ -1,0 +1,22 @@
+{
+  "key_path": "TopUpProcessing",
+  "content": "Your {{amount}} top-up from {{date}} is still processing",
+  "content_en_sha1_hash": "9e291a67ce4f8e693f606fb4e71167ec04f7717a",
+  "created_at": "2026-12-23T14:48:21.579Z",
+  "updated_at": "2026-12-23T14:49:12.137Z",
+  "comment": {
+    "text": "Bold title of the warning in the wallet top-up dialog when one earlier top-up is not completed yet. {{amount}} is a formatted sum with currency, {{date}} is the formatted date the top-up was made. No trailing period; a description follows below.",
+    "is_auto": true,
+    "updated_at": "2026-12-23T14:49:12.137Z",
+    "model": "claude-opus-5-6"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

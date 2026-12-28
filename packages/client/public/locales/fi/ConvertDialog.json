@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "Seuraavat tiedostot muunnetaan Office Open XML -muotoon muokkaamisen nopeuttamiseksi:",
   "ConversionMessage": "Kaikki lähettämäsi asiakirjat muunnetaan Office Open XML -muotoon (docx, xlsx tai pptx) muokkaamisen nopeuttamiseksi.",
+  "ConversionOtherFilesNote": "Muut tiedostot lähetetään omissa muodoissaan.",
   "ConvertedFileDestination": "Tiedoston kopio luodaan <strong>{{folderTitle}}</strong> kansioon.",
   "FileUploadTitle": "Tiedosto ladattu",
   "InfoCreateFileIn": "Uusi tiedosto '{{fileTitle}}' on luotu kohteeseen '{{folderTitle}}'"

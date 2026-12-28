@@ -210,6 +210,10 @@
     @include mixins.tablet-and-below {
       opacity: 1;
     }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
   }
 
   &:hover,

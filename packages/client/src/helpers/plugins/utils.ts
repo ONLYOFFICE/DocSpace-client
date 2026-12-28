@@ -73,6 +73,8 @@ export const messageActions = ({
   addPluginFloatingOperations,
   removePluginFloatingOperations,
   updatePluginFloatingOperations,
+  showNotificationCard,
+  closeNotificationCard,
   updateContextMenuItems,
   updateInfoPanelItems,
   updateMainButtonItems,
@@ -87,6 +89,7 @@ export const messageActions = ({
   updateInfoPanelWidgetItems,
   updateSettingsTabItems,
   updateArticleBadgeItems,
+  updateItemBadgeItems,
   updateFileItems,
   updateCreateDialogProps,
   updatePlugin,
@@ -198,6 +201,21 @@ export const messageActions = ({
         }
         break;
 
+      case PluginActions.showNotificationCard:
+        if (message.notificationCardProps) {
+          showNotificationCard?.({
+            ...message.notificationCardProps,
+            pluginName,
+          });
+        }
+        break;
+
+      case PluginActions.closeNotificationCard:
+        if (message.notificationCardId) {
+          closeNotificationCard?.(pluginName, message.notificationCardId);
+        }
+        break;
+
       case PluginActions.showCreateDialogModal:
         if (message.createDialogProps) {
           const payload = {
@@ -295,6 +313,10 @@ export const messageActions = ({
         break;
       case PluginActions.updateArticleBadgeItems:
         updateArticleBadgeItems?.(pluginName);
+
+        break;
+      case PluginActions.updateItemBadgeItems:
+        updateItemBadgeItems?.(pluginName);
 
         break;
       case PluginActions.updateFileItems:

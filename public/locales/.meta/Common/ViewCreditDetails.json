@@ -1,0 +1,22 @@
+{
+  "key_path": "ViewCreditDetails",
+  "content": "View credit details",
+  "content_en_sha1_hash": "90e83117780f6d00efb3f1ef4adc24c1c18cf726",
+  "created_at": "2026-12-23T14:48:24.915Z",
+  "updated_at": "2026-12-23T14:49:12.137Z",
+  "comment": {
+    "text": "Link with an info icon in the invoice history of Billing, shown instead of the invoice link for a subscription credit, which has no invoice. Clicking it opens a tooltip explaining the credit. Short imperative verb phrase; credit is a sum added to the wallet, not a loan.",
+    "is_auto": true,
+    "updated_at": "2026-12-23T14:49:12.137Z",
+    "model": "claude-opus-5-6"
+  },
+  "usage": [],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

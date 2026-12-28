@@ -141,6 +141,7 @@ export type TItem = {
   isArchive?: boolean;
   tags?: string[];
   pinned?: boolean;
+  newRoom?: boolean;
   viewAccessibility?: TFileViewAccessibility;
   mute?: boolean;
   inRoom?: boolean;

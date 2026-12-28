@@ -1,5 +1,7 @@
 {
+  "ConversionListMessage": "Skedarët e mëposhtëm do të konvertohen në formatin Office Open XML për redaktim më të shpejtë:",
   "ConversionMessage": "Të gjitha dokumentet që ndarkoni do të konvertohen në formatin Office Open XML (docx, xlsx ose pptx) për redaktim më të shpejtë.",
+  "ConversionOtherFilesNote": "Skedarët e tjerë do të ngarkohen në formatet e tyre.",
   "ConvertedFileDestination": "Kopja e skedarit dp të krijohet në dosjen<strong>{{folderTitle}}</strong>.",
   "FileUploadTitle": "Ngarkimi skedarit",
   "InfoCreateFileIn": "Skedari i ri '{{fileTitle}}' është krijuar në '{{folderTitle}}'"

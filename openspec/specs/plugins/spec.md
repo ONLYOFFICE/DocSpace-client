@@ -5,8 +5,8 @@
 Defines how the web client manages web plugins on the Plugin SDK page of Developer Tools: the workspace plugins, the
 plugins a member adds for themselves (personal plugins) and, for an administrator, the members' ones; what the
 Plugins tab of Integration offers; and how a running plugin extends the client: the entries it adds to context menus,
-the main button, the sidebar, the profile, the portal settings, the info panel and the Home page, the files and events it handles, the
-dialogs and selectors it opens, and who sees each of its entries.
+the main button, the sidebar, the rooms in the list, the profile, the portal settings, the info panel and the Home
+page, the files and events it handles, the dialogs and selectors it opens, and who sees each of its entries.
 
 Server counterpart: `../server/openspec/specs/plugins` (installation-wide switches, listing, upload, package rules,
 switching, stored settings, deletion, change events) and, for personal plugins, the open server change
@@ -233,6 +233,11 @@ newest and the rest behind `Common:AndMore`. A plugin that fails SHALL be left o
 - **WHEN** a plugin counts 4 messages for Rooms and no room has new files
 - **THEN** the Rooms badge shows 4 and its panel lists the plugin's messages only
 
+#### Scenario: Messages still loading
+
+- **WHEN** a user opens the panel while a plugin that counts 5 messages is still loading them
+- **THEN** the plugin's group shows three placeholder rows and a line for the rest
+
 #### Scenario: Only plugin of a section without new files fails
 
 - **WHEN** a user opens the badge of a section that has no new files and its only plugin fails to load its messages
@@ -242,6 +247,18 @@ newest and the rest behind `Common:AndMore`. A plugin that fails SHALL be left o
 
 - **WHEN** a user opens the badge of a section whose new files fail to load while a plugin's messages do load
 - **THEN** an error toast is shown, the messages stay, and Mark read marks only them
+
+### Requirement: Plugin messages on the rooms in the list
+
+A plugin SHALL add a number of its own to a room in the list, shown as one with the room's new files and without them
+too, but not on a private room, a template, an archived room, an item of AI Chat or a public room opened by link. The
+panel that opens from it SHALL list the plugin's messages about that room only, above its new files, and Mark read
+there SHALL leave them as they are.
+
+#### Scenario: Unread messages of a room's chat
+
+- **WHEN** a plugin counts 3 for one room and 1 for another, and neither has new files
+- **THEN** the rows show 3 and 1, and the panel of the first room lists its messages and not those of the second
 
 ### Requirement: Marking a section's plugin messages read
 
@@ -254,6 +271,38 @@ they are listed.
 
 - **WHEN** a user marks a section read and the plugin's own marking fails
 - **THEN** the new files are marked read, the panel closes and a toast says `Common:SomethingWentWrong`
+
+### Requirement: Plugin badges on the rooms
+
+A plugin SHALL put a badge on the rooms it names, for the people its filters name: an icon, a short label and a
+tooltip, beside the room's own badges. Tiles SHALL leave out a label that is a text, phones every label. A click SHALL
+run the plugin's action and leave the room closed. Private rooms, room templates, archived rooms and AI Chat's items
+SHALL have none. When a room has several, the first by plugin name SHALL be shown and the rest open from a counter.
+
+#### Scenario: Badge that changes
+
+- **WHEN** a user clicks the badge of a room and its plugin sets another label
+- **THEN** the badge shows the new label, and the user stays in the list of rooms
+
+#### Scenario: Badges of two plugins
+
+- **WHEN** two plugins put a badge on the same room
+- **THEN** the room shows one badge and `+1`, and a click on `+1` lists the other one by its tooltip with its action
+
+#### Scenario: Badge without an action
+
+- **WHEN** a user clicks or double-clicks a badge its plugin gave no action
+- **THEN** the click shows the badge's tooltip, and the room is neither selected nor opened
+
+#### Scenario: Counter from the keyboard
+
+- **WHEN** a user presses Enter on the counter
+- **THEN** the other badges open and none of their actions runs until Enter is pressed on one of them
+
+#### Scenario: Action that fails
+
+- **WHEN** the action of a badge fails
+- **THEN** a toast titled with the plugin's name says `Common:SomethingWentWrong`
 
 ### Requirement: Profile entries
 
@@ -341,6 +390,68 @@ its own. Its file selector SHALL NOT offer the AI chat section unless the plugin
 
 - **WHEN** a plugin opens the file selector without asking for the AI chat
 - **THEN** the AI chat section is not offered
+
+### Requirement: Notification cards of plugins
+
+A plugin SHALL be able to ask the user for an answer on any page of the client with a card in the top corner: a picture,
+a title, a text and up to two buttons. The card SHALL NOT block the page or take the focus. A plugin has one card at a
+time, and the cards of at most three plugins are shown, with the toasts under them. A button or the plugin itself closes
+the card; the cross, Escape and the end of its time also report that it got no answer.
+
+#### Scenario: Answer to a card
+
+- **WHEN** the user presses a button of the card
+- **THEN** the card closes and the plugin's action for that button runs, or an error names the plugin if it fails
+
+#### Scenario: Double click on an answer
+
+- **WHEN** the user double-clicks a button of a card and the next card takes its place
+- **THEN** only the first card is answered
+
+#### Scenario: Enter on an answer
+
+- **WHEN** the user answers a card with Enter, even if the key is held down
+- **THEN** a dialog that is open or that the answer opens is not confirmed, and the selected item is not opened
+
+#### Scenario: Card shown again
+
+- **WHEN** a plugin shows a card with the same id, and then one with another id
+- **THEN** the first updates the card on the screen and starts its time over, the second replaces it
+
+#### Scenario: Time of a waiting card
+
+- **WHEN** the time of a card runs out while the card waits for a free place
+- **THEN** the card is reported as unanswered and never appears
+
+#### Scenario: Answered in another tab
+
+- **WHEN** the plugin closes its card by its id
+- **THEN** the card disappears and is not reported as unanswered
+
+#### Scenario: Card over an open dialog
+
+- **WHEN** a plugin shows a card while a dialog is open
+- **THEN** the card stands above the dialog, and an answer to it leaves the dialog open
+
+#### Scenario: Cards on a low screen
+
+- **WHEN** the cards do not fit the height of the window
+- **THEN** they scroll, and a toast under them stays in the window
+
+#### Scenario: Card that cannot be drawn
+
+- **WHEN** a plugin passes a card the client fails to draw
+- **THEN** that card is left out, and the page and the other cards stay
+
+#### Scenario: Plugin switched off
+
+- **WHEN** the plugin is switched off or hides itself
+- **THEN** its card disappears, and it can show no more of them
+
+#### Scenario: Plugins loaded anew
+
+- **WHEN** the plugin list is loaded anew, as after a change of the profile language
+- **THEN** the cards on the screen disappear, and the plugins can show new ones
 
 ### Requirement: Entries on the Home page
 

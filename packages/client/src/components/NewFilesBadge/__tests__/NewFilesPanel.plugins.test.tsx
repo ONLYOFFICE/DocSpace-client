@@ -67,7 +67,9 @@ vi.mock("../sub-components/NewFilesPanelItem", () => ({
 }));
 
 vi.mock("../sub-components/NewFilesPanelLoader", () => ({
-  NewFilesPanelLoader: () => null,
+  NewFilesPanelLoader: ({ isFirst }: { isFirst: boolean }) => (
+    <div data-testid="new-files-loader">{String(isFirst)}</div>
+  ),
 }));
 
 import { NewFilesPanelComponent } from "../sub-components/NewFilesPanel";
@@ -82,11 +84,15 @@ const loaded = (...ids: string[]): INotificationPanel => ({
   onLoad: async () => ({ notifications: ids.map((id) => message(id)) }),
 });
 
-const pluginItem = (key: string, notifications: INotificationPanel) => ({
+const pluginItem = (
+  key: string,
+  notifications: INotificationPanel,
+  count = 1,
+) => ({
   key,
   section: "files" as const,
   label: `Label of ${key}`,
-  count: 1,
+  count,
   notifications,
   pluginName: `plugin-${key}`,
 });
@@ -95,6 +101,7 @@ const renderPanel = (
   pluginItems: ReturnType<typeof pluginItem>[],
   hasNewFiles = true,
   folderId: string | number = 7,
+  isRoom = false,
 ) => {
   const markAsRead = vi.fn();
   const onClose = vi.fn();
@@ -112,6 +119,7 @@ const renderPanel = (
       <NewFilesPanelComponent
         position={{ top: 0, left: 0, maxHeight: 400 }}
         folderId={folderId}
+        isRoom={isRoom}
         hasNewFiles={hasNewFiles}
         pluginItems={items}
         onClose={onClose}
@@ -159,6 +167,34 @@ describe("NewFilesPanel: plugin messages above the new files", () => {
       groups()[1].compareDocumentPosition(files) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+  });
+
+  it.each([
+    ["a row per message", 2, false, 2],
+    ["three rows and the link's line for more messages", 5, false, 4],
+    ["one row in a room, whose number may count something else", 5, true, 1],
+  ])("draws %s while they load", (_, count, isRoom, lines) => {
+    renderPanel(
+      [pluginItem("chats", { onLoad: () => new Promise(() => {}) }, count)],
+      true,
+      7,
+      isRoom,
+    );
+
+    expect(
+      screen.getByTestId("plugin_notifications_loader").children,
+    ).toHaveLength(lines);
+  });
+
+  it.each([
+    ["under the messages", [pluginItem("chats", loaded("a"))], "false"],
+    ["alone", [], "true"],
+  ])("draws the files' placeholder %s as their list", (_, items, isFirst) => {
+    getNewFolderFiles.mockReturnValue(new Promise(() => {}));
+
+    renderPanel(items);
+
+    expect(screen.getByTestId("new-files-loader").textContent).toBe(isFirst);
   });
 
   it("shows the three newest messages and the rest on the link", async () => {

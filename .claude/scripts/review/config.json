@@ -7,5 +7,21 @@
   ],
   "submodules": "auto",
   "maxCommitsAhead": 500,
-  "maxDiffLines": 3000
+  "maxDiffLines": 3000,
+  "relatedRepos": [
+    "DocSpace-client",
+    "DocSpace-server",
+    "DocSpace-buildtools",
+    "DocSpace",
+    "docspace-ui-kit-react",
+    "docspace-plugin-sdk",
+    "docspace-plugins",
+    "docspace-sdk-js",
+    "docspace-typescript-sdk",
+    "agent-skills",
+    "onlyoffice-ai-chat",
+    "onlyoffice-meet",
+    "onlyoffice-chat"
+  ],
+  "checkoutRoots": ["..", "../.."]
 }

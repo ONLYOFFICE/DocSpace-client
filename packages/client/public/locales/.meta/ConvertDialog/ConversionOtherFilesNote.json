@@ -3,7 +3,7 @@
   "content": "The other files will be uploaded in their own formats.",
   "content_en_sha1_hash": "b1ec9d2f2d31ecdc33bbc6dad01c2101690463fb",
   "created_at": "2026-12-22T07:58:44.000Z",
-  "updated_at": "2026-12-22T07:58:44.000Z",
+  "updated_at": "2026-12-23T14:48:32.984Z",
   "comment": {
     "text": "Upload confirmation dialog: shown under the files to convert when the same upload also holds files that need no conversion (e.g. PDF, DOCX), to say those stay as they are.",
     "is_auto": true,
@@ -13,8 +13,8 @@
   "usage": [
     {
       "file_path": "/packages/client/src/components/dialogs/ConvertDialog/index.js",
-      "line_number": 210,
-      "context": ") : null}\n{uploadFiles.length && hasFilesWithoutConversion ? (\n<Text className={styles.conversionNote}>\n{t(\"ConversionOtherFilesNote\")}\n</Text>\n) : null}\n",
+      "line_number": 200,
+      "context": "getIcon={(extension) => getIcon(32, extension)}\n />\n ) : null}\n {uploadFiles.length && hasFilesWithoutConversion ? (\n <Text className={styles.conversionNote}>\n {t(\"ConversionOtherFilesNote\")}\n </Text>\n ) : null}\n \n {isXML ? (\n <div style={{ boxSizing: \"border-box\" }}>",
       "module": "/packages/client"
     }
   ],

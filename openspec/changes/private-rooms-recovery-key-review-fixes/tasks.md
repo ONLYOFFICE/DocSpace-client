@@ -8,7 +8,7 @@ One task is one commit with its tick. Type check in every touched package: `pnpm
 - [x] 1.2 Shared: a failed settings read does not end the registration; one schedule of the repeated reads for the registration and the announcement (`services/encryption`). Verify: unit case "Settings that cannot be read" (`cd packages/shared && pnpm exec vitest run services/encryption/__tests__/recovery-key.test.ts`) and the cases of the schedule in `packages/client/src/store/__tests__/FilesSettingsStore.recoveryKey.test.ts`.
 - [x] 1.3 Client: the marks of the open page are dropped and the names read again when returned access is announced (`components/RecoveryKeyTrust.tsx`). Verify: unit case "Files marked before the return" in `RecoveryKeyTrust.test.tsx`.
 - [x] 1.4 Shared: an announcement is settled by the id and the state (`recovery-key-announcement.ts`). Verify: unit case "State appears on a later read" in `FilesSettingsStore.recoveryKey.test.ts`.
-- [ ] 1.5 Client: **Restore access** works without the profile (`OrganizationKeyCommon.tsx`, `OrganizationKeyIssued.tsx`). Verify: unit case "Profile that could not be read" in `OrganizationKeyIssued.test.tsx`.
+- [x] 1.5 Client: **Restore access** works without the profile (`OrganizationKeyCommon.tsx`, `OrganizationKeyIssued.tsx`). Verify: unit case "Profile that could not be read" in `OrganizationKeyIssued.test.tsx`.
 
 ## 2. Upload and code written twice
 

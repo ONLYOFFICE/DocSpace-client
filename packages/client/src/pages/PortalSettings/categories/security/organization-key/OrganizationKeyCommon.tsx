@@ -62,20 +62,26 @@ import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-clos
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 import { useRefocusAfterFailure } from "@docspace/shared/dialogs/key-dialog-refocus";
 
-/** Profiles by id, each asked for once; a removed person has none to read. */
+/**
+ * Profiles by id, each asked for once; one that could not be read is asked for
+ * again with the next list, or by the third value, which reports the error.
+ */
 export const usePeople = () => {
   const [people, setPeople] = useState<Record<string, TUser>>({});
   const asked = useRef(new Set<string>());
+  const loadPerson = useCallback(async (id: string): Promise<TUser> => {
+    const user: TUser = await getUserById(id);
+    setPeople((known) => ({ ...known, [id]: user }));
+    return user;
+  }, []);
   const loadPeople = useCallback((ids: string[]) => {
     ids.forEach((id) => {
       if (asked.current.has(id)) return;
       asked.current.add(id);
-      getUserById(id)
-        .then((user: TUser) => setPeople((known) => ({ ...known, [id]: user })))
-        .catch(() => {});
+      loadPerson(id).catch(() => asked.current.delete(id));
     });
-  }, []);
-  return [people, loadPeople] as const;
+  }, [loadPerson]);
+  return [people, loadPeople, loadPerson] as const;
 };
 
 /** A person on the tab: avatar, name and a secondary line; a placeholder while the profile loads. */

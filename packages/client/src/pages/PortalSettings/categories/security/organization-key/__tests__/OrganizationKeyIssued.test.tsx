@@ -67,7 +67,9 @@ vi.mock("SRC_DIR/components/dialogs/RestoreAccessDialog", () => ({
 vi.mock("../OrganizationKeyAdmins", () => ({ OrganizationKeyAdmins: () => null }));
 vi.mock("../OrganizationKeyRooms", () => ({ OrganizationKeyRooms: () => null }));
 
+import { getUserById } from "@docspace/shared/api/people";
 import { getFormerRecoveryKeyUsers } from "@docspace/shared/api/privacy";
+import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 
 import OrganizationKey from "..";
 
@@ -136,6 +138,23 @@ describe("The tab names the people whose returned files rest on a former key", (
     await waitFor(() => expect(screen.queryByText("Name of u2")).toBeNull());
     expect(screen.queryByTestId("restore")).toBeNull();
     expect(screen.getByText("Name of u1")).toBeInTheDocument();
+  });
+
+  it("Profile that could not be read", async () => {
+    const failure = new Error("no answer");
+    vi.mocked(getUserById).mockRejectedValueOnce(failure).mockRejectedValueOnce(failure);
+    vi.mocked(getFormerRecoveryKeyUsers).mockResolvedValue({ users: users("u1"), hasMore: false });
+    renderTab([ordinary]);
+    const restore = await screen.findByRole("button", { name: "Common:RestoreAccess" });
+    expect(toastr.error).not.toHaveBeenCalled();
+
+    await userEvent.click(restore);
+    await waitFor(() => expect(toastr.error).toHaveBeenCalledWith(failure));
+    expect(screen.queryByTestId("restore")).toBeNull();
+
+    await userEvent.click(restore);
+    expect(await screen.findByTestId("restore")).toHaveTextContent("u1 Name of u1");
+    expect(screen.getByText("Name of u1", { exact: true })).toBeInTheDocument();
   });
 
   it("Several pages", async () => {

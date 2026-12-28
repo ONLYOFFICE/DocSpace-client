@@ -63,7 +63,7 @@ export const OrganizationKeyIssued = ({
   isPhraseKnown: boolean;
 }) => {
   const { t } = useTranslation(["Common"]);
-  const [people, loadPeople] = usePeople();
+  const [people, loadPeople, loadPerson] = usePeople();
   const [page, setPage] = useState<TPage | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [restoreFor, setRestoreFor] = useState<{ id: string; displayName: string } | null>(null);
@@ -88,6 +88,15 @@ export const OrganizationKeyIssued = ({
   useEffect(() => {
     void load();
   }, [load]);
+
+  const onRestore = async (userId: string) => {
+    try {
+      const { displayName } = people[userId] ?? (await loadPerson(userId));
+      setRestoreFor({ id: userId, displayName: Encoder.htmlDecode(displayName) });
+    } catch (error) {
+      toastr.error(error as Error);
+    }
+  };
 
   return (
     <>
@@ -122,13 +131,7 @@ export const OrganizationKeyIssued = ({
                       label={t("Common:RestoreAccess")}
                       testId="organization_key_issued_restore"
                       scale={false}
-                      isDisabled={!person}
-                      onClick={() =>
-                        setRestoreFor({
-                          id: userId,
-                          displayName: Encoder.htmlDecode(person.displayName),
-                        })
-                      }
+                      onClick={() => onRestore(userId)}
                     />
                   </div>
                 );

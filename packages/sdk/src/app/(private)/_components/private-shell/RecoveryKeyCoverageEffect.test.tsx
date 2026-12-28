@@ -153,6 +153,20 @@ describe("SDK covers existing files of the open room only", () => {
     expect(env.report).toHaveBeenCalledTimes(2);
   });
 
+  // Spec: private-rooms/encryption-core, "Existing files are covered by a pass in the background"
+  it("Decision taken back and given again", async () => {
+    await render();
+    const allowed = env.state;
+
+    env.state = { ...allowed, decision: "declined" };
+    await render();
+    expect(env.report).toHaveBeenCalledTimes(1);
+
+    env.state = allowed;
+    await render();
+    expect(env.report).toHaveBeenCalledTimes(2);
+  });
+
   it("Client tab runs the pass", async () => {
     setLocks(fakeLocks([`${COVERAGE_LOCK_PREFIX}11111111-1111-4111-8111-111111111111`]));
 

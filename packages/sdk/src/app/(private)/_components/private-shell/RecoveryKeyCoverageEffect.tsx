@@ -73,14 +73,15 @@ const RecoveryKeyCoverageEffect: React.FC = observer(() => {
       ? `${roomId}:${trust.key?.id}`
       : undefined;
 
-  const isKeyLost = trust.outcome === "none" || !!trust.key?.disabled;
+  const isRunOver =
+    trust.outcome === "none" || !!trust.key?.disabled || trust.decision === "declined";
   React.useEffect(() => {
-    if (!isUnlocked || isKeyLost) startedFor.current = null;
+    if (!isUnlocked || isRunOver) startedFor.current = null;
     if (!run || !userId || !roomId || startedFor.current === run) return;
     startedFor.current = run;
     // A run that fails waits for the next opening; the server keeps the state.
     void runRecoveryKeyPass(userId, undefined, [roomId]).catch(() => undefined);
-  }, [isUnlocked, isKeyLost, run, userId, roomId]);
+  }, [isUnlocked, isRunOver, run, userId, roomId]);
 
   return null;
 });

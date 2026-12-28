@@ -102,6 +102,7 @@ import {
   requestRecoveryKeyReview,
   resetRecoveryKeyTrust,
   resolveOrganizationKey,
+  setRecoveryKeyDecision,
 } from "@docspace/shared/services/encryption/recovery-key-trust";
 import {
   getTofuStore,
@@ -692,6 +693,24 @@ describe("The pass over existing files starts from the trust of the client", () 
     await waitFor(() => expect(getTrustedRecoveryKey()?.id).toBe(KEY.id));
     await pause(20);
     expect(trustedAtStart).toEqual([KEY.id, KEY.id]);
+  });
+
+  // Spec: private-rooms/encryption-core, "Existing files are covered by a pass in the background"
+  it("Decision taken back and given again", async () => {
+    await recorded("allowed");
+    render(trust());
+    await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(1));
+
+    await act(async () => {
+      await setRecoveryKeyDecision(owner(), KEY, "declined");
+    });
+    await pause(20);
+    expect(pass.run).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      await setRecoveryKeyDecision(owner(), KEY, "allowed");
+    });
+
+    await waitFor(() => expect(pass.run).toHaveBeenCalledTimes(2));
   });
 
   it("starts when the user allows", async () => {

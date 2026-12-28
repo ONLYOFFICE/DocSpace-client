@@ -295,7 +295,8 @@ export const RecoveryKeyTrust = ({
       : undefined;
   useEffect(() => {
     // The trust state follows the settings a render later: without a key nothing starts.
-    if (!isUnlocked || !hasRecoveryKey) {
+    // Consent taken back: given again, it covers the files uploaded meanwhile.
+    if (!isUnlocked || !hasRecoveryKey || state.decision === "declined") {
       passFor.current = null;
       return;
     }
@@ -303,7 +304,14 @@ export const RecoveryKeyTrust = ({
     passFor.current = passKeyId;
     // A run that failed waits for the next unlock; the server keeps the state.
     void runPassAsOperation(userId, setSecondaryProgressBarData).catch(() => undefined);
-  }, [isUnlocked, hasRecoveryKey, passKeyId, userId, setSecondaryProgressBarData]);
+  }, [
+    isUnlocked,
+    hasRecoveryKey,
+    state.decision,
+    passKeyId,
+    userId,
+    setSecondaryProgressBarData,
+  ]);
 
   const createdOnOf = (key: SeenRecoveryKey) =>
     key.id === settingsKey?.id ? settingsKey.createdOn : undefined;

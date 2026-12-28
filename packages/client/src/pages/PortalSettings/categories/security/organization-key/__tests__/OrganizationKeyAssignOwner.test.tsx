@@ -407,7 +407,11 @@ describe("A recovery administrator assigns an owner to a private room from the t
     expect(await screen.findByRole("alert")).toHaveTextContent(
       'Common:OrganizationKeyRoomAssignOwnerNeedsKeys {"userName":"Bob"}',
     );
-    expect(screen.getByTestId("organization_key_room_owner_add")).toBeInTheDocument();
+    const offer = screen.getByTestId("organization_key_room_owner_add");
+    expect(offer).toHaveTextContent("Common:RestoreAccess");
+    await actor.click(offer);
+    expect(await screen.findByTestId("restore_access_key")).toBeInTheDocument();
+    expect(addRecoveryRoomMember).not.toHaveBeenCalled();
   });
 
   it("Files that rest on the former key", async () => {
@@ -429,7 +433,6 @@ describe("A recovery administrator assigns an owner to a private room from the t
     vi.mocked(setRecoveryRoomOwner)
       .mockRejectedValueOnce(refusal(409))
       .mockResolvedValueOnce({ roomId: 1, ownerId: "bob" });
-    vi.mocked(addRecoveryRoomMember).mockRejectedValue(refusal(409));
     let session: RecoverySession & { close: () => void };
     vi.mocked(openRecoverySession).mockImplementation(async () => {
       let open = true;
@@ -454,7 +457,6 @@ describe("A recovery administrator assigns an owner to a private room from the t
     await actor.click(screen.getByTestId("organization_key_room_owner_confirm"));
     await actor.click(await screen.findByTestId("organization_key_room_owner_add"));
 
-    await actor.click(screen.getByTestId("organization_key_room_add_confirm"));
     await screen.findByTestId("restore_access_key");
     await actor.click(
       screen.getByRole("checkbox", { name: "Common:RestoreAccessFingerprintCompared" }),

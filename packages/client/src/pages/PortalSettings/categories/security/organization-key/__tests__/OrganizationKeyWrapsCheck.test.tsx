@@ -368,6 +368,26 @@ describe("The files prepared for recovery are checked from the tab", () => {
     expect(onVerified).not.toHaveBeenCalled();
   });
 
+  it.each(["passwordRefused", "passwordBlocked"])(
+    "Password refused after a part was deleted: %s",
+    async (refusal) => {
+      const onDeleted = vi.fn();
+      const { user } = await runWith({ ...twoAuthors, end }, { onDeleted });
+      vi.mocked(deleteBadRecoveryWraps).mockResolvedValue({
+        deleted: 2, left: [twoAuthors.bad[2]], passwordRefused: false, passwordBlocked: false, [refusal]: true,
+      });
+      const dialog = await openDeletion(user);
+      await user.type(within(dialog).getByLabelText("Common:OrganizationKeyCheckWrapsDeletePassword"), "typed{Enter}");
+
+      expect(await screen.findByTestId("organization_key_wraps_deleted")).toHaveTextContent('{"count":2}');
+      expect(screen.getByText('Common:OrganizationKeyCheckWrapsBad {"count":1}')).toBeInTheDocument();
+      expect(screen.queryByTestId("organization_key_wraps_delete_dialog")).toBeNull();
+      expect(screen.getByTestId("organization_key_wraps_delete")).toBeInTheDocument();
+      expect(recordCleanedCheck).not.toHaveBeenCalled();
+      expect(onDeleted).toHaveBeenCalledTimes(1);
+    },
+  );
+
   it("Damaged entries of a full check deleted", async () => {
     const onVerified = vi.fn();
     const onDeleted = vi.fn();

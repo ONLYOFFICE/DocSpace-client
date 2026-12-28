@@ -74,11 +74,11 @@ import { useRefocusAfterFailure } from "@docspace/shared/dialogs/key-dialog-refo
 
 /**
  * Profiles by id, each asked for once. One that could not be read is asked for
- * again with the next list, unless the person was removed and has none; the
- * third value reads one at once and reports the error.
+ * again with the next list, unless the person was removed and has none, and is
+ * `null` until then; the third value reads one at once and reports the error.
  */
 export const usePeople = () => {
-  const [people, setPeople] = useState<Record<string, TUser>>({});
+  const [people, setPeople] = useState<Record<string, TUser | null>>({});
   const asked = useRef(new Set<string>());
   const loadPerson = useCallback(async (id: string): Promise<TUser> => {
     const user: TUser = await getUserById(id);
@@ -91,6 +91,7 @@ export const usePeople = () => {
       asked.current.add(id);
       loadPerson(id).catch((error) => {
         if (answerOf(error)?.status !== 404) asked.current.delete(id);
+        setPeople((known) => ({ ...known, [id]: known[id] ?? null }));
       });
     });
   }, [loadPerson]);
@@ -118,7 +119,7 @@ export const PersonCell = ({
   note,
   isLoading,
 }: {
-  user?: Pick<TUser, "displayName" | "hasAvatar" | "avatarSmall">;
+  user?: Pick<TUser, "displayName" | "hasAvatar" | "avatarSmall"> | null;
   note?: ReactNode;
   isLoading?: boolean;
 }) => {

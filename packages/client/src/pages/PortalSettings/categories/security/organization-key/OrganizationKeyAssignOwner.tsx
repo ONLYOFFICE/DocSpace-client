@@ -74,7 +74,7 @@ export const AssignOwnerDialog = observer(({
 }: {
   room: TRecoveryKeyRoom;
   /** The profile of the present owner; none for a removed one. */
-  owner?: Pick<TUser, "displayName">;
+  owner?: Pick<TUser, "displayName"> | null;
   published: PublishedRecoveryKey;
   onClose: () => void;
 }) => {
@@ -97,13 +97,13 @@ export const AssignOwnerDialog = observer(({
       />
     );
 
-  // The server alone knows the members of the room: adding a member already leads to the hand-out.
   if (isAdding)
     return (
       <AddMemberDialog
         room={room}
         published={published}
         chosen={person}
+        isMember={refusal === "needsKeys"}
         onClose={() => {
           setIsAdding(false);
           setRefusal(null);
@@ -187,7 +187,9 @@ export const AssignOwnerDialog = observer(({
           {canHandOver ? (
             <Button
               label={
-                room.archived ? t("Common:RestoreAccess") : t("Common:OrganizationKeyRoomAddMember")
+                refusal === "needsKeys"
+                  ? t("Common:RestoreAccess")
+                  : t("Common:OrganizationKeyRoomAddMember")
               }
               size={ButtonSize.normal}
               scale

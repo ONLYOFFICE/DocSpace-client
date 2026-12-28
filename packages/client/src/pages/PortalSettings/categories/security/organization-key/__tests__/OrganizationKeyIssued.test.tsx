@@ -171,6 +171,7 @@ describe("The tab names the people whose returned files rest on a former key", (
     vi.mocked(getFormerRecoveryKeyUsers).mockResolvedValue({ users: users("u1"), hasMore: false });
     renderTab([ordinary]);
     const restore = await screen.findByRole("button", { name: "Common:RestoreAccess" });
+    expect(await screen.findByText("Common:Unknown")).toBeInTheDocument();
     expect(toastr.error).not.toHaveBeenCalled();
 
     await userEvent.click(restore);

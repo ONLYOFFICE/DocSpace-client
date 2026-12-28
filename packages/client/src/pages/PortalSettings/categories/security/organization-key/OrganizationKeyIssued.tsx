@@ -136,9 +136,13 @@ export const OrganizationKeyIssued = ({
                     data-testid="organization_key_issued_user"
                   >
                     <PersonCell
-                      user={person}
+                      user={
+                        person === null
+                          ? { displayName: t("Common:Unknown"), hasAvatar: false, avatarSmall: "" }
+                          : person
+                      }
                       note={t("Common:OrganizationKeyIssuedFiles", { count: files })}
-                      isLoading={!person}
+                      isLoading={person === undefined}
                     />
                     <Button
                       size={ButtonSize.small}

@@ -99,8 +99,11 @@ const DeleteBadDialog = ({
       }}
       onSubmit={async (passwordHash) => {
         const result = await deleteBadRecoveryWraps({ keyId, bad, passwordHash });
-        if (result.passwordBlocked) return "blocked";
-        if (result.passwordRefused) return "refused";
+        // After a part was deleted the result says how many, and the rest is offered again.
+        if (!result.deleted) {
+          if (result.passwordBlocked) return "blocked";
+          if (result.passwordRefused) return "refused";
+        }
         await onDeleted(result.deleted, result.left);
         return null;
       }}

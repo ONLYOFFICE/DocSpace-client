@@ -214,7 +214,7 @@ export const OrganizationKeyCoverage = ({
 }: {
   /** Another number asks for the summary again. */
   reads: number;
-  people: Record<string, TUser>;
+  people: Record<string, TUser | null>;
   loadPeople: (ids: string[]) => void;
   /** Takes the summary each time it is read; undefined when the read failed. */
   onCoverage?: (read: TRecoveryKeyCoverage | undefined) => void;

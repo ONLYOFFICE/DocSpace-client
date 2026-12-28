@@ -104,12 +104,15 @@ export const AddMemberDialog = ({
   published,
   onClose,
   chosen = null,
+  isMember = false,
 }: {
   room: TRecoveryKeyRoom;
   published: PublishedRecoveryKey;
   onClose: () => void;
   /** A person chosen already, as by "Assign an owner": no people selector. */
   chosen?: TPerson | null;
+  /** The person is in the room already and lacks the keys only. */
+  isMember?: boolean;
 }) => {
   const { t } = useTranslation(["Common"]);
   const titleId = useId();
@@ -127,7 +130,7 @@ export const AddMemberDialog = ({
   const [access, setAccess] = useState<ShareAccessRights>(ShareAccessRights.ReadOnly);
   const [isRefused, setIsRefused] = useState(false);
   const [isSending, setIsSending] = useState(false);
-  const [isHandOut, setIsHandOut] = useState(room.archived);
+  const [isHandOut, setIsHandOut] = useState(room.archived || isMember);
 
   if (!person)
     return (

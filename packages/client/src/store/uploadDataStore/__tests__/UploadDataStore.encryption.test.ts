@@ -122,6 +122,7 @@ const trust = vi.hoisted(() => ({
   key: null as { id: string; publicKey: string } | null,
 }));
 vi.mock("@docspace/shared/services/encryption/recovery-key-trust", () => ({
+  waitForRecoveryKeyTrust: async () => undefined,
   getTrustedRecoveryKey: () => trust.key,
 }));
 

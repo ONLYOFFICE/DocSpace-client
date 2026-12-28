@@ -102,6 +102,7 @@ const trust = vi.hoisted(() => ({
 }));
 vi.mock("../../encryption/recovery-key-trust", () => ({
   getTrustedRecoveryKey: () => trust.key,
+  waitForRecoveryKeyTrust: async () => undefined,
 }));
 
 function makeIdentity() {

@@ -269,6 +269,25 @@ let deciding: SeenRecoveryKey | null = null;
 // Spec: encryption-core, "An earlier trust decision does not replace a later state"
 const settledKey = () => (state.key && sameKey(deciding, state.key) ? state.key : null);
 let running: Promise<unknown> = Promise.resolve();
+const DECISION_WAIT_MS = 5000;
+
+/** Waits for the decision about the key that is running, if any, for five seconds at most. */
+// Spec: encryption-core, "Upload, creation and copy write an entry for the trusted recovery key"
+export async function waitForRecoveryKeyTrust(): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, DECISION_WAIT_MS);
+  });
+  const decided = async () => {
+    let seen: Promise<unknown>;
+    do {
+      seen = running;
+      await seen;
+    } while (seen !== running);
+  };
+  await Promise.race([decided(), limit]);
+  clearTimeout(timer);
+}
 // Counts the ends of trust, so that a question asked before one is not answered after it.
 let endings = 0;
 // Whether the page may write the record unasked: only over none or one that opened.
@@ -492,7 +511,12 @@ export async function resolveRecoveryKeyTrust(
   silent = false,
 ): Promise<RecoveryKeyTrustState> {
   // Spec: encryption-core, "Trust in the recovery key ends with its conditions"
-  if (!!state.key?.disabled !== !!key?.disabled) endRecoveryKeyTrust();
+  if (
+    !!state.key?.disabled !== !!key?.disabled ||
+    (state.key && key && !sameKey(state.key, key))
+  ) {
+    endRecoveryKeyTrust();
+  }
   latest += 1;
   deciding = key;
   const run = latest;

@@ -98,10 +98,12 @@ vi.mock("../../../api/privacy", () => ({
 // The recovery key the browser trusts; none unless a case sets one.
 const trust = vi.hoisted(() => ({
   key: null as { id: string; publicKey: string } | null,
+  decided: Promise.resolve(),
 }));
 vi.mock("../../encryption/recovery-key-trust", async (io) => ({
   ...((await io()) as Record<string, unknown>),
   getTrustedRecoveryKey: () => trust.key,
+  waitForRecoveryKeyTrust: () => trust.decided,
 }));
 
 vi.mock("../../encryption/file-keys", () => ({
@@ -1663,6 +1665,7 @@ describe("The recovery key on upload", () => {
 
   afterEach(() => {
     trust.key = null;
+    trust.decided = Promise.resolve();
   });
 
   describe("Upload, creation and copy write an entry for the trusted recovery key", () => {
@@ -1704,6 +1707,25 @@ describe("The recovery key on upload", () => {
       expect(asWithoutKey(calls.filter((call) => call !== writes[0]))).toEqual(
         EXPECTED_UPLOAD_REQUESTS,
       );
+    });
+
+    it("Upload while the trust is being decided", async () => {
+      let decide: () => void = () => undefined;
+      trust.decided = new Promise((resolve) => (decide = resolve));
+      const written: string[] = [];
+      vi.mocked(await results()).mockImplementation(async (_id, keys) => {
+        written.push(...keys.map((key) => key.userId));
+        return { skippedUserIds: [], alreadyWrittenUserIds: [], refusedUserIds: [] };
+      });
+
+      const upload = recordUpload({ recoveryKey: RECOVERY_KEY }, UPLOADER);
+      await vi.waitFor(() => expect(written).toContain("user-2"));
+      expect(written).not.toContain(RECOVERY_KEY.id);
+      trustKey();
+      decide();
+      await upload;
+
+      expect(written.filter((id) => id === RECOVERY_KEY.id)).toHaveLength(1);
     });
 
     it("Upload with a trusted recovery key: the members do not wait for its entry", async () => {

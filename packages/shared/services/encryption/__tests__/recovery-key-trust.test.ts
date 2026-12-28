@@ -39,6 +39,7 @@ import {
   type SeenRecoveryKey,
   setRecoveryKeyDecision,
   trustIssuedRecoveryKey,
+  waitForRecoveryKeyTrust,
 } from "../recovery-key-trust";
 import {
   getTofuStore,
@@ -995,6 +996,47 @@ describe("An earlier trust decision does not replace a later state", () => {
 
     expect(getRecoveryKeyTrustState()).toMatchObject({ outcome: "changed", key: KEY_B });
     expect(getTrustedRecoveryKey()).toBeNull();
+  });
+
+  // Spec: encryption-core, "Trust in the recovery key ends with its conditions"
+  it("Another key in the settings", async () => {
+    await resolveFor(KEY_A);
+    expect(getTrustedRecoveryKey()).toEqual(KEY_A);
+
+    const release = holdNextRead();
+    const later = resolveFor(KEY_B);
+    await tick();
+
+    expect(getTrustedRecoveryKey()).toBeNull();
+    release();
+    await later;
+  });
+
+  // Spec: encryption-core, "Upload, creation and copy write an entry for the trusted recovery key"
+  it("Upload while the trust is being decided", async () => {
+    const release = holdNextRead();
+    const deciding = resolveFor(KEY_A);
+    await tick();
+    const trusted = waitForRecoveryKeyTrust().then(getTrustedRecoveryKey);
+    release();
+
+    expect(await trusted).toEqual(KEY_A);
+    await deciding;
+  });
+
+  it("Upload while the trust is being decided: five seconds at most", async () => {
+    const release = holdNextRead();
+    const deciding = resolveFor(KEY_A);
+    await tick();
+    vi.useFakeTimers();
+    const waited = waitForRecoveryKeyTrust();
+    await vi.advanceTimersByTimeAsync(5000);
+    await waited;
+    vi.useRealTimers();
+
+    expect(getTrustedRecoveryKey()).toBeNull();
+    release();
+    await deciding;
   });
 
   it("Another key in the settings while the page answers for the one before it: a changed key", async () => {

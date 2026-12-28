@@ -62,6 +62,7 @@ import {
   getTrustedRecoveryKey,
   noteRecoveryKeySkipped,
   sameKey,
+  waitForRecoveryKeyTrust,
 } from "../encryption/recovery-key-trust";
 import { selectUnlockedKey } from "../encryption/select-user-key";
 import { keysEqual } from "../encryption/tofu-store";
@@ -621,6 +622,7 @@ async function writeRecoveryKeyEntry(
   dek: Uint8Array,
   userId: string,
 ): Promise<void> {
+  await waitForRecoveryKeyTrust();
   const recoveryKey = getTrustedRecoveryKey();
   if (!recoveryKey) return;
   try {

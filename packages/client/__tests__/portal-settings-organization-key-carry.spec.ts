@@ -202,7 +202,7 @@ const changeKey = async (page: Page, baseUrl: string, portal: TPortal) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       }).then(() => undefined),
-    { url: RECOVERY_URL, body: { publicKey: NEW_PUBLIC_KEY, passwordHash: hashOf(PASSWORD) } },
+    { url: RECOVERY_URL, body: { id: FORMER_KEY.id, publicKey: NEW_PUBLIC_KEY, passwordHash: hashOf(PASSWORD) } },
   );
   await page.goto(`${baseUrl}${URL}`);
   await expect(page.getByTestId("organization_key_change")).toBeVisible();

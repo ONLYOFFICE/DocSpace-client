@@ -162,6 +162,12 @@ const withPassword = (body: unknown) =>
     ? { ...body, passwordHash: RECOVERY_KEY_OWNER_PASSWORD_HASH }
     : body;
 
+// A replacement names the key the portal has, unless the case names another.
+const namingCurrentKey = (method: string, body: unknown) =>
+  method === "PUT"
+    ? { id: recoveryHandle.current!.getRecoveryKey()?.id ?? ID_1, ...(body as object) }
+    : body;
+
 const getKeys = async () => (await (await fetch(KEYS_URL)).json()) as Envelope;
 
 describe("privacyroom mock - GET /privacyroom/keys (GetUserKeys)", () => {
@@ -647,7 +653,7 @@ describe("privacyroom mock - PUT /privacyroom/recoveryKey (ReplaceRecoveryKey / 
     const res = await fetch(URL, {
       method,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(withPassword(body)),
+      body: JSON.stringify(withPassword(namingCurrentKey(method, body))),
     });
     return {
       status: res.status,
@@ -735,11 +741,36 @@ describe("privacyroom mock - PUT /privacyroom/recoveryKey (ReplaceRecoveryKey / 
     expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(first));
   });
 
+  it("Id of the replaced key missing (ArgumentException)", async () => {
+    const first = await created();
+
+    for (const id of [undefined, "00000000-0000-0000-0000-000000000000"]) {
+      const { status, body } = await send("PUT", { id, publicKey: SECOND });
+      expect(status).toBe(400);
+      expect(body.error?.message).toBe(
+        "Value does not fall within the expected range. (Parameter 'keyId')",
+      );
+    }
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(first));
+  });
+
+  it("Another key by then (CustomHttpException 409)", async () => {
+    const first = await created();
+    const second = (await send("PUT", { publicKey: SECOND })).body.response!;
+
+    const { status, body } = await send("PUT", { id: first.id, publicKey: btoa("z".repeat(32)) });
+
+    expect(status).toBe(409);
+    expect(body.error?.message).toBe("The id is not the id of the current recovery key");
+    expect(recoveryHandle.current!.getRecoveryKey()).toEqual(stored(second));
+  });
+
   it("The public key the portal already has", async () => {
     const first = await created();
     recoveryHandle.current!.setKeyHasWraps(true);
 
-    const { status, body } = await send("PUT", { publicKey: FIRST });
+    // Whatever the id: a repeated call names the key it replaced.
+    const { status, body } = await send("PUT", { id: ID_1, publicKey: FIRST });
 
     expect(status).toBe(200);
     expect(body.response).toEqual(first);
@@ -769,7 +800,7 @@ describe("privacyroom mock - the owner's password at the creation and the replac
     const res = await fetch(URL, {
       method,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify(namingCurrentKey(method, body)),
     });
     return {
       status: res.status,
@@ -1593,7 +1624,7 @@ describe("privacyroom mock - the flag of the caller in the files settings (Recov
           await fetch(KEY_URL, {
             method,
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(withPassword({ publicKey })),
+            body: JSON.stringify(withPassword(namingCurrentKey(method, { publicKey }))),
           })
         ).json()) as { response: { isRecoveryAdmin?: boolean } }
       ).response;
@@ -2115,7 +2146,9 @@ describe("privacyroom mock - the key and the list by a recovery administrator, w
     const res = await fetch(KEY_URL, {
       method,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(passwordHash === undefined ? { publicKey } : { publicKey, passwordHash }),
+      body: JSON.stringify(
+        namingCurrentKey(method, passwordHash === undefined ? { publicKey } : { publicKey, passwordHash }),
+      ),
     });
     return {
       status: res.status,
@@ -2938,7 +2971,7 @@ describe("privacyroom mock - the check of the entries of the recovery key (Recov
       answer.verifiedOn,
     );
 
-    await call("PUT", KEY_URL, withPassword({ publicKey: btoa("n".repeat(32)) }));
+    await call("PUT", KEY_URL, withPassword({ id: KEY_ID(), publicKey: btoa("n".repeat(32)) }));
 
     expect((await call("GET", `${KEY_URL}/rooms`)).body.response).not.toHaveProperty("verifiedOn");
     expect((await call("GET", `${KEY_URL}/coverage`)).body.response).not.toHaveProperty("verifiedOn");
@@ -3050,7 +3083,7 @@ describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsy
     await change("/disable");
 
     for (const seed of ["k", "n"]) {
-      const body = withPassword({ publicKey: btoa(seed.repeat(32)) });
+      const body = withPassword({ id: keyId, publicKey: btoa(seed.repeat(32)) });
       expect((await call("POST", "", body)).status).toBe(409);
       expect((await call("PUT", "", body)).status).toBe(409);
     }
@@ -3100,6 +3133,7 @@ describe("privacyroom mock - the state of the key (RecoveryKeyManager.DisableAsy
     expect((await change("", "DELETE")).status).toBe(204);
 
     expect(settings()).toBeNull();
+    expect(recoveryHandle.current!.getAnnouncements().at(-1)).toEqual({ id: keyId, state: "deleted" });
     expect(filesHandle.current!.getFile(741).fileKeys.map((k) => k.userId)).toEqual([CALLER]);
     expect((await change("", "DELETE")).status).toBe(404);
     expect((await call("POST", "", withPassword({ publicKey: btoa("n".repeat(32)) }))).status).toBe(201);
@@ -3187,7 +3221,7 @@ describe("privacyroom mock - a change of a key with entries (RecoveryKeyManager.
     };
   };
   const replace = (publicKey: string, phraseMayBeKnown?: boolean) =>
-    call("PUT", "", withPassword({ publicKey, phraseMayBeKnown }));
+    call("PUT", "", withPassword({ id: formerId, publicKey, phraseMayBeKnown }));
   const deleteFormer = (id: string) => call("DELETE", "/former", withPassword({ id }));
   const settings = () => recoveryHandle.current!.getSettingsRecoveryKey();
   const recipients = () => filesHandle.current!.getFile(751).fileKeys.map((k) => k.userId);

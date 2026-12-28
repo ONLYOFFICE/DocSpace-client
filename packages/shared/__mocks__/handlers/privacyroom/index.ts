@@ -1482,8 +1482,8 @@ export const recoveryKeyHandlers = (
       changedOn: new Date().toISOString(),
       phraseMayBeKnown,
     });
-  const announceKey = (action: string) => {
-    announcements.push({ id: key!.id, state: key!.state });
+  const announceKey = (action: string, state: string = key!.state) => {
+    announcements.push({ id: key!.id, state });
     audit.push({ action, userId: caller ?? "", roomId: 0, fileIds: [] });
   };
   const stateHandlers = () => [
@@ -1543,10 +1543,10 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomController.DeleteRecoveryKey (HttpDelete
      * "recoveryKey" -> RecoveryKeyManager.DeleteAsync, ../server at
-     * b7228531ca): 403 on SaaS and for anybody but the portal owner, the
+     * 3c25dfce95): 403 on SaaS and for anybody but the portal owner, the
      * shared refusals, 409 for an active key; otherwise every entry of the
-     * key on the port is deleted, the portal has no key and the answer is
-     * 204. Not modelled: a deletion broken off (500), which leaves a disabled
+     * key on the port is deleted, the portal has no key, its id is announced
+     * as "deleted" and the answer is 204. Not modelled: a deletion broken off (500), which leaves a disabled
      * key past its date, and the deletion on the date by the server itself.
      */
     http.delete(url, async ({ request }) => {
@@ -1560,7 +1560,7 @@ export const recoveryKeyHandlers = (
       for (const room of roomsOfPort(port)) {
         for (const entry of room.recoveryEntries(id)) room.deleteRecoveryEntry(entry.fileId, id);
       }
-      announceKey("RecoveryKeyDeleted");
+      announceKey("RecoveryKeyDeleted", "deleted");
       retire(false);
       key = null;
       keyHasWraps = false;
@@ -1685,10 +1685,12 @@ export const recoveryKeyHandlers = (
     /**
      * Mirrors PrivacyRoomControllerCommon.ReplaceRecoveryKey ->
      * RecoveryKeyManager.ReplaceAsync (HttpPut "recoveryKey", operationId
-     * replaceRecoveryKey, ../server at 734a416413): in the server's order,
+     * replaceRecoveryKey, ../server at 3c25dfce95): in the server's order,
      * 403 "Access denied" on SaaS and for anybody but the portal owner and a listed administrator, 400
-     * and 403 for the key and the password as at creation, 404 without a key, 200 with the current key and no
-     * announcement for the public key the portal has, 409 while a file holds
+     * without `id` or for the empty id, 400 and 403 for the key and the password as at creation, 404 without
+     * a key, 409 for a disabled one, 200 with the current key and no
+     * announcement for the public key the portal has, whatever the `id`, 409
+     * for the id of another key and while a file holds
      * a wrap for the key replaced before; otherwise 200 answers a new id,
      * announced, the key before it joins the former ones with
      * `phraseMayBeKnown` and its wraps stay. The check and the save hold the
@@ -2127,7 +2129,8 @@ export const recoveryKeyHandlers = (
       if (opts.isSaas || !isRecoveryAdmin()) {
         return errorResponse(403, "Access denied");
       }
-      if (!isCanonicalPublicKey(body?.publicKey)) {
+      if (!isKeyId(body?.id)) return missingId();
+      if (!isCanonicalPublicKey(body.publicKey)) {
         return errorResponse(
           400,
           "Value does not fall within the expected range. (Parameter 'publicKey')",
@@ -2139,6 +2142,9 @@ export const recoveryKeyHandlers = (
       // ReplaceAsync (../server at dc50717df0): even for the public key the portal has.
       if (key.state !== "active") return errorResponse(409, "The recovery key is disabled");
       if (key.publicKey === body!.publicKey) return okResponse(adminsAnswer(key));
+      if (key.id.toLowerCase() !== (body!.id as string).toLowerCase()) {
+        return errorResponse(409, "The id is not the id of the current recovery key");
+      }
       if (openChange()) return errorResponse(409, OPEN_CHANGE_MESSAGE);
       retire(body!.phraseMayBeKnown === true);
       formerHasWraps = keyHasWraps;

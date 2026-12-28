@@ -392,6 +392,27 @@ export async function wsModifyKnowledgeWebsiteImpl(
   if (website) self.addWebsite(website);
 }
 
+/** The read of the items the server moved up, while it is on its way. */
+const shiftedReads = new WeakMap<FilesStore, Promise<void>>();
+
+/**
+ * Brings the list in line with the server before its next page is asked
+ * for: removes the rows of the websites reported deleted without waiting
+ * for the pause after the last event, and returns the read of the items
+ * that moved up, if one is on its way. The next page starts at the number of
+ * items the list had: asked for while the rows of deleted websites were
+ * still listed, it skipped the items that moved into the loaded range, and
+ * the read that followed did not hold them either. Returns null when there
+ * is nothing to wait for.
+ */
+export function settleDeletedWebsitesImpl(
+  self: FilesStore,
+): Promise<void> | null {
+  removeDeletedWebsitesImpl(self);
+
+  return shiftedReads.get(self) ?? null;
+}
+
 /**
  * Reads `count` items from `startIndex` of the open folder and appends them
  * to the list: after websites are deleted, the server moves the rest of the
@@ -415,7 +436,7 @@ export function fetchShiftedItems(
       (x, index, all) => index === all.findIndex((i) => i.id === x.id),
     );
 
-  return api.files
+  const read: Promise<void> = api.files
     .getFolder(folderId, requestFilter)
     .then((res) => {
       if (self.selectedFolderStore.id !== folderId) return;
@@ -430,5 +451,18 @@ export function fetchShiftedItems(
         self.setFiles(unique([...self.files, ...res.files]));
       });
     })
-    .catch((err) => toastr.error(err));
+    .catch((err) => {
+      toastr.error(err);
+    });
+
+  // Every read that is on its way is waited for, not the last one alone.
+  const earlier = shiftedReads.get(self);
+  const reads = earlier ? earlier.then(() => read) : read;
+
+  shiftedReads.set(self, reads);
+  reads.finally(() => {
+    if (shiftedReads.get(self) === reads) shiftedReads.delete(self);
+  });
+
+  return read;
 }

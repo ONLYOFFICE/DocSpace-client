@@ -333,7 +333,13 @@ describe("FilesStore.removeWebsites on a list not loaded to its end", () => {
     vi.restoreAllMocks();
   });
 
-  const file = (id: number) => ({ id, title: `f${id}`, fileExst: ".docx" });
+  const file = (id: number) => ({
+    id,
+    title: `f${id}`,
+    fileExst: ".docx",
+    security: {},
+    viewAccessibility: {},
+  });
 
   it("reads the items the server moved up into the loaded range", async () => {
     const store = createTestFilesStore();
@@ -457,6 +463,54 @@ describe("FilesStore.removeWebsites on a list not loaded to its end", () => {
     expect(requestFilter.pageCount).toBe(3);
     expect(store.websites.map((w) => w.id)).toEqual([2, 4]);
     expect(store.filter.total).toBe(152);
+  });
+
+  it("removes the deleted websites and reads the rest before the next page is asked for", async () => {
+    vi.useFakeTimers();
+    const store = createTestFilesStore();
+    // 5 websites and 250 files, the first 100 of them loaded.
+    store.setWebsites([1, 2, 3, 4, 5].map(website) as never);
+    store.setFiles(Array.from({ length: 95 }, (_, i) => file(100 + i)) as never);
+    const filter = store.filter.clone();
+    filter.total = 255;
+    filter.pageCount = 100;
+    store.setFilter(filter);
+
+    // The server's list after two websites are deleted: 3 websites, then
+    // the files 100 to 349.
+    const getFolder = vi
+      .spyOn(api.files, "getFolder")
+      .mockImplementation((async (
+        _: unknown,
+        request: { startIndex?: number; page: number; pageCount: number },
+      ) => {
+        const from = request.startIndex ?? request.page * request.pageCount;
+        const files = Array.from({ length: request.pageCount }, (_v, i) =>
+          file(100 + from - 3 + i),
+        ).filter((f) => f.id < 350);
+
+        return { files, folders: [], websites: [], total: 253 };
+      }) as never);
+
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 2));
+    await wsModifyKnowledgeWebsiteImpl(store, event("delete", 4));
+    // The user scrolls to the end before the pause after the events is over.
+    await store.fetchMoreFiles();
+
+    const requests = getFolder.mock.calls.map(([, request]) => request);
+    // First the two items that moved up, after 3 websites and 95 files.
+    expect(requests[0].startIndex).toBe(98);
+    expect(requests[0].pageCount).toBe(2);
+    expect(requests[1].page).toBe(1);
+    expect(store.websites.map((w) => w.id)).toEqual([1, 3, 5]);
+
+    // Every file of the first two pages is listed, none skipped.
+    const ids = store.files.map((f) => f.id);
+    expect(ids).toEqual(Array.from({ length: 197 }, (_, i) => 100 + i));
+
+    // The pause ends: the websites are not removed or read a second time.
+    await removeDeleted();
+    expect(getFolder).toHaveBeenCalledTimes(2);
   });
 
   it("removes no row of the room that is open now for a website deleted in the one left", async () => {

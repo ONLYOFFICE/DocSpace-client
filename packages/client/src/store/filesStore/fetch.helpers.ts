@@ -96,6 +96,7 @@ import {
   UnauthorizedHttpCode,
 } from "./constants";
 import { loadAllPagesForClientSearchImpl } from "./clientSearch.helpers";
+import { settleDeletedWebsitesImpl } from "./knowledgeWebsites.helpers";
 import type { THighlightState, TItem } from "./types";
 
 import type { default as FilesStore } from "../FilesStore";
@@ -1033,6 +1034,21 @@ export async function fetchMoreFilesImpl(self: FilesStore) {
 
   const isRooms =
     isRoomsFolder || isArchiveFolder || isTemplatesFolder || isFormsFolder || isAiSectionFolder;
+
+  // The websites reported deleted leave the list first, and the items the
+  // server moved up are read: the page below is counted from a list that is
+  // the server's. The list may have been reloaded or paged meanwhile.
+  const settling = settleDeletedWebsitesImpl(self);
+  if (settling) {
+    await settling;
+
+    if (
+      !self.hasMoreFiles ||
+      self.filesIsLoading ||
+      self.clientLoadingStore.isLoading
+    )
+      return;
+  }
 
   self.setFilesIsLoading(true);
   // console.log("fetchMoreFiles");

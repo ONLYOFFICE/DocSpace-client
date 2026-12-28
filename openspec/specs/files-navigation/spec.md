@@ -104,8 +104,8 @@ Applying a filter SHALL reset the list to its first page. The sort a user picks 
 next time. The Rooms list SHALL be loaded 100 rooms per page.
 
 A room opened in the AI section SHALL NOT save its sort. A knowledge base SHALL open sorted by the date its files and
-websites were added, newest first, also by an address that names no sort, SHALL return to that sort when its filter is
-cleared, and SHALL offer the sorts its columns show: name, who added, date added and size.
+websites were added, newest first, SHALL return to that sort when its filter is cleared, and SHALL offer the sorts its
+columns show: name, who added, date added and size.
 
 #### Scenario: Sort kept
 
@@ -117,6 +117,11 @@ cleared, and SHALL offer the sorts its columns show: name, who added, date added
 - **WHEN** a user who keeps the rooms sorted by size opens a knowledge base
 - **THEN** its list is sorted by the date added, newest first
 - **AND** the sort of My documents and of the rooms stays as it was
+
+#### Scenario: Knowledge base opened by an address without a sort
+
+- **WHEN** a user opens a knowledge base by an address that names no sort
+- **THEN** its list is sorted by the date added, newest first
 
 ### Requirement: Loading a list in pages
 

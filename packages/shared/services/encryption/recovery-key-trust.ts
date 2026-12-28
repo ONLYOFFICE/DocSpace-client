@@ -295,6 +295,12 @@ let writesUnasked = false;
 // The question that waits and, once a person answered, the answer for the page.
 const issuedAnswers = new Map<string, Promise<boolean>>();
 
+/** Whether this device holds a pin of the key that the user confirmed, in this tab or elsewhere. */
+export async function isRecoveryKeyConfirmed(userId: string, keyId: string): Promise<boolean> {
+  const stored = await getTofuStore(userId).readRecordOf(RECOVERY_KEY_PIN_NAME);
+  return !!stored?.keys.some((k) => k.origin === "confirmed" && sameKeyId(k.keyId, keyId));
+}
+
 // Spec: encryption-core, "An issued file key waits for a confirmed pin of the recovery key"
 export function trustIssuedRecoveryKey(
   owner: PinOwner,
@@ -321,6 +327,8 @@ export function trustIssuedRecoveryKey(
     const askedAt = endings;
     const trusted = await confirm(key);
     if (trusted === null || endings !== askedAt) return false;
+    // Confirmed elsewhere while the question was open: nothing is left to write or to refuse.
+    if (await isRecoveryKeyConfirmed(owner.userId, keyId)) return endings === askedAt;
     if (state.outcome !== "trusted" || !sameKey(settledKey(), key)) return false;
     answered = !trusted;
     if (!trusted) return false;

@@ -51,6 +51,7 @@ import { OrganizationFileTrustDialog } from "@docspace/shared/dialogs/organizati
 import { useEncryption } from "@docspace/shared/context/encryption";
 import {
   getRecoveryKeyTrustState,
+  isRecoveryKeyConfirmed,
   onRecoveryKeyReview,
   onRecoveryKeySettingsStale,
   registerOrganizationKeyResolver,
@@ -224,6 +225,16 @@ export const RecoveryKeyTrust = ({
       );
     });
   }, [userId]);
+  // Every record stored elsewhere has the trust decided anew, and so a new state.
+  // Spec: private-rooms/encryption-core, "An issued file key waits for a confirmed pin of the recovery key"
+  useEffect(() => {
+    if (!issued || !userId) return;
+    void isRecoveryKeyConfirmed(userId, issued.key.id).then((confirmed) => {
+      if (!confirmed || issuedRef.current !== issued) return;
+      issued.settle(true);
+      setIssued(null);
+    });
+  }, [issued, state, userId]);
   // The key changed or the personal key locked: no open dialog is answered any more.
   // Spec: private-rooms/encryption-core, "The dialog for an issued file accepts no changed recovery key"
   const heldKeyId = state.key?.id;

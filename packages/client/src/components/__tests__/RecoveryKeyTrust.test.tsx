@@ -977,6 +977,34 @@ describe("An issued file on a device without a confirmed pin is settled in one d
     expect(await recordOnServer()).toMatchObject({ keyId: KEY.id, origin: "confirmed" });
   });
 
+  it("Confirmed in another tab", async () => {
+    await withoutPin();
+    const answer = resolveOrganizationKey(KEY.id);
+    await waitFor(() => expect(dialogs()).toHaveLength(1));
+
+    const elsewhere = await sealRecoveryKeyPin(
+      {
+        decision: "none",
+        noticeShown: true,
+        origin: "confirmed",
+        writtenAt: Date.now() + 5000,
+        keyId: KEY.id,
+        publicKey: KEY.publicKey,
+      },
+      owner(),
+    );
+    server.value = elsewhere;
+    const stored = socket.on.mock.calls.findLast(
+      ([event]) => event === "s:change-recovery-key-pin",
+    );
+    act(() => stored![1]());
+
+    expect(await answer).toBe(true);
+    await waitFor(() => expect(dialogs()).toHaveLength(0));
+    expect(await origin()).toBe("confirmed");
+    expect(server.value).toBe(elsewhere);
+  });
+
   it("Disabled key", async () => {
     render(
       <RecoveryKeyTrust

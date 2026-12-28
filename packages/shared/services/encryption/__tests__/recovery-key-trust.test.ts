@@ -1173,6 +1173,24 @@ describe("An issued file key waits for a confirmed pin of the recovery key", () 
     expect(vi.mocked(setRecoveryKeyPin).mock.calls.length).toBe(writes);
   });
 
+  it("Confirmed in another tab: the answer given here changes nothing", async () => {
+    await resolveFor(KEY_A);
+    const writes = setRecoveryKeyPin.mock.calls.length;
+
+    const trusted = await trustIssuedRecoveryKey(owner, KEY_A.id, async () => {
+      // The tabs of a browser share the store of the pins.
+      await store().acceptKey(RECOVERY_KEY_PIN_NAME, KEY_A.publicKey, {
+        keyId: KEY_A.id,
+        origin: "confirmed",
+      });
+      return false;
+    });
+
+    expect(trusted).toBe(true);
+    expect(setRecoveryKeyPin).toHaveBeenCalledTimes(writes);
+    expect((await lastPin())?.origin).toBe("confirmed");
+  });
+
   it("Several files at once", async () => {
     await resolveFor(KEY_A);
     const asked = deferred();

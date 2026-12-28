@@ -8,7 +8,7 @@ One task is one commit with its tick. Type check in every touched package: `pnpm
 - [x] 1.2 Shared: trust ends when the settings carry another key; an upload waits for a running decision (`recovery-key-trust.ts`, `encrypted-upload-orchestrator.ts`). Verify: `cd packages/shared && pnpm exec vitest run services/encryption/__tests__/recovery-key-trust.test.ts services/private-room/__tests__/encrypted-upload-orchestrator.test.ts`.
 - [x] 1.3 Shared and client: the end of the repeated settings reads and the order of the reads (`recovery-key-announcement.ts`, `FilesSettingsStore.ts`). Verify: `cd packages/client && pnpm exec vitest run src/store/__tests__/FilesSettingsStore.recoveryKey.test.ts`.
 - [x] 1.4 Shared and client: the causes of an issued file that does not open are told in a download, a copy and the media viewer (`room-file-access.ts`, `error-i18n.ts`, `encrypted-download.ts`, `filesActionsStore`). Verify: the unit tests of these files.
-- [ ] 1.5 Shared and client: the dialog of an issued file ends with a confirmation made elsewhere (`recovery-key-trust.ts`, `RecoveryKeyTrust.tsx`). Verify: unit case "Confirmed in another tab".
+- [x] 1.5 Shared and client: the dialog of an issued file ends with a confirmation made elsewhere (`recovery-key-trust.ts`, `RecoveryKeyTrust.tsx`). Verify: unit case "Confirmed in another tab".
 - [ ] 1.6 Shared: one read of the missing keys for a series of announcements (`room-member-flows.ts`). Verify: `cd packages/shared && pnpm exec vitest run services/private-room/__tests__/room-member-flows.test.ts`.
 - [ ] 1.7 Client: no notice and no pass where private rooms are not offered (`RecoveryKeyTrust.tsx`). Verify: unit case "Private rooms not offered".
 

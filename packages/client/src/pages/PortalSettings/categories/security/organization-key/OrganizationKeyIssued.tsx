@@ -34,7 +34,7 @@
  */
 
 import classNames from "classnames";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { getFormerRecoveryKeyUsers } from "@docspace/shared/api/privacy";
@@ -67,6 +67,7 @@ export const OrganizationKeyIssued = ({
   const [page, setPage] = useState<TPage | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [restoreFor, setRestoreFor] = useState<{ id: string; displayName: string } | null>(null);
+  const latestPress = useRef(0);
 
   /** Reads the page after `shown`, or the first one again. */
   const load = useCallback(
@@ -90,11 +91,14 @@ export const OrganizationKeyIssued = ({
   }, [load]);
 
   const onRestore = async (userId: string) => {
+    latestPress.current += 1;
+    const press = latestPress.current;
     try {
       const { displayName } = people[userId] ?? (await loadPerson(userId));
+      if (press !== latestPress.current) return;
       setRestoreFor({ id: userId, displayName: Encoder.htmlDecode(displayName) });
     } catch (error) {
-      toastr.error(error as Error);
+      if (press === latestPress.current) toastr.error(error as Error);
     }
   };
 
@@ -152,6 +156,7 @@ export const OrganizationKeyIssued = ({
       ) : null}
       {restoreFor ? (
         <RestoreAccessDialog
+          key={restoreFor.id}
           visible
           user={restoreFor}
           published={published}

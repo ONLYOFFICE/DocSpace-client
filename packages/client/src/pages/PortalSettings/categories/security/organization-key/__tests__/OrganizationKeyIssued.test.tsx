@@ -33,7 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { observable } from "mobx";
 import { Provider } from "mobx-react";
@@ -155,6 +155,41 @@ describe("The tab names the people whose returned files rest on a former key", (
     await userEvent.click(restore);
     expect(await screen.findByTestId("restore")).toHaveTextContent("u1 Name of u1");
     expect(screen.getByText("Name of u1", { exact: true })).toBeInTheDocument();
+  });
+
+  it.each([
+    ["a profile, the recovery open", true, false],
+    ["a profile, the recovery closed", true, true],
+    ["an error, the recovery open", false, false],
+  ])("Another person chosen before the profile was read: %s", async (_name, isRead, isClosed) => {
+    vi.mocked(toastr.error).mockClear();
+    let answer!: { resolve: (user: never) => void; reject: (error: Error) => void };
+    vi.mocked(getUserById)
+      .mockRejectedValueOnce(new Error("no answer"))
+      .mockResolvedValueOnce({ id: "u2", displayName: "Name of u2" } as never)
+      .mockReturnValueOnce(
+        new Promise((resolve, reject) => {
+          answer = { resolve, reject };
+        }),
+      );
+    renderTab([ordinary]);
+    await screen.findByText("Name of u2");
+    const [first, second] = screen.getAllByRole("button", { name: "Common:RestoreAccess" });
+
+    await userEvent.click(first);
+    expect(screen.queryByTestId("restore")).toBeNull();
+    await userEvent.click(second);
+    expect(await screen.findByTestId("restore")).toHaveTextContent("u2 Name of u2");
+    if (isClosed) await userEvent.click(screen.getByRole("button", { name: "end" }));
+
+    await act(async () => {
+      if (isRead) answer.resolve({ id: "u1", displayName: "Name of u1" } as never);
+      else answer.reject(new Error("late"));
+    });
+
+    if (isClosed) expect(screen.queryByTestId("restore")).toBeNull();
+    else expect(screen.getByTestId("restore")).toHaveTextContent("u2 Name of u2");
+    expect(toastr.error).not.toHaveBeenCalled();
   });
 
   it.each([

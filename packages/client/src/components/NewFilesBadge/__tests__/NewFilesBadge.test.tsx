@@ -33,14 +33,17 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "mobx-react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import NewFilesBadge from "..";
+import type { OpenedPanelProps } from "../NewFilesBadge.types";
 
 vi.mock("../sub-components/NewFilesPanel", () => ({
-  NewFilesPanel: () => null,
+  NewFilesPanel: ({ position }: OpenedPanelProps) => (
+    <div data-testid="panel">{JSON.stringify(position)}</div>
+  ),
 }));
 
 vi.mock("../sub-components/PluginNotifications/NotificationPanel", () => ({
@@ -68,5 +71,76 @@ describe("NewFilesBadge: the number on the badge", () => {
     renderBadge(newFilesCount);
 
     expect(screen.getByTestId("badge").textContent).toBe(text);
+  });
+});
+
+describe("NewFilesBadge: where the panel opens and when hovering keeps it", () => {
+  const badgeRects = { left: 191, right: 215, top: 410, bottom: 428, width: 24 };
+
+  const stubWindow = (width: number, badge = badgeRects) => {
+    vi.stubGlobal("innerWidth", width);
+    vi.stubGlobal("innerHeight", 912);
+    vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([
+      badge,
+    ] as unknown as DOMRectList);
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    stubWindow(630);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  const openByHover = () => {
+    renderBadge(12);
+
+    fireEvent.mouseOver(screen.getByTestId("badge"));
+    act(() => vi.advanceTimersByTime(1500));
+  };
+
+  it("opens the panel inside the window", () => {
+    openByHover();
+
+    const { left, top, maxHeight } = JSON.parse(
+      screen.getByTestId("panel").textContent ?? "",
+    );
+
+    expect(left).toBeGreaterThanOrEqual(0);
+    expect(left + 400).toBeLessThanOrEqual(630);
+    expect(top).toBeGreaterThanOrEqual(badgeRects.bottom);
+    expect(top + maxHeight).toBeLessThanOrEqual(912);
+  });
+
+  it.each([
+    ["over the badge", 193, 420],
+    ["over the panel", 400, 600],
+  ])("keeps a panel opened by hovering while the mouse is %s", (_, x, y) => {
+    openByHover();
+
+    fireEvent.mouseMove(document, { clientX: x, clientY: y });
+
+    expect(screen.getByTestId("panel")).toBeTruthy();
+  });
+
+  it("keeps a panel beside a low badge while the mouse is over the badge", () => {
+    stubWindow(1400, { ...badgeRects, top: 880, bottom: 898 });
+    openByHover();
+
+    fireEvent.mouseMove(document, { clientX: 200, clientY: 889 });
+
+    expect(screen.getByTestId("panel")).toBeTruthy();
+  });
+
+  it("closes a panel opened by hovering when the mouse leaves it", () => {
+    openByHover();
+
+    fireEvent.mouseMove(document, { clientX: 20, clientY: 600 });
+
+    expect(screen.queryByTestId("panel")).toBeNull();
   });
 });

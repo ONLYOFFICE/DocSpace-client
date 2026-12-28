@@ -256,8 +256,10 @@ export const NewFilesPanelComponent = ({
     setIsLoading,
   ]);
 
+  const isFilesFirst = pluginGroups.length === 0;
+
   const files = isLoading ? (
-    <NewFilesPanelLoader isRooms={isRooms} />
+    <NewFilesPanelLoader isRooms={isRooms} isFirst={isFilesFirst} />
   ) : (
     data.map(({ date, items }, index) => {
       return (
@@ -266,7 +268,7 @@ export const NewFilesPanelComponent = ({
           date={date}
           items={items}
           isRooms={isRooms}
-          isFirst={index === 0 && pluginGroups.length === 0}
+          isFirst={index === 0 && isFilesFirst}
           culture={culture}
           onClose={onClose}
           roomId={isRoom ? folderId : openRoomId}
@@ -296,6 +298,7 @@ export const NewFilesPanelComponent = ({
         >
           <NotificationGroup
             label={source.label}
+            count={isRoom ? 1 : source.count}
             notifications={notifications}
             isFirst={index === 0}
             fallbackIcon={

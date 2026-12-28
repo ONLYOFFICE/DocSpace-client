@@ -1629,6 +1629,10 @@ The system SHALL show a dialog (Common:RecoveryKeyChangedTitle) when the recover
 - **WHEN** the user trusts the new key
 - **THEN** the dialog closes and the block about the change is removed
 
+#### Scenario: Issued files in the open list
+- **WHEN** the user trusts the new key, on this page or elsewhere, while the open list shows files the organization issued with it
+- **THEN** the list shows the decrypted names of these files without a page reload
+
 #### Scenario: Not trusted
 - **WHEN** the user does not trust the new key, or closes the dialog
 - **THEN** the dialog is not raised again on this page on its own, and the block about the change stays

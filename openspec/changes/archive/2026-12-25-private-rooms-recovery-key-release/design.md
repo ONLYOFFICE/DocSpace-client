@@ -355,7 +355,7 @@ released client and the pages of the SDK were not part of this run.
 | `PUT files/access` with 10,000 entries, with 10,001 | 200 with an answer per file, 400 for the whole call |
 | Key replaced while access was being returned, files not carried over | The dialog said that the recovery was interrupted, and nothing was written |
 | Files carried over, stored keys of the former key deleted, access returned | 6 carried over, the former entries gone, 4 of 4 returned |
-| Returned files at a user who had not answered the change of the key | They open once the user trusts the new key. The names showed after the room was opened again, not at once |
+| Returned files at a user who had not answered the change of the key | They open once the user trusts the new key. The names showed after the room was opened again, not at once. Changed after the run by `private-rooms-names-after-trusted-key`, checked by unit and E2E tests |
 | Member added with the keys of the files; new room owner | 2 of 2 handed over; the former owner, a room administrator, is room manager and got the e-mail |
 | Role given to the same user while the dialog of adding a member was open | 409, the role stayed, and the dialog went on to the files |
 | Recovery administrator made a room administrator who still administers the documents | 403 on the recovery calls, gone from the list, not offered in the picker |

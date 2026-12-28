@@ -58,6 +58,8 @@ import { KEY_DIALOG_DISPLAY_TYPE } from "../key-dialog-display";
 
 import styles from "./RequestAccessAgain.module.scss";
 
+const FILES_SHOWN = 5;
+
 type RequestAccessAgainProps = {
   /** The loaded items of the open folder. */
   items: { id?: number | string; title?: string; encrypted?: boolean }[];
@@ -77,6 +79,7 @@ export const RequestAccessAgain = ({
   const [askedId, setAskedId] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isRefused, setIsRefused] = useState(false);
+  const [areAllShown, setAreAllShown] = useState(false);
   useSyncExternalStore(
     subscribeFilenameCache,
     getFilenameCacheVersion,
@@ -90,6 +93,7 @@ export const RequestAccessAgain = ({
   );
   if (files.length === 0) return null;
 
+  const shown = areAllShown ? files : files.slice(0, FILES_SHOWN);
   const asked = files.find((file) => Number(file.id) === askedId);
 
   const onClose = () => {
@@ -119,8 +123,15 @@ export const RequestAccessAgain = ({
   };
 
   return (
-    <div className={styles.files} data-testid="request_access_again">
-      {files.map((file) => (
+    <section
+      className={styles.files}
+      aria-labelledby={`${id}-title`}
+      data-testid="request_access_again"
+    >
+      <Text as="h2" id={`${id}-title`} fontSize="16px" fontWeight={700}>
+        {t("Common:PrivateRoomReplacedKeyBarTitle")}
+      </Text>
+      {shown.map((file) => (
         <div key={file.id} className={styles.file}>
           <Text id={`${id}-${file.id}`} className={styles.title} truncate>
             {file.title}
@@ -136,6 +147,14 @@ export const RequestAccessAgain = ({
           />
         </div>
       ))}
+      {files.length > shown.length ? (
+        <Button
+          className={styles.more}
+          size={ButtonSize.extraSmall}
+          label={t("Common:ShowMore")}
+          onClick={() => setAreAllShown(true)}
+        />
+      ) : null}
       {asked ? (
         <ModalDialog
           visible
@@ -183,6 +202,6 @@ export const RequestAccessAgain = ({
           </ModalDialog.Footer>
         </ModalDialog>
       ) : null}
-    </div>
+    </section>
   );
 };

@@ -549,8 +549,8 @@ const SectionBodyContent = (props) => {
     return (
       <>
         <KnowledgeVectorizationBar />
-        {/* Spec: private-rooms/key-management, "A locked key is reported by a block in a private room" */}
         <PrivateRoomRecoveryKeyBlock />
+        {/* Spec: private-rooms/key-management, "A locked key is reported by a block in a private room" */}
         <PrivateRoomLockedBlock
           fallback={<EmptyContainer isEmptyPage={isEmptyPage} />}
         />

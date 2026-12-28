@@ -159,11 +159,11 @@ describe("A user asks for access to a file again", () => {
     { id: 2, title: "two.docx", encrypted: true },
   ];
 
-  const renderFiles = ({ archived = false, hasRecoveryKey = true } = {}) =>
+  const renderFiles = ({ archived = false, hasRecoveryKey = true, items = files } = {}) =>
     render(
       <HasRecoveryKeyContext.Provider value={hasRecoveryKey}>
         <Provider
-          filesStore={{ replacedKeyFilesCount: 0, files }}
+          filesStore={{ replacedKeyFilesCount: 0, files: items }}
           treeFoldersStore={{ isPrivacyFolder: true, isArchiveFolderRoot: archived }}
         >
           <PrivateRoomReplacedKeyNotice />
@@ -198,6 +198,22 @@ describe("A user asks for access to a file again", () => {
     await waitFor(() => expect(screen.queryByText("one.docx")).toBeNull());
     expect(api.remove.mock.calls).toEqual([[1]]);
     expect(api.error).not.toHaveBeenCalled();
+  });
+
+  it("Many such files", async () => {
+    const items = Array.from({ length: 7 }, (_, i) => ({
+      id: i + 1,
+      title: `file-${i + 1}.docx`,
+      encrypted: true,
+    }));
+    items.forEach((item) => markClosedEntryFile(item.id));
+    renderFiles({ items });
+
+    const list = screen.getByRole("region", { name: "Common:PrivateRoomReplacedKeyBarTitle" });
+    expect(within(list).getAllByRole("button", ACTION)).toHaveLength(5);
+    await userEvent.click(within(list).getByRole("button", { name: "Common:ShowMore" }));
+    expect(within(list).getAllByRole("button", ACTION)).toHaveLength(7);
+    expect(within(list).queryByRole("button", { name: "Common:ShowMore" })).toBeNull();
   });
 
   it("Not confirmed", async () => {

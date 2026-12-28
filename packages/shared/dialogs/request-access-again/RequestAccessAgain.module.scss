@@ -50,6 +50,10 @@
   min-width: 0;
 }
 
+.more {
+  align-self: flex-start;
+}
+
 .body {
   display: flex;
   flex-direction: column;

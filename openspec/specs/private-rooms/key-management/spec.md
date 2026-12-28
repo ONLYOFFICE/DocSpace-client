@@ -2025,6 +2025,10 @@ The system SHALL raise the dialog Common:RecoveryKeyIssuedFileTitle in the clien
 - **WHEN** the user presses Common:KeyChangedRefuse or closes the dialog
 - **THEN** the files stay closed and the dialog is not raised again on this page on its own
 
+#### Scenario: Asked again
+- **WHEN** the user did not trust the key and then downloads such a file, or opens it and after that its room
+- **THEN** the dialog is raised again, and trusting the key opens the files
+
 #### Scenario: Over another dialog
 - **WHEN** an unlock dialog or a key-change dialog is open
 - **THEN** this dialog waits for it

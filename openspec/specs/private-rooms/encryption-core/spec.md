@@ -1689,6 +1689,10 @@ The system SHALL, on a device that holds no confirmed pin of the recovery key th
 - **WHEN** the user does not trust the key or closes the dialog
 - **THEN** the file does not open, the origin stays as it was, and the page does not ask again on its own
 
+#### Scenario: Asked again after the user's own action
+- **WHEN** the user did not trust the key and then opens, downloads, copies or moves an encrypted file on the same page
+- **THEN** the next read of an issued file key shows the dialog again, one time for that action
+
 #### Scenario: Several files at once
 - **WHEN** several issued files are read while the dialog is open
 - **THEN** one dialog is shown, and its answer settles all of them

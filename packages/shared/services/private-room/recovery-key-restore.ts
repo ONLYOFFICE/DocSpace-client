@@ -82,6 +82,20 @@ async function refuseChangedKey(session: RecoverySession) {
     throw new RecoverySessionError("The recovery key was changed during the recovery");
 }
 
+/** The rooms with a file the user lacks, page by page while `goesOn`. */
+export async function readRecoveryRooms(
+  userId: string,
+  goesOn: () => boolean = () => true,
+): Promise<TRecoveryRoom[]> {
+  const rooms: TRecoveryRoom[] = [];
+  for (let startIndex = 0; goesOn(); startIndex += ROOMS_PAGE) {
+    const page = (await getRecoveryRooms(userId, startIndex, ROOMS_PAGE)).rooms;
+    rooms.push(...page);
+    if (page.length < ROOMS_PAGE) break;
+  }
+  return rooms;
+}
+
 /** Returns the files of one room, adding to its counts batch by batch; stops when the session closes. */
 async function restoreRoom(params: {
   session: RecoverySession;
@@ -179,12 +193,10 @@ export async function restoreUserAccess(params: {
 }): Promise<RestoreRoomProgress[]> {
   const { session, userId, userKey, room: onlyRoom, onProgress } = params;
 
-  const rooms: RestoreRoomProgress[] = onlyRoom ? [notStarted(onlyRoom)] : [];
-  for (let startIndex = 0; !onlyRoom && session.isOpen; startIndex += ROOMS_PAGE) {
-    const page = (await getRecoveryRooms(userId, startIndex, ROOMS_PAGE)).rooms;
-    rooms.push(...page.map(notStarted));
-    if (page.length < ROOMS_PAGE) break;
-  }
+  const listed = onlyRoom
+    ? [onlyRoom]
+    : await readRecoveryRooms(userId, () => session.isOpen);
+  const rooms: RestoreRoomProgress[] = listed.map(notStarted);
   const report = () => onProgress?.(rooms.map((room) => ({ ...room })));
   report();
 

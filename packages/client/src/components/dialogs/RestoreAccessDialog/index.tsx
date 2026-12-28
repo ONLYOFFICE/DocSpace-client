@@ -37,10 +37,7 @@ import { observer } from "mobx-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import {
-  getRecoveryRooms,
-  getRecoveryUserKeys,
-} from "@docspace/shared/api/privacy";
+import { getRecoveryUserKeys } from "@docspace/shared/api/privacy";
 import type { TRecoveryRoom } from "@docspace/shared/api/privacy/types";
 import { RecoveryPhraseInputModal } from "@docspace/shared/dialogs/key-recovery";
 import { forgetReplacedKeyFiles } from "@docspace/shared/services/encryption/filename-cache";
@@ -57,6 +54,7 @@ import {
   type RecoverySession,
 } from "@docspace/shared/services/encryption/recovery-session";
 import {
+  readRecoveryRooms,
   restoreUserAccess,
   type RestoreRoomProgress,
 } from "@docspace/shared/services/private-room/recovery-key-restore";
@@ -75,16 +73,9 @@ import UnsavedChangesDialog from "@docspace/shared/dialogs/unsaved-changes-dialo
 
 type UserKey = { id: string; publicKey: string; fingerprint: string };
 
-const ROOMS_PAGE = 100;
-
 /** The rooms with a file the user lacks, or the one room of a hand-out while it is among them. */
 async function readRooms(userId: string, roomId?: number): Promise<TRecoveryRoom[]> {
-  const rooms: TRecoveryRoom[] = [];
-  for (let startIndex = 0; ; startIndex += ROOMS_PAGE) {
-    const page = (await getRecoveryRooms(userId, startIndex, ROOMS_PAGE)).rooms;
-    rooms.push(...page);
-    if (page.length < ROOMS_PAGE) break;
-  }
+  const rooms = await readRecoveryRooms(userId);
   return roomId === undefined ? rooms : rooms.filter((room) => room.roomId === roomId);
 }
 

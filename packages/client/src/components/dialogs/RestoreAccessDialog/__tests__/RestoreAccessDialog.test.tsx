@@ -24,7 +24,8 @@ vi.mock("@docspace/shared/services/encryption/recovery-session", async (io) => (
   ...((await io()) as Record<string, unknown>),
   openRecoverySession: vi.fn(),
 }));
-vi.mock("@docspace/shared/services/private-room/recovery-key-restore", () => ({
+vi.mock("@docspace/shared/services/private-room/recovery-key-restore", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
   restoreUserAccess: vi.fn(),
 }));
 vi.mock("@docspace/shared/dialogs/key-recovery", () => ({

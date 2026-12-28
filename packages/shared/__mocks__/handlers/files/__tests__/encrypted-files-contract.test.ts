@@ -985,6 +985,26 @@ describe("encryptedFiles mock — batch key routes (mirrors FilesControllerCommo
     expect(handle.current!.getFile(50).fileKeys).toEqual([]);
   });
 
+  it("Too many entries in the whole call (FilesControllerCommon.BatchKeysLimit)", async () => {
+    // 20 files with the 500 entries one item may carry make the 10,000 of a call.
+    const items = Array.from({ length: 20 }, (_, i) => ({
+      fileId: 1000 + i,
+      keys: Array.from({ length: 500 }, () => entry(BOB_ID)),
+    }));
+
+    const atLimit = await send(BATCH_URL, "PUT", items);
+    const over = await send(BATCH_URL, "PUT", [
+      ...items,
+      { fileId: 50, keys: [entry(ALICE_ID)] },
+    ]);
+
+    expect([atLimit.status, over.status]).toEqual([200, 400]);
+    expect(over.body.error.message).toBe(
+      "Value does not fall within the expected range. (Parameter 'inDto')",
+    );
+    expect(handle.current!.getFile(50).fileKeys).toEqual([]);
+  });
+
   it("File named twice", async () => {
     const { status, body } = await send(BATCH_URL, "PUT", [
       { fileId: 50, keys: [entry(ALICE_ID)] },

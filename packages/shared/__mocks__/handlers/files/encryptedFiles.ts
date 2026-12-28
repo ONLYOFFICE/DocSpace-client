@@ -480,6 +480,8 @@ const SECURITY_MESSAGE =
 const ACCESS_DENIED_MESSAGE = "Access denied";
 /** FilesControllerCommon.BatchItemKeysLimit: the most entries one item of a batch write takes. */
 const BATCH_ITEM_KEYS_LIMIT = 500;
+/** FilesControllerCommon.BatchKeysLimit: the most entries all items of a batch write have together. */
+const BATCH_KEYS_LIMIT = 10_000;
 /** FilesControllerCommon.ItemFailedMessage: a failure of the storage, told from a refusal. */
 const ITEM_FAILED_MESSAGE = "The file keys could not be stored. Try again later.";
 /**
@@ -1619,8 +1621,9 @@ export const encryptedFilesHandlers = (
      * Mirrors FilesControllerCommon.SetEncryptionInfoBatch (HttpPut
      * "access", ../server at fd6d3371a8): 403 "Access denied" on SaaS
      * (DemandStandalone, a SecurityException); 400 for the whole call when the
-     * body is no list, has more than 200 items, an empty item, an item with
-     * an empty entry in `keys` (../server at 686d23adbd), a file named
+     * body is no list, has more than 200 items or more than 10,000 entries of
+     * `keys` in all of them (../server at 18af3ba734), an empty item, an item
+     * with an empty entry in `keys` (../server at 686d23adbd), a file named
      * twice or a file id that is no integer; an item without `fileId` names
      * file 0 and is refused as a missing file; an item with more than 500
      * entries (BatchItemKeysLimit) is refused with 400 in its `error`; then
@@ -1652,7 +1655,9 @@ export const encryptedFilesHandlers = (
             !(item.keys == null || Array.isArray(item.keys)) ||
             item.keys?.some((k) => k == null),
         ) ||
-        new Set(fileIds).size !== items.length
+        new Set(fileIds).size !== items.length ||
+        items.reduce((sum, item) => sum + ((item?.keys as unknown[] | null)?.length ?? 0), 0) >
+          BATCH_KEYS_LIMIT
       ) {
         return errorResponse(400, BATCH_REFUSAL("inDto"));
       }

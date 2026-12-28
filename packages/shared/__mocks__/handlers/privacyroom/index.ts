@@ -46,7 +46,7 @@
 //     GetKeyPairForRoomCandidatesAsync, DeleteAsync)
 //   - Envelope:   server/common/ASC.Api.Core/Middleware/CommonApiResponse.cs
 //
-// Last compared with the server at commit fbb5cc4ba1 of its branch
+// Last compared with the server at commit 5f7f6698f4 of its branch
 // feature/private-rooms-organization-key.
 //
 // Contract tests: ./__tests__/contract.test.ts.

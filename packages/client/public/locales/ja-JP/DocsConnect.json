@@ -28,7 +28,7 @@
   "ChipFormats": "50以上の形式",
   "ChipPlugins": "プラグイン＆マクロ",
   "ChipTenantsKeys": "独自のインスタンスとキー",
-  "ChipWhiteLabel": "ホワイトレーベル（Dev Pack）",
+  "ChipWhiteLabel": "リブランディング（Dev Pack）",
   "ConnectedBanner": "<1>{{organizationName}} {{editorsName}}に接続しました。</1>お使いの{{organizationName}} {{editorsName}}は、{{service}}が提供するエディタを使用しています。",
   "ConnectToDocs": "{{organizationName}} {{editorsName}}に接続",
   "CopySecretKey": "シークレットキーをコピー",

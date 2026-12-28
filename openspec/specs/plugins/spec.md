@@ -233,6 +233,11 @@ newest and the rest behind `Common:AndMore`. A plugin that fails SHALL be left o
 - **WHEN** a plugin counts 4 messages for Rooms and no room has new files
 - **THEN** the Rooms badge shows 4 and its panel lists the plugin's messages only
 
+#### Scenario: Messages still loading
+
+- **WHEN** a user opens the panel while a plugin that counts 5 messages is still loading them
+- **THEN** the plugin's group shows three placeholder rows and a line for the rest
+
 #### Scenario: Only plugin of a section without new files fails
 
 - **WHEN** a user opens the badge of a section that has no new files and its only plugin fails to load its messages

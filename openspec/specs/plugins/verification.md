@@ -136,7 +136,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Widgets read from the plugin, filtered by role, device and people, redrawn on its message | `store/PluginStore.infoPanelWidget.test.ts:91, 109, 139` | UNIT-CONFIRMED |
 | Each widget rendered with the selection as its current file; no slot when none is meant for it | `packages/client/src/pages/Home/InfoPanel/Body/sub-components/__tests__/PluginWidgets.test.tsx:89, 105` | UNIT-CONFIRMED |
 | Under the item's title on every portal tab with the selection as its current file, none for an item it does not name; one that names tabs only on those; none on a plugin tab | `info-panel-widget.spec.ts:149, 195, 214` | E2E-CONFIRMED |
-| Scrolling with the content; one under another by plugin name | `packages/client/src/pages/Home/InfoPanel/Body/views/FilesView/index.tsx:480`, `packages/client/src/store/PluginStore.ts:3277-3279` | CODE-ONLY |
+| Scrolling with the content; one under another by plugin name | `packages/client/src/pages/Home/InfoPanel/Body/views/FilesView/index.tsx:480`, `packages/client/src/store/PluginStore.ts:3321-3323` | CODE-ONLY |
 | **Files and events a plugin handles** | | |
 | File clicks | `file-item.spec.ts:71, 92, 114` | E2E-CONFIRMED |
 | Media viewer callbacks | `media-viewer.spec.ts:67-210` | E2E-CONFIRMED |
@@ -148,7 +148,23 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:83, 104, 134`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:94-170`; `api-sample.spec.ts:119-200`; `navigation-sample.spec.ts:91, 121` | E2E-CONFIRMED |
 | Floating progress in Settings and Developer Tools too | `floating-operations.spec.ts:264`; `packages/client/src/pages/Home/Hooks/__tests__/usePluginOperations.onLoad.test.ts:84, 93`; `packages/client/src/store/__tests__/PluginStore.floatingOperations.test.ts:59, 67` | E2E-CONFIRMED |
-| Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:128` | UNIT-CONFIRMED |
+| Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:130` | UNIT-CONFIRMED |
+| **Notification cards of plugins** | | |
+| Picture, title, text and up to two buttons over the page, without taking the focus | `notification-card.spec.ts:207, 262, 357, 400`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:129, 139, 171` | E2E-CONFIRMED |
+| Three cards at most, the next one waits for a free place | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:157` | UNIT-CONFIRMED |
+| Toasts under the cards | `notification-card.spec.ts:207, 371`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:293` | E2E-CONFIRMED |
+| The cross, Escape and the end of the time close the card and report it unanswered; no time set means it waits | `notification-card.spec.ts:262`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:229, 250, 285` | E2E-CONFIRMED |
+| Answer runs the plugin's action, an error names the plugin (scenario) | `notification-card.spec.ts:207`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:171, 209` | E2E-CONFIRMED |
+| Double click answers one card, not the next one in its place (scenario) | `notification-card.spec.ts:282` | E2E-CONFIRMED |
+| Enter on an answer, held or not, confirms no dialog and opens no selected item (scenario) | `notification-card.spec.ts:299, 313, 329` | E2E-CONFIRMED |
+| Same id updates and restarts the time, another id replaces (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:81`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:250` | UNIT-CONFIRMED |
+| Time runs out while the card waits for a place (scenario) | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:269` | UNIT-CONFIRMED |
+| Closed by the plugin by its id, not reported (scenario) | `notification-card.spec.ts:230`; `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:101`; `packages/client/src/helpers/plugins/__tests__/utils.test.ts:146, 174` | E2E-CONFIRMED |
+| Card above an open dialog, answered without closing it (scenario) | `notification-card.spec.ts:245` | E2E-CONFIRMED |
+| Cards scroll on a low screen and leave room for a toast (scenario) | `notification-card.spec.ts:371` | E2E-CONFIRMED |
+| Card that cannot be drawn is left out, the others stay (scenario) | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:198` | UNIT-CONFIRMED |
+| Card gone with the plugin that is switched off or hides itself (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:114, 125` | UNIT-CONFIRMED |
+| Cards gone when the plugin list is loaded anew (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:139` | UNIT-CONFIRMED |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:104, 129, 143, 495, 528, 545, 578, 609, 671` | E2E-CONFIRMED |
 | A card opens the first named section the reader can enter, Developer Tools only for those who can open it | `packages/client/src/pages/Dashboard/__tests__/utils.test.ts:48-85` | UNIT-CONFIRMED |

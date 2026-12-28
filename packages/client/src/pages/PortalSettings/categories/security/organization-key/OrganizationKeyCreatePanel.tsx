@@ -69,6 +69,7 @@ import phraseStyles from "@docspace/shared/dialogs/key-generation/RecoveryPhrase
 import styles from "./OrganizationKey.module.scss";
 import { useKeyDialogCloseGuard } from "@docspace/shared/dialogs/key-dialog-close-guard";
 import { KeyDialogAnnouncement } from "@docspace/shared/dialogs/key-dialog-announcement";
+import { submitOnEnter } from "@docspace/shared/dialogs/key-dialog-keys";
 import { KEY_DIALOG_DISPLAY_TYPE } from "@docspace/shared/dialogs/key-dialog-display";
 import { useRefocusAfterFailure } from "@docspace/shared/dialogs/key-dialog-refocus";
 import UnsavedChangesDialog from "@docspace/shared/dialogs/unsaved-changes-dialog";
@@ -162,11 +163,20 @@ export const OrganizationKeyCreatePanel = observer(({
     if (activeFingerprint !== draft.current?.fingerprint) onCreatedByOther();
   }, [activeFingerprint, isLoading]);
 
-  const isChangeOpen = !!filesSettingsStore.recoveryKey?.formerKey;
+  // Spec: private-rooms/key-management, "The tab of the organization key stays open while the key changes elsewhere"
+  const { recoveryKey } = filesSettingsStore;
+  const openedFor = useRef(recoveryKey?.id);
+  const isSent = useRef(false);
+  const isChangeOpen = !!recoveryKey?.formerKey;
+  const isKeyLeft = recoveryKey?.id === openedFor.current && recoveryKey?.state === "active";
   useEffect(() => {
-    if (mode !== "replace" || isLoading || !isChangeOpen || !activeFingerprint) return;
-    if (activeFingerprint !== draft.current?.fingerprint) onStateChanged();
-  }, [isChangeOpen, activeFingerprint, isLoading]);
+    if (mode !== "replace" || isLoading || (isKeyLeft && !isChangeOpen)) return;
+    // The own key, or one that may be the own until its fingerprint is ready.
+    const isOwn = activeFingerprint
+      ? activeFingerprint === draft.current?.fingerprint
+      : isSent.current && recoveryKey?.state === "active";
+    if (!isOwn) onStateChanged();
+  }, [isKeyLeft, isChangeOpen, recoveryKey?.state, activeFingerprint, isLoading]);
 
   // Spec: private-rooms/key-management, "A dialog of the organization key with something to lose asks before it closes"
   const { requestClose, confirmation } = useKeyDialogCloseGuard({
@@ -192,6 +202,7 @@ export const OrganizationKeyCreatePanel = observer(({
     if (!current || !password) return;
     setIsLoading(true);
     setRefusal(null);
+    isSent.current = true;
     try {
       const passwordHash = createPasswordHash(password, settingsStore.hashSettings!);
       setPassword("");
@@ -207,7 +218,9 @@ export const OrganizationKeyCreatePanel = observer(({
         setRefusal("refused");
       } else if (
         error instanceof PortalHasAnotherRecoveryKeyError ||
-        answerOf(error)?.status === 409
+        answerOf(error)?.status === 409 ||
+        // Nothing is left to replace.
+        (mode === "replace" && answerOf(error)?.status === 404)
       ) {
         await filesSettingsStore.refreshRecoveryKey();
         if (mode === "create") onCreatedByOther();
@@ -341,6 +354,7 @@ export const OrganizationKeyCreatePanel = observer(({
                       value={typed[index] ?? ""}
                       hasError={typedWrong}
                       testId={`organization_key_confirm_word_${position + 1}`}
+                      onKeyDown={submitOnEnter(onConfirm, true)}
                       onChange={(e) => {
                         const next = typed.slice();
                         next[index] = e.target.value;
@@ -375,6 +389,7 @@ export const OrganizationKeyCreatePanel = observer(({
                     hasError={passwordRefused}
                     isDisabled={isLoading}
                     testId="organization_key_password"
+                    onKeyDown={submitOnEnter(onRegister, !!password && !isLoading)}
                     onChange={(_event, value) => {
                       setPassword(value ?? "");
                       setRefusal(null);

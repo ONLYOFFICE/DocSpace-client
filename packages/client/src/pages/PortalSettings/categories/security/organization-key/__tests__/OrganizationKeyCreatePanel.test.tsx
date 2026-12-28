@@ -75,8 +75,9 @@ import { OrganizationKeyCreatePanel } from "../OrganizationKeyCreatePanel";
 const hashSettings = { salt: "salt", size: 256, iterations: 1 };
 
 const PRESENT = { fingerprint: "present" };
-type ReadKey = { id?: string; formerKey?: { id: string } };
-const OPEN_CHANGE: ReadKey = { formerKey: { id: "former" } };
+type ReadKey = { id?: string; state?: string; formerKey?: { id: string } };
+const PRESENT_KEY: ReadKey = { id: "rk", state: "active" };
+const OPEN_CHANGE: ReadKey = { id: "rk2", state: "active", formerKey: { id: "former" } };
 
 /** The panel over settings without an unfinished change; `readAgain` is what reading them again brings. */
 const renderPanel = (mode: "create" | "replace" = "create", readAgain?: ReadKey) => {
@@ -85,7 +86,7 @@ const renderPanel = (mode: "create" | "replace" = "create", readAgain?: ReadKey)
   const filesSettingsStore = observable(
     {
       activeRecoveryKey: (mode === "replace" ? PRESENT : null) as { fingerprint: string } | null,
-      recoveryKey: undefined as ReadKey | undefined,
+      recoveryKey: (mode === "replace" ? PRESENT_KEY : undefined) as ReadKey | undefined,
       refreshRecoveryKey,
     },
     { refreshRecoveryKey: false },
@@ -192,6 +193,26 @@ describe("The organization key is created in three steps with the owner's passwo
 
     expect(await screen.findByText("Common:UnsavedChangesDescription")).toBeVisible();
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("Enter key", async () => {
+    const user = userEvent.setup();
+    vi.mocked(registerRecoveryKey).mockResolvedValue({ id: "rk", fingerprint: "f" });
+    const { onClose } = renderPanel();
+    const words = await shownWords();
+    await user.click(screen.getByRole("button", { name: "Common:Next" }));
+    for (const input of wordInputs()) {
+      const position = Number(input.getAttribute("data-testid")!.split("_").pop()) - 1;
+      await user.type(input, words[position]);
+    }
+    await user.keyboard("{Enter}");
+
+    await user.type(screen.getByLabelText("Common:Password"), "{Enter}");
+    expect(registerRecoveryKey).not.toHaveBeenCalled();
+    await user.type(screen.getByLabelText("Common:Password"), "secret{Enter}");
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(registerRecoveryKey).toHaveBeenCalledTimes(1);
   });
 
   it("Wrong word typed back", async () => {
@@ -414,6 +435,39 @@ describe("The organization key is changed from the tab", () => {
       filesSettingsStore.recoveryKey = OPEN_CHANGE;
       filesSettingsStore.activeRecoveryKey = { fingerprint: "another" };
     });
+
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+    expect(toastr.error).toHaveBeenCalledWith("Common:OrganizationKeyStateChanged");
+  });
+
+  it.each([
+    ["Key disabled or deleted, panel of the change open: disabled", { ...PRESENT_KEY, state: "disabled" }],
+    ["Key disabled or deleted, panel of the change open: deleted", undefined],
+    ["Changed key whose fingerprint is not ready", { id: "rk2", state: "active" }],
+  ] as [string, ReadKey | undefined][])("%s", async (_name, next) => {
+    const user = userEvent.setup();
+    const { onClose, filesSettingsStore } = renderPanel("replace");
+    await chooseReason(user);
+    await shownWords();
+
+    runInAction(() => {
+      filesSettingsStore.recoveryKey = next;
+      filesSettingsStore.activeRecoveryKey = null;
+    });
+
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+    expect(vi.mocked(toastr.error).mock.calls).toEqual([["Common:OrganizationKeyStateChanged"]]);
+  });
+
+  it("Key deleted before the last step", async () => {
+    const user = userEvent.setup();
+    vi.mocked(replaceRecoveryKey).mockRejectedValue(
+      Object.assign(new Error("Not found"), { response: { status: 404 } }),
+    );
+    const { onClose } = renderPanel("replace");
+    await chooseReason(user);
+    await toPasswordStep(user);
+    await typePassword(user, "secret");
 
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
     expect(toastr.error).toHaveBeenCalledWith("Common:OrganizationKeyStateChanged");

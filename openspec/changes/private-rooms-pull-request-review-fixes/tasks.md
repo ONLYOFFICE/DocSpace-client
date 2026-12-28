@@ -14,7 +14,7 @@ One task is one commit with its tick. Type check in every touched package: `pnpm
 
 ## 2. The tab
 
-- [ ] 2.1 Client: the panel of the change follows the state of the key; Enter leads to the next step (`OrganizationKeyCreatePanel.tsx`). Verify: `OrganizationKeyCreatePanel.test.tsx`.
+- [x] 2.1 Client: the panel of the change follows the state of the key; Enter leads to the next step (`OrganizationKeyCreatePanel.tsx`). Verify: `OrganizationKeyCreatePanel.test.tsx`.
 - [ ] 2.2 Client: an open dialog of the tab outlives a change of the key (`organization-key/index.tsx` and its sections). Verify: unit case "Dialog open while the key is disabled".
 - [ ] 2.3 Client: the result of a deletion that stopped halfway; a person whose profile was not read; the action after a refused owner (`OrganizationKeyWrapsCheck.tsx`, `OrganizationKeyIssued.tsx`, `OrganizationKeyAssignOwner.tsx`). Verify: the unit tests of the `organization-key` folder.
 - [ ] 2.4 Shared and client: a heading and a limit for the files to ask access for (`RequestAccessAgain.tsx`); the pointer to the requirement of the block above the list. Verify: the unit tests of the dialog.

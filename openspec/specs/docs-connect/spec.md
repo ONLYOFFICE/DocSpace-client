@@ -110,15 +110,54 @@ Cancel, keep a rule that failed to delete, and show demo code to copy.
 - **WHEN** an administrator clears the secret key
 - **THEN** Save is disabled
 
+### Requirement: Converter limits of the instance
+
+The Settings tab SHALL show the stored limits on the size of a downloaded file and on the unpacked size of documents,
+spreadsheets, presentations and diagrams, an unset limit as an empty field. A save that changes a limit SHALL send all
+five, an empty field as no limit; any other save SHALL send none. A changed value below 1 SHALL be refused at its field.
+The maximum belongs to Docs Connect: the client SHALL NOT check it and SHALL show its refusal at the field.
+
+#### Scenario: Changing one limit
+
+- **WHEN** an administrator changes one limit and saves
+- **THEN** the other four keep their stored values
+
+#### Scenario: Clearing a limit
+
+- **WHEN** an administrator clears a limit and saves
+- **THEN** that limit is unset and the others stay
+
+#### Scenario: Saving other settings
+
+- **WHEN** an administrator saves other general settings without changing a limit
+- **THEN** the stored limits stay as they are
+
+#### Scenario: Limit below 1
+
+- **WHEN** an administrator changes a limit to 0 and saves
+- **THEN** the field shows an error and nothing is sent
+
+#### Scenario: Limit above the maximum
+
+- **WHEN** an administrator saves a limit that the server refuses as above the maximum
+- **THEN** the field shows an error naming the maximum from the refusal
+- **AND** the next save asks the server again
+
 ### Requirement: Preview of the editors
 
 The Preview tab SHALL open the instance's editors on a desktop, show a fallback when the instance cannot be reached,
-and a configuration hint when the preview cannot be signed.
+a configuration hint when the preview cannot be signed, and a hint to raise the size limits when the instance refuses
+the sample document as too large.
 
 #### Scenario: Instance unreachable
 
 - **WHEN** the instance does not answer while the Preview tab opens
 - **THEN** the fallback is shown instead of the editors
+
+#### Scenario: Sample document above the size limits
+
+- **WHEN** the instance refuses the sample document because of its size limits
+- **THEN** the administrator is told to increase the limits in the settings, not to check the address and the secret key
 
 ### Requirement: Using the instance for the portal
 

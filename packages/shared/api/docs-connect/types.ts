@@ -49,12 +49,25 @@ export type TDocsConnectIpFilter = {
   rules?: TDocsConnectIpFilterRule[] | null;
 };
 
+export type TDocsConnectInputLimits = {
+  document?: number | null;
+  spreadsheet?: number | null;
+  presentation?: number | null;
+  diagram?: number | null;
+};
+
+export type TDocsConnectConverter = {
+  maxDownloadBytes?: number | null;
+  inputLimits?: TDocsConnectInputLimits | null;
+};
+
 export type TDocsConnectConfig = {
   tenantName: string;
   security: { secret: string; header: string };
   server: { isAnonymousSupport: boolean; fileSizeLimit?: number };
   wopi?: { enable: boolean } | null;
   ipFilter?: TDocsConnectIpFilter | null;
+  converter?: TDocsConnectConverter | null;
 };
 
 export type TDocsConnectStat = {
@@ -149,4 +162,5 @@ export type TDocsConnectConfigUpdate = {
     enable?: boolean;
   };
   ipFilter?: TDocsConnectIpFilter;
+  converter?: TDocsConnectConverter | null;
 };

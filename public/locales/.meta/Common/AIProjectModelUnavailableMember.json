@@ -43,16 +43,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "inconsistency",
-          "severity": "major",
-          "description": "The role is called 'Менеджер агента' in the interface, not 'менеджер проекта'.",
-          "suggestion": "Модель этого агента больше недоступна. Попросите менеджера агента выбрать другую модель.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "es": {

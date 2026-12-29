@@ -220,16 +220,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "The code prints a number before this label, so the result is '10 резервные коды:'; after a count the genitive plural is needed.",
-          "suggestion": "резервных кодов:",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "si": {

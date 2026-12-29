@@ -2,7 +2,7 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 6/6. Confirmed findings: 776.
+Units reviewed: 1/6. Confirmed findings: 773.
 
 ## Reviewers' notes
 
@@ -31,7 +31,7 @@ Units reviewed: 6/6. Confirmed findings: 776.
 | InfoPanel:FormRoomAIAnalyzeTitle | incorrect_translation | Analyze responses with AI | AIを分析する | AIで回答を分析する | Says to analyze AI instead of analyzing the responses with AI |
 | OAuth:DeleteApplication | incorrect_translation | Delete application | 申請を削除する | アプリを削除する | 「申請」 is an application in the sense of a request; here an app is deleted. |
 
-## Major (205)
+## Major (204)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -111,7 +111,6 @@ Units reviewed: 6/6. Confirmed findings: 776.
 | Common:PerUserMonth | incorrect_translation | &lt;1>{{price}}&lt;/1> per admin/month | &lt;1>{{price}}&lt;/1> 管理者 / 月額 | 管理者1人あたり&lt;1>{{price}}&lt;/1>/月 | "per admin" is lost: reads "price, administrator / monthly fee" |
 | Common:PlanUsersLimit | incorrect_translation | You wish to downgrade the team to &lt;1>{{usersCount}}&lt;/1> admins, and current number of such users in the workspace is &lt;1>{{currentUsersCount}}&lt;/1>. | チームを&lt;1>{{usersCount}}&lt;/1>人の管理者にダウングレードしたい場合、現在、ワークスペースのユーザー数は&lt;1>{{currentUsersCount}}&lt;/1>人です。 | チームを管理者&lt;1>{{usersCount}}&lt;/1>人にダウングレードしようとしていますが、現在のワークスペースの管理者数は&lt;1>{{currentUsersCount}}&lt;/1>人です。 | The second number is of admins, not of all users, and 「したい場合、現在…です」 does not connect |
 | Common:PlusMore | incorrect_translation | +{{count}} more | +{{count}}件以上 | 他{{count}}件 | 「+N件以上」 means "N or more", but exactly N further items are meant |
-| Common:PreparingForAI | incorrect_translation | Preparing for AI | AIの準備中 | AI用に準備中 | Says that the AI is being prepared, while the file is being prepared for AI |
 | Common:PrivateLinkAddressUnavailable | terminology | The link address cannot be opened with your current encryption key. Ask another room manager to copy the link, or create a new one. | 現在の暗号化キーではリンクのアドレスを開けません。別のルーム管理者にリンクのコピーを依頼するか、新しいリンクを作成してください。 | 現在の暗号化キーではリンクのアドレスを開けません。別のルームマネージャーにリンクのコピーを依頼するか、新しいリンクを作成してください。 | Room manager is rendered with the name of another role, Room admin 「ルーム管理者」 |
 | Common:RecoverDescribeYourProblemPlaceholder | incorrect_translation | Describe your problem | ご質問を説明ください | 問題の内容をご説明ください | "Problem" became "question", and 「ご質問を説明ください」 is ungrammatical |
 | Common:Restore | terminology | Restore | 元に戻す | 復元 | 「元に戻す」 is the word for Undo; restoring an item is 「復元」 in the other strings |
@@ -149,9 +148,9 @@ Units reviewed: 6/6. Confirmed findings: 776.
 | Confirm:EmailAndPasswordCopiedToClipboard | incorrect_translation | Email and password copied to clipboard | メールとパスワードをクリップボードにコピー | メールアドレスとパスワードをクリップボードにコピーしました | The toast confirms a finished copy, but the translation reads as a command to copy; email is 「メールアドレス」. |
 | Confirm:EnterPhone | grammar | Enter mobile phone number | 携帯電話番号を入力し | 携帯電話番号を入力してください | The sentence is cut off after 「入力し」. |
 | Confirm:GetSuitableAppDescription | grammar | Use a compatible app such as Google Authenticator for &lt;1>Android&lt;/1> and &lt;4>iOS&lt;/4>, or Authenticator for &lt;8>Windows Phone&lt;/8>. | Google Authenticatorなどの互換性のあるアプリを使用してください &lt;1>Android&lt;/1> と &lt;4>iOS&lt;/4>、または Authenticator for &lt;8>Windows Phone&lt;/8>。 | &lt;1>Android&lt;/1>および&lt;4>iOS&lt;/4>用のGoogle Authenticatorや、&lt;8>Windows Phone&lt;/8>用のAuthenticatorなど、互換性のあるアプリを使用してください。 | The platforms are left hanging after the end of the sentence, and "for" stays in English. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your account has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | お客様のアカウントは正常に無効化されました。10秒後に&lt;1>サイト&lt;/1>にリダイレクトされます。 | ワークスペースは正常に停止されました。10秒後に&lt;1>サイト&lt;/1>にリダイレクトされます。 | The message appears after the workspace was deactivated, but it says the user's account was. |
-| Confirm:SuccessReactivate | incorrect_translation | Your account has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | あなたのアカウントは正常に再有効化されました。10秒後に&lt;1>ワークスペース&lt;/1>にリダイレクトされます。 | ワークスペースは正常に再有効化されました。10秒後に&lt;1>ワークスペース&lt;/1>にリダイレクトされます。 | The message appears after the workspace was reactivated, but it says the user's account was. |
-| Confirm:SuccessRemoved | incorrect_translation | Your account has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | お客様のアカウントは正常に削除されました。10秒後に&lt;1>site&lt;/1>にリダイレクトされます。 | ワークスペースは正常に削除されました。10秒後に&lt;1>サイト&lt;/1>にリダイレクトされます。 | The message appears after the workspace was deleted, but it says the user's account was; "site" is left in English. |
+| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | お客様のアカウントは正常に無効化されました。10秒後に&lt;1>サイト&lt;/1>にリダイレクトされます。 | ワークスペースは正常に停止されました。10秒後に&lt;1>サイト&lt;/1>にリダイレクトされます。 | The message appears after the workspace was deactivated, but it says the user's account was. |
+| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | あなたのアカウントは正常に再有効化されました。10秒後に&lt;1>ワークスペース&lt;/1>にリダイレクトされます。 | ワークスペースは正常に再有効化されました。10秒後に&lt;1>ワークスペース&lt;/1>にリダイレクトされます。 | The message appears after the workspace was reactivated, but it says the user's account was. |
+| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | お客様のアカウントは正常に削除されました。10秒後に&lt;1>site&lt;/1>にリダイレクトされます。 | ワークスペースは正常に削除されました。10秒後に&lt;1>サイト&lt;/1>にリダイレクトされます。 | The message appears after the workspace was deleted, but it says the user's account was; "site" is left in English. |
 | ConvertPasswordDialog:ConversionPasswordMasterFormCaption | incorrect_translation | Enter a password to save as PDF form | PDFフォームを保存するにはパスワードを入力してください | PDFフォームとして保存するにはパスワードを入力してください | The document is saved as a PDF form; the translation says that a PDF form is saved. |
 | CreateEditRoomDialog:ChooseRoomType | missing_content | Choose room type | タイプから選択する | ルームのタイプを選択する | The dialog title does not say that it is about a room, and "choose from the type" is not the meaning. |
 | CreateEditRoomDialog:FilesOlderThan | incorrect_translation | Files older than: | より古いファイル： | 次の期間を過ぎたファイル： | 「より古いファイル：」 is a fragment meaning "older files" and does not lead to the period entered after it. |
@@ -241,7 +240,7 @@ Units reviewed: 6/6. Confirmed findings: 776.
 | login/Errors:LoginWithBruteForceCaptcha | incorrect_translation | Confirm that you are not a robot | 私はロボットではありません | ロボットではないことを確認してください | Says I am not a robot, though the error asks the user to confirm it. |
 | login/Errors:SsoSettingsUserTerminated | grammar | This user is disabled | ユーザーは無効ようにされた | このユーザーは無効になっています | 「無効ようにされた」 is broken Japanese. |
 
-## Minor (554)
+## Minor (552)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -426,7 +425,6 @@ Units reviewed: 6/6. Confirmed findings: 776.
 | Common:MCPServers | inconsistency | MCP servers | MCP サーバー | MCPサーバー | The settled term is 「MCPサーバー」 without a space |
 | Common:MCPSettingTitle | inconsistency | MCP servers | MCP サーバー | MCPサーバー | The settled term is 「MCPサーバー」 without a space |
 | Common:ManageGroupRooms | inconsistency | Manage group of rooms | 部屋グループの管理 | ルームグループの管理 | Room is 「ルーム」 everywhere else, not 「部屋」 |
-| Common:ManageSources | inconsistency | Manage working folders... | 作業フォルダーを管理... | 作業フォルダを管理... | Folder is mostly spelled 「フォルダ」 |
 | Common:MarkedAsFavorite | style | Added to favorites | お気に入りに追加 | お気に入りに追加されました | The toast reads as the command "Add to favorites" and does not say that it is done |
 | Common:MergeAndOverwrite | inconsistency | Merge and overwrite | 結合＆上書き | マージして上書き | Merge is 「マージ」 in the title and text of the same dialog, not 「結合」 |
 | Common:MobileAndroid | spelling | Get {{organizationName}} Documents on Google Play | GooglePlayで{{organizationName}} Documentsを入手する | Google Playで{{organizationName}} Documentsを入手する | The store name is written "Google Play", with a space |
@@ -589,7 +587,6 @@ Units reviewed: 6/6. Confirmed findings: 776.
 | DeleteProfileEverDialog:DeleteUser | inconsistency | Delete user | ユーザーを削除します | ユーザーの削除 | A full polite sentence on a button; the sibling is 「ゲストの削除」. |
 | DeleteProfileEverDialog:PersonalDataDeletionInfo | missing_content | Personal data, all personal files and folders in the {{sectionNameFirst}} and {{sectionNameSecond}} sections* of the selected users will be permanently deleted. Files and folders of the selected users kept in common sections* such as rooms will remain in the workspace. | 選択したユーザーの個人データ、{{sectionNameFirst}} および {{sectionNameSecond}} セクション内のすべての個人ファイルとフォルダは完全に削除されます。ルームなどの共通セクションに保存されているユーザーのファイルとフォルダは ワークスペース に残ります。 | 選択したユーザーの個人データ、{{sectionNameFirst}} および {{sectionNameSecond}} セクション*内のすべての個人ファイルとフォルダは完全に削除されます。ルームなどの共通セクション*に保存されている選択したユーザーのファイルとフォルダはワークスペースに残ります。 | The asterisks that refer to the footnote are lost, and there are stray spaces round 「ワークスペース」. |
 | DocsConnect:ChipAutomationApi | inconsistency | Automation API (Dev Pack) | オートメーションAPI（Dev Pack） | Automation API（Dev Pack） | The same feature is named 「Automation API」 in the other Docs Connect strings. |
-| DocsConnect:ChipWhiteLabel | inconsistency | White-label (Dev Pack) | ホワイトレーベル（Dev Pack） | ホワイトラベル（Dev Pack） | White label is spelled 「ホワイトラベル」 in the other string. |
 | DocsConnect:InsufficientCreditsForSubscription | inconsistency | There aren't enough credits for the selected {{service}} subscription. Contact your Payer (&lt;1>{{payerContact}}&lt;/1>) to top up the wallet, or select fewer users. | 選択した {{service}} サブスクリプションに対してクレジットが不足しています。支払い担当者（&lt;1>{{payerContact}}&lt;/1>）に連絡してウォレットにチャージするか、ユーザー数を減らしてください。 | 選択した {{service}} サブスクリプションに対してクレジットが不足しています。支払人（&lt;1>{{payerContact}}&lt;/1>）に連絡してウォレットにチャージするか、ユーザー数を減らしてください。 | The Payer role label is 「支払人」, not 「支払い担当者」 |
 | DocsConnect:PlusPerUserPerMonth | grammar | +{{price}} per user/month | +ユーザーあたり{{price}}／月 | ユーザーあたり+{{price}}／月 | The plus sign belongs to the price, not to 「ユーザーあたり」. |
 | DocsConnect:UnusedSubscriptionCreditTooltip | incorrect_translation | &lt;1>The unused portion of your current subscription is automatically applied toward your new subscription.&lt;/1>&lt;2>Unused: {{amount}}&lt;/2>&lt;3>Your billing cycle will restart today.&lt;/3> | &lt;1>現在のサブスクリプションの未使用分は、新しいサブスクリプションに自動的に充当されます。&lt;/1>&lt;2>未使用：{{amount}}&lt;/2>&lt;3>請求サイクルは本日から再開されます。&lt;/3> | &lt;1>現在のサブスクリプションの未使用分は、新しいサブスクリプションに自動的に充当されます。&lt;/1>&lt;2>未使用：{{amount}}&lt;/2>&lt;3>請求サイクルは本日から新たに開始されます。&lt;/3> | 「再開」 means a paused cycle resumes, while the billing cycle starts anew today |

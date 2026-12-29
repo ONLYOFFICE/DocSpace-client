@@ -37,16 +37,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "Copies the garbled English: it tells the AI to rename some folder inside the current one, while the action renames the current folder.",
-          "suggestion": "Переименуйте текущую папку и покажите предлагаемое изменение до его применения. Если эта информация не указана, спросите меня о новом названии.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "es": {

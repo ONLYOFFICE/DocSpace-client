@@ -193,16 +193,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "The variable is inserted as 'ИИ-чат', giving 'контекста в ИИ-чат' where the prepositional case is required.",
-          "suggestion": "Файлы, загруженные сюда, индексируются и используются в качестве контекста на вкладке «{{aiChat}}». Добавьте файлы (размером до 10 МБ каждый), чтобы задавать вопросы, генерировать контент или работать с вашей информацией.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "si": {

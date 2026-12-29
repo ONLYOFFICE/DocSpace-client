@@ -28,16 +28,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "'Спросите меня поисковый запрос' has wrong government; the verb needs 'о' with the prepositional case.",
-          "suggestion": "Найдите документ в текущей комнате и верните наиболее релевантные результаты. Если эта информация не указана, спросите меня о поисковом запросе и полезных фильтрах, таких как владелец, дата, тип или статус.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "hy-AM": {

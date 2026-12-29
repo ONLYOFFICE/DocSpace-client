@@ -256,16 +256,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "terminology",
-          "severity": "major",
-          "description": "Upload is 'загрузить' everywhere; 'выгруженный' occurs only here and suggests a download.",
-          "suggestion": "Не удалось завершить шифрование загруженного файла. Возможно, он не откроется — удалите его и загрузите снова.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "si": {

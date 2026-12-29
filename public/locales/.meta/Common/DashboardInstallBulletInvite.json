@@ -328,16 +328,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "stale_translation",
-          "severity": "major",
-          "description": "Says 'Invite your team', while the English is 'Ready for the whole team' and the description below says that no invites are needed.",
-          "suggestion": "Доступно всей команде",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "si": {

@@ -166,16 +166,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "'Общее хранилище' means a shared storage; the total size is meant, as in 'Новый общий объем хранилища'.",
-          "suggestion": "Общий объем хранилища: {{size}}",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {

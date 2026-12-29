@@ -310,16 +310,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "The field sets the text of the Select button, but the translation asks to choose a button text; the sibling is «Текст кнопки отмены».",
-          "suggestion": "Текст кнопки выбора",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {

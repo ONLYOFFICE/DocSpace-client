@@ -247,16 +247,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "inconsistency",
-          "severity": "major",
-          "description": "The system folders are named 'В процессе' and 'Завершено' in the interface, not 'Незавершенные' and 'Завершенные'.",
-          "suggestion": "В системных папках хранятся копии форм на разных стадиях заполнения. Заполняемые формы хранятся в папке «В процессе», а заполненные формы — в папке «Завершено».",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {

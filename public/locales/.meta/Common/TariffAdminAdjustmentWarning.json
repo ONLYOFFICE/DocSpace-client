@@ -34,16 +34,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "'Назначенных вам администраторов' means admins assigned to you; the charge depends on the number of admins you have assigned.",
-          "suggestion": "Ваш текущий лимит в {{admins}} администраторов сохраняется до конца расчетного периода. Если вы превысите новый лимит, плата будет начисляться исходя из количества назначенных администраторов.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "fr": {

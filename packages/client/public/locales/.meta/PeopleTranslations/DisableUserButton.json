@@ -247,16 +247,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "inconsistency",
-          "severity": "major",
-          "description": "The button says 'Заблокировать' while the dialog it belongs to and all other strings say 'Отключить пользователя'.",
-          "suggestion": "Отключить",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "si": {

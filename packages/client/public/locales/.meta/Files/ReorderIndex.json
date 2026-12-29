@@ -310,16 +310,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "'Пробелы' reads as space characters in the indexes; the action removes gaps in the numbering.",
-          "suggestion": "Действие «Изменить порядок» удалит пропуски в индексах. Файлы будут переиндексированы по порядку со сдвигом для заполнения недостающих индексов.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {

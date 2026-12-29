@@ -244,16 +244,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "The variables are inserted in the nominative ('База знаний', 'ИИ-провайдер'), giving 'использовать База знаний' and 'подключите один ИИ-провайдер' instead of 'одного ИИ-провайдера'.",
-          "suggestion": "Для использования функции «{{value}}» сначала должен быть подключен хотя бы один {{aiProvider}}.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {

@@ -292,16 +292,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "Copies the English mistake: synchronization brings user data from the LDAP server, not all the workspace data on every settings change.",
-          "suggestion": "Синхронизация загружает данные пользователей с сервера LDAP и поддерживает их в актуальном состоянии в рабочем пространстве — запускайте её всякий раз, когда нужно подтянуть новые данные о пользователях.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "si": {

@@ -2,7 +2,7 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 6/6. Confirmed findings: 767.
+Units reviewed: 1/6. Confirmed findings: 765.
 
 ## Reviewers' notes
 
@@ -34,7 +34,7 @@ Units reviewed: 6/6. Confirmed findings: 767.
 | DeleteSelfProfileDialog:DeleteProfileInfo | incorrect_translation | Send the instructions for account disabling to the email address | 해당 이메일 주소로 프로필 삭제 방법을 전송합니다 | 해당 이메일 주소로 계정 비활성화 방법을 전송합니다 | It promises instructions for deleting the profile, but the account is only disabled. |
 | InfoPanel:Resolution | incorrect_translation | Resolution | 결의 | 해상도 | '결의' is a resolution passed by a meeting; the label shows the image or video resolution. |
 
-## Major (210)
+## Major (209)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -132,7 +132,6 @@ Units reviewed: 6/6. Confirmed findings: 767.
 | Common:PerBackup | missing_content | {{currency}} per 1 backup | {{currency}} 1개당 | 백업 1개당 {{currency}} | The word 'backup' is lost and the order is broken: it renders as '$5 1개당'. |
 | Common:PerStorageWitnMinValue | incorrect_translation | {{currency}} per {{amount}}/month &lt;1>(min {{minValue}}{{storageUnit}})&lt;/1> | {{currency}} 1개월당 {{amount}} &lt;1>(최소 {{minValue}}{{storageUnit}})&lt;/1> | {{amount}}당 {{currency}}/월 &lt;1>(최소 {{minValue}}{{storageUnit}})&lt;/1> | '{{currency}} 1개월당 {{amount}}' does not say that the price is charged per storage amount. |
 | Common:PlanUpgrade | incorrect_translation | Plan upgrade | 계획 업그레이드 | 요금제 업그레이드 | '계획' is a plan of action; the pricing plan is '요금제'. |
-| Common:PreparingForAI | incorrect_translation | Preparing for AI | AI 대비 준비 | AI용으로 준비 중 | 'AI 대비 준비' reads as 'preparing against AI' and does not show an ongoing process. |
 | Common:PreviousPlan | incorrect_translation | &lt;1>Previous plan:&lt;/1> {{amount}} &lt;2>({{price}}/month)&lt;/2> | &lt;1>이전 계획:&lt;/1> {{amount}} &lt;2>({{price}}/월)&lt;/2> | &lt;1>이전 요금제:&lt;/1> {{amount}} &lt;2>({{price}}/월)&lt;/2> | '계획' is a plan of action; the pricing plan is '요금제'. |
 | Common:PrivateRoomDisclosureBody | grammar | Encryption runs entirely in your browser, so files are readable only by the people you invite. You rely on the code your workspace serves — lock your session when you are not using it. | 암호화는 전적으로 브라우저에서 실행되므로 초대한 사람만 파일을 읽을 수 있습니다. 워크스페이스 제공하는 코드를 신뢰하게 됩니다. 사용하지 않을 때는 세션을 잠그세요. | 암호화는 전적으로 브라우저에서 실행되므로 초대한 사람만 파일을 읽을 수 있습니다. 워크스페이스가 제공하는 코드를 신뢰하게 됩니다. 사용하지 않을 때는 세션을 잠그세요. | The subject particle is missing in '워크스페이스 제공하는'. |
 | Common:PublicRoomInfo | spelling | Share documents for viewing, editing, commenting, or reviewing without registration. You can also embed this room into any web interface. | 등록하지 않고도 문서를 확인하고 편집하고 주석을 달거나 검토할 수 있도록 공유하세요. 또한 웹 인터페이스에 이 룸을 인베드할 수도 있습니다. | 등록하지 않고도 문서를 확인하고 편집하고 댓글을 달거나 검토할 수 있도록 공유하세요. 또한 웹 인터페이스에 이 방을 임베드할 수도 있습니다. | '인베드' is a typo for '임베드'; room is '방' and commenting is '댓글' elsewhere. |
@@ -161,9 +160,9 @@ Units reviewed: 6/6. Confirmed findings: 767.
 | CompletedForm:DescriptionForAnonymous | incorrect_translation | Your submitted PDF form was assigned a unique form number. To check the status, please contact the form owner. | 고유 번호가 할당된, 작성한 PDF 양식을 제출했습니다. 상태를 확인하려면 할당된 번호를 제공하는 양식 소유자에게 문의하세요. | 제출하신 PDF 양식에 고유 양식 번호가 할당되었습니다. 상태를 확인하려면 양식 소유자에게 문의하세요. | The sentence is garbled and says that the form owner provides the assigned number. |
 | CompletedForm:FormVDRFinalizedDescription | grammar | The form has been fully completed by all recipients and is now finalized. It is available in view-only mode. | 모든 수신자가 양식을 완전히 완료했으며 현재 최종되었습니다. 보기 전용 모드로 제공됩니다. | 모든 수신자가 양식 작성을 완료하여 양식이 최종 확정되었습니다. 보기 전용 모드로 제공됩니다. | '현재 최종되었습니다' is not a Korean verb form. |
 | CompletedForm:FormVDRYouFirstRecepientDescription | incorrect_translation | You are assigned to fill out the form as the first recipient. A notification has been sent to your email. You can start filling it out now or copy the filling link and return later. | 귀하는 첫 번째 수혜자로써 양식을 작성해야 합니다. 이메일로 알림이 발송되었습니다. 지금 양식 작성을 시작하거나, 작성 링크를 복사하여 나중에 다시 방문할 수 있습니다. | 귀하는 첫 번째 수신자로서 양식을 작성하도록 지정되었습니다. 이메일로 알림이 발송되었습니다. 지금 양식 작성을 시작하거나, 작성 링크를 복사하여 나중에 다시 방문할 수 있습니다. | 수혜자 means 'beneficiary', the role is 수신자, and 로써 is a misspelling of 로서. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your account has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | 계정이 성공적으로 비활성화되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | 워크스페이스가 성공적으로 비활성화되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | The page confirms deactivation of the workspace, but the text says that the user's account was deactivated. |
-| Confirm:SuccessReactivate | incorrect_translation | Your account has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | 계정이 성공적으로 재활성화되었습니다. 10초 후에 &lt;1>워크스페이스&lt;/1>로 리디렉션됩니다. | 워크스페이스가 성공적으로 다시 활성화되었습니다. 10초 후에 &lt;1>워크스페이스&lt;/1>로 리디렉션됩니다. | The page confirms reactivation of the workspace, but the text says that the user's account was reactivated. |
-| Confirm:SuccessRemoved | incorrect_translation | Your account has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | 고객님의 계정이 성공적으로 제거되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | 워크스페이스가 성공적으로 삭제되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | The page confirms deletion of the whole workspace, but the text says that the user's account was removed. |
+| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | 계정이 성공적으로 비활성화되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | 워크스페이스가 성공적으로 비활성화되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | The page confirms deactivation of the workspace, but the text says that the user's account was deactivated. |
+| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | 계정이 성공적으로 재활성화되었습니다. 10초 후에 &lt;1>워크스페이스&lt;/1>로 리디렉션됩니다. | 워크스페이스가 성공적으로 다시 활성화되었습니다. 10초 후에 &lt;1>워크스페이스&lt;/1>로 리디렉션됩니다. | The page confirms reactivation of the workspace, but the text says that the user's account was reactivated. |
+| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | 고객님의 계정이 성공적으로 제거되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | 워크스페이스가 성공적으로 삭제되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | The page confirms deletion of the whole workspace, but the text says that the user's account was removed. |
 | Confirm:TermsAndConditions | grammar | By continuing, you understand and agree to our &lt;1>Terms and conditions&lt;/1> and &lt;2>Privacy statement&lt;/2>. | 계속 하는 것은 당사의 &lt;1>이용 약관&lt;/1> 및 &lt;2>개인 정보 처리 방침&lt;/2>을 이해하고 동의하는 것으로 간주됩니다. | 계속하면 당사의 &lt;1>이용 약관&lt;/1> 및 &lt;2>개인정보 처리방침&lt;/2>을 이해하고 이에 동의하는 것으로 간주됩니다. | '계속 하는 것은 … 동의하는 것으로 간주됩니다' is badly built and 계속하다 is split by a space. |
 | ConvertDialog:ConvertedFileDestination | grammar | The file copy will be created in the &lt;strong>{{folderTitle}}&lt;/strong> folder. | 파일 복사가 &lt;strong>{{folderTitle}}&lt;/strong> 폴더에 생성됩니다 | 파일 사본이 &lt;strong>{{folderTitle}}&lt;/strong> 폴더에 생성됩니다. | '파일 복사' is the act of copying, not the copy, and the final period is missing. |
 | DeleteDialog:DeleteFilesForever | grammar | You are about to delete &lt;strong>files ({{filesCount}})&lt;/strong>. | 삭제하시려는 파일은 &lt;strong>({{filesCount}})&lt;/strong>개입니다. | &lt;strong>파일({{filesCount}})&lt;/strong>을 삭제하려고 합니다. | The counter is glued to a bracketed number, '(3)개', and the bold tag no longer holds the word 'files'. |
@@ -249,7 +248,7 @@ Units reviewed: 6/6. Confirmed findings: 767.
 | login/Errors:ErrorNotAllowedOption | incorrect_translation | Your pricing plan does not support this option | 귀하의 가격 계획은이 옵션을 지원하지 않습니다 | 현재 요금제는 이 옵션을 지원하지 않습니다 | '가격 계획' is a calque for the pricing plan ('요금제'), and a space is missing after '은'. |
 | login/Errors:SsoError | incorrect_translation | Internal server error | 인터넷 서버 오류입니다. | 내부 서버 오류입니다. | '인터넷 서버 오류' says 'Internet server error' instead of 'internal server error'. |
 
-## Minor (537)
+## Minor (536)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -411,7 +410,6 @@ Units reviewed: 6/6. Confirmed findings: 767.
 | Common:PlanCancellationBillingPeriodNote | grammar | Your current subscription will remain active until the end of your billing period ({{date}}). After that, it will be canceled automatically. To continue using {{service}}, you'll need to purchase a new subscription. | 현재 구독은 청구 기간이 끝나는 {{date}}까지 계속 유지됩니다. 이후에는 자동으로 취소됩니다. {{service}}를 계속 사용하려면 새 구독을 구매해야 합니다. | 현재 구독은 청구 기간이 끝나는 {{date}}까지 계속 유지됩니다. 이후에는 자동으로 취소됩니다. {{service}}을(를) 계속 사용하려면 새 구독을 구매해야 합니다. | The fixed particle '를' is wrong after service names ending in a consonant. |
 | Common:PlanLimits | inconsistency | {{admins}} admins \| {{rooms}} rooms \| {{storage}} | 관리자 {{admins}}명 \| 룸 {{rooms}}개 \| {{storage}} | 관리자 {{admins}}명 \| 방 {{rooms}}개 \| {{storage}} | Room is '방' in the interface, not '룸'. |
 | Common:PlanPaymentOverdue | terminology | Cannot add new users, create new rooms, encrypted rooms or AI agents. {{planName}} plan payment overdue. | 새 사용자 추가, 새 방, 암호화된 방 또는 AI 에이전트 생성 불가. {{planName}} 요금 납부 기한 초과. | 새 사용자를 추가하거나 새 방, 암호화된 방 또는 AI 에이전트를 만들 수 없습니다. {{planName}} 요금제 결제가 연체되었습니다. | 'Plan' is '요금제', not '요금', and the telegraphic nouns differ from the full sentences of similar warnings. |
-| Common:PreparationForAIFailed | grammar | Preparation failed | 준비 실패했습니다 | 준비에 실패했습니다 | The particle '에' is missing in '준비 실패했습니다'. |
 | Common:PrivateLinkAddressUnavailable | inconsistency | The link address cannot be opened with your current encryption key. Ask another room manager to copy the link, or create a new one. | 현재 암호화 키로는 링크 주소를 열 수 없습니다. 다른 룸 관리자에게 링크 복사를 요청하거나 새 링크를 만드세요. | 현재 암호화 키로는 링크 주소를 열 수 없습니다. 다른 방 관리자에게 링크 복사를 요청하거나 새 링크를 만드세요. | The role is labelled '방 관리자', not '룸 관리자'. |
 | Common:PrivateOwnerEncryptionHint | inconsistency | Only users who are already members of this room and have set up encryption can become the owner. | 이미 이 룸의 멤버이고 암호화를 설정한 사용자만 소유자가 될 수 있습니다. | 이미 이 방의 멤버이고 암호화를 설정한 사용자만 소유자가 될 수 있습니다. | Room is '방' in the interface, not '룸'. |
 | Common:PrivateRoomEmptyCreateFolderDescription | inconsistency | Start working in the room by creating files or folders | 파일이나 폴더를 만들어 룸에서 작업을 시작하세요 | 파일이나 폴더를 만들어 방에서 작업을 시작하세요 | Room is '방' in the interface, not '룸'. |

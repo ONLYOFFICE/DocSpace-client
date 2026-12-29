@@ -665,8 +665,8 @@
    "type": "inconsistency",
    "sev": "minor",
    "d": "The rest of the interface uses 'het filter', here it is 'de filter'.",
-   "was": "Geen bestanden voldoen aan deze filter. Probeer een andere of verwijder de filter om alle bestanden te bekijken.",
-   "s": "Geen bestanden voldoen aan dit filter. Probeer een ander filter of verwijder het filter om alle bestanden te bekijken."
+   "was": "Geen bestanden of websites voldoen aan deze filter. Probeer een andere of verwijder de filter om ze allemaal te bekijken.",
+   "s": "Geen bestanden of websites voldoen aan dit filter. Probeer een ander filter of verwijder het filter om ze allemaal te bekijken."
   },
   {
    "id": "Common:EmptyFilterSkillSetsDescription",

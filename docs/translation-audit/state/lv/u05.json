@@ -41,16 +41,16 @@
    "type": "inconsistency",
    "sev": "minor",
    "d": "One chat is 'čats' in the interface; 'tērzēšana' is the activity.",
-   "was": "Faili, kuros tērzēšana vai aģents meklē atbildes",
-   "s": "Faili, kuros čats vai aģents meklē atbildes"
+   "was": "Faili un vietnes, kuros tērzēšana vai aģents meklē atbildes",
+   "s": "Faili un vietnes, kuros čats vai aģents meklē atbildes"
   },
   {
    "id": "EmptyView:KnowledgeBasesEmptyDescription",
    "type": "inconsistency",
    "sev": "minor",
    "d": "One chat is 'čats' in the interface; 'tērzēšana' is the activity.",
-   "was": "Zināšanu bāzē ir faili, kuros asistents meklē atbildes. Pievienojiet to tērzēšanai vai aģentam.",
-   "s": "Zināšanu bāzē ir faili, kuros asistents meklē atbildes. Pievienojiet to čatam vai aģentam."
+   "was": "Zināšanu bāzē ir faili un vietnes, kuros asistents meklē atbildes. Pievienojiet to tērzēšanai vai aģentam.",
+   "s": "Zināšanu bāzē ir faili un vietnes, kuros asistents meklē atbildes. Pievienojiet to čatam vai aģentam."
   },
   {
    "id": "EmptyView:SharePublicRoomOptionDescription",

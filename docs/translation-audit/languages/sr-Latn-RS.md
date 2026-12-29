@@ -2,7 +2,7 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 6/6. Confirmed findings: 1243.
+Units reviewed: 1/6. Confirmed findings: 1242.
 
 ## Reviewers' notes
 
@@ -178,9 +178,9 @@ Units reviewed: 6/6. Confirmed findings: 1243.
 | Confirm:DeleteProfileConfirmationInfo | wrong_language | By clicking "Disable my account" you agree with our &lt;1>Privacy policy.&lt;/1> | Klikom na "Delete my account" slažete se sa našim &lt;1>Privacy policy.&lt;/1> | Klikom na „Deaktiviraj moj nalog“ slažete se sa našom &lt;1>Politikom privatnosti&lt;/1>. | The button name and the policy link are left in English, and the button is Deaktiviraj moj nalog, not delete. |
 | Confirm:DeleteProfileSuccessMessageInfo | wrong_language | Please check our &lt;1>Privacy policy&lt;/1> to learn more about deleting your account and associated data. | Pogledajte naš &lt;1>Privacy policy&lt;/1> da naučite više o brisanju vašeg naloga i podacima povezanim sa njim. | Pogledajte našu &lt;1>Politiku privatnosti&lt;/1> da biste saznali više o brisanju naloga i podataka povezanih sa njim. | The policy link is left in English, and 'podacima povezanim' has the wrong case. |
 | Confirm:InviteLinkQuotaErrorBody | incorrect_translation | Registration via the link is no longer available since the limit has been exceeded. | Registracija putem linka više nije dostupna jer je limit previšen. | Registracija putem linka više nije dostupna jer je limit prekoračen. | The word previšen does not mean exceeded for a limit. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your account has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Vaš nalog je uspešno deaktiviran. Za 10 sekundi bićete preusmereni na &lt;1>site&lt;/1>. | Vaš radni prostor je uspešno deaktiviran. Za 10 sekundi bićete preusmereni na &lt;1>sajt&lt;/1>. | The message follows the deactivation of the workspace, not of the user's account, and the link text 'site' is left in English. |
-| Confirm:SuccessReactivate | incorrect_translation | Your account has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | Vaš nalog je uspešno ponovo aktiviran. Za 10 sekundi bićete preusmereni na &lt;1>radni prostor&lt;/1>. | Vaš radni prostor je uspešno ponovo aktiviran. Za 10 sekundi bićete preusmereni na &lt;1>radni prostor&lt;/1>. | The message follows the reactivation of the workspace, not of the user's account. |
-| Confirm:SuccessRemoved | incorrect_translation | Your account has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Vaš nalog je uspešno uklonjen. Za 10 sekundi bićete preusmereni na &lt;1>site&lt;/1>. | Vaš radni prostor je uspešno obrisan. Za 10 sekundi bićete preusmereni na &lt;1>sajt&lt;/1>. | The message follows the deletion of the whole workspace, not of the user's account, and the link text 'site' is left in English. |
+| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Vaš nalog je uspešno deaktiviran. Za 10 sekundi bićete preusmereni na &lt;1>site&lt;/1>. | Vaš radni prostor je uspešno deaktiviran. Za 10 sekundi bićete preusmereni na &lt;1>sajt&lt;/1>. | The message follows the deactivation of the workspace, not of the user's account, and the link text 'site' is left in English. |
+| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | Vaš nalog je uspešno ponovo aktiviran. Za 10 sekundi bićete preusmereni na &lt;1>radni prostor&lt;/1>. | Vaš radni prostor je uspešno ponovo aktiviran. Za 10 sekundi bićete preusmereni na &lt;1>radni prostor&lt;/1>. | The message follows the reactivation of the workspace, not of the user's account. |
+| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Vaš nalog je uspešno uklonjen. Za 10 sekundi bićete preusmereni na &lt;1>site&lt;/1>. | Vaš radni prostor je uspešno obrisan. Za 10 sekundi bićete preusmereni na &lt;1>sajt&lt;/1>. | The message follows the deletion of the whole workspace, not of the user's account, and the link text 'site' is left in English. |
 | CreateEditRoomDialog:NeedMoreIntegrations | grammar | Need more integrations? | Potrebne vam su više integracija? | Potrebno vam je više integracija? | Wrong agreement: 'više integracija' takes the neuter singular. |
 | CreateEditRoomDialog:UserName | incorrect_translation | User Name | Korisničko ime | Ime korisnika | 'Korisničko ime' is a login; the watermark shows the user's name. |
 | DataReassignmentDialog:AllDataTransferred | spelling | All data transferred | Svi podaci prenešeni | Svi podaci su preneti | 'Prenešeni' is a nonstandard form; the correct participle is 'preneti'. |
@@ -292,7 +292,7 @@ Units reviewed: 6/6. Confirmed findings: 1243.
 | Wizard:LicenseLink | grammar | License agreements | Ugovori licence | ugovora o licenci | The link continues 'Prihvatite uslove' and must be in the genitive; now it reads 'Prihvatite uslove Ugovori licence'. |
 | login/Errors:LoginWithBruteForce | incorrect_translation | Authorization temporarily blocked | Ovlašćenje je privremeno blokirano | Autorizacija je privremeno blokirana | 'Ovlašćenje' is a power or permission granted to someone; signing in is blocked here. |
 
-## Minor (970)
+## Minor (969)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -633,7 +633,6 @@ Units reviewed: 6/6. Confirmed findings: 1243.
 | Common:ManageGroupRooms | inconsistency | Manage group of rooms | Upravljanje grupom soba | Upravljaj grupom soba | An action label needs the imperative like other buttons. |
 | Common:ManageGroupSpaces | inconsistency | Manage group of spaces | Upravljanje grupom prostora | Upravljaj grupom prostora | An action label needs the imperative like other buttons. |
 | Common:ManageInStripe | grammar | Manage in Stripe | Upravljaj u Stripe | Upravljaj u Stripe-u | The name is not declined after 'u', unlike 'putem Stripe-a' elsewhere. |
-| Common:ManageSources | inconsistency | Manage working folders... | Upravljanje radnim folderima... | Upravljaj radnim folderima... | An action label needs the imperative like other buttons. |
 | Common:MessageExported | inconsistency | Message exported to file: &lt;1>{{fileName}}&lt;/1> | Poruka uspešno eksportovana u fajl: &lt;1>{{fileName}}&lt;/1> | Poruka uspešno eksportovana u datoteku: &lt;1>{{fileName}}&lt;/1> | File is datoteka, not fajl. |
 | Common:MigrateBannerTitle | grammar | Tariff charges are moving from Stripe to your wallet. | Naplate tarife se prebacuju sa Stripe na vaš novčanik. | Naplata tarife prelazi sa Stripe-a na vaš novčanik. | 'Naplate tarife se prebacuju' is an unnatural plural and Stripe is not declined after 'sa'. |
 | Common:MigrateStep1Title | grammar | Billing via Stripe stops today | Naplata putem Stripe se zaustavlja danas | Naplata putem Stripe-a se zaustavlja danas | Stripe is not declined after 'putem', unlike 'putem Stripe-a' elsewhere. |

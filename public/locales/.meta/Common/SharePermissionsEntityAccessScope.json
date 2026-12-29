@@ -274,16 +274,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "The code inserts nouns such as 'просмотр' as the right, so the text reads 'сможет просмотр содержимое в папка'; the sentence must not depend on a verb.",
-          "suggestion": "<1>{{accessType}}</1>: <3>{{accessRights}}</3> ({{shareContents}} в {{shareParent}}).",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {

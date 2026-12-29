@@ -301,16 +301,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "Says room admins assign roles below their level, while they can also assign Room admin itself; 'создавать и управлять ... комнатами' has broken government.",
-          "suggestion": "Выбранные гости будут перемещены в раздел «{{membersSection}}», и им будет назначен тип <strong>'{{ secondType }}'</strong>. Администраторы комнат могут создавать комнаты и управлять назначенными им комнатами, приглашать новых пользователей и назначать роль администратора комнаты и роли ниже. Администраторы комнат имеют доступ к разделу «{{documentsSection}}».",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "sk": {

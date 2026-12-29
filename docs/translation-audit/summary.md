@@ -1,21 +1,25 @@
 Every string of the web client was reviewed on 2026-12-24 (branch `release/v4.1.0`):
 5461 keys in English and 31 translations. Reviewers were AI agents: one settled the
 terms of a language, six read all its strings, another re-checked every finding.
-No locale file was changed. Native speakers have not confirmed the findings.
+Native speakers have not confirmed the findings.
+
+**Progress on 2026-12-29:** 182 of the 29,738 findings are fixed, 178 in Russian and 4 in
+English. Another 39 are gone because the release reworded or removed the string. The tables
+below count what is still open. A unit counts as reviewed only while none of its strings
+changed, so edits and reworded English lower "Units reviewed".
 
 ## Where to start
 
-1. **Fix the English first.** Three messages say "account" where the whole
-   workspace was deactivated, reactivated or deleted (`Confirm:SuccessDeactivate`,
-   `SuccessReactivate`, `SuccessRemoved`), and all 31 translations repeat it.
-   `BackupCodesDialog:BackupCodesSecondDescription` says one code is valid instead
-   of the whole set. A changed English string has to be translated again anyway.
+1. **Translate the corrected English first.** `Confirm:SuccessDeactivate`,
+   `SuccessReactivate` and `SuccessRemoved` now say "workspace" instead of "account", and
+   `BackupCodesDialog:BackupCodesSecondDescription` speaks of a set of codes. Only Russian
+   follows; the other 30 translations keep the old meaning.
 2. **Then the critical findings** on the language pages. Most common: disabling an
    account is described as deleting it (about 29 languages); buttons and
    labels say the opposite or name another object; text is garbled.
 3. **Then stale strings**: the dashboard installation steps (`Common:DashboardInstall*`)
    and `Common:ChooseYourCountryDescription`, which still asks for a language in
-   all 31 translations.
+   30 translations (Russian is fixed).
 4. **Then terminology**, one language at a time, after the choices below are made.
 
 ## Decisions needed

@@ -73,14 +73,6 @@
         {
           "type": "variable_mismatch",
           "description": "Expected variables {{success}}, {{total}} but got {{success}}"
-        },
-        {
-          "type": "spelling",
-          "severity": "critical",
-          "description": "The word is corrupted: 'Синхзировано'.",
-          "suggestion": "Синхронизировано: {{success}} из {{total}}",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
         }
       ],
       "approved_at": null

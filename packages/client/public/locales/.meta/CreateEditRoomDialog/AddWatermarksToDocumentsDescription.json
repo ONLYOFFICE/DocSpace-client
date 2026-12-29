@@ -211,16 +211,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "'Downloaded' is translated as 'загружать', the word used for upload, so the text says that only PDFs can be uploaded.",
-          "suggestion": "Защитите все документы в этой комнате водяными знаками.\nЕсли документ уже содержит водяной знак, он не будет заменен.\nЕсли эта настройка включена, документы можно будет скачивать только в формате PDF, чтобы гарантировать сохранение водяного знака.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {

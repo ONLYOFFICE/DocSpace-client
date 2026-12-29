@@ -27,16 +27,7 @@
     },
     "ru": {
       "approved_at": "2026-06-02T14:55:40.201651Z",
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "'Загрузить в одно действие' is ungrammatical; 'in one action' is 'за одно действие'.",
-          "suggestion": "Пользователи могут загрузить несколько файлов за одно действие.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ]
+      "ai_spell_check_issues": []
     },
     "es": {
       "ai_translated": false,

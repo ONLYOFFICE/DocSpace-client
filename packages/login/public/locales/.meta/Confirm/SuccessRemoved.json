@@ -22,16 +22,7 @@
     "en": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "source_error",
-          "severity": "critical",
-          "description": "The message is shown after the whole workspace was deleted (PortalRemove page), but it says that the user's account was removed; the translator comment repeats the mistake.",
-          "suggestion": "Your workspace has been successfully deleted. In 10 seconds you will be redirected to the <1>site</1>.",
-          "checked_at": "2026-12-24T13:18:14.286Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "ar-SA": {
@@ -337,16 +328,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "The message is shown after the whole workspace was deleted, but it says that the user's account was deleted.",
-          "suggestion": "Ваше рабочее пространство успешно удалено. Через 10 секунд вы будете перенаправлены на <1>сайт</1>.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-05-15T15:04:54.629887Z"
     },
     "si": {

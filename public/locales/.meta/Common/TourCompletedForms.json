@@ -247,16 +247,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "inconsistency",
-          "severity": "major",
-          "description": "'Организованные по подаче' is a meaningless calque, and submitted copies are 'отправленные копии' in the interface.",
-          "suggestion": "Каждая папка содержит все отправленные копии определенной формы, упорядоченные по отправкам.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {

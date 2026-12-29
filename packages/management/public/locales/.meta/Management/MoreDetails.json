@@ -193,16 +193,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "On the storage encryption page this is about stopping the server's system services, but the text says the provision of services to customers is terminated.",
-          "suggestion": "Подробнее о том, как остановить службы: <1>{{link}}</1>.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-05-15T15:04:54.651494Z"
     },
     "si": {

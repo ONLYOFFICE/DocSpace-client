@@ -208,16 +208,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "The text tells the user to switch themes themselves ('переключайтесь'), while the setting makes the interface do it automatically.",
-          "suggestion": "Автоматически переключать светлую и темную темы в соответствии с настройками вашей системы.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "si": {

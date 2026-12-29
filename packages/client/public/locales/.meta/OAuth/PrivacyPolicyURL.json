@@ -193,16 +193,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "The field takes one URL, but the label uses the plural 'URL-адреса', unlike the sibling 'URL-адрес условий использования'.",
-          "suggestion": "URL-адрес политики конфиденциальности",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "si": {

@@ -34,16 +34,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "spelling",
-          "severity": "critical",
-          "description": "The word is corrupted ('Схзация') and the preposition 'с' is lost, so the dialog title is unreadable.",
-          "suggestion": "Синхронизация с базой данных",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "it": {

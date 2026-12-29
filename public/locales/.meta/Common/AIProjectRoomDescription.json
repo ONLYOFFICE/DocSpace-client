@@ -37,16 +37,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "inconsistency",
-          "severity": "major",
-          "description": "Uses the old names 'проект', 'комнаты инструкций' and 'комнаты знаний'; the interface says 'агент', 'наборы навыков' and 'базы знаний'.",
-          "suggestion": "Агент, объединяющий модель, наборы навыков и базы знаний для чатов его участников.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "es": {

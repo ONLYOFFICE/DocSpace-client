@@ -175,16 +175,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "The genitive 'Используемого пространства' has nothing to depend on; it was copied from the counted items before it.",
-          "suggestion": "Комнат: {{roomCount}} | Пользователей: {{userCount}} | Использовано места в хранилище: {{storageSpace}}",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "si": {

@@ -238,16 +238,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "'общедоступный клиента' has a broken case ending, and a confidential client is 'конфиденциальный', not 'секретный'.",
-          "suggestion": "PKCE не является формой аутентификации клиента и заменой секрета клиента или аутентификации клиента другого типа. PKCE рекомендуется использовать, даже если клиент использует секрет клиента или другую форму аутентификации клиента, например, private_key_jwt.<br/> <strong>Примечание</strong>: поскольку PKCE не является заменой аутентификации клиента, он не позволяет рассматривать общедоступный клиент в качестве конфиденциального.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-06-02T14:55:40.201651Z"
     },
     "si": {

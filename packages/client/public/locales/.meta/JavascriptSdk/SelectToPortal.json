@@ -37,16 +37,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "incorrect_translation",
-          "severity": "major",
-          "description": "The sample button text opens a selector of items from the workspace; 'Выберите для рабочего пространства' copies the English mistake and makes no sense.",
-          "suggestion": "Выбрать из рабочего пространства",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "es": {

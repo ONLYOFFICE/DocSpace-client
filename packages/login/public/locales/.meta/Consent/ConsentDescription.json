@@ -265,16 +265,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "The user's name is inserted in the nominative right after 'Данные', and the app name likewise hangs without a noun.",
-          "suggestion": "Данные пользователя <strong>{{displayName}}</strong>, к которым предоставлен доступ, будут регулироваться <6>Политикой конфиденциальности</6> и <6>Условиями использования</6> приложения <strong>{{nameApp}}</strong>. Вы можете отозвать это согласие в любое время в настройках вашей учетной записи {{organizationName}} {{productName}}.",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": null
     },
     "si": {

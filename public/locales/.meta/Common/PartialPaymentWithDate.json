@@ -271,16 +271,7 @@
     "ru": {
       "ai_translated": false,
       "ai_model": null,
-      "ai_spell_check_issues": [
-        {
-          "type": "grammar",
-          "severity": "major",
-          "description": "The date range lacks its first preposition: '1 мая до 31 мая'.",
-          "suggestion": "Сегодня вы платите только за выбранный объем {{storageUnit}} на оставшиеся дни до даты списания (с {{startDate}} по {{endDate}}).",
-          "checked_at": "2026-12-24T13:22:56.923Z",
-          "checked_by": "translation-audit"
-        }
-      ],
+      "ai_spell_check_issues": [],
       "approved_at": "2026-05-15T15:04:54.259137Z"
     },
     "si": {

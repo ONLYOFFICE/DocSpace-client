@@ -2,20 +2,11 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 6/6. Confirmed findings: 516.
+Units reviewed: 1/6. Confirmed findings: 511.
 
 ## Reviewers' notes
 
 - **Second review:** Of 523 findings, 514 are confirmed (11 with corrections) and 9 rejected; the main pattern is missing articles, stray Title Case and outdated names (portal, project, Result storage). Two rejected findings were filed under the wrong key: the defects are real but belong to Common:BillingOverview (from CancelButton) and Common:PlanStorageLimit (from PlanUpgrade), and still need findings there; guillemets also remain in sibling strings nobody reported (RoomRenamed, AgentRenamed, RoomExternalLinkDeleted and others), and the DocsConnect 40+/50+ connector count needs product confirmation.
-
-## Critical (4)
-
-| Key | Type | English | Suggested | Problem |
-|---|---|---|---|---|
-| BackupCodesDialog:BackupCodesSecondDescription | source_error | Each code can be used only once. You can get new codes at any time. Only the most recently generated code is valid. | Each code can be used only once. You can get new codes at any time. Only the most recently generated codes are valid. | The dialog shows a set of codes generated together, but the text says only one code, the latest, is valid; the whole most recent set is valid. |
-| Confirm:SuccessDeactivate | source_error | Your account has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | The message is shown after the workspace was deactivated (PortalSuspend page), but it says that the user's account was deactivated; the translator comment repeats the mistake. |
-| Confirm:SuccessReactivate | source_error | Your account has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | The message is shown after the workspace was reactivated (PortalContinue page), but it says that the user's account was reactivated; the translator comment repeats the mistake. |
-| Confirm:SuccessRemoved | source_error | Your account has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Your workspace has been successfully deleted. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | The message is shown after the whole workspace was deleted (PortalRemove page), but it says that the user's account was removed; the translator comment repeats the mistake. |
 
 ## Major (129)
 
@@ -151,7 +142,7 @@ Units reviewed: 6/6. Confirmed findings: 516.
 | WebPlugins:NeedSettings | grammar | Need enter settings | Need to enter settings | 'Need enter settings' lacks 'to'. |
 | login/Errors:LoginWithAccountNotFound | grammar | Can't find associated third-party account. You need to connect your social networking account at the profile editing page first. | Can't find an associated third-party account. You need to connect your social networking account on the profile editing page first. | Missing article before 'associated' and wrong preposition in 'at the profile editing page'. |
 
-## Minor (383)
+## Minor (382)
 
 | Key | Type | English | Suggested | Problem |
 |---|---|---|---|---|
@@ -395,7 +386,6 @@ Units reviewed: 6/6. Confirmed findings: 516.
 | DocsConnect:AddRule | inconsistency | Add Rule | Add rule | Title case, while the dialog it opens is titled 'Add access rule' and other buttons use sentence case. |
 | DocsConnect:DropInIntegrationDescription | inconsistency | Docs API and WOPI, 40+ ready connectors, and samples for every language. | Docs API and WOPI, 50+ ready-made connectors, and samples for every language. | This text promises '40+ ready connectors' while PromoDescription of the same product promises '50+ ready-made connectors'; the number and the term must agree (confirm the right figure with the product team). |
 | DocsConnect:IpFiltering | inconsistency | IP Filtering | IP filtering | Title case, while the sibling section headers ('File size limits', 'Anonymous support') use sentence case. |
-| DocsConnect:MaxDownloadBytesDescription | punctuation | Maximum number of bytes that can be downloaded (e.g., 104857600 = 100MB) | Maximum number of bytes that can be downloaded (e.g., 104857600 = 100 MB) | A space is missing between the number and the unit. |
 | DocsConnect:PreviewDesktopOnlyTitle | grammar | This section is only available in desktop version | This section is only available in the desktop version | The article is missing before 'desktop version'. |
 | DocsConnect:TariffPlanAutoCanceled | inconsistency | Tariff plan will be automatically canceled &lt;1>on {{date}}&lt;/1> | Subscription will be automatically canceled &lt;1>on {{date}}&lt;/1> | The paired renewal string and the rest of the Docs Connect page speak of a 'subscription', not a 'tariff plan'. |
 | DocsConnect:TopUpWalletHint | inconsistency | There aren't enough credits for the selected {{service}} subscription. Top up your Wallet, then return to complete the purchase. | There aren't enough credits for the selected {{service}} subscription. Top up your wallet, then return to complete the purchase. | 'Wallet' is capitalized here, while the sibling hints TopUpHint and InsufficientCreditsForSubscription write 'wallet'. |

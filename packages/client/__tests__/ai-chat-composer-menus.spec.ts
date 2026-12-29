@@ -246,8 +246,19 @@ const skillRow = (list: Locator, label: string) =>
   skills(list).filter({ hasText: new RegExp(`^\\s*${label}\\s*$`) });
 const setRow = (list: Locator, name: string) =>
   sets(list).filter({ hasText: name });
-const setGroup = (list: Locator, name: string) =>
-  list.getByRole("group", { name });
+const backToSkillSets = async (list: Locator) => {
+  const back = list.getByTestId("dropdown-back-button");
+  if (await back.isVisible()) await back.click();
+};
+const openSkillSet = async (page: Page, list: Locator, name: string) => {
+  await backToSkillSets(list);
+  await setRow(list, name).click();
+  const set = page
+    .getByTestId("composer-skills-set-skills")
+    .and(page.getByRole("group", { name }));
+  await expect(set).toBeVisible();
+  return set;
+};
 
 const setNames = (list: Locator) => sets(list).allInnerTexts();
 const skillLabels = (list: Locator) =>
@@ -395,23 +406,17 @@ test.describe("AI chat composer: the default agent", () => {
       DOCUMENT_ASSISTANT.name,
       SALES_ASSISTANT.name,
     ]);
+    const documentSkills = await openSkillSet(
+      page,
+      list,
+      DOCUMENT_ASSISTANT.name,
+    );
     await expect
-      .poll(async () =>
-        trimmed(
-          await setGroup(list, DOCUMENT_ASSISTANT.name)
-            .getByTestId("composer-skills-menu-item-name")
-            .allInnerTexts(),
-        ),
-      )
+      .poll(async () => trimmed(await skillLabels(documentSkills)))
       .toEqual(["Document summary", "Draft proposal", "Contract review"]);
+    const salesSkills = await openSkillSet(page, list, SALES_ASSISTANT.name);
     await expect
-      .poll(async () =>
-        trimmed(
-          await setGroup(list, SALES_ASSISTANT.name)
-            .getByTestId("composer-skills-menu-item-name")
-            .allInnerTexts(),
-        ),
-      )
+      .poll(async () => trimmed(await skillLabels(salesSkills)))
       .toEqual(["Ticket reply", "Sales summary"]);
   });
 
@@ -430,8 +435,9 @@ test.describe("AI chat composer: the default agent", () => {
     const list = await openPlusList(page, "skills");
 
     await expect(setRow(list, DOCUMENT_ASSISTANT.name)).toBeVisible();
-    await expect(skills(list)).toHaveCount(3);
     await expect(setRow(list, EMPTY_SET.name)).toHaveCount(0);
+    const set = await openSkillSet(page, list, DOCUMENT_ASSISTANT.name);
+    await expect(skills(set)).toHaveCount(3);
   });
 
   // Spec: ai-chat-source-menus, "Calling a skill from a list"
@@ -445,16 +451,21 @@ test.describe("AI chat composer: the default agent", () => {
 
     await openDefaultChat(page, baseUrl);
     await input(page).fill("Check this");
-    const list = await openPlusList(page, "skills");
+    const openDocumentSet = async () =>
+      openSkillSet(
+        page,
+        await openPlusList(page, "skills"),
+        DOCUMENT_ASSISTANT.name,
+      );
 
-    await skillRow(list, "Contract review").click();
+    await skillRow(await openDocumentSet(), "Contract review").click();
     await expect(input(page)).toHaveValue("Check this /contract-review ");
     // The pick closes the "+" menu (ai-chat 4a944ec3, 1.0.2-progress.82).
     await expect(plusMenu(page)).toBeHidden();
 
     // Opened again, the list marks the skill called, with no tick drawn and
     // no "Added" label (ai-chat 1d8bcd0d, 1.0.2-progress.81).
-    const reopened = await openPlusList(page, "skills");
+    const reopened = await openDocumentSet();
     await expect(skillRow(reopened, "Contract review")).toHaveAttribute(
       "aria-checked",
       "true",
@@ -482,10 +493,10 @@ test.describe("AI chat composer: the default agent", () => {
 
     // Pick a called skill: its call leaves the draft, the menu closes and
     // the mark goes.
-    await skillRow(await openPlusList(page, "skills"), "Contract review").click();
+    await skillRow(await openDocumentSet(), "Contract review").click();
     await expect(input(page)).not.toHaveValue(/\/contract-review/);
     await expect(plusMenu(page)).toBeHidden();
-    const again = await openPlusList(page, "skills");
+    const again = await openDocumentSet();
     await expect(skillRow(again, "Contract review")).toHaveAttribute(
       "aria-checked",
       "false",
@@ -688,21 +699,32 @@ test.describe("AI chat composer: the default agent", () => {
 
     await openDefaultChat(page, baseUrl);
     // Each pick closes the "+" menu, so it is opened again for the next one.
-    await setGroup(await openPlusList(page, "skills"), DOCUMENT_ASSISTANT.name)
-      .getByTestId("composer-skills-menu-item")
-      .click();
-    await setGroup(await openPlusList(page, "skills"), SALES_ASSISTANT.name)
-      .getByTestId("composer-skills-menu-item")
-      .click();
+    for (const { name } of [DOCUMENT_ASSISTANT, SALES_ASSISTANT]) {
+      const set = await openSkillSet(
+        page,
+        await openPlusList(page, "skills"),
+        name,
+      );
+      await skills(set).click();
+      await expect(plusMenu(page)).toBeHidden();
+    }
     await expect(input(page)).toHaveValue("/summary /summary ");
     const list = await openPlusList(page, "skills");
-    await expect(list.locator('[aria-checked="true"]')).toHaveCount(2);
+    for (const { name } of [SALES_ASSISTANT, DOCUMENT_ASSISTANT]) {
+      await expect(
+        skills(await openSkillSet(page, list, name)),
+      ).toHaveAttribute("aria-checked", "true");
+    }
 
+    await backToSkillSets(list);
     await setRow(list, DOCUMENT_ASSISTANT.name)
       .getByTestId("composer-skills-menu-set-remove")
       .click();
     await expect(input(page)).toHaveValue(/^\s*\/summary\s*$/);
-    await expect(list.locator('[aria-checked="true"]')).toHaveCount(1);
+    await expect(setRow(list, DOCUMENT_ASSISTANT.name)).toHaveCount(0);
+    await expect(
+      skills(await openSkillSet(page, list, SALES_ASSISTANT.name)),
+    ).toHaveAttribute("aria-checked", "true");
   });
 
   // Spec: ai-chat-source-menus, "Knowledge bases list"
@@ -915,9 +937,14 @@ test.describe("AI chat composer: a chat on an agent", () => {
     await expect.poll(async () => trimmed(await setNames(list))).toEqual(
       AGENT_SET_NAMES,
     );
-    await expect.poll(async () => trimmed(await skillLabels(list))).toEqual(
-      AGENT_SKILL_LABELS,
-    );
+    const playbook = await openSkillSet(page, list, SALES_PLAYBOOK.title);
+    await expect
+      .poll(async () => trimmed(await skillLabels(playbook)))
+      .toEqual(["Pitch builder", "Follow up writer"]);
+    const legalTone = await openSkillSet(page, list, LEGAL_TONE.title);
+    await expect
+      .poll(async () => trimmed(await skillLabels(legalTone)))
+      .toEqual(["Legal tone"]);
     await expect(list.getByTestId("composer-skills-menu-set-remove")).toHaveCount(
       0,
     );

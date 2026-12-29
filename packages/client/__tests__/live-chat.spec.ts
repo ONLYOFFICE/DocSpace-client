@@ -497,6 +497,7 @@ test.describe("Live chat switch on a phone", () => {
       .poll(async () => commandNames(await zendeskCommands(page)))
       .toContain("messenger hide");
 
+    await page.mouse.move(0, 0);
     await expectScreenshot(page, [
       "mobile",
       "live-chat",

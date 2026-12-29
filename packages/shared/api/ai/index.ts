@@ -33,6 +33,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { SettingsApi, VectorizationApi } from "@onlyoffice/docspace-api-sdk";
+
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { getCookie } from "@onlyoffice/apps-ui-kit/utils/cookie";
 import { checkFilterInstance } from "../../utils/common";
@@ -44,6 +46,7 @@ import {
   resolveOAuthToken,
   refreshOAuthToken,
 } from "../client";
+import { call, createSdkApi } from "../sdk";
 import type { TFile } from "../files/types";
 import type { KnowledgeType } from "./enums";
 import RoomsFilter from "../rooms/filter";
@@ -72,6 +75,9 @@ import type {
 } from "./types";
 
 const baseUrl = "/ai";
+
+const settingsApi = createSdkApi(SettingsApi);
+const vectorizationApi = createSdkApi(VectorizationApi);
 
 // A 403 on an AI read means the caller has no access to this agent/room's AI
 // (e.g. an owner opening an agent created by another admin). That "no access"
@@ -142,23 +148,16 @@ export const authFetch = async (
 };
 
 export const retryVectorization = async (fileIds: TFile["id"][]) => {
-  const res = await request({
-    method: "POST",
-    url: `${baseUrl}/vectorization/tasks`,
-    data: { files: fileIds },
-  });
-
-  return res as TVectorizeOperation;
+  return call<TVectorizeOperation>(
+    vectorizationApi.aiVectorizationStartTask({
+      aiVectorizationStartTaskRequest: { files: fileIds },
+    }),
+  );
 };
 
 export const getAIConfig = async () => {
   try {
-    const res = await request({
-      method: "get",
-      url: `${baseUrl}/config`,
-    });
-
-    return res as TAIConfig;
+    return await call<TAIConfig>(settingsApi.aiSettingsGet());
   } catch (e) {
     console.log(e);
     if (!isForbiddenError(e)) toastr.error(e as string);
@@ -167,12 +166,9 @@ export const getAIConfig = async () => {
 
 export const getKnowledgeConfig = async () => {
   try {
-    const res = await request({
-      method: "get",
-      url: `${baseUrl}/config/vectorization`,
-    });
-
-    return res as KnowledgeConfig;
+    return await call<KnowledgeConfig>(
+      settingsApi.aiSettingsGetVectorization(),
+    );
   } catch (e) {
     console.log(e);
     if (!isForbiddenError(e)) toastr.error(e as string);
@@ -186,12 +182,9 @@ export const getKnowledgeConfig = async () => {
 // caller on its defaults, with no toast.
 export const getDocumentAgentSettings = async () => {
   try {
-    const res = await request({
-      method: "get",
-      url: `${baseUrl}/document-agent/settings`,
-    });
-
-    return res as TDocumentAgentSettings;
+    return await call<TDocumentAgentSettings>(
+      settingsApi.aiSettingsGetDocumentAgent(),
+    );
   } catch (e) {
     console.log(e);
     if (!isForbiddenError(e) && !isNotFoundError(e)) toastr.error(e as string);
@@ -201,26 +194,22 @@ export const getDocumentAgentSettings = async () => {
 export const updateDocumentAgentSettings = async (
   settings: TDocumentAgentSettings,
 ) => {
-  const res = await request({
-    method: "put",
-    url: `${baseUrl}/document-agent/settings`,
-    data: settings,
-  });
-
-  return res as TDocumentAgentSettings;
+  return call<TDocumentAgentSettings>(
+    settingsApi.aiSettingsSetDocumentAgent({
+      aiSettingsSetDocumentAgentRequest: settings,
+    }),
+  );
 };
 
 export const updateKnowledgeConfig = async (
   type: KnowledgeType,
   key: string,
 ) => {
-  const res = await request({
-    method: "put",
-    url: `${baseUrl}/config/vectorization`,
-    data: { type, key },
-  });
-
-  return res as KnowledgeConfig;
+  return call<KnowledgeConfig>(
+    settingsApi.aiSettingsSetVectorization({
+      aiSettingsSetVectorizationRequest: { type, key },
+    }),
+  );
 };
 
 export const createAIAgent = async (data: TCreateAgentData) => {
@@ -508,26 +497,13 @@ export const removeEntityMcpServer = async (name: string, entityId: string) => {
 };
 
 export const getAIUserConfig = async () => {
-  const options = {
-    method: "get",
-    url: `${baseUrl}/config/user`,
-  };
-
-  const res = await request(options);
-
-  return res as TAIUserConfig;
+  return call<TAIUserConfig>(settingsApi.aiSettingsGetUser());
 };
 
 export const updateAIUserConfig = async (data: TAIUserConfig) => {
-  const options = {
-    method: "put",
-    url: `${baseUrl}/config/user`,
-    data,
-  };
-
-  const res = await request(options);
-
-  return res as TAIUserConfig;
+  return call<TAIUserConfig>(
+    settingsApi.aiSettingsSetUser({ aiSettingsSetUserRequest: data }),
+  );
 };
 
 const postMetadataAI = async <T>(

@@ -33,9 +33,16 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import {
+  RoomsAIApi,
+  RoomsApi,
+  SearchArea,
+  type UpdateRoomRequest,
+} from "@onlyoffice/docspace-api-sdk";
+
 import { RoomsType } from "@onlyoffice/apps-ui-kit/enums";
 
-import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 import { isChatCapableProfile } from "./enums";
 import { getProfileAssignments, getProfileById } from "./index";
 import { getProgress } from "../files";
@@ -63,13 +70,14 @@ import type { TAiSummary } from "../rooms/types";
  * `api/rooms`, `api/files` and `api/settings`, as the room panels already do.
  */
 
-const roomsUrl = "/files/rooms";
-const modelUrl = (id: number) => `${roomsUrl}/${id}/model`;
+const roomsApi = createSdkApi(RoomsApi);
+const roomsAiApi = createSdkApi(RoomsAIApi);
+
 // The server removed `files/rooms/{id}/instructions` and
 // `files/rooms/{id}/suggestions`: their requests are commented out below,
 // and an agent has no instructions or suggestions of its own any more.
-// const instructionsUrl = (id: number) => `${roomsUrl}/${id}/instructions`;
-// const suggestionsUrl = (id: number) => `${roomsUrl}/${id}/suggestions`;
+// const instructionsUrl = (id: number) => `/files/rooms/${id}/instructions`;
+// const suggestionsUrl = (id: number) => `/files/rooms/${id}/suggestions`;
 
 /** `FileShare` on the server, limited to what a project uses: a Member is the room's Content creator. */
 export const AiProjectAccess = {
@@ -322,19 +330,13 @@ export type TAiProjectsQuery = {
   count?: number;
 };
 
-const toParams = (query: Record<string, unknown>) => {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query)) {
-    if (Array.isArray(value)) {
+const toParams = (query: TAiProjectsQuery): object =>
+  Object.fromEntries(
+    Object.entries(query)
+      .filter(([, value]) => value !== undefined && value !== null && value !== "")
       // A list goes as a JSON array (`tags=["a","b"]`), as the rooms filter sends it.
-      params.set(key, JSON.stringify(value));
-    } else if (value !== undefined && value !== null && value !== "") {
-      params.set(key, String(value));
-    }
-  }
-  const s = params.toString();
-  return s ? `?${s}` : "";
-};
+      .map(([key, value]) => [key, Array.isArray(value) ? JSON.stringify(value) : value]),
+  );
 
 /* ------------------------- Room <-> project shape ------------------------- */
 
@@ -458,7 +460,7 @@ export const aiProjectToRoom = (project: TAiProject) => ({
 // The room fields `files/rooms` takes; the `aiProject` block goes to the
 // sources and model routes.
 const toRoomFields = ({ title, tags, logo, quota }: TAiProjectRequest) => {
-  const body: Record<string, unknown> = {};
+  const body: UpdateRoomRequest = {};
   if (title !== undefined) body.title = title;
   if (quota !== undefined) body.quota = quota;
   if (tags !== undefined) body.tags = tags;
@@ -474,8 +476,7 @@ const toRoomFields = ({ title, tags, logo, quota }: TAiProjectRequest) => {
 type TSourceDto = { id: number; title: string; logo?: Partial<TAiProjectLogo> | null };
 type TSourcesDto = { instructionsRooms: TSourceDto[]; knowledgeRooms: TSourceDto[] };
 
-const getSources = async (id: number) =>
-  (await request({ method: "GET", url: `${roomsUrl}/${id}/sources` })) as TSourcesDto;
+const getSources = (id: number) => call<TSourcesDto>(roomsAiApi.getProjectSources({ id }));
 
 /**
  * The profile the project's model names, with its name and provider from
@@ -510,7 +511,7 @@ const getModel = async (id: number) => getAiProjectModel(id);
  * screen) the profile is not read again while the model stays the same.
  */
 export const getAiProjectModel = async (id: number, known?: TAiProjectProfile | null) => {
-  const { profileId } = (await request({ method: "GET", url: modelUrl(id) })) as { profileId?: string | null };
+  const { profileId } = await call<{ profileId?: string | null }>(roomsAiApi.getProjectModel({ id }));
   if (known !== undefined && (profileId ?? null) === (known?.id ?? null)) return known;
   return toProfile(profileId);
 };
@@ -614,10 +615,15 @@ const syncSources = async (
   diff(settings?.knowledgeRoomIds, current.knowledgeRooms);
 
   const warnings: TAiProjectWarning[] = [];
-  const attempt = async (method: "POST" | "DELETE", roomIds: number[]) => {
+  const attempt = async (action: "link" | "unlink", roomIds: number[]) => {
     if (!roomIds.length) return false;
     try {
-      await request({ method, url: `${roomsUrl}/${id}/sources`, data: { roomIds } });
+      const body = { roomIds: new Set(roomIds) };
+      await call(
+        action === "link"
+          ? roomsAiApi.linkProjectSources({ id, linkAiProjectSourcesRequest: body })
+          : roomsAiApi.unlinkProjectSources({ id, unlinkAiProjectSourcesRequest: body }),
+      );
       return true;
     } catch (e) {
       warnings.push({
@@ -629,8 +635,8 @@ const syncSources = async (
       return false;
     }
   };
-  const removed = (await attempt("DELETE", toRemove)) ? toRemove : [];
-  const added = (await attempt("POST", toAdd)) ? toAdd : [];
+  const removed = (await attempt("unlink", toRemove)) ? toRemove : [];
+  const added = (await attempt("link", toAdd)) ? toAdd : [];
   return { warnings, removed, added };
 };
 
@@ -672,9 +678,9 @@ const saveModel = async (id: number, profileId: string | null | undefined) => {
   const warnings: TAiProjectWarning[] = [];
   try {
     if (profileId) {
-      const res = (await request({ method: "PUT", url: modelUrl(id), data: { profileId } })) as {
-        profileId?: string | null;
-      };
+      const res = await call<{ profileId?: string | null }>(
+        roomsAiApi.setProjectModel({ id, updateAiProjectModelRequest: { profileId } }),
+      );
       return { profile: await toProfile(res.profileId), warnings };
     }
   } catch (e) {
@@ -732,11 +738,12 @@ export const getAiProjects = async (
   query: TAiProjectsQuery = {},
   signal?: AbortSignal,
 ) => {
-  const res = await request({
-    method: "GET",
-    url: `${roomsUrl}${toParams({ ...query, searchArea: "AiHub", type: AI_PROJECT_ROOM_TYPE })}`,
-    signal,
-  });
+  const res = await call<unknown>(
+    roomsApi.getRoomsFolder(
+      { ...toParams(query), searchArea: SearchArea.AiHub, type: [AI_PROJECT_ROOM_TYPE] },
+      { signal },
+    ),
+  );
   // An envelope that reports `total` reaches here as `{ total, items }`.
   const page = (
     res && typeof res === "object" && "items" in res ? (res as { items: unknown }).items : res
@@ -768,11 +775,7 @@ export const getAiRoomProjects = async (
   query: { startIndex?: number; count?: number } = {},
   signal?: AbortSignal,
 ): Promise<TAiRoomProjectsPage> => {
-  const res = await request({
-    method: "GET",
-    url: `${roomsUrl}/${roomId}/projects${toParams(query)}`,
-    signal,
-  });
+  const res = await call<unknown>(roomsAiApi.getRoomProjects({ id: roomId, ...query }, { signal }));
   // An envelope that reports `total` reaches here as `{ total, items }`.
   const paged = !!res && typeof res === "object" && "items" in res;
   const list = ((paged ? (res as { items: unknown }).items : res) ?? []) as (Omit<TAiRoomProject, "logo"> & {
@@ -786,8 +789,7 @@ export const getAiRoomProjects = async (
 
 /** Drops the project's uploaded logo; it is drawn by its colour and cover again. */
 export const deleteAiProjectLogo = async (id: number) => {
-  const res = await request({ method: "DELETE", url: `${roomsUrl}/${id}/logo` });
-  return toAiProject(res as TAiProjectRoomDto);
+  return toAiProject(await call<TAiProjectRoomDto>(roomsApi.deleteRoomLogo({ id })));
 };
 
 /** The project with its `modelUnread` mark set or dropped. */
@@ -804,7 +806,7 @@ const withModelUnread = (project: TAiProject, unread: boolean): TAiProject => {
 export const getAiProject = async (id: number, options?: { requireModel?: boolean }) => {
   let modelUnread = false;
   const [room, sources, profile, instructions, suggestions] = await Promise.all([
-    request({ method: "GET", url: `${roomsUrl}/${id}` }),
+    call<TAiProjectRoomDto>(roomsApi.getRoomInfo({ id })),
     getSources(id),
     options?.requireModel
       ? getModel(id)
@@ -816,7 +818,7 @@ export const getAiProject = async (id: number, options?: { requireModel?: boolea
     getAiProjectInstructions(id).catch(() => ""),
     getAiProjectSuggestions(id).catch(() => []),
   ]);
-  const project = toAiProject(withSources(room as TAiProjectRoomDto, sources, profile, { instructions, suggestions }));
+  const project = toAiProject(withSources(room, sources, profile, { instructions, suggestions }));
   return modelUnread ? withModelUnread(project, true) : project;
 };
 
@@ -895,11 +897,15 @@ export const refreshAiProjectSettings = async (project: TAiProject): Promise<TAi
 };
 
 export const createAiProject = async (data: TAiProjectRequest) => {
-  const room = (await request({
-    method: "POST",
-    url: roomsUrl,
-    data: { ...toRoomFields(data), roomType: AI_PROJECT_ROOM_TYPE },
-  })) as TAiProjectRoomDto;
+  const room = await call<TAiProjectRoomDto>(
+    roomsApi.createRoom({
+      createRoomRequestDto: {
+        title: data.title ?? null,
+        ...toRoomFields(data),
+        roomType: AI_PROJECT_ROOM_TYPE,
+      },
+    }),
+  );
   const none: TSourcesDto = { instructionsRooms: [], knowledgeRooms: [] };
   const { warnings, removed, added } = await syncSources(room.id, data.aiProject, none);
   const sources = await syncedSources(room.id, none, removed, added, data.aiProject?.rooms);
@@ -924,10 +930,10 @@ export const createAiProject = async (data: TAiProjectRequest) => {
 };
 
 /** The room fields of an edit that differ from the opened project; an uploaded picture always goes. */
-const changedRoomFields = (fields: Record<string, unknown>, current: TAiProject) => {
+const changedRoomFields = (fields: UpdateRoomRequest, current: TAiProject) => {
   const changed = { ...fields };
   if (changed.title === current.title) delete changed.title;
-  const tags = changed.tags as string[] | undefined;
+  const { tags } = changed;
   if (tags && tags.length === current.tags.length && tags.every((tag) => current.tags.includes(tag)))
     delete changed.tags;
   const sameColor = changed.color === current.logo.color.replace("#", "");
@@ -966,10 +972,10 @@ export const updateAiProject = async (id: number, data: TAiProjectRequest, curre
   const [room, linked] = await Promise.all([
     keepRoom
       ? null
-      : request(
+      : call<TAiProjectRoomDto>(
           Object.keys(fields).length
-            ? { method: "PUT", url: `${roomsUrl}/${id}`, data: fields }
-            : { method: "GET", url: `${roomsUrl}/${id}` },
+            ? roomsApi.updateRoom({ id, updateRoomRequest: fields })
+            : roomsApi.getRoomInfo({ id }),
         ),
     known ?? getSources(id),
   ]);
@@ -1034,11 +1040,9 @@ export const AI_PROJECT_DELETE_POLL_MS = 1000;
  * server no longer lists has ended.
  */
 export const deleteAiProject = async (id: number) => {
-  let operation = (await request({
-    method: "DELETE",
-    url: `${roomsUrl}/${id}`,
-    data: { deleteAfter: false },
-  })) as TOperation | undefined;
+  let operation = await call<TOperation | undefined>(
+    roomsApi.deleteRoom({ id, deleteRoomRequest: { deleteAfter: false } }),
+  );
   while (operation?.id && !operation.finished && !operation.error) {
     await new Promise((resolve) => {
       setTimeout(resolve, AI_PROJECT_DELETE_POLL_MS);
@@ -1050,8 +1054,8 @@ export const deleteAiProject = async (id: number) => {
 };
 
 export const getAiProjectSkills = async (id: number) => {
-  const res = await request({ method: "GET", url: `${roomsUrl}/${id}/skills` });
-  return (res as { rooms: TAiProjectSkillsRoom[] }).rooms.map((room) => ({
+  const { rooms } = await call<{ rooms: TAiProjectSkillsRoom[] }>(roomsAiApi.getRoomSkills({ id }));
+  return rooms.map((room) => ({
     ...room,
     logo: room.logo ? toLogo(room.logo) : null,
   }));

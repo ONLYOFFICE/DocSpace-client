@@ -59,45 +59,33 @@
 // content are licensed under the terms of the Creative Commons Attribution-ShareAlike 4.0
 // International. See the License terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
 
-import { request } from "../client";
+import { AppsApi } from "@onlyoffice/docspace-api-sdk";
+
+import { call, createSdkApi } from "../sdk";
 import type { TApp } from "./types";
 
-export async function getApps() {
-  const res = (await request({
-    method: "get",
-    url: "/apps",
-  })) as TApp[];
+const appsApi = createSdkApi(AppsApi);
 
-  return res;
+export async function getApps() {
+  return call<TApp[]>(appsApi.getAll());
 }
 
 export async function getAppSettings<T = Record<string, unknown>>(id: string) {
-  const res = (await request({
-    method: "get",
-    url: `/apps/${encodeURIComponent(id)}/settings`,
-  })) as T | null;
+  const res = await call<T | null>(appsApi.getSettings({ id }));
 
   return res ?? null;
 }
 
 export async function setAppEnabled(id: string, enabled: boolean) {
-  const res = (await request({
-    method: "put",
-    url: `/apps/${encodeURIComponent(id)}/enabled`,
-    data: { enabled },
-  })) as TApp;
-
-  return res;
+  return call<TApp>(
+    appsApi.setEnabled({ id, setAppEnabledRequest: { enabled } }),
+  );
 }
 
 export async function setAppSettings<
   T extends Record<string, unknown> | null,
 >(id: string, settings: T) {
-  const res = (await request({
-    method: "put",
-    url: `/apps/${encodeURIComponent(id)}/settings`,
-    data: { settings },
-  })) as TApp;
-
-  return res;
+  return call<TApp>(
+    appsApi.setSettings({ id, setAppSettingsRequest: { settings } }),
+  );
 }

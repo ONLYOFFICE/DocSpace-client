@@ -33,42 +33,29 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { request } from "../client";
+import { BackupApi } from "@onlyoffice/docspace-api-sdk";
+
+import { call, createSdkApi } from "../sdk";
+
+const backupApi = createSdkApi(BackupApi);
 
 export async function getBackupsCount(
   from?: string,
   to?: string,
   signal?: AbortSignal,
 ) {
-  const params = new URLSearchParams();
-
-  if (from) params.append("from", from);
-  if (to) params.append("to", to);
-
-  const query = params.toString();
-  const url = `/backup/getbackupscount${query ? `?${query}` : ""}`;
-
-  const res = (await request({
-    method: "get",
-    url,
-    signal,
-  })) as number;
-
-  return res;
+  return call<number>(
+    backupApi.getBackupsCount(
+      { from: from || undefined, to: to || undefined },
+      { signal },
+    ),
+  );
 }
 
 export async function getServiceState() {
-  const res = (await request({
-    method: "get",
-    url: "backup/getservicestate",
-  })) as { enabled: boolean };
-
-  return res;
+  return call<{ enabled: boolean }>(backupApi.getBackupsServiceState());
 }
 
 export function cancelBackup() {
-  return request({
-    method: "post",
-    url: "backup/cancelbackup",
-  });
+  return call(backupApi.cancelBackup());
 }

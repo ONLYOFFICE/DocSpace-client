@@ -33,7 +33,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { request } from "../client";
+import { FilesMetadataApi } from "@onlyoffice/docspace-api-sdk";
+
+import { call, createSdkApi } from "../sdk";
 import type {
   TAssignMetadataTemplatesRequest,
   TCustomField,
@@ -49,63 +51,43 @@ import type {
   TUpdateFolderMetadataTemplateRequest,
 } from "./types";
 
-const baseUrl = "/files/metadata";
+const metadataApi = createSdkApi(FilesMetadataApi);
 
 export async function getMetadataTemplates(
   visible?: boolean,
   signal?: AbortSignal,
 ) {
-  const res = await request({
-    method: "get",
-    url: `${baseUrl}/templates`,
-    params: visible === undefined ? undefined : { visible },
-    signal,
-  });
-
-  return res as TMetadataTemplate[];
+  return call<TMetadataTemplate[]>(
+    metadataApi.getTemplates({ visible }, { signal }),
+  );
 }
 
 export async function createMetadataTemplate(data: TMetadataTemplateRequest) {
-  const res = await request({
-    method: "post",
-    url: `${baseUrl}/templates`,
-    data,
-  });
-
-  return res as TMetadataTemplate;
+  return call<TMetadataTemplate>(
+    metadataApi.createTemplate({ createMetadataTemplateRequestDto: data }),
+  );
 }
 
 export async function updateMetadataTemplate(
   templateId: number,
   data: Partial<Pick<TMetadataTemplate, "name" | "visible">>,
 ) {
-  const res = await request({
-    method: "put",
-    url: `${baseUrl}/templates/${templateId}`,
-    data,
-  });
-
-  return res as TMetadataTemplate;
+  return call<TMetadataTemplate>(
+    metadataApi.updateTemplate({ templateId, updateMetadataTemplate: data }),
+  );
 }
 
 export async function deleteMetadataTemplate(templateId: number) {
-  await request({
-    method: "delete",
-    url: `${baseUrl}/templates/${templateId}`,
-  });
+  await call(metadataApi.deleteTemplate({ templateId }));
 }
 
 export async function createMetadataField(
   templateId: number,
   data: TMetadataFieldRequest,
 ) {
-  const res = await request({
-    method: "post",
-    url: `${baseUrl}/templates/${templateId}/fields`,
-    data,
-  });
-
-  return res as TMetadataField;
+  return call<TMetadataField>(
+    metadataApi.createField({ templateId, metadataFieldRequest: data }),
+  );
 }
 
 export async function updateMetadataField(
@@ -113,20 +95,17 @@ export async function updateMetadataField(
   fieldId: number,
   data: TMetadataFieldRequest,
 ) {
-  const res = await request({
-    method: "put",
-    url: `${baseUrl}/templates/${templateId}/fields/${fieldId}`,
-    data,
-  });
-
-  return res as TMetadataField;
+  return call<TMetadataField>(
+    metadataApi.updateField({
+      templateId,
+      fieldId,
+      updateMetadataFieldRequest: data,
+    }),
+  );
 }
 
 export async function deleteMetadataField(templateId: number, fieldId: number) {
-  await request({
-    method: "delete",
-    url: `${baseUrl}/templates/${templateId}/fields/${fieldId}`,
-  });
+  await call(metadataApi.deleteField({ templateId, fieldId }));
 }
 
 export async function getEntryMetadata(
@@ -134,13 +113,11 @@ export async function getEntryMetadata(
   entryId: number,
   signal?: AbortSignal,
 ) {
-  const res = await request({
-    method: "get",
-    url: `${baseUrl}/${kind}/${entryId}`,
-    signal,
-  });
-
-  return res as TEntryMetadata;
+  return call<TEntryMetadata>(
+    kind === "file"
+      ? metadataApi.getFileMetadata({ fileId: entryId }, { signal })
+      : metadataApi.getFolderMetadata({ folderId: entryId }, { signal }),
+  );
 }
 
 export async function assignMetadataTemplates(
@@ -148,13 +125,19 @@ export async function assignMetadataTemplates(
   entryId: number,
   data: TAssignMetadataTemplatesRequest,
 ) {
-  const res = await request({
-    method: "put",
-    url: `${baseUrl}/${kind}/${entryId}/templates`,
-    data,
-  });
+  const res = await call<TMetadataOperation | null>(
+    kind === "file"
+      ? metadataApi.assignFileTemplates({
+          fileId: entryId,
+          assignMetadataTemplates: data,
+        })
+      : metadataApi.assignFolderTemplates({
+          folderId: entryId,
+          assignMetadataTemplates: data,
+        }),
+  );
 
-  return (res ?? null) as TMetadataOperation | null;
+  return res ?? null;
 }
 
 export async function updateFolderMetadataTemplate(
@@ -162,22 +145,17 @@ export async function updateFolderMetadataTemplate(
   templateId: number,
   data: TUpdateFolderMetadataTemplateRequest,
 ) {
-  const res = await request({
-    method: "put",
-    url: `${baseUrl}/folder/${folderId}/templates/${templateId}`,
-    data,
-  });
-
-  return res as TMetadataOperation;
+  return call<TMetadataOperation>(
+    metadataApi.updateFolderTemplate({
+      folderId,
+      templateId,
+      updateFolderMetadataTemplateRequest: data,
+    }),
+  );
 }
 
 export async function getMetadataCascadeProgress(folderId: number) {
-  const res = await request({
-    method: "get",
-    url: `${baseUrl}/folder/${folderId}/templates/progress`,
-  });
-
-  return res as TMetadataOperation;
+  return call<TMetadataOperation>(metadataApi.getCascadeProgress({ folderId }));
 }
 
 export async function unassignMetadataTemplate(
@@ -185,10 +163,11 @@ export async function unassignMetadataTemplate(
   entryId: number,
   templateId: number,
 ) {
-  await request({
-    method: "delete",
-    url: `${baseUrl}/${kind}/${entryId}/templates/${templateId}`,
-  });
+  await call(
+    kind === "file"
+      ? metadataApi.unassignFileTemplate({ fileId: entryId, templateId })
+      : metadataApi.unassignFolderTemplate({ folderId: entryId, templateId }),
+  );
 }
 
 export async function setMetadataValues(
@@ -196,13 +175,17 @@ export async function setMetadataValues(
   entryId: number,
   values: TMetadataValueRequest[],
 ) {
-  const res = await request({
-    method: "put",
-    url: `${baseUrl}/${kind}/${entryId}/values`,
-    data: { values },
-  });
-
-  return res as TEntryMetadata;
+  return call<TEntryMetadata>(
+    kind === "file"
+      ? metadataApi.setFileValues({
+          fileId: entryId,
+          setMetadataValues: { values },
+        })
+      : metadataApi.setFolderValues({
+          folderId: entryId,
+          setMetadataValues: { values },
+        }),
+  );
 }
 
 export async function setMetadataCustomFields(
@@ -210,11 +193,15 @@ export async function setMetadataCustomFields(
   entryId: number,
   fields: TCustomFieldRequest[],
 ) {
-  const res = await request({
-    method: "put",
-    url: `${baseUrl}/${kind}/${entryId}/customFields`,
-    data: { fields },
-  });
-
-  return res as TCustomField[];
+  return call<TCustomField[]>(
+    kind === "file"
+      ? metadataApi.setFileCustomFields({
+          fileId: entryId,
+          setCustomFields: { fields },
+        })
+      : metadataApi.setFolderCustomFields({
+          folderId: entryId,
+          setCustomFields: { fields },
+        }),
+  );
 }

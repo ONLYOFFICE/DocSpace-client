@@ -51,8 +51,8 @@ export type TConsumerProps = {
   props: { name: string; value: string }[];
 };
 
-export function getConsumersList(signal?: AbortSignal) {
-  return call(settingsAuthorizationApi.getAuthServices({ signal }));
+export function getConsumersList<T = unknown>(signal?: AbortSignal) {
+  return call<T>(settingsAuthorizationApi.getAuthServices({ signal }));
 }
 
 export async function getAuthProviders() {

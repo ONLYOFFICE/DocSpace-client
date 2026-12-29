@@ -2,10 +2,24 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { TSdkRequestOptions } from "../sdk";
+
+// The SDK sorts the query and sends the body as a JSON string.
+const sent = ({ method, url, data }: TSdkRequestOptions) => {
+  const [path, query] = (url ?? "").split("?");
+  const params = new URLSearchParams(query);
+  params.sort();
+  return {
+    method: method?.toUpperCase(),
+    url: params.size ? `${path}?${params}` : path,
+    ...(data !== undefined && { data: typeof data === "string" ? JSON.parse(data) : data }),
+  };
+};
+
 const request = vi.fn(async (_options: unknown): Promise<unknown> => ({}));
 
 vi.mock("../client", () => ({
-  request: (options: unknown) => request(options),
+  request: (options: TSdkRequestOptions) => request(sent(options)),
 }));
 
 // The AI profiles the project models name: p1 chats, p3 draws images only.
@@ -144,7 +158,7 @@ describe("the calls", () => {
 
   it("lists the agents that use a room, a page with its total", async () => {
     route({
-      "GET /files/rooms/7/projects?startIndex=0&count=100": {
+      "GET /files/rooms/7/projects?count=100&startIndex=0": {
         total: 3,
         items: [
           { id: 2, title: "Legal", logo: { color: "123456", medium: "" } },
@@ -174,6 +188,8 @@ describe("the calls", () => {
     const page = await getAiProjects({
       filterValue: "sa",
       sortBy: "Tags",
+      sortOrder: "ascending",
+      withoutTags: false,
       subjectId: undefined,
       subjectOwnerId: "u1",
       tags: ["sales", "legal"],
@@ -183,7 +199,7 @@ describe("the calls", () => {
     expect(request).toHaveBeenCalledWith(
       expect.objectContaining({
         method: "GET",
-        url: "/files/rooms?filterValue=sa&sortBy=Tags&subjectOwnerId=u1&tags=%5B%22sales%22%2C%22legal%22%5D&startIndex=0&count=100&searchArea=AiHub&type=12",
+        url: "/files/rooms?count=100&filterValue=sa&searchArea=AiHub&sortBy=Tags&sortOrder=ascending&startIndex=0&subjectOwnerId=u1&tags=%5B%22sales%22%2C%22legal%22%5D&type=12&withoutTags=false",
       }),
     );
     expect(page.total).toBe(1);

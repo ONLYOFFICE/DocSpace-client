@@ -183,7 +183,7 @@ test.describe("Metadata AI", () => {
     );
     const customFieldsSaved = page.waitForRequest(
       (req) =>
-        req.method() === "PUT" && req.url().endsWith("/file/10/customFields"),
+        req.method() === "PUT" && req.url().endsWith("/file/10/customfields"),
     );
 
     await panel.getByTestId("metadata_ai_save_button").click();

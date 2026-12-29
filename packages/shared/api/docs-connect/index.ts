@@ -33,8 +33,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import {
+  DocsCloudApi,
+  PaymentApi,
+  PortalQuotaApi,
+  ProductQuantityType,
+} from "@onlyoffice/docspace-api-sdk";
 import { findDocsConnectServices } from "@onlyoffice/apps-ui-kit/billing/utils/docs-connect";
-import { request } from "../client";
+import { call, createSdkApi } from "../sdk";
 import type {
   TDocsConnectInfo,
   TDocsConnectTenant,
@@ -51,12 +57,12 @@ import type {
 } from "./types";
 import type { TDocumentBuilderTask } from "../files/types";
 
-const BASE = "/settings/docscloud";
+const docsCloudApi = createSdkApi(DocsCloudApi);
+const paymentApi = createSdkApi(PaymentApi);
+const portalQuotaApi = createSdkApi(PortalQuotaApi);
 
 const DOCS_CLOUD_PRODUCT = "docscloud";
 const DOCS_CLOUD_DEVPACK_PRODUCT = "docsclouddevpack";
-const QUANTITY_TYPE_SET = 0;
-const QUANTITY_TYPE_ADD = 1;
 
 export type TDocsConnectDeclinedAction =
   | "cancelPlan"
@@ -92,11 +98,20 @@ type TBalanceResponse = {
   subAccounts?: { currency?: string; amount?: number }[];
 } | null;
 
-const fetchWalletServices = async (): Promise<TWalletServicesResponse> =>
-  (await request({
-    method: "get",
-    url: "/portal/payment/walletservices",
-  })) as TWalletServicesResponse;
+const refreshParams = (refresh?: boolean) => (refresh ? { refresh } : {});
+
+const updateWallet = (
+  quantity: Record<string, number | null>,
+  productQuantityType: ProductQuantityType,
+) =>
+  call<boolean>(
+    paymentApi.updateWalletPayment({
+      walletQuantityRequestDto: { quantity, productQuantityType },
+    }),
+  );
+
+const fetchWalletServices = () =>
+  call<TWalletServicesResponse>(paymentApi.getWalletServices());
 
 const extractPrices = (
   services: TWalletServicesResponse,
@@ -196,12 +211,9 @@ const getDocsConnectTariffState = async (
 
   if (baseId == null && devpackId == null) return EMPTY_TARIFF_STATE;
 
-  const tariff = (await request({
-    method: "get",
-    url: "/portal/tariff",
-    params: refresh ? { refresh: true } : {},
-    signal,
-  })) as TTariffResponse;
+  const tariff = await call<TTariffResponse>(
+    portalQuotaApi.getPortalTariff(refreshParams(refresh), { signal }),
+  );
 
   const quotaOf = (id?: number) =>
     id == null
@@ -249,11 +261,9 @@ const getDocsConnectTariffState = async (
 const fetchWallet = async (
   refresh?: boolean,
 ): Promise<TDocsConnectWallet | null> => {
-  const balance = (await request({
-    method: "get",
-    url: "/portal/payment/customer/balance",
-    params: refresh ? { refresh: true } : {},
-  })) as TBalanceResponse;
+  const balance = await call<TBalanceResponse>(
+    paymentApi.getCustomerBalance(refreshParams(refresh)),
+  );
 
   const sub = balance?.subAccounts?.[0];
   if (!sub) return null;
@@ -272,12 +282,9 @@ const getDocsConnectDevPackEnabled = async (
   refresh?: boolean,
   signal?: AbortSignal,
 ): Promise<boolean> => {
-  const quota = (await request({
-    method: "get",
-    url: "/portal/payment/quota",
-    params: refresh ? { refresh: true } : {},
-    signal,
-  })) as TPaymentQuotaResponse;
+  const quota = await call<TPaymentQuotaResponse>(
+    paymentApi.getQuotaPaymentInformation(refreshParams(refresh), { signal }),
+  );
 
   return (quota?.features ?? []).some(
     (feature) =>
@@ -285,16 +292,10 @@ const getDocsConnectDevPackEnabled = async (
   );
 };
 
-const getDocsConnectTenant = async (
-  refresh?: boolean,
-  signal?: AbortSignal,
-): Promise<TDocsConnectTenant | null> =>
-  (await request({
-    method: "get",
-    url: `${BASE}/tenant`,
-    params: refresh ? { refresh: true } : {},
-    signal,
-  })) as TDocsConnectTenant | null;
+const getDocsConnectTenant = (refresh?: boolean, signal?: AbortSignal) =>
+  call<TDocsConnectTenant | null>(
+    docsCloudApi.getTenant(refreshParams(refresh), { signal }),
+  );
 
 /**
  * Whether this portal has a Docs Connect instance at all — the cheapest such
@@ -309,25 +310,13 @@ export const hasDocsConnectTenant = async (): Promise<boolean> => {
   }
 };
 
-const getDocsConnectTenantConfig = async (
-  signal?: AbortSignal,
-): Promise<TDocsConnectConfig | null> =>
-  (await request({
-    method: "get",
-    url: `${BASE}/tenant/config`,
-    signal,
-  })) as TDocsConnectConfig | null;
+const getDocsConnectTenantConfig = (signal?: AbortSignal) =>
+  call<TDocsConnectConfig | null>(docsCloudApi.getTenantConfig({}, { signal }));
 
-const getDocsConnectTenantInfo = async (
-  refresh?: boolean,
-  signal?: AbortSignal,
-): Promise<TDocsConnectTenantInfo | null> =>
-  (await request({
-    method: "get",
-    url: `${BASE}/tenant/info`,
-    params: refresh ? { refresh: true } : {},
-    signal,
-  })) as TDocsConnectTenantInfo | null;
+const getDocsConnectTenantInfo = (refresh?: boolean, signal?: AbortSignal) =>
+  call<TDocsConnectTenantInfo | null>(
+    docsCloudApi.getTenantInfo(refreshParams(refresh), { signal }),
+  );
 
 export type TDocsConnectStatisticsOptions = {
   refresh?: boolean;
@@ -428,32 +417,28 @@ export const getDocsConnectConnection =
   };
 
 export const startDocsConnectTrial = async () =>
-  request<boolean>({ method: "post", url: `${BASE}/trial` });
+  call<boolean>(docsCloudApi.startDocsCloudTrial());
 
 export const updateDocsConnectConfig = async (
   data: TDocsConnectConfigUpdate,
 ): Promise<TDocsConnectConfig | null> => {
-  return (await request({
-    method: "put",
-    url: `${BASE}/tenant/config`,
-    data,
-  })) as TDocsConnectConfig | null;
+  return call<TDocsConnectConfig | null>(
+    docsCloudApi.updateTenantConfig({ docsCloudConfigRequestDto: data }),
+  );
 };
 
 export const startDocsConnectReport =
   async (): Promise<TDocumentBuilderTask | null> => {
-    return (await request({
-      method: "post",
-      url: `${BASE}/tenant/quota/report`,
-    })) as TDocumentBuilderTask | null;
+    return call<TDocumentBuilderTask | null>(
+      docsCloudApi.createTenantQuotaReport(),
+    );
   };
 
 export const getDocsConnectReportStatus =
   async (): Promise<TDocumentBuilderTask | null> => {
-    return (await request({
-      method: "get",
-      url: `${BASE}/tenant/quota/report`,
-    })) as TDocumentBuilderTask | null;
+    return call<TDocumentBuilderTask | null>(
+      docsCloudApi.getTenantQuotaReport(),
+    );
   };
 
 export const cancelDocsConnectPlan = async (
@@ -463,14 +448,7 @@ export const cancelDocsConnectPlan = async (
     ? DOCS_CLOUD_DEVPACK_PRODUCT
     : DOCS_CLOUD_PRODUCT;
 
-  const ok = (await request({
-    method: "put",
-    url: "/portal/payment/updatewallet",
-    data: {
-      quantity: { [product]: 0 },
-      productQuantityType: QUANTITY_TYPE_SET,
-    },
-  })) as boolean;
+  const ok = await updateWallet({ [product]: 0 }, ProductQuantityType.Set);
 
   if (ok === false) {
     throw new DocsConnectDeclinedError("cancelPlan");
@@ -486,14 +464,7 @@ export const cancelDocsConnectScheduledChange = async (
     ? DOCS_CLOUD_DEVPACK_PRODUCT
     : DOCS_CLOUD_PRODUCT;
 
-  const ok = (await request({
-    method: "put",
-    url: "/portal/payment/updatewallet",
-    data: {
-      quantity: { [product]: null },
-      productQuantityType: QUANTITY_TYPE_SET,
-    },
-  })) as boolean;
+  const ok = await updateWallet({ [product]: null }, ProductQuantityType.Set);
 
   if (ok === false) {
     throw new DocsConnectDeclinedError("cancelScheduledChange");
@@ -528,16 +499,11 @@ export const buyDocsConnectPlan = async (
     : { [product]: isDecrease ? users : users - currentUsers };
 
   const productQuantityType =
-    disablingDevPack || isDecrease ? QUANTITY_TYPE_SET : QUANTITY_TYPE_ADD;
+    disablingDevPack || isDecrease
+      ? ProductQuantityType.Set
+      : ProductQuantityType.Add;
 
-  const ok = (await request({
-    method: "put",
-    url: "/portal/payment/updatewallet",
-    data: {
-      quantity,
-      productQuantityType,
-    },
-  })) as boolean;
+  const ok = await updateWallet(quantity, productQuantityType);
 
   if (ok === false) {
     throw new DocsConnectDeclinedError("buyPlan");
@@ -549,11 +515,9 @@ export const buyDocsConnectPlan = async (
 export const calculateDocsConnectDevPack = async (
   quantity: number,
 ): Promise<TDocsConnectDevPackCalculation | null> =>
-  (await request({
-    method: "post",
-    url: `${BASE}/calculatedevpack`,
-    data: { quantity },
-  })) as TDocsConnectDevPackCalculation | null;
+  call<TDocsConnectDevPackCalculation | null>(
+    docsCloudApi.calculateDevPack({ docsCloudDevPackRequestDto: { quantity } }),
+  );
 
 export const calculateDocsConnectUpgrade = async ({
   addedUsers,
@@ -564,29 +528,29 @@ export const calculateDocsConnectUpgrade = async ({
   devPackEnabled: boolean;
   signal?: AbortSignal;
 }): Promise<TDocsConnectDevPackCalculation | null> =>
-  (await request({
-    method: "put",
-    url: "/portal/payment/calculatewallet",
-    data: {
-      quantity: {
-        [devPackEnabled ? DOCS_CLOUD_DEVPACK_PRODUCT : DOCS_CLOUD_PRODUCT]:
-          addedUsers,
+  call<TDocsConnectDevPackCalculation | null>(
+    paymentApi.calculateWalletPayment(
+      {
+        walletQuantityRequestDto: {
+          quantity: {
+            [devPackEnabled ? DOCS_CLOUD_DEVPACK_PRODUCT : DOCS_CLOUD_PRODUCT]:
+              addedUsers,
+          },
+          productQuantityType: ProductQuantityType.Add,
+        },
       },
-      productQuantityType: QUANTITY_TYPE_ADD,
-    },
-    signal,
-  })) as TDocsConnectDevPackCalculation | null;
+      { signal },
+    ),
+  );
 
 export const switchDocsConnectToDevPack = async ({
   quantity,
 }: {
   quantity: number;
 }): Promise<TDocsConnectInfo | null> => {
-  const ok = (await request({
-    method: "post",
-    url: `${BASE}/switchtodevpack`,
-    data: { quantity },
-  })) as boolean;
+  const ok = await call<boolean>(
+    docsCloudApi.switchToDevPack({ docsCloudDevPackRequestDto: { quantity } }),
+  );
 
   if (ok === false) {
     throw new DocsConnectDeclinedError("switchToDevPack");

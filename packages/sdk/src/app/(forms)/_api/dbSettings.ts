@@ -33,7 +33,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { request } from "@docspace/shared/api/client";
+import { updateXlsxFile } from "@docspace/shared/api/files";
+import { editRoom, getRoomInfo } from "@docspace/shared/api/rooms";
+import {
+  getConsumersList,
+  testExternalDbConnection,
+  updateConsumerProps,
+} from "@docspace/shared/api/settings";
 
 type DbFormData = {
   databaseType: string;
@@ -59,31 +65,18 @@ export const saveDbConfig = (form: DbFormData) => {
     { name: "dbSsl", value: String(form.useSsl) },
   ];
 
-  return request<boolean>({
-    method: "post",
-    url: "/settings/authservice",
-    data: { name: "externaldb", props },
-  });
-};
-
-type TestDbResult = {
-  success: boolean;
-  error?: string;
+  return updateConsumerProps({ name: "externaldb", props });
 };
 
 export const testDbConnection = (form: DbFormData) => {
-  return request<TestDbResult>({
-    method: "post",
-    url: "/settings/authservice/externaldb/test",
-    data: {
-      databaseType: form.databaseType.toLowerCase(),
-      dbHost: form.host,
-      dbPort: Number(form.port),
-      dbName: form.databaseName,
-      dbUser: form.user,
-      dbPassword: form.password,
-      dbSsl: form.useSsl,
-    },
+  return testExternalDbConnection({
+    databaseType: form.databaseType.toLowerCase(),
+    dbHost: form.host,
+    dbPort: form.port,
+    dbName: form.databaseName,
+    dbUser: form.user,
+    dbPassword: form.password,
+    dbSsl: form.useSsl,
   });
 };
 
@@ -94,49 +87,26 @@ export const setRoomFormSettings = (
     saveFormAsXLSX?: boolean;
   },
 ) => {
-  return request({
-    method: "put",
-    url: `/files/rooms/${roomId}`,
-    data: {
-      ...(settings.sendFormToExternalDB !== undefined && {
-        SendFormToExternalDB: settings.sendFormToExternalDB,
-      }),
-      ...(settings.saveFormAsXLSX !== undefined && {
-        SaveFormAsXLSX: settings.saveFormAsXLSX,
-      }),
-    },
-  });
+  return editRoom(roomId, settings);
 };
 
 export const loadRoomFormSettings = async (
   roomId: string | number,
 ): Promise<{ sendFormToExternalDB: boolean; saveFormAsXLSX: boolean }> => {
-  const room = await request<{
-    sendFormToExternalDB?: boolean;
-    saveFormAsXLSX?: boolean;
-  }>({
-    method: "get",
-    url: `/files/rooms/${roomId}`,
-  });
+  const room = await getRoomInfo(roomId);
 
   return {
-    sendFormToExternalDB: room?.sendFormToExternalDB ?? false,
-    saveFormAsXLSX: room?.saveFormAsXLSX ?? false,
+    sendFormToExternalDB: room.sendFormToExternalDB ?? false,
+    saveFormAsXLSX: room.saveFormAsXLSX ?? false,
   };
 };
 
 export const exportFileAsXlsx = (fileId: number | string) => {
-  return request<{ link: string }>({
-    method: "post",
-    url: `/files/file/${fileId}/xlsx`,
-  });
+  return updateXlsxFile(fileId);
 };
 
 export const loadDbConfig = async (): Promise<ConsumerProp[] | null> => {
-  const consumers = await request<Consumer[]>({
-    method: "get",
-    url: "/settings/authservice",
-  });
+  const consumers = await getConsumersList<Consumer[] | null>();
 
   if (!consumers) return null;
 

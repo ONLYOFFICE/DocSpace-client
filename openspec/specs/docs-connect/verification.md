@@ -65,4 +65,4 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | Docs Connect add-on page and card of Billing; checkout return for Docs Connect | Owned by `billing` | `billing-docs-connect-plan.spec.ts`; `docs-connect-billing.spec.ts`; `billing-payment-complete.spec.ts:421, 465, 592, 618` |
 | The license label inside the instance's editors | Decided by the instance, not the client | — |
-| What disabling the Dev Pack sends to the server | The request zeroes only the Dev Pack line by design; its effect on the plan is the server's | `packages/shared/api/docs-connect/index.ts:505-547` |
+| What disabling the Dev Pack sends to the server | The request zeroes only the Dev Pack line by design; its effect on the plan is the server's | `packages/shared/api/docs-connect/index.ts:476-513` |

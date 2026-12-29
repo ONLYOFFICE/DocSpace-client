@@ -75,8 +75,9 @@ export function getFolderPath(folderId: number | string) {
   `request<T>({ method, url })` from `../client`; check the server controller
   before choosing.
 
-`ai`, `apps`, `backup`, `docs-connect`, `management`, `metadata`, `modules` and
-`privacy` still use `request()` throughout.
+`management`, `modules` and `privacy` still use `request()` throughout; in `ai`
+only the `/ai/agents` functions do, and in `rooms` the knowledge base ones: the
+SDK has neither.
 
 Each migrated domain has a request test (`*.requests.test.ts`; `api-keys.test.ts`
 and `plugins/index.test.ts` for the two small ones) that pins the method, path,

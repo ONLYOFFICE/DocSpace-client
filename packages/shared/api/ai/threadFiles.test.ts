@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { TSdkRequestOptions } from "../sdk";
+
 const request = vi.fn(async (_options: unknown): Promise<unknown> => null);
 
 vi.mock("../client", () => ({
-  request: (options: unknown) => request(options),
+  request: ({ method, url }: TSdkRequestOptions) => request({ method, url }),
 }));
 
 import { getAiThreadArtifacts, getAiThreadAttachments } from "./threadFiles";
@@ -27,11 +29,11 @@ describe("the files of a conversation", () => {
     expect(request.mock.calls.map(([options]) => options)).toEqual([
       {
         method: "GET",
-        url: "/files/rooms/37/threads/t1/attachments?sortBy=DateAndTime&sortOrder=descending",
+        url: "/files/rooms/37/threads/t1/attachments?sortBy=DateAndTime&sortOrder=1",
       },
       {
         method: "GET",
-        url: "/files/rooms/37/threads/t1/artifacts?sortBy=DateAndTime&sortOrder=descending",
+        url: "/files/rooms/37/threads/t1/artifacts?sortBy=DateAndTime&sortOrder=1",
       },
     ]);
   });

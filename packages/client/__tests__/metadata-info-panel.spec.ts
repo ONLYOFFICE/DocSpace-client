@@ -342,7 +342,7 @@ test.describe("Metadata info panel", () => {
 
     const fieldsSaved = page.waitForRequest(
       (req) =>
-        req.method() === "PUT" && req.url().endsWith("/file/10/customFields"),
+        req.method() === "PUT" && req.url().endsWith("/file/10/customfields"),
     );
 
     await panel.getByTestId("metadata_custom_fields_save_button").click();
@@ -370,7 +370,7 @@ test.describe("Metadata info panel", () => {
 
     const fieldsSaved = page.waitForRequest(
       (req) =>
-        req.method() === "PUT" && req.url().endsWith("/file/10/customFields"),
+        req.method() === "PUT" && req.url().endsWith("/file/10/customfields"),
     );
 
     await panel.getByTestId("metadata_custom_fields_save_button").click();

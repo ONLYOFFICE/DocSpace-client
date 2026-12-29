@@ -33,7 +33,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { request } from "../client";
+import { RoomsAIApi, SortOrder } from "@onlyoffice/docspace-api-sdk";
+
+import { call, createSdkApi } from "../sdk";
 import type { TFile } from "../files/types";
 
 /**
@@ -44,12 +46,12 @@ import type { TFile } from "../files/types";
  * author. A list is empty until the conversation has such a file.
  */
 
-const threadFilesUrl = (
-  projectId: number,
-  threadId: string,
-  kind: "artifacts" | "attachments",
-) =>
-  `/files/rooms/${projectId}/threads/${threadId}/${kind}?sortBy=DateAndTime&sortOrder=descending`;
+const roomsAiApi = createSdkApi(RoomsAIApi);
+
+const newestFirst = {
+  sortBy: "DateAndTime",
+  sortOrder: SortOrder.Descending,
+};
 
 /**
  * The files of a paged answer. The Files service counts these lists, and the
@@ -68,10 +70,13 @@ export const getAiThreadArtifacts = async (
   threadId: string,
 ) =>
   filesOf(
-    await request({
-      method: "GET",
-      url: threadFilesUrl(projectId, threadId, "artifacts"),
-    }),
+    await call(
+      roomsAiApi.getThreadArtifacts({
+        id: projectId,
+        threadId,
+        ...newestFirst,
+      }),
+    ),
   );
 
 /** The files the user attached in a conversation, the newest first. */
@@ -80,8 +85,11 @@ export const getAiThreadAttachments = async (
   threadId: string,
 ) =>
   filesOf(
-    await request({
-      method: "GET",
-      url: threadFilesUrl(projectId, threadId, "attachments"),
-    }),
+    await call(
+      roomsAiApi.getThreadAttachments({
+        id: projectId,
+        threadId,
+        ...newestFirst,
+      }),
+    ),
   );

@@ -22,7 +22,7 @@
   "AIChatQuotaDisabled": "Квота для ИИ-чата успешно отключена.",
   "AIChatQuotaEnabled": "Квота для ИИ-чата успешно подключена.",
   "AiServicesManagement": "{{aiServices}}",
-  "AiServicesManagementDescription": "Включите или отключите ИИ-агентов и инструменты в {{productName}} и редакторах {{organizationName}}. При отключении раздел «{{aiSettings}}» скрывается, ИИ-агенты становятся недоступными для всех пользователей, а платные {{aiServices}} {{organizationName}} больше не доступны. История взаимодействий надежно сохраняется и полностью восстанавливается, если снова включить {{aiServices}}. |",
+  "AiServicesManagementDescription": "Включите или отключите ИИ-агентов и инструменты в {{productName}} и редакторах {{organizationName}}. При отключении раздел «{{aiSettings}}» скрывается, ИИ-агенты становятся недоступными для всех пользователей, а платные {{aiServices}} {{organizationName}} больше не доступны. История взаимодействий надежно сохраняется и полностью восстанавливается, если снова включить {{aiServices}}.",
   "AISettings": "Настройки ИИ",
   "AllDomains": "Любые домены",
   "AllowExistingUntilRemoved": "Разрешить существующие ссылки до их удаления",

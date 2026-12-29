@@ -1,21 +1,21 @@
 {
-  "key_path": "PreparingForAI",
-  "content": "Preparing for AI",
-  "content_en_sha1_hash": "455777c640a50d823923704cc725c569104b685e",
-  "created_at": "2025-10-27T16:14:24.396Z",
-  "updated_at": "2026-11-17T13:13:27.254Z",
+  "key_path": "KnowledgeBaseAddWebsiteDescription",
+  "content": "Add a public web page for AI chats to search",
+  "content_en_sha1_hash": "b72b1d99eb3c729395d9d2c05fd2ea7a6411e294",
+  "created_at": "2026-12-23T13:21:44.302Z",
+  "updated_at": "2026-12-23T13:22:09.658Z",
   "comment": {
-    "text": "This is a tooltip title that appears when hovering over an AI-related feature that is currently being prepared or initialized.",
+    "text": "Small description under the Add public website option on the empty screen of a knowledge base. The page is saved to the knowledge base and AI chats search its text. Short phrase with no final period.",
     "is_auto": true,
-    "updated_at": "2026-04-11T20:46:05.622Z",
-    "model": "google/gemini-2.5-flash"
+    "updated_at": "2026-12-23T13:22:09.658Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
-      "file_path": "/packages/shared/components/badges/index.tsx",
-      "line_number": 305,
-      "context": "const getPreparingForAITooltipContent = () => {\n return (\n <div>\n <Text fontWeight={600} fontSize=\"12px\" lineHeight=\"16px\">\n {t(\"Common:PreparingForAI\")}\n </Text>\n <Text fontSize=\"12px\" lineHeight=\"16px\">\n {t(\"Common:PreparingForAIInfo\")}\n </Text>\n </div>",
-      "module": "/packages/shared"
+      "file_path": "/packages/client/src/components/EmptyContainer/sub-components/EmptyViewContainer/EmptyViewContainer.helpers.tsx",
+      "line_number": 491,
+      "context": "// A knowledge base also takes public websites: an address the AI chats\n // that use the base can open.\n const addKnowledgeWebsite: EmptyViewItemType = {\n title: t(\"Common:AddPublicWebsite\"),\n description: t(\"EmptyView:KnowledgeBaseAddWebsiteDescription\"),\n icon: <SharedIcon />,\n key: \"add-knowledge-website\",\n disabled: !security?.CreateWebsite,\n onClick: () => actions.addKnowledgeWebsite(),\n };",
+      "module": "/packages/client"
     }
   ],
   "languages": {
@@ -149,7 +149,7 @@
       "ai_translated": false,
       "ai_model": null,
       "ai_spell_check_issues": [],
-      "approved_at": "2026-05-15T15:04:54.259137Z"
+      "approved_at": null
     },
     "si": {
       "ai_translated": false,

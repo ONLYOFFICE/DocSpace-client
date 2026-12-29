@@ -125,13 +125,15 @@ import { SkillSetChatBridge } from "./components/SkillSetChatBridge";
 import { AiChatPageBridge } from "./components/AiChatPageBridge";
 import { getAiThreadFilesCallbacks } from "./components/AiChatPageBridge/aiThreadFilesCallbacks";
 import { AiChatVisibilityBridge } from "./components/AiChatVisibilityBridge";
-import { toChatLocation } from "./helpers/aiChatLocation";
 import useCreateFileError from "./Hooks/useCreateFileError";
 import { getAgentRights } from "./helpers/agentRights";
 import { SectionNavigationProvider } from "./contexts/SectionNavigationContext";
 
 import ReactSmartBanner from "./components/SmartBanner";
 import PortraitOnlyNotice from "./components/PortraitOnlyNotice";
+import { PluginNotificationCards } from "./components/PluginNotificationCards";
+
+const UNDER_PLUGIN_CARDS = { marginTop: "var(--plugin-cards-height, 0px)" };
 
 // Stable empty list, so the chat provider's memo is not re-run each render.
 const NO_SUGGESTIONS = [];
@@ -192,8 +194,6 @@ const Shell = ({ page = "home", ...rest }) => {
     fetchWalletBalance,
     setWalletLowBalance,
     chatScopeEntityId,
-    chatScopeName,
-    chatScopeRoomType,
     currentClientView,
     selectedFolderType,
     selectedRoomType,
@@ -870,9 +870,13 @@ const Shell = ({ page = "home", ...rest }) => {
 
   const toast =
     currentDeviceType === DeviceType.mobile ? (
-      <Portal element={<Toast />} appendTo={rootElement} visible />
+      <Portal
+        element={<Toast style={UNDER_PLUGIN_CARDS} />}
+        appendTo={rootElement}
+        visible
+      />
     ) : (
-      <Toast />
+      <Toast style={UNDER_PLUGIN_CARDS} />
     );
 
   // Single source of truth for AI chat availability: computed once here in the
@@ -924,6 +928,7 @@ const Shell = ({ page = "home", ...rest }) => {
 
   const layout = (
     <Layout>
+      <PluginNotificationCards />
       {toast}
       <RootTooltip />
       {isMobileOnly && !isFrame ? (
@@ -1008,20 +1013,12 @@ const Shell = ({ page = "home", ...rest }) => {
   // The location the rounds work in: the folder or room the chat is opened
   // in (the AI service's location line, generated files and uploads follow
   // it). An open project is no location: a project room holds no files, and
-  // inside it the context is the folder picked in the project, else My
-  // documents, both resolved by the AI service itself. Neither is the
+  // inside it the rounds work in My documents, which the AI service resolves
+  // itself. Neither is the
   // Plugin SDK page: the folder opened before it is not where
   // the chat is, so a plugin built there is saved in My documents.
   const chatContextEntityId =
     isInsideAiProject || isPluginSdkPage ? undefined : chatScopeEntityId;
-
-  // That location by name, for the chat's data sources: the rounds are sent
-  // with it whatever the sources say, so the list shows it (`contextFolder`).
-  const chatLocation = useMemo(
-    () =>
-      toChatLocation(chatContextEntityId, chatScopeName, chatScopeRoomType),
-    [chatContextEntityId, chatScopeName, chatScopeRoomType],
-  );
 
   // The note under an interrupted answer (Bug 83207: never the raw provider
   // text). It records what happened, in the past tense, and stays in the
@@ -1194,9 +1191,6 @@ const Shell = ({ page = "home", ...rest }) => {
           // connect it, the user picks it in the composer like a knowledge
           // base.
           contextRoom={canUseAi ? aiChatContextRooms : undefined}
-          // The location by name: the chat keeps it among its data sources
-          // while it is open and follows the user from place to place.
-          contextFolder={canUseAi ? chatLocation : null}
           attachmentLimit={
             // Not on the Plugin SDK page: the section there is
             // the one opened before them.
@@ -1306,9 +1300,6 @@ const ShellWrapper = inject(
     // exceptions below decide whether it may be scoped there at all.
     const chatScopeId =
       selectedFolderStore.rootRoomId || selectedFolderStore.id;
-    const chatScopePart = selectedFolderStore.pathParts?.find(
-      (part) => String(part.id) === String(chatScopeId),
-    );
 
     const pagesWithoutNavMenu =
       clientError ||
@@ -1435,8 +1426,8 @@ const ShellWrapper = inject(
       // folder carries a string id): the AI service accepts only integer
       // ids (Bug 84417), so send no location outright.
       // And the list of the AI Chat section (the "AI rooms" root): it holds
-      // agents, not files, so it is no place for the rounds to work in and
-      // no data source - the AI service falls back to My documents.
+      // agents, not files, so it is no place for the rounds to work in -
+      // the AI service falls back to My documents.
       chatScopeEntityId:
         !chatScopeId ||
         treeFoldersStore.isAiHubFolder ||
@@ -1444,12 +1435,6 @@ const ShellWrapper = inject(
         !/^\d+$/.test(String(chatScopeId))
           ? undefined
           : String(chatScopeId),
-      // What that location is called and, for a room, its type. The id above
-      // is the folder's top level under its section (`rootRoomId`: a room,
-      // or a folder of My documents), else the section's own root; the path
-      // holds both.
-      chatScopeName: chatScopePart?.title ?? "",
-      chatScopeRoomType: chatScopePart?.roomType,
     };
   },
 )(observer(Shell));

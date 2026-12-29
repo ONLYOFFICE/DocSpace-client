@@ -125,6 +125,22 @@ export const usePanelExclusivity = (
             infoPanelStore.setIsVisible(false);
         },
       ),
+      // The list of a reply's sources is one more side column, inside the
+      // chat. Beside the Info panel it leaves the conversation next to no
+      // room, on an agent's page as well, so the one opened last stays and
+      // the other closes.
+      reaction(
+        () => aiChatStore.isSourcesOpen,
+        (open) => {
+          if (open) infoPanelStore.setIsVisible(false);
+        },
+      ),
+      reaction(
+        () => infoPanelStore.isVisible,
+        (visible) => {
+          if (visible) aiChatStore.closeSources();
+        },
+      ),
     ];
     return () => disposers.forEach((dispose) => dispose());
   }, [aiChatStore, infoPanelStore]);

@@ -93,6 +93,23 @@ describe("Details of a knowledge base", () => {
     expect(propertyValue(container, "Common:Type")).toBeUndefined();
   });
 
+  it("counts its websites next to its files, an empty count included", async () => {
+    const some = renderDetails({ ...base, websitesCount: 2 });
+    await waitFor(() =>
+      expect(propertyValue(some.container, "Common:Content")).toBe(
+        "Common:Files: 3 | Common:Websites: 2",
+      ),
+    );
+    some.unmount();
+
+    const none = renderDetails({ ...base, websitesCount: 0 });
+    await waitFor(() =>
+      expect(propertyValue(none.container, "Common:Content")).toBe(
+        "Common:Files: 3 | Common:Websites: 0",
+      ),
+    );
+  });
+
   it("reads \"Error\" when a file failed and \"Indexed\" when all are done", async () => {
     const failed = renderDetails({ ...base, vectorizationStatus: VectorizationStatus.Failed });
     await waitFor(() =>

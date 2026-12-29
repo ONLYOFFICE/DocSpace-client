@@ -39,6 +39,10 @@ import { FolderType, RoomsType } from "@docspace/shared/enums";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import type { TTranslation } from "@docspace/shared/types";
 import FilesHeaderOptionStore from "../FilesHeaderOptionStore";
+import {
+  canActOnNonWebsites,
+  withoutWebsites,
+} from "../filesStore/knowledgeWebsites.helpers";
 import { convertToArray } from "./helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type { TItemsCollection } from "../FilesActionsStore";
@@ -57,21 +61,35 @@ self: FilesActionStore,option: string
   } = self.filesStore;
 
   const { rootFolderType } = self.selectedFolderStore;
-  const canDownload = selection.every((s) => s.security?.Download);
+  // A website of a knowledge base is neither downloaded, copied nor moved:
+  // those actions skip it, so they are judged by the rest of the selection,
+  // as the menu of a right click does.
+  const canDownload = canActOnNonWebsites(
+    selection,
+    (s) => s.security?.Download,
+  );
 
   switch (option) {
     case "copy": {
-      const canCopy = selection.every((s) => s.security?.Copy);
+      const canCopy = canActOnNonWebsites(selection, (s) => s.security?.Copy);
 
       return hasSelection && canCopy;
     }
-    case "showInfo":
+    case "showInfo": {
+      // A website has an info panel of its own, so a selection of websites
+      // only shows Info; the rest of a selection is judged as before.
+      const canShowInfo = withoutWebsites(selection).every(
+        (s) => s.security?.Download,
+      );
+
+      return hasSelection && canShowInfo;
+    }
     case "download":
       return hasSelection && canDownload;
     case "downloadAs":
       return canDownload && canConvertSelected;
     case "moveTo": {
-      const canMove = selection.every((s) => s.security?.Move);
+      const canMove = canActOnNonWebsites(selection, (s) => s.security?.Move);
 
       return (
         hasSelection &&

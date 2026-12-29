@@ -1,0 +1,47 @@
+{
+  "key_path": "IndexAgain",
+  "content": "Index again",
+  "content_en_sha1_hash": "082a761ba5c8cce1bc328b7f1662ae2b98b7ec90",
+  "created_at": "2026-12-23T13:20:36.557Z",
+  "updated_at": "2026-12-23T13:22:09.658Z",
+  "comment": {
+    "text": "Menu item and toolbar button for a file or website of a knowledge base whose indexing for AI search failed: it starts the indexing once more. Short imperative with no final period; use the same word for indexing as the Indexing badge.",
+    "is_auto": true,
+    "updated_at": "2026-12-23T13:22:09.658Z",
+    "model": "claude-fable-5-2"
+  },
+  "usage": [
+    {
+      "file_path": "/packages/client/src/store/contextOptionsStore/filesContextOptions.helpers.ts",
+      "line_number": 437,
+      "context": "disabled: false,\n },\n {\n id: \"option_vectorization\",\n key: \"vectorization\",\n label: t(\"Common:IndexAgain\"),\n icon: RefreshReactSvgUrl,\n onClick: () => self.filesActionsStore.retryVectorization([item]),\n disabled: !item.security?.Vectorization,\n },\n {",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/store/contextOptionsStore/groupContextOptions.helpers.ts",
+      "line_number": 282,
+      "context": "onClick: () => self.onCreateRoom(null, true),\n disabled: !canCreateRoom,\n },\n {\n key: \"vectorization\",\n label: t(\"Common:IndexAgain\"),\n icon: RefreshReactSvgUrl,\n onClick: () => self.filesActionsStore.retryVectorization(selection),\n disabled: !canRetryVectorization,\n },\n {",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/store/contextOptionsStore/websiteContextOptions.helpers.ts",
+      "line_number": 101,
+      "context": "disabled: false,\n },\n {\n id: \"option_vectorization\",\n key: \"vectorization\",\n label: t(\"Common:IndexAgain\"),\n icon: RefreshReactSvgUrl,\n onClick: () => self.filesActionsStore.retryVectorization([item]),\n disabled: false,\n },\n ],",
+      "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/client/src/store/FilesHeaderOptionStore.ts",
+      "line_number": 454,
+      "context": "};\n case \"vectorization\":\n if (!this.isAvailableOption(\"vectorization\")) return null;\n return {\n id: \"menu-vectorization\",\n label: t(\"Common:IndexAgain\"),\n iconUrl: RefreshReactSvgUrl,\n onClick: this.retryVectorization,\n };\n default:\n break;",
+      "module": "/packages/client"
+    }
+  ],
+  "languages": {
+    "en": {
+      "ai_translated": false,
+      "ai_model": null,
+      "ai_spell_check_issues": [],
+      "approved_at": null
+    }
+  }
+}

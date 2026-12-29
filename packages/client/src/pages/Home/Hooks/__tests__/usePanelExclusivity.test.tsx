@@ -59,6 +59,13 @@ const makeStores = () => {
     close() {
       this.isVisible = false;
     },
+    isSourcesOpen: false,
+    setSourcesOpen(open: boolean) {
+      this.isSourcesOpen = open;
+    },
+    closeSources() {
+      this.isSourcesOpen = false;
+    },
   });
   const infoPanelStore = makeAutoObservable({
     isVisible: false,
@@ -138,6 +145,21 @@ describe("usePanelExclusivity", () => {
     act(() => aiChatStore.open());
     act(() => infoPanelStore.setIsVisible(true));
     expect(aiChatStore.isVisible).toBe(true);
+    expect(infoPanelStore.isVisible).toBe(true);
+  });
+
+  it("gives the room of the Info panel to a reply's sources and back, on an agent's page too", () => {
+    const { aiChatStore, infoPanelStore } = makeStores();
+    mount(infoPanelStore, () => true);
+
+    act(() => aiChatStore.open());
+    act(() => infoPanelStore.setIsVisible(true));
+    act(() => aiChatStore.setSourcesOpen(true));
+    expect(infoPanelStore.isVisible).toBe(false);
+    expect(aiChatStore.isVisible).toBe(true);
+
+    act(() => infoPanelStore.setIsVisible(true));
+    expect(aiChatStore.isSourcesOpen).toBe(false);
     expect(infoPanelStore.isVisible).toBe(true);
   });
 });

@@ -213,7 +213,13 @@ const NameContent = ({
         testId={`files-cell-checkbox-${row.index}`}
       />
       <FileName
-        title={item.title}
+        // A website is named by the title of its page, which pages may
+        // share: hovering the name tells its address.
+        title={
+          "isWebsite" in item && item.isWebsite && "url" in item
+            ? String(item.url)
+            : item.title
+        }
         color={row.theme.filesSection.tableView.fileName.linkColor}
         linkProps={linkProps}
         indexingClass={isIndexEditingMode ? "item-file-name-index" : ""}

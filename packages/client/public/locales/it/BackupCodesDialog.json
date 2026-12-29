@@ -1,6 +1,6 @@
 {
   "BackupCodesDescription": "Usa i codici di backup per accedere quando non hai accesso al tuo telefono.",
-  "BackupCodesSecondDescription": "Ogni codice può essere utilizzato una sola volta. Puoi ottenere nuovi codici in qualsiasi momento. È valido solo il codice generato più di recente.",
+  "BackupCodesSecondDescription": "Ogni codice può essere utilizzato una sola volta. Puoi ottenere nuovi codici in qualsiasi momento. Sono validi solo i codici generati più di recente.",
   "BackupCodesTitle": "Codici di backup",
   "CodesCounter": "codici di backup:",
   "PrintButton": "Stampa",

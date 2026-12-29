@@ -1,6 +1,6 @@
 {
   "BackupCodesDescription": "Pokud nemáte přístup k telefonu, použijte záložní kódy pro přihlášení.",
-  "BackupCodesSecondDescription": "Každý kód lze použít pouze jednou. Nové kódy můžete získat kdykoli. Platný je pouze kód, který byl vygenerován jako poslední.",
+  "BackupCodesSecondDescription": "Každý kód lze použít pouze jednou. Nové kódy můžete získat kdykoli. Platné jsou pouze naposledy vygenerované kódy.",
   "BackupCodesTitle": "Záložní kódy",
   "CodesCounter": "záložní kódy:",
   "PrintButton": "Tisk",

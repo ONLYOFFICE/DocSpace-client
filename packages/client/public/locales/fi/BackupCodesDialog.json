@@ -1,6 +1,6 @@
 {
   "BackupCodesDescription": "Käytä varakoodeja kirjautuaksesi sisään, kun sinulla ei ole pääsyä puhelimeesi.",
-  "BackupCodesSecondDescription": "Jokaista koodia voi käyttää vain kerran. Voit hankkia uusia koodeja milloin tahansa. Vain viimeksi luotu koodi on voimassa.",
+  "BackupCodesSecondDescription": "Jokaista koodia voi käyttää vain kerran. Voit hankkia uusia koodeja milloin tahansa. Vain viimeksi luodut koodit ovat voimassa.",
   "BackupCodesTitle": "Varakoodit",
   "CodesCounter": "Varmuuskopiokoodit:",
   "PrintButton": "Tulosta",

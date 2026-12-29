@@ -1,6 +1,6 @@
 {
   "BackupCodesDescription": "Izmantojiet rezerves kodus, lai pierakstītos, kad jums nav piekļuves tālrunim.",
-  "BackupCodesSecondDescription": "Katru kodu var izmantot tikai vienu reizi. Jūs varat saņemt jaunus kodus jebkurā laikā. Derīgs ir tikai pēdējais ģenerētais kods.",
+  "BackupCodesSecondDescription": "Katru kodu var izmantot tikai vienu reizi. Jūs varat saņemt jaunus kodus jebkurā laikā. Derīgi ir tikai pēdējie ģenerētie kodi.",
   "BackupCodesTitle": "Rezerves kodi",
   "CodesCounter": "rezerves kodi:",
   "PrintButton": "Drukāt",

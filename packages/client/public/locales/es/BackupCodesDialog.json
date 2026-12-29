@@ -1,6 +1,6 @@
 {
   "BackupCodesDescription": "Utilice códigos de copia de seguridad para iniciar sesión cuando usted no tiene acceso a su teléfono.",
-  "BackupCodesSecondDescription": "Cada código puede utilizarse solo una vez. Puede obtener nuevos códigos en cualquier momento. Solo es válido el código generado más recientemente.",
+  "BackupCodesSecondDescription": "Cada código puede utilizarse solo una vez. Puede obtener nuevos códigos en cualquier momento. Solo son válidos los códigos generados más recientemente.",
   "BackupCodesTitle": "Códigos de copia de seguridad",
   "CodesCounter": "códigos de copia de seguridad:",
   "PrintButton": "Imprimir",

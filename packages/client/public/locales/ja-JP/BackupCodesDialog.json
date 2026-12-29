@@ -1,6 +1,6 @@
 {
   "BackupCodesDescription": "携帯電話にアクセスできないときは、バックアップコードを使ってサインインしてください。",
-  "BackupCodesSecondDescription": "各コードは一度だけ使用できます。新しいコードはいつでも入手できます。最後に生成されたコードのみが有効です。",
+  "BackupCodesSecondDescription": "各コードは一度だけ使用できます。新しいコードはいつでも入手できます。最後に生成されたコード一式のみが有効です。",
   "BackupCodesTitle": "バックアップコード",
   "CodesCounter": "バックアップコード:",
   "PrintButton": "プリント",

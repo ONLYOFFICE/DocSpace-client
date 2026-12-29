@@ -1,6 +1,6 @@
 {
   "BackupCodesDescription": "Telefonunuza erişiminiz olmadığında oturum açmak için yedek kodları kullanın.",
-  "BackupCodesSecondDescription": "Her kod yalnızca bir kez kullanılabilir. Dilediğiniz zaman yeni kodlar alabilirsiniz. Yalnızca en son oluşturulan kod geçerlidir.",
+  "BackupCodesSecondDescription": "Her kod yalnızca bir kez kullanılabilir. Dilediğiniz zaman yeni kodlar alabilirsiniz. Yalnızca en son oluşturulan kod seti geçerlidir.",
   "BackupCodesTitle": "Yedek kodlar",
   "CodesCounter": "yedek kodlar:",
   "PrintButton": "Yazdır",

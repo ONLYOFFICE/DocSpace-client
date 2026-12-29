@@ -1,6 +1,6 @@
 {
   "BackupCodesDescription": "Koristite rezervne kodove za prijavljivanje kada nemate pristup svom telefonu.",
-  "BackupCodesSecondDescription": "Svaki kod se može upotrebiti samo jednom. Nove kodove možete dobiti u bilo kom trenutku. Važeći je samo kod koji je generisan poslednji.",
+  "BackupCodesSecondDescription": "Svaki kod se može upotrebiti samo jednom. Nove kodove možete dobiti u bilo kom trenutku. Važe samo poslednji generisani kodovi.",
   "BackupCodesTitle": "Rezervni kodovi",
   "CodesCounter": "rezervni kodovi:",
   "PrintButton": "Štampaj",

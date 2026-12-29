@@ -36,7 +36,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  DEFAULT_MAX_CONVERTER_LIMIT,
   getConverterLimits,
   getConverterPayload,
   hasConverterChanges,
@@ -118,35 +117,35 @@ describe("hasConverterChanges", () => {
 });
 
 describe("validateConverterLimits", () => {
-  it("accepts empty fields and both bounds", () => {
+  it("accepts empty fields and the lower bound", () => {
     expect(
-      validateConverterLimits(
-        { ...EMPTY, document: "1", diagram: "524288000" },
-        EMPTY,
-        DEFAULT_MAX_CONVERTER_LIMIT,
-      ),
+      validateConverterLimits({ ...EMPTY, document: "1" }, EMPTY),
     ).toEqual({});
   });
 
-  it("reports each value outside the bounds", () => {
+  it("leaves the maximum to the server", () => {
     expect(
-      validateConverterLimits(
-        { ...EMPTY, maxDownloadBytes: "524288001", spreadsheet: "0" },
-        EMPTY,
-        DEFAULT_MAX_CONVERTER_LIMIT,
-      ),
-    ).toEqual({ maxDownloadBytes: "aboveMax", spreadsheet: "belowMin" });
+      validateConverterLimits({ ...EMPTY, diagram: "999999999999999" }, EMPTY),
+    ).toEqual({});
   });
 
-  it("leaves an unchanged value outside the bounds to the server", () => {
-    const saved = { ...FILLED, maxDownloadBytes: "629145600" };
-
+  it("reports each value below the lower bound", () => {
     expect(
       validateConverterLimits(
-        { ...saved, document: "1024" },
-        saved,
-        DEFAULT_MAX_CONVERTER_LIMIT,
+        { ...EMPTY, maxDownloadBytes: "0", spreadsheet: "0" },
+        EMPTY,
       ),
+    ).toEqual({
+      maxDownloadBytes: { reason: "belowMin" },
+      spreadsheet: { reason: "belowMin" },
+    });
+  });
+
+  it("leaves an unchanged value below the lower bound alone", () => {
+    const saved = { ...FILLED, maxDownloadBytes: "0" };
+
+    expect(
+      validateConverterLimits({ ...saved, document: "1024" }, saved),
     ).toEqual({});
   });
 });

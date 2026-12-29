@@ -69,6 +69,7 @@
   "IpFiltering": "Filtragem de IP",
   "JwtHeader": "Cabeçalho JWT",
   "LicenseTitle": "Licença",
+  "LimitAboveMaximum": "O limite não pode exceder {{limit}} bytes ({{size}}). Introduza um valor menor.",
   "LimitBelowMinimum": "Introduza 1 ou mais, ou deixe o campo vazio para utilizar o limite predefinido do editor.",
   "LimitsDelayHint": "Os novos limites de transferência e de tamanho descomprimido entram em vigor cerca de dois minutos depois de os guardar.",
   "LiveViewer": "Visualizador ao Vivo",

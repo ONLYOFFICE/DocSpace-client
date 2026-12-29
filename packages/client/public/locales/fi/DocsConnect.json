@@ -69,6 +69,7 @@
   "IpFiltering": "IP-suodatus",
   "JwtHeader": "JWT-otsikko",
   "LicenseTitle": "Lisenssi",
+  "LimitAboveMaximum": "Raja ei voi ylittää {{limit}} tavua ({{size}}). Anna pienempi arvo.",
   "LimitBelowMinimum": "Anna vähintään 1 tai jätä kenttä tyhjäksi, jolloin käytetään editorin oletusrajaa.",
   "LimitsDelayHint": "Uudet latauksen ja puretun koon rajat tulevat voimaan noin kahden minuutin kuluttua tallentamisesta.",
   "LiveViewer": "Live-katselija",

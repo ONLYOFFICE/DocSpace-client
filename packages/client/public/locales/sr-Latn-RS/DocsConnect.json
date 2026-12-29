@@ -69,6 +69,7 @@
   "IpFiltering": "IP filtriranje",
   "JwtHeader": "JWT zaglavlje",
   "LicenseTitle": "Licenca",
+  "LimitAboveMaximum": "Ograničenje ne može da pređe {{limit}} bajtova ({{size}}). Unesite manju vrednost.",
   "LimitBelowMinimum": "Unesite 1 ili više, ili ostavite polje prazno da biste koristili podrazumevano ograničenje uređivača.",
   "LimitsDelayHint": "Nova ograničenja preuzimanja i raspakovane veličine stupaju na snagu otprilike dva minuta nakon čuvanja.",
   "LiveViewer": "Pregledač uživo",

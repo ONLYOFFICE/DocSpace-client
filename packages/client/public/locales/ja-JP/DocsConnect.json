@@ -69,6 +69,7 @@
   "IpFiltering": "IPフィルタリング",
   "JwtHeader": "JWTヘッダー",
   "LicenseTitle": "ライセンス",
+  "LimitAboveMaximum": "上限は {{limit}} バイト ({{size}}) を超えることはできません。より小さい値を入力してください。",
   "LimitBelowMinimum": "1 以上の値を入力するか、エディタの既定の上限を使用する場合は空欄のままにしてください。",
   "LimitsDelayHint": "ダウンロードと展開後のサイズの新しい上限は、保存してから約 2 分後に有効になります。",
   "LiveViewer": "ライブビューア",

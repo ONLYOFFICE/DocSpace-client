@@ -69,6 +69,7 @@
   "IpFiltering": "Filtrare IP",
   "JwtHeader": "Antet JWT",
   "LicenseTitle": "Licență",
+  "LimitAboveMaximum": "Limita nu poate depăși {{limit}} octeți ({{size}}). Introduceți o valoare mai mică.",
   "LimitBelowMinimum": "Introduceți 1 sau mai mult ori lăsați câmpul gol pentru a utiliza limita implicită a editorului.",
   "LimitsDelayHint": "Noile limite de descărcare și de dimensiune decomprimată intră în vigoare la aproximativ două minute după salvare.",
   "LiveViewer": "Vizualizator live",

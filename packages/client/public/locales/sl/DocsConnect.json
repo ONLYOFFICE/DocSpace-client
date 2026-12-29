@@ -69,6 +69,7 @@
   "IpFiltering": "Filtriranje IP",
   "JwtHeader": "Glava JWT",
   "LicenseTitle": "Licenca",
+  "LimitAboveMaximum": "Omejitev ne sme presegati {{limit}} bajtov ({{size}}). Vnesite manjšo vrednost.",
   "LimitBelowMinimum": "Vnesite 1 ali več ali pustite polje prazno, da se uporabi privzeta omejitev urejevalnika.",
   "LimitsDelayHint": "Nove omejitve prenosa in razširjene velikosti začnejo veljati približno dve minuti po shranjevanju.",
   "LiveViewer": "Ogled v živo",

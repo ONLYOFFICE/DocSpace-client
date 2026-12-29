@@ -69,6 +69,7 @@
   "IpFiltering": "Filtrage IP",
   "JwtHeader": "En-tête JWT",
   "LicenseTitle": "Licence",
+  "LimitAboveMaximum": "La limite ne peut pas dépasser {{limit}} octets ({{size}}). Saisissez une valeur inférieure.",
   "LimitBelowMinimum": "Saisissez 1 ou plus, ou laissez le champ vide pour utiliser la limite par défaut de l'éditeur.",
   "LimitsDelayHint": "Les nouvelles limites de téléchargement et de taille décompressée prennent effet environ deux minutes après leur enregistrement.",
   "LiveViewer": "Lecteur en direct",

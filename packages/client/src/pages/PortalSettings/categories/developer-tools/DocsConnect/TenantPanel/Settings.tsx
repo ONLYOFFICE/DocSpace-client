@@ -68,7 +68,7 @@ import AddRuleDialog from "./sub-components/AddRuleDialog";
 import ApplyToPortalDialog from "./sub-components/ApplyToPortalDialog";
 import ResetRulesDialog from "./sub-components/ResetRulesDialog";
 import {
-  DEFAULT_MAX_CONVERTER_LIMIT,
+  CONVERTER_LIMIT_MAX_DIGITS,
   INPUT_LIMIT_FIELDS,
   getConverterLimits,
   getConverterPayload,
@@ -219,9 +219,6 @@ const Settings = ({
   const [converterLimits, setConverterLimits] =
     useState<TConverterLimits>(savedConverterLimits);
   const [converterErrors, setConverterErrors] = useState<TConverterErrors>({});
-  const [maxConverterLimit, setMaxConverterLimit] = useState(
-    DEFAULT_MAX_CONVERTER_LIMIT,
-  );
   const [isSavingRules, setIsSavingRules] = useState(false);
 
   const [applyDialogVisible, setApplyDialogVisible] = useState(false);
@@ -296,11 +293,16 @@ const Settings = ({
     });
 
   const converterErrorText = (field: TConverterField) => {
-    switch (converterErrors[field]) {
+    const error = converterErrors[field];
+
+    switch (error?.reason) {
       case "belowMin":
         return t("DocsConnect:LimitBelowMinimum");
       case "aboveMax":
-        return fileSizeLimitError(maxConverterLimit);
+        return t("DocsConnect:LimitAboveMaximum", {
+          limit: error.max,
+          size: getConvertedSize(t, error.max),
+        });
       default:
         return undefined;
     }
@@ -315,8 +317,9 @@ const Settings = ({
     const refusal = parseConverterRefusal(getServerErrorMessage(error));
 
     if (refusal) {
-      setMaxConverterLimit(refusal.max);
-      setConverterErrors({ [refusal.field]: "aboveMax" });
+      setConverterErrors({
+        [refusal.field]: { reason: "aboveMax", max: refusal.max },
+      });
       return;
     }
 
@@ -336,7 +339,6 @@ const Settings = ({
     const limitErrors = validateConverterLimits(
       converterLimits,
       savedConverterLimits,
-      maxConverterLimit,
     );
     const isFileSizeLimitExceeded = Number(fileSizeLimit) > maxFileSizeLimit;
 
@@ -407,6 +409,7 @@ const Settings = ({
           type={InputType.text}
           value={converterLimits[field]}
           onChange={(e) => onConverterLimitChange(field, e.target.value)}
+          maxLength={CONVERTER_LIMIT_MAX_DIGITS}
           isDisabled={isBusy}
           hasError={!!errorText}
           scale

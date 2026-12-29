@@ -69,6 +69,7 @@
   "IpFiltering": "Lọc IP",
   "JwtHeader": "Tiêu đề JWT",
   "LicenseTitle": "Giấy phép",
+  "LimitAboveMaximum": "Giới hạn không được vượt quá {{limit}} byte ({{size}}). Hãy nhập giá trị nhỏ hơn.",
   "LimitBelowMinimum": "Hãy nhập 1 hoặc lớn hơn, hoặc để trống trường này để dùng giới hạn mặc định của trình chỉnh sửa.",
   "LimitsDelayHint": "Giới hạn mới về tải xuống và kích thước sau giải nén có hiệu lực khoảng hai phút sau khi lưu.",
   "LiveViewer": "Người xem trực tiếp",

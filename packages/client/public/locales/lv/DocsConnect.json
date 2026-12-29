@@ -69,6 +69,7 @@
   "IpFiltering": "IP filtrēšana",
   "JwtHeader": "JWT galvene",
   "LicenseTitle": "Licence",
+  "LimitAboveMaximum": "Ierobežojums nedrīkst pārsniegt {{limit}} baitus ({{size}}). Ievadiet mazāku vērtību.",
   "LimitBelowMinimum": "Ievadiet 1 vai lielāku vērtību vai atstājiet lauku tukšu, lai izmantotu redaktora noklusējuma ierobežojumu.",
   "LimitsDelayHint": "Jaunie lejupielādes un atspiestā izmēra ierobežojumi stājas spēkā aptuveni divas minūtes pēc saglabāšanas.",
   "LiveViewer": "Tiešais skatītājs",

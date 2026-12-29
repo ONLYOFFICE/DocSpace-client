@@ -69,6 +69,7 @@
   "IpFiltering": "IP Filtering",
   "JwtHeader": "JWT header",
   "LicenseTitle": "License",
+  "LimitAboveMaximum": "The limit cannot exceed {{limit}} bytes ({{size}}). Enter a smaller value.",
   "LimitBelowMinimum": "Enter 1 or more, or leave the field empty to use the editor's default limit.",
   "LimitsDelayHint": "New download and unpacked size limits take effect about two minutes after you save them.",
   "LiveViewer": "Live Viewer",

@@ -69,6 +69,7 @@
   "IpFiltering": "IP-Filterung",
   "JwtHeader": "JWT-Header",
   "LicenseTitle": "Lizenz",
+  "LimitAboveMaximum": "Die Grenze darf {{limit}} Bytes ({{size}}) nicht überschreiten. Geben Sie einen kleineren Wert ein.",
   "LimitBelowMinimum": "Geben Sie 1 oder mehr ein oder lassen Sie das Feld leer, um die Standardgrenze des Editors zu verwenden.",
   "LimitsDelayHint": "Neue Grenzen für Downloads und die entpackte Größe werden etwa zwei Minuten nach dem Speichern wirksam.",
   "LiveViewer": "Live-Betrachter",

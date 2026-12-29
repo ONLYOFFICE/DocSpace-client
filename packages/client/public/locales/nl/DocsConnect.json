@@ -69,6 +69,7 @@
   "IpFiltering": "IP-filtering",
   "JwtHeader": "JWT-header",
   "LicenseTitle": "Licentie",
+  "LimitAboveMaximum": "De limiet mag niet groter zijn dan {{limit}} bytes ({{size}}). Voer een kleinere waarde in.",
   "LimitBelowMinimum": "Voer 1 of meer in, of laat het veld leeg om de standaardlimiet van de editor te gebruiken.",
   "LimitsDelayHint": "Nieuwe limieten voor downloads en uitgepakte grootte worden ongeveer twee minuten na het opslaan van kracht.",
   "LiveViewer": "Live Viewer",

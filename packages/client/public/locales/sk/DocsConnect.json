@@ -69,6 +69,7 @@
   "IpFiltering": "Filtrovanie IP adries",
   "JwtHeader": "JWT hlavička",
   "LicenseTitle": "Licencia",
+  "LimitAboveMaximum": "Limit nesmie prekročiť {{limit}} bajtov ({{size}}). Zadajte menšiu hodnotu.",
   "LimitBelowMinimum": "Zadajte 1 alebo viac, alebo nechajte pole prázdne, aby sa použil predvolený limit editora.",
   "LimitsDelayHint": "Nové limity sťahovania a rozbalenej veľkosti začnú platiť približne dve minúty po uložení.",
   "LiveViewer": "Živý prehliadač",

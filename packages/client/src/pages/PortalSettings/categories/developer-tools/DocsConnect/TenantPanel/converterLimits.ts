@@ -45,11 +45,13 @@ export type TConverterField = "maxDownloadBytes" | TInputLimitField;
 
 export type TConverterLimits = Record<TConverterField, string>;
 
-export type TConverterErrors = Partial<
-  Record<TConverterField, "belowMin" | "aboveMax">
->;
+export type TConverterError =
+  | { reason: "belowMin" }
+  | { reason: "aboveMax"; max: number };
 
-export const DEFAULT_MAX_CONVERTER_LIMIT = 524288000;
+export type TConverterErrors = Partial<Record<TConverterField, TConverterError>>;
+
+export const CONVERTER_LIMIT_MAX_DIGITS = 15;
 
 export const INPUT_LIMIT_FIELDS: TInputLimitField[] = [
   "document",
@@ -105,7 +107,6 @@ export const hasConverterChanges = (
 export const validateConverterLimits = (
   limits: TConverterLimits,
   saved: TConverterLimits,
-  max: number,
 ): TConverterErrors => {
   const errors: TConverterErrors = {};
 
@@ -114,9 +115,7 @@ export const validateConverterLimits = (
 
     const limit = toLimit(limits[field]);
 
-    if (limit === null) return;
-    if (limit < 1) errors[field] = "belowMin";
-    else if (limit > max) errors[field] = "aboveMax";
+    if (limit !== null && limit < 1) errors[field] = { reason: "belowMin" };
   });
 
   return errors;

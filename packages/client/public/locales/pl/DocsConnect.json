@@ -69,6 +69,7 @@
   "IpFiltering": "Filtrowanie IP",
   "JwtHeader": "Nagłówek JWT",
   "LicenseTitle": "Licencja",
+  "LimitAboveMaximum": "Limit nie może przekraczać {{limit}} bajtów ({{size}}). Wprowadź mniejszą wartość.",
   "LimitBelowMinimum": "Wprowadź 1 lub więcej albo pozostaw pole puste, aby użyć domyślnego limitu edytora.",
   "LimitsDelayHint": "Nowe limity pobierania i rozmiaru po rozpakowaniu zaczynają obowiązywać około dwóch minut po zapisaniu.",
   "LiveViewer": "Widzowie na żywo",

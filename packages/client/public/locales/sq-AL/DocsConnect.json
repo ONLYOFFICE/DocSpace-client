@@ -69,6 +69,7 @@
   "IpFiltering": "Filtrimi i IP-ve",
   "JwtHeader": "Header JWT",
   "LicenseTitle": "Licenca",
+  "LimitAboveMaximum": "Kufiri nuk mund të kalojë {{limit}} bajt ({{size}}). Vendosni një vlerë më të vogël.",
   "LimitBelowMinimum": "Vendosni 1 ose më shumë, ose lëreni fushën bosh për të përdorur kufirin e parazgjedhur të redaktuesit.",
   "LimitsDelayHint": "Kufizimet e reja të shkarkimit dhe të madhësisë së shpaketuar hyjnë në fuqi rreth dy minuta pasi t'i ruani.",
   "LiveViewer": "Shikues i drejtpërdrejtë",

@@ -375,7 +375,7 @@ const STORED_CONVERTER = {
 };
 
 const LIMIT_ABOVE_MAX =
-  "The file size limit cannot exceed 524288000 bytes (500 MB). Enter a smaller value.";
+  "The limit cannot exceed 524288000 bytes (500 MB). Enter a smaller value.";
 const LIMIT_BELOW_MIN =
   "Enter 1 or more, or leave the field empty to use the editor's default limit.";
 
@@ -500,7 +500,7 @@ test.describe("Docs Connect converter limits", () => {
     ]);
   });
 
-  test("refuses limits out of bounds at the field and sends nothing", async ({
+  test("refuses a limit below 1 at the field and sends nothing", async ({
     page,
     baseUrl,
   }) => {
@@ -515,25 +515,24 @@ test.describe("Docs Connect converter limits", () => {
         updates += 1;
     });
 
-    await converterInput(page, "maxDownloadBytes").fill("524288001");
+    await converterInput(page, "maxDownloadBytes").fill("0");
     await converterInput(page, "diagram").fill("0");
     await page.getByTestId("save-button").click();
 
-    await expect(page.getByText(LIMIT_ABOVE_MAX)).toBeVisible();
-    await expect(page.getByText(LIMIT_BELOW_MIN)).toBeVisible();
+    await expect(page.getByText(LIMIT_BELOW_MIN)).toHaveCount(2);
     expect(updates).toBe(0);
 
     await converterInput(page, "diagram").fill("");
-    await expect(page.getByText(LIMIT_BELOW_MIN)).toBeHidden();
+    await expect(page.getByText(LIMIT_BELOW_MIN)).toHaveCount(1);
 
     await page.getByTestId("cancel-button").click();
-    await expect(page.getByText(LIMIT_ABOVE_MAX)).toBeHidden();
+    await expect(page.getByText(LIMIT_BELOW_MIN)).toBeHidden();
     await expect(converterInput(page, "maxDownloadBytes")).toHaveValue(
       "209715200",
     );
   });
 
-  test("takes the maximum from the refusal of the server", async ({
+  test("leaves the maximum to the server on every save", async ({
     page,
     baseUrl,
     mockRequest,
@@ -543,25 +542,35 @@ test.describe("Docs Connect converter limits", () => {
       docsConnectConfigRefusedHandler(TEST_PORT, {
         error: {
           message:
-            "Docs Connect refused the configuration: converter.inputLimits.spreadsheet must be between 1 and 262144000 bytes",
+            "Docs Connect refused the configuration: converter.inputLimits.spreadsheet must be between 1 and 524288000 bytes",
         },
         status: 1,
         statusCode: 400,
       }),
     );
 
-    await converterInput(page, "spreadsheet").fill("300000000");
+    await converterInput(page, "spreadsheet").fill("629145600");
     await page.getByTestId("save-button").click();
 
-    await expect(
-      page.getByText(
-        "The file size limit cannot exceed 262144000 bytes (250 MB). Enter a smaller value.",
-      ),
-    ).toBeVisible();
+    await expect(page.getByText(LIMIT_ABOVE_MAX)).toBeVisible();
     await expect(converterInput(page, "spreadsheet")).toHaveAttribute(
       "aria-invalid",
       "true",
     );
+
+    mockRequest.use(
+      ...docsConnectStoredConfigHandlers(TEST_PORT, STORED_CONVERTER),
+    );
+    const configRequest = waitForConfigUpdate(page);
+    await page.getByTestId("save-button").click();
+
+    expect((await configRequest).postDataJSON()).toMatchObject({
+      converter: { inputLimits: { spreadsheet: 629145600 } },
+    });
+    await expect(
+      page.getByText("Settings have been successfully updated"),
+    ).toBeVisible();
+    await expect(page.getByText(LIMIT_ABOVE_MAX)).toBeHidden();
   });
 
   test("shows a refusal without a reason as it is", async ({

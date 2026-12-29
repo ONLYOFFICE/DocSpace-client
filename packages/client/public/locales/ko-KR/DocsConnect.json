@@ -69,6 +69,7 @@
   "IpFiltering": "IP 필터링",
   "JwtHeader": "JWT 헤더",
   "LicenseTitle": "라이선스",
+  "LimitAboveMaximum": "제한은 {{limit}}바이트({{size}})를 초과할 수 없습니다. 더 작은 값을 입력하세요.",
   "LimitBelowMinimum": "1 이상의 값을 입력하거나 편집기의 기본 제한을 사용하려면 필드를 비워 두세요.",
   "LimitsDelayHint": "새 다운로드 및 압축 해제 크기 제한은 저장 후 약 2분 뒤에 적용됩니다.",
   "LiveViewer": "실시간 뷰어",

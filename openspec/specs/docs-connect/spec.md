@@ -112,10 +112,10 @@ Cancel, keep a rule that failed to delete, and show demo code to copy.
 
 ### Requirement: Converter limits of the instance
 
-The Settings tab SHALL show the limits the instance stores for the size of a downloaded file and for the unpacked size
-of documents, spreadsheets, presentations and diagrams, an unset limit as an empty field. A save that changes a limit
-SHALL send all five, an empty field as no limit; any other save SHALL send none. A changed value below 1 or above the
-maximum SHALL be refused at its field; the maximum named in a refusal of the server SHALL replace the known one.
+The Settings tab SHALL show the stored limits on the size of a downloaded file and on the unpacked size of documents,
+spreadsheets, presentations and diagrams, an unset limit as an empty field. A save that changes a limit SHALL send all
+five, an empty field as no limit; any other save SHALL send none. A changed value below 1 SHALL be refused at its field.
+The maximum belongs to Docs Connect: the client SHALL NOT check it and SHALL show its refusal at the field.
 
 #### Scenario: Changing one limit
 
@@ -130,12 +130,18 @@ maximum SHALL be refused at its field; the maximum named in a refusal of the ser
 #### Scenario: Saving other settings
 
 - **WHEN** an administrator saves other general settings without changing a limit
-- **THEN** the stored limits stay as they are, even one above the known maximum
+- **THEN** the stored limits stay as they are
+
+#### Scenario: Limit below 1
+
+- **WHEN** an administrator changes a limit to 0 and saves
+- **THEN** the field shows an error and nothing is sent
 
 #### Scenario: Limit above the maximum
 
-- **WHEN** an administrator changes a limit to a value above the maximum and saves
-- **THEN** the field shows an error naming the maximum and nothing is sent
+- **WHEN** an administrator saves a limit that the server refuses as above the maximum
+- **THEN** the field shows an error naming the maximum from the refusal
+- **AND** the next save asks the server again
 
 ### Requirement: Preview of the editors
 

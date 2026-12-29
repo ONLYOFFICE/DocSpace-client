@@ -69,6 +69,7 @@
   "IpFiltering": "IP Filtreleme",
   "JwtHeader": "JWT başlığı",
   "LicenseTitle": "Lisans",
+  "LimitAboveMaximum": "Sınır {{limit}} baytı ({{size}}) aşamaz. Daha küçük bir değer girin.",
   "LimitBelowMinimum": "1 veya daha büyük bir değer girin ya da düzenleyicinin varsayılan sınırını kullanmak için alanı boş bırakın.",
   "LimitsDelayHint": "Yeni indirme ve açılmış boyut sınırları, kaydedildikten yaklaşık iki dakika sonra geçerli olur.",
   "LiveViewer": "Canlı Görüntüleyici",

@@ -69,6 +69,7 @@
   "IpFiltering": "IP 过滤",
   "JwtHeader": "JWT 请求头",
   "LicenseTitle": "许可证",
+  "LimitAboveMaximum": "限制不能超过 {{limit}} 字节（{{size}}）。请输入较小的值。",
   "LimitBelowMinimum": "请输入 1 或更大的值，或将该字段留空以使用编辑器的默认限制。",
   "LimitsDelayHint": "新的下载大小和解压后大小限制将在保存后约两分钟生效。",
   "LiveViewer": "实时查看者",

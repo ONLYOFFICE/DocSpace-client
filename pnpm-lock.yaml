@@ -390,11 +390,11 @@ importers:
         specifier: 'catalog:'
         version: 3.5.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1)
       '@onlyoffice/ai-chat':
-        specifier: file:../../onlyoffice-ai-chat-1.1.0-release.7.dialog.2.tgz
-        version: file:onlyoffice-ai-chat-1.1.0-release.7.dialog.2.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)
+        specifier: file:../../onlyoffice-ai-chat-1.1.0-release.7.dialog.3.tgz
+        version: file:onlyoffice-ai-chat-1.1.0-release.7.dialog.3.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(52e3ce61480c677f3397af1879359ba8)
+        version: file:onlyoffice-apps-ui-kit.tgz(d3edd98efe9e52999a80a166bff39dcc)
       '@onlyoffice/doceditor-types':
         specifier: ^10.0.1
         version: 10.0.1
@@ -740,7 +740,7 @@ importers:
         version: link:../shared
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(52e3ce61480c677f3397af1879359ba8)
+        version: file:onlyoffice-apps-ui-kit.tgz(d3edd98efe9e52999a80a166bff39dcc)
       '@onlyoffice/doceditor-types':
         specifier: ^10.0.1
         version: 10.0.1
@@ -873,7 +873,7 @@ importers:
         version: link:../shared
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(52e3ce61480c677f3397af1879359ba8)
+        version: file:onlyoffice-apps-ui-kit.tgz(d3edd98efe9e52999a80a166bff39dcc)
       classnames:
         specifier: 2.5.1
         version: 2.5.1
@@ -994,7 +994,7 @@ importers:
         version: link:../shared
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(52e3ce61480c677f3397af1879359ba8)
+        version: file:onlyoffice-apps-ui-kit.tgz(d3edd98efe9e52999a80a166bff39dcc)
       axios:
         specifier: '>=1.15.2'
         version: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -1159,11 +1159,11 @@ importers:
         specifier: 'catalog:'
         version: 3.5.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1)
       '@onlyoffice/ai-chat':
-        specifier: file:../../onlyoffice-ai-chat-1.1.0-release.7.dialog.2.tgz
-        version: file:onlyoffice-ai-chat-1.1.0-release.7.dialog.2.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)
+        specifier: file:../../onlyoffice-ai-chat-1.1.0-release.7.dialog.3.tgz
+        version: file:onlyoffice-ai-chat-1.1.0-release.7.dialog.3.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(52e3ce61480c677f3397af1879359ba8)
+        version: file:onlyoffice-apps-ui-kit.tgz(d3edd98efe9e52999a80a166bff39dcc)
       '@radix-ui/react-dialog':
         specifier: 'catalog:'
         version: 1.3.1(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1428,7 +1428,7 @@ importers:
         version: 2.4.0
       '@onlyoffice/apps-ui-kit':
         specifier: file:../../onlyoffice-apps-ui-kit.tgz
-        version: file:onlyoffice-apps-ui-kit.tgz(52e3ce61480c677f3397af1879359ba8)
+        version: file:onlyoffice-apps-ui-kit.tgz(d3edd98efe9e52999a80a166bff39dcc)
       '@react-spring/web':
         specifier: 9.7.5
         version: 9.7.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -3601,9 +3601,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@onlyoffice/ai-chat@file:onlyoffice-ai-chat-1.1.0-release.7.dialog.2.tgz':
-    resolution: {integrity: sha512-Tk1V24fTO7oMM2bpS3wVzc/d9mLOi5gD/8BNBHP9MdXIUHTK3rbKZIZG2VhR9XxxNzUGG1QfN+mLlwHVrbRmpw==, tarball: file:onlyoffice-ai-chat-1.1.0-release.7.dialog.2.tgz}
-    version: 1.1.0-release.7.dialog.2
+  '@onlyoffice/ai-chat@file:onlyoffice-ai-chat-1.1.0-release.7.dialog.3.tgz':
+    resolution: {integrity: sha512-oW8049v7rMS/LzMO7MykshXPWyowcxoAJ4Znyc7L+7CIYRv4uupiAyp+vYoyRr4M7vg0fwnpV+ftKcPag2IlOA==, tarball: file:onlyoffice-ai-chat-1.1.0-release.7.dialog.3.tgz}
+    version: 1.1.0-release.7.dialog.3
     peerDependencies:
       '@anthropic-ai/sdk': ^1.11.0
       '@assistant-ui/react': ^0.15.37
@@ -12368,7 +12368,7 @@ snapshots:
   '@nx/nx-win32-x64-msvc@23.2.1':
     optional: true
 
-  '@onlyoffice/ai-chat@file:onlyoffice-ai-chat-1.1.0-release.7.dialog.2.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)':
+  '@onlyoffice/ai-chat@file:onlyoffice-ai-chat-1.1.0-release.7.dialog.3.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)':
     dependencies:
       '@assistant-ui/react': 0.15.38(@opentelemetry/api@1.10.0)(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.7.0(react@19.2.8))
       assistant-stream: 0.3.59
@@ -12408,7 +12408,7 @@ snapshots:
       tailwind-merge: 3.7.1
       zustand: 5.1.0(@types/react@19.2.10)(react@19.2.8)(use-sync-external-store@1.7.0(react@19.2.8))
 
-  '@onlyoffice/apps-ui-kit@file:onlyoffice-apps-ui-kit.tgz(52e3ce61480c677f3397af1879359ba8)':
+  '@onlyoffice/apps-ui-kit@file:onlyoffice-apps-ui-kit.tgz(d3edd98efe9e52999a80a166bff39dcc)':
     dependencies:
       '@floating-ui/dom': 1.6.13
       '@onlyoffice/docspace-api-sdk': 3.7.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -12447,7 +12447,7 @@ snapshots:
       xss: 1.0.15
       zoom-level: 2.5.0
     optionalDependencies:
-      '@onlyoffice/ai-chat': file:onlyoffice-ai-chat-1.1.0-release.7.dialog.2.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)
+      '@onlyoffice/ai-chat': file:onlyoffice-ai-chat-1.1.0-release.7.dialog.3.tgz(aea821625c4dea599eaf6cf2a2c9ffd0)
       '@onlyoffice/doceditor-types': 10.0.1
       '@onlyoffice/document-editor-react': 2.3.0(@onlyoffice/doceditor-types@10.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@react-spring/web': 9.7.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)

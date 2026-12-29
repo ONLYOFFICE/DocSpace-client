@@ -59,8 +59,6 @@ import {
 } from "@onlyoffice/apps-ui-kit/components/quick-actions/icons";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import { AnimationEvents } from "@onlyoffice/apps-ui-kit/hooks/useAnimation";
-import { setAuthToken } from "@docspace/shared/api/client";
-import { isOAuthFrame } from "@docspace/shared/utils/oauthToken";
 import type { TFrameCustomActions } from "@docspace/shared/types/Frame";
 import {
   frameCallEvent,
@@ -71,6 +69,7 @@ import { DeviceType } from "@docspace/shared/enums";
 
 import useDeviceType from "@/hooks/useDeviceType";
 import useFrameHeaderConfig from "@/hooks/useFrameHeaderConfig";
+import useSessionToken from "@/hooks/useSessionToken";
 import { useSDKConfig } from "@/providers/SDKConfigProvider";
 import { useSdkCustomActions } from "@/providers/SdkCustomActionsProvider";
 import {
@@ -188,16 +187,7 @@ const FormsShellContent = ({ commonData, children }: FormsShellProps) => {
     async () => {},
   );
 
-  const authTokenSet = React.useRef(false);
-  React.useEffect(() => {
-    if (authTokenSet.current || isOAuthFrame()) return;
-
-    const token = commonData.authToken;
-    if (token) {
-      authTokenSet.current = true;
-      setAuthToken(token);
-    }
-  }, [commonData.authToken]);
+  useSessionToken(commonData.authToken);
 
   const appReadySent = React.useRef(false);
   React.useEffect(() => {

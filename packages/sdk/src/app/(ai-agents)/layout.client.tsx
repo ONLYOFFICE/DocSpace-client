@@ -41,8 +41,6 @@ import { runInAction } from "mobx";
 import { usePathname, useRouter } from "next/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-import { setAuthToken } from "@docspace/shared/api/client";
-import { isOAuthFrame } from "@docspace/shared/utils/oauthToken";
 import { toastr } from "@onlyoffice/apps-ui-kit/components/toast";
 import Section from "@onlyoffice/apps-ui-kit/components/section";
 import { FloatingButton } from "@onlyoffice/apps-ui-kit/components/floating-button";
@@ -60,6 +58,7 @@ import { Layout as DocspaceFilesLayout } from "@/app/(docspace)/_components/layo
 
 import useDeviceType from "@/hooks/useDeviceType";
 import useFrameHeaderConfig from "@/hooks/useFrameHeaderConfig";
+import useSessionToken from "@/hooks/useSessionToken";
 
 import {
   AiAgentsStoreProviders,
@@ -305,16 +304,7 @@ const AiAgentsBootstrap = ({
     runInAction(() => userStore.setUser(commonData.user!));
   }, [commonData.user, userStore]);
 
-  const authTokenSet = React.useRef(false);
-  React.useEffect(() => {
-    if (authTokenSet.current || isOAuthFrame()) return;
-
-    const token = commonData.authToken;
-    if (token) {
-      authTokenSet.current = true;
-      setAuthToken(token);
-    }
-  }, [commonData.authToken]);
+  useSessionToken(commonData.authToken);
 
   return (
     <QueryClientProvider client={queryClient}>

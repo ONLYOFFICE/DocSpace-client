@@ -227,6 +227,11 @@ class AxiosClient {
       responseType: "json",
       timeout: apiTimeout, // default is `0` (no timeout)
       withCredentials: true,
+      // The API has no XSRF cookie, so axios has nothing to copy into a
+      // header. Left on, axios >= 1.21 reads that cookie through the
+      // asynchronous Cookie Store API before every same-origin request, and
+      // the request leaves a task later instead of inside the caller's own.
+      withXSRFToken: false,
       headers: {},
     };
 

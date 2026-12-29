@@ -5,6 +5,7 @@ import { RoomsType } from "@docspace/shared/enums";
 import {
   getCopyTargetRoomTypes,
   getRoomSectionTreeFolders,
+  offersPluginSections,
   offersPrivateSection,
 } from "../utils";
 
@@ -138,5 +139,35 @@ describe("offersPrivateSection", () => {
         isPrivateRoomsSectionAvailable: false,
       }),
     ).toBe(false);
+  });
+});
+
+describe("offersPluginSections", () => {
+  const copy = {
+    isCopy: true,
+    sourceInPrivateRoom: false,
+    selection: [{ id: 1 }, { id: 2, encrypted: false }],
+  };
+
+  it("is on for a copy of ordinary files", () => {
+    expect(offersPluginSections(copy)).toBe(true);
+  });
+
+  it("is off for any other window", () => {
+    expect(offersPluginSections({ ...copy, isCopy: undefined })).toBe(false);
+  });
+
+  it("is off in a private room", () => {
+    expect(offersPluginSections({ ...copy, sourceInPrivateRoom: true })).toBe(
+      false,
+    );
+  });
+
+  it("is off when one selected item is private, wherever it is listed", () => {
+    const withItem = (item: object) =>
+      offersPluginSections({ ...copy, selection: [...copy.selection, item] });
+
+    expect(withItem({ encrypted: true })).toBe(false);
+    expect(withItem({ private: true })).toBe(false);
   });
 });

@@ -69,6 +69,7 @@ enum PluginScopes {
   SettingsTab = "SettingsTab",
   ArticleBadge = "ArticleBadge",
   ItemBadge = "ItemBadge",
+  FilesSelector = "FilesSelector",
 }
 
 export {

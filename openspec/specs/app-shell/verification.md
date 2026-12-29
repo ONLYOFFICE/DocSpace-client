@@ -30,7 +30,7 @@ asserts it), **CODE-ONLY** (read from the code, no test).
 | Placement, separators, folding into one submenu | `packages/client/src/store/utils/__tests__/profileMenu.test.ts:61-138` | UNIT-CONFIRMED |
 | **Live chat** | | |
 | Switch on, stays on, off, menu stays open; widget loads; no key, no chat | `live-chat.spec.ts:131, 158, 181, 199, 214` | E2E-CONFIRMED |
-| Steps aside from the create button; takes the corner back; hides and returns | `live-chat.spec.ts:359, 388, 413, 432, 485, 507` | E2E-CONFIRMED |
+| Steps aside from the create button; takes the corner back; hides and returns | `live-chat.spec.ts:359, 388, 413, 432, 485, 508` | E2E-CONFIRMED |
 | Widget follows floating buttons and the switch | `packages/client/src/components/AppsSidebar/__tests__/LiveChatBlock.test.tsx:126-220` | UNIT-CONFIRMED |
 | **About** | | |
 | Dialog and mobile page per edition, products, AI tools beta, company | `about.spec.ts:205, 224` | E2E-CONFIRMED |

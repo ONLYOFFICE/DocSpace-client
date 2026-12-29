@@ -57,6 +57,7 @@ import type { TTranslation } from "@docspace/shared/types";
 import { onShowEditingToast } from "./helpers";
 import type { TContextOption } from "./helpers";
 import type ContextOptionsStore from "../ContextOptionsStore";
+import { canActOnNonWebsites } from "../filesStore/knowledgeWebsites.helpers";
 
 export const getGroupContextOptionsImpl = (
 self: ContextOptionsStore,t: TTranslation
@@ -226,7 +227,9 @@ self: ContextOptionsStore,t: TTranslation
     k.contextOptions?.includes("mark-as-favorite"),
   ); */
 
-  const canMove = selection.every((k) =>
+  // A website of a knowledge base is never moved: the move skips it, so it
+  // does not block the move of the rest of the selection.
+  const canMove = canActOnNonWebsites(selection, (k) =>
     k.contextOptions.includes("move-to"),
   );
 
@@ -276,7 +279,7 @@ self: ContextOptionsStore,t: TTranslation
     },
     {
       key: "vectorization",
-      label: t("Common:Vectorization"),
+      label: t("Common:IndexAgain"),
       icon: RefreshReactSvgUrl,
       onClick: () => self.filesActionsStore.retryVectorization(selection),
       disabled: !canRetryVectorization,

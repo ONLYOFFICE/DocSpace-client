@@ -41,12 +41,13 @@ import { RoomsType } from "@docspace/shared/enums";
 
 import styles from "./SkillIcon.module.scss";
 
-export type TSkillIconKind = "set" | "skill" | "knowledge";
+export type TSkillIconKind = "set" | "skill" | "knowledge" | "website";
 
 type SkillIconProps = {
   /**
    * A skill set (the book on a tinted square), one skill of a set (the
-   * scroll) or a knowledge base (the page on a tinted square).
+   * scroll), a knowledge base (the database on a tinted square) or a website of
+   * a knowledge base (the globe on a tinted square).
    */
   kind: TSkillIconKind;
   /** The side of the icon's box, in pixels. */
@@ -104,12 +105,22 @@ const SKILL_PATHS = (
   </>
 );
 
-// A page with its corner folded and three lines of text, as the sidebar's
+// A database: a cylinder with a band across its middle, as the sidebar's
 // Knowledge bases entry draws it.
 const KNOWLEDGE_PATHS = (
   <>
-    <path d="M4.3 2h5.6l2.6 2.7v8.1c0 .7-.5 1.2-1.2 1.2H4.3c-.7 0-1.2-.5-1.2-1.2V3.2c0-.7.5-1.2 1.2-1.2Z" />
-    <path d="M5.8 6h3.4M5.8 8.4h4.4M5.8 10.8h4.4" />
+    <ellipse cx="8" cy="4" rx="5" ry="2" />
+    <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4" />
+    <path d="M3 8c0 1.1 2.2 2 5 2s5-.9 5-2" />
+  </>
+);
+
+// A globe: its outline, the equator and one meridian.
+const WEBSITE_PATHS = (
+  <>
+    <circle cx="8" cy="8" r="6" />
+    <path d="M2 8h12" />
+    <path d="M8 2c1.7 1.6 2.6 3.7 2.6 6S9.7 12.4 8 14c-1.7-1.6-2.6-3.7-2.6-6S6.3 3.6 8 2Z" />
   </>
 );
 
@@ -117,6 +128,7 @@ const PATHS: Record<TSkillIconKind, React.ReactNode> = {
   set: SET_PATHS,
   skill: SKILL_PATHS,
   knowledge: KNOWLEDGE_PATHS,
+  website: WEBSITE_PATHS,
 };
 
 /**
@@ -128,7 +140,7 @@ const PATHS: Record<TSkillIconKind, React.ReactNode> = {
 const SkillIcon = ({ kind, size = 32, isPlain = false, className, dataTestId }: SkillIconProps) => {
   // A skill set and a knowledge base sit on a tinted square; a skill does not.
   const onSquare = kind !== "skill" && !isPlain;
-  // The book and the page take half of their square; the scroll, with no
+  // The book and the database take half of their square; the scroll, with no
   // square behind it, three quarters of a large box and half of a row's one.
   const glyph = onSquare || size <= 32 ? size / 2 : size * 0.75;
   // The lines stay about a pixel and a half thick whatever the size.

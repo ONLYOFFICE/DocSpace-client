@@ -110,6 +110,7 @@ import TemplateGallery from "../TemplateGallery";
 import PluginSelector from "../PluginSelector";
 import AiProjectDialog from "../dialogs/AiProjectDialog";
 import CreateKnowledgeBaseFromRoomDialog from "../dialogs/CreateKnowledgeBaseFromRoomDialog";
+import AddKnowledgeWebsiteDialog from "../dialogs/AddKnowledgeWebsiteDialog";
 import AiProjectRoomsDialog from "../dialogs/AiProjectRoomsDialog";
 import EditSkillDialog from "../dialogs/EditSkillDialog";
 
@@ -117,6 +118,7 @@ const Panels = (props) => {
   const {
     aiProjectDialogVisible,
     createKnowledgeBaseFromRoomRoomId,
+    addKnowledgeWebsiteDialogVisible,
     aiProjectRoomsDialogVisible,
     editSkillDialogVisible,
     uploadPanelVisible,
@@ -491,6 +493,9 @@ const Panels = (props) => {
         key={`create-knowledge-base-from-room-${createKnowledgeBaseFromRoomRoomId}`}
       />
     ),
+    addKnowledgeWebsiteDialogVisible && (
+      <AddKnowledgeWebsiteDialog key="add-knowledge-website-dialog" />
+    ),
     aiProjectRoomsDialogVisible && (
       <AiProjectRoomsDialog key="ai-project-rooms-dialog" />
     ),
@@ -649,6 +654,8 @@ export default inject(
         .createKnowledgeBaseFromRoomDialog.visible
         ? (dialogsStore.createKnowledgeBaseFromRoomDialog.room?.id ?? null)
         : null,
+      addKnowledgeWebsiteDialogVisible:
+        dialogsStore.addKnowledgeWebsiteDialogVisible,
       aiProjectRoomsDialogVisible: aiProjectsStore.roomsSelector !== null,
       editSkillDialogVisible:
         dialogsStore.editSkillFile !== null ||

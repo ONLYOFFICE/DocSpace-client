@@ -80,6 +80,8 @@ const createParams = () => ({
   addPluginFloatingOperations: vi.fn(),
   removePluginFloatingOperations: vi.fn(),
   updatePluginFloatingOperations: vi.fn(),
+  showNotificationCard: vi.fn(),
+  closeNotificationCard: vi.fn(),
   updateContextMenuItems: vi.fn(),
   updateInfoPanelItems: vi.fn(),
   updateMainButtonItems: vi.fn(),
@@ -139,6 +141,49 @@ describe("messageActions", () => {
       params,
     );
     expect(setView).toHaveBeenLastCalledWith("info_plugin-meetings");
+  });
+
+  it("shows a notification card under the plugin's name and closes it by its id", () => {
+    const card = { id: "call-42", title: "Alice is calling" };
+
+    dispatch(
+      {
+        actions: [PluginActions.showNotificationCard],
+        notificationCardProps: card,
+      },
+      params,
+    );
+    dispatch(
+      {
+        actions: [PluginActions.closeNotificationCard],
+        notificationCardId: "call-42",
+      },
+      params,
+    );
+
+    expect(params.showNotificationCard).toHaveBeenCalledWith({
+      ...card,
+      pluginName: PLUGIN_NAME,
+    });
+    expect(params.closeNotificationCard).toHaveBeenCalledWith(
+      PLUGIN_NAME,
+      "call-42",
+    );
+  });
+
+  it("skips a notification card action that comes without its data", () => {
+    dispatch(
+      {
+        actions: [
+          PluginActions.showNotificationCard,
+          PluginActions.closeNotificationCard,
+        ],
+      },
+      params,
+    );
+
+    expect(params.showNotificationCard).not.toHaveBeenCalled();
+    expect(params.closeNotificationCard).not.toHaveBeenCalled();
   });
 
   it("runs every action of a message, in the order they were sent", () => {

@@ -88,6 +88,7 @@ const openPluginRow = async (page: Page, baseUrl: string) => {
 
   const plugin = page.getByTestId(PLUGIN_TESTID);
   await expect(plugin).toBeVisible({ timeout: 15_000 });
+  await page.mouse.move(0, 0);
 
   return plugin;
 };

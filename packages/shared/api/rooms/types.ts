@@ -90,6 +90,7 @@ export type TRoomSecurity = {
   CopySharedLink: boolean;
   UseChat: boolean;
   CreateKnowledgeBase: boolean;
+  CreateWebsite?: boolean;
 };
 
 // Server: KnowledgeBaseSkipReason, sent as its name. `None` is a file the
@@ -194,11 +195,18 @@ export type TRoom = {
    * when no file is queued. Only a knowledge base carries it.
    */
   vectorizationStatus?: VectorizationStatus | null;
+  /**
+   * How many websites a knowledge base holds, in any state of indexing: the
+   * number of the whole room, whatever the filter of its list. Only a
+   * knowledge base carries it.
+   */
+  websitesCount?: number | null;
   new: number;
   mute: boolean;
   tags: string[];
   logo: TLogo;
   pinned: boolean;
+  newRoom?: boolean;
   roomType: RoomsType;
   private: boolean;
   inRoom: boolean;
@@ -402,6 +410,8 @@ export interface TFeedData {
   oldIndex?: number;
   newIndex?: number;
   viewUrl?: string;
+  /** The address of a knowledge base website, kept also once it is deleted. */
+  url?: string;
   version?: number;
   lifeTime?: {
     value: number;
@@ -482,6 +492,8 @@ export enum FeedTarget {
   RoomExternalLink = "roomExternalLink",
   User = "user",
   Group = "group",
+  /** A website of a knowledge base. */
+  Website = "website",
 }
 
 export enum FeedActionKeys {
@@ -558,6 +570,8 @@ export enum FeedActionKeys {
   KnowledgeBaseRenamed = "KnowledgeBaseRenamed",
   SkillSetCopied = "SkillSetCopied",
   KnowledgeBaseCopied = "KnowledgeBaseCopied",
+  KnowledgeWebsiteAdded = "KnowledgeWebsiteAdded",
+  KnowledgeWebsiteDeleted = "KnowledgeWebsiteDeleted",
 }
 
 export type TFeedAction<T = TFeedData> = {

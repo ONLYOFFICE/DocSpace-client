@@ -44,6 +44,12 @@ const separateItems = (selection) => {
   return { files, folders };
 };
 
+// What the dialog counts and names is what will really be deleted: the delete
+// actions drop a file that is being edited and every item the user has no
+// right to delete, so the dialog drops them too.
+export const getDeletableSelection = (selection) =>
+  selection.filter((item) => !item?.isEditing && !!item?.security?.Delete);
+
 export const getDialogContent = (
   t,
   selection,
@@ -61,6 +67,59 @@ export const getDialogContent = (
   aiRoomKind = null,
 ) => {
   if (!selection) return null;
+
+  // The websites of a knowledge base have no Trash: they are deleted for
+  // good. Alone, the note speaks of them; among files, it speaks of the
+  // files as it always does and adds what happens to the websites.
+  const websites = selection.filter((item) => item?.isWebsite);
+
+  if (websites.length > 0 && websites.length === selection.length) {
+    return (
+      <>
+        {websites.length === 1 ? (
+          <Trans t={t} i18nKey="DeleteWebsiteConfirm" ns="Common">
+            The website <strong>{{ name: websites[0]?.title }}</strong> will be
+            permanently deleted from the knowledge base.
+          </Trans>
+        ) : (
+          <Trans
+            t={t}
+            i18nKey="DeleteWebsites"
+            ns="Common"
+            values={{ count: websites.length }}
+            components={{ 1: <strong /> }}
+          />
+        )}{" "}
+        {t("Common:WantToContinue")}
+      </>
+    );
+  }
+
+  if (websites.length > 0) {
+    return (
+      <>
+        {getDialogContent(
+          t,
+          selection.filter((item) => !item?.isWebsite),
+          isTemplate,
+          isRoomDelete,
+          isRecycleBinFolder,
+          isPersonalRoom,
+          isRoom,
+          isTemplatesFolder,
+          isSharedWithMeFolderRoot,
+          unsubscribe,
+          isPrivacyFolder,
+          isFormSpace,
+          isAgentDelete,
+          aiRoomKind,
+        )}{" "}
+        {websites.length === 1
+          ? t("Common:WebsiteDeletedPermanently")
+          : t("Common:WebsitesDeletedPermanently")}
+      </>
+    );
+  }
 
   const isFolder = selection[0]?.isFolder || !!selection[0]?.parentId;
   const isSingle = selection.length === 1;

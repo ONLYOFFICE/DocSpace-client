@@ -435,6 +435,40 @@ const cases: [string, () => unknown, object][] = [
     },
   ],
   [
+    "getKnowledgeWebsites",
+    () => rooms.getKnowledgeWebsites(7),
+    {
+      route: "GET /files/rooms/7/websites",
+      skipForbidden: true,
+    },
+  ],
+  [
+    "addKnowledgeWebsite",
+    () => rooms.addKnowledgeWebsite(7, "https://example.com"),
+    {
+      route: "POST /files/rooms/7/websites",
+      body: { url: "https://example.com" },
+      skipForbidden: true,
+    },
+  ],
+  [
+    "deleteKnowledgeWebsite",
+    () => rooms.deleteKnowledgeWebsite(7, 3),
+    {
+      route: "DELETE /files/rooms/7/websites/3",
+      skipForbidden: true,
+    },
+  ],
+  [
+    "retryKnowledgeWebsitesVectorization",
+    () => rooms.retryKnowledgeWebsitesVectorization(7, [3, 4]),
+    {
+      route: "POST /files/rooms/7/websites/vectorization",
+      body: { websiteIds: [3, 4] },
+      skipForbidden: true,
+    },
+  ],
+  [
     "getTemplateAvailable",
     () => rooms.getTemplateAvailable(9),
     { route: "GET /files/roomtemplate/9/public" },

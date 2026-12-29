@@ -242,6 +242,12 @@ test.describe("Billing usage", () => {
     await expect(page.getByText("November 2025")).toBeVisible();
     await expect(page.getByText("October 2025")).toBeVisible();
 
+    // The selected tab's background slides in by script, which the screenshot
+    // does not stop; caught on the move, it changes how the label is drawn.
+    await expect(
+      page.getByTestId("month_subtab").locator('[class*="motionBackground"]'),
+    ).toHaveCSS("transform", "none");
+
     await expectScreenshot(page, ["desktop", "usage", "by-month.png"]);
   });
 

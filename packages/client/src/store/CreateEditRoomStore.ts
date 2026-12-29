@@ -74,6 +74,7 @@ import {
 } from "@docspace/shared/services/private-room/create-room-gate";
 
 import { getCategoryUrl } from "SRC_DIR/helpers/utils";
+import { setKnowledgeBaseSort } from "SRC_DIR/helpers/knowledgeBaseSort";
 import { calculateRoomLogoParams } from "@onlyoffice/apps-ui-kit/utils";
 import { openMembersTab, showInfoPanel } from "SRC_DIR/helpers/info-panel";
 
@@ -873,6 +874,11 @@ class CreateEditRoomStore {
 
     const newFilter = FilesFilter.getDefault();
     newFilter.folder = room.id.toString();
+
+    // A knowledge base opens by when its files and websites were added.
+    if (room.roomType === RoomsType.KnowledgeRoom) {
+      setKnowledgeBaseSort(newFilter);
+    }
 
     setIsSectionBodyLoading(true);
 

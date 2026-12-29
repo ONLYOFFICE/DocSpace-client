@@ -2,14 +2,14 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 1/6. Confirmed findings: 675.
+Units reviewed: 1/6. Confirmed findings: 672.
 
 ## Reviewers' notes
 
 - **Terminology:** Main pattern: competing words for one term, chiefly plan (套餐 vs 版本/计划/方案), account (账户 vs 帐户), AI Chat (对话 vs 聊天), logo left in English, and portal/workspace. The most serious are wrong meanings: database port as 港口 (harbour), account disabling described as deletion, and room-group deletion worded as deleting rooms.
 - **Second review:** Main pattern: terms drifting from the settled ones (套餐, 对话, 工作区, 账户, 徽标, 回复) plus labels translated with the wrong sense; 4 of 679 findings rejected, 40 changed. Unreported siblings remain: guillemets in RoomRenamed, KnowledgeBaseRenamed, SkillSetRenamed and RoomExternalLinkRenamed, and informal 你 across the RoomsTour strings, so those texts stay inconsistent with the fixed ones.
 
-## Critical (14)
+## Critical (13)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -20,7 +20,6 @@ Units reviewed: 1/6. Confirmed findings: 675.
 | Confirm:DeleteProfileConfirmation | incorrect_translation | Attention! You are about to disable your account. | 注意！您即将删除账户。 | 注意！您即将停用您的账户。 | The text says the account is about to be deleted, while it will only be disabled. |
 | Confirm:DeleteProfileConfirmationInfo | incorrect_translation | By clicking "Disable my account" you agree with our &lt;1>Privacy policy.&lt;/1> | 点击“删除我的账户”即表示您同意我们的 &lt;1>隐私政策。&lt;/1> | 点击“停用我的账户”即表示您同意我们的 &lt;1>隐私政策。&lt;/1> | It quotes the button as 'Delete my account', but the button reads '停用我的账户' and only disables the account. |
 | Confirm:DeleteProfileSuccessMessage | incorrect_translation | Your account is disabled | 您的账户已成功删除。 | 您的账户已停用。 | The message says the account was deleted, while it was only disabled. |
-| Confirm:SuccessRemoved | wrong_language | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | 您的账户已删除成功。10 秒钟后，您将被重新转到&lt;1>site&lt;/1>。 | 您的工作区已成功删除。10 秒后您将被重定向至&lt;1>站点&lt;/1>。 | The link text 'site' is left in English, and the message speaks of the account while the whole workspace was deleted. |
 | ConvertDialog:InfoCreateFileIn | incorrect_translation | The new '{{fileTitle}}' file is created in '{{folderTitle}}' | 新的文件“{{fileTitle}}”设置为“{{folderTitle}}” | 新文件“{{fileTitle}}”已在“{{folderTitle}}”中创建 | '设置为' says the file is set to the folder, while the new file is created in the folder. |
 | DeleteSelfProfileDialog:DeleteProfileInfo | incorrect_translation | Send the instructions for account disabling to the email address | 将档案删除指示发送至邮件地址 | 将账户禁用说明发送至电子邮件地址 | The dialog disables the account, but the translation speaks of instructions for deleting a profile ('档案删除'). |
 | Files:SyncWithDatabaseSuccess | spelling | All forms will synchronized with the external database in the background | 所有单后台与外部数据库同步 | 所有表单将在后台与外部数据库同步 | Characters are missing ('所有单后台' instead of '所有表单将在后台'), so the message cannot be understood. / '表' is missing from '表单' and the sentence is broken: '所有单后台'. |
@@ -28,7 +27,7 @@ Units reviewed: 1/6. Confirmed findings: 675.
 | GroupingRooms:RemoveSpaceGroupConfirmation | incorrect_translation | You are about to delete group of spaces. Are you sure you want to proceed? | 您即将删除一组空间。您确定要继续吗？ | 您即将删除该空间组。您确定要继续吗？ | '删除一组空间' reads as deleting a set of spaces, while only the space group is deleted. |
 | JavascriptSdk:EmbedCodeSuccessfullyCopied | incorrect_translation | Embed code successfully copied to clipboard | 获取要插入的代码 | 嵌入代码已成功复制到剪贴板 | The success message is replaced by the text of another key ('Get code to insert'), so the user is not told that the code was copied. |
 
-## Major (191)
+## Major (189)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -143,8 +142,6 @@ Units reviewed: 1/6. Confirmed findings: 675.
 | Common:Years | inconsistency | Years | 年数 | 年 | It is a unit after a number next to '天' and '月', so '年数' (number of years) gives '2 年数'. |
 | CompletedForm:CheckReadyForms | incorrect_translation | Check ready forms | 检查已完成的表单 | 查看已完成的表单 | '检查' means to inspect for errors; the button opens the folder with completed forms. |
 | CompletedForm:FormSectionCompleted | incorrect_translation | Form Section Completed | 表单部分已完成 | 您负责的表单部分已填写完成 | '表单部分已完成' reads as 'the form is partially completed', while the user's section of the form is complete. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | 您的账户已成功停用。10 秒后您将被重定向至&lt;1>站点&lt;/1>。 | 您的工作区已成功停用。10 秒后您将被重定向至&lt;1>站点&lt;/1>。 | The message appears after the workspace was deactivated, but it tells the user that their account was deactivated. |
-| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | 您的账户已成功重新启用。10 秒后您将被重定向至&lt;1>工作区&lt;/1>。 | 您的工作区已成功重新激活。10 秒后您将被重定向至&lt;1>工作区&lt;/1>。 | The message appears after the workspace was reactivated, but it speaks of the user's account. |
 | Consent:ToContinue | missing_content | To continue to | 若要继续 | 若要继续访问 | The phrase precedes a site link, but '若要继续' loses 'to', so the link hangs without a verb. |
 | ConvertDialog:ConvertedFileDestination | grammar | The file copy will be created in the &lt;strong>{{folderTitle}}&lt;/strong> folder. | 该文件的副本将在文件夹中创建&lt;strong>{{folderTitle}}&lt;/strong>. | 该文件的副本将在&lt;strong>{{folderTitle}}&lt;/strong>文件夹中创建。 | The folder name stands after the verb, so it reads as if an item of that name is created in a folder; the full stop is also a Western one. |
 | CreateEditRoomDialog:AutomaticIndexingDescription | incorrect_translation | Enable automatic indexing to index files and folders by serial number. Sorting by number will be set as default for all users. | 启用自动索引，通过序列号对文件和文件夹进行索引。所有用户的默认排序方式将设置为按序号排序。 | 启用自动索引，按序号对文件和文件夹进行索引。所有用户的默认排序方式将设置为按序号排序。 | '序列号' is a product serial number; here it is the ordinal number, called '序号' in the next sentence. |

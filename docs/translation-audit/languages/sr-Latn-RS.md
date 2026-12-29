@@ -2,7 +2,7 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 1/6. Confirmed findings: 1242.
+Units reviewed: 1/6. Confirmed findings: 1239.
 
 ## Reviewers' notes
 
@@ -32,7 +32,7 @@ Units reviewed: 1/6. Confirmed findings: 1242.
 | Ldap:LdapSettingsSubjectName | incorrect_translation | Subject name | Broj subjekta | Ime subjekta | It says 'subject number' instead of 'subject name'. |
 | PeopleTranslations:ShareGuest | incorrect_translation | Share guest | Podeli gostu | Podeli gosta | Says 'share to the guest'; the action shares the guest's contact with others. |
 
-## Major (255)
+## Major (252)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -178,9 +178,6 @@ Units reviewed: 1/6. Confirmed findings: 1242.
 | Confirm:DeleteProfileConfirmationInfo | wrong_language | By clicking "Disable my account" you agree with our &lt;1>Privacy policy.&lt;/1> | Klikom na "Delete my account" slažete se sa našim &lt;1>Privacy policy.&lt;/1> | Klikom na „Deaktiviraj moj nalog“ slažete se sa našom &lt;1>Politikom privatnosti&lt;/1>. | The button name and the policy link are left in English, and the button is Deaktiviraj moj nalog, not delete. |
 | Confirm:DeleteProfileSuccessMessageInfo | wrong_language | Please check our &lt;1>Privacy policy&lt;/1> to learn more about deleting your account and associated data. | Pogledajte naš &lt;1>Privacy policy&lt;/1> da naučite više o brisanju vašeg naloga i podacima povezanim sa njim. | Pogledajte našu &lt;1>Politiku privatnosti&lt;/1> da biste saznali više o brisanju naloga i podataka povezanih sa njim. | The policy link is left in English, and 'podacima povezanim' has the wrong case. |
 | Confirm:InviteLinkQuotaErrorBody | incorrect_translation | Registration via the link is no longer available since the limit has been exceeded. | Registracija putem linka više nije dostupna jer je limit previšen. | Registracija putem linka više nije dostupna jer je limit prekoračen. | The word previšen does not mean exceeded for a limit. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Vaš nalog je uspešno deaktiviran. Za 10 sekundi bićete preusmereni na &lt;1>site&lt;/1>. | Vaš radni prostor je uspešno deaktiviran. Za 10 sekundi bićete preusmereni na &lt;1>sajt&lt;/1>. | The message follows the deactivation of the workspace, not of the user's account, and the link text 'site' is left in English. |
-| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | Vaš nalog je uspešno ponovo aktiviran. Za 10 sekundi bićete preusmereni na &lt;1>radni prostor&lt;/1>. | Vaš radni prostor je uspešno ponovo aktiviran. Za 10 sekundi bićete preusmereni na &lt;1>radni prostor&lt;/1>. | The message follows the reactivation of the workspace, not of the user's account. |
-| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Vaš nalog je uspešno uklonjen. Za 10 sekundi bićete preusmereni na &lt;1>site&lt;/1>. | Vaš radni prostor je uspešno obrisan. Za 10 sekundi bićete preusmereni na &lt;1>sajt&lt;/1>. | The message follows the deletion of the whole workspace, not of the user's account, and the link text 'site' is left in English. |
 | CreateEditRoomDialog:NeedMoreIntegrations | grammar | Need more integrations? | Potrebne vam su više integracija? | Potrebno vam je više integracija? | Wrong agreement: 'više integracija' takes the neuter singular. |
 | CreateEditRoomDialog:UserName | incorrect_translation | User Name | Korisničko ime | Ime korisnika | 'Korisničko ime' is a login; the watermark shows the user's name. |
 | DataReassignmentDialog:AllDataTransferred | spelling | All data transferred | Svi podaci prenešeni | Svi podaci su preneti | 'Prenešeni' is a nonstandard form; the correct participle is 'preneti'. |

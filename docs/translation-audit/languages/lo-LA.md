@@ -2,7 +2,7 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 1/6. Confirmed findings: 1408.
+Units reviewed: 1/6. Confirmed findings: 1405.
 
 ## Reviewers' notes
 
@@ -98,7 +98,7 @@ Units reviewed: 1/6. Confirmed findings: 1408.
 | Settings:ResetToDefault | incorrect_translation | Reset to default | ລ້າງຄ່າເລີ່ມຕົ້ນ | ຣີເຊັດເປັນຄ່າເລີ່ມຕົ້ນ | The button says "clear the default values", the opposite of returning to them |
 | Settings:UsersQuotaLimit | incorrect_translation | {{usersQuotaLimit}} for users | ກຳນົດຈຳນວນຜູ້ໃຊ້ສູງສຸດ {{usersQuotaLimit}} ສຳລັບຜູ້ໃຊ້ | {{usersQuotaLimit}} ສຳລັບຜູ້ໃຊ້ | Says "set the maximum number of users 10 GB for users"; the value is a storage size, as in the sibling string for rooms |
 
-## Major (590)
+## Major (587)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -442,9 +442,6 @@ Units reviewed: 1/6. Confirmed findings: 1408.
 | Confirm:EnterCodePlaceholder | incorrect_translation | Enter code | ຢືນຢັນ ລະຫັດ | ໃສ່ລະຫັດ | The placeholder says "confirm code" instead of "enter code". |
 | Confirm:GetSuitableApp | incorrect_translation | Get a suitable app | ໄດ້​ຮັບ app ທີ່​ເຫມາະ​ສົມ​ | ດາວໂຫຼດແອັບທີ່ເໝາະສົມ | Says "received a suitable app" with "app" left in English, while the step tells the user to get one. |
 | Confirm:Newsletter | incorrect_translation | I want to subscribe to the {{organizationName}} newsletter | ຂ້ອຍຢາກສະໝັກຮັບຈົດໝູ່ຂຽນຂອງ {{organizationName}} | ຂ້ອຍຕ້ອງການສະໝັກຮັບຈົດໝາຍຂ່າວຂອງ {{organizationName}} | "Newsletter" is a garbled word ("letter group write"). |
-| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | ບັນຊີຂອງທ່ານຖືກປິດການນຳໃຊ້ຢ່າງສຳເລັດຜົນ. ໃນ 10 ວິນາທີທ່ານຈະຖືກໂອນໄປຫາ &lt;1>ເວັບໄຊ&lt;/1> | ພື້ນທີ່ເຮັດວຽກຂອງທ່ານຖືກປິດການນຳໃຊ້ສຳເລັດແລ້ວ. ໃນ 10 ວິນາທີທ່ານຈະຖືກໂອນໄປຫາ &lt;1>ເວັບໄຊ&lt;/1>. | The message is shown after the workspace was deactivated, but it speaks about the user's account. |
-| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | ບັນຊີຂອງທ່ານໄດ້ຖືກເປີດໃຊ້ຄືນໃໝ່ສຳເລັດແລ້ວ. ໃນ 10 ວິນາທີທ່ານຈະຖືກໂອນໄປຫາ &lt;1>ພື້ນທີ່ເຮັດວຽກ&lt;/1>. | ພື້ນທີ່ເຮັດວຽກຂອງທ່ານໄດ້ຖືກເປີດໃຊ້ຄືນໃໝ່ສຳເລັດແລ້ວ. ໃນ 10 ວິນາທີທ່ານຈະຖືກໂອນໄປຫາ &lt;1>ພື້ນທີ່ເຮັດວຽກ&lt;/1>. | The message is shown after the workspace was reactivated, but it speaks about the user's account. |
-| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | ບັນຊີຂອງທ່ານໄດ້ຖືກເອົາອອກສຳເລັດແລ້ວ. ໃນ 10 ວິນາທີທ່ານຈະຖືກໂອນໄປຫາ &lt;1>ເວັບໄຊ&lt;/1>. | ພື້ນທີ່ເຮັດວຽກຂອງທ່ານໄດ້ຖືກລຶບສຳເລັດແລ້ວ. ໃນ 10 ວິນາທີທ່ານຈະຖືກໂອນໄປຫາ &lt;1>ເວັບໄຊ&lt;/1>. | The message is shown after the whole workspace was deleted, but it speaks about the user's account. |
 | Consent:DenyButton | incorrect_translation | Deny | ປະຖິ້ມ | ປະຕິເສດ | Means "to abandon"; the settled word for "deny" is ປະຕິເສດ |
 | Consent:ToContinue | incorrect_translation | To continue to | ເພື່ອຈະດໍາລົງຕໍ່ໄປ | ເພື່ອສືບຕໍ່ໄປທີ່ | Says "in order to go on existing" and lacks the "to" that introduces the site link after it. |
 | ConvertPasswordDialog:ConversionPasswordMasterFormCaption | stale_translation | Enter a password to save as PDF form | ໃສ່ລະຫັດເພື່ອບັນທືກເປັນ oform | ໃສ່ລະຫັດຜ່ານເພື່ອບັນທຶກເປັນແບບຟອມ PDF | Still names the old "oform" format instead of "PDF form", and "password" is only "code" |

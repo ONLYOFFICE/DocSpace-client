@@ -2,7 +2,7 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 1/6. Confirmed findings: 909.
+Units reviewed: 1/6. Confirmed findings: 905.
 
 ## Reviewers' notes
 
@@ -45,13 +45,12 @@ Units reviewed: 1/6. Confirmed findings: 909.
 | SingleSignOn:idpSigningAlgorithm | incorrect_translation | Default sign verifying algorithm | Oletusmerkkien varmistusalgoritmi | Allekirjoituksen oletustarkistusalgoritmi | Reads as 'verification algorithm of default characters'; it is the default algorithm for verifying signatures. |
 | SingleSignOn:spSignExitRequest | incorrect_translation | Sign logout requests | Vahvista uloskirjautumispyynnöt | Allekirjoita uloskirjautumispyynnöt | Says 'Confirm logout requests' instead of 'Sign logout requests'. |
 
-## Major (393)
+## Major (389)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
 | AiSuggestions:FilesFolderRenameFolderPrompt | incorrect_translation | Rename folder in the current folder and show the proposed change before applying it. If this information is not provided, ask me for the new name. | Nimeä nykyisessä kansiossa oleva kansio uudelleen ja näytä ehdotettu muutos ennen sen toteuttamista. Jos näitä tietoja ei ole annettu, kysy minulta uutta nimeä. | Nimeä nykyinen kansio uudelleen ja näytä ehdotettu muutos ennen sen toteuttamista. Jos näitä tietoja ei ole annettu, kysy minulta uutta nimeä. | Tells the assistant to rename a folder inside the current folder, while the action renames the current folder itself. |
 | AiSuggestions:RoomsShowRoomsWithExternalAccessPrompt | incorrect_translation | Show rooms accessible to guests, external users, or through public links. Ask whether I want all rooms or a specific room type. | Näytä huoneet, joihin vieraat, ulkoiset käyttäjät tai julkiset linkit pääsevät. Kysy, haluanko kaikki huoneet vai tietyn huonetyypin. | Näytä huoneet, joihin vieraat tai ulkoiset käyttäjät pääsevät tai joihin pääsee julkisten linkkien kautta. Kysy, haluanko kaikki huoneet vai tietyn huonetyypin. | Says that public links themselves get into the rooms instead of rooms being accessible through public links. |
-| BackupCodesDialog:BackupCodesSecondDescription | incorrect_translation | Each code can be used only once. You can get new codes at any time. Only the most recently generated set of codes is valid. | Jokaista koodia voi käyttää vain kerran. Voit hankkia uusia koodeja milloin tahansa. Vain viimeksi luotu koodi on voimassa. | Jokaista koodia voi käyttää vain kerran. Voit hankkia uusia koodeja milloin tahansa. Vain viimeksi luodut koodit ovat voimassa. | Says only the single last generated code is valid, although the whole most recent set is valid, which misleads the user. |
 | BackupCodesDialog:CodesCounter | inconsistency | backup codes: | Varmuuskopiokoodit: | varakoodit: | The same dialog calls backup codes 'varakoodit'; 'varmuuskopiokoodit' refers to data backups. |
 | ChangePhoneDialog:ChangePhoneInstructionSent | spelling | The phone change instructions have been successfully sent. | Puhelimen vaihto ohjeet on lähetetty onnistuneesti. | Puhelimen vaihto-ohjeet on lähetetty onnistuneesti. | The compound is split; it must be 'vaihto-ohjeet'. |
 | ChangeUserStatusDialog:DisableGuests | grammar | Disable guests | Ota vieras pois käytöstä | Ota vieraat pois käytöstä | The plural title uses the singular 'vieras'. |
@@ -257,9 +256,6 @@ Units reviewed: 1/6. Confirmed findings: 909.
 | Confirm:DeleteProfileConfirmationInfo | incorrect_translation | By clicking "Disable my account" you agree with our &lt;1>Privacy policy.&lt;/1> | Napsauttamalla "Poista tilini", hyväksyt &lt;1>yksityisyyskäytäntömme.&lt;/1> | Napsauttamalla "Poista tilini käytöstä" hyväksyt &lt;1>yksityisyyskäytäntömme.&lt;/1> | Quotes the button as 'Delete my account', but the button is labelled 'Poista tilini käytöstä'. |
 | Confirm:EmailAndPasswordCopiedToClipboard | spelling | Email and password copied to clipboard | Sähköposti ja salasana oon kopioitu leikepöydälle | Sähköposti ja salasana on kopioitu leikepöydälle | Typo 'oon' instead of 'on'. |
 | Confirm:Reactivate | grammar | Reactivate | Aktivoida uudelleen | Aktivoi uudelleen | A button needs the imperative, not the infinitive. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Tilisi on onnistuneesti deaktivoitu. Sinut ohjataan &lt;1>sivustolle&lt;/1> 10 sekunnissa. | Työtilasi on deaktivoitu onnistuneesti. Sinut ohjataan &lt;1>sivustolle&lt;/1> 10 sekunnin kuluttua. | Shown after the workspace was deactivated, but tells users that their account was; '10 sekunnissa' also means 'within 10 seconds'. |
-| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | Tilisi on onnistuneesti aktivoitu uudelleen. Sinut ohjataan &lt;1>työtilaan&lt;/1> 10 sekunnissa. | Työtilasi on aktivoitu uudelleen onnistuneesti. Sinut ohjataan &lt;1>työtilaan&lt;/1> 10 sekunnin kuluttua. | Shown after the workspace was reactivated, but tells users that their account was; '10 sekunnissa' also means 'within 10 seconds'. |
-| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Tilisi on onnistuneesti poistettu. 10 sekunnin päästä sinut ohjataan &lt;1>sivusto&lt;/1>. | Työtilasi on poistettu onnistuneesti. Sinut ohjataan &lt;1>sivustolle&lt;/1> 10 sekunnin kuluttua. | Shown after the workspace was deleted, but tells users that their account was, and 'sivusto' lacks the case ending for 'to the site'. |
 | ConvertDialog:FileUploadTitle | incorrect_translation | File upload | Tiedosto ladattu | Tiedoston lataus | Title of a dialog during upload says 'File uploaded'. |
 | ConvertPasswordDialog:ConversionPasswordMasterFormCaption | incorrect_translation | Enter a password to save as PDF form | Anna salasana tallentaaksesi PDF-muodossa | Anna salasana tallentaaksesi PDF-lomakkeena | Says 'in PDF format' instead of 'as PDF form'. |
 | ConvertPasswordDialog:CreationError | spelling | File creation error. The wrong password was entered. | Tiedoston luonti virhe. Väärä salasana syötettiin. | Tiedoston luontivirhe. Annettiin väärä salasana. | 'Luonti virhe' must be one compound word. |

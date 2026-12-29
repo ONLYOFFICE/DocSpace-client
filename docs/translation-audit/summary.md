@@ -3,24 +3,22 @@ Every string of the web client was reviewed on 2026-12-24 (branch `release/v4.1.
 terms of a language, six read all its strings, another re-checked every finding.
 Native speakers have not confirmed the findings.
 
-**Progress on 2026-12-29:** 182 of the 29,738 findings are fixed, 178 in Russian and 4 in
-English. Another 39 are gone because the release reworded or removed the string. The tables
+**Progress on 2026-12-29:** 290 of the 29,738 findings are fixed: 178 in Russian, 4 in
+English and 108 in the other languages, where the four corrected English strings
+(`Confirm:SuccessDeactivate`, `SuccessReactivate`, `SuccessRemoved` and
+`BackupCodesDialog:BackupCodesSecondDescription`) were translated again. Another 39 are gone because the release reworded or removed the string. The tables
 below count what is still open. A unit counts as reviewed only while none of its strings
 changed, so edits and reworded English lower "Units reviewed".
 
 ## Where to start
 
-1. **Translate the corrected English first.** `Confirm:SuccessDeactivate`,
-   `SuccessReactivate` and `SuccessRemoved` now say "workspace" instead of "account", and
-   `BackupCodesDialog:BackupCodesSecondDescription` speaks of a set of codes. Only Russian
-   follows; the other 30 translations keep the old meaning.
-2. **Then the critical findings** on the language pages. Most common: disabling an
+1. **Start with the critical findings** on the language pages. Most common: disabling an
    account is described as deleting it (about 29 languages); buttons and
    labels say the opposite or name another object; text is garbled.
-3. **Then stale strings**: the dashboard installation steps (`Common:DashboardInstall*`)
+2. **Then stale strings**: the dashboard installation steps (`Common:DashboardInstall*`)
    and `Common:ChooseYourCountryDescription`, which still asks for a language in
    30 translations (Russian is fixed).
-4. **Then terminology**, one language at a time, after the choices below are made.
+3. **Then terminology**, one language at a time, after the choices below are made.
 
 ## Decisions needed
 

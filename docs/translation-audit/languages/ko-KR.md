@@ -2,7 +2,7 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 1/6. Confirmed findings: 765.
+Units reviewed: 1/6. Confirmed findings: 762.
 
 ## Reviewers' notes
 
@@ -34,7 +34,7 @@ Units reviewed: 1/6. Confirmed findings: 765.
 | DeleteSelfProfileDialog:DeleteProfileInfo | incorrect_translation | Send the instructions for account disabling to the email address | 해당 이메일 주소로 프로필 삭제 방법을 전송합니다 | 해당 이메일 주소로 계정 비활성화 방법을 전송합니다 | It promises instructions for deleting the profile, but the account is only disabled. |
 | InfoPanel:Resolution | incorrect_translation | Resolution | 결의 | 해상도 | '결의' is a resolution passed by a meeting; the label shows the image or video resolution. |
 
-## Major (209)
+## Major (206)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -160,9 +160,6 @@ Units reviewed: 1/6. Confirmed findings: 765.
 | CompletedForm:DescriptionForAnonymous | incorrect_translation | Your submitted PDF form was assigned a unique form number. To check the status, please contact the form owner. | 고유 번호가 할당된, 작성한 PDF 양식을 제출했습니다. 상태를 확인하려면 할당된 번호를 제공하는 양식 소유자에게 문의하세요. | 제출하신 PDF 양식에 고유 양식 번호가 할당되었습니다. 상태를 확인하려면 양식 소유자에게 문의하세요. | The sentence is garbled and says that the form owner provides the assigned number. |
 | CompletedForm:FormVDRFinalizedDescription | grammar | The form has been fully completed by all recipients and is now finalized. It is available in view-only mode. | 모든 수신자가 양식을 완전히 완료했으며 현재 최종되었습니다. 보기 전용 모드로 제공됩니다. | 모든 수신자가 양식 작성을 완료하여 양식이 최종 확정되었습니다. 보기 전용 모드로 제공됩니다. | '현재 최종되었습니다' is not a Korean verb form. |
 | CompletedForm:FormVDRYouFirstRecepientDescription | incorrect_translation | You are assigned to fill out the form as the first recipient. A notification has been sent to your email. You can start filling it out now or copy the filling link and return later. | 귀하는 첫 번째 수혜자로써 양식을 작성해야 합니다. 이메일로 알림이 발송되었습니다. 지금 양식 작성을 시작하거나, 작성 링크를 복사하여 나중에 다시 방문할 수 있습니다. | 귀하는 첫 번째 수신자로서 양식을 작성하도록 지정되었습니다. 이메일로 알림이 발송되었습니다. 지금 양식 작성을 시작하거나, 작성 링크를 복사하여 나중에 다시 방문할 수 있습니다. | 수혜자 means 'beneficiary', the role is 수신자, and 로써 is a misspelling of 로서. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | 계정이 성공적으로 비활성화되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | 워크스페이스가 성공적으로 비활성화되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | The page confirms deactivation of the workspace, but the text says that the user's account was deactivated. |
-| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | 계정이 성공적으로 재활성화되었습니다. 10초 후에 &lt;1>워크스페이스&lt;/1>로 리디렉션됩니다. | 워크스페이스가 성공적으로 다시 활성화되었습니다. 10초 후에 &lt;1>워크스페이스&lt;/1>로 리디렉션됩니다. | The page confirms reactivation of the workspace, but the text says that the user's account was reactivated. |
-| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | 고객님의 계정이 성공적으로 제거되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | 워크스페이스가 성공적으로 삭제되었습니다. 10초 후에 &lt;1>사이트&lt;/1>로 리디렉션됩니다. | The page confirms deletion of the whole workspace, but the text says that the user's account was removed. |
 | Confirm:TermsAndConditions | grammar | By continuing, you understand and agree to our &lt;1>Terms and conditions&lt;/1> and &lt;2>Privacy statement&lt;/2>. | 계속 하는 것은 당사의 &lt;1>이용 약관&lt;/1> 및 &lt;2>개인 정보 처리 방침&lt;/2>을 이해하고 동의하는 것으로 간주됩니다. | 계속하면 당사의 &lt;1>이용 약관&lt;/1> 및 &lt;2>개인정보 처리방침&lt;/2>을 이해하고 이에 동의하는 것으로 간주됩니다. | '계속 하는 것은 … 동의하는 것으로 간주됩니다' is badly built and 계속하다 is split by a space. |
 | ConvertDialog:ConvertedFileDestination | grammar | The file copy will be created in the &lt;strong>{{folderTitle}}&lt;/strong> folder. | 파일 복사가 &lt;strong>{{folderTitle}}&lt;/strong> 폴더에 생성됩니다 | 파일 사본이 &lt;strong>{{folderTitle}}&lt;/strong> 폴더에 생성됩니다. | '파일 복사' is the act of copying, not the copy, and the final period is missing. |
 | DeleteDialog:DeleteFilesForever | grammar | You are about to delete &lt;strong>files ({{filesCount}})&lt;/strong>. | 삭제하시려는 파일은 &lt;strong>({{filesCount}})&lt;/strong>개입니다. | &lt;strong>파일({{filesCount}})&lt;/strong>을 삭제하려고 합니다. | The counter is glued to a bracketed number, '(3)개', and the bold tag no longer holds the word 'files'. |

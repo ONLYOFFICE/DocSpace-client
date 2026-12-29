@@ -2,7 +2,7 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 1/6. Confirmed findings: 1415.
+Units reviewed: 1/6. Confirmed findings: 1412.
 
 ## Reviewers' notes
 
@@ -119,7 +119,7 @@ Units reviewed: 1/6. Confirmed findings: 1415.
 | Webhooks:UserCreated | incorrect_translation | User created | පරිශීලකයෙකු විසින් සාදන ලදී | පරිශීලකයා නිර්මාණය කරන ලදී | Says 'created by a user' instead of 'user created'. |
 | Webhooks:UserDeleted | incorrect_translation | User deleted | පරිශීලකයා විසින් මකන ලදී | පරිශීලකයා මකන ලදී | Says 'deleted by the user' instead of 'user deleted'. |
 
-## Major (470)
+## Major (467)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -362,9 +362,6 @@ Units reviewed: 1/6. Confirmed findings: 1415.
 | Common:YourCurrentPlan | inconsistency | &lt;1>Your current plan:&lt;/1> {{amount}} &lt;2>({{price}}/month)&lt;/2> | &lt;1>ඔබේ දැනට පවතින ගිවිසුම:&lt;/1> {{amount}} &lt;2>({{price}}/මාසයක)&lt;/2> | &lt;1>ඔබේ වත්මන් සැලසුම:&lt;/1> {{amount}} &lt;2>({{price}}/මාසයකට)&lt;/2> | Plan is called 'agreement' instead of the settled term. |
 | Confirm:DeleteProfileConfirmationInfo | inconsistency | By clicking "Disable my account" you agree with our &lt;1>Privacy policy.&lt;/1> | "මාගේ ගිණුම මකන්න" එබීමෙන් ඔබ අපගේ &lt;1>රහස්‍යතා ප්‍රතිපත්තියට&lt;/1> එකඟ වේ. | "මාගේ ගිණුම අක්‍රිය කරන්න" එබීමෙන් ඔබ අපගේ &lt;1>රහස්‍යතා ප්‍රතිපත්තියට&lt;/1> එකඟ වේ. | Quotes the button as 'Delete my account' although the button says 'Disable my account'. |
 | Confirm:PhoneSubtitle | missing_content | The two-factor authentication is enabled to provide additional security. Enter your mobile phone number to continue working in the workspace. Mobile phone number must be entered using an international format with the country code. | අතිරේක ආරක්‍ෂාවක් සැලසීමට ද්වි-සාධක තහවුරුව සබල කර ඇත. වැඩ අවකාශයේ හි දිගටම වැඩ කිරීමට ඔබගේ ජංගම දුරකථන අංකය ඇතුල් කරන්න. රටේ කේතය සහිතව ජංගම දුරකථන අංකය යෙදිය යුතුය. | අතිරේක ආරක්ෂාවක් සැලසීමට ද්වි-සාධක සත්‍යාපනය සක්‍රිය කර ඇත. වැඩ අවකාශයේ දිගටම වැඩ කිරීමට ඔබගේ ජංගම දුරකථන අංකය ඇතුළත් කරන්න. ජංගම දුරකථන අංකය රටේ කේතය සහිතව ජාත්‍යන්තර ආකෘතියෙන් ඇතුළත් කළ යුතුය. | 'International format' is missing, the locative is doubled, and 'authentication' and 'enabled' are not the settled words. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | ඔබේ ගිණුම සාර්ථකව අක්‍රිය කරන ලදී. තත්පර 10 කින් ඔබ &lt;1>වෙබ් අඩවියට&lt;/1> යොමු කරනු ඇත. | ඔබේ වැඩ අවකාශය සාර්ථකව අක්‍රිය කරන ලදී. තත්පර 10 කින් ඔබ &lt;1>වෙබ් අඩවියට&lt;/1> යොමු කරනු ඇත. | Shown after the workspace was deactivated, but tells the user that the account was deactivated. |
-| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | ඔබේ ගිණුම සාර්ථකව නැවත සක්‍රිය කර ඇත. තත්පර 10 කින් ඔබ &lt;1>වැඩ අවකාශය&lt;/1> වෙත යොමු කරනු ඇත. | ඔබේ වැඩ අවකාශය සාර්ථකව නැවත සක්‍රිය කර ඇත. තත්පර 10 කින් ඔබ &lt;1>වැඩ අවකාශය&lt;/1> වෙත යොමු කරනු ඇත. | Shown after the workspace was reactivated, but tells the user that the account was reactivated. |
-| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | ඔබේ ගිණුම සාර්ථකව ඉවත් කරන ලදී. තත්පර 10 කින් ඔබව &lt;1>සයිට් එකට&lt;/1> යොමු කරනු ඇත. | ඔබේ වැඩ අවකාශය සාර්ථකව මකා දමන ලදී. තත්පර 10 කින් ඔබ &lt;1>වෙබ් අඩවියට&lt;/1> යොමු කරනු ඇත. | Shown after the workspace was deleted, but tells the user that the account was removed; 'site' is a colloquial transliteration. |
 | Consent:SignedInAs | grammar | Signed in as | ලෙස පුරනය වී ඇත | පිවිස ඇති ගිණුම: | The email follows this text, but it begins with the postposition 'as' that needs the email before it. |
 | ConvertPasswordDialog:ConversionPasswordMasterFormCaption | stale_translation | Enter a password to save as PDF form | oform ලෙස සුරැකීමට මුරපදයක් යොදන්න | PDF පෝරමයක් ලෙස සුරැකීමට මුරපදයක් යොදන්න | Still names the old oform format instead of a PDF form. |
 | CreateEditRoomDialog:AutomaticIndexing | incorrect_translation | Automatic indexing | ස්වයංක්‍රීය දර්ශනය | ස්වයංක්‍රීය සූචිගත කිරීම | Says 'automatic display' instead of 'automatic indexing'. |

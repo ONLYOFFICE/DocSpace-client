@@ -2,14 +2,14 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 1/6. Confirmed findings: 820.
+Units reviewed: 1/6. Confirmed findings: 817.
 
 ## Reviewers' notes
 
 - **Terminology:** Over half of the findings are one pattern: "file" is written as "tập tin", "tệp tin" or English "file" instead of the dominant "tệp". The most serious ones are archive translated as "sao lưu" (back up), stale "delete account" texts where the account is only disabled, and mixed words for quota, payer, plan, subscription and theme; the xoá/xóa and khoá/khóa spelling variants were reported only where they clash with sibling strings, and one finding (Errors:SsoSettingsUserTerminated) was dropped because the tool does not know the key.
 - **Second review:** 824 verdicts stored: 1 rejected, 19 changed, the rest confirmed as written, mostly file 'tập tin' vs 'tệp', bare 'đăng ký' for subscription, and archive rendered as backup. Main corrections: reviewing is now 'đánh giá' in the access descriptions, plus a few ambiguous suggestions; Common:FullAccessDescription still says 'xem xét' and had no finding, so it stays an outlier.
 
-## Critical (43)
+## Critical (40)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -34,9 +34,6 @@ Units reviewed: 1/6. Confirmed findings: 820.
 | Confirm:DeleteProfileConfirmation | stale_translation | Attention! You are about to disable your account. | Chú ý! Bạn sắp xóa tài khoản của mình. | Chú ý! Bạn sắp vô hiệu hóa tài khoản của mình. | Says the account will be deleted, while it is only disabled. |
 | Confirm:DeleteProfileConfirmationInfo | stale_translation | By clicking "Disable my account" you agree with our &lt;1>Privacy policy.&lt;/1> | Với việc nhấp vào"Xóa tài khoản của tôi"bạn đồng ý với &lt;1>Chính sách Bảo mật của chúng tôi.&lt;/1> | Với việc nhấp vào "Vô hiệu hóa tài khoản của tôi", bạn đồng ý với &lt;1>Chính sách Bảo mật của chúng tôi.&lt;/1> | Names a 'Delete my account' button, while the button disables the account; spaces around the quotes are missing too. |
 | Confirm:DeleteProfileSuccessMessage | stale_translation | Your account is disabled | Tài khoản của bạn đã được xóa thành công. | Tài khoản của bạn đã bị vô hiệu hóa | Says the account was deleted, while it is disabled. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Tài khoản của bạn đã bị vô hiệu hóa thành công. Trong 10 giây, bạn sẽ được chuyển hướng đến &lt;1>trang&lt;/1>. | Không gian làm việc của bạn đã được vô hiệu hóa thành công. Sau 10 giây, bạn sẽ được chuyển hướng đến &lt;1>trang web&lt;/1>. | Repeats the English mistake and tells the user that their account was deactivated, while it was the workspace; 'trang' alone means a page, not a site. |
-| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | Tài khoản của bạn đã được kích hoạt lại thành công. Trong 10 giây, bạn sẽ được chuyển hướng đến &lt;1>không gian làm việc&lt;/1>. | Không gian làm việc của bạn đã được kích hoạt lại thành công. Sau 10 giây, bạn sẽ được chuyển hướng đến &lt;1>không gian làm việc&lt;/1>. | Repeats the English mistake and speaks of the user's account, while the workspace was reactivated. |
-| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Tài khoản của bạn đã được xóa thành công. Trong vòng 10 giây, bạn sẽ được chuyển hướng đến &lt;1>trang&lt;/1>. | Không gian làm việc của bạn đã được xóa thành công. Sau 10 giây, bạn sẽ được chuyển hướng đến &lt;1>trang web&lt;/1>. | Repeats the English mistake and speaks of the user's account, while the whole workspace was deleted; 'trang' alone means a page, not a site. |
 | DeleteSelfProfileDialog:DeleteOwnerRestrictionText | stale_translation | Being an owner of this workspace, you must transfer the ownership to another user before you can disable your account. Please choose a new owner to proceed. | Là chủ sở hữu của không gian làm việc này, bạn phải chuyển quyền sở hữu cho người dùng khác trước khi bạn có thể xóa tài khoản của mình. Xin vui lòng chọn chủ sở hữu mới để tiếp tục. | Là chủ sở hữu của không gian làm việc này, bạn phải chuyển quyền sở hữu cho người dùng khác trước khi bạn có thể vô hiệu hóa tài khoản của mình. Xin vui lòng chọn chủ sở hữu mới để tiếp tục. | Says 'delete your account', while the action disables it. |
 | DeleteSelfProfileDialog:DeleteProfileInfo | stale_translation | Send the instructions for account disabling to the email address | Gửi hướng dẫn xóa hồ sơ đến địa chỉ email | Gửi hướng dẫn vô hiệu hóa tài khoản đến địa chỉ email | Promises instructions for deleting the profile instead of disabling the account. |
 | Editor:FileLocation | incorrect_translation | Open file location | Đi tới Tài liệu | Mở vị trí tệp | Says 'Go to Documents' while the button opens the folder that holds the current file. |

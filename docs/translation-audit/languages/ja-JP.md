@@ -2,7 +2,7 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 1/6. Confirmed findings: 773.
+Units reviewed: 1/6. Confirmed findings: 770.
 
 ## Reviewers' notes
 
@@ -31,7 +31,7 @@ Units reviewed: 1/6. Confirmed findings: 773.
 | InfoPanel:FormRoomAIAnalyzeTitle | incorrect_translation | Analyze responses with AI | AIを分析する | AIで回答を分析する | Says to analyze AI instead of analyzing the responses with AI |
 | OAuth:DeleteApplication | incorrect_translation | Delete application | 申請を削除する | アプリを削除する | 「申請」 is an application in the sense of a request; here an app is deleted. |
 
-## Major (204)
+## Major (201)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -148,9 +148,6 @@ Units reviewed: 1/6. Confirmed findings: 773.
 | Confirm:EmailAndPasswordCopiedToClipboard | incorrect_translation | Email and password copied to clipboard | メールとパスワードをクリップボードにコピー | メールアドレスとパスワードをクリップボードにコピーしました | The toast confirms a finished copy, but the translation reads as a command to copy; email is 「メールアドレス」. |
 | Confirm:EnterPhone | grammar | Enter mobile phone number | 携帯電話番号を入力し | 携帯電話番号を入力してください | The sentence is cut off after 「入力し」. |
 | Confirm:GetSuitableAppDescription | grammar | Use a compatible app such as Google Authenticator for &lt;1>Android&lt;/1> and &lt;4>iOS&lt;/4>, or Authenticator for &lt;8>Windows Phone&lt;/8>. | Google Authenticatorなどの互換性のあるアプリを使用してください &lt;1>Android&lt;/1> と &lt;4>iOS&lt;/4>、または Authenticator for &lt;8>Windows Phone&lt;/8>。 | &lt;1>Android&lt;/1>および&lt;4>iOS&lt;/4>用のGoogle Authenticatorや、&lt;8>Windows Phone&lt;/8>用のAuthenticatorなど、互換性のあるアプリを使用してください。 | The platforms are left hanging after the end of the sentence, and "for" stays in English. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | お客様のアカウントは正常に無効化されました。10秒後に&lt;1>サイト&lt;/1>にリダイレクトされます。 | ワークスペースは正常に停止されました。10秒後に&lt;1>サイト&lt;/1>にリダイレクトされます。 | The message appears after the workspace was deactivated, but it says the user's account was. |
-| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | あなたのアカウントは正常に再有効化されました。10秒後に&lt;1>ワークスペース&lt;/1>にリダイレクトされます。 | ワークスペースは正常に再有効化されました。10秒後に&lt;1>ワークスペース&lt;/1>にリダイレクトされます。 | The message appears after the workspace was reactivated, but it says the user's account was. |
-| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | お客様のアカウントは正常に削除されました。10秒後に&lt;1>site&lt;/1>にリダイレクトされます。 | ワークスペースは正常に削除されました。10秒後に&lt;1>サイト&lt;/1>にリダイレクトされます。 | The message appears after the workspace was deleted, but it says the user's account was; "site" is left in English. |
 | ConvertPasswordDialog:ConversionPasswordMasterFormCaption | incorrect_translation | Enter a password to save as PDF form | PDFフォームを保存するにはパスワードを入力してください | PDFフォームとして保存するにはパスワードを入力してください | The document is saved as a PDF form; the translation says that a PDF form is saved. |
 | CreateEditRoomDialog:ChooseRoomType | missing_content | Choose room type | タイプから選択する | ルームのタイプを選択する | The dialog title does not say that it is about a room, and "choose from the type" is not the meaning. |
 | CreateEditRoomDialog:FilesOlderThan | incorrect_translation | Files older than: | より古いファイル： | 次の期間を過ぎたファイル： | 「より古いファイル：」 is a fragment meaning "older files" and does not lead to the period entered after it. |

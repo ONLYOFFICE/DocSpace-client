@@ -2,7 +2,7 @@
 
 [Back to the summary](../README.md)
 
-Units reviewed: 1/6. Confirmed findings: 843.
+Units reviewed: 1/6. Confirmed findings: 840.
 
 ## Reviewers' notes
 
@@ -43,7 +43,7 @@ Units reviewed: 1/6. Confirmed findings: 843.
 | Webhooks:SecretKeyHint | incorrect_translation | Setting a webhook secret allows you to verify requests sent to the payload URL. | Задаването на тайна уеб кука Ви позволява да проверявате заявките, изпратени до URL адреса на полезния товар. | Задаването на таен ключ за уеб куката ви позволява да проверявате заявките, изпратени до URL адреса за данните. | 'Тайна уеб кука' means a secret webhook, while the text is about a webhook's secret key, and 'полезния товар' is a cargo calque of 'payload'. |
 | Webhooks:UnselectAll | incorrect_translation | Unselect all | Премахни всички избрани | Отмени избора на всички | Reads as 'Remove all selected', so the user may think that the selected items will be deleted. |
 
-## Major (315)
+## Major (312)
 
 | Key | Type | English | Current | Suggested | Problem |
 |---|---|---|---|---|---|
@@ -214,9 +214,6 @@ Units reviewed: 1/6. Confirmed findings: 843.
 | Common:YouHaveNotAddedAnyPayment | incorrect_translation | You have not added any payment | Нямате добавени плащания. | Нямате добавен начин на плащане | Speaks of added payments, while the text is shown when no payment method has been added. |
 | CompletedForm:FormSectionCompleted | incorrect_translation | Form Section Completed | Разделът за формуляри е завършен | Разделът от формуляра е попълнен | Says 'the Forms section is completed' instead of a section of the form. |
 | CompletedForm:FormVDRSectionCompletedDescription | incorrect_translation | The assigned portion of the PDF form has been successfully completed. The filling status of the form can be monitored in the room and via the Filling status panel. An email notification will be sent once the form is fully completed. | Определеният отсек от PDF формуляра е попълнен успешно. Състоянието на попълване на формуляра може да се следи в стаята и през панела Статус на попълване. Имейл известие ще бъде изпратено, след като формулярът бъде попълнен изцяло. | Възложената ви част от PDF формуляра е попълнена успешно. Състоянието на попълване на формуляра може да се следи в стаята и през панела Статус на попълване. Ще бъде изпратено известие по имейл, след като формулярът бъде попълнен изцяло. | 'Определеният отсек' means a certain compartment; the text is about the part of the form assigned to the user. |
-| Confirm:SuccessDeactivate | incorrect_translation | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Вашият акаунт е деактивиран успешно. След 10 секунди ще бъдете пренасочени към &lt;1>сайта&lt;/1>. | Вашето работно пространство е деактивирано успешно. След 10 секунди ще бъдете пренасочени към &lt;1>сайта&lt;/1>. | Says the user's account was deactivated, while the message is shown after the workspace was deactivated. |
-| Confirm:SuccessReactivate | incorrect_translation | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | Вашият акаунт е успешно ре-активиран. След 10 секунди ще бъдете пренасочени към &lt;1>работното пространство&lt;/1>. | Вашето работно пространство е активирано отново успешно. След 10 секунди ще бъдете пренасочени към &lt;1>работното пространство&lt;/1>. | Says the user's account was reactivated, while it is the workspace; 're-активиран' is also misspelled. |
-| Confirm:SuccessRemoved | incorrect_translation | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | Вашият акаунт е премахнат успешно. След 10 секунди ще бъдете пренасочени към &lt;1>сайта&lt;/1>. | Вашето работно пространство е изтрито успешно. След 10 секунди ще бъдете пренасочени към &lt;1>сайта&lt;/1>. | Says the user's account was removed, while the message is shown after the whole workspace was deleted. |
 | Consent:ToContinue | incorrect_translation | To continue to | Да продължите да | За да продължите към | 'Да продължите да' expects a verb, but a link to the website follows. |
 | CreateEditRoomDialog:CreateRoomConfirmation | grammar | Continue without connecting the storage?\nYou have selected a third-party storage option that is not connected yet. If you proceed without connecting the service, this option will not be added. | Продължете без да свързвате с хранилището?\nИзбрали сте опция за съхранение на трета страна, която все още не е свързана. Ако продължите без свързване на услугата, тази опция няма да бъде добавена. | Искате ли да продължите, без да свържете хранилището?\nИзбрали сте хранилище на трета страна, което все още не е свързано. Ако продължите без свързване на услугата, тази опция няма да бъде добавена. | The question is written as an imperative ('Продължете ...?') and 'свързвате' has no object. |
 | CreateEditRoomDialog:NeedMoreIntegrationsDescription | wrong_language | Use webhooks to send data to your own system, or connect forms to thousands of services via Zapier. | Използвайте webhooks, за изпращане на данни към собствената ви система или свързвайте форми към хиляди услуги чрез Zapier. | Използвайте уеб куки, за да изпращате данни към собствената си система, или свързвайте формуляри с хиляди услуги чрез Zapier. | 'webhooks' is left in English with a stray comma after it, and forms are called 'форми'. |

@@ -5,24 +5,22 @@ Every string of the web client was reviewed on 2026-12-24 (branch `release/v4.1.
 terms of a language, six read all its strings, another re-checked every finding.
 Native speakers have not confirmed the findings.
 
-**Progress on 2026-12-29:** 182 of the 29,738 findings are fixed, 178 in Russian and 4 in
-English. Another 39 are gone because the release reworded or removed the string. The tables
+**Progress on 2026-12-29:** 290 of the 29,738 findings are fixed: 178 in Russian, 4 in
+English and 108 in the other languages, where the four corrected English strings
+(`Confirm:SuccessDeactivate`, `SuccessReactivate`, `SuccessRemoved` and
+`BackupCodesDialog:BackupCodesSecondDescription`) were translated again. Another 39 are gone because the release reworded or removed the string. The tables
 below count what is still open. A unit counts as reviewed only while none of its strings
 changed, so edits and reworded English lower "Units reviewed".
 
 ## Where to start
 
-1. **Translate the corrected English first.** `Confirm:SuccessDeactivate`,
-   `SuccessReactivate` and `SuccessRemoved` now say "workspace" instead of "account", and
-   `BackupCodesDialog:BackupCodesSecondDescription` speaks of a set of codes. Only Russian
-   follows; the other 30 translations keep the old meaning.
-2. **Then the critical findings** on the language pages. Most common: disabling an
+1. **Start with the critical findings** on the language pages. Most common: disabling an
    account is described as deleting it (about 29 languages); buttons and
    labels say the opposite or name another object; text is garbled.
-3. **Then stale strings**: the dashboard installation steps (`Common:DashboardInstall*`)
+2. **Then stale strings**: the dashboard installation steps (`Common:DashboardInstall*`)
    and `Common:ChooseYourCountryDescription`, which still asks for a language in
    30 translations (Russian is fixed).
-4. **Then terminology**, one language at a time, after the choices below are made.
+3. **Then terminology**, one language at a time, after the choices below are made.
 
 ## Decisions needed
 
@@ -53,38 +51,38 @@ changed, so edits and reworded English lower "Units reviewed".
 
 | Language | Name | Units reviewed | Second review | Critical | Major | Minor | Total |
 |---|---|---|---|---|---|---|---|
-| [ar-SA](languages/ar-SA.md) | Arabic (Saudi Arabia) | 1/6 | yes | 26 | 359 | 629 | 1014 |
-| [az](languages/az.md) | Azerbaijani | 1/6 | yes | 43 | 481 | 678 | 1202 |
-| [bg](languages/bg.md) | Bulgarian | 1/6 | yes | 29 | 315 | 499 | 843 |
-| [cs](languages/cs.md) | Czech | 1/6 | yes | 27 | 306 | 529 | 862 |
-| [de](languages/de.md) | German | 1/6 | yes | 20 | 230 | 419 | 669 |
-| [el-GR](languages/el-GR.md) | Greek (Greece) | 1/6 | yes | 33 | 342 | 546 | 921 |
+| [ar-SA](languages/ar-SA.md) | Arabic (Saudi Arabia) | 1/6 | yes | 26 | 355 | 629 | 1010 |
+| [az](languages/az.md) | Azerbaijani | 1/6 | yes | 43 | 477 | 678 | 1198 |
+| [bg](languages/bg.md) | Bulgarian | 1/6 | yes | 29 | 312 | 499 | 840 |
+| [cs](languages/cs.md) | Czech | 1/6 | yes | 24 | 305 | 529 | 858 |
+| [de](languages/de.md) | German | 1/6 | yes | 18 | 228 | 419 | 665 |
+| [el-GR](languages/el-GR.md) | Greek (Greece) | 1/6 | yes | 33 | 338 | 546 | 917 |
 | [en](languages/en.md) | English | 1/6 | yes | 0 | 129 | 382 | 511 |
-| [es](languages/es.md) | Spanish | 1/6 | yes | 11 | 145 | 392 | 548 |
-| [fi](languages/fi.md) | Finnish | 1/6 | yes | 31 | 393 | 485 | 909 |
-| [fr](languages/fr.md) | French | 1/6 | yes | 11 | 295 | 355 | 661 |
-| [hy-AM](languages/hy-AM.md) | Armenian (Armenia) | 1/6 | yes | 62 | 461 | 924 | 1447 |
-| [it](languages/it.md) | Italian | 1/6 | yes | 17 | 190 | 506 | 713 |
-| [ja-JP](languages/ja-JP.md) | Japanese (Japan) | 1/6 | yes | 17 | 204 | 552 | 773 |
-| [ko-KR](languages/ko-KR.md) | Korean (South Korea) | 1/6 | yes | 20 | 209 | 536 | 765 |
-| [lo-LA](languages/lo-LA.md) | Lao (Laos) | 1/6 | yes | 84 | 590 | 734 | 1408 |
-| [lv](languages/lv.md) | Latvian | 1/6 | yes | 84 | 523 | 465 | 1072 |
-| [nl](languages/nl.md) | Dutch | 1/6 | yes | 21 | 358 | 589 | 968 |
-| [pl](languages/pl.md) | Polish | 1/6 | yes | 11 | 286 | 468 | 765 |
-| [pt](languages/pt.md) | Portuguese | 1/6 | yes | 23 | 795 | 592 | 1410 |
-| [pt-BR](languages/pt-BR.md) | Brazilian Portuguese | 1/6 | yes | 26 | 215 | 392 | 633 |
-| [ro](languages/ro.md) | Romanian | 1/6 | yes | 25 | 509 | 689 | 1223 |
+| [es](languages/es.md) | Spanish | 1/6 | yes | 10 | 142 | 392 | 544 |
+| [fi](languages/fi.md) | Finnish | 1/6 | yes | 31 | 389 | 485 | 905 |
+| [fr](languages/fr.md) | French | 1/6 | yes | 11 | 291 | 355 | 657 |
+| [hy-AM](languages/hy-AM.md) | Armenian (Armenia) | 1/6 | yes | 62 | 458 | 924 | 1444 |
+| [it](languages/it.md) | Italian | 1/6 | yes | 17 | 186 | 506 | 709 |
+| [ja-JP](languages/ja-JP.md) | Japanese (Japan) | 1/6 | yes | 17 | 201 | 552 | 770 |
+| [ko-KR](languages/ko-KR.md) | Korean (South Korea) | 1/6 | yes | 20 | 206 | 536 | 762 |
+| [lo-LA](languages/lo-LA.md) | Lao (Laos) | 1/6 | yes | 84 | 587 | 734 | 1405 |
+| [lv](languages/lv.md) | Latvian | 1/6 | yes | 84 | 519 | 465 | 1068 |
+| [nl](languages/nl.md) | Dutch | 1/6 | yes | 21 | 354 | 589 | 964 |
+| [pl](languages/pl.md) | Polish | 1/6 | yes | 11 | 282 | 468 | 761 |
+| [pt](languages/pt.md) | Portuguese | 1/6 | yes | 23 | 791 | 592 | 1406 |
+| [pt-BR](languages/pt-BR.md) | Brazilian Portuguese | 1/6 | yes | 26 | 212 | 392 | 630 |
+| [ro](languages/ro.md) | Romanian | 1/6 | yes | 25 | 506 | 689 | 1220 |
 | [ru](languages/ru.md) | Russian | 0/6 | yes | 0 | 9 | 367 | 376 |
-| [si](languages/si.md) | Sinhala | 1/6 | yes | 105 | 470 | 840 | 1415 |
-| [sk](languages/sk.md) | Slovak | 1/6 | yes | 32 | 307 | 433 | 772 |
-| [sl](languages/sl.md) | Slovenian | 1/6 | yes | 52 | 416 | 506 | 974 |
-| [sq-AL](languages/sq-AL.md) | Albanian (Albania) | 1/6 | yes | 44 | 385 | 885 | 1314 |
-| [sr-Cyrl-RS](languages/sr-Cyrl-RS.md) | Serbian (Cyrillic, Serbia) | 1/6 | yes | 23 | 334 | 894 | 1251 |
-| [sr-Latn-RS](languages/sr-Latn-RS.md) | Serbian (Latin, Serbia) | 1/6 | yes | 18 | 255 | 969 | 1242 |
-| [tr](languages/tr.md) | Turkish | 1/6 | yes | 26 | 340 | 353 | 719 |
-| [uk-UA](languages/uk-UA.md) | Ukrainian (Ukraine) | 1/6 | yes | 13 | 203 | 426 | 642 |
-| [vi](languages/vi.md) | Vietnamese | 1/6 | yes | 43 | 212 | 565 | 820 |
-| [zh-CN](languages/zh-CN.md) | Chinese (China) | 1/6 | yes | 14 | 191 | 470 | 675 |
+| [si](languages/si.md) | Sinhala | 1/6 | yes | 105 | 467 | 840 | 1412 |
+| [sk](languages/sk.md) | Slovak | 1/6 | yes | 32 | 303 | 433 | 768 |
+| [sl](languages/sl.md) | Slovenian | 1/6 | yes | 51 | 413 | 506 | 970 |
+| [sq-AL](languages/sq-AL.md) | Albanian (Albania) | 1/6 | yes | 41 | 384 | 885 | 1310 |
+| [sr-Cyrl-RS](languages/sr-Cyrl-RS.md) | Serbian (Cyrillic, Serbia) | 1/6 | yes | 21 | 332 | 894 | 1247 |
+| [sr-Latn-RS](languages/sr-Latn-RS.md) | Serbian (Latin, Serbia) | 1/6 | yes | 18 | 252 | 969 | 1239 |
+| [tr](languages/tr.md) | Turkish | 1/6 | yes | 26 | 337 | 353 | 716 |
+| [uk-UA](languages/uk-UA.md) | Ukrainian (Ukraine) | 1/6 | yes | 13 | 199 | 426 | 638 |
+| [vi](languages/vi.md) | Vietnamese | 1/6 | yes | 40 | 212 | 565 | 817 |
+| [zh-CN](languages/zh-CN.md) | Chinese (China) | 1/6 | yes | 13 | 189 | 470 | 672 |
 
 - **Critical**: the string misleads the user or breaks: opposite or wrong meaning, a lost variable, the wrong language.
 - **Major**: a visible error: grammar, a missing part of the sentence, the wrong term.
@@ -95,17 +93,17 @@ changed, so edits and reworded English lower "Units reviewed".
 | Type | Count |
 |---|---|
 | inconsistency | 8739 |
-| incorrect_translation | 5770 |
+| incorrect_translation | 5681 |
 | grammar | 5347 |
 | terminology | 3427 |
 | style | 2288 |
-| spelling | 1728 |
+| spelling | 1726 |
 | punctuation | 786 |
-| wrong_language | 515 |
+| wrong_language | 509 |
 | missing_content | 447 |
 | stale_translation | 307 |
 | extra_content | 80 |
-| source_error | 63 |
+| source_error | 52 |
 | missing_tag | 19 |
 | missing_variable | 1 |
 
@@ -131,9 +129,6 @@ These usually point at an unclear or recently reworded English string.
 | Common:DashboardInstallStepInviteEveryone | Inviting your team | 30: ar-SA, az, bg, cs, de, el-GR, es, fi, fr, hy-AM, it, ja-JP, ko-KR, lo-LA, lv, nl, pl, pt, pt-BR, ro, si, sk, sl, sq-AL, sr-Cyrl-RS, sr-Latn-RS, tr, uk-UA, vi, zh-CN |
 | Common:LibraryTemplateHowToText | Click "Use Template" to add a copy to My Forms. From there you can edit the form fields, set up the filling flow, and share it with recipients. Once filled, the | 30: ar-SA, az, bg, cs, de, el-GR, es, fi, fr, hy-AM, it, ja-JP, ko-KR, lo-LA, lv, nl, pl, pt, ro, ru, si, sk, sl, sq-AL, sr-Cyrl-RS, sr-Latn-RS, tr, uk-UA, vi, zh-CN |
 | Confirm:DeleteProfileConfirmationInfo | By clicking "Disable my account" you agree with our &lt;1>Privacy policy.&lt;/1> | 30: ar-SA, az, bg, cs, de, el-GR, es, fi, fr, hy-AM, it, ja-JP, ko-KR, lo-LA, lv, nl, pl, pt, pt-BR, ro, si, sk, sl, sq-AL, sr-Cyrl-RS, sr-Latn-RS, tr, uk-UA, vi, zh-CN |
-| Confirm:SuccessDeactivate | Your workspace has been successfully deactivated. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | 30: ar-SA, az, bg, cs, de, el-GR, es, fi, fr, hy-AM, it, ja-JP, ko-KR, lo-LA, lv, nl, pl, pt, pt-BR, ro, si, sk, sl, sq-AL, sr-Cyrl-RS, sr-Latn-RS, tr, uk-UA, vi, zh-CN |
-| Confirm:SuccessReactivate | Your workspace has been successfully reactivated. In 10 seconds you will be redirected to the &lt;1>workspace&lt;/1>. | 30: ar-SA, az, bg, cs, de, el-GR, es, fi, fr, hy-AM, it, ja-JP, ko-KR, lo-LA, lv, nl, pl, pt, pt-BR, ro, si, sk, sl, sq-AL, sr-Cyrl-RS, sr-Latn-RS, tr, uk-UA, vi, zh-CN |
-| Confirm:SuccessRemoved | Your workspace has been successfully removed. In 10 seconds you will be redirected to the &lt;1>site&lt;/1>. | 30: ar-SA, az, bg, cs, de, el-GR, es, fi, fr, hy-AM, it, ja-JP, ko-KR, lo-LA, lv, nl, pl, pt, pt-BR, ro, si, sk, sl, sq-AL, sr-Cyrl-RS, sr-Latn-RS, tr, uk-UA, vi, zh-CN |
 | DeleteSelfProfileDialog:DeleteOwnerRestrictionText | Being an owner of this workspace, you must transfer the ownership to another user before you can disable your account. Please choose a new owner to proceed. | 30: ar-SA, az, bg, cs, de, el-GR, es, fi, fr, hy-AM, it, ja-JP, ko-KR, lo-LA, lv, nl, pl, pt, pt-BR, ro, si, sk, sl, sq-AL, sr-Cyrl-RS, sr-Latn-RS, tr, uk-UA, vi, zh-CN |
 | DocsConnect:CardDescription | Embed {{productName}} — online editing engine for documents, spreadsheets, presentations, forms, and PDFs — into your own infrastructure. Create cloud instances | 30: ar-SA, az, bg, cs, de, el-GR, es, fi, fr, hy-AM, it, ja-JP, ko-KR, lo-LA, lv, nl, pl, pt, pt-BR, ro, si, sk, sl, sq-AL, sr-Cyrl-RS, sr-Latn-RS, tr, uk-UA, vi, zh-CN |
 | JavascriptSdk:SelectToPortal | Select to the workspace | 30: ar-SA, az, bg, cs, de, el-GR, es, fi, fr, hy-AM, it, ja-JP, ko-KR, lo-LA, lv, nl, pl, pt, pt-BR, ro, si, sk, sl, sq-AL, sr-Cyrl-RS, sr-Latn-RS, tr, uk-UA, vi, zh-CN |

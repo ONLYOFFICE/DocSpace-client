@@ -166,6 +166,7 @@ const Badges = ({
     isFavorite,
     startFilling,
     encrypted,
+    isWebsite,
   } = item;
 
   const isTile = viewAs === "tile";
@@ -304,10 +305,12 @@ const Badges = ({
     return (
       <div>
         <Text fontWeight={600} fontSize="12px" lineHeight="16px">
-          {t("Common:PreparingForAI")}
+          {t("Common:Indexing")}
         </Text>
         <Text fontSize="12px" lineHeight="16px">
-          {t("Common:PreparingForAIInfo")}
+          {isWebsite
+            ? t("Common:WebsitePreparingForAIInfo")
+            : t("Common:PreparingForAIInfo")}
         </Text>
       </div>
     );
@@ -331,7 +334,7 @@ const Badges = ({
     if (onClickLock) onClickLock();
   };
 
-  return fileExst ? (
+  return fileExst || isWebsite ? (
     <div
       data-testid="badges"
       className={classNames(
@@ -534,6 +537,8 @@ const Badges = ({
                 themeIsBase ? globalColors.gray : globalColors.grayDark
               }
               label={t("Common:Indexing")}
+              // A word, not a version number: the default width cuts it.
+              maxWidth="none"
               borderRadius="50px"
               color={globalColors.white}
               fontSize="9px"
@@ -561,6 +566,11 @@ const Badges = ({
             "badge-version badge-version-current tablet-badge icons-group",
           )}
           label={t("Common:Error")}
+          info={
+            isWebsite
+              ? t("Common:WebsitePreparationForAIFailedInfo")
+              : undefined
+          }
           themeIsBase={themeIsBase}
           onRetryVectorization={onRetryVectorization}
           withRetryVectorization={hasRetryVectorizationAccess}

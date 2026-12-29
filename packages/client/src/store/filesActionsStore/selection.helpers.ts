@@ -60,12 +60,17 @@ import uniqueid from "lodash/uniqueId";
 import { createLoader } from "@docspace/shared/utils/createLoader";
 import { isFolderEntry } from "@docspace/shared/services/private-room/upload-target";
 import api from "@docspace/shared/api";
+import { retryKnowledgeWebsitesVectorization } from "@docspace/shared/api/rooms";
 import { OPERATIONS_NAME, CategoryType } from "@docspace/shared/constants";
 import type { TTranslation } from "@docspace/shared/types";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
 import { convertToTree } from "./helpers";
 import type { TTreeNode, TUploadTreeFile } from "./helpers";
 import type { TUploadTarget } from "../uploadDataStore/helpers";
+import {
+  isWebsiteItem,
+  withoutWebsites,
+} from "../filesStore/knowledgeWebsites.helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type { TActionItem, TOperationName } from "../FilesActionsStore";
 
@@ -710,16 +715,15 @@ self: FilesActionStore,item: TActionItem, withLoader = false
 };
 
 
-export const retryVectorizationImpl = async (
-self: FilesActionStore,files: TActionItem[]
-)=> {
+const retryFilesVectorization = async (
+  self: FilesActionStore,
+  files: TActionItem[],
+) => {
   const { updateFileVectorizationStatus } = self.filesStore;
 
-  const filteredFiles = files.filter((file) => file.security?.Vectorization);
+  if (!files.length) return;
 
-  if (!filteredFiles.length) return;
-
-  const fileIds = filteredFiles.map((file) => file.id);
+  const fileIds = files.map((file) => file.id);
 
   try {
     fileIds.forEach((fileId) =>
@@ -735,6 +739,64 @@ self: FilesActionStore,files: TActionItem[]
     toastr.error(e as string);
     console.error(e);
   }
+};
+
+/** The most websites `retryKnowledgeWebsitesVectorization` takes at once. */
+const MAX_RETRY_WEBSITES = 100;
+
+/** The websites of the open knowledge base are indexed again as files are. */
+const retryWebsitesVectorization = async (
+  self: FilesActionStore,
+  websites: TActionItem[],
+) => {
+  const { updateWebsiteVectorizationStatus } = self.filesStore;
+  const roomId = self.selectedFolderStore.id;
+
+  const websiteIds = websites
+    .map((website) => (website as { websiteId?: number }).websiteId)
+    .filter((websiteId): websiteId is number => websiteId !== undefined);
+
+  if (!websiteIds.length || roomId === null || roomId === undefined) return;
+
+  websiteIds.forEach((websiteId) =>
+    updateWebsiteVectorizationStatus(websiteId, VectorizationStatus.InProgress),
+  );
+
+  // The server takes at most 100 websites a request. When one is refused,
+  // the websites it and the next ones hold were not queued; those of the
+  // requests before it stay in progress.
+  for (let i = 0; i < websiteIds.length; i += MAX_RETRY_WEBSITES) {
+    try {
+      await retryKnowledgeWebsitesVectorization(
+        roomId,
+        websiteIds.slice(i, i + MAX_RETRY_WEBSITES),
+      );
+    } catch (e) {
+      websiteIds
+        .slice(i)
+        .forEach((websiteId) =>
+          updateWebsiteVectorizationStatus(
+            websiteId,
+            VectorizationStatus.Failed,
+          ),
+        );
+
+      toastr.error(e as string);
+      console.error(e);
+      return;
+    }
+  }
+};
+
+export const retryVectorizationImpl = async (
+self: FilesActionStore,files: TActionItem[]
+)=> {
+  const filteredItems = files.filter((file) => file.security?.Vectorization);
+
+  await Promise.all([
+    retryFilesVectorization(self, withoutWebsites(filteredItems)),
+    retryWebsitesVectorization(self, filteredItems.filter(isWebsiteItem)),
+  ]);
 };
 
 

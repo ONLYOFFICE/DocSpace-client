@@ -69,6 +69,14 @@ vi.mock("@docspace/shared/api", () => ({
   },
 }));
 
+// The Members view reads the key list of a private room when it mounts. Left
+// real, the request fails after the file is done and its log reaches a closed
+// worker, which fails the whole run.
+vi.mock("@docspace/shared/api/privacy", async (io) => ({
+  ...((await io()) as Record<string, unknown>),
+  getRoomEncryptionKeys: vi.fn(async () => []),
+}));
+
 vi.mock("@onlyoffice/apps-ui-kit/components/toast", () => ({
   toastr: mocks.toastr,
 }));

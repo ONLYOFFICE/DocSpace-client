@@ -1,21 +1,33 @@
 {
-  "key_path": "ManageSources",
-  "content": "Manage working folders...",
-  "content_en_sha1_hash": "66d3a989eb1ce5757f757c5e2ad59497c6585a97",
-  "created_at": "2026-11-18T08:05:59.462Z",
-  "updated_at": "2026-12-10T10:42:38.000Z",
+  "key_path": "WebsitePreparationForAIFailedInfo",
+  "content": "The website could not be indexed. Check that its address opens, then try indexing it again.",
+  "content_en_sha1_hash": "064c1b48cdc3ce133982475f193a56dda23e0f19",
+  "created_at": "2026-12-23T13:21:37.034Z",
+  "updated_at": "2026-12-23T13:22:09.658Z",
   "comment": {
-    "text": "Link-style row with a gear icon under the Working folders list of an AI agent's Context tab in the Info panel (the same row ends the Working folders list of the AI chat's + menu); opens a picker to connect one more folder or room the assistant can open, create and edit files in. Verb phrase ending with an ellipsis because it opens a dialog; working folders are not knowledge bases.",
+    "text": "Text telling that a website of a knowledge base could not be indexed for AI search, usually because its page did not open: body of the tooltip on its Error mark (a Try again link follows it) and a note in the Info panel of the website. Use the same word for indexing as the Indexing badge. Full sentences ending with a period.",
     "is_auto": true,
-    "updated_at": "2026-12-10T10:42:38.000Z",
-    "model": "claude-opus-5-5"
+    "updated_at": "2026-12-23T13:22:09.658Z",
+    "model": "claude-fable-5-2"
   },
   "usage": [
     {
-      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/AiAgentContext/index.tsx",
-      "line_number": 231,
-      "context": "</div>\n ))}\n {addDataSource && rows.length < FOLDER_CONTEXTS_LIMIT ? (\n <ManageRow\n testId=\"ai-agent-context-manage-data-sources\"\n label={t(\"Common:ManageSources\")}\n onClick={addDataSource}\n />\n ) : null}\n </Section>\n );",
+      "file_path": "/packages/client/src/pages/Home/InfoPanel/Body/views/Website/index.tsx",
+      "line_number": 131,
+      "context": "fontSize=\"13px\"\n lineHeight=\"20px\"\n className={commonStyles.indexingError}\n dataTestId=\"info_panel_website_indexing_error\"\n >\n {t(\"Common:WebsitePreparationForAIFailedInfo\")}\n </Text>\n ) : null}\n \n {vectorizationStatus === VectorizationStatus.InProgress ? (\n <Text",
       "module": "/packages/client"
+    },
+    {
+      "file_path": "/packages/shared/components/badges/index.tsx",
+      "line_number": 569,
+      "context": "\"badge-version badge-version-current tablet-badge icons-group\",\n )}\n label={t(\"Common:Error\")}\n info={\n isWebsite\n ? t(\"Common:WebsitePreparationForAIFailedInfo\")\n : undefined\n }\n themeIsBase={themeIsBase}\n onRetryVectorization={onRetryVectorization}\n withRetryVectorization={hasRetryVectorizationAccess}",
+      "module": "/packages/shared"
+    },
+    {
+      "file_path": "/packages/shared/components/quick-buttons/index.tsx",
+      "line_number": 450,
+      "context": "<FailedVectorizationBadge\n className={classNames(\"badge icons-group\")}\n size=\"medium\"\n info={\n \"isWebsite\" in item && item.isWebsite\n ? t(\"Common:WebsitePreparationForAIFailedInfo\")\n : undefined\n }\n onRetryVectorization={onRetryVectorization}\n withRetryVectorization={hasRetryVectorizationAccess}\n />",
+      "module": "/packages/shared"
     }
   ],
   "languages": {

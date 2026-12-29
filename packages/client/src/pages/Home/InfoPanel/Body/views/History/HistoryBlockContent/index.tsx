@@ -41,6 +41,7 @@ import {
   RoomMember,
   FeedActionKeys,
 } from "@docspace/shared/api/rooms/types";
+import { HistoryWebsiteList } from "@docspace/shared/components/history-website-list";
 
 import HistoryUserList from "./UserList";
 import HistoryMainText from "./MainText";
@@ -101,6 +102,15 @@ const HistoryBlockContent = ({
         <HistoryRoomTagList
           feed={feed as TFeedAction<TFeedData>}
           actionType={actionType}
+        />
+      ) : null}
+
+      {targetType === "website" ? (
+        <HistoryWebsiteList
+          urls={[feed, ...feed.related].map(({ id, data }) => ({
+            id,
+            url: (data as TFeedData).url ?? "",
+          }))}
         />
       ) : null}
     </div>

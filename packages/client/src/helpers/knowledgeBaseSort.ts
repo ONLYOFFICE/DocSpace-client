@@ -33,29 +33,37 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { isAgent } from "./aiWorkspace";
+import { getFolderInfo } from "@docspace/shared/api/files";
+import FilesFilter from "@docspace/shared/api/files/filter";
+import { RoomsType, SortByFieldName } from "@docspace/shared/enums";
 
-/** Where the chat is open: the room or folder its rounds are sent with. */
-export type TChatLocation = {
-  id: string;
-  name: string;
-  kind: "room" | "folder";
+/**
+ * The sort an open knowledge base starts with, and returns to when its
+ * filter is cleared: by when its files and websites were added, newest
+ * first. The default of the other lists, the last modification, is no sort
+ * a knowledge base offers, as a website has none.
+ */
+export const setKnowledgeBaseSort = (filter: FilesFilter) => {
+  filter.sortBy = SortByFieldName.CreationDate;
+  filter.sortOrder = FilesFilter.getDefault().sortOrder;
 };
 
 /**
- * The chat's location by name, as the chat is told it (`contextFolder` of
- * the chat providers, which keep it among the chat's data sources): from the
- * id the rounds are sent with and what the folder's path says of it, its
- * name and, for a room, its type. `null` without an id or before the name is
- * known, and for an agent's room: an agent's page has no location, and until
- * the agent is read its room is still the selected folder - connected then,
- * it would be remembered as the folder the agent's chat works in.
+ * The sort of a room of the AI section opened by an address that names none:
+ * a link of the chat or of an agent's sources, or a saved one. The address
+ * does not tell the type of the room, so the room is asked for, and a
+ * knowledge base gets its own sort in place of the default of the filter.
+ * An address with a sort keeps it, and so does a room that cannot be read:
+ * the list reports that itself.
  */
-export const toChatLocation = (
-  id: string | undefined,
-  name: string | undefined,
-  roomType: number | null | undefined,
-): TChatLocation | null =>
-  !id || !name || isAgent({ roomType })
-    ? null
-    : { id, name, kind: roomType == null ? "folder" : "room" };
+export const setKnowledgeBaseSortOfLink = async (
+  filter: FilesFilter,
+  search: string,
+) => {
+  if (new URLSearchParams(search).has("sortby")) return;
+
+  const room = await getFolderInfo(filter.folder, true).catch(() => null);
+
+  if (room && "roomType" in room && room.roomType === RoomsType.KnowledgeRoom)
+    setKnowledgeBaseSort(filter);
+};

@@ -91,6 +91,7 @@ import type {
   RoomMember,
 } from "@docspace/shared/api/rooms/types";
 import { FeedActionKeys } from "@docspace/shared/api/rooms/types";
+import { HistoryWebsiteList } from "@docspace/shared/components/history-website-list";
 import type { TUser } from "@docspace/shared/api/people/types";
 
 import AtReactSvgUrl from "PUBLIC_DIR/images/@.react.svg?url";
@@ -253,6 +254,14 @@ const HistoryBlock = ({
             </Text>
           </span>
         </span>
+        {feedInfo?.targetType === "website" ? (
+          <HistoryWebsiteList
+            urls={[feed, ...feed.related].map(({ id, data }) => ({
+              id,
+              url: (data as TFeedData).url ?? "",
+            }))}
+          />
+        ) : null}
         {isFileOrFolder && itemTitle ? (
           <div className={styles.historyBlockFilesList}>
             <div className={styles.historyBlockFile}>

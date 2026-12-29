@@ -93,6 +93,7 @@ import {
   isCreateButtonFloating,
 } from "SRC_DIR/helpers/getSectionCreateButton";
 import { getAiWorkspaceListType } from "SRC_DIR/helpers/aiWorkspace";
+import { setKnowledgeBaseSort } from "SRC_DIR/helpers/knowledgeBaseSort";
 
 import ViewRowsReactSvgUrl from "PUBLIC_DIR/images/view-rows.react.svg?url";
 import ViewTilesReactSvgUrl from "PUBLIC_DIR/images/view-tiles.react.svg?url";
@@ -1026,7 +1027,11 @@ const SectionFilterContent = ({
       {
         key: FilterGroups.filterAuthor,
         group: FilterGroups.filterAuthor,
-        label: t("Common:ByAuthor"),
+        // A knowledge base names who added an item as its column does.
+        label:
+          selectedFolderRoomType === RoomsType.KnowledgeRoom
+            ? t("Common:AddedBy")
+            : t("Common:ByAuthor"),
         isHeader: true,
       },
       {
@@ -1052,7 +1057,14 @@ const SectionFilterContent = ({
             },
           ]),
     ];
-  }, [t, getSelectedFolder, isSharedWithMeFolder, isCollaborator, isVisitor]);
+  }, [
+    t,
+    getSelectedFolder,
+    isSharedWithMeFolder,
+    isCollaborator,
+    isVisitor,
+    selectedFolderRoomType,
+  ]);
 
   const getFilterData = React.useCallback(async () => {
     const quotaFilter = [
@@ -1625,6 +1637,21 @@ const SectionFilterContent = ({
       default: true,
     };
 
+    // An open knowledge base is sorted by what its columns show: who added
+    // a file or a website and when. A website has no modification date.
+    const addedBy = {
+      id: "sort-by_added-by",
+      key: SortByFieldName.Author,
+      label: t("Common:AddedBy"),
+      default: true,
+    };
+    const added = {
+      id: "sort-by_added",
+      key: SortByFieldName.CreationDate,
+      label: t("Common:Added"),
+      default: true,
+    };
+
     commonOptions.push(name);
 
     if (isRooms) {
@@ -1640,6 +1667,10 @@ const SectionFilterContent = ({
       commonOptions.push(erasure);
       commonOptions.push(size);
       // commonOptions.push(type);
+    } else if (selectedFolderRoomType === RoomsType.KnowledgeRoom) {
+      commonOptions.push(addedBy);
+      commonOptions.push(added);
+      commonOptions.push(size);
     } else {
       // commonOptions.push(authorOption);
       // commonOptions.push(creationDate);
@@ -1653,6 +1684,7 @@ const SectionFilterContent = ({
     isRooms,
     isAiHubFolder,
     isContactsPage,
+    selectedFolderRoomType,
 
     t,
     userId,
@@ -1808,6 +1840,11 @@ const SectionFilterContent = ({
       navigate(`${path}/filter?${newFilter.toUrlParams(userId)}`);
     } else {
       const newFilter = FilesFilter.getDefault();
+
+      // A knowledge base returns to its own sort, not to the last
+      // modification, which it does not offer.
+      if (selectedFolderRoomType === RoomsType.KnowledgeRoom)
+        setKnowledgeBaseSort(newFilter);
 
       newFilter.folder = filter.folder;
       newFilter.folderType = filter.folderType;

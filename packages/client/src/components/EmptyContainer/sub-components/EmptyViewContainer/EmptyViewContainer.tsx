@@ -177,6 +177,7 @@ const InjectedEmptyViewContainer = inject<
     const {
       setSelectFileFormRoomDialogVisible,
       setSelectFileKnowledgeRoomDialogVisible,
+      setAddKnowledgeWebsiteDialogVisible,
       setQuotaWarningDialogVisible,
       setTemplateAccessSettingsVisible,
     } = dialogsStore;
@@ -221,6 +222,7 @@ const InjectedEmptyViewContainer = inject<
       onCreateAndCopySharedLink,
       setSelectFileFormRoomDialogVisible,
       setSelectFileKnowledgeRoomDialogVisible,
+      setAddKnowledgeWebsiteDialogVisible,
       requestCreateSkill: aiPresetsStore.requestCreateSkill,
       setQuotaWarningDialogVisible,
       setTemplateAccessSettingsVisible,
@@ -241,7 +243,6 @@ const InjectedEmptyViewContainer = inject<
       refreshPaymentInfo: authStore.getPaymentInfo,
       language,
       templateGalleryAvailable: settingsStore.templateGalleryAvailable,
-      vectorizationEnabled: settingsStore.aiConfig?.vectorizationEnabled !== false,
       isCreateSkillWithAIAvailable:
         contextOptionsStore.isCreateSkillWithAIAvailable,
       isCreateSkillAvailable: contextOptionsStore.isCreateSkillAvailable,

@@ -351,6 +351,11 @@ export async function syncSelectedFolderCountsImpl(self: FilesStore) {
   runInAction(() => {
     self.selectedFolderStore.setFilesCount(folder.filesCount);
     self.selectedFolderStore.setFoldersCount(folder.foldersCount);
+    // A knowledge base alone carries the number of its websites: the folder
+    // read by its id is then the room.
+    const { websitesCount } = folder as Partial<TRoom>;
+    if (typeof websitesCount === "number")
+      self.selectedFolderStore.setWebsitesCount(websitesCount);
   });
 }
 
@@ -618,6 +623,19 @@ export function wsChangeFolderAccessRightsImpl(
 
   self.refreshFolder(selectedId!);
   self.refreshFiles();
+}
+
+/**
+ * Vectorization or web search was set up or turned off on the portal: what
+ * may be added to a knowledge base and indexed again depends on both, so the
+ * open one is read again with its rights and those of its rows.
+ */
+export function wsChangeAiConfigImpl(self: FilesStore) {
+  if (self.selectedFolderStore.roomType !== RoomsType.KnowledgeRoom) return;
+
+  console.log("[WS] change ai config");
+
+  self.refreshFiles().catch((e) => console.error(e));
 }
 
 /**

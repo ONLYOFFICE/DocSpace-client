@@ -74,4 +74,16 @@ describe("CreateEditRoomStore.onOpenNewRoom", () => {
       expect(infoPanel.openMembersTab).not.toHaveBeenCalled();
     },
   );
+
+  it("opens a new knowledge base by the date added, another room by its default sort", async () => {
+    const { navigate } = (
+      window as unknown as { DocSpace: { navigate: ReturnType<typeof vi.fn> } }
+    ).DocSpace;
+
+    await createStore(5).onOpenNewRoom(room(RoomsType.KnowledgeRoom));
+    await createStore(5).onOpenNewRoom(room(RoomsType.InstructionsRoom));
+
+    expect(navigate.mock.calls[0][0]).toContain("sortby=DateAndTimeCreation");
+    expect(navigate.mock.calls[1][0]).not.toContain("DateAndTimeCreation");
+  });
 });

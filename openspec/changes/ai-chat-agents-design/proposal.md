@@ -72,7 +72,7 @@ Each item is a contract of `../server`; what has landed is read in its source an
 - `ai-skill-sets`: the Skill sets list and an opened skill set: their columns, the Info panel of a set and of a skill, View instructions, the Edit skill dialog with its Markdown toolbar, and Use in chat.
 - `ai-knowledge-bases`: the Knowledge bases list and an opened knowledge base: their columns, the indexing state of a base and of a file, their Info panel, and Use in chat.
 - `ai-agent-info-panel`: the Details and Context tabs of an agent's Info panel.
-- `ai-chat-source-menus`: the composer's "+" lists of skill sets, knowledge bases and data sources, and the slash menu of skills, knowledge bases and data sources.
+- `ai-chat-source-menus`: the composer's "+" lists of skill sets and knowledge bases, and the slash menu of skills. A chat takes no working folders (data sources), removed on 2026-12-23.
 - `ai-chat-messages`: replies without a logo, attachments above the user's message, a generated image without a card, and the card of a created document.
 
 ### Modified Capabilities

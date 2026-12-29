@@ -29,11 +29,13 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **The plugins page** | | |
 | Empty state with the upload and no list, list, upload of a `.zip`, information shown | `plugins.spec.ts:66, 83, 112, 214` | E2E-CONFIRMED |
 | An administrator's table: workspace, own and members' plugins with their authors; a member's: only their own | `personal-plugins.spec.ts:103`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:258, 272`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:104, 157, 267` | E2E-CONFIRMED |
-| Sorted by name by default, reversed and back by clicks; the chosen columns kept after a reload; the description on keyboard focus or hover, gone from the page when either ends | `personal-plugins.spec.ts:145, 180, 212`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/pluginsColumns.test.tsx:94, 110` | E2E-CONFIRMED |
-| Sorting by name, author, modification and access (workspace before personal); hideable columns and their defaults | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:99, 105, 111, 117, 128, 192, 203` | UNIT-CONFIRMED |
+| Sorted by name by default, reversed and back by clicks; the chosen columns kept after a reload; the description on keyboard focus or hover, gone from the page when either ends | `personal-plugins.spec.ts:145, 180, 244`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/pluginsColumns.test.tsx:131, 147` | E2E-CONFIRMED |
+| Sorting by name, author, modification and access (workspace before personal); hideable columns and their defaults | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:100, 106, 112, 118, 129, 223, 234` | UNIT-CONFIRMED |
+| A window too narrow for the columns: the author, the access and the version under the name with their whole line on hover, the incompatible mark next to it, neither while the columns fit; the switch kept | `personal-plugins.spec.ts:215`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/pluginsColumns.test.tsx:123, 175, 188, 196`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:195, 211` | E2E-CONFIRMED |
+| The incompatible mark next to the name while the version column is hidden, in the version column while it is shown | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/pluginsColumns.test.tsx:188, 196` | UNIT-CONFIRMED |
 | Loader kept until the members' plugins are read | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:364` | UNIT-CONFIRMED |
 | **Uploading a plugin** | | |
-| An administrator chooses the workspace or Personal; nothing on cancel; no choice while personal plugins are off or without a readable manifest | `personal-plugins.spec.ts:321, 422`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:395, 425, 522, 536` | E2E-CONFIRMED |
+| An administrator chooses the workspace or Personal; nothing on cancel; no choice while personal plugins are off or without a readable manifest | `personal-plugins.spec.ts:353, 454`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:395, 425, 522, 536` | E2E-CONFIRMED |
 | A member uploads for themselves alone and is told so; no drop and no upload text for one who cannot upload | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:602, 494, 481, 515` | UNIT-CONFIRMED |
 | No personal upload for a guest | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/index.tsx:130-132` | CODE-ONLY |
 | A drop on the page, the archive among other files, other files refused | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:435, 449, 461, 472` | UNIT-CONFIRMED |
@@ -53,14 +55,14 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Stored settings read and written; switch in another session | `store/PluginStore.reactRuntime.test.ts:137-236`; `store/PluginStore.initSettings.test.ts:150-264` | UNIT-CONFIRMED |
 | Switching and deleting on the server | `server`, "Switching a plugin on or off and storing its settings"; "Deleting a plugin"; "Clients are told when a plugin changes" | SERVER-SPEC |
 | **Personal plugins** | | |
-| A shadowed own plugin: off, not switchable or set up, deletable for oneself alone; same name in any case or same global | `personal-plugins.spec.ts:374`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:165, 289`; `packages/client/src/helpers/plugins/__tests__/personal.test.ts:55, 64` | E2E-CONFIRMED |
+| A shadowed own plugin: off, not switchable or set up, deletable for oneself alone; same name in any case or same global | `personal-plugins.spec.ts:406`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:165, 289`; `packages/client/src/helpers/plugins/__tests__/personal.test.ts:55, 64` | E2E-CONFIRMED |
 | The note names the workspace plugin's version or says it is off | `packages/client/src/helpers/plugins/__tests__/personal.test.ts:216, 224` | UNIT-CONFIRMED |
 | A workspace plugin unloads the personal one it shadows; deleting it brings the personal one back | `packages/client/src/store/__tests__/PluginStore.personal.test.ts:375, 386, 560` | UNIT-CONFIRMED |
 | None read while personal plugins are off | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:290` | UNIT-CONFIRMED |
 | A change in another tab applies here, new domains ask for a reload, nothing loads after the paid period | `packages/client/src/store/__tests__/PluginStore.personal.test.ts:908, 926, 948, 1012`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:177` | UNIT-CONFIRMED |
 | Personal plugins, their switch and name clashes on the server | `server change`, "Switch for personal plugins"; "Personal plugins"; "A plugin name belongs to the higher level" | SERVER-SPEC |
 | **Members' plugins for an administrator** | | |
-| A member's plugin switched for that member alone; deleted after a confirmation naming the plugin and the member; no settings | `personal-plugins.spec.ts:238, 272`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:614, 711`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:258, 305`; `packages/client/src/store/__tests__/PluginStore.personal.test.ts:1769` | E2E-CONFIRMED |
+| A member's plugin switched for that member alone; deleted after a confirmation naming the plugin and the member; no settings | `personal-plugins.spec.ts:270, 304`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:614, 711`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:258, 305`; `packages/client/src/store/__tests__/PluginStore.personal.test.ts:1769` | E2E-CONFIRMED |
 | Read again for a member's change elsewhere and after a reconnect, not for its own; no listening for a member | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:298, 324, 355` | UNIT-CONFIRMED |
 | A refused switch or deletion leaves the server's state; a row another administrator deleted leaves | `packages/client/src/store/__tests__/PluginStore.personal.test.ts:1791, 1808, 1823` | UNIT-CONFIRMED |
 | The members' plugins on the server | `server change`, "Personal plugins of members for an administrator"; "Freshness of the plugins of members" | SERVER-SPEC |
@@ -144,7 +146,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **What a plugin can show** | | |
 | Create dialog and modal dialog | `create-dialog-sample.spec.ts:91-212`; `modal-dialog-sample.spec.ts:85-197` | E2E-CONFIRMED |
 | Selectors | `selector.spec.ts:131-444` | E2E-CONFIRMED |
-| AI chat section in the file selector only on request | `packages/client/src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:102, 110` | UNIT-CONFIRMED |
+| AI chat section in the file selector only on request | `packages/client/src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:109, 117` | UNIT-CONFIRMED |
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:83, 104, 134`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:94-170`; `api-sample.spec.ts:119-200`; `navigation-sample.spec.ts:91, 121` | E2E-CONFIRMED |
 | Floating progress in Settings and Developer Tools too | `floating-operations.spec.ts:264`; `packages/client/src/pages/Home/Hooks/__tests__/usePluginOperations.onLoad.test.ts:84, 93`; `packages/client/src/store/__tests__/PluginStore.floatingOperations.test.ts:59, 67` | E2E-CONFIRMED |
@@ -165,6 +167,24 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Card that cannot be drawn is left out, the others stay (scenario) | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:198` | UNIT-CONFIRMED |
 | Card gone with the plugin that is switched off or hides itself (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:114, 125` | UNIT-CONFIRMED |
 | Cards gone when the plugin list is loaded anew (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:139` | UNIT-CONFIRMED |
+| **Plugin sections in the Copy window** | | |
+| Section after the portal's own; a file copied to its folder; the plugin's message and the closed window; Copy here off where the plugin refuses it | `files-selector.spec.ts:274` | E2E-CONFIRMED |
+| Files and folders given to the plugin with the chosen folder; the window closed only when it finishes, not when the user left it; the plugin's methods called on its own item | `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:159, 181, 218` | UNIT-CONFIRMED |
+| Failed copy: the plugin's error, the window kept | `files-selector.spec.ts:331`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:206` | E2E-CONFIRMED |
+| Search by the plugin, a failed one keeps the folder; folder, search and next page asked with their request | `files-selector.spec.ts:386`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:109` | E2E-CONFIRMED |
+| Section that fails to load goes back to the list of sections | `files-selector.spec.ts:408` | E2E-CONFIRMED |
+| Role, device and people filters; order by plugin; a changed and a removed section; a plugin that is switched off | `packages/client/src/store/__tests__/PluginStore.filesSelector.test.ts:108, 123, 142, 165` | UNIT-CONFIRMED |
+| No section in the Move window | `files-selector.spec.ts:422` | E2E-CONFIRMED |
+| No section when copying from a private room, or with a private room or its file selected | `packages/client/src/components/FilesSelector/__tests__/utils.test.ts:160, 166` | UNIT-CONFIRMED |
+| None of these sections in a selector a plugin opens | `packages/client/src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:123` | UNIT-CONFIRMED |
+| Section icon in the portal's colour where the SVG asks for it | `files-selector.spec.ts:311`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:96` | E2E-CONFIRMED |
+| **Entries of a plugin's section** | | |
+| Files and disabled folders greyed out, not opened | `files-selector.spec.ts:274` | E2E-CONFIRMED |
+| New folder where the plugin offers it, created in the open folder, listed and opened; a refused one with the plugin's error | `files-selector.spec.ts:346`; `packages/client/src/components/FilesSelector/__tests__/usePluginSections.test.tsx:141` | E2E-CONFIRMED |
+| **Plugin's own sections in the selector it opens** | | |
+| A file of the section given to the section with its folder; a disabled folder greyed out; submit off until a file is selected where the plugin refuses the folder | `files-selector.spec.ts:448`; `packages/client/src/components/PluginSelector/PluginFilesSelector/__tests__/PluginFilesSelector.test.tsx:129` | E2E-CONFIRMED |
+| Several files ticked in folders of the section given together, their number on the button; those ticked in the portal not mixed with them | `files-selector.spec.ts:472, 504` | E2E-CONFIRMED |
+| A portal file chosen after a visit to the section given to the selector's own callback | `files-selector.spec.ts:527` | E2E-CONFIRMED |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:104, 129, 143, 495, 528, 545, 578, 609, 671` | E2E-CONFIRMED |
 | A card opens the first named section the reader can enter, Developer Tools only for those who can open it | `packages/client/src/pages/Dashboard/__tests__/utils.test.ts:48-85` | UNIT-CONFIRMED |
@@ -173,7 +193,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Overview card after the portal's own, page or own action, none for an item outside the section (scenario) | `article-navigation.spec.ts:447, 472` | E2E-CONFIRMED |
 | **Plugin samples on the Integration tab** | | |
 | Link to the Plugin SDK page, no upload, the samples listed | `plugins.spec.ts:247` | E2E-CONFIRMED |
-| Go to repo only for an http or https homepage | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:84` | UNIT-CONFIRMED |
+| Go to repo only for an http or https homepage | `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/sub-components/PluginsList/__tests__/utils.test.ts:85` | UNIT-CONFIRMED |
 | Documentation link; the repository opens in a new tab | `packages/client/src/pages/PortalSettings/categories/integration/Plugins/index.tsx:121, 167` | CODE-ONLY |
 | **Plugin themes** | | |
 | Chosen plugin theme drawn over its base in the theme's colours | `theme.spec.ts:160, 194` | E2E-CONFIRMED |

@@ -55,14 +55,19 @@ import {
 } from "SRC_DIR/helpers/plugins/rows";
 
 import type { PluginsViewProps } from "../../PluginSDK.types";
-import { Author, RowNote, VersionText } from "./cells";
+import { Author, IncompatibleNote, RowNote, VersionText } from "./cells";
 import {
   getAuthorName,
+  getPluginAccessName,
   getPluginImageUrl,
+  getPluginRowDetails,
   getPluginRowTestId,
+  isOwnPluginRow,
   type THideableColumn,
 } from "./utils";
 import styles from "./PluginsList.module.scss";
+
+const STATE_COLUMN_WIDTH = 110;
 
 type TPluginsColumnsOptions = Pick<
   PluginsViewProps,
@@ -76,7 +81,15 @@ type TPluginsColumnsOptions = Pick<
  * The plugin's logo and title, with what is wrong with it. The title tells
  * the description on hover and on keyboard focus.
  */
-export const NameCell = ({ row }: { row: TPluginRow }) => {
+export const NameCell = ({
+  row,
+  details,
+  withIncompatible = false,
+}: {
+  row: TPluginRow;
+  details?: string;
+  withIncompatible?: boolean;
+}) => {
   const [isTooltipOpen, setIsTooltipOpen] = useState(false);
 
   const tooltipId = `plugin-tooltip-${row.key}`;
@@ -89,22 +102,30 @@ export const NameCell = ({ row }: { row: TPluginRow }) => {
         src={getPluginImageUrl(row) || PluginDefaultLogoUrl}
         alt=""
       />
-      <div
-        className={styles.nameTitle}
-        tabIndex={0}
-        data-tooltip-id={tooltipId}
-        aria-describedby={isTooltipOpen ? tooltipId : undefined}
-        data-testid={`title_${testId}`}
-        onFocus={() => setIsTooltipOpen(true)}
-        onBlur={() => setIsTooltipOpen(false)}
-        onMouseEnter={() => setIsTooltipOpen(true)}
-        onMouseLeave={() => setIsTooltipOpen(false)}
-      >
-        <Text fontWeight={600} truncate>
-          {row.title}
-        </Text>
+      <div className={styles.nameLines}>
+        <div className={styles.nameLine}>
+          <div
+            className={styles.nameTitle}
+            tabIndex={0}
+            data-tooltip-id={tooltipId}
+            aria-describedby={isTooltipOpen ? tooltipId : undefined}
+            data-testid={`title_${testId}`}
+            onFocus={() => setIsTooltipOpen(true)}
+            onBlur={() => setIsTooltipOpen(false)}
+            onMouseEnter={() => setIsTooltipOpen(true)}
+            onMouseLeave={() => setIsTooltipOpen(false)}
+          >
+            <Text fontWeight={600} truncate>
+              {row.title}
+            </Text>
+          </div>
+          <RowNote row={row} />
+          {withIncompatible ? <IncompatibleNote row={row} /> : null}
+        </div>
+        {details ? (
+          <SecondaryText title={details}>{details}</SecondaryText>
+        ) : null}
       </div>
-      <RowNote row={row} />
       {/* Mounted only while open: a controlled react-tooltip closed within
           10 ms of opening never leaves its closing state and stays in the
           page, invisible, until the row unmounts. */}
@@ -207,7 +228,17 @@ export const getPluginsColumns = ({
       title: t("Common:Name"),
       width: { type: "fill" },
       sortKey: "name",
-      cell: (row) => <NameCell row={row} />,
+      cell: (row, { compact }) => (
+        <NameCell
+          row={row}
+          details={
+            compact
+              ? getPluginRowDetails(t, row, isOwnPluginRow(row, currentUserId))
+              : undefined
+          }
+          withIncompatible={compact || hiddenColumns.includes("Version")}
+        />
+      ),
     },
     {
       ...hideable("Description"),
@@ -224,10 +255,7 @@ export const getPluginsColumns = ({
       sortKey: "author",
       cellClassName: styles.authorCell,
       cell: (row) => (
-        <Author
-          row={row}
-          isMe={!row.system && row.createBy?.id === currentUserId}
-        />
+        <Author row={row} isMe={isOwnPluginRow(row, currentUserId)} />
       ),
     },
     {
@@ -235,11 +263,7 @@ export const getPluginsColumns = ({
       title: t("PluginAccess"),
       sortKey: "access",
       cell: (row) => (
-        <SecondaryText>
-          {row.owner === "workspace"
-            ? t("AccessWorkspace")
-            : t("AccessPersonal")}
-        </SecondaryText>
+        <SecondaryText>{getPluginAccessName(t, row)}</SecondaryText>
       ),
     },
     {
@@ -269,7 +293,7 @@ export const getPluginsColumns = ({
     {
       id: "State",
       title: t("PluginState"),
-      width: { type: "flex" },
+      width: { type: "fixed", size: STATE_COLUMN_WIDTH },
       cell: (row) => (
         <StateCell
           row={row}

@@ -112,6 +112,7 @@ import type {
   ISettingsTabItemClient,
   IArticleBadgeItemClient,
   IItemBadgeItemClient,
+  IFilesSelectorItemClient,
   IframeWindow,
   TPlugin,
   TPluginError,
@@ -247,6 +248,8 @@ class PluginStore {
 
   itemBadgeItems: Map<string, IItemBadgeItemClient> = new Map();
 
+  filesSelectorItems: Map<string, IFilesSelectorItemClient> = new Map();
+
   pluginFrame: HTMLIFrameElement | null = null;
 
   isInit = false;
@@ -371,6 +374,7 @@ class PluginStore {
       articleBadgeItems: observable.shallow,
       notificationCards: observable.shallow,
       itemBadgeItems: observable.shallow,
+      filesSelectorItems: observable.shallow,
       pendingPersonalUploads: false,
       personalReads: false,
       appliedPersonalRead: false,
@@ -761,6 +765,7 @@ class PluginStore {
       updateSettingsTabItems: this.updateSettingsTabItems,
       updateArticleBadgeItems: this.updateArticleBadgeItems,
       updateItemBadgeItems: this.updateItemBadgeItems,
+      updateFilesSelectorItems: this.updateFilesSelectorItems,
       updateFileItems: this.updateFileItems,
       updateCreateDialogProps: updateCreateDialogProps,
       updatePlugin: this.updatePlugin,
@@ -1496,6 +1501,10 @@ class PluginStore {
     if (scopes.includes(PluginScopes.ItemBadge)) {
       this.updateItemBadgeItems(name);
     }
+
+    if (scopes.includes(PluginScopes.FilesSelector)) {
+      this.updateFilesSelectorItems(name);
+    }
   };
 
   /** Takes back everything `registerPluginItems` published. */
@@ -1574,6 +1583,10 @@ class PluginStore {
 
     if (scopes.includes(PluginScopes.ItemBadge)) {
       this.removeMissingItems(this.itemBadgeItems, plugin.name, new Set());
+    }
+
+    if (scopes.includes(PluginScopes.FilesSelector)) {
+      this.removeMissingItems(this.filesSelectorItems, plugin.name, new Set());
     }
   };
 
@@ -2778,6 +2791,12 @@ class PluginStore {
     );
   };
 
+  updateFilesSelectorItems = (name: string) => {
+    this.syncAccessFilteredItems(this.filesSelectorItems, name, (plugin) =>
+      plugin.getFilesSelectorItems?.(),
+    );
+  };
+
   private syncAccessFilteredItems = <
     T extends
       | IProfileTabItemClient
@@ -2785,7 +2804,8 @@ class PluginStore {
       | IInfoPanelWidgetItemClient
       | ISettingsTabItemClient
       | IArticleBadgeItemClient
-      | IItemBadgeItemClient,
+      | IItemBadgeItemClient
+      | IFilesSelectorItemClient,
   >(
     target: Map<string, T>,
     name: string,
@@ -3150,6 +3170,7 @@ class PluginStore {
         updateSettingsTabItems: redraw(Actions.updateSettingsTabItems),
         updateArticleBadgeItems: redraw(Actions.updateArticleBadgeItems),
         updateItemBadgeItems: redraw(Actions.updateItemBadgeItems),
+        updateFilesSelectorItems: redraw(Actions.updateFilesSelectorItems),
       },
       api: pluginApi,
       settings: {
@@ -3342,6 +3363,10 @@ class PluginStore {
 
   get itemBadgeItemsList() {
     return listByPluginName(this.itemBadgeItems).map(({ value }) => value);
+  }
+
+  get filesSelectorItemsList() {
+    return listByPluginName(this.filesSelectorItems).map(({ value }) => value);
   }
 }
 

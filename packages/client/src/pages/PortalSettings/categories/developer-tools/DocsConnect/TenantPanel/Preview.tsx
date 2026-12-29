@@ -57,7 +57,7 @@ import type { TDocsConnectInfo } from "@docspace/shared/api/docs-connect/types";
 import type { TTranslation } from "@docspace/shared/types";
 import type { TUser } from "@docspace/shared/api/people/types";
 
-import { signDocsConnectToken } from "../utils";
+import { isDocsConnectSizeLimitError, signDocsConnectToken } from "../utils";
 import { DOCS_CONNECT_PREVIEW } from "../constants";
 
 import styles from "./TenantPanel.module.scss";
@@ -83,7 +83,9 @@ const Preview = ({
   // until the page is reloaded), so offering a reload makes sense.
   // "sign" — the config could not be signed with the tenant secret; a reload
   // changes nothing, the address or the secret key has to be fixed.
-  const [editorError, setEditorError] = useState<"load" | "sign" | null>(null);
+  const [editorError, setEditorError] = useState<
+    "load" | "sign" | "size" | null
+  >(null);
   const [documentReady, setDocumentReady] = useState(false);
   const [previewKey] = useState(
     () => `docs-connect-preview-${Math.random().toString(36).slice(2, 10)}`,
@@ -147,6 +149,17 @@ const Preview = ({
 
   if (!info) return null;
 
+  const editorErrorText = () => {
+    switch (editorError) {
+      case "sign":
+        return t("DocsConnect:EditorPreviewFailed");
+      case "size":
+        return t("DocsConnect:EditorPreviewSizeLimit");
+      default:
+        return undefined;
+    }
+  };
+
   return (
     <div className={styles.preview}>
       <Tabs
@@ -193,11 +206,7 @@ const Preview = ({
             {editorError ? (
               <EmptyServerErrorContainer
                 withReload={editorError === "load"}
-                description={
-                  editorError === "sign"
-                    ? t("DocsConnect:EditorPreviewFailed")
-                    : undefined
-                }
+                description={editorErrorText()}
               />
             ) : (
               <>
@@ -215,7 +224,11 @@ const Preview = ({
                     height="100%"
                     onLoadComponentError={() => setEditorError("load")}
                     events_onDocumentReady={() => setDocumentReady(true)}
-                    events_onError={() => setEditorError("sign")}
+                    events_onError={(event) =>
+                      setEditorError(
+                        isDocsConnectSizeLimitError(event) ? "size" : "sign",
+                      )
+                    }
                   />
                 ) : null}
               </>

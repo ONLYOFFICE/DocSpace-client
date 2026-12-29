@@ -36,7 +36,11 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import type { TTranslation } from "@docspace/shared/types";
+
 import type { TPluginRow } from "SRC_DIR/helpers/plugins/rows";
+
+import type { THideableColumn } from "../utils";
 
 // Rendered whenever mounted, whatever isOpen says: the cell must unmount the
 // tooltip to close it, since the real one can stay in the page after a fast
@@ -47,7 +51,9 @@ vi.mock("@onlyoffice/apps-ui-kit/components/tooltip", () => ({
   ),
 }));
 
-const { NameCell, StateCell } = await import("../pluginsColumns");
+const { getPluginsColumns, NameCell, StateCell } = await import(
+  "../pluginsColumns"
+);
 
 const row = {
   key: "member:u1:weather-now",
@@ -89,6 +95,37 @@ const renderRow = () =>
       />
     </>,
   );
+
+const getColumns = (hiddenColumns: THideableColumn[] = []) =>
+  getPluginsColumns({
+    t: ((key: string) => key) as unknown as TTranslation,
+    language: "en",
+    rights,
+    isSwitching,
+    onToggle,
+    currentUserId: "u1",
+    hiddenColumns,
+  });
+
+const renderNameColumn = (
+  shown: TPluginRow,
+  compact: boolean,
+  hiddenColumns?: THideableColumn[],
+) => {
+  const [name] = getColumns(hiddenColumns);
+
+  return render(
+    <>{name.cell(shown, { index: 0, isLast: compact, compact })}</>,
+  );
+};
+
+describe("the plugins table columns", () => {
+  it("keep the switch in the compact table", () => {
+    const state = getColumns().find(({ id }) => id === "State");
+
+    expect(state?.width.type).toBe("fixed");
+  });
+});
 
 describe("the plugins table cells", () => {
   it("show the description while the plugin name has keyboard focus", () => {
@@ -133,5 +170,49 @@ describe("the plugins table cells", () => {
     renderRow();
 
     expect(screen.getByLabelText("Weather now, Anna")).toBeInTheDocument();
+  });
+
+  it("show the author, the access and the version under the name only while the table is compact", () => {
+    const { unmount } = renderNameColumn(row, false);
+
+    expect(screen.queryByText(/1\.0\.0/)).toBeNull();
+    unmount();
+
+    renderNameColumn(row, true);
+
+    const details = "Anna (Common:MeLabel) | WebPlugins:AccessPersonal | 1.0.0";
+
+    expect(screen.getByText(details)).toHaveAttribute("title", details);
+  });
+
+  it("leave the mark of an incompatible plugin to the version column while it is shown", () => {
+    renderNameColumn({ ...row, compatible: false }, false);
+
+    expect(
+      screen.queryByTestId("plugin_incompatible_weather-now_icon"),
+    ).toBeNull();
+  });
+
+  it.each([
+    {
+      reason: "the table is compact",
+      compact: true,
+      hiddenColumns: [] as THideableColumn[],
+    },
+    {
+      reason: "the version column is hidden",
+      compact: false,
+      hiddenColumns: ["Version"] as THideableColumn[],
+    },
+  ])("mark an incompatible plugin next to its name while $reason", ({
+    compact,
+    hiddenColumns,
+  }) => {
+    renderNameColumn({ ...row, compatible: false }, compact, hiddenColumns);
+
+    expect(
+      screen.getByTestId("plugin_incompatible_weather-now_icon")
+        .previousElementSibling,
+    ).toBe(screen.getByTestId("title_user_plugin_u1_weather-now"));
   });
 });

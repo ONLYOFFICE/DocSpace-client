@@ -35,6 +35,17 @@ focused or hovered.
 - **WHEN** a member who is not an administrator opens the Plugin SDK page
 - **THEN** only the plugins they added for themselves are listed, with no workspace plugin
 
+#### Scenario: A window too narrow for the columns
+
+- **WHEN** the table has no room for its columns and keeps only the names and the switches
+- **THEN** each plugin's author, access and version stand under its name, their whole line told on hover, and an
+  incompatible plugin is marked next to its name
+
+#### Scenario: The version column hidden
+
+- **WHEN** a user hides the version column of the table
+- **THEN** an incompatible plugin is marked next to its name instead
+
 ### Requirement: Uploading a plugin
 
 Where uploads are allowed, an administrator and, while personal plugins are on, any member but a guest SHALL upload a

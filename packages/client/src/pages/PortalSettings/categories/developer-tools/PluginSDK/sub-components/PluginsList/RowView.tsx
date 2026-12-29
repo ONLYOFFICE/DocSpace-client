@@ -39,6 +39,7 @@ import { RowContainer } from "@onlyoffice/apps-ui-kit/components/rows";
 
 import type { PluginsViewProps } from "../../PluginSDK.types";
 import RowItem from "./RowItem";
+import { isOwnPluginRow } from "./utils";
 import styles from "./PluginsList.module.scss";
 
 const RowView = ({
@@ -55,7 +56,7 @@ const RowView = ({
       <RowItem
         key={row.key}
         row={row}
-        isMe={!row.system && row.createBy?.id === currentUserId}
+        isMe={isOwnPluginRow(row, currentUserId)}
         {...props}
       />
     ))}

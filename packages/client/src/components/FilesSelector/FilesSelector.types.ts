@@ -46,6 +46,7 @@ import {
 import { DeviceType, FolderType } from "@docspace/shared/enums";
 import { TTheme } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 import type FilesActionStore from "SRC_DIR/store/FilesActionsStore";
+import type PluginStore from "SRC_DIR/store/PluginStore";
 
 export type FilesSelectorProps = TSelectorHeader & {
 	isPanelVisible: boolean;
@@ -99,6 +100,9 @@ export type FilesSelectorProps = TSelectorHeader & {
 	theme: TTheme;
 
 	selection: (TFolder | TFile)[];
+	pluginSectionItems?: PluginStore["filesSelectorItemsList"];
+	getPluginIconUrl: PluginStore["getPluginIconUrl"];
+	dispatchPluginMessage: PluginStore["dispatchMessage"];
 	extsFilesVectorized: string[];
 	vectorizationEnabled: boolean;
 	disabledItems: string[] | number[];

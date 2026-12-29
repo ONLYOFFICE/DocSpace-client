@@ -49,6 +49,7 @@ import { RoomTile } from "@onlyoffice/apps-ui-kit/components/tiles/room-tile";
 import { TemplateTile } from "@onlyoffice/apps-ui-kit/components/tiles/template-tile";
 import AiProjectTile from "./AiProjectTile";
 import AiSourceRoomTile from "./AiSourceRoomTile";
+import SkillIcon from "SRC_DIR/components/SkillIcon";
 import SkillTilePreview from "./SkillTilePreview";
 
 import SpaceQuota from "SRC_DIR/components/SpaceQuota";
@@ -176,6 +177,7 @@ const FileTile = (props) => {
       badgeUrl={badgeUrl}
       encrypted={item.encrypted}
       badgeIconColor={badgeIconColor}
+      isWebsite={item.isWebsite}
     />
   );
 
@@ -338,6 +340,25 @@ const FileTile = (props) => {
               {quickButtonsComponent}
             </div>
           }
+          thumbnailClick={onFilesClick}
+        />
+      );
+
+    // A website has no file type to take a picture from: its tile shows the
+    // globe its row and the Info panel show. The quick buttons hold the mark
+    // of an indexing that failed, as a file's tile does.
+    if (item.isWebsite)
+      return (
+        <FileTileComponent
+          {...commonProps}
+          key={item.id}
+          temporaryIcon={
+            <div className={styles.websitePreview}>
+              <SkillIcon kind="website" size={96} />
+            </div>
+          }
+          thumbnail=""
+          contentElement={quickButtonsComponent}
           thumbnailClick={onFilesClick}
         />
       );

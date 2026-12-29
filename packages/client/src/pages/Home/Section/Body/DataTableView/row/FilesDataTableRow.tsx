@@ -199,6 +199,7 @@ const FilesRow = (props: TFilesDataTableRowProps & THocProps) => {
       badgeUrl={badgeUrl}
       encrypted={"encrypted" in item ? item.encrypted : undefined}
       badgeIconColor={badgeIconColor}
+      isWebsite={"isWebsite" in item ? item.isWebsite : undefined}
       className={classNames({ "icon-with-index-column": isIndexing })}
     />
   );

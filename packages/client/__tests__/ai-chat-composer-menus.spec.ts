@@ -77,9 +77,8 @@ test.describe.configure({ mode: "default" });
 
 /**
  * The composer's menus for the sources of a chat (`ai-chat-source-menus`):
- * the "+" menu's Skill sets, Knowledge bases and Working folders, and the slash
- * menu, which lists the skills and, under them, the knowledge bases and the
- * working folders.
+ * the "+" menu's Skill sets and Knowledge bases, and the slash menu, which
+ * lists the skills.
  *
  * A chat on the default agent (the Rooms list's chat panel) starts with the
  * sources its draft keeps in the browser (`aiChatDraftSourcesStorage`); a
@@ -141,7 +140,11 @@ const CONTRACTS_2026: AiChatThreadSourceMock = {
 
 type Sources = Parameters<typeof aiChatDraftSourcesStorage>[1];
 
-/** The two sets, a knowledge base, a room and a folder. */
+/**
+ * The two sets and a knowledge base. The room and the folder are what a
+ * conversation saved as its working folders before the chat stopped taking
+ * them: they are dropped as the chat opens and are listed nowhere.
+ */
 const ALL_SOURCES: Sources = {
   skillSets: [DOCUMENT_ASSISTANT, SALES_ASSISTANT],
   knowledgeBases: [COMPANY_POLICIES],
@@ -191,7 +194,7 @@ const openPlusMenu = async (page: Page) => {
 /** Opens a source entry's list beside the "+" menu (desktop: on hover). */
 const openPlusList = async (
   page: Page,
-  section: "skills" | "knowledge" | "data-sources",
+  section: "skills" | "knowledge",
 ) => {
   if (!(await plusMenu(page).isVisible())) await openPlusMenu(page);
   // The chat panel sits at the window's right edge, so the list opens to
@@ -243,8 +246,19 @@ const skillRow = (list: Locator, label: string) =>
   skills(list).filter({ hasText: new RegExp(`^\\s*${label}\\s*$`) });
 const setRow = (list: Locator, name: string) =>
   sets(list).filter({ hasText: name });
-const setGroup = (list: Locator, name: string) =>
-  list.getByRole("group", { name });
+const backToSkillSets = async (list: Locator) => {
+  const back = list.getByTestId("dropdown-back-button");
+  if (await back.isVisible()) await back.click();
+};
+const openSkillSet = async (page: Page, list: Locator, name: string) => {
+  await backToSkillSets(list);
+  await setRow(list, name).click();
+  const set = page
+    .getByTestId("composer-skills-set-skills")
+    .and(page.getByRole("group", { name }));
+  await expect(set).toBeVisible();
+  return set;
+};
 
 const setNames = (list: Locator) => sets(list).allInnerTexts();
 const skillLabels = (list: Locator) =>
@@ -331,7 +345,7 @@ test.describe("AI chat composer: the default agent", () => {
   });
 
   // Spec: ai-chat-source-menus, "Sources in the \"+\" menu"
-  test("Desktop: the + menu lists the sources after its file entries, and Working folders opens its list beside the menu", async ({
+  test("Desktop: the + menu lists the sources after its file entries, without working folders, and Knowledge bases opens its list beside the menu", async ({
     page,
     baseUrl,
     mockRequest,
@@ -342,15 +356,17 @@ test.describe("AI chat composer: the default agent", () => {
     await openDefaultChat(page, baseUrl);
     await openPlusMenu(page);
 
-    // Skill sets and Knowledge bases in one group, Working folders in the
-    // next, then web search. It is not set up on this portal, so its row
-    // offers to set it up and there is no switch.
+    // Skill sets and Knowledge bases in one group, then web search. It is
+    // not set up on this portal, so its row offers to set it up and there is
+    // no switch.
     const order = [
       "attachment-menu-skills",
       "attachment-menu-knowledge",
-      "attachment-menu-data-sources",
       "attachment-menu-set-up-web-search",
     ];
+    // Spec: ai-chat-source-menus, "Working folders saved earlier" - the room
+    // and the folder the conversation's record still holds bring no entry.
+    await expect(page.getByTestId("attachment-menu-data-sources")).toHaveCount(0);
     await expect(page.getByTestId("attachment-menu-web-search")).toHaveCount(0);
     const tops: number[] = [];
     for (const id of order) {
@@ -363,7 +379,7 @@ test.describe("AI chat composer: the default agent", () => {
     // Beside the menu, not in its place: the menu stays open, and the list
     // reaches past its side. The panel at the window's right edge leaves no
     // room on either side, so the list opens to the left over the menu.
-    const list = await openPlusList(page, "data-sources");
+    const list = await openPlusList(page, "knowledge");
     await expect(plusMenu(page)).toBeVisible();
     const menuBox = await plusMenu(page).boundingBox();
     const listBox = await list.boundingBox();
@@ -390,23 +406,17 @@ test.describe("AI chat composer: the default agent", () => {
       DOCUMENT_ASSISTANT.name,
       SALES_ASSISTANT.name,
     ]);
+    const documentSkills = await openSkillSet(
+      page,
+      list,
+      DOCUMENT_ASSISTANT.name,
+    );
     await expect
-      .poll(async () =>
-        trimmed(
-          await setGroup(list, DOCUMENT_ASSISTANT.name)
-            .getByTestId("composer-skills-menu-item-name")
-            .allInnerTexts(),
-        ),
-      )
+      .poll(async () => trimmed(await skillLabels(documentSkills)))
       .toEqual(["Document summary", "Draft proposal", "Contract review"]);
+    const salesSkills = await openSkillSet(page, list, SALES_ASSISTANT.name);
     await expect
-      .poll(async () =>
-        trimmed(
-          await setGroup(list, SALES_ASSISTANT.name)
-            .getByTestId("composer-skills-menu-item-name")
-            .allInnerTexts(),
-        ),
-      )
+      .poll(async () => trimmed(await skillLabels(salesSkills)))
       .toEqual(["Ticket reply", "Sales summary"]);
   });
 
@@ -425,8 +435,9 @@ test.describe("AI chat composer: the default agent", () => {
     const list = await openPlusList(page, "skills");
 
     await expect(setRow(list, DOCUMENT_ASSISTANT.name)).toBeVisible();
-    await expect(skills(list)).toHaveCount(3);
     await expect(setRow(list, EMPTY_SET.name)).toHaveCount(0);
+    const set = await openSkillSet(page, list, DOCUMENT_ASSISTANT.name);
+    await expect(skills(set)).toHaveCount(3);
   });
 
   // Spec: ai-chat-source-menus, "Calling a skill from a list"
@@ -440,16 +451,21 @@ test.describe("AI chat composer: the default agent", () => {
 
     await openDefaultChat(page, baseUrl);
     await input(page).fill("Check this");
-    const list = await openPlusList(page, "skills");
+    const openDocumentSet = async () =>
+      openSkillSet(
+        page,
+        await openPlusList(page, "skills"),
+        DOCUMENT_ASSISTANT.name,
+      );
 
-    await skillRow(list, "Contract review").click();
+    await skillRow(await openDocumentSet(), "Contract review").click();
     await expect(input(page)).toHaveValue("Check this /contract-review ");
     // The pick closes the "+" menu (ai-chat 4a944ec3, 1.0.2-progress.82).
     await expect(plusMenu(page)).toBeHidden();
 
     // Opened again, the list marks the skill called, with no tick drawn and
     // no "Added" label (ai-chat 1d8bcd0d, 1.0.2-progress.81).
-    const reopened = await openPlusList(page, "skills");
+    const reopened = await openDocumentSet();
     await expect(skillRow(reopened, "Contract review")).toHaveAttribute(
       "aria-checked",
       "true",
@@ -477,10 +493,10 @@ test.describe("AI chat composer: the default agent", () => {
 
     // Pick a called skill: its call leaves the draft, the menu closes and
     // the mark goes.
-    await skillRow(await openPlusList(page, "skills"), "Contract review").click();
+    await skillRow(await openDocumentSet(), "Contract review").click();
     await expect(input(page)).not.toHaveValue(/\/contract-review/);
     await expect(plusMenu(page)).toBeHidden();
-    const again = await openPlusList(page, "skills");
+    const again = await openDocumentSet();
     await expect(skillRow(again, "Contract review")).toHaveAttribute(
       "aria-checked",
       "false",
@@ -518,7 +534,8 @@ test.describe("AI chat composer: the default agent", () => {
       "Manage skill sets...",
     );
 
-    // The knowledge bases and the working folders are in the "+" menu only.
+    // The knowledge bases are in the "+" menu only, and a working folder
+    // saved earlier is listed nowhere.
     await expect(menu).not.toContainText(COMPANY_POLICIES.name);
     await expect(menu).not.toContainText(CONTRACTS_2026.name);
     await expect(menu).not.toContainText("Manage knowledge bases...");
@@ -682,21 +699,32 @@ test.describe("AI chat composer: the default agent", () => {
 
     await openDefaultChat(page, baseUrl);
     // Each pick closes the "+" menu, so it is opened again for the next one.
-    await setGroup(await openPlusList(page, "skills"), DOCUMENT_ASSISTANT.name)
-      .getByTestId("composer-skills-menu-item")
-      .click();
-    await setGroup(await openPlusList(page, "skills"), SALES_ASSISTANT.name)
-      .getByTestId("composer-skills-menu-item")
-      .click();
+    for (const { name } of [DOCUMENT_ASSISTANT, SALES_ASSISTANT]) {
+      const set = await openSkillSet(
+        page,
+        await openPlusList(page, "skills"),
+        name,
+      );
+      await skills(set).click();
+      await expect(plusMenu(page)).toBeHidden();
+    }
     await expect(input(page)).toHaveValue("/summary /summary ");
     const list = await openPlusList(page, "skills");
-    await expect(list.locator('[aria-checked="true"]')).toHaveCount(2);
+    for (const { name } of [SALES_ASSISTANT, DOCUMENT_ASSISTANT]) {
+      await expect(
+        skills(await openSkillSet(page, list, name)),
+      ).toHaveAttribute("aria-checked", "true");
+    }
 
+    await backToSkillSets(list);
     await setRow(list, DOCUMENT_ASSISTANT.name)
       .getByTestId("composer-skills-menu-set-remove")
       .click();
     await expect(input(page)).toHaveValue(/^\s*\/summary\s*$/);
-    await expect(list.locator('[aria-checked="true"]')).toHaveCount(1);
+    await expect(setRow(list, DOCUMENT_ASSISTANT.name)).toHaveCount(0);
+    await expect(
+      skills(await openSkillSet(page, list, SALES_ASSISTANT.name)),
+    ).toHaveAttribute("aria-checked", "true");
   });
 
   // Spec: ai-chat-source-menus, "Knowledge bases list"
@@ -755,80 +783,6 @@ test.describe("AI chat composer: the default agent", () => {
       list.getByRole("button", { name: `Remove ${COMPANY_POLICIES.name}` }),
     ).toBeVisible();
     await expect(list).not.toContainText("Manage knowledge bases...");
-  });
-
-  // Spec: ai-chat-source-menus, "Working folders list"
-  test("A room and a folder: flat rows, the room first and the folder second, then the place the chat is open in, each with its remove control", async ({
-    page,
-    baseUrl,
-    mockRequest,
-  }) => {
-    useDefaultChat(mockRequest);
-    await connectSources(page, OWNER_ID, ALL_SOURCES);
-
-    await openDefaultChat(page, baseUrl);
-    const list = await openPlusList(page, "data-sources");
-    await expect(
-      list.getByTestId("attachment-menu-data-sources-title"),
-    ).toHaveText(/working folders/i);
-    await expect(
-      list.getByTestId("attachment-menu-data-sources-hint"),
-    ).toBeVisible();
-    // The Manage working folders... row under them shares the rows' test id.
-    const rows = list
-      .getByTestId("attachment-menu-data-sources-item")
-      .filter({ hasNotText: "Manage working folders..." });
-    // Spec: ai-chat-source-menus, "Chat opened from the Rooms list" - the
-    // place the chat is open in is kept among its working folders
-    // (`contextFolder`) after the connected ones: the rounds are sent with it.
-    await expect(rows).toHaveCount(3);
-    await expect(rows.nth(0)).toContainText(DESIGN_FOR_MARKETING.name);
-    await expect(rows.nth(1)).toContainText(CONTRACTS_2026.name);
-    await expect(rows.nth(2)).toContainText("Rooms");
-    for (const name of [DESIGN_FOR_MARKETING.name, CONTRACTS_2026.name, "Rooms"]) {
-      await expect(
-        list.getByRole("button", { name: `Remove ${name}` }),
-      ).toBeVisible();
-    }
-    // No further level under a row.
-    await expect(
-      list.getByTestId("attachment-menu-data-sources-item-submenu-button"),
-    ).toHaveCount(0);
-
-    // The room icon on the room, the folder icon on the folder.
-    await expectElementScreenshot(list, [
-      "desktop",
-      "ai-chat-composer-menus",
-      "data-sources-list.png",
-    ]);
-  });
-
-  // Spec: ai-chat-source-menus, "Working folders limit"
-  test("Twenty connected: + > Working folders shows them with their remove controls and no Manage working folders row", async ({
-    page,
-    baseUrl,
-    mockRequest,
-  }) => {
-    const twenty = Array.from({ length: 20 }, (_, index) => ({
-      id: 5200 + index,
-      name: `Folder ${index + 1}`,
-      kind: "folder" as const,
-    }));
-    useDefaultChat(mockRequest);
-    await connectSources(page, OWNER_ID, {
-      skillSets: [DOCUMENT_ASSISTANT],
-      dataSources: twenty,
-    });
-
-    await openDefaultChat(page, baseUrl);
-    const list = await openPlusList(page, "data-sources");
-    await expect(list.getByTestId("attachment-menu-data-sources-item")).toHaveCount(
-      20,
-    );
-    await expect(
-      list.getByTestId("attachment-menu-data-sources-item-action"),
-    ).toHaveCount(20);
-    await expect(list).not.toContainText("Manage working folders...");
   });
 
   // Spec: ai-chat-source-menus, "Manage rows"
@@ -983,9 +937,14 @@ test.describe("AI chat composer: a chat on an agent", () => {
     await expect.poll(async () => trimmed(await setNames(list))).toEqual(
       AGENT_SET_NAMES,
     );
-    await expect.poll(async () => trimmed(await skillLabels(list))).toEqual(
-      AGENT_SKILL_LABELS,
-    );
+    const playbook = await openSkillSet(page, list, SALES_PLAYBOOK.title);
+    await expect
+      .poll(async () => trimmed(await skillLabels(playbook)))
+      .toEqual(["Pitch builder", "Follow up writer"]);
+    const legalTone = await openSkillSet(page, list, LEGAL_TONE.title);
+    await expect
+      .poll(async () => trimmed(await skillLabels(legalTone)))
+      .toEqual(["Legal tone"]);
     await expect(list.getByTestId("composer-skills-menu-set-remove")).toHaveCount(
       0,
     );

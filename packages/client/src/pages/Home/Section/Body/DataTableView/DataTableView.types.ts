@@ -47,6 +47,8 @@ export type TFilesTableItem = (TFile | TFolder) &
     Pick<TRoom, "logo" | "tags" | "isTemplate" | "isRoom" | "isArchive">
   > & {
     isPrivateRoom?: boolean;
+    /** A website of a knowledge base: a row that is no file. */
+    isWebsite?: boolean;
     icon?: string;
     isFolder?: boolean;
     fileExst?: string;

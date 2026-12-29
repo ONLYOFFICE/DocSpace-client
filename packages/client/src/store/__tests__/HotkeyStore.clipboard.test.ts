@@ -23,7 +23,8 @@ type TItem = {
   fileExst?: string;
   isFolder?: boolean;
   encrypted?: boolean;
-  security: { Copy: boolean; Move: boolean };
+  isWebsite?: boolean;
+  security: { Copy?: boolean; Move?: boolean; Read?: boolean };
 };
 
 const file = (id: number): TItem => ({
@@ -424,5 +425,36 @@ describe("HotkeyStore - files pasted from the computer", () => {
     };
     expect(s.createFoldersTree).toHaveBeenCalledWith(t, [pasted], privateRoom);
     expect(s.startUpload).toHaveBeenCalledWith([pasted], privateRoom, t);
+  });
+});
+
+describe("HotkeyStore - a website of a knowledge base in the selection", () => {
+  const website = (id: number): TItem => ({
+    id,
+    title: `example.com/${id}`,
+    isWebsite: true,
+    security: { Read: true },
+  });
+
+  it("cut and copy take the rest of the selection, without the website", () => {
+    for (const cut of [true, false]) {
+      vi.clearAllMocks();
+      const s = setup();
+      s.goTo(location.myDocuments(5));
+      s.clip([website(9), file(1), folder(2)], cut);
+
+      expect(s.filesStore.hotkeysClipboard).toEqual([file(1), folder(2)]);
+      expect(s.store.hotkeysClipboardAction).toBe(cut ? "move" : "copy");
+      expect(toastr.success).toHaveBeenCalledWith("AddedToClipboard: 2");
+    }
+  });
+
+  it("a selection of websites only is not taken", () => {
+    const s = setup();
+    s.goTo(location.myDocuments(5));
+    s.clip([website(9)], true);
+
+    expect(s.filesStore.setHotkeysClipboard).not.toHaveBeenCalled();
+    expect(toastr.success).not.toHaveBeenCalled();
   });
 });

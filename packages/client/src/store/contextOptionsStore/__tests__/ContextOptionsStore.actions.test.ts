@@ -306,6 +306,39 @@ describe("ContextOptionsStore — delete from the menu of a selection", () => {
   });
 });
 
+describe("ContextOptionsStore — move from the menu of a selection", () => {
+  const website = {
+    id: 9,
+    isWebsite: true,
+    security: { Read: true, Delete: true },
+    contextOptions: ["open-website", "delete"],
+  };
+  const file = (moveTo: boolean) => ({
+    id: 1,
+    fileExst: ".docx",
+    security: {},
+    contextOptions: moveTo ? ["move-to", "delete"] : ["delete"],
+  });
+  const moveDisabled = (selection: object[]) =>
+    (
+      createTestContextOptionsStore({
+        filesStore: { isThirdPartySelection: false, selection },
+      }).getGroupContextOptions(t) as Array<{
+        key?: string;
+        disabled?: boolean;
+      }>
+    ).find((option) => option.key === "move-to")?.disabled;
+
+  it("a website does not block the move of the rest of the selection", () => {
+    expect(moveDisabled([website, file(true)])).toBe(false);
+    expect(moveDisabled([website, file(false)])).toBe(true);
+  });
+
+  it("a selection of websites only cannot be moved", () => {
+    expect(moveDisabled([website])).toBe(true);
+  });
+});
+
 describe("ContextOptionsStore — delete from the menu of the open folder", () => {
   it("Confirmation disabled in settings", () => {
     const { store, setDeleteDialogVisible, deleteAction } = deleteSetup(true);

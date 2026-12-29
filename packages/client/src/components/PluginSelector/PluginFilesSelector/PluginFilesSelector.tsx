@@ -40,6 +40,7 @@ import type {
   FilesSecurity,
   Security,
   TFilesSelector,
+  TFilesSelectorSectionSubmit,
 } from "@onlyoffice/docspace-plugin-sdk";
 
 import FilesSelector from "@onlyoffice/apps-ui-kit/selectors/Files";
@@ -55,6 +56,7 @@ import type { SdkFolderType } from "@onlyoffice/apps-ui-kit/selectors/Files/File
 import PluginStore from "SRC_DIR/store/PluginStore";
 import FilesSettingsStore from "SRC_DIR/store/FilesSettingsStore";
 import SelectedFolderStore from "SRC_DIR/store/SelectedFolderStore";
+import toPluginSection from "SRC_DIR/components/FilesSelector/toPluginSection";
 import { getRoomSectionTreeFolders } from "SRC_DIR/components/FilesSelector/utils";
 
 type Props = {
@@ -69,6 +71,7 @@ type InjectedProps = {
   disabledCreatePublicRoom: boolean;
   withRoomsTreeFolder: boolean;
   withFormsTreeFolder: boolean;
+  getPluginIconUrl: PluginStore["getPluginIconUrl"];
 };
 
 const PluginFilesSelector = ({
@@ -79,6 +82,7 @@ const PluginFilesSelector = ({
   disabledCreatePublicRoom,
   withRoomsTreeFolder,
   withFormsTreeFolder,
+  getPluginIconUrl,
   pluginName,
 }: Props) => {
   const { t } = useTranslation(["Common"]);
@@ -102,6 +106,7 @@ const PluginFilesSelector = ({
     withAIChat,
     isMultiSelect,
     filterParam,
+    sections,
   } = selectorProps;
 
   const onLoadEvent = useEffectEvent(async () => {
@@ -173,6 +178,14 @@ const PluginFilesSelector = ({
     return isDisabled;
   };
 
+  const extraSections = sections?.map((section) => ({
+    ...toPluginSection(section, (icon) => getPluginIconUrl!(pluginName, icon)),
+    onSubmit: async (selection: TFilesSelectorSectionSubmit) => {
+      const message = await section.onSubmit(selection);
+      dispatchMessage({ message, pluginName });
+    },
+  }));
+
   const {
     onBackClick: onBackClickCb,
     withBackButton,
@@ -233,6 +246,7 @@ const PluginFilesSelector = ({
       withAIRoomsTreeFolder={!!withAIChat}
       withRoomsTreeFolder={withRoomsTreeFolder}
       withFormsTreeFolder={withFormsTreeFolder}
+      extraSections={extraSections}
       isThirdParty={false}
       currentFolderId={currentFolderId ?? ""}
       footerCheckboxLabel={footerCheckboxLabel ?? ""}
@@ -260,7 +274,7 @@ const PluginFilesSelector = ({
 };
 
 export default inject<TStore>(
-  ({ filesSettingsStore, selectedFolderStore, appsStore }) => {
+  ({ filesSettingsStore, selectedFolderStore, appsStore, pluginStore }) => {
     const { getIcon, isExternalShareRestricted, externalShareApplyToRooms } =
       filesSettingsStore;
     const { rootFolderType } = selectedFolderStore;
@@ -268,6 +282,7 @@ export default inject<TStore>(
     return {
       getIcon,
       rootFolderType,
+      getPluginIconUrl: pluginStore.getPluginIconUrl,
       disabledCreatePublicRoom:
         isExternalShareRestricted && externalShareApplyToRooms,
       ...getRoomSectionTreeFolders(appsStore.isInstalled, {}),

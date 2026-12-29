@@ -108,6 +108,25 @@ describe("FilesActionsStore — delete/download/duplicate (batch 8)", () => {
     expect(openUrl).toHaveBeenCalledTimes(1);
   });
 
+  it("downloadAction leaves a website of the selection out", async () => {
+    const openUrl = vi.fn();
+    const store = createTestFilesActionsStore({
+      settingsStore: { openUrl },
+      filesStore: {
+        selection: [
+          { id: "website-7", isWebsite: true, isFolder: false, fileExst: "", security: { Read: true } },
+          { id: 1, isFolder: false, fileExst: ".docx", viewUrl: "http://x/1", security: { Download: true } },
+        ],
+        bufferSelection: null,
+      },
+    });
+    await store.downloadAction("label");
+    // Only the file is left, so it is downloaded as a single file.
+    expect(openUrl).toHaveBeenCalledTimes(1);
+    expect(openUrl.mock.calls[0][0]).toBe("http://x/1");
+    expect(downloadFiles).not.toHaveBeenCalled();
+  });
+
   it("duplicateAction returns early for a folder in a Privacy room", async () => {
     const p = progress();
     const store = createTestFilesActionsStore({

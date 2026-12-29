@@ -67,6 +67,7 @@ import type {
 import type { TFile, TOperation } from "@docspace/shared/api/files/types";
 import i18n from "../../i18n";
 import { resolveOwnKeysForAction } from "SRC_DIR/helpers/ownKeyListNotice";
+import { withoutWebsites } from "../filesStore/knowledgeWebsites.helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type { TActionItem, TDownloadTranslations } from "../FilesActionsStore";
 
@@ -251,7 +252,7 @@ self: FilesActionStore,label: string, item?: Nullable<TActionItem>
 
   // with no selection at all the old JS crashed on
   // `null.length` below; the erased cast keeps that behavior.
-  const selection = (
+  const rawSelection = (
     item
       ? [item]
       : self.filesStore.selection.length
@@ -260,6 +261,10 @@ self: FilesActionStore,label: string, item?: Nullable<TActionItem>
           ? [bufferSelection]
           : null
   ) as TActionItem[];
+
+  // A website of a knowledge base has nothing to download: it is left out,
+  // so its row id never goes to the server as a file's.
+  const selection = rawSelection && withoutWebsites(rawSelection);
 
   if (!selection.length) return;
 

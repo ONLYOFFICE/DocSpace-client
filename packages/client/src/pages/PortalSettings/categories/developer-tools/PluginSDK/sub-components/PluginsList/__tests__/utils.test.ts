@@ -48,6 +48,7 @@ const {
   getAuthorAvatarRole,
   getAuthorName,
   getPluginImageUrl,
+  getPluginRowDetails,
   getPluginRowNote,
   readHiddenColumns,
   saveHiddenColumns,
@@ -185,6 +186,36 @@ describe("getAuthorName", () => {
     expect(getAuthorName({ system: true } as TPluginRow)).toBe(
       "brand:OrganizationName",
     );
+  });
+});
+
+describe("getPluginRowDetails", () => {
+  const t = ((key: string) => key) as unknown as TTranslation;
+
+  it("joins the author, the access and the version, marking the user's own plugin", () => {
+    const own = {
+      owner: "me",
+      system: false,
+      createBy: { displayName: "Anna" },
+      version: "1.0.0",
+    } as TPluginRow;
+
+    expect(getPluginRowDetails(t, own, true)).toBe(
+      "Anna (Common:MeLabel) | WebPlugins:AccessPersonal | 1.0.0",
+    );
+    expect(getPluginRowDetails(t, { ...own, owner: "workspace" }, false)).toBe(
+      "Anna | WebPlugins:AccessWorkspace | 1.0.0",
+    );
+  });
+
+  it("leaves out an author that is not known", () => {
+    expect(
+      getPluginRowDetails(
+        t,
+        { owner: "workspace", version: "1.0.0" } as TPluginRow,
+        false,
+      ),
+    ).toBe("WebPlugins:AccessWorkspace | 1.0.0");
   });
 });
 

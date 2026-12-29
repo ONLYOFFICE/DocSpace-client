@@ -192,6 +192,7 @@ const AI_SOURCE_TRANSACTIONS = [
   ["Folder", "Reports"],
   ["File", "Budget.xlsx"],
   ["Form", "Onboarding"],
+  ["KnowledgeBase", "Handbook"],
 ].map(([sourceType, sourceTitle], index) =>
   transaction({
     date: `2025-12-0${9 - index}T10:00:00.0000000Z`,
@@ -209,10 +210,10 @@ const AI_SOURCE_TRANSACTIONS = [
 
 AI_SOURCE_TRANSACTIONS.push(
   transaction({
-    date: "2025-12-04T10:00:00.0000000Z",
+    date: "2025-12-03T10:00:00.0000000Z",
     description: "AI services",
     details: "Requests",
-    sourceId: "6",
+    sourceId: "7",
     sourceType: "Room",
     serviceUnit: "requests",
     quantity: 7,
@@ -220,7 +221,7 @@ AI_SOURCE_TRANSACTIONS.push(
     debit: 0.07,
   }),
   transaction({
-    date: "2025-12-03T10:00:00.0000000Z",
+    date: "2025-12-02T10:00:00.0000000Z",
     description: "AI services",
     details: "Requests",
     serviceUnit: "requests",
@@ -1501,6 +1502,9 @@ test.describe("Add-on pages with a transaction history", () => {
     ).toBeVisible();
     await expect(
       page.getByText("Form space: Onboarding", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Knowledge base: Handbook", { exact: true }),
     ).toBeVisible();
     await expect(page.getByText("Room", { exact: true })).toBeVisible();
     await expect(page.getByText("-$0.05", { exact: true })).toBeVisible();

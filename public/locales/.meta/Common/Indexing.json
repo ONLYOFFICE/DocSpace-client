@@ -3,7 +3,7 @@
   "content": "Indexing",
   "content_en_sha1_hash": "9951861c21df18489a5872209655d6f9039b5e2a",
   "created_at": "2026-11-18T08:35:44.380Z",
-  "updated_at": "2026-12-02T16:00:44.926Z",
+  "updated_at": "2026-12-23T13:21:48.518Z",
   "comment": {
     "text": "Short status label: a small badge beside a knowledge base or a file while its content is being indexed for AI search, and the Status value in Details. Progressive form (in progress), keep it very short for a narrow badge.",
     "is_auto": true,
@@ -14,7 +14,7 @@
     {
       "file_path": "/packages/client/src/components/KnowledgeBaseStatusBadge/index.tsx",
       "line_number": 70,
-      "context": "<Badge\n noHover\n isVersionBadge\n className={className}\n backgroundColor={themeIsBase ? globalColors.gray : globalColors.grayDark}\n label={t(\"Common:Indexing\")}\n borderRadius=\"50px\"\n color={globalColors.white}\n fontSize=\"9px\"\n fontWeight={700}\n dataTestId=\"knowledge-base-indexing-badge\"",
+      "context": "<Badge\n noHover\n isVersionBadge\n className={className}\n backgroundColor={themeIsBase ? globalColors.gray : globalColors.grayDark}\n label={t(\"Common:Indexing\")}\n // A word, not a version number: the default width cuts it.\n maxWidth=\"none\"\n borderRadius=\"50px\"\n color={globalColors.white}\n fontSize=\"9px\"",
       "module": "/packages/client"
     },
     {
@@ -25,8 +25,14 @@
     },
     {
       "file_path": "/packages/shared/components/badges/index.tsx",
-      "line_number": 534,
-      "context": "\"badge-version badge-version-current tablet-badge icons-group\",\n )}\n backgroundColor={\n themeIsBase ? globalColors.gray : globalColors.grayDark\n }\n label={t(\"Common:Indexing\")}\n borderRadius=\"50px\"\n color={globalColors.white}\n fontSize=\"9px\"\n fontWeight={700}\n data-tooltip-id={preparingForAITooltipId}",
+      "line_number": 306,
+      "context": "const getPreparingForAITooltipContent = () => {\n return (\n <div>\n <Text fontWeight={600} fontSize=\"12px\" lineHeight=\"16px\">\n {t(\"Common:Indexing\")}\n </Text>\n <Text fontSize=\"12px\" lineHeight=\"16px\">\n {isWebsite\n ? t(\"Common:WebsitePreparingForAIInfo\")\n : t(\"Common:PreparingForAIInfo\")}",
+      "module": "/packages/shared"
+    },
+    {
+      "file_path": "/packages/shared/components/badges/index.tsx",
+      "line_number": 306,
+      "context": "const getPreparingForAITooltipContent = () => {\n return (\n <div>\n <Text fontWeight={600} fontSize=\"12px\" lineHeight=\"16px\">\n {t(\"Common:Indexing\")}\n </Text>\n <Text fontSize=\"12px\" lineHeight=\"16px\">\n {isWebsite\n ? t(\"Common:WebsitePreparingForAIInfo\")\n : t(\"Common:PreparingForAIInfo\")}",
       "module": "/packages/shared"
     }
   ],

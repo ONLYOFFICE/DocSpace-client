@@ -73,6 +73,7 @@ import FilesFilter from "@docspace/shared/api/files/filter";
 import { openingNewTab } from "@docspace/shared/utils/openingNewTab";
 import { getContactsView } from "SRC_DIR/helpers/contacts";
 import { createFolderNavigation } from "SRC_DIR/helpers/createFolderNavigation";
+import { setKnowledgeBaseSort } from "SRC_DIR/helpers/knowledgeBaseSort";
 import { hideInfoPanel } from "SRC_DIR/helpers/info-panel";
 import { isMarkdownFile } from "SRC_DIR/helpers/plugins/markdown";
 import { isSkillFile } from "@docspace/shared/utils/skillFile";
@@ -82,6 +83,8 @@ import { getEncryptedOpenRefusal } from "@docspace/shared/services/private-room/
 import type { TFile } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import { SECTION_ROOT_FOLDER_TYPES } from "./helpers";
+import { isWebsiteItem } from "../filesStore/knowledgeWebsites.helpers";
+import { openWebsite } from "../contextOptionsStore/websiteContextOptions.helpers";
 import type FilesActionStore from "../FilesActionsStore";
 import type {
   TActionItem,
@@ -253,6 +256,11 @@ self: FilesActionStore,item: {
       filter.sortBy = filterSharedRoomObj.sortBy;
       filter.sortOrder = filterSharedRoomObj.sortOrder;
     }
+  }
+
+  // A knowledge base opens by when its files and websites were added.
+  if (roomType === RoomsType.KnowledgeRoom) {
+    setKnowledgeBaseSort(filter);
   }
 
   const url = getCategoryUrl(categoryType, id);
@@ -534,6 +542,13 @@ self: FilesActionStore,
   e?: Parameters<typeof openingNewTab>[1],
 
 )=> {
+  // A website of a knowledge base opens as what it is: its address, in a tab
+  // of its own.
+  if (isWebsiteItem(item)) {
+    openWebsite(item.url);
+    return;
+  }
+
   if (
     item.external &&
     (item.isLinkExpired || (await self.isExpiredLinkAsync(item, true)))

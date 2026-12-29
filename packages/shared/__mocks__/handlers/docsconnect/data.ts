@@ -113,6 +113,15 @@ export const docsConnectConfigSuccess = () => ({
   server: { isAnonymousSupport: true, fileSizeLimit: 104857600 },
   wopi: { enable: false },
   ipFilter: { rules: [] },
+  converter: {
+    maxDownloadBytes: 209715200,
+    inputLimits: {
+      document: 104857600,
+      spreadsheet: 314572800,
+      presentation: 104857600,
+      diagram: 104857600,
+    },
+  },
 });
 
 export const docsConnectTenantInfoSuccess = (preset: DocsConnectPreset) => ({

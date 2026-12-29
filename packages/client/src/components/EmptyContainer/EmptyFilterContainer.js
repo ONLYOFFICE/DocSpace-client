@@ -51,12 +51,14 @@ import EmptyFilterAiDarkIcon from "PUBLIC_DIR/images/emptyFilter/empty.filter.ai
 import RoomsFilter from "@docspace/shared/api/rooms/filter";
 import FilesFilter from "@docspace/shared/api/files/filter";
 import { EmptyView } from "@docspace/shared/components/empty-view";
+import { RoomsType } from "@docspace/shared/enums";
 
 import {
   getAiEmptyFilterDescription,
   getAiWorkspaceListType,
   getAiWorkspaceTabUrl,
 } from "SRC_DIR/helpers/aiWorkspace";
+import { setKnowledgeBaseSort } from "SRC_DIR/helpers/knowledgeBaseSort";
 
 // import EmptyContainer from "./EmptyContainer";
 
@@ -155,6 +157,10 @@ const EmptyFilterContainer = ({
       navigate(`${location.pathname}?${newFilter.toUrlParams(userId)}`);
     } else {
       const newFilter = FilesFilter.getDefault({ isRecentFolder });
+
+      // A knowledge base returns to its own sort, not to the last
+      // modification, which it does not offer.
+      if (roomType === RoomsType.KnowledgeRoom) setKnowledgeBaseSort(newFilter);
 
       newFilter.folder = selectedFolderId;
 

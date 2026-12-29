@@ -141,6 +141,7 @@ export type TItem = {
   isArchive?: boolean;
   tags?: string[];
   pinned?: boolean;
+  newRoom?: boolean;
   viewAccessibility?: TFileViewAccessibility;
   mute?: boolean;
   inRoom?: boolean;
@@ -198,6 +199,12 @@ export type TItem = {
   folderUrl?: Nullable<string> | false;
   href?: Nullable<string> | false;
   isThirdPartyFolder?: boolean | string;
+  /** A website of a knowledge base: a row of its list that is no file. */
+  isWebsite?: boolean;
+  /** The server's id of the website; the row's own `id` is a string of it. */
+  websiteId?: number;
+  /** The address of the website. */
+  url?: string;
   isEditing?: boolean;
   thirdPartyIcon?: string;
   providerType?: RoomsProviderType;

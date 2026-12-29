@@ -68,6 +68,8 @@ const KnowledgeBaseStatusBadge = ({
         className={className}
         backgroundColor={themeIsBase ? globalColors.gray : globalColors.grayDark}
         label={t("Common:Indexing")}
+        // A word, not a version number: the default width cuts it.
+        maxWidth="none"
         borderRadius="50px"
         color={globalColors.white}
         fontSize="9px"

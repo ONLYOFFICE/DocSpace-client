@@ -125,6 +125,20 @@ describe("FilesStore.getFilesChecked — characterization", () => {
   });
 });
 
+describe("FilesStore.getFilesChecked — websites of a knowledge base", () => {
+  it("Files only leaves a website out: its row has no parentId either", () => {
+    const store = createTestFilesStore();
+    store.activeFiles = [];
+    store.activeFolders = [];
+    const website = { id: "website-3", isWebsite: true } as never;
+
+    expect(
+      store.getFilesChecked(website, FilterType.FilesOnly.toString()),
+    ).toBeFalsy();
+    expect(store.getFilesChecked(website, "all")).toBe(true);
+  });
+});
+
 describe("FilesStore.getFilesBySelected — characterization", () => {
   it("keeps only items that pass getFilesChecked", () => {
     const store = createTestFilesStore();

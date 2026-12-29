@@ -72,6 +72,7 @@ import InfoPanelStore from "SRC_DIR/store/InfoPanelStore";
 import type AppsStore from "SRC_DIR/store/AppsStore";
 import type PluginStore from "SRC_DIR/store/PluginStore";
 
+import { isWebsiteItem } from "SRC_DIR/store/filesStore/knowledgeWebsites.helpers";
 import { FilesSelectorProps } from "./FilesSelector.types";
 import usePluginSections from "./usePluginSections";
 import { usePickerFileTitles } from "@docspace/shared/hooks/usePickerFileTitles";
@@ -814,6 +815,8 @@ export default inject(
     // FilesStore selection/filesList entries are view-model
     // items (TItem); the erased cast keeps this component's raw-entity
     // annotation unchanged (type-only).
+    // A website of a knowledge base is no file and no folder: it is neither
+    // copied nor moved, and its row id must not reach the operation as one.
     const selections: (TFile | TFolder | TRoom) & { isEditing: boolean }[] = (
       isMove || isCopy || isRestoreAll || isRestore
         ? isRestoreAll
@@ -826,6 +829,8 @@ export default inject(
                 ? [infoPanelSelection]
                 : []
         : []
+    ).filter(
+      (entry) => !isWebsiteItem(entry as { isWebsite?: boolean }),
     ) as unknown as (TFile | TFolder | TRoom) & { isEditing: boolean }[];
 
     // const sessionPath = window.sessionStorage.getItem("filesSelectorPath");

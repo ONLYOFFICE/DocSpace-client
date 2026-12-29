@@ -39,6 +39,7 @@ import { isSameEntity } from "@docspace/shared/utils/isSameEntity";
 
 import type { TFile } from "@docspace/shared/api/files/types";
 
+import { isWebsiteItem } from "./knowledgeWebsites.helpers";
 import type { TActiveItem, TItem, TRemovedRoomsTypes } from "./types";
 
 import type { default as FilesStore } from "../FilesStore";
@@ -85,7 +86,8 @@ export const isFileChecked = (
     case FilterType.ArchiveOnly.toString():
       return type === FileType.Archive;
     case FilterType.FilesOnly.toString():
-      return type || !file.parentId;
+      // A website row has no parentId either, but it is no file.
+      return !isWebsiteItem(file) && (type || !file.parentId);
     case `room-${(RoomsType as TRemovedRoomsTypes).FillingFormsRoom}`:
       return roomType === (RoomsType as TRemovedRoomsTypes).FillingFormsRoom;
     case `room-${RoomsType.CustomRoom}`:

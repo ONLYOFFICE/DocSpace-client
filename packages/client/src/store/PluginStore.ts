@@ -52,6 +52,7 @@ import type {
   IMediaViewer,
   IHtmlFrame,
   IFloatingOperationsButton,
+  INotificationCard,
 } from "@onlyoffice/docspace-plugin-sdk";
 
 import api from "@docspace/shared/api";
@@ -83,6 +84,7 @@ import defaultConfig from "PUBLIC_DIR/scripts/config.json";
 
 import type {
   IFloatingOperationsButtonClient,
+  INotificationCardClient,
   IContextMenuItem,
   IContextMenuItemClient,
   IContextMenuItemValidation,
@@ -271,6 +273,8 @@ class PluginStore {
 
   loadedFloatingOperations = new Set<string>();
 
+  notificationCards: Map<string, INotificationCardClient> = new Map();
+
   pluginDialogProps: null | IModalDialogClient = null;
 
   pluginSelectorProps: null | TSelectorProps = null;
@@ -368,6 +372,7 @@ class PluginStore {
       themeItems: observable.shallow,
       settingsTabItems: observable.shallow,
       articleBadgeItems: observable.shallow,
+      notificationCards: observable.shallow,
       itemBadgeItems: observable.shallow,
       filesSelectorItems: observable.shallow,
       pendingPersonalUploads: false,
@@ -769,6 +774,8 @@ class PluginStore {
       addPluginFloatingOperations: this.addPluginFloatingOperations,
       removePluginFloatingOperations: this.removePluginFloatingOperations,
       updatePluginFloatingOperations: this.updatePluginFloatingOperations,
+      showNotificationCard: this.showNotificationCard,
+      closeNotificationCard: this.closeNotificationCard,
       setPluginMediaViewerVisible: this.setPluginMediaViewerVisible,
       setPluginMediaViewerProps: this.setPluginMediaViewerProps,
       setReactPluginModalState: this.setReactPluginModalState,
@@ -857,6 +864,19 @@ class PluginStore {
     this.loadedFloatingOperations.delete(id);
   };
 
+  showNotificationCard = (card: INotificationCardClient) => {
+    const plugin = this.plugins.find((p) => p.name === card.pluginName);
+
+    if (!plugin?.enabled || plugin.status === PluginStatus.hide) return;
+
+    this.notificationCards.set(card.pluginName, card);
+  };
+
+  closeNotificationCard = (pluginName: string, id: string) => {
+    if (this.notificationCards.get(pluginName)?.id === id)
+      this.notificationCards.delete(pluginName);
+  };
+
   markFloatingOperationsLoaded = (id: string) => {
     if (this.loadedFloatingOperations.has(id)) return false;
     this.loadedFloatingOperations.add(id);
@@ -873,6 +893,10 @@ class PluginStore {
 
   get isNotPaidPeriod() {
     return this.currentTariffStatusStore?.isNotPaidPeriod;
+  }
+
+  get notificationCardsArray(): INotificationCardClient[] {
+    return Array.from(this.notificationCards.values());
   }
 
   get pluginFloatingOperationsArray(): IFloatingOperationsButtonClient[] {
@@ -969,6 +993,8 @@ class PluginStore {
     try {
       runInAction(() => {
         this.plugins = [];
+        // a card left here would keep the callbacks of the plugin instance that is dropped
+        this.notificationCards.clear();
       });
 
       const plugins = await api.plugins.getPlugins(null);
@@ -1484,6 +1510,8 @@ class PluginStore {
   /** Takes back everything `registerPluginItems` published. */
   private unregisterPluginItems = (plugin: TPlugin) => {
     const { scopes } = plugin;
+
+    this.notificationCards.delete(plugin.name);
 
     if (scopes.includes(PluginScopes.ContextMenu)) {
       this.deactivateContextMenuItems(plugin);
@@ -3105,6 +3133,22 @@ class PluginStore {
             message: {
               actions: [Actions.updateFloatingOperationsButton],
               floatingOperationsButtonProps: props,
+            },
+            pluginName,
+          }),
+        showNotificationCard: (props: INotificationCard) =>
+          this.dispatchMessage({
+            message: {
+              actions: [Actions.showNotificationCard],
+              notificationCardProps: props,
+            },
+            pluginName,
+          }),
+        closeNotificationCard: (id: string) =>
+          this.dispatchMessage({
+            message: {
+              actions: [Actions.closeNotificationCard],
+              notificationCardId: id,
             },
             pluginName,
           }),

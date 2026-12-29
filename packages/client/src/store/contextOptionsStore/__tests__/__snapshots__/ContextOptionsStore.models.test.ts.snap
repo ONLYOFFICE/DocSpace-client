@@ -54,7 +54,7 @@ exports[`ContextOptionsStore.getGroupContextOptions — characterization > build
   },
   {
     "key": "vectorization",
-    "label": "Common:Vectorization",
+    "label": "Common:IndexAgain",
   },
   {
     "key": "download",

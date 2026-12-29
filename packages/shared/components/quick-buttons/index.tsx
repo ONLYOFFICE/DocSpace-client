@@ -445,6 +445,11 @@ export const QuickButtons = memo((props: QuickButtonsProps) => {
             <FailedVectorizationBadge
               className={classNames("badge icons-group")}
               size="medium"
+              info={
+                "isWebsite" in item && item.isWebsite
+                  ? t("Common:WebsitePreparationForAIFailedInfo")
+                  : undefined
+              }
               onRetryVectorization={onRetryVectorization}
               withRetryVectorization={hasRetryVectorizationAccess}
             />

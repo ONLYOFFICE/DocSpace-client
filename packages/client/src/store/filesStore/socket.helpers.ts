@@ -256,8 +256,19 @@ export async function wsModifyFolderCreateImpl(
     if (countsHere && !isRoom) countIt();
     let droppedByScope = false;
 
+    const highlightNewRoom = (id: number | string) => {
+      const room = self.folders.find((x) => x.id == id);
+      if (room && "newRoom" in room && room.newRoom)
+        self.setHighlightFile({ highlightFileId: id, isFileHasExst: true });
+    };
+
     try {
       const foundIndex = self.folders.findIndex((x) => x.id == opt?.id);
+
+      if (foundIndex > -1 && folder?.roomType) {
+        await self.refreshFolder(folder.id, true);
+        highlightNewRoom(folder.id);
+      }
 
       if (foundIndex > -1 || !folder) return;
 
@@ -312,6 +323,8 @@ export async function wsModifyFolderCreateImpl(
         self.setFilter(newFilter);
         self.setFolders(newFolders);
       });
+
+      highlightNewRoom(folderInfo.id);
     } finally {
       if (countsHere && isRoom && !droppedByScope) countIt();
     }
@@ -338,6 +351,11 @@ export async function syncSelectedFolderCountsImpl(self: FilesStore) {
   runInAction(() => {
     self.selectedFolderStore.setFilesCount(folder.filesCount);
     self.selectedFolderStore.setFoldersCount(folder.foldersCount);
+    // A knowledge base alone carries the number of its websites: the folder
+    // read by its id is then the room.
+    const { websitesCount } = folder as Partial<TRoom>;
+    if (typeof websitesCount === "number")
+      self.selectedFolderStore.setWebsitesCount(websitesCount);
   });
 }
 
@@ -370,7 +388,7 @@ export function refreshFolderImpl(
   id: number | string,
   skipRedirect = false,
 ) {
-  api.files
+  return api.files
     .getFolderInfo(id, skipRedirect)
     .then((response) => {
       const folderInfo = {
@@ -605,6 +623,19 @@ export function wsChangeFolderAccessRightsImpl(
 
   self.refreshFolder(selectedId!);
   self.refreshFiles();
+}
+
+/**
+ * Vectorization or web search was set up or turned off on the portal: what
+ * may be added to a knowledge base and indexed again depends on both, so the
+ * open one is read again with its rights and those of its rows.
+ */
+export function wsChangeAiConfigImpl(self: FilesStore) {
+  if (self.selectedFolderStore.roomType !== RoomsType.KnowledgeRoom) return;
+
+  console.log("[WS] change ai config");
+
+  self.refreshFiles().catch((e) => console.error(e));
 }
 
 /**

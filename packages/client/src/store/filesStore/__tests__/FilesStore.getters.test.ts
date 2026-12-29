@@ -217,3 +217,36 @@ describe("FilesStore.sortedFiles - convert size limit", () => {
     expect(other.map((item) => item.id)).toEqual([2]);
   });
 });
+
+describe("FilesStore header checkbox with websites of a knowledge base", () => {
+  const website = (id: number) => ({
+    id,
+    url: `https://example.com/${id}`,
+  });
+
+  const setup = () => {
+    const store = createTestFilesStore();
+    store.files = [{ id: 1 } as TItem, { id: 2 } as TItem] as never;
+    store.folders = [];
+    store.setWebsites([website(1), website(2)] as never);
+    return store;
+  };
+
+  it("is checked when every row is selected, the websites among them", () => {
+    const store = setup();
+    store.setSelection(store.filesList as never);
+
+    expect(store.filesList).toHaveLength(4);
+    expect(store.isHeaderChecked).toBe(true);
+    expect(store.isHeaderIndeterminate).toBe(false);
+  });
+
+  it("is indeterminate when as many rows as there are files are selected", () => {
+    const store = setup();
+    // Two rows of four: the two websites, which come first.
+    store.setSelection(store.filesList.slice(0, 2) as never);
+
+    expect(store.isHeaderChecked).toBe(false);
+    expect(store.isHeaderIndeterminate).toBe(true);
+  });
+});

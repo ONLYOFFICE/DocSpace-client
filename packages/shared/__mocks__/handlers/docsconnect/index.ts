@@ -34,7 +34,9 @@
  */
 
 import { http } from "msw";
+import type { PathParams } from "msw";
 
+import type { TDocsConnectConverter } from "../../../api/docs-connect/types";
 import { API_PREFIX, BASE_URL } from "../../e2e/utils";
 import {
   DocsConnectPreset,
@@ -205,6 +207,32 @@ export const docsConnectServerErrorHandler = (
   method: "get" | "post" | "put" = "get",
 ) =>
   http[method](apiUrl(port, path), () => new Response(null, { status: 500 }));
+
+export const docsConnectStoredConfigHandlers = (
+  port: string,
+  converter: TDocsConnectConverter | null,
+) => {
+  let config = { ...docsConnectConfigSuccess(), converter };
+
+  return [
+    http.get(apiUrl(port, PATH_DOCS_CONNECT_CONFIG), () =>
+      jsonResponse(config),
+    ),
+    http.put<PathParams, Partial<typeof config>>(
+      apiUrl(port, PATH_DOCS_CONNECT_CONFIG),
+      async ({ request }) => {
+        config = { ...config, ...(await request.json()) };
+        return jsonResponse(config);
+      },
+    ),
+  ];
+};
+
+export const docsConnectConfigRefusedHandler = (port: string, body: object) =>
+  http.put(
+    apiUrl(port, PATH_DOCS_CONNECT_CONFIG),
+    () => new Response(JSON.stringify(body), { status: 400 }),
+  );
 
 export const docsConnectDefaultHandlers = (port: string) => [
   http.get(apiUrl(port, PATH_DOCS_CONNECT_TENANT), () => jsonResponse(null)),

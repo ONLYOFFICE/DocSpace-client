@@ -60,6 +60,10 @@ import type IndexingStore from "./IndexingStore";
 import type SelectedFolderStore from "./SelectedFolderStore";
 import type { TSelectedFolder } from "./SelectedFolderStore";
 import type TreeFoldersStore from "./TreeFoldersStore";
+import {
+  canActOnNonWebsites,
+  withoutWebsites,
+} from "./filesStore/knowledgeWebsites.helpers";
 import type {
   TEncryptedTransferDest,
   TPrivateTransferParams,
@@ -821,15 +825,18 @@ class HotkeyStore {
   copyToClipboard = (t: TTranslation, isCut?: boolean) => {
     const { selection, setHotkeysClipboard } = this.filesStore;
 
-    const canCopy = selection.every((s) => s.security?.Copy);
-    const canMove = selection.every((s) => s.security?.Move);
+    // A website of a knowledge base is neither copied nor moved: it stays out
+    // of the clipboard and does not block the rest of the selection.
+    const canCopy = canActOnNonWebsites(selection, (s) => s.security?.Copy);
+    const canMove = canActOnNonWebsites(selection, (s) => s.security?.Move);
 
     // A cut is a move: inside a private room the server allows Move and denies Copy.
     if ((isCut ? !canMove : !canCopy) || !selection.length) return;
     // Spec: file-operations, "Copy hotkey withheld in an archived private room".
     if (!isCut && this.treeFoldersStore.isPrivacyFolder) return;
 
-    setHotkeysClipboard();
+    const items = withoutWebsites(selection);
+    setHotkeysClipboard(items);
     this.hotkeysClipboardAction = isCut ? "move" : "copy";
     this.hotkeysClipboardSource = {
       inPrivateRoom: !!this.treeFoldersStore.isPrivacyFolder,
@@ -837,7 +844,7 @@ class HotkeyStore {
     };
     this.hotkeysClipboardFromShared = this.isInSharedFolder;
 
-    const copyText = `${t("AddedToClipboard")}: ${selection.length}`;
+    const copyText = `${t("AddedToClipboard")}: ${items.length}`;
     toastr.success(copyText);
   };
 

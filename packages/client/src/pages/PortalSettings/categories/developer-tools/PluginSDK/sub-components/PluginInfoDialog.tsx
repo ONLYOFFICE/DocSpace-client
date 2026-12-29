@@ -57,6 +57,7 @@ import { VersionText } from "./PluginsList/cells";
 import {
   getAuthorName,
   getHomePageUrl,
+  getPluginAccessName,
   getPluginImageUrl,
   getPluginRowNote,
 } from "./PluginsList/utils";
@@ -152,9 +153,7 @@ const PluginInfoDialog = ({ row, language, onClose }: PluginInfoDialogProps) => 
               )}
               {property(
                 t("PluginAccess"),
-                row.owner === "workspace"
-                  ? t("AccessWorkspace")
-                  : t("AccessPersonal"),
+                getPluginAccessName(t, row),
                 "plugin_info_access",
               )}
               {row.scopes.length

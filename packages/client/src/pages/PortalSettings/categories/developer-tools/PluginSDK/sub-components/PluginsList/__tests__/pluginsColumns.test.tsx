@@ -40,6 +40,8 @@ import type { TTranslation } from "@docspace/shared/types";
 
 import type { TPluginRow } from "SRC_DIR/helpers/plugins/rows";
 
+import type { THideableColumn } from "../utils";
+
 // Rendered whenever mounted, whatever isOpen says: the cell must unmount the
 // tooltip to close it, since the real one can stay in the page after a fast
 // focus and blur.
@@ -94,7 +96,7 @@ const renderRow = () =>
     </>,
   );
 
-const getColumns = () =>
+const getColumns = (hiddenColumns: THideableColumn[] = []) =>
   getPluginsColumns({
     t: ((key: string) => key) as unknown as TTranslation,
     language: "en",
@@ -102,11 +104,15 @@ const getColumns = () =>
     isSwitching,
     onToggle,
     currentUserId: "u1",
-    hiddenColumns: [],
+    hiddenColumns,
   });
 
-const renderNameColumn = (shown: TPluginRow, compact: boolean) => {
-  const [name] = getColumns();
+const renderNameColumn = (
+  shown: TPluginRow,
+  compact: boolean,
+  hiddenColumns?: THideableColumn[],
+) => {
+  const [name] = getColumns(hiddenColumns);
 
   return render(
     <>{name.cell(shown, { index: 0, isLast: compact, compact })}</>,
@@ -179,18 +185,34 @@ describe("the plugins table cells", () => {
     expect(screen.getByText(details)).toHaveAttribute("title", details);
   });
 
-  it("mark an incompatible plugin next to its name only while the table is compact", () => {
-    const incompatible = { ...row, compatible: false };
-    const testId = "plugin_incompatible_weather-now_icon";
-    const { unmount } = renderNameColumn(incompatible, false);
+  it("leave the mark of an incompatible plugin to the version column while it is shown", () => {
+    renderNameColumn({ ...row, compatible: false }, false);
 
-    expect(screen.queryByTestId(testId)).toBeNull();
-    unmount();
+    expect(
+      screen.queryByTestId("plugin_incompatible_weather-now_icon"),
+    ).toBeNull();
+  });
 
-    renderNameColumn(incompatible, true);
+  it.each([
+    {
+      reason: "the table is compact",
+      compact: true,
+      hiddenColumns: [] as THideableColumn[],
+    },
+    {
+      reason: "the version column is hidden",
+      compact: false,
+      hiddenColumns: ["Version"] as THideableColumn[],
+    },
+  ])("mark an incompatible plugin next to its name while $reason", ({
+    compact,
+    hiddenColumns,
+  }) => {
+    renderNameColumn({ ...row, compatible: false }, compact, hiddenColumns);
 
-    expect(screen.getByTestId(testId).previousElementSibling).toBe(
-      screen.getByTestId("title_user_plugin_u1_weather-now"),
-    );
+    expect(
+      screen.getByTestId("plugin_incompatible_weather-now_icon")
+        .previousElementSibling,
+    ).toBe(screen.getByTestId("title_user_plugin_u1_weather-now"));
   });
 });

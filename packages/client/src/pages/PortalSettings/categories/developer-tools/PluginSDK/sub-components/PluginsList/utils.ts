@@ -96,6 +96,19 @@ export const getAuthorName = (row: Pick<TPluginRow, "system" | "createBy">) =>
     ? getBrandName("OrganizationName")
     : Encoder.htmlDecode(row.createBy?.displayName ?? "");
 
+export const isOwnPluginRow = (
+  row: Pick<TPluginRow, "system" | "createBy">,
+  userId?: string,
+) => !row.system && row.createBy?.id === userId;
+
+export const getPluginAccessName = (
+  t: TTranslation,
+  row: Pick<TPluginRow, "owner">,
+) =>
+  row.owner === "workspace"
+    ? t("WebPlugins:AccessWorkspace")
+    : t("WebPlugins:AccessPersonal");
+
 export const getPluginRowDetails = (
   t: TTranslation,
   row: Pick<TPluginRow, "system" | "createBy" | "owner" | "version">,
@@ -105,9 +118,7 @@ export const getPluginRowDetails = (
 
   return [
     isMe ? `${authorName} (${t("Common:MeLabel")})` : authorName,
-    row.owner === "workspace"
-      ? t("WebPlugins:AccessWorkspace")
-      : t("WebPlugins:AccessPersonal"),
+    getPluginAccessName(t, row),
     row.version,
   ]
     .filter(Boolean)

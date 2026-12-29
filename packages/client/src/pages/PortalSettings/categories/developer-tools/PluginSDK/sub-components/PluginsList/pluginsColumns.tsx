@@ -58,9 +58,11 @@ import type { PluginsViewProps } from "../../PluginSDK.types";
 import { Author, IncompatibleNote, RowNote, VersionText } from "./cells";
 import {
   getAuthorName,
+  getPluginAccessName,
   getPluginImageUrl,
   getPluginRowDetails,
   getPluginRowTestId,
+  isOwnPluginRow,
   type THideableColumn,
 } from "./utils";
 import styles from "./PluginsList.module.scss";
@@ -82,9 +84,11 @@ type TPluginsColumnsOptions = Pick<
 export const NameCell = ({
   row,
   details,
+  withIncompatible = false,
 }: {
   row: TPluginRow;
   details?: string;
+  withIncompatible?: boolean;
 }) => {
   const [isTooltipOpen, setIsTooltipOpen] = useState(false);
 
@@ -116,7 +120,7 @@ export const NameCell = ({
             </Text>
           </div>
           <RowNote row={row} />
-          {details ? <IncompatibleNote row={row} /> : null}
+          {withIncompatible ? <IncompatibleNote row={row} /> : null}
         </div>
         {details ? (
           <SecondaryText title={details}>{details}</SecondaryText>
@@ -218,9 +222,6 @@ export const getPluginsColumns = ({
     hideable: true,
   });
 
-  const isMe = (row: TPluginRow) =>
-    !row.system && row.createBy?.id === currentUserId;
-
   return [
     {
       id: "Name",
@@ -230,7 +231,12 @@ export const getPluginsColumns = ({
       cell: (row, { compact }) => (
         <NameCell
           row={row}
-          details={compact ? getPluginRowDetails(t, row, isMe(row)) : undefined}
+          details={
+            compact
+              ? getPluginRowDetails(t, row, isOwnPluginRow(row, currentUserId))
+              : undefined
+          }
+          withIncompatible={compact || hiddenColumns.includes("Version")}
         />
       ),
     },
@@ -248,18 +254,16 @@ export const getPluginsColumns = ({
       title: t("Common:ByAuthor"),
       sortKey: "author",
       cellClassName: styles.authorCell,
-      cell: (row) => <Author row={row} isMe={isMe(row)} />,
+      cell: (row) => (
+        <Author row={row} isMe={isOwnPluginRow(row, currentUserId)} />
+      ),
     },
     {
       ...hideable("Access"),
       title: t("PluginAccess"),
       sortKey: "access",
       cell: (row) => (
-        <SecondaryText>
-          {row.owner === "workspace"
-            ? t("AccessWorkspace")
-            : t("AccessPersonal")}
-        </SecondaryText>
+        <SecondaryText>{getPluginAccessName(t, row)}</SecondaryText>
       ),
     },
     {

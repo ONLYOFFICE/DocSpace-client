@@ -41,6 +41,11 @@ focused or hovered.
 - **THEN** each plugin's author, access and version stand under its name, their whole line told on hover, and an
   incompatible plugin is marked next to its name
 
+#### Scenario: The version column hidden
+
+- **WHEN** a user hides the version column of the table
+- **THEN** an incompatible plugin is marked next to its name instead
+
 ### Requirement: Uploading a plugin
 
 Where uploads are allowed, an administrator and, while personal plugins are on, any member but a guest SHALL upload a

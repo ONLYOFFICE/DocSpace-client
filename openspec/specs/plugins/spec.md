@@ -6,7 +6,8 @@ Defines how the web client manages web plugins on the Plugin SDK page of Develop
 plugins a member adds for themselves (personal plugins) and, for an administrator, the members' ones; what the
 Plugins tab of Integration offers; and how a running plugin extends the client: the entries it adds to context menus,
 the main button, the sidebar, the rooms in the list, the profile, the portal settings, the info panel and the Home
-page, the files and events it handles, the dialogs and selectors it opens, and who sees each of its entries.
+page, the files and events it handles, the dialogs and selectors it opens, the sections it adds to the Copy window,
+and who sees each of its entries.
 
 Server counterpart: `../server/openspec/specs/plugins` (installation-wide switches, listing, upload, package rules,
 switching, stored settings, deletion, change events) and, for personal plugins, the open server change
@@ -463,6 +464,71 @@ the card; the cross, Escape and the end of its time also report that it got no a
 
 - **WHEN** the plugin list is loaded anew, as after a change of the profile language
 - **THEN** the cards on the screen disappear, and the plugins can show new ones
+
+### Requirement: Plugin sections in the Copy window
+
+A plugin SHALL add its sections to the root of the Copy window after the portal's own, for the people its filters
+name. The portal SHALL list the folders and files the plugin returns, ask it again for a folder, a search and the next
+page, and offer Copy here where the plugin allows it. The plugin SHALL copy the selection itself. No other window
+SHALL list these sections, nor SHALL the copying of anything private.
+
+#### Scenario: Copy to a folder of the plugin
+
+- **WHEN** a user opens a folder of the plugin's section and presses Copy here
+- **THEN** the plugin gets the selected files and folders with that folder, and the window closes when it finishes
+
+#### Scenario: Plugin that fails to copy
+
+- **WHEN** the plugin's copying ends in an error
+- **THEN** the plugin's error is shown and the window stays open on the folder
+
+#### Scenario: Section that does not load
+
+- **WHEN** a user opens a section and the plugin fails to return its folders
+- **THEN** the plugin's error is shown and the window goes back to the list of sections
+
+#### Scenario: Search that fails
+
+- **WHEN** the plugin fails to answer a search in an open folder
+- **THEN** the plugin's error is shown and the folder keeps its list
+
+### Requirement: Entries of a plugin's section
+
+A disabled entry of a plugin's section, and in the Copy window every file, SHALL be shown greyed out and SHALL NOT
+open. `Common:NewFolder` SHALL be offered only in a section whose plugin can create folders, and not in a folder
+where the plugin refuses it.
+
+#### Scenario: Folder created
+
+- **WHEN** a user names a new folder in a plugin's section and the plugin creates it
+- **THEN** the folder joins the list and can be opened and copied to
+
+#### Scenario: Folder refused
+
+- **WHEN** the plugin does not create the folder
+- **THEN** the plugin's error is shown and nothing joins the list
+
+### Requirement: Plugin's own sections in the selector it opens
+
+The file selector a plugin opens SHALL list after the portal's sections those the plugin passes to it, and no others
+of any plugin. Where the selector picks files, a file of such a section can be selected too, and several of them where
+the selector takes several. The choice made in the section SHALL be given to the section, and the choice made in the
+portal's sections to the selector's own callback; the two SHALL NOT be mixed.
+
+#### Scenario: File of the plugin's section
+
+- **WHEN** a user selects a file in the plugin's section of its selector and confirms
+- **THEN** the plugin gets that file and the folder it is in
+
+#### Scenario: Several files of the plugin's section
+
+- **WHEN** a user ticks files in several folders of the section and confirms
+- **THEN** the button tells how many files of the section are ticked, and the plugin gets all of them
+
+#### Scenario: File of the portal after a visit to the section
+
+- **WHEN** the user goes back to the list of sections and selects a file of the portal instead
+- **THEN** the plugin gets the portal's file, and nothing of its section
 
 ### Requirement: Entries on the Home page
 

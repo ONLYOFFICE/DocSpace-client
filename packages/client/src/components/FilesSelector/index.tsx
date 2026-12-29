@@ -70,14 +70,17 @@ import DialogsStore from "SRC_DIR/store/DialogsStore";
 import FilesStore from "SRC_DIR/store/FilesStore";
 import InfoPanelStore from "SRC_DIR/store/InfoPanelStore";
 import type AppsStore from "SRC_DIR/store/AppsStore";
+import type PluginStore from "SRC_DIR/store/PluginStore";
 
 import { isWebsiteItem } from "SRC_DIR/store/filesStore/knowledgeWebsites.helpers";
 import { FilesSelectorProps } from "./FilesSelector.types";
+import usePluginSections from "./usePluginSections";
 import { usePickerFileTitles } from "@docspace/shared/hooks/usePickerFileTitles";
 import {
   getAcceptButtonLabel,
   getCopyTargetRoomTypes,
   getRoomSectionTreeFolders,
+  offersPluginSections,
   offersPrivateSection,
 } from "./utils";
 import { getIsDisabled } from "@docspace/shared/utils/filesSelector";
@@ -128,6 +131,9 @@ const FilesSelectorWrapper = ({
   withFormsTreeFolder,
 
   selection,
+  pluginSectionItems,
+  getPluginIconUrl,
+  dispatchPluginMessage,
   extsFilesVectorized,
   vectorizationEnabled,
   // disabledItems,
@@ -240,6 +246,14 @@ const FilesSelectorWrapper = ({
     setSelected("none");
     onCloseAction();
   };
+
+  const pluginSections = usePluginSections({
+    items: pluginSectionItems,
+    selection,
+    getPluginIconUrl,
+    dispatchMessage: dispatchPluginMessage,
+    onCopied: onCloseAndDeselectAction,
+  });
 
   const getFilesArchiveError = React.useCallback(
     (name: string) => t("Common:ArchivedRoomAction", { name }),
@@ -616,6 +630,7 @@ const FilesSelectorWrapper = ({
         sourceInPrivateRoom,
         isPrivateRoomsSectionAvailable,
       })}
+      extraSections={pluginSections}
       onSetBaseFolderPath={onSetBaseFolderPath}
       isUserOnly={isUserOnly}
       isRoomsOnly={isRoomsOnly}
@@ -708,6 +723,7 @@ export default inject(
       infoPanelStore,
       userStore,
       appsStore,
+      pluginStore,
     }: {
       settingsStore: SettingsStore;
       selectedFolderStore: SelectedFolderStore;
@@ -719,6 +735,7 @@ export default inject(
       infoPanelStore: InfoPanelStore;
       userStore: UserStore;
       appsStore: AppsStore;
+      pluginStore: PluginStore;
     },
     {
       isCopy,
@@ -890,6 +907,15 @@ export default inject(
       setRestorePanelVisible,
 
       selection: selectionsWithoutEditing,
+      pluginSectionItems: offersPluginSections({
+        isCopy,
+        sourceInPrivateRoom: treeFoldersStore.isPrivacyFolder,
+        selection: selectionsWithoutEditing,
+      })
+        ? pluginStore.filesSelectorItemsList
+        : undefined,
+      getPluginIconUrl: pluginStore.getPluginIconUrl,
+      dispatchPluginMessage: pluginStore.dispatchMessage,
       extsFilesVectorized: filesSettingsStore.extsFilesVectorized,
       vectorizationEnabled:
         settingsStore.aiConfig?.vectorizationEnabled !== false,

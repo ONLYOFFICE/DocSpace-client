@@ -33,7 +33,7 @@
     "@babel/runtime": "7.28.3",
     "@docspace/shared": "workspace:*",
     "@onlyoffice/apps-ui-kit": "file:../../onlyoffice-apps-ui-kit.tgz",
-    "axios": "^1.19.0",
+    "axios": "^1.22.0",
     "classnames": "2.5.1",
     "date-and-time": "3.6.0",
     "i18next": "25.10.10",

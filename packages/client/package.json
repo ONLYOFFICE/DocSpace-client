@@ -68,7 +68,7 @@
     "@uiw/react-codemirror": "4.23.5",
     "@use-gesture/react": "10.3.1",
     "assistant-stream": "catalog:",
-    "axios": "^1.19.0",
+    "axios": "^1.22.0",
     "class-variance-authority": "catalog:",
     "classnames": "2.5.1",
     "clsx": "catalog:",

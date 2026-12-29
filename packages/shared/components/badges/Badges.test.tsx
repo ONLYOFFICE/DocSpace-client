@@ -199,6 +199,34 @@ describe("<Badges />", () => {
 			expect(badgesContainer).toBeInTheDocument();
 		});
 
+		it("renders the New label for a room the user was added to", () => {
+			const item = {
+				...defaultItem,
+				fileExst: undefined,
+				isFolder: true,
+				isRoom: true,
+				newRoom: true,
+			};
+			render(<Badges {...defaultProps} item={item} showNew={false} />);
+
+			expect(screen.getByTestId("new_room_badge")).toHaveTextContent(
+				"Common:New",
+			);
+		});
+
+		it("renders no New label for a room the user already opened", () => {
+			const item = {
+				...defaultItem,
+				fileExst: undefined,
+				isFolder: true,
+				isRoom: true,
+				newRoom: false,
+			};
+			render(<Badges {...defaultProps} item={item} showNew={false} />);
+
+			expect(screen.queryByTestId("new_room_badge")).not.toBeInTheDocument();
+		});
+
 		it("renders mute badge when mute is true", () => {
 			const item = { ...defaultItem, mute: true };
 			const onUnmuteClick = vi.fn();
@@ -502,6 +530,24 @@ describe("<Badges />", () => {
 			expect(
 				screen.queryByTestId("preparing-for-ai-badge"),
 			).not.toBeInTheDocument();
+		});
+
+		it("draws the indexing state of a website of a knowledge base, which has no extension", () => {
+			render(
+				<Badges
+					{...defaultProps}
+					viewAs="table"
+					item={{
+						...defaultItem,
+						fileExst: "",
+						isWebsite: true,
+						vectorizationStatus: VectorizationStatus.Failed,
+					}}
+				/>,
+			);
+			expect(screen.getByTestId("failed-vectorization-badge")).toHaveTextContent(
+				"Common:Error",
+			);
 		});
 
 		it("draws no \"Error\" pill in the tile view", () => {

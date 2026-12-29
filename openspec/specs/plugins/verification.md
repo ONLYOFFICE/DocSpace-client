@@ -96,22 +96,23 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Counter with a panel, without one, none for `0` or an empty one | `article-notifications.spec.ts:209, 309`; `packages/client/src/components/AppsSidebar/PluginArticleNavigation/__tests__/pluginNavItems.test.ts:139, 156, 187` | E2E-CONFIRMED |
 | A sub-item's own messages and counter (scenario) | `article-notifications.spec.ts:284`; `packages/client/src/components/AppsSidebar/PluginArticleNavigation/__tests__/pluginNavItems.test.ts:163` | E2E-CONFIRMED |
 | Messages by day, the newest first, one with an unreadable date last | `article-notifications.spec.ts:209`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/notifications.helpers.test.ts:46, 56` | E2E-CONFIRMED |
-| A click closes the panel and runs the action of the message, its attachment or the location icon, the icon from the keyboard too | `article-notifications.spec.ts:231, 242`; `article-badge.spec.ts:303`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:147, 163, 270` | E2E-CONFIRMED |
+| A click closes the panel and runs the action of the message, its attachment or the location icon, the icon from the keyboard too | `article-notifications.spec.ts:231, 242`; `article-badge.spec.ts:323`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:147, 163, 270` | E2E-CONFIRMED |
 | Mark read runs the plugin's own, absent without one, closed with an error toast when it fails or never finishes, a panel opened later left open | `article-notifications.spec.ts:209`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:109, 202, 221, 240, 332` | E2E-CONFIRMED |
 | A plugin that fails, returns no list or an entry that cannot be drawn, or never answers: the panel closes with an error toast | `article-notifications.spec.ts:270`; `packages/client/src/components/NewFilesBadge/sub-components/PluginNotifications/__tests__/NotificationPanel.test.tsx:255, 321` | E2E-CONFIRMED |
 | **Plugin messages in the portal's sections** | | |
 | Each section's badge, folded too, none on Private and none for a plugin that counts nothing | `article-badge.spec.ts:235`; `packages/client/src/components/ClientArticleSidebar/__tests__/ClientArticleSidebar.test.tsx:598, 621, 634, 651` | E2E-CONFIRMED |
-| One number for messages and new files; plugins by name above the files, with the default logo for one without an image; a failed one left out, the panel closed when nothing is left | `article-badge.spec.ts:265`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:141, 184, 203, 221, 296, 384` | E2E-CONFIRMED |
-| New files that fail to load: the messages stay and are the only ones marked; the panel closed without them, or with ones added after it opened | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:263, 282, 368` | UNIT-CONFIRMED |
-| Three newest, the rest behind the link | `article-badge.spec.ts:235`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:164` | E2E-CONFIRMED |
-| A click runs the message's action and closes the panel | `article-badge.spec.ts:289` | E2E-CONFIRMED |
+| One number for messages and new files; plugins by name above the files, with the default logo for one without an image; a failed one left out, the panel closed when nothing is left | `article-badge.spec.ts:265`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:149, 220, 239, 257, 332, 420` | E2E-CONFIRMED |
+| New files that fail to load: the messages stay and are the only ones marked; the panel closed without them, or with ones added after it opened | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:299, 318, 404` | UNIT-CONFIRMED |
+| Three newest, the rest behind the link | `article-badge.spec.ts:235`; `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:200` | E2E-CONFIRMED |
+| A placeholder row per counted message while they load, three at most and a line for the rest (scenario) | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:172` | UNIT-CONFIRMED |
+| A click runs the message's action and closes the panel | `article-badge.spec.ts:309` | E2E-CONFIRMED |
 | Role, device and people filters; order by plugin; a new count and a removed item | `packages/client/src/store/__tests__/PluginStore.articleBadge.test.ts:105, 120, 137` | UNIT-CONFIRMED |
 | **Plugin messages on the rooms in the list** | | |
-| The number on the row, without new files too; the panel with the messages of that room only, without Mark read | `article-badge.spec.ts:329`; `packages/client/src/helpers/plugins/__tests__/articleBadges.test.ts:66, 77, 85` | E2E-CONFIRMED |
+| The number on the row, without new files too; the panel with the messages of that room only, without Mark read | `article-badge.spec.ts:349`; `packages/client/src/helpers/plugins/__tests__/articleBadges.test.ts:66, 77, 85` | E2E-CONFIRMED |
 | None on a private room, a template, an archived room, an item of AI Chat or a public room opened by link | `packages/client/src/HOCs/__tests__/withBadges.pluginMessages.test.tsx:122, 131, 144`; `packages/client/src/helpers/plugins/__tests__/itemBadges.test.ts:117, 124` | UNIT-CONFIRMED |
 | **Marking a section's plugin messages read** | | |
 | Messages marked and the badge cleared | `article-badge.spec.ts:235` | E2E-CONFIRMED |
-| Files and loaded plugins together, not before the rooms' files are listed; no button with nothing to mark; a failed plugin | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:237, 313, 322, 346` | UNIT-CONFIRMED |
+| Files and loaded plugins together, not before the rooms' files are listed; no button with nothing to mark; a failed plugin | `packages/client/src/components/NewFilesBadge/__tests__/NewFilesPanel.plugins.test.tsx:273, 349, 358, 382` | UNIT-CONFIRMED |
 | **Plugin badges on the rooms** | | |
 | A click runs the action once, redraws the badge and leaves the room closed (scenario) | `item-badge.spec.ts:187`; `packages/client/src/components/PluginItemBadges/__tests__/PluginItemBadges.test.tsx:133` | E2E-CONFIRMED |
 | Several plugins: the first by plugin name and a counter that opens and closes the rest (scenario) | `item-badge.spec.ts:275`; `packages/client/src/components/PluginItemBadges/__tests__/PluginItemBadges.test.tsx:183`; `packages/client/src/helpers/plugins/__tests__/itemBadges.test.ts:57` | E2E-CONFIRMED |
@@ -136,7 +137,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Widgets read from the plugin, filtered by role, device and people, redrawn on its message | `store/PluginStore.infoPanelWidget.test.ts:91, 109, 139` | UNIT-CONFIRMED |
 | Each widget rendered with the selection as its current file; no slot when none is meant for it | `packages/client/src/pages/Home/InfoPanel/Body/sub-components/__tests__/PluginWidgets.test.tsx:89, 105` | UNIT-CONFIRMED |
 | Under the item's title on every portal tab with the selection as its current file, none for an item it does not name; one that names tabs only on those; none on a plugin tab | `info-panel-widget.spec.ts:149, 195, 214` | E2E-CONFIRMED |
-| Scrolling with the content; one under another by plugin name | `packages/client/src/pages/Home/InfoPanel/Body/views/FilesView/index.tsx:480`, `packages/client/src/store/PluginStore.ts:3277-3279` | CODE-ONLY |
+| Scrolling with the content; one under another by plugin name | `packages/client/src/pages/Home/InfoPanel/Body/views/FilesView/index.tsx:480`, `packages/client/src/store/PluginStore.ts:3321-3323` | CODE-ONLY |
 | **Files and events a plugin handles** | | |
 | File clicks | `file-item.spec.ts:71, 92, 114` | E2E-CONFIRMED |
 | Media viewer callbacks | `media-viewer.spec.ts:67-210` | E2E-CONFIRMED |
@@ -148,7 +149,23 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Embedded page and messages; frame hand-over | `post-message.spec.ts:83, 104, 134`; `helpers/htmlFrame.test.ts:65-106` | E2E-CONFIRMED |
 | Floating operations; API calls; navigation and info panel | `floating-operations.spec.ts:94-170`; `api-sample.spec.ts:119-200`; `navigation-sample.spec.ts:91, 121` | E2E-CONFIRMED |
 | Floating progress in Settings and Developer Tools too | `floating-operations.spec.ts:264`; `packages/client/src/pages/Home/Hooks/__tests__/usePluginOperations.onLoad.test.ts:84, 93`; `packages/client/src/store/__tests__/PluginStore.floatingOperations.test.ts:59, 67` | E2E-CONFIRMED |
-| Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:128` | UNIT-CONFIRMED |
+| Info panel opened on a portal tab by its name, Metadata included, or on a plugin tab by its key | `packages/client/src/helpers/plugins/__tests__/utils.test.ts:130` | UNIT-CONFIRMED |
+| **Notification cards of plugins** | | |
+| Picture, title, text and up to two buttons over the page, without taking the focus | `notification-card.spec.ts:207, 262, 357, 400`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:129, 139, 171` | E2E-CONFIRMED |
+| Three cards at most, the next one waits for a free place | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:157` | UNIT-CONFIRMED |
+| Toasts under the cards | `notification-card.spec.ts:207, 371`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:293` | E2E-CONFIRMED |
+| The cross, Escape and the end of the time close the card and report it unanswered; no time set means it waits | `notification-card.spec.ts:262`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:229, 250, 285` | E2E-CONFIRMED |
+| Answer runs the plugin's action, an error names the plugin (scenario) | `notification-card.spec.ts:207`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:171, 209` | E2E-CONFIRMED |
+| Double click answers one card, not the next one in its place (scenario) | `notification-card.spec.ts:282` | E2E-CONFIRMED |
+| Enter on an answer, held or not, confirms no dialog and opens no selected item (scenario) | `notification-card.spec.ts:299, 313, 329` | E2E-CONFIRMED |
+| Same id updates and restarts the time, another id replaces (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:81`; `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:250` | UNIT-CONFIRMED |
+| Time runs out while the card waits for a place (scenario) | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:269` | UNIT-CONFIRMED |
+| Closed by the plugin by its id, not reported (scenario) | `notification-card.spec.ts:230`; `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:101`; `packages/client/src/helpers/plugins/__tests__/utils.test.ts:146, 174` | E2E-CONFIRMED |
+| Card above an open dialog, answered without closing it (scenario) | `notification-card.spec.ts:245` | E2E-CONFIRMED |
+| Cards scroll on a low screen and leave room for a toast (scenario) | `notification-card.spec.ts:371` | E2E-CONFIRMED |
+| Card that cannot be drawn is left out, the others stay (scenario) | `packages/client/src/components/PluginNotificationCards/__tests__/PluginNotificationCards.test.tsx:198` | UNIT-CONFIRMED |
+| Card gone with the plugin that is switched off or hides itself (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:114, 125` | UNIT-CONFIRMED |
+| Cards gone when the plugin list is loaded anew (scenario) | `packages/client/src/store/__tests__/PluginStore.notificationCards.test.ts:139` | UNIT-CONFIRMED |
 | **Entries on the Home page** | | |
 | Cards, page or own action, widgets, captioned block, disabled plugin | `workspace-app.spec.ts:104, 129, 143, 495, 528, 545, 578, 609, 671` | E2E-CONFIRMED |
 | A card opens the first named section the reader can enter, Developer Tools only for those who can open it | `packages/client/src/pages/Dashboard/__tests__/utils.test.ts:48-85` | UNIT-CONFIRMED |

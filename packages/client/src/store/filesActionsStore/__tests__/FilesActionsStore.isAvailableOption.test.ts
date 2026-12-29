@@ -196,4 +196,63 @@ describe("FilesActionsStore.isAvailableOption — characterization", () => {
       createTestFilesActionsStore().isAvailableOption("nonsense-option"),
     ).toBe(false);
   });
+
+  it("copy / download: a website in the selection is skipped, not counted against it", () => {
+    const website = { isWebsite: true, security: { Read: true, Delete: true } };
+    const file = sec({ Copy: true, Download: true });
+
+    const mixed = createTestFilesActionsStore({
+      filesStore: { hasSelection: true, selection: [website, file] },
+    });
+    expect(mixed.isAvailableOption("copy")).toBe(true);
+    expect(mixed.isAvailableOption("download")).toBe(true);
+
+    const websitesOnly = createTestFilesActionsStore({
+      filesStore: { hasSelection: true, selection: [website] },
+    });
+    expect(websitesOnly.isAvailableOption("copy")).toBe(false);
+    expect(websitesOnly.isAvailableOption("download")).toBe(false);
+  });
+
+  it("showInfo: a website has an info panel, so websites alone show Info", () => {
+    const website = { isWebsite: true, security: { Read: true, Delete: true } };
+
+    expect(
+      createTestFilesActionsStore({
+        filesStore: { hasSelection: true, selection: [website] },
+      }).isAvailableOption("showInfo"),
+    ).toBe(true);
+    expect(
+      createTestFilesActionsStore({
+        filesStore: {
+          hasSelection: true,
+          selection: [website, sec({ Download: false })],
+        },
+      }).isAvailableOption("showInfo"),
+    ).toBe(false);
+  });
+
+  it("moveTo: a website in the selection is skipped, not counted against it", () => {
+    const website = { isWebsite: true, security: { Read: true, Delete: true } };
+    const file = sec({ Move: true });
+
+    expect(
+      createTestFilesActionsStore({
+        filesStore: { hasSelection: true, selection: [website, file] },
+      }).isAvailableOption("moveTo"),
+    ).toBe(true);
+    expect(
+      createTestFilesActionsStore({
+        filesStore: { hasSelection: true, selection: [website] },
+      }).isAvailableOption("moveTo"),
+    ).toBe(false);
+    expect(
+      createTestFilesActionsStore({
+        filesStore: {
+          hasSelection: true,
+          selection: [website, sec({ Move: false })],
+        },
+      }).isAvailableOption("moveTo"),
+    ).toBe(false);
+  });
 });

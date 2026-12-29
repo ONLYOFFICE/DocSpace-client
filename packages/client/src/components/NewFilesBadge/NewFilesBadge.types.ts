@@ -115,7 +115,7 @@ export type NewFilesPanelProps = OpenedPanelProps & {
   openRoomId?: Nullable<string | number>;
 };
 
-export type TPanelDirection = "left" | "right" | "center" | "custom";
+export type TPanelDirection = "left" | "right" | "center";
 
 export type NewFilesPanelItemProps = {
   date: string;

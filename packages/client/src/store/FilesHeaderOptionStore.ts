@@ -451,7 +451,7 @@ export default class FilesHeaderOptionStore {
         if (!this.isAvailableOption("vectorization")) return null;
         return {
           id: "menu-vectorization",
-          label: t("Common:Vectorization"),
+          label: t("Common:IndexAgain"),
           iconUrl: RefreshReactSvgUrl,
           onClick: this.retryVectorization,
         };

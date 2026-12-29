@@ -81,6 +81,10 @@ export function setFilesFilterImpl(
       CategoryType.PrivateRoom,
       () => `${FILTER_ROOM_DOCUMENTS}=${self.userStore.user?.id}`,
     )
+    // A room of the AI section keeps no sort: an open knowledge base starts
+    // by when its items were added, a sort the lists that share the keys
+    // below do not offer.
+    .with(CategoryType.AiHubRoom, () => null)
     .with(
       CategoryType.Recent,
       () => `${FILTER_RECENT}=${self.userStore.user?.id}`,

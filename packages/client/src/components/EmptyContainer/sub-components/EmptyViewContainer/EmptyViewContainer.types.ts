@@ -91,6 +91,7 @@ export interface InjectedEmptyViewContainerProps
       TStore["dialogsStore"],
       | "setSelectFileFormRoomDialogVisible"
       | "setSelectFileKnowledgeRoomDialogVisible"
+      | "setAddKnowledgeWebsiteDialogVisible"
       | "setQuotaWarningDialogVisible"
       | "setTemplateAccessSettingsVisible"
     >,
@@ -134,8 +135,6 @@ export interface InjectedEmptyViewContainerProps
   templateGalleryAvailable: boolean;
   onShowTemplateGallery: TStore["contextOptionsStore"]["onShowTemplateGallery"];
   createRoom: TStore["contextOptionsStore"]["onCreateRoom"];
-  /** Vectorization is on for the portal: a Knowledge room takes uploads. */
-  vectorizationEnabled?: boolean;
   /** The AI can write a skill: an Instructions room offers it. */
   isCreateSkillWithAIAvailable?: boolean;
   /** The Markdown plugin is enabled: a Markdown file can be created. */
@@ -161,6 +160,8 @@ export type OptionActions = {
     openRoot?: boolean,
   ) => void;
   uploadFromDocspaceKnowledgeRoom: VoidFunction;
+  /** Opens the dialog that adds a public website to the knowledge base. */
+  addKnowledgeWebsite: VoidFunction;
   createSkillWithAI: VoidFunction;
   onUploadAction: (type: UploadType) => void;
   createAndCopySharedLink: VoidFunction;

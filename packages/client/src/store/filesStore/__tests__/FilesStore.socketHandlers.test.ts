@@ -35,7 +35,7 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import api from "@docspace/shared/api";
-import { FileType, FolderType } from "@docspace/shared/enums";
+import { FileType, FolderType, RoomsType } from "@docspace/shared/enums";
 
 beforeEach(() => {
   (window as unknown as { DocSpace: unknown }).DocSpace = { navigate: vi.fn() };
@@ -201,6 +201,21 @@ describe("FilesStore.wsChangeFolderAccessRights — characterization", () => {
     } as never);
 
     expect(getFolderInfo).not.toHaveBeenCalled();
+  });
+});
+
+describe("FilesStore.wsChangeAiConfig", () => {
+  it.each([
+    ["reads an open knowledge base again", RoomsType.KnowledgeRoom, 1],
+    ["leaves any other room alone", RoomsType.CustomRoom, 0],
+  ])("%s", (_, roomType, reads) => {
+    const store = createTestFilesStore({ selectedFolderStore: { roomType } });
+    const refreshFiles = vi.fn(async () => undefined);
+    store.refreshFiles = refreshFiles as never;
+
+    store.wsChangeAiConfig();
+
+    expect(refreshFiles).toHaveBeenCalledTimes(reads);
   });
 });
 

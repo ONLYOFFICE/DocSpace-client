@@ -94,7 +94,6 @@ export const useDocsPageInit = ({
     window.ClientConfig.isFrame = true;
 
     if (!isOAuthFrame() && authToken) {
-      document.cookie = `asc_auth_key=${encodeURIComponent(authToken)}; path=/; SameSite=Lax`;
       setAuthToken(authToken);
     }
 

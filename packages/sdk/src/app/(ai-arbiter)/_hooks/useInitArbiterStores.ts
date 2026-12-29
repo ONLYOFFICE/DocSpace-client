@@ -62,9 +62,6 @@ export default function useInitArbiterStores(
     }
 
     if (!isOAuthFrame() && commonData.authToken) {
-      const secure =
-        window.location.protocol === "https:" ? "; Secure" : "";
-      document.cookie = `asc_auth_key=${commonData.authToken}; path=/; SameSite=Lax${secure}`;
       setAuthToken(commonData.authToken);
     }
 

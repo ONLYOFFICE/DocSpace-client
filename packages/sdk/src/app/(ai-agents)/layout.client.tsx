@@ -312,8 +312,6 @@ const AiAgentsBootstrap = ({
     const token = commonData.authToken;
     if (token) {
       authTokenSet.current = true;
-      const secure = window.location.protocol === "https:" ? "; Secure" : "";
-      document.cookie = `asc_auth_key=${token}; path=/; SameSite=Lax${secure}`;
       setAuthToken(token);
     }
   }, [commonData.authToken]);

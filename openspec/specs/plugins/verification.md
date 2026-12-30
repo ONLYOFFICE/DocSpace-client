@@ -84,10 +84,10 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Context menu by file type, nested under More options, group actions | `context-menu.spec.ts:82, 100, 118, 151, 182, 220, 235` | E2E-CONFIRMED |
 | Main button More submenu and nested items | `main-button.spec.ts:87, 108, 128, 148, 177, 196` | E2E-CONFIRMED |
 | **Entries in the menus of Accounts** | | |
-| The entry of a member, given the member's id, and none for a guest or from a file entry (scenario) | `contacts.spec.ts:199` | E2E-CONFIRMED |
-| Several accounts: the group action alone, given each id and type (scenario), only when it is meant for each | `contacts.spec.ts:219`; `store/PluginStore.contextMenuContactType.test.ts:284` | E2E-CONFIRMED |
-| A Room admin's menu of a group in the info panel, with the plugin's entries alone (scenario) and a nested one working; the menu on the group's own page | `contacts.spec.ts:279, 324`; `packages/client/src/store/contacts/__tests__/pluginMenuItems.test.ts:201, 230` | E2E-CONFIRMED |
-| On a phone, the way back from a submenu in the info panel of a member (scenario) and of a group | `contacts.spec.ts:304` | E2E-CONFIRMED |
+| The entry of a member, given the member's id, and none for a guest or from a file entry (scenario) | `contacts.spec.ts:198` | E2E-CONFIRMED |
+| Several accounts: the group action alone, given each id and type (scenario), only when it is meant for each | `contacts.spec.ts:218`; `store/PluginStore.contextMenuContactType.test.ts:284` | E2E-CONFIRMED |
+| A Room admin's menu of a group in the info panel, with the plugin's entries alone (scenario) and a nested one working; the menu on the group's own page | `contacts.spec.ts:278, 323`; `packages/client/src/store/contacts/__tests__/pluginMenuItems.test.ts:201, 230` | E2E-CONFIRMED |
+| On a phone, the way back from a submenu in the info panel of a member (scenario) and of a group | `contacts.spec.ts:303` | E2E-CONFIRMED |
 | The named types decide in Accounts and the file and room filters in files and rooms; a submenu entry by its own types, or else its parent's | `store/PluginStore.contextMenuContactType.test.ts:119, 130, 140, 151, 181, 196, 224, 247`; `helpers/contextMenu.test.ts:56, 75, 103` | UNIT-CONFIRMED |
 | After the menu's first block, or first when the entry asks for it; after Info for several | `packages/client/src/store/contacts/__tests__/pluginMenuItems.test.ts:131, 163, 185, 218` | UNIT-CONFIRMED |
 | **Sidebar entries and plugin pages** | | |
@@ -148,8 +148,8 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Scrolling with the content; the members of a room in place under a widget that grows later (scenario) | `info-panel-widget.spec.ts:247` | E2E-CONFIRMED |
 | One under another by plugin name | `packages/client/src/store/PluginStore.ts:3409-3411` | CODE-ONLY |
 | **Info panel widgets of accounts and groups** | | |
-| Between the name and the data of a member, none for a guest it does not name (scenario); the dialog it opens knows the member; a group's widget | `contacts.spec.ts:240, 279` | E2E-CONFIRMED |
-| The members of a group in place under a widget that grows later (scenario) | `contacts.spec.ts:339` | E2E-CONFIRMED |
+| Between the name and the data of a member, none for a guest it does not name (scenario); the dialog it opens knows the member; a group's widget | `contacts.spec.ts:239, 278` | E2E-CONFIRMED |
+| The members of a group in place under a widget that grows later (scenario) | `contacts.spec.ts:338` | E2E-CONFIRMED |
 | By the named types and ids; a widget for Accounts left out of files and rooms unless it names them too | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:530, 564, 570` | UNIT-CONFIRMED |
 | The account given to the widget and to its dialog, a guest told from a member | `store/PluginStore.reactRuntime.test.ts:149`; `packages/client/src/helpers/plugins/react/__tests__/utils.test.ts:112, 121, 125, 133, 141` | UNIT-CONFIRMED |
 | **Files and events a plugin handles** | | |

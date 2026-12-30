@@ -129,11 +129,15 @@ export const successPeople = {
   statusCode: 200,
 };
 
-export const peopleResolver = (): Response => {
-  return new Response(JSON.stringify({ response: successPeople }));
+export const peopleResolver = (items = successPeople.items): Response => {
+  return new Response(
+    JSON.stringify({
+      response: { ...successPeople, items, count: items.length },
+    }),
+  );
 };
 
-export const peopleHandler = (port?: string) => {
+export const peopleHandler = (port?: string, items = successPeople.items) => {
   let baseUrl;
   if (port) {
     baseUrl = `${BASE_URL}:${port}`;
@@ -143,6 +147,6 @@ export const peopleHandler = (port?: string) => {
   }
 
   return http.get(`${baseUrl}/${API_PREFIX}/${PATH}`, () => {
-    return peopleResolver();
+    return peopleResolver(items);
   });
 };

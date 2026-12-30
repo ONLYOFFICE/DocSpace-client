@@ -34,7 +34,6 @@
  */
 
 import type { Page } from "@playwright/test";
-import { http, HttpResponse } from "msw";
 
 import {
   filesSettingsHandler,
@@ -341,17 +340,11 @@ test.describe("Plugin items in Contacts", () => {
     baseUrl,
     mockRequest,
   }) => {
-    const items = Array.from({ length: 80 }, (_, i) => ({
+    const members = Array.from({ length: 80 }, (_, i) => ({
       ...successPeople.items[1],
       id: `member-${i}`,
     }));
-    mockRequest.use(
-      http.get("*/people/filter*", () =>
-        HttpResponse.json({
-          response: { ...successPeople, items, total: items.length },
-        }),
-      ),
-    );
+    mockRequest.use(peopleHandler(TEST_PORT, members));
     await openWithPlugins(page, `${baseUrl}${GROUPS_URL}`, PLUGINS);
     await openInfoPanel(page);
     await page.getByTestId("contacts_table_groups_checkbox_0").click();

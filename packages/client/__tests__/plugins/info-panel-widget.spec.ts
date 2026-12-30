@@ -30,21 +30,32 @@ import {
   filesSettingsHandler,
   myDocumentsHandler,
   myHandler,
+  roomContentHandler,
+  roomListHandler,
+  roomMembersHandlers,
   rootHandler,
   selfActivationStatusHandler,
   settingsHandler,
+  TypeRoomList,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
 import { expectScreenshot } from "@docspace/shared/__mocks__/e2e";
 
 import { TEST_PORT } from "../fixtures/base";
 import { expect, test } from "../fixtures/shared-page";
-import { fakePlugins, openWithPlugins } from "../helpers/plugins";
+import {
+  fakePlugins,
+  growWidgets,
+  openWithPlugins,
+  scrollInfoPanel,
+} from "../helpers/plugins";
 
 test.use({ freshPage: true });
 test.describe.configure({ mode: "default" });
 
 const PERSONAL_FOLDER_URL = "/rooms/personal/filter?folder=12764";
+const ROOM_ID = 33;
+const ROOM_URL = `/rooms/shared/${ROOM_ID}/filter?folder=${ROOM_ID}`;
 
 const ROW_DOCX = 3;
 const ROW_FOLDER = 0;
@@ -231,5 +242,33 @@ test.describe("Info panel widget plugin scope", () => {
     await openTab(page, "info_plugin-review-tab");
     await expect(page.locator("#review-tab")).toBeVisible();
     await expect(widget(page, "review")).toHaveCount(0);
+  });
+
+  test("The members of a room stay in place under a widget that grows later", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    const plugins = [{ name: "review", item: { filesType: ["room"] } }];
+    mockRequest.use(
+      ...fakePluginHandlers(plugins),
+      ...roomMembersHandlers(TEST_PORT, ROOM_ID, {
+        initial: Array.from({ length: 80 }, (_, i) => ({ id: `member-${i}` })),
+      }),
+      roomListHandler(TEST_PORT, TypeRoomList.IsDefault),
+      roomContentHandler(TEST_PORT, ROOM_ID, 200),
+    );
+
+    await openWithPlugins(page, `${baseUrl}${ROOM_URL}`, plugins);
+    await openInfoPanel(page);
+    await openTab(page, "info_members");
+
+    const member = (index: number) =>
+      page.getByTestId(`info_panel_members_list_item_${index}`);
+    await expect(member(0)).toBeInViewport();
+
+    await growWidgets(page, 700);
+    await scrollInfoPanel(page, 2000);
+    await expect(member(30)).toBeInViewport();
   });
 });

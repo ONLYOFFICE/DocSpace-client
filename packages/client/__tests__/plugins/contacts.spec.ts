@@ -34,6 +34,7 @@
  */
 
 import type { Page } from "@playwright/test";
+import { http, HttpResponse } from "msw";
 
 import {
   filesSettingsHandler,
@@ -46,10 +47,16 @@ import {
   settingsHandler,
   TypeSettings,
 } from "@docspace/shared/__mocks__/handlers";
+import { successPeople } from "@docspace/shared/__mocks__/handlers/people/people";
 
 import { TEST_PORT } from "../fixtures/base";
 import { expect, test } from "../fixtures/shared-page";
-import { fakePlugins, openWithPlugins } from "../helpers/plugins";
+import {
+  fakePlugins,
+  growWidgets,
+  openWithPlugins,
+  scrollInfoPanel,
+} from "../helpers/plugins";
 
 test.use({ freshPage: true });
 test.describe.configure({ mode: "default" });
@@ -327,5 +334,34 @@ test.describe("Plugin items in Contacts", () => {
     await page.locator("#header_optional-button").click();
     await expect(menuItem(page, "calls-one")).toBeVisible();
     await expect(menuItem(page, "Delete")).toBeVisible();
+  });
+
+  test("The members of a group stay in place under a block that grows later", async ({
+    page,
+    baseUrl,
+    mockRequest,
+  }) => {
+    const items = Array.from({ length: 80 }, (_, i) => ({
+      ...successPeople.items[1],
+      id: `member-${i}`,
+    }));
+    mockRequest.use(
+      http.get("*/people/filter*", () =>
+        HttpResponse.json({
+          response: { ...successPeople, items, total: items.length },
+        }),
+      ),
+    );
+    await openWithPlugins(page, `${baseUrl}${GROUPS_URL}`, PLUGINS);
+    await openInfoPanel(page);
+    await page.getByTestId("contacts_table_groups_checkbox_0").click();
+
+    const member = (index: number) =>
+      page.getByTestId(`info_panel_contacts_group_member_item_${index}`);
+    await expect(member(0)).toBeInViewport();
+
+    await growWidgets(page, 700);
+    await scrollInfoPanel(page, 2000);
+    await expect(member(30)).toBeInViewport();
   });
 });

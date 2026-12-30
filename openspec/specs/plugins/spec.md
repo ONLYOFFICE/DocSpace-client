@@ -403,6 +403,11 @@ plugin tabs are not: for several items, in the Trash, for a room template, an ag
 - **WHEN** a user switches from the Details tab to a plugin tab of an item a plugin widget is meant for
 - **THEN** the widget is shown on Details and not on the plugin tab, whichever plugin the tab and the widget come from
 
+#### Scenario: Widget that grows later
+
+- **WHEN** a plugin widget above the members of a room grows after they are shown, and the user scrolls them
+- **THEN** every member in view is shown, with no empty place in the list
+
 ### Requirement: Info panel widgets of accounts and groups
 
 A plugin SHALL show widgets under the name of a selected member, guest or group in the info panel, above its data, for
@@ -413,6 +418,11 @@ shown for. A widget that names none of these types SHALL NOT be shown for them.
 
 - **WHEN** a user selects a member and then a guest with the info panel open
 - **THEN** a widget meant for members is shown under the member's name and not for the guest
+
+#### Scenario: Widget above the members of a group
+
+- **WHEN** a widget of a group grows after the group's members are shown, and the user scrolls them
+- **THEN** every member in view is shown, with no empty place in the list
 
 ### Requirement: Files and events a plugin handles
 

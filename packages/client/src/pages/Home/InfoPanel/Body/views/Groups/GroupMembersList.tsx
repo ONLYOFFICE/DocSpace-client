@@ -44,6 +44,7 @@ import {
 } from "react-virtualized";
 
 import { TUser } from "@docspace/shared/api/people/types";
+import { useWindowScrollerRef } from "@docspace/shared/hooks/useWindowScrollerRef";
 import { RowLoader } from "@docspace/shared/skeletons/selector";
 
 import GroupMember from "./GroupMember";
@@ -67,6 +68,7 @@ export const GroupMembersList = ({
   const [scrollElement, setScrollElement] = useState<HTMLDivElement | null>(
     null,
   );
+  const windowScrollerRef = useWindowScrollerRef(scrollElement);
   const [isNextPageLoading, setIsNextPageLoading] = useState(false);
 
   const itemsCount = hasNextPage ? members.length + 1 : members.length;
@@ -132,7 +134,11 @@ export const GroupMembersList = ({
       rowCount={total}
     >
       {({ onRowsRendered, registerChild }) => (
-        <WindowScroller scrollElement={scrollElement}>
+        <WindowScroller
+          ref={windowScrollerRef}
+          scrollElement={scrollElement}
+          updateScrollTopOnUpdatePosition
+        >
           {({ height, isScrolling, scrollTop }) => {
             const scrollRect = scrollElement.getBoundingClientRect();
 

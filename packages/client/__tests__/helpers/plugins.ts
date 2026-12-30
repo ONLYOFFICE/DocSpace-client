@@ -95,6 +95,16 @@ export const fakePlugins = <T extends TFakePlugin>(
     : []),
 ];
 
+export const growWidgets = (page: Page, height: number) =>
+  page.getByTestId("info_panel_plugin_widgets").evaluate((el, value) => {
+    el.style.height = `${value}px`;
+  }, height);
+
+export const scrollInfoPanel = (page: Page, top: number) =>
+  page.locator(".info-panel-scroll").evaluate((el, value) => {
+    el.scrollTop = value;
+  }, top);
+
 export const openWithPlugins = async (
   page: Page,
   url: string,

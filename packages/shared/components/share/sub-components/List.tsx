@@ -51,6 +51,7 @@ import {
 import classNames from "classnames";
 
 import { RowLoader } from "../../../skeletons/selector";
+import { useWindowScrollerRef } from "../../../hooks/useWindowScrollerRef";
 import { GENERAL_LINK_HEADER_KEY } from "../../../constants";
 import { useEventListener } from "@onlyoffice/apps-ui-kit/hooks/useEventListener";
 import type { TUser } from "../../../api/people/types";
@@ -83,6 +84,7 @@ const List: FC<ListProps> = (props) => {
   const scrollElement = scrollContext.parentScrollbar?.scrollerElement;
 
   const scrollRef = useRef<HTMLDivElement | null>(scrollElement ?? null);
+  const windowScrollerRef = useWindowScrollerRef(scrollElement);
 
   const list = useMemo(() => {
     const temp: React.ReactElement<{
@@ -265,7 +267,11 @@ const List: FC<ListProps> = (props) => {
         >
           {({ onRowsRendered, registerChild }) => {
             return (
-              <WindowScroller scrollElement={scrollElement}>
+              <WindowScroller
+                ref={windowScrollerRef}
+                scrollElement={scrollElement}
+                updateScrollTopOnUpdatePosition
+              >
                 {({ height, isScrolling, scrollTop }) => {
                   if (height === undefined) {
                     height = scrollElement.getBoundingClientRect().height;

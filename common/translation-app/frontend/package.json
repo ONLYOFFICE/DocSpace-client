@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "autoprefixer": "^10.4.21",
-    "axios": "1.21.0",
+    "axios": "1.22.0",
     "framer-motion": "^11.18.2",
     "next": "16.4.6",
     "postcss": "^8.5.23",
@@ -31,7 +31,7 @@
   "overrides": {
     "baseline-browser-mapping": "^2.11.0",
     "glob": "^14.0.6",
-    "minimatch": "^11.0.9",
+    "minimatch": "^11.0.10",
     "browserslist": "^4.28.6",
     "nanoid": "^3.3.18",
     "postcss": "^8.5.23",
@@ -41,7 +41,8 @@
     "sharp": "^0.35.5",
     "brace-expansion": "^2.1.7",
     "socket.io-parser": "^4.2.7",
-    "postcss-selector-parser": "^6.1.5",
-    "source-map-js": "^1.2.2"
+    "postcss-selector-parser": "^6.1.6",
+    "source-map-js": "^1.2.2",
+    "semver": "^7.8.6"
   }
 }

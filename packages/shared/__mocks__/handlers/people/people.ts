@@ -132,7 +132,12 @@ export const successPeople = {
 export const peopleResolver = (items = successPeople.items): Response => {
   return new Response(
     JSON.stringify({
-      response: { ...successPeople, items, count: items.length },
+      response: {
+        ...successPeople,
+        items,
+        count: items.length,
+        total: items.length,
+      },
     }),
   );
 };

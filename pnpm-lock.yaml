@@ -3705,7 +3705,7 @@ packages:
         optional: true
 
   '@onlyoffice/apps-ui-kit@file:onlyoffice-apps-ui-kit.tgz':
-    resolution: {integrity: sha512-aGiBUtyEoKsRUm8JqnUmEwB5SxiqhYS3sNJ2ZF2w0z8ttG0fuc16KvqibQ4MEn9Ucvqgrd8jAgdCtavtiHgFRQ==, tarball: file:onlyoffice-apps-ui-kit.tgz}
+    resolution: {integrity: sha512-2BUGZ5jCjO3w3ilJwhQJ0Ns1/V98FuXvXFNFOzwHW95ST1RXb5/wgVK94/Ve8V+GKe72AzEs+1nExuWyTG5z5A==, tarball: file:onlyoffice-apps-ui-kit.tgz}
     version: 4.1.0
     engines: {node: '>=22'}
     peerDependencies:
@@ -3717,7 +3717,7 @@ packages:
       '@use-gesture/react': 10.3.1
       axios: '>=1.15.2'
       heic2any: 0.0.4
-      i18next: ^25.5.2
+      i18next: ^25.5.2 || ^26.3.4
       katex: ^0.17.0
       mobx: 6.16.1
       mobx-react: 9.2.2

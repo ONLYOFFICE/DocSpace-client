@@ -269,3 +269,14 @@ describe("AxiosClient 403 handling", () => {
     ).rejects.toMatchObject({ response: { status: 403 } });
   });
 });
+
+describe("AxiosClient browser instance", () => {
+  // axios >= 1.21 reads the XSRF cookie through the asynchronous Cookie Store
+  // API before a same-origin request, so with the default the request leaves
+  // a task after the call instead of inside it. The API sets no such cookie.
+  it("does not look up an XSRF cookie", () => {
+    const client = new AxiosClient();
+
+    expect(client.client!.defaults.withXSRFToken).toBe(false);
+  });
+});

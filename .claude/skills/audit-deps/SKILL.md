@@ -56,6 +56,17 @@ In order of preference:
 Never run `npm audit fix --force` / `pnpm audit --fix` unattended — they happily
 cross majors in the manifest.
 
+**An ESM-only fix is not a dead end.** When the only patched release is
+ESM-only and its dependents are CommonJS, forcing it still works on
+Node >= 22.12 through `require(esm)` — provided the dependents use its named
+exports only: `require()` then returns the module namespace, so a package that
+is called through its default export breaks. css-what 8 and domutils 4 under
+svgo are lifted this way. Prove it on the real consumer before keeping the
+override: run it on the repo's own inputs before and after and compare the
+output. Check the same way whether an "ignored" advisory still needs the
+ignore — a parent may have moved (nx 24 took minimatch 11), the dependency may
+be gone from the lockfile, or the advisory may have been withdrawn.
+
 The script already sorts findings into these buckets:
 
 - `direct dependency - bump it ... in:` lists every manifest that pins the

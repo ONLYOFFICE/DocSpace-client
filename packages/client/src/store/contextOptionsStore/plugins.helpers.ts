@@ -38,6 +38,10 @@ import {
   isFolder as isFolderUtil,
   isRoom as isRoomUtil,
 } from "@docspace/shared/utils/typeGuards";
+import {
+  getPluginGroupOptions,
+  getPluginOptions,
+} from "SRC_DIR/helpers/plugins/contextMenu";
 import type { IContextMenuItemClient } from "SRC_DIR/helpers/plugins/types";
 import type { TContextItem, TContextOption } from "./helpers";
 import type ContextOptionsStore from "../ContextOptionsStore";
@@ -48,82 +52,65 @@ type TPluginGroupItem = {
   itemType: "file" | "folder" | "room";
 };
 
+// the original .js returns undefined for unknown
+// entries and passes it through to onGroupClick — the cast below
+// keeps that behavior.
+const resolveItemType = (
+  item: TSelectionItem,
+): "file" | "folder" | "room" | undefined => {
+  if (isFileUtil(item)) return "file";
+  if (isFolderUtil(item)) return "folder";
+  if (isRoomUtil(item)) return "room";
+};
+
+const getContextMenuItems = (self: ContextOptionsStore) =>
+  self.settingsStore.enablePlugins
+    ? (self.pluginStore.contextMenuItemsList ?? []).map(({ value }) => value)
+    : [];
+
+const runOnFiles = async (
+  self: ContextOptionsStore,
+  { withActiveItem }: IContextMenuItemClient,
+  ids: TSelectionItem["id"][],
+  run: () => unknown,
+) => {
+  if (!withActiveItem) {
+    run();
+    return;
+  }
+
+  const { setActiveFiles } = self.filesStore;
+
+  setActiveFiles(ids);
+
+  await run();
+
+  setActiveFiles([]);
+};
+
 export const onMultiLoadPluginsImpl = (
 self: ContextOptionsStore,items: TSelectionItem[]
 ): TContextOption[]=> {
-  const { enablePlugins } = self.settingsStore;
-
-  const pluginItems: TContextOption[] = [];
   self.setLoaderTimer(true);
 
-  if (enablePlugins && self.pluginStore.contextMenuItemsList) {
-    self.pluginStore.contextMenuItemsList.forEach((option) => {
-      const optionItem = option.value;
+  const groupItems = items.map((item) => ({
+    id: item.id,
+    itemType: resolveItemType(item),
+  })) as TPluginGroupItem[];
 
-      // the original .js returns undefined for unknown
-      // entries and passes it through to onGroupClick — the cast below
-      // keeps that behavior.
-      const resolveItemType = (
-        item: TSelectionItem,
-      ): "file" | "folder" | "room" | undefined => {
-        if (isFileUtil(item)) return "file";
-        if (isFolderUtil(item)) return "folder";
-        if (isRoomUtil(item)) return "room";
-      };
-
-      const processOptionItem = (
-        value: IContextMenuItemClient,
-      ): TContextOption | undefined => {
-        const isEveryItemIncludesOption = items.every(({ contextOptions }) =>
-          contextOptions.includes(value.key),
-        );
-
-        if (!isEveryItemIncludesOption || !value.isGroupAction) return;
-
-        const groupItems = items.map((item) => ({
-          id: item.id,
-          itemType: resolveItemType(item),
-        })) as TPluginGroupItem[];
-
-        // the original .js called onGroupClick without a
-        // presence check — the non-null assertions keep that behavior.
-        const onClick = async () => {
-          if (value.withActiveItem) {
-            const { setActiveFiles } = self.filesStore;
-
-            setActiveFiles(items.map((item) => item.id));
-
-            await value.onGroupClick!(groupItems);
-
-            setActiveFiles([]);
-          } else {
-            value.onGroupClick!(groupItems);
-          }
-        };
-
-        const processedOptionValue = {
-          key: value.key,
-          id: value.key,
-          label: value.label,
-          icon: value.icon,
-          disabled: false,
-          onClick,
-        };
-
-        return processedOptionValue;
-      };
-
-      if (optionItem.items && optionItem.items.length > 0) {
-        optionItem.items.forEach((nestedItem) => {
-          const processedItem = processOptionItem(nestedItem);
-          processedItem && pluginItems.push(processedItem);
-        });
-      } else {
-        const item = processOptionItem(optionItem);
-        item && pluginItems.push(item);
-      }
-    });
-  }
+  // the original .js called onGroupClick without a
+  // presence check — the non-null assertion keeps that behavior.
+  const pluginItems = getPluginGroupOptions(
+    getContextMenuItems(self),
+    (key) => items.every(({ contextOptions }) => contextOptions.includes(key)),
+    (value) =>
+      runOnFiles(
+        self,
+        value,
+        items.map((item) => item.id),
+        () => value.onGroupClick!(groupItems),
+      ),
+  );
 
   self.setLoaderTimer(false);
 
@@ -138,73 +125,19 @@ self: ContextOptionsStore,item: TContextItem
   // contextOptions (see getFilesContextOptions) — the cast keeps the
   // original unchecked access.
   const { contextOptions } = item as TSelectionItem;
-  const { enablePlugins } = self.settingsStore;
 
-  const pluginItems: TContextOption[] = [];
   self.setLoaderTimer(true);
 
-  if (enablePlugins && self.pluginStore.contextMenuItemsList) {
-    self.pluginStore.contextMenuItemsList.forEach((option) => {
-      const processOptionValue = (
-        value: IContextMenuItemClient,
-      ): TContextOption | null | undefined => {
-        if (!contextOptions.includes(value.key) || value.isGroupAction)
-          return;
-
-        // the original .js called onClick without a
-        // presence check — the non-null assertions keep that behavior.
-        const onClick = async () => {
-          if (value.withActiveItem) {
-            const { setActiveFiles } = self.filesStore;
-
-            setActiveFiles([item.id]);
-
-            await value.onClick!(item.id);
-
-            setActiveFiles([]);
-          } else {
-            value.onClick!(item.id);
-          }
-        };
-
-        const processedOptionValue: TContextOption = {
-          key: value.key,
-          id: value.key,
-          label: value.label,
-          icon: value.icon,
-          onClick,
-          placement: value.placement,
-        };
-
-        const processedItems: TContextOption[] = [];
-        // Recursively process nested items if they exist
-        if (value.items && value.items.length > 0) {
-          value.items.forEach((nestedItem) => {
-            const processedItem = processOptionValue(
-              nestedItem as IContextMenuItemClient,
-            );
-            processedItem && processedItems.push(processedItem);
-          });
-
-          if (processedItems.length > 0) {
-            processedOptionValue.items = processedItems;
-          } else {
-            // If we have no processed items, we dont render this option
-            return null;
-          }
-        }
-
-        return processedOptionValue;
-      };
-
-      const value = processOptionValue(option.value);
-
-      value && pluginItems.push(value);
-    });
-  }
+  // the original .js called onClick without a
+  // presence check — the non-null assertion keeps that behavior.
+  const pluginItems = getPluginOptions(
+    getContextMenuItems(self),
+    (key) => contextOptions.includes(key),
+    (value) =>
+      runOnFiles(self, value, [item.id], () => value.onClick!(item.id)),
+  );
 
   self.setLoaderTimer(false);
 
   return pluginItems;
 };
-

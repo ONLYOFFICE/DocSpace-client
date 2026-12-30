@@ -115,4 +115,43 @@ describe("ContextOptionsStore — helper-delegating handlers", () => {
       Array.isArray(store.onLoadPlugins(item({ contextOptions: [] }))),
     ).toBe(true);
   });
+
+  it("a plugin item with withActiveItem marks the files until its click is over", async () => {
+    const steps: unknown[] = [];
+    const click = async (target: unknown) => {
+      steps.push("start", target);
+      await Promise.resolve();
+      steps.push("end");
+    };
+    const plugin = { label: "", icon: "", withActiveItem: true };
+    const store = createTestContextOptionsStore({
+      settingsStore: { enablePlugins: true },
+      filesStore: {
+        setActiveFiles: (ids: unknown) => steps.push({ active: ids }),
+      },
+      pluginStore: {
+        contextMenuItemsList: [
+          { ...plugin, key: "one", onClick: click },
+          { ...plugin, key: "all", isGroupAction: true, onGroupClick: click },
+        ].map((value) => ({ key: value.key, value })),
+      },
+    });
+    const file = (id: number) => item({ id, contextOptions: ["one", "all"] });
+
+    await store.onLoadPlugins(file(1))[0].onClick?.();
+    expect(steps).toEqual([{ active: [1] }, "start", 1, "end", { active: [] }]);
+
+    steps.length = 0;
+    await store.onMultiLoadPlugins([file(1), file(2)])[0].onClick?.();
+    expect(steps).toEqual([
+      { active: [1, 2] },
+      "start",
+      [
+        { id: 1, itemType: "file" },
+        { id: 2, itemType: "file" },
+      ],
+      "end",
+      { active: [] },
+    ]);
+  });
 });

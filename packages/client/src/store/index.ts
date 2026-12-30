@@ -274,6 +274,7 @@ const peopleStore = new PeopleStore(
   setupStore,
   filesStore,
   selectedFolderStore,
+  pluginStore,
 );
 
 const uploadDataStore = new UploadDataStore(

@@ -98,6 +98,7 @@ export const messageActions = ({
   setPluginMediaViewerProps,
   setReactPluginModalState,
   reactPluginCurrentFile,
+  reactPluginCurrentContact,
   closeMobileArticle,
 }: TMessageActionsParams): void => {
   if (!message || !message.actions || message.actions.length === 0) return;
@@ -246,6 +247,7 @@ export const messageActions = ({
               component: message.modalDialogProps.dialogBodyComponent,
               options: message.modalDialogProps,
               currentFile: reactPluginCurrentFile ?? null,
+              currentContact: reactPluginCurrentContact ?? null,
             });
           } else {
             setPluginDialogVisible?.(true);

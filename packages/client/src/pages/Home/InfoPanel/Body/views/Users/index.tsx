@@ -63,12 +63,14 @@ import {
 	USER_TYPE_DROPDOWN_WIDTH,
 	TPeopleListItem,
 } from "SRC_DIR/helpers/contacts";
+import { toCurrentPerson } from "SRC_DIR/helpers/plugins/react/utils";
 import ContactsConextOptionsStore from "SRC_DIR/store/contacts/ContactsContextOptionsStore";
 import UsersStore from "SRC_DIR/store/contacts/UsersStore";
 import AccessRightsStore from "SRC_DIR/store/AccessRightsStore";
 
 import SeveralItems from "../../sub-components/SeveralItems";
 import NoItem from "../../sub-components/NoItem";
+import ContactPluginWidgets from "../../sub-components/PluginWidgets/ContactPluginWidgets";
 
 import ItemTitle from "./ItemTitle";
 
@@ -248,6 +250,7 @@ const Users = ({
 				getUserContextOptions={getUserContextOptions!}
 				isMe={isMe!}
 			/>
+			<ContactPluginWidgets contact={toCurrentPerson(userSelection)} />
 			<div className={styles.userContent}>
 				<div className={styles.header}>
 					<Text

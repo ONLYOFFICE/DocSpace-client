@@ -52,7 +52,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Workspace plugins for administrators only, a system plugin kept off a server installation, one's own managed, settings only when declared and on | `packages/client/src/helpers/plugins/__tests__/rows.test.ts:225, 234, 241, 247, 252`; `packages/client/src/pages/PortalSettings/categories/developer-tools/PluginSDK/__tests__/PluginSDK.test.tsx:676` | UNIT-CONFIRMED |
 | Settings dialog: opens, renders, saves, reopens with values, cancel | `settings.spec.ts:75, 95, 116, 136, 199, 219` | E2E-CONFIRMED |
 | Deleting a workspace plugin only where the installation allows it; no test turns the switch off | `packages/client/src/helpers/plugins/rows.ts:222-230`; `page/index.tsx:370-371` | CODE-ONLY |
-| Stored settings read and written; switch in another session | `store/PluginStore.reactRuntime.test.ts:137-236`; `store/PluginStore.initSettings.test.ts:150-264` | UNIT-CONFIRMED |
+| Stored settings read and written; switch in another session | `store/PluginStore.reactRuntime.test.ts:172-271`; `store/PluginStore.initSettings.test.ts:150-264` | UNIT-CONFIRMED |
 | Switching and deleting on the server | `server`, "Switching a plugin on or off and storing its settings"; "Deleting a plugin"; "Clients are told when a plugin changes" | SERVER-SPEC |
 | **Personal plugins** | | |
 | A shadowed own plugin: off, not switchable or set up, deletable for oneself alone; same name in any case or same global | `personal-plugins.spec.ts:406`; `packages/client/src/helpers/plugins/__tests__/rows.test.ts:165, 289`; `packages/client/src/helpers/plugins/__tests__/personal.test.ts:55, 64` | E2E-CONFIRMED |
@@ -83,6 +83,13 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | **Context menu and main button entries** | | |
 | Context menu by file type, nested under More options, group actions | `context-menu.spec.ts:82, 100, 118, 151, 182, 220, 235` | E2E-CONFIRMED |
 | Main button More submenu and nested items | `main-button.spec.ts:87, 108, 128, 148, 177, 196` | E2E-CONFIRMED |
+| **Entries in the menus of Accounts** | | |
+| The entry of a member, given the member's id, and none for a guest or from a file entry (scenario) | `contacts.spec.ts:192` | E2E-CONFIRMED |
+| Several accounts: the group action alone, given each id and type (scenario), only when it is meant for each | `contacts.spec.ts:212`; `store/PluginStore.contextMenuContactType.test.ts:284` | E2E-CONFIRMED |
+| A Room admin's menu of a group in the info panel, with the plugin's entries alone (scenario) and a nested one working; the menu on the group's own page | `contacts.spec.ts:272, 317`; `packages/client/src/store/contacts/__tests__/pluginMenuItems.test.ts:201, 230` | E2E-CONFIRMED |
+| On a phone, the way back from a submenu in the info panel of a member (scenario) and of a group | `contacts.spec.ts:297` | E2E-CONFIRMED |
+| The named types decide in Accounts and the file and room filters in files and rooms; a submenu entry by its own types, or else its parent's | `store/PluginStore.contextMenuContactType.test.ts:119, 130, 140, 151, 181, 196, 224, 247`; `helpers/contextMenu.test.ts:56, 75, 103` | UNIT-CONFIRMED |
+| After the menu's first block, or first when the entry asks for it; after Info for several | `packages/client/src/store/contacts/__tests__/pluginMenuItems.test.ts:131, 163, 185, 218` | UNIT-CONFIRMED |
 | **Sidebar entries and plugin pages** | | |
 | Buttons, also collapsed and in settings | `article-button.spec.ts:66, 90, 109, 122, 148, 188` | E2E-CONFIRMED |
 | Navigation items per section and role, page by click and by URL, active item, unknown key, other section | `article-navigation.spec.ts:99-314` | E2E-CONFIRMED |
@@ -133,12 +140,16 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | The key changes no access rule; a member gets the 401 page; addresses matched without the key | `packages/shared/routes/Route.private.pluginTab.test.tsx:78, 85, 91, 95, 99`; `packages/shared/utils/plugin-path.test.ts:41, 51` | UNIT-CONFIRMED |
 | **Info panel tabs and widgets** | | |
 | Tabs by item and file type, content and its loading | `info-panel.spec.ts:92-268` | E2E-CONFIRMED |
-| Widgets by item and file type, none where plugin tabs are not (several items, Trash, room template, agent, private item) | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:456, 464, 470, 479` | UNIT-CONFIRMED |
-| Widgets that name tabs shown only on those; none on a plugin tab, even one a widget names by its key | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:485` | UNIT-CONFIRMED |
+| Widgets by item and file type, none where plugin tabs are not (several items, Trash, room template, agent, private item) | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:459, 467, 473, 482` | UNIT-CONFIRMED |
+| Widgets that name tabs shown only on those; none on a plugin tab, even one a widget names by its key | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:488` | UNIT-CONFIRMED |
 | Widgets read from the plugin, filtered by role, device and people, redrawn on its message | `store/PluginStore.infoPanelWidget.test.ts:91, 109, 139` | UNIT-CONFIRMED |
 | Each widget rendered with the selection as its current file; no slot when none is meant for it | `packages/client/src/pages/Home/InfoPanel/Body/sub-components/__tests__/PluginWidgets.test.tsx:89, 105` | UNIT-CONFIRMED |
 | Under the item's title on every portal tab with the selection as its current file, none for an item it does not name; one that names tabs only on those; none on a plugin tab | `info-panel-widget.spec.ts:149, 195, 214` | E2E-CONFIRMED |
-| Scrolling with the content; one under another by plugin name | `packages/client/src/pages/Home/InfoPanel/Body/views/FilesView/index.tsx:480`, `packages/client/src/store/PluginStore.ts:3321-3323` | CODE-ONLY |
+| Scrolling with the content; one under another by plugin name | `packages/client/src/pages/Home/InfoPanel/Body/views/FilesView/index.tsx:480`, `packages/client/src/store/PluginStore.ts:3388-3390` | CODE-ONLY |
+| **Info panel widgets of accounts and groups** | | |
+| Between the name and the data of a member, none for a guest it does not name (scenario); the dialog it opens knows the member; a group's widget | `contacts.spec.ts:233, 272` | E2E-CONFIRMED |
+| By the named types and ids; a widget for Accounts left out of files and rooms unless it names them too | `packages/client/src/helpers/info-panel/__tests__/tabs.test.ts:530, 564, 570` | UNIT-CONFIRMED |
+| The account given to the widget and to its dialog, a guest told from a member | `store/PluginStore.reactRuntime.test.ts:149`; `packages/client/src/helpers/plugins/react/__tests__/utils.test.ts:112, 121, 125, 133, 141` | UNIT-CONFIRMED |
 | **Files and events a plugin handles** | | |
 | File clicks | `file-item.spec.ts:71, 92, 114` | E2E-CONFIRMED |
 | Media viewer callbacks | `media-viewer.spec.ts:67-210` | E2E-CONFIRMED |

@@ -34,6 +34,7 @@
  */
 
 import { useRef, useMemo } from "react";
+import { observer } from "mobx-react";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "@onlyoffice/apps-ui-kit/context/ThemeContext";
 import { decode } from "he";
@@ -50,6 +51,7 @@ import {
 } from "@onlyoffice/apps-ui-kit/components";
 import { Avatar, AvatarSize } from "@onlyoffice/apps-ui-kit/components/avatar";
 import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
+import { isMobile } from "@docspace/shared/utils";
 import { getUserAvatarRoleByType } from "@docspace/shared/utils/common";
 import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 import { UserStore } from "@docspace/shared/store/UserStore";
@@ -232,6 +234,8 @@ const ItemTitle = ({
 				getContextModel={getData}
 				withBackdrop
 				baseZIndex={310}
+				headerOnlyMobile
+				ignoreChangeView={isMobile()}
 				header={contextMenuHeader}
 			/>
 			{contextOptions.length ? (
@@ -247,4 +251,4 @@ const ItemTitle = ({
 	);
 };
 
-export default ItemTitle;
+export default observer(ItemTitle);

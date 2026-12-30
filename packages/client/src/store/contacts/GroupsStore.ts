@@ -63,8 +63,10 @@ import {
   setContactsGroupsFilterUrl,
 } from "SRC_DIR/helpers/contacts";
 import { showInfoPanel } from "SRC_DIR/helpers/info-panel";
+import { toCurrentGroup } from "SRC_DIR/helpers/plugins/react/utils";
 
 import ClientLoadingStore from "../ClientLoadingStore";
+import { placePlugins } from "../contextOptionsStore/helpers";
 
 import DialogStore from "./DialogStore";
 
@@ -505,6 +507,9 @@ class GroupsStore {
         icon: InfoReactSvgUrl,
         onClick: showInfoPanel,
       },
+      ...this.peopleStore.pluginStore.getContactContextMenuOptions(
+        this.selection.map(toCurrentGroup),
+      ),
       {
         key: "separator",
         isSeparator: true,
@@ -520,7 +525,7 @@ class GroupsStore {
         onClick: () => setDeleteGroupDialogVisible(true),
         disabled: !this.hasGroupsToRemove,
       },
-    ];
+    ] as ContextMenuModel[];
   };
 
   deleteGroup = (item: TGroup, forInsideGroup: boolean) => {
@@ -588,7 +593,13 @@ class GroupsStore {
       });
     }
 
-    return options as ContextMenuModel[];
+    return placePlugins(
+      options,
+      // The header of an opened group asks for the menu before the group loads.
+      this.peopleStore.pluginStore.getContactContextMenuOptions(
+        item ? [toCurrentGroup(item)] : [],
+      ),
+    ) as ContextMenuModel[];
   };
 
   getModel = (t: TFunction, item: TGroup) => {

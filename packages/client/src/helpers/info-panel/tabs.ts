@@ -42,6 +42,7 @@ import {
 import { isMetadataSupported } from "@docspace/shared/utils/metadata";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
+import type { TCurrentContact } from "@onlyoffice/docspace-plugin-sdk/react";
 
 import { PluginFileType } from "SRC_DIR/helpers/plugins/enums";
 import type {
@@ -181,9 +182,22 @@ export function getInfoPanelPluginWidgets({
 
   return infoPanelWidgetItemsList.filter(
     (item) =>
+      (item.value.filesType || !item.value.contactTypes) &&
       (!Array.isArray(item.value.tabs) ||
         item.value.tabs.includes(view)) &&
       matchesPluginInfoPanelSelection(item.value, selection),
+  );
+}
+
+/** The plugin widgets the info panel shows under the name of a person or a group in Contacts. */
+export function getContactPluginWidgets(
+  infoPanelWidgetItemsList: TPluginWidget[],
+  { id, type }: TCurrentContact,
+): TPluginWidget[] {
+  return infoPanelWidgetItemsList.filter(
+    ({ value }) =>
+      value.contactTypes?.includes(type) &&
+      (!value.itemId || value.itemId.some((itemId) => String(itemId) === id)),
   );
 }
 

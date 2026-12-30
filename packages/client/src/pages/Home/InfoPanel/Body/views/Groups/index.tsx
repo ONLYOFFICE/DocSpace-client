@@ -47,6 +47,8 @@ import {
   SHOW_LOADER_TIMER,
 } from "@onlyoffice/apps-ui-kit/selectors/utils/constants";
 
+import { toCurrentGroup } from "SRC_DIR/helpers/plugins/react/utils";
+
 import GroupMember from "./GroupMember";
 
 import { GroupMembersList } from "./GroupMembersList";
@@ -54,6 +56,7 @@ import styles from "./Groups.module.scss";
 import ItemTitle from "./ItemTitle";
 import NoItem from "../../sub-components/NoItem";
 import SeveralItems from "../../sub-components/SeveralItems";
+import ContactPluginWidgets from "../../sub-components/PluginWidgets/ContactPluginWidgets";
 
 type GroupsProps = {
   groupSelection?: TGroup[] | Nullable<TGroup>;
@@ -199,6 +202,7 @@ const Groups = ({ groupSelection }: GroupsProps) => {
   return (
     <>
       <ItemTitle groupSelection={groupSelection} />
+      <ContactPluginWidgets contact={toCurrentGroup(groupSelection)} />
       <div className={styles.groupsContent}>{getContent()}</div>
     </>
   );

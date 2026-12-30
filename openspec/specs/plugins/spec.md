@@ -175,6 +175,33 @@ a More submenu of the main button.
 - **WHEN** a user selects several files and opens the context menu
 - **THEN** the plugin's group action is offered, and it is not offered for a single file
 
+### Requirement: Entries in the menus of Accounts
+
+A plugin SHALL add entries to the menu of the members, guests and groups its entry names: in the lists of Accounts, in
+the info panel and on a group's own page. Its group actions SHALL be offered only when several are selected and the
+entry is meant for each of them. An entry that names none of these types SHALL stay out of Accounts, and one that names
+only them SHALL stay out of files and rooms. A submenu entry that names no types at all SHALL follow its parent.
+
+#### Scenario: Entry for members
+
+- **WHEN** a user opens the menu of a member and then of a guest
+- **THEN** an entry meant for members is offered for the member and not for the guest
+
+#### Scenario: Several accounts
+
+- **WHEN** a user selects two members and opens the context menu
+- **THEN** the plugin's group action is offered and gets both of them, and its entries for one account are not offered
+
+#### Scenario: Group without other actions
+
+- **WHEN** a Room admin selects a group and opens its menu in the info panel
+- **THEN** the menu has the plugin's entry alone, and there is no menu when no plugin adds one
+
+#### Scenario: Submenu on a phone
+
+- **WHEN** a user opens a plugin's submenu in the info panel's menu of a member on a phone and presses Back
+- **THEN** the other entries of the menu are shown again
+
 ### Requirement: Sidebar entries and plugin pages
 
 A plugin SHALL add buttons and navigation items to the sidebars of the sections it names, open its page from an item
@@ -375,6 +402,17 @@ plugin tabs are not: for several items, in the Trash, for a room template, an ag
 
 - **WHEN** a user switches from the Details tab to a plugin tab of an item a plugin widget is meant for
 - **THEN** the widget is shown on Details and not on the plugin tab, whichever plugin the tab and the widget come from
+
+### Requirement: Info panel widgets of accounts and groups
+
+A plugin SHALL show widgets under the name of a selected member, guest or group in the info panel, above its data, for
+the types a widget names, one under another by plugin name. A widget, and a dialog it opens, SHALL know whom it is
+shown for. A widget that names none of these types SHALL NOT be shown for them.
+
+#### Scenario: Widget for members
+
+- **WHEN** a user selects a member and then a guest with the info panel open
+- **THEN** a widget meant for members is shown under the member's name and not for the guest
 
 ### Requirement: Files and events a plugin handles
 

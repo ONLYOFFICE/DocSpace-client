@@ -42,6 +42,7 @@ import isEqual from "lodash/isEqual";
 import type React from "react";
 import type {
   PluginRuntime,
+  TCurrentContact,
   TCurrentFile,
 } from "@onlyoffice/docspace-plugin-sdk/react";
 import { Actions } from "@onlyoffice/docspace-plugin-sdk";
@@ -133,6 +134,10 @@ import { PluginLoadError, toPluginError } from "../helpers/plugins/errors";
 import { matchesUserAccess, matchesUserRole } from "../helpers/plugins/roles";
 import { appearsInSection } from "../helpers/plugins/navigation";
 import {
+  getPluginGroupOptions,
+  getPluginOptions,
+} from "../helpers/plugins/contextMenu";
+import {
   clashesWith,
   getPluginLoadKey,
   hasCspDomains,
@@ -162,6 +167,7 @@ import {
 } from "../helpers/plugins/enums";
 
 import type SelectedFolderStore from "./SelectedFolderStore";
+import type { TContextOption } from "./contextOptionsStore/helpers";
 import type { TSelectorProps } from "SRC_DIR/components/PluginSelector/types";
 import { TUser } from "@docspace/shared/api/people/types";
 
@@ -201,6 +207,7 @@ type TDispatchMessage = Pick<
 > & {
   message: IMessage | void;
   currentFile?: TCurrentFile | null;
+  currentContact?: TCurrentContact | null;
 };
 
 class PluginStore {
@@ -342,6 +349,7 @@ class PluginStore {
     component: React.ComponentType<object>;
     options?: Omit<Partial<IModalDialog>, "dialogBodyComponent">;
     currentFile: TCurrentFile | null;
+    currentContact: TCurrentContact | null;
   } = null;
 
   constructor(
@@ -738,6 +746,7 @@ class PluginStore {
     updateCreateDialogProps,
     updatePropsContext,
     currentFile,
+    currentContact,
   }: TDispatchMessage) => {
     if (!message) return;
 
@@ -780,6 +789,7 @@ class PluginStore {
       setPluginMediaViewerProps: this.setPluginMediaViewerProps,
       setReactPluginModalState: this.setReactPluginModalState,
       reactPluginCurrentFile: currentFile,
+      reactPluginCurrentContact: currentContact,
       closeMobileArticle: this.closeMobileArticle,
     });
   };
@@ -1952,6 +1962,7 @@ class PluginStore {
     const keys: string[] = [];
     const {
       type,
+      contactType,
       fileExst,
       userRole,
       device,
@@ -1961,7 +1972,14 @@ class PluginStore {
       roomType,
     } = ctx;
 
-    if (type && item.fileType && !item.fileType.includes(type)) return;
+    if (contactType && !item.contactTypes?.includes(contactType)) return;
+
+    // Without `fileType`, an item that lists contacts is only for them.
+    if (
+      type &&
+      (item.fileType ? !item.fileType.includes(type) : item.contactTypes)
+    )
+      return;
 
     if (
       type === PluginFileType.room &&
@@ -2002,7 +2020,9 @@ class PluginStore {
     if (item.items && item.items.length > 0) {
       item.items.forEach((subItem) => {
         const validContextMenuItemKeys = this.getValidContextMenuItemKeys(
-          subItem,
+          contactType && !subItem.contactTypes && !subItem.fileType?.length
+            ? { ...subItem, contactTypes: item.contactTypes }
+            : subItem,
           ctx,
         );
 
@@ -2123,6 +2143,50 @@ class PluginStore {
     if (keys.length === 0) return null;
 
     return keys;
+  };
+
+  /** The plugin items in the menu of a person or a group in Contacts, or of several selected ones. */
+  getContactContextMenuOptions = (
+    contacts: TCurrentContact[],
+  ): TContextOption[] => {
+    if (!this.settingsStore.enablePlugins || !contacts.length) return [];
+
+    const items = Array.from(this.contextMenuItems.values()).filter(
+      ({ contactTypes }) => contactTypes,
+    );
+    const userRole = this.getUserRole();
+    const device = this.getCurrentDevice();
+
+    const contactKeys = contacts.map(({ id, type }) =>
+      items.flatMap(
+        (item) =>
+          this.getValidContextMenuItemKeys(item, {
+            contactType: type,
+            userRole,
+            device,
+            itemId: id,
+          }) ?? [],
+      ),
+    );
+    const isShown = (key: string) =>
+      contactKeys.every((keys) => keys.includes(key));
+
+    if (contacts.length > 1) {
+      const groupItems = contacts.map(({ id, type }) => ({
+        id,
+        itemType: `${type}` as const,
+      }));
+
+      return getPluginGroupOptions(items, isShown, (item) =>
+        item.onGroupClick?.(groupItems),
+      );
+    }
+
+    const [{ id }] = contacts;
+
+    return getPluginOptions(items, isShown, (item) => item.onClick?.(id)).map(
+      (option) => ({ ...option, placement: option.placement ?? "topLast" }),
+    );
   };
 
   getPluginIconUrl = (pluginName: string, icon: string) => {
@@ -3018,6 +3082,7 @@ class PluginStore {
     pluginName: string,
     currentFile: TCurrentFile | null,
     user: TUser | null,
+    currentContact: TCurrentContact | null = null,
   ): PluginRuntime => {
     // Bare redraw requests: the plugin has already mutated its own item, and the
     // message only tells the portal to re-read the collection.
@@ -3026,6 +3091,7 @@ class PluginStore {
 
     return {
       currentFile,
+      currentContact,
       currentUser: user ? toCurrentUser(user) : null,
       actions: {
         showToast: (props) =>
@@ -3041,6 +3107,7 @@ class PluginStore {
             },
             pluginName,
             currentFile,
+            currentContact,
           }),
         closeModal: () =>
           this.dispatchMessage({

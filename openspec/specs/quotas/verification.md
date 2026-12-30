@@ -42,7 +42,7 @@ Status: **E2E-CONFIRMED** (a Playwright test asserts it), **UNIT-CONFIRMED** (a 
 | **Storage quota of accounts** | | |
 | Owner and DocSpace admins with the statistics feature only | `packages/shared/store/CurrentQuotaStore.storageInfo.test.ts:70, 77, 81` | UNIT-CONFIRMED |
 | Sort by storage where shown; quota filter only while a default is set; none in the guests filter | `packages/client/src/pages/Home/Section/Filter/__tests__/useContacts.options.test.tsx:114, 159, 168` | UNIT-CONFIRMED |
-| Column and info panel | `packages/client/src/pages/Home/Section/ContactsBody/Users/RowView/UserContent.tsx:193`; `packages/client/src/pages/Home/InfoPanel/Body/views/Users/index.tsx:338` | CODE-ONLY |
+| Column and info panel | `packages/client/src/pages/Home/Section/ContactsBody/Users/RowView/UserContent.tsx:193`; `packages/client/src/pages/Home/InfoPanel/Body/views/Users/index.tsx:341` | CODE-ONLY |
 | One account: nothing to change without a default; change opens the dialog; set to default only for a custom quota; disable; toasts; error | `packages/client/src/components/SpaceQuota/__tests__/SpaceQuota.test.tsx:95, 101, 110, 123, 135, 147` | UNIT-CONFIRMED |
 | Group actions; the quota dialog | `packages/client/src/store/contacts/HeaderMenuStore.ts:212-236`; `packages/client/src/components/dialogs/ChangeQuotaDialog/index.js:74-83` | CODE-ONLY |
 | Custom quota on the server | `server`, "Custom quota of an account" | SERVER-SPEC |

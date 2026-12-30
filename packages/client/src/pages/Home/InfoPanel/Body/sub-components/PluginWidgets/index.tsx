@@ -38,13 +38,12 @@ import { observer } from "mobx-react";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 
-import PluginWrappedComponent from "SRC_DIR/components/plugins/PluginWrappedComponent";
 import { getInfoPanelPluginWidgets } from "SRC_DIR/helpers/info-panel/tabs";
 import { toCurrentFile } from "SRC_DIR/helpers/plugins/react/utils";
 import { useStores } from "SRC_DIR/store/useStore";
 import type { InfoPanelViewType } from "SRC_DIR/store/InfoPanelStore";
 
-import styles from "./PluginWidgets.module.scss";
+import WidgetList from "./WidgetList";
 
 type PluginWidgetsProps = {
   selection: TRoom | TFile | TFolder;
@@ -64,21 +63,8 @@ const PluginWidgets = ({ selection, view }: PluginWidgetsProps) => {
     infoPanelWidgetItemsList: pluginStore.infoPanelWidgetItemsList,
   });
 
-  if (!widgets.length) return null;
-
-  const currentFile = toCurrentFile(selection);
-
   return (
-    <div className={styles.widgets} data-testid="info_panel_plugin_widgets">
-      {widgets.map(({ key, value }) => (
-        <PluginWrappedComponent
-          key={key}
-          pluginName={value.pluginName}
-          component={value.component}
-          currentFile={currentFile}
-        />
-      ))}
-    </div>
+    <WidgetList widgets={widgets} currentFile={toCurrentFile(selection)} />
   );
 };
 

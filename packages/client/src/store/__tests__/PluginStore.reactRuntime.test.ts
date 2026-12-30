@@ -57,7 +57,11 @@ import type { CurrentTariffStatusStore } from "@docspace/shared/store/CurrentTar
 import PluginStore from "../PluginStore";
 import type SelectedFolderStore from "../SelectedFolderStore";
 import type { TPlugin } from "../../helpers/plugins/types";
-import { PluginScopes, PluginStatus } from "../../helpers/plugins/enums";
+import {
+  PluginContactType,
+  PluginScopes,
+  PluginStatus,
+} from "../../helpers/plugins/enums";
 
 const PLUGIN = "Sample";
 const ITEM_KEY = "convert-file-item";
@@ -132,6 +136,37 @@ const settingsOf = (store: PluginStore) =>
 
 beforeEach(() => {
   vi.clearAllMocks();
+});
+
+describe("PluginStore react runtime of a component in Contacts", () => {
+  const contact = {
+    id: "user-1",
+    displayName: "Jane Smith",
+    email: "jane@example.com",
+    type: PluginContactType.member,
+  };
+
+  it("gives the contact to the component and to the dialog it opens", () => {
+    const { store } = withPlugin();
+    const runtime = store.buildReactPluginRuntime(PLUGIN, null, null, contact);
+
+    expect(runtime.currentContact).toEqual(contact);
+
+    runtime.actions.showModal({ dialogBodyComponent: () => null });
+
+    expect(store.reactPluginModalState?.currentContact).toEqual(contact);
+  });
+
+  it("answers null elsewhere", () => {
+    const { store } = withPlugin();
+    const runtime = store.buildReactPluginRuntime(PLUGIN, null, null);
+
+    expect(runtime.currentContact).toBeNull();
+
+    runtime.actions.showModal({ dialogBodyComponent: () => null });
+
+    expect(store.reactPluginModalState?.currentContact).toBeNull();
+  });
 });
 
 describe("PluginStore react runtime settings", () => {

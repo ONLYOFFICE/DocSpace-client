@@ -153,6 +153,7 @@ const PluginDialog = ({
       component,
       options,
       currentFile,
+      currentContact,
     } = reactPluginModalState;
     const reactDisplayType =
       options?.displayType === "aside"
@@ -164,6 +165,7 @@ const PluginDialog = ({
         pluginName={rpName}
         component={component}
         currentFile={currentFile}
+        currentContact={currentContact}
       />
     );
 

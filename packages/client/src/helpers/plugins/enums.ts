@@ -46,6 +46,7 @@ import {
   Section,
   ThemeBase,
   SettingsSection,
+  ContactType,
 } from "@onlyoffice/docspace-plugin-sdk";
 
 enum PluginScopes {
@@ -86,4 +87,5 @@ export {
   UsersType as PluginUsersType,
   Devices as PluginDevices,
   ThemeBase as PluginThemeBase,
+  ContactType as PluginContactType,
 };

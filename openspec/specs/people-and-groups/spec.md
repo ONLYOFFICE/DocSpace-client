@@ -17,7 +17,8 @@ and removal, groups). Who may do each action is stated in `user-type-permissions
 
 Out of scope: which type may do what (`user-type-permissions`); the invite panel and invitation links (`invitations`);
 one's own profile page (`profile`); storage quotas of accounts (`quotas`); keyboard shortcuts of the lists
-(`keyboard-and-hotkeys`); the AI spending limit (change `ai-chat-agents-design`).
+(`keyboard-and-hotkeys`); menu entries and info panel widgets of plugins (`plugins`); the AI spending limit (change
+`ai-chat-agents-design`).
 
 Implementation: `packages/client/src/pages/Home/Section/ContactsBody`, the contacts stores, the Accounts filter, the
 Users and Groups views of the info panel, and the account and group dialogs.

@@ -38,6 +38,7 @@ import { inject, observer } from "mobx-react";
 
 import type { TUser } from "@docspace/shared/api/people/types";
 import type {
+  TCurrentContact,
   TCurrentFile,
   PluginRuntime,
 } from "@onlyoffice/docspace-plugin-sdk/react";
@@ -51,6 +52,7 @@ type Props = {
   pluginName: string;
   component: React.ComponentType;
   currentFile?: TCurrentFile | null;
+  currentContact?: TCurrentContact | null;
   // injected by MobX
   currentUser?: TUser | null;
   pluginStore?: PluginStore;
@@ -60,6 +62,7 @@ const PluginWrappedComponent = ({
   pluginName,
   component,
   currentFile = null,
+  currentContact = null,
   currentUser,
   pluginStore,
 }: Props) => {
@@ -85,14 +88,39 @@ const PluginWrappedComponent = ({
     [fileId, fileTitle, fileExst, isFolder, isRoom, roomType],
   );
 
+  const contactId = currentContact?.id;
+  const contactName = currentContact?.displayName;
+  const contactEmail = currentContact?.email;
+  const contactType = currentContact?.type;
+
+  const stableCurrentContact = useMemo<TCurrentContact | null>(
+    () =>
+      contactId === undefined || contactType === undefined
+        ? null
+        : {
+            id: contactId,
+            displayName: contactName ?? "",
+            email: contactEmail,
+            type: contactType,
+          },
+    [contactId, contactName, contactEmail, contactType],
+  );
+
   const runtime: PluginRuntime = useMemo(
     () =>
       pluginStore!.buildReactPluginRuntime(
         pluginName,
         stableCurrentFile,
         currentUser ?? null,
+        stableCurrentContact,
       ),
-    [pluginName, stableCurrentFile, currentUser, pluginStore],
+    [
+      pluginName,
+      stableCurrentFile,
+      stableCurrentContact,
+      currentUser,
+      pluginStore,
+    ],
   );
 
   // withPluginRuntime wraps the component with LocalRuntimeContext.Provider
@@ -104,7 +132,10 @@ const PluginWrappedComponent = ({
   );
 
   return (
-    <PluginErrorBoundary pluginName={pluginName} resetKey={stableCurrentFile}>
+    <PluginErrorBoundary
+      pluginName={pluginName}
+      resetKey={stableCurrentFile ?? stableCurrentContact}
+    >
       <ComponentWithRuntime runtime={runtime} />
     </PluginErrorBoundary>
   );

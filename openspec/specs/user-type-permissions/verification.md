@@ -30,13 +30,13 @@ test), **SERVER-SPEC** (the server decides it; cited from `../server/openspec/sp
 | Create action disappears when the type is lowered | `rooms-forbidden.spec.ts:211` | E2E-CONFIRMED |
 | Who may create rooms | `server`, "Room creation and management in the Rooms section" | SERVER-SPEC |
 | **Inviting to the portal by type** | | |
-| Invite menu per caller type, nothing while inviting is off | `ctx:697-777` | CODE-ONLY |
+| Invite menu per caller type, nothing while inviting is off | `ctx:708-788` | CODE-ONLY |
 | Invitation matrix | `server`, "Inviting users by type" | SERVER-SPEC |
 | **Changing another account's type** | | |
 | Owner's type list includes DocSpace admin, each with a description | `contacts-change-type-mobile.spec.ts:159` | E2E-CONFIRMED |
-| Options per caller; Guest only while guests may be invited | `ctx:353-445` | CODE-ONLY |
+| Options per caller; Guest only while guests may be invited | `ctx:361-453` | CODE-ONLY |
 | Not for self, the Owner, a disabled account, another admin to an admin | `rights:130-157` | CODE-ONLY |
-| Room admin turns a guest into a User without a list | `ctx:310-326, 471-486` | CODE-ONLY |
+| Room admin turns a guest into a User without a list | `ctx:315-331, 479-494` | CODE-ONLY |
 | Type change matrix | `server`, "Changing a user's type" | SERVER-SPEC |
 | **Disabling, deleting and reassigning accounts** | | |
 | Actions per caller and status; no disable for LDAP (no reassign for a disabled guest: `deviations.md` V6) | `users:756-818`; `rights:191-273` | CODE-ONLY |
@@ -46,11 +46,11 @@ test), **SERVER-SPEC** (the server decides it; cited from `../server/openspec/sp
 | No inviter filter or sort; no disabled status filter | `packages/client/src/pages/Home/Section/Filter/useContacts.tsx:576-582, 684, 817` | CODE-ONLY |
 | Only own guests listed | `server`, "Groups and guest lists in Accounts" | SERVER-SPEC |
 | **Managing groups** | | |
-| Edit and Delete only for Owner and admins, not for LDAP groups | `packages/client/src/store/contacts/GroupsStore.ts:485-493, 539-589` | CODE-ONLY |
-| No create action for a Room admin on the Groups tab | `ctx:669-679` | CODE-ONLY |
+| Edit and Delete only for Owner and admins, not for LDAP groups | `packages/client/src/store/contacts/GroupsStore.ts:487-495, 544-594` | CODE-ONLY |
+| No create action for a Room admin on the Groups tab | `ctx:680-690` | CODE-ONLY |
 | Group management on the server | `server`, "Groups and guest lists in Accounts" | SERVER-SPEC |
 | **Portal owner actions** | | |
-| Owner change on own row, reset authenticator, disabled without an app | `users:752-755, 775-777`; `ctx:293-301` | CODE-ONLY |
+| Owner change on own row, reset authenticator, disabled without an app | `users:752-755, 775-777`; `ctx:298-306` | CODE-ONLY |
 | **Own type lowered during a session** | | |
 | Bar with reload, room re-read, create action gone | `rooms-forbidden.spec.ts:211` | E2E-CONFIRMED |
 | Bar dismissed; raised type shows none; unchanged type shows none | `rooms-forbidden.spec.ts:262, 280, 372` | E2E-CONFIRMED |
@@ -68,5 +68,5 @@ test), **SERVER-SPEC** (the server decides it; cited from `../server/openspec/sp
 | Billing pages and the Billing entry by type | Owned by `billing` | `billing-access.spec.ts` |
 | Developer tools and Docs Connect by type | Owned by `webhooks-and-api-keys` | `dev-tools-access.spec.ts` |
 | The dashboard's create section disabled for a guest | Owned by `dashboard` | `guest-restrictions.spec.ts` |
-| Changing the AI spending limit of an account | Owned by the change `ai-chat-agents-design` | `ctx:327-334` |
+| Changing the AI spending limit of an account | Owned by the change `ai-chat-agents-design` | `ctx:332-339` |
 | Storage quota of an account | Owned by `quotas` | `rights:275-300` |

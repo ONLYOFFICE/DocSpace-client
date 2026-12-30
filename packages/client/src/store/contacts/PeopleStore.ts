@@ -62,6 +62,7 @@ import DialogStore from "./DialogStore";
 import ContactsConextOptionsStore from "./ContactsContextOptionsStore";
 import FilesStore from "../FilesStore";
 import SelectedFolderStore from "../SelectedFolderStore";
+import type PluginStore from "../PluginStore";
 
 class PeopleStore {
   viewAs: TContactsViewAs = isDesktop() ? "table" : "row";
@@ -97,6 +98,7 @@ class PeopleStore {
     public setup: SettingsSetupStore,
     public filesStore: FilesStore,
     public selectedFolderStore: SelectedFolderStore,
+    public pluginStore: PluginStore,
   ) {
     this.accessRightsStore = accessRightsStore;
     this.userStore = userStore;
@@ -110,6 +112,7 @@ class PeopleStore {
     this.setup = setup;
     this.filesStore = filesStore;
     this.selectedFolderStore = selectedFolderStore;
+    this.pluginStore = pluginStore;
 
     this.dialogStore = new DialogStore();
     this.contactsHotkeysStore = new ContactsHotkeysStore(this);
@@ -149,6 +152,7 @@ class PeopleStore {
       this.dialogsStore,
       currentQuotaStore,
       this.setup,
+      pluginStore,
     );
 
     this.headerMenuStore = new HeaderMenuStore(

@@ -90,10 +90,13 @@ import {
 } from "SRC_DIR/helpers/contacts";
 
 import { getInfoPanelOpen, showInfoPanel } from "SRC_DIR/helpers/info-panel";
+import { toCurrentPerson } from "SRC_DIR/helpers/plugins/react/utils";
 
 import ProfileActionsStore from "../ProfileActionsStore";
 import DialogsStore from "../DialogsStore";
 import SettingsSetupStore from "../SettingsSetupStore";
+import type PluginStore from "../PluginStore";
+import { placePlugins, type TContextOption } from "../contextOptionsStore/helpers";
 
 import UsersStore from "./UsersStore";
 import DialogStore from "./DialogStore";
@@ -115,6 +118,7 @@ class ContactsConextOptionsStore {
     public dialogsStore: DialogsStore,
     public currentQuotaStore: CurrentQuotasStore,
     public setup: SettingsSetupStore,
+    public pluginStore: PluginStore,
   ) {
     this.settingsStore = settingsStore;
     this.profileActionsStore = profileActionsStore;
@@ -126,6 +130,7 @@ class ContactsConextOptionsStore {
     this.dialogsStore = dialogsStore;
     this.currentQuotaStore = currentQuotaStore;
     this.setup = setup;
+    this.pluginStore = pluginStore;
     makeAutoObservable(this);
   }
 
@@ -347,7 +352,10 @@ class ContactsConextOptionsStore {
       return undefined;
     });
 
-    return contextMenu;
+    return placePlugins(
+      contextMenu.filter(Boolean) as TContextOption[],
+      this.pluginStore.getContactContextMenuOptions([toCurrentPerson(item)]),
+    );
   };
 
   getUsersChangeTypeOptions = (
@@ -491,6 +499,9 @@ class ContactsConextOptionsStore {
         onClick: showInfoPanel,
         icon: InfoOutlineReactSvgUrl,
       },
+      ...this.pluginStore.getContactContextMenuOptions(
+        this.usersStore.selection.map(toCurrentPerson),
+      ),
       {
         key: "cm-invite",
         label: t("LblInviteAgain"),

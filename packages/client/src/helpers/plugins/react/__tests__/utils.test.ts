@@ -41,7 +41,11 @@ import { RoomsType as PluginRoomsType } from "@onlyoffice/docspace-plugin-sdk";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 
-import { toCurrentFile } from "SRC_DIR/helpers/plugins/react/utils";
+import {
+  toCurrentFile,
+  toCurrentGroup,
+  toCurrentPerson,
+} from "SRC_DIR/helpers/plugins/react/utils";
 
 const file = { id: 1, title: "Report.docx", fileExst: ".docx" } as TFile;
 const folder = { id: 2, title: "Drafts", isFolder: true } as TFolder;
@@ -94,5 +98,49 @@ describe("toCurrentFile", () => {
     expect(toCurrentFile({ ...room, roomType: RoomsType.AIRoom }).roomType).toBe(
       String(RoomsType.AIRoom),
     );
+  });
+});
+
+describe("toCurrentPerson", () => {
+  const person = {
+    id: "user-1",
+    displayName: "Pat O&#39;Brien",
+    email: "pat@example.com",
+    isVisitor: false,
+  };
+
+  it("describes a member with the name decoded", () => {
+    expect(toCurrentPerson(person)).toEqual({
+      id: "user-1",
+      displayName: "Pat O'Brien",
+      email: "pat@example.com",
+      type: "member",
+    });
+  });
+
+  it("tells a guest from a member", () => {
+    expect(toCurrentPerson({ ...person, isVisitor: true }).type).toBe("guest");
+  });
+
+  it("gives the email of a person without a name", () => {
+    expect(toCurrentPerson({ ...person, displayName: " " }).displayName).toBe(
+      "pat@example.com",
+    );
+  });
+});
+
+describe("toCurrentGroup", () => {
+  it("describes a group, which has no email", () => {
+    expect(toCurrentGroup({ id: "group-1", name: "Design" })).toEqual({
+      id: "group-1",
+      displayName: "Design",
+      type: "group",
+    });
+  });
+
+  it("leaves the name as it is: the server does not encode it", () => {
+    expect(
+      toCurrentGroup({ id: "group-1", name: "HQ&region" }).displayName,
+    ).toBe("HQ&region");
   });
 });

@@ -35,13 +35,20 @@
 
 // Narrows portal entities down to the fields the plugin runtime exposes.
 
+import { decode } from "he";
+
 import { RoomsType } from "@docspace/shared/enums";
 import { isFolder, isRoom } from "@docspace/shared/utils/typeGuards";
+import type { TGroup } from "@docspace/shared/api/groups/types";
 import type { TUser } from "@docspace/shared/api/people/types";
 import type { TRoom } from "@docspace/shared/api/rooms/types";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
-import { RoomsType as PluginRoomsType } from "@onlyoffice/docspace-plugin-sdk";
+import {
+  ContactType,
+  RoomsType as PluginRoomsType,
+} from "@onlyoffice/docspace-plugin-sdk";
 import type {
+  TCurrentContact,
   TCurrentUser,
   TCurrentFile,
 } from "@onlyoffice/docspace-plugin-sdk/react";
@@ -62,6 +69,28 @@ export function toCurrentUser(user: TUser): TCurrentUser {
     isOwner: !!user.isOwner,
     isAdmin: !!user.isAdmin,
     isRoomAdmin: !!user.isRoomAdmin,
+  };
+}
+
+// The server sends the names of people HTML-encoded, those of groups as they are.
+export function toCurrentPerson(
+  user: Pick<TUser, "id" | "displayName" | "email" | "isVisitor">,
+): TCurrentContact {
+  return {
+    id: user.id,
+    displayName: decode(user.displayName || "").trim() || user.email,
+    email: user.email,
+    type: user.isVisitor ? ContactType.guest : ContactType.member,
+  };
+}
+
+export function toCurrentGroup(
+  group: Pick<TGroup, "id" | "name">,
+): TCurrentContact {
+  return {
+    id: group.id,
+    displayName: group.name,
+    type: ContactType.group,
   };
 }
 

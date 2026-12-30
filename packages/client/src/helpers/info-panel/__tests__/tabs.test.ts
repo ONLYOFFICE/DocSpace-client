@@ -35,17 +35,20 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  ContactType,
   FilesSecurity,
   FilesType,
   RoomsType as PluginRoomsType,
   Security,
 } from "@onlyoffice/docspace-plugin-sdk";
+import type { TCurrentContact } from "@onlyoffice/docspace-plugin-sdk/react";
 import { FolderType, RoomsType } from "@docspace/shared/enums";
 import type { TFile, TFolder } from "@docspace/shared/api/files/types";
 
 import {
   canManageAgentMembers,
   getAvailableInfoPanelTabs,
+  getContactPluginWidgets,
   getInfoPanelPluginWidgets,
   matchesPluginInfoPanelSelection,
 } from "SRC_DIR/helpers/info-panel/tabs";
@@ -428,15 +431,15 @@ describe("matchesPluginInfoPanelSelection", () => {
   });
 });
 
-describe("getInfoPanelPluginWidgets", () => {
-  const widget = (
-    key: string,
-    value: Partial<IInfoPanelWidgetItemClient> = {},
-  ) => ({
-    key,
-    value: { key, component: () => null, pluginName: "meetings", ...value },
-  });
+const widget = (
+  key: string,
+  value: Partial<IInfoPanelWidgetItemClient> = {},
+) => ({
+  key,
+  value: { key, component: () => null, pluginName: "meetings", ...value },
+});
 
+describe("getInfoPanelPluginWidgets", () => {
   const widgetsFor = (
     selection: unknown,
     { isTrash = false, isPrivacyFolder = false, enablePlugins = true } = {},
@@ -522,5 +525,49 @@ describe("getInfoPanelPluginWidgets", () => {
         ],
       }).map(({ key }) => key),
     ).toEqual(["one-tab"]);
+  });
+
+  it("leaves out a widget for Contacts unless it lists the type of the item too", () => {
+    const contactTypes = [ContactType.member];
+
+    expect(
+      getInfoPanelPluginWidgets({
+        selection: file(),
+        view: InfoPanelView.infoDetails,
+        isTrash: false,
+        isPrivacyFolder: false,
+        enablePlugins: true,
+        infoPanelWidgetItemsList: [
+          widget("contacts", { contactTypes }),
+          widget("both", { contactTypes, filesType: [FilesType.file] }),
+          widget("rooms", { contactTypes, filesType: [FilesType.room] }),
+        ],
+      }).map(({ key }) => key),
+    ).toEqual(["both"]);
+  });
+});
+
+describe("getContactPluginWidgets", () => {
+  const widgetsFor = (type: ContactType, id = "id-1") =>
+    getContactPluginWidgets(
+      [
+        widget("everywhere"),
+        widget("people", {
+          contactTypes: [ContactType.member, ContactType.guest],
+        }),
+        widget("group", { contactTypes: [ContactType.group] }),
+        widget("one", { contactTypes: [ContactType.member], itemId: ["id-2"] }),
+      ],
+      { id, displayName: "", type } as TCurrentContact,
+    ).map(({ key }) => key);
+
+  it("shows only the widgets that list the type of the contact", () => {
+    expect(widgetsFor(ContactType.member)).toEqual(["people"]);
+    expect(widgetsFor(ContactType.guest)).toEqual(["people"]);
+    expect(widgetsFor(ContactType.group)).toEqual(["group"]);
+  });
+
+  it("shows a widget with ids only for those", () => {
+    expect(widgetsFor(ContactType.member, "id-2")).toEqual(["people", "one"]);
   });
 });

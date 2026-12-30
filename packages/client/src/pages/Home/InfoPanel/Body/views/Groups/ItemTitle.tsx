@@ -39,7 +39,14 @@ import { inject, observer } from "mobx-react";
 import { decode } from "he";
 
 import { Text } from "@onlyoffice/apps-ui-kit/components/text";
-import { ContextMenuButton } from "@onlyoffice/apps-ui-kit/components/context-menu-button";
+import {
+  ContextMenu,
+  type ContextMenuRefType,
+} from "@onlyoffice/apps-ui-kit/components/context-menu";
+import {
+  ContextMenuButton,
+  ContextMenuButtonDisplayType,
+} from "@onlyoffice/apps-ui-kit/components/context-menu-button";
 import {
   Avatar,
   AvatarRole,
@@ -48,6 +55,7 @@ import {
 import { Badge } from "@onlyoffice/apps-ui-kit/components/badge";
 import { globalColors } from "@onlyoffice/apps-ui-kit/providers/theme/themes";
 import { TGroup } from "@docspace/shared/api/groups/types";
+import { isMobile } from "@docspace/shared/utils";
 
 import GroupsStore from "SRC_DIR/store/contacts/GroupsStore";
 
@@ -55,15 +63,11 @@ import styles from "../Users/Users.module.scss";
 import { getConstName } from "@docspace/shared/constants/consts";
 
 type ItemTitleProps = {
-  isRoomAdmin?: boolean;
-  isCollaborator?: boolean;
   groupSelection: TGroup;
   getGroupContextOptions?: GroupsStore["getGroupContextOptions"];
 };
 
 const ItemTitle = ({
-  isRoomAdmin,
-  isCollaborator,
   groupSelection,
   getGroupContextOptions,
 }: ItemTitleProps) => {
@@ -77,9 +81,17 @@ const ItemTitle = ({
   ]);
 
   const itemTitleRef = useRef<HTMLDivElement>(null);
+  const contextMenuRef = useRef<ContextMenuRefType>(null);
+
+  const onClickContextMenu = (e: React.MouseEvent) => {
+    if (!contextMenuRef.current?.menuRef.current) itemTitleRef.current?.click();
+    contextMenuRef.current?.show(e);
+  };
 
   const getContextOptions = () =>
-    getGroupContextOptions?.(t, groupSelection, true, false);
+    getGroupContextOptions?.(t, groupSelection, true, false) ?? [];
+
+  const contextOptions = getContextOptions();
 
   const groupName = groupSelection.name
     ? decode(groupSelection.name).trim()
@@ -142,14 +154,23 @@ const ItemTitle = ({
         ) : null}
       </div>
 
-      {!isRoomAdmin &&
-      !isCollaborator &&
-      !groupSelection.isLDAP &&
-      getContextOptions ? (
+      <ContextMenu
+        ref={contextMenuRef}
+        model={contextOptions}
+        getContextModel={getContextOptions}
+        withBackdrop
+        baseZIndex={310}
+        headerOnlyMobile
+        ignoreChangeView={isMobile()}
+        header={{ title: groupName, icon: "" }}
+      />
+      {contextOptions.length ? (
         <ContextMenuButton
           id="info-accounts-options"
           className={styles.contextButton}
-          getData={getContextOptions as () => ContextMenuModel[]}
+          onClick={onClickContextMenu}
+          getData={getContextOptions}
+          displayType={ContextMenuButtonDisplayType.toggle}
         />
       ) : null}
     </div>
@@ -157,12 +178,7 @@ const ItemTitle = ({
 };
 
 export default inject(({ peopleStore }: TStore) => {
-  const { userStore, groupsStore } = peopleStore;
+  const { getGroupContextOptions } = peopleStore.groupsStore!;
 
-  if (!userStore || !groupsStore) return {};
-
-  const { isRoomAdmin, isCollaborator } = userStore.user!;
-  const { getGroupContextOptions } = groupsStore;
-
-  return { isRoomAdmin, isCollaborator, getGroupContextOptions };
+  return { getGroupContextOptions };
 })(observer(ItemTitle));

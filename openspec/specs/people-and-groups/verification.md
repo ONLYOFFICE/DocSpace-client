@@ -21,7 +21,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | **Tabs of Accounts** | | |
 | Members, Groups, Guests; group view titled by the group | `packages/client/src/pages/Home/Section/Header/index.js:800-815`; `packages/client/src/routes/contacts.js:62-159` | CODE-ONLY |
-| Opening a group | `packages/client/src/store/contacts/GroupsStore.ts:600-620` | CODE-ONLY |
+| Opening a group | `packages/client/src/store/contacts/GroupsStore.ts:611-631` | CODE-ONLY |
 | **Columns of the account lists** | | |
 | Members and guests columns; inviter and date not for a Room admin | `packages/client/src/pages/Home/Section/ContactsBody/Users/DataTableView/usersColumns.tsx:86-171` | CODE-ONLY |
 | Next page asked for and appended; nothing once all are listed or while loading | `packages/client/src/store/contacts/__tests__/UsersStore.loadMore.test.ts:104, 115, 123` | UNIT-CONFIRMED |
@@ -50,7 +50,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Email change rules | `server`, "Validation of an email change"; "Immediate change versus instructions" | SERVER-SPEC |
 | **Repeating invitations** | | |
 | Offered for a pending account; single resent with the email toast, error shown; several resent with one toast | `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:151`; `packages/client/src/helpers/contacts/__tests__/utils.invites.test.ts:83, 94, 104` | UNIT-CONFIRMED |
-| Confirmation before inviting several again | `dialogs/SendInviteDialog/index.js:67`; `ctx:283-292, 494-500` | CODE-ONLY |
+| Confirmation before inviting several again | `dialogs/SendInviteDialog/index.js:67`; `ctx:288-297, 505-511` | CODE-ONLY |
 | **Sharing a guest and an account's rooms** | | |
 | Guest link copied with a toast; offered for an administrator's guest and a Room admin's own | `packages/client/src/helpers/contacts/__tests__/utils.invites.test.ts:116`; `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:157, 163` | UNIT-CONFIRMED |
 | Rooms filtered by member in a new tab, the same window in the desktop app; offered to administrators | `packages/client/src/store/contacts/__tests__/ContactsContextOptionsStore.roomList.test.ts:92, 101`; `packages/client/src/store/contacts/__tests__/UsersStore.contextOptions.test.ts:176` | UNIT-CONFIRMED |
@@ -60,7 +60,7 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 | Delete confirmation | `dialogs/DeleteGroupDialog/index.js:89` | CODE-ONLY |
 | Groups on the server | `server`, "Creating a group" … "Setting the group manager" | SERVER-SPEC |
 | **Info panel of an account or a group** | | |
-| Account fields, type selector when allowed | `packages/client/src/pages/Home/InfoPanel/Body/views/Users/index.tsx:173-310` | CODE-ONLY |
+| Account fields, type selector when allowed | `packages/client/src/pages/Home/InfoPanel/Body/views/Users/index.tsx:175-313` | CODE-ONLY |
 | Group head, members count, LDAP mark | `packages/client/src/pages/Home/InfoPanel/Body/views/Groups/` | CODE-ONLY |
 | **Changing the type on a phone** | | |
 | Row stays in place; every type described; no scroll | `contacts-change-type-mobile.spec.ts:135, 159, 187, 197` | E2E-CONFIRMED |
@@ -71,6 +71,6 @@ asserts it), **CODE-ONLY** (read from the code, no test), **SERVER-SPEC** (the s
 |---|---|---|
 | Arrow keys, selection and copy shortcuts in the lists | Owned by `keyboard-and-hotkeys` | `contacts-hotkeys.spec.ts` |
 | Storage quota column, filter and actions | Owned by `quotas` | `filter:690-691` |
-| AI spending column and limit | Owned by the change `ai-chat-agents-design` | `ctx:327-334` |
+| AI spending column and limit | Owned by the change `ai-chat-agents-design` | `ctx:332-339` |
 | Who may do each action | Owned by `user-type-permissions` | `packages/client/src/store/AccessRightsStore.ts` |
-| A "delete personal data" option that no account's menu includes | Not reachable in the UI | `ctx:255-262` |
+| A "delete personal data" option that no account's menu includes | Not reachable in the UI | `ctx:260-267` |

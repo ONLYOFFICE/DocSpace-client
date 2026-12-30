@@ -101,11 +101,15 @@ import type {
   RoomsType as PluginRoomsType,
 } from "@onlyoffice/docspace-plugin-sdk";
 
-import type { TCurrentFile } from "@onlyoffice/docspace-plugin-sdk/react";
+import type {
+  TCurrentContact,
+  TCurrentFile,
+} from "@onlyoffice/docspace-plugin-sdk/react";
 
 import type PluginStore from "SRC_DIR/store/PluginStore";
 
 import type {
+  PluginContactType,
   PluginDevices,
   PluginFileType,
   PluginScopes,
@@ -273,6 +277,8 @@ export interface IMediaViewerClient extends IMediaViewer {
 
 export interface IContextMenuItemValidation {
   type?: PluginFileType;
+  /** Set for the menu of a person or a group in Contacts, where `type` is not. */
+  contactType?: PluginContactType;
   fileExst?: string | null;
   userRole?: PluginUserRole;
   device?: PluginDevices;
@@ -410,4 +416,5 @@ export interface TMessageActionsParams {
   setPluginMediaViewerProps?: PluginStore["setPluginMediaViewerProps"];
   setReactPluginModalState?: PluginStore["setReactPluginModalState"];
   reactPluginCurrentFile?: TCurrentFile | null;
+  reactPluginCurrentContact?: TCurrentContact | null;
 }

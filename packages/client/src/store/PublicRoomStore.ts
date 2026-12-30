@@ -369,7 +369,12 @@ class PublicRoomStore {
     window.location.replace(`${url}?${filter.toUrlParams()}`);
   };
 
-  validatePublicRoomKey = (key: string) => {
+  validatePublicRoomKey = (key: string | null) => {
+    if (!key) {
+      this.roomStatus = ValidationStatus.Invalid;
+      return;
+    }
+
     this.setIsLoading(true);
 
     const searchParams = new URLSearchParams(window.location.search);

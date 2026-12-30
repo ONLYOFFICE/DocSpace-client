@@ -135,6 +135,13 @@ describe("database settings requests", () => {
       sendFormToExternalDB: true,
       saveFormAsXLSX: false,
     });
+
+    request.mockResolvedValueOnce(undefined);
+
+    expect(await dbSettings.loadRoomFormSettings(7)).toEqual({
+      sendFormToExternalDB: false,
+      saveFormAsXLSX: false,
+    });
   });
 
   it("finds the database among the authorization services", async () => {

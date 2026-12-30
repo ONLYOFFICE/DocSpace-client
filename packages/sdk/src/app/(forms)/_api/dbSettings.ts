@@ -96,8 +96,8 @@ export const loadRoomFormSettings = async (
   const room = await getRoomInfo(roomId);
 
   return {
-    sendFormToExternalDB: room.sendFormToExternalDB ?? false,
-    saveFormAsXLSX: room.saveFormAsXLSX ?? false,
+    sendFormToExternalDB: room?.sendFormToExternalDB ?? false,
+    saveFormAsXLSX: room?.saveFormAsXLSX ?? false,
   };
 };
 

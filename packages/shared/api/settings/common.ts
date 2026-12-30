@@ -211,7 +211,7 @@ export function getDeepLinkSettings(signal?: AbortSignal) {
   );
 }
 
-export function saveDeepLinkSettings(handlingMode: number) {
+export async function saveDeepLinkSettings(handlingMode: number) {
   return call(
     commonSettingsApi.configureDeepLink({
       deepLinkConfigurationRequestDto: {

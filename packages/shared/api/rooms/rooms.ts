@@ -86,7 +86,7 @@ export async function getRooms(filter: RoomsFilter, signal?: AbortSignal) {
 export async function getRoomInfo(id: number | string) {
   const res = await call<TRoom>(roomsApi.getRoomInfo({ id }));
 
-  if (res.rootFolderType === FolderType.Archive) res.isArchive = true;
+  if (res?.rootFolderType === FolderType.Archive) res.isArchive = true;
 
   return res;
 }

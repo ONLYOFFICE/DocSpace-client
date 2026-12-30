@@ -1932,13 +1932,10 @@ class FilesStore {
 
       // `order` is guaranteed by the `.filter((x) => x.order)`
       // above; the non-null assertions keep the same unchecked access.
-      orderItems.sort((a: TItem, b: TItem) => {
-        if (a.order!.includes(".")) {
-          return getOrderIndex(a.order!) - getOrderIndex(b.order!);
-        }
-
-        return Number(a.order) - Number(b.order);
-      });
+      orderItems.sort(
+        (a: TItem, b: TItem) =>
+          getOrderIndex(a.order!) - getOrderIndex(b.order!),
+      );
 
       return applyClientSearchImpl(this, this.getFilesListItems(orderItems));
     }

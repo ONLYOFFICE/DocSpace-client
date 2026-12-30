@@ -208,11 +208,8 @@ self: FilesActionStore,
   if (!replaceable || current.order === replaceable.order) return;
 
   try {
-    let indexMovedFromBottom = +current.order! > +replaceable.order!;
-    if (current.order!.includes(".")) {
-      indexMovedFromBottom =
-        getOrderIndex(current.order!) > getOrderIndex(replaceable.order!);
-    }
+    const indexMovedFromBottom =
+      getOrderIndex(current.order!) > getOrderIndex(replaceable.order!);
 
     const newRepIndex = filesList.findIndex(
       (f) => f.id === replaceable.id && f.isFolder === replaceable.isFolder,

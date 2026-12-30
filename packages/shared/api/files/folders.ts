@@ -258,7 +258,7 @@ export function getFolderLogReportStatus(folderId: number | string) {
   );
 }
 
-export function changeIndex(items: TIndexItems[]) {
+export async function changeIndex(items: TIndexItems[]) {
   return call(
     filesApi.setFilesOrder({
       ordersRequestDto: {

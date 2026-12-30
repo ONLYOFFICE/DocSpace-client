@@ -33,6 +33,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type { GroupItem } from "@onlyoffice/docspace-plugin-sdk";
 import {
   isFile as isFileUtil,
   isFolder as isFolderUtil,
@@ -46,11 +47,6 @@ import type { IContextMenuItemClient } from "SRC_DIR/helpers/plugins/types";
 import type { TContextItem, TContextOption } from "./helpers";
 import type ContextOptionsStore from "../ContextOptionsStore";
 import type { TSelectionItem } from "./types";
-
-type TPluginGroupItem = {
-  id: number | string;
-  itemType: "file" | "folder" | "room";
-};
 
 // the original .js returns undefined for unknown
 // entries and passes it through to onGroupClick — the cast below
@@ -96,7 +92,7 @@ self: ContextOptionsStore,items: TSelectionItem[]
   const groupItems = items.map((item) => ({
     id: item.id,
     itemType: resolveItemType(item),
-  })) as TPluginGroupItem[];
+  })) as GroupItem[];
 
   // the original .js called onGroupClick without a
   // presence check — the non-null assertion keeps that behavior.

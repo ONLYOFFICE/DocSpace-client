@@ -117,6 +117,26 @@
             "tooltip": "🛠️ Start backend aspire SAAS (development profile) with MAIL=true. ONLYOFFICE Mail is built from ../../onlyoffice-mail on its branch develop (MAIL_PATH for another checkout, MAIL_IMAGE for a ready image) and runs on the mail servers of its local stand, read from the checkout. Mail at http://localhost:8093, a site of its own: sign in as alice@example.com, bob@example.com or carol@example.com with the password \"password\""
           },
           {
+            "label": "Aspire : run Standalone + Portal Mail - frontend-dev",
+            "task": "Backend | run Standalone + Portal Mail (Aspire)",
+            "tooltip": "🛠️ Start backend aspire Standalone (Developer Edition) with MAIL=true and MAIL_PORTALS=true: mail of the portals themselves. ONLYOFFICE Mail is built from ../../onlyoffice-mail on its branch develop (MAIL_PATH for another checkout, MAIL_IMAGE for a ready image) and runs on the mail servers of its local stand, read from the checkout. Needs ../buildtools on a branch with install/docker/config/mail/router and a built plugin mail in ../../docspace-plugins (PLUGINS_PATH). Mail at /mail/ on the portal host, opened by the portal's session, with \"Mail\" and \"Calendar\" in the sidebar; a person's address is <name>@<portal alias>.mail.localhost (MAIL_PORTAL_DOMAIN for another domain), guests have no mail"
+          },
+          {
+            "label": "Aspire : run Standalone + Portal Mail - development",
+            "task": "Backend | run Standalone + Portal Mail - full (Aspire)",
+            "tooltip": "🛠️ Start backend aspire Standalone (Developer Edition, development profile) with MAIL=true and MAIL_PORTALS=true: mail of the portals themselves. ONLYOFFICE Mail is built from ../../onlyoffice-mail on its branch develop (MAIL_PATH for another checkout, MAIL_IMAGE for a ready image) and runs on the mail servers of its local stand, read from the checkout. Needs ../buildtools on a branch with install/docker/config/mail/router and a built plugin mail in ../../docspace-plugins (PLUGINS_PATH). Mail at /mail/ on the portal host, opened by the portal's session, with \"Mail\" and \"Calendar\" in the sidebar; a person's address is <name>@<portal alias>.mail.localhost (MAIL_PORTAL_DOMAIN for another domain), guests have no mail"
+          },
+          {
+            "label": "Aspire : run SAAS + Portal Mail - frontend-dev",
+            "task": "Backend | run SAAS + Portal Mail (Aspire)",
+            "tooltip": "🛠️ Start backend aspire SAAS with MAIL=true and MAIL_PORTALS=true: mail of the portals themselves. ONLYOFFICE Mail is built from ../../onlyoffice-mail on its branch develop (MAIL_PATH for another checkout, MAIL_IMAGE for a ready image) and runs on the mail servers of its local stand, read from the checkout. Needs ../buildtools on a branch with install/docker/config/mail/router and a built plugin mail in ../../docspace-plugins (PLUGINS_PATH). Mail at /mail/ on the portal host, opened by the portal's session, with \"Mail\" and \"Calendar\" in the sidebar; a person's address is <name>@<portal alias>.mail.localhost (MAIL_PORTAL_DOMAIN for another domain), guests have no mail"
+          },
+          {
+            "label": "Aspire : run SAAS + Portal Mail - development",
+            "task": "Backend | run SAAS + Portal Mail - full (Aspire)",
+            "tooltip": "🛠️ Start backend aspire SAAS (development profile) with MAIL=true and MAIL_PORTALS=true: mail of the portals themselves. ONLYOFFICE Mail is built from ../../onlyoffice-mail on its branch develop (MAIL_PATH for another checkout, MAIL_IMAGE for a ready image) and runs on the mail servers of its local stand, read from the checkout. Needs ../buildtools on a branch with install/docker/config/mail/router and a built plugin mail in ../../docspace-plugins (PLUGINS_PATH). Mail at /mail/ on the portal host, opened by the portal's session, with \"Mail\" and \"Calendar\" in the sidebar; a person's address is <name>@<portal alias>.mail.localhost (MAIL_PORTAL_DOMAIN for another domain), guests have no mail"
+          },
+          {
             "label": "Aspire : clear Docker artifacts",
             "task": "Backend | clear Aspire (Docker)",
             "tooltip": "🛠️ Stop and remove the Aspire containers and the docspace-* volumes, plus the Meet, Chat and Mail volumes (their databases, files, keys, mailboxes and calendars). The stands of the onlyoffice-mail repository itself (onlyoffice-mail-local, onlyofficemailfull) are left alone"
